@@ -112,9 +112,7 @@ void SynchronizedPriorityQueue::Destruct() {
         index = index + 1;
     }
     Struct_14019a6e0* elements = (Struct_14019a6e0*)this->queues;  // src: GUESS (medium) element storage array, freed below
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(elements, false);  // MemoryManager::Deallocate
+    MemoryManager::Instance().Deallocate(elements, false);  // MemoryManager::Deallocate
 }
 
 // sub_14019bbb0  name: SynchronizedPriorityQueue<NiPointer<IOTask>>::~SynchronizedPriorityQueue  // src: GUESS (confidence: medium) (resets vtable, releases each queued IOTask, frees entry buffer, optional delete via flag bit 0)
@@ -130,9 +128,7 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::DeletingDtor(unsigned int 
     }
     Struct_14019a6e0* entries = (Struct_14019a6e0*)this->queues;  // src: GUESS (medium)
     // lazily initialise the allocator once before freeing the entry buffer
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+    MemoryManager::Instance().Deallocate(entries, false);
     // bit 0: caller asked for the object itself to be freed
     if (flags & 1)
         operator_delete_sized(this, 0x18);
@@ -147,9 +143,7 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::Init(unsigned count /* src
     this->queueCount = 0;
     *(unsigned*)this = count;
     u64 allocSize = (unsigned long long)count * 0x10ull;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* entries = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (high)
+    char* entries = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (high)
     if (entries) {
         u64 remaining = count;  // src: GUESS (high)
         Struct_14019a6e0_cursor* cursor = (Struct_14019a6e0_cursor*)entries;  // src: GUESS (high)

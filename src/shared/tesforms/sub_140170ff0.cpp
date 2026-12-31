@@ -6,8 +6,6 @@
 #include <stddef.h>
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
 extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
@@ -26,7 +24,6 @@ struct Struct_140170ff0_src {
 static_assert(sizeof(Struct_140170ff0_src) == 0x30, "Struct_140170ff0_src layout");
 }
 extern "C" void ExtraFactionChanges_AddFactionChanges(char* self, char* src);  // 140185eb0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 
@@ -53,9 +50,7 @@ extern "C" void sub_140170ff0(ExtraDataList* self /* src: GUESS (high) */, Struc
     ExtraFactionChanges* extra = (ExtraFactionChanges*)BaseExtraList_GetExtraByType((long long)self, 0x5B);  // src: GUESS (medium)
     if (!extra) {
         // one-time init of the allocator handle before first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ExtraFactionChanges* newExtra = (ExtraFactionChanges*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        ExtraFactionChanges* newExtra = (ExtraFactionChanges*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (newExtra)
             newExtra = (ExtraFactionChanges*)newExtra->Construct_1401856a0((char*)src);
         ExtraDataList_Add((char*)self, newExtra);

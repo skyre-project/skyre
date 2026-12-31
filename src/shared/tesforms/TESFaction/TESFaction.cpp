@@ -613,9 +613,7 @@ unsigned int TESFaction::AddRankData() {
     SKD_FN(1403b4d50);
     long long owner /* src: GUESS (medium) */ = (long long)this;
     unsigned int linkCount = 0;  // src: GUESS (high) (returned count of links walked)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_1403b4d50_newNode* newNode = (Opaque_1403b4d50_newNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (0x20 record)
+    Opaque_1403b4d50_newNode* newNode = (Opaque_1403b4d50_newNode*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20 record)
     if (newNode) {
         BGSLocalizedString_ctor(newNode);
         BGSLocalizedString_ctor(((Struct_1403b4d50_newNode*)newNode)->femaleTitle);
@@ -642,9 +640,7 @@ unsigned int TESFaction::AddRankData() {
     LABEL_21:
         if (newNode) {
             if (listHead->linkNode) {
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                long long* linkNode = (long long*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (0x10 link node)
+                long long* linkNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) (0x10 link node)
                 long long* linkResult = linkNode;  // src: GUESS (low) (link node or null)
                 if (linkNode) {
                     *linkNode = listHead->linkNode;
@@ -662,9 +658,7 @@ unsigned int TESFaction::AddRankData() {
         for (walker = (Struct_1403b4d50_appendLink*)prevLink->next; walker; walker = (Struct_1403b4d50_appendLink*)walker->next)
             prevLink = walker;
         if (prevLink->linkNode) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            long long* appendLink = (long long*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (0x10 link node)
+            long long* appendLink = (long long*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) (0x10 link node)
             if (appendLink) {
                 *appendLink = (long long)newNode;
                 appendLink[1] = 0;

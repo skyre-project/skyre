@@ -21,9 +21,6 @@ struct Struct_140602b80_indexList {
 static_assert(sizeof(Struct_140602b80_indexList) == 0x18, "Struct_140602b80_indexList layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* self);  // 140efd6b0
 extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
 extern "C" void BSGraphics_CopyVec4ArrayToVec3Array(void* src, void* dst, int flag);  // 141018b60
@@ -50,9 +47,7 @@ extern "C" long long sub_140602b80(volatile int** refHolder /* src: GUESS (mediu
         if (isValid) {
             BSTriShape* geom = (BSTriShape*)((*(long long (**)(void*))(*(char**)*refHolder + 0x60))((void*)*refHolder));  // src: GUESS (low)
             unsigned long long vertexCount = geom->vertexCount;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
             char* scratch = (char*)heap->Allocate(0xC * vertexCount, 8);  // src: GUESS (medium)
             Opaque_140602b80_dynData* dynData = (Opaque_140602b80_dynData*)BSDynamicTriShape_LockDynamicDataForRead(geom);  // src: GUESS (medium)
             BSGraphics_CopyVec4ArrayToVec3Array(dynData, scratch, vertexCount);

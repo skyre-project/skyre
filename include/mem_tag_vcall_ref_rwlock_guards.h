@@ -1,18 +1,14 @@
 // mem_tag_vcall_ref_rwlock_guards.h -- helpers shared by bsa22 reconstructions.
 #pragma once
+#include "types/MemoryManager.h"
 #include "slots.h"
 #include <intrin.h>
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void MemoryManager_OneTimeInit(void*, void*);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 namespace {
 // virtual call helper: object's vtable slot at byte offset 'off'
 #define VSLOT(o, off) (*(void***)(o))[(off) / 8]
 static __forceinline void* MMAlloc(unsigned long long size) {
-  if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-  return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, size, 0, 0);
+  return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 // intrusive smart-pointer release: refcount at p+0x28 (low 10 bits = count), release vfunc [1] of vtable at p+0x20
 struct RefGuard {

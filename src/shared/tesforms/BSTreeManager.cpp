@@ -50,13 +50,10 @@ namespace {
 struct Struct_14043e630_owner;
 struct Struct_14043e630_effect;
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420ced98[];
 extern "C" void BSFadeNode_SetLODMultType(char* a, int b);  // 1414e6a10
 extern "C" void ArrayPartitionRecursive(void* arr, void* cmp, unsigned lo, unsigned hi);  // 140440db0
 extern "C" int sub_14043f170(char* a, char* b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" int sub_140440ee0(void* arr, float* key);
 extern "C" unsigned BSTArray_Add_0x24(void* arr, const void* key);  // 1404412e0
@@ -95,8 +92,7 @@ __forceinline void Construct(void* array, unsigned* size) {
 }
 
 __forceinline TreeData* MakeTreeData(unsigned boneCount) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-    TreeData* const data = (TreeData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(TreeData), 0, false);
+    TreeData* const data = (TreeData*)MemoryManager::Instance().Allocate(sizeof(TreeData), 0, false);
     if (!data) return nullptr;
     data->referenceCount = 0;
     auto& bones = data->bones;

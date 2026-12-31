@@ -49,13 +49,10 @@ struct Struct_1412c4f00_a1 {
 static_assert(sizeof(Struct_1412c4f00_a1) == 0x10, "Struct_1412c4f00_a1 layout");
 }
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141ad1940[];
 extern "C" void* vtbl_141adfcd8[];
 extern "C" void* vtbl_141ae02f0[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void BSPlatform_BNet_FillContentInfo(void* src, void* dst);  // 14125fb20
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
@@ -176,10 +173,7 @@ extern "C" uint64_t sub_1412c4f00(Struct_1412c4f00_a1* owner /* src: GUESS (medi
 
         result = req.handle;
         if (result != ~0ull) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            Struct_1412c4f00_asyncReq* asyncReq = (Struct_1412c4f00_asyncReq*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            Struct_1412c4f00_asyncReq* asyncReq = (Struct_1412c4f00_asyncReq*)MemoryManager::Instance().Allocate(0x88, 0, false);
             if (asyncReq) {
                 BSAsyncRequestBase_ctor((void**)asyncReq, &req);
                 *(void**)asyncReq = vtbl_141ad1940;

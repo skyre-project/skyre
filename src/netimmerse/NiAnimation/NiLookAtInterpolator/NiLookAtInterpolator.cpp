@@ -102,11 +102,8 @@ struct Struct_140f80cf0_map {
 };
 static_assert(sizeof(Struct_140f80cf0_map) == 0x30, "Struct_140f80cf0_map layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14331d820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 struct BSStringPool__Entry;
 extern "C" void NiInterpolator_CopyMembers(char* self /* src: GUESS (low) */, char* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140f6cba0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other) throw(...);  // 140eb11e0
@@ -221,7 +218,6 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" char unk_14369A810[];
 // 140cde250
 namespace {
 struct TagScope_140f81070 {
@@ -243,9 +239,7 @@ struct TagScope_140f81070 {
 NiObject* NiLookAtInterpolator::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f7fcc0);
     TagGuard tg;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiLookAtInterpolator* mem = (NiLookAtInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+    NiLookAtInterpolator* mem = (NiLookAtInterpolator*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
     Struct_140f7fcc0_clone* clone;  // src: GUESS (medium)
     if (mem)
         clone = (Struct_140f7fcc0_clone*)mem->Construct_140f80330(0, 0, 0);  // src: GUESS (low)
@@ -707,9 +701,7 @@ void NiLookAtInterpolator::CopyMembers(void* pkDest__p, __int64 kCloning /* name
 NiLookAtInterpolator* NiLookAtInterpolator::CreateObject() {
     SKD_FN(140f80290);
     TagScope tag;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiLookAtInterpolator* instance = (NiLookAtInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68ull, 0u, false);  // src: GUESS (medium)
+    NiLookAtInterpolator* instance = (NiLookAtInterpolator*)MemoryManager::Instance().Allocate(0x68ull, 0u, false);  // src: GUESS (medium)
     if (instance)
         instance = (NiLookAtInterpolator*)instance->Construct_140f80330(0u, 0u, false);  // src: GUESS (low)
     return instance;  // src: GUESS (low)
@@ -721,9 +713,7 @@ NiLookAtInterpolator* NiLookAtInterpolator::CreateObject() {
 NiLookAtInterpolator* NiLookAtInterpolator::CreateObject_140f81070() {
     SKD_FN(140f81070);
     TagScope_140f81070 scope;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)unk_14369A810)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiLookAtInterpolator* interp = (NiLookAtInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)((MemoryManager*)unk_14369A810, 0x68, 0, false);  // src: GUESS (medium)
+    NiLookAtInterpolator* interp = (NiLookAtInterpolator*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
     if (interp)
         return (NiLookAtInterpolator*)interp->Construct_140f80330(0, 0, false);
     return interp;

@@ -9,16 +9,12 @@ struct Opaque_1411754d0_buffer;
 
 // sub_140cde6a0 = MemoryManager::Deallocate
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1411754d0(Opaque_1411754d0_buffer* buffer /* src: GUESS (medium) */) {
     if (buffer) {
         try {
             // one-time init of the memory manager before first use
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
         } catch (...) {
             throw;
         }

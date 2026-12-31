@@ -54,8 +54,6 @@ struct Struct_1401f7340_self {
 static_assert(sizeof(Struct_1401f7340_self) == 0x28, "Struct_1401f7340_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // Releases/clears a 0x18-stride entry array owned by self (+4 count, +0x20 array), optionally freeing the array.
 extern "C" long long sub_1401f7340(Struct_1401f7340_self* self /* src: GUESS (medium) */,
@@ -87,9 +85,7 @@ extern "C" long long sub_1401f7340(Struct_1401f7340_self* self /* src: GUESS (me
         if (freeBuffer) {
             // Free the entry array itself and reset the header fields.
             Struct_1401f7340_buffer* buffer = (Struct_1401f7340_buffer*)self->buffer;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
             self->capacity = 0;
             self->buffer = 0;
             count = 0;

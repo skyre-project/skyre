@@ -141,9 +141,6 @@ static_assert(sizeof(Struct_141241130_oldSingleton) == 0x38, "Struct_141241130_o
 }
 // sub_141241130: swap global singleton (release old, allocate+construct 0x128-byte object, store with refcount).
 struct Node;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 struct NiAVObject;
 struct NiUpdateData;
@@ -553,9 +550,7 @@ void* BSPathingSearchRayCast::CreateDebugGeometryRoot() {
         ((NiRefObject*)oldSingleton)->DeleteThis();
     }
   }
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-  NiNode* allocated = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);  // src: GUESS (medium) raw 0x128-byte allocation
+  NiNode* allocated = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, 0);  // src: GUESS (medium) raw 0x128-byte allocation
   if (allocated)
     newObj = (NiNode*)NiNode_Ctor((Node*)allocated, 0);  // src: GUESS (low)
   Struct_141241130_prev* prev = (Struct_141241130_prev*)g_BSPathingSearchRayCast_pNiAVObject;  // src: GUESS (medium) singleton value before store

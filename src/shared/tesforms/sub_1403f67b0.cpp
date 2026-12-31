@@ -22,8 +22,6 @@ static_assert(sizeof(Struct_1403f67b0_remaining) == 0x10, "Struct_1403f67b0_rema
 }
 
 // sub_1403f67b0: clear intrusive node list at *a1 (release payloads, free nodes via MM), reset head.
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ArrGuard {
@@ -45,9 +43,7 @@ extern "C" __int64 sub_1403f67b0(long long* list /* src: GUESS (medium) */) {
                 // release the payload when this was its last reference
                 if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
                     refCounted->DeleteThis();
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(node, false);  // frees the node via MemoryManager
+                MemoryManager::Instance().Deallocate(node, false);  // frees the node via MemoryManager
                 node = next;
                 head = (Struct_1403f67b0_remaining*)*list;
             } while (next != (__int64*)*list);
@@ -57,9 +53,7 @@ extern "C" __int64 sub_1403f67b0(long long* list /* src: GUESS (medium) */) {
         *(__int64*)*list = *list;
         Struct_1403f67b0_remaining* remaining = (Struct_1403f67b0_remaining*)*list;  // src: GUESS (medium) head node still to be freed
         if (remaining) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(remaining, false);
+            MemoryManager::Instance().Deallocate(remaining, false);
             *list = 0;
         }
     }

@@ -16,23 +16,18 @@ static_assert(sizeof(Struct_14098f550_held_obj) == 0x10, "Struct_14098f550_held_
 }
 struct BGSSaveLoadManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "types/BGSSaveLoadManager.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bgs__saveload__Request* BGSSaveLoadRequest_ctor(bgs__saveload__Request* p, int tag, int flag);  // 140632b30
 extern "C" long long BGSSaveLoadManager_QueueRequest(BGSSaveLoadManager* g, void** slot);  // 1406259e0
 
 extern "C" long long sub_14098f550() {
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        bgs__saveload__Request* alloc_obj = (bgs__saveload__Request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) 0x18-byte MM allocation
+        bgs__saveload__Request* alloc_obj = (bgs__saveload__Request*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) 0x18-byte MM allocation
         // splitlocal_fix: retail stack record rsp+0x48..0x58 {ref_holder +0x0, saved_obj +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v3[0x8 + 0x10];
         using slf_v3_t0 = void*;

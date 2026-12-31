@@ -34,8 +34,6 @@ static_assert(sizeof(Struct_140f52fc0_self) == 0x8, "Struct_140f52fc0_self layou
 
 extern "C" void BSFixedString_Release(void* str) throw(...);  // 140eb1100: BSFixedString::Release
 extern "C" void EmptyFunction_53990(void*, void*) throw(...);  // 140f53990
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ScatterEntry40f52fc0 {
@@ -55,9 +53,7 @@ struct ScatterTable40f52fc0 {
     void ReleaseEntries() {
         ScatterEntry40f52fc0* storage = entries;
         // one-time init of the allocator before freeing the array
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
     void ClearEach(bool releaseStorage) {
         ScatterEntry40f52fc0* entry = entries;

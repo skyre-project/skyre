@@ -74,12 +74,9 @@ extern "C" void BSFixedString_assign_b11e0(void* dst, char* src);  // 140eb11e0
 extern "C" const char* SkipIDTagPrefix(void* p);  // 14020d100
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" void* DialogueResponse_ctor(void* mem, TESTopic* a3, TESTopicInfo* topicInfo, char* refr, long long item);  // 1405ed020
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* DAT_14209ded0;
 extern "C" unsigned DAT_14209deb4;
 extern "C" char* DAT_14209dec0;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct NameTmp {
     long long a, b, c;
@@ -216,9 +213,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
         if (node) {
             do {
                 if (BGSLocalizedStringIL_QLength((char*)&node->responseText[0]) && (!record->flags || !childCount)) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    Opaque_1405ed830_mem* mem = (Opaque_1405ed830_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (low)
+                    Opaque_1405ed830_mem* mem = (Opaque_1405ed830_mem*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (low)
                     long long child = 0;  // src: GUESS (low)
                     if (mem)
                         child = (long long)DialogueResponse_ctor(mem, topic, listOwner, (char*)parentRec, (long long)node);
@@ -227,9 +222,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
                         for (Struct_1405ed830_it* it = (Struct_1405ed830_it*)record->nextResponseNode; it; it = it->next)  // src: GUESS (low)
                             link = (Struct_1405ed830_link*)it;
                         if (link->response) {
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            Struct_1405ed830_linkNode* linkNode = (Struct_1405ed830_linkNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
+                            Struct_1405ed830_linkNode* linkNode = (Struct_1405ed830_linkNode*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
                             if (linkNode) {
                                 linkNode->response = child;
                                 linkNode->next = 0;
@@ -265,9 +258,7 @@ void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicI
     if (entry) {
         do {
             if (((int (*)(const char** p))BGSLocalizedStringIL_QLength)((const char**)&entry->responseText[0]) && (!self->unk48 || !appended)) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Opaque_1405edcd0_rawRecord* rawRecord = (Opaque_1405edcd0_rawRecord*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+                Opaque_1405edcd0_rawRecord* rawRecord = (Opaque_1405edcd0_rawRecord*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
                 char* newRecord;  // src: GUESS (medium)
                 if (rawRecord)
                     newRecord = ((char* (*)(void* self, TESTopic* a2, TESTopicInfo* a3, TESObjectREFR* a4, void* a5))DialogueResponse_ctor)(rawRecord, ctx, info, speakerRef, entry);
@@ -278,9 +269,7 @@ void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicI
                     for (Struct_1405edcd0_cursor* cursor = (Struct_1405edcd0_cursor*)self->nextResponseNode; cursor; cursor = cursor->next)  // src: GUESS (medium)
                         tail = (Struct_1405edcd0_chainNode*)cursor;
                     if (tail->response) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        Struct_1405edcd0_chainNode* chainNode = (Struct_1405edcd0_chainNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+                        Struct_1405edcd0_chainNode* chainNode = (Struct_1405edcd0_chainNode*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
                         if (chainNode) {
                             chainNode->response = newRecord;
                             chainNode->chainNode = 0;

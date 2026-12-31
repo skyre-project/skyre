@@ -45,12 +45,9 @@ struct CII;
 extern "C" void CombatInventoryItem_dtor_2cd30(void* self);  // 14082cd30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct CII_140846490;
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141948200[];
 extern "C" char DAT_14194e558[];
 extern "C" CombatInventoryItem* CombatInventoryItem_ctor_2cc90(void* self, const void* src__p) throw(...);  // 14082cc90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 struct CII_140848900;
 extern "C" char DAT_14194f2f8[];
 
@@ -72,9 +69,7 @@ struct ItemCopy_140846490 {
     unsigned char base[0x28];
     __forceinline ItemCopy_140846490(const CombatInventoryItemMagicT& source) noexcept(false) { CombatInventoryItem_ctor_2cc90(this, &source); }
     static __forceinline void* operator new(size_t size) {
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static __forceinline void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
 };
@@ -114,9 +109,7 @@ struct ItemCopy_140848900 {
     unsigned char base[0x28];
     __forceinline ItemCopy_140848900(const CombatInventoryItemMagicT& source) noexcept(false) { CombatInventoryItem_ctor_2cc90(this, &source); }
     static __forceinline void* operator new(size_t size) {
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static __forceinline void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
 };

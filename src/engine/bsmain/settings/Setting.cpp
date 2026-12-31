@@ -84,8 +84,7 @@ Setting* Setting::SetString(const char* value /* src: GUESS (medium) */) {
             } else {
             LABEL_17:
                 // Otherwise allocate one block holding the new value plus the old owner string.
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                alloc = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, srcSize + oldSize, 0, 0);
+                alloc = (char*)MemoryManager::Instance().Allocate(srcSize + oldSize, 0, 0);
                 newBuf = alloc;
                 if (alloc) {
                     strBuf = alloc + oldSize;

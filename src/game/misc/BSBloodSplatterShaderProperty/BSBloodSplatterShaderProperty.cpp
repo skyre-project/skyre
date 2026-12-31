@@ -81,9 +81,7 @@ NiObject* BSBloodSplatterShaderProperty::CreateClone(NiCloningProcess* cloning__
     NiCloningProcess* cloning = cloning__p;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     TagScope_14152d580 tag((unsigned*)&tlsBase->memContext, 0x1E);  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSBloodSplatterShaderProperty* clone = (BSBloodSplatterShaderProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);  // src: GUESS (medium)
+    BSBloodSplatterShaderProperty* clone = (BSBloodSplatterShaderProperty*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium)
     u64 remaining = 3;  // src: GUESS (medium)
     if (clone) {
         clone->Construct();  // src: GUESS (low)

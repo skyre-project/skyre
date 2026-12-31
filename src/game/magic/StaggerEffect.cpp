@@ -19,9 +19,6 @@ extern "C" void Actor_Stagger(Actor* self, float mag, Character* src);  // 14069
 extern "C" float HitData_CalculateStagger(char* a, Actor* b, long long c, float d);  // 1407f0690
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 namespace {
 // Sets a per-thread tag word for the duration of the allocation, restored on scope exit.
@@ -96,9 +93,7 @@ StaggerEffect* StaggerEffect::Instantiate(TESObjectREFR* initA /* src: GUESS (lo
     SKD_FN(1405e2bf0);
     TagScope tagScope;  // src: GUESS (low)
     // One-time init of the memory manager's pool before first use.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ActiveEffect* effect = (ActiveEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (medium)
+    ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
     if (effect) {
         effect->Construct(initA, initB, (void*)initC);  // src: GUESS (low)
         // Install the StaggerEffect vtable after construction.

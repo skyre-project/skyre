@@ -224,8 +224,7 @@ struct Node {
     Node* next;
 };
 __forceinline Node* allocNode() {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    return (Node*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 16, 0, false);
+    return (Node*)MemoryManager::Instance().Allocate(16, 0, false);
 }
 }
 namespace {
@@ -433,8 +432,7 @@ DialogueItem* TESTopic::CreateDialogueItem(Actor* apSpeaker /* name src: FO4_PDB
     DialogueItem* node = 0;  // src: GUESS (high)
     if (item != 0) {
         TagScope tag(0x5a);
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        DialogueItem* mem = (DialogueItem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+        DialogueItem* mem = (DialogueItem*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
         if (mem) node = mem->Ctor(this->ownerQuest, this, (TESTopicInfo*)item, (char*)apSpeaker);  // src: GUESS (low)
     }
     return node;  // src: GUESS (low)
@@ -770,9 +768,7 @@ void* TESTopic::InitSDM() {
         FormatString_27190(&out, "sTopicSubtypeText%s%s",
                            ((Struct_1403efe80_DAT_14209cdd0_el*)g_pszPlayerDialogue)[(long long)entry->idx].categoryName,
                            (void*)entry->name);
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        void* fixedStr = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (medium)
+        void* fixedStr = MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (medium)
         char* formatted = out.s;  // src: GUESS (medium)
         Opaque_1403efe80_fixedVal* fixedVal = 0;  // src: GUESS (medium)
         if (fixedStr) {
@@ -782,9 +778,7 @@ void* TESTopic::InitSDM() {
             fixedVal = (Opaque_1403efe80_fixedVal*)BSFixedString_ctor_b0f90((char**)fixedStr, fallback);
         }
         entry->val = fixedVal;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Opaque_1403efe80_nodeMem* nodeMem = (Opaque_1403efe80_nodeMem*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        Opaque_1403efe80_nodeMem* nodeMem = (Opaque_1403efe80_nodeMem*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         result = nodeMem;
         if (nodeMem) {
             void** node = (void**)nodeMem;  // src: GUESS (medium)
@@ -801,9 +795,7 @@ void* TESTopic::InitSDM() {
         }
         entry->node = nodeMem;
         if (formatted) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(formatted, false);
+            MemoryManager::Instance().Deallocate(formatted, false);
             out.s = 0;
         }
         entry = (Ent*)&entry->unk28;
@@ -938,9 +930,7 @@ void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */,
         u64 hi;  // src: GUESS (high)
         unsigned long long lo = _umul128(8ULL, newCount, &hi);
         u64 size = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* newData = (char*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);  // src: GUESS (medium)
+        char* newData = (char*)MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (medium)
         unsigned int idx = 0;  // src: GUESS (medium)
         if (keepCount) {
             u64 byteOff = 0;  // src: GUESS (medium)
@@ -962,9 +952,7 @@ void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */,
             *(unsigned long long*)(newData + 8ULL * (unsigned int)(keepCount + idx + src->count)) =
                 ((unsigned long long*)(((Struct_1403f0420_array*)this)->topicInfosA))[idx];
         Opaque_1403f0420_newData* oldData = (Opaque_1403f0420_newData*)((Struct_1403f0420_array*)this)->topicInfosA;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+        MemoryManager::Instance().Deallocate(oldData, false);
         ((Struct_1403f0420_array*)this)->topicInfosA = newData;
         ((Struct_1403f0420_array*)this)->numTopicInfos += src->count;
     }

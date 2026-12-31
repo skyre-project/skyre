@@ -11,13 +11,10 @@
 #include <stddef.h>
 #include <windows.h>
 #include <intrin.h>
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a5c690[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct NiRefObject;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void BSAnimNote_CopyMembers(void* self, void* obj, long long arCloneData);  // 140f8a7b0
 extern "C" __declspec(dllimport) int strncmp(const char* a, const char* b, size_t n);
@@ -125,9 +122,7 @@ void* BSGrabIKNote::CreateClone(NiCloningProcess* ctx /* src: GUESS (low) */) {
     BSGrabIKNote* srcWords /* src: GUESS (medium) */ = this;
     BSGrabIKNote* const src = srcWords;  // src: GUESS (medium) view of the source note
     // one-time init of the memory manager, guarded by a flag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSGrabIKNote* alloc = (BSGrabIKNote*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+    BSGrabIKNote* alloc = (BSGrabIKNote*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
     BSGrabIKNote* obj;  // src: GUESS (medium) new object, null if allocation failed
     if (alloc) {
         NiObject_ctor(alloc);  // src: GUESS (low)
@@ -235,10 +230,8 @@ BSGrabIKNote* BSGrabIKNote::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
 BSGrabIKNote* BSGrabIKNote::CreateObject() {
     SKD_FN(140f8b150);
     TagScope tag(0x3F);  // src: GUESS (medium)  RAII restore of TLS alloc tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // note storage is written as raw slots (vtable at 0, type/time/etc. at 0x10+), so kept untyped
-    void** note = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    void** note = (void**)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (note) {
         NiObject_ctor((NiObject*)note);  // src: GUESS (low)
         note[2] = (void*)1;

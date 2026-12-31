@@ -33,7 +33,6 @@ struct ScrapArray;
 
 extern "C" void TESLeveledList_CalculateCurrentFormList(TESLeveledList* self, unsigned short reqLevel, unsigned short count, void* outList, int param_5, unsigned char param_6);  // 1401e90f0
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -45,8 +44,6 @@ extern "C" void* vtbl_1419937b8;
 
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void* DAT_1431df2c8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -101,9 +98,7 @@ struct AshPileFunctor {
     VObj* vm;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

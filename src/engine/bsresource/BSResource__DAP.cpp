@@ -12,8 +12,7 @@ struct Opaque_140ecf9a0_block;
 // static
 void* BSResource__DAP::Allocate(unsigned size /* src: GUESS (high) */) {
     SKD_FN(140ecf950);
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 
 // sub_140ecf9a0  name: BSResource::DAP::Deallocate  // src: FO4_PDB (order: between 140ecf950 and 140ed0410; same size, no other candidate close, 2 direct neighbours paired; FO4 size 60, here 60)
@@ -23,6 +22,5 @@ void* BSResource__DAP::Allocate(unsigned size /* src: GUESS (high) */) {
 void BSResource__DAP::Deallocate(void* block__p) {
     SKD_FN(140ecf9a0);
     Opaque_140ecf9a0_block* block /* src: GUESS (medium) */ = (Opaque_140ecf9a0_block*)block__p;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, 0);
+    MemoryManager::Instance().Deallocate(block, 0);
 }

@@ -54,7 +54,6 @@ extern "C" char* ItemChange_GetDisplayFullName(void** self);  // 140229670
 extern "C" void** TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void InventoryChanges_VisitInventory(void** self, void* visitor);  // 1402372c0
 extern "C" long long BSTHashMap_unsigned_int_ItemChange_dtor(char* self);  // 140955810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
@@ -65,8 +64,6 @@ extern "C" char vtbl_14197a8c8[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1420bb250[];
 extern "C" char* DAT_143230778;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -212,9 +209,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
             char* dstBuf = oldBuf;
 
             if (reqSize > curCap) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                char* newBuf = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, reqSize, 0, false);
+                char* newBuf = (char*)MemoryManager::Instance().Allocate(reqSize, 0, false);
                 entryObj->buffer = newBuf;
                 unsigned int allocCap = newBuf ? reqSize : 0;
                 uint16_t capped = (allocCap <= 0xFFFF) ? (uint16_t)allocCap : 0xFFFF;
@@ -251,9 +246,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
                 }
 
                 if (oldBuf != entryObj->buffer && oldBuf) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(oldBuf, false);
+                    MemoryManager::Instance().Deallocate(oldBuf, false);
                 }
             }
 

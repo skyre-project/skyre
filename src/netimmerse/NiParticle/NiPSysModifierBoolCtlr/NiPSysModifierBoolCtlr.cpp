@@ -36,12 +36,9 @@ struct Guard {
     ~Guard() {}
 };
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BSStringPool__Entry;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s /* src: GUESS (low) */);  // 140ee5390
 extern "C" void NiPSysModifierCtlr_LinkObject(char* self /* src: GUESS (low) */, char* stream /* src: GUESS (low) */);  // 140fa09e0
 extern "C" float DAT_141a53190;
@@ -79,9 +76,7 @@ NiBoolTimelineInterpolator* NiPSysModifierBoolCtlr::LinkObject_140fc1690(NiStrea
     NiPSysModifierCtlr_LinkObject((char*)this, (char*)stream);
     if (stream->nifMaxVersion < 0xA010068u) {
         NiBoolData* stateData = (NiBoolData*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        obj = (NiBoolTimelineInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0u, false);  // src: GUESS (low)
+        obj = (NiBoolTimelineInterpolator*)MemoryManager::Instance().Allocate(0x38, 0u, false);  // src: GUESS (low)
         if (obj)
             obj = obj->Construct_140f762b0(stateData);  // src: GUESS (low)
         NiInterpolator* oldInterp = this->interpolator;  // src: GUESS (low)
@@ -149,9 +144,7 @@ __int64 NiPSysModifierBoolCtlr::CreatePoseInterpolator() {
     SKD_FN(140fc1870);
     char bValue /* name src: FO4_PDB */;
     ((void (*)(void*, char*))(*(const NiPSysModifierBoolCtlr_vtbl**)this)->GetTargetBoolValue)(this, &bValue);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* volatile newInterp = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (confidence: medium)
+    void* volatile newInterp = MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (confidence: medium)
     if (newInterp)
         return NiBoolInterpolator_ctor_75ae0(newInterp, bValue);
     return 0;
@@ -185,9 +178,7 @@ void NiPSysModifierBoolCtlr::SynchronizePoseInterpolator(NiInterpolator* obj /* 
 namespace {
 // a new NiBlendBoolInterpolator from the game heap; the block is given back if the constructor throws
 __forceinline NiBlendBoolInterpolator* NewBlend_140f72bc0(bool managerControlled, float weightThreshold, unsigned char arraySize) {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     struct FreeOnThrow {
         void* block;
         ~FreeOnThrow() {

@@ -23,8 +23,6 @@ struct StrTmp {
 }
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
 extern "C" long long FindMarketplaceCollection(void* s);  // 1415becb0: FindHandleByName
@@ -40,9 +38,7 @@ extern "C" __int64 sub_1415be240(Struct_1415be240_ownedStr* ownedStr /* src: GUE
         char* owned = (char*)ownedStr->text;  // src: GUESS (medium)
         if (owned) {
             // one-time init of the memory manager before freeing
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(owned, 0);
+            MemoryManager::Instance().Deallocate(owned, 0);
             ownedStr->text = 0;
             return result;
         }

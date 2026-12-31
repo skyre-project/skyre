@@ -20,8 +20,6 @@ struct Struct_140cd43a0_owner {
 static_assert(sizeof(Struct_140cd43a0_owner) == 0x8, "Struct_140cd43a0_owner layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 struct ListNode {
     ListNode* next;
@@ -35,7 +33,5 @@ extern "C" void sub_140cd43a0(Struct_140cd43a0_owner* owner /* src: GUESS (low) 
     node->next->prev = node->prev;
     node->prev = nullptr;
     node->next = nullptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(node, false);
+    MemoryManager::Instance().Deallocate(node, false);
 }

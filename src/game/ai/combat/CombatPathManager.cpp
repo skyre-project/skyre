@@ -60,7 +60,6 @@ struct Struct_1408dc9d0_keyObj {
 };
 static_assert(sizeof(Struct_1408dc9d0_keyObj) == 0xC, "Struct_1408dc9d0_keyObj layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
@@ -74,8 +73,6 @@ extern "C" void BSTScatterTable_Insert_dd390(void* self, void* a, void* b, void*
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* p);  // 1411d7300
 extern "C" void ReleaseRefCountedArrayElements(void* p);  // 14071c030
 extern "C" void dtor_14178dcb0(void);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_1431ecca8;
 extern "C" char DAT_1431ecc98[];
 extern "C" __declspec(thread) int _Init_thread_epoch;
@@ -307,9 +304,7 @@ long long CombatPathManager::Destruct_1408dc9a0() {
 unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS (low) */, Struct_1408dc9d0* keyPtr /* src: GUESS (medium) */) {
     SKD_FN(1408dc9d0);  // src: GUESS (confidence: low) (read off the code: payload -> CombatPathT)
     unsigned char accepted = 0;  // src: GUESS (high) (returned as the result)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1408dc9d0_node* node = (Struct_1408dc9d0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (new ref-counted node)
+    Struct_1408dc9d0_node* node = (Struct_1408dc9d0_node*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (new ref-counted node)
     int* nodeOut = (int*)node;  // src: GUESS (low) (passed by address to the insert helper)
     if (node) {
         ((int*)node)[0] = 0;

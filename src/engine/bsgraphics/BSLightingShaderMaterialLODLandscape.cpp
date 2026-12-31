@@ -65,13 +65,10 @@ __forceinline void relref(char* off) {
     }
 }
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BSLightingShaderMaterialBase;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" __int64 BSLightingShaderMaterialBase_ClearTextures(void* self);  // 141523e50
 extern "C" void BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(BSLightingShaderMaterialBase* self, char a2, char a3, char a4, char a5, char a6, void* a7, void* a8);  // 141523f00
 extern "C" NiSourceTexture* DAT_143336448;
@@ -118,9 +115,7 @@ BSLightingShaderMaterialLODLandscape* BSLightingShaderMaterialLODLandscape::Crea
     SKD_FN(141527c00);
     void** material;  // src: GUESS (medium) (object written as derived-class instance, vtable at +0)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSLightingShaderMaterialLODLandscape* allocated = (BSLightingShaderMaterialLODLandscape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8ull, 0u, false);  // src: GUESS (medium) (raw allocation from MemoryManager)
+        BSLightingShaderMaterialLODLandscape* allocated = (BSLightingShaderMaterialLODLandscape*)MemoryManager::Instance().Allocate(0xC8ull, 0u, false);  // src: GUESS (medium) (raw allocation from MemoryManager)
         material = (void**)allocated;
         if (allocated) {
             // Base constructor runs before the derived vtable is installed.

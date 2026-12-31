@@ -130,9 +130,6 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_141b29828[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -556,10 +553,7 @@ bool BSScript__Internal__IFuncCallQuery::ReadQuery(SkyrimScript__Store* skyrimSc
     }
 
     if (variable) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        RawFuncCallQuery* q = (RawFuncCallQuery*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+        RawFuncCallQuery* q = (RawFuncCallQuery*)MemoryManager::Instance().Allocate(0x50, 0, false);
         if (q) {
             q->refCount = 0;
             q->vt = vtbl_141b29828;

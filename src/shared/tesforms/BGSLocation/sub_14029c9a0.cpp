@@ -34,8 +34,6 @@ struct Struct_14029c9a0_container {
 static_assert(sizeof(Struct_14029c9a0_container) == 0x28, "Struct_14029c9a0_container layout");
 }
 extern "C" void BSTScatterTableKernel_NoOpFunctor_9d030(void*, void*);  // 14029d030
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14029c9a0(Struct_14029c9a0_container* container /* src: GUESS (medium) */) {
     Struct_14029c9a0_entries* entries = (Struct_14029c9a0_entries*)container->entries;  // src: GUESS (medium)
@@ -54,10 +52,8 @@ extern "C" void sub_14029c9a0(Struct_14029c9a0_container* container /* src: GUES
             entries = (Struct_14029c9a0_entries*)container->entries;
         }
         // one-time init of the memory manager (MemoryManager::OneTimeInit) before first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate on the entry array
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(long long*)&container->capacity = 0;
         container->entries = 0;
         container->lastFree = 0;

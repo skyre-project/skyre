@@ -200,8 +200,6 @@ struct Bucket {
 }
 typedef unsigned long long u64;
 extern "C" char DAT_1420b31d8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
@@ -300,7 +298,6 @@ static_assert(sizeof(Struct_1404c6ce0_node) == 0x18, "Struct_1404c6ce0_node layo
 }
 struct IAllocatorFunctor;
 extern "C" char* PathingCell_GetWorldSpace(char* s);  // 1404e0270
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -420,9 +417,7 @@ long long NavMeshInfoMap::Clear() {
                 e->next = 0;
         }
         Opaque_1404c59f0_base* base = (Opaque_1404c59f0_base*)((Struct_1404c59f0_DAT_1420b31d8*)g_NavMeshInfoMap_Load_data)->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(base, false);
+        MemoryManager::Instance().Deallocate(base, false);
         ((Struct_1404c59f0_DAT_1420b31d8*)g_NavMeshInfoMap_Load_data)->entries = nullptr;
     }
     ((Struct_1404c59f0_DAT_1420b31d8*)g_NavMeshInfoMap_Load_data)->capacity = 0;
@@ -647,9 +642,7 @@ __int64 NavMeshInfoMap::AddFormToKeyList(Struct_1404c4160* srcForm /* src: GUESS
             zf = ((char*)node == (char*)this->ckNavMeshInfoMap.sentinel);
         }
     }
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    rawMem = (Struct_1404c6ce0_hashWord*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    rawMem = (Struct_1404c6ce0_hashWord*)MemoryManager::Instance().Allocate(0x18, 0, false);
     newNode = (Struct_1404c6ce0_newNode*)rawMem;
     hashWord = (unsigned long long)rawMem;
     if (rawMem) {

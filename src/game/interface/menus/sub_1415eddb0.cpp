@@ -40,14 +40,11 @@ struct Struct_1415eddb0_srcPtr {
 static_assert(sizeof(Struct_1415eddb0_srcPtr) == 0x8, "Struct_1415eddb0_srcPtr layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void* UI_DialogDownloadCC_CreateChildWidgets(char* a, void* b, long long c);  // 14160fea0
 extern "C" void* std_vector_EmplaceReallocate_2f9c0(void* vec, void* end, void* v);  // 14012f9c0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long DAT_14369ace0;
 extern "C" char* DAT_14369acb8;
 extern "C" char DAT_141b5aec8[];
@@ -60,9 +57,7 @@ extern "C" long long* sub_1415eddb0(Opaque_1415eddb0_ctx* ctx /* src: GUESS (med
         long long paramVal = *(long long*)srcPtr->unk00;  // src: GUESS (medium)
         if (g_UI_DialogDownloadCC_pUI_DialogDownloadCC == 0) {
             // First call: run the one-time init, then allocate and construct the singleton.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            UI_DialogDownloadCC* alloc = (UI_DialogDownloadCC*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, false);  // src: GUESS (medium)
+            UI_DialogDownloadCC* alloc = (UI_DialogDownloadCC*)MemoryManager::Instance().Allocate(0xD8, 0, false);  // src: GUESS (medium)
             UI_DialogDownloadCC* obj = alloc;  // src: GUESS (medium)
             long long listEntry = (long long)alloc;  // src: GUESS (medium)
             if (alloc) {

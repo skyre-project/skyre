@@ -39,8 +39,6 @@ static_assert(sizeof(Struct_14044aca0_self) == 0x28, "Struct_14044aca0_self layo
 }
 // Releases an array of 0x18-byte entries at self+0x20 (optional bulk free when bulkFree set), resets counts.
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_14044aca0(Struct_14044aca0_self* self /* src: GUESS (medium) */,
                                  void (*releaseEntry)(void*, void*) /* src: GUESS (medium) */,
@@ -67,9 +65,7 @@ extern "C" __int64 sub_14044aca0(Struct_14044aca0_self* self /* src: GUESS (medi
         }
         if (bulkFree) {
             Struct_14044aca0_arrayBase* arrayBase = (Struct_14044aca0_arrayBase*)self->arrayBase;  // src: GUESS (high) array to hand back to the allocator
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);
+            MemoryManager::Instance().Deallocate(arrayBase, false);
             self->capacity = 0;
             self->arrayBase = 0;
             count = 0;

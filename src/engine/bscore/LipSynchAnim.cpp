@@ -96,8 +96,6 @@ namespace {
 // Struct_140242e90_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 }
 extern "C" void* crt_memset(void*, int, unsigned long long);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 __forceinline unsigned long long sat_mul(unsigned long long a, unsigned long long b) {
     unsigned long long hi;  // src: GUESS (high) (out-param of _umul128)
@@ -252,8 +250,7 @@ done:
 namespace {
 // array new of the game: the memory manager is set up on first use
 __forceinline void* GameArrayAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 struct GameRowPointer {
     float* value;

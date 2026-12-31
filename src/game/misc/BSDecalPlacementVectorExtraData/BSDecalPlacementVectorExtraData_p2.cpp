@@ -43,9 +43,6 @@ struct Struct_1410009b0_rec {
 };
 static_assert(sizeof(Struct_1410009b0_rec) == 0xC0, "Struct_1410009b0_rec layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -105,9 +102,7 @@ unsigned short* BSDecalPlacementVectorExtraData::CopyMembers(BSDecalPlacementVec
     lastEntry = (unsigned short*)(uintptr_t)this->groupCount;
     dest->groupCount = (unsigned short)(uintptr_t)lastEntry;
     for (entryIdx = 0; entryIdx < this->groupCount; ++entryIdx) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        rec = (Struct_1410009b0_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC4, 0, false);
+        rec = (Struct_1410009b0_rec*)MemoryManager::Instance().Allocate(0xC4, 0, false);
         newRec = (unsigned short*)rec;
         if (rec) {
             // Zero the 0xC4-byte record before filling the float defaults.

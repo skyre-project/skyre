@@ -30,8 +30,6 @@ struct Struct_140403030_self {
 };
 static_assert(sizeof(Struct_140403030_self) == 0x28, "Struct_140403030_self layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" void EmptyFunction_03550(void*, void*);  // 140403550
 extern "C" void sub_140403030(Struct_140403030_self* self) noexcept {
     Struct_140403030_arr* arr = (Struct_140403030_arr*)self->entries;
@@ -49,8 +47,7 @@ extern "C" void sub_140403030(Struct_140403030_self* self) noexcept {
             } while (n != 0);
             arr = (Struct_140403030_arr*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(arr, 0);
+        MemoryManager::Instance().Deallocate(arr, 0);
         *(long long*)&self->capacity = zero;
         self->entries = zero;
         self->good = zero;

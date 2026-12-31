@@ -31,11 +31,8 @@ extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
 extern "C" char DAT_141a7d988[];
 extern "C" int DAT_1433389f8;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_143337a68;
 extern "C" char DAT_141864f78[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, bhkConstraint* obj, void* arg);  // 141091ca0
@@ -48,7 +45,6 @@ struct TagScope {
 };
 }
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141a7d958[];
 namespace {
@@ -118,9 +114,7 @@ bhkStiffSpringConstraint* bhkStiffSpringConstraint::Create(void* arg /* src: GUE
     // Holds the TLS tag for the duration of construction; restored on scope exit.
     TagScope tag((unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768));
     bhkStiffSpringConstraint* obj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkRefObject* mem = (bhkRefObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20u, 0u, false);  // src: GUESS (medium)
+    bhkRefObject* mem = (bhkRefObject*)MemoryManager::Instance().Allocate(0x20u, 0u, false);  // src: GUESS (medium)
     if (mem) {
         mem->Construct();
         obj = (bhkStiffSpringConstraint*)mem;
@@ -148,9 +142,7 @@ bhkSerializable* bhkStiffSpringConstraint::GetOrCreateCinfo(bool* wasNull /* src
     u64 cached = (u64)this->serializable;  // src: GUESS (medium)
     *wasNull = cached == 0;
     if (!cached) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         Struct_1410bae80_cinfo* cinfo = (Struct_1410bae80_cinfo*)heap->Allocate(0x28, 0x10);  // src: GUESS (medium)
         cinfo->unk08 = 0;
         cinfo->unk10 = 1;
@@ -177,9 +169,7 @@ void bhkStiffSpringConstraint::ReleaseSerializable(char doRelease /* src: GUESS 
         if (serial) {
             char* serialObj = serial - 8;  // src: GUESS (medium) (object header sits 8 bytes before the serializable)
             ((PolymorphicObject*)serialObj)->DeletingDtor(0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate((u64)serialObj);
             this->serializable = nullptr;  // clear the member once the object is freed
         }
@@ -195,9 +185,7 @@ bhkRefObject* bhkStiffSpringConstraint::Create_1410bacb0() {
     // per-thread slot, tagged 0x32 while the allocation runs
     int* tagSlot = (int*)(*(char**)(tlsBase + (unsigned long long)(*(unsigned*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium)
     TagScope_1410bacb0 tagGuard(tagSlot);  // src: GUESS (low)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    bhkStiffSpringConstraint* object = (bhkStiffSpringConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (high)
+    bhkStiffSpringConstraint* object = (bhkStiffSpringConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (high)
     bhkStiffSpringConstraint* result;  // src: GUESS (high)
     if (object) {
         object->Construct();
@@ -222,9 +210,7 @@ bhkStiffSpringConstraint* bhkStiffSpringConstraint::Create_1410bb030() {
     // Per-thread slot at TEB+0x768 is tagged for the duration of the allocation.
     unsigned* tlsTagSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
     TagScope_1410bb030 g(tlsTagSlot, 0x32);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConstraint* obj = (bhkConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (!obj)
         return nullptr;
     obj->Construct();  // src: GUESS (low)

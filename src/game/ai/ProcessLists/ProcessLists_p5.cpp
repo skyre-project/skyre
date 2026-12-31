@@ -264,14 +264,12 @@ void ProcessLists::SpawnReferenceMuzzleFlash(Projectile* projectile /* src: GUES
         node = (Struct_1407845e0_listHead*)node->next;
         if (found) goto LABEL_28;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    alloc = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);
+    alloc = (char*)MemoryManager::Instance().Allocate(0x40, 0, 0);
     found = alloc ? (char*)sub_1407f5750((Rec*)alloc, projectile, owner) : 0;
     TESObjectREFR_SetTargeted(owner, true);
     if (!found) return;
     if (listHead->item) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newNode = (char**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        newNode = (char**)MemoryManager::Instance().Allocate(0x10, 0, 0);
         newNodeSlot = newNode;
         alloc = (char*)newNode;
         if (newNode) {
@@ -305,9 +303,7 @@ void* ProcessLists::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
     do {
         unsigned count = stream->ReadVarCount();  // src: GUESS (medium) (entries in this slot)
         if (count) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            lastNode = (Struct_140786a40_lastNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+            lastNode = (Struct_140786a40_lastNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
             if (lastNode) {
                 lastNode->item = 0;
                 lastNode->lastNode = 0;
@@ -317,17 +313,13 @@ void* ProcessLists::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
             *slotHead = lastNode;
             u64 remaining = count;  // src: GUESS (medium) (entries left to read)
             do {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Struct_1407b6cb0* rawNode = (Struct_1407b6cb0*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium) (0x78-byte node)
+                Struct_1407b6cb0* rawNode = (Struct_1407b6cb0*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium) (0x78-byte node)
                 Struct_1407b6cb0* node = rawNode ? Crime_ctor_b6cb0(rawNode) : 0;  // src: GUESS (medium) (constructed entry)
                 lastNode = (Struct_140786a40_lastNode*)Crime_LoadGame(node, stream);  // src: GUESS (low)
                 Struct_140786a40_lastNode* slotCur = (Struct_140786a40_lastNode*)*slotHead;  // src: GUESS (medium) (current list head)
                 if (node) {
                     if (slotCur->item) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        lastNode = (Struct_140786a40_lastNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+                        lastNode = (Struct_140786a40_lastNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
                         if (lastNode) {
                             lastNode->item = slotCur->item;
                             lastNode->lastNode = 0;

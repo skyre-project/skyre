@@ -170,9 +170,6 @@ struct Struct_1408aecd0_node {
 static_assert(sizeof(Struct_1408aecd0_node) == 0x8, "Struct_1408aecd0_node layout");
 }
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (low) */);  // 1408752f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419608c0[];
 struct BGSSaveGameBuffer;
 namespace {
@@ -318,9 +315,7 @@ int CombatBehaviorOrbit::Update() {
 CombatBehaviorTreeNodeObject* CombatBehaviorOrbit::Create() {
     SKD_FN(1408aecd0);
     // one-time init of the memory manager before first allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (!node)
         return nullptr;
     ((Struct_1408aecd0_node*)node)->unk00 = 0;

@@ -102,7 +102,6 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;  // 140111c10
 extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);  // 14012af60
 extern "C" void sub_140133400(char* a, bool b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -147,14 +146,10 @@ extern "C" float DAT_141b5bec4;
 extern "C" __m128 DAT_141b5c180;
 extern "C" __m128 DAT_141b5c6b0;
 extern "C" char DAT_1420db890[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 __forceinline void* AllocMM(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 __forceinline void RegisterMarketplaceListener(

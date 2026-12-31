@@ -58,8 +58,6 @@ static_assert(sizeof(Struct_14156a140_descr) == 0x20, "Struct_14156a140_descr la
 extern "C" char DAT_141b4ae20[];
 extern "C" __int64 ImageSpaceEffect_dtor_53a30(ImageSpaceEffect* self);  // 141553a30
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420d91b0;
 extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, int n);  // 141553df0
 extern "C" void* crt_NiMalloc(long long);  // 140eac790
@@ -67,26 +65,19 @@ extern "C" void* crt_NiMalloc(long long);  // 140eac790
 #include "global_names.h"  // global names
 #include "array_element.h"
 extern "C" void crt_NiFree(void* p);  // 140eaca30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long ImageSpaceEffect_SetEffectTexture(ImageSpaceEffect* self, int a, void* b, int c);  // 141554640
 namespace {
 struct Cell {
     float f;
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        return MemoryManager::Instance().Allocate(sz, 0, 0);
     }
 };
 __forceinline void* MMAlloc(unsigned long long sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+    return MemoryManager::Instance().Allocate(sz, 0, 0);
 }
 __forceinline void MMFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 }
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790

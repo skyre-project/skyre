@@ -83,14 +83,11 @@ extern "C" unsigned int EffectItem_GetArea(void* item);  // 140148900
 extern "C" int EffectItem_GetDuration(void* item);  // 140148960
 extern "C" void* TESForm_GetFormByEditorID(const char* name);  // 1401e5a30
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" char DAT_141b58020[];
 extern "C" float DAT_141b5bf14;
 extern "C" char* DAT_14219dec8;
 extern "C" Obj* DAT_143230778;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (low) */, const char* tag /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, const char* formName /* src: GUESS (low) */) {
@@ -105,9 +102,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
     unsigned int allocLength = 1;
 
     if (1 > unk0A) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newBuffer = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, allocLength, 0, false);
+        newBuffer = (char*)MemoryManager::Instance().Allocate(allocLength, 0, false);
         object->buffer = newBuffer;
         unk0A = (newBuffer != nullptr) ? 1 : 0;
         object->capacity = unk0A;
@@ -140,9 +135,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
             newBuffer = (char*)object->buffer;
         }
         if (unk00 != newBuffer && unk00) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(unk00, false);
+            MemoryManager::Instance().Deallocate(unk00, false);
         }
     }
 

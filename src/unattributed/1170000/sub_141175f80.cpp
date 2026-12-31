@@ -8,8 +8,6 @@
 // Opaque_141175f80_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141175f80_block;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
@@ -27,8 +25,5 @@ struct TagScope {
 extern "C" void sub_141175f80(Opaque_141175f80_block* block /* src: GUESS (medium) */) {
     // Tag 0xC is held for the duration of the free; restored by the scope destructor.
     TagScope s(0xC);  // src: GUESS (low)
-    // One-time init of the manager, guarded by the flag at DAT_14369ac98 (2 = ready).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }

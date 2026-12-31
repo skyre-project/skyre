@@ -28,11 +28,8 @@ extern "C" char DAT_141a8e990[];
 extern "C" int DAT_143338980;
 extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141864f78[];
 extern "C" int DAT_143337a68;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, bhkConstraint* obj, NiCloningProcess* arg);  // 141091ca0
@@ -53,7 +50,6 @@ struct TagScope {
 typedef unsigned long long u64;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141864f48[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* refObj /* src: GUESS (medium) */, char* cinfo /* src: GUESS (medium) */);  // 141092320
 namespace {
 struct TagScope_1410b7370 {
@@ -134,9 +130,7 @@ void** bhkGroupConstraint::Destruct() {
 bhkGroupConstraint* bhkGroupConstraint::CreateClone(NiCloningProcess* arg /* src: GUESS (low) */) {
     SKD_FN(1410b7270);
     TagScope tag;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkGroupConstraint* allocated = (bhkGroupConstraint*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    bhkGroupConstraint* allocated = (bhkGroupConstraint*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     bhkGroupConstraint* obj = allocated;  // src: GUESS (medium)
     if (allocated) {
         allocated->bhkRefObject::Construct();
@@ -163,9 +157,7 @@ bhkSerializable* bhkGroupConstraint::GetOrCreateSerializable(bool* isNull /* src
     bhkSerializable* cur = this->serializable;
     *isNull = (cur == nullptr);
     if (!cur) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         u64* blk = heap->Allocate(0x28, 0x10);  // src: GUESS (low)
         blk[0] = (u64)vtbl_141864f48;
         char* inner = (char*)(blk + 1);  // src: GUESS (low) byte-offset arithmetic below, keep char*
@@ -193,9 +185,7 @@ void bhkGroupConstraint::KillCinfo(bool guard /* src: GUESS (medium) */) {
         if (p) {
             char* obj = (char*)p - 8;  // src: GUESS (medium)  // header sits 8 bytes before the serializable
             ((PolymorphicObject*)obj)->DeletingDtor(0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
             heap->Deallocate((u64)obj);
             this->serializable = nullptr;
         }
@@ -253,9 +243,7 @@ bhkGroupConstraint* bhkGroupConstraint::CreateClone_1410b7190() {
     SKD_FN(1410b7190);
     TagScope_1410b7190 g((int*)(*((char**)__readgsqword(0x58) + (*(unsigned int*)&g_tls_index)) + 0x768));
     Struct_1410b7190_constraint* constraint;  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_1410b7190_allocation* allocation = (Opaque_1410b7190_allocation*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    Opaque_1410b7190_allocation* allocation = (Opaque_1410b7190_allocation*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     constraint = (Struct_1410b7190_constraint*)allocation;
     if (allocation) {
         bhkRefObject_ctor((bhkRefObject*)constraint);  // src: GUESS (low)
@@ -279,9 +267,7 @@ void** bhkGroupConstraint::CreateClone_1410b7520() {
     unsigned tlsIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium) TLS slot index for the thread-local block
     unsigned* tagSlot = (unsigned*)(*((char**)__readgsqword(0x58) + tlsIndex) + 0x768);  // src: GUESS (medium) per-thread tag field
     TagScope_1410b7520 tagScope(tagSlot);  // src: GUESS (high) RAII restore of the tag on return
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    bhkConstraint* constraint = (bhkConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) 0x28-byte bhkGroupConstraint allocation
+    bhkConstraint* constraint = (bhkConstraint*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) 0x28-byte bhkGroupConstraint allocation
     if (constraint) {
         constraint->Construct();  // src: GUESS (low)
         ((void**)constraint)[3] = 0;

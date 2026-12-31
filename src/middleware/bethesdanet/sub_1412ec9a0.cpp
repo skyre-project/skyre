@@ -32,12 +32,9 @@ struct IAllocatorFunctor;
 
 extern "C" char* FindByName_ed340(char* self);  // 1412ed340
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
 extern "C" char DAT_1417e16e8[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_143356578[];
 extern "C" unsigned int DAT_143356570;
 extern "C" void* DAT_143356568;
@@ -48,9 +45,7 @@ extern "C" char sub_1412ec9a0(char* a1, char* src /* src: GUESS (medium) */) {
     if (translation) {
         return BSString_Set_0d710((BSStr*)&translation->text, src, 0);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1412ec9a0_v7* newEntry = (Struct_1412ec9a0_v7*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    Struct_1412ec9a0_v7* newEntry = (Struct_1412ec9a0_v7*)MemoryManager::Instance().Allocate(0x20, 0, 0);
     if (newEntry) {
         newEntry->key = 0;
         newEntry->keyLength = 0;

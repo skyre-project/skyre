@@ -137,7 +137,6 @@ struct Node {
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 extern "C" void* NiPointer_NiAVObject_assign(void* self, NiAVObject* p);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
 extern "C" long long crt_NiMalloc(long long id);
@@ -151,8 +150,6 @@ extern "C" float DAT_14331c658;
 extern "C" float DAT_14331c65c;
 extern "C" char vtbl_1418e5ea0[];
 extern "C" char vtbl_1418e5ee0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" TES* DAT_1432303b8;
 extern "C" unsigned int DAT_1420b3970;
 extern "C" unsigned int DAT_1420b3988;
@@ -197,9 +194,7 @@ struct MapMember {
 struct HeapNode {
     char data[0x128];
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
     __forceinline HeapNode() {
@@ -210,9 +205,7 @@ struct HeapNode {
 struct HeapStr {
     char* data;
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
     __forceinline HeapStr(const char* s) {

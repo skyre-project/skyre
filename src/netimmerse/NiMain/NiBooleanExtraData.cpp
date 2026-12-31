@@ -15,11 +15,8 @@
 struct MemoryManager;
 struct NiCloningProcess;
 struct NiExtraData;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self) throw(...);  // 140ef9a70
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* kCloning);  // 140ef9840
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4ce38[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
@@ -43,8 +40,7 @@ struct Obj {
     char value;
     char pad[7];
     static void* operator new(size_t n) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     Obj() {
@@ -71,9 +67,7 @@ NiObject* NiBooleanExtraData::CreateClone(void* cloning /* src: GUESS (medium) *
     SKD_FN(140f0fd60);
     unsigned oldTag = tls_memContext;  // this: GUESS (medium) saved allocation tag
     tls_memContext = 0x3e;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* clone = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // this: GUESS (high) new object being built
+    char* clone = (char*)MemoryManager::Instance().Allocate(0x20, 0, false);  // this: GUESS (high) new object being built
     if (clone) {
         NiExtraData_ctor_f9a70((NiExtraData*)clone);  // this: GUESS (low)
         *(void**)clone = vtbl_141a4ce38;
@@ -165,9 +159,7 @@ NiBooleanExtraData* NiBooleanExtraData::CreateInstance() {
     SKD_FN(140f10040);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread TLS block base)
     TagScope_140f10040 tag((unsigned*)&tlsBase->memContext, 0x3E);  // temporarily tag the thread slot while allocating
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    char* extraData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (allocated NiBooleanExtraData)
+    char* extraData = (char*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (allocated NiBooleanExtraData)
     if (extraData) {
         NiExtraData_ctor_f9a70((NiExtraData*)extraData);  // base NiExtraData ctor
         *(char**)extraData = NiBooleanExtraData_vftable;

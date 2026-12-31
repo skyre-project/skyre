@@ -8,17 +8,12 @@
 
 using StringList = msvc::Vector<char*>;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;  // 2 = the memory manager is ready
 extern "C" StringList* DAT_14369b050;
 extern "C" char* vector_pointer_EmplaceRealloc(StringList* list, char** where, char** item);  // 1401153c0: the vector's growth path of push_back
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* self, size_t size, unsigned alignment, bool isAligned);  // 140cde250: MemoryManager::Allocate
 extern "C" void* crt_memset(void* to, int value, size_t size);  // 1415a97f8: memset
 
 static __forceinline char* NewCopy(const char* text, size_t sizeWithEnd) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* copy = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeWithEnd, 0, false);
+    char* copy = (char*)MemoryManager::Instance().Allocate(sizeWithEnd, 0, false);
     crt_memset(copy, 0, sizeWithEnd);
     strcpy_s(copy, sizeWithEnd, text);
     return copy;

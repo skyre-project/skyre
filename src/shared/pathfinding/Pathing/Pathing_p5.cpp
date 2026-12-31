@@ -1169,9 +1169,7 @@ PathingDoor* Pathing::MakePathingDoor_1404db6f0(void* request__p) {
     Struct_1404db6f0_request* request /* src: GUESS (medium) */ = (Struct_1404db6f0_request*)request__p;
     try {
         // Initialise the MM singleton once (state 2 means ready).
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        PathingDoor* alloc = (PathingDoor*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
+        PathingDoor* alloc = (PathingDoor*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
         if (alloc)
             // Forward into sub_1404e0e00 (PathingDoor ctor), passing request->+0x14.
             return alloc->Construct(request->doorID);
@@ -1193,9 +1191,7 @@ char Pathing::GetPathingDoorFromCollision_1404db7e0(NiAVObject* object /* src: G
         baseForm = 0;
     if (!baseForm || (char)baseForm->formType != 0x1D)
         return 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    PathingDoor* alloc = (PathingDoor*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium) pooled lookup record
+    PathingDoor* alloc = (PathingDoor*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium) pooled lookup record
     if (alloc)
         door = alloc->Construct(ref->formID);
     PathingDoor* oldDoor = (PathingDoor*)(*retDoor);  // src: GUESS (medium) previous value of the smart pointer

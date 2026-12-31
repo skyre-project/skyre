@@ -97,10 +97,7 @@ struct Struct_140f9e970_srcData {
 static_assert(sizeof(Struct_140f9e970_srcData) == 0xF8, "Struct_140f9e970_srcData layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a5f790[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" __int64 NiParticleSystem_CopyMembers(char* src, char* dst, char* a3);  // 140f98d00
 extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* self);  // 140f99cb0
 namespace {
@@ -123,10 +120,7 @@ struct NiMeshParticleSystem_140f9e3d0 {
     uint8_t pad_19d[3];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}
@@ -164,8 +158,7 @@ struct TagScope_140f9e560 {
 struct Obj {
     char d[0x1a0];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj() {

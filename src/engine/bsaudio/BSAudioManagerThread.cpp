@@ -5,11 +5,8 @@
 #include "types/BSAudioManagerThread.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned int BSAudioManager_ProcessMessages(void* p);  // 140ccdab0
 extern "C" void BSAudioManager_ProcessSoundUpdates(void* p);  // 140ccf5a0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143273930;
 extern "C" char DAT_141a20480[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -18,9 +15,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // ScrapHeap AudioThread: wait on handle, clear flag, spin until flag set, release semaphore.
 uint32_t BSAudioManagerThread::ThreadProc() {
     SKD_FN(140cd1030);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, "ScrapHeap AudioThread");
+    MemoryManager::Instance().GetThreadScrapHeap("ScrapHeap AudioThread");
     WaitForSingleObject(this->semaphore1, 0xFFFFFFFF);
     bool z = (*(unsigned char*)&this->exit == 1);  // src: GUESS (low)
     *(unsigned char*)&this->suspended = 0;

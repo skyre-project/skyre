@@ -16,14 +16,10 @@ struct Struct_140efac80_self {
 static_assert(sizeof(Struct_140efac80_self) == 0x40, "Struct_140efac80_self layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_140efac80(Struct_140efac80_self* self) {
     Opaque_140efac80_block* block = (Opaque_140efac80_block*)self->buffer;  // src: GUESS (medium) (pointer owned by self at +0x38)
     // Run the singleton's one-time init unless the once-flag is already 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, true);  // MemoryManager::Deallocate, aligned
+    MemoryManager::Instance().Deallocate(block, true);  // MemoryManager::Deallocate, aligned
     self->buffer = 0;
 }

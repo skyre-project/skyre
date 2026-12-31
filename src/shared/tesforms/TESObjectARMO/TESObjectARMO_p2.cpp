@@ -40,9 +40,6 @@ struct AllocFn {
 }
 extern "C" bool TESObjectARMA_UseModel(long long, TESRace*);  // 14027ca80
 extern "C" void TESObjectARMA_AddToBiped(long long, TESObjectARMO*, void*, int);  // 14027cd90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_14027e540  name: TESObjectARMO::CopyHelper  // src: FO4_PDB (order: between 14027e4f0 and 14027e620; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 218, here 217)
 // Copies a BSTArray (+0x208) from src into self, reserving slots via sub_140ce0a20, then copies the +0x200 field.
@@ -102,9 +99,7 @@ void TESObjectARMO::BuildDefaultModelList(Struct_14027eb80* list /* src: GUESS (
             if (firstResult) {
                 if (list->item) {
                     // Lazily initialise the node allocator once.
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    void** node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                    void** node = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                     Struct_14027eb80_head* head = (Struct_14027eb80_head*)node;  // src: GUESS (medium)
                     if (node) {
                         *node = list->item;
@@ -125,9 +120,7 @@ void TESObjectARMO::BuildDefaultModelList(Struct_14027eb80* list /* src: GUESS (
         Opaque_14027eb80_firstResult* secondResult = (Opaque_14027eb80_firstResult*)armorAddon->TESObjectARMA::GetBipedModel(passFlag);  // src: GUESS (medium)
         if (secondResult) {
             if (list->item) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                void** node2 = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                void** node2 = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                 Struct_14027eb80_head* head2 = (Struct_14027eb80_head*)node2;  // src: GUESS (medium)
                 if (node2) {
                     *node2 = list->item;

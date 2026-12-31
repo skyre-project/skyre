@@ -88,7 +88,6 @@ struct FuncBuf {
 };
 }
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Storage* BSSystemFileStorage_ctor(Storage* self, void* a2, unsigned mode, unsigned a4);  // 140ec3260
 extern "C" unsigned char BSSystemFileStorage_IsGood(char* a);  // 140ec3320
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
@@ -105,8 +104,6 @@ extern "C" char DAT_141b58020[];
 extern "C" char vtbl_141ad3e98[];
 extern "C" char vtbl_141ad16e8[];
 extern "C" char vtbl_141ad3d70[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct FuncArgGuard {
     FuncBuf* p;
@@ -135,9 +132,7 @@ struct HeapStr {
     ~HeapStr() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             data = nullptr;
         }
     }
@@ -178,9 +173,7 @@ struct LocalStr {
     __forceinline ~LocalStr() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             data = nullptr;
         }
     }
@@ -193,9 +186,7 @@ struct ModData {
     uint64_t f20;
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p, size_t s) noexcept {
         ((void (*)(void* p, size_t size))operator_delete_sized)(p, s);
@@ -264,9 +255,7 @@ struct MarketplaceStreamRequest : AsyncReqMid {
     uint8_t pad_end[7];
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p, size_t s) noexcept {
         ((void (*)(void* p, size_t size))operator_delete_sized)(p, s);
@@ -385,9 +374,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
     urlStr.len = 0;
     (*(void (**)(char*, HeapStr*))(*(char**)self + 0x18))(self, &urlStr);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_141295360_dlCtx* dlCtx = (Struct_141295360_dlCtx*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    Struct_141295360_dlCtx* dlCtx = (Struct_141295360_dlCtx*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (dlCtx) {
         const char* urlCstr = urlStr.data ? urlStr.data : emptyStr;
         const char* pathCstr = pathStr.data ? pathStr.data : emptyStr;
@@ -409,17 +396,13 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
 
         dlCtx->userField = userField;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Storage* st = (Storage*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+        Storage* st = (Storage*)MemoryManager::Instance().Allocate(0x38, 0, false);
         Storage* stInit = st ? BSSystemFileStorage_ctor(st, (void*)pathCstr, 2, 2) : nullptr;
         dlCtx->stInit = stInit;
 
         if (stInit && BSSystemFileStorage_IsGood((char*)stInit)) {
             uint64_t allocSz = (uint64_t)dlCtx->bufferSize;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            dlCtx->buffer = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSz, 0, false);
+            dlCtx->buffer = MemoryManager::Instance().Allocate(allocSz, 0, false);
         }
     } else {
         dlCtx = nullptr;
@@ -442,9 +425,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
         BSPlatform_BSBNETFile_unknown_DownloadFile_95f90(&dr, emptyStr, dlCtx);
         result = dr.handle;
         if (result != 0xFFFFFFFFFFFFFFFFull) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_141295360_req* req = (Struct_141295360_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+            Struct_141295360_req* req = (Struct_141295360_req*)MemoryManager::Instance().Allocate(0x90, 0, false);
             if (req) {
                 ((BSPlatform__BSAsyncRequestBase*)req)->BSAsyncRequestBase((void**)&dr);
                 req->vtbl = vtbl_141ad16e8;
@@ -528,9 +509,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::RequestMarketplaceModDownl
     }
 
     if (strBuf.data) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(strBuf.data, false);  // src: GUESS (low)
+        MemoryManager::Instance().Deallocate(strBuf.data, false);  // src: GUESS (low)
         strBuf.data = nullptr;
     }
 

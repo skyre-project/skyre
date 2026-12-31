@@ -181,8 +181,6 @@ extern "C" uint64_t DAT_143256678;
 extern "C" uint64_t DAT_143256680;
 extern "C" uint32_t DAT_143256688;
 extern "C" void* DAT_143256690;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* self);  // 140575960
@@ -195,7 +193,6 @@ extern "C" unsigned char ItemMenu_InvokeSelectCategory(char* a1, double category
 extern "C" double GetItemCategoryIndex(void* filterName);  // 140942450
 extern "C" void* ItemCard_ctor(char* outRec, void** srcRef);  // 140947110
 extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
@@ -372,9 +369,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) messa
         (*(void(__fastcall**)(void*, const char*, GFxVal*, void*, uint32_t))(*(uint64_t*)movie + 0xB8))(
             movie, "_root.GetInventoryItemList", &invResult, nullptr, 0);
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ItemList* itemListObj = (ItemList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium) allocated item list
+        ItemList* itemListObj = (ItemList*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium) allocated item list
         if (itemListObj) {
             GRefCountImplCore* movieRef = (GRefCountImplCore*)self_->uiMovie;  // src: GUESS (medium) movie handle copy
             if (movieRef) {
@@ -415,9 +410,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) messa
         }
         self_->itemList = itemListObj;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14092ed20_itemCardCtx* itemCardCtx = (Opaque_14092ed20_itemCardCtx*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium) allocated item card
+        Opaque_14092ed20_itemCardCtx* itemCardCtx = (Opaque_14092ed20_itemCardCtx*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium) allocated item card
         void* itemCardObj = itemCardCtx ? ItemCard_ctor((char*)itemCardCtx, &this->uiMovie) : nullptr;  // src: GUESS (low)
         *(void**)&self_->itemCard = itemCardObj;
 

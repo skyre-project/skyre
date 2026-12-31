@@ -5,12 +5,9 @@
 #include <intrin.h>
 extern "C" void BSSimpleList_dtor(void*);  // 140222900
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void* DAT_1421a3f80;
 namespace {
 struct Node {
@@ -41,8 +38,7 @@ struct List {
     }
     ~List() { BSSimpleList_dtor(this); }
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        return MemoryManager::Instance().Allocate(0x18, 0, 0);
     }
     static void operator delete(void* p) { operator_delete_sized(p, 0x18); }
 };

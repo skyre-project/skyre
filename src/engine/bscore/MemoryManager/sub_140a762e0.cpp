@@ -118,8 +118,6 @@ extern "C" {
 extern char DAT_141b58020[];
 extern char* DAT_14219ded8;
 extern char* DAT_1421a36f8;
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern void* vtbl_1417e16e8[];
 
 void* sub_14010c5f0(void* a1, void* a2);
@@ -133,7 +131,6 @@ Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);
 void* sub_140a68f30(char* a1, Rec* a2);
 struct MemoryManager;
 char* sub_140a75a40(void* self, const char* a2, const char* a3, Rec* a4, Rec* a5);
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);
 Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);
@@ -163,10 +160,7 @@ struct A4Guard {
 
 __forceinline void FreeStr(char* s) {
     if (s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(s, false);
+        MemoryManager::Instance().Deallocate(s, false);
     }
 }
 
@@ -340,10 +334,7 @@ label_16:
     }
 
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        Opaque_140a75a40_dst* v46 = (Opaque_140a75a40_dst*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);
+        Opaque_140a75a40_dst* v46 = (Opaque_140a75a40_dst*)MemoryManager::Instance().Allocate(0xB0, 0, false);
         Struct_140a762e0* record = nullptr;
         if (v46) {
             Rec* newIdCopy = Rec_ctor_e7ac0(&tmp72, new_rec);

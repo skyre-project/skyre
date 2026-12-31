@@ -29,9 +29,8 @@ extern "C" void sub_1415e3d60(int a1) {
     MemoryManager_ShutdownGlobalObjectRegistry();
     RegArgs regArgs;  // src: GUESS (medium)
     // sub_140cde810 is MemoryManager::OneTimeInit, run once before first use
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // sub_140cde250 is MemoryManager::GetThreadScrapHeap, the 0x18-byte allocation
-    Struct_1415e3d60* blockA = (Struct_1415e3d60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    Struct_1415e3d60* blockA = (Struct_1415e3d60*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     regArgs.alloc = blockA;
     if (blockA) {
         blockA->headNode = 0;
@@ -41,8 +40,7 @@ extern "C" void sub_1415e3d60(int a1) {
         g_InitStaticBuffer200_ptr = 0;
     }
     g_pTreeNode = blockA;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1415e3f40* blockB = (Struct_1415e3f40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    Struct_1415e3f40* blockB = (Struct_1415e3f40*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     regArgs.alloc = blockB;
     if (blockB) {
         blockB->begin = 0;

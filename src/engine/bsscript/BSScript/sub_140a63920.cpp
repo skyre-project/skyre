@@ -61,8 +61,6 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -105,9 +103,7 @@ struct RecGuard {
         long long b = p;
         if (b && !BSScript_Object_DecRef((BSScript__Object*)b)) {
             BSScript_Object_Dtor((Rec*)b);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)b, false);
+            MemoryManager::Instance().Deallocate((void*)b, false);
         }
     }
 };

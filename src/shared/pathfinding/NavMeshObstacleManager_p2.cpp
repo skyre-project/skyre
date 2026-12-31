@@ -49,7 +49,6 @@ extern "C" void* NavMeshObstacleManager_GetTaskForNavMesh(char* self, unsigned* 
 extern "C" void sub_1404cf130(char* obstacleManager, void** refObject);
 extern "C" char NavMeshObstacleManager_AddObstaclesFor3DRecursive(NiAVObject* a1, char** a2, unsigned char a3);  // 1404cf2c0
 extern "C" char* BSNavmeshReferenceObstacleArray_ctor(char* self);  // 1404d2980
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 namespace {
 struct IAllocatorFunctor_1404cea00;
@@ -71,8 +70,6 @@ extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" float DAT_1420b3270;
 extern "C" float DAT_1420b3288;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct IAllocatorFunctor_1404cea00 {
@@ -155,8 +152,7 @@ struct ReferenceObstacles {  // src: FO4_PDB (BSNavmeshReferenceObstacleArray: n
     unsigned count;  // 28
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ReferenceObstacles() { BSNavmeshReferenceObstacleArray_ctor((char*)this); }

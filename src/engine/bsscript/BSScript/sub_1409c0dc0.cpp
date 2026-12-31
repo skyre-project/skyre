@@ -32,8 +32,6 @@ static_assert(sizeof(Struct_1409c0dc0_Script_unk08) == 0x10, "Struct_1409c0dc0_S
 
 typedef unsigned long long u64;
 struct Variant;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_14198b878[];
 extern "C" void* BSScript_BoundScript_SimpleValue_AsString(char* self, void* a2);  // 1414976a0: the value as a string
 extern "C" long long BSScript_Variable_FromString(unsigned* self, void* src);  // 1414906d0: puts a string into a variable
@@ -81,8 +79,7 @@ struct ScriptObject {  // BSTSmartPointer<BSScript::Object>
     __forceinline ~ScriptObject() {
         if (!object || object->DecRef()) return;
         object->Dtor();
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 };
 

@@ -409,8 +409,6 @@ extern "C" __m128 DAT_141b5c210;
 extern "C" __m128 DAT_141b5c220;
 extern "C" char DAT_1420db890[];
 extern "C" void* DAT_14369aff8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369ade0;
 namespace {
 struct ScrapArrayGuard {
@@ -983,9 +981,7 @@ extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 // 1415f5e30
 namespace {
 __forceinline void* AllocMM(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 __forceinline void* AllocText3(void* parent, StdStr* s, __m128* r) {
@@ -1899,9 +1895,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         rect142[3] = y1_d8;
         titleText->vf8(rect142);
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        uint32_t* layoutRecord = (uint32_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x34, 0, false);
+        uint32_t* layoutRecord = (uint32_t*)MemoryManager::Instance().Allocate(0x34, 0, false);
         if (layoutRecord) {
             const uint32_t* src = (const uint32_t*)g_MenuManager_UpdateViewportLayout_vector_4;
             layoutRecord[0] = src[0];

@@ -13,10 +13,7 @@ struct MemoryManager;
 
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 
 extern "C" long long sub_140610d20(Struct_140610230* self /* src: GUESS (medium) */, long long extra /* src: GUESS (low) */) {
@@ -29,9 +26,7 @@ extern "C" long long sub_140610d20(Struct_140610230* self /* src: GUESS (medium)
     bool sameAsGlobal;  // src: GUESS (low)
     if (!bufSize) {
         // lazily allocate the buffer on first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        retVal = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);  // src: GUESS (low)
+        retVal = (long long)MemoryManager::Instance().Allocate(1, 0, 0);  // src: GUESS (low)
         *(long long*)&self->awaitedName = retVal;
         bufSize = retVal != 0;
         self->unk2A = (unsigned char)bufSize;
@@ -72,9 +67,7 @@ LABEL_16:
 LABEL_20:
     if ((char*)retVal != oldBuf && oldBuf) {
         // release the previous buffer after the new one is in place
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
+        MemoryManager::Instance().Deallocate(oldBuf, 0);
         retVal = 0;
     }
 

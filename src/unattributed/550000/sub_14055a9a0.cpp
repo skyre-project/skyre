@@ -32,8 +32,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" long long sub_14055c1c0(char* p);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_14055a9a0(Struct_14055a9a0_self* self /* src: GUESS (medium) */) {
     long long* entry = 0;  // src: GUESS (medium) (first live entry in array)
@@ -69,16 +67,12 @@ extern "C" long long sub_14055a9a0(Struct_14055a9a0_self* self /* src: GUESS (me
             u64 remaining = handleCount;  // src: GUESS (low)
             do {
                 long long handle = *cursor;  // src: GUESS (medium)
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate((void*)handle, false);
+                MemoryManager::Instance().Deallocate((void*)handle, false);
                 cursor += 2;
                 --remaining;
             } while (remaining);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(handles, false);
+        MemoryManager::Instance().Deallocate(handles, false);
         do
             entry += 4;
         while ((unsigned long long)entry < entryEnd && !entry[3]);

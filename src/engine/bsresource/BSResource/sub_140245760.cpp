@@ -24,12 +24,9 @@ struct Table {
 }
 
 extern "C" char DAT_142079f40[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSTScatterTable_Rehash_471b0(void* t);  // 1402471b0
 extern "C" long long BSResource_EntryDB_LipSynchAnimDB_DBTraits_FindEntrySlot(void* a, void* k, void* c);  // 140247b40
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSResource_DAP_Allocate(unsigned int size);  // 140ecf950
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 
@@ -45,9 +42,7 @@ struct Node {
     unsigned long long f28;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     __forceinline Node(const unsigned int* k)

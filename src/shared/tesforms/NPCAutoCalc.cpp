@@ -34,11 +34,8 @@ static_assert(sizeof(Struct_1403c9480_r) == 0x18, "Struct_1403c9480_r layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) char* tls_npcAutoCalcStorage;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" volatile long long DAT_1431e0460;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -58,9 +55,7 @@ char* NPCAutoCalc::GetAVWeightPairPool() {
     SKD_FN(1403c9480);
     if (!tls_npcAutoCalcStorage) {
         TagScope ts(0x68);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* blk = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x200, 0, false);
+        char* blk = (char*)MemoryManager::Instance().Allocate(0x200, 0, false);
         if (blk) {
             *(unsigned long long*)blk = 0;
             for (unsigned k = 0; k < 21; ++k) {

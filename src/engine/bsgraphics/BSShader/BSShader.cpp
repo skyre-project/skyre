@@ -134,8 +134,6 @@ struct Struct_1415795e0_self {
 static_assert(sizeof(Struct_1415795e0_self) == 0x8, "Struct_1415795e0_self layout");
 }
 extern "C" void EmptyFunction_797e0(void*, void*);  // 1415797e0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // sub_141555820  name: BSShader::MakeRenderPass  // src: COMMONLIB (CommonLibSSE-po3)
 void* BSShader::MakeRenderPass(BSShaderProperty* ownerAlt /* src: GUESS (low) */, BSTriShape* ownerThird /* src: GUESS (low) */, int passType /* src: GUESS (low) */, unsigned char dataCount /* src: GUESS (medium) */, void* dataSrc /* src: GUESS (medium) */) {

@@ -97,8 +97,6 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* vtbl_141a9aa10[];
 extern "C" void* vtbl_141a9a998[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct BSStringPool__Entry;
 extern "C" void GRefCountImplCore_dtor_f3100(void** guard /* src: GUESS (low) */);  // 140cf3100
 extern "C" __int64 BSFixedStringW_dtor(BSStringPool__Entry* entry);  // 140eb1a70
@@ -289,9 +287,7 @@ void BSScaleformTranslator::Shutdown() {
             entries = (char*)this->translator.translationMap.entries;
         }
         // one-time init guard for the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         this->translator.translationMap.capacity = 0;
         this->translator.translationMap.entries = nullptr;
     } else {

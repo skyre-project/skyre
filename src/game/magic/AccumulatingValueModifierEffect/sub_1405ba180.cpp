@@ -28,12 +28,9 @@ static_assert(sizeof(Struct_1405ba180_caster) == 0xC0, "Struct_1405ba180_caster 
 }
 
 extern "C" char DAT_1418f5420[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" float EffectItem_GetMagnitude(void* a);  // 1401488a0
 extern "C" float sub_1404220b0(int a, float b, float c);
 
@@ -50,9 +47,7 @@ struct TagScope {
 extern "C" AccumulatingValueModifierEffect* sub_1405ba180(Struct_1405ba180_caster* caster /* src: GUESS (low) */, MagicItem* target /* src: GUESS (low) */, char* effectData /* src: GUESS (low) */) {
     TagScope scope(((char**)__readgsqword(0x58))[(unsigned)g_tls_index]);
     AccumulatingValueModifierEffect* effect;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    AccumulatingValueModifierEffect* mem = (AccumulatingValueModifierEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA8, 0, 0);  // src: GUESS (medium)
+    AccumulatingValueModifierEffect* mem = (AccumulatingValueModifierEffect*)MemoryManager::Instance().Allocate(0xA8, 0, 0);  // src: GUESS (medium)
     effect = mem;
     if (mem) {
         mem->ValueModifierEffect::Construct((Actor*)caster, target, (long long)effectData);

@@ -16,8 +16,6 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141859580[];
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1418596d0[];
 struct BGSSceneActionTimer;
 struct MemoryManager;
@@ -34,15 +32,13 @@ struct Struct_1403aabb0_action {
 static_assert(sizeof(Struct_1403aabb0_action) == 0x40, "Struct_1403aabb0_action layout");
 }
 extern "C" char vtbl_141859628[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" BGSSceneActionTimer* BGSSceneActionTimer_ctor(BGSSceneActionTimer* a);
 // 1403ace30
 namespace {
 inline void* mmAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 }
 

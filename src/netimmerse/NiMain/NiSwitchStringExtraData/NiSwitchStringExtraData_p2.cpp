@@ -17,11 +17,8 @@ extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCl
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" __declspec(dllimport) int strcpy_s(char* d, unsigned long long n, const char* s);
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char DAT_141a4e950[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250: src: GUESS (low)
 namespace {
 struct TagScope {
@@ -120,9 +117,7 @@ NiSwitchStringExtraData* NiSwitchStringExtraData::Create_140f16ef0() {
     SKD_FN(140f16ef0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     TagScope g((int*)&tls->memContext);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSwitchStringExtraData* object = (NiSwitchStringExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30u, 0, 0);  // src: GUESS (medium)
+    NiSwitchStringExtraData* object = (NiSwitchStringExtraData*)MemoryManager::Instance().Allocate(0x30u, 0, 0);  // src: GUESS (medium)
     if (object) {
         object->Construct_140ef9a70();  // src: GUESS (low)
         (*(void**)object) = NiSwitchStringExtraData_vftable;

@@ -88,7 +88,6 @@ struct IAllocatorFunctor {
 };
 }
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -97,8 +96,6 @@ extern "C" bool BSPathingLocation_ResolveNavMeshInfoOnly(void* a);  // 1411b7b20
 extern "C" void Find_b64f0(void* table, unsigned long long* key, void* val, void* extra);  // 1407b64f0
 extern "C" char vtbl_1417e16e8[];
 extern "C" float DAT_1420b8a00;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct SpinLockGuard {
@@ -141,9 +138,7 @@ struct CellNode {
     unsigned long long key;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -661,10 +656,8 @@ int StaticAvoidNodeManager::Clear() {
         }
     base_reload: {
         Struct_1407b60f0_base* bufToFree = (Struct_1407b60f0_base*)self->entries;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         endTag = 0;
-        MemoryManager_Instance_cbuffer.Deallocate(bufToFree, false);
+        MemoryManager::Instance().Deallocate(bufToFree, false);
         self->entries = 0;
     }
     }

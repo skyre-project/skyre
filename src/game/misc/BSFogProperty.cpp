@@ -8,10 +8,7 @@
 #include "types/BSShadowLight.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* NiPlane_ctor_f7430(void* self);  // 140ef7430
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a4d850[];
 extern "C" char DAT_141b49518[];
 extern "C" long long DAT_14331d6f0;
@@ -26,9 +23,7 @@ NiObject* BSFogProperty::CreateClone(NiCloningProcess* cloning /* src: GUESS (me
     SKD_FN(14155c1a0);
     NiObjectNET* obj;  // src: GUESS (medium) raw allocation before construction
     BSFogProperty* fog;  // src: GUESS (medium) same object viewed as bytes for field writes
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    obj = (NiObjectNET*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    obj = (NiObjectNET*)MemoryManager::Instance().Allocate(0x90, 0, false);
     fog = (BSFogProperty*)obj;
     if (obj) {
         obj->Construct();

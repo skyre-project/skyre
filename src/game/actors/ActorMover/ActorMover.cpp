@@ -170,8 +170,6 @@ extern "C" int* TESObjectREFR_GetHandle_f60c0(long long, void*);  // 1402f60c0
 extern "C" void Pathing_MakePathingLocation_d75a0(long long, void*, long long, TESObjectCELL*, long long);  // 1404d75a0
 extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
 extern "C" unsigned char ActorMover_SetGoal_8fca0(ActorMover* self, void* a);  // 14078fca0
-extern "C" int dword_14369AC98;
-extern "C" char unk_14369A810[];
 extern "C" long long qword_1431DF208;
 namespace {
 struct SP {
@@ -400,9 +398,7 @@ char ActorMover::SetGoal(long long recordA /* src: GUESS (low) */, TESObjectCELL
     Struct_14078fd60_node* node = 0;  // src: GUESS (medium) ref-counted effect node
     unsigned flagBits = this->actor->actorState1.lifeState & 0x1C0000;  // src: GUESS (medium)
     if (!flagBits || flagBits == 0x140000) {
-        if (dword_14369AC98 != 2)
-            MemoryManager_OneTimeInit(unk_14369A810, &dword_14369AC98);
-        rawNode = (long long)MemoryManager_Allocate_size_align_aligned(unk_14369A810, 0x100, 0, 0);
+        rawNode = (long long)MemoryManager::Instance().Allocate(0x100, 0, 0);
         if (rawNode)
             node = (Struct_14078fd60_node*)PathingRequest_ctor_e3260(rawNode);
         if ((long long)node != slot.p) {
@@ -414,9 +410,7 @@ char ActorMover::SetGoal(long long recordA /* src: GUESS (low) */, TESObjectCELL
             rel.p = prevNode;
         }
     } else {
-        if (dword_14369AC98 != 2)
-            MemoryManager_OneTimeInit(unk_14369A810, &dword_14369AC98);
-        rawNode = (long long)MemoryManager_Allocate_size_align_aligned(unk_14369A810, 0x128, 0, 0);
+        rawNode = (long long)MemoryManager::Instance().Allocate(0x128, 0, 0);
         if (rawNode)
             node = (Struct_14078fd60_node*)PathingRequestFly_ctor_f5230(rawNode);
         SP tmp;
@@ -499,9 +493,7 @@ void ActorMover::StopMoving(float speedScale /* src: GUESS (medium) */) {
         if (!skip) {
             Struct_140790400_checkIface* pathIface = (Struct_140790400_checkIface*)((IMovementControllerRegisterInterface*)controller)->GetInterface_3((void*)IMovementSetGoal_TypeString);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
             if (pathIface) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                PathingRequestStopMoving* allocated = (PathingRequestStopMoving*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, false);  // src: GUESS (medium)
+                PathingRequestStopMoving* allocated = (PathingRequestStopMoving*)MemoryManager::Instance().Allocate(0x100, 0, false);  // src: GUESS (medium)
                 PathingRequestStopMoving* pathRecord = (PathingRequestStopMoving*)(allocated ? (char*)allocated->Construct() : 0);  // src: GUESS (medium)
                 if (pathRecord)
                     _InterlockedIncrement((volatile long*)&pathRecord->_refCount);
@@ -512,9 +504,7 @@ void ActorMover::StopMoving(float speedScale /* src: GUESS (medium) */) {
                 char savedByte = pathRecord->goal.location.clientData;  // src: GUESS (low)
                 BSPathingLocation_assign(&pathRecord->goal.location, &pathRecord->start);
                 pathRecord->goal.location.clientData = savedByte;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MovementParameters* segment = (MovementParameters*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low)
+                MovementParameters* segment = (MovementParameters*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low)
                 if (segment) {
                     float altSpeed = Actor_GetNormalizedAngleAcceleration(this->actor);  // src: GUESS (low)
                     float scaledSpeed = this->actor->GetNormalizedDeceleration() * speedScale;  // src: GUESS (low)

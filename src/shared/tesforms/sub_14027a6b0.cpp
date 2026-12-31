@@ -32,8 +32,6 @@ extern "C" char DAT_14207aec8[];
 extern "C" char* DAT_14207af18;
 extern "C" long long DAT_14207aefc;
 extern "C" unsigned int DAT_14207af04;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_7adf0();  // 14027adf0
 extern "C" void EmptyFunction_7ade0(void*, void*);  // 14027ade0
 extern "C" long long ClearElementArray_7a770(char* p, void* f, bool b);  // 14027a770
@@ -58,9 +56,7 @@ extern "C" long long sub_14027a6b0(Opaque_14027a6b0_arg1* arg1 /* src: GUESS (lo
             } while (remaining);
             slot = (Struct_14027a6b0_slot*)g_FormRegistry_Shutdown_ptr;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(slot, false);
+        MemoryManager::Instance().Deallocate(slot, false);
         g_FormRegistry_Shutdown_ptr = 0;
     }
     g_FormRegistry_Shutdown_int = 0;

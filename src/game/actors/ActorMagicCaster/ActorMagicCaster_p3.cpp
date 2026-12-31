@@ -121,8 +121,6 @@ extern "C" char DAT_1418f6150[];
 extern "C" char DAT_1418f6248[];
 extern "C" char DAT_1418f62f0[];
 extern "C" char DAT_1418277a8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420b4880[];
 extern "C" void* DAT_1431df300;
 extern "C" unsigned char IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(void* self, void* a2);  // 140553fc0
@@ -331,9 +329,7 @@ void ActorMagicCaster::DeletingDtor_1405bf230(bool deleteThis /* src: GUESS (low
     this->__vftable_BSTEventSink_ = ActorMagicCaster_vftable_BSTEventSink;
     this->DetachCastingArt(true);
     Opaque_1405bf230_bufferData* bufferData = (Opaque_1405bf230_bufferData*)this->loadGameSubBuffer.buffer.buffer;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(bufferData, false);
+    MemoryManager::Instance().Deallocate(bufferData, false);
     this->loadGameSubBuffer.buffer.buffer = nullptr;
     Actor* actorRef = this->actor;  // src: GUESS (medium)
     if (actorRef && actorRef == TESObjectREFR_pPlayerRefr)

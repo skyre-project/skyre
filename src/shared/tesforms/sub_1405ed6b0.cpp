@@ -40,10 +40,7 @@ static_assert(sizeof(Struct_1405ed6b0_self) == 0x58, "Struct_1405ed6b0_self layo
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 // MemoryManager::GetThreadScrapHeap / MemoryManager::Deallocate (comment use only)
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 
 extern "C" void* sub_1405ed6b0(Struct_1405ed6b0_self* self /* src: GUESS (medium) string buffer object */) {
@@ -75,9 +72,7 @@ extern "C" void* sub_1405ed6b0(Struct_1405ed6b0_self* self /* src: GUESS (medium
         ok = 1;
         if (!capacity) {
             // No buffer yet: allocate one through the memory manager.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            newBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+            newBuf = (char*)MemoryManager::Instance().Allocate(1, 0, false);
             self->buffer = newBuf;
             capacity = newBuf != 0;
             self->capacity = (unsigned char)capacity;
@@ -119,9 +114,7 @@ extern "C" void* sub_1405ed6b0(Struct_1405ed6b0_self* self /* src: GUESS (medium
     LABEL20:
         // Release the previous buffer if it was replaced.
         if (oldBuf != self->buffer && oldBuf) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+            MemoryManager::Instance().Deallocate(oldBuf, false);
         }
 
     LABEL25:

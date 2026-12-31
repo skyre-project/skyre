@@ -15,14 +15,11 @@ struct Struct_14055c340_slot {
 static_assert(sizeof(Struct_14055c340_slot) == 0x14, "Struct_14055c340_slot layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Node {
@@ -57,10 +54,7 @@ extern "C" void sub_14055c340(Table* self) {
     Node* oldTable = self->table;  // src: GUESS (medium)
     uint32_t newCap = oldCap ? (oldCap * 2) : 8;  // src: GUESS (medium)
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Node* newTable = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ULL * newCap, 0, false);  // src: GUESS (medium)
+    Node* newTable = (Node*)MemoryManager::Instance().Allocate(0x20ULL * newCap, 0, false);  // src: GUESS (medium)
     self->table = newTable;
     self->capacity = newCap;
     self->freeCount = newCap;
@@ -131,9 +125,6 @@ extern "C" void sub_14055c340(Table* self) {
             }
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }

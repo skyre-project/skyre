@@ -44,8 +44,6 @@ struct BSStr;
 
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418ffdf8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* BSTArray_TaggedNameRecord_ctor(void* self, void* src);  // 1405fbbc0
@@ -53,7 +51,6 @@ extern "C" char* BSTArray_TaggedNameRecord_ctor(void* self, void* src);  // 1405
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BNETRequester_QueueResponse(void* self, void* ref);  // 1405f7ea0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct RefRelease {
@@ -75,9 +72,7 @@ extern "C" void sub_1405f9000(Struct_1405f9000_self* self /* src: GUESS (medium)
     const char* nameStr = str_Empty_19;  // src: GUESS (medium) string taken from srcInfo+8 or fallback
     if (srcInfo->unk08)
         nameStr = (char*)srcInfo->unk08;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405f9000_request* response = (Struct_1405f9000_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) allocated response object
+    Struct_1405f9000_request* response = (Struct_1405f9000_request*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) allocated response object
     Struct_1405f9000_request* request = response;  // src: GUESS (low) same object, kept for the later field writes
     char* ifaceRef;  // src: GUESS (medium) interface pointer inside the response
     void* refPair[2];  // src: GUESS (medium) ref pair handed to sub_1405f7ea0

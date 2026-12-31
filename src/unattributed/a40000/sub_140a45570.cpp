@@ -37,13 +37,10 @@ static_assert(sizeof(Struct_140a45570_req) == 0x28, "Struct_140a45570_req layout
 struct VObj;
 
 extern "C" char DAT_1419a8368[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct DropRef {
@@ -74,9 +71,7 @@ extern "C" char sub_140a45570(BSScript__Internal__VirtualMachine* ctx /* src: GU
         DropRef guard;  // src: GUESS (low)
         unsigned srcHandle;  // src: GUESS (low) (out-param of handle lookup)
         char dispatched;  // src: GUESS (low) (result of queued dispatch)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a45570_req* req /* src: GUESS (medium) */ = (Struct_140a45570_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+        Struct_140a45570_req* req /* src: GUESS (medium) */ = (Struct_140a45570_req*)MemoryManager::Instance().Allocate(0x28, 0, 0);
         guard.q = (char*)req;
         if (req) {
             unsigned formId /* src: GUESS (medium) */ = item->formID;

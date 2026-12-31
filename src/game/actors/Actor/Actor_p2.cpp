@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "types/MemoryManager.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/bhkRigidBody.h"
 #include "types/hkpMaxSizeMotion.h"
@@ -1477,9 +1478,7 @@ struct Obj16 {
 struct AllocObj {
     char data[0x100];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, (void*)&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AllocObj(char* a1, char* a2, unsigned* p_h1, unsigned* p_h2) {

@@ -22,8 +22,6 @@ extern "C" char DAT_141a81f60[];
 struct RefObj;
 extern "C" char DAT_1417fffb8[];
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" long DAT_14331c620;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -74,9 +72,7 @@ struct Sub38Block_14107b1a0 {
         PolyRelease_14107b1a0 ownedRef((void**)&owned);
     }
     static void operator delete(void* block) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, true);
+        MemoryManager::Instance().Deallocate(block, true);
     }
 };
 }
@@ -122,9 +118,7 @@ void** bhkRagdollShareData::Destruct() {
             if (*heapEntry)
                 ((PolymorphicObject*)(*heapEntry))->DeletingDtor(1);
             tls_memContext = savedTag;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(heapEntry, true);
+            MemoryManager::Instance().Deallocate(heapEntry, true);
         }
     }
     *((void**)this) = NiRefObject_vftable;

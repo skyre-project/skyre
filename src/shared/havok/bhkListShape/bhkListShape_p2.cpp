@@ -10,7 +10,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" char vtbl_141826ec8[];
@@ -19,8 +18,6 @@ extern "C" char vtbl_141a7fcb0[];
 extern "C" int DAT_143337858;
 extern "C" int DAT_143338b50;
 extern "C" int DAT_143338938;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
@@ -53,9 +50,7 @@ struct ListShape : ListShapeBase {
     char pad29[7];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

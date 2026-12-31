@@ -20,7 +20,6 @@ struct Str {
 }
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" void UI_element_SetVisible(char* a, unsigned char b);  // 1415e7770
@@ -38,14 +37,10 @@ extern "C" const float DAT_141b5bfb8;
 extern "C" const float DAT_141b5c078;
 extern "C" const __m128 DAT_141b5c100;
 extern "C" const __m128 DAT_141b5c180;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 static __forceinline void* mm_alloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct BaseControl {

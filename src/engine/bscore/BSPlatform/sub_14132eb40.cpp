@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
+#include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -121,8 +122,6 @@ extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* platform);  // 1
 extern "C" long long bnet_Mods_SearchParams_SetDefaults(void* params);  // 14133d920
 extern "C" void* bnet_Optional_value_841e0(void* optionalBool);  // 1412841e0
 extern "C" char bnet_ReportAssert(const void* expr, const void* message, const void* file, unsigned int line);  // 14128e9d0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* memoryManager, void* once);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* sub_141335960(void* self, void* onDone, const void* params, unsigned int value, const char* name);
 extern "C" unsigned long long ListAuthoredContent(void* search);  // 14133c730
 extern "C" void* bnet_Buffer_dtor_366c0(void* p);  // 1413366c0
@@ -134,8 +133,6 @@ extern "C" const char DAT_141acd2d8[];  // "HasData()"
 extern "C" const char DAT_141acf960[];  // "Optional did not have valid data, check HasData()"
 extern "C" const char DAT_141acd2e8[];  // "Optional did not have valid data, fix the implementation!"
 extern "C" const char DAT_141acd260[];  // optional.h path
-extern "C" unsigned char DAT_14369a810;  // memory manager
-extern "C" int DAT_14369ac98;  // its init-once state
 extern "C" void* vtbl_141aef9b8[];  // _Ref_count_obj<BSPlatform::pagedAuthorContentSearch>
 
 namespace {
@@ -205,10 +202,8 @@ extern "C" unsigned long long sub_14132eb40(Struct_14132eb40_self* self /* src: 
         CheckHasData(params);
         int value = params.unk30;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit((MemoryManager*)&MemoryManager_Instance_cbuffer, (void*)&MemoryManager_Instance_uiinitFence);
         Struct_14132eb40_search* search =
-            (Struct_14132eb40_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)&MemoryManager_Instance_cbuffer, 0x958, 0, false);
+            (Struct_14132eb40_search*)MemoryManager::Instance().Allocate(0x958, 0, false);
         if (search) {
             search->uses = 1;
             search->weaks = 1;

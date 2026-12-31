@@ -25,13 +25,10 @@ extern "C" void sub_1411706c0(void* a, void* aw2, void* aw3);
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" wchar_t DAT_143223e70[];
 extern "C" char DAT_14322be70[];
 extern "C" char* DAT_14369b060;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct WStrHolder {
@@ -72,10 +69,7 @@ extern "C" bool sub_140629c20(BGSSaveLoadManager* self /* src: GUESS (low) */, c
 
         if (reqLen > capacity) {
             // Grow the output buffer when the converted string does not fit.
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            char* newMem = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, reqLen, 0, false);  // src: GUESS (medium)
+            char* newMem = (char*)MemoryManager::Instance().Allocate(reqLen, 0, false);  // src: GUESS (medium)
             out->data = newMem;
             uint32_t newCap32 = newMem ? reqLen : 0;  // src: GUESS (low)
             capacity = (newCap32 <= 0xFFFFu) ? (uint16_t)newCap32 : 0xFFFFu;
@@ -111,10 +105,7 @@ extern "C" bool sub_140629c20(BGSSaveLoadManager* self /* src: GUESS (low) */, c
             }
             // Free the previous buffer if the copy moved to a new one.
             if (oldData != finalData && oldData) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+                MemoryManager::Instance().Deallocate(oldData, false);
             }
         }
     } else {

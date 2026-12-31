@@ -166,13 +166,10 @@ struct HNode {
 }
 struct MemoryManager;
 struct NiObject;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiObject* NiObject_ctor(NiObject* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" void sub_140f00810(void* self);
 extern "C" void NiRefObject_dtor_009b0(void* self);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4ab00[];
 extern "C" char DAT_1420cf08c[];
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -229,9 +226,7 @@ struct EmbeddedMap {
         cap2 = bucketCount;
         cap3 = bucketCount;
         sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;  // (was the literal retail address)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        HashEntry* entryBuf = (HashEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * bucketCount, 0, false);  // src: GUESS (medium)
+        HashEntry* entryBuf = (HashEntry*)MemoryManager::Instance().Allocate(0x18ULL * bucketCount, 0, false);  // src: GUESS (medium)
         entries = entryBuf;
         if (entryBuf) {
             unsigned int remaining = cap1;  // src: GUESS (medium)
@@ -261,9 +256,7 @@ struct NiDefaultAVObjectPalette_140efff80 : NiAVObjectPaletteBase {
     void* scene;
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
 
@@ -309,9 +302,7 @@ struct NiDefaultAVObjectPalette_140f00380 : BaseObj {
     uint64_t scene40;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -328,9 +319,7 @@ struct NiDefaultAVObjectPalette_140f00380 : BaseObj {
         cap20 = cap;
         cap24 = cap;
         sentinel28 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* mem = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * cap, 0, false);
+        char* mem = (char*)MemoryManager::Instance().Allocate(0x18ULL * cap, 0, false);
         buckets38 = mem;
         if (mem) {
             unsigned int n = cap1C;

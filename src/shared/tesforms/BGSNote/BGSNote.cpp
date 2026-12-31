@@ -53,7 +53,6 @@ struct TagScope {
     }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -89,9 +88,7 @@ struct ScrapBuf {  // sub_140cddf40 / sub_140cddfd0 pair
     }
 };
 __forceinline void* MMAlloc16() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    return MemoryManager::Instance().Allocate(0x10, 0, false);
 }
 __forceinline unsigned ReadU32(char* file) {
     unsigned v = 0;

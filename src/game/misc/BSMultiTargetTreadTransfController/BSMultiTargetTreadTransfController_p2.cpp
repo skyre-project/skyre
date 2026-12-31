@@ -50,13 +50,10 @@ static_assert(sizeof(Struct_140f5ec90_slot) == 0x18, "Struct_140f5ec90_slot layo
 extern "C" unsigned short DAT_141a5318c;
 extern "C" void MemoryManager_Free_0bac0(void* block /* src: GUESS (low) */);  // 14010bac0
 extern "C" void crt_NiFree(char* block /* src: GUESS (low) */);  // 140eaca30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void BSBlendTreadTransfInterpolator_dtor_6d040(void** a);  // 140f6d040
 extern "C" void BSBlendTreadTransfInterpolator_ctor(void* p);  // 140f6d010
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_140f5ec90  name: BSMultiTargetTreadTransfController::AddInterpolatorTarget  // src: FO4_PDB (BSMultiTargetTreadTransfController::AddInterpolatorTarget, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.773), agrees with candidate rank 1)
 // sub_140f5ec90: find first free slot in table at a1+0x58 (count a1+0x60); fill it; set flag on a2
@@ -122,9 +119,7 @@ void BSMultiTargetTreadTransfController::AllocateStorage(unsigned short interpCo
         unsigned long long count = interpCount;  // src: GUESS (medium)
         u64 arrayBytes = 0x50ULL * count;  // src: GUESS (medium)
         u64 allocBytes = arrayBytes + 8;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140f5f380_block* block = (Struct_140f5f380_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, false);  // src: GUESS (medium)
+        Struct_140f5f380_block* block = (Struct_140f5f380_block*)MemoryManager::Instance().Allocate(allocBytes, 0, false);  // src: GUESS (medium)
         BSBlendTreadTransfInterpolator* objArray;  // src: GUESS (medium)
         if (block) {
             block->count = count;
@@ -150,9 +145,7 @@ void BSMultiTargetTreadTransfController::AllocateStorage(unsigned short interpCo
         if (linkCount) {
             unsigned long long linkOff = 0;  // src: GUESS (medium)
             do {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Struct_140f5f380_recOut* rec = (Struct_140f5f380_recOut*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+                Struct_140f5f380_recOut* rec = (Struct_140f5f380_recOut*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
                 Struct_140f5f380_recOut* recOut = rec;  // src: GUESS (medium)
                 if (rec) {
                     rec->index = 0;

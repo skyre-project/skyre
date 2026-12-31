@@ -51,8 +51,6 @@ extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" bool BSResource_NormalizePath(const char*, void*, char);  // 140ec1280
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];  // ""
 extern "C" char str_1417f6b9c[];  // "%s%s"
 
@@ -161,8 +159,7 @@ extern "C" unsigned sub_140ec2890(BSStorage* stream /* src: GUESS (high) */, Str
                         size -= chunk;
                     }
                     if (buf) {
-                        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(buf, 0);
+                        MemoryManager::Instance().Deallocate(buf, 0);
                     }
                 }
             }

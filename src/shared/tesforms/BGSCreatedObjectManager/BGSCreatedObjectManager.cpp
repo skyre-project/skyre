@@ -107,8 +107,6 @@ extern "C" uint64_t BGSCreatedObjectManager_LoadPotion(void* self, void* stream,
 extern "C" void* BSTSet_std_uint64_t_SetAt(void* table, const void* key, const void* a3, void* out);  // 140640cb0
 extern "C" void EmptyFunction_41120();  // 140641120
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct EntryVal {
@@ -599,9 +597,7 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
             } while (cap1);
         }
         void* freePtr = self->potionEntries;  // src: GUESS (medium) table 1 buffer to free
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(freePtr, false);
+        MemoryManager::Instance().Deallocate(freePtr, false);
         self->potionEntries = nullptr;
     }
     *(uint64_t*)&self->potionCapacity = 0;
@@ -663,9 +659,7 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
             } while (cap2);
         }
         void* freePtr = self->poisonEntries;  // src: GUESS (medium) table 2 buffer to free
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(freePtr, false);
+        MemoryManager::Instance().Deallocate(freePtr, false);
         self->poisonEntries = nullptr;
     }
     *(uint64_t*)&self->poisonCapacity = 0;
@@ -757,9 +751,7 @@ void BGSCreatedObjectManager::PerformQueuedDeletes() {
             slot = (Struct_14063efc0_slot*)self->queuedDeleteEntries;
         }
         // Memory manager singleton init guard, then free the array.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(slot, false);
+        MemoryManager::Instance().Deallocate(slot, false);
         self->queuedDeleteEntries = 0;
     }
     *(u64*)&self->queuedDeleteCapacity = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
@@ -974,9 +966,7 @@ void BGSCreatedObjectManager::ClearAllData() {
             } while (count);
             table2 = (Struct_14063e6b0_table2*)self->table;
         }
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(table2, 0);
+        MemoryManager::Instance().Deallocate(table2, 0);
         self->table = 0;
     }
     *(unsigned long long*)&self->count = 0;

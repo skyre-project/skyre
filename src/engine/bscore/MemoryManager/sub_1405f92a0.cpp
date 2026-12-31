@@ -61,11 +61,8 @@ extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* self, const void* src
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418ffe48[];
 
 namespace {
@@ -94,9 +91,7 @@ extern "C" void sub_1405f92a0(Struct_1405f92a0_queue* queue /* src: GUESS (mediu
     const char* name = str_Empty_19;  // src: GUESS (medium) request name or fallback
     if (request->name)
         name = (char*)request->name;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405f92a0_response* response = (Struct_1405f92a0_response*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2F0ULL, 0, false);  // src: GUESS (medium) ModRequestResponse
+    Struct_1405f92a0_response* response = (Struct_1405f92a0_response*)MemoryManager::Instance().Allocate(0x2F0ULL, 0, false);  // src: GUESS (medium) ModRequestResponse
     if (response) {
         response->useCount = 1;
         response->weakCount = 1;

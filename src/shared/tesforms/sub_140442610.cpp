@@ -9,8 +9,6 @@
 // Opaque_140442610_rawMem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140442610_rawMem;
 extern "C" char DAT_1431e7738[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14219e55c;
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df628[];
@@ -23,7 +21,6 @@ struct MemoryManager;
 struct TESForm;
 struct TESObjectREFR;
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* sub_140441930(void* p);
 
 extern "C" long long sub_140442610(BGSLoadGameBuffer* self) {
@@ -40,9 +37,7 @@ extern "C" long long sub_140442610(BGSLoadGameBuffer* self) {
     if (recordCount) {
         remaining = recordCount;
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            rawMem = (Opaque_140442610_rawMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+            rawMem = (Opaque_140442610_rawMem*)MemoryManager::Instance().Allocate(0x18, 0, 0);
             if (rawMem)
                 record = (unsigned*)sub_140441930(rawMem);
             else

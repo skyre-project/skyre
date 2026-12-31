@@ -46,8 +46,6 @@ extern "C" char* DAT_1431e0138;
 extern "C" char DAT_141adda78[];
 extern "C" char DAT_141adddb8[];
 extern "C" char DAT_141ad4928[];
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" const char DAT_141addab8[];
 
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
@@ -58,7 +56,6 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" void sub_1412b71c0();
 extern "C" void DestroyObject_bd570(void*** a);  // 1412bd570
 extern "C" unsigned int sub_1412e28b0();
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void Ugc_SendDownloadStartEvent(void* out, void* a, void* b, void* c);  // 141328c10
 
 extern "C" long long sub_1412b9fa0(void** owner /* src: GUESS (medium) */, Struct_1412b9fa0_a2* object /* src: GUESS (low) */) {
@@ -97,9 +94,7 @@ extern "C" long long sub_1412b9fa0(void** owner /* src: GUESS (medium) */, Struc
             *(void**)((char*)B - 0x70) = nullptr;
             ret = ((Struct_1412b9fa0_F*)F)->requestId;
             if (ret != -1) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                void* unk480 = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+                void* unk480 = MemoryManager::Instance().Allocate(0x88, 0, false);
                 B->allocation = unk480;
                 void** asyncRequest;
                 if (unk480)

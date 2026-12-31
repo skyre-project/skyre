@@ -4,13 +4,10 @@
 // sub_14012af60(cb, &eventId, &fn, &mode), tear the std::function down, then append the
 // resulting {payload=cb+0x10, cb} pair to a global BSTArray (16-byte entries).
 #pragma once
+#include "types/MemoryManager.h"
 #include "slots.h"
 #include <stddef.h>
 
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
-extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 extern "C" long long MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(void*, unsigned*, void*, unsigned*);  // 14012af60
 extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20
 extern "C" char vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
@@ -36,8 +33,7 @@ struct Func {  // std::function: 0x38 bytes of inline storage + impl pointer
 };
 struct Ctl {
   static void* operator new(size_t) {
-    if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-    return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, 0x58, 0, 0);
+    return MemoryManager::Instance().Allocate(0x58, 0, 0);
   }
   static void* operator new(size_t, void* p) { return p; }
   static void operator delete(void*) {}

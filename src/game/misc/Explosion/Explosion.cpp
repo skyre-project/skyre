@@ -367,7 +367,6 @@ extern "C" void sub_1402eedb0(char* a, char* b);
 extern "C" void TESObjectREFR_SetObjectReference(char* self, void* v);  // 1402f0c00
 extern "C" void TESObjectREFR_SetLocationOnReference(Obj* self, const float* pos);  // 1402f0ef0
 extern "C" __int64 NonActorMagicCaster_ctor_d8d90(__int64 self, __int64 a2);  // 1405d8d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void dtor_1402dd950(void* self);
 extern "C" char vtbl_14193ec48[];
 extern "C" char vtbl_14193f178[];
@@ -377,8 +376,6 @@ extern "C" float DAT_1420aac88;
 extern "C" char DAT_1420ced98[];
 extern "C" unsigned DAT_14219e55c;
 #include "decal_creation_data.h"
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct ExplosionBase {
@@ -394,10 +391,7 @@ struct Helper68 {
     char pad[0x68];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p, size_t size) {
@@ -895,9 +889,7 @@ struct ListNode_1407e86d0 {
     ListNode_1407e86d0* next;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -2239,9 +2231,7 @@ void Explosion::CheckLimbTarget(unsigned* refHandle /* src: GUESS (medium) */, v
                     }
                 }
 
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Entry* newEntry = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry), 0, false);  // src: GUESS (medium)
+                Entry* newEntry = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);  // src: GUESS (medium)
                 newEntry->id = key;
                 newEntry->val = score;
                 if (head->item) {

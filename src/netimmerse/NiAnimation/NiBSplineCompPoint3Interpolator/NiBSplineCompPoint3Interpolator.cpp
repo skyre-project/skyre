@@ -24,11 +24,8 @@ extern "C" int NiBSplinePoint3Interpolator_SaveBinary(NiBSplinePoint3Interpolato
 struct NiObject;
 extern "C" bool NiBSplinePoint3Interpolator_IsEqual(NiBSplinePoint3Interpolator* a, NiObject* b);
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void NiBSplinePoint3Interpolator_ctor(NiBSplinePoint3Interpolator* p, void*, unsigned b, void*, unsigned long long d);
 extern "C" char DAT_141a58030[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope {
@@ -63,8 +60,7 @@ struct Obj {
         NiBSplineCompPoint3Interpolator interp;
     };  // in a union: only the constructor called below runs; src: GUESS (medium) same 0x48-byte layout as the object
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj() {
@@ -133,9 +129,7 @@ NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator::CreateObject()
     SKD_FN(140f794c0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope scope((char*)tls);  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBSplineCompPoint3Interpolator* p = (NiBSplineCompPoint3Interpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+    NiBSplineCompPoint3Interpolator* p = (NiBSplineCompPoint3Interpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     NiBSplineCompPoint3Interpolator* obj = p;  // src: GUESS (medium)
     if (p) {
         NiBSplinePoint3Interpolator_ctor((NiBSplinePoint3Interpolator*)p, 0, 0xFFFF, 0, 0xFFFFFFFFFFFFFFFEULL);

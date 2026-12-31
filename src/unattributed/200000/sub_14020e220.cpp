@@ -89,9 +89,7 @@ struct Struct_14020e220_self {
 static_assert(sizeof(Struct_14020e220_self) == 0x28, "Struct_14020e220_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
 struct BSStringPool__Entry;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -118,9 +116,7 @@ extern "C" void sub_14020e220(Struct_14020e220_self* self /* src: GUESS (high) *
                             ((BSResource__StreamBase*)refHolder)->DoClose();  // class: GUESS (confidence: medium) (read, not recorded)
                         }
                         Opaque_14020e220_payload* payload = (Opaque_14020e220_payload*)inner->buffer;  // src: GUESS (medium)
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(payload, false);
+                        MemoryManager::Instance().Deallocate(payload, false);
                         BSFixedString_Release((clib::BSFixedString*)&inner->name);
                         Struct_14020e220_refHolder* sharedRef = inner->stream;  // src: GUESS (medium)
                         if (sharedRef) {
@@ -147,9 +143,7 @@ extern "C" void sub_14020e220(Struct_14020e220_self* self /* src: GUESS (high) *
         }
         if (releaseAll) {
             Struct_14020e220_arrayBase* arrayBase = (Struct_14020e220_arrayBase*)self->arrayBase;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);
+            MemoryManager::Instance().Deallocate(arrayBase, false);
             self->capacity = 0;
             self->arrayBase = 0;
             remaining = 0;

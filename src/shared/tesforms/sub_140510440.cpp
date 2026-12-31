@@ -32,13 +32,10 @@ struct BGSTerrainManager;
 struct MemoryManager;
 struct NiStream;
 extern "C" unsigned long BGSTerrainManager_SetNeedsImmediateUpdate(BGSTerrainManager* self, void* cellX, void* cellY);  // 140516500
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long BSResource_WaitForStreamReady(void* p, char b);  // 14050a490
 extern "C" char BSStream_Load(char* self, const char* path, void** obj, void* unused);  // 140fd1530
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1417eedc8[];
 extern "C" char DAT_1431fd0a0[];
 
@@ -78,9 +75,7 @@ extern "C" void sub_140510440(Struct_1404271e0* sourceRef /* src: GUESS (low) */
     BSResource_WaitForStreamReady(&settings->normal, 1);
     BSResource_WaitForStreamReady(BGSTerrainChunk_NoiseTextureHandle, 1);
     if (BSStream_Load((char*)streamBuf, recordPath, (void**)resourceStream, 0)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSTerrainChunk* newObj = (BGSTerrainChunk*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+        BGSTerrainChunk* newObj = (BGSTerrainChunk*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
         savedTag = newObj;
         if (newObj)
             created = (BSResourceLoadRequest*)newObj->Construct((Opaque_140510d90_ownerPtr*)settings->node, (NiStream*)streamBuf, settings->cellX, settings->cellY);  // src: GUESS (low)

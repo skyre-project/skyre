@@ -56,7 +56,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void*, long, long*);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_140fc27d0(long long);
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, long long);  // 140199fa0
 extern "C" long long SynchronizedQueue_GetThreadInterface_9cdb0(long long);  // 14019cdb0
@@ -120,9 +119,7 @@ void BackgroundProcessThread::Destruct() {
 // under its per-thread lock, mark it done (state -> 5), and gate on the work semaphore (+0x58).
 unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
     SKD_FN(140194e00);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, "ScrapHeap BackgroundProcess");
+    MemoryManager::Instance().GetThreadScrapHeap("ScrapHeap BackgroundProcess");
 
     if ((char)this->exit == 1)
         return 0;

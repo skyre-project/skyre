@@ -214,8 +214,6 @@ struct ArrCleanup {
 }
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418c35c0[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
@@ -225,7 +223,6 @@ extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* other); 
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void TESTexture_LoadTextureChunk(void* self, TESFile* rec);  // 1401f3100
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
 extern "C" unsigned long long* BSFixedString_write(unsigned long long* self, const char* str);  // 140eb1120
@@ -496,8 +493,7 @@ bool ActorValueInfo::Load(TESFile* mod) {
             break;
         }
         case 0x4D414E50: {  // PNAM
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            BGSSkillPerkTreeNode* o = (BGSSkillPerkTreeNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);
+            BGSSkillPerkTreeNode* o = (BGSSkillPerkTreeNode*)MemoryManager::Instance().Allocate(0x68, 0, false);
             BGSSkillPerkTreeNode* child = o ? o->Construct(0, this) : 0;  // src: GUESS (medium)
             if (child->Load(mod)) {
                 unsigned i;
@@ -621,9 +617,7 @@ void ActorValueInfo::GetOrCreateSkillPerkTreeNode() {
     SKD_FN(1404463e0);
     try {
         if (this->perkTree == nullptr) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            BGSSkillPerkTreeNode* node = (BGSSkillPerkTreeNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
+            BGSSkillPerkTreeNode* node = (BGSSkillPerkTreeNode*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
             if (node)
                 node = node->Construct(0, this);
             this->perkTree = node;

@@ -42,10 +42,7 @@ struct Struct_140386f20_zero_obj_p {
 static_assert(sizeof(Struct_140386f20_zero_obj_p) == 0x60, "Struct_140386f20_zero_obj_p layout");
 }
 extern "C" long DAT_1431e016c;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void operator_delete_sized(void* block, unsigned int size);
 extern "C" char ScriptRunner_Run(void* self, Script* script, __int64 a3, __int64 a4, __int64 a5, char a6, char a7, char a8, float a9);
 // 140385b40
@@ -151,9 +148,7 @@ char ScriptRunManager::Run(Script* ctx0 /* src: GUESS (low) */, TESForm* ctx1 /*
     if (_InterlockedIncrement(&ScriptRunManager_Run_irunningscripts) == 1) {
         ScriptExecutionContext* obj = (ScriptExecutionContext*)slot->scriptRunner;  // src: GUESS (medium) [retyped obj -> ScriptExecutionContext: GUESS (confidence: medium), read off the code]
         if (!obj) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* mem = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+            char* mem = (char*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
             if (mem) {
                 zero_obj((Struct_140386f20_zero_obj_p*)mem);
                 obj = (ScriptExecutionContext*)mem;
@@ -168,9 +163,7 @@ char ScriptRunManager::Run(Script* ctx0 /* src: GUESS (low) */, TESForm* ctx1 /*
         slot->activeRunner = 0;
     } else {
         // Nested call: allocate a temporary object and restore the slot's previous pointer afterwards.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* mem = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+        char* mem = (char*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
         ScriptExecutionContext* tmp;  // src: GUESS (medium)
         if (mem) {
             zero_obj((Struct_140386f20_zero_obj_p*)mem);
@@ -197,9 +190,7 @@ char ScriptRunManager::InitActionList(Script* script, TESObjectREFR* reference, 
     Struct_140386f20* state_slot /* src: GUESS (high) */ = (Struct_140386f20*)this;
     Struct_140385e90* obj = (Struct_140385e90*)state_slot->scriptRunner;  // src: GUESS (medium)
     if (!obj) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        obj = (Struct_140385e90*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);
+        obj = (Struct_140385e90*)MemoryManager::Instance().Allocate(0x60, 0, 0);
         if (obj)
             init_obj((char*)obj);
         else
@@ -207,9 +198,7 @@ char ScriptRunManager::InitActionList(Script* script, TESObjectREFR* reference, 
         state_slot->scriptRunner = (__int64)obj;
     }
     if (obj->script) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140385e90* temp = (Struct_140385e90*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+        Struct_140385e90* temp = (Struct_140385e90*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
         if (temp)
             init_obj((char*)temp);
         else
@@ -229,9 +218,7 @@ void ScriptRunManager::Endian(Script* arg /* src: GUESS (medium) */) {
     s64* slot /* src: GUESS (medium) */ = (s64*)this;
     Struct_1403872e0_rec* rec = (Struct_1403872e0_rec*)(*slot);  // src: GUESS (medium)
     if (!rec) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        rec = (Struct_1403872e0_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);
+        rec = (Struct_1403872e0_rec*)MemoryManager::Instance().Allocate(0x60, 0, 0);
         if (rec) {
             init_rec60((char*)rec);
         } else {
@@ -241,9 +228,7 @@ void ScriptRunManager::Endian(Script* arg /* src: GUESS (medium) */) {
     }
     // Field at +0x20 non-null: a chained second record is needed and is handed to sub_1415a743c.
     if (rec->unk20) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1403872e0_chained* chained = (Opaque_1403872e0_chained*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+        Opaque_1403872e0_chained* chained = (Opaque_1403872e0_chained*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
         if (chained) {
             init_rec60((char*)chained);
         } else {

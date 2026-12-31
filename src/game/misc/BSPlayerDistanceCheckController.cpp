@@ -27,12 +27,9 @@ struct Struct_140738270_rtti {
 static_assert(sizeof(Struct_140738270_rtti) == 0x10, "Struct_140738270_rtti layout");
 }
 struct PlayerCharacter;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141922cb8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_14331c4a8[];
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -42,9 +39,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 NiObject* BSPlayerDistanceCheckController::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140737f40);
     BSPlayerDistanceCheckController* clone;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSPlayerDistanceCheckController* mem = (BSPlayerDistanceCheckController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+    BSPlayerDistanceCheckController* mem = (BSPlayerDistanceCheckController*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     clone = mem;
     if (mem) {
         mem->NiTimeController::Construct();  // NiTimeController::Construct

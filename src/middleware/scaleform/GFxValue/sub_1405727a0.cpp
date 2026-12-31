@@ -4,6 +4,7 @@
 // a BSString, hides the spinner, and either re-shows the login screen (code class reported by sub_140992430:
 // invokes the Flash method "ShowLoginScreen_AfterFailure" with the text) or builds and shows a MessageBoxData
 // (message "$CreateAcct_BNET_CANNOT_CONNECT", one "$CONTINUE" button, error callback bound to this menu).
+#include "types/MemoryManager.h"
 #include "types/MessageBoxData.h"
 #include "types/ContentMenu__errorCallback.h"
 #include <intrin.h>
@@ -86,9 +87,6 @@ void sub_1405f3ce0(long long singleton);
 extern "C" void GFxValue_ObjectInterface_Invoke(long long movie, long long clip, long long, const char* method, void* args, int nargs, bool flag);  // 140cf6160
 void GFxValue_ObjectInterface_ObjectRelease(long long a, void* b, const char* c);
 void BNetLogin_LogOut();
-void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);
-void MemoryManager_Deallocate_de6a0(char* mm, void* p, bool aligned);
-void MemoryManager_OneTimeInit(char* mm, volatile int* once);
 void BSTArrayBase_ctor(void* p);
 void BSTArrayHeapAllocator_ctor(void* p);
 unsigned BSTArrayBase_AddUninitialized(void* arr, void* allocFunctor, unsigned count, unsigned elemSize);
@@ -97,8 +95,6 @@ int crt_memcpy_s_0c240(void* dst, unsigned long long cap, const void* src, unsig
 void MessageBoxMenu_QueueMessage(long long messageBox);
 
 extern long long DAT_1432049c0;
-extern char DAT_14369a810[];
-extern int DAT_14369ac98;
 extern char DAT_1418eec40[];  // MessageBoxData vftable
 extern char DAT_1418eedd8[];  // ContentMenu::errorCallback vftable
 extern char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vftable
@@ -107,12 +103,10 @@ extern char DAT_1417e1408[];  // BSTArrayBase::IAllocatorFunctor vftable
 
 namespace {
 __forceinline void* poolAlloc(unsigned size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 __forceinline void poolFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct TextHolder {

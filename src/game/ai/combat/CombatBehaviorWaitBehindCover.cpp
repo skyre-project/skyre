@@ -98,12 +98,9 @@ extern "C" void CombatAimController_SetAim(void* self, float* a2);  // 14080a250
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" CombatPathT* CombatPathUtilities_CreatePath_eca50(char* a1, float* a2, float f, unsigned a4);  // 1408eca50
 extern "C" float sub_1408f2220(void* self);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" float DAT_1419675c0;
 extern "C" float DAT_1420a2698;
 extern "C" float DAT_14324430c;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
@@ -133,9 +130,7 @@ struct ArraySlice {
 struct AllocObj {
     char data[0x48];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AllocObj(void* a2, int a3) {

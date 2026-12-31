@@ -43,7 +43,6 @@ struct TESForm;
 struct TESLeveledList;
 struct TESObjectREFR;
 extern "C" bool InventoryEntryData_HasExtra(InventoryEntryData*, unsigned char);  // 1402286c0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void ExtraDataList_SetOutfitItemExtra(void*, BGSOutfit*);  // 1401627a0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void TESLeveledList_CalculateCurrentFormList(TESLeveledList*, unsigned short, unsigned short, void*, int, unsigned char);  // 1401e90f0
@@ -56,8 +55,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 
 extern "C" char vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::vftable
 extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor::vftable
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 // BSScrapArray as retail lays it out at rsp+0x48: {allocator, data, capacity} then the size at +0x18. It was split
@@ -102,9 +99,7 @@ extern "C" int sub_14023fa80(Struct_14023fa80_entries* entries /* src: GUESS (me
                     int want;  // src: GUESS (low) expected value from request
                     if (!obj || !obj->extraLists || !InventoryEntryData_HasExtra(obj, 0x8e) ||
                         (want = ((Struct_14023fa80___vftable*)request->__vftable)->formID, sub_140228760(obj) != (unsigned)want)) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        BaseExtraList* m = (BaseExtraList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte block
+                        BaseExtraList* m = (BaseExtraList*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte block
                         BaseExtraList* h = m ? ((ExtraDataList*)m)->Construct() : 0;  // src: GUESS (medium) new helper
                         ExtraDataList_SetOutfitItemExtra(h, (BGSOutfit*)request->__vftable);
                         InventoryChanges_AddItem_2c310((InventoryChanges*)request->data, entry, h, 1, 0);

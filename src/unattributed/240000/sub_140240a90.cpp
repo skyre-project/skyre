@@ -8,20 +8,16 @@
 // Opaque_140240a90_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140240a90_ctx;
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 struct Node {
     long long v;
     Node* next;
     Node(long long x) : v(x), next(0) {}
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        return MemoryManager::Instance().Allocate(0x10, 0, 0);
     }
 };
 }

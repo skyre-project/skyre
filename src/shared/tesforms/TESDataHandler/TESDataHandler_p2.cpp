@@ -177,8 +177,6 @@ struct PtrArray16;
 struct IAllocatorFunctor;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TES* DAT_1432303b8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dc078[];
@@ -196,7 +194,6 @@ extern "C" bool TESObjectREFR_MustBeVisibleDistant(TESObjectREFR* ref);  // 1402
 extern "C" void sub_1402e49f0(TESForm* form, char set);
 extern "C" long long TESObjectREFR_SetRefPersists(TESObjectREFR* self, char b);  // 1402e4b20
 extern "C" char TESObjectREFR_MustRefPersist(TESObjectREFR* a1, char b);  // 1402e4c00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 namespace {
@@ -212,9 +209,7 @@ struct HeapFunctor {
 };
 
 __forceinline void* MMAlloc(unsigned long long sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 }
 extern "C" void* BSSystemDir_ctor(void* state, const char* path);  // 140ec0af0
@@ -290,7 +285,6 @@ extern "C" void NavMeshObstacleManager_ClearAllObstacles(char* self);  // 1404c9
 extern "C" void NavMeshObstacleManager_ForceUpdateAllObstacles(char* self);  // 1404ca020
 extern "C" unsigned ProcessLists_AddActorToTempChangeList(long long listOwner, Actor* actor);  // 1407812e0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 struct IAllocatorFunctor_1401c3a00;
@@ -362,9 +356,7 @@ struct ScopedScatter {
         *(uint64_t*)&t.capacity = 0;
         t.lastFree = 0;
         t.sentinel = (ScatterEntry*)g_TESDataHandler_HotLoadPlugin_pScatterEntry;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        t.alloc = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        t.alloc = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         t.entries = nullptr;
     }
     __forceinline ~ScopedScatter() {
@@ -1498,8 +1490,7 @@ void TESDataHandler::FindAndInsertFiles(const char* dir /* src: GUESS (high) */)
                         break;
                     }
                     if (n->item) {
-                        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                        Node* nn = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list node
+                        Node* nn = (Node*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list node
                         if (nn) {
                             nn->item = n->item;
                             nn->next = 0;
@@ -1752,9 +1743,7 @@ found_file:
             *tls5d8 = 0;
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESFile* mem = (TESFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x4c8, 0, false);
+        TESFile* mem = (TESFile*)MemoryManager::Instance().Allocate(0x4c8, 0, false);
         if (mem) {
             targetFile = (char*)mem->Construct(sLocalMasterPath_General, dest, 0, 0, nullptr);
         } else {
@@ -1774,9 +1763,7 @@ found_file:
                 for (FileNode* j = fileList->next; j; j = j->next)
                     tail = j;
                 if (tail->file) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    FileNode* newNode = (FileNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+                    FileNode* newNode = (FileNode*)MemoryManager::Instance().Allocate(0x10, 0, false);
                     if (newNode) {
                         newNode->file = targetFile;
                         newNode->next = nullptr;

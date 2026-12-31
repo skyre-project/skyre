@@ -2576,9 +2576,7 @@ CombatPathT* TESObjectREFR::Create(int* pos /* src: GUESS (medium) */, float max
         float posY = ((clib::NiPoint3*)pos)->y;  // src: GUESS (medium)
         float posZ = ((clib::NiPoint3*)pos)->z;  // src: GUESS (medium)
         // lazy one-time init of the memory manager
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_1408ed500_record* record = (Struct_1408ed500_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+        Struct_1408ed500_record* record = (Struct_1408ed500_record*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
         if (record) {
             ((CombatPath*)record)->Construct(self);  // src: GUESS (low)
             record->unk38 = 0;
@@ -2613,9 +2611,7 @@ char* TESObjectREFR::Create_1408ed620(Opaque_1408ed620_dest* dest /* src: GUESS 
     float posY = vec->posY;  // src: GUESS (medium)
     float posZ = vec->posZ;  // src: GUESS (medium)
     unsigned long long extra = vec->unk10;  // src: GUESS (low)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));  // one-time init of the memory manager
-    Struct_1408ed620_request* request = (Struct_1408ed620_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+    Struct_1408ed620_request* request = (Struct_1408ed620_request*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
     if (request) {
         ((CombatPath*)request)->Construct((Actor*)this);  // src: GUESS (low)
         request->unk38 = 0;

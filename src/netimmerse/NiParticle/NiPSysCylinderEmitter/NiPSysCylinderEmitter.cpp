@@ -21,10 +21,7 @@ struct Struct_140f9f2c0_clone {
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a5ff68[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysVolumeEmitter_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 140fc0300
 extern "C" NiPSysVolumeEmitter* NiPSysVolumeEmitter_ctor_c05f0(void* self);  // 140fc05f0
 namespace {
@@ -45,10 +42,7 @@ struct NiPSysCylinderEmitter_140f9f2c0 {
     uint64_t radiusAndHeight;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}
@@ -223,9 +217,7 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter::CreateObject() {
     SKD_FN(140f9f570);
     try {
         TagScope_140f9f570 scope(0x42);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPSysCylinderEmitter* emitter = (NiPSysCylinderEmitter*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x80, 0, false);  // src: GUESS (medium)
+        NiPSysCylinderEmitter* emitter = (NiPSysCylinderEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
         if (emitter) {
             emitter->Construct_140fc05f0();  // src: GUESS (low)
             (*(void**)emitter) = NiPSysCylinderEmitter_vftable;

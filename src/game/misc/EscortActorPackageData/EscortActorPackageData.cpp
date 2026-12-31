@@ -62,7 +62,6 @@ extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESOb
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de2e8[];
 extern "C" unsigned int DAT_14219e55c;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 namespace {
 // Struct_1407b9580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -82,8 +81,6 @@ struct Struct_1407b9580_cur {
 };
 static_assert(sizeof(Struct_1407b9580_cur) == 0x10, "Struct_1407b9580_cur layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct Node {
@@ -91,8 +88,7 @@ struct Node {
     long long next;
     Node(int x) : v(x), next(0) {}
     static void* operator new(unsigned long long sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        return MemoryManager::Instance().Allocate(sz, 0, 0);
     }
     static void operator delete(void*) {}
 };

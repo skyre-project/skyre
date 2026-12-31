@@ -1,5 +1,6 @@
 // mem_tag_aligned_stl_free.h -- helpers shared by the swarm-h8 reconstructions.
 #pragma once
+#include "types/MemoryManager.h"
 #include <stddef.h>
 
 // Per-thread "allocation tag" dword (retail: module .tls secrel 0x768).
@@ -13,14 +14,9 @@ struct TagScope {
 };
 
 // MemoryManager singleton (lazy once-init) + Allocate(size, align, aligned).
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
-extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 
 static __forceinline void* MMAlloc(unsigned long long size) {
-    if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-    return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 
 // Raw field access at a byte offset (layouts are recovered from the binary).

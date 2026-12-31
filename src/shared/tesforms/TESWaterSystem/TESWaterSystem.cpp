@@ -1,5 +1,6 @@
 // TESWaterSystem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWaterSystem.h
+#include "types/MemoryManager.h"
 #include "types/TESWaterNormals.h"
 #include "placeholder_slots.h"
 #include "engine_slots.h"
@@ -606,8 +607,7 @@ namespace {
 struct Helper {
     char body[0x100];  // retail allocates 0x100 (sub_14152c530 fills it); empty, this allocated 1 byte
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) noexcept {}
     Helper() { BSWaterShaderProperty_ctor(this); }
@@ -1164,9 +1164,7 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
         goto L246;
 
     // ---- the water object ----
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    wobj = (Struct_14052afb0_wobj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);
+    wobj = (Struct_14052afb0_wobj*)MemoryManager::Instance().Allocate(0x78, 0, 0);
     if (wobj) {
         wobj->vtbl = vtbl_1417fffb8;
         *(unsigned*)&wobj->_refCount = 0;

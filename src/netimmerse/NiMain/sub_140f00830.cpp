@@ -27,8 +27,6 @@ static_assert(sizeof(Struct_140f00830_self) == 0x28, "Struct_140f00830_self layo
 }
 extern "C" void BSFixedString_Release(void* slot);  // 140eb1100
 extern "C" void EmptyFunction_00b30(void* slot, void* sub);  // 140f00b30
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 #define EHCALL(x) try { x; } catch (...) { throw; }
 
@@ -50,9 +48,7 @@ extern "C" void sub_140f00830(Struct_140f00830_self* self /* src: GUESS (high) *
             slot = (char*)self->entries;
         }
         // once-init guard for the memory manager; 2 means already initialised
-        if (MemoryManager_Instance_uiinitFence != 2)
-            EHCALL(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence));
-        EHCALL(MemoryManager_Instance_cbuffer.Deallocate(slot, false));
+        EHCALL(MemoryManager::Instance().Deallocate(slot, false));
         *(long long*)&self->capacity = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_140f00830_self)
         self->entries = 0;
         self->freeCount = 0;

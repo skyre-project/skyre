@@ -23,8 +23,6 @@ extern "C" long long sub_1405a42f0(MemoryManager* p, void* a2, void* a3, void* a
 extern "C" int ValidatePNGSignature(MemoryManager* p);  // 1405a0e20
 extern "C" int ParsePngFile_a51d0(void* p, int scan, int req_comp);  // 1405a51d0
 extern "C" unsigned char* ImageConvertChannelFormat(void* p, int img_n, int req_comp, unsigned int a4, unsigned int a5);  // 1405a1460
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" const char* DAT_143211020;
 extern "C" int DAT_143211028;
 
@@ -87,15 +85,9 @@ extern "C" long long sub_1405a43e0(MemoryManager* self /* src: GUESS (medium) */
     } else {
         bufBase = (long long)ctx[3];
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate((void*)bufBase, false);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(ctx[2], false);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(ctx[1], false);
+    MemoryManager::Instance().Deallocate((void*)bufBase, false);
+    MemoryManager::Instance().Deallocate(ctx[2], false);
+    MemoryManager::Instance().Deallocate(ctx[1], false);
 L22:
     // Optional vertical flip: swap rows pairwise, then each pixel's bytes in place.
     if (g_stbi_load_and_postprocess_8bit_int && retval) {

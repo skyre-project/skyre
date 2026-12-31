@@ -320,8 +320,6 @@ extern "C" float DAT_14209e540;
 extern "C" float DAT_143436510[];
 extern "C" volatile signed __int32* DAT_143336440;
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct ScopedBSStr : BSStr {
     __forceinline ScopedBSStr() {
@@ -330,9 +328,7 @@ struct ScopedBSStr : BSStr {
     }
     __forceinline ~ScopedBSStr() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
             data = nullptr;
         }
     }

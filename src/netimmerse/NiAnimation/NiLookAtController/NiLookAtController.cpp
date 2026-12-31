@@ -97,9 +97,6 @@ struct MemoryManager;
 struct NiTimeController;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a59ff8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiTimeController* NiTimeController_ctor(NiTimeController* self);
 // 140ef8230
 namespace {
@@ -124,10 +121,7 @@ struct NiLookAtController_140f7f1e0 {
     void* lookAt;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*) noexcept {}
@@ -476,9 +470,7 @@ NiLookAtController* NiLookAtController::CreateObject() {
     SKD_FN(140f7f540);
     int* slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope_140f7f540 tg(slot);  // src: GUESS (low)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiLookAtController* lookAt = (NiLookAtController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (high)
+    NiLookAtController* lookAt = (NiLookAtController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (high)
     NiLookAtController* result;  // src: GUESS (medium)
     if (lookAt) {
         lookAt->Construct();
@@ -500,9 +492,7 @@ NiLookAtController* NiLookAtController::CreateObject() {
 NiLookAtController* NiLookAtController::Create() {
     SKD_FN(140f7fb60);
     TagScope_140f7fb60 tag;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiLookAtController* obj = (NiLookAtController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    NiLookAtController* obj = (NiLookAtController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();  // NiTimeController base ctor (src: GUESS (low))
         (*(void**)obj) = NiLookAtController_vftable;

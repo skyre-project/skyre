@@ -24,8 +24,6 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void SmartPointerRelease(void*);  // 141054e00
 struct RefObj_141069710;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 __forceinline void release_ref(char* refObj /* src: GUESS (medium) */) {
     if (_InterlockedExchangeAdd((volatile long*)(refObj + 8), -1) == 1)
@@ -105,9 +103,7 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::DeletingDtor(unsigned 
         if (flags & 4) {
             crt_global_delete(this, 0xB0);
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(this, true);  // src: GUESS (low)
+            MemoryManager::Instance().Deallocate(this, true);  // src: GUESS (low)
         }
     }
     return this;

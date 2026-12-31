@@ -37,11 +37,8 @@ struct Struct_141562f70_node {
 static_assert(sizeof(Struct_141562f70_node) == 0x18, "Struct_141562f70_node layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 struct TlsRestore {
@@ -58,9 +55,7 @@ extern "C" unsigned int sub_141562f70(Struct_141562f70_list* list /* src: GUESS 
     unsigned int savedState = *tlsState;  // src: GUESS (medium)
     TlsRestore restore = {tlsState, savedState};  // src: GUESS (low)
     *tlsState = 0x1C;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_141562f70_node* node = (Struct_141562f70_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    Struct_141562f70_node* node = (Struct_141562f70_node*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (node) {
         node->next = 0;
         node->payload = payload;

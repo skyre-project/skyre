@@ -418,10 +418,7 @@ BGSSaveGameBuffer* BGSSaveGameBuffer::DeletingDtor(unsigned int flags /* src: GU
         // restore the vtable of the base before releasing the buffer
         (*(void**)this) = BGSSaveGameBuffer_vftable;
         void* buffer = this->buffer;  // src: GUESS (high)
-        // one-time init of the MemoryManager singleton (state 2 = ready)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
         this->buffer = 0;
         // bit 0 of flags: free the object itself (size 0x18)
         if (flags & 1)

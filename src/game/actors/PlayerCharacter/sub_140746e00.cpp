@@ -33,8 +33,6 @@ extern "C" unsigned int DAT_1420b3a80;
 extern "C" unsigned int DAT_14219e55c;
 extern "C" char* DAT_1431a5720;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -52,7 +50,6 @@ extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" void Actor_AdjustArrowsInQuiver(Actor* actor, char** root3D, char* quiver);  // 1406c8690
 extern "C" InventoryEntryData* AIProcess_GetBothHands(AIProcess* a);  // 1407206a0
 extern "C" void VATS_QuitVATSPlayback(char* self, bool forceUpdate, bool compact, bool a4);  // 140806b40
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" char bhkWorld_Enable(NiAVObject* a1, unsigned char a2, char a3, char a4);  // 14104ccb0
 extern "C" bool bhkWorld_Activate(NiAVObject* target, unsigned char val, unsigned char flag, char force);  // 14104cd50
@@ -80,10 +77,7 @@ struct ListNode {
     ListNode* next;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

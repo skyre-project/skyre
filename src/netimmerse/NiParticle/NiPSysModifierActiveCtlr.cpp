@@ -47,11 +47,8 @@ struct Struct_140fb5740_value {
 };
 static_assert(sizeof(Struct_140fb5740_value) == 0x18, "Struct_140fb5740_value layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* NiPSysModifierBoolCtlr_CopyMembers(NiPSysModifierActiveCtlr*, NiPSysModifierActiveCtlr*, void*);  // 140fc1640
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a65f80[];
 namespace {
 struct TagScope {
@@ -93,9 +90,7 @@ NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::CreateClone(NiCloningProcess
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium)
     unsigned* tagSlot = &tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysModifierActiveCtlr* obj = (NiPSysModifierActiveCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ull, 0u, false);  // src: GUESS (medium)
+    NiPSysModifierActiveCtlr* obj = (NiPSysModifierActiveCtlr*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140fc1a50();  // src: GUESS (low)
         (*(void**)(obj)) = NiPSysModifierActiveCtlr_vftable;
@@ -164,9 +159,7 @@ NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::CreateObject() {
     char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
     int* tagSlot = (int*)(*(char**)(tlsArray + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium) per-thread tag field
     TagScope_140fb5630 scope(tagSlot, 0x42);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysModifierBoolCtlr* obj = (NiPSysModifierBoolCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) allocated object
+    NiPSysModifierBoolCtlr* obj = (NiPSysModifierBoolCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) allocated object
     if (obj) {
         obj->Construct_140fc1a50();  // src: GUESS (low)
         *(void**)obj = NiPSysModifierActiveCtlr_vftable;
@@ -197,9 +190,7 @@ void NiPSysModifierActiveCtlr::SetTargetBoolValue_140fb57d0(char* b) {
 NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::Create() {
     SKD_FN(140fb57f0);
     TagScope_140fb57f0 tagScope(0x42);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysModifierActiveCtlr* mem = (NiPSysModifierActiveCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiPSysModifierActiveCtlr* mem = (NiPSysModifierActiveCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     NiPSysModifierActiveCtlr* obj = mem;  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140fc1a50();

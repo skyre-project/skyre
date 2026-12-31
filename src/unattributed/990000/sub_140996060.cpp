@@ -13,10 +13,7 @@ struct Opaque_140996060_ctx;
 
 typedef uint64_t u64;
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Node {
@@ -48,9 +45,7 @@ extern "C" u64* sub_140996060(Opaque_140996060_ctx* ctx /* src: GUESS (low) */, 
         // Drop the ref held by the node; HeapRef's destructor releases it.
         HeapRef g{node->ref};
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
     heap->Deallocate((u64)node);
     *outNext = (u64)next;
     return outNext;  // src: GUESS (low)

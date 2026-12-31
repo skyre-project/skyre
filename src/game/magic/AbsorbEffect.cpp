@@ -44,9 +44,6 @@ struct HandleRelease {
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope {
@@ -135,9 +132,7 @@ AbsorbEffect* AbsorbEffect::Instantiate_1405b9d90(Actor* ctorArg1 /* src: GUESS 
     unsigned idx = g_tls_index;  // src: GUESS (medium)
     unsigned* slot = (unsigned*)(*((char**)__readgsqword(0x58) + idx) + 0x768);  // src: GUESS (medium)
     TagScope tag(slot);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ValueModifierEffect* obj = (ValueModifierEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, false);  // src: GUESS (medium)
+    ValueModifierEffect* obj = (ValueModifierEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct(ctorArg1, ctorArg2, (long long)ctorArg3);
         *(void**)obj = AbsorbEffect_vftable;

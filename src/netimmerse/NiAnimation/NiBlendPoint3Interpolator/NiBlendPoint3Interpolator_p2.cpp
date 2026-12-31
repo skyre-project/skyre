@@ -14,10 +14,7 @@ extern "C" float DAT_1420cf2c0;
 extern "C" float DAT_1420cf2c4;
 extern "C" float DAT_1420cf2c8;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a568a0[];
 namespace {
 struct TagScope {
@@ -83,9 +80,7 @@ NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::Create() {
     unsigned idx = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium)
     TagScope tag((char*)tls);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBlendPoint3Interpolator* interp = (NiBlendPoint3Interpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (high)
+    NiBlendPoint3Interpolator* interp = (NiBlendPoint3Interpolator*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high)
     if (interp) {
         interp->Construct_140f5ccf0();  // src: GUESS (low)
         (*(void**)interp) = NiBlendPoint3Interpolator_vftable;

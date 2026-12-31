@@ -71,9 +71,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct ActiveEffect;
 extern "C" void ActiveEffect_ClearTargetImpl(ActiveEffect*);  // 1405bcc10
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418fcfc8[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
@@ -396,9 +393,7 @@ void ValueModifierEffect::ClearTargetImpl() {
 ValueModifierEffect* ValueModifierEffect::Instantiate(Actor* apCaster /* name src: FO4_PDB */, SpellItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405e6ea0);
     TagScope tag(0x5F);  // src: GUESS (high) scoped alloc tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ValueModifierEffect* effect = (ValueModifierEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium)
+    ValueModifierEffect* effect = (ValueModifierEffect*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
     if (!effect)
         return nullptr;
     effect->ActiveEffect::Construct(apCaster, apSpell, apEffect);  // src: GUESS (low)

@@ -1687,9 +1687,7 @@ void TESPackage::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */) {
         char flags = csavedDataFlags;  // src: GUESS (medium) working copy of flag byte
         char* targetObj = 0;  // src: GUESS (medium) packTarg payload
         if (flags & 1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* locMem = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) allocation
+            char* locMem = (char*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) allocation
             char* allocCopy = locMem;  // src: GUESS (low) copy of allocation
             PackageLocation* locObj;  // src: GUESS (medium) packLoc payload
             if (locMem)
@@ -1701,9 +1699,7 @@ void TESPackage::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */) {
             flags = csavedDataFlags;
         }
         if (flags & 2) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* targMem = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) allocation
+            char* targMem = (char*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) allocation
             char* allocCopy = targMem;  // src: GUESS (low) copy of allocation
             if (targMem)
                 targetObj = PackageTarget_ctor(targMem);
@@ -1974,9 +1970,7 @@ unsigned long long* TESPackage::CreatePackage(unsigned packType /* src: GUESS (m
     switch (packType) {
     default: {
         // Unknown type: fall back to the generic 0xe0-byte pooled block.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)&(*(long long*)&MemoryManager_Instance_cbuffer))->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESPackage* pooled = (TESPackage*)MemoryManager_Allocate_size_align_aligned(&(*(long long*)&MemoryManager_Instance_cbuffer), 0xe0, 0, 0);  // src: GUESS (medium)
+        TESPackage* pooled = (TESPackage*)MemoryManager::Instance().Allocate(0xe0, 0, 0);  // src: GUESS (medium)
         if (pooled != nullptr)
             result = pooled->Construct();
         break;

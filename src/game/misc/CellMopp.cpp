@@ -118,7 +118,6 @@ extern "C" unsigned char BSTaskletManager_OpenTaskGroup(char* a, char* b);  // 1
 extern "C" unsigned char BSTaskletManager_AttachTask(char* a, char* b, void* c, int z);  // 140ec3a50
 extern "C" unsigned char BSTaskletManager_CloseTaskGroup(char* a, char* b);  // 140ec3a80
 extern "C" void BSTasklet_dtor(void* tasklet);  // 140ec3ce0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void hkReferencedObject_RemoveReference(char* obj);  // 140aa2770
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -139,8 +138,6 @@ extern "C" char DAT_143337880[];
 extern "C" char DAT_143337670[];
 extern "C" char DAT_1431e0b18[];
 extern "C" char DAT_1431e0b20[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_1417fde5c[];
 extern "C" char DAT_1417f423c[];
@@ -196,8 +193,7 @@ const unsigned kShapeTag = 0x35, kBodyTag = 0x33;
 const unsigned kInBackground = 4;  // there is room for so many
 
 __forceinline void* Allocate(size_t size) {
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 __forceinline void CountOneMore(char* counter) { ++*(int*)counter; }
 __forceinline char* Tasklets() { return (char*)((BSWin32TaskletManager * (*)()) BSTaskletManager_QInstance)(); }

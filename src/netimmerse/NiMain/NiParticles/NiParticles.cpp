@@ -97,12 +97,9 @@ struct Struct_140f04cc0_clone {
 static_assert(sizeof(Struct_140f04cc0_clone) == 0x168, "Struct_140f04cc0_clone layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);
 extern "C" BSGeometry* BSGeometry_ctor_fc4b0(BSGeometry* self);
 extern "C" void* vtbl_141a4b380[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct TagScope {
@@ -119,9 +116,7 @@ struct NiParticles_140f04cc0 {
     char pad[0x168];
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}
@@ -378,9 +373,7 @@ void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: 
 NiParticles* NiParticles::CreateObject() {
     SKD_FN(140f05380);
     TagScope_140f05380 tag((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x3D);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiParticles* particles = (NiParticles*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0, false);  // src: GUESS (medium)
+    NiParticles* particles = (NiParticles*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium)
     if (particles) {
         particles->Construct_140efc4b0();  // src: GUESS (low)
         (*(void**)particles) = NiParticles_vftable;
@@ -460,9 +453,7 @@ NiParticles* NiParticles::Create() {
     SKD_FN(140f05780);
     TagScope_140f05780 tag((unsigned int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768));
     NiParticles* obj;  // src: GUESS (high)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    obj = (NiParticles*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0, false);
+    obj = (NiParticles*)MemoryManager::Instance().Allocate(0x168, 0, false);
     if (obj) {
         obj->Construct_140efc4b0();
         (*(void**)obj) = NiParticles_vftable;

@@ -66,13 +66,10 @@ struct Struct_140fa77f0_map {
 static_assert(sizeof(Struct_140fa77f0_map) == 0x30, "Struct_140fa77f0_map layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a61d98[];
 extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;
 extern "C" float DAT_1420ced50;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
 
@@ -101,9 +98,7 @@ struct NiPSysBombModifier_140fa6b80 {
     unsigned int pad54;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -566,9 +561,7 @@ NiPSysBombModifier* NiPSysBombModifier::CreateObject() {
     unsigned idx = g_tls_index;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
     TagGuard g((unsigned*)&tls->memContext);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysBombModifier* p = (NiPSysBombModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+    NiPSysBombModifier* p = (NiPSysBombModifier*)MemoryManager::Instance().Allocate(0x58, 0, 0);
     if (p) {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);
         *(void**)p = NiPSysBombModifier_vftable;
@@ -591,9 +584,7 @@ NiPSysBombModifier* NiPSysBombModifier::Create() {
     unsigned idx = g_tls_index;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
     TagGuard g((unsigned*)&tls->memContext);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140fa7930_p* p = (Struct_140fa7930_p*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+    Struct_140fa7930_p* p = (Struct_140fa7930_p*)MemoryManager::Instance().Allocate(0x58, 0, 0);
     if (p) {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);
         *(void**)p = NiPSysBombModifier_vftable;

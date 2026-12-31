@@ -143,12 +143,9 @@ struct Struct_140872420_self {
 };
 static_assert(sizeof(Struct_140872420_self) == 0x18, "Struct_140872420_self layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
 struct MemoryManager;
 extern "C" void CombatBehaviorThread_SetCurrentNode(void* a, void* b);  // 140873020
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 // 14086e370
 namespace {
@@ -339,9 +336,7 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadGameBuffer* loadBuf /* src: 
     CombatBehaviorThread* manager = (CombatBehaviorThread*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium)
     CombatBehaviorController_GetResource(manager->controller, &ref.v, self);
     if ((unsigned char)(self->flags >> 31)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140872420_mem* mem = (Opaque_140872420_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, false);  // src: GUESS (medium)
+        Opaque_140872420_mem* mem = (Opaque_140872420_mem*)MemoryManager::Instance().Allocate(0x198, 0, false);  // src: GUESS (medium)
         if (mem)
             result = (char*)CombatBehaviorThread_ctor((void**)mem, (long long)manager->controller, manager);
         self->childThread = result;

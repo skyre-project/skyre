@@ -20,9 +20,6 @@ struct MemoryManager;
 struct NiNode;
 extern "C" void NiNode_dtor_e19d0(NiNode*);  // 140ee19d0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_14186a6b0[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void NiBillboardNode_RotateToCamera(NiBillboardNode* self /* src: GUESS (high) */, NiCamera* camera /* src: GUESS (medium) */);  // 140f030a0
@@ -86,9 +83,7 @@ NiBillboardNode* NiBillboardNode::CreateClone(void* cloning /* src: GUESS (mediu
     SKD_FN(140f02bb0);
     unsigned oldTag = tls_memContext;  // src: GUESS (high) saved alloc tag, restored on exit
     tls_memContext = 0x3d;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBillboardNode* clone = (NiBillboardNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium) newly allocated copy
+    NiBillboardNode* clone = (NiBillboardNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium) newly allocated copy
     if (clone) {
         clone->Ctor(0);  // src: GUESS (low)
         *(void**)clone = vtbl_14186a6b0;
@@ -437,9 +432,7 @@ NiBillboardNode* NiBillboardNode::Create() {
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (high) (index into TLS slot table)
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread data block)
     TagScope tag((unsigned*)&threadData->memContext, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBillboardNode* node = (NiBillboardNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium) (NiBillboardNode instance)
+    NiBillboardNode* node = (NiBillboardNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium) (NiBillboardNode instance)
     if (node) {
         NiNode_Ctor(node, 0);  // NiNode base constructor (src: GUESS (low))
         *(char**)node = NiBillboardNode_vftable;  // NiBillboardNode vtable

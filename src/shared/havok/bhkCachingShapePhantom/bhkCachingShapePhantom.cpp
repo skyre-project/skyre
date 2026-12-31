@@ -90,12 +90,9 @@ struct CountGuard {
     ~CountGuard() { --g_bhkCachingShapePhantom_count; }
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkWorldObject_CopyMembers(bhkSerializable* self /* src: GUESS (high) */, void* obj /* src: GUESS (high) */, __int64 arg /* src: GUESS (high) */);  // 141047be0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143337898;
 extern "C" int DAT_143337918;
@@ -109,7 +106,6 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_141087720(bhkRefObject* self, unsigned long long* obj);
 namespace {
 struct TagScope_141096630 {
@@ -180,9 +176,7 @@ NiObject* bhkCachingShapePhantom::CreateClone(void* cloning__p /* src: GUESS (me
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
     int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tagSlot, 0x34);  // src: GUESS (medium) (RAII restore of TLS tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkCachingShapePhantom* allocated = (bhkCachingShapePhantom*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    bhkCachingShapePhantom* allocated = (bhkCachingShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     bhkCachingShapePhantom* clone = allocated;  // src: GUESS (medium)
     if (allocated) {
         allocated->Construct();
@@ -212,9 +206,7 @@ long long bhkCachingShapePhantom::CreateCinfo(bool* isNull /* src: GUESS (medium
     bhkSerializable* existing = this->serializable;  // src: GUESS (medium)
     *isNull = (existing == 0);
     if (!existing) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         Struct_141096630_block* block = (Struct_141096630_block*)heap->Allocate(0x70, 0x10);  // src: GUESS (medium)
         if (block) {
             block->arrayStorage = 0;
@@ -263,9 +255,7 @@ void bhkCachingShapePhantom::KillCinfo(char releaseBuffer /* src: GUESS (medium)
             }
             buffer->serializable = nullptr;
             ((Struct_141096750_buffer*)buffer)->capacityAndFlags = 0x80000000u;
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate((unsigned long long)buffer);
             this->serializable = nullptr;
         }
@@ -332,9 +322,7 @@ bhkCachingShapePhantom* bhkCachingShapePhantom::Create_141096440() {
     unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (medium) (TLS slot index)
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread data block)
     TagScope_141096440 tag((volatile int*)&threadData->memContext, 0x34);  // src: GUESS (low) (scoped TLS tag guard)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkCachingShapePhantom* phantom = (bhkCachingShapePhantom*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (high) (0x30-byte size from call)
+    bhkCachingShapePhantom* phantom = (bhkCachingShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (high) (0x30-byte size from call)
     bhkCachingShapePhantom* result = 0;  // src: GUESS (high) (null or constructed object)
     if (phantom) {
         phantom->Construct();
@@ -375,9 +363,7 @@ struct __declspec(novtable) ShapePhantom : Phantom {
 struct __declspec(novtable) CachingShapePhantom : ShapePhantom {
     __forceinline CachingShapePhantom() { *(void**)this = bhkCachingShapePhantom_vftable; ++g_bhkCachingShapePhantom_count; flag = 0; }
     static __forceinline void* operator new(size_t bytes) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
+        return MemoryManager::Instance().Allocate(bytes, 0, 0);
     }
     static void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, 0); }
 };

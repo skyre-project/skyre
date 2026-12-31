@@ -107,13 +107,10 @@ struct Struct_141202cb0_slot {
 };
 static_assert(sizeof(Struct_141202cb0_slot) == 0x8, "Struct_141202cb0_slot layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417e16e8[];
 extern "C" bool BSTScatterTable_int_int_InsertOrAssign(void* table, void* key, void* value, void* inserted);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* functor, unsigned int cap, unsigned int elemSize);
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct Functor {
@@ -310,11 +307,8 @@ bool BSPathingLOSMap::Setup(void* list__p) {
     if (void* old = self->cachedObject)  // src: GUESS (medium) previous buffer
         operator_delete_sized(old, 1);
     unsigned n = *total;  // src: GUESS (medium) new buffer size
-    if (MemoryManager_Instance_uiinitFence != 2)
-        // MemoryManager::OneTimeInit: lazy one-time setup of the allocator
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap: allocate the replacement buffer
-    self->cachedObject = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+    self->cachedObject = MemoryManager::Instance().Allocate(n, 0, false);
     for (unsigned k = 0; k < *total; ++k)  // src: GUESS (high) loop index
         ((char*)self->cachedObject)[k] = 0x7f;
     return true;

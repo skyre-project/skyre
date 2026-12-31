@@ -51,8 +51,6 @@ extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, c
 #include "global_names.h"  // global names
 extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_Deallocate(void* self, void* p);  // 140cdfc60
 extern "C" Struct_140629280* BGSSaveLoadFileEntry_ctor(char* self, const char* str, int a3);  // 140614490
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
@@ -69,8 +67,6 @@ extern "C" void sub_1406149c0(char* a, unsigned int b);
 extern "C" long SaveFileSort(void* firstTime, void* secondTime);  // 14062a590
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void* alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1417e16e8[];
 
@@ -100,9 +96,7 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
 
     if (len > 4 && !_stricmp(&name[len - 4], ".ess")) {
         name[len - 4] = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140614490* obj = (Struct_140614490*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
+        Struct_140614490* obj = (Struct_140614490*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
         if (obj)
             entry = BGSSaveLoadFileEntry_ctor((char*)obj, name, entryFlags);
         else
@@ -125,9 +119,7 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
                 ((Struct_140629280_buf*)buf)->capacity = blobSize;
                 unsigned inner = tls_memContext;  // src: GUESS (high)
                 tls_memContext = 0x5B;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+                ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
                 ((Struct_140629280_buf*)buf)->scrapHeap = heap;
                 data = heap->Allocate(blobSize, 8);
                 ((Struct_140629280_buf*)buf)->buffer = data;

@@ -33,8 +33,6 @@ struct Struct_1408871a0_heldRef {
 static_assert(sizeof(Struct_1408871a0_heldRef) == 0x108, "Struct_1408871a0_heldRef layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14195b1b0[];
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195b530[];
@@ -42,7 +40,6 @@ extern "C" char DAT_14195b530[];
 #include "global_names.h"  // global names
 struct CombatPathBuilderOpen;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" CombatPathBuilderOpen* CombatPathBuilderOpen_ctor(void* self, void* refs, void* a2);  // 1408e1620
 
 extern "C" CombatPathBuilderT* sub_1408871a0(PathingRequest* owner /* src: GUESS (medium) */, Opaque_1408871a0_initData* arspSolution /* name src: FO4_PDB */) {
@@ -57,9 +54,7 @@ extern "C" CombatPathBuilderT* sub_1408871a0(PathingRequest* owner /* src: GUESS
 
     if (((((Struct_1408871a0_owner*)owner)->requestFlags) & 1) != 0) {
         // one-time init of the memory manager slot before allocating
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, 0);  // src: GUESS (low)
+        builder = MemoryManager::Instance().Allocate(0x1A0, 0, 0);  // src: GUESS (low)
         if (builder) {
             // take two refs on owner for the builder; released below if not transferred
             refStdA = owner;
@@ -88,9 +83,7 @@ extern "C" CombatPathBuilderT* sub_1408871a0(PathingRequest* owner /* src: GUESS
         }
     } else {
         // one-time init of the memory manager slot before allocating
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);  // src: GUESS (low)
+        builder = MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (low)
         if (builder) {
             // take two refs on owner for the builder; released below if not transferred
             refOpenA = owner;

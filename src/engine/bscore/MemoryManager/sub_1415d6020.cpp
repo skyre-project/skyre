@@ -6,8 +6,6 @@
 // expansion. Returns 1 on success, 0 on any error. Big zlib state on the stack (__chkstk frame).
 #include "types/MemoryManager.h"
 #include <string.h>
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369acc0;  // de-iphone (BGR swap) enabled
 extern "C" int DAT_14369acc8;  // unpremultiply-on-load enabled
 extern "C" unsigned char DAT_141b55050[];  // depth scale table
@@ -15,7 +13,6 @@ extern "C" unsigned char DAT_141b55050[];  // depth scale table
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_1420db8c8[];  // "XXXX PNG chunk not known"
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long MemoryManager_Reallocate(void*, void*);  // 1401211b0
 extern "C" int stbi_check_png_header_d8370(void*);  // 1415d8370
 extern "C" int stbi_get16be(void*);  // 1415de200
@@ -54,12 +51,10 @@ struct ZBuf {
     unsigned char tables[0xfe4];
 };
 __forceinline void* mmAlloc(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 __forceinline void mmFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 __forceinline unsigned char get8(Ctx* s) {
     if (s->img_buffer < s->img_buffer_end) return *s->img_buffer++;

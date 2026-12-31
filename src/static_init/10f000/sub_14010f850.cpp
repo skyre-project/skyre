@@ -11,8 +11,6 @@ struct Struct_14010f850_self {
 };
 static_assert(sizeof(Struct_14010f850_self) == 0x10, "Struct_14010f850_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14010f850(Struct_14010f850_self* self, unsigned int index, unsigned int count) {
     if (count) {
@@ -22,9 +20,7 @@ extern "C" void sub_14010f850(Struct_14010f850_self* self, unsigned int index, u
             void** p = (void**)slot;
             void* v = *p;
             if (v) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(v, false);
+                MemoryManager::Instance().Deallocate(v, false);
                 *p = 0;
             }
             slot += 0x10;

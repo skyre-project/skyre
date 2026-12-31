@@ -95,12 +95,8 @@ extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void PackageLocation_Copy(char* d, PackageLocation* s, char force);  // 1404a37a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char DAT_1420ed530[];
 extern "C" char DAT_1420ee670[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char PackageLocation_Compare(unsigned long long, unsigned long long);  // 1404a39f0
 extern "C" char desc_1420ee670[];
 extern "C" char desc_1420ed4d0[];
@@ -149,9 +145,7 @@ long long BGSPackageDataPointerTemplate::Assign(BGSPackageDataTargetSelector* ob
                 operator_delete_sized(oldRecord, 0x18);
             }
             // one-time init of the record allocator
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_14044f630_allocated* allocated = (Opaque_14044f630_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            Opaque_14044f630_allocated* allocated = (Opaque_14044f630_allocated*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             if (allocated)
                 newRecord = (Struct_14044e470*)PackageTarget_ctor((char*)allocated);
             self->target = newRecord;
@@ -216,9 +210,7 @@ long long BGSPackageDataPointerTemplate::Assign(char* source /* src: GUESS (low)
                     PackageTarget_dtor(oldObj);
                     operator_delete_sized(oldObj, 0x18);
                 }
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                Opaque_1404537c0_mem* mem = (Opaque_1404537c0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation
+                Opaque_1404537c0_mem* mem = (Opaque_1404537c0_mem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation
                 if (mem)
                     wrapper = PackageTarget_ctor((char*)mem);
                 ((Struct_1404537c0_this*)this)->target = wrapper;

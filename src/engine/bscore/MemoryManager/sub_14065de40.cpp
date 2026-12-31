@@ -8,7 +8,6 @@ extern "C" {
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void MemoryManager_CleanCompactingStore(void* mm, int flag);
 void sub_140ecf240(void* self);
 void BSResource_ParseCommaList_ByAddress(void* p);
@@ -35,8 +34,6 @@ extern void* DAT_1420b5998;
 extern void* DAT_1420b59b0;
 extern void* DAT_1420b59e0;
 extern char DAT_1420b6070;
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern char vtbl_141914320[];
 extern char vtbl_1417e16e8[];
 extern char vtbl_1417e1408[];
@@ -48,8 +45,7 @@ struct ScriptArchiveRegistered {
     void* vt;  // src: GUESS (medium)
     void* field;  // src: GUESS (low)
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     ScriptArchiveRegistered() {
         vt = vtbl_141914320;
@@ -125,6 +121,5 @@ extern "C" void sub_14065de40() {
         else
             BSResource_RegisterPrefix(str_Data_copy3, (unsigned long long)(str_Data_copy3), 0);
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
+    MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), 0);
 }

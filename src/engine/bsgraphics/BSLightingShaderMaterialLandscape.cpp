@@ -46,9 +46,6 @@ __forceinline void rel_nostore(void** slot) {
         ((NiRefObject*)p)->DeleteThis();
 }
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 extern "C" long long BSLightingShaderMaterialBase_ClearTextures(BSLightingShaderMaterialBase* material /* src: GUESS (high) */);  // 141523e50
 namespace {
@@ -146,9 +143,7 @@ void BSLightingShaderMaterialLandscape::Destruct() {
 void* BSLightingShaderMaterialLandscape::Create() {
     SKD_FN(141527560);
     BSLightingShaderMaterialLandscape* block;  // src: GUESS (medium) raw allocation returned by MemoryManager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    block = (BSLightingShaderMaterialLandscape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158u, 0, false);
+    block = (BSLightingShaderMaterialLandscape*)MemoryManager::Instance().Allocate(0x158u, 0, false);
     if (block)
         return block->Ctor();
     return nullptr;

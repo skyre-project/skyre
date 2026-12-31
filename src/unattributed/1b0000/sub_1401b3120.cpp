@@ -60,8 +60,6 @@ struct Struct_1401b3120_self {
 static_assert(sizeof(Struct_1401b3120_self) == 0x20, "Struct_1401b3120_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1417e2c48[];
 extern "C" char DAT_1417e2ce8[];
 extern "C" char DAT_1417e2dc8[];
@@ -72,7 +70,6 @@ struct MemoryManager;
 struct QueuedFile;
 extern "C" char DAT_1417e2e68[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_c8380(void*, unsigned char, QueuedFile*);  // 140fc8380
 
@@ -80,9 +77,7 @@ extern "C" char* sub_1401b3120(BSAutoQueuedResourceCollection* self /* src: GUES
     // Already populated: return the slot address directly.
     if (self->queuedHandles)
         return (char*)&self->queuedHandles;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1401b3120_obj* obj = (Struct_1401b3120_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+    Struct_1401b3120_obj* obj = (Struct_1401b3120_obj*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
     Struct_1401b3120_result* result;  // src: GUESS (medium)
     if (obj) {
         // Base-class init (BSQueuedResourceCollectionBase ctor), then set vtables and flags.

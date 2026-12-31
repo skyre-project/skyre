@@ -69,11 +69,8 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" unsigned int DAT_143258418;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1432583d8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" char* MessageBoxData_ctor_63f40(char* self, const char** name, char* a3, char** sharedPtr, bool a5, int a6, int a7);  // 140963f40
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct TagScope {
     volatile int* slot;
@@ -236,9 +233,7 @@ unsigned char MessageBoxMenu::Create(Opaque_140962940_buttons* buttons /* src: G
         && ((g_MessageBoxMenu_BSTArrayBase < 0x14) || messageType == 0x19)
         && messageType <= 0x1e
         && !g_MessageBoxMenu_data[messageType]) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* msgBox = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+        char* msgBox = (char*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
         if (msgBox)
             msgBox = MessageBoxData_ctor_63f40(msgBox, text, extra, (char**)buttons, allowCancel, messageType, flags);
         MessageBoxMenu_QueueMessage((long long)msgBox);

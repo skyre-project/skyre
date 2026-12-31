@@ -9,8 +9,6 @@
 extern "C" void crt_NiFree(const char* str);  // 140eaca30
 extern "C" char DAT_141a4e0b8[];
 extern "C" char DAT_1417fffb8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile long DAT_14331c620;
 
 // sub_140f146a0  name: NiParticlesData::~NiParticlesData  // src: EXE (RTTI NiParticlesData; destructor stores vtbl_141a4e0b8)
@@ -23,13 +21,9 @@ void** NiParticlesData::Destruct() {
     crt_NiFree((char*)this->sizes);
     crt_NiFree((char*)this->rotationAngles);
     void* rotationsBuf = this->rotations;  // src: GUESS (medium) (freed via MemoryManager below)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(rotationsBuf, false);
+    MemoryManager::Instance().Deallocate(rotationsBuf, false);
     rotationsBuf = this->rotationAxes;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(rotationsBuf, false);
+    MemoryManager::Instance().Deallocate(rotationsBuf, false);
     char* block = (char*)this->textureIndices;  // src: GUESS (low) (optional buffer released if non-null)
     if (block)
         crt_NiFree(block);
@@ -63,9 +57,7 @@ void NiParticlesData::SetRotations(NiQuaternion* newRotations /* src: GUESS (med
     SKD_FN(140f14ca0);
     try {
         NiQuaternion* oldRotations = this->rotations;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldRotations, false);
+        MemoryManager::Instance().Deallocate(oldRotations, false);
         // Replace the rotations buffer; the old one is released above.
         this->rotations = newRotations;
     } catch (...) {
@@ -88,10 +80,8 @@ void NiParticlesData::SetRotationAxes(NiPoint3* newValue /* src: GUESS (medium) 
     try {
         // The 0x58 slot is the rotationAxes array pointer (NiPoint3*) per the header.
         NiPoint3* oldValue = this->rotationAxes;  // src: GUESS (high)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         // Release the old pointer through the memory manager before replacing it.
-        MemoryManager_Instance_cbuffer.Deallocate(oldValue, false);
+        MemoryManager::Instance().Deallocate(oldValue, false);
         this->rotationAxes = newValue;
     } catch (...) {
         throw;

@@ -5,14 +5,11 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char vtbl_141a6a620[];
 extern "C" char DAT_143327878[];
 struct MemoryManager;
 struct NiExtraData;
 extern "C" char DAT_14331d820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData*);
 extern "C" void* NiExtraData_SetName(NiExtraData*, void*);
 extern "C" void NiIntegerExtraData_dtor_d30b0(void*);
@@ -29,9 +26,7 @@ struct Obj : ExtraBase {
     unsigned value;
     unsigned pad;
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, unsigned long long n) { operator_delete_sized(p, n); }
     Obj() {

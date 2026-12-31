@@ -72,7 +72,6 @@ struct Struct_140f6bf60_src {
 };
 static_assert(sizeof(Struct_140f6bf60_src) == 0x68, "Struct_140f6bf60_src layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" float DAT_141a53380;
 extern "C" float DAT_1420cf250;
 extern "C" float DAT_1420cf254;
@@ -81,8 +80,6 @@ extern "C" char DAT_14331dde8[];
 extern "C" char DAT_1420ced98[];
 extern "C" char DAT_1420ceda8[];
 extern "C" unsigned int DAT_1420cedb8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct SubElem {
@@ -121,15 +118,11 @@ struct Elem {
     }
 
     static __forceinline void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static __forceinline void operator delete[](void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -169,9 +162,7 @@ unsigned int NiBlendAccumTransformInterpolator::ReallocateArrays_140f6bf60() {
             } while (count);
         }
         void* oldArr = this->accumArray;  // src: GUESS (high) (old element array, freed below)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldArr, false);
+        MemoryManager::Instance().Deallocate(oldArr, false);
         this->accumArray = newArr;
     }
     return (unsigned int)(unsigned char)(reallocated);

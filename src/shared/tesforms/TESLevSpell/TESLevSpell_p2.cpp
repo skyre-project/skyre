@@ -41,9 +41,6 @@ extern "C" void* TESLevSpell_GetLeveledSpell(TESLevSpell*, unsigned int, unsigne
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct TESLevSpell;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char desc_1420e0570[];
 namespace {
 struct Node {
@@ -51,8 +48,7 @@ struct Node {
     Node* next;
 };
 __forceinline Node* mk0() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Node* n = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list node
+    Node* n = (Node*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list node
     if (n) {
         n->v = 0;
         n->next = 0;
@@ -60,8 +56,7 @@ __forceinline Node* mk0() {
     return n;
 }
 __forceinline Node* mk1(Node* head /* src: GUESS (medium) existing list head */) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Node* n = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list node
+    Node* n = (Node*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list node
     if (n) {
         n->v = head->v;
         n->next = 0;

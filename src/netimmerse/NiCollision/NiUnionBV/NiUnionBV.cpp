@@ -40,11 +40,8 @@ extern "C" char vtbl_141a512e0[];
 extern "C" char vtbl_141a512c0[];
 extern "C" char vtbl_141a512d0[];
 extern "C" long long crt_NiMalloc(long long size);  // 140eac790
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long NiTArray_SetSize_3e360(clib::NiTArray<void>* self, unsigned int newCount);  // 140f3e360
 extern "C" char DAT_141a512e0[];
 extern "C" char DAT_141a512c0[];
@@ -140,9 +137,7 @@ struct NiUnionBV_140f3dab0 : NiBoundingVolume_140f3dab0 {
     uint32_t m_uiPad24;
 
     static void* operator new(size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p, size_t size) { ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p, size); }
 
@@ -325,9 +320,7 @@ void* NiUnionBV::CreateChildSnapshot() {
     unsigned int index;  // src: GUESS (medium)
     NiUnionBV* entry;  // src: GUESS (medium)
     NiUnionBV* mem;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    mem = (NiUnionBV*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    mem = (NiUnionBV*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     index = 0;
     if (mem)
         entry = mem->Construct();  // src: GUESS (low)

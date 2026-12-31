@@ -11,8 +11,6 @@ extern "C" void** DAT_143204d20;
 extern "C" char* DAT_143204d30;
 extern "C" void** DAT_143204d38;
 extern "C" char* DAT_143204d48;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418eee4c[];
 extern "C" char DAT_1418eee58[];
@@ -66,9 +64,7 @@ extern "C" long long sub_14057c1b0(unsigned int code /* src: GUESS (medium) */) 
             rec.a = 0;
         }
         if (ownedText) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate((void*)ownedText, false);
+            MemoryManager::Instance().Deallocate((void*)ownedText, false);
         }
     }
     return result;

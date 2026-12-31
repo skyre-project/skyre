@@ -36,11 +36,8 @@ struct Struct_1408bb330_obj {
 };
 static_assert(sizeof(Struct_1408bb330_obj) == 0xD8, "Struct_1408bb330_obj layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" CombatAimController* CombatAimController_ctor_09ee0(CombatAimController* a, void* b, int c);  // 140809ee0
 // 140809ee0
 namespace {
@@ -109,9 +106,7 @@ char* CombatBehaviorFaceAngle::Construct_1408bb330(float value /* src: GUESS (me
     SKD_FN(1408bb330);
     CombatBehaviorFaceAngle* handle /* src: GUESS (medium) */ = this;
     handle->aimController = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140809ee0* mem = (Struct_140809ee0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+    Struct_140809ee0* mem = (Struct_140809ee0*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     CombatAimController* newRef;  // src: GUESS (medium) [retyped newRef -> CombatAimController: GUESS (confidence: medium), read off the code]
     if (mem)
         newRef = CombatAimController_ctor_09ee0((CombatAimController*)mem, curObj(), 2);

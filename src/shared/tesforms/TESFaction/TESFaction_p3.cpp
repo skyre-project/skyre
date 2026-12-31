@@ -114,8 +114,6 @@ struct Struct_1403b51a0_created {
 static_assert(sizeof(Struct_1403b51a0_created) == 0x30, "Struct_1403b51a0_created layout");
 }
 extern "C" void* DAT_143275ae0;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_TESDataHandler_formArrays_data_el.h"
@@ -123,7 +121,6 @@ struct ProcessLists;
 struct BSStringPool__Entry;
 extern "C" char DAT_14209c660[];
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTHashMap_Insert_b5e30(void* table, void* key, void* val, void* out);  // 1403b5e30
 extern "C" void BSTHashMap_TESNPC_const_unsigned_int_dtor(void* table);  // 1403b6080
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c: operator delete
@@ -389,8 +386,7 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
         return;
     }
     if (table == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1403b51a0_created* created = (Struct_1403b51a0_created*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        Struct_1403b51a0_created* created = (Struct_1403b51a0_created*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         Struct_1403b51a0_created* newTable = nullptr;  // src: GUESS (medium)
         if (created != nullptr) {
             (*(unsigned long long*)&created->capacityAndFree) = 0;
@@ -415,8 +411,7 @@ void TESFaction::ModCrimeGoldValue(TESBoundObject* key, int delta) {
     if (!key) return;
     FactionCrimeGoldRecord* crimeMap = this->crimeGoldMap;  // src: GUESS (medium) map stored at this+0x50
     if (crimeMap == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1403b51a0_created* newMap = (Struct_1403b51a0_created*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) freshly allocated map
+        Struct_1403b51a0_created* newMap = (Struct_1403b51a0_created*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) freshly allocated map
         if (newMap) {
             (*(unsigned long long*)&newMap->capacityAndFree) = 0;
             newMap->lastFreeIndex = 0;
@@ -564,9 +559,7 @@ void TESFaction::AddRankDataAtIndex(int index /* src: GUESS (medium) */, void** 
                 goto LABEL_7;
         }
         if (cur->item) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            node = (SimpleListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+            node = (SimpleListNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);
             pending = (void**)node;
             if (node) {
                 node->item = cur->item;
@@ -586,9 +579,7 @@ void TESFaction::AddRankDataAtIndex(int index /* src: GUESS (medium) */, void** 
     } else {
     LABEL_16:
         if (head->item) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            newHead = (SimpleListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+            newHead = (SimpleListNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);
             pending = (void**)newHead;
             newNode = newHead;
             if (newHead) {

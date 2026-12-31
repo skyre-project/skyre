@@ -20,8 +20,6 @@ struct Struct_AddQuad_ret {
 struct BGSMoviePlayer;
 
 extern "C" BGSMoviePlayer* DAT_1433508d0;  // renderer / display-info object
-extern "C" MemoryManager DAT_14369a810;
-extern "C" unsigned DAT_14369ac98;
 extern "C" char DAT_143331f40[];  // texture manager
 extern "C" char DAT_1420d3770[];
 extern "C" char DAT_1420d39b0[];
@@ -104,9 +102,7 @@ struct TiledMovie {
 static_assert(offsetof(TiledMovie, tileSize) == 0x34 && offsetof(TiledMovie, firstTexture) == 0x70, "retail layout");
 
 __forceinline MemoryManager* Memory() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
+    return &MemoryManager::Instance();
 }
 
 __forceinline TiledMovie* New(unsigned int width, unsigned int height, int bytesPerPixel, unsigned int tileSize) {

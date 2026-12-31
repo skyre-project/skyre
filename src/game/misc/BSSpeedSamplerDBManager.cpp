@@ -216,13 +216,10 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char DAT_1420c5cb8[];
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_14326fb98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(dllimport) int atoi(const char*);
 extern "C" char BSTScatterTable_InsertOrAssign_ddb40(Map* a1, long long* a2, volatile long** a3, void* a4);
 extern "C" Rec* sub_140c42530(void* self);
 extern "C" void sub_140c42590(void* self, void* stream);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char* BSTArrayBase_ctor(char* a);
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
@@ -398,10 +395,7 @@ BSISpeedSamplerDB* BSSpeedSamplerDBManager::Construct() {
             unsigned int i = 0;  // src: GUESS (medium)
             if (count != 0) {
                 do {
-                    if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    }
-                    Opaque_140bdd260_mem* mem = (Opaque_140bdd260_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+                    Opaque_140bdd260_mem* mem = (Opaque_140bdd260_mem*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
                     Rec* newRec = mem ? sub_140c42530(mem) : nullptr;  // src: GUESS (medium)
                     volatile long* newPtr = (volatile long*)newRec;  // src: GUESS (medium)
                     if (newPtr != curRec) {

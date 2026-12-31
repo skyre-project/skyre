@@ -196,15 +196,12 @@ static_assert(sizeof(Struct_14122d770_scrap) == 0x20, "Struct_14122d770_scrap la
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
 extern "C" void BSTArray_dtor_12bf0(int* self);  // 141212bf0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char vtbl_141ac8ff0[];
 extern "C" char vtbl_141ac9060[];
 extern "C" char vtbl_141ac9088[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 extern "C" char DAT_141ac8ff0[];
 extern "C" char DAT_141ac9060[];
@@ -332,9 +329,7 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Construct(
   this->path = nullptr;
   this->normalizedPathSpeed = 0x3F800000;
   // lazy one-time init of the memory manager guard
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-  newChild = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2F8, 0, false);
+  newChild = (char*)MemoryManager::Instance().Allocate(0x2F8, 0, false);
   if (newChild) {
     *(unsigned*)newChild = 0;
     ((Struct_14122d340_newChild*)newChild)->capacityFlags = 0x80000000;

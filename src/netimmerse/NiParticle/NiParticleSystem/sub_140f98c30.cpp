@@ -11,12 +11,9 @@ struct MemoryManager;
 struct NiCloningProcess;
 struct NiParticleSystem;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long NiParticleSystem_CopyMembers(NiParticleSystem* src, void* dst, NiCloningProcess* a3);  // 140f98d00
 extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* self);  // 140f99cb0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
@@ -36,9 +33,7 @@ struct AllocObj_198 {
     char data[0x198];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}

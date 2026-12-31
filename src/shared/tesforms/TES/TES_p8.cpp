@@ -1019,9 +1019,7 @@ void* TES::InitGlobalFixedString() {
     SKD_FN(14025beb0);
     try {
         // Run the MemoryManager one-time init (MemoryManager::OneTimeInit) unless the once-flag is already 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14025beb0_block* block = (Opaque_14025beb0_block*)(((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 8, 0, false));  // src: GUESS (medium)
+        Opaque_14025beb0_block* block = (Opaque_14025beb0_block*)(MemoryManager::Instance().Allocate(8, 0, false));  // src: GUESS (medium)
         if (block) {
             // Construct the string into the new 8-byte block (detail::BSFixedString::ctor8) and cache it globally.
             block = (Opaque_14025beb0_block*)(BSFixedString_ctor_b0f90((char**)block, str_ASH));  // src: GUESS (low)
@@ -1187,9 +1185,7 @@ unsigned long long TES::InitExteriorBuffer() {
     MemoryManager* self = (MemoryManager*)this;
     Opaque_1401a7e90_oldTable* oldTable = (Opaque_1401a7e90_oldTable*)(*(char**)&self->heapsByContext[23]);  // src: GUESS (high) (table at +0xd0 is freed below)
     if (oldTable) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, 0);
+        MemoryManager::Instance().Deallocate(oldTable, 0);
     }
     int capacity = (*(int*)&g_TES_index);  // src: GUESS (medium) (global slot count)
     int slotLimit = uGridsToLoad_General;  // src: GUESS (low) (base value for the n*(n+2)+1 formula)
@@ -1200,9 +1196,7 @@ unsigned long long TES::InitExteriorBuffer() {
     unsigned long long hi;
     unsigned long long lo = _umul128(8ULL, (unsigned long long)(long long)capacity, &hi);
     u64 allocSize = hi ? ~0ULL : lo;  // src: GUESS (medium) (saturates on overflow)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    (*(char**)&self->heapsByContext[23]) = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);
+    (*(char**)&self->heapsByContext[23]) = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);
     unsigned idx = 0;  // src: GUESS (high) (loop counter over slots)
     while (idx < (unsigned)(*(int*)&g_TES_index)) {
         ((unsigned long long*)(*(char**)&self->heapsByContext[23]))[idx] = 0;

@@ -125,10 +125,7 @@ static_assert(sizeof(Struct_140890ac0_src) == 0x160, "Struct_140890ac0_src layou
 }
 extern "C" void CombatPath_dtor_d8c20(void* self);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  // 1408e4d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 struct Struct_1408dc9d0;
@@ -288,9 +285,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
     char* prevRequest;  // src: GUESS (medium)  current value of this+0x38
 
     // one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    request = (Struct_140890990_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x170, 0, 0);  // src: GUESS (low)
+    request = (Struct_140890990_request*)MemoryManager::Instance().Allocate(0x170, 0, 0);  // src: GUESS (low)
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
         request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
@@ -326,9 +321,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
 void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
     SKD_FN(140890ac0);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140890ac0_copy* copy = (Struct_140890ac0_copy*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x170, 0, false);  // src: GUESS (medium)
+        Struct_140890ac0_copy* copy = (Struct_140890ac0_copy*)MemoryManager::Instance().Allocate(0x170, 0, false);  // src: GUESS (medium)
         if (copy) {
             Struct_140890ac0_src* src = (Struct_140890ac0_src*)this->request;  // src: GUESS (medium)
             PathingRequest_ctor_e32b0(copy, src);  // src: GUESS (low)

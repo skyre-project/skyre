@@ -15,15 +15,11 @@ struct Struct_141010470_owner {
 };
 static_assert(sizeof(Struct_141010470_owner) == 0x68, "Struct_141010470_owner layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // Forwards to MemoryManager::Deallocate (known name from the call-name list).
 extern "C" void sub_141010470(Opaque_141010470_ctx* ctx /* src: GUESS (low) */, Struct_141010470_owner* owner /* src: GUESS (medium) */) {
     char* handle = (char*)owner->buffer;  // src: GUESS (medium)
     ((void (*)(void*))(*(IUnknown_vtbl**)handle)->Release)(handle);
     // Guard value 2 means the MemoryManager singleton is already initialised.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(owner, false);
+    MemoryManager::Instance().Deallocate(owner, false);
 }

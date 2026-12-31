@@ -35,11 +35,8 @@ static_assert(sizeof(Struct_1402cf380_obj) == 0x48, "Struct_1402cf380_obj layout
 struct Opaque_1402cf380_ok;
 
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char* DAT_1431df298;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -63,9 +60,7 @@ struct ListNode {
     ListNode* next;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

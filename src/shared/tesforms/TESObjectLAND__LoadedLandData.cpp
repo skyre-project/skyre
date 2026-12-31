@@ -58,14 +58,11 @@ struct Struct_1402b3ce0_info2 {
 };
 static_assert(sizeof(Struct_1402b3ce0_info2) == 0xBE0, "Struct_1402b3ce0_info2 layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" BGSTextureSet* BGSTextureSet_ctor(char* self);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 extern "C" void BGSTextureSet_SetBGSTextureFilename(char* self, int idx, void* v);
 extern "C" void** TESLandTexture_ctor(void** self);
 extern "C" TESForm* BGSDefaultObjectManager_func();
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431def00;
 extern "C" char* DAT_1431def08;
 extern "C" short* DAT_1431dee98;
@@ -88,9 +85,7 @@ struct TagScope {
     __forceinline ~TagScope() { tls_memContext = old; }
 };
 __forceinline void* mmAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 }
 extern "C" clib::BSSpinLock DAT_1431def18;

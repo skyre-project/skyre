@@ -66,7 +66,6 @@ struct Struct_1414bc550_self {
 static_assert(sizeof(Struct_1414bc550_self) == 0xA0, "Struct_1414bc550_self layout");
 }
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* BSScript_Object_GetHandle(BSScript__Object* self);  // 14148e250
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -75,8 +74,6 @@ extern "C" unsigned int BSScript_Object_Reset(void* self, unsigned int delta);  
 extern "C" void BSScript_Object_UnlockForReset(void* self);  // 14148f3f0
 extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(void* self);  // 1409bffc0
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420bca24[];
 
 namespace {
@@ -110,9 +107,7 @@ extern "C" char sub_1414bc550(Struct_1414bc550_self* self /* src: GUESS (medium)
     spanPair = 0;
     spanFlags = 0;
     slot0 = g_ObjectBindPolicy_DispatchEvent_data;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    slot1 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    slot1 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     slot2 = nullptr;
     int initOut = 0;  // src: GUESS (low) (out-param of 141488850)
     char* const objBuf = obj;  // src: GUESS (medium) (request object base)

@@ -16,16 +16,12 @@ static_assert(sizeof(Struct_1415c35b0_obj) == 0x80, "Struct_1415c35b0_obj layout
 }
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 __forceinline void release_str(const char** strRef /* src: GUESS (medium) */) {
     char* str = (char*)*strRef;  // src: GUESS (medium)
     if (str) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(str, 0);
+        MemoryManager::Instance().Deallocate(str, 0);
         *strRef = nullptr;
     }
 }

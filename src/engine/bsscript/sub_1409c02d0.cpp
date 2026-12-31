@@ -75,8 +75,6 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" bool SkyrimScript_ConvertPropertyFunctor_ConvertSimpleValueToVar(PropertyBindContext* context, void* value, uint64_t type, void** property, bool isElement, Variant* result);  // 1409c0dc0
 extern "C" void BSTScatterTable_Insert_bf8f0(void* a1, void** a2, Variant* a3, void* a4);  // 1409bf8f0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
@@ -181,10 +179,7 @@ struct ArrayPtr {
         volatile long* cur = p;
         if (cur && _InterlockedExchangeAdd(cur, -1) == 1) {
             BSScript_Array_dtor((long long)cur);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate((void*)cur, false);
+            MemoryManager::Instance().Deallocate((void*)cur, false);
         }
     }
 };

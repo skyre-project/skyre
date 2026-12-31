@@ -71,11 +71,8 @@ struct Struct_1403f7bf0_node {
 };
 static_assert(sizeof(Struct_1403f7bf0_node) == 0x18, "Struct_1403f7bf0_node layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141864db8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50(char* a, char* b, char* c);  // 14105cd50
 namespace {

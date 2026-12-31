@@ -53,7 +53,6 @@ struct Struct_1404d0ad0_list {
 };
 static_assert(sizeof(Struct_1404d0ad0_list) == 0x18, "Struct_1404d0ad0_list layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* obj /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" void* BSTaskletManager_QInstance(void);  // 140ec3870
@@ -67,8 +66,6 @@ extern "C" char DAT_1420b329c[];
 extern "C" char DAT_1420b32a0[];
 extern "C" char DAT_1420b32a4[];
 extern "C" void* DAT_1421a05a8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
@@ -94,9 +91,7 @@ struct ArrPair {
 struct Listener1 {
     void* vtbl;
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Listener1() : vtbl(vtbl_1418dbc78) {}
@@ -105,9 +100,7 @@ struct Listener1 {
 struct Listener2 {
     void* vtbl;
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Listener2() : vtbl(vtbl_1418dbc98) {}

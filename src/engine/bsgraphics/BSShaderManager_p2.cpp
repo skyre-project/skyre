@@ -31,7 +31,6 @@ struct Opaque_1414ea2d0_slot;
 extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" long long NiPointer_BSShaderAccumulator_dtor(volatile long** refHolder);  // 140202350
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" int NiStream_RegisterLoader(const char* name, void* createFn);  // 140ee5570
 extern "C" void* BSIStream_ctor_e46b0(void* self, const char* name, void* a3);  // 140fe46b0
@@ -96,8 +95,6 @@ extern "C" char* BSPSysSimpleColorModifier_Create();  // 14157db30
 extern "C" void* BSPSysLODModifier_Create();  // 14157e380
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void* vtbl_1417e16e8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned char DAT_1433d3d10;
 extern "C" void* DAT_1432309e0;
 extern "C" char DAT_1433d4070[];
@@ -268,10 +265,7 @@ struct RefPtr {
 };
 
 __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 template <size_t Sz, void* (*Ctor)(void*)>
@@ -549,9 +543,7 @@ Struct_14037bca0* BSShaderManager::Reinitialize(void* owner__p) {
         if (slotObj)
             slotObj->ResetShadowLights();
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    pooled = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x220, 0, false);  // src: GUESS (low)
+    pooled = MemoryManager::Instance().Allocate(0x220, 0, false);  // src: GUESS (low)
     if (pooled) {
         pooled = ImageSpaceManager_ctor(pooled);  // src: GUESS (low)
         newSingleton = (Struct_1414eb110*)pooled;

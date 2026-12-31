@@ -25,8 +25,6 @@ extern "C" const char* DAT_1420abeb8;
 extern "C" char DAT_14183e600[];
 extern "C" char DAT_141b58020[];
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
 extern "C" void ExtraCannotWear_ctor(void* list, bool set);  // 1401604f0
@@ -104,9 +102,7 @@ extern "C" void sub_140a00040(BSScript__Internal__VirtualMachine* self /* src: G
         SendHUDMessage_ShowHUDMessage(msgText, 0, true);
         sub_1407481c0(g_pPlayer);
         if (msgPtr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(msgPtr, false);
+            MemoryManager::Instance().Deallocate(msgPtr, false);
         }
     }
 }

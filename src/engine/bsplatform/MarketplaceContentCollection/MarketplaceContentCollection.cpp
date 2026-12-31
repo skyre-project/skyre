@@ -77,10 +77,7 @@ extern "C" bool MarketplaceContentCollection_TryActivateContent(void* self);  //
 extern "C" void MarketplaceContentCollection_dtor_bfad0(char* self) noexcept;  // 1415bfad0
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Tmp17 {
     char d[0x100];
@@ -377,9 +374,7 @@ long long MarketplaceContentCollection::GetString(char* dst__p /* src: GUESS (me
     bufVal = (long long)dst->data;
     ok = 1;
     if (!cap) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        bufVal = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
+        bufVal = (long long)MemoryManager::Instance().Allocate(1, 0, 0);
         *(long long*)&dst->data = bufVal;
         cap = bufVal != 0;
         dst->capacity = cap;
@@ -418,9 +413,7 @@ LABEL_22:
 
 LABEL_26:
     if (oldBuf != (char*)bufVal && oldBuf) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
+        MemoryManager::Instance().Deallocate(oldBuf, 0);
     }
     return 0;
 }

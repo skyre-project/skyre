@@ -121,7 +121,6 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void CreditsMenu_SendCreditsText(void* self, void* a2, void* path);  // 140929910
 extern "C" void CreditsMenu_AppendTextFileToHtml(void* self, void* sinkA, void* sinkB, void* path);  // 140929a80
 extern "C" void SendUIMessage_On_5ab50();  // 14095ab50
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
@@ -141,8 +140,6 @@ extern "C" void* DAT_1420bab48;
 extern "C" void* DAT_14219e540;
 extern "C" int DAT_14219e548;
 extern "C" char* DAT_1421a05c0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
@@ -155,10 +152,7 @@ struct MsgItem {
     uint8_t pad19[7];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p, size_t sz) noexcept {

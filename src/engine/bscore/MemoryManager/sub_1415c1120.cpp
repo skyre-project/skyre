@@ -24,12 +24,9 @@ extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30: src: G
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(void* cb, void* key, void* src, void* prio);  // 14012af60: src: GUESS (low)
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: src: GUESS (low)
 extern "C" long long* BSStringPool_Intern(Opaque_1415c0ed0_ctx* a1, long long** a2);  // src: GUESS (low)
 extern "C" void MemoryManager_Shutdown_c1290();  // 1415c1290: MemoryManager_Shutdown
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369ae90;
 extern "C" char DAT_141b58078[];
 extern "C" char* DAT_14369ad48;
@@ -48,9 +45,7 @@ struct FnGuard {
 
 extern "C" void sub_1415c1120(void) {
     MemoryManager_Shutdown_c1290();
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1415c1120* heapBlock = (Struct_1415c1120*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+    Struct_1415c1120* heapBlock = (Struct_1415c1120*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
     Struct_1415c1120* prioSlot = heapBlock;  // src: GUESS (medium)
     if (heapBlock) {
         heapBlock->begin = 0;
@@ -72,9 +67,7 @@ extern "C" void sub_1415c1120(void) {
     void** volatile funcHold = funcObj;  // src: GUESS (low)
     *(int*)&prioSlot = 2;
     unsigned int keyVal = 0xF;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* volatile cbAlloc = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    void* volatile cbAlloc = MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     Struct_1415c1120_newHandler* newHandler;  // src: GUESS (medium)
     if (cbAlloc) {
         newHandler = (Struct_1415c1120_newHandler*)MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(cbAlloc, &keyVal, funcObj, &prioSlot);

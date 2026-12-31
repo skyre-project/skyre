@@ -41,13 +41,10 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_141865168[];
 extern "C" int DAT_143337a80;
 extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, bhkConstraint* b, long long c);  // 141091ca0
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_143337a68;
 extern "C" char DAT_141864f78[];
 namespace {
@@ -59,7 +56,6 @@ struct TagScope {
 };
 }
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141865138[];
 namespace {
@@ -140,9 +136,7 @@ bhkPrismaticConstraint* bhkPrismaticConstraint::CreateClone(long long resolveArg
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium)
     TagScope tag((int*)&tlsBlock->memContext);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkPrismaticConstraint* clone = (bhkPrismaticConstraint*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    bhkPrismaticConstraint* clone = (bhkPrismaticConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (clone) {
         clone->Construct();
         clone->serializable = nullptr;
@@ -167,9 +161,7 @@ bhkSerializable* bhkPrismaticConstraint::GetOrCreateCinfo(bool* outIsNull /* src
     u64 cachedSerializable = (u64)this->serializable;  // src: GUESS (medium)
     *outIsNull = cachedSerializable == 0;
     if (!cachedSerializable) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         Struct_141092e30_cinfo* cinfo = (Struct_141092e30_cinfo*)heap->Allocate(0x28, 0x10);  // src: GUESS (medium)
         cinfo->unk08 = 0;
         cinfo->unk10 = 1;
@@ -197,9 +189,7 @@ void bhkPrismaticConstraint::KillCinfo(bool doRelease /* src: GUESS (medium) */)
         if (serial) {
             char* obj = (char*)serial - 8;  // src: GUESS (medium)
             ((PolymorphicObject*)obj)->DeletingDtor(0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate((u64)obj);
             this->serializable = nullptr;
         }
@@ -239,10 +229,8 @@ bhkPrismaticConstraint* bhkPrismaticConstraint::Create_141092c60() {
     TagScope_141092c60 tag(tagSlot);
 
     // one-time init guard for the allocator (state 2 = ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    void** object = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    void** object = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (object) {
         bhkRefObject_ctor((bhkRefObject*)object);  // src: GUESS (low)
         object[3] = 0;
@@ -264,9 +252,7 @@ bhkPrismaticConstraint* bhkPrismaticConstraint::Create_141093030() {
     SKD_FN(141093030);
     TagScope_141093030 tag(0x32);
     // One-time init of the memory manager, guarded by a sentinel value of 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConstraint* constraint = (bhkConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    bhkConstraint* constraint = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (constraint) {
         constraint->Construct();  // src: GUESS (low)
         ((void**)constraint)[3] = 0;

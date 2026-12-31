@@ -301,9 +301,7 @@ struct Obj100 {
     RefObj* fieldF8;
 
     static __forceinline void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void* p) noexcept {
         MovementParameters_delete(p, 0);
@@ -326,9 +324,7 @@ struct MovementParameters_tu {
     int pad24;
 
     static __forceinline void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void* p) noexcept {
         MovementParameters_delete(p, 0);
@@ -395,9 +391,7 @@ struct AllocTagScope {
 };
 
 __forceinline void* Allocate(size_t bytes) {
-    if (*(volatile int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    return MemoryManager::Instance().Allocate(bytes, 0, false);
 }
 
 __forceinline float RandomBetween(float least, float most) {

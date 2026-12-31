@@ -19,10 +19,7 @@ extern "C" int DAT_1433378c8;
 extern "C" int DAT_1433378e0;
 extern "C" int DAT_143338878;
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -70,10 +67,8 @@ bhkConvexTranslateShape* bhkConvexTranslateShape::Create_1410ad850() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8);  // src: GUESS (medium)
     // Tag the thread-local block while allocating; restored by the guard's destructor.
     TagScope tagGuard((int*)&tlsBlock->memContext, 0x35);  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager allocation of 0x28 bytes.
-    bhkConvexTranslateShape* block = (bhkConvexTranslateShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkConvexTranslateShape* block = (bhkConvexTranslateShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (block)
         block = block->Construct();  // src: GUESS (low)
     return block;  // src: GUESS (low)
@@ -85,9 +80,7 @@ bhkConvexTranslateShape* bhkConvexTranslateShape::Create_1410ad850() {
 bhkConvexTranslateShape* bhkConvexTranslateShape::Allocate() {
     SKD_FN(1410ae000);
     TagScope_1410ae000 tagScope(0x35);  // src: GUESS (medium) sets the allocation tag for the scope
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConvexTranslateShape* block = (bhkConvexTranslateShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(bhkConvexTranslateShape), 0, false);  // src: GUESS (medium) raw storage for the object
+    bhkConvexTranslateShape* block = (bhkConvexTranslateShape*)MemoryManager::Instance().Allocate(sizeof(bhkConvexTranslateShape), 0, false);  // src: GUESS (medium) raw storage for the object
     if (block)
         block = block->Construct();  // src: GUESS (low) post-init of the new object
     return block;  // src: GUESS (low)

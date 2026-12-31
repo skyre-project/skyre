@@ -249,9 +249,6 @@ struct Struct_14038bca0_list {
 };
 static_assert(sizeof(Struct_14038bca0_list) == 0x10, "Struct_14038bca0_list layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BGSBodyPart_TestHavokLayer(void* p);  // 14038aeb0
 namespace {
 // Struct_14038bf90_hold: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -467,9 +464,7 @@ void BGSBodyPartData::CollectFlaggedParts(Struct_14038bca0* list__p) {
             if (part && (part->flags & 2) != 0) {
                 if (list->item) {
                     // One-time init of the MM heap before the first node allocation.
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    long long* node = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                    long long* node = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                     if (node) {
                         *node = list->item;
                         node[1] = 0;
@@ -600,9 +595,7 @@ BGSBodyPartData* BGSBodyPartData::GenerateDefaultBodyPartData() {
     BGSBodyPartData_pDefaultBodyPartData = RTDynamicCast_a97da(defaultForm, 0, TESForm_TypeDescriptor, BGSBodyPartData_TypeDescriptor, 0);
     if (!BGSBodyPartData_pDefaultBodyPartData) {
         // one-time init of the allocator before first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSBodyPartData* mem = (BGSBodyPartData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte allocation
+        BGSBodyPartData* mem = (BGSBodyPartData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte allocation
         BGSBodyPartData* defaultBodyPart;  // src: GUESS (medium) newly constructed DefaultBodyPartData
         if (mem)
             defaultBodyPart = mem->Construct();
@@ -619,9 +612,7 @@ BGSBodyPartData* BGSBodyPartData::GenerateDefaultBodyPartData() {
     BGSBodyPartData_pPlayerBodyPartData = playerBodyPart;
     if (!playerBodyPart) {
         // one-time init of the allocator before first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSBodyPartData* mem = (BGSBodyPartData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte allocation
+        BGSBodyPartData* mem = (BGSBodyPartData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte allocation
         BGSBodyPartData* newPlayerBodyPart;  // src: GUESS (medium) newly constructed PlayerBodyPartData
         if (mem)
             newPlayerBodyPart = mem->Construct();

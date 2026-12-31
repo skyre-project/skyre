@@ -10,8 +10,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void EmptyFunction_94290(void*, void*);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefObj {
@@ -44,10 +42,7 @@ struct Table_140293de0 {
     Entry* entries;
 
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     __forceinline void Clear() noexcept {
@@ -107,7 +102,6 @@ struct Table_14042f6b0 {
     unsigned count;
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
@@ -304,9 +298,7 @@ void Table::Rehash_1414cb380() {
     Entry_1414cb380* oldTable = self->table;
     unsigned newSize = oldSize ? oldSize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry_1414cb380* newTable = (Entry_1414cb380*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry_1414cb380) * newSize, 0, false);
+    Entry_1414cb380* newTable = (Entry_1414cb380*)MemoryManager::Instance().Allocate(sizeof(Entry_1414cb380) * newSize, 0, false);
 
     self->table = newTable;
     self->size = newSize;
@@ -357,8 +349,6 @@ void Table::Rehash_1414cb380() {
             }
             ++entry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }

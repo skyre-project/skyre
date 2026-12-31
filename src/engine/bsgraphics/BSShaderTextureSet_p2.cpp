@@ -9,13 +9,10 @@
 #include "types/BSShaderTextureSet.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141836258[];
 struct MemoryManager;
 extern "C" void* BSFixedString_ctor_9a7d0(void* p /* src: GUESS (low) (ctor callback argument) */);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void BSFixedString_Release(void*);
 extern "C" NiObject* NiObject_ctor(NiObject* self /* src: GUESS (medium) (object being initialised) */);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr /* src: GUESS (medium) (array base) */, unsigned long long size /* src: GUESS (high) (element size) */, unsigned long long count /* src: GUESS (high) (element count) */, void(__cdecl* ctor)(void*) /* src: GUESS (high) (element constructor) */, void(__cdecl* dtor)(void*) /* src: GUESS (high) (element destructor) */);
@@ -37,9 +34,7 @@ NiObject* BSShaderTextureSet::CreateObject() {
     unsigned int tlsSlotIndex = g_tls_index;  // src: GUESS (medium) (index into TLS array)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8);  // src: GUESS (medium) (per-thread block)
     TagScope tag((unsigned*)&tlsData->memContext, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSShaderTextureSet* textureSet = (BSShaderTextureSet*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (high) (0x58-byte allocation)
+    BSShaderTextureSet* textureSet = (BSShaderTextureSet*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (high) (0x58-byte allocation)
     BSShaderTextureSet* result = nullptr;  // src: GUESS (high) (null on allocation failure)
     if (textureSet) {
         NiObject_ctor(textureSet);

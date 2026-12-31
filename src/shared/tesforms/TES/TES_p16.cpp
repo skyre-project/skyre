@@ -58,7 +58,6 @@ static_assert(sizeof(Struct_1401aa880_e) == 0x18, "Struct_1401aa880_e layout");
 // Opaque_1401a1500_pl: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401a1500_pl;
 extern "C" {
-ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // known: MemoryManager::GetThreadScrapHeap
 void ScrapHeap_SetKeepPages(void*);
 void ScrapHeap_ClearKeepPages(void*);
 void BSWindModifier_SetWind(float, float);
@@ -96,8 +95,7 @@ struct ScopeGuard {
     ~ScopeGuard() { sub_140ebb440(b); }
 };
 static inline void* mmInst() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    return MemoryManager::Instance().GetThreadScrapHeap(0);
 }
 extern "C" {
 u64* GridCellArray_Get(void*, unsigned, unsigned);

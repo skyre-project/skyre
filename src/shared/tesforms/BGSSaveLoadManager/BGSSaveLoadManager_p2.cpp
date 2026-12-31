@@ -267,8 +267,6 @@ extern "C" void MemoryManager_CleanCompactingStore(MemoryManager* self, unsigned
 extern "C" void BSSaveDataRequest_SetField8(void* a, unsigned int b);  // 14159b420
 extern "C" void BSSaveDataRequest_SetIgnoreMissingContent(void* a, char b);  // 14159b440
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 // Struct_1406259e0_a2_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1406259e0_a2::unk00; class not known)
 struct Struct_1406259e0_a2_unk00 {
@@ -738,9 +736,7 @@ char BGSSaveLoadManager::FinalizePendingSave() {
     if (releasing)
         ((PolymorphicObject*)releasing)->DeletingDtor(1);
     mgr->saveLoadFile = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
+    MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), 0);
     return 1;
 }
 

@@ -23,8 +23,6 @@ static_assert(sizeof(Struct_140571400_a1) == 0x168, "Struct_140571400_a1 layout"
 struct VObj;
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1432049c0;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
 extern "C" void* ImageLoader_FindSlotByName(char* self, void* p);  // 140576d30
 extern "C" void sub_140576400(void* p);
@@ -101,9 +99,7 @@ extern "C" char sub_140571400(Struct_140571400_a1* menu /* src: GUESS (medium) *
                                                  (menu->rootType & 0x8f) == 8);
         const char* ownedName = sName.s;
         if (ownedName) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate((void*)ownedName, false);
+            MemoryManager::Instance().Deallocate((void*)ownedName, false);
         }
     }
     return result;

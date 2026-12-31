@@ -31,12 +31,9 @@ struct Struct_14040ffe0_unk50 {
 };
 static_assert(sizeof(Struct_14040ffe0_unk50) == 0x120, "Struct_14040ffe0_unk50 layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct BSCullingProcess;
 struct MemoryManager;
 extern "C" char DAT_141868af8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" unsigned char BSCullingProcess_ReserveObjectArray(BSCullingProcess* self);
 
 // sub_14040ffe0  name: Precipitation::OcclusionMapData::OcclusionMapData  // src: FO4_PDB (??0OcclusionMapData@Precipitation@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 8.4)
@@ -45,10 +42,8 @@ void** Precipitation__OcclusionMapData::OcclusionMapData() {
     clib::Precipitation__OcclusionMapData* holder /* src: GUESS (medium) */ = (clib::Precipitation__OcclusionMapData*)this;
     holder->camera = 0;
     holder->accumulator = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // +0x40 slot: NiCamera allocated and refcounted
-    NiCamera* camera = (NiCamera*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x188, 0, false);  // src: GUESS (medium)
+    NiCamera* camera = (NiCamera*)MemoryManager::Instance().Allocate(0x188, 0, false);  // src: GUESS (medium)
     if (camera)
         camera = camera->Construct();
     NiRefObject* oldCamera = (NiRefObject*)holder->camera;  // src: GUESS (medium)
@@ -59,10 +54,8 @@ void** Precipitation__OcclusionMapData::OcclusionMapData() {
         if (oldCamera && _InterlockedExchangeAdd((volatile long*)&oldCamera->_refCount, -1) == 1)
             oldCamera->DeleteThis();
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // +0x48 slot: BSShaderAccumulator (ctor = sub_14151dea0)
-    BSShaderAccumulator* accumulator = (BSShaderAccumulator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, false);  // src: GUESS (medium)
+    BSShaderAccumulator* accumulator = (BSShaderAccumulator*)MemoryManager::Instance().Allocate(0x180, 0, false);  // src: GUESS (medium)
     if (accumulator)
         accumulator = accumulator->Construct(0x63);
     NiRefObject* oldAccumulator = (NiRefObject*)holder->accumulator;  // src: GUESS (medium)
@@ -76,10 +69,8 @@ void** Precipitation__OcclusionMapData::OcclusionMapData() {
     ((Struct_14040ffe0_unk48*)holder->accumulator)->renderMode = 0x1C;
     *((char*)((Struct_14040ffe0_unk48*)holder->accumulator)->drawDecals) = 0;
     *((char*)((Struct_14040ffe0_unk48*)holder->accumulator)->drawBlendedDecals) = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // +0x50 slot: culling object, 0x30200 bytes, plain pointer (not refcounted)
-    BSGeometryListCullingProcess* mem = (BSGeometryListCullingProcess*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30200, 0, false);  // src: GUESS (medium)
+    BSGeometryListCullingProcess* mem = (BSGeometryListCullingProcess*)MemoryManager::Instance().Allocate(0x30200, 0, false);  // src: GUESS (medium)
     BSGeometryListCullingProcess* cullingProcess = mem;  // src: GUESS (medium)
     if (mem) {
         mem->Construct(0);

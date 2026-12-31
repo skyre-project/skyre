@@ -171,7 +171,6 @@ extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) no
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" char* BSSimpleList_Clear_21d10(char* self);  // 140221d10
 extern "C" long long sub_140222540(long long self, long long key);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiAVObject* NiObject_Clone_dc920(NiAVObject* self, void* x);  // 140edc920
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
@@ -180,8 +179,6 @@ extern "C" unsigned char DAT_1420cedf4;
 extern "C" char* DAT_14219ded8;
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 extern "C" long long DAT_1421a3f80;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct SubObj1 {
@@ -249,9 +246,7 @@ struct CloneDesc {
 struct Helper221d10 {
     char data[0x18];
     static void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Helper221d10() {

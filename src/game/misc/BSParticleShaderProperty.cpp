@@ -31,7 +31,6 @@ static_assert(sizeof(Struct_141532cb0_pendingData) == 0xF68, "Struct_141532cb0_p
 
 // Opaque_141532b80_oldBuffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141532b80_oldBuffer;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" BSShaderProperty* BSShaderProperty_ctor(char* self);  // 1414e7590
@@ -41,8 +40,6 @@ extern "C" void dtor_141533f80(void*);
 extern "C" char vtbl_141b42cd0[];
 extern "C" __m128* DAT_143435fd8;
 extern "C" unsigned int DAT_143435fe0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
@@ -182,10 +179,7 @@ struct FullObj : BSParticleShaderPropertyObj {
         {
             TagScope tag2(0x1A);  // src: GUESS (medium) allocation tag for the shared table
             if (!g_BSParticleShaderProperty_ptr) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                __m128* buf = (__m128*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x4E0, 0, false);  // src: GUESS (medium)
+                __m128* buf = (__m128*)MemoryManager::Instance().Allocate(0x4E0, 0, false);  // src: GUESS (medium)
                 g_BSParticleShaderProperty_ptr = buf;
                 unsigned int i = 0;  // src: GUESS (high) loop index over 0x4E entries
                 for (;;) {
@@ -309,9 +303,7 @@ void** BSParticleShaderProperty::Destruct() {
     }
     if (--(*(int*)&g_BSParticleShaderProperty_count) == 0) {
         Opaque_141532b80_oldBuffer* oldBuffer = (Opaque_141532b80_oldBuffer*)(*(void**)&g_BSParticleShaderProperty_ptr);  // src: GUESS (medium)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, false);
+        MemoryManager::Instance().Deallocate(oldBuffer, false);
         g_BSParticleShaderProperty_ptr = nullptr;
     }
     ReleaseRefCountedArray_339c0((clib::BSTArray<void>*)(self + 0x2A));
@@ -392,9 +384,7 @@ void* BSParticleShaderProperty::DeletingDtor(unsigned int deleteFlag /* src: GUE
     }
     if (!--(*(int*)&g_BSParticleShaderProperty_count)) {
         staticBuffer = (Opaque_141532b80_oldBuffer*)(*(void**)&g_BSParticleShaderProperty_ptr);
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(staticBuffer, false);
+        MemoryManager::Instance().Deallocate(staticBuffer, false);
         g_BSParticleShaderProperty_ptr = nullptr;
     }
     ReleaseRefCountedArray_339c0((clib::BSTArray<void>*)(&self->particleEmitters));

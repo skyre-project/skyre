@@ -18,10 +18,7 @@ static_assert(sizeof(Struct_1412ec3d0_castReq) == 0x88, "Struct_1412ec3d0_castRe
 
 extern "C" char desc_14217baf8[];
 extern "C" char desc_14218ecd0[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" bool BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
 extern "C" void* std_shared_ptr_ctor_eb860(void** self, void* object);  // 1412eb860
@@ -78,10 +75,7 @@ extern "C" void sub_1412ec3d0(unsigned long long key /* src: GUESS (medium) */, 
                 totalSize += *szBegin++;
             }
 
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            void* mem = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, totalSize, 0, false);
+            void* mem = MemoryManager::Instance().Allocate(totalSize, 0, false);
 
             SharedPtrVoid sp;
             std_shared_ptr_ctor_eb860((void**)&sp, mem);

@@ -1,5 +1,6 @@
 // BGSImpactManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSImpactManager.h
+#include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectCELL.h"
 #include "types/BGSImpactDataSet.h"
@@ -238,13 +239,9 @@ inline void release(char* o) {
     }
 }
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char PlayCollisionSound(BGSMaterialType* a, BGSMaterialType* b, void* c);  // 1406441d0
 extern "C" int DAT_143275610;
 extern "C" unsigned int DAT_1420b56f8;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char PlayOneShot(void*, void*, long long, long long, unsigned char);  // 140644270
 extern "C" char BGSImpactManager_SoundHandlePool_PlayInstance(long long, void*, long long, long long);  // 140641920
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -645,9 +642,7 @@ l20: {
     if (PlayCollisionSound((BGSMaterialType*)(matB /* src: GUESS (low) */), (BGSMaterialType*)(matA /* src: GUESS (low) */), keyPair) || ok /* src: GUESS (low) */) {
         if (mgr->head)
             goto l27;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        char* newHead = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+        char* newHead = (char*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
         mgr->head = newHead;
         if (newHead) {
             *(char**)newHead = newHead;
@@ -659,10 +654,8 @@ l20: {
     return BSEventNotifyControl::kContinue;
 }
 l27:
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     {
-        Struct_140642420_node* node = (Struct_140642420_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // new list node (src: GUESS (low))
+        Struct_140642420_node* node = (Struct_140642420_node*)MemoryManager::Instance().Allocate(0x20, 0, false);  // new list node (src: GUESS (low))
         if (node) {
             node->pairKey = pairKey;
             node->timestamp = nowTick;

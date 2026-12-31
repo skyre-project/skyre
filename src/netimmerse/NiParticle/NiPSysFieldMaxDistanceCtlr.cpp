@@ -65,11 +65,8 @@ struct Struct_140fb0220_candidate {
 };
 static_assert(sizeof(Struct_140fb0220_candidate) == 0x18, "Struct_140fb0220_candidate layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self /* src: GUESS (low) */);  // 140fc0d30
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a646d0[];
 namespace {
@@ -107,10 +104,8 @@ void** NiPSysFieldMaxDistanceCtlr::CreateClone(NiCloningProcess* initData /* src
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[slotIndex];  // src: GUESS (medium)
     int* tag = (int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tag);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** allocated;  // src: GUESS (medium)
-    void** alloc = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    void** alloc = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     allocated = alloc;
     if (alloc) {
         ::NiPSysModifierFloatCtlr_ctor(alloc);
@@ -187,9 +182,7 @@ NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::DeletingDtor(unsigned in
 NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::CreateObject() {
     SKD_FN(140fb0110);
     TagScope_140fb0110 tag;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) (allocated 0x60-byte NiPSysFieldMaxDistanceCtlr)
+    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (allocated 0x60-byte NiPSysFieldMaxDistanceCtlr)
     if (ctlr) {
         ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
         *ctlr = NiPSysFieldMaxDistanceCtlr_vftable;  // vtable pointer

@@ -13,10 +13,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418fd0d8[];
 
 namespace {
@@ -32,9 +29,7 @@ struct TagScope {
 
 extern "C" ActiveEffect* sub_1405e7e10(TESObjectREFR* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Struct_1405baa30* ctorArg3 /* src: GUESS (low) */) {
     TagScope tag(0x5F);  // src: GUESS (medium) — TLS alloc tag scope for this allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    WerewolfEffect* mem = (WerewolfEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (medium) — 0x90-byte effect object
+    WerewolfEffect* mem = (WerewolfEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium) — 0x90-byte effect object
     ActiveEffect* obj = nullptr;  // src: GUESS (medium) — result: constructed object or null
     if (mem) {
         mem->Construct(ctorArg1, ctorArg2, ctorArg3);

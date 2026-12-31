@@ -40,10 +40,7 @@ static_assert(sizeof(Struct_1404469c0_records) == 0x18, "Struct_1404469c0_record
 typedef unsigned long long u64;
 
 extern "C" char DAT_1420b0ea0[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long* ScrapHeap_Allocate(ScrapHeap* heap, unsigned long long size, unsigned long long align);  // 140cdf660
 
 // Init a sized record table at table+8: pow2>=16 capacity, heap alloc of 24*n, zero first qword per record.
@@ -60,9 +57,7 @@ extern "C" char* sub_1404469c0(clib::BSTScatterTable* table /* src: GUESS (mediu
     table->free = capacity;
     table->good = capacity;
     table->sentinel = g_BSTScatterTable_Init_data;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    recordBase->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    recordBase->scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(0);
     Struct_1404469c0_records* records = (Struct_1404469c0_records*)ScrapHeap_Allocate((ScrapHeap*)recordBase->scrapHeap, 0x18ULL * recordBase->count, 8);  // src: GUESS (medium)
     recordBase->entries = &records->key;
     if (records) {

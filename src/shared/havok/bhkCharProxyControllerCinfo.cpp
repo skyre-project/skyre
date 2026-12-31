@@ -19,8 +19,6 @@ struct DtorGuard {
 };
 }
 extern "C" char DAT_141820b98[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_1410970a0  name: bhkCharProxyControllerCinfo::bhkCharProxyControllerCinfo  // src: LE_MAP (??0bhkCharProxyControllerCinfo@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -71,10 +69,8 @@ bhkCharProxyControllerCinfo* bhkCharProxyControllerCinfo::DeletingDtor(int flags
         crt_global_delete(this, 0x140);
         return this;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::Deallocate
-    MemoryManager_Instance_cbuffer.Deallocate(this, true);
+    MemoryManager::Instance().Deallocate(this, true);
     return this;
 }
 

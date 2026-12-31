@@ -93,14 +93,11 @@ struct Struct_1402d6180_elemSlot {
 static_assert(sizeof(Struct_1402d6180_elemSlot) == 0x8, "Struct_1402d6180_elemSlot layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, size_t size, size_t count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, size_t size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void** NiPointer_ctor_7b040(void** self);  // 14017b040
 extern "C" long long NiSmartPointerRelease(volatile long** smartPtr);  // 140152030
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Obj_14021fa20 {
     void** vtbl;
@@ -248,8 +245,7 @@ void NiTObjectArray::Shrink() {
         if (bytesHi) bytesLo = ~0ull;
         unsigned long long allocSize = bytesLo + 8;  // src: GUESS (medium)
         if (allocSize < bytesLo) allocSize = ~0ull;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+        unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
         Obj_14021fa20** newArr;  // src: GUESS (medium)
         if (block) {
             *block = count;
@@ -322,8 +318,7 @@ void NiTObjectArray::Resize(unsigned int newCount) {
         unsigned long long allocBytes = dataBytes + 8;  // src: GUESS (medium)
         if (dataBytes > 0xfffffffffffffff7ull) allocBytes = ~0ull;
 
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        unsigned long long* header = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium)
+        unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (medium)
         if (header) {
             *header = elemCount;
             newData = (void**)(header + 1);

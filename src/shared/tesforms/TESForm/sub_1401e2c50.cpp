@@ -13,17 +13,13 @@ struct Struct_1401e2c50_slot {
 };
 static_assert(sizeof(Struct_1401e2c50_slot) == 0x8, "Struct_1401e2c50_slot layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401e2c50(Struct_1401e2c50_slot* slot /* src: GUESS (medium) */) {
     try {
         Opaque_1401e2c50_ptr* ptr = (Opaque_1401e2c50_ptr*)slot->unk00;  // src: GUESS (medium) held pointer being released
         if (ptr) {
             // lazy-init the memory manager singleton before releasing
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
             slot->unk00 = 0;
         }
     } catch (...) {

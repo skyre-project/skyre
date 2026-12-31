@@ -20,13 +20,10 @@ static_assert(sizeof(Struct_141562af0_node) == 0x18, "Struct_141562af0_node layo
 }
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct TagScope {
@@ -41,9 +38,7 @@ extern "C" unsigned int sub_141562af0(Struct_141562af0* list /* src: GUESS (low)
     // per-thread tag word (TLS slot DAT_14369a278 + 0x768); scope restores it on return
     unsigned* tag = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
     TagScope g(tag, 0x1C);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_141562af0_node* node = (Struct_141562af0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL, 0u, false);
+    Struct_141562af0_node* node = (Struct_141562af0_node*)MemoryManager::Instance().Allocate(0x18ULL, 0u, false);
     Struct_141562af0_node* newNode;  // src: GUESS (high) node or null
     if (node) {
         node->next = 0;

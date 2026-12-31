@@ -10,9 +10,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_143337858;
 extern "C" int DAT_14333acb0;
 extern "C" int DAT_1433388d8;
@@ -20,7 +18,6 @@ extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141a8d0d8[];
 struct MemoryManager;
 extern "C" char DAT_141a8d290[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -51,10 +48,8 @@ bhkPlaneShape* bhkPlaneShape::Create_1410b11d0() {
     // Tag the per-thread slot at +0x768 for the duration of the allocation; restored on exit.
     TagScope tagScope((unsigned*)(tlsBlock + 0x768));  // src: GUESS (medium)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    bhkShape* shape = (bhkShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkShape* shape = (bhkShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkShape* result = shape;  // src: GUESS (high)
     if (shape) {
         shape->Construct();
@@ -85,9 +80,7 @@ struct AllocTagScope1410b19f0 {
 struct NewObject1410b19f0 {
     unsigned char unk00[0x28];
     static void* operator new(unsigned long long size) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
     NewObject1410b19f0() {

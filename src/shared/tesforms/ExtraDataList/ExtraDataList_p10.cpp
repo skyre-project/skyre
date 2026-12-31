@@ -20,11 +20,8 @@
 #include "global_names.h"  // global names
 extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
 extern "C" char* ExtraGhost_ctor_81580(char* a, char* b);  // 140181580
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 struct TagScope {
@@ -52,16 +49,10 @@ struct LockScope {
 struct ExtraNode1F {
     char pad[0x18];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     __forceinline ExtraNode1F(unsigned char val) {
         ExtraGhost_ctor_81580((char*)this, (char*)(uintptr_t)val);
@@ -178,10 +169,7 @@ struct ExtraRefractionProperty {
     unsigned int pad;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -253,9 +241,8 @@ void ExtraDataList::SetLevelItemExtra(unsigned short payload /* src: GUESS (medi
     AutoLock lock(&this->_lock);  // list lock lives at +0x18
     ExtraLeveledItem* node = (ExtraLeveledItem*)((BSExtraData * (*)(void* self, int type)) BaseExtraList_GetExtraByType)(this, 0x2e);
     if (node == 0) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         void* volatile spill;
-        Struct_140161dd0_newNode* newNode = (Struct_140161dd0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        Struct_140161dd0_newNode* newNode = (Struct_140161dd0_newNode*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         spill = newNode;
         if (newNode == 0) {
             this->Add(0);
@@ -304,9 +291,7 @@ void* ExtraDataList::UpdateDistantData(TESObjectLAND* arg /* src: GUESS (medium)
     BSExtraData* target = entry;  // src: GUESS (medium)
     if (arg) {
         if (!entry) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_140162550_created* created = (Opaque_140162550_created*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+            Opaque_140162550_created* created = (Opaque_140162550_created*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
             if (created)
                 target = (BSExtraData*)ExtraDistantData_ctor((char*)created);
             else
@@ -379,9 +364,7 @@ void* ExtraDataList::FindOrAddExtra(DialogueResponseEntry* value /* src: GUESS (
             found->infoGen = value;
             ret = found;
         } else {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            BSExtraData* newExtra = (BSExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+            BSExtraData* newExtra = (BSExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
             if (newExtra)
                 newExtra = (BSExtraData*)ExtraInfoGeneralTopic_ctor_81840((char*)newExtra, (char*)value);
             ret = (BSExtraData*)this->Add(newExtra);  // src: GUESS (low)
@@ -447,9 +430,7 @@ void* ExtraDataList::SetOriginalReferenceExtra(int* ahRef /* name src: FO4_PDB *
     if (alloc) {
         ((Struct_140164150_alloc*)alloc)->reference = *ahRef;
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ExtraOriginalReference* newAlloc = (ExtraOriginalReference*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        ExtraOriginalReference* newAlloc = (ExtraOriginalReference*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (newAlloc) {
             int refHandle = *ahRef;  // src: GUESS (medium)
             newAlloc->next = 0;

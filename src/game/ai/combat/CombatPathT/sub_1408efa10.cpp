@@ -22,16 +22,11 @@ struct Struct_1408efa10_previous {
 static_assert(sizeof(Struct_1408efa10_previous) == 0x10, "Struct_1408efa10_previous layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141968808[];
 
 extern "C" CombatPathingRequestStandard* sub_1408efa10(s64* slot /* src: GUESS (medium) */) {
     // one-time init guard for the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathingRequestStandard* standard = (CombatPathingRequestStandard*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x118, 0, false);  // src: GUESS (medium)
+    CombatPathingRequestStandard* standard = (CombatPathingRequestStandard*)MemoryManager::Instance().Allocate(0x118, 0, false);  // src: GUESS (medium)
     if (standard) {
         standard->Construct();
         (*(void**)standard) = CombatPathingRequestStandard_vftable;

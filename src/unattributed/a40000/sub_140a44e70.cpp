@@ -42,15 +42,12 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" float DAT_141b5bdb0;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct RefHold {
@@ -96,9 +93,7 @@ extern "C" char sub_140a44e70(volatile Struct_140a44e70_holder* holder /* src: G
         dirY = invMagnitude * forceY;
         dirZ = invMagnitude * forceZ;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    functor = (Struct_140a44e70_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+    functor = (Struct_140a44e70_functor*)MemoryManager::Instance().Allocate(0x30, 0, false);
     if (functor) {
         unsigned* srcId = refr->GetHandle(&outId);  // src: GUESS (low)
         functor->refCount = 0;

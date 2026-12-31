@@ -128,8 +128,6 @@ struct Vec64 {
 
 extern "C" char* DAT_1431e0138;
 extern "C" int DAT_1420d5024;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
@@ -137,7 +135,6 @@ extern "C" char vtbl_141ad1c88[];
 extern "C" char vtbl_141ad18c8[];
 extern "C" char vtbl_141ad1920[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* text);  // 141270690
@@ -391,9 +388,7 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
 
     resultHandle = res.handle;
     if (resultHandle != ~0ULL) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        uint64_t* mem = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);
+        uint64_t* mem = (uint64_t*)MemoryManager::Instance().Allocate(0x88, 0, false);
         temp_val = (long long)mem;
         if (mem) {
             BSAsyncRequestBase_ctor((void**)mem, (void**)&res);

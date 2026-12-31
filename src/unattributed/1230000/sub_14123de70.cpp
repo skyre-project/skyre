@@ -36,8 +36,6 @@ static_assert(sizeof(Struct_14123de70_self) == 0x28, "Struct_14123de70_self layo
 }
 
 extern "C" void EmptyFunction_3f970();  // 14123f970
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14123de70(Struct_14123de70_self* self /* src: GUESS (medium) */) {
     Struct_14123de70_entry* entry = (Struct_14123de70_entry*)self->entries;  // src: GUESS (medium) first entry of the 0x18-stride table
@@ -55,9 +53,7 @@ extern "C" void sub_14123de70(Struct_14123de70_self* self /* src: GUESS (medium)
             entry = (Struct_14123de70_entry*)self->entries;
         }
         // one-time init of the memory manager slot before releasing the table
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->freeIndex = 0;

@@ -35,8 +35,6 @@ extern "C" const char* DAT_1420abed0;
 extern "C" void* DAT_1431a42f8;
 extern "C" char* DAT_1431df300;
 extern "C" char* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct BSString {
@@ -47,9 +45,7 @@ struct BSString {
     __forceinline ~BSString() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
     __forceinline const char* c_str() const {

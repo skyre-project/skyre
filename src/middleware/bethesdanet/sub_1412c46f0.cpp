@@ -38,7 +38,6 @@ struct Struct_1412c46f0_a3 {
 static_assert(sizeof(Struct_1412c46f0_a3) == 0x40, "Struct_1412c46f0_a3 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
@@ -55,8 +54,6 @@ extern "C" char DAT_141adfc10[];
 extern "C" char DAT_141ae02a0[];
 extern "C" char DAT_141ad4928[];
 extern "C" char DAT_141adfc28[];
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412c46f0(Struct_1412c46f0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c46f0_a3* src /* src: GUESS (medium) */) {
@@ -103,9 +100,7 @@ extern "C" long long sub_1412c46f0(Struct_1412c46f0_a1* self /* src: GUESS (medi
         callbackPtr = nullptr;
         result = request[1];
         if (result != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* memory = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            char* memory = (char*)MemoryManager::Instance().Allocate(0x88, 0, false);
             void** asyncRequest;
             if (memory)
                 asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, request, (void**)src);

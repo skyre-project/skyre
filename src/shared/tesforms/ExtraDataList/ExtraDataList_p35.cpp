@@ -31,12 +31,9 @@ struct Struct_140163610_state {
 };
 static_assert(sizeof(Struct_140163610_state) == 0x12, "Struct_140163610_state layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock) throw(...);
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1417ea2d8[];
 namespace {
 struct LockGuard {
@@ -184,9 +181,7 @@ long long ExtraDataList::SetTerminalState_140163610(char flag /* src: GUESS (med
         record = (Struct_140163610_record*)state;
         if (flag) {
             if (!state) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ExtraTerminalState* newRecord = (ExtraTerminalState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+                ExtraTerminalState* newRecord = (ExtraTerminalState*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
                 if (newRecord) {
                     newRecord->next = 0;
                     *(void**)newRecord = ExtraTerminalState_vftable_2;

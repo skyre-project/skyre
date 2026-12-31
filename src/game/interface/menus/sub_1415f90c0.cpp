@@ -15,8 +15,6 @@ struct Struct_1415f90c0_msgList {
 static_assert(sizeof(Struct_1415f90c0_msgList) == 0x18, "Struct_1415f90c0_msgList layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369acd8;
 extern "C" char* DAT_14369acb8;
 #include <stdint.h>
@@ -25,16 +23,13 @@ struct MemoryManager;
 struct UI_DialogMessage;
 extern "C" char DAT_141b5a1e8[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void MessageMenu_SetupMessageBox(UI_DialogMessage* a, void* b, const char* c);  // 1415f8ca0
 extern "C" void* std_vector_EmplaceReallocate_2f9c0(void* p, void* q, void* r);  // 14012f9c0
 
 extern "C" UI_DialogMessage* sub_1415f90c0(void* first /* src: GUESS (low) */, void* second /* src: GUESS (low) */) {
     UI_DialogMessage* outSlot;  // src: GUESS (medium)
     UI_DialogMessage* dialogObj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_DialogMessage* dialog = (UI_DialogMessage*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xb0, 0, 0);  // src: GUESS (medium)
+    UI_DialogMessage* dialog = (UI_DialogMessage*)MemoryManager::Instance().Allocate(0xb0, 0, 0);  // src: GUESS (medium)
     if (dialog) {
         dialog->Construct();
         *(void**)dialog = UI_DialogMessage_vftable;

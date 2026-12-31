@@ -60,12 +60,9 @@ struct Struct_14157b890_slotPtr {
 static_assert(sizeof(Struct_14157b890_slotPtr) == 0x10, "Struct_14157b890_slotPtr layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141b4d330[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPoint3InterpController_CopyMembers(char* src /* src: GUESS (high) */, char* dst /* src: GUESS (high) */, char* arg2 /* src: GUESS (low) */);  // 140f97bc0
 namespace {
 struct TagScope {
@@ -119,9 +116,7 @@ NiObject* BSLightingShaderPropertyColorController::CreateClone(void* kCloning /*
     SKD_FN(14157b5b0);
     Opaque_14157b5b0_cloning* cloning = (Opaque_14157b5b0_cloning*)kCloning;
     TagScope g(0x3d);  // src: GUESS (low) RAII guard restoring the alloc tag on exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSLightingShaderPropertyColorController* allocated = (BSLightingShaderPropertyColorController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium) raw allocation
+    BSLightingShaderPropertyColorController* allocated = (BSLightingShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium) raw allocation
     BSLightingShaderPropertyColorController* result;  // src: GUESS (high) new object or null on failure
     if (allocated) {
         allocated->NiPoint3InterpController::Construct();
@@ -280,11 +275,9 @@ BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium)
     unsigned* tag = &base->memContext;  // src: GUESS (medium)
     TagScope_14157b7b0 guard(tag, 0x3D);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // allocate the 0x58-byte object from the memory manager
     BSLightingShaderPropertyColorController* obj =  // src: GUESS (low)
-        (BSLightingShaderPropertyColorController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (high)
+        (BSLightingShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high)
     BSLightingShaderPropertyColorController* r = obj;  // src: GUESS (high)
     if (obj) {
         obj->Construct();  // src: GUESS (low)

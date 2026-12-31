@@ -23,12 +23,9 @@ static_assert(sizeof(Struct_140ed2390_found) == 0x18, "Struct_140ed2390_found la
 }
 
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
 namespace {
 struct LockGuard {
@@ -54,8 +51,7 @@ struct Node {
     void* loc;
     unsigned pri;
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     Node() {
         next = 0;

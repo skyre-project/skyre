@@ -25,8 +25,6 @@ struct Struct_140920c30_record {
 static_assert(sizeof(Struct_140920c30_record) == 0x30, "Struct_140920c30_record layout");
 }
 struct BSStr;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141973c28[];
 extern "C" void* DAT_1420afe48;
 extern "C" void* DAT_1420abc90;
@@ -45,7 +43,6 @@ struct InventoryEntryData;
 struct MagicItem;
 struct MemoryManager;
 extern "C" void UIUtils_PlayMenuSound_92170(BGSSoundDescriptorForm* p1);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" long RefCountImpl_AddRef(void* self);
 extern "C" void* BSTSmartPointer_IMessageBoxCallback_assign(void* self, IMessageBoxCallback* v);
 extern "C" MagicItem* InventoryEntryData_GetEnchantment(InventoryEntryData* p);
@@ -63,9 +60,7 @@ long long CraftingSubMenus__SmithingMenu::ProcessCurrentRecord() {
     if (rangeSpan >= 1.0f && record->hasMaterials && (flag = record->hasPerk) != 0) {
         if (record->unk10) {
             // Lazy one-time init of the allocator state.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MessageBoxData* alloc = (MessageBoxData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) 0x50-byte message object
+            MessageBoxData* alloc = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) 0x50-byte message object
             MessageBoxData* message;  // src: GUESS (medium) message object built from alloc
             if (alloc)
                 message = alloc->Construct_1405821b0();
@@ -74,9 +69,7 @@ long long CraftingSubMenus__SmithingMenu::ProcessCurrentRecord() {
             BSString_Set_0d710(&message->bodyText, (const char*)sSmithingConfirm, 0);
             BSTArray_AppendStringSlot(&message->buttonText, sYes);
             BSTArray_AppendStringSlot(&message->buttonText, sNo);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            CraftingSubMenus__SmithingMenu__SmithingConfirmCallback* callback = (CraftingSubMenus__SmithingMenu__SmithingConfirmCallback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) callback object
+            CraftingSubMenus__SmithingMenu__SmithingConfirmCallback* callback = (CraftingSubMenus__SmithingMenu__SmithingConfirmCallback*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) callback object
             if (callback) {
                 callback->_refCount = 0;
                 *(void**)callback = CraftingSubMenus_SmithingMenu_SmithingConfirmCallback_vftable;

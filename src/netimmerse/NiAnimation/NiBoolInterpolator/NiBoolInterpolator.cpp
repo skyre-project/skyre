@@ -81,12 +81,9 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned char DAT_141a55908;
 extern "C" char DAT_141a56fe0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiKeyBasedInterpolator_CopyMembers();  // 140f6e5a0
 extern "C" void** NiKeyBasedInterpolator_ctor(void** self);  // 140f6e9c0
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0
@@ -126,9 +123,7 @@ NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) *
     // TLS tag is restored when the scope ends
     unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
     TagScope tag(slot, 0x3F);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f75640_newObj* newObj = (Struct_140f75640_newObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    Struct_140f75640_newObj* newObj = (Struct_140f75640_newObj*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     NiBoolInterpolator* result;  // src: GUESS (medium)
     if (newObj) {
         NiKeyBasedInterpolator_ctor((void**)newObj);
@@ -434,9 +429,7 @@ NiBoolInterpolator* NiBoolInterpolator::Create() {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local block array
     Struct_140f75f00_base* base = (Struct_140f75f00_base*)tls[(unsigned)(*(int*)&g_tls_index)];  // src: GUESS (medium) per-thread data block
     TagScope_140f75f00 tagScope((int*)&base->memContext);  // src: GUESS (medium) RAII tag-scope guard
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBoolInterpolator* interp = (NiBoolInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (high) freshly allocated interpolator
+    NiBoolInterpolator* interp = (NiBoolInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (high) freshly allocated interpolator
     if (interp) {
         interp->Construct_140f6e9c0();
         (*(void**)interp) = NiBoolInterpolator_vftable;

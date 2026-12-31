@@ -5,10 +5,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
 extern "C" __declspec(dllimport) int* _errno();
@@ -41,10 +38,7 @@ extern "C" void sub_140cd37d0(ScatterTable* self) {
     uint32_t newCap = oldCapacity ? (oldCapacity * 2) : 8;  // src: GUESS (medium) (doubling, minimum 8)
 
     // DAT_14369ac98 == 2 appears to mark the allocator as ready; otherwise run the one-time init.
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Node* newTable = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Node) * (unsigned long long)newCap, 0, false);
+    Node* newTable = (Node*)MemoryManager::Instance().Allocate(sizeof(Node) * (unsigned long long)newCap, 0, false);
 
     self->table = newTable;
     self->capacity = newCap;
@@ -129,9 +123,6 @@ extern "C" void sub_140cd37d0(ScatterTable* self) {
             } while (oldCapacity);
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(oldTable, false);  // MemoryManager::Deallocate
     }
 }

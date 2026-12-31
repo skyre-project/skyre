@@ -102,8 +102,6 @@ extern "C" unsigned long long FindMarketplaceItem(const char** name);  // 1415e2
 extern "C" void DescriptionBox_SetContent(char* self, Str* text, char** tags, bool reset, bool noLegal);  // 1415eaa20
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __m128i DAT_141b5c0d0;
 
 namespace {
@@ -165,10 +163,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
                     Struct_1415ca830_child* child = (Struct_1415ca830_child*)FindMarketplaceItem((const char**)&tmp.data);
                     Opaque_1415ca830_p* p = (Opaque_1415ca830_p*)tmp.data;
                     if (p) {
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+                        MemoryManager::Instance().Deallocate(p, false);
                         tmp.data = nullptr;
                     }
                     if (child) {
@@ -251,10 +246,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
                 do {
                     void* s = data->data;
                     if (s) {
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Instance_cbuffer.Deallocate(s, false);
+                        MemoryManager::Instance().Deallocate(s, false);
                         data->data = nullptr;
                     }
                     ++data;

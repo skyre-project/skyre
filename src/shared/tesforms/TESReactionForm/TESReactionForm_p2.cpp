@@ -90,9 +90,6 @@ struct Struct_1401f03b0_tail {
 static_assert(sizeof(Struct_1401f03b0_tail) == 0x10, "Struct_1401f03b0_tail layout");
 }
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 // Struct_1401f0510_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f0510_node {
@@ -157,9 +154,7 @@ struct ListNode_1401f0130 {
     ListNode_1401f0130* next;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t) noexcept {
         operator_delete_sized((__int64)p);
@@ -235,9 +230,7 @@ void* TESReactionForm::SetFightReaction(TESFaction* key /* src: GUESS (medium) *
             } while (slot);
         }
         if (value) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            slot = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+            slot = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
             newNode = slot;
             *slot = key;
             ((Struct_1401f03b0_cur*)slot)->unk08 = 0;
@@ -245,9 +238,7 @@ void* TESReactionForm::SetFightReaction(TESFaction* key /* src: GUESS (medium) *
             for (node = (void**)tail->next; node; node = (void**)((Struct_1401f03b0_unk08*)node)->next)
                 tail = (Struct_1401f03b0_tail*)node;
             if (tail->reaction) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                slot = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+                slot = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
                 if (slot) {
                     *slot = newNode;
                     ((Struct_1401f03b0_tail*)slot)->next = 0;
@@ -314,9 +305,7 @@ void TESReactionForm::ModReaction(void* modTarget /* src: GUESS (medium) */, int
     }
 
     if (!found) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Entry* e = (Entry*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+        Entry* e = (Entry*)MemoryManager::Instance().Allocate(0x10, 0, false);
         e->item = modTarget;
         e->count = modDelta;
         for (ListNode_1401f0130* i = head->next; i; i = i->next)

@@ -56,12 +56,9 @@ struct Struct_1412bf700_v10 {
 static_assert(sizeof(Struct_1412bf700_v10) == 0x60, "Struct_1412bf700_v10 layout");
 }
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141adec50[];
 extern "C" char DAT_141ade7f0[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(void* mem, void* a, void* b, void* c, void* d);  // 1412c1750
 extern "C" void BSPlatform_BNet_ContentQuery_AddRequest(void* obj, unsigned long long v);  // 1412c1180
 
@@ -104,9 +101,7 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
             *(unsigned*)&functionRef = 0;
             queryName = str_BundleListSearch;
             unk10 = searchText->unk10;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            queryBlock = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0xB0, 0, 0);
+            queryBlock = MemoryManager::Instance().Allocate(0xB0, 0, 0);
             if (queryBlock)
                 refCountObj = (Struct_1412bf700_v9*)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(queryBlock, buffer, &functionRef, &unk10, &queryName);
             else

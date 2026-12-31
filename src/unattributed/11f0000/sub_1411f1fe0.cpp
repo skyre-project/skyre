@@ -17,7 +17,6 @@ struct Struct_1411f1fe0_elemSlot {
 static_assert(sizeof(Struct_1411f1fe0_elemSlot) == 0x8, "Struct_1411f1fe0_elemSlot layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -28,8 +27,6 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
 extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;  // 1415a743c
 
 extern "C" void* DAT_1431ecc58;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -50,9 +47,7 @@ struct ArrBase {
 
 struct PtrArray : ArrAlloc, ArrBase {
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);

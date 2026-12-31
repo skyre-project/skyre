@@ -314,11 +314,8 @@ struct Struct_1408c58f0_node {
 };
 static_assert(sizeof(Struct_1408c58f0_node) == 0x8, "Struct_1408c58f0_node layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14195b0a8[];
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (low) */);  // 1408752f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_140884a10  name: CombatBehaviorCircle::Enter  // src: FO4_PDB (order: between 140884960 and 1408871a0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1652, here 1663)
 // sub_140884a10: a fighter circles around the enemy: picks a place to the left or right, as far from the enemy as now or as the weapon needs, that is
@@ -490,9 +487,7 @@ __int64 CombatBehaviorCircle::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
 CombatBehaviorTreeNodeObject* CombatBehaviorCircle::Create() {
     SKD_FN(1408c58f0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (!node)
             return nullptr;
         ((Struct_1408c58f0_node*)node)->unk00 = 0;

@@ -25,8 +25,6 @@ static_assert(sizeof(Struct_141081df0_owner) == 0x18, "Struct_141081df0_owner la
 }
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct TagScope {
@@ -50,9 +48,7 @@ struct NodePtrGuard {
     Node* p;
     __forceinline NodePtrGuard(Node* n) : p(n) {}
     __forceinline ~NodePtrGuard() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 }

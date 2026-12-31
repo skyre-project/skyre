@@ -59,14 +59,11 @@ struct BaseInitGuard {
 extern "C" void BGSBodyPartData_dtor_89de0(void* p);  // 140389de0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void* sub_140389c40(void* self);
 extern "C" bool BGSBodyPart_Load(void* self, TESFile* file);  // 140389ed0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 
 struct ScrapBuf {
@@ -83,10 +80,7 @@ struct BodyPart {
     char pad[0xF0];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p, size_t sz) noexcept {

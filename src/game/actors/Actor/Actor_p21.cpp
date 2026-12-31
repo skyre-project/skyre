@@ -75,9 +75,6 @@ struct Struct_1406d34a0_prevNode {
 static_assert(sizeof(Struct_1406d34a0_prevNode) == 0x10, "Struct_1406d34a0_prevNode layout");
 }
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* MountInteraction_ctor_3ca00(MountInteraction*, TESObjectREFR*, TESObjectREFR*);  // 14073ca00
 extern "C" bool Actor_IsBeingRidden(Actor*);  // 1406be200
 extern "C" void TESObjectREFR_GetInteraction(Actor*, void*);  // 1402e6710
@@ -87,8 +84,7 @@ namespace {
 struct Node {
     static void* operator new(size_t n /* src: GUESS (medium) allocation size */) {
         // lazily initialise the allocator on first use
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     Node(void* a /* src: GUESS (medium) first object */, void* b /* src: GUESS (medium) second object */) { MountInteraction_ctor_3ca00((MountInteraction*)this, (TESObjectREFR*)a, (TESObjectREFR*)b); }
 };

@@ -56,9 +56,6 @@ struct Struct_140fc0140_node {
 static_assert(sizeof(Struct_140fc0140_node) == 0x18, "Struct_140fc0140_node layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSPSysInheritVelocityModifier* BSPSysInheritVelocityModifier_ctor(void* obj /* src: GUESS (medium) */);  // 140fbfec0
 namespace {
 struct TagScope {
@@ -71,9 +68,7 @@ struct Obj60 {
     char pad[0x60];  // src: GUESS (medium) object body, size from allocation
 
     static void* operator new(size_t sz /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -114,8 +109,7 @@ struct Obj {
     Obj() { ((BSPSysInheritVelocityModifier * (*)(void* p)) BSPSysInheritVelocityModifier_ctor)(this); }
     static void operator delete(void*) {}
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
 };
 }
@@ -133,8 +127,7 @@ struct Obj_140fc0220 {
     Obj_140fc0220() { ((BSPSysInheritVelocityModifier * (*)(void* p)) BSPSysInheritVelocityModifier_ctor)(this); }
     static void operator delete(void*) {}
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
 };
 }

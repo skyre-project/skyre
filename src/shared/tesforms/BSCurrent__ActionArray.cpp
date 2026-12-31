@@ -32,9 +32,7 @@ void* BSCurrent__ActionArray::ActionArray(int index /* src: GUESS (medium) */) {
     *(unsigned long long*)((Struct_140fcc280_rec_2*)rec)->effectiveSize = 0;
     rec->bufferSize = id;
     unsigned int allocSize = 0x10 * (unsigned int)id;  // src: GUESS (medium) (16 bytes per entry)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time manager init
-    rec->buffer = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, allocSize, 0x10u, true);  // src: GUESS (low)
+    rec->buffer = MemoryManager::Instance().Allocate(allocSize, 0x10u, true);  // src: GUESS (low)
     return rec;  // src: GUESS (low)
 }
 
@@ -44,9 +42,7 @@ struct ActionArrayHolder_140fcc500 {
     void* stored;
     ~ActionArrayHolder_140fcc500() {
         if (void* item = stored) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(item, true);
+            MemoryManager::Instance().Deallocate(item, true);
         }
     }
 };

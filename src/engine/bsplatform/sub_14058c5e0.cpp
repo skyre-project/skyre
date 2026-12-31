@@ -56,8 +56,6 @@ extern void* DAT_143210e88;
 extern void** DAT_143210e98;
 extern unsigned int DAT_143210ea0;
 extern unsigned int DAT_143210ea8;
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 
 long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
 bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);
@@ -67,7 +65,6 @@ void* FindMarketplaceContent(char* obj);
 void MarketplaceContent_UpdateFromUserContent(void* a1, void* a2);
 struct MemoryManager;
 void* crt_Tree_Insert_nohint(void* tree, void* out_iter, bool hint, void* key, void* node);
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 void BSPlatform_ContentId_dtor(char* self);
 }
@@ -107,9 +104,7 @@ struct KeyObj : KeyObjBase {
 struct Obj100 {
     char pad[0x100];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -117,9 +112,7 @@ struct Obj100 {
 struct ObjF8 {
     char pad[0xF8];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };

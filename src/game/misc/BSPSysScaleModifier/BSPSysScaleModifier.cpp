@@ -35,13 +35,10 @@ struct Struct_141003bd0_particleInfo {
 
 // Opaque_141003bd0_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141003bd0_unusedArg;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a73438[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifier_CopyMembers(char* src, char* dst);  // 140fa0f00
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
@@ -137,9 +134,7 @@ BSPSysScaleModifier* BSPSysScaleModifier::Clone(NiCloningProcess* cloneCtx /* sr
     // Per-thread tag slot; set for the duration of the clone and restored on return.
     int* tagSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope tag(tagSlot, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** newObj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+    void** newObj = (void**)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     if (newObj) {
         NiPSysModifier_ctor_a12b0(newObj);  // src: GUESS (low)
         *newObj = BSPSysScaleModifier_vftable;
@@ -166,9 +161,7 @@ BSPSysScaleModifier* BSPSysScaleModifier::Clone(NiCloningProcess* cloneCtx /* sr
 void BSPSysScaleModifier::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410038c0);
     this->NiPSysModifier::LoadBinary(stream);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSTableCurve* curve = (BSTableCurve*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) new singleton instance
+    BSTableCurve* curve = (BSTableCurve*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) new singleton instance
     if (curve)
         curve = (BSTableCurve*)BSTableCurve_ctor_07630(curve);
     BSTableCurve* oldCurve = this->tableCurve;  // src: GUESS (medium) current pointer held at +0x30
@@ -310,9 +303,7 @@ long long BSPSysScaleModifier::CopyMembers_141003860(void* pkDest__p, NiCloningP
 BSPSysScaleModifier* BSPSysScaleModifier::CreateObject() {
     SKD_FN(141003a20);
     TagScope_141003a20 tag(&tls_memContext, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSPSysScaleModifier* p = (BSPSysScaleModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    BSPSysScaleModifier* p = (BSPSysScaleModifier*)MemoryManager::Instance().Allocate(0x38, 0, false);
     if (p) {
         p->Construct_140fa12b0();
         *(void**)p = BSPSysScaleModifier_vftable;
@@ -331,9 +322,7 @@ BSPSysScaleModifier* BSPSysScaleModifier::Create() {
     unsigned idx = (*(int*)&g_tls_index);
     unsigned* slot = &tls[idx]->memContext;
     TagScope_141003cb0 scope(slot, 0x3d);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void** v = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    void** v = (void**)MemoryManager::Instance().Allocate(0x38, 0, false);
     if (v) {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)v);
         *v = BSPSysScaleModifier_vftable;

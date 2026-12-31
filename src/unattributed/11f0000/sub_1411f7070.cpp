@@ -25,8 +25,6 @@ extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d730
 extern "C" char BSActorPathingMessageQueue_Push(void* self, void* p);  // 1411f2ab0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -116,10 +114,7 @@ extern "C" void sub_1411f7070(clib::BSTScatterTableBody* self /* src: GUESS (hig
         }
         if (freeBuffer) {
             Opaque_1411f7070_mem* mem = (Opaque_1411f7070_mem*)self->entries;  // src: GUESS (medium) (buffer to free)
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(mem, false);
+            MemoryManager::Instance().Deallocate(mem, false);
             self->capacity = 0;
             self->entries = nullptr;
             count = 0;

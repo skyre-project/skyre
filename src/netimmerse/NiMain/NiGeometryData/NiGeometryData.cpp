@@ -36,9 +36,6 @@ struct Opaque_140ef9cc0_uvs;
 
 // Opaque_140ef9cc0_verts: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ef9cc0_verts;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void NiStream_GetGroupFromID(char* self, unsigned int index);  // 140ee54b0
@@ -54,10 +51,7 @@ struct StreamReader {
 typedef unsigned int (*ReadFn)(StreamReader*, void*, unsigned int, unsigned int*, unsigned int);
 
 __forceinline void* MMAlloc(unsigned long long size, unsigned int align) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, align, true);
+    return MemoryManager::Instance().Allocate(size, align, true);
 }
 
 }
@@ -445,24 +439,16 @@ void** NiGeometryData::Destruct() {
     }
     block5 = self->vertex;
     // lazy one-time init of the memory manager before each free
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block5, 1);
+    MemoryManager::Instance().Deallocate(block5, 1);
     self->vertex = 0;
     block6 = self->normal;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block6, 1);
+    MemoryManager::Instance().Deallocate(block6, 1);
     self->normal = 0;
     block7 = self->color;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block7, 1);
+    MemoryManager::Instance().Deallocate(block7, 1);
     self->color = 0;
     block8 = self->texture;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block8, 1);
+    MemoryManager::Instance().Deallocate(block8, 1);
     self->texture = 0;
     refObj2 = self->additionalGeomData;
     if (refObj2 && _InterlockedExchangeAdd((volatile long*)&refObj2->_refCount, -1) == 1)
@@ -478,9 +464,7 @@ void NiGeometryData::CreateColors(bool zeroFill /* src: GUESS (medium) */) {
     if (this->texture == nullptr) {
         unsigned short count = this->vertices;  // src: GUESS (medium)
         // Lazily initialise the memory manager once before the first allocation.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140ef9cc0_uvs* buffer = (Opaque_140ef9cc0_uvs*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)count * 8, 4u, true);  // src: GUESS (medium)
+        Opaque_140ef9cc0_uvs* buffer = (Opaque_140ef9cc0_uvs*)MemoryManager::Instance().Allocate((unsigned long long)count * 8, 4u, true);  // src: GUESS (medium)
         this->dataFlags |= 1;
         *(void**)&this->texture = buffer;
     }
@@ -496,9 +480,7 @@ void NiGeometryData::AllocateBuffer(const void* src /* src: GUESS (medium) */) {
     if (this->texture)
         return;
     unsigned short count = this->vertices;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140ef9cc0_uvs* buffer = (Opaque_140ef9cc0_uvs*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)count * 8, 4, true);  // src: GUESS (medium)
+    Opaque_140ef9cc0_uvs* buffer = (Opaque_140ef9cc0_uvs*)MemoryManager::Instance().Allocate((unsigned long long)count * 8, 4, true);  // src: GUESS (medium)
     u64 byteSize = (unsigned long long)this->vertices * 8;  // src: GUESS (high)
     // Flag bit set regardless of allocation result.
     this->dataFlags |= 1;
@@ -524,30 +506,22 @@ __int64 NiGeometryData::Replace(short stateWord /* src: GUESS (low) */, void* sl
     // each slot: replace cached pointer, releasing the old one
     NiPoint3* oldSlotA = this->vertex;  // src: GUESS (medium)
     if (slotA != oldSlotA) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(oldSlotA, 1);
+        MemoryManager::Instance().Deallocate(oldSlotA, 1);
         *(void**)&this->vertex = slotA;
     }
     NiPoint3* oldSlotB = this->normal;  // src: GUESS (medium)
     if (slotB != oldSlotB) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(oldSlotB, 1);
+        MemoryManager::Instance().Deallocate(oldSlotB, 1);
         *(void**)&this->normal = slotB;
     }
     Opaque_140ef33a0_buffer* oldSlotC = (Opaque_140ef33a0_buffer*)this->color;  // src: GUESS (medium)
     if (slotC != oldSlotC) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(oldSlotC, 1);
+        MemoryManager::Instance().Deallocate(oldSlotC, 1);
         *(void**)&this->color = slotC;
     }
     Opaque_140ef9cc0_uvs* oldSlotD = (Opaque_140ef9cc0_uvs*)this->texture;  // src: GUESS (medium)
     if (slotD != oldSlotD) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(oldSlotD, 1);
+        MemoryManager::Instance().Deallocate(oldSlotD, 1);
         *(void**)&this->texture = slotD;
     }
     this->vertices = stateWord;
@@ -659,24 +633,16 @@ NiGeometryData* NiGeometryData::DeletingDtor(unsigned int flags /* src: GUESS (m
             rc->DeleteThis();
     }
     NiPoint3* vertexBuf = this->vertex;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(vertexBuf, true);
+    MemoryManager::Instance().Deallocate(vertexBuf, true);
     this->vertex = 0;
     NiPoint3* normalBuf = this->normal;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(normalBuf, true);
+    MemoryManager::Instance().Deallocate(normalBuf, true);
     this->normal = 0;
     NiColorA* colorBuf = this->color;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(colorBuf, true);
+    MemoryManager::Instance().Deallocate(colorBuf, true);
     this->color = 0;
     NiPoint2* textureBuf = this->texture;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(textureBuf, true);
+    MemoryManager::Instance().Deallocate(textureBuf, true);
     this->texture = 0;
     NiAdditionalGeometryData* additionalData = this->additionalGeomData;  // src: GUESS (medium)
     if (additionalData) {
@@ -696,9 +662,7 @@ void NiGeometryData::CreateVertices(char zeroFill /* src: GUESS (medium) */) {
     Struct_140efa980_self* self /* src: GUESS (medium) */ = (Struct_140efa980_self*)this;
     if (self->vertex == 0) {
         unsigned short count = self->vertices;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        self->vertex = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xCLL * count, 0x10u, 1);
+        self->vertex = MemoryManager::Instance().Allocate(0xCLL * count, 0x10u, 1);
     }
     if (zeroFill)
         memset(self->vertex, 0, 0xCLL * self->vertices);
@@ -715,12 +679,10 @@ void NiGeometryData::StoreNormalBinormalTangent(int newType /* src: GUESS (mediu
         obj->dataFlags = newType | (flags16 & 0xFFF);
         if (!noArray) {
             unsigned short count = obj->vertices;  // src: GUESS (medium)
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             u64 elemSize = 0x24;  // src: GUESS (medium)
             if (!newType)
                 elemSize = 0xC;
-            unsigned int* newArray = (unsigned int*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, (unsigned long long)count * elemSize, 4u, true);  // src: GUESS (medium)
+            unsigned int* newArray = (unsigned int*)MemoryManager::Instance().Allocate((unsigned long long)count * elemSize, 4u, true);  // src: GUESS (medium)
             unsigned int countReload = obj->vertices;  // src: GUESS (medium)
             unsigned int index = 0;  // src: GUESS (medium)
             char* oldArray = (char*)obj->normal;  // src: GUESS (medium)
@@ -737,9 +699,7 @@ void NiGeometryData::StoreNormalBinormalTangent(int newType /* src: GUESS (mediu
             if (newType)
                 ((void* (*)(void* dst, int c, unsigned long long n))crt_memset)(&newArray[3 * (unsigned short)countReload], 0, 0x18ULL * (unsigned short)countReload);
             Opaque_140efaae0_oldArray* oldArrayPtr = (Opaque_140efaae0_oldArray*)obj->normal;  // src: GUESS (medium)
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(oldArrayPtr, true);
+            MemoryManager::Instance().Deallocate(oldArrayPtr, true);
             obj->normal = (NiPoint3*)newArray;
         }
     }
@@ -751,9 +711,7 @@ void** NiGeometryData::AllocateColors(void** outPtr /* src: GUESS (high) */, int
     SKD_FN(140efb560);
     unsigned size = 0x10 * count;  // src: GUESS (medium)
     // One-time init of the memory manager, guarded by a status flag.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_14041b290_glareColors* block = (Opaque_14041b290_glareColors*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, align, true);  // src: GUESS (medium)
+    Opaque_14041b290_glareColors* block = (Opaque_14041b290_glareColors*)MemoryManager::Instance().Allocate(size, align, true);  // src: GUESS (medium)
     if (block && size)
         ((void* (*)(void* p, int c, unsigned long long n))crt_memset)(block, 0, size);
     *outPtr = block;
@@ -835,9 +793,7 @@ void NiGeometryData::AllocateVertexColors(bool clear /* src: GUESS (medium) */) 
     char* buffer = (char*)self->color;  // src: GUESS (high) (buffer pointer field at +0x38)
     if (!buffer) {
         unsigned int byteSize = (unsigned int)(self->vertices) << 4;  // src: GUESS (medium) (count * 16)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        buffer = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, byteSize, 4, true);
+        buffer = (char*)MemoryManager::Instance().Allocate(byteSize, 4, true);
         if (buffer && byteSize)
             ((void* (*)(void* dst /* src: GUESS (medium) */, int value /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */))crt_memset)(buffer, 0, byteSize);
         self->color = buffer;

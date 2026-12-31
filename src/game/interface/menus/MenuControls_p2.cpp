@@ -136,8 +136,6 @@ struct Struct_140960440_handler {
 };
 static_assert(sizeof(Struct_140960440_handler) == 0x30, "Struct_140960440_handler layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" float DAT_1420bb3d0;
 extern "C" float DAT_1420bb3b8;
 extern "C" char vtbl_14197c278[];
@@ -147,7 +145,6 @@ extern "C" char vtbl_14197c428[];
 extern "C" char vtbl_14197c350[];
 extern "C" char vtbl_14197c398[];
 extern "C" char vtbl_14197c3e0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MenuControls_RegisterHandler(MenuControls* owner, void* handler);  // 14095f4b0
 namespace {
 struct TagScope_140960440 {
@@ -157,9 +154,7 @@ struct TagScope_140960440 {
 };
 
 __forceinline void* MMAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 }
 struct MenuEventHandler;

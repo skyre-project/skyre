@@ -40,8 +40,6 @@ static_assert(sizeof(Struct_1411738a0_self) == 0x28, "Struct_1411738a0_self layo
 }
 
 extern "C" void EmptyFunction_73c40();  // 141173c40
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1411738a0(Struct_1411738a0_self* self) {
     try {
@@ -67,9 +65,7 @@ extern "C" void sub_1411738a0(Struct_1411738a0_self* self) {
                 entries = (Struct_1411738a0_entries*)self->entries;
             }
             // one-time init of the allocator state before freeing
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(entries, false);  // MemoryManager::Deallocate
             *(unsigned long long*)&self->capacity = 0;
             self->entries = 0;
             self->unk0C = 0;

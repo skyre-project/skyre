@@ -119,8 +119,6 @@ static_assert(sizeof(Struct_14072b3f0_p7) == 0x208, "Struct_14072b3f0_p7 layout"
 
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be90;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* self);  // 1402f3e00
 extern "C" bool Actor_CheckBreathTimer(char* t);  // 140673a50
 extern "C" void Actor_SetPathfindingGoal_a56b0(char* self, char** param_2);  // 1406a56b0
@@ -472,8 +470,7 @@ struct Node {
     void* p38;
     char c40;
     static void* operator new(size_t n) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     Node() : p0(0), p8(0), p10(0), i18(1), p20(0), p28(0), i30(0x10000), c34(0), p38(0), c40(0) {}
@@ -739,10 +736,7 @@ struct ItemData {
     uint16_t pad26;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -763,10 +757,7 @@ struct ListNode {
     ListNode* next;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1074,9 +1065,7 @@ void AIProcess::ProcessSurface_High(TESObjectREFR* ref /* src: GUESS (high) */) 
             pos[0] = ref->data.location.x;
             pos[1] = ref->data.location.y;
             pos[2] = ref->GetRelevantWaterHeight() + kFloat_25;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            PathingRequest* rawBlock = (PathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, false);  // src: GUESS (medium) raw 0x100 allocation
+            PathingRequest* rawBlock = (PathingRequest*)MemoryManager::Instance().Allocate(0x100, 0, false);  // src: GUESS (medium) raw 0x100 allocation
             PathingRequest* refData;  // src: GUESS (medium) ref-counted 0x100 object
             if (rawBlock)
                 refData = rawBlock->Construct_1404e3260();
@@ -1742,10 +1731,7 @@ void AIProcess::DeferHideDismemberedLimb(int recordKind /* src: GUESS (low) */, 
     Struct_1407276d0_refA* refA /* src: GUESS (low) */ = (Struct_1407276d0_refA*)refA__p;
     Struct_1407276d0_refB* refB /* src: GUESS (low) */ = (Struct_1407276d0_refB*)refB__p;
     if (ownerHolder->middleHigh) {
-        // one-time init of the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* rawMem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        void* rawMem = MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         Struct_1407276d0_rec* rec = (Struct_1407276d0_rec*)rawMem;  // src: GUESS (medium)
         // record layout: +0 zero, +4 kind, +8 refA, +0x10 refB, +0x18 next, +0x20 flag
         if (rawMem) {
@@ -1792,8 +1778,7 @@ void AIProcess::SetLastHitData(void* ctorArg__p) {
     if (this->middleHigh != 0) {
         HitData* existing = (HitData*)(*(void**)&this->middleHigh->lastHitData);  // src: GUESS (medium)
         if (existing == 0) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            Opaque_140727990_mem* mem = (Opaque_140727990_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (medium)
+            Opaque_140727990_mem* mem = (Opaque_140727990_mem*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
             Opaque_140727990_helper* helper;  // src: GUESS (medium)
             if (mem == 0)
                 helper = 0;

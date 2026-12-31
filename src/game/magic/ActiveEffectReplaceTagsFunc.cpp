@@ -102,12 +102,9 @@ extern "C" unsigned int EffectItem_GetArea(char* a);
 extern "C" unsigned char EffectItem_IsHostile(char* a);
 extern "C" TESForm* TESForm_GetFormByEditorID(const char* name);
 extern "C" float Actor_DifficultyLevelAdjustHealthModifier(void* self, float value, float delta);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_14219dec8;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct TagContext {
@@ -121,9 +118,7 @@ struct TagContext {
 };
 
 __forceinline void FreeOldBuf(char* oldData) noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+    MemoryManager::Instance().Deallocate(oldData, false);
 }
 
 __forceinline void ClearString(TagContext* s) {
@@ -134,9 +129,7 @@ __forceinline void ClearString(TagContext* s) {
     char* newData = oldData;
     uint32_t req = 1;
     if (req > cap) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, req, 0, false);
+        newData = (char*)MemoryManager::Instance().Allocate(req, 0, false);
         s->data = newData;
         cap = (newData != nullptr) ? 1 : 0;
         s->cap = cap;

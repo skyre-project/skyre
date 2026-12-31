@@ -609,9 +609,7 @@ long long PathingDoor::GetOtherSideDoor(long long* aspOutMatchingDoor /* name sr
         smartRef = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&formIdIn, (char**)&smartRef);
         if (smartRef) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            PathingDoor* newDoor = (PathingDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium) new PathingDoor
+            PathingDoor* newDoor = (PathingDoor*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium) new PathingDoor
             PathingDoor* door = newDoor;  // src: GUESS (medium) same object, refcount target
             handles[2] = (long long)newDoor;
             if (newDoor) {

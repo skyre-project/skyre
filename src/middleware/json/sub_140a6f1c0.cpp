@@ -65,7 +65,6 @@ extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* a3, vo
 extern "C" void ParseIntStringConfigValue(void* self, const char* s, void* a3, void* a4);  // 140ce7e80
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -87,16 +86,13 @@ extern "C" char* InitContentCatalogEntry(char* self, void* src, void* a3, const 
 extern "C" void sub_140a70130(unsigned __int64* recArray, unsigned int startIndex, unsigned int count, __int64 srcRecord);
 extern "C" void BSTArray_BSFixedString_dtor(char** self);  // 1401c6510
 extern "C" char BSTArray_BSFixedString_assign(void* src, void* dst);  // 140581c10
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_141b58020[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 
 namespace {
 inline void mmfree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 // BSString {char* data; u16 len, cap}
 struct BS {

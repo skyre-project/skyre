@@ -69,7 +69,6 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -83,8 +82,6 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" char DAT_14192a580[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_143244ce8;
 extern "C" long long DAT_143244cd8;
 extern "C" PlayerCharacter* DAT_143230778;
@@ -179,9 +176,7 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
                 }
                 char* nameData = nameStr;  // src: GUESS (medium) text to release
                 if (nameData) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(nameData, 0);
+                    MemoryManager::Instance().Deallocate(nameData, 0);
                 }
             }
             unsigned sizeCopy = size;  // src: GUESS (medium) size snapshot for the menu dispatch
@@ -193,9 +188,7 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
                 char*& label = labelStr_s.a;  // src: GUESS (medium) menu choice label
                 int& labelLen = labelStr_s.b;  // src: GUESS (low) label length, unused here
                 BSString_Set_0d710((BSStr*)&labelStr_s, sActivationChoiceMessage, 0);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Struct_14076a7a0_node* node = (Struct_14076a7a0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) new menu callback object
+                Struct_14076a7a0_node* node = (Struct_14076a7a0_node*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) new menu callback object
                 if (node) {
                     int handleVal = *handle;  // src: GUESS (medium) handle value stored in the callback
                     node->refCount = 0;
@@ -216,9 +209,7 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
                 result = true;
                 char* oldLabel = label;  // src: GUESS (medium) label to release
                 if (oldLabel) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(oldLabel, 0);
+                    MemoryManager::Instance().Deallocate(oldLabel, 0);
                 }
                 sizeCopy = size;
             }

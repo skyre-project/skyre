@@ -15,13 +15,10 @@ struct MemoryManager;
 struct NiBoxBV;
 struct NiPoint3;
 extern "C" void* NiBoxBV_ctor(NiBoxBV* obj, const NiPoint3* a, void* b, const NiPoint3* c, const NiPoint3* d, const NiPoint3* e);  // 140f2db60
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420ced48[];
 extern "C" char DAT_1420ced58[];
 extern "C" char DAT_1420ced68[];
@@ -46,9 +43,7 @@ extern "C" NiBoxBV* sub_140f3e560(unsigned short key /* src: GUESS (low) */, Opa
         zeroed[4] = 0;
         zeroed[5] = 0;
         NiBox_CreateFromData(rec, key, source);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiBoxBV* obj = (NiBoxBV*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium) 0x48-byte object
+        NiBoxBV* obj = (NiBoxBV*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) 0x48-byte object
         if (obj)
             obj = (NiBoxBV*)NiBoxBV_ctor(obj, (const NiPoint3*)g_Explosion_TestExplosionUnderWater_float, &NiPoint3_ZERO, (const NiPoint3*)g_BSCubeMapCamera_SetFace_float, (const NiPoint3*)NiPoint3_UNIT_Y, (const NiPoint3*)g_BSCubeMapCamera_SetFace_float_6);
         float* dst = &obj->boxCenterX;  // src: GUESS (medium) record copy target

@@ -12,8 +12,6 @@
 #include "types/InterfaceStrings.h"
 extern "C" char DAT_14190b068[];
 extern "C" char DAT_1418eec28[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" BGSSaveLoadManager* DAT_143223e60;  // class: BGSSaveLoadManager (te: singleton (methods retail calls on it + heap scan))
 extern "C" char* DAT_14219e5c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
@@ -52,7 +50,6 @@ struct Struct_14062cd70_entry {
 static_assert(sizeof(Struct_14062cd70_entry) == 0x20, "Struct_14062cd70_entry layout");
 }
 extern "C" long long BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(unsigned long long* key);  // 14062e6a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
 extern "C" void* bgs_saveload_LoadRequest_ctor(void* self, void* p, unsigned n, bool a, bool b);  // 14062b950
@@ -90,9 +87,7 @@ void LoadGameMissingContentCallBack::Run(char mode /* src: GUESS (medium) */) {
     slf_v7_t1& allocSlot = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x0 + 0x8);
     static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: allocSlot overruns its retail slot");
     if (mode == 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        bgs__saveload__LoadRequest* alloc = (bgs__saveload__LoadRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) [retyped alloc -> bgs__saveload__LoadRequest: GUESS (confidence: medium), read off the code]
+        bgs__saveload__LoadRequest* alloc = (bgs__saveload__LoadRequest*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) [retyped alloc -> bgs__saveload__LoadRequest: GUESS (confidence: medium), read off the code]
         allocSlot = alloc;
         if (alloc)
             alloc = (bgs__saveload__LoadRequest*)bgs_saveload_LoadRequest_ctor(alloc, &this->callback, this->unk18, true, false);

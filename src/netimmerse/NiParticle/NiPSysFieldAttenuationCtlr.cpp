@@ -68,12 +68,9 @@ struct Struct_140fafa20_entry {
 };
 static_assert(sizeof(Struct_140fafa20_entry) == 0x18, "Struct_140fafa20_entry layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a641d0[];
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 namespace {
 struct TlsRestore {
     volatile int* p;
@@ -107,9 +104,7 @@ NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::CreateClone(long long in
     int savedSlot = *tlsSlot;  // src: GUESS (medium)
     TlsRestore restore = {tlsSlot, savedSlot};  // src: GUESS (medium)
     *tlsSlot = 0x42;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysFieldAttenuationCtlr* allocated = (NiPSysFieldAttenuationCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiPSysFieldAttenuationCtlr* allocated = (NiPSysFieldAttenuationCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     NiPSysFieldAttenuationCtlr* obj = allocated;  // src: GUESS (medium)
     if (allocated) {
         allocated->Construct();
@@ -193,9 +188,7 @@ NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::CreateObject() {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
     int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot, 0x42);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60ull, 0u, false);  // src: GUESS (medium)
+    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (medium)
     if (ctlr) {
         NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
         *ctlr = NiPSysFieldAttenuationCtlr_vftable;

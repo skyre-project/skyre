@@ -307,11 +307,8 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* GetGlobal_d62a0();  // 140cd62a0
 struct MemoryManager;
 extern "C" void BSXAudio2Audio_AutoRegisterCreator_Init_Thunk();  // 140cd6830
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSAudioManager_GetSingleton_d3540();  // 140cd3540
 extern "C" void* BSTHashMap_Lookup_d3230(void* a, void* b);  // 140cd3230
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct TagScope_140cca650 {
     unsigned* slot;
@@ -1115,9 +1112,7 @@ void* BSAudioManager::InitSDM() {
     SKD_FN(140cca650);
     TagScope_140cca650 tag(0x2b);
     BSXAudio2Audio_AutoRegisterCreator_Init_Thunk();
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSAudioManager* mmBlock = (BSAudioManager*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x190, 0, false);  // src: GUESS (medium)
+    BSAudioManager* mmBlock = (BSAudioManager*)MemoryManager::Instance().Allocate(0x190, 0, false);  // src: GUESS (medium)
     BSAudioManager* wrapped;  // src: GUESS (low)
     if (mmBlock)
         wrapped = mmBlock->Construct();

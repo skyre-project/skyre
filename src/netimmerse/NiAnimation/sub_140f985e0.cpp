@@ -21,19 +21,14 @@ struct Struct_140f985e0_record {
 };
 static_assert(sizeof(Struct_140f985e0_record) == 0x10, "Struct_140f985e0_record layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 
 extern "C" void* sub_140f985e0(Struct_140f985e0_src* src /* src: GUESS (medium) */) {
     // one-time init of the memory manager; the guard value 2 means already initialised
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f985e0_record* record = (Struct_140f985e0_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+    Struct_140f985e0_record* record = (Struct_140f985e0_record*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     if (record) {
         record->name = 0;
     } else {

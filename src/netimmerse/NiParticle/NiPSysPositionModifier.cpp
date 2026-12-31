@@ -36,14 +36,11 @@ struct Struct_140fb74c0_position {
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiPSysModifier;
 extern "C" char vtbl_141a66460[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier* self);  // 140fa12b0
 extern "C" char DAT_141a66460[];
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
@@ -71,9 +68,7 @@ void* NiPSysPositionModifier::Create(void* arg /* src: GUESS (low) */) {
     SKD_FN(140fb7280);
     unsigned oldTag = tls_memContext;  // src: GUESS (high) (saved and restored around the allocation)
     tls_memContext = 0x42;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** mem = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) (raw allocation)
+    void** mem = (void**)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) (raw allocation)
     NiPSysPositionModifier* modifier = (NiPSysPositionModifier*)mem;  // src: GUESS (medium) (result returned to caller)
     if (mem) {
         NiPSysModifier_ctor_a12b0((NiPSysModifier*)mem);
@@ -157,9 +152,7 @@ NiPSysPositionModifier* NiPSysPositionModifier::CreateObject() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(void**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
     TagScope allocTag((unsigned*)&tlsBlock->memContext, 0x42);  // src: GUESS (medium) (alloc-tag guard, restored on scope exit)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    void** node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation)
+    void** node = (void**)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation)
     if (node) {
         NiPSysModifier_ctor_a12b0((NiPSysModifier*)node);  // src: GUESS (low)
         *node = NiPSysPositionModifier_vftable;

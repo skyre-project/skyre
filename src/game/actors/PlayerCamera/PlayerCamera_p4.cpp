@@ -369,9 +369,7 @@ void* PlayerCamera::InitCameraCaster(int initValue /* src: GUESS (low) */) {
     }
     this->cameraCaster = 0;
     // one-time init of the pool before the first allocation
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1405573c0* newObj = (Struct_1405573c0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    Struct_1405573c0* newObj = (Struct_1405573c0*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     if (newObj) {
         newObj = sub_1405573c0(newObj, fCameraCasterSize_Camera, initValue);  // src: GUESS (low)
         this->cameraCaster = newObj;

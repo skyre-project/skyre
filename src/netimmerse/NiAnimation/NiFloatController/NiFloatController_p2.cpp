@@ -10,13 +10,10 @@
 #include "types/NiFloatController.h"
 #include "skd_ints.h"
 extern "C" char DAT_14181fa18[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" unsigned char DAT_14331eb80[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self /* src: GUESS (low) */);  // 140edcbc0
 
 // sub_140f98420  name: NiFloatController::ReplaceAnim  // src: FO4_PDB (NiFloatController::ReplaceAnim, Diaphora partial match (Local affinity, ratio 0.754), agrees with candidate rank 1)
@@ -26,9 +23,7 @@ unsigned int NiFloatController::ReplaceAnim(int uiNumKeys /* name src: FO4_PDB *
     s64 index64 = eType;  // src: GUESS (low)  widened index for table lookup
     NiFloatData* newHolder;  // src: GUESS (low)
     if (this->floatData == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiFloatData* holder = (NiFloatData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        NiFloatData* holder = (NiFloatData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         newHolder = holder;
         if (holder) {
             NiObject_ctor(holder);

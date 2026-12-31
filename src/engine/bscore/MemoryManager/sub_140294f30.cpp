@@ -6,10 +6,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
 extern "C" __declspec(dllimport) int* _errno(void);
@@ -43,9 +40,7 @@ extern "C" void sub_140294f30(Table* self) {
         newCap = 8;
 
     // DAT_14369a810 is the MemoryManager global; the once-flag guards its init
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newCap, 0, false);  // src: GUESS (high) (new entry array)
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate(0x18ULL * newCap, 0, false);  // src: GUESS (high) (new entry array)
 
     self->entries = newEntries;
     self->capacity = newCap;
@@ -119,8 +114,6 @@ extern "C" void sub_140294f30(Table* self) {
                 }
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

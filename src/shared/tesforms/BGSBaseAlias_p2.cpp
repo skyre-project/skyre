@@ -196,11 +196,7 @@ __forceinline void GiveDisplayName(TESObjectREFR* reference, const BGSBaseAlias*
 }  // namespace
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void* MemoryManager_Deallocate_de6a0(char* mm /* src: GUESS (medium) */, void* p /* src: GUESS (medium) */, bool aligned /* src: GUESS (low) */);  // 140cde6a0
 // 140cde6a0
 namespace {
 struct Entry_140392e10 {
@@ -290,9 +286,7 @@ void BGSBaseAlias::RemoveFromLinkedExternalMap() {
     Entry_140392e10* oldTable = (Entry_140392e10*)self->entries;
     unsigned newSize = oldSize ? oldSize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry_140392e10* newTable = (Entry_140392e10*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry_140392e10) * newSize, 0, false);
+    Entry_140392e10* newTable = (Entry_140392e10*)MemoryManager::Instance().Allocate(sizeof(Entry_140392e10) * newSize, 0, false);
 
     self->entries = newTable;
     self->capacity = newSize;
@@ -343,8 +337,6 @@ void BGSBaseAlias::RemoveFromLinkedExternalMap() {
             }
             ++entry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate_de6a0((char*)&MemoryManager_Instance_cbuffer, oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }

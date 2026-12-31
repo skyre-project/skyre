@@ -5,15 +5,11 @@
 
 // Opaque_1406bafd0_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406bafd0_block;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1406bafd0(Opaque_1406bafd0_block* block /* src: GUESS (medium) */) {
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate(mm, block, aligned = true)
-        MemoryManager_Instance_cbuffer.Deallocate(block, true);
+        MemoryManager::Instance().Deallocate(block, true);
     } catch (...) {
         throw;
     }

@@ -119,8 +119,6 @@ struct Fn {
     void* self;
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 extern "C" const char str_141b58020[];
 extern "C" void* vtbl_141b59880[];
@@ -129,7 +127,6 @@ extern "C" void* vtbl_141b5a798[];
 extern "C" float DAT_141b5beb4;
 extern "C" __m128 xmmword_141b5c0e0;
 extern "C" __m128 xmmword_141b5c1f0;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void UIContainer_SetContent(long long* self, long long content);  // 1415f1cd0
 extern "C" void UI_Button3_AddCallback(char* self, Fn src);  // 1415f1e80
 extern "C" void UI_Button3_SetText(char* self, const char* text);  // 1415f2210
@@ -141,9 +138,7 @@ namespace {
 struct UIButton {
     char pad[0xA8];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline UIButton(void* owner) {
@@ -157,9 +152,7 @@ struct UIImage {
     char pad[0xA8];
     void* tex;
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline UIImage() {

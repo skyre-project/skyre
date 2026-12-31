@@ -49,8 +49,6 @@ static_assert(sizeof(Struct_1409eb710_self) == 0x28, "Struct_1409eb710_self layo
 // sub_1409eb710: release entry array (refcounted entries), optional MM free of backing block, reset count/cap fields.
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSTHashMap_dtor_9c8f0(void* p /* src: GUESS (medium) */);  // 14029c8f0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" __int64 sub_1409eb710(Struct_1409eb710_self* self, __int64 (*releaseEntry)(__int64, __int64) /* src: GUESS (medium) */, bool freeBacking /* src: GUESS (medium) */) {
     __int64 result = 0;  // src: GUESS (medium) (return value, last release result)
@@ -80,10 +78,8 @@ extern "C" __int64 sub_1409eb710(Struct_1409eb710_self* self, __int64 (*releaseE
         }
         if (freeBacking) {
             Struct_1409eb710_backing* backing = (Struct_1409eb710_backing*)self->backing;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // MemoryManager::Deallocate of the entry block (sub_140cde6a0)
-            MemoryManager_Instance_cbuffer.Deallocate(backing, false);
+            MemoryManager::Instance().Deallocate(backing, false);
             self->capacity = 0;
             count = 0;
             self->backing = 0;

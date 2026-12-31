@@ -54,14 +54,11 @@ static_assert(sizeof(Struct_140f8c820_v9) == 0x10, "Struct_140f8c820_v9 layout")
 }
 
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void BSTreadTransfInterpolator_LinkInfo_ctor(void*);  // 140f8d280
 extern "C" void BSFixedString_Release_AtOffset_0x40(void*);  // 140f8d310
 extern "C" void NiQuatTransform_LoadBinary(void* self, NiStream* p);  // 140f60100
 extern "C" NiObject* NiStream_ResolveLinkID(NiStream* self);  // 140ee5310
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void NiKeyBasedInterpolator_RegisterStreamables();  // 140f6e5d0
 extern "C" void NiKeyBasedInterpolator_SaveBinary();  // 140f6e5e0
 extern "C" void NiQuatTransform_SaveBinary(void*, NiStream*);  // 140f60170
@@ -84,9 +81,7 @@ struct BSTreadTransfInterpolator_140f8cc10 {
     uint64_t f30;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -135,9 +130,7 @@ struct LinkInfo {
     LinkInfo() { BSTreadTransfInterpolator_LinkInfo_ctor(this); }
     ~LinkInfo() { BSFixedString_Release_AtOffset_0x40(this); }  // sub_140f8d310
     static __forceinline void* operator new[](size_t bytes) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
+        return MemoryManager::Instance().Allocate(bytes, 0, 0);
     }
     static __forceinline void operator delete[](void* block, size_t bytes) { operator_delete_array_sized(block, bytes); }
 };
@@ -334,9 +327,7 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateObject() {
     SKD_FN(140f8cb50);
     try {
         TagScope_140f8cb50 scope(0x3f);  // src: GUESS (medium) (RAII restore of alloc tag)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BSTreadTransfInterpolator* obj = (BSTreadTransfInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) (newly allocated instance)
+        BSTreadTransfInterpolator* obj = (BSTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) (newly allocated instance)
         if (obj) {
             obj->Construct_140f6e9c0();  // src: GUESS (low)
             (*(void**)obj) = BSTreadTransfInterpolator_vftable;
@@ -371,9 +362,7 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateObject_140f8d1c0() {
     SKD_FN(140f8d1c0);
     try {
         TagScope_140f8d1c0 scope(0x3f);  // src: GUESS (medium)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BSTreadTransfInterpolator* interp = (BSTreadTransfInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        BSTreadTransfInterpolator* interp = (BSTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (interp) {
             interp->Construct_140f6e9c0();  // src: GUESS (low)
             (*(void**)interp) = BSTreadTransfInterpolator_vftable;

@@ -23,14 +23,11 @@ struct TagScope {
     ~TagScope() { tls_memContext = old; }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1420d6498[];
 extern "C" char DAT_1420d649c[];
 extern "C" void BSScript_BoundScript_DecRef(void* p);  // 140630200
 extern "C" void BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTScrapHashMap_Find_8d460(clib::BSTScatterTable* map, void* key, void* outList);  // 14148d460
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSTScatterTable_Insert_8c720(void* table, void* key, void* objRef, void* out);  // 14148c720
 extern "C" void BSTHashMap_InsertOrAssign_8c900(void* table, void* key, void* pair, void* out);  // 14148c900
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* hash, unsigned long long key);  // 140ce25f0
@@ -140,8 +137,7 @@ struct ScriptTable {  // BSTHashMap<BSFixedString, Value> in the scrap heap
 
     __forceinline ScriptTable(unsigned count, const void* itsEndMark) : endMark(itsEndMark) {
         capacity = free = good = count ? PowerOfTwo(count) : 0;
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+        heap = MemoryManager::Instance().GetThreadScrapHeap(0);
         entries = count ? (Entry*)heap->Allocate((unsigned long long)capacity * sizeof(Entry), 8) : nullptr;
         for (unsigned i = 0; entries && i < capacity; ++i) entries[i].next = nullptr;
     }

@@ -40,8 +40,6 @@ static_assert(sizeof(Struct_141081a20_victim) == 0x18, "Struct_141081a20_victim 
 extern "C" void BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(void*);  // 1403f67b0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141823fe8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -52,7 +50,6 @@ struct TagScope {
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct TagScope_141081b50 {
     unsigned old;  // src: GUESS (medium)
@@ -118,9 +115,7 @@ long long bhkEntityListener::entityRemovedCallback_141081a20(hkpEntity* a_entity
                     ((void (*)(void*, long long))(*(const NiRefObject_vtbl**)payload)->DeleteThis)(payload, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                 victim = candidate;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(victim, false);
+            MemoryManager::Instance().Deallocate(victim, false);
         }
         return tagGuard.old;
     }
@@ -138,9 +133,7 @@ void bhkEntityListener::entityAddedCallback(hkpEntity* entity /* src: GUESS (hig
     TagScope_141081b50 tag(0x38);
     Node** headPtr = (Node**)(&this->trackedObjects);  // src: GUESS (high) list head at +0x10
     if (!*headPtr) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Node* sentinel = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        Node* sentinel = (Node*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         *headPtr = sentinel;
         if (!sentinel)
             return;
@@ -150,9 +143,7 @@ void bhkEntityListener::entityAddedCallback(hkpEntity* entity /* src: GUESS (hig
             return;
     }
 
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Node* n = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    Node* n = (Node*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (n) {
         n->val = obj;
         _InterlockedIncrement((volatile long*)&obj->_refCount);

@@ -10,7 +10,6 @@
 
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elem);  // 140ce0a20
 extern "C" bool BSNavmeshMath_DoCircleAndSegmentIntersect(float* a1, float a2, float* a3, float* a4);  // 1411fc300
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned* BSTArrayBase_ctor(unsigned* a);  // 140ce0970
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
@@ -22,8 +21,6 @@ extern "C" char BSTArrayBase_InitialReserve(void* sizep, void* functor, unsigned
 extern "C" bool BSNavmesh_GetEdgeVertices_df6e0(BSNavmesh* self, unsigned triangleIndex, unsigned long long cornerIndex, unsigned short* o1, unsigned short* o2);  // 1411df6e0
 extern "C" bool BSNavmeshMath_IsPointLeft(float* a, float* b, float* c);  // 1411f8bc0
 extern "C" char vtbl_1417efb40[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSPathing_EdgeFoundVisitor_dtor_be700(void** a);  // 1411be700
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
@@ -124,9 +121,7 @@ struct ChainBlock {
 };
 
 __forceinline Chain* NewChain() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* const heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    ScrapHeap* const heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     ChainBlock* const block = (ChainBlock*)heap->Allocate(sizeof(ChainBlock), 8);
     if (!block)
         return nullptr;

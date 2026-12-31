@@ -53,9 +53,6 @@ static_assert(sizeof(Struct_140f02360_entry) == 0x18, "Struct_140f02360_entry la
 extern "C" char DAT_141a4ada8[];
 extern "C" char DAT_141a4ade8[];
 extern "C" void* DAT_14331d810;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
 
@@ -64,8 +61,7 @@ extern "C" long long* sub_140f02360() {
     Struct_140f02360_tlsTable* tlsTable = (Struct_140f02360_tlsTable*)g_GetPerThreadEntry_ptr;  // src: GUESS (medium) (lazily created global table)
     if (!tlsTable) {
         // Create the table on first use; the once-guard runs the MemoryManager init.
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        tlsTable = (Struct_140f02360_tlsTable*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+        tlsTable = (Struct_140f02360_tlsTable*)MemoryManager::Instance().Allocate(0x20, 0, 0);
         if (tlsTable) {
             *(char**)tlsTable = NiTMapBase_long_BSNiUpdateTracker_Ptr_vftable;
             ((unsigned int*)tlsTable)[2] = 0x25;  // bucket count
@@ -90,8 +86,7 @@ extern "C" long long* sub_140f02360() {
     }
 L11:
     // Not found for this thread: allocate a value record and insert it into the bucket.
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f02360_newEntry* newEntry = (Struct_140f02360_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) (16-byte value record)
+    Struct_140f02360_newEntry* newEntry = (Struct_140f02360_newEntry*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) (16-byte value record)
     if (newEntry) {
         newEntry->unk00 = 0;
         newEntry->unk08 = 0;

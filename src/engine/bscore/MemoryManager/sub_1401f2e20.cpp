@@ -19,11 +19,8 @@ extern "C" void* crt_memmove(void* dst, const void* src, size_t size);  // 1415a
 extern "C" void* crt_memset(void* dst, int val, unsigned long long size);  // 1415a97f8
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -35,10 +32,7 @@ struct BSString {
 };
 
 __forceinline void FreeOldBuffer(void* p) noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 }  // namespace
@@ -76,10 +70,7 @@ extern "C" const char* sub_1401f2e20(BSString* outStr /* src: GUESS (medium) */,
     char* newData = oldData;  // src: GUESS (medium)
 
     if (needCap > curCap) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        newData = static_cast<char*>(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, needCap, 0, false));
+        newData = static_cast<char*>(MemoryManager::Instance().Allocate(needCap, 0, false));
         outStr->data = newData;
         curCap = newData ? needCap : 0;
         if (curCap > 0xFFFFu) {

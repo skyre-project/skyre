@@ -12,8 +12,6 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 
 
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -35,10 +33,7 @@ struct Table {
 
 // Hands out the process memory manager and runs its one-time setup first while the state word is not yet 2.
 __forceinline MemoryManager* MemoryManager_Instance_140a195b0() {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
+    return &MemoryManager::Instance();
 }
 
 // Takes a free slot, scanning down from the last one handed out; the cursor and the free count move with it.

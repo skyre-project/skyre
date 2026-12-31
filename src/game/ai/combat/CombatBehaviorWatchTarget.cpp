@@ -41,9 +41,6 @@ struct Struct_1408bb120_tlsData {
 };
 static_assert(sizeof(Struct_1408bb120_tlsData) == 0x160, "Struct_1408bb120_tlsData layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14324430c;
 struct BGSSaveGameBuffer;
@@ -60,9 +57,7 @@ char* CombatBehaviorWatchTarget::Construct_1408bb120(float offsetX /* src: GUESS
     SKD_FN(1408bb120);
     CombatBehaviorWatchTarget* outRef /* src: GUESS (medium) */ = this;
     outRef->aimController = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (obj) {
         Struct_1408bb120_threadBlock* threadBlock = (Struct_1408bb120_threadBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
         Struct_1408bb120_tlsData* tlsData = threadBlock->currentThread;  // src: GUESS (low)

@@ -27,10 +27,7 @@ static_assert(sizeof(Struct_1414a3fb0_slot) == 0x8, "Struct_1414a3fb0_slot layou
 }
 struct MemoryManager;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_1414a3f50  name: BSScript::IMemoryPagePolicy::~IMemoryPagePolicy  // src: EXE (RTTI BSScript::IMemoryPagePolicy; scalar deleting destructor slot 0 of vtbl_141b257a0)
 BSScript__IMemoryPagePolicy* BSScript__IMemoryPagePolicy::Destruct_1414a3f50(char deleteFlags /* src: GUESS (medium) */) {
@@ -52,10 +49,8 @@ bool BSScript__IMemoryPagePolicy::CreatePage(unsigned int size, void* slot__p) {
     unsigned prevTag = tls_memContext;  // src: GUESS (high)
     tls_memContext = 0x14;
     // DAT_14369ac98 == 2 means the MemoryManager one-time init has already run.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     u64 allocSize = size;  // src: GUESS (high)
-    Struct_1414a3fb0_block* block = (Struct_1414a3fb0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize + 4, 0, false);  // src: GUESS (high)
+    Struct_1414a3fb0_block* block = (Struct_1414a3fb0_block*)MemoryManager::Instance().Allocate(allocSize + 4, 0, false);  // src: GUESS (high)
     Struct_1414a3fb0_block* newPtr;  // src: GUESS (high)
     if (block) {
         block->size = size;
@@ -68,9 +63,7 @@ bool BSScript__IMemoryPagePolicy::CreatePage(unsigned int size, void* slot__p) {
     if (newPtr != oldPtr) {
         slot->ptr = newPtr;
         if (oldPtr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldPtr, false);
+            MemoryManager::Instance().Deallocate(oldPtr, false);
         }
     }
     bool nonNull = slot->ptr != nullptr;  // src: GUESS (high)

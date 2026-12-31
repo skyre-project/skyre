@@ -34,8 +34,6 @@ struct Struct_1403eb360_self {
 static_assert(sizeof(Struct_1403eb360_self) == 0x28, "Struct_1403eb360_self layout");
 }
 extern "C" void EmptyFunction_ebe80();  // 1403ebe80
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1403eb360(Struct_1403eb360_self* self /* src: GUESS (high) */) {
     Struct_1403eb360_entries* entries = (Struct_1403eb360_entries*)self->entries;  // src: GUESS (medium) entry array base
@@ -53,9 +51,7 @@ extern "C" void sub_1403eb360(Struct_1403eb360_self* self /* src: GUESS (high) *
             } while (count);
             entries = (Struct_1403eb360_entries*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(long long*)&self->count = 0;
         self->entries = 0;
         self->good = 0;

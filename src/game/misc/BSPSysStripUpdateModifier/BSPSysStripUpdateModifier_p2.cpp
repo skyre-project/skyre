@@ -9,10 +9,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char DAT_14369a278[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a72fa8[];
 namespace {
 struct TagScope {
@@ -35,9 +32,7 @@ struct TagScope {
 BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::CreateClone_141002cd0() {
     SKD_FN(141002cd0);
     TagScope ts(0x3D);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSPSysStripUpdateModifier* obj = (BSPSysStripUpdateModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    BSPSysStripUpdateModifier* obj = (BSPSysStripUpdateModifier*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140fa12b0();  // src: GUESS (low)
         (*(void**)obj) = BSPSysStripUpdateModifier_vftable;

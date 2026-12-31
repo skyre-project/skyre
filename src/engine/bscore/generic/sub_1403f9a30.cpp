@@ -16,9 +16,6 @@ struct Struct_1403f9a30_node {
 };
 static_assert(sizeof(Struct_1403f9a30_node) == 0x10, "Struct_1403f9a30_node layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
@@ -36,9 +33,7 @@ extern "C" void* sub_1403f9a30(_A0x57720bd5__bhkTiltPreventAction* self /* src: 
         node = (Struct_1403f9a30_node*)self->serializable;
     } else {
         // one-time init of the allocator before first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        node = (Struct_1403f9a30_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
+        node = (Struct_1403f9a30_node*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
         if (node) {
             node->unk00 = 0;
             node->unk08 = 0;

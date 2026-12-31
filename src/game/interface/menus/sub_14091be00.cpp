@@ -27,8 +27,6 @@ static_assert(sizeof(Struct_14091be00_self) == 0x28, "Struct_14091be00_self layo
 }
 
 extern "C" void EmptyFunction_242c0(void* map, void* value) throw(...);  // 1409242c0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 // One slot of the map: in use when it has a next entry.
@@ -56,9 +54,7 @@ struct Map_14091be00 {
     MapEntry_14091be00* entries;  // 20
     __forceinline void Release() {
         MapEntry_14091be00* storage = entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
     template <class Visitor>
     __forceinline void Kill(Visitor& visit, bool releaseStorage) {

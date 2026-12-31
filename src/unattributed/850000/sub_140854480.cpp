@@ -15,15 +15,10 @@ struct Struct_140854480_self {
 static_assert(sizeof(Struct_140854480_self) == 0x48, "Struct_140854480_self layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140854480(Struct_140854480_self* self) {
     if (self->unk40 == 0) {
         // DAT_14369ac98 == 2 means the MM singleton is already initialised; otherwise run the one-time init.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        *(void**)&self->unk40 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+        *(void**)&self->unk40 = MemoryManager::Instance().Allocate(1, 0, false);
     }
 }

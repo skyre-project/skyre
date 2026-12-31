@@ -45,8 +45,6 @@ struct LockWord {
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct SpinLockGuard {
     volatile unsigned long* lock;
@@ -203,9 +201,7 @@ void BSScript__SimpleAllocMemoryPagePolicy::Deallocate(unsigned** blockPtr /* sr
             blk = *blockPtr;
             if (blk) {
                 *blockPtr = nullptr;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(blk, false);
+                MemoryManager::Instance().Deallocate(blk, false);
             }
         }
     }

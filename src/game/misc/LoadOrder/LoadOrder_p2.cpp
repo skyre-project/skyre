@@ -174,12 +174,9 @@ extern "C" void LoadOrderBox_ResetSelection(LoadOrderBox* s);  // 141603c60
 struct V4 {
     float v[4];
 };
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420db8b0[];
 extern "C" char DAT_141b5c6f0[];
 extern "C" char DAT_141b5c6a0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void UI_bottomBar_Initialize(void* self, MenuPageHost* arg);  // 1415e6c50
 extern "C" void LoadOrder_RefreshList(LoadOrder* self);  // 1415f8a10
 
@@ -385,9 +382,7 @@ void* LoadOrder::Initialize(MenuPageHost* parent /* src: GUESS (low) */) {
     barDelta = 1730.0f - barY;
     storageBar->top = barY + barDelta;
     storageBar->bottom = barDelta + storageBar->bottom;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    descBoxMem = (DescriptionBox*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF8, 0, false);
+    descBoxMem = (DescriptionBox*)MemoryManager::Instance().Allocate(0xF8, 0, false);
     if (descBoxMem) {
         rect = *(V4*)kVec4_2000_180_3800_1900;
         descBox = (DescriptionBox*)descBoxMem->Construct_1415eb390(this, 0x191, (Opaque_1415eb390_rect__p*)&rect);
@@ -395,9 +390,7 @@ void* LoadOrder::Initialize(MenuPageHost* parent /* src: GUESS (low) */) {
         descBox = 0;
     }
     this->descriptionBox = descBox;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    loadOrderBoxMem = (LoadOrderBox*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);
+    loadOrderBoxMem = (LoadOrderBox*)MemoryManager::Instance().Allocate(0xB8, 0, false);
     if (loadOrderBoxMem) {
         rect = *(V4*)kVec4_150_230_1850_1600;
         loadOrderBox = (Opaque_1415e0160_listBox*)loadOrderBoxMem->Construct(this, (Opaque_141603e80_unkArg3*)a3Unset, (Opaque_141603e80_loadOrder__p*)&rect);

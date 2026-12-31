@@ -23,19 +23,14 @@ struct Struct_140a6c5c0_v2 {
 static_assert(sizeof(Struct_140a6c5c0_v2) == 0x10, "Struct_140a6c5c0_v2 layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_1419b3668[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTHashMap_CopyFrom_84950(void* dst, void* src);  // 140584950
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140a6c5c0(Struct_140a6c5c0_a1* source /* src: GUESS (low) */) {
     Struct_140a6c5c0_v2* closure;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    closure = (Struct_140a6c5c0_v2*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    closure = (Struct_140a6c5c0_v2*)MemoryManager::Instance().Allocate(0x28, 0, false);
     closure->vtbl = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_3;
     closure->unk08 = source->unk08;
     BSTHashMap_CopyFrom_84950((void**)closure + 2, &source->hashMap);

@@ -39,8 +39,6 @@ struct Struct_14031ad00_entry {
 static_assert(sizeof(Struct_14031ad00_entry) == 0x18, "Struct_14031ad00_entry layout");
 }
 extern "C" void EmptyFunction_1af90(void*, void*) throw(...);  // 14031af90
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 
 // sub_14031a370  name: BGSCollisionLayer::~BGSCollisionLayer  // src: GUESS (confidence: high) (resets vtables to class and base, tears down members, tail-calls base dtor sub_1401e3350)
 // sub_14031a370: BGSCollisionLayer-style destructor (vtable setup, member teardown, tail-call base dtor)
@@ -85,9 +83,7 @@ struct ScatterTable31ad00 {
     void ReleaseEntries() {
         ScatterEntry31ad00* storage = entries;
         // one-time init of the allocator before freeing the array
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
     // destroy the occupied entries and optionally free the entry array
     void ClearEach(bool releaseStorage) {

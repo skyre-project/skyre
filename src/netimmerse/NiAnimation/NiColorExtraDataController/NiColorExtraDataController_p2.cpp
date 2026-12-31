@@ -9,9 +9,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a58d60[];
 namespace {
@@ -32,10 +29,8 @@ NiColorExtraDataController* NiColorExtraDataController::Create_140f7c3d0() {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
     unsigned* tagSlot = &tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot, 0x3F);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap allocation of the 0x60-byte controller
-    NiColorExtraDataController* ctl = (NiColorExtraDataController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiColorExtraDataController* ctl = (NiColorExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (ctl) {
         ctl->CControlRectTracker();  // src: GUESS (low)
         (*(const NiColorExtraDataController_vtbl**)(ctl)) = (const NiColorExtraDataController_vtbl*)NiColorExtraDataController_vftable;

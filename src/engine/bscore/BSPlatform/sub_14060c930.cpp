@@ -24,15 +24,12 @@ struct IAllocatorFunctor;
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" unsigned long long BSPlatform_ContentId_ToNumber_AndRelease(void* p);  // 14125b260
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1417e16e8[];
 
 extern "C" void sub_14060c930(const char* name /* src: GUESS (medium) */, Rec* other /* src: GUESS (medium) */, Rec* source /* src: GUESS (medium) */, clib::BSTArray<void>* array /* src: GUESS (medium) */) {
@@ -40,9 +37,7 @@ extern "C" void sub_14060c930(const char* name /* src: GUESS (medium) */, Rec* o
     char copy[24];  // src: GUESS (low) temporary Rec copy of source
     char tmp[96];  // src: GUESS (low) temporary Rec copy of other
     functor[2] = (void*)0xFFFFFFFFFFFFFFFEULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14060c930_entry* entry = (Struct_14060c930_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28ULL, 0u, false);  // src: GUESS (medium) new 0x28 record
+    Struct_14060c930_entry* entry = (Struct_14060c930_entry*)MemoryManager::Instance().Allocate(0x28ULL, 0u, false);  // src: GUESS (medium) new 0x28 record
     if (entry) {
         functor[3] = copy;
         char* sourceCopy = (char*)Rec_ctor_e7ac0(copy, source);  // src: GUESS (medium)

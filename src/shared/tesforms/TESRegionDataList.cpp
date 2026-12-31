@@ -32,9 +32,6 @@ struct MemoryManager;
 struct TESRegionDataList;
 struct TESRegionData;
 extern "C" TESRegionData* TESRegionDataList_Find(TESRegionDataList* a, int id);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 // Opaque_1402515a0_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402515a0_callbackArg;
 namespace {
@@ -76,8 +73,7 @@ char TESRegionDataList::Add(Struct_140250f40* apData /* name src: FO4_PDB */) {
     unsigned int formId = (*(unsigned int (**)(void*))((Struct_140250f40_unk00*)apData->regionData)->unk18)(apData);  // src: GUESS (medium) virtual id getter
     if (TESRegionDataList_Find((TESRegionDataList*)list, formId)) return 0;  // already present, dedup
     if (list->regionData) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // lazy init of memory manager
-        void** node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) list node alloc
+        void** node = (void**)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) list node alloc
         Struct_140250f40_node* nodePtr = (Struct_140250f40_node*)node;  // src: GUESS (low) node or null
         if (node) {
             *node = list->regionData;

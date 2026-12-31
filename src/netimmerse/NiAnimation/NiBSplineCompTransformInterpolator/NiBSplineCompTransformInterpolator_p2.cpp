@@ -11,13 +11,10 @@ struct NiBSplineTransformInterpolator;
 struct NiCloningProcess;
 extern "C" unsigned int NiBSplineTransformInterpolator_CopyMembers(NiBSplineTransformInterpolator* self, void* pkDest, NiCloningProcess* a3);  // 140f7b320
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiBSplineBasisData;
 struct NiBSplineData;
 extern "C" char DAT_141a582c0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_ctor_7b710(NiBSplineTransformInterpolator* self, NiBSplineData* a2, int a3, int a4, int a5, NiBSplineBasisData* a6);
 // 140f7b710
 namespace {
@@ -50,9 +47,7 @@ NiBSplineCompTransformInterpolator* NiBSplineCompTransformInterpolator::Create()
     SKD_FN(140f7a1a0);
     try {
         TagScope scope(0x3f);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiBSplineCompTransformInterpolator* interp = (NiBSplineCompTransformInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
+        NiBSplineCompTransformInterpolator* interp = (NiBSplineCompTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
         if (interp) {
             NiBSplineTransformInterpolator_ctor_7b710((NiBSplineTransformInterpolator*)interp, 0, 0xffff, 0xffff, 0xffff, 0);  // src: GUESS (low)
             (*(void**)interp) = NiBSplineCompTransformInterpolator_vftable;

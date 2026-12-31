@@ -1114,9 +1114,7 @@ struct ValObj {
     char pad[0x18];
     ~ValObj() noexcept {
         void* b = buf;  // src: GUESS (medium)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(b, false);
+        MemoryManager::Instance().Deallocate(b, false);
     }
     static void operator delete(void* p /* src: GUESS (low) */, size_t sz /* src: GUESS (low) */) noexcept {
         typedef void (*DelFn)(__int64, size_t);
@@ -1321,9 +1319,7 @@ void TESWorldSpace::ClearData() {
     this->refMultiboundMap = 0;
     void* maxHeightData = this->maxHeightData;
     // lazily initialise the memory manager's once-flag before freeing
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(maxHeightData, 0);
+    MemoryManager::Instance().Deallocate(maxHeightData, 0);
     this->maxHeightData = 0;
 }
 
@@ -1609,9 +1605,7 @@ bool TESWorldSpace::Load(TESFile* mod) {
         }
         case 0x5444484D: {  // 'MHDT'
             unsigned sz = mod->actualChunkSize;
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            void* p = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+            void* p = MemoryManager::Instance().Allocate(sz, 0, false);
             this->maxHeightData = p;
             mod->ReadData(p, sz);
             if (*(unsigned char*)&mod->isBigEndian)
@@ -2509,9 +2503,7 @@ void TESWorldSpace::ReleaseLowResMaxHeightData() {
     Opaque_140312140_allocation* allocation = (Opaque_140312140_allocation*)(this->maxHeightData);  // src: GUESS (medium)
     try {
         // one-time init of the memory manager singleton before freeing
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocation, 0);
+        MemoryManager::Instance().Deallocate(allocation, 0);
     } catch (...) {
         throw;
     }
@@ -2846,9 +2838,7 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
             } while (slot_count);
             slots = (Struct_140310230_slots*)self->slots;
         }
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(slots, false);
+        MemoryManager::Instance().Deallocate(slots, false);
         self->slots = 0;
     }
     self->capacity = 0;

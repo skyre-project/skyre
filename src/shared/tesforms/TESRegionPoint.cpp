@@ -7,10 +7,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 
 // sub_1402594e0  name: TESRegionPoint::Copy  // src: LE_MAP (?Copy@TESRegionPoint@@QBEPAV1@PAV1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1402594e0: lazy-init MM guard, allocate 8 bytes if a2 is null, copy two dwords from a1 into the target, return target.
@@ -19,9 +16,7 @@ void* TESRegionPoint::Copy(unsigned int* dst /* src: GUESS (medium) */) {
     unsigned int* src /* src: GUESS (medium) */ = (unsigned int*)this;
     if (!dst) {
         // Allocate an 8-byte slot from the memory manager when no destination is given.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* allocated = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium)
+        void* allocated = MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium)
         if (allocated) {
             *(unsigned long long*)allocated = 0;
             *(unsigned int*)allocated = src[0];

@@ -48,8 +48,7 @@ extern "C" void sub_14050d310(Struct_14050d310_self* self) {
       } while (remaining != 0);
       entries = (char*)self->entries;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) TRY(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence));
-    TRY(MemoryManager_Instance_cbuffer.Deallocate(entries, 0));
+    TRY(MemoryManager::Instance().Deallocate(entries, 0));
     *(long long*)&self->count = 0;
     self->entries = 0;
     self->unk0C = 0;

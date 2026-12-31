@@ -13,14 +13,11 @@
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
 extern "C" char DAT_1431df550[];
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e66f8[];
 extern "C" char DAT_14182cf70[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* obj, long vfdelta, void* from, void* to, int isRef);  // 1415a97da
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" char DAT_14182cf58[];
 extern "C" char DAT_14182ce10[];
@@ -85,9 +82,7 @@ void BGSCameraPathManager::CreateDefaultPath() {
     TESForm* pathForm = nullptr;  // src: GUESS (medium)
     *(void**)BGSCameraPathManager_pDefaultPath = RTDynamicCast_a97da(factoryObj, 0, TESForm_TypeDescriptor, BGSCameraPath_TypeDescriptor, 0);
     if (*(void**)BGSCameraPathManager_pDefaultPath) return;
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    BGSCameraPath* memBlock = (BGSCameraPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    BGSCameraPath* memBlock = (BGSCameraPath*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     if (memBlock)
         pathForm = memBlock->Construct();
     *(TESForm**)BGSCameraPathManager_pDefaultPath = pathForm;

@@ -152,8 +152,6 @@ static_assert(sizeof(Struct_1404fde60_self) == 0x8, "Struct_1404fde60_self layou
 
 extern "C" char DAT_1420b32e8[];  // default forward vector (0, 1, 0)
 extern "C" char DAT_14331c458[];  // NiPoint3 zero
-extern "C" MemoryManager DAT_14369a810;  // MemoryManager
-extern "C" int DAT_14369ac98;  // its init state
 extern "C" char vtbl_1418defb8[];  // small-array allocator functor of the path's 0x38 point array
 extern "C" char vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
 extern "C" char vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
@@ -185,7 +183,6 @@ extern "C" void PathBuilderFlight_AppendWaypoint(char* a, char* b);  // 1404f3a1
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void BSTArray_Add_f9830(Struct_140502030* self, void* a2, float* vec3);  // 1404f9830
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void PathBuilderFlight_GetFlightPositions(char** builder, void* outPts, float radius, float* rot);  // 140500470
 extern "C" void PathBuilderFlight_PadSolution(char** builder, char** path, float radius);  // 140502030
 extern "C" void PathBuilderFlight_CalculateTangents(char** path);  // 140502330
@@ -454,8 +451,7 @@ extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, Struct_140502030** pa
         BSPathingLocation_dtor_b6ab0(&copyLocation);
     }
     if ((unsigned)mode <= 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        PathingRequestFlyOrbit* mem = (PathingRequestFlyOrbit*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);
+        PathingRequestFlyOrbit* mem = (PathingRequestFlyOrbit*)MemoryManager::Instance().Allocate(0x140, 0, 0);
         PathingRequestFlyOrbit* fb = (PathingRequestFlyOrbit*)(mem ? (char*)mem->Construct_1404f7400((unsigned int*)self->request) : nullptr);  // src: GUESS (medium) copy of the builder for flying the orbit
         PathingRequestFlyOrbit* fbHolder = fb;
         if (fb) _InterlockedIncrement((volatile long*)&fb->_refCount);

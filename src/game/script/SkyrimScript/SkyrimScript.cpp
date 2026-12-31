@@ -1290,8 +1290,7 @@ struct NF {
     char d[0x58];
     static void* operator new(size_t) noexcept
     {
-        if ((*(unsigned*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&(*(unsigned*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+        return MemoryManager::Instance().Allocate(0x58, 0, 0);
     }
     static void operator delete(void* p, size_t) noexcept { operator_delete_sized(p, 0x58); }
 
@@ -2075,9 +2074,7 @@ long long SkyrimScript::BindAlchemyItemToScript(void** selfRef /* src: GUESS (lo
     int* tagSlot = (int*)(((char**)tlsBase)[g_tls_index] + 0x768);  // src: GUESS (medium) per-thread script tag
     TagScope_140a135b0 restoreTag{ tagSlot, *tagSlot };  // src: GUESS (low)
     *tagSlot = 0x19;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a135b0_nativeFunc* nativeFunc = (Struct_140a135b0_nativeFunc*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium) NativeFunction0 allocation
+    Struct_140a135b0_nativeFunc* nativeFunc = (Struct_140a135b0_nativeFunc*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium) NativeFunction0 allocation
     if (nativeFunc) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(nativeFunc, str_IsHostile, str_Potion, 0, 0);
         nativeFunc->vtbl = BSScript_NativeFunction0_AlchemyItem_bool_vftable;
@@ -2103,9 +2100,7 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
   TagScope_140a1a0f0 scope(0x19);  // src: GUESS (low)
   volatile Slot s;  // src: GUESS (low)
 
-  if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-  char* showFunc = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+  char* showFunc = (char*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
   if (showFunc) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(showFunc, "Show", "Message", false, 9);
     *(void**)showFunc = vtbl_14199b7b8;
@@ -2131,9 +2126,7 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
   }
   HOOK(showFunc);
 
-  if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-  char* showHelpFunc = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+  char* showHelpFunc = (char*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
   if (showHelpFunc) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(showHelpFunc, "ShowAsHelpMessage", "Message", false, 4);
     *(void**)showHelpFunc = vtbl_14199b938;
@@ -2151,9 +2144,7 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
   }
   HOOK(showHelpFunc);
 
-  if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-  char* resetFunc = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+  char* resetFunc = (char*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
   if (resetFunc) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(resetFunc, "ResetHelpMessage", "Message", true, 1);
     *(void**)resetFunc = vtbl_14199b9f8;
@@ -2178,9 +2169,7 @@ long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (l
     TagScope_140a1b080 tag((unsigned*)&tlsBase->memContext);  // src: GUESS (medium)
     unsigned* tagSlot = tag.p;  // src: GUESS (medium)
 
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a1b080_addFn* addFn = (Struct_140a1b080_addFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a1b080_addFn* addFn = (Struct_140a1b080_addFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (addFn) {
         // NativeFunctionBase init for the Add function object
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(addFn, str_Add, str_MusicType, 0, 0);
@@ -2197,9 +2186,7 @@ long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (l
         obj->BindNativeMethod(addFn);
     }
 
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a1b080_addFn* removeFn = (Struct_140a1b080_addFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a1b080_addFn* removeFn = (Struct_140a1b080_addFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (removeFn) {
         // NativeFunctionBase init for the Remove function object
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(removeFn, str_Remove, str_MusicType, 0, 0);
@@ -2227,9 +2214,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     TagGuard g = { tlsTag, *tlsTag };
     *tlsTag = 0x19;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a1d240_forceStartFn* forceStartFn = (Struct_140a1d240_forceStartFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
+    Struct_140a1d240_forceStartFn* forceStartFn = (Struct_140a1d240_forceStartFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
     if (forceStartFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(forceStartFn, str_ForceStart, str_Scene, 0, 0);
         forceStartFn->vtbl = vtbl_14199c9c0;
@@ -2242,9 +2227,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     }
     ((BSScript__IVirtualMachine*)(*owner))->BindNativeMethod(forceStartFn);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a1d240_forceStartFn* getOwningQuestFn = (Struct_140a1d240_forceStartFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
+    Struct_140a1d240_forceStartFn* getOwningQuestFn = (Struct_140a1d240_forceStartFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
     if (getOwningQuestFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(getOwningQuestFn, str_GetOwningQuest, str_Scene, 0, 0);
         getOwningQuestFn->vtbl = vtbl_14199ca80;
@@ -2274,9 +2257,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     }
     ((BSScript__IVirtualMachine*)(*owner))->BindNativeMethod(getOwningQuestFn);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a1d240_isActionCompleteFn* isActionCompleteFn = (Struct_140a1d240_isActionCompleteFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
+    Struct_140a1d240_isActionCompleteFn* isActionCompleteFn = (Struct_140a1d240_isActionCompleteFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
     if (isActionCompleteFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(isActionCompleteFn, str_IsActionComplete, str_Scene, 0, 1);
         isActionCompleteFn->vtbl = vtbl_14199cb40;
@@ -2291,9 +2272,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     }
     ((BSScript__IVirtualMachine*)(*owner))->BindNativeMethod(isActionCompleteFn);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a1d240_forceStartFn* isPlayingFn = (Struct_140a1d240_forceStartFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
+    Struct_140a1d240_forceStartFn* isPlayingFn = (Struct_140a1d240_forceStartFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
     if (isPlayingFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(isPlayingFn, str_IsPlaying, str_Scene, 0, 0);
         isPlayingFn->vtbl = vtbl_14199cc00;
@@ -2306,9 +2285,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     }
     ((BSScript__IVirtualMachine*)(*owner))->BindNativeMethod(isPlayingFn);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a1d240_forceStartFn* startFn = (Struct_140a1d240_forceStartFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
+    Struct_140a1d240_forceStartFn* startFn = (Struct_140a1d240_forceStartFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
     if (startFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(startFn, str_Start, str_Scene, 0, 0);
         startFn->vtbl = vtbl_14199c9c0;
@@ -2321,9 +2298,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     }
     ((BSScript__IVirtualMachine*)(*owner))->BindNativeMethod(startFn);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a1d240_forceStartFn* stopFn = (Struct_140a1d240_forceStartFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
+    Struct_140a1d240_forceStartFn* stopFn = (Struct_140a1d240_forceStartFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
     if (stopFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(stopFn, str_Stop, str_Scene, 0, 0);
         stopFn->vtbl = vtbl_14199c9c0;
@@ -2347,9 +2322,7 @@ long long SkyrimScript::BindEffectSettingToScript(void** vmArgs /* src: GUESS (m
     // per-thread tag slot; holds the current tag while the factory runs
     volatile int* tlsSlot = (volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768); // src: GUESS (medium)
     TagScope_140a22a80 tag(tlsSlot, 0x19); // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a22a80_skillFunc* skillFunc = (Struct_140a22a80_skillFunc*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0); // src: GUESS (medium)
+    Struct_140a22a80_skillFunc* skillFunc = (Struct_140a22a80_skillFunc*)MemoryManager::Instance().Allocate(0x58, 0, 0); // src: GUESS (medium)
     if (skillFunc) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(skillFunc, str_GetAssociatedSkill, str_MagicEffect, 0, 0);
         skillFunc->vtbl = vtbl_14199e4d8;
@@ -2377,9 +2350,7 @@ long long SkyrimScript::BindEnchantmentItemToScript(BSScript__IVirtualMachine** 
     // Per-thread tag slot; TagScope_140a22dc0 restores the previous value on exit.
     volatile int* tagSlot = (volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768); // src: GUESS (medium) (TLS slot offset 0x768)
     TagScope_140a22dc0 tag(tagSlot, 0x19); // src: GUESS (medium) (RAII tag set and restore)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a22dc0_factoryObj* factoryObj = (Struct_140a22dc0_factoryObj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0); // src: GUESS (medium) (allocated 0x58-byte native function)
+    Struct_140a22dc0_factoryObj* factoryObj = (Struct_140a22dc0_factoryObj*)MemoryManager::Instance().Allocate(0x58, 0, 0); // src: GUESS (medium) (allocated 0x58-byte native function)
     if (factoryObj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(factoryObj, str_141999858, str_Enchantment, 0, 0);
         factoryObj->vtbl = vtbl_14199e738;
@@ -2402,9 +2373,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
     SKD_FN(140a2ebd0);
   TagScope_140a2ebd0 scope(0x19);  // src: GUESS (medium) (RAII restore of the alloc tag)
 
-  if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-  Struct_140a2ebd0_isHostileNative* isHostileNative = (Struct_140a2ebd0_isHostileNative*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+  Struct_140a2ebd0_isHostileNative* isHostileNative = (Struct_140a2ebd0_isHostileNative*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
   if (isHostileNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(isHostileNative, "IsHostile", "Ingredient", false, 0);
     isHostileNative->vtbl = vtbl_1419a1b60;
@@ -2417,9 +2386,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
   }
   HOOK(isHostileNative);
 
-  if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-  Struct_140a2ebd0_learnEffectNative* learnEffectNative = (Struct_140a2ebd0_learnEffectNative*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+  Struct_140a2ebd0_learnEffectNative* learnEffectNative = (Struct_140a2ebd0_learnEffectNative*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
   if (learnEffectNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnEffectNative, "LearnEffect", "Ingredient", false, 1);
     learnEffectNative->vtbl = vtbl_1419a1c20;
@@ -2434,9 +2401,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
   }
   HOOK(learnEffectNative);
 
-  if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-  Struct_140a2ebd0_isHostileNative* learnNextNative = (Struct_140a2ebd0_isHostileNative*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+  Struct_140a2ebd0_isHostileNative* learnNextNative = (Struct_140a2ebd0_isHostileNative*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
   if (learnNextNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnNextNative, "LearnNextEffect", "Ingredient", false, 0);
     learnNextNative->vtbl = vtbl_1419a1ce0;
@@ -2449,9 +2414,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
   }
   HOOK(learnNextNative);
 
-  if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-  Struct_140a2ebd0_isHostileNative* learnAllNative = (Struct_140a2ebd0_isHostileNative*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+  Struct_140a2ebd0_isHostileNative* learnAllNative = (Struct_140a2ebd0_isHostileNative*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
   if (learnAllNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnAllNative, "LearnAllEffects", "Ingredient", false, 0);
     learnAllNative->vtbl = vtbl_1419a1da0;
@@ -2599,9 +2562,7 @@ long long SkyrimScript::BindTESGlobalToScript(void** vmArgs /* src: GUESS (low) 
     int* tlsFlags = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
     TagScope_140a39f10 tagScope(tlsFlags);  // src: GUESS (low)
 
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a39f10_getValueFn* getValueFn = (Struct_140a39f10_getValueFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a39f10_getValueFn* getValueFn = (Struct_140a39f10_getValueFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (getValueFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(getValueFn, str_GetValue, str_GlobalVariable, 0, 0);
         getValueFn->vtbl = BSScript_NativeFunction0_TESGlobal_float_vftable;
@@ -2618,9 +2579,7 @@ long long SkyrimScript::BindTESGlobalToScript(void** vmArgs /* src: GUESS (low) 
     // caller's object lock for that frame (papy3, 2026-11-22: cwscript.OnInit's log() calls).
     ((BSScript__IVirtualMachine*)(*vmArgs))->SetCallableFromTasklets2(str_GlobalVariable, str_GetValue, true);
 
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a39f10_setValueFn* setValueFn = (Struct_140a39f10_setValueFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a39f10_setValueFn* setValueFn = (Struct_140a39f10_setValueFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (setValueFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(setValueFn, str_SetValue, str_GlobalVariable, 0, 1);
         setValueFn->vtbl = BSScript_NativeFunction1_TESGlobal_void_float_vftable;
@@ -2648,10 +2607,8 @@ long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (
     *allocTag = 0x19;
 
     // Registration pass 1: AddForm native object
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-    Struct_140a3b180_formObj* formObj = (Struct_140a3b180_formObj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a3b180_formObj* formObj = (Struct_140a3b180_formObj*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (formObj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(formObj, str_AddForm, str_LeveledActor, 0, 2);
         *(void**)formObj = vtbl_1419a5f78;
@@ -2678,10 +2635,8 @@ long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (
     }
 
     // Registration pass 2: Revert native object
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-    Struct_140a3b180_formObj* formObj = (Struct_140a3b180_formObj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a3b180_formObj* formObj = (Struct_140a3b180_formObj*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (formObj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(formObj, str_Revert, str_LeveledActor, 0, 0);
         *(void**)formObj = vtbl_1419a6038;
@@ -2707,10 +2662,8 @@ long long SkyrimScript::BindTESLevItemToScript(void** owner /* src: GUESS (low) 
     unsigned saved = *allocTag;  // src: GUESS (medium)
     *allocTag = 0x19;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-    Struct_140a3ba00_obj* obj = (Struct_140a3ba00_obj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a3ba00_obj* obj = (Struct_140a3ba00_obj*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (obj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(obj, str_AddForm, str_LeveledItem, 0, 3);
         *(void**)obj = vtbl_1419a6238;
@@ -2736,10 +2689,8 @@ long long SkyrimScript::BindTESLevItemToScript(void** owner /* src: GUESS (low) 
     }
     ((BSScript__IVirtualMachine*)(*owner))->BindNativeMethod(obj);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-    Struct_140a3ba00_obj* obj = (Struct_140a3ba00_obj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a3ba00_obj* obj = (Struct_140a3ba00_obj*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (obj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(obj, str_Revert, str_LeveledItem, 0, 0);
         *(void**)obj = vtbl_1419a62f8;
@@ -2765,9 +2716,7 @@ unsigned SkyrimScript::BindTESLevSpellToScript(void** owner /* src: GUESS (mediu
     SKD_FN(140a3c310);
   TagScope_140a3c310 scope(0x19); // src: GUESS (medium) scope object restores the TLS tag on return
 
-  if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-  Struct_140a3c310_addForm* addForm = (Struct_140a3c310_addForm*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0); // src: GUESS (medium) native object for AddForm
+  Struct_140a3c310_addForm* addForm = (Struct_140a3c310_addForm*)MemoryManager::Instance().Allocate(0x58, 0, 0); // src: GUESS (medium) native object for AddForm
   if (addForm) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(addForm, "AddForm", "LeveledSpell", false, 2);
     addForm->vtbl = vtbl_1419a6500;
@@ -2803,9 +2752,7 @@ unsigned SkyrimScript::BindTESLevSpellToScript(void** owner /* src: GUESS (mediu
   }
   HOOK(addForm);
 
-  if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-  Struct_140a3c310_revert* revert = (Struct_140a3c310_revert*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0); // src: GUESS (medium) native object for Revert
+  Struct_140a3c310_revert* revert = (Struct_140a3c310_revert*)MemoryManager::Instance().Allocate(0x58, 0, 0); // src: GUESS (medium) native object for Revert
   if (revert) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(revert, "Revert", "LeveledSpell", false, 0);
     revert->vtbl = vtbl_1419a65c0;
@@ -2829,9 +2776,7 @@ long long SkyrimScript::BindTESObjectACTIToScript(void** objPtr /* src: GUESS (m
     volatile int* tagSlot = (volatile int*)&tlsThreadBlock[g_tls_index]->memContext;  // src: GUESS (medium) per-thread tag slot
     TagScope_140a3ea50 scope(tagSlot);
     Struct_140a3ea50_nativeFunc* nativeFunc;  // src: GUESS (medium) NativeFunction0 being built
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSScript__NF_util__NativeFunctionBase* rawMem = (BSScript__NF_util__NativeFunctionBase*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium) raw allocation before construction
+    BSScript__NF_util__NativeFunctionBase* rawMem = (BSScript__NF_util__NativeFunctionBase*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) raw allocation before construction
     nativeFunc = (Struct_140a3ea50_nativeFunc*)rawMem;
     if (rawMem) {
         rawMem->NativeFunctionBase_1414aa0f0("GetWarmthRating", "Armor", 0, 0);
@@ -2940,9 +2885,7 @@ long long SkyrimScript::BindTESObjectWEAPToScript(void** owner /* src: GUESS (lo
     // TLS slot for the current thread's block; the tag at +0x768 is set for the scope
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope_140a5e260 tag((volatile int*)&tlsBlock->memContext, 0x19);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a5e330* obj = (Struct_140a5e330*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    Struct_140a5e330* obj = (Struct_140a5e330*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     long long result = 0;  // src: GUESS (medium)
     if (obj)
         result = BSScript_NativeFunction2_ctor_5e330(obj, str_Fire, str_Weapon, (void*)Papyrus_Weapon_Fire, (long long*)owner);
@@ -2975,9 +2918,7 @@ unsigned long long SkyrimScript::BindTESTopicToScript(void** args /* src: GUESS 
     unsigned savedTag = *threadTag;  // src: GUESS (medium)
     TagRestore restoreGuard{threadTag, savedTag};  // src: GUESS (medium)
     *threadTag = 0x19;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a633f0_nativeFn* nativeFn = (Struct_140a633f0_nativeFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a633f0_nativeFn* nativeFn = (Struct_140a633f0_nativeFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     Struct_140a633f0_nativeFn* result = 0;  // src: GUESS (medium)
     if (nativeFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(nativeFn, str_Add, str_Topic, 0, 0);
@@ -3019,9 +2960,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
   (void)tmp;
   {
     // allocation is skipped once the static init flag is set
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GameTimeToString", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
@@ -3040,9 +2979,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GetCurrentGameTime", "Utility", true, 0);
       *(void**)native = vtbl_1419a0818;
@@ -3056,9 +2993,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GetCurrentRealTime", "Utility", true, 0);
       *(void**)native = vtbl_1419a0818;
@@ -3072,9 +3007,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "IsInMenuMode", "Utility", true, 0);
       *(void**)native = vtbl_14199dce0;
@@ -3088,9 +3021,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "RandomInt", "Utility", true, 2);
       *(void**)native = vtbl_1419b26c8;
@@ -3107,9 +3038,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "RandomFloat", "Utility", true, 2);
       *(void**)native = vtbl_1419a28a0;
@@ -3126,9 +3055,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIBool", "Utility", true, 2);
       *(void**)native = vtbl_1419b2788;
@@ -3145,9 +3072,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIFloat", "Utility", true, 2);
       *(void**)native = vtbl_14199f9d8;
@@ -3164,9 +3089,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIInt", "Utility", true, 2);
       *(void**)native = vtbl_1419a08d8;
@@ -3183,9 +3106,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIString", "Utility", true, 2);
       *(void**)native = vtbl_14199db60;
@@ -3202,9 +3123,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "Wait", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
@@ -3223,9 +3142,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "WaitGameTime", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
@@ -3244,9 +3161,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     HOOK(native);
   }
   {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a65770_native* native = (Struct_140a65770_native*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a65770_native* native = (Struct_140a65770_native*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "WaitMenuMode", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;

@@ -142,11 +142,8 @@ struct Opaque_1406e5d20_a2;
 extern "C" void sub_14065a210(char* self, void* a2);
 struct MemoryManager;
 struct Opaque_1406e63a0_block;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSSimpleList_Clear_21d10(void* p);  // 140221d10
 extern "C" void* sub_140221f00(void* p);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1421a3f80;
 namespace {
 // Struct_14060eb80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -463,9 +460,7 @@ void* JobListManager::ClonePools() {
     Opaque_1406e63a0_block* block = (Opaque_1406e63a0_block*)(g_GetOrCreateGlobalList_pList);  // src: GUESS (medium) cached singleton block, allocated on first use
     if (!block) {
         // one-time init of the memory manager singleton (state 2 = ready)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        block = (Opaque_1406e63a0_block*)(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        block = (Opaque_1406e63a0_block*)(MemoryManager::Instance().Allocate(0x18, 0, false));
         if (block)
             // known name sub_140221d10 = BSSimpleList::Clear, applied to the fresh block
             block = (Opaque_1406e63a0_block*)(BSSimpleList_Clear_21d10(block));

@@ -81,8 +81,7 @@ struct Morph : BaseObj {
                 unsigned long long lo = _umul128(0xc, count, &hi);
                 unsigned long long allocSize = lo;  // src: GUESS (medium) byte size, saturated on overflow
                 if (hi != 0) allocSize = 0xffffffffffffffffull;
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                char* block = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) allocated vertex block
+                char* block = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) allocated vertex block
                 if (block) {
                     if (count) {
                         unsigned* p = (unsigned*)(block + 8);  // src: GUESS (medium) write cursor over 12-byte entries
@@ -143,9 +142,7 @@ void BSFaceGenBaseMorphExtraData::Destruct() {
     try {
         Opaque_140438c50_buffer* buffer = (Opaque_140438c50_buffer*)((void**)this)[3];  // src: GUESS (medium) (slot 3 freed by MM when set)
         if (buffer) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);
+            MemoryManager::Instance().Deallocate(buffer, 0);
         }
     } catch (...) {
         throw;
@@ -160,9 +157,7 @@ BSFaceGenBaseMorphExtraData* BSFaceGenBaseMorphExtraData::DeletingDtor(unsigned 
     (*(void**)this) = BSFaceGenBaseMorphExtraData_vftable;  // reset vtable to base before freeing
     Opaque_140438c50_buffer* buffer = (Opaque_140438c50_buffer*)this->baseVerts;  // src: GUESS (low)
     if (buffer) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
     }
     this->Destruct_140ef9b00();  // base dtor (NiExtraData), src: GUESS (low)
     if (flags & 1)

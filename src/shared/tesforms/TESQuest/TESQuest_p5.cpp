@@ -248,8 +248,6 @@ extern "C" char DAT_1431e0780[];
 extern "C" char DAT_1431e0790[];
 extern "C" TES* DAT_1432303b8;
 extern "C" TESDataHandler* DAT_14219ded8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1417ed6a8[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417efb40[];
@@ -324,7 +322,6 @@ struct Struct_1403d5ef0_f_b {
 };
 }
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" float TESObjectREFR_GetDistanceSqFromReference(char* a, char* b, bool allowFlag11, bool skipCheck);  // 1402f41e0
 extern "C" void sub_1403e09e0(char* self);
 extern "C" void sub_1403e0980(char* self, int dstIndex, unsigned int count);
@@ -1020,9 +1017,7 @@ struct Node_1403d0f00 {
     __forceinline Node_1403d0f00(void* v) : item(v), next(nullptr) {}
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         operator_delete_sized((__int64)p);
@@ -1849,9 +1844,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
 
     if (((Struct_1403d5ef0_f_v*)f)->needsCaching) {
         char* cond = (char*)aliasDef->conditions;
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        char* c = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+        char* c = (char*)MemoryManager::Instance().Allocate(0x38, 0, false);
         if (c) {
             BSTArrayHeapAllocator_ctor(c + 8);
             BSTArrayBase_ctor(c + 0x18);
@@ -2342,9 +2335,7 @@ TESQuest* TESQuest::GetAliasTestCharacter() {
     TagScope tagGuard((volatile int*)&tlsBlock->memContext);  // src: GUESS (medium)
     TESQuest* global = (TESQuest*)TESQuest_pAliasTestCharacter;  // src: GUESS (medium)
     if (!global) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Character* alloc = (Character*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2b8, 0, false);  // src: GUESS (medium) [retyped alloc -> Character: GUESS (confidence: low), read off the code]
+        Character* alloc = (Character*)MemoryManager::Instance().Allocate(0x2b8, 0, false);  // src: GUESS (medium) [retyped alloc -> Character: GUESS (confidence: low), read off the code]
         Character* allocCopy = alloc;  // src: GUESS (low)
         if (alloc)
             alloc = (Character*)Character_ctor_39280(alloc, 0);
@@ -2982,9 +2973,7 @@ void** TESQuest::GetGoodLocationsTestCharacter(void* outRef__p) {
     TESObjectREFR* cachedObj = (TESObjectREFR*)TESQuest_pLocationsTestCharacter;  // src: GUESS (medium)
     if (!cachedObj) {
         // Lazy init: create the object once, publish it, then release any previous one.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_1403d8790_newObj* newObj = (Struct_1403d8790_newObj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xA0ULL, 0u, false);  // src: GUESS (medium)
+        Struct_1403d8790_newObj* newObj = (Struct_1403d8790_newObj*)MemoryManager::Instance().Allocate(0xA0ULL, 0u, false);  // src: GUESS (medium)
         if (newObj) {
             Struct_1407e16e0* unusedArg1;  // src: GUESS (low)
             Struct_1402cdb80* unusedArg2;  // src: GUESS (low)

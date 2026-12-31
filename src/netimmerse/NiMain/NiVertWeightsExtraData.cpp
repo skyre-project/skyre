@@ -14,10 +14,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiCloningProcess;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiExtraData_CopyMembers(NiExtraData* self, NiExtraData* dst, NiCloningProcess* ctx);  // 140ef9840
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a4bcb8[];
 namespace {
 struct TagScope {
@@ -56,9 +53,7 @@ struct TagScope_140f09390 {
 NiObject* NiVertWeightsExtraData::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f091a0);
     TagScope tag(&tls_memContext, 0x3E);  // this: GUESS (low) (RAII restore of TLS alloc tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiVertWeightsExtraData* mem = (NiVertWeightsExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // this: GUESS (medium)
+    NiVertWeightsExtraData* mem = (NiVertWeightsExtraData*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // this: GUESS (medium)
     NiVertWeightsExtraData* obj = mem;  // this: GUESS (medium)
     if (mem) {
         mem->Construct_140ef9a70();
@@ -105,9 +100,7 @@ NiVertWeightsExtraData* NiVertWeightsExtraData::Create() {
     tagGuard.slot = (int*)&tlsBase->memContext;
     tagGuard.saved = *tagGuard.slot;
     *tagGuard.slot = 0x3e;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiExtraData* instance = (NiExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    NiExtraData* instance = (NiExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (instance) {
         instance->Construct_140ef9a70();  // src: GUESS (low)
         *(void**)instance = vtbl_141a4bcb8;
@@ -124,9 +117,7 @@ NiVertWeightsExtraData* NiVertWeightsExtraData::Create_140f09390() {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread storage block
     int* tagSlot = (int*)&tls->memContext;  // src: GUESS (medium) TLS slot holding the current tag
     TagScope_140f09390 tagScope(tagSlot);  // src: GUESS (medium) RAII restore of the tag on exit
-    if ((*(unsigned int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&(*(unsigned int*)&MemoryManager_Instance_uiinitFence));
-    NiExtraData* extra = (NiExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) NiVertWeightsExtraData allocation
+    NiExtraData* extra = (NiExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) NiVertWeightsExtraData allocation
     if (extra) {
         extra->Construct_140ef9a70();  // src: GUESS (low)
         *(void**)extra = NiVertWeightsExtraData_vftable;  // vtable pointer for the new object

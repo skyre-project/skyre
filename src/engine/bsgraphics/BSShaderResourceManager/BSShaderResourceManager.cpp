@@ -30,9 +30,6 @@ struct Opaque_1415822b0_newBuf;
 struct Opaque_141582390_newBuf;
 extern "C" long long BSTriShape_Create(int, const void*, unsigned int, long long, long long, long long, long long, long long, long long, long long, long long, const void*, long long, long long, long long);  // 141017bb0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void CopyStridedFloats(unsigned int* dst, unsigned int s2, const unsigned int* src, unsigned int s4, unsigned int count, const unsigned short* idx);  // 1410193c0
 extern "C" __int64 BSGraphics_CreateLines(int, __int64, unsigned int, __int64, __int64, __int64, __int64, __int64, __int64, __int64, __int64, Opaque_1410184e0_a12*, __int64, __int64, __int64);
 extern "C" __int64 BSGraphics_CreateVertexBuffer(unsigned int, int, __int64, unsigned int, unsigned __int64, __int64, __int64, __int64, __int64, __int64, __int64, __int64, void*, __int64, __int64, __int64);  // 1410187b0
@@ -88,17 +85,13 @@ void BSShaderResourceManager::sub_1415822b0(char* owner /* src: GUESS (low) */, 
     // Free the previous buffer stored at owner+0x30 before reallocating.
     Opaque_1415822b0_newBuf* oldBuf = (Opaque_1415822b0_newBuf*)((Struct_1415822b0_owner*)owner)->buffer;  // src: GUESS (high)
     if (oldBuf) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
+        MemoryManager::Instance().Deallocate(oldBuf, 0);
     }
     unsigned long long allocSize = 2 * count64;  // src: GUESS (medium)
     // Saturate the size so the allocation request cannot wrap.
     if (count64 > 0x7FFFFFFFFFFFFFFFULL)
         allocSize = 0xFFFFFFFFFFFFFFFFULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_1415822b0_newBuf* newBuf = (Opaque_1415822b0_newBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (high)
+    Opaque_1415822b0_newBuf* newBuf = (Opaque_1415822b0_newBuf*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (high)
     ((Struct_1415822b0_owner*)owner)->buffer = newBuf;
     crt_memcpy_s_0c240(newBuf, 2 * count64, src, 2 * count64);
 }
@@ -110,16 +103,12 @@ void BSShaderResourceManager::sub_141582390(char* obj /* src: GUESS (medium) */,
     unsigned long long count64 = count;  // src: GUESS (medium)
     Opaque_141582390_newBuf* oldBuf = (Opaque_141582390_newBuf*)((Struct_1415822b0_owner*)obj)->buffer;  // src: GUESS (medium)
     if (oldBuf) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+        MemoryManager::Instance().Deallocate(oldBuf, false);
     }
     u64 hi;  // src: GUESS (low)
     unsigned long long lo = _umul128(2, count64, &hi);  // src: GUESS (low)
     u64 allocSize = hi ? ~0ULL : lo;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_141582390_newBuf* newBuf = (Opaque_141582390_newBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    Opaque_141582390_newBuf* newBuf = (Opaque_141582390_newBuf*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     ((Struct_1415822b0_owner*)obj)->buffer = newBuf;
     crt_memcpy_s_0c240(newBuf, 2 * count64, src, 2 * count64);
 }
@@ -173,9 +162,7 @@ char* BSShaderResourceManager::CreateSkinPartitionBuffer_141582760(unsigned size
 void* BSShaderResourceManager::CreateEffectShaderProperty(unsigned char value /* src: GUESS (low) */) {
     SKD_FN(1415827c0);
     BSEffectShaderProperty* effect;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSEffectShaderProperty* block = (BSEffectShaderProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0u, 0, 0);  // src: GUESS (medium)
+    BSEffectShaderProperty* block = (BSEffectShaderProperty*)MemoryManager::Instance().Allocate(0xA0u, 0, 0);  // src: GUESS (medium)
     if (block)
         effect = block->Construct_141529a00();  // src: GUESS (low)
     else

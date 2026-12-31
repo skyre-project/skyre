@@ -28,7 +28,6 @@ static_assert(sizeof(Struct_1412398a0_arr) == 0x20, "Struct_1412398a0_arr layout
 typedef uint64_t u64;
 struct IAllocatorFunctor;
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" bool BSNavmeshMath_ComputeTangentPointsToCircleFromPoint(const float* a1, float a2, const float* a3, float* a4, float* a5);  // 1411fbe10
 
@@ -36,8 +35,6 @@ extern "C" void* vtbl_1417efb40[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -88,10 +85,7 @@ struct CornerNode {
     uint64_t qword40;                   // +0x40
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         return heap->Allocate(sz, 8);
     }
 

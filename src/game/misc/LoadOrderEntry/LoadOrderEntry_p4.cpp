@@ -83,7 +83,6 @@ long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned lo
 u64* std_string_append_14530(u64* self, const char* ptr, u64 count);
 struct MemoryManager;
 char* MarketplaceContent_ctor(char* self, const char* src);
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);
 void FreeBlockAndNull_Member08(char* a);
 void operator_delete_sized(void* ptr, u64 size);
@@ -98,8 +97,6 @@ __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 extern void* vtbl_141b5a690[];
 extern void* vtbl_141b59880[];
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern void* DAT_14369aea8;
 
 extern __m128 DAT_141b5c180;
@@ -175,10 +172,7 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
 
     sub_1416007d0(this);
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Opaque_141600de0_rawMem* rawMem = (Opaque_141600de0_rawMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x170, 0, false);  // src: GUESS (medium) 0x170 allocation
+    Opaque_141600de0_rawMem* rawMem = (Opaque_141600de0_rawMem*)MemoryManager::Instance().Allocate(0x170, 0, false);  // src: GUESS (medium) 0x170 allocation
     Struct_141600de0_entry* entry = (Struct_141600de0_entry*)(rawMem ? MarketplaceContent_ctor((char*)rawMem, name) : nullptr);  // src: GUESS (low)
 
     *(char**)&this->content = (char*)entry;
@@ -237,10 +231,7 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
     const char* tagStr = (const char*)StringInternMap_GetOrInsert(str_CreationsNoDescriptionLO);  // src: GUESS (low)
     UIComponent_SetLabelText((char*)this->descriptionText, tagStr);
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    UI_image3* rawMem2 = (UI_image3*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xb8, 0, false);  // src: GUESS (medium) 0xb8 allocation
+    UI_image3* rawMem2 = (UI_image3*)MemoryManager::Instance().Allocate(0xb8, 0, false);  // src: GUESS (medium) 0xb8 allocation
     UI_image3* child1 = rawMem2;  // src: GUESS (low)
     if (rawMem2) {
         rawMem2->UI_image::Construct(this);
@@ -295,10 +286,7 @@ label_21:
         child1Alias->vf8(&tmp);
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    UI_image* rawMem3 = (UI_image*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xb8, 0, false);  // src: GUESS (medium) 0xb8 allocation
+    UI_image* rawMem3 = (UI_image*)MemoryManager::Instance().Allocate(0xb8, 0, false);  // src: GUESS (medium) 0xb8 allocation
     UI_image* child2 = rawMem3;  // src: GUESS (low)
     if (rawMem3) {
         rawMem3->UI_image::Construct(this);

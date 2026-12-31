@@ -15,14 +15,11 @@ extern "C" char DAT_1418d5730[];
 extern "C" void* RTDynamicCast_a97da(void* p, long, void* from, void* to, int);  // 1415a97da
 extern "C" char DAT_1420f9430[];
 extern "C" char DAT_1420f9550[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" PackageLocation* PackageLocation_ctor_a3370(void* a);  // 1404a3370
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct PackageLocation;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool PackageLocation_Compare(PackageLocation*, PackageLocation*);  // 1404a39f0
 extern "C" char desc_1420f9430[];
 extern "C" char desc_1420f9550[];
@@ -53,9 +50,7 @@ void TESEatPackageData::Copy(TESForm* form /* src: GUESS (low) */) {
             this->searchLocation = 0;
         }
         if (package->searchLocation) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1404a0670_mem* mem = (Opaque_1404a0670_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            Opaque_1404a0670_mem* mem = (Opaque_1404a0670_mem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             if (mem)
                 item = PackageLocation_ctor_a3370(mem);
             this->searchLocation = item;
@@ -100,9 +95,7 @@ void TESEatPackageData::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium
         char bhasLocation /* name src: FO4_PDB */ = 0;  // name was: loadedFlag (GUESS medium) (byte read from the load buffer)
         buffer->LoadDataEndian(&bhasLocation, 1);
         if (bhasLocation) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            PackageLocation* item = (PackageLocation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (low) (0x18-byte allocation)
+            PackageLocation* item = (PackageLocation*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low) (0x18-byte allocation)
             if (item)
                 item = PackageLocation_ctor_a3370(item);
             this->searchLocation = item;

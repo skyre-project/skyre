@@ -69,11 +69,8 @@ struct Struct_140f5ed30_linkNode {
 };
 static_assert(sizeof(Struct_140f5ed30_linkNode) == 0xF8, "Struct_140f5ed30_linkNode layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...);  // 140cde250
 extern "C" void NiInterpController_CopyMembers(BSMultiTargetTreadTransfController* self, BSMultiTargetTreadTransfController* clone, void* attachData) throw(...);  // 140f5f7e0
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a52f98[];
 namespace {
 struct TagScope {
@@ -220,9 +217,7 @@ struct CloneNode_140f5e900 {
     void* links;          // 58
     unsigned short numLinks;    // 60
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);
+        return MemoryManager::Instance().Allocate(0x68, 0, 0);
     }
     static void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
     CloneNode_140f5e900() {
@@ -282,9 +277,7 @@ void BSMultiTargetTreadTransfController::Destruct() {
             if (*(void**)hdr) {
                 ((void (*)(void*, int))(*(const BSBlendTreadTransfInterpolator_vtbl**)(obj))->__vecDelDtor)(obj, 3);
             } else {
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                MemoryManager_Instance_cbuffer.Deallocate(hdr, false);
+                MemoryManager::Instance().Deallocate(hdr, false);
             }
         }
         // +0x58 is an array of 8-byte element pointers, count at +0x60
@@ -434,9 +427,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::Deleting
         if (allocBase[0]) {
             blendArr->__vecDelDtor(3);
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(allocBase, false);
+            MemoryManager::Instance().Deallocate(allocBase, false);
         }
     }
     unsigned short i = 0;  // src: GUESS (medium)
@@ -458,9 +449,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateOb
     int* tagSlot = (int*)&tlsBlock->memContext;  // src: GUESS (medium)
     // Temporarily set the allocation tag for this thread; restored on scope exit.
     TagScope_140f5e830 tag(tagSlot, 0x3F);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSMultiTargetTreadTransfController* obj = (BSMultiTargetTreadTransfController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+    BSMultiTargetTreadTransfController* obj = (BSMultiTargetTreadTransfController*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
     BSMultiTargetTreadTransfController* result;  // src: GUESS (medium)
     if (obj) {
         obj->Construct();
@@ -545,9 +534,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateCl
     ModuleTlsBlock* tlsbase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
     // tag the thread-local slot while the allocation runs, restored on scope exit
     TagScope tag((int*)&tlsbase->memContext);  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSMultiTargetTreadTransfController* controller = (BSMultiTargetTreadTransfController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
+    BSMultiTargetTreadTransfController* controller = (BSMultiTargetTreadTransfController*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
     if (!controller)
         return nullptr;
     controller->Construct();  // src: GUESS (low)

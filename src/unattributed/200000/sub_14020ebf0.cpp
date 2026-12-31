@@ -37,8 +37,6 @@ static_assert(sizeof(Struct_14020ebf0_self) == 0x28, "Struct_14020ebf0_self layo
 
 extern "C" void EmptyFunction_10e90();  // 140210e90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString::Release
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14020ebf0(Struct_14020ebf0_self* self /* src: GUESS (medium) */) {
     try {
@@ -58,9 +56,7 @@ extern "C" void sub_14020ebf0(Struct_14020ebf0_self* self /* src: GUESS (medium)
                 } while (count);
                 elems = (Struct_14020ebf0_elems*)self->elems;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(elems, false);
+            MemoryManager::Instance().Deallocate(elems, false);
             *(long long*)&self->count = 0;
             self->elems = 0;
             self->good = 0;

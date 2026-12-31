@@ -52,11 +52,8 @@ extern "C" unsigned int Calendar_GetHoursPassed(void* a);  // 140646040
 extern "C" void BGSEncounterZone_SetDetachTime(char* a, char* b);  // 14028f900
 extern "C" void* BGSEncounterZone_SetAttachTime(char* a, unsigned int b);  // 14028f920
 extern "C" char DAT_14181bac0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431a5728;
 extern "C" TESDataHandler* DAT_14219ded8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 // sub_14028f570  name: BGSEncounterZone::BGSEncounterZone  // src: FO4_PDB (BGSEncounterZone::BGSEncounterZone, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.884), agrees with candidate rank 1)
 long long* BGSEncounterZone::Construct() {
@@ -269,9 +266,7 @@ void BGSEncounterZone::CreateNoZone() {
     try {
         if (BGSEncounterZone_pNoZone)
             return;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSEncounterZone* zone = (BGSEncounterZone*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium) (BGSEncounterZone allocation, size 0x48)
+        BGSEncounterZone* zone = (BGSEncounterZone*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) (BGSEncounterZone allocation, size 0x48)
         if (zone) {
             zone->TESForm::Construct();
             *(void**)zone = BGSEncounterZone_vftable;

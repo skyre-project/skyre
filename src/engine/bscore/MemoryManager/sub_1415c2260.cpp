@@ -21,8 +21,6 @@ struct Vec3 {
 };
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369ad70;
 extern "C" char* DAT_14369ad78;
 
@@ -38,9 +36,7 @@ __forceinline BSStr::BSStr(const char* src) : data(nullptr), lenAndCap(0) {
 __forceinline BSStr::~BSStr() {
     void* p = (void*)data;
     if (p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
         data = nullptr;
     }
 }

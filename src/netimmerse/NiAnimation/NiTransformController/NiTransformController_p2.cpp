@@ -9,11 +9,8 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char DAT_141a553a0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -31,9 +28,7 @@ NiTransformController* NiTransformController::Create() {
     SKD_FN(140f69fb0);
     volatile int* tls = (volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8) + 0x768);  // src: GUESS (medium) (TLS slot for the tag)
     TagScope scope(tls);  // src: GUESS (medium) (RAII tag save/restore)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSingleInterpController* p = (NiSingleInterpController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (high) (allocation result)
+    NiSingleInterpController* p = (NiSingleInterpController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (high) (allocation result)
     if (p) {
         p->Construct();
         *(void**)p = NiTransformController_vftable;

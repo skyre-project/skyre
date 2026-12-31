@@ -50,8 +50,6 @@ static_assert(sizeof(Struct_1410e1860_a1) == 0xD8, "Struct_1410e1860_a1 layout")
 extern "C" char DAT_1419ba2b0[];
 extern "C" char DAT_141a96e60[];
 extern "C" char DAT_141a96ec0[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void MemoryManager_SetExternalHavokAllocator(char* a, unsigned long long b);  // 140cdd660
 extern "C" void** IMemoryStore_ctor(void** a);  // 140cebd60
@@ -98,9 +96,7 @@ extern "C" char* sub_1410e1860(Struct_1410e1860_a1* self, int flags /* src: GUES
             self->commitEnd = unk78 + 0x40000;
             self->blockPageCommit = self->addressSpaceEnd;
             hkFreeListAllocator_initSizeTables((char*)self);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_SetExternalHavokAllocator(MemoryManager_Instance_cbuffer, (unsigned long long)unk08);
+            MemoryManager_SetExternalHavokAllocator((char*)&MemoryManager::Instance(), (unsigned long long)unk08);
         }
     }
     return (char*)self;

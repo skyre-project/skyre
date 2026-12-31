@@ -58,8 +58,6 @@ extern "C" unsigned char BSFile_Open(BSFile* self, void*, char textMode);
 extern "C" unsigned int BSFile_Write_bf6a0(BSFile* self, void* str, unsigned char extra);
 extern "C" const char* DAT_142078218[];
 extern "C" char DAT_14331d708[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct BSFile {
     char pad[0x1B8];
     __forceinline BSFile(const char* name) {
@@ -78,9 +76,7 @@ struct BSString {
     __forceinline ~BSString() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             data = nullptr;
         }
     }

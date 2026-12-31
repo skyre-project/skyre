@@ -8,12 +8,9 @@
 #include "tls_block.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 extern "C" char DAT_141a65218[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -33,9 +30,7 @@ NiPSysInitialRotAngleVarCtlr* NiPSysInitialRotAngleVarCtlr::Create() {
     ModuleTlsBlock* tlsBase = *(ModuleTlsBlock**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
     unsigned* slot = &tlsBase->memContext;  // src: GUESS (medium)
     TagScope tag(slot, 0x42);  // src: GUESS (low) RAII guard restoring the TLS tag on exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysInitialRotAngleVarCtlr* alloc = (NiPSysInitialRotAngleVarCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiPSysInitialRotAngleVarCtlr* alloc = (NiPSysInitialRotAngleVarCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     NiPSysInitialRotAngleVarCtlr* result = alloc;  // src: GUESS (medium)
     if (alloc) {
         alloc->Construct();

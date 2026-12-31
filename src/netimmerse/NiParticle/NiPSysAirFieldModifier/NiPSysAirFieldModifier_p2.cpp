@@ -19,10 +19,7 @@ extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;
 extern "C" float DAT_1420ced50;
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 namespace {
@@ -73,9 +70,7 @@ namespace {
 // The new-expression: memory from the MemoryManager singleton, then the constructor if there is memory; the block is
 // given back if the constructor throws.
 __forceinline NiPSysAirFieldModifier* NewAirFieldModifier() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0x88, 0, 0);
     struct FreeOnThrow {
         void* block;
         ~FreeOnThrow() {

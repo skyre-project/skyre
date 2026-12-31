@@ -10,11 +10,8 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char vtbl_141a501a8[];  // NiBackToFrontAccumulator (was mistyped DAT_1415a01a8, a .text address -> zero stub)
 
 namespace {
@@ -29,10 +26,8 @@ struct TagScope {
 extern "C" NiBackToFrontAccumulator* sub_140f1e6a0() {
     unsigned* slot = (unsigned*)(((char*)((char**)__readgsqword(0x58))[(unsigned)g_tls_index]) + 0x768);  // src: GUESS (medium)
     TagScope g(slot);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // raw allocation; the object is initialised field by field below
-    NiBackToFrontAccumulator* accum = (NiBackToFrontAccumulator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    NiBackToFrontAccumulator* accum = (NiBackToFrontAccumulator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (accum) {
         accum->NiAccumulator::Construct();  // src: GUESS (low)
         (*(void**)accum) = vtbl_141a501a8;

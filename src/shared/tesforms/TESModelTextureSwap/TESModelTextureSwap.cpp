@@ -125,10 +125,7 @@ struct AlternateTexture {
     }
 
     static __forceinline void* operator new[](size_t count) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, count, 0, false);
+        return MemoryManager::Instance().Allocate(count, 0, false);
     }
     static __forceinline void operator delete[](void*) noexcept {}
 };
@@ -148,10 +145,8 @@ struct TagScope_1401ed430 {
 }
 extern "C" {
 extern int DAT_14332dedc;
-extern int DAT_14369ac98;  // MemoryManager singleton init state (2 = ready)
 extern char vtbl_1417fb440[];  // BSScrapMap<int,TEX_SWAP*>::vftable
 struct MemoryManager;
-ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // MemoryManager::GetThreadScrapHeap
 extern "C" void* ScrapHeap_Allocate(void*, unsigned long long, unsigned long long);  // 140cdf660: ScrapHeap::Allocate(size, align)
 void BSScrapMap_dtor_edcb0(void*);  // BSScrapMap dtor
 void SwapTexturesRecurse_ee0e0(long long, void*, void*);
@@ -168,8 +163,7 @@ struct ScrapMap {
     unsigned count;
     void* heap;
     __forceinline ScrapMap(const unsigned& n /* src: GUESS (medium) */) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* hp = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* hp = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         unsigned sz = n;  // src: GUESS (low)
         count = 0;
         vtbl = (void**)vtbl_1417fb440;

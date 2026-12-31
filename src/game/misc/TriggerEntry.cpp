@@ -93,9 +93,6 @@ struct Struct_140406fb0_self {
 static_assert(sizeof(Struct_140406fb0_self) == 0x30, "Struct_140406fb0_self layout");
 }
 extern "C" char DAT_141867ea0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 
 // sub_140408a30  name: TriggerEntry::`scalar deleting destructor'  // src: LE_MAP (??_GTriggerEntry@@UAEPAXI@Z, matched by vtable slot 0x0 of TriggerEntry)
 TriggerEntry* TriggerEntry::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
@@ -196,9 +193,7 @@ void* TriggerEntry::ClearCurrentRefs() {
         self->unk10 = BSList_TriggerEntry_TriggerEvent_Ptr_vftable;
         self->capacity = 0x14;
         self->unk08 = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        self->events = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);
+        self->events = MemoryManager::Instance().Allocate(0xA0, 0, false);
     } catch (...) {
         throw;
     }

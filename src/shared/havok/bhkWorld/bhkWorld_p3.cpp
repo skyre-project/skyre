@@ -203,14 +203,11 @@ __forceinline bool nearZeroXYZ(const char* p) {
 }
 }
 extern "C" void* NiObjectNET_GetTypedExtraData(void* p);  // 140fd2f90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
 extern "C" void hkVector4_setTransformedPos_a71c0(void* out, void* xf, void* vec);  // 140aa71c0
 typedef void (*VisitFn)(unsigned long long, long long);
 extern "C" void bhkWorld_DoObjectRec(long long* node, long long ctx, VisitFn cb);  // 14104d720
 extern "C" char DAT_1433377f8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1419ba810[];
 extern "C" float DAT_1417fde5c;
 extern "C" char DAT_1420ced98[];
@@ -546,8 +543,7 @@ __forceinline bhkRigidBodyT* ReplaceBody(bhkNiCollisionObject* collision, NiObje
     const HeldBody body(old->AsBhkRigidBody());
     if (!body.object) return nullptr;
     collision->SetBody(nullptr);
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkRigidBodyT* const memory = (bhkRigidBodyT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(bhkRigidBodyT), 16, true);
+    bhkRigidBodyT* const memory = (bhkRigidBodyT*)MemoryManager::Instance().Allocate(sizeof(bhkRigidBodyT), 16, true);
     bhkRigidBodyT* const result = memory ? (bhkRigidBodyT*)memory->Construct((bhkRefObject*)body.object) : nullptr;
     __m128 position, rotation;
     body.object->GetPosition(&position);

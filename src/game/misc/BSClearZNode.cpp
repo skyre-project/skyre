@@ -6,10 +6,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct Node;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b4a238[];
 extern "C" void NiNode_dtor_e19d0(Node* self);  // 140ee19d0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -20,9 +17,7 @@ long long BSClearZNode::CreateClone(NiCloningProcess* ctx /* src: GUESS (low) */
     SKD_FN(141563ac0);
     BSClearZNode* node;  // src: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSClearZNode* mem = (BSClearZNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138u, 0, false);  // src: GUESS (medium)
+        BSClearZNode* mem = (BSClearZNode*)MemoryManager::Instance().Allocate(0x138u, 0, false);  // src: GUESS (medium)
         node = mem;
         if (mem) {
             // NiNode base constructor runs first, then the derived vtable is installed.

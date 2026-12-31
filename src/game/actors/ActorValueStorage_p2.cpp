@@ -69,11 +69,8 @@ static_assert(sizeof(Struct_1406e2c00_other) == 0x10, "Struct_1406e2c00_other la
 }
 struct MemoryManager;
 extern "C" void ActorValueStorage_ClearBaseValues(void* self);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
 extern "C" long long BSFixedString_length(void* self);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 // Opaque_1406e3120_oldVals: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406e3120_oldVals;
 extern "C" void BSReadWriteLock_LockForWrite(void*);
@@ -226,9 +223,7 @@ void ActorValueStorage::CopyFourByteArray(void* other__p) {
   unsigned int count = BSFixedString_length(self);  // src: GUESS (medium)
   if (count) {
     u64 allocSize = (unsigned long long)count * 4u;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    self->baseValues = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
+    self->baseValues = MemoryManager::Instance().Allocate(allocSize, 0, false);
     unsigned int copied = 0;  // src: GUESS (medium)
     if (count >= 4) {
       unsigned long long offset = 0;  // src: GUESS (medium)
@@ -285,8 +280,7 @@ void ActorValueStorage::RemoveValue(char id /* src: GUESS (medium) */) {
         for (unsigned long long i = removeIdx; i < newCount; ++i) newVals[i] = ((SlotSet*)this)->vals[i + 1];  // src: GUESS (low) copy suffix after removed slot
       }
       Opaque_1406e3120_oldVals* oldVals = (Opaque_1406e3120_oldVals*)((SlotSet*)this)->vals;  // src: GUESS (medium) array being freed
-      if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(oldVals, 0);
+      MemoryManager::Instance().Deallocate(oldVals, 0);
       ((SlotSet*)this)->vals = newVals;
     } else {
       for (unsigned long long i = removeIdx + 1; i < count; ++i) ((SlotSet*)this)->vals[i - 1] = ((SlotSet*)this)->vals[i];  // src: GUESS (low) compact values in place
@@ -328,8 +322,7 @@ char* ActorValueStorage::FindOrInsertValueRecord(char byteArg /* src: GUESS (med
       recArr = *recsField;
     } else {
       unsigned newCap = count + 2;  // src: GUESS (medium)
-      if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-      Rec* grown = (Rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 12ull * newCap, 0, false);  // src: GUESS (medium)
+      Rec* grown = (Rec*)MemoryManager::Instance().Allocate(12ull * newCap, 0, false);  // src: GUESS (medium)
       if (grown) {
         for (unsigned long long i = 0; i < newCap; ++i) {  // src: GUESS (low) zeroing loop index
           *(unsigned long long*)&grown[i] = 0;
@@ -342,8 +335,7 @@ char* ActorValueStorage::FindOrInsertValueRecord(char byteArg /* src: GUESS (med
         grown[i].c = (*recsField)[i].c;
       }
       Rec* oldRecs = *recsField;  // src: GUESS (medium)
-      if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(oldRecs, false);
+      MemoryManager::Instance().Deallocate(oldRecs, false);
       *recsField = grown;
       recArr = grown;
     }
@@ -430,8 +422,7 @@ void ActorValueStorage::RemoveSortedByteKeyEntry(char keyByte /* src: GUESS (med
         }
       }
       Rec_1406e3860* old = *recField;  // src: GUESS (medium) (old record array, freed below)
-      if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(old, false);
+      MemoryManager::Instance().Deallocate(old, false);
       *recField = nr;
     } else {
       for (unsigned long long i = pos + 1; i < n; ++i) {  // src: GUESS (low) (shift-down index)

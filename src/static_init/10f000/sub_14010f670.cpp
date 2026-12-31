@@ -8,8 +8,6 @@ struct ScrapArr { char pad0[8]; Elem* data; unsigned cap; unsigned pad14; unsign
 static_assert(__builtin_offsetof(ScrapArr, count) == 0x18, "ScrapArr layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(ScrapArr* a, unsigned minCap, unsigned n1, unsigned gap, unsigned n2, unsigned elemSize);  // 140ce10a0
@@ -28,9 +26,7 @@ extern "C" bool sub_14010f670(ScrapArr* a, unsigned n) {
                 do {
                     void* p = e->p;
                     if (p) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+                        MemoryManager::Instance().Deallocate(p, false);
                         e->p = 0;
                     }
                     e++;

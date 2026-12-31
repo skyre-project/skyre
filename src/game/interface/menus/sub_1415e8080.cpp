@@ -70,7 +70,6 @@ static_assert(sizeof(Struct_1415e8080_self) == 0x110, "Struct_1415e8080_self lay
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void UI_panel_Init(char* self, long long);  // 1416079a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* UI_Text2_Init(void* mem);  // 141608cd0: background widget ctor
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270: release cached state
 extern "C" void UI_Text2_SetText_08c20(char* widget, long long a);  // 141608c20
@@ -82,8 +81,6 @@ extern "C" char* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" void UI_Dialog_AddButton(char* self, float x, float y, float z, long long unused5, void* str, void* closure);  // 141607770
 extern "C" void UIListMenu_SetSelectedIndex(char* self, int a);  // 141607460
 extern "C" void std_function_assign_2d340(void* dst, void* src);  // 14012d340: copy callback
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369aea8;
 extern "C" char DAT_141b5acd8[];
 extern "C" char DAT_141b59900[];
@@ -143,9 +140,7 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     float bottomInset = negTop + self->bottomEdge;  // src: GUESS (low)
     float topInset = (topEdge + negTop) + 50.0f;  // src: GUESS (low)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xE8, 0, 0);  // src: GUESS (medium)
+    void* mem = MemoryManager::Instance().Allocate(0xE8, 0, 0);  // src: GUESS (medium)
     UI_Text2* bg = (UI_Text2*)(mem ? UI_Text2_Init(mem) : 0);  // src: GUESS (medium)
     self->messageText = bg;
     float rect[4];  // src: GUESS (medium)
@@ -178,9 +173,7 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     UI_Text2_SetText_08c20((char*)self->messageText, labelText);
     AppendChild((char*)self, (char*)self->messageText);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, 0);
+    mem = MemoryManager::Instance().Allocate(0xB8, 0, 0);
     char* img = mem ? UI_image2_ctor(mem) : 0;  // src: GUESS (medium)
     self->img = img;
     UIImageTextureSlot* key = 0;  // src: GUESS (medium) [retyped key -> UIImageTextureSlot: GUESS (confidence: low), read off the code]

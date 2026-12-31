@@ -7,13 +7,10 @@
 #include "types/NiVisController.h"
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141a5c0e0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct TagSave {
@@ -32,10 +29,8 @@ extern "C" NiSingleInterpController* sub_140f8a4d0() {
     {
         // Save the thread's tag and set it to 0x3F for the scope; restored on exit.
         TagSave ts(tagSlot);  // src: GUESS (medium) (RAII guard for the tag)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap: allocate 0x50 bytes
-        NiVisController* object = (NiVisController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) (allocation result)
+        NiVisController* object = (NiVisController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) (allocation result)
         if (object) {
             object->Construct();
             *(void**)object = NiVisController_vftable;

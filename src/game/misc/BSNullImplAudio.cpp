@@ -12,11 +12,8 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct Opaque_140cd6180_initArg;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSNullImplAudioListener_ctor(void* p);  // 140cd6850
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TagScope {
     int* slot;
@@ -47,9 +44,7 @@ char BSNullImplAudio::Init() {
     // Per-thread block from the TLS slot; holds the allocation tag at +0x768.
     char* tlsBlock = *(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope tag(reinterpret_cast<int*>(tlsBlock + 0x768), 0x2b);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* allocated = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+    void* allocated = MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
     if (allocated)
         allocated = BSNullImplAudioListener_ctor(allocated);
     this->audioListener = (BSAudioListener*)allocated;
@@ -61,9 +56,7 @@ char BSNullImplAudio::Init() {
 BSNullImplGameSound* BSNullImplAudio::GetGameSound(Opaque_140cd6180_initArg* initArg /* src: GUESS (low) */) {
     SKD_FN(140cd6180);
     TagScope_140cd6180 tag(0x2c);  // src: GUESS (medium) RAII restore of the TLS tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSNullImplGameSound* allocated = (BSNullImplGameSound*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);  // src: GUESS (medium) MemoryManager::GetThreadScrapHeap allocation result
+    BSNullImplGameSound* allocated = (BSNullImplGameSound*)MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (medium) MemoryManager::GetThreadScrapHeap allocation result
     if (allocated)
         allocated = allocated->Construct_140cd6a20(initArg);  // src: GUESS (low)
     return allocated;  // src: GUESS (low)

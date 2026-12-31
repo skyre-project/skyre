@@ -64,11 +64,8 @@ extern "C" NiObject* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" unsigned int NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
 extern "C" long long NiTArray_SetSize_007d0(void* self, unsigned int n);  // 1410007d0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" char DAT_1418d7560[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiObject* NiObject_ctor(NiObject* self);
 namespace {
 // Struct_1410005b0_match: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -180,9 +177,7 @@ void BSNodeReferences::ProcessNodeReferences(NiStream* ctx /* src: FO4_PDB */ /*
 BSNodeReferences* BSNodeReferences::CreateObject() {
     SKD_FN(141000510);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSNodeReferences* nodeRefs = (BSNodeReferences*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (high)
+        BSNodeReferences* nodeRefs = (BSNodeReferences*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high)
         if (nodeRefs) {
             NiObject_ctor(nodeRefs);  // src: GUESS (low)
             *(void**)nodeRefs = BSNodeReferences_vftable;
@@ -257,9 +252,7 @@ char BSNodeReferences::AddParentRef(BSStream* arStream /* name src: FO4_PDB */, 
 BSNodeReferences* BSNodeReferences::Create() {
     SKD_FN(141000730);
     // Lazily initialise the memory manager once (state 2 means ready).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSNodeReferences* node = (BSNodeReferences*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    BSNodeReferences* node = (BSNodeReferences*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (node) {
         NiObject_ctor(node);  // src: GUESS (low)
         // Set the vtable pointer, then the fields that follow the constructor.

@@ -77,7 +77,6 @@ extern "C" LoadGameInactiveContentCallBack* LoadGameInactiveContentCallBack_dtor
 extern "C" void* LoadGameMissingContentCallBack_dtor_2e0a0(void* self, char flags);  // 14062e0a0
 extern "C" void FormatContentNamesToBSString(void* entries, BSStr* str, bool a3);  // 140630bb0
 extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -109,8 +108,6 @@ extern "C" unsigned int DAT_14322ffe8;
 extern "C" void* DAT_14322fff0;
 extern "C" unsigned int DAT_143230000;
 extern "C" char* DAT_143230530;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct DummyEH {
     ~DummyEH() {}
@@ -118,10 +115,7 @@ struct DummyEH {
 
 __forceinline void FreeBSString(BSStr& s) {
     if (s.data) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(s.data, false);
+        MemoryManager::Instance().Deallocate(s.data, false);
         s.data = nullptr;
     }
 }
@@ -322,10 +316,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
             }
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        Struct_14062cf00_callbackObj* callbackObj = (Struct_14062cf00_callbackObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium) heap callback object
+        Struct_14062cf00_callbackObj* callbackObj = (Struct_14062cf00_callbackObj*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium) heap callback object
         if (callbackObj) {
             uint32_t savedUnk18 = this->unk18;  // src: GUESS (medium) copied from callback field
             callbackObj->refCount = 0;
@@ -361,10 +352,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
         ClearStrArray(btn_arr);
         FreeBSString(s_msg);
         if (s_list.data) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(s_list.data, false);
+            MemoryManager::Instance().Deallocate(s_list.data, false);
         }
     } else {
         BSStr s_list;
@@ -418,10 +406,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
             }
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        Struct_14062cf00_callbackObj* callbackObj = (Struct_14062cf00_callbackObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) heap callback object
+        Struct_14062cf00_callbackObj* callbackObj = (Struct_14062cf00_callbackObj*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) heap callback object
         if (callbackObj) {
             uint32_t savedUnk18 = this->unk18;  // src: GUESS (medium) copied from callback field
             callbackObj->refCount = 0;
@@ -451,10 +436,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
         ClearStrArray(btn_arr);
         FreeBSString(s_msg);
         if (s_list.data) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(s_list.data, false);
+            MemoryManager::Instance().Deallocate(s_list.data, false);
         }
     }
 }

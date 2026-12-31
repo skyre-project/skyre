@@ -42,9 +42,6 @@ extern "C" void BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct CII;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141947518[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char Actor_IsBlocking(char* self);  // 1406aef60
@@ -124,9 +121,7 @@ struct Copy_CombatInventoryItemRanged {
     unsigned range;        // 38
     unsigned rangeMax;     // 3C
     static void* operator new(size_t bytes) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
+        return MemoryManager::Instance().Allocate(bytes, 0, 0);
     }
     static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }
     Copy_CombatInventoryItemRanged(CombatInventoryItemRanged* src) {

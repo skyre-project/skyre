@@ -33,8 +33,6 @@ extern "C" float DAT_141b5be6c;
 extern "C" float DAT_141b5be98;
 extern "C" UserEvents* DAT_1432048d0;  // class: UserEvents (qw1: typed_globals.csv)
 extern "C" void* DAT_143245338;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct BSStrGuard : BSStr {
@@ -45,10 +43,7 @@ struct BSStrGuard : BSStr {
     __forceinline ~BSStrGuard() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

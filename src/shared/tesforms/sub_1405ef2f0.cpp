@@ -82,11 +82,8 @@ extern "C" void TESTopic_GetMatchingInfo_ef390(void* self, void* allowMask, void
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char* MenuTopic_DeletingDtor(char* self, unsigned flags);  // 1405f2420
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" DialogueResponseEntry* MenuTopic_ctor(DialogueResponseEntry* a, void* b, TESTopic* c, TESTopicInfo* d, void* e, bool f);  // 1405ed830
 extern "C" void sub_140163b50(void* a, void* b);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" PlayerCharacter* DAT_143230778;
 
 typedef void* (*fn_1403ef390_t)(void*, void*, void*, void*);
@@ -108,9 +105,7 @@ extern "C" int sub_1405ef2f0(Struct_1405ef2f0_owner* owner /* src: GUESS (low) *
                     TESTopicInfo* found = (TESTopicInfo*)(((fn_1403ef390_t)TESTopic_GetMatchingInfo_ef390)(topic, &flag, handle, g_pPlayer));  // src: GUESS (low)
                     if (found) {
                         if (!flag) {
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            DialogueResponseEntry* mem = (DialogueResponseEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+                            DialogueResponseEntry* mem = (DialogueResponseEntry*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
                             DialogueResponseEntry* rec;  // src: GUESS (medium)
                             if (mem)
                                 rec = MenuTopic_ctor(mem, topic->ownerQuest, topic, found, handle, 0);  // src: GUESS (low)

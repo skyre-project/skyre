@@ -24,7 +24,6 @@ struct Struct_1412a48c0_p0 {
 static_assert(sizeof(Struct_1412a48c0_p0) == 0xB, "Struct_1412a48c0_p0 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -49,8 +48,6 @@ extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1433516e0;
 extern "C" unsigned long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -161,10 +158,7 @@ extern "C" unsigned long long sub_1412a48c0(unsigned long long contextPtr /* src
 
         result = res.handle;
         if (result != 0xFFFFFFFFFFFFFFFFULL) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            void** mem = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            void** mem = (void**)MemoryManager::Instance().Allocate(0x88, 0, false);
             void** constructed = nullptr;
             if (mem) {
                 constructed = BSPlatform_BSAsyncRequest_ctor_99a70(mem, &res, (void**)src);

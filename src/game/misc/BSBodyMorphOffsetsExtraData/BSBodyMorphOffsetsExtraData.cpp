@@ -18,9 +18,6 @@ struct Opaque_140feac00_data;
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct Opaque_140fea960_buffer;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a6e358[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" unsigned DAT_14369a278;
@@ -48,9 +45,7 @@ long long BSBodyMorphOffsetsExtraData::LoadBinary_140fea960(NiStream* stream /* 
         unsigned long long hi;  // high half of the 128-bit product (src: GUESS (medium))
         unsigned long long lo = _umul128(2ULL, 3u * count, &hi);  // src: GUESS (medium)
         u64 bufSize = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // saturate on overflow (src: GUESS (medium))
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140fea960_buffer* buffer = (Opaque_140fea960_buffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bufSize, 0, false);  // src: GUESS (medium)
+        Opaque_140fea960_buffer* buffer = (Opaque_140fea960_buffer*)MemoryManager::Instance().Allocate(bufSize, 0, false);  // src: GUESS (medium)
         this->morphOffsets = buffer;
         NiBinaryStream* readStream = stream->iStr;  // src: GUESS (low)
         elemSize = 2;
@@ -103,9 +98,7 @@ void BSBodyMorphOffsetsExtraData::Destruct() {
     *((void**)this) = BSBodyMorphOffsetsExtraData_vftable;
     Opaque_140fea960_buffer* offsetsBuffer = (Opaque_140fea960_buffer*)((void**)this)[4];  // src: GUESS (confidence: medium)
     if (offsetsBuffer) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(offsetsBuffer, 0);
+        MemoryManager::Instance().Deallocate(offsetsBuffer, 0);
     }
     this->Destruct_140ef9b00();
 }
@@ -119,9 +112,7 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::DeletingDtor(unsigned 
         (*(void**)this) = BSBodyMorphOffsetsExtraData_vftable;
         Opaque_140fea960_buffer* buffer = (Opaque_140fea960_buffer*)this->morphOffsets;  // src: GUESS (medium)
         if (buffer) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
         }
         this->Destruct_140ef9b00();
         if (flags & 1)
@@ -140,9 +131,7 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::Allocate() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     unsigned* tagSlot = (unsigned*)((char*)*((void**)__readgsqword(0x58) + tlsIndex) + 0x768);  // src: GUESS (low) per-thread tag word
     TagScope scope(tagSlot);  // src: GUESS (medium) RAII tag guard
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSBodyMorphOffsetsExtraData* obj = (BSBodyMorphOffsetsExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28ull, 0u, false);  // src: GUESS (high) 0x28-byte object from allocator
+    BSBodyMorphOffsetsExtraData* obj = (BSBodyMorphOffsetsExtraData*)MemoryManager::Instance().Allocate(0x28ull, 0u, false);  // src: GUESS (high) 0x28-byte object from allocator
     if (obj) {
         obj->Construct_140ef9a70();  // src: GUESS (low)
         (*(void**)obj) = BSBodyMorphOffsetsExtraData_vftable;
@@ -162,9 +151,7 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::Create() {
     unsigned idx = g_tls_index;  // src: GUESS (low) (thread-local slot index)
     unsigned* tag = (unsigned*)((char*)*((void**)__readgsqword(0x58) + idx) + 0x768);  // src: GUESS (medium) (per-thread allocation tag)
     TagScope scope(tag);  // src: GUESS (medium) (RAII tag restore)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSBodyMorphOffsetsExtraData* obj = (BSBodyMorphOffsetsExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28ull, 0u, false);  // src: GUESS (medium) (0x28-byte BSBodyMorphOffsetsExtraData)
+    BSBodyMorphOffsetsExtraData* obj = (BSBodyMorphOffsetsExtraData*)MemoryManager::Instance().Allocate(0x28ull, 0u, false);  // src: GUESS (medium) (0x28-byte BSBodyMorphOffsetsExtraData)
     if (obj) {
         obj->Construct_140ef9a70();  // src: GUESS (low)
         (*(void**)obj) = BSBodyMorphOffsetsExtraData_vftable;

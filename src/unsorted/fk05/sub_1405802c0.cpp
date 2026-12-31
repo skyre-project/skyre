@@ -1,5 +1,6 @@
 // name: Console::DispatchCommand  // src: GUESS (confidence: low) (switch on command IDs routing to UI message box, toggles, and per-command handlers)
 // sub_1405802c0: UI/console command dispatch handler
+#include "types/MemoryManager.h"
 #include "types/UIMessageQueue.h"
 #include <string.h>
 #include "types/ControlMap.h"
@@ -26,7 +27,6 @@ struct PtrVec {
     char** begin;
     char** end;
 };
-struct MemoryManager;
 }
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
@@ -40,8 +40,6 @@ extern "C" bool MarketplaceDataProducer_HandleCommand(void* self, unsigned int c
 extern "C" unsigned int GetSetting_bCheckForMissingContentOnStartup_Gameplay();  // 140623d80
 extern "C" void SetSetting_bCheckForMissingContentOnStartup_Gameplay(unsigned char a);  // 140623d90
 extern "C" void SetMenuMusicEnabled(char enable);  // 14095b0d0
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" void ControlMap_SetTextEntryMode(char* self, bool inc);  // 140cefd60
 extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(char* a);  // 140cf98b0
 
@@ -55,8 +53,6 @@ extern "C" char* DAT_143210df0;
 extern "C" unsigned long long DAT_143210e00;
 extern "C" unsigned long long DAT_143210e08;
 extern "C" unsigned long long DAT_143210e10;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct TempBSString : BSStr {
@@ -68,9 +64,7 @@ struct TempBSString : BSStr {
     __forceinline ~TempBSString() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

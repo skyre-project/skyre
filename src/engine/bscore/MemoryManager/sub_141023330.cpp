@@ -14,8 +14,6 @@ static_assert(sizeof(Struct_141023330_slot) == 0x8, "Struct_141023330_slot layou
 // Opaque_141023330_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141023330_ptr;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // Conditionally lazy-inits the MM singleton, then frees the pointer held in *slot.
 extern "C" void sub_141023330(Struct_141023330_slot* slot /* src: GUESS (medium) */) {
@@ -23,9 +21,7 @@ extern "C" void sub_141023330(Struct_141023330_slot* slot /* src: GUESS (medium)
         Opaque_141023330_ptr* ptr = (Opaque_141023330_ptr*)slot->memory;  // src: GUESS (medium)
         if (ptr) {
             // Init the MM singleton once, unless the init guard already reads 2.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(ptr, 0);
+            MemoryManager::Instance().Deallocate(ptr, 0);
         }
     } catch (...) {
         throw;

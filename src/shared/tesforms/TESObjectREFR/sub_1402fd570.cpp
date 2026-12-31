@@ -33,16 +33,11 @@ struct Struct_1402fd570_graphSlot {
 static_assert(sizeof(Struct_1402fd570_graphSlot) == 0x8, "Struct_1402fd570_graphSlot layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" bool sub_1402fd570(IAnimationGraphManagerHolder* self /* src: GUESS (medium) */, Struct_1402fd570_graphSlot* graphSlot /* src: GUESS (medium) */, Opaque_1402fd570_unusedArg3* unusedArg3 /* src: GUESS (low) */, Opaque_1402fd570_unusedArg4* unusedArg4 /* src: GUESS (low) */) {
     BShkbAnimationGraph* graph;  // src: GUESS (low)
     Struct_1402fd570_oldGraph* oldGraph;  // src: GUESS (low)
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    graph = (BShkbAnimationGraph*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x250, 0x10, true);
+    graph = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);
     if (graph)
         // holder is the IAnimationGraphManagerHolder subobject at TESObjectREFR+0x38; -0x38 recovers the owning REFR
         graph = graph->Construct((TESObjectREFR*)((char*)self - 0x38), 0);

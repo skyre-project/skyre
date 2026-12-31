@@ -10,11 +10,8 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void NiProperty_CopyMembers(void*, void*, void*);  // 140ef2650
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -50,9 +47,7 @@ NiFogProperty* NiFogProperty::Create() {
     // per-thread tag slot at TLS block + 0x768; restored when scope ends
     unsigned* tlsTag = (unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tlsTag, 0x3d);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiFogProperty* block = (NiFogProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    NiFogProperty* block = (NiFogProperty*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (block)
         block = block->Construct();  // src: GUESS (low)
     return block;  // src: GUESS (low)

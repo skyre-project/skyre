@@ -155,7 +155,6 @@ struct TagScope {
 }
 struct MemoryManager;
 typedef int (*StreamReadFn)(char*, void*, unsigned int, void*, int);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char* BSEffectShaderMaterial_ctor(void* p);  // 1415560a0
 extern "C" void BSShaderProperty_LoadBinary_e74e0(BSShaderProperty* a, NiStream* b, char* c);  // 1414e74e0
 extern "C" void NiColorA_LoadBinary_f31c0(char* a, NiStream* b);  // 140ef31c0
@@ -322,9 +321,7 @@ NiObject* BSEffectShaderProperty::CreateClone(NiCloningProcess* cloning) {
     TagScope scope(tagSlot);
     BSEffectShaderProperty* clone;  // src: GUESS (medium) result of sub_141529a00 on the new 0xA0 allocation
     Struct_14152ac80* helper = 0;  // src: GUESS (medium) 0x28-byte helper linked into the clone
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSEffectShaderProperty* rawClone = (BSEffectShaderProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);  // src: GUESS (medium) raw 0xA0-byte allocation
+    BSEffectShaderProperty* rawClone = (BSEffectShaderProperty*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (medium) raw 0xA0-byte allocation
     if (rawClone)
         clone = rawClone->Construct_141529a00();  // src: GUESS (low)
     else
@@ -332,9 +329,7 @@ NiObject* BSEffectShaderProperty::CreateClone(NiCloningProcess* cloning) {
     *tagSlot = 0x1E;
     this->CopyMembers((char*)clone, cloning);  // src: GUESS (low)
     if (this->lightData && !clone->lightData) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14152ac80* helperMem = (Struct_14152ac80*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) raw helper allocation
+        Struct_14152ac80* helperMem = (Struct_14152ac80*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) raw helper allocation
         if (helperMem)
             helper = helperMem->Construct();
         clone->lightData = (BSShaderPropertyLightData*)helper;
@@ -359,9 +354,7 @@ void BSEffectShaderProperty::LoadBinary(NiStream* stream /* src: GUESS (high) */
     NiBinaryStream* readerD;  // src: GUESS (low) stream->iStr
     unsigned char flagsHigh;  // src: GUESS (medium) second byte of flags
 
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    scratch.p = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    scratch.p = MemoryManager::Instance().GetThreadScrapHeap(0);
     mem = (Opaque_141529450_mem*)scratch.p->Allocate(0x88, 8);
     if (mem)
         material = (BSEffectShaderMaterial*)BSEffectShaderMaterial_ctor(mem);
@@ -405,9 +398,7 @@ void BSEffectShaderProperty::LinkObject(NiStream* kStream /* name src: FO4_PDB *
     this->SetMaterial(material, 0);
     if (material) {
         material->~BSShaderMaterial();
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (high) (MemoryManager::GetThreadScrapHeap result is the heap passed to Deallocate)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (high) (MemoryManager::GetThreadScrapHeap result is the heap passed to Deallocate)
         heap->Deallocate((u64)material);
     }
     BSEffectShaderMaterial* curMaterial = (BSEffectShaderMaterial*)this->material;  // src: GUESS (low)
@@ -534,9 +525,7 @@ unsigned int BSEffectShaderProperty::SetupGeometry_141529b40(BSGeometry* geometr
     TagScope_141529b40 tag(tagSlot);  // src: GUESS (low)
     BSShaderProperty_SetFlags(this, 0x25, (((unsigned long long)*(unsigned int*)&geometry->vertexDesc.desc >> 0x16) & 0x3C) != 0);
     if ((this->flags & 0x4000000000000000ULL) > 0 && this->lightData == nullptr) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14152ac80* effectBlock = (Struct_14152ac80*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        Struct_14152ac80* effectBlock = (Struct_14152ac80*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         if (effectBlock)
             effectBlock = effectBlock->Construct();
         this->lightData = (BSShaderPropertyLightData*)effectBlock;
@@ -797,9 +786,7 @@ BSEffectShaderProperty* BSEffectShaderProperty::DeletingDtor(unsigned int delete
 BSEffectShaderProperty* BSEffectShaderProperty::CreateObject() {
     SKD_FN(141529900);
     TagScope_141529900 ts(0x3d);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSEffectShaderProperty* result = static_cast<BSEffectShaderProperty*>(((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xa0, 0, false));  // src: GUESS (medium) raw allocation, typed as the new object
+    BSEffectShaderProperty* result = static_cast<BSEffectShaderProperty*>(MemoryManager::Instance().Allocate(0xa0, 0, false));  // src: GUESS (medium) raw allocation, typed as the new object
     if (result)
         result = result->Construct_141529a00();
     return result;
@@ -910,9 +897,7 @@ void* BSEffectShaderProperty::CopyMembers_141529390(BSEffectShaderProperty* dest
     TagScope_141529390 tag(tagSlot);  // src: GUESS (low)  // RAII: restores the TLS tag on return
     Struct_14152ac80* retval = (Struct_14152ac80*)BSShaderProperty_CopyMembers(this, dest, cloningProcess);  // src: GUESS (medium)
     if (this->lightData != 0 && dest->lightData == 0) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        retval = (Struct_14152ac80*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low)
+        retval = (Struct_14152ac80*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low)
         if (retval)
             retval = retval->Construct();  // src: GUESS (low)
         dest->lightData = (BSShaderPropertyLightData*)retval;
@@ -929,10 +914,8 @@ BSEffectShaderProperty* BSEffectShaderProperty::Create() {
     char* tebTls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)(*(char**)(tebTls + tlsIndex * 8) + 0x768);  // src: GUESS (medium)
     TagScope_14152a910 scope(tagSlot, 0x3d);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // 0xA0 == sizeof(BSEffectShaderProperty)
-    BSEffectShaderProperty* effect = (BSEffectShaderProperty*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xa0, 0, false);  // src: GUESS (medium)
+    BSEffectShaderProperty* effect = (BSEffectShaderProperty*)MemoryManager::Instance().Allocate(0xa0, 0, false);  // src: GUESS (medium)
     if (effect)
         effect = effect->Construct_141529a00();  // src: GUESS (low)
     return effect;  // src: GUESS (low)

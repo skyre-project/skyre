@@ -32,8 +32,6 @@ struct Struct_1409558d0_self {
 static_assert(sizeof(Struct_1409558d0_self) == 0x8, "Struct_1409558d0_self layout");
 }
 extern "C" void EmptyFunction_56e40(void* elem, void* slot);  // 140956e40
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1409558d0(clib::BSTScatterTableBody* self) {
     Struct_1409558d0_elem* elem = (Struct_1409558d0_elem*)self->entries;  // src: GUESS (high) element array base
@@ -53,9 +51,7 @@ extern "C" void sub_1409558d0(clib::BSTScatterTableBody* self) {
                 elem = (Struct_1409558d0_elem*)self->entries;
             }
             // One-time init of the memory manager before freeing the array.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(elem, false);
+            MemoryManager::Instance().Deallocate(elem, false);
             *(unsigned long long*)((Struct_1409558d0_self*)self)->capacityAndFree = 0;
             self->entries = 0;
             self->good = 0;

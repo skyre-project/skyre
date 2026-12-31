@@ -41,11 +41,8 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" const char* DAT_1420ae840;
 extern "C" void* DAT_1420abca8;
 extern "C" void* DAT_1420abc90;
@@ -54,9 +51,7 @@ extern "C" char DAT_1418f49a8[];
 namespace {
 
 __forceinline void* MMAlloc(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, n, 0, false);
+    return MemoryManager::Instance().Allocate(n, 0, false);
 }
 
 struct ObjA {

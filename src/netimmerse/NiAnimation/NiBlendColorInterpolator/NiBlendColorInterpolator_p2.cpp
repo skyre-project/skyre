@@ -35,9 +35,6 @@ extern "C" void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendInterpolator
 struct Opaque_140f6cfe0_cloning;
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -154,9 +151,7 @@ NiBlendColorInterpolator* NiBlendColorInterpolator::CreateObject() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     unsigned* tagSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tagSlot, 0x3F);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBlendColorInterpolator* interp = (NiBlendColorInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiBlendColorInterpolator* interp = (NiBlendColorInterpolator*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (interp) {
         interp->Construct_140f5ccf0();
         (*(void**)interp) = NiBlendColorInterpolator_vftable;
@@ -175,9 +170,7 @@ NiBlendColorInterpolator* NiBlendColorInterpolator::Create() {
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS base
     unsigned* tag = (unsigned*)(*(char**)(tls + (unsigned long long)idx * 8) + 0x768);  // src: GUESS (medium) per-thread tag slot
     TagScope_140f738a0 g(tag);  // src: GUESS (medium) RAII tag restore
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBlendColorInterpolator* obj = (NiBlendColorInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (high) allocated object
+    NiBlendColorInterpolator* obj = (NiBlendColorInterpolator*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (high) allocated object
     if (obj) {
         obj->Construct_140f5ccf0();
         (*(void**)obj) = NiBlendColorInterpolator_vftable;

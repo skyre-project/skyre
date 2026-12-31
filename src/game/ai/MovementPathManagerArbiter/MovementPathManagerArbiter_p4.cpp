@@ -81,12 +81,9 @@ struct PathRequest {
     }
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MovementMessagePathEvent_ctor(void* self, void* arg);  // 141236e50
 extern "C" char DAT_141abee20[];
 extern "C" char DAT_143350a40[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // sub_1411d4650  name: MovementPathManagerArbiter::Update  // src: GUESS (confidence: medium) (takes the spinlock at +0x68, dispatches on state unk48 1: pending request, 2: interface checks, then)
 // Updates pathing state and processes pending requests for MovementPathManagerArbiter.
@@ -164,9 +161,7 @@ long long MovementPathManagerArbiter::SetCurrentPath(volatile long** pathRef /* 
         ret = ((long long (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)(controller, IMovementMessageInterface_TypeString);
         char* driver = (char*)ret;  // src: GUESS (low)
         if (driver) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            volatile Struct_1411d4a80_msg* msg = (Struct_1411d4a80_msg*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            volatile Struct_1411d4a80_msg* msg = (Struct_1411d4a80_msg*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             // splitlocal_fix: retail stack record rsp+0x60..0x70 {postRef +0x0, msgSlot +0x8} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v15[0x0 + 0x10];  // src: GUESS (low)
             using slf_v15_t0 = volatile long*;

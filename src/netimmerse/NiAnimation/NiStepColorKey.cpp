@@ -10,10 +10,7 @@
 #include <windows.h>
 #include <string.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void NiColorKey_LoadBinary(void* p, NiStream* ctx);
 extern "C" void sub_140f92770(void* p);
@@ -50,9 +47,7 @@ void* NiStepColorKey::CreateFromStream(NiStream* ctx /* src: GUESS (low) */, uns
     unsigned long long totalSize = allocSize + 8;  // src: GUESS (medium)
     if (totalSize < allocSize) totalSize = ~0ull;
     // one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned long long* header = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, totalSize, 0, 0);  // src: GUESS (medium)
+    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(totalSize, 0, 0);  // src: GUESS (medium)
     char* elements;  // src: GUESS (medium)
     if (header) {
         *header = count;
@@ -110,9 +105,7 @@ char NiStepColorKey::Insert(float value /* src: GUESS (low) */, void* records__p
     unsigned long long allocSize = bytes + 8;  // src: GUESS (medium)
     if (allocSize < bytes)
         allocSize = ~0ull;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f92580_block* block = (Struct_140f92580_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    Struct_140f92580_block* block = (Struct_140f92580_block*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     char* newData;  // src: GUESS (medium)
     if (block) {
         block->count = newCount;

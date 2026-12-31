@@ -22,19 +22,13 @@ struct Struct_1403c3b70_DAT_143230778 {
 };
 static_assert(sizeof(Struct_1403c3b70_DAT_143230778) == 0x48, "Struct_1403c3b70_DAT_143230778 layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14209c9d0[];
 extern "C" char* DAT_143230778;
 namespace {
 
 static __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct Obj10 {
@@ -129,11 +123,8 @@ void BSTArrayHeapAllocator_Deallocate(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void BSTScatterTable_Insert_cab00(void*, void*, void*, void*, void*);
 void operator_delete_sized(void*, size_t);
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern char vtbl_1417e16e8[];
 extern char vtbl_1417e1408[];
 }
@@ -167,9 +158,7 @@ struct Node {
         BSTArrayBase_ctor(&size);
     }
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, size_t n) { operator_delete_sized(p, n); }
 };

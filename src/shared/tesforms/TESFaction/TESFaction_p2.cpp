@@ -13,7 +13,6 @@ bool TESFile_ReadData(char* s, void* dst, unsigned n);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void* TESFileChunkBuffer_ctor(void* self, char* rec);
 void TESFileChunkBuffer_dtor(void* p);
 long long BGSLocalizedString_LoadChunk(char* out, char* file);
@@ -28,8 +27,6 @@ char TESCondition_LoadCompact(char* a1, char* a2);
 void ByteSwapDwordPair(void* v);
 void* PackageLocation_ctor_a33a0(void* mem, void* v);
 
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 extern "C" __declspec(thread) unsigned tls_memContext;
 }
 namespace {
@@ -57,8 +54,7 @@ struct MemoryTag {
     __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 __forceinline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 
 // Files of the consoles have their numbers the other way round.

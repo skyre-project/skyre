@@ -16,7 +16,6 @@ typedef uint64_t u64;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void* std_vector_void_Reallocate_insert_2cb60(void* vec, void* pos, void* val);  // 14012cb60
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
@@ -42,8 +41,6 @@ extern "C" float DAT_141b5bf7c;
 extern "C" __m128i DAT_141b5c0d0;
 extern "C" __m128 DAT_141b5c730;
 extern "C" char DAT_1420daa87;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369acd8;
 
 namespace {
@@ -109,10 +106,7 @@ extern "C" void sub_1415f8ca0(UI_DialogMessage* unusedArg /* src: GUESS (low) */
     float rect1 = (topEdge + negTop) + kFloat_50;
     float rect3 = rowBottom - kFloat_300;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    UI_Text2* mem = (UI_Text2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xE8, 0, false);  // src: GUESS (medium)
+    UI_Text2* mem = (UI_Text2*)MemoryManager::Instance().Allocate(0xE8, 0, false);  // src: GUESS (medium)
     UI_Text2* control = (UI_Text2*)(mem ? mem->Init() : nullptr);  // src: GUESS (medium)
     dialog->messageText = control;
 

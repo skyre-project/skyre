@@ -62,8 +62,6 @@ extern "C" int DirectX_CopyScanline(unsigned long long a1, unsigned long long a2
 // Opaque_141021510_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141021510_buffer;
 extern "C" int DirectX_ScratchImage_InitializeArrayFromImages(Struct_141020dc0* a1, void* a2, unsigned long long a3, int a4);  // 1410212e0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 __forceinline void FreeA(void* block /* src: GUESS (high) */) noexcept { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
 }
@@ -317,8 +315,7 @@ void DirectX__ScratchImage::Release() {
     long long alignedBlock = ((long long*)self)[10];  // src: GUESS (medium)
     if (alignedBlock) {
         // aligned blocks are released with the flag set
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)alignedBlock, true);
+        MemoryManager::Instance().Deallocate((void*)alignedBlock, true);
         ((long long*)self)[10] = 0;
     }
     ((long long*)self)[2] = 0;

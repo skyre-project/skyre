@@ -17,15 +17,12 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" BSSysInfoSystemUtility* BSSysInfoSystemUtility_QInstance(void);  // 14159dfc0
 extern "C" long long Localization_ResolveLanguageId(BSSysInfoSystemUtility* self);  // 14159e110
 
 extern "C" const char* DAT_1420acc80;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct TagScope {
@@ -72,9 +69,7 @@ extern "C" void sub_140936680(const char* text /* src: GUESS (medium) */, int pa
     uint16_t maxLen = 0xFFFF;  // src: GUESS (medium)
 
     if (reqSize > capacity) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* newAlloc = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, reqSize, 0, false);  // src: GUESS (medium)
+        void* newAlloc = MemoryManager::Instance().Allocate(reqSize, 0, false);  // src: GUESS (medium)
         *(void**)&msg->text.data = newAlloc;
         unsigned int newCap32 = newAlloc ? reqSize : 0;  // src: GUESS (medium)
         capacity = (newCap32 <= 0xFFFF) ? (uint16_t)newCap32 : 0xFFFF;
@@ -106,9 +101,7 @@ extern "C" void sub_140936680(const char* text /* src: GUESS (medium) */, int pa
             msg->text.size = 0;
         }
         if (oldText != newText && oldText) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldText, false);
+            MemoryManager::Instance().Deallocate(oldText, false);
         }
     }
 

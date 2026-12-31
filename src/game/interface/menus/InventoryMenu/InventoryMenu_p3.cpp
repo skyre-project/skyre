@@ -72,8 +72,6 @@ struct Matrix3x4 {
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431a42f8;
 extern "C" Inventory3DManager* DAT_1432309f8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* form, int subRecordType);  // 1401e1380
 extern "C" void ActorEquipManager_ToggleEquipItem(char* self, long long a2, long long* ev, long long a4, bool a5);  // 1406dd100
 extern "C" InventoryEntryData* ItemList_GetSelectedEntry(ItemList* self);  // 140905370
@@ -104,9 +102,7 @@ struct BSStrGuard : BSStr {
     __forceinline ~BSStrGuard() {
         const char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)p, false);
+            MemoryManager::Instance().Deallocate((void*)p, false);
         }
     }
 };

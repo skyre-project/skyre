@@ -8,9 +8,6 @@
 #include "global_names.h"  // global names
 namespace {
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 // Opaque_140ce1540_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce1540_data;
 namespace {
@@ -31,9 +28,7 @@ namespace {
 void* BSTAlignedScrapArrayAllocatorBase::Construct_140ce14f0() {
     SKD_FN(140ce14f0);
     BSTAlignedScrapArrayAllocatorBase* out /* src: GUESS (low) */ = this;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    out->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (low)
+    out->scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (low)
     out->buffer = 0;
     out->allocSize = 0;
     return out;  // src: GUESS (low)

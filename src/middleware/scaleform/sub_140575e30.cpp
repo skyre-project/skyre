@@ -34,8 +34,6 @@ static_assert(sizeof(Struct_140575e30_p) == 0x18, "Struct_140575e30_p layout");
 }
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140575e30(Struct_140575e30_p* self, bool flag) {
@@ -49,9 +47,7 @@ extern "C" void sub_140575e30(Struct_140575e30_p* self, bool flag) {
             do {
                 void* entryBuffer = entryCursor->entryBuffer;
                 if (entryBuffer) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(entryBuffer, false);
+                    MemoryManager::Instance().Deallocate(entryBuffer, false);
                 }
                 FreeBlockAndNull((void**)entryCursor);
                 FreeBlockAndNull((void**)((char*)entryCursor - 0x10));

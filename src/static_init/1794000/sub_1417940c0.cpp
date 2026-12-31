@@ -7,16 +7,12 @@ struct Opaque_1417940c0_v;
 
 
 extern "C" void* DAT_14322fee0;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1417940c0() {
     try {
         Opaque_1417940c0_v* v = (Opaque_1417940c0_v*)(g_ReleaseStaticBuffer_940c0_data);
         if (v) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(v, false);
+            MemoryManager::Instance().Deallocate(v, false);
             g_ReleaseStaticBuffer_940c0_data = 0;
         }
     } catch (...) {

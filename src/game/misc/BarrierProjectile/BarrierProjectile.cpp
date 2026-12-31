@@ -144,14 +144,11 @@ struct Node;
 }
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiAVObject* NiObject_Clone_dc920(void* self, void* x);  // 140edc920
 namespace {
 struct Node_1407deca0;
 }
 extern "C" Node_1407deca0* NiNode_Ctor(Node_1407deca0* self, unsigned short n);  // 140ee1940
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420ab960;
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
@@ -177,10 +174,7 @@ struct Node_1407deca0 : RefObj {
     char pad[0x118];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -299,9 +293,7 @@ static __forceinline void* HkAlloc(int size) {
     return ((hkMemoryAllocator*)heap)->blockAlloc(size);
 }
 static __forceinline void* MmAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct PhantomCinfo {  // retail rsp+0x30 .. rsp+0xa0

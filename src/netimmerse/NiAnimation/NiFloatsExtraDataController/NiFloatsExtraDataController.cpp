@@ -25,11 +25,8 @@ struct Struct_140f7c9f0_iter {
 static_assert(sizeof(Struct_140f7c9f0_iter) == 0x10, "Struct_140f7c9f0_iter layout");
 }
 struct BSStringPool__Entry;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void NiExtraDataController_CopyMembers(void* self /* src: GUESS (high) */, void* p /* src: GUESS (medium) */, void* arg /* src: GUESS (medium) */);  // 140f96db0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a59090[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
@@ -96,9 +93,7 @@ struct TagScope_140f7cc40 {
 NiFloatsExtraDataController* NiFloatsExtraDataController::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7c4d0);
     TagScope tag(0x3f);  // src: GUESS (medium)  RAII restore of the alloc tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiFloatsExtraDataController* clone = (NiFloatsExtraDataController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium)
+    NiFloatsExtraDataController* clone = (NiFloatsExtraDataController*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
     if (clone) {
         clone->CControlRectTracker();
         *(void**)clone = NiFloatsExtraDataController_vftable;
@@ -222,10 +217,8 @@ void NiFloatsExtraDataController::Update(void* pTime__p /* src: GUESS (medium) p
 NiInterpolator* NiFloatsExtraDataController::CreatePoseInterpolator(uint16_t index) {
     SKD_FN(140f7c960);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // 0x30-byte block is the new NiFloatInterpolator (sub_140f61650 ctor)
-        NiFloatInterpolator* block = (NiFloatInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (MemoryManager allocation of 0x30 bytes)
+        NiFloatInterpolator* block = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (MemoryManager allocation of 0x30 bytes)
         if (!block)
             return 0;
         float scale = NiFloatsExtraData_GetValue(this->extraData, this->floatsExtraDataIndex);  // src: GUESS (low) (float derived from unk58/unk60)
@@ -272,9 +265,7 @@ NiBlendInterpolator* NiFloatsExtraDataController::CreateBlendInterpolator(uint16
     SKD_FN(140f7ca70);
     try {
         // Lazily initialise the memory manager singleton once.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        NiBlendFloatInterpolator* block = (NiBlendFloatInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+        NiBlendFloatInterpolator* block = (NiBlendFloatInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
         if (block)
             return block->Construct_140f689d0(managerControlled, weightThreshold, arraySize);
         return nullptr;
@@ -349,9 +340,7 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::DeletingDtor(unsigned 
 NiFloatsExtraDataController* NiFloatsExtraDataController::CreateObject() {
     SKD_FN(140f7c720);
     TagScope_140f7c720 tg;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiFloatsExtraDataController* ctrl = (NiFloatsExtraDataController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium)
+    NiFloatsExtraDataController* ctrl = (NiFloatsExtraDataController*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
     if (ctrl) {
         ctrl->CControlRectTracker();  // src: GUESS (low)
         (*(void**)ctrl) = NiFloatsExtraDataController_vftable;
@@ -370,9 +359,7 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::Create() {
     // per-thread data block; the tag scope below lives at offset 0x768 in it
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope_140f7cc40 ts((int*)&tls->memContext);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiFloatsExtraDataController* obj = (NiFloatsExtraDataController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);  // src: GUESS (medium)
+    NiFloatsExtraDataController* obj = (NiFloatsExtraDataController*)MemoryManager::Instance().Allocate(0x70, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->CControlRectTracker();  // src: GUESS (low)
         (*(void**)obj) = NiFloatsExtraDataController_vftable;

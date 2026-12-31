@@ -18,7 +18,6 @@ extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src)
 extern "C" void CollectEnabledContent(void* fallbackArr /* src: GUESS (low) */, void* pendingArr /* src: GUESS (low) */);  // 1405ae7b0
 extern "C" unsigned int* sub_1405aeaf0(void* pendingArr /* src: GUESS (low) */, void* fn /* src: GUESS (low) */);
 extern "C" void sub_1405aeed0(void* pendingRec /* src: GUESS (low) */);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: name: MemoryManager::GetThreadScrapHeap
 extern "C" char* BSTArrayBase_ctor(void* self /* src: GUESS (low) */);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* self /* src: GUESS (low) */);  // 140ce0cb0
@@ -28,8 +27,6 @@ extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);  // 14125b1d0
 
 extern "C" char vtbl_1418f3850[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ArrBase {
@@ -100,10 +97,7 @@ extern "C" char sub_1405aed00(Rec* request /* src: GUESS (medium) */) {
             FuncStorage fn;  // src: GUESS (low) holds the dispatched callable
             BSPlatform_ContentId_ContentId_Copy(&copy, request);
             fn.ptr = nullptr;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) heap object with vtable
+            void** obj = (void**)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) heap object with vtable
             *obj = vtbl_1418f3850;
             BSPlatform_ContentId_ContentId_Copy(obj + 1, &copy);
             fn.ptr = obj;

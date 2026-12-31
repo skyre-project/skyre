@@ -22,8 +22,6 @@ extern "C" unsigned short SplitPathAtLastSeparator(void* src /* src: GUESS (medi
 extern "C" char DAT_141b5ae48[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14190b1c0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 }  // namespace
 extern "C" void sub_140648b40(const char* name /* src: GUESS (medium) */, s64* out_path /* src: GUESS (low) */) {
@@ -68,13 +66,9 @@ extern "C" void sub_140648b40(const char* name /* src: GUESS (medium) */, s64* o
     BSFixedString_MoveAssign(out_path, result_path);
     BSFixedString_Release(&out_ptr);
     if (ext_text) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ext_text, false);
+        MemoryManager::Instance().Deallocate(ext_text, false);
     }
     if (base_text) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(base_text, false);
+        MemoryManager::Instance().Deallocate(base_text, false);
     }
 }

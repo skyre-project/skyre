@@ -9,8 +9,6 @@
 struct Opaque_141175ef0_block;
 
 // sub_140cde6a0 = MemoryManager::Deallocate (known name, comment only)
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" void sub_141175ef0(Opaque_141175ef0_block* block /* src: GUESS (medium) */) {
@@ -19,10 +17,7 @@ extern "C" void sub_141175ef0(Opaque_141175ef0_block* block /* src: GUESS (mediu
         int* tlsFlag = (int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
         int savedFlag = *tlsFlag;  // src: GUESS (medium)
         *tlsFlag = 0xC;
-        // one-time init of the manager, guarded by DAT_14369ac98 == 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         *tlsFlag = savedFlag;
     } catch (...) {
         throw;

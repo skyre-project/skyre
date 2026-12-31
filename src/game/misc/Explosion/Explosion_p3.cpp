@@ -37,13 +37,10 @@ static_assert(sizeof(Struct_1407e53d0_sub) == 0x18, "Struct_1407e53d0_sub layout
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420df648[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* ActorCause_GetActorCauseByID(int a1);  // 140441fb0
 extern "C" NonActorMagicCaster* NonActorMagicCaster_ctor_d8d90(NonActorMagicCaster* self, TESObjectREFR* a2);  // 1405d8d90
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned int n, int);  // 140637e70
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 namespace {
 
@@ -65,9 +62,7 @@ struct SubObj68 {
     char pad[0x68];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

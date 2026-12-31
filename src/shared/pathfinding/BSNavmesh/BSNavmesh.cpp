@@ -839,10 +839,7 @@ inline float fabsmask(float x) {
 }
 typedef unsigned long long u64;
 typedef unsigned short u16;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420d3fd8[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" u64* ScrapHeap_Allocate(void* self, u64 size, u64 align);  // 140cdf660
 extern "C" bool BSTScatterTable_Insert_e9100(char* tbl, const u16* key, const unsigned* val, char* extra);  // 1411e9100
 extern "C" void ClearPathEntries(char* tbl);  // 1411e96d0
@@ -1959,9 +1956,7 @@ char BSNavmesh::RemoveClosedDoor(int wantedResult /* src: GUESS (low) */) {
     scatter.cap_b = tableCap;
     scatter.cap_c = tableCap;
     scatter.sentinel = fFindMaxSpeedMinParamIncrementPercent_Pathfinding + 0x10;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    scatter.alloc = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    scatter.alloc = MemoryManager::Instance().GetThreadScrapHeap(0);
     char* entries;  // src: GUESS (medium)
     if (count)
         entries = (char*)ScrapHeap_Allocate(scatter.alloc, 0x10ull * tableCap, 8);

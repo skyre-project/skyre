@@ -34,13 +34,10 @@ extern "C" __declspec(dllimport) int __cdecl _makepath_s(char* path, unsigned lo
 #include <stdint.h>
 #include "global_names.h"  // global names
                                                          const char* dir, const char* fname, const char* ext);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" TESFile* TESFile_ctor_c9b20(void* self, const char* dir, const char* name, unsigned flags, int mode, void* parent);  // 1401c9b20
 extern "C" void TESFile_AddToDataHandler(void* file);  // 1401cc730
 extern "C" void TESFile_SetChecked(void* file, bool flag);  // 1401ce4e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct FileFinder {
@@ -57,8 +54,7 @@ struct FileFinder {
 struct PluginFile {
     char d[0x4c8];
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, unsigned long long n) noexcept { operator_delete_sized(p, n); }
     PluginFile(const char* dir, const char* name) { TESFile_ctor_c9b20(this, dir, name, 0x4000, 0, 0); }

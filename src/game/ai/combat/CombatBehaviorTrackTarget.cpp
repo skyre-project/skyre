@@ -50,11 +50,8 @@ struct Struct_1408baf60_tlsSub {
 };
 static_assert(sizeof(Struct_1408baf60_tlsSub) == 0x160, "Struct_1408baf60_tlsSub layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 struct CombatBehaviorTreeNode;
 namespace {
 // Struct_1408a6110_node: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -97,9 +94,7 @@ long long* CombatBehaviorTrackTarget::Construct_1408baf60(float scale /* src: GU
     CombatTrackTargetAimController* newObj = 0;  // src: GUESS (medium) refcounted object to publish into *outPtr
     *outPtr = 0;
     // one-time init of the memory manager singleton
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatTrackTargetAimController* allocated = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) 0x50-byte allocation
+    CombatTrackTargetAimController* allocated = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) 0x50-byte allocation
     if (allocated) {
         // per-thread slot lookup via the TLS index
         Struct_1408baf60_tlsBase* tlsBase = (Struct_1408baf60_tlsBase*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low) thread-local base
@@ -125,9 +120,7 @@ long long* CombatBehaviorTrackTarget::Construct_1408baf60(float scale /* src: GU
 CombatBehaviorTreeNodeObject* CombatBehaviorTrackTarget::Create() {
     SKD_FN(1408a6110);
     CombatBehaviorTreeNodeObject* node;  // src: GUESS (medium) (allocated 0x28-byte node)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    node = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+    node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
     if (!node)
         return nullptr;
     // Zero the five 8-byte fields before the base ctor runs.

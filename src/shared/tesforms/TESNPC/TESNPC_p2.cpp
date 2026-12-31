@@ -174,8 +174,6 @@ extern "C" char DAT_14209c9d0[];
 extern "C" unsigned char DAT_1420b06b8;
 extern "C" char* DAT_1431e0590;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bf6c;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10
@@ -205,7 +203,6 @@ extern "C" void TESAIForm_SetAIData(char* self, unsigned char* pAIData);  // 140
 extern "C" unsigned long long BGSOverridePackCollection_LoadOverridePack(unsigned long long* self, char* a2);  // 1401dab60
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* base);  // 140ce0ca0
@@ -325,8 +322,7 @@ __forceinline unsigned ReadU32Zero(char* rec) {
 }
 
 __forceinline void* MMAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // default face-morph block (0x5c): 19 floats FLT_MAX, then 4 ints -1
@@ -406,9 +402,7 @@ extern "C" char desc_1420e9f50[];
 namespace {
 
 static __forceinline void* MMAlloc_1403c7b10(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct HeadData {
@@ -550,9 +544,7 @@ extern "C" char DAT_1433d49d8[];
 namespace {
 
 __forceinline void* MMAlloc_1403c36c0(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct BaseExtraData {
@@ -1914,9 +1906,7 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
                         if (i < entryTable->count) {
                             src = (Struct_1403c8870_src*)((char**)entryTable->entries)[i];
                             if (src) {
-                                if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                                alloc = (Struct_1403c8870_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+                                alloc = (Struct_1403c8870_alloc*)MemoryManager::Instance().Allocate(0x18, 0, 0);
                                 rec = (Struct_1403c8870_rec*)alloc;
                                 if (alloc) {
                                     alloc->texture = 0;
@@ -2043,9 +2033,7 @@ long long TESNPC::GetDefaultNPC() {
     try {
         if (TESNPC_pDefaultNPC)
             return (long long)TESNPC_pDefaultNPC;
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        TESNPC* npcObj = (TESNPC*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x268, 0, 0);  // src: GUESS (medium)
+        TESNPC* npcObj = (TESNPC*)MemoryManager::Instance().Allocate(0x268, 0, 0);  // src: GUESS (medium)
         if (npcObj)
             npcObj = TESNPC_ctor(npcObj);
         TESNPC_pDefaultNPC = npcObj;
@@ -2224,9 +2212,7 @@ __int64 TESNPC::ClearHeadParts_1403c58e0(void* formSlot__p, int* countSlot /* sr
     try {
         if (obj) {
             // one-time MM init guard; state 2 means already initialised
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(obj, false);
+            MemoryManager::Instance().Deallocate(obj, false);
             formSlot->headParts = 0;
             *countSlot = 0;
             return 0;

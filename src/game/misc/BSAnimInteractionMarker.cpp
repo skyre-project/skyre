@@ -20,11 +20,8 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" char DAT_14332e3f8[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char DAT_14331d820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140ef9b50
 typedef void (*Init2Fn)(char*, void*);
 struct NiCloningProcess;
@@ -102,9 +99,7 @@ BSAnimInteractionMarker* BSAnimInteractionMarker::Create() {
     BSAnimInteractionMarker* result;  // src: GUESS (medium)
     try {
         // Lazy one-time MM init: state 2 means already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSAnimInteractionMarker* alloc = (BSAnimInteractionMarker*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        BSAnimInteractionMarker* alloc = (BSAnimInteractionMarker*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         result = alloc;
         if (alloc) {
             alloc->Construct_140ef9a70();
@@ -132,9 +127,7 @@ BSAnimInteractionMarker* BSAnimInteractionMarker::Create_140ff45a0() {
     SKD_FN(140ff45a0);
     try {
         // One-time init of the memory manager guard before allocating
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BSAnimInteractionMarker* marker = (BSAnimInteractionMarker*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        BSAnimInteractionMarker* marker = (BSAnimInteractionMarker*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         BSAnimInteractionMarker* result = 0;  // src: GUESS (medium)
         if (marker) {
             marker->Construct_140ef9a70();

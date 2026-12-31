@@ -1,6 +1,7 @@
 // bs_game_types.h -- the game's string and array, and its two heaps, as the Bethesda.net part of the game uses them.
 // Type names src: LE_MAP (BSStringT, BSTArray, MemoryManager, ScrapHeap); fields src: GUESS (confidence: high) (what the code reads)
 #pragma once
+#include "types/MemoryManager.h"
 #include <stddef.h>
 
 struct BSString {
@@ -28,9 +29,6 @@ extern "C" void FreeBlockAndNull(BSString* self);  // 14010d6a0: destructor
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* array);  // 140ce0ed0: gives the array's block back
 extern "C" void BSTArrayBase_MoveItems(void* size, void* data, unsigned to, unsigned from, unsigned count, unsigned itemSize);  // 140ce0980: moves items
 
-extern "C" int DAT_14369ac98;                                                  // state of the memory manager, 2: ready
-extern "C" char DAT_14369a810[];                                               // the memory manager
-extern "C" void MemoryManager_OneTimeInit(void* manager, int* state);  // 140cde810: sets it up once
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void* manager, size_t bytes, int alignment, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(void* manager, const char* thread);  // 140cdd7e0: the thread's scrap heap
 extern "C" void* ScrapHeap_Allocate(void* scrapHeap, size_t bytes, size_t alignment);  // 140cdf660
@@ -41,9 +39,7 @@ __forceinline const char* TextOf(const char* text) {
 }
 
 __forceinline void* MemoryManager() {
-    if (DAT_14369ac98 != 2)
-        MemoryManager_OneTimeInit(DAT_14369a810, &DAT_14369ac98);
-    return DAT_14369a810;
+    return (char*)&MemoryManager::Instance();
 }
 
 __forceinline void* GameAllocate(size_t bytes) {

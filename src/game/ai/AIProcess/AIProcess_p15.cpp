@@ -401,8 +401,7 @@ struct LNode {
   void* v;
   LNode* next;
   static void* operator new(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
   }
   LNode(void* x) : v(x), next(0) {}
 };
@@ -1766,9 +1765,7 @@ void AIProcess::FindBedChairs(TESObjectREFR* origin /* src: GUESS (medium) */, c
         u64 val = arr[j];  // src: GUESS (low)
         if (val) {
             if (headSlot->value) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Node* n = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+                Node* n = (Node*)MemoryManager::Instance().Allocate(0x10, 0, 0);
                 if (n) {
                     n->value = headSlot->value;
                     n->next = 0;
@@ -2348,8 +2345,7 @@ void AIProcess::ProcessSandBox_MiddleHigh(Actor* actor) {
     TESPackage* pk = this->GetPackageThatIsRunning();
     float r = _mm_cvtss_f32(
         _mm_max_ss(_mm_set_ss(35.0f), _mm_set_ss((float)(unsigned long long)((unsigned (*)(TESPackage* pkg, Actor* actor))TESPackage_GetLocationRadius)(pk, actor))));
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, 0);  // src: GUESS (confidence: medium) (read off the code: mem -> PathingRequest)
+    PathingRequest* mem = (PathingRequest*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (confidence: medium) (read off the code: mem -> PathingRequest)
     char* req = mem ? (char*)mem->Construct_1404e3260() : nullptr;
     ObjAddRef(req);
     if (partner) {

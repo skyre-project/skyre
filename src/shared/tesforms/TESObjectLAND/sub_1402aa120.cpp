@@ -54,13 +54,10 @@ static_assert(sizeof(Struct_1402aa120_src) == 0x30, "Struct_1402aa120_src layout
 }
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" char DAT_14369a810[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
 namespace {
@@ -86,9 +83,7 @@ extern "C" unsigned char sub_1402aa120(long long reserved /* src: GUESS (low) */
     if (outBlock && src) {
         unsigned int payloadSize = (((Struct_1402aa120_src_3*)src)->payloadSize);  // src: GUESS (medium)
         unsigned int allocSize = payloadSize + 0x10;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1402aa120_block* block = (Struct_1402aa120_block*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+        Struct_1402aa120_block* block = (Struct_1402aa120_block*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
         outBlock->buffer = block;
         *outSize = allocSize;
         if (block) {

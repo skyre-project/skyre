@@ -75,9 +75,6 @@ struct LockRelease {
 }
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(char* self, void* auiCObjHandle, void* akHandleReaderWriter, void* in);  // 14148a0c0
 extern "C" void BSMemStorage_dtor(char* self);  // 140ec16c0
 extern "C" void BSScript_IHandleReaderWriter_dtor(void** a);  // 14148fc10
@@ -155,13 +152,9 @@ char BSVMLoadTask::GetDescription(char* dest /* src: GUESS (low) */, unsigned in
 }
 
 // sub_1401e7ce0  name: BSVMLoadTask::PostProcess  // src: LE_MAP (?PostProcess@BSVMLoadTask@@UAEXXZ, matched by vtable slot 0x6 of BSVMLoadTask)
-// sub_1401e7ce0: lazy-init guard on DAT_14369ac98, then tail-call sub_140cdfc60((ScrapHeap*)(mgr_lookup()), *(self+0x18)).
 void BSVMLoadTask::FreeUnk18() {
     SKD_FN(1401e7ce0);
-    // one-time init of the memory manager before first lookup
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
     heap->Deallocate((u64)this->buffer);
 }
 

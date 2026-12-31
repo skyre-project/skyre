@@ -437,10 +437,7 @@ extern "C" const char* DAT_1433d3b78;
 extern "C" int DAT_1433d3b80;
 extern "C" const char* DAT_1433d3b88;
 extern "C" int DAT_1433d3b90;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSTArray_Clear_ba870(char* self);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" void BSTScatterTable_Clear_a8220(char* t);
@@ -1123,9 +1120,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
     localTable.freeCount = 0;
     localTable.lastFree = 0;
     localTable.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_22;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    localTable.heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    localTable.heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     unsigned long long entries = 0;
     unsigned long long savedEntries = 0;
     localTable.entries = 0;
@@ -1200,9 +1195,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
             if (sub_1414e3fe0((char*)(ctx + 0x178), (unsigned long long*)stateNamePtr, &outStatePtr) && outStatePtr) {
                 ((void (*)(char* a1, unsigned int a2))BSScrapHashTable_Allocate)((char*)outStatePtr, usedCount);
             } else {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+                ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
                 u64* raw = heap->Allocate(0x38ULL, 8ULL);
                 u64* obj = raw;
                 if (raw) {
@@ -1220,9 +1213,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
                     ((clib::BSTScatterTable*)obj)->free = pow2;
                     ((clib::BSTScatterTable*)obj)->good = pow2;
                     ((clib::BSTScatterTable*)obj)->sentinel = (void*)g_BSScript_LinkerProcessor_ConvertState_data;
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ((clib::BSTScatterTable*)obj)->allocPad = (u64)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+                    ((clib::BSTScatterTable*)obj)->allocPad = (u64)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
                     Struct_1414e0a70_tblMem* tblMem = (Struct_1414e0a70_tblMem*)((ScrapHeap*)((clib::BSTScatterTable*)obj)->allocPad)->Allocate(0x18ULL * ((clib::BSTScatterTable*)obj)->capacity, 8ULL);
                     ((clib::BSTScatterTable*)obj)->entries = tblMem;
                     if (tblMem) {

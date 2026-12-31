@@ -2,6 +2,7 @@
 // sub_14129f6a0: starts a wallet purchase preview request when the session is signed in. It wraps the result callback, sends the request,
 // registers an async request for the returned operation and hands the operation to the result handle; otherwise the handle gets result 5.
 #include <cstddef>
+#include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -116,8 +117,6 @@ extern "C" Struct_14129f6a0_function* std_function_ctor_a1170(Struct_14129f6a0_f
 extern "C" void DestroyObject_a3100(void* callable);  // 1412a3100
 extern "C" void** GetGlobal_a3860();  // 1412a3860
 extern "C" void* sub_1413124e0(Struct_14129f6a0_operation* out, void* client, Struct_14129f6a0_request* request, Struct_14129f6a0_callback* callback);
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void** a2);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name);  // 1412b1d50
@@ -129,8 +128,6 @@ extern "C" void* vtbl_141ad6330[];
 extern "C" void* vtbl_141ad6358[];
 extern "C" void* vtbl_141ad47d8[];
 extern "C" const char DAT_141ad62b8[];  // "bnet::Wallet::PurchasePreview"
-extern "C" char DAT_14369a810;  // memory manager
-extern "C" int DAT_14369ac98;  // its init-once flag
 extern "C" void* DAT_143356368;  // bnet allocator
 extern "C" void (*DAT_143356370)(void*);  // bnet free
 
@@ -221,9 +218,7 @@ extern "C" Opaque_14129f6a0_handle* sub_14129f6a0(Struct_14129f6a0_service* self
 
     const unsigned long long handle = operation.handle;
     if (handle != (unsigned long long)-1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x88, 0, false);
         Struct_14129f6a0_asyncRequest* asyncRequest = nullptr;
         if (memory) {
             BSAsyncRequestBase_ctor((void**)memory, (void**)&operation);

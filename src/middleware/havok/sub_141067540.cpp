@@ -116,8 +116,6 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14325a850[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_1433376c8;
 extern "C" int DAT_143337898;
 extern "C" int DAT_143337918;
@@ -142,7 +140,6 @@ extern "C" char* bhkCharacterController_GetCurrentShape(char* self);  // 14106a2
 extern "C" void sub_141067bd0(char* a1, char* refObject, char* a3);
 extern "C" long long BSBound_Find(BSFadeNode* apObject);  // 140ff19f0
 extern "C" char* hkpBoxShape_ctor(hkpBoxShape* self, const __m128* halfExtents, float radius);  // 140b36fe0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkCollisionBox_InitCharController(bhkCollisionBox* self, void* a2, void* controller);  // 1410c92d0
 
 namespace {
@@ -230,8 +227,7 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
         mem->memSizeAndFlags = 0x40;
         char* shape = hkpBoxShape_ctor(mem, &he, hkConvexShapeDefaultRadius);
         *(char**)&((Struct_141067540_desc*)desc)->shape = shape;
-        if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        bhkCollisionBox* obj = (bhkCollisionBox*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x40, 0x10, true);
+        bhkCollisionBox* obj = (bhkCollisionBox*)MemoryManager::Instance().Allocate(0x40, 0x10, true);
         if (obj) {
             obj->Construct();
             *(void**)obj = vtbl_1418272c0;

@@ -1264,9 +1264,7 @@ Struct_140667100* TaskQueueInterface::Instantiate(void* first__p, void* second__
     Opaque_1406697c0_first* first /* src: GUESS (low) */ = (Opaque_1406697c0_first*)first__p;
     Opaque_1406697c0_second* second /* src: GUESS (low) */ = (Opaque_1406697c0_second*)second__p;
     // Run the one-time MM init unless the once-flag is already set to 2.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140667100* record = (Struct_140667100*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    Struct_140667100* record = (Struct_140667100*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (record) {
         record->primaryQueue = first;
         record->secondaryQueue = second;

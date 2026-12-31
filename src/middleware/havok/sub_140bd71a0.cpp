@@ -16,10 +16,7 @@ struct Struct_140bd71a0_self {
 };
 static_assert(sizeof(Struct_140bd71a0_self) == 0x30, "Struct_140bd71a0_self layout");
 }
-extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" void* ScrapHeap_Allocate(void*, unsigned long long, unsigned long long);  // 140cdf660
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_1420b3ba4[];
 extern "C" char* sub_140bd71a0(Struct_140bd71a0_self* self, unsigned n) {
     unsigned cap = 0;
@@ -39,8 +36,7 @@ extern "C" char* sub_140bd71a0(Struct_140bd71a0_self* self, unsigned n) {
     self->sentinel = g_ReadClipGeneratorData_data;
     self->unk10 = cap;
     self->unk14 = cap;
-    if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    self->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
+    self->scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(0);
     unsigned long long* tbl = 0;
     if (n != 0) tbl = (unsigned long long*)ScrapHeap_Allocate(self->scrapHeap, (unsigned long long)self->capacity * 0x18, 8);
     self->table = tbl;

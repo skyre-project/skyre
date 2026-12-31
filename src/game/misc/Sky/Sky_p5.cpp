@@ -71,7 +71,6 @@ extern "C" Clouds* Clouds_ctor(char* self);  // 14040bc90
 extern "C" Precipitation* Precipitation_ctor(void* self);  // 14040eda0
 extern "C" Stars* Stars_ctor(void* self);  // 14041a3c0
 extern "C" Sun* Sun_ctor(void* self);  // 14041adf0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" NiObjectNET* NiObjectNET_ctor(void** self);  // 140eeb940
 extern "C" void NiRefObject_DeleteThis(void*** a);  // 140eebf20
@@ -84,8 +83,6 @@ extern "C" float DAT_1420d8fc4;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct TagScope {
@@ -103,9 +100,7 @@ struct TagScope {
 };
 
 __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct RefObj {

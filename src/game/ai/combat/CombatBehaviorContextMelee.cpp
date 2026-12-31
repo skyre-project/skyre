@@ -184,15 +184,12 @@ static_assert(sizeof(Struct_1408b7a60_self) == 0x40, "Struct_1408b7a60_self layo
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void* BGSEquipSlot_GetLeftHandSlot(void);  // 14038fa30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420a1978;
 extern "C" float DAT_1420a1990;
 extern "C" float DAT_1420a57b0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 struct HandleRec {       // retail [rsp+0x48]: {handle, pad, pointer}
@@ -946,9 +943,7 @@ char* CombatBehaviorContextMelee::Construct_1408b7a60(CombatInventoryItem* attac
             self->weaponSpeedScale = kFloat_1_copy10 / out;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatMeleeAimController* aimMem = (CombatMeleeAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    CombatMeleeAimController* aimMem = (CombatMeleeAimController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     CombatMeleeAimController* aimCtrl = nullptr;  // src: GUESS (medium)
     if (aimMem)
         aimCtrl = aimMem->Construct((CombatController*)(((Struct_1408b7a60_unk158*)tlsSlot->behaviorThread->unk158)->combatController), 3, self->reach + fCombatMeleeTrackTargetDistanceMin, self->reach + fCombatMeleeTrackTargetDistanceMax);

@@ -271,8 +271,6 @@ extern "C" unsigned DAT_14219e55c;
 extern "C" char* DAT_143230778;
 extern "C" char* DAT_1431df300;
 extern "C" char* DAT_1431a42f8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1421a4280[];
 extern "C" char desc_1420dba80[];
 struct InventoryEntryData;
@@ -344,7 +342,6 @@ extern "C" bool ActorEquipManager_UnequipObject(char* mgr, Actor* actor, TESBoun
 extern "C" void** AIProcess_GetBothHands(void* process);  // 1407206a0
 extern "C" void AIProcess_Set3DUpdateFlag(void* process, int flag);  // 140724600
 extern "C" void PlayerCharacter_AddItemAddedNotification(char* player, char* item, bool flag);  // 140757470
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForRead(char* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(char* lock);  // 140ce3510
 extern "C" void* RTDynamicCast_a97da(void* p, long vfDelta, void* from, void* to, int isRef);  // 1415a97da
@@ -374,9 +371,7 @@ __forceinline void AddObjectToContainer(char* to, char* item, char* list, int co
 }
 
 __forceinline void* MMAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 __forceinline char* NewExtraListMM() {
     void* mem = MMAlloc(0x20);
@@ -578,13 +573,11 @@ static inline ll* newRec() {  // 0x18 record {0,0,int 0}
     return n;
 }
 static inline ll* mmRec(ll form, int cnt) {  // MemoryManager alloc 0x18 + sub_140227ef0
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ll blk = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    ll blk = (long long)MemoryManager::Instance().Allocate(0x18, 0, false);
     return blk ? (long long*)InventoryEntryData_ctor((InventoryEntryData*)blk, (TESForm*)form, cnt) : 0;
 }
 static inline ll* mmPair() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return (ll*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    return (ll*)MemoryManager::Instance().Allocate(0x10, 0, false);
 }
 // insert v at the head of `chain`, pushing the old head into a fresh node after it
 static inline void chainInsert(ll* chain, ll v) {
@@ -609,9 +602,7 @@ namespace {
 
 struct MMBase {
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 };
@@ -874,9 +865,7 @@ struct TagScope {
 struct EntryObj {
     char pad[0x18];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline EntryObj(void* a, unsigned b) {
@@ -2435,8 +2424,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
             if (found) {
             insert:
                 if (strictFlag == '\0' || ((Struct_140236bb0_unk00*)head->object)->formType == '\x1a') {
-                    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    InventoryEntryData* record = (InventoryEntryData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+                    InventoryEntryData* record = (InventoryEntryData*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
                     entry = 0;
                     if (record != 0) {
                         record->object = 0;
@@ -2447,8 +2435,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
                     *(long long*)entry = head->object;
                     head = (Struct_140236bb0_head*)(long long)((InventoryEntryData*)entry)->extraLists;
                     if (head == 0) {
-                        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        long long* newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+                        long long* newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
                         head = 0;
                         if (newNode != 0) {
                             newNode[0] = 0;
@@ -2459,8 +2446,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
                     }
                     if (prev != 0) {
                         if (head->object != 0) {
-                            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            long long* newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+                            long long* newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
                             Struct_140236bb0_newLink* newLink = 0;  // src: GUESS (low)
                             if (newNode != 0) {
                                 *newNode = head->object;

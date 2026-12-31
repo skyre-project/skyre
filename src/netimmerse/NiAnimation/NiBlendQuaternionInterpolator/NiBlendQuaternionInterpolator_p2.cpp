@@ -24,9 +24,6 @@ extern "C" bool NiBlendQuaternionInterpolator_BlendValues(NiBlendQuaternionInter
 // Opaque_140f6cfe0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f6cfe0_cloning;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope {
@@ -135,9 +132,7 @@ long long NiBlendQuaternionInterpolator::CopyMembers_140f74630(NiBlendQuaternion
 NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator::CreateObject() {
     SKD_FN(140f74770);
     TagScope g(g_tls_index, 0x3f);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBlendQuaternionInterpolator* obj = (NiBlendQuaternionInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (high)
+    NiBlendQuaternionInterpolator* obj = (NiBlendQuaternionInterpolator*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high)
     if (obj) {
         obj->Construct_140f5ccf0();
         (*(void**)obj) = NiBlendQuaternionInterpolator_vftable;
@@ -191,9 +186,7 @@ bool NiBlendQuaternionInterpolator::BlendValues_140f74a20(float time /* src: GUE
 NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator::CreateObject_140f74ce0() {
     SKD_FN(140f74ce0);
     TagScope_140f74ce0 tag;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    NiBlendQuaternionInterpolator* obj = (NiBlendQuaternionInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    NiBlendQuaternionInterpolator* obj = (NiBlendQuaternionInterpolator*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f5ccf0();
         (*(void**)obj) = NiBlendQuaternionInterpolator_vftable;

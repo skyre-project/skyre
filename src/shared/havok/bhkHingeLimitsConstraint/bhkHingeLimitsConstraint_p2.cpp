@@ -9,8 +9,6 @@
 #include <windows.h>
 #include <intrin.h>
 extern "C" char DAT_14369a278[];
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141864f78[];
 extern "C" char DAT_141a8ed38[];
 extern "C" char DAT_143337a68[];
@@ -19,7 +17,6 @@ extern "C" char DAT_143337a68[];
 struct MemoryManager;
 struct NiCloningProcess;
 extern "C" char DAT_143338998[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, bhkConstraint* b, NiCloningProcess* c);  // 141091ca0
@@ -41,9 +38,7 @@ void* bhkHingeLimitsConstraint::Create(void* attachData /* src: GUESS (low) */) 
     int* tagSlot = (int*)(*(char**)(tlsBlock + (unsigned long long)tlsSlotIndex * 8) + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tagSlot, 0x32);  // scope-restore of TLS tag around alloc/init  // src: GUESS (low)
     bhkConstraint* result;  // src: GUESS (medium)
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    bhkConstraint* allocated = (bhkConstraint*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // MemoryManager::GetThreadScrapHeap  // src: GUESS (low)
+    bhkConstraint* allocated = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // MemoryManager::GetThreadScrapHeap  // src: GUESS (low)
     result = allocated;
     if (allocated) {
         allocated->Construct();  // bhkRefObject ctor  // src: GUESS (low)

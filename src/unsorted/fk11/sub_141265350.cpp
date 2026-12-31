@@ -6,10 +6,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long std_Destroy_range_std_shared_ptr(void* rangeStart, void* rangeEnd);  // 1412652d0
 extern "C" void* std_Uninitialized_move_740b0(void* allocator, void* first, void* last, void* to);  // 1412740b0
 extern "C" void std_vector_Xlen_741c0();  // 1412741c0
@@ -31,9 +28,7 @@ struct Vec16 {
 };
 
 __forceinline void* mm_alloc(size_t bytes) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    return MemoryManager::Instance().Allocate(bytes, 0, false);
 }
 }  // namespace
 

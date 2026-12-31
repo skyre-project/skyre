@@ -32,13 +32,10 @@ extern "C" void ClearEntriesAndFree(void* self);  // 1401c6630
 extern "C" bool BSTScatterTable_Insert_ca680(void* self, void* key, void* val, void* out);  // 1409ca680
 extern "C" void ReleaseAllEntries(void* self);  // 1409cad00
 extern "C" bool SkyrimScript_LoadKeyedPointerArray(BSMemStorage* stream, void* sub);  // 1409cf510
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_142077c88[];
 
 namespace {
@@ -102,10 +99,7 @@ struct Entry {
     uint32_t pad54;
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static __forceinline void operator delete(void* p, size_t sz) noexcept {

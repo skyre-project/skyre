@@ -84,15 +84,11 @@ char* BSFaceGenDB__TRI__TriData::TriData(FutBinaryFileC* src /* src: GUESS (medi
         flags = settings->unk00;
     fffReadTriFile(src, &self->data, flags);  // src: GUESS (low)
     if (settings->unk04) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSFaceGenMorphDataHair* allocA = (BSFaceGenMorphDataHair*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+        BSFaceGenMorphDataHair* allocA = (BSFaceGenMorphDataHair*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
         if (allocA)
             sharedRef = (Struct_140428120_sharedRef*)BSFaceGenMorphDataHair_ctor(allocA, &self->data);  // src: GUESS (low)
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSFaceGenMorphDataHead* allocB = (BSFaceGenMorphDataHead*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (low)
+        BSFaceGenMorphDataHead* allocB = (BSFaceGenMorphDataHead*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (low)
         if (allocB)
             sharedRef = (Struct_140428120_sharedRef*)allocB->Construct((char*)&self->data);  // src: GUESS (low)
     }

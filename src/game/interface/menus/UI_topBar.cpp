@@ -10,9 +10,6 @@
 extern "C" char DAT_141b5c180[];
 extern "C" char DAT_141b5b818[];
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct Q16 {
     unsigned long long lo, hi;
@@ -43,8 +40,7 @@ UI_Button3* UI_topBar::Create(void** owner /* src: GUESS (low) */, void* c__p) {
     SKD_FN(141606f20);
     Q16* c /* src: GUESS (low) */ = (Q16*)c__p;
     Q16 tmp;  // this: GUESS (low) (zeroed 16-byte scratch copied into the call)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_Button3* mem = (UI_Button3*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xa8, 0, 0);  // this: GUESS (low) (pooled allocation)
+    UI_Button3* mem = (UI_Button3*)MemoryManager::Instance().Allocate(0xa8, 0, 0);  // this: GUESS (low) (pooled allocation)
     UI_Button3* obj;  // this: GUESS (medium) (the newly constructed object)
     if (mem) {
         tmp.lo = 0;

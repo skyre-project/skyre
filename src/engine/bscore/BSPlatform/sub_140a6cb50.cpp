@@ -74,8 +74,6 @@ struct Guard {
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_141b58020;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __declspec(dllimport) int _splitpath_s(
     const char* path,
@@ -155,10 +153,7 @@ extern "C" void sub_140a6cb50(
             }
 
             if (allocatedStr) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(allocatedStr, false);
+                MemoryManager::Instance().Deallocate(allocatedStr, false);
                 fmtStr.data = nullptr;
             }
             ++fileIdx;

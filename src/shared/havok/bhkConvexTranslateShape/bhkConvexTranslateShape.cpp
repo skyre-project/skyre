@@ -183,9 +183,6 @@ extern "C" char DAT_141a8c278[];
 extern "C" int DAT_143338878;
 extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self) throw(...);  // 141083bd0
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
@@ -197,7 +194,6 @@ struct TagScope {
 };
 }
 typedef uint64_t u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConvexShape_GetCinfo(bhkRefObject* self, char* p);  // 141083d00
 extern "C" float DAT_1433378e4;
 extern "C" char DAT_1419ba670[];
@@ -408,9 +404,7 @@ void* bhkConvexTranslateShape::Clone(void* cloning /* src: GUESS (medium) */) {
     // per-thread tag slot at TEB+0x768; set to 0x35 for the duration of this call
     unsigned int* tlsTag = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope tag(tlsTag);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConvexTranslateShape* allocated = (bhkConvexTranslateShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkConvexTranslateShape* allocated = (bhkConvexTranslateShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkConvexTranslateShape* object;  // src: GUESS (medium)
     if (allocated)
         object = allocated->Construct();  // src: GUESS (low)
@@ -435,9 +429,7 @@ long long bhkConvexTranslateShape::GetOrCreateTranslateRecord(bool* isNull /* sr
     *isNull = (serializableBits == 0);
     if (serializableBits == 0) {
         // Allocate the record on first use; the record is stored into the serializable slot.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         Struct_1410ada00_record* rec = (Struct_1410ada00_record*)heap->Allocate(0x20, 0x10);  // src: GUESS (medium)
         Struct_1410ada00_record* record = 0;  // src: GUESS (medium)
         if (rec) {
@@ -472,9 +464,7 @@ void bhkConvexTranslateShape::KillCinfo(bool freeSerializable /* src: GUESS (med
     if (freeSerializable) {
         bhkSerializable* serializablePtr = this->serializable;  // src: GUESS (high) the serializable slot
         if (serializablePtr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) heap returned by the manager
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) heap returned by the manager
             heap->Deallocate((unsigned long long)serializablePtr);
             this->serializable = nullptr;
         }

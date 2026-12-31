@@ -28,12 +28,9 @@ struct TagScope {
     }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" char DAT_141a632d0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self /* src: GUESS (low) */);  // 140fc0d30
 extern "C" char DAT_141a63cd0[];
 // 140cde250
@@ -69,9 +66,7 @@ struct TagScope_140fb8510 {
 NiPSysEmitterDeclinationVarCtlr* NiParticle::Create() {
     SKD_FN(140fae2e0);
     TagScope tag(0x42);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140fae2e0_allocation* allocation = (Opaque_140fae2e0_allocation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0u, false);  // src: GUESS (high)
+    Opaque_140fae2e0_allocation* allocation = (Opaque_140fae2e0_allocation*)MemoryManager::Instance().Allocate(0x60, 0u, false);  // src: GUESS (high)
     void** obj;  // src: GUESS (medium)
     if (allocation) {
         obj = (void**)allocation;
@@ -90,9 +85,7 @@ NiPSysEmitterPlanarAngleVarCtlr* NiParticle::Create_140faf2e0() {
     SKD_FN(140faf2e0);
     try {
         TagScope_140faf2e0 scope(0x42);  // src: GUESS (low) (RAII restore of alloc tag)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPSysEmitterPlanarAngleVarCtlr* particle = (NiPSysEmitterPlanarAngleVarCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+        NiPSysEmitterPlanarAngleVarCtlr* particle = (NiPSysEmitterPlanarAngleVarCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
         if (particle) {
             particle->Construct();  // src: GUESS (low)
             *(void**)particle = NiPSysEmitterPlanarAngleVarCtlr_vftable;  // writes the vtable pointer
@@ -110,9 +103,7 @@ NiPSysPositionModifier* NiParticle::Create_140fb75b0() {
     SKD_FN(140fb75b0);
     try {
         TagScope_140fb75b0 scope(0x42);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPSysPositionModifier* particle = (NiPSysPositionModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+        NiPSysPositionModifier* particle = (NiPSysPositionModifier*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         if (particle) {
             particle->Construct_140fa12b0();  // src: GUESS (low)
             // install the NiParticle vtable after the constructor helper runs
@@ -131,9 +122,7 @@ NiPSysResetOnLoopCtlr* NiParticle::Create_140fb8510() {
     SKD_FN(140fb8510);
     try {
         TagScope_140fb8510 scope(0x42);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPSysResetOnLoopCtlr* particle = (NiPSysResetOnLoopCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+        NiPSysResetOnLoopCtlr* particle = (NiPSysResetOnLoopCtlr*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (particle) {
             particle->NiTimeController::Construct();  // src: GUESS (low)
             *(void**)particle = NiPSysResetOnLoopCtlr_vftable;  // vtable pointer

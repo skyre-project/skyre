@@ -219,7 +219,6 @@ extern "C" void HUDMenu_ShowPlayerItemMessage(void* item, unsigned n, bool added
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -248,8 +247,6 @@ extern "C" char DAT_1420b00c8[];
 extern "C" unsigned int DAT_1420b3a84;
 extern "C" char* DAT_14219e588;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct EffectArray {
@@ -640,9 +637,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         crt_memset(msgBoxText, 0, 0x1000);
         crt_sprintf_s_18990(msgBoxText, 0x1000, this->newRecipeFormatString.data, 0x999999, destBuf);
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MessageBoxData* rawMsg = (MessageBoxData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+        MessageBoxData* rawMsg = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, false);
         MessageBoxData* msgData = (MessageBoxData*)(rawMsg ? (char*)rawMsg->Construct_1405821b0() : nullptr);
 
         size_t len = 0;
@@ -654,9 +649,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         char* curStr = oldStr;
 
         if (reqCap > curCap) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* newBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, reqCap, 0, false);
+            char* newBuf = (char*)MemoryManager::Instance().Allocate(reqCap, 0, false);
             msgData->bodyText.data = newBuf;
             uint32_t newCap32 = newBuf ? reqCap : 0;
             curCap = (newCap32 <= 0xFFFF) ? (uint16_t)newCap32 : 0xFFFF;
@@ -690,18 +683,14 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                 msgData->bodyText.size = 0;
             }
             if (oldStr != curStr && oldStr) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(oldStr, false);
+                MemoryManager::Instance().Deallocate(oldStr, false);
             }
         }
 
         BSTArray_AppendStringSlot((long long*)&msgData->buttonText, sOk);
         msgData->warningType = 0x19;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CraftingSubMenus__AlchemyMenu__CraftItemCallback* cb = (CraftingSubMenus__AlchemyMenu__CraftItemCallback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        CraftingSubMenus__AlchemyMenu__CraftItemCallback* cb = (CraftingSubMenus__AlchemyMenu__CraftItemCallback*)MemoryManager::Instance().Allocate(0x20, 0, false);
         CraftingSubMenus__AlchemyMenu* tempRef = nullptr;
         if (cb) {
             RefCountImpl_AddRef((char*)this);

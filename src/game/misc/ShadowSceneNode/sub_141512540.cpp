@@ -110,8 +110,6 @@ static_assert(sizeof(Struct_141512540_cam) == 0x168, "Struct_141512540_cam layou
 
 extern "C" __declspec(thread) unsigned tls_memContext;
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" ShadowSceneNode* DAT_1420d68b0;  // class: ShadowSceneNode (te: heap scan)
 extern "C" char DAT_1436991b8[];  // compared with vslot 0 of the light-list object
 extern "C" char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
@@ -119,7 +117,6 @@ extern "C" char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAlloca
 #include "global_names.h"  // global names
 extern "C" char DAT_1417e1408[];  // BSTArrayBase::IAllocatorFunctor vtable
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSParabolicCullingProcess* BSParabolicCullingProcess_ctor(void* p, void* a2);  // 1415868e0
 extern "C" char* BSPortalGraphEntry_ctor(void* p);  // 140fd92c0
 extern "C" NiCamera* NiCamera_ctor(void* p);  // 140eef9a0
@@ -223,17 +220,11 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
         // first use: create the light-list object and its light set and camera
         const unsigned savedTag = tls_memContext;
         tls_memContext = 0x20;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* p = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30230, 0, false);
+        void* p = MemoryManager::Instance().Allocate(0x30230, 0, false);
         list = p ? BSParabolicCullingProcess_ctor(p, nullptr) : nullptr;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        p = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);
+        p = MemoryManager::Instance().Allocate(0x140, 0, false);
         char* set = p ? BSPortalGraphEntry_ctor(p) : nullptr;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        p = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x188, 0, false);
+        p = MemoryManager::Instance().Allocate(0x188, 0, false);
         cam = p ? NiCamera_ctor(p) : nullptr;
         Struct_141512540_w* w = (Struct_141512540_w*)*(char**)&geom->light;
         *(unsigned int*)&cam->world.translate.x = w->positionX;

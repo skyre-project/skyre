@@ -1,6 +1,7 @@
 // name: MarketplaceMenu_ShowError  // src: GUESS (confidence: medium) (builds the message for an error code and shows it once in a message box or hands it to the menu)
 // MarketplaceMenu error dialog: builds the message text from the two string lookups, then (once) allocates a
 // message object whose string is "$CreateAcct_BNET_CANNOT_CONNECT", button "$CONTINUE", with an error callback.
+#include "types/MemoryManager.h"
 #include "types/MarketplaceMenu__errorCallback.h"
 #include <stddef.h>
 #include <intrin.h>
@@ -43,23 +44,14 @@ extern "C" void BSTArray_AppendStringSlot(void* dst, const char* src);  // 14014
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(char* dst, unsigned long long dstSize, const char* src, unsigned long long n);  // 14010c240
 extern "C" void MessageBoxMenu_QueueMessage(void* obj);  // 140962a90
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, int align, int aligned);  // 140cde250
-extern "C" void MemoryManager_Deallocate_de6a0(char* mm, void* p, bool aligned);  // 140cde6a0
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1418f0488[];
 
 namespace {
 __forceinline void mmFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 __forceinline void* mmAlloc(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 
 // Heap text buffer; the owned block is released on scope exit.

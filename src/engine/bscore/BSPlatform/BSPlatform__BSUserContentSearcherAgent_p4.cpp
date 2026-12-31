@@ -12,7 +12,6 @@
 struct BSPlatform__BSAsyncRequestBase;
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* self);  // 141252f90
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" char* BSPlatform_ContentId_GetText(void* a);  // 14125b070
@@ -27,8 +26,6 @@ extern "C" void DestroyObject_3b7c0(void*** a);  // 14133b7c0
 extern "C" char vtbl_141adfd28[];
 extern "C" char vtbl_141adfda8[];
 extern "C" char vtbl_141af0230[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct StdFunc {
@@ -98,10 +95,7 @@ struct AsyncReq {
     StdFunc func;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

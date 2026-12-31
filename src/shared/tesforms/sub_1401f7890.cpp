@@ -35,15 +35,11 @@ static_assert(sizeof(Struct_1401f7890_self) == 0x8, "Struct_1401f7890_self layou
 
 extern "C" void EmptyFunction_f8080(void* elem, void* sub) throw(...);  // 1401f8080
 extern "C" void BSFixedString_Release(void* elem) throw(...);  // 140eb1100
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 // MemoryManager::Instance() as the original inlines it: the one-time setup runs first while the fence is not yet 2.
 inline auto& MemoryManager_Instance_1401f7890() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
+    return MemoryManager::Instance();
 }
 }
 

@@ -142,12 +142,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char vtbl_141828848[];
 extern "C" int DAT_143337930;
 extern "C" void bhkShapePhantom_dtor_873b0(bhkSimpleShapePhantom*);  // 1410873b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkWorldObject_CopyMembers(bhkSerializable* self, void* obj, __int64 arg);  // 141047be0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143337898;
 extern "C" int DAT_143337918;
@@ -162,7 +159,6 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_141087720(bhkRefObject* self, char* obj);
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
@@ -246,9 +242,7 @@ NiObject* bhkSimpleShapePhantom::CreateClone(void* setupArg__p /* src: GUESS (lo
     NiCloningProcess* setupArg = (NiCloningProcess*)setupArg__p;
     int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) per-thread tag slot at TLS+0x768
     TagScope ts(tagSlot, 0x34);  // src: GUESS (medium) RAII restore of tag slot
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) newly allocated object
+    bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) newly allocated object
     bhkSimpleShapePhantom* result = phantom;  // src: GUESS (medium) return value, null on failure
     if (phantom) {
         phantom->Construct();
@@ -277,9 +271,7 @@ bhkSerializable* bhkSimpleShapePhantom::GetOrCreateSerializable(bool* wasNull /*
     bhkSerializable* serializable = this->serializable;
     *wasNull = (serializable == 0);
     if (!serializable) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         Struct_141087ba0_created* created = (Struct_141087ba0_created*)heap->Allocate(0x70, 0x10);  // src: GUESS (low)
         if (created) {
             created->arrayStorage = 0;
@@ -325,9 +317,7 @@ void bhkSimpleShapePhantom::ReleaseSerializable(char freeData /* src: GUESS (med
                     hkContainerHeapAllocator_s_alloc, (char*)buf->serializable, 8 * (packedCount & 0x3fffffff));
             buf->serializable = nullptr;
             ((Struct_141087cc0_buf*)buf)->capacityAndFlags = 0x80000000u;
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (high)
             heap->Deallocate((unsigned long long)buf);
             this->serializable = nullptr;
         }
@@ -437,10 +427,8 @@ bhkSimpleShapePhantom* bhkSimpleShapePhantom::Create_141087860() {
     tag.old = *slot;
     *slot = 0x34;
 
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
 
-    bhkSimpleShapePhantom* obj = (bhkSimpleShapePhantom*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (high)
+    bhkSimpleShapePhantom* obj = (bhkSimpleShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         (*(void**)obj) = bhkPhantom_vftable;
@@ -465,9 +453,7 @@ bhkWorldObject* bhkSimpleShapePhantom::Create_141088200() {
     unsigned tlsIdx = (*(unsigned*)&g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIdx];  // src: GUESS (medium)
     TagScope_141088200 tag((unsigned*)&tlsBase->memContext);  // tag scope for the allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
-    bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (high)
+    bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (high)
     bhkSimpleShapePhantom* result = phantom;  // src: GUESS (medium)
     if (phantom) {
         phantom->Construct();

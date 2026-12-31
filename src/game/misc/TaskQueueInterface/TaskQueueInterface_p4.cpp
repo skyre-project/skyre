@@ -296,8 +296,6 @@ extern "C" char DAT_14331d880[];
 extern "C" char DAT_14331d7c0[];
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" UIMessageQueue* DAT_1421a05c0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1431e7948[];
 extern "C" char DAT_1431e77a8[];
 extern "C" char DAT_1431e77ac[];

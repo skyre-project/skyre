@@ -45,8 +45,6 @@ extern "C" char DAT_141adfc10[];
 extern "C" char DAT_141ae0200[];
 extern "C" char DAT_141ad4928[];
 extern "C" char DAT_141adfc28[];
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void* bnet_Mods_BaseUpdatePreferenceInfo_ctor(void* p);  // 14133dc80
@@ -54,7 +52,6 @@ extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
 extern "C" void sub_1412b71c0();
 extern "C" void bnet_Mods_StartUpdateContentPreference(void* a, void* b, void* c, void* d);  // 1412e8b90
 extern "C" void DestroyObject_cbb10(void*** a);  // 1412cbb10
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -96,9 +93,7 @@ extern "C" long long sub_1412c41d0(Struct_1412c41d0_a1* self /* src: GUESS (medi
         *(void***)((unsigned char*)bp - 0x80) = nullptr;
         result = (unsigned long long)res[1];
         if (result != 0xFFFFFFFFFFFFFFFFull) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* unk470 = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+            void* unk470 = MemoryManager::Instance().Allocate(0x88, 0, 0);
             bp->allocation = unk470;
             void** asyncRequest = nullptr;
             if (unk470)

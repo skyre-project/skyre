@@ -16,7 +16,6 @@ struct Struct_1412a5cf0_p0 {
 static_assert(sizeof(Struct_1412a5cf0_p0) == 0x10, "Struct_1412a5cf0_p0 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" unsigned char bnet_Account_IsLoggedIn(void* a);  // 1412904a0
 extern "C" void DestroyObject_b1120(void*** a);  // 1412b1120
@@ -29,8 +28,6 @@ extern "C" char vtbl_141ad8290[];
 extern "C" char vtbl_141ad8310[];
 extern "C" char vtbl_141ad8b80[];
 extern "C" void* DAT_1433516e0;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -85,10 +82,7 @@ struct AsyncReq {
     StdFunc func;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}

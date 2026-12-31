@@ -54,8 +54,6 @@ struct Tmp {
     ~Tmp() { BSFixedString_Release((clib::BSFixedString*)this); }
 };
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_22ca0(void*, void*);  // 140322ca0
 extern "C" clib::BSTScatterTableBody DAT_14207e298;  // material number -> BGSMaterialType*
 extern "C" void TESForm_ClearData(void* self);  // 1401e36b0
@@ -136,8 +134,7 @@ void BGSMaterialType::dtor() noexcept {
             } while (n != 0);
             arr = (Struct_140322a60_arr*)*(long long*)&this->parentType;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
+        MemoryManager::Instance().Deallocate(arr, 0);
         *(long long*)&((Struct_140322a60_this*)this)->capacity = zero;
         *(long long*)&this->parentType = zero;
         ((Struct_140322a60_this*)this)->lastFree = zero;

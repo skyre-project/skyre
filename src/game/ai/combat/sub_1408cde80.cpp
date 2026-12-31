@@ -11,15 +11,12 @@
 // Opaque_1408cde80_parent: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408cde80_parent;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Struct_1408ce460* VCombatPathDestinationNone_ctor(char* dst /* src: GUESS (low) */, char* src /* src: GUESS (low) */);
 extern "C" void CombatPathingGoalPolicySearch_dtor(char* inner /* src: GUESS (low) */);  // 1408ce7d0
 extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
 extern "C" void CombatPath_BuildRequest(long long* obj /* src: GUESS (low) */, void* text /* src: GUESS (low) */, void* xform /* src: GUESS (low) */, void* parent /* src: GUESS (low) */);  // 1408da190
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, unsigned flags /* src: GUESS (low) */);  // 1408d95e0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141964e48[];
 
 namespace {
@@ -68,10 +65,7 @@ struct DerivedObj : BaseObj {
     Payload payload;
 
     static void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

@@ -47,7 +47,6 @@ struct Struct_140211700_walker {
 }
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -70,8 +69,6 @@ struct Struct_140211700_freeNode {
 };
 static_assert(sizeof(Struct_140211700_freeNode) == 0x18, "Struct_140211700_freeNode layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_Deallocate_de6a0(void* mm, void* p, int flag);  // 140cde6a0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
@@ -80,8 +77,7 @@ extern "C" void* sub_140211700(clib::BSTScatterTableBody* map /* src: GUESS (med
     long long* oldBuckets = (long long*)map->entries;  // src: GUESS (medium)
     unsigned newCapacity = 2 * oldCapacity;  // src: GUESS (medium)
     if (!oldCapacity) newCapacity = 8;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    long long* newBuckets = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ll * newCapacity, 0, 0);  // src: GUESS (medium)
+    long long* newBuckets = (long long*)MemoryManager::Instance().Allocate(0x18ll * newCapacity, 0, 0);  // src: GUESS (medium)
     map->entries = newBuckets;
     map->capacity = newCapacity;
     map->free = newCapacity;  // free-slot count
@@ -161,8 +157,7 @@ extern "C" void* sub_140211700(clib::BSTScatterTableBody* map /* src: GUESS (med
                 }
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, oldBuckets, 0);
+        return MemoryManager_Deallocate_de6a0((char*)&MemoryManager::Instance(), oldBuckets, 0);
     }
     return newBuckets;  // src: GUESS (low)
 }

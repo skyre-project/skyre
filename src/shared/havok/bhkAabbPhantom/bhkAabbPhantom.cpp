@@ -91,7 +91,6 @@ struct TagGuard {
 extern "C" long long bhkWorldObject_SaveBinary(bhkWorldObject* self, NiStream* stream);  // 141047980
 struct MemoryManager;
 extern "C" __m128 DAT_1419ba670;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
@@ -171,11 +170,9 @@ void* bhkAabbPhantom::Create(void* extra /* src: GUESS (low) */) {
     int* tagSlot = (int*)&tlsBlocks[tlsIndex]->memContext;  // src: GUESS (medium)
     TagGuard g(tagSlot, 0x34);  // src: GUESS (low) (RAII restore of TLS tag)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
     // MemoryManager allocation of the 0x30-byte object
-    bhkWorldObject* mem = (bhkWorldObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    bhkWorldObject* mem = (bhkWorldObject*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     bhkAabbPhantom* obj = (bhkAabbPhantom*)mem;  // src: GUESS (medium)
     if (mem) {
         mem->Construct();
@@ -263,9 +260,7 @@ bhkSerializable* bhkAabbPhantom::GetOrCreateCinfo(bool* created /* src: GUESS (h
     bhkSerializable* cur = this->serializable;  // src: GUESS (high)
     *created = cur == 0;
     if (!cur) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         Struct_141083610_ci* ci = (Struct_141083610_ci*)heap->Allocate(0x50, 0x10);  // src: GUESS (medium)
         if (ci) {
             ci->arrayStorage = 0;
@@ -318,9 +313,7 @@ void bhkAabbPhantom::ReleaseSerializable(char freeBuffer /* src: GUESS (low) */)
             }
             container->serializable = 0;
             ((Struct_1410837a0_container*)container)->capacityAndFlags = 0x80000000u;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate((unsigned long long)container);
             this->serializable = 0;
         }

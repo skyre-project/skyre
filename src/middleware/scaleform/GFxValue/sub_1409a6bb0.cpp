@@ -45,18 +45,13 @@ extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, voi
 extern "C" bool BSInputManager_IsGamepadConnected(char* self);  // 140cf9840
 
 extern "C" char* DAT_143204b30;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 
 namespace {
 BSStr::~BSStr() {
     char* p = data;
     if (p) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 }
 

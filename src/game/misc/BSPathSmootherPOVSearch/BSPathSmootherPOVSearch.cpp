@@ -862,11 +862,8 @@ __forceinline void FreeArr(Arr* a) {
 
 }
 typedef unsigned long long u64;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143250778;
 extern "C" u64 BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 namespace {
 
 // BSScrapArray: {allocator, data, capacity, size}
@@ -940,9 +937,7 @@ __forceinline void PushPtr(char* arrArg /* src: GUESS (medium) */, char* node /*
 }
 
 __forceinline char* NewNode() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
     char* n = (char*)heap->Allocate(0x48, 8);  // src: GUESS (medium)
     if (n) {
         *(u32*)n = 0xFFFFFFFFu;
@@ -1312,9 +1307,7 @@ __forceinline void PushPtr_141239d30(char* arrArg, char* node) {
 
 // 0x48-byte corner node from the scrap heap (null when the allocation fails, like retail)
 __forceinline char* NewNode_141239d30() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);
     Struct_141237f50_NewNode_n* n = (Struct_141237f50_NewNode_n*)heap->Allocate(0x48, 8);
     if (n) {
         *(u32*)n = 0xFFFFFFFFu;
@@ -1673,9 +1666,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromStaticAvoidNodes() {
                         ((void (*)(void*, u64, void*))(*(StaticAvoidNodeManager_vtbl**)(service))->GetAvoidNodesForNavmesh)(service, handle, &P);
                         for (u32 j = 0; j < P.size; ++j) {
                             Struct_14123a350_pt* pt = &((Struct_14123a350_pt*)P.data)[(u64)j];  // src: GUESS (high) 16-byte point
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) scrap heap
+                            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) scrap heap
                             Struct_14123a350_corner* corner = (Struct_14123a350_corner*)heap->Allocate(0x48, 8);  // src: GUESS (medium) corner node
                             if (corner) {
                                 corner->kind = 0xFFFFFFFFu;
@@ -2517,15 +2508,11 @@ void BSPathSmootherPOVSearch::ClearPOVList() {
         ScrapArray_Clear_3ce60(&self->goalEdgeHelperPOVs, true);
         ScrapArray_Clear_3ce60(&self->avoidNodeHelpers, true);
         unsigned long long oldPtrE0 = (*(unsigned long long*)&self->startPov);  // src: GUESS (low) pointer value read before release
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) heap manager lookup result
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) heap manager lookup result
         heap->Deallocate(oldPtrE0);  // ScrapHeap::Deallocate
         (*(unsigned long long*)&self->startPov) = 0;
         unsigned long long oldPtrE8 = (*(unsigned long long*)&self->goalPov);  // src: GUESS (low) pointer value read before release
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) heap manager lookup result
+        ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) heap manager lookup result
         heap2->Deallocate(oldPtrE8);  // ScrapHeap::Deallocate
         (*(unsigned long long*)&self->goalPov) = 0;
     } catch (...) {
@@ -2538,9 +2525,7 @@ void BSPathSmootherPOVSearch::ClearPOVList() {
 void* BSPathSmootherPOVSearch::AddStartPOV() {
     SKD_FN(141238eb0);
     Struct_141238eb0_self* self /* src: GUESS (medium) */ = (Struct_141238eb0_self*)this;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (allocator returned by MemoryManager::GetThreadScrapHeap)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (allocator returned by MemoryManager::GetThreadScrapHeap)
     u64* rec = heap->Allocate(0x48, 8);  // src: GUESS (medium) (0x48-byte record allocation)
     if (rec) {
         Struct_141238eb0_bytes* bytes = (Struct_141238eb0_bytes*)rec;  // src: GUESS (low) (byte-offset view of the record)
@@ -2684,10 +2669,8 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
 u64 BSPathSmootherPOVSearch::AddGoalPOV() {
     SKD_FN(14123a6f0);
     Struct_14123a6f0_owner* owner /* src: GUESS (low) */ = (Struct_14123a6f0_owner*)this;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // 0x48-byte allocation from the global memory manager's heap
-    Struct_14123a6f0_block* block = (Struct_14123a6f0_block*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(0x48, 8);  // src: GUESS (medium)
+    Struct_14123a6f0_block* block = (Struct_14123a6f0_block*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0x48, 8);  // src: GUESS (medium)
     Struct_14123a6f0_block* effectBlock;  // src: GUESS (medium)
     if (block) {
         block->povType = -1;

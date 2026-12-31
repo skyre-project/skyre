@@ -31,11 +31,8 @@ static_assert(sizeof(Struct_140728120_bucket) == 0x18, "Struct_140728120_bucket 
 // MiddleHighProcessData in sub_140728120: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1417e16e8[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* sub_140734cc0(void* self);
 extern "C" long long BSTArray_dtor_34db0(void* self);  // 140734db0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -53,9 +50,7 @@ struct Functor {
 struct Bucket {
     char* data[3];
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void*) noexcept {}
     Bucket() { sub_140734cc0(this); }

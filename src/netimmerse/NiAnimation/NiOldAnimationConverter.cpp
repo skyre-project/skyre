@@ -143,14 +143,11 @@ struct Struct_140f71d40_interp {
 };
 static_assert(sizeof(Struct_140f71d40_interp) == 0x68, "Struct_140f71d40_interp layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331ec58[];
 extern "C" char DAT_14331ebf8[];
 extern "C" char DAT_14331d820[];
 extern "C" void* vtbl_141a54250[];
 extern "C" void* vtbl_14181fa18[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(void** self);  // 140edcbc0
 extern "C" NiFloatInterpolator* NiFloatInterpolator_ctor_615f0(void* self, void* pkFloatData);  // 140f615f0
 extern "C" void* NiTransformController_ctor(void* self);  // 140f69730
@@ -188,9 +185,7 @@ struct NiPtrGuard {
 
 struct MMBase {
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*) noexcept {}
 };
@@ -364,9 +359,7 @@ struct Obj50_140f72490 {
     void* pad48;
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -388,9 +381,7 @@ struct Obj78 {
     char pad58[0x20];
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -610,9 +601,7 @@ void NiOldAnimationConverter::ConvertRollController(NiTimeControllerRecord* self
                 goto LABEL_10;
         }
         newRef = (NiFloatData*)self->unk50;
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        allocated = (NiFloatInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30ull, 0u, false);
+        allocated = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30ull, 0u, false);
         allocBlock = allocated;
         if (allocated)
             allocated = allocated->Construct_140f615f0(newRef);

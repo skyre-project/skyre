@@ -12,8 +12,6 @@
 #include <emmintrin.h>
 #include "types/BSGeometry.h"
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -38,7 +36,6 @@ struct Struct_140f15e40_obj {
 static_assert(sizeof(Struct_140f15e40_obj) == 0xF8, "Struct_140f15e40_obj layout");
 }
 extern "C" char DAT_141a4e498[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiParticles_CopyMembers(NiParticles* a, __int64 b, __int64 c);  // 140f04e40
 namespace {
 struct TagScope {
@@ -105,9 +102,7 @@ __int64 NiParticleMeshes::CreateClone(NiCloningProcess* data /* src: GUESS (low)
     char* tls = (char*)arr[idx];  // src: GUESS (medium) (per-thread memory block)
     TagScope tag(tls);  // src: GUESS (medium) (RAII tag save/restore)
     __int64 obj;  // src: GUESS (high) (returned object)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiParticleMeshes* allocated = (NiParticleMeshes*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x170u, 0, 0);  // src: GUESS (high) (raw allocation)
+    NiParticleMeshes* allocated = (NiParticleMeshes*)MemoryManager::Instance().Allocate(0x170u, 0, 0);  // src: GUESS (high) (raw allocation)
     obj = (__int64)allocated;
     if (allocated) {
         allocated->Construct_140f05720();
@@ -201,9 +196,7 @@ NiParticleMeshes* NiParticleMeshes::DeletingDtor(unsigned int deleteFlags /* src
 NiParticleMeshes* NiParticleMeshes::CreateObject_140f15c20() {
     SKD_FN(140f15c20);
     TagScope_140f15c20 tag(0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f15c20_p* p = (Struct_140f15c20_p*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x170, 0, 0);
+    Struct_140f15c20_p* p = (Struct_140f15c20_p*)MemoryManager::Instance().Allocate(0x170, 0, 0);
     if (p) {
         NiParticles_ctor_05720((NiParticles*)p);
         p->vtbl = NiParticleMeshes_vftable;
@@ -221,10 +214,8 @@ NiParticleMeshes* NiParticleMeshes::CreateObject_140f15c20() {
 NiParticleMeshes* NiParticleMeshes::CreateClone_140f15ef0() {
     SKD_FN(140f15ef0);
     TagScope_140f15ef0 tag(0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // allocation past the NiParticleMeshes header; trailing fields (0x168, 0x16C) are not in the layout yet
-    Struct_140f15ef0_obj* obj = (Struct_140f15ef0_obj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x170, 0, 0);  // src: GUESS (medium)
+    Struct_140f15ef0_obj* obj = (Struct_140f15ef0_obj*)MemoryManager::Instance().Allocate(0x170, 0, 0);  // src: GUESS (medium)
     if (obj) {
         NiParticles_ctor_05720((NiParticles*)obj);  // src: GUESS (low)
         obj->vtbl = NiParticleMeshes_vftable;  // installs the NiParticleMeshes vtable

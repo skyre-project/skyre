@@ -8,8 +8,6 @@
 #include "global_names.h"  // global names
 
 extern "C" void EmptyFunction_c7b90(void*, void*);  // 1404c7b90
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 // a scatter table: entries of 0x18 bytes, live while `next` is set
 struct ScatterTable {
@@ -27,8 +25,7 @@ struct ScatterTable {
 
     __forceinline void ReleaseEntries() {
         Entry* storage = entries;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, 0);
+        MemoryManager::Instance().Deallocate(storage, 0);
     }
 
     __forceinline void Clear(bool releaseStorage) {

@@ -19,10 +19,7 @@ static_assert(sizeof(Struct_1410b1e80_node) == 0x8, "Struct_1410b1e80_node layou
 }
 typedef unsigned long long u64;
 extern "C" char DAT_14369a278[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1433378e4;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkTriangleShape_CopyCinfo(bhkTriangleShape* self, void* node);  // 1410b23c0
 namespace {
 struct TagScope {
@@ -46,9 +43,7 @@ bhkSerializable* bhkTriangleShape::GetOrCreateSerializable(bool* isNew /* src: G
     bhkSerializable* existing = this->serializable;  // src: GUESS (low)
     *isNew = existing == 0;
     if (!existing) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         u64* node = heap->Allocate(0x40, 0x10);  // src: GUESS (medium)
         *(unsigned*)node = 0;
         ((Struct_1410b1e80_node*)node)->radius = g_bhkConvexVerticesShape_Create_af070_float;

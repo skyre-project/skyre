@@ -35,12 +35,9 @@ extern "C" void BaseExtraList_RemoveExtraByType(void* self, unsigned long long t
 extern "C" __int64 ExtraRefrPath_SetupTranslation(char* self, int* srcInts, float* srcAngles, int* dstInts, float* targetAngles, float a6, float a7);  // 14018b260
 extern "C" void BSTEventSource_Notify(void* self, void* a2);  // 1402d5130
 extern "C" bool TESObjectCELL_AddMovingRef(TESObjectCELL* self, void* a2);  // 1402d8ef0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char vtbl_1417ea738[];
 extern "C" float DAT_1418121c8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -107,9 +104,7 @@ struct ExtraRefrPath {
     uint32_t f60;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

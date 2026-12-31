@@ -358,9 +358,7 @@ struct WorldSpace : Base0, Base20, Base30 {
         }
 
         void* p350 = self->maxHeightData;  // src: GUESS (low) (object at +0x350, freed via MemoryManager)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(p350, false);
+        MemoryManager::Instance().Deallocate(p350, false);
         self->maxHeightData = nullptr;
 
         unsigned innerOld = *tlsSlot;  // src: GUESS (medium) (tag saved before the locked section)
@@ -385,9 +383,7 @@ struct WorldSpace : Base0, Base20, Base30 {
                     } while (cnt);
                     p80 = (char*)self->cellMap.entries;
                 }
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                MemoryManager_Instance_cbuffer.Deallocate(p80, false);
+                MemoryManager::Instance().Deallocate(p80, false);
                 self->cellMap.entries = nullptr;
             }
             self->cellMap.capacity = 0;
@@ -491,8 +487,7 @@ TESObjectCELL* TESWorldSpace::LoadCell(short gridX /* src: GUESS (medium) */, sh
                 TESFile* child = fileRef->GetThreadSafeFile(0x4000);  // src: GUESS (low) matching child record
                 if (child && this->FindCellInFile(child, x, y)) {
                     if (!area) {
-                        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                        Struct_1402b7ce0* mem = (Struct_1402b7ce0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, 0);  // src: GUESS (medium) new cell allocation
+                        Struct_1402b7ce0* mem = (Struct_1402b7ce0*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (medium) new cell allocation
                         area = (TESObjectCELL*)(mem ? TESObjectCELL_ctor((TESObjectCELL*)mem) : nullptr);
                         TESObjectCELL_SetInterior(area, 0);
                         area->CreateCellData();

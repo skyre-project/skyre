@@ -10,20 +10,15 @@
 #include <new>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void __cdecl sub_140f8e2e0(void*);
 extern "C" void __cdecl EmptyFunction_8e2f0(void*);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Elem16 {
     char d[16];
     Elem16() { sub_140f8e2e0(this); }
     ~Elem16() { EmptyFunction_8e2f0(this); }
     static void* operator new[](size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        return MemoryManager::Instance().Allocate(sz, 0, 0);
     }
     static void operator delete[](void* p) noexcept { (void)p; }
 };

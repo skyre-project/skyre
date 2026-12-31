@@ -8,8 +8,6 @@
 // Opaque_14042c7b0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14042c7b0_p;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
@@ -26,7 +24,5 @@ struct TagScope {
 
 extern "C" void sub_14042c7b0(Opaque_14042c7b0_p* p /* src: GUESS (medium) */) {
     TagScope s(0xC);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }

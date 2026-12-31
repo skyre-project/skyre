@@ -4,8 +4,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1401448c0(char** slotArray /* src: GUESS (medium) */, unsigned int idx /* src: GUESS (low) */, unsigned int delta /* src: GUESS (low) */) {
     if (delta == 0) return;
@@ -14,9 +12,7 @@ extern "C" void sub_1401448c0(char** slotArray /* src: GUESS (medium) */, unsign
     do {
         void* p = *v;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             *v = 0;
         }
         v += 2;

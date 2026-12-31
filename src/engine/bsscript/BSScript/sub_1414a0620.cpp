@@ -12,8 +12,6 @@ struct BSScript__StackFrame;
 struct ScriptStackFrameData;
 
 extern "C" char DAT_14192fba8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned BSTSmallArray_Push_a15a0(char* self, long long* elem);  // 1414a15a0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned long long BSScript_StackFrame_ctor(char* self, char* owner, int count);  // 14149c7d0
@@ -68,8 +66,7 @@ static_assert(offsetof(Stack, frameCount) == 0x58 && offsetof(Stack, topFrame) =
 const unsigned kFrameSize = 0x40, kVariableSize = 0x10;  // BSScript::StackFrame, BSScript::Variable
 
 __forceinline void Free(MemoryPage* page) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(page, false);
+    MemoryManager::Instance().Deallocate(page, false);
 }
 
 struct OwnedPage {  // BSTAutoPointer

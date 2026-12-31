@@ -1233,10 +1233,7 @@ struct Struct_14065c560_prevMenu {
 };
 static_assert(sizeof(Struct_14065c560_prevMenu) == 0xC, "Struct_14065c560_prevMenu layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char str_1419144dc[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
@@ -2788,9 +2785,7 @@ SceneGraph* Main::CreateMenuRootNode() {
     SKD_FN(14065c560);
     SceneGraph* menu;  // src: GUESS (medium) (menu sub-object pointer, kept as integer for return) [retyped menu -> SceneGraph: GUESS (confidence: low), read off the code]
     volatile Struct_14065c560_prevMenu* prevMenu;  // src: GUESS (medium) (previous value of the global)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    menu = (SceneGraph*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x150, 0, 0);  // src: GUESS (low)
+    menu = (SceneGraph*)MemoryManager::Instance().Allocate(0x150, 0, 0);  // src: GUESS (low)
     if (menu) {
         menu = menu->Construct("Menu", true, 0);  // src: GUESS (low)
     }
@@ -2816,9 +2811,7 @@ SceneGraph* Main::CreateMenuRootNode3D() {
     SKD_FN(14065c610);
     SceneGraph* menu3D;  // src: GUESS (medium) 3DMenu object fetched from the singleton
     NiRefObject* oldMenu;  // src: GUESS (medium) previous occupant of the global slot
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    menu3D = (SceneGraph*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x150, 0, 0);  // src: GUESS (low)
+    menu3D = (SceneGraph*)MemoryManager::Instance().Allocate(0x150, 0, 0);  // src: GUESS (low)
     if (menu3D)
         menu3D = menu3D->Construct(str_3DMenu, 0, 0);  // src: GUESS (low)
     oldMenu = (NiRefObject*)Main_sp3DMenuRoot;

@@ -60,13 +60,10 @@ static_assert(sizeof(Struct_1409b39a0_recordRef) == 0x18, "Struct_1409b39a0_reco
 struct Opaque_1409b39a0_recordOut;
 
 extern "C" unsigned DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 struct BSStringPool__Entry;
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -96,9 +93,7 @@ extern "C" unsigned sub_1409b39a0(clib::SkyrimScript__FragmentSystem* self /* sr
     BSRecursiveLock_Lock((unsigned*)lock, 0);
     Opaque_1409b39a0_node* node = nullptr;  // src: GUESS (low)
     SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(self, id, (void**)&node);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    volatile Struct_1409b39a0_record* record = (Struct_1409b39a0_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    volatile Struct_1409b39a0_record* record = (Struct_1409b39a0_record*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     volatile Struct_1409b39a0_recordRef* recordRef = (Struct_1409b39a0_recordRef*)&record->refCount;  // src: GUESS (medium)
     Opaque_1409b39a0_recordOut* recordOut = (Opaque_1409b39a0_recordOut*)record;  // src: GUESS (low)
     void* refPair[2];  // src: GUESS (low)

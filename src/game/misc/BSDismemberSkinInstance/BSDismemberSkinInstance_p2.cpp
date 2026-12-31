@@ -21,9 +21,6 @@ struct Struct_140ef5eb0_partitions_el {
 };
 static_assert(sizeof(Struct_140ef5eb0_partitions_el) == 0x4, "Struct_140ef5eb0_partitions_el layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_140ef5eb0  name: BSDismemberSkinInstance::CopyPartitionState  // src: GUESS (confidence: medium) (copies +0x88/+0x90/+0x98 fields, reallocates 4-byte-stride table)
 // Copies object state at +0x88/+0x90/+0x98 from self to dst, reallocating and copying a 4-byte-stride table.
@@ -36,9 +33,7 @@ long long BSDismemberSkinInstance::CopyPartitionState(BSDismemberSkinInstance* d
     if (count) {
         size_t remaining = count;  // src: GUESS (medium)
         size_t byteSize = (size_t)4 * count;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* table = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, 0, 0);  // src: GUESS (medium)
+        char* table = (char*)MemoryManager::Instance().Allocate(byteSize, 0, 0);  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
         if (table) {
             char* cursor = table + 2;  // src: GUESS (low)
@@ -76,9 +71,7 @@ void BSDismemberSkinInstance::SetPartitionBuffer(unsigned char* buffer /* src: G
     SKD_FN(140ef6760);
     if ((unsigned int)this->numPartitions > 0) {
         DismemberPartitionEntry* oldBuffer = this->partitions;  // src: GUESS (high)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, false);
+        MemoryManager::Instance().Deallocate(oldBuffer, false);
     }
     *(void**)&this->partitions = buffer;
     this->numPartitions = count;

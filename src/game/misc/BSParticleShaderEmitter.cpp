@@ -132,8 +132,6 @@ struct Vec3 {
 }
 extern "C" char DAT_14181ded0[];
 extern "C" char DAT_1417fffb8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long DAT_14331c620;
 
 // sub_1402a0ba0  name: BSParticleShaderEmitter::~BSParticleShaderEmitter  // src: COMMONLIB (vtable slot 0x0: virtual ~BSParticleShaderEmitter())
@@ -349,9 +347,7 @@ void** BSParticleShaderEmitter::Destruct() {
         // vtable is reset to the derived class first, then the base vtable is set again below
         (*(void**)self) = BSParticleShaderEmitter_vftable;
         Opaque_1415355b0_allocPtr* allocPtr = (Opaque_1415355b0_allocPtr*)self->textureAnims;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocPtr, false);
+        MemoryManager::Instance().Deallocate(allocPtr, false);
         (*(void**)self) = NiRefObject_vftable;
         _InterlockedDecrement(&NiRefObject_ms_uiObjects);
         return (void**)NiRefObject_vftable;

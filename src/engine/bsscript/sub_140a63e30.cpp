@@ -80,7 +80,6 @@ static_assert(sizeof(Struct_140a63e30_nativeForceActive) == 0x58, "Struct_140a63
 
 // Opaque_140a63e30_tmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a63e30_tmp;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void* mm, unsigned long long size, int align, int aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, bool isStatic, int np);  // 1414aa0f0
 extern "C" void** BSScript_TypeTraits_TESWeather_QTypeInfo(void** out, void* owner);  // 140a65050
 extern "C" void Papyrus_Weather_ReleaseOverride();  // 140a651b0
@@ -92,8 +91,6 @@ extern "C" long long Papyrus_Weather_FindWeather(BSScript__Internal__VirtualMach
 extern "C" void TaskQueueInterface_QueueForceWeather_On(char* a, char* b, char* c, char* d);  // 140a63d70
 extern "C" void Papyrus_Weather_SetActive(BSScript__Internal__VirtualMachine* a1, __int64 a2, TESWeather* a3, char a4, char a5);  // 140a63d90
 extern "C" void Papyrus_Weather_GetClassification();  // 140a63dd0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_14199de60[];
 extern "C" void* vtbl_1419b1d10[];
 extern "C" void* vtbl_1419a0818[];
@@ -114,8 +111,8 @@ struct TagScope {
 // registrar: owner object whose vtable hook at +0xC0 takes each native
 #define HOOK(v) ((long long (*)(void*, void*))(*(const BSScript__IVirtualMachine_vtbl**)*registrar)->BindNativeMethod)(*registrar, (v))  // class: RECORDED (receiver seen in the original game)
 #define ALLOC(var) \
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence); \
-    char* var = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+    \
+    char* var = (char*)MemoryManager::Instance().Allocate(0x58, 0, 0);
 #define Q28(p, v) (((Struct_Q28_p*)p)->unk28 = (v))
 }
 

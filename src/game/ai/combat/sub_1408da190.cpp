@@ -108,13 +108,10 @@ extern "C" void BSPathingRequest_SetActorAvoidanceParametersAllActors(void*);  /
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" float Actor_GetBoundRadius(long long);  // 140685900
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" PathingLockData* PathingLockData_ctor_e2480(PathingLockData*, void*, int);  // 1404e2480
 extern "C" void BSPathingRequest_SetActorLockData(void*, void*);  // 1411cbe20
 extern "C" char CombatController_SetupPathingRequest(long long, void*);  // 140563690
 extern "C" long long DAT_1431df208;
-extern "C" long long DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 typedef long long (*VfGet)(long long*);
@@ -178,9 +175,7 @@ extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque
     ctl->actorHandle = (unsigned)(int)*(long long*)&self->actor;
 
     if (((unsigned char)ctl->capabilityFlags & 0xc) != 8) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)&MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        PathingLockData* jobMem = (PathingLockData*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium) -- raw job allocation
+        PathingLockData* jobMem = (PathingLockData*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium) -- raw job allocation
         if (jobMem != nullptr) {
             unsigned jobArg = (unsigned)(int)*(long long*)&self->actor;  // src: GUESS (medium)
             pathJob = PathingLockData_ctor_e2480(jobMem, &jobArg, 1);

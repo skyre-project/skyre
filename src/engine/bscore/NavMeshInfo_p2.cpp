@@ -15,8 +15,6 @@
 extern "C" {
 extern char* DAT_1431df208;  // pathing-space manager
 extern char* DAT_1431ecc58;  // BSNavmeshInfoMap singleton
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern float DAT_14331c458, DAT_14331c45c, DAT_14331c460;  // zero point
 extern char vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
 extern char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
@@ -24,7 +22,6 @@ void* NavMesh_GetParentCell(void* navmesh);
 bool Pathing_GetPathingCell_daf00(void* mgr, void* cell, void* out);
 #include <stdint.h>
 #include "global_names.h"  // global names
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void CRT_EHVectorDestructorIterator(void* p, unsigned long long size, unsigned long long count, void (*dtor)(void*));
 void EHVectorConstructorIterator(void* p, unsigned long long size, unsigned long long count, void* (*ctor)(void*), void (*dtor)(void*));
 void operator_delete_array_sized(void* p, unsigned long long size);
@@ -77,14 +74,10 @@ const unsigned char kNoTriangles = 1 << 3;  // src: GUESS (high)
 const unsigned int kNotFound = 0xFFFFFFFF;
 
 __forceinline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 __forceinline void Free(void* block) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 template <class T>

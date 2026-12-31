@@ -33,8 +33,6 @@ struct Struct_1410147f0_self {
 };
 static_assert(sizeof(Struct_1410147f0_self) == 0x28, "Struct_1410147f0_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSFixedString_Release(void* str) throw(...);  // 140eb1100
 extern "C" void EmptyFunction_14be0(void*, void*) throw(...);  // 141014be0
 
@@ -55,9 +53,7 @@ extern "C" void sub_1410147f0(Struct_1410147f0_self* self) noexcept {
         }
         element = (Struct_1410147f0_element*)self->entries;
         // Lazily initialise the global manager once before freeing the array.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(element, false);
+        MemoryManager::Instance().Deallocate(element, false);
         *(unsigned long long*)&self->capacity = 0;
         self->entries = 0;
         self->unk0C = 0;

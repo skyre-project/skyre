@@ -32,8 +32,6 @@ static_assert(sizeof(Struct_140613050_self) == 0x38, "Struct_140613050_self layo
 
 // Opaque_140613050_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140613050_ptr;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" __int64 TArrayBase_Destroy(char* p);  // 140613c00
@@ -62,9 +60,7 @@ extern "C" __int64 sub_140613050(clib::BSTScatterTable* self /* src: GUESS (high
                     if (*(void**)slot) {
                         Opaque_140613050_ptr* ptr = (Opaque_140613050_ptr*)((Struct_140613050_slot*)slot)[-1].buffer;  // src: GUESS (low) (object released through MemoryManager)
                         // one-time init of the memory manager singleton before first use
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+                        MemoryManager::Instance().Deallocate(ptr, false);
                         ((Struct_140613050_slot*)slot)[-1].buffer = 0;
                         *(void**)slot = 0;
                     }

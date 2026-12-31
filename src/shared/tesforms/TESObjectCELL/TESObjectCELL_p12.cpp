@@ -345,14 +345,11 @@ extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 1401
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" int sscanf_d6b20(char* Buffer, const char* Format, ...);  // 1402d6b20
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" void* RTDynamicCast_a97da(void* ptr, long offset, void* fromType, void* toType, int isRef);  // 1415a97da
 extern "C" float DAT_1418121c8;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de160[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct TagScope {
@@ -404,9 +401,7 @@ struct Entry_1402c6db0 {
     M3 rot;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -420,9 +415,7 @@ struct ListNode {
     ListNode* next;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -694,18 +687,14 @@ struct WorldCinfo {
 
 struct AlignedAllocBase {
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0x10, true);
+        return MemoryManager::Instance().Allocate(sz, 0x10, true);
     }
     static __forceinline void operator delete(void*) noexcept {}
 };
 
 struct UnalignedAllocBase {
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*) noexcept {}
 };
@@ -2422,9 +2411,7 @@ long long TESObjectCELL::CreatePortalGraph() {
     TagScope_1402caf40 ts;
     if (!*(void**)self->holderSlot) {
         if ((self->cellFlags & 1) != 0) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            BSPortalGraph* held = (BSPortalGraph*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xc8, 0, 0);  // src: GUESS (medium)
+            BSPortalGraph* held = (BSPortalGraph*)MemoryManager::Instance().Allocate(0xc8, 0, 0);  // src: GUESS (medium)
             if (held)
                 held = held->Construct();
             volatile long** holderSlot = (volatile long**)self->holderSlot;  // src: GUESS (medium)

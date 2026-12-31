@@ -255,8 +255,7 @@ struct Node {
         *(void**)a = vtbl_141a46530;
     }
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
 };
 }
@@ -1253,9 +1252,7 @@ struct CollectedBones {  // BSScrapArray
 };
 
 __forceinline void* Allocate(size_t size, unsigned int alignment, bool isAligned) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, alignment, isAligned);
+    return MemoryManager::Instance().Allocate(size, alignment, isAligned);
 }
 
 __forceinline void ConstructEmpty(clib::BSTScatterTable& table, const void* sentinel) {
@@ -1316,9 +1313,7 @@ void NiNode::UpdateCollisionTree() {
     if (!cached) {
         BSGeometry* canInit = this->AsGeometry();  // src: GUESS (low)
         if (canInit) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            NiCollisionData* alloc = (NiCollisionData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+            NiCollisionData* alloc = (NiCollisionData*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
             long long created;  // src: GUESS (low)
             if (alloc)
                 created = (long long)alloc->Construct_140f23740(this);
@@ -1356,10 +1351,8 @@ void NiNode::UpdateCollisionData() {
         goto L10;
     if (!self->AsGeometry())
         goto L2;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        NiCollisionData* alloc = (NiCollisionData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium) 0x78-byte allocation
+        NiCollisionData* alloc = (NiCollisionData*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium) 0x78-byte allocation
         if (alloc)
             cachedObj = alloc->Construct_140f23740(self);
         else

@@ -80,19 +80,14 @@ extern "C" char vtbl_1418c5d00[];
 extern "C" char vtbl_1418c5d70[];
 extern "C" char vtbl_1418c5de0[];
 extern "C" char vtbl_1418c5e50[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PackageTarget_ctor(char* obj /* src: GUESS (low) */);  // 1404a5820
 extern "C" void* PatrolActorPackageData_ctor(void* mem /* src: GUESS (low) */);  // 1407bc0f0
 namespace {
 struct MM18 {
     char pad[0x18];  // src: GUESS (low)
     static void* operator new(size_t s /* src: GUESS (medium) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline MM18() {
@@ -103,9 +98,7 @@ struct MM18 {
 struct MM40 {
     char pad[0x40];  // src: GUESS (low)
     static void* operator new(size_t s /* src: GUESS (medium) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline MM40() {

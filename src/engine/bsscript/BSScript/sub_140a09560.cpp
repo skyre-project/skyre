@@ -34,8 +34,6 @@ extern "C" void BSScript_Variable_Assign(void* out, void* tmp);  // 141491b00
 extern "C" void BSScript_Variable_FromObject_90830(void* out, void* pp);  // 141490830
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p);  // 141491e00
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Tmp {
@@ -118,9 +116,7 @@ extern "C" unsigned long long* sub_140a09560(unsigned long long* out /* src: GUE
     // stray object: release it and hand it to the deferred-free list
     if (stray && !stray->DecRef()) {
         stray->Dtor();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(stray, 0);
+        MemoryManager::Instance().Deallocate(stray, 0);
     }
     return retv;
 }

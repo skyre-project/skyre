@@ -73,10 +73,7 @@ static_assert(sizeof(Struct_1411bb650_items) == 0x20, "Struct_1411bb650_items la
 
 extern "C" __declspec(thread) unsigned tls_memContext;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* self, void** losMapOut);  // 141200650
 extern "C" void BSPathingLOSGridMap_SetSeenTrianglesFromLOSMap(char* self, void** losMapHolder);  // 141200960
 extern "C" char* BSPathingLOSMap_ctor(char* self, unsigned int* a2, float value);  // 141202bd0
@@ -116,10 +113,7 @@ struct VolumeObj {
     int pad74;
 
     static void* operator new(size_t size /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* p /* src: GUESS (high) */, size_t size /* src: GUESS (high) */) noexcept {

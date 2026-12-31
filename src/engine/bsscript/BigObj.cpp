@@ -1,5 +1,6 @@
 // BigObj: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BigObj.h
+#include "types/MemoryManager.h"
 #include "types/BigObj.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -8,7 +9,6 @@
 namespace {
 struct Container;
 struct MainObj;
-struct MemoryManager;
 }
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void EmptyFunction_b7ab0(void*, void*);  // 1409b7ab0
@@ -20,18 +20,12 @@ extern "C" __int64 BSScriptEntryArray_Clear(char* self, __int64 (*destroyEntry)(
 extern "C" __int64 sub_1409eb540(char* self, void (*releaseEntry)(void*, void*), bool freeArray);
 extern "C" void BSTScatterTable_Clear_ec8a0(void* self);  // 1409ec8a0
 extern "C" void MainObj_dtor(void* self);  // 1409ed5d0
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, void* once);  // 140cde810
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 __forceinline void MMFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, (void*)&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct Obj38 {

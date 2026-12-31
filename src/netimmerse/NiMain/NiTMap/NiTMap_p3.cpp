@@ -50,9 +50,6 @@ extern "C" char DAT_1418250f8[];
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void QueuedAttachRecord_dtor(void* self);  // 1402dc4a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_1402dc8c0  name: NiTMap<NiAVObject*,QUEUED_ATTACH>::~NiTMap  // src: GUESS (confidence: medium) (scalar deleting dtor; resets two vtables, runs base dtor twice, frees buffer at +0x10, conditionally)
 // sub_1402dc8c0: NiTMap<NiAVObject*,QUEUED_ATTACH> scalar deleting dtor (frees this if flag&1).
@@ -112,9 +109,7 @@ void NiTMap::DeleteItem(char* self /* src: GUESS (medium) */) {
 // sub_1402dcb90: once-guarded MM allocate of 0x30-byte record, init fields, return ptr or null
 void* NiTMap::NewItem_NiAVObject_QUEUED_ATTACH() {
     SKD_FN(1402dcb90);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1402dcb90_record* record = (Struct_1402dcb90_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) 0x30-byte record from MM
+    Struct_1402dcb90_record* record = (Struct_1402dcb90_record*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) 0x30-byte record from MM
     if (!record)
         return 0;
     record->unk10 = 0;

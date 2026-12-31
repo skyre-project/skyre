@@ -298,10 +298,7 @@ void BGSLargeRefData::ClearAllOverlapData() {
             } while (thirdCount);
             thirdTable = (Entry16*)self->thirdTable;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(thirdTable, false);
+        MemoryManager::Instance().Deallocate(thirdTable, false);
         self->thirdTable = nullptr;
     }
     self->thirdCount = 0;

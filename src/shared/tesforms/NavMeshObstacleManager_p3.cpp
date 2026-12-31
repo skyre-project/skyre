@@ -231,12 +231,9 @@ extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_1420b3298[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" void BSTArrayBase_ctor(unsigned* sizeField);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" char BSTArrayBase_InitialReserve(void* sizeField, void* functor, unsigned n, unsigned elemSize);  // 140ce09f0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" int sub_1404d3320(void** ctx, char* item);
 extern "C" bool sub_1404d3d50(char* elem, void* a, void* c);
 extern "C" void BSTArrayBase_MoveItems(void* sizeField, char* base, unsigned dst, unsigned src, unsigned count,
@@ -571,9 +568,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
         map.freeCount = cap;
         map.good = cap;
         map.sentinel = g_NavMeshObstacleManager_LinkOpenEdges_data;
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        map.heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+        map.heap = MemoryManager::Instance().GetThreadScrapHeap(0);
         Struct_1404cbce0_ent* ent = (Struct_1404cbce0_ent*)(count ? (char*)map.heap->Allocate((unsigned long long)map.capacity * 0x18, 8) : 0);
         map.entries = (char*)ent;
         if (count && ent) {

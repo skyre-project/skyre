@@ -67,10 +67,7 @@ static_assert(sizeof(Struct_140fd0410_planes) == 0x64, "Struct_140fd0410_planes 
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char vtbl_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141800260[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiMatrix3_LoadBinary(void* dst, NiStream* stream);  // 140edfae0
 extern "C" char BSMultiBoundOBB_IsRotationAxisAligned(void* self);  // 140fd0af0
 extern "C" unsigned NiMatrix3_SaveBinary(float* m, NiStream* owner);  // 140edfb70
@@ -142,9 +139,7 @@ BSMultiBoundOBB* BSMultiBoundOBB::DeletingDtor(unsigned int flags) {
 NiObject* BSMultiBoundOBB::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140fcf520);
     Struct_140fcf520_clone* clone;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSMultiBoundOBB* allocated = (BSMultiBoundOBB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+    BSMultiBoundOBB* allocated = (BSMultiBoundOBB*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
     clone = (Struct_140fcf520_clone*)allocated;
     if (allocated) {
         allocated->Construct_140fcea20();
@@ -502,9 +497,7 @@ bool BSMultiBoundOBB::GetWithinPoint(void* a2__p) {
 BSMultiBoundOBB* BSMultiBoundOBB::CreateObject() {
     SKD_FN(140fcf780);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSMultiBoundOBB* obb = (BSMultiBoundOBB*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (high) (allocated object is the OBB, size 0x68)
+        BSMultiBoundOBB* obb = (BSMultiBoundOBB*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (high) (allocated object is the OBB, size 0x68)
         if (!obb)
             return nullptr;
         obb->Construct_140fcea20();  // src: GUESS (low)

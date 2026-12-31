@@ -33,8 +33,6 @@ static_assert(sizeof(Struct_1411b3170_self) == 0x68, "Struct_1411b3170_self layo
 }
 
 extern "C" char DAT_143331f40[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSRefCountedObject_DecRefAndFree(char* cs, volatile int* p);  // 14100f190
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -76,9 +74,7 @@ extern "C" void sub_1411b3170(Struct_1411b3170_self* self /* src: GUESS (medium)
                 self->objB = 0;
             }
             // one-time init guard for the manager; re-register self afterwards
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(self, false);
+            MemoryManager::Instance().Deallocate(self, false);
         }
     } catch (...) {
         throw;

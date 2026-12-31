@@ -9,9 +9,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 
 namespace {
@@ -25,9 +22,7 @@ struct TagScope {
 
 extern "C" bhkRagdollTemplateData* sub_14109de30() {
     TagScope scope((int*)((*((char**)__readgsqword(0x58) + g_tls_index)) + 0x768));  // src: GUESS (medium) RAII tag around the allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkRagdollTemplateData* block = (bhkRagdollTemplateData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) 0x60-byte allocation
+    bhkRagdollTemplateData* block = (bhkRagdollTemplateData*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) 0x60-byte allocation
     if (block)
         block = block->Construct_14109e070();  // src: GUESS (low)
     return block;  // src: GUESS (low)

@@ -41,8 +41,6 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p);  // 1
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" int BSScript_Object_DecRef(BSScript__Object* h);  // 14148ef60
 extern "C" void BSScript_Object_Dtor(void* h);  // 14148e1a0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 typedef long long (*Fn1)(long long);
@@ -120,9 +118,7 @@ extern "C" long long* sub_1409e9ba0(long long* out /* src: GUESS (medium) */, TE
     }
     if (result && !BSScript_Object_DecRef((BSScript__Object*)result)) {
         BSScript_Object_Dtor(result);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(result, 0);
+        MemoryManager::Instance().Deallocate(result, 0);
     }
     return out;
 }

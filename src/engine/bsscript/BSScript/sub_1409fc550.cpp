@@ -78,11 +78,8 @@ extern "C" long long* BSScript_TypeTraits_Actor_QTypeInfo(void* out, long long v
 #include "global_names.h"  // global names
 #include "types/Struct_1409fdbf0.h"
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(void* out, long long vmType);  // 1409fece0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSScript_ObjectTypeInfo_dtor(void* p);  // 141491e00
-extern "C" unsigned DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void Papyrus_ActiveMagicEffect_AddInventoryEventFilter();  // 1409fba70
 extern "C" void sub_1409fded0(char* a, char* b, char* c);
 extern "C" void sub_1409fdee0(char* a, char* b, char* c);
@@ -143,8 +140,7 @@ struct TypeRef {  // counted type record (count at +0, size 0x38) + spare slot
 struct NF {
     char d[0x58];
     static void* operator new(size_t) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+        return MemoryManager::Instance().Allocate(0x58, 0, 0);
     }
     static void operator delete(void* p, size_t) noexcept { operator_delete_sized(p, 0x58); }
 

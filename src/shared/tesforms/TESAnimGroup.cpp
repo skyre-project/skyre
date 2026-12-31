@@ -13,8 +13,6 @@ struct Opaque_1403b0860_heapPtr20;
 struct Opaque_1403b0860_heapPtr50;
 extern "C" char DAT_14185b1d0[];
 extern "C" char DAT_1417fffb8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_14331c620;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" float DAT_14331c458;
@@ -28,14 +26,10 @@ void** TESAnimGroup::Destruct() {
     SKD_FN(1403b0860);
     *(void**)this = TESAnimGroup_vftable;
     Opaque_1403b0860_heapPtr20* heapPtr20 = (Opaque_1403b0860_heapPtr20*)this->times;  // src: GUESS (medium) field freed below
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(heapPtr20, 0);
+    MemoryManager::Instance().Deallocate(heapPtr20, 0);
     this->times = 0;
     Opaque_1403b0860_heapPtr50* heapPtr50 = (Opaque_1403b0860_heapPtr50*)this->sounds;  // src: GUESS (medium) field freed below
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(heapPtr50, 0);
+    MemoryManager::Instance().Deallocate(heapPtr50, 0);
     this->sounds = 0;
     this->soundCount = 0;
     *(void**)this = NiRefObject_vftable;
@@ -48,14 +42,10 @@ TESAnimGroup* TESAnimGroup::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
     SKD_FN(1403b2430);
     (*(void**)(this)) = TESAnimGroup_vftable;
     Opaque_1403b0860_heapPtr20* handleA = (Opaque_1403b0860_heapPtr20*)this->times;  // src: GUESS (medium) (field at +0x20 released first)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(handleA, false);
+    MemoryManager::Instance().Deallocate(handleA, false);
     this->times = 0;
     Opaque_1403b0860_heapPtr50* handleB = (Opaque_1403b0860_heapPtr50*)this->sounds;  // src: GUESS (medium) (field at +0x50 released second)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(handleB, false);
+    MemoryManager::Instance().Deallocate(handleB, false);
     this->sounds = 0;
     this->soundCount = 0;
     (*(void**)(this)) = NiRefObject_vftable;

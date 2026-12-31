@@ -224,11 +224,8 @@ extern "C" char DAT_14331da58[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Opaque_141576830_childResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141576830_childResult;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" void* DAT_143698bf0;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* NiObjectNET_SetName(void*, void*);  // 140eeac80
@@ -680,9 +677,7 @@ void BSLight::RemoveObject(void* child /* src: GUESS (low) */) {
 void BSLight::InitSDM() {
     SKD_FN(1415769d0);
     Str s;  // src: GUESS (low) (scratch string object for the "fence" literal)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSTriShape* newObj = (BSTriShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x160, 0, 0);  // src: GUESS (medium) (allocated 0x160-byte object)
+    BSTriShape* newObj = (BSTriShape*)MemoryManager::Instance().Allocate(0x160, 0, 0);  // src: GUESS (medium) (allocated 0x160-byte object)
     if (newObj)
         newObj = newObj->Construct_140ef2250();
     BSTriShape* cached = (BSTriShape*)BSLight_spGeomListFenceObject;  // src: GUESS (medium) (currently cached refcounted object)
@@ -784,9 +779,7 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
     // Take a reference on the node while it is wrapped.
     _InterlockedIncrement(&node->refCount);
     // One-time init of the memory manager singleton.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_141578590_wrapper* wrapper = (Struct_141578590_wrapper*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    Struct_141578590_wrapper* wrapper = (Struct_141578590_wrapper*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (wrapper) {
       wrapper->next = 0;
       wrapper->wrapper = 0;

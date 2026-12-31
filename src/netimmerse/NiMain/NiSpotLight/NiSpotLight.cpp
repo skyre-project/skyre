@@ -23,10 +23,7 @@ struct Struct_140f16370_pObject {
 static_assert(sizeof(Struct_140f16370_pObject) == 0x168, "Struct_140f16370_pObject layout");
 }
 extern "C" __declspec(thread) unsigned int tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4e6d8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int NiPointLight_CopyMembers(NiPointLight* self, char* pDest, void* kCloning);  // 140efe1a0
 extern "C" NiPointLight* NiPointLight_ctor(char* self);  // 140efe4e0
 namespace {
@@ -45,10 +42,7 @@ struct NiSpotLight_140f16000 {
     char pad[0x168];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}
@@ -197,9 +191,7 @@ NiSpotLight* NiSpotLight::DeletingDtor(unsigned int flags /* src: GUESS (medium)
 NiSpotLight* NiSpotLight::Create() {
     SKD_FN(140f163e0);
     TagScope_140f163e0 g(&tls_memContext, 0x3d);  // src: GUESS (medium) (RAII restore of the alloc tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSpotLight* light = (NiSpotLight*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x168, 0, 0);  // src: GUESS (medium) (newly allocated light)
+    NiSpotLight* light = (NiSpotLight*)MemoryManager::Instance().Allocate(0x168, 0, 0);  // src: GUESS (medium) (newly allocated light)
     if (light) {
         light->NiPointLight::Construct_140efe4e0();
         (*(void**)light) = NiSpotLight_vftable;

@@ -718,9 +718,7 @@ void MagicItem::Copy(TESForm* srcForm) {
     this->ClearEffects();
     // copy each entry of the source list into a freshly allocated 0x28-byte object
     for (unsigned i = 0; i < ((MagicItem*)srcForm)->effects.size; i++) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Rec* copiedEntry /* src: GUESS (medium) */ = (Rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+        Rec* copiedEntry /* src: GUESS (medium) */ = (Rec*)MemoryManager::Instance().Allocate(0x28, 0, false);
         if (copiedEntry)
             copiedEntry = Effect_Copy(copiedEntry, *(Rec**)(((char*)((MagicItem*)srcForm)->effects.data) + 8 * i));
         this->AddEffect((Effect*)copiedEntry);

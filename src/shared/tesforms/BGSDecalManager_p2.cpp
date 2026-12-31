@@ -117,8 +117,7 @@ struct TagScope_1401ff100 {
 };
 struct MMAlloc {
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     static void operator delete(void*) noexcept {}
 };
@@ -165,8 +164,7 @@ extern "C" void ProcessLists_AddTempEffect(ProcessLists* a, BSTempEffect* b);  /
 namespace {
 struct MMAlloc_140200700 {
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     static void operator delete(void*) noexcept {}
 };
@@ -228,9 +226,7 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
     obj->unk88 = 0;
     unsigned int* tlsSlot = (unsigned int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
     TagScope_1401feba0 tagGuard(tlsSlot, 0x23);  // thread tag held for the lazy-singleton section (src: GUESS (low))
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSShaderAccumulator* allocMem = (BSShaderAccumulator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x180, 0, 0);  // src: GUESS (low)
+    BSShaderAccumulator* allocMem = (BSShaderAccumulator*)MemoryManager::Instance().Allocate(0x180, 0, 0);  // src: GUESS (low)
     BSShaderAccumulator* newObj;  // src: GUESS (low)
     if (allocMem)
         newObj = allocMem->Construct(0x63);
@@ -244,9 +240,7 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             ((NiRefObject*)oldObj)->DeleteThis();
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiCamera* camMem = (NiCamera*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x188, 0, 0);  // src: GUESS (low)
+    NiCamera* camMem = (NiCamera*)MemoryManager::Instance().Allocate(0x188, 0, 0);  // src: GUESS (low)
     if (camMem)
         cameraRef = camMem->Construct();
     NiCamera* oldCam = obj->camera;  // src: GUESS (low)
@@ -386,9 +380,7 @@ BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* parent /* src: GUESS (med
     Struct_1401fee00* self /* src: GUESS (medium) */ = (Struct_1401fee00*)this;
     BGSDecalNode* obj;  // src: GUESS (medium)
     // one-time init guard for the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BGSDecalNode* memBlock = (BGSDecalNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x148, 0, false);  // src: GUESS (medium)
+    BGSDecalNode* memBlock = (BGSDecalNode*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
     if (memBlock)
         obj = (BGSDecalNode*)memBlock->Construct_140203170((void**)parent, flag);  // src: GUESS (low)
     else

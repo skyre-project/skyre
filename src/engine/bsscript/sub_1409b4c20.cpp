@@ -42,14 +42,11 @@ static_assert(sizeof(Struct_1409b4c20_slotOwner) == 0x20, "Struct_1409b4c20_slot
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p);  // 1409b9000
 extern "C" long long SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(void* self, int key, void* out);  // 1409b5ed0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 namespace {
@@ -84,9 +81,7 @@ extern "C" unsigned sub_1409b4c20(clib::SkyrimScript__FragmentSystem* self /* sr
         void* pending[3];  // src: GUESS (medium)
         pending[0] = 0;
         SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(self, key, &pending[0]);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1409b4c20_pair* pair = (Struct_1409b4c20_pair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        Struct_1409b4c20_pair* pair = (Struct_1409b4c20_pair*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         pending[2] = pair;
         volatile int* newRef;  // src: GUESS (medium)
         if (pair) {

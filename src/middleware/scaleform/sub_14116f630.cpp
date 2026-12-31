@@ -87,9 +87,6 @@ struct TagScope {
 };
 }
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, u64 size, unsigned align, bool aligned);  // 140cde250
 extern "C" GMemoryHeap* DAT_143275ae0;  // allocator object, vslot 0x50 = allocate(size, align)
 extern "C" char* DAT_14369b060;  // the manager singleton
 extern "C" char* DAT_14333bca8;  // mapper in use
@@ -123,9 +120,7 @@ extern "C" void* BSResourceNiBinaryStream_ctor_011e0(void* self, void* path, boo
 extern "C" void BSScaleformTranslator_AddTranslations(u64 translator, void* buf);  // 14117e640
 
 static inline void* heapAlloc(u64 size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 static inline void* mmAlloc(unsigned size) {

@@ -21,8 +21,6 @@ struct Struct_14082b620_self {
 static_assert(sizeof(Struct_14082b620_self) == 0x8, "Struct_14082b620_self layout");
 }
 extern "C" void EmptyFunction_2bff0();  // 14082bff0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // Clears per-entry slots of a 0x10-stride array at self+0x20 and frees it via the MM singleton.
 extern "C" void sub_14082b620(clib::BSTScatterTableBody* self) {
@@ -40,9 +38,7 @@ extern "C" void sub_14082b620(clib::BSTScatterTableBody* self) {
             } while (count);
             entries = (Struct_14082b620_entries*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(unsigned long long*)((Struct_14082b620_self*)self)->unk04 = 0;
         self->entries = 0;
         self->good = 0;

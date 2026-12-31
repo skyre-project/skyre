@@ -14,11 +14,8 @@ extern "C" void* NiObjectNET_dtor_eabc0(void* self);  // 140eeabc0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct NiObjectNET;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" void* vtbl_141a4c690[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObjectNET* NiObjectNET_ctor(NiObjectNET* self);  // 140eeb940
 extern "C" void NiProperty_CopyMembers(void* aw1, void* aw2, void* aw3);  // 140ef2650
 // 140ef2650
@@ -39,10 +36,7 @@ struct NiShadePropertyClone {
     char pad[0x28];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
@@ -87,9 +81,7 @@ NiObjectNET* NiShadeProperty::_SDMInit() {
     SKD_FN(140f0ef10);
     NiObjectNET* obj;  // src: GUESS (medium) newly allocated object
     NiObjectNET* prev;  // src: GUESS (medium) previous value of the global
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    obj = (NiObjectNET*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low)
+    obj = (NiObjectNET*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         (*(void**)obj) = NiShadeProperty_vftable;

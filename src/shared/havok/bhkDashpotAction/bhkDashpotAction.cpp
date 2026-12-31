@@ -38,14 +38,11 @@ extern "C" char DAT_141a90900[];
 extern "C" int DAT_143338a58;
 extern "C" __int64 bhkBinaryAction_dtor_eda80(bhkBinaryAction* p) throw(...);  // 1410eda80
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141865328[];
 extern "C" char vtbl_141a90450[];
 extern "C" char vtbl_141a90900[];
 extern "C" int DAT_143337a98;
 extern "C" int DAT_14333ace0;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -68,9 +65,7 @@ struct DashpotAction {
     void* field18;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -90,7 +85,6 @@ extern "C" __int64 bhkBinaryAction_CopyMembers(bhkBinaryAction*, bhkSerializable
 // sub_1410bd440: lazily allocates the 0x50-byte record at this+0x18 (TLS tag 0x31 scope), sets *out = (this+0x18 == 0).
 typedef unsigned long long u64;
 extern "C" unsigned DAT_14369a278;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_1410bd870(bhkRefObject* self, void* v);
 namespace {
 struct TagScope_1410bd440 {
@@ -251,9 +245,7 @@ bhkSerializable* bhkDashpotAction::GetOrCreateRecord(bool* outWasNull /* src: GU
     bhkSerializable* existing = this->serializable;  // src: GUESS (high)
     *outWasNull = (existing == nullptr);
     if (!existing) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         u64* record = heap->Allocate(0x50, 0x10);  // src: GUESS (medium)
         if (record) {
             record[0] = 0;
@@ -282,9 +274,7 @@ void bhkDashpotAction::KillCinfo(bool flag /* src: GUESS (medium) */) {
     if (flag) {
         bhkSerializable* serializable = this->serializable;
         if (serializable) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (heap from MemoryManager lookup)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (heap from MemoryManager lookup)
             heap->Deallocate((unsigned long long)serializable);
             this->serializable = nullptr;
         }
@@ -417,9 +407,7 @@ void bhkDashpotAction::Init_1410bd5b0(void* a2__p) {
 bhkDashpotAction* bhkDashpotAction::Create_1410bd1d0() {
     SKD_FN(1410bd1d0);
     TagScope_1410bd1d0 tag(0x31);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkDashpotAction* obj = (bhkDashpotAction*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    bhkDashpotAction* obj = (bhkDashpotAction*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();
         obj->serializable = nullptr;

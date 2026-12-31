@@ -33,11 +33,8 @@ struct Struct_140f68a10_entry {
 };
 static_assert(sizeof(Struct_140f68a10_entry) == 0x20, "Struct_140f68a10_entry layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long NiBlendInterpolator_CopyMembers(char* self, char* a2, char* a3);  // 140f5b7e0
 extern "C" void** NiBlendInterpolator_ctor_5ccf0(void** self);  // 140f5ccf0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a54e08;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
@@ -58,10 +55,7 @@ struct NiBlendFloatInterpolator_140f686d0 {
     int pad4C;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

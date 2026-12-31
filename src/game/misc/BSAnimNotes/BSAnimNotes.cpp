@@ -26,10 +26,7 @@ struct Struct_140f8aa00_obj {
 static_assert(sizeof(Struct_140f8aa00_obj) == 0x20, "Struct_140f8aa00_obj layout");
 }
 extern "C" void NiObject_LoadBinary();  // 140edc790
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct NiStream_140f8a900;
 extern "C" void NiObject_LinkObject();  // 140edc7a0
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
@@ -69,9 +66,7 @@ void* BSAnimNotes::LoadBinary_140f8a820(NiStream* arStream /* name src: FO4_PDB 
         size = 8ULL * (unsigned short)retval;
         if ((unsigned short)retval > 0x1FFFFFFFFFFFFFFULL)
             size = 0xFFFFFFFFFFFFFFFFULL;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        retval = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);  // src: GUESS (low)
+        retval = MemoryManager::Instance().Allocate(size, 0, 0);  // src: GUESS (low)
         this->noteA = retval;
     }
     i = 0;
@@ -183,9 +178,7 @@ BSAnimNotes* BSAnimNotes::DeletingDtor(unsigned int deleteFlags /* src: GUESS (m
                 ((PolymorphicObject*)el)->DeletingDtor(1);
         }
         Opaque_140f8abd0_noteArray* arr = (Opaque_140f8abd0_noteArray*)this->noteA;  // src: GUESS (medium) element array to free
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
+        MemoryManager::Instance().Deallocate(arr, 0);
     }
     if (deleteFlags & 1)
         operator_delete_sized(this, 0x20);
@@ -200,9 +193,7 @@ BSAnimNotes* BSAnimNotes::CreateObject() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     char* tagSlot = *(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768;  // src: GUESS (medium)
     TagScope tagGuard((unsigned*)tagSlot, 0x3F);  // src: GUESS (low)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSAnimNotes* obj = (BSAnimNotes*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    BSAnimNotes* obj = (BSAnimNotes*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     BSAnimNotes* result = obj;  // src: GUESS (medium)
     if (obj) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);

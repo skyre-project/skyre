@@ -197,14 +197,11 @@ struct TempStripsArray {
 extern "C" void* bhkShapeCollection_dtor_c9b50(bhkShape* self) throw(...);  // 1410c9b50
 extern "C" char DAT_141a84be8[];
 extern "C" int DAT_1433379a8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141826ec8[];
 extern "C" char vtbl_141a7faf0[];
 extern "C" char vtbl_141a84be8[];
 extern "C" int DAT_143337858;
 extern "C" int DAT_143338b50;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -229,9 +226,7 @@ struct bhkNiTriStripsShape_14108ac10 {
     uint32_t pad24;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -556,9 +551,7 @@ long long bhkNiTriStripsShape::Init(void* arg /* src: GUESS (low) */) {
     SKD_FN(14108aed0);
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     TagScope_14108aed0 ts((int*)&base->memContext);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    hkNiTriStripsShape* allocated = (hkNiTriStripsShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD0ULL, 0x10u, true);  // src: GUESS (medium)
+    hkNiTriStripsShape* allocated = (hkNiTriStripsShape*)MemoryManager::Instance().Allocate(0xD0ULL, 0x10u, true);  // src: GUESS (medium)
     void* constructed;  // src: GUESS (medium)
     if (allocated)
         constructed = bhkNiTriStripsShape_ctor((bhkNiTriStripsShape*)allocated, arg);
@@ -699,10 +692,8 @@ bhkNiTriStripsShape* bhkNiTriStripsShape::Create_14108ab20() {
     char* tebPtr = (char*)__readgsqword(0x58);  // src: GUESS (high) (TEB read from gs:[0x58])
     unsigned* tagSlot = (unsigned*)(*(char**)(tebPtr + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) (per-thread tag slot)
     TagScope_14108ab20 tagGuard(tagSlot, 0x35);  // src: GUESS (medium) (RAII restore of tag)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     bhkNiTriStripsShape* obj;  // src: GUESS (medium) (object being constructed)
-    bhkNiTriStripsShape* mem = (bhkNiTriStripsShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) (raw allocation)
+    bhkNiTriStripsShape* mem = (bhkNiTriStripsShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (raw allocation)
     obj = mem;
     if (mem) {
         obj->bhkRefObject::Construct();  // src: GUESS (low)
@@ -726,9 +717,7 @@ bhkNiTriStripsShape* bhkNiTriStripsShape::Create_14108ab20() {
 bhkNiTriStripsShape* bhkNiTriStripsShape::Create_14108b670() {
     SKD_FN(14108b670);
     TagScope_14108b670 tag((unsigned*)(((char**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)] + 0x768), 0x35);  // src: GUESS (medium) scoped TLS tag
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkShape* obj = (bhkShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) allocated shape object
+    bhkShape* obj = (bhkShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) allocated shape object
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         ((bhkNiTriStripsShape*)obj)->serializable = nullptr;

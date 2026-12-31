@@ -43,8 +43,6 @@ extern "C" ProcessLists* DAT_14219e570;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" SimpleAnimationGraphManagerHolder* SimpleAnimationGraphManagerHolder_ctor(char* self);  // 140556200
 namespace {
@@ -55,7 +53,6 @@ extern "C" ReferenceEffect* ReferenceEffect_ctor_db020(char* self, long long* ow
 extern "C" bool SummonCreatureEffect_GetBestSummonLocation(void* self, void* ref, void* outPos);  // 1405e3c70
 extern "C" char SummonPlacementEffect_Init(void* self);  // 1405e48e0
 extern "C" void ProcessLists_AddTempEffect(void* a, BSTempEffect* b);  // 140784ad0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 
 struct Obj_1405e31c0 {};
@@ -117,10 +114,7 @@ struct SummonPlacementEffect_1405e31c0 : Base1, Base2 {
     uint8_t pad99[7];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

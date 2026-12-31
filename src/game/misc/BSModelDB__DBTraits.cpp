@@ -49,7 +49,6 @@ namespace {
 struct RCObj;
 struct Node;
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" long long BSFixedString_length(char* const* self);
 extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* context);
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);
@@ -66,8 +65,6 @@ extern "C" void* DAT_1421a3780;
 extern "C" void* DAT_14331d7c0;
 extern "C" char* DAT_14331f590;
 extern "C" unsigned int _tls_index;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct RCObj {
     Struct_140fc86e0_vtbl* vtbl;
@@ -81,9 +78,7 @@ struct Node {
     char pad[0x128 - 0x10];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p) noexcept {

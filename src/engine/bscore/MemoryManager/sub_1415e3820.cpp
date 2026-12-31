@@ -4,8 +4,6 @@
 
 // Opaque_1415e3820_interfaceRes: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415e3820_interfaceRes;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSResource_RegisterArchive(const char*, void*, void*);  // 140ecf2e0
 extern "C" void* LoadMarketplaceResource(int, const char*, void*);  // 140126900
 extern "C" void FormatString_27190(void*, const char*, int);  // 140127190
@@ -30,8 +28,7 @@ struct Str {
     }
     ~Str() {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+            MemoryManager::Instance().Deallocate(p, 0);
             p = 0;
         }
     }

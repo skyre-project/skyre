@@ -6,7 +6,6 @@
 #include <new>
 #include "global_names.h"  // global names
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void* bnet_Buffer_Close_6dff0(void** self);  // 14126dff0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
@@ -20,8 +19,6 @@ extern "C" void* sub_1412e2ad0(void* out_ret, void* client, void* req, void* cb)
 extern "C" char vtbl_141ad1848[];
 extern "C" char vtbl_141ad5758[];
 extern "C" char vtbl_141ad5838[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -136,10 +133,7 @@ StdFuncGuard:
 
         resultId = ret.v17;
         if (resultId != 0xFFFFFFFFFFFFFFFFULL) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            void** reqBlock = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            void** reqBlock = (void**)MemoryManager::Instance().Allocate(0x88, 0, false);
             if (reqBlock) {
                 BSAsyncRequestBase_ctor(reqBlock, &ret);
                 *reqBlock = vtbl_141ad1848;

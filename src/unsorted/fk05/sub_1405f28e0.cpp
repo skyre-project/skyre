@@ -23,11 +23,8 @@ struct Opaque_1405f28e0_v;
 // Opaque_1405f2830_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405f2830_arg;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSSimpleList_Clear_f2830(char* self, void (*cb)(void*, void*), Opaque_1405f2830_arg* arg);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
 namespace {
@@ -36,10 +33,7 @@ struct ListNode {
     ListNode* next;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* p) noexcept {

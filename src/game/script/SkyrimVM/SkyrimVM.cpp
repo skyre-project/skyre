@@ -1084,8 +1084,6 @@ extern "C" char* BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor(char* sel
 extern "C" char* sub_1409ebfe0(char* self, unsigned count);
 extern "C" void sub_1409f3890(char* self, long long target);
 extern "C" long long SkyrimScript_BindSkyrimToScript(void* a1);  // 140a325a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void sub_140ce8350(char* self, int interval);
@@ -1101,8 +1099,6 @@ extern "C" unsigned int DAT_1420bcad0;
 extern "C" unsigned char DAT_1420bcae8;
 extern "C" unsigned int DAT_143275610;
 extern "C" unsigned char DAT_1420bcb00;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" float DAT_1420bca88;
 extern "C" float DAT_1420bca70;
 extern "C" float DAT_1420bca58;
@@ -2077,9 +2073,7 @@ struct EventCallbackAdapter {
     void* unk20;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -2774,9 +2768,7 @@ char* SkyrimVM::Construct() {
             (__int64)&self->vtables.stackCallbackSaveInterface,
             (__int64)activeProfiler,
             (__int64)savePatcher)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        SkyrimScript__Store* newStore = (SkyrimScript__Store*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+        SkyrimScript__Store* newStore = (SkyrimScript__Store*)MemoryManager::Instance().Allocate(0x40, 0, false);
         SkyrimScript__Store* storeRef = newStore;
         if (newStore) {
             newStore->_refCount = 0;
@@ -3128,9 +3120,7 @@ char SkyrimVM::LoadStackCallback(BSMemStorage* source /* src: GUESS (low) */, vo
     if (!stateCopy)
         return 1;
     // Lazily initialise the VM-side singleton once before first use.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    adapter = (_A0x025735f6__EventCallbackAdapter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    adapter = (_A0x025735f6__EventCallbackAdapter*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     adapterRef[0] = adapter;
     if (adapter) {
         // Adapter layout: +0 vtable, +8 refcount, +0x10 owner (points into SkyrimVM at +0x3A0), +0x18/+0x20 held refs.
@@ -3500,9 +3490,7 @@ bool SkyrimVM::GetOrCreateScriptLogger(const char** key /* src: GUESS (medium) *
         int savedTls = *tlsSlot;  // src: GUESS (medium)
         int tlsValueCopy = *tlsSlot;  // src: GUESS (low)
         *tlsSlot = 0x14;
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        SkyrimScript__Logger* created = (SkyrimScript__Logger*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);  // src: GUESS (medium)
+        SkyrimScript__Logger* created = (SkyrimScript__Logger*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium)
         SkyrimScript__Logger* createdPtr = created;  // src: GUESS (medium)
         SkyrimScript__Logger* createdOut = created;  // src: GUESS (low)
         if (created) {
@@ -4463,9 +4451,7 @@ long long SkyrimVM::ProcessEvent(unsigned* req /* src: GUESS (low) */) {
     *threadCounter = 0x14;
     held = 0;
     if (*(void**)req) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        allocated = (_A0x025735f6__EventCallbackAdapter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+        allocated = (_A0x025735f6__EventCallbackAdapter*)MemoryManager::Instance().Allocate(0x28, 0, false);
         newRef = allocated;
         dispatchArgs[0] = allocated;
         if (allocated) {
@@ -5007,9 +4993,7 @@ long long SkyrimVM::FindOrInsertEntry(void* keyOwner /* src: GUESS (medium) */, 
         goto LABEL_39;
     }
 LABEL_21:
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    created = (Struct_1409e3d70_created*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    created = (Struct_1409e3d70_created*)MemoryManager::Instance().Allocate(0x20, 0, 0);
     newRef = (char*)created;
     if (created) {
         created->refCount = 0;

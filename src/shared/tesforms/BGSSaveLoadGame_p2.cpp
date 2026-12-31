@@ -203,8 +203,6 @@ static_assert(sizeof(Struct_140614f40_self) == 0x68, "Struct_140614f40_self layo
 extern "C" void BSTScatterTable_NoOpFunctor(void* a, void* b);  // 140294250
 extern "C" int BGSSaveLoadFormIDMap_AddFormID(FormIdNumericIndex* self, int key);  // 140614cf0
 extern "C" long long NiBinaryStream_Read(NiBinaryStream* self, void* buf, unsigned n);  // 140614170
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" char* BSTArrayHeapAllocator_ctor(void* heapAlloc);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* base);  // 140ce0970
@@ -215,7 +213,6 @@ extern "C" void* BGSSaveLoadQueuedSubBufferMap_ctor(void* p);  // 1406388c0
 extern "C" char* BGSSaveLoadHistory_ctor(void* p);  // 14061f740
 struct MemoryManager;
 extern "C" void* BGSSaveLoadChangesMap_ctor(void* p);  // 140613000
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_1420b52dc[];
 extern "C" char DAT_14207b65c[];
 // Opaque_140615400_owned: an object the code only passes on; src: SHAPE (class not known)
@@ -655,9 +652,7 @@ long long BGSSaveLoadGame::LoadPluginList(BSSaveDataSystemUtilityFile* stream /*
             } while (count);
             entry = (Struct_140614f40_entry*)self->formIDToIndexEntries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, 0);
+        MemoryManager::Instance().Deallocate(entry, 0);
         self->formIDToIndexEntries = 0;
     }
     *(void**)&self->formIDToIndexCapacity = 0;  // src: GUESS (confidence: medium) (read off the code: member FormIdNumericIndex)
@@ -676,9 +671,7 @@ long long BGSSaveLoadGame::LoadPluginList(BSSaveDataSystemUtilityFile* stream /*
             } while (count);
             entry = (Struct_140614f40_entry*)self->indexToFormIDEntries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, 0);
+        MemoryManager::Instance().Deallocate(entry, 0);
         self->indexToFormIDEntries = 0;
     }
     *(void**)&self->indexToFormIDCapacity = 0;
@@ -743,8 +736,7 @@ BGSSaveLoadGame* BGSSaveLoadGame::Construct_140615280() {
     self->currentMinorVersion = 0xff;
     self->hasPluginMismatch = 0;
     self->globalFlags = 1;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGSSaveLoadChangesMap* block = (BGSSaveLoadChangesMap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (raw allocation from MemoryManager::GetThreadScrapHeap)
+    BGSSaveLoadChangesMap* block = (BGSSaveLoadChangesMap*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (raw allocation from MemoryManager::GetThreadScrapHeap)
     void* changedTable = 0;  // src: GUESS (medium) (0x38-byte changed-form table, built only if alloc succeeded)
     if (block) changedTable = BGSSaveLoadChangesMap_ctor(block);
     self->changesMap = (BGSSaveLoadChangesMap*)changedTable;

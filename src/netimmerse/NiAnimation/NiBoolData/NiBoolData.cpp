@@ -48,10 +48,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiObject* NiObject_ctor(NiObject* self);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct TagScope {
     unsigned* slot;
@@ -197,9 +194,7 @@ NiBoolData* NiBoolData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (med
 NiBoolData* NiBoolData::CreateObject() {
     SKD_FN(140f750c0);
     TagScope tag(&tls_memContext);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBoolData* obj = (NiBoolData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    NiBoolData* obj = (NiBoolData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (obj) {
         NiObject_ctor(obj);  // src: GUESS (low)
         (*(void**)obj) = NiBoolData_vftable;

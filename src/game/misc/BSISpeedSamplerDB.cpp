@@ -53,14 +53,11 @@ extern "C" char DAT_1420c5cb8[];
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_143204670;
 extern "C" void* DAT_14326fb98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(dllimport) int atoi(const char*);
 extern "C" char BSTScatterTable_InsertOrAssign_ddb40(Map* a1, long long* a2, volatile long** a3, void* a4);  // 140bddb40
 extern "C" void BSTArrayHolder_Release(Holder* h);  // 140bde200
 extern "C" Rec* sub_140c42530(void* self);
 extern "C" void sub_140c42590(void* self, void* stream);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20

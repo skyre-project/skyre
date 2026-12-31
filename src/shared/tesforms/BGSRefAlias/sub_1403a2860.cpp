@@ -37,8 +37,6 @@ static_assert(sizeof(Struct_1403a2860_self) == 0x28, "Struct_1403a2860_self layo
 }
 
 extern "C" void EmptyFunction_a2f60(void*, void*);  // 1403a2f60
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1403a2860(Struct_1403a2860_self* self) {
     try {
@@ -59,10 +57,8 @@ extern "C" void sub_1403a2860(Struct_1403a2860_self* self) {
                 entries = (Struct_1403a2860_entries*)self->entries;
             }
             // one-time init of the memory manager before freeing the array (MemoryManager::OneTimeInit)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // MemoryManager::Deallocate(entries)
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+            MemoryManager::Instance().Deallocate(entries, false);
             *(uint64_t*)&self->capacity = 0;
             self->entries = 0;
             self->unk0C = 0;

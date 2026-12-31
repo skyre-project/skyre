@@ -80,9 +80,6 @@ static_assert(sizeof(Struct_1408bfef0_source) == 0x138, "Struct_1408bfef0_source
 }
 extern "C" void CombatPath_dtor_d8c20(void* self) throw(...);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
@@ -236,9 +233,7 @@ void* CombatPathT_Generic_ExitWater_Standard_None::CreateCombatPathingRequest() 
     SKD_FN(1408bfdf0);
     CombatPathingRequestGeneric* newRequest;  // src: GUESS (medium)
     void* oldRequest;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    newRequest = (CombatPathingRequestGeneric*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);  // src: GUESS (low)
+    newRequest = (CombatPathingRequestGeneric*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (low)
     if (newRequest) {
         newRequest->Construct();  // src: GUESS (low)
         *(void**)newRequest = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyExitWater_Comba_vftable;
@@ -267,9 +262,7 @@ void* CombatPathT_Generic_ExitWater_Standard_None::CreateCombatPathingRequest() 
 // Lazy-inits a 0x140-byte combat pathing request, copies state from this->+0x38, and swaps the refcounted pointer there.
 void* CombatPathT_Generic_ExitWater_Standard_None::CopyCombatPathingRequest() {
     SKD_FN(1408bfef0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1408bfef0_request* request = (Struct_1408bfef0_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);  // src: GUESS (medium)
+    Struct_1408bfef0_request* request = (Struct_1408bfef0_request*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (medium)
     if (request) {
         Struct_1408bfef0_source* source = (Struct_1408bfef0_source*)this->request;  // src: GUESS (medium)
         CombatPathingRequest_ctor_87c50(request, source);  // src: GUESS (low)

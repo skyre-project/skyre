@@ -45,7 +45,6 @@ struct IAllocatorFunctor {
 extern "C" void CombatCoverReservation_ReserveCoverSegment(void* self, void* a2, unsigned int index, float width) throw(...);  // 140811ed0
 extern "C" char BSTHashMap_Insert_12900(void* a1, void* a2, void* a3) throw(...);  // 140812900
 extern "C" CombatCoverLocation* CombatCoverLocation_ctor(void* self, const void* a2, const void* segment, float radius) throw(...);  // 140814900
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned) throw(...);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 extern "C" void BSReadWriteLock_LockForWrite(void* lock) throw(...);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock) throw(...);  // 140ce3520
@@ -53,8 +52,6 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_1420a24a0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct WriteGuard {
@@ -80,9 +77,7 @@ struct FunctorGuard : IAllocatorFunctor {
 struct Obj70 {
     char pad[0x70];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Obj70(char* a2) {
@@ -93,9 +88,7 @@ struct Obj70 {
 struct ObjA0 {
     char pad[0xA0];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ObjA0(char* a2, char* a3, float a4) {

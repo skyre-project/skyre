@@ -21,15 +21,12 @@ struct Struct_1405048a0_owner {
 static_assert(sizeof(Struct_1405048a0_owner) == 0x20, "Struct_1405048a0_owner layout");
 }
 extern "C" char DAT_1417eedc8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_14331d7c0;
 struct Stream;
 struct BSResourceNiBinaryStream;
 struct MemoryManager;
 extern "C" void BSStream_dtor_9b3a0(void* self);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiStream* NiStream_ctor(void* p);
 extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);
 // 140f012f0
@@ -64,9 +61,7 @@ void BGSBtoDB__DBTraits::Create(void** streamSource /* src: GUESS (low) */, long
     BSResource_WaitForStreamReady(((Struct_1405048a0_owner*)owner)->diffuse, true);
     BSResource_WaitForStreamReady(((Struct_1405048a0_owner*)owner)->normal, true);
     if (((BSStream*)((NiStream*)stateBlock))->Load_140fd1530((const char*)path, (void**)resStream)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSDistantObjectBlock* mem = (BGSDistantObjectBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        BGSDistantObjectBlock* mem = (BGSDistantObjectBlock*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (mem)
             block = mem->Ctor((Opaque_140505220_terrainNode*)(*owner), (NiStream*)stateBlock);
         *outResult = (long long)block;

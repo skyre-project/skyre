@@ -190,8 +190,6 @@ extern "C" char DAT_14331c480[];
 extern "C" char DAT_14331c490[];
 extern "C" int DAT_14331c4a0;
 extern "C" float DAT_141b5be28;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 __forceinline void* vcall380(char* o) {
     return ((TESObjectREFR*)o)->Get3D2();  // class: GUESS (confidence: medium) (read, not recorded)
@@ -540,9 +538,7 @@ bool TESObjectBOOK::Activate(TESObjectREFR* targetRef__p /* src: GUESS (high) */
         BookMenu_OpenBookMenu(&queryResult, &targetRef->extraList, targetRef, this, targetPosition, queryRecord, fallbackRadius, true);
         long long resultPtr = queryResult;  // src: GUESS (medium)
         if (resultPtr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)resultPtr, false);
+            MemoryManager::Instance().Deallocate((void*)resultPtr, false);
         }
     } else {
         if ((char)this->data_110.flags & 2)
@@ -675,8 +671,7 @@ LABEL_18:
     }
 LABEL_33:
     if (msgText) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(msgText, false);
+        MemoryManager::Instance().Deallocate(msgText, false);
     }
     return learned;  // src: GUESS (low)
 }

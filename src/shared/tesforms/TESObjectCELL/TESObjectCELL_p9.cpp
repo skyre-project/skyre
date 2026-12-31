@@ -43,14 +43,11 @@ static_assert(sizeof(Struct_1402bb2d0_iter) == 0x10, "Struct_1402bb2d0_iter layo
 }
 
 extern "C" char DAT_1431df1f8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141824090[];
 extern "C" void BSReadWriteLock_LockForRead(void*);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void*);  // 140ce3510
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSRecursiveLock_Unlock_cbef0(TESObjectCELL*);  // 1402cbef0
 namespace {
 struct TagScopeP {
@@ -115,8 +112,7 @@ void TESObjectCELL::SetLowestProcessToMiddleLow(bool inc /* src: GUESS (high) tr
         entry = (ExtraProcessMiddleLow*)extraMap->GetComponentByTypeId(9);
     }
     if (!entry && inc) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        entry = (ExtraProcessMiddleLow*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        entry = (ExtraProcessMiddleLow*)MemoryManager::Instance().Allocate(0x18, 0, 0);
         if (entry) {
             entry->next = 0;
             ((long long*)entry)[0] = (long long)ExtraProcessMiddleLow_vftable;

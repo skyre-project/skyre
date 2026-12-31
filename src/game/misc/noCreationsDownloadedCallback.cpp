@@ -41,7 +41,6 @@ static_assert(sizeof(Struct_140606ec0_slot) == 0x18, "Struct_140606ec0_slot layo
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void MarketplaceMenu_StartForMissingContent(void* a1);  // 14057ebe0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -64,8 +63,6 @@ extern "C" void* DAT_1431dff98;
 extern "C" char* DAT_1431e0120;
 extern "C" int DAT_1431e0128;
 extern "C" char DAT_143220800[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
@@ -78,10 +75,7 @@ struct QueueEntry {
     unsigned char pad19[7];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p, size_t sz) noexcept {

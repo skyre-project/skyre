@@ -114,7 +114,6 @@ struct Struct_140f51570_rtti {
 };
 static_assert(sizeof(Struct_140f51570_rtti) == 0x10, "Struct_140f51570_rtti layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" Struct_140f6a250* BSAnimNoteListener_ctor(Struct_140f6a250* p);
 extern "C" char DAT_141a51d70[];
@@ -122,8 +121,6 @@ extern "C" char DAT_141a51d60[];
 extern "C" char DAT_141a4ab00[];
 extern "C" char DAT_1420cf20c[];
 extern "C" char DAT_1420cf08c[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct HomeGuard {
     char* p;
@@ -602,9 +599,7 @@ NiControllerManager* NiControllerManager::Construct(NiObjectNET* target /* src: 
     this->tempBlendSeqs.unk08 = 0;
     this->objectPalette = nullptr;
     this->NiTimeController::SetTarget(target);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiDefaultAVObjectPalette* paletteMem = (NiDefaultAVObjectPalette*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (low)
+    NiDefaultAVObjectPalette* paletteMem = (NiDefaultAVObjectPalette*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (low)
     NiDefaultAVObjectPalette* palette = paletteMem;  // src: GUESS (medium) NiAVObjectPalette stored to +0xC0
     slot = palette;
     if (paletteMem) {
@@ -621,9 +616,7 @@ NiControllerManager* NiControllerManager::Construct(NiObjectNET* target /* src: 
         palette->paletteMap.free = capacity;
         palette->paletteMap.good = capacity;
         palette->paletteMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiAVObjectPaletteEntry* seqTable = (NiAVObjectPaletteEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * capacity, 0, 0);  // src: GUESS (medium) 0x18-byte entries
+        NiAVObjectPaletteEntry* seqTable = (NiAVObjectPaletteEntry*)MemoryManager::Instance().Allocate(0x18ULL * capacity, 0, 0);  // src: GUESS (medium) 0x18-byte entries
         palette->paletteMap.entries = seqTable;
         if (seqTable) {
             int count = palette->paletteMap.capacity;  // src: GUESS (medium) entry count
@@ -649,9 +642,7 @@ NiControllerManager* NiControllerManager::Construct(NiObjectNET* target /* src: 
         if (oldPalette && _InterlockedExchangeAdd((volatile long*)((char*)oldPalette + 8), -1) == 1)
             oldPalette->DeleteThis();
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f6a250* listenerMem = (Struct_140f6a250*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+    Struct_140f6a250* listenerMem = (Struct_140f6a250*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
     if (listenerMem)
         listener = BSAnimNoteListener_ctor(listenerMem);  // src: GUESS (low)
     *(void**)&this->listener = listener;
@@ -1305,9 +1296,7 @@ NiControllerManager* NiControllerManager::CreateObject() {
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high) (TEB thread-local storage pointer)
     Struct_140f4f9e0_base* base = (Struct_140f4f9e0_base*)*(char**)(tls + (unsigned)g_tls_index * 8);  // src: GUESS (medium) (this thread's TLS block)
     TagScope scope((int*)&base->memContext);  // src: GUESS (high) (RAII restore of tag at +0x768)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiControllerManager* result = (NiControllerManager*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xC8u, 0, false);  // src: GUESS (medium) (allocated object pointer) [retyped result -> NiControllerManager: GUESS (confidence: low), read off the code]
+    NiControllerManager* result = (NiControllerManager*)MemoryManager::Instance().Allocate(0xC8u, 0, false);  // src: GUESS (medium) (allocated object pointer) [retyped result -> NiControllerManager: GUESS (confidence: low), read off the code]
     if (result)
         result = NiControllerManager_ctor_52a70(result);
     return result;

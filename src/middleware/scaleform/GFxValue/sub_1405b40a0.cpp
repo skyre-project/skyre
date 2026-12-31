@@ -11,14 +11,11 @@
 // sub_1405b40a0: builds a ModManager DeleteMod confirm-callback object, swaps it into a holder at +0x40, returns sub_140962a90(holder).
 struct BSStr;
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418f4980[];
 extern "C" void* DAT_1420ae828;
 extern "C" void* DAT_1420abca8;
 extern "C" void* DAT_1420abc90;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
@@ -26,9 +23,7 @@ extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 14
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 
 extern "C" unsigned int sub_1405b40a0(Struct_140571400* movieObject /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     MessageBoxData* messageBoxData;
     if (memory)
         messageBoxData = (MessageBoxData*)MessageBoxData_ctor_821b0((void**)memory);
@@ -38,9 +33,7 @@ extern "C" unsigned int sub_1405b40a0(Struct_140571400* movieObject /* src: GUES
     BSTArray_AppendStringSlot((long long*)&messageBoxData->buttonText, sNo);
     BSTArray_AppendStringSlot((long long*)&messageBoxData->buttonText, sYes);
     messageBoxData->warningType = 0x19;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ModManager__DeleteMod_ConfirmCallback* modConfirmCallback = (ModManager__DeleteMod_ConfirmCallback*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    ModManager__DeleteMod_ConfirmCallback* modConfirmCallback = (ModManager__DeleteMod_ConfirmCallback*)MemoryManager::Instance().Allocate(0x28, 0, false);
     if (modConfirmCallback) {
         modConfirmCallback->_refCount = 0;
         *(void**)modConfirmCallback = ModManager_DeleteMod_ConfirmCallback_vftable;

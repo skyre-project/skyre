@@ -6,8 +6,6 @@
 #include <intrin.h>
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420bc9fc[];
 extern "C" char DAT_1420bc9ec[];
 
@@ -36,7 +34,6 @@ struct Struct_1409b5d90_out {
 static_assert(sizeof(Struct_1409b5d90_out) == 0x8, "Struct_1409b5d90_out layout");
 }
 extern "C" void* crt_memset(void* dst, int val, unsigned long long n);  // 1415a97f8
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" long long sub_1409b5d90(Struct_1409b5d90_self* self /* src: GUESS (high) */, int id /* src: GUESS (medium) */, Struct_1409b5d90_out* out /* src: GUESS (medium) */) {
     long long result;
@@ -54,9 +51,7 @@ extern "C" long long sub_1409b5d90(Struct_1409b5d90_self* self /* src: GUESS (hi
         tlsSlot = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
         savedTls = *tlsSlot;
         *tlsSlot = 0x18;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1409b5d90* alloc = (Struct_1409b5d90*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (low)
+        Struct_1409b5d90* alloc = (Struct_1409b5d90*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (low)
         obj = alloc;
         objRef = alloc;
         if (alloc) {

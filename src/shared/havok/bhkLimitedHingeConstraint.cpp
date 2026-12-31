@@ -33,15 +33,12 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_141a82c38[];
 extern "C" int DAT_143337a20;
 extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143337a68;
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_bhkConstraint_vftable.h"
 extern "C" char DAT_141864f78[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, void** obj, void* ctx);  // 141091ca0
@@ -58,7 +55,6 @@ struct TagScope {
 };
 }
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* p);  // 141092320
 extern "C" char DAT_141a82c08[];
 extern "C" __declspec(thread) int tls_memContext;
@@ -141,9 +137,7 @@ void* bhkLimitedHingeConstraint::CreateHavokConstraint(void* ctx /* src: GUESS (
     hkpConstraintInstance* refObj;  // src: GUESS (low) referencedObject
     void** serial;  // src: GUESS (low) serializable fallback
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    mem = (bhkRefObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    mem = (bhkRefObject*)MemoryManager::Instance().Allocate(0x20, 0, 0);
     allocPtr = mem;
     if (mem) {
         mem->Construct();
@@ -192,9 +186,7 @@ __int64 bhkLimitedHingeConstraint::GetOrCreateCinfo(bool* outIsNull /* src: GUES
     u64 existing = (u64)this->serializable;  // src: GUESS (medium) serializable pointer bits
     *outIsNull = (existing == 0);
     if (!existing) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) allocator heap
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) allocator heap
         u64* cinfo = heap->Allocate(0x28, 0x10);  // src: GUESS (medium) new Cinfo block
         ((Struct_14108faa0_cinfo*)cinfo)->unk08 = 0;
         ((Struct_14108faa0_cinfo*)cinfo)->unk10 = 1;
@@ -224,9 +216,7 @@ void bhkLimitedHingeConstraint::ReleaseSerializableData(char flag /* src: GUESS 
             // the object's vtable-carrying header sits 8 bytes before the stored pointer
             char* block = serializableObj - 8;  // src: GUESS (medium)
             ((PolymorphicObject*)block)->DeletingDtor(0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate((unsigned long long)block);
             this->serializable = nullptr;
         }
@@ -241,9 +231,7 @@ void bhkLimitedHingeConstraint::ReleaseSerializableData(char flag /* src: GUESS 
 bhkLimitedHingeConstraint* bhkLimitedHingeConstraint::Create_14108fc60() {
     SKD_FN(14108fc60);
     TagScope_14108fc60 tag(0x32);  // src: GUESS (medium) allocation tag scope, restores previous tag on exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkLimitedHingeConstraint* obj = (bhkLimitedHingeConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) newly allocated object
+    bhkLimitedHingeConstraint* obj = (bhkLimitedHingeConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) newly allocated object
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         obj->serializable = 0;

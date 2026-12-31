@@ -214,8 +214,6 @@ extern "C" void* DAT_1420d1f60;
 extern "C" char* DAT_1420d1f70;
 extern "C" DWORD DAT_14325a844;
 extern "C" char DAT_1433377f8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" Node1402fa190* bhkCollisionObject_func(char* self);
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
@@ -227,7 +225,6 @@ extern "C" void* hkaRagdollRigidBodyController_ctor(void* self, void* ragdoll); 
 extern "C" int hkaSkeletonUtils_findBoneWithName(Struct_140bf2450* self, const char* item, int (*predicate)(void*, void*));
 extern "C" void hkaSkeletonMapperData_ctor(char* self);  // 140c45020
 extern "C" void hkaSkeletonMapperData_dtor(char* self);  // 140c45090
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** self);  // 140eb1100
@@ -890,9 +887,7 @@ unsigned int bhkRagdollController::Init(NiNode* ownerNode /* src: GUESS (medium)
 
 not_found:
     if (!*shareDataPtr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void** raw = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+        void** raw = (void**)MemoryManager::Instance().Allocate(0x40, 0, false);
         volatile long* newShare = (volatile long*)raw;
         if (raw) {
             NiObject_ctor(raw);

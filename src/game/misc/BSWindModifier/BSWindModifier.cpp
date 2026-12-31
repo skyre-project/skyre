@@ -14,9 +14,6 @@
 #include "types/NiPSysData.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a6b2d8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct NiCloningProcess;
@@ -42,9 +39,7 @@ extern "C" float DAT_14332de18;
 NiObject* BSWindModifier::CreateClone(void* cloning__p /* src: GUESS (low) */) {
     SKD_FN(140fd8af0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSWindModifier* mem = (BSWindModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    BSWindModifier* mem = (BSWindModifier*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     BSWindModifier* clone = mem;  // src: GUESS (medium)
     if (mem) {
         mem->Construct_140fa12b0();
@@ -137,9 +132,7 @@ unsigned int BSWindModifier::CopyMembers_140fd8ba0(void* apDest__p, NiCloningPro
 // static
 BSWindModifier* BSWindModifier::CreateObject() {
     SKD_FN(140fd8d00);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSWindModifier* modifier = (BSWindModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+    BSWindModifier* modifier = (BSWindModifier*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     if (!modifier)
         return nullptr;
     modifier->Construct_140fa12b0();  // NiPSysModifier base ctor
@@ -192,9 +185,7 @@ bool BSWindModifier::Update_140fd8e40(float currentTime /* src: GUESS (medium) *
 BSWindModifier* BSWindModifier::Create() {
     SKD_FN(140fd8ed0);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        NiPSysModifier* mem = (NiPSysModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        NiPSysModifier* mem = (NiPSysModifier*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (!mem)
             return nullptr;
         BSWindModifier* obj = (BSWindModifier*)mem;  // src: GUESS (medium) (object at allocation)

@@ -58,9 +58,6 @@ struct Struct_140407350_self {
 };
 static_assert(sizeof(Struct_140407350_self) == 0x30, "Struct_140407350_self layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140407350(Struct_140407350_self* self /* src: GUESS (medium) */) {
     int flaggedCount = 0;  // src: GUESS (medium)
@@ -73,10 +70,8 @@ extern "C" void sub_140407350(Struct_140407350_self* self /* src: GUESS (medium)
                 offset += 8;
             } else {
                 // allocate a list node holding this entry, then append it to the list
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 // MemoryManager::GetThreadScrapHeap: 8-byte node allocation
-                Struct_140407350_node* node = (Struct_140407350_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (medium)
+                Struct_140407350_node* node = (Struct_140407350_node*)MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (medium)
                 node->unk04 = 2;
                 node->unk00 = *(int*)((char*)self->entries + offset);
                 Struct_140407350_listNode* listNode = (Struct_140407350_listNode*)(*(void* (**)(void*))(self->listAllocator)->unk08)(&self->listAllocator);  // src: GUESS (medium)

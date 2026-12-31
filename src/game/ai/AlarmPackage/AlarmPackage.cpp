@@ -66,12 +66,9 @@ extern "C" void BSSimpleList_RemoveAll_7f600(char* self, void (*fn)(void*, void*
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void TESForm_Copy();  // 1401e6920
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_14210d248[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" short ProcessLists_GetCrimeIndex(void* g, int c, void* crimeItem);  // 140782870
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" void* ProcessLists_GetCrimeByIndex(void* p, int c, unsigned short w);  // 1407828c0
@@ -214,9 +211,7 @@ long long AlarmPackage::Copy(void* other /* src: GUESS (medium) */) {
                 if (!result)
                     break;
                 if (this->crimes) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    Struct_1407b7fa0_newNode* rawMem = (Struct_1407b7fa0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                    Struct_1407b7fa0_newNode* rawMem = (Struct_1407b7fa0_newNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                     Struct_1407b7fa0_newNode* newNode = rawMem;  // src: GUESS (low)
                     if (rawMem) {
                         newNode->crimes = this->crimes;
@@ -284,9 +279,7 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* stream /* src: GUESS (medium) */)
             if (node) {
                 if (this->crimes) {
                     // Lazily initialise the global pool before the first allocation.
-                    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                    AlarmEntryNode* newNode = (AlarmEntryNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                    AlarmEntryNode* newNode = (AlarmEntryNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                     slot = newNode;
                     if (newNode) {
                         newNode->crime = (void*)this->crimes;

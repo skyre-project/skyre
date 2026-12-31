@@ -27,8 +27,6 @@ extern "C" unsigned long long DAT_1420db6e0;
 extern "C" unsigned long long DAT_1420db6e8;
 extern "C" char* DAT_14369ad70;
 extern "C" char* DAT_14369ad78;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 
 extern "C" bool sub_1415c23c0(long long* dst /* src: GUESS (medium) */, Struct_1415c23c0_outHandles* outHandles /* src: GUESS (medium) */) {
@@ -58,9 +56,7 @@ extern "C" bool sub_1415c23c0(long long* dst /* src: GUESS (medium) */, Struct_1
             unsigned long long handle = FindMarketplaceItem(&nameData);  // src: GUESS (medium)
             Opaque_1415c23c0_tmpData* tmpData = (Opaque_1415c23c0_tmpData*)nameData;  // src: GUESS (medium)
             if (tmpData) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(tmpData, false);
+                MemoryManager::Instance().Deallocate(tmpData, false);
                 nameData = nullptr;
             }
             unsigned long long handleCopy = handle;  // src: GUESS (medium)

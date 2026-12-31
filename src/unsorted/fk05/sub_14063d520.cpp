@@ -48,7 +48,6 @@ static_assert(sizeof(Struct_14063d520_a1) == 0x110, "Struct_14063d520_a1 layout"
 extern "C" bool BSTScatterTable_Insert_3c320(void* a1, const void* a2, void* a3, void* a4);  // 14063c320
 extern "C" void* BSTSmartPointer_assign_3cb50(void* slot, void* newObj);  // 14063cb50
 extern "C" char* AppResourceCaching_Manager_UpcasePath(void* a1, void* dest, void* src);  // 14063e370
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* data, unsigned int len);  // 140ce2510
 extern "C" void BSResource_CacheArchiveOp_Create(void* a1, void* a2, const char* a3);  // 140ec63e0
 extern "C" long long BSResource_SkipPrefix_cdfc0(const char* a1, const char* a2);  // 140ecdfc0
@@ -57,8 +56,6 @@ extern "C" unsigned int BSResource_QPathSeparator();  // 140ed79c0
 extern "C" void* BSResource_CacheDrive_Task_ctor(BSResource__CacheDrive__Task* self, void* owner);  // 140ed84b0
 extern "C" void BSResource_CacheDrive_Task_AddOp(char* self, char** entry, int index, __int64 aw4);  // 140ed9300
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -95,9 +92,7 @@ struct StreamGuard {
 struct AllocObj {
     char pad[0x40];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AllocObj() {

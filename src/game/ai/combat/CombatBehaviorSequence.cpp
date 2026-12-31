@@ -9,13 +9,10 @@
 #include "global_names.h"  // global names
 #include "types/BGSLoadGameBuffer.h"
 #include <intrin.h>
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141957ee8[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (medium) */);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 namespace {
 struct Struct_14086f9e0_obj;
 }
@@ -52,9 +49,7 @@ CombatBehaviorTreeNode* CombatBehaviorSequence::Create() {
     SKD_FN(140878770);
     CombatBehaviorTreeNodeObject* node;  // src: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        node = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+        node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
         if (!node)
             return nullptr;
         // Zero the 0x28-byte node before running the base constructor.

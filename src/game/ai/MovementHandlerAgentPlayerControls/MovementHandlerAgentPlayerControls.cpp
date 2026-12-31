@@ -191,9 +191,6 @@ extern "C" void IMovementInterface_dtor_15fa0(void** subobject /* src: GUESS (lo
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" long long MovementHandlerAgent_dtor(MovementHandlerAgent* p);  // 141223f50
 extern "C" char DAT_14324fd88[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" bool PlayerCamera_QFreeRotationMode(TESCamera* self);  // 1408f8ff0
@@ -298,9 +295,7 @@ void* MovementHandlerAgentPlayerControls::RegisterWithController(MovementControl
     SKD_FN(1407a3ca0);
     this->registerInterface = controller;
     ((void (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)(controller))->RegisterInterface)(controller, IMovementSetPlayerControls_TypeString, &static_cast<IMovementSetPlayerControls&>(*this));
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(ControllerInputTimedBuffer), 0, 0);  // src: GUESS (high)
+    void* memory = MemoryManager::Instance().Allocate(sizeof(ControllerInputTimedBuffer), 0, 0);  // src: GUESS (high)
     if (memory)
         this->inputHistory = new (memory) ControllerInputTimedBuffer;
     else

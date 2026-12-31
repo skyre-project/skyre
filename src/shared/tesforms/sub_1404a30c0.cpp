@@ -12,12 +12,9 @@ struct Struct_1404a30c0_cursor {
 };
 static_assert(sizeof(Struct_1404a30c0_cursor) == 0x10, "Struct_1404a30c0_cursor layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void sub_1404a30c0(Struct_1404a2c50* cursor /* src: GUESS (medium) */, s64* src /* src: GUESS (medium) */, long long (*makeNode /* src: GUESS (medium) */)(long long, long long), s64 arg /* src: GUESS (low) */) {
     long long srcVal = *src;  // src: GUESS (medium)
@@ -31,9 +28,7 @@ extern "C" void sub_1404a30c0(Struct_1404a2c50* cursor /* src: GUESS (medium) */
                 *(long long*)&cursor->next = makeNode(srcVal, arg);
             } else {
                 // Lazily initialise the MM allocator once before the first allocation.
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                long long* newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+                long long* newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
                 if (newNode) {
                     *newNode = *src;
                     newNode[1] = 0;

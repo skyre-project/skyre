@@ -48,6 +48,9 @@ struct MemoryManager {
     size_t timeOfLastMemoryProblemPass;       // 470  std::size_t
     IMemoryHeap* defaultHeap;                 // 478
 
+    // The one memory manager; its set-up runs on the first use. The original inlines this everywhere.
+    static MemoryManager& Instance();
+
     // ---- class methods (classhdr.py) ----
     static SKD_METHOD void RegisterMemoryManager();     // sub_14063b3d0
     SKD_METHOD ScrapHeap* GetThreadScrapHeap(const char* name); // sub_140cdd7e0
@@ -90,6 +93,15 @@ struct MemoryManager {
     SKD_METHOD bool QPoolExists(unsigned int limit /* src: GUESS (low) */); // sub_140cdda80
     SKD_METHOD void CleanPools();                       // sub_140cdd6b0
 };
+
+extern "C" MemoryManager DAT_14369a810;  // MemoryManager_Instance_cbuffer
+extern "C" int DAT_14369ac98;  // MemoryManager_Instance_uiinitFence: 2 = set up
+
+__forceinline MemoryManager& MemoryManager::Instance() {
+    if (DAT_14369ac98 != 2)
+        DAT_14369a810.OneTimeInit(&DAT_14369ac98);
+    return DAT_14369a810;
+}
 
 static_assert(sizeof(MemoryManager) == 0x480, "MemoryManager layout");
 static_assert(offsetof(MemoryManager, initialized) == 0x00, "MemoryManager layout");

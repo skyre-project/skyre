@@ -16,9 +16,6 @@ struct Struct_1408879b0_node {
 static_assert(sizeof(Struct_1408879b0_node) == 0x8, "Struct_1408879b0_node layout");
 }
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* self /* src: GUESS (medium) */);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1418ed320[];
 
 // sub_1408879b0  name: CombatBehaviorFallbackSelector::Create  // src: GUESS (confidence: medium) (lazy-inits MM singleton, allocates 0x28 node, runs base ctor, sets vtable, returns it)
@@ -26,9 +23,7 @@ extern "C" char vtbl_1418ed320[];
 // static
 CombatBehaviorTreeNode* CombatBehaviorFallbackSelector::Create() {
     SKD_FN(1408879b0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (!node)
         return nullptr;
     ((Struct_1408879b0_node*)node)->unk00 = 0;

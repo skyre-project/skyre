@@ -30,12 +30,9 @@ extern "C" void CallVirtualSlot2_fd950(void* shared /* src: GUESS (low) */);  //
 extern "C" void std_Ref_count_obj_Destroy_fdc50(void* self);  // 1405fdc50
 extern "C" void std_Ref_count_obj_Destroy_fdc80(void* base /* src: GUESS (low) */);  // 1405fdc80
 // MemoryManager::GetThreadScrapHeap
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void* vtbl_1418ffd80[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -82,9 +79,7 @@ struct RefCountStringStringResp {
     StringStringRequestResponse storage;
 
     static void* operator new(size_t sz /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

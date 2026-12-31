@@ -11,10 +11,7 @@
 #include "global_names.h"  // global names
 
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a673a0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -52,9 +49,7 @@ NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::Create() {
     SKD_FN(140fbcef0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     TagScope tag((char*)tls);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysVortexFieldModifier* modifier = (NiPSysVortexFieldModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiPSysVortexFieldModifier* modifier = (NiPSysVortexFieldModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (!modifier)
         return nullptr;
     modifier->Construct_140fc12a0();

@@ -8,8 +8,6 @@
 #include <intrin.h>
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_143273960;
 extern "C" volatile long DAT_143273964;
 extern "C" volatile long DAT_143273924;
@@ -25,7 +23,6 @@ extern "C" char BSTArrayBase_InitialReserve(void* size, void* alloc, unsigned in
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
 extern "C" void* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
@@ -45,10 +42,6 @@ struct TagScope {
     __forceinline ~TagScope() { *p = old; }
 };
 
-__forceinline void MMGuard() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-}
 }
 
 namespace sound_cache {
@@ -105,8 +98,7 @@ struct Sounds {  // BSScrapArray<BSGameSound*>
 };
 
 __forceinline Node* NewNode() {
-    MMGuard();
-    return (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Node), 0, false);
+    return (Node*)MemoryManager::Instance().Allocate(sizeof(Node), 0, false);
 }
 
 struct CachedSounds {  // BSTList<BSGameSound*>: a ring, the last used sound first
@@ -118,8 +110,7 @@ struct CachedSounds {  // BSTList<BSGameSound*>: a ring, the last used sound fir
         node->next->prev = node->prev;
         node->prev = nullptr;
         node->next = nullptr;
-        MMGuard();
-        MemoryManager_Instance_cbuffer.Deallocate(node, false);
+        MemoryManager::Instance().Deallocate(node, false);
     }
     __forceinline void AddFirst(BSGameSound* sound) {
         if (!end) {

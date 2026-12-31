@@ -127,10 +127,7 @@ extern "C" char DAT_143327880[];
 extern "C" __declspec(dllimport) int _strnicmp(const char*, const char*, size_t);
 extern "C" char DAT_14331d760[];
 extern "C" void BSDismemberSkinInstance_EnableAllParts(BSFadeNode* self, const char* name);  // 140ef6820
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b2efb0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940
 extern "C" unsigned char BSFadeNode_Init(BSFadeNode* self) throw(...);  // 1414e5eb0
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(BSFadeNode* p1, BSFadeNode* p2);  // 1414e7f80
@@ -210,10 +207,7 @@ struct Node_1414e5a60 : Obj_1414e5a60 {
     }
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     static void* operator new(size_t, void* p) noexcept { return p; }
@@ -408,8 +402,7 @@ extern "C" NiObjectNET* NiObjectNET_ctor(NiObjectNET* self);  // 140eeb940
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 namespace {
 inline void* MMAlloc(size_t n) {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+    return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
 }
 // ref-counted global pointer assignment (NiPointer<T>::operator=)
 __forceinline void* AssignRef(void** g, void* n) {
@@ -471,8 +464,7 @@ namespace {
 struct Node_1414e5990 {
     char d[0x158];
     static void* operator new(size_t n) throw() {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     static void operator delete(void*) {}
     Node_1414e5990() {
@@ -567,9 +559,7 @@ void BSFadeNode::EnableAllParts(const char* name /* src: GUESS (medium) */) {
 NiObject* BSFadeNode::CreateClone(void* cloning) {
     SKD_FN(1414e57e0);
     BSFadeNode* clone;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSFadeNode* alloc = (BSFadeNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158u, 0, 0);  // src: GUESS (low)
+    BSFadeNode* alloc = (BSFadeNode*)MemoryManager::Instance().Allocate(0x158u, 0, 0);  // src: GUESS (low)
     clone = alloc;
     if (alloc) {
         alloc->Ctor(0);  // NiNode::Ctor, base construction

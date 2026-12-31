@@ -11,13 +11,10 @@ struct MemoryManager;
 
 extern "C" void BSTHashMap_Rehash_0c710(void* self);  // 14020c710
 extern "C" long long BSScatterTable_FindKeyOrFreeSlot(void* t, void* key, void* sentinel);  // 14020cde0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSResource_DAP_Allocate(unsigned int size);  // 140ecf950
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 
 extern "C" char DAT_142077698[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -32,10 +29,7 @@ struct Entry {
     uint64_t f28;
 
     static void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}

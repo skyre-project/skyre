@@ -103,18 +103,13 @@ extern "C" char* CombatBehaviorThread_ctor(char* self, long long a, char* rec); 
 struct CombatBehaviorThread;
 struct MemoryManager;
 extern "C" void CombatBehaviorThread_SetCurrentNode(void* obj, void* entry);  // 140873020
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void CombatBehaviorController_AddThread(void* a, CombatBehaviorThread* b);  // 14086def0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct Obj {
     char d[0x198];
     Obj(char* rec) { CombatBehaviorThread_ctor((char*)this, *(long long*)&((Struct_14086d770_Obj_rec*)rec)->unk158, rec); }
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, 0);
+        return MemoryManager::Instance().Allocate(0x198, 0, 0);
     }
     static void operator delete(void*) {}
 };

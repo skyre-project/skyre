@@ -23,13 +23,10 @@ extern "C" void SynchronizedQueue_TextureCreator_createTask_dtor(void* p, unsign
 // same address as the call above; the original passes only `this` here, so the one-argument view of the symbol is used
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned long long* TextureCreator_ConvertAndUpload(unsigned long long* a1, char* imageRequest);  // 14059cc40
 extern "C" void* SynchronizedQueue_GetThreadInterface_9e280(void* self);  // 14059e280
 extern "C" unsigned SynchronizedQueue_ReclaimRetiredNodes(char* self);  // 14059ee10
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_140fc27d0(char* a);
 namespace {
 
@@ -79,10 +76,7 @@ struct QNode {
     char* data;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*) noexcept {}

@@ -277,10 +277,7 @@ struct AutoVec : Vec32 {
 struct Tag {
     char pad[0x68];
     static void* operator new(size_t sz /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Tag(void* parent /* src: GUESS (medium) */) {

@@ -20,11 +20,8 @@ struct Struct_1410196f0_t {
 static_assert(sizeof(Struct_1410196f0_t) == 0xC, "Struct_1410196f0_t layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_141b5be28;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 namespace {
 inline void normalize(float* v /* src: GUESS (high) */) {
@@ -54,9 +51,7 @@ extern "C" void sub_1410196f0(unsigned triangleCount /* src: GUESS (high) */,
                               const float* N /* src: GUESS (high) */,
                               float* B /* src: GUESS (high) */,
                               float* T /* src: GUESS (high) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) (scratch heap for accumulators)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) (scratch heap for accumulators)
     float* acc = (float*)heap->Allocate((unsigned)(vertexCount * 12u), 8);  // src: GUESS (medium) (per-vertex tangent accumulator)
     memset(acc, 0, (unsigned)(vertexCount * 12u));
 

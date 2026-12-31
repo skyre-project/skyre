@@ -382,10 +382,7 @@ struct Array32 {
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* size, void* functor, unsigned int cap, unsigned int needed, int elemSize);  // 140ce0c10
 // 14017ebe0
 namespace {
@@ -1285,9 +1282,7 @@ unsigned* BGSProcedureFleeExecState::CreateAvoidNodeArray() {
     unsigned* tag = &tls_memContext;  // src: GUESS (high)
     unsigned saved = *tag;  // src: GUESS (high)
     *tag = 0x73;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned* arr = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    unsigned* arr = (unsigned*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (arr) {
         ((char* (*)(void* arr))BSTArrayHeapAllocator_ctor)(arr);
         ((char* (*)(void* size))BSTArrayBase_ctor)(arr + 4);
@@ -1485,9 +1480,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         ReleaseObj08(request);
     } else {
         TagScope tag(0x4E);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* mem = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, false);
+        void* mem = MemoryManager::Instance().Allocate(0x100, 0, false);
         PathingRequest* newPathRequest = (PathingRequest*)(mem ? (char*)PathingRequest_ctor_e3260((void**)mem) : nullptr);
         if (newPathRequest)
             _InterlockedIncrement((volatile long*)&newPathRequest->_refCount);

@@ -17,7 +17,6 @@ struct Opaque_140efb660_block;
 
 extern "C" void sub_140efb660(Struct_140efb660_slot* slot /* src: GUESS (medium) */) {
     Opaque_140efb660_block* block = (Opaque_140efb660_block*)slot->buffer;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, true);  // known name: MemoryManager::Deallocate
+    MemoryManager::Instance().Deallocate(block, true);  // known name: MemoryManager::Deallocate
     slot->buffer = 0;
 }

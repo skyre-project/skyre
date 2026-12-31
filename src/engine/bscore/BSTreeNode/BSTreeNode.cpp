@@ -81,9 +81,6 @@ struct Vec4 {
     float f[4];
 };
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, unsigned long long p2);  // 1414e7f80
 extern "C" void sub_1414e8810();
 extern "C" void BSTArray_BSTreeBone_Assign(void* src, void* dst);  // 1414e9930
@@ -274,9 +271,7 @@ NiObject* BSTreeNode::CreateClone(void* arCloneData /* name src: FO4_PDB */) {
     unsigned long long cloneData = (unsigned long long)arCloneData;
     BSTreeNode* newNode;  // src: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSTreeNode* mem = (BSTreeNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1b8, 0, false);  // src: GUESS (high)
+        BSTreeNode* mem = (BSTreeNode*)MemoryManager::Instance().Allocate(0x1b8, 0, false);  // src: GUESS (high)
         if (mem)
             newNode = mem->Construct();  // placement-construct a node in the block; src: GUESS (low)
         else
@@ -592,10 +587,8 @@ BSTreeNode* BSTreeNode::DeletingDtor(unsigned int flag) noexcept {
 BSTreeNode* BSTreeNode::CreateObject() {
     SKD_FN(1414e9090);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // 0x1B8 is sizeof(BSTreeNode); the allocation is typed as a node
-        BSTreeNode* node = (BSTreeNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x1B8u, 0, false);  // src: GUESS (medium)
+        BSTreeNode* node = (BSTreeNode*)MemoryManager::Instance().Allocate(0x1B8u, 0, false);  // src: GUESS (medium)
         if (node)
             return node->Construct();
         else

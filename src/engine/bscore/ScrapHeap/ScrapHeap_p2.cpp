@@ -92,8 +92,6 @@ static_assert(sizeof(Struct_140cdf660_nb) == 0x10, "Struct_140cdf660_nb layout")
 typedef unsigned long long u64;
 typedef long long i64;
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*, u64, unsigned long, unsigned long);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned Return0x4000000_3bce0(void);  // 14063bce0
 extern "C" void ScrapHeap_RemoveFreeBlock(void* heap, u64* blk);  // 140ce0040
 extern "C" unsigned MemoryManager_ProcessMemoryProblem(void* a, void* b, unsigned c, void* d);  // 140cdde40
@@ -359,8 +357,7 @@ unsigned long long* ScrapHeap::Allocate(size_t size /* src: GUESS (medium) */, u
         *(int*)&this->pmpBarrier += 1;
         if ((int)this->pmpBarrier == 1) {
             hooked = 0;
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            hookArg = MemoryManager_ProcessMemoryProblem(&MemoryManager_Instance_cbuffer, 0, hookArg, &hooked);
+            hookArg = MemoryManager_ProcessMemoryProblem(&MemoryManager::Instance(), 0, hookArg, &hooked);
             *(int*)&this->pmpBarrier += -1;
             hooked = 1;
         } else if (hooked == 0) {

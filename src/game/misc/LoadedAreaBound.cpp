@@ -73,12 +73,9 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void __cdecl sub_140403010(void* p);
 extern "C" long long NiPointer_dtor_03190(void** refSlot);  // 140403190
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" void bhkAabbPhantom_Init(long long* self, unsigned* desc);  // 1410838a0
 extern "C" void hkpAabbPhantom_setAabb(char* self, void* aabb);  // 140b4ef10
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1418272c0[];
 extern "C" char vtbl_141827460[];
 extern "C" int DAT_143337898;
@@ -462,9 +459,7 @@ unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (mediu
             }
         }
         if (!updated) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_140400e30_nb* nb = (Struct_140400e30_nb*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+            Struct_140400e30_nb* nb = (Struct_140400e30_nb*)MemoryManager::Instance().Allocate(0x30, 0, false);
             if (nb) {
                 bhkWorldObject_ctor((void**)nb);
                 ((void**)nb)[0] = vtbl_1418272c0;

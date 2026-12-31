@@ -31,14 +31,11 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* p);  // 141091830
 extern "C" char DAT_141a8a0c0[];
 extern "C" int DAT_143338950;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self /* src: GUESS (medium) */);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* constraint /* src: GUESS (medium) */, void* refObject /* src: GUESS (low) */, void* context /* src: GUESS (low) */);  // 141091ca0
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141864f78[];
 extern "C" int DAT_143337a68;
 namespace {
@@ -50,7 +47,6 @@ struct TagScope {
 };
 }
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141a7db48[];
 namespace {
@@ -127,9 +123,7 @@ void** bhkBallAndSocketConstraint::CreateRefObject(void* context /* src: GUESS (
     SKD_FN(1410b5ee0);
     int* tlsTag = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tlsTag);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (obj) {
         bhkRefObject_ctor(obj);  // src: GUESS (low)
         obj[3] = 0;
@@ -155,9 +149,7 @@ bhkSerializable* bhkBallAndSocketConstraint::GetCinfo(bool* isNull /* src: GUESS
     u64 cachedSerializable = (u64)this->serializable;  // src: GUESS (medium)
     *isNull = cachedSerializable == 0;
     if (!cachedSerializable) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         Struct_1410b5fe0_block* block = (Struct_1410b5fe0_block*)heap->Allocate(0x28, 0x10);  // src: GUESS (low)
         block->unk08 = 0;
         block->unk10 = 1;
@@ -202,9 +194,7 @@ void bhkBallAndSocketConstraint::KillCinfo(bool doRelease /* src: GUESS (medium)
         if (serializable) {
             ScrapElem1410b60d0* block = static_cast<ScrapElem1410b60d0*>(serializable);
             block->~ScrapElem1410b60d0();
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((unsigned long long)block);
+            MemoryManager::Instance().GetThreadScrapHeap(nullptr)->Deallocate((unsigned long long)block);
             this->serializable = nullptr;
         }
     }
@@ -217,9 +207,7 @@ bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::Create_1410b5e10() {
     SKD_FN(1410b5e10);
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     TagScope_1410b5e10 tagScope((int*)&tlsArray[g_tls_index]->memContext);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConstraint* constraint = (bhkConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    bhkConstraint* constraint = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (constraint) {
         constraint->Construct();  // src: GUESS (low)
         ((void**)constraint)[3] = 0;

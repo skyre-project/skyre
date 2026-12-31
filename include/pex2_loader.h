@@ -1,13 +1,10 @@
 // pex2_loader.h -- BSScript::CompiledScriptLoader (0x38) model shared by sub_1414a40b0 / 4130 / 4270 / 42c0 (own header, pex2 only).
 #pragma once
+#include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <new>
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141b25d38[];
-extern "C" void MemoryManager_OneTimeInit(void*, void*);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 extern "C" void operator_delete_sized(void*, unsigned int);  // 1415a743c
 extern "C" void sub_1414aa4e0(void*);
 extern "C" void sub_1409ed270(void*);
@@ -32,8 +29,7 @@ struct Loader : LBase {
   unsigned char flags;
   char pad[5];
   static void* operator new(size_t n) {
-    if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-    return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
   }
   static void* operator new(size_t, void* p) { return p; }
   static void operator delete(void* p, size_t n) { operator_delete_sized(p, n); }

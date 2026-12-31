@@ -49,12 +49,9 @@ struct Struct_1408919f0_table {
 static_assert(sizeof(Struct_1408919f0_table) == 0x28, "Struct_1408919f0_table layout");
 }
 extern "C" char DAT_1420b9ea0[];
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char BSTScatterTable_Insert_91550(void* table, void* key, void* value, void* tableRef);  // 140891550
 
 extern "C" char* sub_1408919f0(char* dst /* src: GUESS (high) */, clib::BSTScatterTable* src /* src: GUESS (high) */) {
@@ -79,9 +76,7 @@ extern "C" char* sub_1408919f0(char* dst /* src: GUESS (high) */, clib::BSTScatt
     table->sentinel = g_CombatBehaviorFindAttackLocation_Enter_data;  // empty-slot sentinel, not a real entry
     Struct_1408919f0_entries* entries;  // src: GUESS (medium) (new entry array, null when empty)
     if (used) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        entries = (Struct_1408919f0_entries*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30ull * cap, 0, 0);
+        entries = (Struct_1408919f0_entries*)MemoryManager::Instance().Allocate(0x30ull * cap, 0, 0);
     } else {
         entries = 0;
     }

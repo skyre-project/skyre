@@ -151,6 +151,5 @@ extern "C" void sub_140148e40(BSStr* str, void* ctx) {
         tag = crt_strchr_a97e0(seg, '<');
     }
     BSString_Append_497e0(str, seg);
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap_dd7e0((char*)&MemoryManager_Instance_cbuffer, 0), copy);
+    ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(0), copy);
 }

@@ -7,8 +7,6 @@
 // Opaque_140fd7cb0_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fd7cb0_mem;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __declspec(thread) unsigned tls_memContext;
 
@@ -27,7 +25,5 @@ struct TagScope {
 extern "C" void sub_140fd7cb0(Opaque_140fd7cb0_mem* mem /* src: GUESS (medium) */) {
     TagScope t;  // src: GUESS (low)
     // Lazily initialise the MM singleton on first use.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(mem, false);
+    MemoryManager::Instance().Deallocate(mem, false);
 }

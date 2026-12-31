@@ -9,10 +9,7 @@
 #include "global_names.h"  // global names
 
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
 namespace {
@@ -25,10 +22,6 @@ struct Entry {
 
 }  // namespace
 
-static __forceinline void InitMemoryManager() {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-}
 
 // an empty slot, searched backwards from the last one taken
 static __forceinline Entry* GetNewEntry(clib::BSTScatterTableBody* table, Entry* entries) {
@@ -53,8 +46,7 @@ extern "C" void sub_140294a60(clib::BSTScatterTableBody* self) {
     Entry* oldEntries = (Entry*)self->entries;
     const unsigned newCapacity = oldCapacity ? (oldCapacity * 2) : 8;
 
-    InitMemoryManager();
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * newCapacity, 0, false);
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry) * newCapacity, 0, false);
 
     self->entries = newEntries;
     self->capacity = newCapacity;
@@ -106,7 +98,6 @@ extern "C" void sub_140294a60(clib::BSTScatterTableBody* self) {
             }
             ++old;
         }
-        InitMemoryManager();
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

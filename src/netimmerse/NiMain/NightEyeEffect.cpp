@@ -16,11 +16,8 @@ extern "C" char DAT_1418f98e0[];
 extern "C" void ValueModifierEffect_Finish(ValueModifierEffect* self);  // 1405e7570
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char vtbl_1418f98e0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -88,9 +85,7 @@ ValueModifierEffect* NightEyeEffect::Instantiate_1405d8b60(Actor* initArg0 /* sr
     SKD_FN(1405d8b60);
     TagScope tg;  // src: GUESS (low)
     NightEyeEffect* result;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NightEyeEffect* obj = (NightEyeEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, false);  // src: GUESS (medium)
+    NightEyeEffect* obj = (NightEyeEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->ValueModifierEffect::Construct(initArg0, initArg1, (long long)initArg2);
         *(void**)obj = vtbl_1418f98e0;

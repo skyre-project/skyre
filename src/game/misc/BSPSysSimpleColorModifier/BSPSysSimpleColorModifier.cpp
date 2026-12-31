@@ -27,11 +27,8 @@ struct Struct_14157d6e0_listNode {
 };
 static_assert(sizeof(Struct_14157d6e0_listNode) == 0x10, "Struct_14157d6e0_listNode layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self /* src: GUESS (low) */);  // 140fa12b0
 extern "C" void* vtbl_141b4ddb8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
@@ -67,9 +64,7 @@ struct BSPSysSimpleColorModifier_14157cd10 {
     char tail_pad[7];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -133,9 +128,7 @@ struct BSPSysSimpleColorModifier_14157d270 {
     char tail_pad[7];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -541,9 +534,7 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials(u64 dummy_visitor) {
 BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Create() {
     SKD_FN(14157db30);
     TagScope_14157db30 g(&tls_memContext, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSPSysSimpleColorModifier* modifier = (BSPSysSimpleColorModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium)
+    BSPSysSimpleColorModifier* modifier = (BSPSysSimpleColorModifier*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
     if (modifier) {
         modifier->Construct_140fa12b0();
         (*(void**)modifier) = BSPSysSimpleColorModifier_vftable;

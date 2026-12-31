@@ -1,5 +1,6 @@
 // form_create_load_mem_field.h -- helpers shared by the game9 reconstructions (form Create / Load for the runnable host).
 #pragma once
+#include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stddef.h>
 
@@ -16,14 +17,9 @@ struct TagScope {
 }
 
 // MemoryManager singleton (lazy once-init) + Allocate(this, size, align, aligned).
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
-extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 
 static __forceinline void* MMAlloc(unsigned long long size) {
-    if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-    return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 
 template <class T> static __forceinline T& FLD(void* base, unsigned off) { return *(T*)((char*)base + off); }

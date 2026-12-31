@@ -6,11 +6,8 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -44,10 +41,7 @@ extern "C" void sub_14020c3d0(Table* self) {
     Entry* oldTable = self->table;  // src: GUESS (high) saved so entries can be rehashed
     uint32_t newSize = oldSize ? (oldSize * 2) : 8;  // src: GUESS (high) doubles, minimum 8
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * (uint64_t)newSize, 0, false);  // src: GUESS (high) allocation for the new bucket array
+    Entry* newTable = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry) * (uint64_t)newSize, 0, false);  // src: GUESS (high) allocation for the new bucket array
 
     self->table = newTable;
     self->size = newSize;
@@ -116,9 +110,6 @@ extern "C" void sub_14020c3d0(Table* self) {
             }
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }

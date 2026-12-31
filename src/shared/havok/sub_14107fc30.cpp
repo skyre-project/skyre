@@ -12,12 +12,9 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a82a78[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void WeaponObject_Init(bhkBlendCollisionObject* self, int a1, long long a2, NiNode* a3, long long source, char a5);  // 1410809a0
 
 namespace {
@@ -38,9 +35,7 @@ extern "C" bhkBlendCollisionObject* sub_14107fc30(int kind /* src: GUESS (low) *
     if (owner) {
         NiCollisionObject* ctx = (NiCollisionObject*)owner->FindCollisionObject();  // src: GUESS (low)
         if (ctx) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            WeaponObject* obj = (WeaponObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium) (allocation of WeaponObject)
+            WeaponObject* obj = (WeaponObject*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium) (allocation of WeaponObject)
             if (obj) {
                 obj->Construct_14108cd10();
                 (*(void**)obj) = WeaponObject_vftable;

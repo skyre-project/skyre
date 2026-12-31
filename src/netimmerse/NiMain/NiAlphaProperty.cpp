@@ -12,15 +12,12 @@
 extern "C" void* NiObjectNET_dtor_eabc0(void*);  // 140eeabc0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_14331c6c8;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiProperty;
 struct NiStream;
 extern "C" char DAT_1417ff478[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long NiCloningProcess_AddCloneMapping(void* self, void* value, void* owner);  // 140edc750
 extern "C" void NiProperty_CopyMembers(void*, void*, void*);  // 140ef2650
 extern "C" void NiProperty_LoadBinary(NiProperty*, NiStream*);  // 140ef2660
@@ -67,9 +64,7 @@ NiObject* NiAlphaProperty::CreateClone(NiCloningProcess* cloningCtx__p /* src: G
     long long cloningCtx = (long long)cloningCtx__p;
     // Clone only when the object has a controller, a global flag is set, or alpha flag bits 0xC000 are set.
     if (this->controllers || g_NiAlphaProperty_CreateClone_flag || (this->alphaFlags & 0xC000) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiObjectNET* clone = (NiObjectNET*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        NiObjectNET* clone = (NiObjectNET*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         NiAlphaProperty* cloneAddr = (NiAlphaProperty*)clone;  // src: GUESS (medium) [retyped cloneAddr -> NiAlphaProperty: GUESS (confidence: low), read off the code]
         if (clone) {
             clone->Construct();
@@ -130,9 +125,7 @@ NiAlphaProperty* NiAlphaProperty::_SDMInit() {
     __int64 allocated;  // src: GUESS (medium)
     NiObjectNET* obj;  // src: GUESS (medium)
     NiObjectNET* oldRef;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    allocated = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (low)
+    allocated = (__int64)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (low)
     obj = (NiObjectNET*)allocated;
     if (allocated) {
         obj->Construct();
@@ -174,9 +167,7 @@ unsigned short* NiAlphaProperty::Create() {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) current thread's TLS block
     // Tag the thread-local slot at +0x768 for the duration of the allocation
     TagScope tag((unsigned*)&tlsBase->memContext, 0x3D);  // src: GUESS (medium) RAII guard restoring the slot on exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiAlphaProperty* alphaProp = (NiAlphaProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ull, 0u, false);  // src: GUESS (medium) 0x38-byte NiAlphaProperty allocation
+    NiAlphaProperty* alphaProp = (NiAlphaProperty*)MemoryManager::Instance().Allocate(0x38ull, 0u, false);  // src: GUESS (medium) 0x38-byte NiAlphaProperty allocation
     NiAlphaProperty* result = 0;  // src: GUESS (high) return value, null on allocation failure
     if (alphaProp) {
         NiObjectNET_ctor((NiObjectNET*)alphaProp);

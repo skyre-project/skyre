@@ -27,8 +27,6 @@ struct Struct_1405a0f20_hdr {
 static_assert(sizeof(Struct_1405a0f20_hdr) == 0xC0, "Struct_1405a0f20_hdr layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;  // MemoryManager singleton
-extern "C" int DAT_14369ac98;  // one-time init state; 2 = initialised
 
 // Calls MemoryManager::Deallocate (known name, see note above).
 extern "C" void* sub_1405a0f20(JPEGDecoder* owner /* src: GUESS (low) */) {
@@ -40,25 +38,19 @@ extern "C" void* sub_1405a0f20(JPEGDecoder* owner /* src: GUESS (low) */) {
             Opaque_1405a0f20_entry0* entry0 = (Opaque_1405a0f20_entry0*)*slot;  // src: GUESS (medium)
             if (entry0) {
                 // Lazily initialise the MM singleton once before the first free.
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(entry0, false);
+                MemoryManager::Instance().Deallocate(entry0, false);
                 *slot = 0;
                 slot[-1] = 0;
             }
             Opaque_1405a0f20_entry1* entry1 = (Opaque_1405a0f20_entry1*)slot[1];  // src: GUESS (medium)
             if (entry1) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(entry1, false);
+                MemoryManager::Instance().Deallocate(entry1, false);
                 slot[1] = 0;
                 slot[3] = 0;
             }
             Opaque_1405a0f20_entry2* entry2 = (Opaque_1405a0f20_entry2*)slot[2];  // src: GUESS (medium)
             if (entry2) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(entry2, false);
+                MemoryManager::Instance().Deallocate(entry2, false);
                 slot[2] = 0;
             }
             hdr = (Struct_1405a0f20_hdr*)owner->context;

@@ -64,9 +64,6 @@ struct Struct_1403acca0_oldObj {
 static_assert(sizeof(Struct_1403acca0_oldObj) == 0x10, "Struct_1403acca0_oldObj layout");
 }
 struct Opaque_1403e14a0_result;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141858b80[];
 extern "C" char DAT_141858bc0[];
 extern "C" void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(ConcreteEventCallbackFactory* node) throw(...);  // 1402feb00
@@ -87,9 +84,7 @@ void ConcreteEventCallbackFactory::Create_SceneResultsCallBack(void** slot /* sr
     SKD_FN(1403a5e40);
     _A0x01a9fa1f__SceneResultsCallBack* newObj;  // src: GUESS (medium)
     Struct_1403a5e40_oldObj* oldObj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    _A0x01a9fa1f__SceneResultsCallBack* alloc = (_A0x01a9fa1f__SceneResultsCallBack*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    _A0x01a9fa1f__SceneResultsCallBack* alloc = (_A0x01a9fa1f__SceneResultsCallBack*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     newObj = alloc;
     if (alloc) {
         alloc->_refCount = 0;
@@ -162,9 +157,7 @@ long long ConcreteEventCallbackFactory::Create_SceneActionResultsCallBack(void**
     _A0x77e528f2__SceneActionResultsCallBack* obj;  // src: GUESS (medium)
     void* oldObj;  // src: GUESS (medium)
     // lazy one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ret = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+    ret = (long long)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
     obj = (_A0x77e528f2__SceneActionResultsCallBack*)ret;
     if (obj) {
         ret = 0;
@@ -236,9 +229,7 @@ long long ConcreteEventCallbackFactory::Create(long long* out /* src: GUESS (med
     _A0xa86607c4__ScenePhaseResultsCallBack* refObj;  // src: GUESS (medium) (refcounted object, refcount at +0x8)
     long long oldRef;  // src: GUESS (medium) (previous value held in *out)
     // lazy one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    result = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    result = (long long)MemoryManager::Instance().Allocate(0x18, 0, 0);
     refObj = (_A0xa86607c4__ScenePhaseResultsCallBack*)result;
     if (refObj) {
         result = 0;
@@ -308,9 +299,7 @@ void ConcreteEventCallbackFactory::Create_StageItemFinishedCallback(void** slot 
     Struct_1403e13b0_prev* prev;  // src: GUESS (medium)
     (void)((void*)this);
     // one-time init of the memory manager singleton
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    _A0xa5eef477__StageItemFinishedCallback* alloc = (_A0xa5eef477__StageItemFinishedCallback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    _A0xa5eef477__StageItemFinishedCallback* alloc = (_A0xa5eef477__StageItemFinishedCallback*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     obj = alloc;
     if (alloc) {
         // refcount lives at +8, vtable at +0
@@ -377,9 +366,7 @@ long long ConcreteEventCallbackFactory::Create_TopicResultCallBack(void** outSlo
     _A0x7174c251__TopicResultCallBack* newObj;  // src: GUESS (medium)
     Struct_1403f0e80_oldObj* oldObj;  // src: GUESS (medium)
     // one-time init of the memory manager guard
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    returnValue = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL, 0, 0);  // src: GUESS (low)
+    returnValue = (long long)MemoryManager::Instance().Allocate(0x10ULL, 0, 0);  // src: GUESS (low)
     newObj = (_A0x7174c251__TopicResultCallBack*)returnValue;
     if (returnValue) {
         // new object starts with refcount 0, vtable set, then takes one reference

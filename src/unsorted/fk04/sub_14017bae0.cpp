@@ -9,10 +9,7 @@
 struct MemoryManager;
 
 extern "C" void EmptyFunction_7eeb0(void*, void*);  // 14017eeb0
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -48,9 +45,7 @@ struct ItemScope {
 struct FreeScope {
     void* p;
     __forceinline ~FreeScope() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 

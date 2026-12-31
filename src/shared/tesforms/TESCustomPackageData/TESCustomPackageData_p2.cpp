@@ -64,14 +64,11 @@ static_assert(sizeof(Struct_14049f880_obj2) == 0x18, "Struct_14049f880_obj2 layo
 extern "C" char DAT_1431e9198[];
 extern "C" char DAT_1431e91a0[];
 extern "C" char DAT_1431e91b0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long sub_1404508f0(void* g);
 extern "C" void PackageLocation_SetLocType(PackageLocation* p, int v);  // 1404a3490
 extern "C" long long BGSPackageDataList_Add(char* self, void* p, unsigned char mode);  // 14044bf20
 extern "C" void BGSPackageDataList_DeleteData(void* self);  // 14044c300
 extern "C" PackageLocation* PackageLocation_ctor_a3370(void* a);  // 1404a3370
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_14049ee70  name: TESCustomPackageData::~TESCustomPackageData  // src: LE_MAP (??1TESCustomPackageData@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void* TESCustomPackageData::Destruct() {
@@ -112,9 +109,7 @@ long long TESCustomPackageData::InitWaitForDialoguePackageData() {
         slot = (Opaque_14049f880_wrapper**)0x18;  // retail null-adjusted sentinel
         obj2Arg = (Struct_14049f880_obj2*)8;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // lazy one-time init of the memory manager
-    Opaque_14049f880_alloc* alloc = (Opaque_14049f880_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) (MemoryManager::GetThreadScrapHeap allocation)
+    Opaque_14049f880_alloc* alloc = (Opaque_14049f880_alloc*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) (MemoryManager::GetThreadScrapHeap allocation)
     if (alloc)
         wrapper = (Opaque_14049f880_wrapper*)PackageLocation_ctor_a3370(alloc);
     PackageLocation_SetLocType((PackageLocation*)wrapper, 2);

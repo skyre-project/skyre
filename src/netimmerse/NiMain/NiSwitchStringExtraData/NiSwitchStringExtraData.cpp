@@ -28,10 +28,7 @@ struct Struct_140f16660_dst {
 static_assert(sizeof(Struct_140f16660_dst) == 0x30, "Struct_140f16660_dst layout");
 }
 extern "C" __declspec(thread) unsigned int tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4e950[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(char* src /* src: GUESS (low) */, char* dst /* src: GUESS (low) */, NiCloningProcess* aw3 /* src: GUESS (low) */);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self /* src: GUESS (low) */);  // 140ef9a70
@@ -58,10 +55,7 @@ struct NiSwitchStringExtraData_140f16660 {
     uint32_t pad2C;  // src: GUESS (low)
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}
@@ -303,9 +297,7 @@ NiSwitchStringExtraData* NiSwitchStringExtraData::CreateObject_140f16bb0() {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);
     unsigned* tag = &tls->memContext;
     TagGuard g(tag);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSwitchStringExtraData* p = (NiSwitchStringExtraData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+    NiSwitchStringExtraData* p = (NiSwitchStringExtraData*)MemoryManager::Instance().Allocate(0x30, 0, false);
     if (p) {
         p->Construct_140ef9a70();
         *(void**)p = NiSwitchStringExtraData_vftable;

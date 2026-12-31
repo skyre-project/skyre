@@ -7,10 +7,7 @@
 #include "types/bhkBoxShape.h"
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -41,9 +38,7 @@ struct TagScope_141089220 {
 bhkCapsuleShape* bhkWrapper::Create() {
     SKD_FN(141088ff0);
     TagScope tag(0x35);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkCapsuleShape* obj = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    bhkCapsuleShape* obj = (bhkCapsuleShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (obj)
         obj = obj->Construct_141089080();  // src: GUESS (medium)
     return obj;  // src: GUESS (medium)
@@ -57,9 +52,7 @@ bhkCapsuleShape* bhkWrapper::Create() {
 bhkBoxShape* bhkWrapper::Create_141089220() {
     SKD_FN(141089220);
     TagScope_141089220 tag(0x35);  // src: GUESS (high) (RAII alloc-tag restore)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkBoxShape* obj = (bhkBoxShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) (allocated wrapper object)
+    bhkBoxShape* obj = (bhkBoxShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (allocated wrapper object)
     if (obj)
         obj = obj->Construct_141089910();  // src: GUESS (low)
     return obj;  // src: GUESS (low)

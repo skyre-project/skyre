@@ -47,9 +47,6 @@ extern "C" char* TESRegionData_ctor_4fe90(char* a, char* b);  // 14024fe90
 extern "C" void TESWeatherList_CopyComponent(TESRegionDataWeather* self, Struct_14030a1c0* srcList, char clearDest);
 extern "C" void TESWeatherList_LoadWeatherListChunk(void* p, TESFile* a2, void* a3);  // 14030a5d0
 extern "C" int DAT_14332dedc;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void TESRegionData_SetPriority(void* a, int b);  // 14024ff10
 extern "C" void TESWeatherList_dtor(void* p);  // 14030a190
 extern "C" void TESRegionData_dtor_4fec0(void** a);  // 14024fec0
@@ -131,9 +128,7 @@ int TESRegionDataWeather::LoadRegionDataWeather(TESFile* ctx /* src: GUESS (low)
 // sub_140253c20: lazy-init singleton guard, allocate 0x20 bytes, construct TESRegionDataWeather-like object from a1.
 TESRegionDataWeather* TESRegionDataWeather::ConstructSelf_140253c20() {
     SKD_FN(140253c20);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TESRegionDataWeather* weatherData = (TESRegionDataWeather*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (allocated object, 0x20 bytes)
+    TESRegionDataWeather* weatherData = (TESRegionDataWeather*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (allocated object, 0x20 bytes)
     if (!weatherData)
         return 0;
     TESRegionData_ctor_4fe90((char*)weatherData, (char*)this);  // src: GUESS (low)

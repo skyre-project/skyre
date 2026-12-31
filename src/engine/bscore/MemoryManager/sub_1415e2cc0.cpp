@@ -15,8 +15,6 @@ static_assert(sizeof(Struct_1415e2cc0_slot) == 0x8, "Struct_1415e2cc0_slot layou
 // Opaque_1415e2cc0_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415e2cc0_ptr;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
 
@@ -26,9 +24,7 @@ extern "C" unsigned long long sub_1415e2cc0(Struct_1415e2cc0_slot* slot /* src: 
         unsigned long long result = FindMarketplaceItem(slot);  // src: GUESS (high)
         Opaque_1415e2cc0_ptr* ptr = (Opaque_1415e2cc0_ptr*)slot->name;  // src: GUESS (medium)
         if (ptr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
             slot->name = nullptr;
         }
         return result;

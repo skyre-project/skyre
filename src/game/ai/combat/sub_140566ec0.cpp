@@ -15,9 +15,6 @@ extern "C" unsigned int DAT_1432049a8;
 extern "C" unsigned int DAT_1432049ac;
 extern "C" unsigned int DAT_1432049b0;
 extern "C" unsigned int DAT_1432049b4;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool sub_14056eca0(char* a1, float* a2);
 extern "C" bool sub_14056ed10(char* self, float* a2);
 extern "C" void SweptCapsule_OverlapsSweptSphere();  // 14056ed80
@@ -76,8 +73,7 @@ const void* const kTests[kKinds][kKinds] = {
 };
 
 __forceinline void* AllocatePointers(unsigned count) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (size_t)count * sizeof(void*), 0, false);
+    return MemoryManager::Instance().Allocate((size_t)count * sizeof(void*), 0, false);
 }
 
 }  // namespace

@@ -175,10 +175,7 @@ struct Struct_140f6b3e0_sampled {
 static_assert(sizeof(Struct_140f6b3e0_sampled) == 0x20, "Struct_140f6b3e0_sampled layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiBlendAccumTransformInterpolator_CopyMembers(long long a, long long b, long long c);  // 140f6a9e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -319,9 +316,7 @@ long long NiBlendAccumTransformInterpolator::CreateClone(long long extra /* src:
     // per-thread tag slot, restored on scope exit
     int* tlsTagSlot = (int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope tag(tlsTagSlot);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBlendAccumTransformInterpolator* allocated = (NiBlendAccumTransformInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78u, 0, 0);  // src: GUESS (medium)
+    NiBlendAccumTransformInterpolator* allocated = (NiBlendAccumTransformInterpolator*)MemoryManager::Instance().Allocate(0x78u, 0, 0);  // src: GUESS (medium)
     long long result;  // src: GUESS (medium)
     if (allocated)
         result = (long long)allocated->Construct();
@@ -341,9 +336,7 @@ void NiBlendAccumTransformInterpolator::LoadBinary(NiStream* ctx__p /* src: GUES
     u64 hi;  // src: GUESS (low) high half of 128-bit product
     unsigned long long lo = _umul128(count, 0x68ull, &hi);  // src: GUESS (low) low half of 128-bit product
     u64 allocSize = hi ? ~0ull : lo;  // src: GUESS (medium) byte size, saturates on overflow
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    char* arr = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) per-entry array
+    char* arr = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) per-entry array
     char* arrBase = arr;  // src: GUESS (medium) array base kept for the store below
     if (arr) {
         if (count) {
@@ -423,9 +416,7 @@ long long NiBlendAccumTransformInterpolator::Destruct() {
     try {
         (*(void**)this) = NiBlendAccumTransformInterpolator_vftable;  // reset vtable to this class before freeing members
         Opaque_140f6b010_block* block = (Opaque_140f6b010_block*)(this->accumArray);  // src: GUESS (medium) heap block freed below
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         return this->NiBlendInterpolator::Destruct();
     } catch (...) {
         throw;
@@ -599,9 +590,7 @@ NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::Construct(
 NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::CreateObject() {
     SKD_FN(140f6af70);
     TagScope_140f6af70 t;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBlendAccumTransformInterpolator* obj = (NiBlendAccumTransformInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+    NiBlendAccumTransformInterpolator* obj = (NiBlendAccumTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
     if (obj)
         obj = obj->Construct();  // src: GUESS (low)
     return obj;  // src: GUESS (low)
@@ -689,9 +678,7 @@ NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::Create() {
     unsigned* tlsTag = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
     TagScope_140f6caa0 tag(tlsTag);
     // DAT_14369ac98 == 2 means the memory manager is already initialised
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBlendAccumTransformInterpolator* obj = (NiBlendAccumTransformInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
+    NiBlendAccumTransformInterpolator* obj = (NiBlendAccumTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
     if (obj)
         obj = obj->Construct();  // src: GUESS (low)
     return obj;  // src: GUESS (low)

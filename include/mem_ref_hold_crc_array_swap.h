@@ -5,8 +5,7 @@
 #include <intrin.h>
 #include <new>
 
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
+#include "types/MemoryManager.h"
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, void* key);  // 140ce25f0

@@ -40,9 +40,6 @@ struct Struct_140240b70_node {
 };
 static_assert(sizeof(Struct_140240b70_node) == 0x10, "Struct_140240b70_node layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140240b70(Struct_140240b70_cur* list /* src: GUESS (medium) */, Struct_140240b70_item* item /* src: GUESS (medium) */, void* (*fn)(void*, void*)/* src: GUESS (medium) */, Opaque_140240b70_arg* arg /* src: GUESS (medium) */) {
     Opaque_140240b70_value* value = (Opaque_140240b70_value*)item->element;  // src: GUESS (medium)
@@ -63,9 +60,8 @@ extern "C" void sub_140240b70(Struct_140240b70_cur* list /* src: GUESS (medium) 
         tail->next = fn(value, arg);
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap (known name) allocates the new node
-    Struct_140240b70_node* node = (Struct_140240b70_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+    Struct_140240b70_node* node = (Struct_140240b70_node*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     if (node) {
         node->item = item->element;
         node->next = 0;

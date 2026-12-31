@@ -8,15 +8,12 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, cons
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long BSPlatform_ContentId_Clear(void* p);  // 14125b000
 
 extern "C" void* DAT_143210f50;
 extern "C" unsigned short DAT_143210f5a;
 extern "C" unsigned short DAT_143210f58;
 extern "C" int DAT_143210fbc;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_143210f60[];
 extern "C" long long DAT_1420b43c0;
@@ -44,9 +41,7 @@ extern "C" long long sub_1405985d0() {
     ok = 1;
     bufSize = g_InitializeGlobalState_short_2;
     if (!bufSize) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+        buf = (char*)MemoryManager::Instance().Allocate(1, 0, false);
         g_InitializeGlobalState_data = buf;
         bufSize = buf != 0;
         g_InitializeGlobalState_short_2 = bufSize;
@@ -82,9 +77,7 @@ extern "C" long long sub_1405985d0() {
             g_InitializeGlobalState_short = copyLen;
     L21:
         if (oldBuf != buf && oldBuf) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+            MemoryManager::Instance().Deallocate(oldBuf, false);
         }
     }
     ret = BSPlatform_ContentId_Clear(g_BSPlatform_ContentId_2);  // src: GUESS (low)

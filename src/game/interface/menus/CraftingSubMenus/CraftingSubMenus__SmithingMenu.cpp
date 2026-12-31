@@ -357,20 +357,16 @@ struct ExtraDataList;
 struct InventoryEntryData;
 struct MemoryManager;
 extern "C" void ItemChange_AddExtraDataHead(void* self, void* newNode, bool mergeExisting);  // 140228290
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* InventoryEntryData_DeepCopy(InventoryEntryData* self, void* p);  // 140227f70
 extern "C" void CraftingSubMenus_SmithingMenu_UpdateItemInfo(void* self);  // 140928b60
 extern "C" void CraftingSubMenus_SmithingMenu_UpdateEntryList(void* self, void* arr, bool f);  // 1409187f0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct Helper {
     char d[0x18];
     Helper(void* p) { InventoryEntryData_DeepCopy((InventoryEntryData*)this, p); }
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) noexcept {}
 };

@@ -17,10 +17,7 @@
 #include "types/TESTopic.h"
 #include "types/TESQuest.h"
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct Entry {
@@ -126,9 +123,7 @@ void TESResponse::KillSDM() {
     uint32_t newSize = oldSize ? (oldSize * 2) : 8;
 
     // one-time init guard for the memory manager (state == 2 means ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newSize, 0, false);
+    Entry* newTable = (Entry*)MemoryManager::Instance().Allocate(0x18ULL * newSize, 0, false);
 
     self->table = newTable;
     self->size = newSize;
@@ -197,9 +192,7 @@ void TESResponse::KillSDM() {
             }
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }
 

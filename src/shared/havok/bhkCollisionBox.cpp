@@ -14,8 +14,6 @@ struct NiAVObject;
 struct Opaque_1410c92d0_resolved;
 extern "C" void bhkCollisionBox_dtor_c92b0(void* a) throw(...);  // 1410c92b0
 extern "C" void crt_global_delete(void* block, int size) throw(...);  // 141177a80
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
 extern "C" NiAVObject* bhkWorldObject_GetAVObject(void* self, int id);  // 141048140
 extern "C" unsigned int hkColor_rgbFromChars(void* a, void* b, void* c, void* d);  // 140aa53f0
@@ -28,9 +26,7 @@ struct DtorBase141069a10 {
         bhkCollisionBox_dtor_c92b0(this);
     }
     static void operator delete(void* block) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, true);
+        MemoryManager::Instance().Deallocate(block, true);
     }
 };
 }

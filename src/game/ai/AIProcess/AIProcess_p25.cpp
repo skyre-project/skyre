@@ -62,12 +62,9 @@ extern "C" void AIProcess_ClearPendingIdleAnimationData(AIProcess*);  // 1406f11
 struct Actor;
 struct MemoryManager;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" RunActionAnimationLoadedCallback* TESActionData_TESActionData_copy(void*, void*, void*, void*, void*, void*, bool);  // 14071bdf0
 extern "C" void* RefCountedPtr_Assign(void*, void*);  // 14071cb80
 extern "C" void* BGSAnimationSystemUtils_RequestAnimationSet(void*, Actor*, int, int, void*, void*, char);  // 1407da170
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1431e0b30;
 extern "C" void* DAT_1431df300;
 namespace {
@@ -103,8 +100,7 @@ struct LockG {
 struct Work {
     char d[0x58];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     Work(char* a1, int* pa3, char* a4, void* p1, void* p2, bool f) { TESActionData_TESActionData_copy(this, a1, pa3, a4, p1, p2, f); }

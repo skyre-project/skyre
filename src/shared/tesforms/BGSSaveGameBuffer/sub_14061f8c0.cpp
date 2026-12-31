@@ -6,8 +6,6 @@
 
 // Opaque_14061f8c0_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14061f8c0_ptr;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 
 extern "C" void sub_14061f8c0(clib::BSTArray<void>* arr /* src: GUESS (medium) */, bool releaseHolder /* src: GUESS (low) */) {
@@ -19,9 +17,7 @@ extern "C" void sub_14061f8c0(clib::BSTArray<void>* arr /* src: GUESS (medium) *
             if (cur != end) {
                 do {
                     Opaque_14061f8c0_ptr* ptr = (Opaque_14061f8c0_ptr*)*cur;  // src: GUESS (medium) element being freed
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+                    MemoryManager::Instance().Deallocate(ptr, false);
                     ++cur;
                 } while (cur != end);
             }

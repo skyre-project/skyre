@@ -322,12 +322,8 @@ struct Struct_1408e79a0_search {
 };
 static_assert(sizeof(Struct_1408e79a0_search) == 0x218, "Struct_1408e79a0_search layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_141954758[];
 struct CombatNavmeshSearchState;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
 extern "C" void CombatPathingGoalPolicyFindTargetLocation_Setup(void* p, void* q);  // 14085cce0
 extern "C" void CombatPathingSearchPolicyStandard_InitFromActor(CombatNavmeshSearchState* self, const CombatNavmeshSearchT* combatNavmeshSearchT);  // 1408e4420
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -364,10 +360,7 @@ extern "C" char DAT_141969138[];
 // sub_1408587b0: allocate 0x228-byte CombatNavmeshSearch object, init fields, dispatch vfunc+0x38, run two sub-inits.
 void* CombatPathBuilderT::CreateSearch() {
     SKD_FN(1408587b0);
-    // One-time init of the memory manager before first allocation.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1408587b0_search* search = (Struct_1408587b0_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x228, 0, false);  // src: GUESS (medium)
+    Struct_1408587b0_search* search = (Struct_1408587b0_search*)MemoryManager::Instance().Allocate(0x228, 0, false);  // src: GUESS (medium)
     if (!search)
         return search;  // src: GUESS (low)
     ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
@@ -471,9 +464,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_C
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyRetreat() {
     SKD_FN(140888e30);
     // one-time init guard for the allocator
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140888e30_search* search = (Struct_140888e30_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x208, 0, 0);  // src: GUESS (medium)
+    Struct_140888e30_search* search = (Struct_140888e30_search*)MemoryManager::Instance().Allocate(0x208, 0, 0);  // src: GUESS (medium)
     if (!search)
         return 0;
     ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
@@ -498,10 +489,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
 // sub_140888f50: allocate 0x218-byte CombatNavmeshSearch object, construct, init fields, run vfunc check.
 long long CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard() {
     SKD_FN(140888f50);
-    // one-time init of the memory manager singleton
-    if (*(volatile int*)&MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140888f50_search* search = (Struct_140888f50_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x218, 0, false);  // src: GUESS (high) CombatNavmeshSearch allocation
+    Struct_140888f50_search* search = (Struct_140888f50_search*)MemoryManager::Instance().Allocate(0x218, 0, false);  // src: GUESS (high) CombatNavmeshSearch allocation
     if (search) {
         ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);
         search->unk1F8 = 0;
@@ -524,10 +512,7 @@ long long CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathi
 // sub_14088f2b0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@)
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFindAttackLocation() {
     SKD_FN(14088f2b0);
-    // one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatNavmeshSearch* policy = (CombatNavmeshSearch*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x248, 0, 0);  // src: GUESS (medium)
+    CombatNavmeshSearch* policy = (CombatNavmeshSearch*)MemoryManager::Instance().Allocate(0x248, 0, 0);  // src: GUESS (medium)
     CombatNavmeshSearch* self = policy;  // src: GUESS (medium)
     if (policy) {
         policy->Construct(this, (long long*)(&this->request));  // src: GUESS (low)
@@ -568,10 +553,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
 // sub_140894790: allocate and initialise a CombatNavmeshSearch object (0x218 bytes) from a[0] owner.
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFlankDistant() {
     SKD_FN(140894790);
-    // lazy-init the memory manager once (guard value 2 means done)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    CombatNavmeshSearch* mem = (CombatNavmeshSearch*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x218, 0, 0);  // src: GUESS (medium)
+    CombatNavmeshSearch* mem = (CombatNavmeshSearch*)MemoryManager::Instance().Allocate(0x218, 0, 0);  // src: GUESS (medium)
     CombatNavmeshSearchT* search = (CombatNavmeshSearchT*)mem;  // src: GUESS (medium)
     if (mem) {
         mem->Construct(this, (long long*)&this->request);  // src: GUESS (low)
@@ -613,10 +595,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
 // Allocates and initialises a 0x210-byte CombatNavmesh search object from a1; returns it or null.
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFlee() {
     SKD_FN(14089e970);
-    // One-time init guard: state 2 means the memory manager is ready.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14089e970_search* search = (Struct_14089e970_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x210, 0, 0);  // src: GUESS (medium)
+    Struct_14089e970_search* search = (Struct_14089e970_search*)MemoryManager::Instance().Allocate(0x210, 0, 0);  // src: GUESS (medium)
     if (search) {
         ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
         search->goalPolicy = NiPoint3_ZERO;
@@ -654,9 +633,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
 // sub_14089ead0: allocate 0x200-byte CombatNavmeshSearch object, init fields, run vfunc+38 check, return object or 0.
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFindHideCover() {
     SKD_FN(14089ead0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14089ead0_search* search = (Struct_14089ead0_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x200, 0, 0);  // src: GUESS (medium)
+    Struct_14089ead0_search* search = (Struct_14089ead0_search*)MemoryManager::Instance().Allocate(0x200, 0, 0);  // src: GUESS (medium)
     if (!search)
         return 0;
     ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
@@ -689,10 +666,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
 // sub_1408bd370: allocate 0x210-byte navmesh search object, init fields/vptr, run hook and finisher; returns object or 0.
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyExitWater() {
     SKD_FN(1408bd370);
-    // one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer[0], &MemoryManager_Instance_uiinitFence);
-    Struct_1408bd370_navSearch* navSearch = (Struct_1408bd370_navSearch*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)&MemoryManager_Instance_cbuffer[0], 0x210, 0, 0);  // src: GUESS (medium)
+    Struct_1408bd370_navSearch* navSearch = (Struct_1408bd370_navSearch*)MemoryManager::Instance().Allocate(0x210, 0, 0);  // src: GUESS (medium)
     if (!navSearch)
         return 0;
     ((CombatNavmeshSearch*)navSearch)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
@@ -729,9 +703,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
 // sub_1408bd4d0: pool-alloc a 0x230-byte CombatNavmeshSearch object, init fields, run vfunc+0x38 check, finalize.
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGoalPolicyReturnToCombatArea() {
     SKD_FN(1408bd4d0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408bd4d0_search* search = (Struct_1408bd4d0_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x230, 0, 0);  // src: GUESS (medium) (allocated 0x230-byte search object)
+    Struct_1408bd4d0_search* search = (Struct_1408bd4d0_search*)MemoryManager::Instance().Allocate(0x230, 0, 0);  // src: GUESS (medium) (allocated 0x230-byte search object)
     if (search) {
         ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
         search->unk1F8 = 0;
@@ -803,9 +775,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
 CombatPathBuilderT* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicySearch() {
     SKD_FN(1408c6650);
     Struct_1408c6650_self* self;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    self = (Struct_1408c6650_self*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x240, 0, 0);
+    self = (Struct_1408c6650_self*)MemoryManager::Instance().Allocate(0x240, 0, 0);
     if (!self)
         return 0;
     ((CombatNavmeshSearch*)self)->Construct(this, (long long*)(&this->request));
@@ -842,9 +812,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFindCover() {
     SKD_FN(1408d5210);
     // lazy one-time init of the allocator (state 2 means done)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408d5210_search* search = (Struct_1408d5210_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x200, 0, false);  // src: GUESS (medium)
+    Struct_1408d5210_search* search = (Struct_1408d5210_search*)MemoryManager::Instance().Allocate(0x200, 0, false);  // src: GUESS (medium)
     if (!search)
         return 0;
     Holder guard(((char*)search));  // src: GUESS (medium)
@@ -890,9 +858,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
 // sub_1408e79a0: lazy-init pool alloc of 0x218-byte CombatNavmeshSearch object, init fields, invoke vfunc+0x38 gate, then sub_1408e4420.
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyLocation() {
     SKD_FN(1408e79a0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408e79a0_search* search = (Struct_1408e79a0_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x218, 0, 0);  // src: GUESS (medium) (allocated object, 0x218 bytes)
+    Struct_1408e79a0_search* search = (Struct_1408e79a0_search*)MemoryManager::Instance().Allocate(0x218, 0, 0);  // src: GUESS (medium) (allocated object, 0x218 bytes)
     if (search) {
         ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
         search->unk1F8 = 0;

@@ -22,10 +22,7 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MemoryManager;
 struct Opaque_1402a4a80_owner;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" TES* DAT_1432303b8;
 extern "C" float DAT_14181ee4c;
 namespace {
@@ -119,9 +116,7 @@ volatile long* ImageSpaceModifierInstanceDOF::Trigger(void* owner__p, int flags 
     SKD_FN(1402a4a80);
     Opaque_1402a4a80_owner* owner /* src: GUESS (low) */ = (Opaque_1402a4a80_owner*)owner__p;
     TagScope tag(((char**)__readgsqword(0x58))[g_tls_index]);  // src: GUESS (medium) scoped thread tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ImageSpaceModifierInstanceDOF* node = (ImageSpaceModifierInstanceDOF*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium) 0x78-byte DOF instance
+    ImageSpaceModifierInstanceDOF* node = (ImageSpaceModifierInstanceDOF*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium) 0x78-byte DOF instance
     volatile ImageSpaceModifierInstanceDOF* result;  // src: GUESS (medium) node object returned to caller
     if (node)
         result = node->Construct_1402a4720(posX, kFloat_Neg10001_copy2, flags, 0.0f, 0.0f, (char*)owner, scale);
@@ -134,9 +129,7 @@ volatile long* ImageSpaceModifierInstanceDOF::Trigger(void* owner__p, int flags 
         for (volatile long** cursor = (*(volatile long***)&g_tes->activeImageSpaceModifiers.next); cursor; cursor = (volatile long**)cursor[1])  // src: GUESS (medium) list walk
             listTail = cursor;
         if (*listTail) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            volatile long** newLink = (volatile long**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) 0x10-byte list link
+            volatile long** newLink = (volatile long**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) 0x10-byte list link
             if (newLink) {
                 *newLink = (volatile long*)result;
                 _InterlockedIncrement((volatile long*)&result->_refCount);

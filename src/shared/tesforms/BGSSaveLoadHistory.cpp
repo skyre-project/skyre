@@ -18,10 +18,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 struct IAllocatorFunctor;
 struct MemoryManager;
 extern "C" void* crt_local_stdio_printf_options();  // 1401188a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" __declspec(dllimport) int __stdio_common_vsprintf(unsigned long long, char*, unsigned long long, const char*, void*, void*);
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
 struct BGSSaveGameBuffer;
@@ -74,9 +71,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 namespace {
 struct Elem {
     static void operator delete(void* p) noexcept {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -142,9 +137,7 @@ int BGSSaveLoadHistory::AddNoteVarArgs(const char* fmt /* src: GUESS (high) prin
         if (vsprintfRet < 0)
             strLen = -1;
         if (strLen > 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* newStr = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, strLen + 1, 0, false);  // src: GUESS (medium)
+            char* newStr = (char*)MemoryManager::Instance().Allocate(strLen + 1, 0, false);  // src: GUESS (medium)
             strcpy_s(newStr, strLen + 1, formatBuf);
             allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocArgs[1] = self;
@@ -275,9 +268,7 @@ int BGSSaveLoadHistory::AddNote(const char* fmt /* src: GUESS (high) */, ...) {
             if (result < 0)
                 len = -1;
             if (len > 0) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                char* str = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)(long long)(len + 1), 0, false);  // src: GUESS (medium) (heap copy of formatted text)
+                char* str = (char*)MemoryManager::Instance().Allocate((unsigned long long)(long long)(len + 1), 0, false);  // src: GUESS (medium) (heap copy of formatted text)
                 strcpy_s(str, len + 1, Buffer);
                 allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocArgs[1] = stringList;

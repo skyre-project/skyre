@@ -10,12 +10,9 @@ struct Opaque_140632e60_dst;
 // Opaque_140632e60_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140632e60_src;
 extern "C" {
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 extern char DAT_1420b5690;
 struct MemoryManager;
 extern char str_1417f7588[];
-ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" void* ScrapHeap_Allocate(void*, unsigned long long, unsigned long long);  // 140cdf660
 void ScrapHeap_Deallocate(void*, void*);
 int deflateInit(void*, int, const char*, int);
@@ -43,8 +40,7 @@ struct ZStream {
 };
 static_assert(sizeof(ZStream) == 0x58, "zlib z_stream (Win64)");
 __forceinline void* heap() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    return MemoryManager::Instance().GetThreadScrapHeap(0);
 }
 struct Arena {
     void* ptr;

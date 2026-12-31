@@ -29,14 +29,10 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 // MemoryManager::Deallocate
 
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 __forceinline void ReleaseStr(void* strData /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(strData, 0);
+    MemoryManager::Instance().Deallocate(strData, 0);
 }
 }
 

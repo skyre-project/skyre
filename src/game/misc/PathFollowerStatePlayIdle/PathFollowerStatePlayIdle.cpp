@@ -45,7 +45,6 @@ struct Tmp {
     ~Tmp() { BSFixedString_Release((clib::BSFixedString*)this); }
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** slot, volatile long* newObj);  // 1411d28e0
@@ -57,8 +56,6 @@ extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_14219e540;
 extern "C" int DAT_14219e548;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct SubObj04 {
@@ -110,9 +107,7 @@ struct NodeF8 {
     uint64_t tail;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

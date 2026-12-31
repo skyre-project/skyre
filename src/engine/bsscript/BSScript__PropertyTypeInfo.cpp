@@ -65,10 +65,7 @@ struct Struct_1414d6740_handle_slot {
 };
 static_assert(sizeof(Struct_1414d6740_handle_slot) == 0x8, "Struct_1414d6740_handle_slot layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* BSFixedString_ctor_b1040(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141b2c848[];
 namespace {
@@ -147,9 +144,7 @@ long long BSScript__PropertyTypeInfo::GetGetFunction(void* handle_slot__p) {
         unsigned int tls_index = g_tls_index;  // src: GUESS (medium)
         unsigned* tag_slot = &tls_block[tls_index]->memContext;  // src: GUESS (medium)
         TagScope tag_scope(tag_slot);  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSScript__Internal__AutoPropGetFunction* node = (BSScript__Internal__AutoPropGetFunction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30ull, 0u, false);  // src: GUESS (medium)
+        BSScript__Internal__AutoPropGetFunction* node = (BSScript__Internal__AutoPropGetFunction*)MemoryManager::Instance().Allocate(0x30ull, 0u, false);  // src: GUESS (medium)
         if (node) {
             int saved_flags = self->autoVarIndex;  // src: GUESS (low)
             long long saved_value = self->propType;  // src: GUESS (low)
@@ -200,9 +195,7 @@ long long BSScript__PropertyTypeInfo::GetSetFunction(void* slot__p) {
         unsigned int* tlsGuard = &tlsBase->memContext;  // src: GUESS (medium)
         unsigned int savedGuard = *tlsGuard;  // src: GUESS (medium)
         *tlsGuard = 0x14;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSScript__Internal__AutoPropSetFunction* newObj = (BSScript__Internal__AutoPropSetFunction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        BSScript__Internal__AutoPropSetFunction* newObj = (BSScript__Internal__AutoPropSetFunction*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (newObj) {
             int tag = self->autoVarIndex;  // src: GUESS (low)
             long long payload = self->propType;  // src: GUESS (low)

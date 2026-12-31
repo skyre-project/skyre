@@ -82,8 +82,6 @@ extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141b59880[];
 extern "C" float DAT_141b5bdd0;
 extern "C" float DAT_141b5be74;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 struct BSStr {
     char* data;
@@ -104,9 +102,7 @@ struct BSStringGuard {
 
     __forceinline ~BSStringGuard() {
         if (s.data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(s.data, false);
+            MemoryManager::Instance().Deallocate(s.data, false);
         }
     }
 };

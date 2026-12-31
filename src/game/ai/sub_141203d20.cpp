@@ -25,16 +25,11 @@ static_assert(sizeof(Struct_141203d20_self) == 0x48, "Struct_141203d20_self layo
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* BSPathingLocation_ctor_b6600(void* self, const void* a2);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" Struct_1411b6600* sub_141203d20(Struct_1411b6600* self /* src: GUESS (high) */, Struct_1411b6f20* arLocation /* name src: FO4_PDB */, Struct_1412040c0* aspDoor /* name src: FO4_PDB */, unsigned int* arTangent /* name src: FO4_PDB */) {
     BSPathingLocation_ctor_b6600(self, arLocation);
     // one-time init of the pool manager, state 2 means ready
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementMessageActivateDoor* block = (MovementMessageActivateDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    MovementMessageActivateDoor* block = (MovementMessageActivateDoor*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (block)
         block = block->Construct(aspDoor);
     self->actionAtNode = block;

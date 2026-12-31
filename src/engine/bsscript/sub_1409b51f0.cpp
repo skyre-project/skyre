@@ -48,8 +48,6 @@ static_assert(sizeof(Struct_1409b51f0_p) == 0x18, "Struct_1409b51f0_p layout");
 }
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bc9fc[];
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
@@ -57,7 +55,6 @@ extern "C" char BSScatterTable_Insert_b64f0(char* map, unsigned* key, volatile l
 extern "C" char BSTScatterTable_Insert_b68a0(char* a1, int* a2, volatile long** a3, void* a4);  // 1409b68a0
 extern "C" void ClearSharedEntryArray(char* arr);  // 1409b7100
 extern "C" unsigned char BSTHashMap_Lookup_b7790(char* self, int* key, volatile long** out);  // 1409b7790
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" float BSFixedString_Release(void* self);  // 140eb1100
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size) noexcept;  // 1415a743c
@@ -65,10 +62,7 @@ extern "C" void operator_delete_sized(void* ptr, unsigned long long size) noexce
 namespace {
 
 __forceinline void* MMAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct SpinLockGuard {

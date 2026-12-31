@@ -42,13 +42,10 @@ extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 struct MemoryManager;
 struct TESFile;
 extern "C" char TESFile_CloseTES(TESFile* self, char force);  // 1401cac40
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void TESFile_AddToDataHandler(TESFile* self);  // 1401cc730
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" TESDataHandler* DAT_14219ded8;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" unsigned long long* sub_1401c7420(const char* path /* src: GUESS (medium) */, long long dir /* src: GUESS (medium) */) {
     char upperPath[0x110];  // src: GUESS (high) strcpy then _strupr_s: upper-cased copy of path
@@ -73,9 +70,7 @@ extern "C" unsigned long long* sub_1401c7420(const char* path /* src: GUESS (med
         } while (node);
     }
     // Lazily initialise the allocator once before creating a new entry.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TESFile* mem = (TESFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x4c8, 0, false);  // src: GUESS (medium) new entry block
+    TESFile* mem = (TESFile*)MemoryManager::Instance().Allocate(0x4c8, 0, false);  // src: GUESS (medium) new entry block
     entry = 0;
     if (mem) {
         TESFile* created = mem->Construct((const char*)dir, upperPath, 0x800, 0, 0);  // src: GUESS (medium) constructed entry

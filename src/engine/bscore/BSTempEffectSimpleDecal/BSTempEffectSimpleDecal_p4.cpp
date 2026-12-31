@@ -8,10 +8,7 @@
 #include "global_names.h"  // global names
 struct ScrapHeap;
 typedef unsigned long long u64;
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long* ScrapHeap_Allocate(ScrapHeap* heap, unsigned long long size, unsigned long long align);  // 140cdf660
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);  // 140cdfc60
 namespace {
@@ -31,9 +28,7 @@ __forceinline void Rebuild(char* heap /* src: GUESS (medium) */, char* obj /* sr
 // Reallocates and copies five per-entry buffers in the object at a1 (sizes derived from counts at +0xF8/+0xFC).
 void BSTempEffectSimpleDecal::ReallocPlaneBuffers() {
     SKD_FN(1404b46b0);
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
 
     // Per-entry sizes scale with the active plane count (0xC / 8 / 0x10 bytes per entry).
     unsigned entrySize = 0xC * this->planes.activePlanes;  // src: GUESS (low)

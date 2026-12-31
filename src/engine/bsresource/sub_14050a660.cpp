@@ -85,14 +85,11 @@ static_assert(sizeof(Struct_14050a660_outPtr) == 0x8, "Struct_14050a660_outPtr l
 }
 struct MemoryManager;
 extern "C" unsigned long BGSTerrainManager_SetNeedsImmediateUpdate(BGSTerrainManager* self, void* cellX, void* cellY);  // 140516500
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);  // 140f012f0
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
 extern "C" void BGSDistantTreeBlock_Read(void* a, NiBinaryStream* b);  // 14050b670
-extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
 extern "C" int DAT_1431f4de0;
 extern "C" char DAT_1420b3358[];
 extern "C" char DAT_1420b3354[];
@@ -103,9 +100,7 @@ extern "C" void sub_14050a660(void** src /* src: GUESS (low) */, char* unusedArg
     char niStream[56];  // src: GUESS (medium) BSResourceNiBinaryStream temp, dtor'd at end
     Struct_14050a660_obj* result;  // src: GUESS (medium) published object or null
     BSResourceNiBinaryStream_ctor_012f0((BSResourceNiBinaryStream*)niStream, src, 1, 0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14050a660_obj* obj = (Struct_14050a660_obj*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (high) 0x88 object
+    Struct_14050a660_obj* obj = (Struct_14050a660_obj*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (high) 0x88 object
     if (obj) {
         int savedValue = srcInfo->unk08;  // src: GUESS (low)
         long long ownerHandle = srcInfo->ownerHandle;  // src: GUESS (low)

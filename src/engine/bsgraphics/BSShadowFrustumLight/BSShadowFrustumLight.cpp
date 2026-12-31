@@ -91,7 +91,6 @@ struct Struct_141587ae0_shadowMap {
 };
 static_assert(sizeof(Struct_141587ae0_shadowMap) == 0x170, "Struct_141587ae0_shadowMap layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiCamera* NiCamera_ctor(char* self);  // 140eef9a0
 extern "C" void NiCamera_SetViewFrustum(void* self, void* frustum);  // 140eefae0
 extern "C" char* NiFrustum_ctor_f89d0(char* a, char* b);  // 140ef89d0
@@ -101,15 +100,11 @@ extern "C" void* BSShadowLight_ctor(void* self);  // 14155c4b0
 extern "C" void BSShadowLight_dtor_5c590(void* self);  // 14155c590
 extern "C" void BSShadowLight_SetShadowMapCount(char* self, unsigned n);  // 14155c850
 extern "C" char vtbl_141b4efe0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 static __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct Obj188 {

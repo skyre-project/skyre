@@ -31,8 +31,6 @@ struct Struct_140f0c9f0_entries {
 static_assert(sizeof(Struct_140f0c9f0_entries) == 0x18, "Struct_140f0c9f0_entries layout");
 }
 extern "C" void EmptyFunction_0cc00(void*, void*);  // 140f0cc00
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140f0c9f0(NiObjectNET* self) {
     Struct_140f0c9f0_entries* entries = (Struct_140f0c9f0_entries*)self->extra;  // src: GUESS (medium) first entry of the 0x18-byte array
@@ -50,9 +48,7 @@ extern "C" void sub_140f0c9f0(NiObjectNET* self) {
             } while (count);
             entries = (Struct_140f0c9f0_entries*)self->extra;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(unsigned long long*)&((Struct_140f0c9f0_self*)self)->entryCount = 0;
         self->extra = 0;
         *(uint32_t*)&self->unk0C = 0;

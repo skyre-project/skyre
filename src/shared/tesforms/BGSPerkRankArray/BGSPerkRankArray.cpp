@@ -111,11 +111,8 @@ struct VisitorLocal {
     void* data;
 };
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1401db0c0  name: BGSPerkRankArray::~BGSPerkRankArray  // src: FO4_PDB (order: between 1401db0a0 and 1401db100; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 42, here 52)
@@ -278,9 +275,7 @@ void* BGSPerkRankArray::ClearPerks() {
     tls_memContext = 0x65;
     Struct_1401db1d0_dstBase* block = (Struct_1401db1d0_dstBase*)this->perks;  // src: GUESS (medium) (pointer freed below)
     if (block) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(block, false);  // MemoryManager::Deallocate
         this->perks = nullptr;
         this->perkCount = 0;
     }
@@ -300,9 +295,7 @@ void* BGSPerkRankArray::AllocatePerkRankArray(unsigned int auiCount /* name src:
     unsigned long long mulLo = _umul128(0x10, count64, &mulHi);
     // Saturate to all-ones if the 16*count product overflows 64 bits.
     u64 byteSize = mulHi ? 0xFFFFFFFFFFFFFFFFull : mulLo;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* slots = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, 0, 0);  // src: GUESS (medium)
+    char* slots = (char*)MemoryManager::Instance().Allocate(byteSize, 0, 0);  // src: GUESS (medium)
     if (slots) {
         Struct_1401db500_cursor* cursor = (Struct_1401db500_cursor*)slots;  // src: GUESS (medium)
         if (auiCount) {

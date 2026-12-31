@@ -84,9 +84,6 @@ struct Opaque_140fa9da0_v5;
 // Opaque_140fa9ff0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fa9ff0_cloning;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a62418[];
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
@@ -137,9 +134,7 @@ struct TagScope_140faa060 {
 NiPSysColliderManager* NiPSysColliderManager::CreateClone(char* cloning /* src: GUESS (medium) */) {
     SKD_FN(140fa99c0);
     TagScope ts(0x42);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysColliderManager* created = (NiPSysColliderManager*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    NiPSysColliderManager* created = (NiPSysColliderManager*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     if (created) {
         created->Construct_140fa12b0();  // src: GUESS (low)
         (*(void**)created) = NiPSysColliderManager_vftable;
@@ -342,9 +337,7 @@ NiPSysColliderManager* NiPSysColliderManager::CreateObject() {
     SKD_FN(140fa9ce0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
     TagScope_140fa9ce0 tag((unsigned*)&tls->memContext, 0x42);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** p = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38ull, 0u, false);
+    void** p = (void**)MemoryManager::Instance().Allocate(0x38ull, 0u, false);
     if (p) {
         NiPSysModifier_ctor_a12b0((NiPSysModifier*)p);
         *p = NiPSysColliderManager_vftable;
@@ -364,9 +357,7 @@ struct AllocTagScope140faa060 {
 struct NewColliderManager140faa060 {
     char bytes[0x38];
     static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block) { operator_delete_sized(block, 0x38); }
     NewColliderManager140faa060() {

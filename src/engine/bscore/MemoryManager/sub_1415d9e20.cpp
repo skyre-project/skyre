@@ -6,8 +6,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1415d9e20(s64* owner) {
     int index = 0;  // src: GUESS (medium) loop counter over the record array
@@ -15,20 +13,17 @@ extern "C" void sub_1415d9e20(s64* owner) {
         long long* slot = owner + 0x8bb;  // src: GUESS (low) current 0x60-byte record
         do {
             if (slot[0] != 0) {
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate((void*)slot[0], 0);
+                MemoryManager::Instance().Deallocate((void*)slot[0], 0);
                 slot[0] = 0;
                 slot[-1] = 0;
             }
             if (slot[1] != 0) {
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate((void*)slot[1], 0);
+                MemoryManager::Instance().Deallocate((void*)slot[1], 0);
                 slot[1] = 0;
                 slot[3] = 0;
             }
             if (slot[2] != 0) {
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate((void*)slot[2], 0);
+                MemoryManager::Instance().Deallocate((void*)slot[2], 0);
                 slot[2] = 0;
             }
             ++index;

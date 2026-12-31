@@ -20,8 +20,6 @@ struct V16 {
     unsigned long long a, b;
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 namespace {
 struct BaseGuard {
@@ -58,9 +56,7 @@ bhkWorldM* bhkWorldM::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
             if (flags & 4) {
                 crt_global_delete(this, 0xC740);
             } else {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(this, true);  // src: GUESS (low)
+                MemoryManager::Instance().Deallocate(this, true);  // src: GUESS (low)
             }
         }
     } catch (...) {

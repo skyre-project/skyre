@@ -59,12 +59,9 @@ extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, 
 extern "C" void BShkbAnimationGraph_BlendPoses(BShkbAnimationGraph* a, float b, void* c, unsigned int d);  // 140bccd60
 extern "C" void hkbRagdollDriver_driveToPose(char* a, float b, void* c, void* d);  // 140ac6fb0
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a70
-extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
 
 extern "C" unsigned int DAT_14325a844;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -78,10 +75,7 @@ struct HeapGuard {
 
     __forceinline ~HeapGuard() {
         if (!flag) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            void* heap = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
+            void* heap = MemoryManager::Instance().GetThreadScrapHeap(0);
             ScrapHeap_Deallocate((char*)heap, ptr);
         }
     }

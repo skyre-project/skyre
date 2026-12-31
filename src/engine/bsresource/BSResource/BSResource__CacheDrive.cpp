@@ -92,11 +92,8 @@ struct Struct_140ed7f90_owner {
 };
 static_assert(sizeof(Struct_140ed7f90_owner) == 0x30, "Struct_140ed7f90_owner layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSThread_Initialize(BSThread* self, int stackSize);  // 140ce40a0
 extern "C" BSThread* BSThread_ctor(BSThread* self);  // 140ce3fa0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a45948[];
 extern "C" int DAT_14331c3b0;
 extern "C" int DAT_14331c3b4;
@@ -297,9 +294,7 @@ unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mod
     if (curDrive)
         WaitForSingleObject(*(HANDLE*)&curDrive->exitSema, 0xFFFFFFFF);
     if (owner->available) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSResource__CacheDrive__Impl* impl = (BSResource__CacheDrive__Impl*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium)
+        BSResource__CacheDrive__Impl* impl = (BSResource__CacheDrive__Impl*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
         BSResource__CacheDrive__Impl* newDrive;  // src: GUESS (medium)
         if (impl) {
             impl->refCount = 0;

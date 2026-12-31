@@ -49,13 +49,10 @@ struct IdleTail {
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
 extern "C" void TESObject_dtor_76980(void** a);  // 140276980
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct Scratch {
     unsigned long long p;
@@ -163,17 +160,13 @@ bool BGSIdleMarker::Load(TESFile* mod) {
                     if (countPtr->count) {
                         Struct_14014b780* idlesPtr = (Struct_14014b780*)*(unsigned long long*)&this->idles;  // src: GUESS (medium) old idles array
                         if (idlesPtr) {
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(idlesPtr, false);
+                            MemoryManager::Instance().Deallocate(idlesPtr, false);
                         }
                         unsigned long long count = (unsigned char)countPtr->count;  // src: GUESS (medium) number of idles
                         u64 hi;
                         unsigned long long lo = _umul128(count, 8ull, &hi);
                         u64 allocSize = hi ? ~0ull : lo;  // src: GUESS (medium) byte size of idles array
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        Struct_14014b780* newIdles = (Struct_14014b780*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) new idles array
+                        Struct_14014b780* newIdles = (Struct_14014b780*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) new idles array
                         *(void**)&this->idles = newIdles;
                         memset(newIdles, 0, 8ull * (unsigned char)countPtr->count);
                     }
@@ -243,9 +236,7 @@ long long BGSIdleMarker::Clone3D() {
             ret = TESBoundObject_Clone3DMarker(this, 0, &h.v, str_MarkerIdleNif, 1.0f);
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSFadeNode* node = (BSFadeNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, false);  // src: GUESS (medium) (newly allocated 0x158-byte object)
+        BSFadeNode* node = (BSFadeNode*)MemoryManager::Instance().Allocate(0x158, 0, false);  // src: GUESS (medium) (newly allocated 0x158-byte object)
         h.v = (long long)node;
         if (node)
             ret = (long long)node->Construct_1414e5a20();

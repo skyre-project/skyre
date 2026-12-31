@@ -7,14 +7,11 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */);  // 140ce2570
 
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -38,10 +35,6 @@ struct Table {
 }  // namespace
 
 // Grows the bucket array to double capacity, then reinserts old entries.
-static __forceinline void InitMemoryManager() {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-}
 
 // an empty slot, searched backwards from the last one taken
 static __forceinline Entry* GetNewEntry(Table* table, Entry* entries) {
@@ -66,8 +59,7 @@ extern "C" void sub_140924bc0(Table* self) {
     Entry* oldEntries = (Entry*)self->entries;
     const unsigned newCapacity = oldCapacity ? (oldCapacity * 2) : 8;
 
-    InitMemoryManager();
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * newCapacity, 0, false);
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry) * newCapacity, 0, false);
 
     self->entries = newEntries;
     self->capacity = newCapacity;
@@ -119,7 +111,6 @@ extern "C" void sub_140924bc0(Table* self) {
             }
             ++old;
         }
-        InitMemoryManager();
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

@@ -19,13 +19,10 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // (sub_140eca3f0 assigns, adding a reference). Returns `out`.
 typedef unsigned long long u64;
 typedef unsigned u32;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char vtbl_141a43bc0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSTSmartPointer_BSResource_Stream_assign_ca3f0(void* slot, void* obj) throw(...);  // 140eca3f0
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module-TLS +0x768
@@ -76,8 +73,7 @@ struct AAS : AS {
         f30 = 0;
     }
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (u32)n, 0, 0);
+        return MemoryManager::Instance().Allocate((u32)n, 0, 0);
     }
     static void operator delete(void*) {}
 };

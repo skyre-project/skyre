@@ -28,8 +28,6 @@ struct Struct_140644320_node {
 static_assert(sizeof(Struct_140644320_node) == 0x10, "Struct_140644320_node layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void** sub_140644320(Opaque_140644320_ctx* ctx /* src: GUESS (low) */, void** outNext /* src: GUESS (medium) */, void*** nodeRef /* src: GUESS (medium) */) {
     Struct_140644320_node* node = (Struct_140644320_node*)*nodeRef;  // src: GUESS (medium)
@@ -40,9 +38,7 @@ extern "C" void** sub_140644320(Opaque_140644320_ctx* ctx /* src: GUESS (low) */
     node->prevLink = 0;
     node->next = 0;
     // Init-once gate for the memory manager (state 2 means already initialised).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(node, 0);
+    MemoryManager::Instance().Deallocate(node, 0);
     *outNext = next;
     return outNext;  // src: GUESS (low)
 }

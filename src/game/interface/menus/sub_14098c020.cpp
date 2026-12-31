@@ -87,12 +87,9 @@ struct MemoryManager;
 struct NiAVObject;
 struct NiUpdateData;
 extern "C" long long sub_14098c020(Struct_14098c020_record* record, Opaque_14098c020_ctx* a2, NiNode* a3);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 extern "C" BSLight* ShadowSceneNode_AddLight_0c810(void* self, NiAVObject* src, void* p);  // 14150c810
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" UI3DSceneManager* DAT_143230a00;  // class: UI3DSceneManager (te: singleton (methods retail calls on it))
 extern "C" float DAT_141b5be6c;
 extern "C" float DAT_1420bbe00;
@@ -106,9 +103,8 @@ extern "C" long long sub_14098c020(Struct_14098c020_record* record /* src: GUESS
 
     Struct_14098c020_record* child = (Struct_14098c020_record*)record->next;  // src: GUESS (high) child record at +0x30 [retyped child -> Struct_14098c020_record: GUESS (confidence: low), read off the code]
     if (child) sub_14098c020(child, ctx, owner);
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    NiPointLight* pooled = (NiPointLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x150, 0, false);  // src: GUESS (high) raw 0x150-byte block
+    NiPointLight* pooled = (NiPointLight*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (high) raw 0x150-byte block
     NiPointLight* light;  // src: GUESS (medium) constructed node
     if (pooled)
         light = pooled->Construct_140efe4e0();

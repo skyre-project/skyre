@@ -296,14 +296,11 @@ struct Struct_14151e9c0_nodeBytes {
 static_assert(sizeof(Struct_14151e9c0_nodeBytes) == 0x88, "Struct_14151e9c0_nodeBytes layout");
 }
 extern "C" void NiAlphaAccumulator_ctor(BSShaderAccumulator* self);  // 140f0f370
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSBatchRenderer* BSBatchRenderer_ctor(long long, unsigned int);  // 14155e1c0
 extern "C" long _tls_index;
 extern "C" char DAT_141b3f0c0[];
 extern "C" char DAT_141b3f040[];
 extern "C" char DAT_141b3f080[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct FadeNodeMap {  // NiTPointerMap
@@ -322,9 +319,7 @@ struct AllocTagScope {
 };
 
 __forceinline void* Allocate(size_t bytes) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    return MemoryManager::Instance().Allocate(bytes, 0, false);
 }
 
 __forceinline void ConstructMap(FadeNodeMap* map) {
@@ -984,9 +979,7 @@ void BSShaderAccumulator::EvaluateSunOcclusionResults(unsigned int slot /* src: 
 // sub_1415214f0: lazily init RenderPasses singleton, allocate 0x128 object, look up "RenderPasses" entry, return object.
 void* BSShaderAccumulator::CreateRenderPassTree() {
     SKD_FN(1415214f0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    NiNode* object = (NiNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x128, 0, false);  // src: GUESS (medium) 0x128-byte allocation [retyped object -> NiNode: GUESS (confidence: medium), read off the code]
+    NiNode* object = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (medium) 0x128-byte allocation [retyped object -> NiNode: GUESS (confidence: medium), read off the code]
     NiNode* result;  // src: GUESS (medium) object constructed in place, or null
     if (object)
         result = NiNode_Ctor(object, 0);

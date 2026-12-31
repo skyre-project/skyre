@@ -48,14 +48,11 @@ struct Stream {
 struct Opaque_14063a8b0_srcPtr;
 typedef unsigned long long u64;
 extern "C" char* DAT_143223e18;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void SaveGameSizeToBuffer(void* dst, unsigned int val, int mode);
 extern "C" unsigned int LoadGameSizeFromFile(void* stream, void* outVal, int mode);
 extern "C" unsigned int BGSSaveLoadGame_GetCurrentMinorVersion(void* a);
 extern "C" unsigned int BGSSaveLoadUtilities_CompressBuffer(void* dst, unsigned int dstLen, void* src, unsigned int srcLen);
 extern "C" void BGSSaveLoadBuffer_AllocateBuffer(void* out, unsigned int size);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 // 140cdd7e0
 namespace {
 
@@ -82,9 +79,7 @@ struct ScratchBuffer {
 
     __forceinline ScratchBuffer(uint32_t size) {
         if (size > 0x1000) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
             ptr = (uint8_t*)heap->Allocate(size, 8);
         } else {
             ptr = local;
@@ -93,9 +88,7 @@ struct ScratchBuffer {
 
     __forceinline ~ScratchBuffer() {
         if (ptr != local) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
             heap->Deallocate((u64)ptr);
         }
     }
@@ -144,9 +137,7 @@ struct TagScope {
 };
 
 __forceinline void MMFree(void* p) noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 }
@@ -271,9 +262,7 @@ unsigned char* BGSUnloadedFormBuffer::Initialize(void* apBuffer__p, unsigned aui
     if (auiBufferSize <= 0x1000) {
         chunk = buf;
     } else {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         chunk = (unsigned char*)heap->Allocate(auiBufferSize, 8);
     }
     srcCopy = chunk;
@@ -298,9 +287,7 @@ unsigned char* BGSUnloadedFormBuffer::Initialize(void* apBuffer__p, unsigned aui
         apBuffer = (Opaque_14063b0a0_data*)srcCopy;
     crt_memcpy(payload + ctrlLen, apBuffer, payloadLen);
     if (srcCopy != buf) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         heap2->Deallocate((u64)srcCopy);
     }
     return buf;
@@ -410,9 +397,7 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer* loadState /* s
             loadState->bufferCapacity = reqSize;
             {
                 TagScope innerTag(0x5B);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+                ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
                 loadState->bufferScrapHeap = heap;
                 loadState->buffer = heap->Allocate(reqSize, 8);
             }

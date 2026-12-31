@@ -29,11 +29,8 @@ __forceinline void rel_nz(char* off /* src: GUESS (high) */) {
     }
 }
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" void* BSCRC32_GenerateCRC_e2510(void* out, const void* in, int n);  // 140ce2510
@@ -75,9 +72,7 @@ void BSLightingShaderMaterialFacegen::Destruct() {
 void* BSLightingShaderMaterialFacegen::Create() {
     SKD_FN(1415268c0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSLightingShaderMaterialFacegen* mem = (BSLightingShaderMaterialFacegen*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium) raw allocation result
+        BSLightingShaderMaterialFacegen* mem = (BSLightingShaderMaterialFacegen*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium) raw allocation result
         BSLightingShaderMaterialFacegen* self = mem;  // src: GUESS (medium) new material object
         if (mem) {
             self->BSLightingShaderMaterialBase::Construct();

@@ -85,7 +85,6 @@ extern "C" unsigned int sub_1402b9710(char* a, char* b);
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" bool TESObjectREFR_GetPermanentlyPersistent(char* a);  // 1402e4b10
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" long long BGSConstructFormsMap_AddForm(void* a, TESForm* b, int c, int d);  // 1401f8d60
 extern "C" long long BSTHashMap_Insert_fcc60(void* a, void* b, void* c, void* d);  // 1401fcc60
@@ -93,8 +92,6 @@ extern "C" long long BGSConstructCellsMap_AddCellForm_f9440(void* a, TESWorldSpa
 
 extern "C" char DAT_142079200[];
 extern "C" char DAT_1420791f8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1401f9880(Struct_1401f9880_cache* cache /* src: GUESS (medium) */, TESWorldSpace* ctx /* src: GUESS (low) */, unsigned int keyLo /* src: GUESS (medium) */, unsigned int keyHi /* src: GUESS (medium) */, char* form /* src: GUESS (medium) */, int paramA /* src: GUESS (low) */, int paramB /* src: GUESS (low) */) {
     TESForm* formArg = (TESForm*)form;  // src: GUESS (medium) original a5, kept for later calls
@@ -141,9 +138,7 @@ extern "C" long long sub_1401f9880(Struct_1401f9880_cache* cache /* src: GUESS (
         } else {
         LABEL_15:
             // Miss: create a new entry; initialize the one-time table if needed.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1401f9880_newEntry* newEntry = (Struct_1401f9880_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) allocation via MemoryManager::GetThreadScrapHeap
+            Struct_1401f9880_newEntry* newEntry = (Struct_1401f9880_newEntry*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) allocation via MemoryManager::GetThreadScrapHeap
             form = (char*)newEntry;
             result = (char*)newEntry;
             if (newEntry) {

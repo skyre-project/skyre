@@ -43,8 +43,6 @@ static_assert(sizeof(Struct_1409b7100_arr) == 0x28, "Struct_1409b7100_arr layout
 extern "C" void EmptyFunction_b7ad0(void* entry, void* slot);  // 1409b7ad0
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1409b7100(Struct_1409b7100_arr* arr /* src: GUESS (medium) */) {
     try {
@@ -71,9 +69,7 @@ extern "C" void sub_1409b7100(Struct_1409b7100_arr* arr /* src: GUESS (medium) *
                 } while (remaining);
                 entry = (Struct_1409b7100_entry*)arr->entries;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entry, 0);
+            MemoryManager::Instance().Deallocate(entry, 0);
             *(long long*)&arr->capacity = 0;
             arr->entries = 0;
             arr->freeIndex = 0;

@@ -69,9 +69,6 @@ static_assert(sizeof(Struct_140572ee0_a1) == 0x1C0, "Struct_140572ee0_a1 layout"
 typedef unsigned long long u64;
 
 extern "C" char DAT_141b58020[];  // the shared empty string
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, u64 size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_Deallocate_de6a0(char* mm, void* p, int flags);  // 140cde6a0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(u64 obj, void* slot, u64 data);  // 140cf6890
 extern "C" void BSTArrayRecord0x40_Clear(void* p, int flag);  // 140575e30
@@ -104,9 +101,7 @@ static __forceinline u64 resetString(char* a1, unsigned off) {
     char* data = oldData;
     u64 result = (u64)oldData;
     if (!cap) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* n = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 1, 0, false);
+        void* n = MemoryManager::Instance().Allocate(1, 0, false);
         *pdata = (char*)n;
         cap = (n != 0);
         *pcap = (unsigned char)cap;
@@ -135,9 +130,7 @@ static __forceinline u64 resetString(char* a1, unsigned off) {
             result = (u64)*pdata;
         }
         if (oldData != (char*)result && oldData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            result = (u64)MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, oldData, 0);
+            result = (u64)MemoryManager_Deallocate_de6a0((char*)&MemoryManager::Instance(), oldData, 0);
         }
     }
     return result;

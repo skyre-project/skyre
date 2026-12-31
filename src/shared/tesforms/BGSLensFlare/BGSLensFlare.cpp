@@ -57,8 +57,6 @@ extern "C" char DAT_14180d480[];
 extern "C" void BSTArray_dtor(clib::BSTArray<void>* array);  // 140262f20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
 struct IAllocatorFunctor;
@@ -68,7 +66,6 @@ extern "C" void* BGSLensFlareSprite_ctor(char* self);  // 140263330
 extern "C" char BGSLensFlareSprite_Load(char* self, char* a2);  // 1402633f0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 namespace {
 
@@ -101,9 +98,7 @@ struct RefItem {
     char pad[0x58 - 0x10];
 
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

@@ -7,11 +7,8 @@
 #include "global_names.h"  // global names
 struct ScrapHeap;
 typedef uint64_t u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct TagScope {
     unsigned old;
@@ -43,9 +40,7 @@ void ScrapBuf::EnsureCapacity(unsigned int minCap /* src: GUESS (high) */) {
         }
         buf->cap = minCap;
         TagScope tag(0x5B);  // src: GUESS (medium) (RAII allocation tag, restored on scope exit)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (scrap heap handle from manager)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (scrap heap handle from manager)
         buf->heap = (char*)heap;
         buf->data = heap->Allocate(minCap, 8);
     }

@@ -4,16 +4,12 @@
 #include "global_names.h"  // global names
 struct Opaque_141790f40_p;
 extern "C" void* DAT_143204d90;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_141790f40() {
   try {
     Opaque_141790f40_p* p = (Opaque_141790f40_p*)(g_LoginMenu_ResetGlobals_data);
     if (p) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(p, false);
+      MemoryManager::Instance().Deallocate(p, false);
       g_LoginMenu_ResetGlobals_data = 0;
     }
   } catch (...) {

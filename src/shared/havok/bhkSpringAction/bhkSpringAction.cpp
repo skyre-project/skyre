@@ -79,19 +79,15 @@ static_assert(sizeof(Struct_1410c0ea0_action) == 0x80, "Struct_1410c0ea0_action 
 extern "C" char DAT_141a91540[];
 extern "C" int DAT_143338ac0;
 extern "C" void* bhkBinaryAction_dtor_eda80(bhkBinaryAction* self);  // 1410eda80
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141865328[];
 extern "C" char DAT_141a90450[];
 extern "C" int DAT_143337a98;
 extern "C" int DAT_14333ace0;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" __int64 bhkBinaryAction_CopyMembers(bhkBinaryAction* self, bhkSerializable* a2, void* a3);  // 1410edb40
 typedef unsigned long long u64;
 extern "C" unsigned int DAT_14369a278;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_1410c11a0(bhkRefObject* self, void* v);
 // bhkSpringAction::GetRecordData
 namespace {
@@ -190,9 +186,7 @@ bhkSpringAction* bhkSpringAction::Create(void* context /* src: GUESS (low) */) {
     SKD_FN(1410c0b80);
     bhkSpringAction* result;  // src: GUESS (medium) new object, or null on allocation failure
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        bhkRefObject* obj = (bhkRefObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+        bhkRefObject* obj = (bhkRefObject*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
         result = (bhkSpringAction*)obj;
         if (obj) {
             obj->Construct();  // src: GUESS (low)
@@ -242,9 +236,7 @@ void* bhkSpringAction::GetOrCreateSpringData(bool* wasNull /* src: GUESS (high) 
     *wasNull = this->serializable == nullptr;
     void* result = this->serializable;  // src: GUESS (high) cached object
     if (!result) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) allocator from ScrapHeap::Allocate call
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) allocator from ScrapHeap::Allocate call
         u64* block = heap->Allocate(0x50, 0x10);  // src: GUESS (medium) freshly allocated 0x50 block
         if (block) {
             Struct_1410c0ce0_r* r = (Struct_1410c0ce0_r*)block;  // src: GUESS (low) byte view for field init
@@ -282,9 +274,7 @@ void bhkSpringAction::KillCinfo(bool doFree /* src: GUESS (medium) */) {
     if (doFree) {
         void* p = this->serializable;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((u64)p);
+            MemoryManager::Instance().GetThreadScrapHeap(nullptr)->Deallocate((u64)p);
             this->serializable = nullptr;
         }
     }
@@ -419,9 +409,7 @@ bhkSpringAction* bhkSpringAction::Create_1410c0aa0() {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (low)
     int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (low)
     TagScope_1410c0aa0 tagScope(tagSlot);  // src: GUESS (medium) RAII restore of the tag
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkSpringAction* spring = (bhkSpringAction*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (high) 0x20 == sizeof(bhkSpringAction)
+    bhkSpringAction* spring = (bhkSpringAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (high) 0x20 == sizeof(bhkSpringAction)
     if (spring) {
         spring->Construct();  // src: GUESS (low) base constructor runs first
         spring->serializable = nullptr;
@@ -451,9 +439,7 @@ namespace {
 struct FactoryBlock1410c1240 {
     unsigned char bytes[0x20];
     static __forceinline void* operator new(size_t size) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p) { MemoryManager_Instance_cbuffer.Deallocate(p, false); }
     FactoryBlock1410c1240() {

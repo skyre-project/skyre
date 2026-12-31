@@ -35,10 +35,7 @@ struct TagScope {
 typedef long long (*fn_t)(void*, int, void*);
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void** TESObjectCELL_ctor(void** self);  // 1402b7ce0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void TESObjectCELL_SetPersistentCell(char* self, bool v);  // 1402bb150
 namespace {
 struct TagScope_140310830 {
@@ -124,9 +121,7 @@ struct NodeObj {
     unsigned int pad1C;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -197,9 +192,7 @@ TESObjectCELL* TESWorldSpace::CreatePersistentCell() {
     int* tagSlot = (int*)(*(char**)(threadLocal + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) (per-thread tag word)
     TagScope_140310830 g(tagSlot);
     if (!this->persistentCell) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1402b7ce0* alloc = (Struct_1402b7ce0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, false);  // src: GUESS (medium) (raw allocation before construction)
+        Struct_1402b7ce0* alloc = (Struct_1402b7ce0*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium) (raw allocation before construction)
         TESObjectCELL* obj;  // src: GUESS (low) (0x148-byte object stored in persistentCell)
         if (alloc)
             obj = (TESObjectCELL*)TESObjectCELL_ctor((void**)alloc);

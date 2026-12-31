@@ -34,15 +34,12 @@ struct Struct_140248b60_shared2 {
 static_assert(sizeof(Struct_140248b60_shared2) == 0xF8, "Struct_140248b60_shared2 layout");
 }
 struct Node;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct GridCellArray;
 struct MemoryManager;
 struct NiAVObject;
 struct NiNode;
 struct NiUpdateData;
 extern "C" TES* DAT_1432303b8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
 extern "C" unsigned long long GridCellArray_Get(GridCellArray* a, void* b, void* c);
 extern "C" int BuildOverlayFunctor_call(void* a, TESObjectCELL* b);
@@ -123,9 +120,7 @@ void LocalMapRenderer::SetupFogOfWar() {
     float savedX, t1, t2;  // src: GUESS (low)
     Opaque_140248b60_nullArg* nullArg;  // src: GUESS (medium)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    node = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);
+    node = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);
     if (node)
         node = NiNode_Ctor(node, 0);
     oldNode = (NiRefObject*)self->fogOfWarOverlay;
@@ -225,9 +220,7 @@ char* LocalMapRenderer::SetTextureDimensions() {
     self->unk303F8 = -1;
     self->unk303FC = 0;
     self->unk303FE = 1;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    LocalMapMenu__InputHandler* handler = (LocalMapMenu__InputHandler*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) - refcounted handler
+    LocalMapMenu__InputHandler* handler = (LocalMapMenu__InputHandler*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) - refcounted handler
     handleSlot = handler;
     if (handler) {
         handler->_refCount = 0;

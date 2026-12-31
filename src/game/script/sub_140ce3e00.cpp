@@ -5,15 +5,11 @@
 #include "types/script.h"
 #include "global_names.h"  // global names
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 // returns a block to the memory manager; the one-time guard is initialised on first use
 inline void ReleaseBlock_140ce3e00(void* block) noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);  // MemoryManager::Deallocate
+    MemoryManager::Instance().Deallocate(block, false);  // MemoryManager::Deallocate
 }
 }
 

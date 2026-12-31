@@ -26,10 +26,7 @@ static_assert(sizeof(Struct_140f115e0_cur) == 0x8, "Struct_140f115e0_cur layout"
 // Opaque_140f11340_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f11340_buffer;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4d648[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(char* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
@@ -52,10 +49,7 @@ struct NiFloatsExtraData_140f11170 {
     float* value;
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -309,9 +303,7 @@ namespace {
 struct FactoryBlock140f11520 {
     unsigned char bytes[0x28];
     static __forceinline void* operator new(size_t size) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p) { MemoryManager_Instance_cbuffer.Deallocate(p, false); }
     FactoryBlock140f11520() {
@@ -342,9 +334,7 @@ NiFloatsExtraData* NiFloatsExtraData::Create_140f11890() {
     ModuleTlsBlock* blk = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     unsigned* slot = &blk->memContext;
     TagScope_140f11890 g(slot, 0x3E);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140f11890_r* r = (Struct_140f11890_r*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    Struct_140f11890_r* r = (Struct_140f11890_r*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (r) {
         ((NiExtraData * (*)(NiExtraData * self)) NiExtraData_ctor_f9a70)((NiExtraData*)r);
         *(void**)r = NiFloatsExtraData_vftable;

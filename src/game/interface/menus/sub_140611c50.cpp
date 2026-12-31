@@ -28,8 +28,6 @@ extern "C" unsigned int Return0x1AA7AC();  // 141274f30
 extern "C" char DAT_141b58020;
 extern "C" void* DAT_1420b4370;
 extern "C" void* DAT_1420b52b0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -41,9 +39,7 @@ struct BSStringTemp {
     __forceinline ~BSStringTemp() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

@@ -30,8 +30,6 @@ static_assert(sizeof(Struct_140ebac00_cur) == 0x8, "Struct_140ebac00_cur layout"
 // Opaque_140ebac00_arg9: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebac00_arg9;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_1433018ac;
 extern "C" void* DAT_1433018b0;
 extern "C" unsigned int DAT_1433018b8;
@@ -41,7 +39,6 @@ extern "C" char vtbl_1417e16e8[];
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSJobs_JobListLocal_ctor(void*, void*, unsigned char, unsigned, int, int, unsigned, Opaque_140ebac00_arg9*, bool);  // 140ebcdc0
 extern "C" void* sub_140ebb2a0(void*);
 extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
@@ -56,8 +53,7 @@ struct Handle {
 };
 struct Group {
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     char d[0xD8];
@@ -76,8 +72,7 @@ extern "C" void** sub_140ebac00(void** out /* src: GUESS (medium) */,
                                 bool arg10 /* src: GUESS (low) */) {
     Group* group;  // src: GUESS (high)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        group = (Group*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Group), 0, 0);  // MM alloc inlined, as in retail
+        group = (Group*)MemoryManager::Instance().Allocate(sizeof(Group), 0, 0);  // MM alloc inlined, as in retail
     }
     Struct_140ebac00_obj* obj = (Struct_140ebac00_obj*)group;  // src: GUESS (medium)
     if (group) obj = (Struct_140ebac00_obj*)BSJobs_JobListLocal_ctor(group, src, groupKind, groupCount, arg5, arg6, arg7, arg9, arg10);

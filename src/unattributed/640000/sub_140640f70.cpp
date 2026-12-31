@@ -26,8 +26,6 @@ static_assert(sizeof(Struct_140640f70_self) == 0x28, "Struct_140640f70_self layo
 }
 extern "C" void EmptyFunction_41130(void*, void*);  // 140641130
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" long long sub_140640f70(Struct_140640f70_self* obj /* src: GUESS (medium) */) {
     Struct_140640f70_self* self = obj;  // src: GUESS (medium) object owning the array
@@ -48,10 +46,8 @@ extern "C" long long sub_140640f70(Struct_140640f70_self* obj /* src: GUESS (med
             entry = (Struct_140640f70_entry*)self->entries;
         }
         // one-time init of the memory manager before freeing
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate of the array block
-        ret = ((long long (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entry, false);
+        ret = ((long long (*)(MemoryManager*, void*, bool))MemoryManager_Deallocate_de6a0)(&MemoryManager::Instance(), entry, false);
         *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->freeIndex = 0;

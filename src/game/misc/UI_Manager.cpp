@@ -70,7 +70,6 @@ extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;
 extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);
 extern "C" char* std_vector_int_Emplace_reallocate_2fbb0(long long* v, char* where, int* val);
 extern "C" void sub_1401307c0(char* a, bool b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char* BSTArrayBase_ctor(char* a);
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
 extern "C" UI_detailsPage* UI_detailsPage_ctor(UI_detailsPage* self);
@@ -89,15 +88,11 @@ extern "C" void* vtbl_141b5b6d0[];
 extern "C" void* vtbl_141b5b818[];
 extern "C" float DAT_141b5beb4;
 extern "C" __m128 DAT_141b5c180;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369aea8;
 namespace {
 
 __forceinline void* mm_alloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct SubD0 {

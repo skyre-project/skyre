@@ -130,8 +130,6 @@ extern "C" Self* DAT_1431df208;
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned DAT_143230774;
 extern "C" char* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_14183f3b8;
 extern "C" char DAT_141b58020[];
 
@@ -465,9 +463,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
             }
 
             if (statusStr.data) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(statusStr.data, false);
+                MemoryManager::Instance().Deallocate(statusStr.data, false);
                 statusStr.data = nullptr;
             }
 

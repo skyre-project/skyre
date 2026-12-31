@@ -34,9 +34,6 @@ struct Opaque_1408d6100_ctorData;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14195b1b0[];
 
 namespace {
@@ -56,9 +53,7 @@ extern "C" CombatPathBuilderT* sub_1408d6100(Struct_1408d6100_refObj* refObj /* 
     CombatPathBuilder* result;  // src: GUESS (high)
     Struct_1408d6100_refHeld* refHeld = 0;  // src: GUESS (medium)
     RefRelease refGuard(((void*)refObj));  // drops the ref on scope exit if taken (src: GUESS (low))
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathBuilder* builder = (CombatPathBuilder*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, false);  // src: GUESS (high)
+    CombatPathBuilder* builder = (CombatPathBuilder*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (high)
     result = builder;
     if (builder) {
         if (refObj)

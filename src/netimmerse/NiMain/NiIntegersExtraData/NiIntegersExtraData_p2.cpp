@@ -15,10 +15,7 @@ struct MemoryManager;
 struct NiCloningProcess;
 struct NiExtraData;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4dc10[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);  // 140ef9a70
@@ -42,10 +39,7 @@ struct NiIntegersExtraData_140f123d0 {
     int* value;
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -128,9 +122,7 @@ NiIntegersExtraData* NiIntegersExtraData::Create() {
     ModuleTlsBlock** tlsp = (ModuleTlsBlock**)__readgsqword(0x58);
     char* tls = (char*)tlsp[g_tls_index];
     TagScope_140f129b0 g((unsigned*)(tls + 0x768), 0x3E);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiIntegersExtraData* r = (NiIntegersExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    NiIntegersExtraData* r = (NiIntegersExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (r) {
         r->Construct_140ef9a70();
         *(void**)r = NiIntegersExtraData_vftable;
@@ -148,9 +140,7 @@ NiIntegersExtraData* NiIntegersExtraData::Create_141002250() {
     SKD_FN(141002250);
     BSWArray* obj;  // src: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSWArray* mem = (BSWArray*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (high)
+        BSWArray* mem = (BSWArray*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high)
         obj = mem;
         if (mem) {
             mem->Construct_140ef9a70();

@@ -6,10 +6,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void* CombatInventoryItemMagic_ctor(void* self /* src: GUESS (high) */, long long initArg /* src: GUESS (low) */, float initScale /* src: GUESS (low) */);  // 14082e7f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" char vtbl_14194d498[];
 extern "C" char vtbl_14194d598[];
@@ -24,9 +21,7 @@ struct CloakItem {
     char pad[0x48];
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p) {

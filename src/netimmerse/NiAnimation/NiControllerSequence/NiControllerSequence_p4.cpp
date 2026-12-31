@@ -10,9 +10,6 @@
 #include <new>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);
 extern "C" char* NiControllerSequence_InterpArrayItem_ctor(char* a);
 extern "C" long long NiControllerSequence_IDTag_dtor(char* self);
@@ -52,10 +49,7 @@ struct Elem20 {
     ~Elem20();
 
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* p, size_t sz) noexcept {
         operator_delete_array_sized(p, sz);
@@ -69,10 +63,7 @@ struct Elem28 {
     ~Elem28();
 
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* p, size_t sz) noexcept {
         operator_delete_array_sized(p, sz);
@@ -107,10 +98,7 @@ struct RawElem20 {
     uint8_t pad[6];
 
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* p, size_t sz) noexcept {
         operator_delete_array_sized(p, sz);
@@ -139,10 +127,7 @@ char NiControllerSequence::ReallocateArrays() {
     size_t elemBytesFirst = prod20 + 8;  // src: GUESS (medium)
     if (elemBytesFirst < prod20) elemBytesFirst = ~0ULL;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    uint64_t* raw20 = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, elemBytesFirst, 0, false);  // src: GUESS (medium)
+    uint64_t* raw20 = (uint64_t*)MemoryManager::Instance().Allocate(elemBytesFirst, 0, false);  // src: GUESS (medium)
     Elem20* newArr20;  // src: GUESS (medium)
     if (raw20) {
         *raw20 = count64;
@@ -157,10 +142,7 @@ char NiControllerSequence::ReallocateArrays() {
     size_t elemBytesSecond = prod28 + 8;  // src: GUESS (medium)
     if (elemBytesSecond < prod28) elemBytesSecond = ~0ULL;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    uint64_t* raw28 = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, elemBytesSecond, 0, false);  // src: GUESS (medium)
+    uint64_t* raw28 = (uint64_t*)MemoryManager::Instance().Allocate(elemBytesSecond, 0, false);  // src: GUESS (medium)
     Elem28* newArr28;  // src: GUESS (medium)
     if (raw28) {
         *raw28 = count64;

@@ -39,10 +39,7 @@ struct Struct_140f7f040_rtti {
 };
 static_assert(sizeof(Struct_140f7f040_rtti) == 0x10, "Struct_140f7f040_rtti layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiFloatInterpController_CopyMembers();  // 140f97ed0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a59d88[];
 namespace {
@@ -105,9 +102,7 @@ NiLightDimmerController* NiLightDimmerController::Clone(void* kCloning /* name s
     unsigned oldTag = *tagSlot;  // src: GUESS (medium)
     *tagSlot = 0x3F;
     TagRestore tagGuard = {tagSlot, oldTag};  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiLightDimmerController* allocation = (NiLightDimmerController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    NiLightDimmerController* allocation = (NiLightDimmerController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     NiLightDimmerController* result;  // src: GUESS (medium)
     if (allocation) {
         allocation->NiFloatInterpController::Construct();
@@ -261,9 +256,7 @@ NiLightDimmerController* NiLightDimmerController::CreateObject() {
     SKD_FN(140f7edf0);
     int* slot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
     TagScope tagScope(slot);  // src: GUESS (low) (RAII restore of TLS tag)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiLightDimmerController* obj = (NiLightDimmerController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) (0x50-byte allocation)
+    NiLightDimmerController* obj = (NiLightDimmerController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) (0x50-byte allocation)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         (*(void**)obj) = NiLightDimmerController_vftable;
@@ -281,9 +274,7 @@ NiLightDimmerController* NiLightDimmerController::Create() {
     // RAII guard restores the previous tag value on scope exit
     TagScope_140f7f0b0 tagGuard = {(unsigned*)&tls->memContext, tls->memContext};  // src: GUESS (medium)
     *tagGuard.slot = 0x3f;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiLightDimmerController* object = (NiLightDimmerController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    NiLightDimmerController* object = (NiLightDimmerController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (object) {
         object->NiFloatInterpController::Construct();  // src: GUESS (low)
         // install the class vftable at offset 0

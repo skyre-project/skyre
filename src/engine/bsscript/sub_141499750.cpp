@@ -5,16 +5,12 @@
 
 // Opaque_141499750_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141499750_ptr;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_141499750(Opaque_141499750_ptr* ptr /* src: GUESS (high) */) {
     try {
         // once-init of the singleton is skipped once the flag reads 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate on the singleton, aligned = false
-        MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
     } catch (...) {
         throw;
     }

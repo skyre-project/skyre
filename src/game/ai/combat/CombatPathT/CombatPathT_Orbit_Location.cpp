@@ -75,9 +75,6 @@ struct RefHold_1408eb9a0 {
     }
 };
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_141969ed8[];
 
 // sub_1408eb8d0  name: CombatPathT<CombatPathRequestOrbit,CombatPathDestinationLocation>::SaveGame  // src: LE_MAP (?SaveGame@?$CombatPathT@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x3 of ?$CombatPathT@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@)
@@ -130,14 +127,10 @@ CombatPathingRequestAdapter* CombatPathT_Orbit_Location::SetPathingRequestAdapte
     CombatPathingRequestAdapter* subA;  // src: GUESS (medium)
     PathingRequestFlyOrbit* subB;  // src: GUESS (medium)
     void* oldRef;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    chain = (CombatPathingRequestAdapter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120ULL, 0, 0);  // src: GUESS (low)
+    chain = (CombatPathingRequestAdapter*)MemoryManager::Instance().Allocate(0x120ULL, 0, 0);  // src: GUESS (low)
     subA = chain;
     if (chain) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        subB = (PathingRequestFlyOrbit*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140ULL, 0, 0);
+        subB = (PathingRequestFlyOrbit*)MemoryManager::Instance().Allocate(0x140ULL, 0, 0);
         if (subB)
             subB = subB->Construct_1404f7310();
         chain = subA->Construct(subB);  // src: GUESS (low)

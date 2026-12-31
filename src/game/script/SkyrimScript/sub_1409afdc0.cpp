@@ -54,13 +54,10 @@ struct Struct_1409afdc0_self {
 static_assert(sizeof(Struct_1409afdc0_self) == 0x28, "Struct_1409afdc0_self layout");
 }
 extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(void* self, long long sink);  // 1402fe580
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool sub_1409b1600(void* a, void* b, void* c);
 extern "C" BSTEventSource* SkyrimScript_GetEventSource(unsigned int ecx);  // 1409b1790
 extern "C" char BSTHashMap_InsertOrUpdate_b0700(void* a, void* b, void* c, void* d);  // 1409b0700
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char vtbl_14198a548[];
 extern "C" char DAT_1420bc9d8[];
@@ -115,9 +112,7 @@ extern "C" bool sub_1409afdc0(Struct_1409afdc0_self* self /* src: GUESS (medium)
             int* threadState = (int*)(((char**)tls)[(unsigned long long)g_tls_index] + 0x768);  // src: GUESS (low)
             int savedState = *threadState;  // src: GUESS (low)
             *threadState = 0x14;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            SkyrimScript__Internal__AnimationCallbacks* obj = (SkyrimScript__Internal__AnimationCallbacks*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50ULL, 0, false);  // src: GUESS (medium)
+            SkyrimScript__Internal__AnimationCallbacks* obj = (SkyrimScript__Internal__AnimationCallbacks*)MemoryManager::Instance().Allocate(0x50ULL, 0, false);  // src: GUESS (medium)
             SkyrimScript__Internal__AnimationCallbacks* newRef = obj;  // src: GUESS (medium)
             if (obj) {
                 char* target = self->handlePolicy;  // src: GUESS (medium)

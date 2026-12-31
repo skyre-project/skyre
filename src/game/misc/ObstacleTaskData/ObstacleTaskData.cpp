@@ -246,11 +246,8 @@ __forceinline void relB(char* p) {
 }
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431df208;
 extern "C" char* DAT_1421a05a8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NavMesh_ctor(void* self);  // 1404b8f60
 extern "C" long long NavMesh_CopyFrom(char* self, char** srcPtr);  // 1404bc2b0
 extern "C" int ObstacleTaskData_SortOperationsFunction(const void* a1, const void* a2);  // 1404d5a30
@@ -479,9 +476,7 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
     unsigned int savedTag = tls_memContext;
     tls_memContext = 0x4f;
     if (BSNavmeshInfo_GetNavMesh((char*)this->info, (char**)&this->srcMesh)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* scratchRef = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);  // src: GUESS (low)
+        char* scratchRef = (char*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (low)
         Struct_1404d5d20_helper* helper = (Struct_1404d5d20_helper*)(scratchRef ? (char*)NavMesh_ctor(scratchRef) : 0);  // src: GUESS (medium)
         Struct_1404d5d20_newRef* newRef = (Struct_1404d5d20_newRef*)(helper ? (char*)&helper->refBase : 0);  // src: GUESS (medium)
         char* oldRef = (char*)this->newNavMesh;  // src: GUESS (medium)

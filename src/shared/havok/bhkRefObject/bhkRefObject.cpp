@@ -395,16 +395,13 @@ struct Struct_140805070_child {
 };
 static_assert(sizeof(Struct_140805070_child) == 0x124, "Struct_140805070_child layout");
 }
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_143337a68;
 extern "C" int DAT_143338b10;
 extern "C" int DAT_1433389b0;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141864f78[];
 extern "C" char DAT_141a8f0d8[];
 struct MemoryManager;
 extern "C" char DAT_141a8f298[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 // 141082510
 namespace {
@@ -916,9 +913,7 @@ void** bhkRefObject::Create() {
     SKD_FN(1410b8af0);
     void** result;  // src: GUESS (medium) return value, null on allocation failure
     TagGuard g;  // src: GUESS (low) RAII tag set for the duration of the allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** object = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) freshly allocated 0x20-byte object
+    void** object = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) freshly allocated 0x20-byte object
     result = object;
     if (object) {
         bhkRefObject_ctor((bhkRefObject*)object);  // base constructor

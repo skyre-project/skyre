@@ -35,8 +35,6 @@ static_assert(sizeof(Struct_14019acd0_table) == 0x8, "Struct_14019acd0_table lay
 }
 // Clears a 0x18-stride entry table: releases each entry's refcounted ptr, then resets the table under a global lock.
 extern "C" void EmptyFunction_9cf50(int* key, void* slot);  // 14019cf50
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_14019acd0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */) {
     Struct_14019acd0_entry* entry = (Struct_14019acd0_entry*)table->entries;  // src: GUESS (medium) first entry of the table
@@ -60,9 +58,7 @@ extern "C" void sub_14019acd0(clib::BSTScatterTableBody* table /* src: GUESS (me
             } while (remaining);
             entry = (Struct_14019acd0_entry*)table->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
         *(long long*)((Struct_14019acd0_table*)table)->capacityAndFree = 0;
         table->entries = 0;
         table->good = 0;

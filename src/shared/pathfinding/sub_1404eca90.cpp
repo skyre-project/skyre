@@ -18,8 +18,7 @@ extern "C" void sub_1404eca90(clib::BSTScatterTableBody* self) {
     E* old = (E*)self->entries;  // src: GUESS (medium) old bucket array
     unsigned newCap = (unsigned)oldCap * 2;  // src: GUESS (high) doubled capacity
     if (oldCap == 0) newCap = 8;  // minimum table size
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    E* newTable = (E*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newCap * 0x18, 0, false);  // src: GUESS (medium) new bucket array
+    E* newTable = (E*)MemoryManager::Instance().Allocate((unsigned long long)newCap * 0x18, 0, false);  // src: GUESS (medium) new bucket array
     self->entries = newTable;
     self->capacity = newCap;
     self->free = newCap;
@@ -92,7 +91,6 @@ extern "C" void sub_1404eca90(clib::BSTScatterTableBody* self) {
             }
             ++src;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(old, false);
+        MemoryManager::Instance().Deallocate(old, false);
     }
 }

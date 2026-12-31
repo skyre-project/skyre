@@ -30,9 +30,6 @@ struct Struct_140f93e40_elems {
 };
 static_assert(sizeof(Struct_140f93e40_elems) == 0x10, "Struct_140f93e40_elems layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr /* src: GUESS (medium) first element */, unsigned long long size /* src: GUESS (medium) element size */, unsigned long long count /* src: GUESS (medium) element count */, void(__cdecl* ctor)(void*) /* src: GUESS (low) */, void(__cdecl* dtor)(void*) /* src: GUESS (low) */);
 extern "C" void NiFloatKey_LoadBinary(char* elem /* src: GUESS (medium) element being loaded */, NiStream* self /* src: GUESS (medium) stream owner */);
 extern "C" void sub_140f94820(void* elem /* src: GUESS (low) */);
@@ -65,9 +62,7 @@ struct Key1C {
     ~Key1C() { ((void (*)(void* a))EmptyFunction_94830)(this); }
 
     static void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* p, size_t) noexcept {
         operator_delete_array_sized(reinterpret_cast<__int64>(p));
@@ -102,8 +97,7 @@ void* NiTCBFloatKey::CreateFromStream(NiStream* self, unsigned int count /* src:
     if (mulHi) elemBytes = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
     u64 allocSize = elemBytes + 8;  // src: GUESS (medium) count header + elements
     if (allocSize < elemBytes) allocSize = 0xFFFFFFFFFFFFFFFFULL;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f93e40_block* block = (Struct_140f93e40_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) raw allocation
+    Struct_140f93e40_block* block = (Struct_140f93e40_block*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) raw allocation
     Struct_140f93e40_elems* elems;  // src: GUESS (medium) first element, after count header
     if (block) {
         block->count = count;

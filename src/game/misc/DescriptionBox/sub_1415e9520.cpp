@@ -120,7 +120,6 @@ struct Fn {
 }  // namespace
 
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);  // 1415e7a50
 extern "C" void ScrollBar_StepForward(void* self);  // 1415ea7d0
 extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* self);  // 1415ea900
@@ -131,8 +130,6 @@ extern "C" char* UI_Button3_ctor(char* self, void* a2, void* a3, const Rect16* r
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" void* sub_14160fc70(char* self, void* a2, void* a3, void* a4, V4* a5);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 
 extern "C" char DAT_141b58020[];
@@ -150,9 +147,7 @@ extern "C" __m128 DAT_141b5c1f0;
 namespace {
 
 __forceinline void* mm_alloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct UIImage3 {

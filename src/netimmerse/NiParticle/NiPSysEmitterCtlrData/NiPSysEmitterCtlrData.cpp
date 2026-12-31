@@ -23,8 +23,6 @@ extern "C" char DAT_14331e700[];
 extern "C" char DAT_14331c620[];
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiObject;
 namespace {
@@ -40,7 +38,6 @@ struct Struct_140fad830_p {
 };
 static_assert(sizeof(Struct_140fad830_p) == 0x40, "Struct_140fad830_p layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140edcbc0
 namespace {
 struct TagScope {
@@ -201,9 +198,7 @@ int* NiPSysEmitterCtlrData::CreateObject() {
     SKD_FN(140fad830);
     int* slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
     TagScope tag(slot);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140fad830_p* p = (Struct_140fad830_p*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    Struct_140fad830_p* p = (Struct_140fad830_p*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (p) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)((NiObject*)p);
         *(void**)p = NiPSysEmitterCtlrData_vftable;
@@ -228,9 +223,7 @@ int* NiPSysEmitterCtlrData::Create() {
     SKD_FN(140fada60);
     int* slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
     TagScope tag(slot);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140fada60_p* p = (Struct_140fada60_p*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    Struct_140fada60_p* p = (Struct_140fada60_p*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (p) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)((NiObject*)p);
         *(void**)p = NiPSysEmitterCtlrData_vftable;

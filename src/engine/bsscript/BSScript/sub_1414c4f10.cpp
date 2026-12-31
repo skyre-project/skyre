@@ -34,8 +34,6 @@ struct Struct_1414c4f10_self {
 static_assert(sizeof(Struct_1414c4f10_self) == 0x28, "Struct_1414c4f10_self layout");
 }
 extern "C" void BSScript_RefCountedRelease(void* p);  // 1409c00e0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1414c4f10(Struct_1414c4f10_self* self, void (*onClear)(char*, char*) /* src: GUESS (low) */, bool releaseBuffer /* src: GUESS (medium) */) {
     char* entryBase = (char*)self->entries;  // src: GUESS (medium) array base
@@ -57,9 +55,7 @@ extern "C" void sub_1414c4f10(Struct_1414c4f10_self* self, void (*onClear)(char*
         }
         if (releaseBuffer) {
             char* buffer = (char*)self->entries;  // src: GUESS (medium) buffer to free
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
             self->capacity = 0;
             liveCount = 0;
             self->entries = 0;

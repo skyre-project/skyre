@@ -8,12 +8,9 @@
 #include <windows.h>
 #include <intrin.h>
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* NiObjectNET_SetName(void*, void*);  // 140eeac80
@@ -32,9 +29,7 @@ NiAVObject* BGSTextureSet::Clone3D(TESObjectREFR* ref /* src: GUESS (high) */, b
     SKD_FN(14032d4f0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope tag((int*)&tls->memContext, 0x5F);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSFadeNode* created = (BSFadeNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, false);  // src: GUESS (high) 0x158 == sizeof(BSFadeNode)
+    BSFadeNode* created = (BSFadeNode*)MemoryManager::Instance().Allocate(0x158, 0, false);  // src: GUESS (high) 0x158 == sizeof(BSFadeNode)
     BSFadeNode* result;  // src: GUESS (medium)
     if (created)
         result = created->Construct_1414e5a20();

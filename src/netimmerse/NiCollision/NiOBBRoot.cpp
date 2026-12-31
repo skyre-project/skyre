@@ -10,12 +10,9 @@
 struct MemoryManager;
 struct NiOBBNode;
 extern "C" void* vtbl_141a50d48[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" float NiTransform_MakeIdentity(void* a);  // 140ef5b60
 extern "C" NiOBBNode* NiOBBNode_ctor_3e700(void* self, void* root, unsigned short count, const void* indices, void* vertices, void* wvertices, int bsp);  // 140f3e700
 extern "C" void* NiOBBLeaf_ctor(void* self, void* root, const void* indices, void* vertices, void* wvertices, unsigned short index);  // 140f40a50
@@ -24,9 +21,7 @@ namespace {
 struct NodeBranch {
     char pad[0xA0];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline NodeBranch(void* root, unsigned short count, const unsigned short* indices, const void* vertices, const void* wvertices, int bsp) {
@@ -37,9 +32,7 @@ struct NodeBranch {
 struct NodeLeaf {
     char pad[0xB8];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline NodeLeaf(void* root, const unsigned short* indices, const void* vertices, const void* wvertices) {

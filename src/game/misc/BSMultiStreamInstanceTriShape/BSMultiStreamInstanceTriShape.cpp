@@ -85,10 +85,7 @@ struct Struct_140fe37a0_group {
 static_assert(sizeof(Struct_140fe37a0_group) == 0x48, "Struct_140fe37a0_group layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a6d408[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 struct NiCloningProcess;
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -157,9 +154,7 @@ struct TriShape : TriShapeStart {
     uint32_t f19c;
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
 
@@ -216,7 +211,6 @@ struct Out {
 #pragma pack(pop)
 }
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 typedef uint64_t u64;
@@ -282,10 +276,7 @@ struct BoundItem {
     char pad51[7];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -568,9 +559,7 @@ void BSMultiStreamInstanceTriShape::BeginAddingInstances(uint32_t numFloatsPerIn
     SKD_FN(140fe2750);
     this->instanceSize = numFloatsPerInstance;
     this->instanceCount = 0;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    ScrapHeap* scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (memory manager's heap singleton)
+    ScrapHeap* scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (memory manager's heap singleton)
     u64* allocation = scrapHeap->Allocate(0x40000u, 8u);  // src: GUESS (medium) (ScrapHeap::Allocate result, stored as group allocation)
     this->groupAlloc = allocation;
     return;  // src: GUESS (low)
@@ -673,9 +662,7 @@ void BSMultiStreamInstanceTriShape::DoneAddingInstances(void* instances__p /* sr
             totalInstances = this->instanceCount;
         } while (groupStart < totalInstances);
     }
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     heap->Deallocate((u64)this->groupAlloc);
     this->groupAlloc = nullptr;
 }

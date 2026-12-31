@@ -39,12 +39,9 @@ struct Struct_140a31fb0_funcObj {
 static_assert(sizeof(Struct_140a31fb0_funcObj) == 0x58, "Struct_140a31fb0_funcObj layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(void* a, BSScript__IVirtualMachine* b);  // 1409fece0
 extern "C" bool Papyrus_Scroll_Cast(BSScript__Internal__VirtualMachine* a1, unsigned a2, ScrollItem* a3, TESObjectREFR* a4, TESObjectREFR* a5);  // 140a31e60
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1419a2cc8[];
 extern "C" char DAT_1419a2d88[];
@@ -66,9 +63,7 @@ extern "C" long long sub_140a31fb0(void** vmArgs /* src: GUESS (high) */) {
     guard.p = tagPtr;
     guard.old = *tagPtr;
     *tagPtr = 0x19;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a31fb0_funcObj* allocated = (Struct_140a31fb0_funcObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium) (MemoryManager alloc for function object)
+    Struct_140a31fb0_funcObj* allocated = (Struct_140a31fb0_funcObj*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) (MemoryManager alloc for function object)
     Struct_140a31fb0_funcObj* funcObj = allocated;  // src: GUESS (medium) (native function object)
     if (allocated) {
         BSScript_NF_util_NativeFunctionBase_ctor(funcObj, "Cast", "Scroll", 0, 2);

@@ -14,17 +14,12 @@ struct Struct_141020770_holder {
 };
 static_assert(sizeof(Struct_141020770_holder) == 0x10, "Struct_141020770_holder layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // Clears a two-slot holder: releases the block in slot 0 (if any), then zeroes slot 1.
 extern "C" __int64 sub_141020770(Struct_141020770_holder* holder /* src: GUESS (low) */) {
     Opaque_141020770_block* block = (Opaque_141020770_block*)holder->buffer;  // src: GUESS (medium) block pointer read from slot 0
     if (block) {
-        // one-time init guard before releasing through the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, true);
+        MemoryManager::Instance().Deallocate(block, true);
         holder->buffer = 0;
         holder->unk08 = 0;
         return 0;

@@ -9,11 +9,9 @@
 #include "types/MemoryManager.h"
 #include <string.h>
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
@@ -35,9 +33,7 @@ struct Table {
 
 // MemoryManager::Instance(): the one-time setup runs first while the state word is not yet 2
 inline MemoryManager* MemoryManagerInstance_140639310() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
+    return &MemoryManager::Instance();
 }
 
 // the free cursor walks down from lastFree to the next empty slot; null when the block has none left

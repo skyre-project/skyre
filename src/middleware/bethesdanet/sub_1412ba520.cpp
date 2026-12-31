@@ -30,13 +30,10 @@ extern "C" char DAT_141addea8[];
 extern "C" char DAT_141ad4928[];
 extern "C" char DAT_141addb60[];
 
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(void* self);  // 141252f90
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void bnet_Telemetry_SendCollectionViewed(void* out, void* a, void* b, void* c);  // 141329c50
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSPlatform_BSAsyncRequest_ctor_99a70(void* self, void* unused, void* src);  // 141299a70
 extern "C" void BSPlatform_BSAsyncRequestMap_Add(long long a, void* b);  // 1412b2ab0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long u3, unsigned long long u4);  // 1412b1d50
@@ -77,10 +74,8 @@ extern "C" long long sub_1412ba520(Struct_1412ba520_a1* self /* src: GUESS (medi
         cb[1] = 0;
         ret = out[1];
         if (ret != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* r;
-            void* m = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+            void* m = MemoryManager::Instance().Allocate(0x88, 0, 0);
             if (m)
                 r = BSPlatform_BSAsyncRequest_ctor_99a70(m, out, object);
             else

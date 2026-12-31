@@ -74,8 +74,6 @@ static_assert(sizeof(Struct_140bd1690_self) == 0x248, "Struct_140bd1690_self lay
 
 extern "C" __declspec(thread) unsigned tls_memContext;
 
-extern "C" char DAT_14369a810[];  // MemoryManager
-extern "C" char DAT_14369ac98[];  // its init-once flag
 extern "C" char DAT_14326fb48[];  // empty BSFixedString
 extern "C" DWORD DAT_14325a844;  // Havok memory-router TLS index
 extern "C" char DAT_1420c5c9c[];  // scatter-table sentinels
@@ -90,7 +88,6 @@ extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 extern "C" char vtbl_141835d38[];  // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>>
 extern "C" char vtbl_1419dd3d8[];  // hkbStringEventPayload
 
-extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mm, const char* name);  // 140cdd7e0
 extern "C" void* ScrapHeap_Allocate(void* heap, unsigned long long size, unsigned long long align);  // 140cdf660
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void** BSFixedString_ctor_b1040(void* dst, const void* src);  // 140eb1040
@@ -176,8 +173,7 @@ inline u32 pow2_const_1690(u32 n) {
 }
 
 inline void* scrapHeap_1690() {
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
+    return MemoryManager::Instance().GetThreadScrapHeap(0);
 }
 
 // Inline BSTScatterTable ctor on the scrap heap: t+4/+8/+0xc = capacity/free/lastFree, +0x10 sentinel,

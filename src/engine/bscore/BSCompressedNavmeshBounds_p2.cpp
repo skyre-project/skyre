@@ -27,17 +27,12 @@ static_assert(sizeof(Struct_1411ed090_src) == 0x30, "Struct_1411ed090_src layout
 }
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 // a 3-byte element; its array is taken from the memory manager (new T[n] gives the saturated size)
 struct Triple_1411ed090 {
     static void* operator new[](unsigned long long size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        return MemoryManager::Instance().Allocate(size, 0, 0);
     }
     unsigned char a;
     unsigned char b;

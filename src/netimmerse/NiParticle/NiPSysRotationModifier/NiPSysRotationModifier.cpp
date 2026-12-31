@@ -69,9 +69,6 @@ struct Struct_140fb8f20_targetData {
 static_assert(sizeof(Struct_140fb8f20_targetData) == 0xA0, "Struct_140fb8f20_targetData layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct TagScope {
     unsigned old;
@@ -82,9 +79,7 @@ struct TagScope {
 struct RotMod {
     char pad[0x50];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -399,10 +394,8 @@ unsigned long long NiPSysRotationModifier::CopyMembers_140fb8710(NiPSysRotationM
 NiPSysRotationModifier* NiPSysRotationModifier::CreateObject() {
     SKD_FN(140fb8b10);
     TagScope_140fb8b10 tag(&tls_memContext, 0x42);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // 0x50-byte block allocated from the memory manager, sized for the modifier object
-    NiPSysRotationModifier* object = (NiPSysRotationModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    NiPSysRotationModifier* object = (NiPSysRotationModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (object)
         object = object->Construct_140fb8f90();  // src: GUESS (low)
     return object;  // src: GUESS (low)
@@ -415,9 +408,7 @@ NiPSysRotationModifier* NiPSysRotationModifier::Create() {
     SKD_FN(140fb8ff0);
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread data block
     TagScope_140fb8ff0 tagScope((int*)&threadData->memContext, 0x42);  // src: GUESS (medium) restores old tag on exit
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysRotationModifier* block = (NiPSysRotationModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) 0x50-byte allocation
+    NiPSysRotationModifier* block = (NiPSysRotationModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) 0x50-byte allocation
     if (block)
         block = block->Construct_140fb8f90();  // src: GUESS (medium) constructor-like init, returns this
     return block;  // src: GUESS (medium) new NiPSysRotationModifier or null

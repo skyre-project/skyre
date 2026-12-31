@@ -38,14 +38,9 @@ extern "C" void* crt_memset(void* d, int v, unsigned long long n);  // 1415a97f8
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void NiParticleInfo_ctor(void* p);  // 140fc1330
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" char unk_14369A810[];
-extern "C" int dword_14369AC98;
 namespace {
 __forceinline void* mmAlloc(unsigned long long size) {
-    if (dword_14369AC98 != 2)
-        ((MemoryManager*)unk_14369A810)->OneTimeInit(&dword_14369AC98);
-    return MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369A810, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 #pragma pack(push, 4)
 struct Z12 {
@@ -61,8 +56,6 @@ struct Obj32 {
     static void* operator new[](size_t n) { return mmAlloc(n); }
 };
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // sub_140faa990  name: NiPSysData::CopyMembers  // src: FO4_PDB (NiPSysData::CopyMembers, name bridge: our GUESS name, sim 0.70, call graph consistent)
 // sub_140faa990: NiPSysData clone-members. Copies the base data (sub_140edc750), then duplicates every
@@ -130,9 +123,7 @@ long long NiPSysData::CopyMembers(NiPSysData* pkDest /* name src: FO4_PDB */, Ni
         crt_memcpy(particleInfoCopy, this->particleInfo, 0x20ULL * this->maxNumVertices);
     }
     void* oldParticleInfo = pkDest->particleInfo;  // this: GUESS (medium)
-    if (dword_14369AC98 != 2)
-        ((MemoryManager*)unk_14369A810)->OneTimeInit(&dword_14369AC98);
-    ((MemoryManager*)unk_14369A810)->Deallocate(oldParticleInfo, 0);
+    MemoryManager::Instance().Deallocate(oldParticleInfo, 0);
     *(void**)&pkDest->particleInfo = particleInfoCopy;
     if (this->rotationSpeeds) {
         speedsCopy = crt_NiMalloc(4ULL * this->maxNumVertices);
@@ -157,9 +148,7 @@ void NiPSysData::Replace(NiParticleInfo* newInfo /* src: GUESS (medium) */) {
     try {
         // Old particle info is released through the memory manager after the swap-in is prepared.
         NiParticleInfo* oldInfo = this->particleInfo;  // src: GUESS (high)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldInfo, false);
+        MemoryManager::Instance().Deallocate(oldInfo, false);
         this->particleInfo = newInfo;
     } catch (...) {
         throw;

@@ -204,12 +204,10 @@ inline unsigned long long arrBytes(unsigned n) {
 }
 
 inline void* mmAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 inline void mmFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }
 namespace {
@@ -405,8 +403,7 @@ unsigned* BGSLargeRefData::LoadChunk(TESFile* file /* src: GUESS (high) */) {
                             na[k + 1] = extra.data[k];
                     }
                 }
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)payload);
+                MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)payload);
             }
         }
     }

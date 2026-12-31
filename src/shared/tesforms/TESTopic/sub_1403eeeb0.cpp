@@ -13,7 +13,6 @@
 extern "C" unsigned char sub_1403f0ab0(char* a);
 extern "C" unsigned int ListNode_CountNonNullItems(void* a);  // 1403f0ad0
 extern "C" void DialogueItem_dtor(DialogueItem* self);  // 1405ec640
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 
@@ -24,8 +23,6 @@ extern "C" __declspec(dllimport) int rand(void);
 extern "C" unsigned int DAT_14209df44;
 extern "C" void* DAT_14209df50;
 extern "C" char* DAT_14209df60;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -36,10 +33,7 @@ struct ListNode {
     ListNode(void* val, ListNode* n) : item(val), next(n) {}
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p) {

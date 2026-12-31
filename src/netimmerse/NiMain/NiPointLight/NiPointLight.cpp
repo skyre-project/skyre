@@ -57,10 +57,7 @@ extern "C" unsigned DAT_14207ad68;
 extern "C" unsigned DAT_141b5bdd0;
 extern "C" TES* DAT_1432303b8;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4a658[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiLight* NiLight_ctor(char* self);  // 140eed140
 namespace {
 
@@ -78,9 +75,7 @@ struct NiPointLight_140efe090 {
     char pad[0x150];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -278,9 +273,7 @@ unsigned int NiPointLight::CopyMembers_140efe1a0(NiPointLight* pDest /* name src
 NiPointLight* NiPointLight::CreateObject() {
     SKD_FN(140efe420);
     TagScope_140efe420 g(&tls_memContext, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPointLight* obj = (NiPointLight*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x150, 0, 0);  // src: GUESS (medium)
+    NiPointLight* obj = (NiPointLight*)MemoryManager::Instance().Allocate(0x150, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();
         (*(void**)obj) = NiPointLight_vftable;

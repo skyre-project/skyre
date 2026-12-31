@@ -7,8 +7,6 @@
 
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
@@ -38,10 +36,7 @@ struct Table {
 
 // Guard_1414cc250: the process allocator, after its one-time setup while the fence is not yet 2
 inline MemoryManager& Guard_1414cc250() {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
+    return MemoryManager::Instance();
 }
 
 namespace {

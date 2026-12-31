@@ -848,9 +848,7 @@ bhkNiCollisionObject* bhkNiCollisionObject::Allocate() {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned*)&g_tls_index) * 8);  // src: GUESS (medium)
     // temporarily tag the thread's slot 0x768 with 0x45 for the allocation
     TagScope_14105d780 tagGuard((unsigned*)&tls->memContext, 0x45);  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    bhkCollisionObject* collObj = (bhkCollisionObject*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    bhkCollisionObject* collObj = (bhkCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (collObj) {
         collObj->Construct_14106add0();  // src: GUESS (low)
         (*(void**)collObj) = bhkCollisionObject_vftable;

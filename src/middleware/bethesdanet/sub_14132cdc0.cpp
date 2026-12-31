@@ -16,7 +16,6 @@ struct Struct_14132cdc0_a1 {
 static_assert(sizeof(Struct_14132cdc0_a1) == 0x10, "Struct_14132cdc0_a1 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void bnet_Mods_SearchParams_ctor(void* object);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* self);  // 141282420
@@ -31,8 +30,6 @@ extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* self);  // 14133d9
 
 extern "C" void* vtbl_141ad18c8[];
 extern "C" void* vtbl_141aefd80[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct IncomingFuncGuard {
@@ -95,10 +92,7 @@ struct CallbackObj {
 struct TaskNode {
     char data[0x88];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     TaskNode(void* resp, char* cb) {

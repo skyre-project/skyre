@@ -7,8 +7,6 @@
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_120e0(void*, void*);  // 1412120e0
 namespace {
 // Struct_141211ec0_node: chain node of the scatter table (key, value, next); src: SHAPE (docs/naming.md)
@@ -34,8 +32,7 @@ extern "C" void sub_141211ec0(clib::BSTScatterTableBody* self) noexcept {
             } while (count != 0);
             elems = (Struct_141211ec0_node*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(elems, 0);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(elems, 0);  // MemoryManager::Deallocate
         *(s64*)&self->capacity = zero;
         *(long long*)&self->entries = zero;
         self->good = (int)zero;

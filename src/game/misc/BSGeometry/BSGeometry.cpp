@@ -291,13 +291,10 @@ static_assert(sizeof(Struct_140fea5d0_s1) == 0x18, "Struct_140fea5d0_s1 layout")
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_140feaf60(void* unused, void** dst, void** src);
 extern "C" Struct_14100bac0* BSGraphics_Renderer_CreateVertexBuffer(char* self, unsigned size, void* src, unsigned stride, unsigned long long desc, bool flag);  // 14100d6f0
 extern "C" void DestroySkinPartitionNode(void* a1, long long* node);  // 14100d8d0
 extern "C" char DAT_143331f40[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct ScrapBuf {
@@ -317,10 +314,7 @@ struct StreamPair {
 
 __forceinline StreamPair* AllocPair(void* streamObjArg) {
     Struct_140fea5d0_AllocPair_streamObj* streamObj = (Struct_140fea5d0_AllocPair_streamObj*)streamObjArg;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    StreamPair* p = (StreamPair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    StreamPair* p = (StreamPair*)MemoryManager::Instance().Allocate(0x10, 0, false);
     p->data = streamObj->unk20;
     p->extra = streamObj->unk28;
     return p;

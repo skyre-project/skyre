@@ -23,15 +23,12 @@ static_assert(sizeof(Struct_1404b4f20_entry) == 0x18, "Struct_1404b4f20_entry la
 extern "C" char DAT_1420b2f48[];
 extern "C" unsigned DAT_1420b2f2c;
 extern "C" char* DAT_1420b2f38;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420b2f28[];
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" char DAT_1418d7db0[];
 struct BSTempEffect;
 struct MemoryManager;
 extern "C" void ProcessLists_AddTempEffect(ProcessLists* a, BSTempEffect* b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
 extern "C" void BSTempEffectSPG_CreateGeometry(BSTempEffectSPG* self);
 extern "C" bool BSTScatterTable_Insert_b5400(void* a, const void* b, const void* c, void* d);
@@ -91,10 +88,8 @@ void BSTempEffectSPG::FadeInSPG(const char* key /* src: GUESS (medium) */, float
         goto alloc;
     return;
 alloc:
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        BSTempEffectSPG* effect = (BSTempEffectSPG*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) new BSTempEffectSPG
+        BSTempEffectSPG* effect = (BSTempEffectSPG*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) new BSTempEffectSPG
         slot = (unsigned long long)effect;
         if (effect) {
             effect->Construct_1404a9860(0, 0.0f);

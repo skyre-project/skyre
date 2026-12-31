@@ -20,10 +20,7 @@ struct Opaque_140f0f830_buf;
 // Opaque_140f0f950_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f0f950_buffer;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4cc80[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self) throw(...);  // 140ef9a70
@@ -46,9 +43,7 @@ struct NiBinaryExtraDataObj {
     uint32_t pad24;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -215,9 +210,7 @@ NiBinaryExtraData* NiBinaryExtraData::Create_140f0fc30() {
     SKD_FN(140f0fc30);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope_140f0fc30 tag((volatile int*)&tls->memContext);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiBinaryExtraData* mem = (NiBinaryExtraData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    NiBinaryExtraData* mem = (NiBinaryExtraData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     NiBinaryExtraData* obj = mem;  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140ef9a70();

@@ -29,7 +29,6 @@ struct ScrapArray {
 }  // namespace
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -42,8 +41,6 @@ extern "C" void TESWorldSpace_UnloadGridCell(Struct_140291f50* self, int gridX, 
 extern "C" void* vtbl_1417efb40;
 extern "C" void* vtbl_1417e1408;
 extern "C" char DAT_14207b650[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -124,10 +121,7 @@ struct TempTable {
         freeCount = 0;
         lastFree = 0;
         sentinel = g_TES_FlushPendingExteriorEntries_data;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        allocator = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        allocator = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         entries = nullptr;
     }
     __forceinline ~TempTable() {

@@ -7,12 +7,9 @@
 #include "global_names.h"  // global names
 extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 struct MemoryManager;
 extern "C" void* DAT_1431e0138;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" int crt_memmove_s_0c1d0(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c240
 extern "C" void FreeBlockAndNull(void* str);  // 14010d6a0
@@ -137,8 +134,7 @@ void BGSChargenUtils::ClearMetadata() {
     char* data = old;  // src: GUESS (medium) (current buffer)
     unsigned need = 1;  // src: GUESS (medium) (bytes required: the empty string plus terminator)
     if (need > cap) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        data = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, need, 0, 0);
+        data = (char*)MemoryManager::Instance().Allocate(need, 0, 0);
         self->strData = data;
         cap = data != 0;
         self->strCap = cap;
@@ -160,7 +156,6 @@ void BGSChargenUtils::ClearMetadata() {
         data = self->strData;
     }
     if (old != data && old) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(old, 0);
+        MemoryManager::Instance().Deallocate(old, 0);
     }
 }

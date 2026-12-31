@@ -31,8 +31,6 @@ static_assert(sizeof(Struct_140955810_self) == 0x8, "Struct_140955810_self layou
 }
 extern "C" void EmptyFunction_56e30();  // 140956e30
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_140955810(clib::BSTScatterTableBody* self) {
     Struct_140955810_entries* entries = (Struct_140955810_entries*)self->entries;  // src: GUESS (medium)
@@ -52,9 +50,7 @@ extern "C" long long sub_140955810(clib::BSTScatterTableBody* self) {
             entries = (Struct_140955810_entries*)self->entries;
         }
         // one-time init of the allocator, guarded by the flag value 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        result = ((long long (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entries, false);
+        result = ((long long (*)(MemoryManager*, void*, bool))MemoryManager_Deallocate_de6a0)(&MemoryManager::Instance(), entries, false);
         *(long long*)((Struct_140955810_self*)self)->capacityAndFree = 0;
         self->entries = 0;
         self->good = 0;

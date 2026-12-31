@@ -154,8 +154,6 @@ static_assert(sizeof(Struct_140fe5e90_self) == 0x1E8, "Struct_140fe5e90_self lay
 
 // Opaque_140fe5aa0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fe5aa0_cloning;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a6dbd8[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -163,7 +161,6 @@ extern "C" float DAT_14331c460;
 extern "C" char DAT_1420ced98[];
 extern "C" char DAT_1420ceda8[];
 extern "C" int DAT_1420cedb8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int sub_140fdb610(char* a, char* b);
 extern "C" __declspec(dllimport) void sub_140fdb650(void* p);
 extern "C" void NiPlane_ctor_f7430(void* p);  // 140ef7430
@@ -196,7 +193,6 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 struct Struct_140fe66d0_self;
 extern "C" void BSOcclusionBox_UpdateVertices(void*);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" float* NiPlane_ctor_f74f0(void*, void*, void*, void*);
 extern "C" bool BSOcclusionBox_UpdateForViewPlanes(char* a, float* cam);
 // two triangles for each side of a box, from its second number on
@@ -337,9 +333,7 @@ static_assert(sizeof(Struct_140fe7790_record) == 0x64, "Struct_140fe7790_record 
 BSOcclusionBox* BSOcclusionBox::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(140fe5aa0);
     Opaque_140fe5aa0_cloning* cloning = (Opaque_140fe5aa0_cloning*)cloning__p;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSOcclusionBox* clone = (BSOcclusionBox*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1E8, 0, false);  // src: GUESS (medium)
+    BSOcclusionBox* clone = (BSOcclusionBox*)MemoryManager::Instance().Allocate(0x1E8, 0, false);  // src: GUESS (medium)
     if (clone) {
         ObjScope cloneScope(((char*)clone));  // src: GUESS (low)
         sub_140fdb650(clone);  // src: GUESS (low)
@@ -726,8 +720,7 @@ bool BSOcclusionBox::UpdateFrustumPlanes(NiCamera* camera /* src: GUESS (high) *
     if (box->cullResult != kNotTested) return box->cullResult == kUsable;
     const Point3& eye = camera->world.translate;
     BSOcclusionBox_UpdateVertices(box);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    ScrapHeap* const heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    ScrapHeap* const heap = MemoryManager::Instance().GetThreadScrapHeap(0);
     ScreenPoint* const corners = (ScreenPoint*)heap->Allocate(8 * sizeof(ScreenPoint), 8);
     PutCornersOnScreen(box, camera, corners);
     BSUtilities::GenerateConvexHull2D(heap, 8, (int*)corners, &box->hullLength, (long long)box->hullIndex);

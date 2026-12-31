@@ -35,14 +35,11 @@ struct Struct_14084a5b0_self {
 static_assert(sizeof(Struct_14084a5b0_self) == 0x40, "Struct_14084a5b0_self layout");
 }
 
-extern "C" int dword_14369AC98;
-extern "C" char unk_14369A810[];
 
 #include <stdint.h>
 #include "skd_ints.h"
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTHashMap_Insert_644c0(void* self, unsigned long long* keyp, unsigned* idxp, unsigned* hashp);  // 1405644c0
 
@@ -69,15 +66,11 @@ extern "C" void* sub_14084a5b0(Struct_14084a5b0_self* self /* src: GUESS (high) 
             unsigned newCap = 0x10;  // src: GUESS (medium) (new capacity, minimum 16)
             if (2 * newCount > 0x10) newCap = 2 * newCount;
             self->capacity = newCap;
-            if (dword_14369AC98 != 2)
-                ((MemoryManager*)unk_14369A810)->OneTimeInit(&dword_14369AC98);
-            Opaque_14084a5b0_entries* newBuckets = (Opaque_14084a5b0_entries*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369A810, newCap, 0, 0);  // src: GUESS (medium) (freshly allocated storage)
+            Opaque_14084a5b0_entries* newBuckets = (Opaque_14084a5b0_entries*)MemoryManager::Instance().Allocate(newCap, 0, 0);  // src: GUESS (medium) (freshly allocated storage)
             self->storage = newBuckets;
             if (oldBuckets) {
                 crt_memcpy_s_0c240(newBuckets, self->capacity, oldBuckets, self->storageSize);
-                if (dword_14369AC98 != 2)
-                    ((MemoryManager*)unk_14369A810)->OneTimeInit(&dword_14369AC98);
-                ((MemoryManager*)unk_14369A810)->Deallocate(oldBuckets, 0);
+                MemoryManager::Instance().Deallocate(oldBuckets, 0);
             }
         }
         slotIndex = self->storageSize;

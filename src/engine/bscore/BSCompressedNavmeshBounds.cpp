@@ -46,8 +46,6 @@ extern "C" float DAT_14331c460;
 struct Opaque_1411ecb70_heapCtx0;
 // Opaque_1411ecb70_heapCtx1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ecb70_heapCtx1;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 namespace {
 // Struct_1411ecc00_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -86,7 +84,6 @@ static_assert(sizeof(Struct_1411ecc00_out) == 0x8, "Struct_1411ecc00_out layout"
 }
 namespace {
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 namespace {
 inline unsigned long long mul3sat(unsigned long long c) {
     unsigned long long hi;
@@ -175,13 +172,9 @@ void BSCompressedNavmeshBounds::Destruct_1411ecb70() {
     Struct_1411ecb00* self /* src: GUESS (low) */ = (Struct_1411ecb00*)this;
     try {
         Opaque_1411ecb70_heapCtx0* heapCtx0 = (Opaque_1411ecb70_heapCtx0*)*(void**)&self->triangles;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(heapCtx0, false);
+        MemoryManager::Instance().Deallocate(heapCtx0, false);
         Opaque_1411ecb70_heapCtx1* heapCtx1 = (Opaque_1411ecb70_heapCtx1*)*(void**)&self->vertices;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(heapCtx1, false);
+        MemoryManager::Instance().Deallocate(heapCtx1, false);
     } catch (...) {
         throw;
     }
@@ -205,9 +198,7 @@ void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
     dst->numTriangles = indexCount;
     if (*(unsigned short*)&src->indexCount) {
         unsigned long long indexBytes = mul3sat(indexCount);  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        retVal = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, indexBytes, 0, 0);  // src: GUESS (low)
+        retVal = MemoryManager::Instance().Allocate(indexBytes, 0, 0);  // src: GUESS (low)
         unsigned short entryIdx = 0;  // src: GUESS (low)
         dst->triangles = retVal;
         while (entryIdx < dst->numTriangles) {
@@ -225,9 +216,7 @@ void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
     dst->numVertices = vertCount;
     if (*(unsigned short*)&src->vertCount) {
         unsigned long long vertBytes = mul3sat(vertCount);  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        retVal = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, vertBytes, 0, 0);  // src: GUESS (low)
+        retVal = MemoryManager::Instance().Allocate(vertBytes, 0, 0);  // src: GUESS (low)
         float scaleZ = 250.0f;  // src: GUESS (low)
         dst->vertices = retVal;
         float scaleX = 250.0f;  // src: GUESS (low)
@@ -272,11 +261,8 @@ unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__
     arBounds->numTriangles = src->numTriangles;
     unsigned char count16 = src->numTriangles;  // src: GUESS (medium) -- element count, 6 bytes each
     if (count16) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
         u64 size16 = 6ULL * src->numTriangles;  // src: GUESS (medium)
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         arBounds->triangles = heap->Allocate(size16, 8);
         unsigned short i = 0;
         while (i < src->numTriangles) {
@@ -295,11 +281,8 @@ unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__
     arBounds->numVertices = src->numVertices;
     unsigned long long ret = src->numVertices;  // src: GUESS (medium) -- return value
     if ((unsigned char)ret) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
         u64 size12 = 12ULL * src->numVertices;  // src: GUESS (medium)
-        ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         u64* vecBuf = heap2->Allocate(size12, 8);  // src: GUESS (medium) -- float-triple array
         arBounds->vertices = vecBuf;
         ret = (u64)vecBuf;

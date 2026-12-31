@@ -30,8 +30,6 @@ struct Struct_140632490_self {
 };
 static_assert(sizeof(Struct_140632490_self) == 0x28, "Struct_140632490_self layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_32610(void*, void*);  // 140632610
 extern "C" void sub_140632490(Struct_140632490_self* self /* src: GUESS (medium) */) noexcept {
     Struct_140632490_elements* elements = (Struct_140632490_elements*)self->entries;  // src: GUESS (medium)
@@ -49,9 +47,8 @@ extern "C" void sub_140632490(Struct_140632490_self* self /* src: GUESS (medium)
             } while (count != 0);
             elements = (Struct_140632490_elements*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // sub_140cde6a0 = MemoryManager::Deallocate
-        MemoryManager_Instance_cbuffer.Deallocate(elements, 0);
+        MemoryManager::Instance().Deallocate(elements, 0);
         *(long long*)&self->capacity = nullValue;
         self->entries = nullValue;
         self->nullValue = nullValue;

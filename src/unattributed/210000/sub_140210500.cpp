@@ -52,15 +52,12 @@ struct Struct_140210500_lazyObj {
 static_assert(sizeof(Struct_140210500_lazyObj) == 0x20, "Struct_140210500_lazyObj layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long DAT_1421a3e78;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" long long DAT_1421a3e90;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* ReturnArgument_d75f0(char* a);  // 140ed75f0
 extern "C" bool BSResource_AllocIndexNode(void* self, void* out1, void* out2, void* flag);  // 140ed7610
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -90,9 +87,7 @@ extern "C" void sub_140210500(unsigned group /* src: GUESS (low) */, unsigned* p
 
     if (!g_RegisterGroupPairRecords_ptr_2) {
         if (!g_RegisterGroupPairRecords_ptr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_140210500_mmBlock* mmBlock = (Opaque_140210500_mmBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);  // src: GUESS (medium)
+            Opaque_140210500_mmBlock* mmBlock = (Opaque_140210500_mmBlock*)MemoryManager::Instance().Allocate(1, 0, 0);  // src: GUESS (medium)
             long long initVal;  // src: GUESS (medium)
             if (mmBlock)
                 initVal = (long long)ReturnArgument_d75f0((char*)mmBlock);
@@ -100,9 +95,7 @@ extern "C" void sub_140210500(unsigned group /* src: GUESS (low) */, unsigned* p
                 initVal = 0;
             g_RegisterGroupPairRecords_ptr = initVal;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140210500_lazyObj* lazyObj = (Struct_140210500_lazyObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Struct_140210500_lazyObj* lazyObj = (Struct_140210500_lazyObj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         Struct_140210500_lazyObj* singleton;  // src: GUESS (medium) [retyped singleton -> Struct_140210500_lazyObj: GUESS (confidence: low), read off the code]
         if (lazyObj) {
             lazyObj->nodePool = g_RegisterGroupPairRecords_ptr;

@@ -23,9 +23,6 @@ struct Struct_1415de3f0_this {
 static_assert(sizeof(Struct_1415de3f0_this) == 0x34, "Struct_1415de3f0_this layout");
 }
 struct Opaque_1401a7e90_oldTable;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_142079eb0;
 extern "C" int DAT_142077768;
 extern "C" long long LoadJpegImage_a01a0(void* a1, void* out_x, void* out_y, void* comp, unsigned int req_comp);  // 1405a01a0

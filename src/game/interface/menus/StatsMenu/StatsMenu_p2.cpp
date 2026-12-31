@@ -652,15 +652,12 @@ struct Struct_14097bd30_cam {
 };
 static_assert(sizeof(Struct_14097bd30_cam) == 0x188, "Struct_14097bd30_cam layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiFrustum_ctor_f89d0(float* frustum, bool ortho);  // 140ef89d0
 extern "C" void NiCamera_SetViewFrustum(char* self, const float* frustum);  // 140eefae0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143230740;
 extern "C" float DAT_1420aeb70;
 extern "C" float DAT_1420adbb0;
@@ -1203,9 +1200,7 @@ void StatsMenu::SetStatsMode() {
 // (+0x1d4) = normalized cross(first tree, second tree (werewolf: tree 2)), stored negated.
 void StatsMenu::SetupCamera() {
     SKD_FN(14097bd30);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiCamera* mem = (NiCamera*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x188, 0, false);  // src: GUESS (medium)
+    NiCamera* mem = (NiCamera*)MemoryManager::Instance().Allocate(0x188, 0, false);  // src: GUESS (medium)
     char* cam = mem ? (char*)mem->Construct() : nullptr;  // src: GUESS (medium)
     F_14097bd30(cam, 0x174) = 0.0f;
     F_14097bd30(cam, 0x178) = 1.0f;

@@ -40,15 +40,11 @@ static_assert(sizeof(Struct_14020eb30_table) == 0x28, "Struct_14020eb30_table la
 extern "C" void EmptyFunction_10e80(void* entry, void* sub);  // 140210e80
 extern "C" void* MemoryManager_Deallocate_de6a0(char* mm, void* p, int aligned) throw(...);  // 140cde6a0
 extern "C" void BSFixedString_Release(void* entry) throw(...);  // 140eb1100
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 // the process allocator after its one-time setup (the setup runs only while the state word is not 2)
 char* MemoryManager_Instance_14020eb30() {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return (char*)&MemoryManager_Instance_cbuffer;
+    return (char*)&MemoryManager::Instance();
 }
 }
 

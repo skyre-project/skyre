@@ -19,15 +19,12 @@ static_assert(sizeof(Struct_14089bac0_parentRef) == 0x10, "Struct_14089bac0_pare
 // Opaque_14089bac0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14089bac0_ctx;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct CombatPathBuilderOpen;
 struct MemoryManager;
 extern "C" char DAT_14195c888[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" CombatPathBuilderOpen* CombatPathBuilderOpen_ctor(void* self, void* ref, void* a2);  // 1408e1620
 
 // CombatPathBuilder factory: allocate 0xD8 object, construct it with refs held on parent, release temps.
@@ -37,9 +34,7 @@ extern "C" CombatPathBuilderT* sub_14089bac0(CombatPathingRequestGeneric* parent
     CombatPathingRequestGeneric* parentRef;  // src: GUESS (medium)
     CombatPathingRequestGeneric* heldRef;  // src: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        builder = (CombatPathBuilderT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);  // src: GUESS (low)
+        builder = (CombatPathBuilderT*)MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (low)
         if (builder) {
             parentRef = parent;
             if (parent)

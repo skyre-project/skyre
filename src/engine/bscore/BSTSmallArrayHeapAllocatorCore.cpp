@@ -43,8 +43,7 @@ bool BSTSmallArrayHeapAllocatorCore::Allocate(unsigned auiMinNewSize /* name src
     }
     unsigned capacity = (auiElemSize + 0xf) / auiElemSize;  // src: GUESS (medium)
     if (capacity < auiMinNewSize) capacity = auiMinNewSize;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140ce26c0_buffer* buffer = (Opaque_140ce26c0_buffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, capacity * auiElemSize, 0, 0);  // src: GUESS (medium)
+    Opaque_140ce26c0_buffer* buffer = (Opaque_140ce26c0_buffer*)MemoryManager::Instance().Allocate(capacity * auiElemSize, 0, 0);  // src: GUESS (medium)
     ((Struct_140ce26c0_self*)self)->buffer = buffer;
     if (buffer != 0) {
         *self = capacity & 0x7fffffff;
@@ -79,8 +78,7 @@ bool BSTSmallArrayHeapAllocatorCore::Reallocate(unsigned auiMinNewSizeInItems /*
         if (q < auiMinNewSizeInItems) q = auiMinNewSizeInItems;
         unsigned doubledCap = cap * 2;  // src: GUESS (medium) doubled capacity
         if (doubledCap < q) doubledCap = q;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        nw = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, doubledCap * auiElemSize, 0, 0);
+        nw = (unsigned*)MemoryManager::Instance().Allocate(doubledCap * auiElemSize, 0, 0);
         if (!nw) return false;
         newCap = doubledCap & 0x7fffffff;
     }

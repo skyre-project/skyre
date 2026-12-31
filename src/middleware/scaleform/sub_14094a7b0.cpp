@@ -29,8 +29,6 @@ extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 140
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 
 extern "C" char DAT_141b58020[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Tmp {
@@ -89,9 +87,7 @@ extern "C" __int64 sub_14094a7b0(GetMagicItemDescriptionFunctor* self, Effect* e
             }
         }
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(data, 0);
+            MemoryManager::Instance().Deallocate(data, 0);
         }
     }
     return 1;

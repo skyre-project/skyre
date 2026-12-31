@@ -58,13 +58,10 @@ struct Struct_140fbc6a0_cloning {
 static_assert(sizeof(Struct_140fbc6a0_cloning) == 0x30, "Struct_140fbc6a0_cloning layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a673a0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiPSysFieldModifier_ctor_c12a0(void* self);  // 140fc12a0
 namespace {
 struct TagScope {
@@ -85,9 +82,7 @@ struct NiPSysVortexFieldModifier_140fbbf00 {
     float dirZ;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -260,9 +255,7 @@ char* NiPSysVortexFieldModifier::CreateObject() {
     ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     TagScope_140fbc150 tag((char*)tlsArr[g_tls_index]);  // src: GUESS (medium)
     char* result;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysVortexFieldModifier* obj = (NiPSysVortexFieldModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60u, 0, 0);  // src: GUESS (medium)
+    NiPSysVortexFieldModifier* obj = (NiPSysVortexFieldModifier*)MemoryManager::Instance().Allocate(0x60u, 0, 0);  // src: GUESS (medium)
     result = (char*)obj;
     if (obj) {
         obj->Construct_140fc12a0();

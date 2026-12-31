@@ -1,15 +1,13 @@
 // scrap_event_source_helpers.h -- helpers shared by the swarm-h11 reconstructions (all internal linkage:
 // everything lives in an anonymous namespace so no TU merges COMDATs with another agent's).
 #pragma once
+#include "types/MemoryManager.h"
 #include "slots.h"
 #include "types/hkLifoAllocator.h"
 #include <intrin.h>
 
 // ---- external symbols (undecorated retail names) ---------------------------------------
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;                              // MemoryManager singleton
-extern "C" int  DAT_14369ac98;                                // its once-init flag
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MM lazy init
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250: MM::Allocate
 extern "C" void  operator_delete_sized(void*, unsigned long long);  // 1415a743c: sized operator delete thunk
 extern "C" unsigned DAT_14325a844;                            // TLS index of the scrap-heap block
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -46,8 +44,7 @@ struct HRefGuard {
 
 // MemoryManager lazy singleton + Allocate(size, align=0, aligned=0).
 static __forceinline void* MMAlloc(unsigned long long size) {
-    if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-    return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 // Base giving a class-scope operator new that goes through the game allocator.
 struct MMObj { static void* operator new(size_t n) { return MMAlloc(n); } };
@@ -177,7 +174,6 @@ extern "C" __declspec(thread) unsigned char tls_saveLoad;
 
 extern "C" void MemoryManager_Deallocate_de6a0(void* mm, void* p, int a);  // 140cde6a0: MM::Deallocate
 namespace h11 { namespace {
-static __forceinline void MMEnsure() { if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98); }
-static __forceinline void MMFree(void* p) { MMEnsure(); MemoryManager_Deallocate_de6a0(&DAT_14369a810, p, 0); }
+static __forceinline void MMFree(void* p) { MemoryManager::Instance().Deallocate(p, 0); }
 } }
 extern "C" char desc_1420df628[];   // Actor

@@ -18,9 +18,6 @@ struct Struct_1411f0360_head {
 static_assert(sizeof(Struct_1411f0360_head) == 0x10, "Struct_1411f0360_head layout");
 }
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void** sub_1411f0360(void*** listHead /* src: GUESS (medium) */) {
     Struct_1411f0360_head* head = (Struct_1411f0360_head*)*listHead;  // src: GUESS (medium)
@@ -30,9 +27,7 @@ extern "C" void** sub_1411f0360(void*** listHead /* src: GUESS (medium) */) {
         if (cur != (void**)head) {
             do {
                 next = (void**)*cur;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+                ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
                 heap->Deallocate((uint64_t)cur);
                 head = (Struct_1411f0360_head*)*listHead;
                 cur = next;

@@ -335,9 +335,6 @@ static_assert(sizeof(Struct_140864fc0_node) == 0x18, "Struct_140864fc0_node layo
 extern "C" void CombatThreat_InitFromReference(CombatThreat* threat, void* key, float a, float b, float c);  // 140863620
 struct CombatThreat;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long DAT_14331c620;
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_141955f18[];
@@ -355,8 +352,7 @@ struct Threat {
     int rc;
     char pad[0x68 - 12];
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     Threat(int* key, float a, float b, float c) {
         CombatThreat* s = (CombatThreat*)this;

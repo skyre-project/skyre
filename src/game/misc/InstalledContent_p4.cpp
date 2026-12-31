@@ -16,8 +16,6 @@ extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" __declspec(dllimport) int _strlwr_s(char* s, unsigned long long n);
 extern "C" char DAT_141905740[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Str {
     unsigned long long buf;
@@ -86,9 +84,7 @@ unsigned InstalledContent::ProcessDataFileNames(clib::BSTArray<void>* names /* s
         *(char*)&joined.buf = 0;
         if (nameData) {
             // Shared allocator: free the lowered name buffer once the lookup is done
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(nameData, 0);
+            MemoryManager::Instance().Deallocate(nameData, 0);
             nameStr = 0;
         }
     }

@@ -198,17 +198,13 @@ void ImageSpaceShaderParam_SetBlurClearMode(void* t);
 void* ImageSpaceShaderParam_SetPixelConstant_2b1b0(void* t, int idx, const void* src, int n);
 long long ImageSpaceEffect_SetEffect(void* pass, long long idx, long long tex, void* target, unsigned flag);
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 extern char DAT_1420d7410[];
 }
 namespace {
 // allocates and initialises one 0x80-byte render target description; null on allocation failure
 __forceinline void* NewTarget() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ImageSpaceShaderParam* mem = (ImageSpaceShaderParam*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium)
+    ImageSpaceShaderParam* mem = (ImageSpaceShaderParam*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
     void* t;  // src: GUESS (medium)
     if (mem)
         t = mem->Construct();

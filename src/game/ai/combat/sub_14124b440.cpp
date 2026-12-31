@@ -342,12 +342,9 @@ extern char DAT_1420d3fec[];
 extern float DAT_1420d4d68;
 extern float DAT_1420d4d80;
 extern volatile long DAT_14331c620;
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 struct MemoryManager;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 char* BSTArrayBase_ctor(char* a);
 char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
 unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
@@ -523,9 +520,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         cutBuilder->edgeCount = 0;
 
     // Allocate the 0xC0-byte undo record and initialise its two allocator arrays
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSNavmeshObstacleUndoData* undoData = (BSNavmeshObstacleUndoData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC0, 0, false);
+    BSNavmeshObstacleUndoData* undoData = (BSNavmeshObstacleUndoData*)MemoryManager::Instance().Allocate(0xC0, 0, false);
     if (undoData) {
         *(void**)undoData = vtbl_1417fffb8;
         undoData->_refCount = 0;

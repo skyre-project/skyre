@@ -1,6 +1,7 @@
 // name: BSScatterTable::Resize  // src: GUESS (confidence: medium) (doubles bucket count, reallocates via MemoryManager, zeroes buckets, reinserts entries with free-slo)
 // Hash table rehash: reallocate bucket array via MemoryManager, zero it, reinsert old entries.
 #include <stdint.h>
+#include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -94,13 +95,7 @@ struct Struct_141562030_table {
 static_assert(sizeof(Struct_141562030_table) == 0x28, "Struct_141562030_table layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, void* once);  // 140cde810
-extern "C" void* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Ent16 {
@@ -114,9 +109,7 @@ extern "C" void sub_141562030(Struct_141562030_table* table /* src: GUESS (mediu
     unsigned newCount = 2 * (unsigned)bucketCount;  // src: GUESS (medium) new bucket count
     if (!bucketCount)
         newCount = 8;  // minimum size for an empty table
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, (void*)&MemoryManager_Instance_uiinitFence);
-    Struct_141562030_newBuckets* newBuckets = (Struct_141562030_newBuckets*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL * newCount, 0, false);  // src: GUESS (medium) new bucket array
+    Struct_141562030_newBuckets* newBuckets = (Struct_141562030_newBuckets*)MemoryManager::Instance().Allocate(0x10ULL * newCount, 0, false);  // src: GUESS (medium) new bucket array
     *(char**)&table->buckets = (char*)newBuckets;
     table->capacity = newCount;
     table->freeCount = newCount;
@@ -186,8 +179,6 @@ extern "C" void sub_141562030(Struct_141562030_table* table /* src: GUESS (mediu
                 }
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, (void*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, oldBuckets, false);
+        MemoryManager::Instance().Deallocate(oldBuckets, false);
     }
 }

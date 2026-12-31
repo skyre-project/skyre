@@ -67,9 +67,6 @@ extern "C" void CombatPath_SetSpeed_d95e0(void* self, int v);
 extern "C" CombatPath* CombatPath_ctor(CombatPath* self, Actor* src);
 extern "C" char* CombatPathRequestFlight_ctor(void* a);
 extern "C" void CombatPath_BuildRequest(void* self, void* param_2, void* resolveFlags, void* resolveContext);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141969b38[];
 extern "C" char DAT_141969ba8[];
 extern "C" char DAT_14196a028[];
@@ -99,9 +96,7 @@ CombatPathT* CombatPathUtilities::CreatePath_1408ecc80(Actor* actor /* src: GUES
     unsigned flags = actor->actorState1.lifeState & 0x1c0000;  // src: GUESS (medium)
     char* result;  // src: GUESS (medium)
     if (flags == 0 || flags == 0x140000) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1408ecc80_req* req = (Struct_1408ecc80_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+        Struct_1408ecc80_req* req = (Struct_1408ecc80_req*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
         if (req) {
             CombatPath_ctor((CombatPath*)req, actor);
             req->pathingRequest = 0;
@@ -118,9 +113,7 @@ CombatPathT* CombatPathUtilities::CreatePath_1408ecc80(Actor* actor /* src: GUES
             result = 0;
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1408ecc80_req* req = (Struct_1408ecc80_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+        Struct_1408ecc80_req* req = (Struct_1408ecc80_req*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
         result = (char*)req;
         if (req) {
             CombatPath_ctor((CombatPath*)req, actor);
@@ -155,9 +148,7 @@ CombatPathT* CombatPathUtilities::CreateFlyingAttackPath(Actor* owner /* src: GU
     CombatPathT* request;  // src: GUESS (medium) [retyped request -> CombatPathT: GUESS (confidence: medium), read off the code]
     unsigned* pathData = srcData->GetHandle(&pathBuf);  // src: GUESS (low)
     CombatPathRequestFlyingAttack_ctor_db720(&pair, pathData);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    request = (CombatPathT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (low)
+    request = (CombatPathT*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (low)
     if (request) {
         CombatPath_ctor((CombatPath*)request, owner);  // src: GUESS (low)
         request->request = pair.payload;

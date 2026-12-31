@@ -85,8 +85,6 @@ struct HandleOrPtr {
     char* p;
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141961c20[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
@@ -98,7 +96,6 @@ struct Struct_1408b66f0_node {
 static_assert(sizeof(Struct_1408b66f0_node) == 0x8, "Struct_1408b66f0_node layout");
 }
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* self /* src: GUESS (medium) */);  // 1408752f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_1408b5a10  name: CombatBehaviorPrepareDualCast::Update  // src: FO4_PDB (?Update@CombatBehaviorPrepareDualCast@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // static
@@ -166,9 +163,7 @@ void CombatBehaviorPrepareDualCast::Update() {
 // static
 CombatBehaviorTreeNode* CombatBehaviorPrepareDualCast::Create() {
     SKD_FN(1408b66f0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (high)
+    CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high)
     if (!node)
         return nullptr;
     // Zero the 0x28-byte node body before the base constructor runs.

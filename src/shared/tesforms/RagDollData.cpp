@@ -39,8 +39,6 @@ struct Struct_14024b180_cursor_b {
 }
 // Opaque_14024b110_ownedBuffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024b110_ownedBuffer;
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 // Struct_14024b180_cursor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024b180_cursor_2 {
@@ -89,7 +87,6 @@ static_assert(sizeof(Struct_14024b180_out) == 0x20, "Struct_14024b180_out layout
 }
 struct MemoryManager;
 extern "C" void TESFile_ReadData(TESFile* s, void* buf, unsigned long long n);  // 1401cdd10
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 inline unsigned int e29b_bswap32(unsigned int v) {
     return (v >> 24) | ((v & 0xff0000u) >> 8) | ((v & 0xff00u) << 8) | (v << 24);
@@ -111,8 +108,7 @@ static_assert(sizeof(Struct_14024b340_src) == 0x20, "Struct_14024b340_src layout
 }
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 static __forceinline void FreeMem(void* p /* src: GUESS (high) */) noexcept {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 #pragma pack(push, 4)
 namespace {
@@ -125,8 +121,7 @@ struct Rec28 {
         c = 0;
     }
     static void* operator new[](unsigned long long sz /* src: GUESS (high) */) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        return MemoryManager::Instance().Allocate(sz, 0, 0);
     }
 };
 }
@@ -494,9 +489,7 @@ void RagDollData::Destruct_14024b110() {
     RagDollData* self /* src: GUESS (medium) */ = this;
     try {
         Opaque_14024b110_ownedBuffer* ownedBuffer = (Opaque_14024b110_ownedBuffer*)self->boneArray;  // src: GUESS (medium)
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ownedBuffer, false);
+        MemoryManager::Instance().Deallocate(ownedBuffer, false);
         *(char*)self = 0;
         self->boneArray = 0;
     } catch (...) {
@@ -523,10 +516,7 @@ unsigned long long RagDollData::Load(TESFile* apFile /* name src: FO4_PDB */) {
             unsigned long long hi = 0;  // src: GUESS (low)
             unsigned long long lo = _umul128(0x1c, slotCount, &hi);  // src: GUESS (low)
             result = (hi != 0) ? ~0ull : lo;
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            }
-            Struct_14024b180_recordArray* recordArray = (Struct_14024b180_recordArray*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, result, 0, 0);  // src: GUESS (medium)
+            Struct_14024b180_recordArray* recordArray = (Struct_14024b180_recordArray*)MemoryManager::Instance().Allocate(result, 0, 0);  // src: GUESS (medium)
             if (recordArray == nullptr) {
                 recordArray = nullptr;
             } else if (slotCount != 0) {

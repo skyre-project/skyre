@@ -75,17 +75,13 @@ struct ScrapArray {
 };
 
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
 namespace {
 struct IdNode {
     unsigned id;
     IdNode* next;
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        return MemoryManager::Instance().Allocate(0x10, 0, 0);
     }
     IdNode(unsigned v /* src: GUESS (low) */) : id(v), next(0) {}
 };

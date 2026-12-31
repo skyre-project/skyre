@@ -20,8 +20,6 @@ struct BSStr {
 };
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
@@ -30,7 +28,6 @@ extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 140
 extern "C" unsigned int BSString_GetLength_49ae0(void* self);  // 140149ae0
 extern "C" const char* ActiveEffectReplaceTagsFunc_call(void* ctx, const char* tag, const char* fmt, const char* arg);  // 1405be4e0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t dstSize, const char* src);
 extern "C" __declspec(dllimport) int isupper(int c);
@@ -42,9 +39,7 @@ struct ScrapPtr {
     char* p;
     __forceinline ScrapPtr(char* ptr) : p(ptr) {}
     __forceinline ~ScrapPtr() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) (return type of sub_140cdd7e0)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) (return type of sub_140cdd7e0)
         heap->Deallocate((u64)p);
     }
 };
@@ -69,10 +64,8 @@ extern "C" void sub_1405bdd80(BSStr* self, Opaque_1405bdd80_ctx* ctx /* src: GUE
         return;
 
     uint32_t initLen = StrLenInline(self);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     uint32_t bufSize = initLen + 1;  // src: GUESS (medium)
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) (return type of sub_140cdd7e0)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) (return type of sub_140cdd7e0)
     char* buf = (char*)heap->Allocate(bufSize, 8);  // src: GUESS (medium)
     ScrapPtr guard(buf);  // src: GUESS (medium)
 
@@ -86,9 +79,7 @@ extern "C" void sub_1405bdd80(BSStr* self, Opaque_1405bdd80_ctx* ctx /* src: GUE
         char* newData = oldData;
         uint32_t req = 1;  // src: GUESS (low)
         if (req > cap) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            newData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+            newData = (char*)MemoryManager::Instance().Allocate(1, 0, false);
             self->data = newData;
             cap = newData ? 1 : 0;
             self->cap = cap;
@@ -111,9 +102,7 @@ extern "C" void sub_1405bdd80(BSStr* self, Opaque_1405bdd80_ctx* ctx /* src: GUE
                 self->len = 0;
             }
             if (oldData != newData && oldData) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+                MemoryManager::Instance().Deallocate(oldData, false);
             }
         }
     }

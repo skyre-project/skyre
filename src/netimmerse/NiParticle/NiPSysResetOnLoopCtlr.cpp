@@ -38,10 +38,7 @@ struct NiTimeController;
 // Opaque_140fb81d0_cloneCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fb81d0_cloneCtx;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a66800[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiTimeController* NiTimeController_ctor(NiTimeController* self);
 // 140ef8230
 namespace {
@@ -63,9 +60,7 @@ struct NiPSysResetOnLoopCtlr_140fb81d0 {
     unsigned int pad_4c;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -189,9 +184,7 @@ NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr::CreateObject() {
     SKD_FN(140fb8310);
     try {
         TagScope_140fb8310 scope(0x42);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPSysResetOnLoopCtlr* particle = (NiPSysResetOnLoopCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+        NiPSysResetOnLoopCtlr* particle = (NiPSysResetOnLoopCtlr*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (particle) {
             particle->NiTimeController::Construct();  // src: GUESS (low)
             // first qword is the vtable pointer; +0x48 holds the -FLT_MAX field

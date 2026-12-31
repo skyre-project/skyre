@@ -4,12 +4,9 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct BSMultiBoundAABB;
 struct MemoryManager;
 extern "C" char vtbl_141800260[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" BSMultiBoundAABB* BSMultiBoundAABB_ctor_cea20(BSMultiBoundAABB*) throw(...);
 extern "C" void operator_delete_sized(void*, unsigned long long);
 // 1415a743c
@@ -20,9 +17,7 @@ struct Obj {
     char axisAligned;
     char pad[3];
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, unsigned long long n) { operator_delete_sized(p, n); }
     Obj() {

@@ -608,11 +608,8 @@ static_assert(sizeof(Struct_14061de80_global) == 0x38, "Struct_14061de80_global 
 struct Opaque_14061de80_item;
 typedef uint64_t u64;
 extern "C" void** BSScrapMap_TESGlobal_bool_dtor(char* self);  // 14061e7c0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* vtbl_141908df8[];
 extern "C" char desc_1420dcb20[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct MapEntry {
@@ -631,10 +628,7 @@ struct ScrapMap {
     char* scrapHeap;
 
     __forceinline ScrapMap() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         count = 0;
         vftable = vtbl_141908df8;
         scrapHeap = (char*)heap;

@@ -46,11 +46,8 @@ extern "C" char DAT_1420d6624[];
 extern "C" char DAT_1420d6620[];
 extern "C" char DAT_1420d6618[];
 extern "C" char DAT_1420bca24[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" char* sub_1414e2a80(void* self);
 extern "C" char* sub_1414e2b00(void* self);
@@ -63,9 +60,7 @@ __forceinline void initSlot(char* bArg, const void* vt) {
     *(long long*)&b->unk04[0] = 0;
     b->unk0C = 0;
     *(const void**)&b->unk10 = vt;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    b->unk18 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    b->unk18 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     b->unk20 = 0;
 }
 }

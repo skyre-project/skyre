@@ -37,10 +37,7 @@ static_assert(sizeof(Struct_140947110_outRec) == 0x40, "Struct_140947110_outRec 
 
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long RefCountImpl_AddRef(void* p);  // 140cf31e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -87,9 +84,7 @@ extern "C" void* sub_140947110(Struct_140947110_outRec* outRec /* src: GUESS (me
     allocSize = 0x801;
     // Grow the buffer to the 0x801-byte text capacity if it is too small.
     if ((unsigned short)bufSize < 0x801u) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newBuf = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x801, 0, 0);
+        newBuf = MemoryManager::Instance().Allocate(0x801, 0, 0);
         outRec->infoText = newBuf;
         bufSize = newBuf != 0 ? 0x801 : 0;
         outRec->bufSize = bufSize;
@@ -124,9 +119,7 @@ extern "C" void* sub_140947110(Struct_140947110_outRec* outRec /* src: GUESS (me
     LABEL_24:
         // Release the old buffer if it was replaced.
         if (oldBuf != bufCur && oldBuf) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
+            MemoryManager::Instance().Deallocate(oldBuf, 0);
         }
     }
     return outRec;  // src: GUESS (low)

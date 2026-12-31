@@ -11,8 +11,6 @@
 extern "C" void NiBoundingVolume_LoadBinary();  // 140f25b30
 extern "C" void NiSphere_LoadBinary(void* a, NiStream* b);  // 140f49c80
 extern "C" int NiSphere_SaveBinary(char* self, NiStream* nifStream);  // 140f49ce0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -40,7 +38,6 @@ struct Struct_140f3c270_kABV {
 static_assert(sizeof(Struct_140f3c270_kABV) == 0x10, "Struct_140f3c270_kABV layout");
 }
 extern "C" char DAT_141a510d0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char NiSphere_Vector4_IsEqual(void* a, void* b);  // 140f49c00
 extern "C" char DAT_141a50e10[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
@@ -103,9 +100,7 @@ NiSphereBV* NiSphereBV::Clone_140f3c1c0() {
     NiSphereBV* src /* src: GUESS (medium) */ = this;
     float* sphere;  // src: GUESS (medium)
     // one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    sphere = (float*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18u, 0, 0);  // src: GUESS (low)
+    sphere = (float*)MemoryManager::Instance().Allocate(0x18u, 0, 0);  // src: GUESS (low)
     if (sphere) {
         // vtable at +0x00 (NiSphereBV), then default center/radius floats, then a zero flag at +0x14
         *(void**)sphere = NiSphereBV_vftable;
@@ -154,9 +149,7 @@ NiSphereBV* NiSphereBV::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
 // sub_140f3d240: lazy-init MM, allocate 0x18 bytes, construct NiSphereBV (vtable + center/radius floats), return ptr or null.
 NiSphereBV* NiSphereBV::Create_140f3d240() {
     SKD_FN(140f3d240);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSphereBV* sphere = (NiSphereBV*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (high) (allocated 0x18-byte BV object)
+    NiSphereBV* sphere = (NiSphereBV*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (high) (allocated 0x18-byte BV object)
     if (sphere) {
         (*(const NiSphereBV_vtbl**)(sphere)) = (const NiSphereBV_vtbl*)NiSphereBV_vftable;
         // floats at +0x8..+0x10 and int at +0x14 are not in the inferred header yet
@@ -181,9 +174,7 @@ NiSphereBV* NiSphereBV::CreateFromStream(void* kStream__p) {
     Opaque_140f3bd60_arg* kStream /* name src: FO4_PDB */ = (Opaque_140f3bd60_arg*)kStream__p;
     NiSphereBV* obj;  // src: GUESS (medium)
     // lazy-init the memory manager once (sentinel value 2 means ready)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    obj = (NiSphereBV*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (low)
+    obj = (NiSphereBV*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low)
     if (obj) {
         *(void**)obj = NiSphereBV_vftable;
         *(volatile float*)&obj->sphereCenterX = NiPoint3_ZERO;
@@ -247,9 +238,7 @@ NiSphereBV* NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream* self) {
         stream->currentPos += readResult;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSphereBV* sphere = (NiSphereBV*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) new 0x18-byte sphere BV
+    NiSphereBV* sphere = (NiSphereBV*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) new 0x18-byte sphere BV
     if (sphere) {
         *(void**)sphere = NiSphereBV_vftable;
         sphere->sphereCenterX = NiPoint3_ZERO;

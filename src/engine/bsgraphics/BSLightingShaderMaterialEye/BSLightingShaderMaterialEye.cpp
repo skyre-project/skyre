@@ -44,9 +44,6 @@ static inline void release_ref(char* obj) {
     if (_InterlockedExchangeAdd(rc, -1) == 1)
         ((NiRefObject*)obj)->DeleteThis();
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" void* BSCRC32_GenerateCRC_e2510(void* dst, const void* src, unsigned n);  // 140ce2510
@@ -122,9 +119,7 @@ void* BSLightingShaderMaterialEye::Destruct() {
 void* BSLightingShaderMaterialEye::Create() {
     SKD_FN(141525270);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSLightingShaderMaterialEye* mem = static_cast<BSLightingShaderMaterialEye*>(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD0, 0, false));  // src: GUESS (medium) raw 0xD0-byte allocation, sized for BSLightingShaderMaterialEye (sizeof = 0xD0)
+        BSLightingShaderMaterialEye* mem = static_cast<BSLightingShaderMaterialEye*>(MemoryManager::Instance().Allocate(0xD0, 0, false));  // src: GUESS (medium) raw 0xD0-byte allocation, sized for BSLightingShaderMaterialEye (sizeof = 0xD0)
         if (mem)
             return mem->Construct();
         return nullptr;

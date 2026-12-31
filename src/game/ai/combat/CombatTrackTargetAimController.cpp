@@ -53,12 +53,9 @@ struct Vec3 {
 };
 
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long DAT_14331c620;
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141943e28[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_141944600[];
 extern "C" void NiRefObject_dtor_54f30(NiRefObject* a) throw(...);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -179,9 +176,7 @@ void CombatTrackTargetAimController::UpdateTargetPosition() {
 // sub_14080ae40  name: CombatTrackTargetAimController::Clone  // src: LE_MAP (?Clone@CombatTrackTargetAimController@@UBEPAV1@XZ, matched by vtable slot 0x9 of CombatTrackTargetAimController)
 void* CombatTrackTargetAimController::Clone_14080ae40() {
     SKD_FN(14080ae40);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatTrackTargetAimController* clone = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    CombatTrackTargetAimController* clone = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     CombatTrackTargetAimController* result = clone;  // src: GUESS (medium)
     if (clone) {
         clone->_refCount = 0;

@@ -29,8 +29,6 @@ static_assert(sizeof(Struct_1403f37e0_container) == 0x8, "Struct_1403f37e0_conta
 struct Opaque_1403f37e0_table;
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_1403f37e0(clib::BSTScatterTableBody* container /* src: GUESS (low) */, void (*destroyEntry)(char*, char*) /* src: GUESS (low) */, bool clearTable /* src: GUESS (medium) */) {
     char* entries = (char*)container->entries;  // src: GUESS (medium) table base at +0x20
@@ -53,9 +51,7 @@ extern "C" __int64 sub_1403f37e0(clib::BSTScatterTableBody* container /* src: GU
         }
         if (clearTable) {
             Opaque_1403f37e0_table* table = (Opaque_1403f37e0_table*)container->entries;  // src: GUESS (medium) table to free
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(table, false);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(table, false);  // MemoryManager::Deallocate
             container->capacity = 0;
             count = 0;
             container->entries = 0;

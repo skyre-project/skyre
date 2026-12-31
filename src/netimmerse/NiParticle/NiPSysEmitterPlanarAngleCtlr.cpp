@@ -65,11 +65,8 @@ struct Struct_140faee20_entry {
 };
 static_assert(sizeof(Struct_140faee20_entry) == 0x18, "Struct_140faee20_entry layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a63a50[];
 namespace {
 struct TagScope {
@@ -98,9 +95,7 @@ void** NiPSysEmitterPlanarAngleCtlr::CreateClone(NiCloningProcess* hookArg /* sr
     SKD_FN(140faebe0);
     unsigned* tlsSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low)
     TagScope scope(tlsSlot, 0x42);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysEmitterPlanarAngleCtlr* block = (NiPSysEmitterPlanarAngleCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) (the new controller: base ctor + this class's vtable)
+    NiPSysEmitterPlanarAngleCtlr* block = (NiPSysEmitterPlanarAngleCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (the new controller: base ctor + this class's vtable)
     if (block) {
         block->Construct();  // src: GUESS (low)
         *(void**)block = NiPSysEmitterPlanarAngleCtlr_vftable;
@@ -177,9 +172,7 @@ NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr::CreateObject() {
     int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium) (tag word inside TLS block)
     TagScope_140faed10 tagScope(tagSlot, 0x42);  // src: GUESS (medium) (restores previous tag on exit)
     void** result;  // src: GUESS (medium) (returned object or null)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void** alloc = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (high) (raw 0x60-byte allocation)
+    void** alloc = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (high) (raw 0x60-byte allocation)
     result = alloc;
     if (alloc) {
         NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)alloc);

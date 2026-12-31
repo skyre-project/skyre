@@ -29,10 +29,7 @@ struct Struct_141003440_particleBase {
 }
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a731c8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
 struct TagScope {
@@ -46,9 +43,7 @@ struct BSPSysSubTexModifier_141002dd0 {
     char pad[0x48];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -346,9 +341,7 @@ BSPSysSubTexModifier* BSPSysSubTexModifier::CreateObject() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
     unsigned* slot = &tlsBlock->memContext;  // src: GUESS (low)
     TagScope_1410032d0 tagGuard(slot);  // temporarily tags the thread-local slot while allocating (src: GUESS (low))
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSPSysSubTexModifier* obj = (BSPSysSubTexModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (high)
+    BSPSysSubTexModifier* obj = (BSPSysSubTexModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct_140fa12b0();  // src: GUESS (low)
         (*(void**)obj) = BSPSysSubTexModifier_vftable;  // install vtable after base init
@@ -365,9 +358,7 @@ BSPSysSubTexModifier* BSPSysSubTexModifier::Create() {
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
     unsigned* slot = &base->memContext;  // src: GUESS (medium)
     TagScope_141003660 g(slot, 0x3D);  // src: GUESS (low) // sets TLS tag, restored on scope exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSPSysSubTexModifier* obj = (BSPSysSubTexModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (high)
+    BSPSysSubTexModifier* obj = (BSPSysSubTexModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (high)
     BSPSysSubTexModifier* result = obj;  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140fa12b0();

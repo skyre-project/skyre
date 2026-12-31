@@ -701,11 +701,6 @@ struct AllocFunctor_14043c530 {
     void* array;
 };
 
-__forceinline void EnsureMM() {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-}
-
 __forceinline void ReleaseRef(volatile long* p) {
     if (p && _InterlockedExchangeAdd(p + 2, -1) == 1)
         ((NiRefObject*)p)->DeleteThis();
@@ -988,8 +983,7 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
     SKD_FN(14043c530);
     LockGuard_14043c530 lock;
 
-    EnsureMM();
-    Struct_14043c530_tintSlot* tintSlot = (Struct_14043c530_tintSlot*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x288, 0, false);  // src: GUESS (medium)
+    Struct_14043c530_tintSlot* tintSlot = (Struct_14043c530_tintSlot*)MemoryManager::Instance().Allocate(0x288, 0, false);  // src: GUESS (medium)
     if (tintSlot) {
         EHVectorConstructorIterator(tintSlot, 0x20, 0x10, ImageSpaceTexture_ctor, ReleaseRefCountedSlot_54ed0);
         ImageSpaceShaderParam_ctor(&tintSlot->shaderParam);
@@ -1019,13 +1013,10 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
     unsigned savedTag = tls_memContext;  // src: GUESS (medium)
     tls_memContext = 0x21;
     Opaque_14043c530_oldBufA* oldBufA = (Opaque_14043c530_oldBufA*)tintSlot->bufA;  // src: GUESS (low)
-    EnsureMM();
-    MemoryManager_Instance_cbuffer.Deallocate(oldBufA, false);
+    MemoryManager::Instance().Deallocate(oldBufA, false);
     Opaque_14043c530_oldBufB* oldBufB = (Opaque_14043c530_oldBufB*)tintSlot->bufB;  // src: GUESS (low)
-    EnsureMM();
-    MemoryManager_Instance_cbuffer.Deallocate(oldBufB, false);
-    EnsureMM();
-    tintSlot->bufB = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, false);
+    MemoryManager::Instance().Deallocate(oldBufB, false);
+    tintSlot->bufB = MemoryManager::Instance().Allocate(0x100, 0, false);
     tintSlot->bufferCapacity = 0x10;
     tls_memContext = savedTag;
 

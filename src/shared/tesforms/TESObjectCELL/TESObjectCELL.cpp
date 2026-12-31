@@ -429,9 +429,7 @@ struct ListNode {
     RefObj* val;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -753,8 +751,7 @@ TESObjectCELL* TESObjectCELL::Construct() {
     self->references.good = bucketCount;
     self->references.sentinel = g_TESObjectCELL_ctor_data;
     if (initialCount != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        chainTable = (Struct_1401ace20*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)bucketCount << 4, 0, 0);
+        chainTable = (Struct_1401ace20*)MemoryManager::Instance().Allocate((unsigned long long)bucketCount << 4, 0, 0);
     }
     self->references.entries = chainTable;
     int chainCount;  // src: GUESS (medium)

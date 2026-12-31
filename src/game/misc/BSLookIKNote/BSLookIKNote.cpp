@@ -14,10 +14,7 @@
 #include <xmmintrin.h>
 #include "types/NiCloningProcess.h"
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a5c870[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void BSAnimNote_CopyMembers(char* self, void* b, long long c);  // 140f8a7b0
 extern "C" unsigned char BSAnimNote_ParseTextKey(char* a, char* b);  // 140f8a810
@@ -50,8 +47,7 @@ struct TagScope {
 struct Obj {
     char d[0x20];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj() {
@@ -119,9 +115,7 @@ bool BSLookIKNote::IsEqual(NiObject* other__p /* src: GUESS (medium) */) {
 BSLookIKNote* BSLookIKNote::CreateClone(NiCloningProcess* fillArg /* src: GUESS (low) */) {
     SKD_FN(140f8bae0);
     BSLookIKNote* note;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    note = (BSLookIKNote*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+    note = (BSLookIKNote*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
     if (note) {
         NiObject_ctor(note);  // src: GUESS (low)
         // +0x10 and +0x18 are initialised to 2 and 0 before the fill

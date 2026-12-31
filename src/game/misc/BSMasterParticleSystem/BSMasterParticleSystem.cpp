@@ -81,7 +81,6 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void NiNode_dtor_e19d0(Node* self);  // 140ee19d0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
 struct BSMasterParticleSystem;
 struct MemoryManager;
 namespace {
@@ -92,8 +91,6 @@ struct Struct_140ffb0e0_dst {
 };
 static_assert(sizeof(Struct_140ffb0e0_dst) == 0x164, "Struct_140ffb0e0_dst layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" BSMasterParticleSystem* BSMasterParticleSystem_ctor(BSMasterParticleSystem* self);  // 140ffb520
 // 140ffb520
 namespace {
@@ -112,10 +109,7 @@ struct ClonedObj {
     char pad[0x168];
 
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
 
     static void operator delete(void*) {}
@@ -381,11 +375,9 @@ BSMasterParticleSystem* BSMasterParticleSystem::CreateObject() {
     char* teb = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned* slot = (unsigned*)(*(char**)(teb + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
     TagScope_140ffb480 tagGuard(slot, 0x3D);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // allocate raw storage; sub_140ffb520 runs the constructor on it
     BSMasterParticleSystem* particleSystem =  // src: GUESS (low)
-        (BSMasterParticleSystem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0, false);  // src: GUESS (medium)
+        (BSMasterParticleSystem*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium)
     if (particleSystem)
         particleSystem = particleSystem->Construct();  // src: GUESS (low)
     return particleSystem;  // src: GUESS (low)
@@ -597,9 +589,7 @@ char BSMasterParticleSystem::ChildHasActiveParticles() {
 BSMasterParticleSystem* BSMasterParticleSystem::CreateObject_140ffbf00() {
     SKD_FN(140ffbf00);
     TagScope_140ffbf00 g((int*)((char*)*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned int*)&g_tls_index) * 8) + 0x768));
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSMasterParticleSystem* particleSystem = (BSMasterParticleSystem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0, false);  // src: GUESS (medium)
+    BSMasterParticleSystem* particleSystem = (BSMasterParticleSystem*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium)
     if (particleSystem)
         particleSystem = particleSystem->Construct();  // src: GUESS (low)
     return particleSystem;  // src: GUESS (low)

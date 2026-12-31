@@ -19,12 +19,9 @@ struct Struct_1403aeea0_node {
 };
 static_assert(sizeof(Struct_1403aeea0_node) == 0x10, "Struct_1403aeea0_node layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void sub_1403af3d0(void* self, void* node /* src: GUESS (medium) */, unsigned int n);
 extern "C" void sub_1415a743c_th(void* p, unsigned n);
 #pragma comment(linker, "/alternatename:sub_1415a743c_th=sub_1415a743c")
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 // Struct_1403af080_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403af080_clone {
@@ -84,9 +81,7 @@ char CreatureSounds::LoadCreatureSound(TESFile* stream /* src: GUESS (medium) */
     // Validate the record header: stream must be open and tagged SCDI.
     if (!stream || stream->GetCurrentSubRecordType() != 0x49445343)
         return 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1403aeea0_node* node = (Struct_1403aeea0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+    Struct_1403aeea0_node* node = (Struct_1403aeea0_node*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     unsigned value = 0;  // src: GUESS (low)
     stream->ReadData(&value, 4);
     // Stream flag at +0x2e9 selects big-endian payload.
@@ -121,9 +116,7 @@ void* CreatureSounds::Copy(void* slots__p) {
                         if ((void*)it == ret)
                             break;
                         Struct_1403af080_clone* src = (Struct_1403af080_clone*)*it;  // src: GUESS (medium)
-                        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                        Struct_1403af080_clone* clone = (Struct_1403af080_clone*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                        Struct_1403af080_clone* clone = (Struct_1403af080_clone*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                         if (clone) {
                             if (src) {
                                 clone->sound = src->sound;

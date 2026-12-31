@@ -268,7 +268,6 @@ extern "C" long long SkyrimVM_StartSaveLoad(char* self);  // 1409e19e0
 extern "C" unsigned int SkyrimVM_EndSaveLoad(void* self);  // 1409e1ac0
 extern "C" bool ReturnTrue_66a40(...);  // 140a66a40
 extern "C" void EmptyFunction_66a90(...);  // 140a66a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long* BSFixedString_ctor_b1090(long long* dst, long long* src);  // 140eb1090
@@ -304,8 +303,6 @@ extern "C" char* DAT_143230018;
 extern "C" int DAT_143230774;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* DAT_14331f570;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct SaveStreamBuf {
     void* p0;
@@ -943,10 +940,7 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
                             BSSaveDataRequest_SetField8((char*)&opDesc, saveFlags);
 
                             if (isAsync) {
-                                if (MemoryManager_Instance_uiinitFence != 2) {
-                                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                }
-                                Struct_1406227f0_req* req = (Struct_1406227f0_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x150, 0, false);  // src: GUESS (medium)
+                                Struct_1406227f0_req* req = (Struct_1406227f0_req*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (medium)
                                 if (req) {
                                     Struct_1406227f0_saveEntry* takenObj = saveEntry;  // src: GUESS (low)
                                     saveEntry = nullptr;
@@ -1096,9 +1090,7 @@ struct HexText {  // BSString
     __forceinline ~HexText() {
         if (!string.data)
             return;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(string.data, false);
+        MemoryManager::Instance().Deallocate(string.data, false);
     }
     __forceinline const char* Text() const { return string.data ? string.data : str_Empty_19; }
     __forceinline unsigned int Length() const {
@@ -1480,9 +1472,7 @@ BSEventNotifyControl BGSSaveLoadManager::ResetState(BSSystemEvent* options /* sr
 // static
 void* BGSSaveLoadManager::Create() {
     SKD_FN(140622290);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGSSaveLoadManager* save = (BGSSaveLoadManager*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x418, 0, 0);  // src: GUESS (medium) 0x418-byte object
+    BGSSaveLoadManager* save = (BGSSaveLoadManager*)MemoryManager::Instance().Allocate(0x418, 0, 0);  // src: GUESS (medium) 0x418-byte object
     if (save)
         save = save->Construct();
     pSaveLoadManager = save;

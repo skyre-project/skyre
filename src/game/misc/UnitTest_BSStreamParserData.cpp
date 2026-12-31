@@ -9,13 +9,10 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiBinaryStream;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiBinaryStream* NiBinaryStream_ctor(void* a);  // 140eae130
 extern "C" void CopyTestText();  // 141571b40
 extern "C" char DAT_141b4bf48[];
 extern "C" char DAT_141b4bec8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a9aa80[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -28,9 +25,7 @@ UnitTest_BSStreamParserData* UnitTest_BSStreamParserData::Construct() {
     // Install the outer class vtable first.
     *(void**)stream = UnitTest_BSStreamParserData_vftable;
     // One-time init of the MemoryManager, guarded by the flag.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UnitTest_BSStreamParserStream* mem = (UnitTest_BSStreamParserStream*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (high)
+    UnitTest_BSStreamParserStream* mem = (UnitTest_BSStreamParserStream*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (high)
     UnitTest_BSStreamParserStream* inner = mem;  // src: GUESS (medium)
     if (inner) {
         NiBinaryStream_ctor(inner);

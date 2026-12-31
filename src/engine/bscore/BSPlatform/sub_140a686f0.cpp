@@ -26,8 +26,6 @@ struct Struct_140a686f0_impl {
 static_assert(sizeof(Struct_140a686f0_impl) == 0x10, "Struct_140a686f0_impl layout");
 }
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1419b3668[];
 extern "C" void* DAT_1431e0138;
 extern "C" void* DAT_143210eb0;
@@ -39,7 +37,6 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -120,9 +117,7 @@ extern "C" __int64 sub_140a686f0(Struct_140a67fa0* self /* src: GUESS (medium) *
             Arr contentCopy;  // src: GUESS (medium) copy of contentList held by the task
             BSTHashMap_CopyFrom_84950(&contentCopy, &contentList);
             task.ptr = nullptr;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_140a686f0_impl* impl = (Struct_140a686f0_impl*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) _Func_impl allocation
+            Struct_140a686f0_impl* impl = (Struct_140a686f0_impl*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) _Func_impl allocation
             impl->vtbl = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_3;
             impl->owner = owner;
             BSTHashMap_CopyFrom_84950((char**)impl + 2, &contentCopy);

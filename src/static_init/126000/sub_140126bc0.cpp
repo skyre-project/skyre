@@ -19,8 +19,6 @@ struct Struct_140126bc0_v2 {
 static_assert(sizeof(Struct_140126bc0_v2) == 0x38, "Struct_140126bc0_v2 layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
@@ -31,15 +29,11 @@ extern "C" void sub_140126bc0(void** a1) {
         do {
             unk30 = object->next;
             char* unk18 = object->buffer;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(unk18, false);
+            MemoryManager::Instance().Deallocate(unk18, false);
             ReleaseMenuTexture((void**)&object->texture);
             char* unk08 = object->nameBuffer;
             if (unk08) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(unk08, false);
+                MemoryManager::Instance().Deallocate(unk08, false);
                 object->nameBuffer = nullptr;
             }
             operator_delete_sized(object, 0x38);

@@ -49,9 +49,6 @@ extern "C" char BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(voi
 struct MemoryManager;
 struct SkyrimScript__Internal__CallbackList;
 extern "C" long long SkyrimScript_Internal_CallbackList_AddEvent(SkyrimScript__Internal__CallbackList* obj, void* key);  // 1409b1300
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" bool sub_1409af400(Struct_1409af0d0* cache /* src: GUESS (low) */, unsigned int* keyPair /* src: GUESS (low) */, void* dispatchArg /* src: GUESS (low) */) {
@@ -72,9 +69,7 @@ extern "C" bool sub_1409af400(Struct_1409af0d0* cache /* src: GUESS (low) */, un
             int* threadSlot /* src: GUESS (medium) */ = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
             int savedSlot /* src: GUESS (medium) */ = *threadSlot;
             *threadSlot = 0x14;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1409af400_createdOut* newObj /* src: GUESS (medium) */ = (Opaque_1409af400_createdOut*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
+            Opaque_1409af400_createdOut* newObj /* src: GUESS (medium) */ = (Opaque_1409af400_createdOut*)MemoryManager::Instance().Allocate(0x70, 0, false);
             createdOut = newObj;
             if (newObj)
                 created = (Struct_1409af400_created*)SkyrimScript_Internal_CallbackList_ctor(newObj, entry->handlePolicy, entry->unk18, keyTail);

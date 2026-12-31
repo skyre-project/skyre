@@ -60,10 +60,7 @@ extern "C" char DAT_141863ee8[];
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141863eb8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_141863ec8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void operator_delete_sized(void**);  // 1415a743c
 extern "C" char vtbl_141863ee8[];
 namespace {
@@ -111,9 +108,7 @@ void* ZoneEntry::FindOrAddEntry(int* key /* src: GUESS (medium) */, long long en
     if (found)
         return found;  // src: GUESS (low)
     // one-time init of the allocator guard
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1403f6d60_alloc* alloc = (Struct_1403f6d60_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0x10, true);  // src: GUESS (medium)
+    Struct_1403f6d60_alloc* alloc = (Struct_1403f6d60_alloc*)MemoryManager::Instance().Allocate(0x60, 0x10, true);  // src: GUESS (medium)
     Struct_1403f6d60_result* result = (Struct_1403f6d60_result*)alloc;  // src: GUESS (medium)
     if (alloc) {
         alloc->targetHandle = *key;

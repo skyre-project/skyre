@@ -43,15 +43,12 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" long long SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(void* self, int id, void* out);  // 1409b5d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void ReleaseRefCountedObject_b90e0(void* p);  // 1409b90e0
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 struct TagScope {
@@ -71,9 +68,7 @@ extern "C" unsigned sub_1409b37f0(clib::SkyrimScript__FragmentSystem* self /* sr
     BSRecursiveLock_Lock(&self->unk0A0, 0);
     Struct_1409b37f0_ref* ref = nullptr;  // src: GUESS (medium) pair holder filled by sub_1409b5d90
     SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(self, flags, &ref);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1409b37f0_newBlock* newBlock = (Struct_1409b37f0_newBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) refcounted block
+    Struct_1409b37f0_newBlock* newBlock = (Struct_1409b37f0_newBlock*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) refcounted block
     if (newBlock) {
         newBlock->refCount = 0;
         BSFixedString_ctor_b1040(&newBlock->unk08, (void*)valueA);

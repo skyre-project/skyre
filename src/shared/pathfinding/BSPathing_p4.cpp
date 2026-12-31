@@ -51,8 +51,6 @@ struct Struct_1411be0f0_arr {
 static_assert(sizeof(Struct_1411be0f0_arr) == 0x18, "Struct_1411be0f0_arr layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420d3d60;
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
@@ -63,7 +61,6 @@ struct IAllocatorFunctor {
 };
 }
 extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, void* src);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 extern "C" Struct_1404f9830* BSPathingSolution_ctor(char* self);
 extern "C" void BSPathingSolution_dtor(char* self);
@@ -93,9 +90,7 @@ struct SplineObj {
     char pad[0xAC];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);

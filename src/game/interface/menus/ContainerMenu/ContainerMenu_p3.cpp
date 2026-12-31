@@ -50,8 +50,6 @@ struct Struct_140913480_handle {
 };
 static_assert(sizeof(Struct_140913480_handle) == 0x8, "Struct_140913480_handle layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void ExtraDataList_SetHealth(ExtraDataList* self, float h);
 extern "C" void ExtraDataList_SetItemDropper(void* self, TESObjectREFR* v);
@@ -60,7 +58,6 @@ struct ExtraDataList;
 struct InventoryEntryData;
 struct MemoryManager;
 extern "C" float TESObjectREFR_GetHealth(TESObjectREFR* self);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char Menu_AddListEntry(void* a, void* b, void* c);
 // 140904df0
 namespace {
@@ -133,23 +130,17 @@ char ContainerMenu::AddDroppedItem(void* handle__p) {
             char* teb = (char*)__readgsqword(0x58);  // src: GUESS (medium)
             char* tls = ((char**)teb)[(unsigned long long)tlsIndex];  // src: GUESS (low)
             TagScope tagScope((unsigned*)(tls + 0x768), 0x46);  // src: GUESS (low)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            InventoryEntryData* allocMem = (InventoryEntryData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+            InventoryEntryData* allocMem = (InventoryEntryData*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
             BaseExtraList* entry = (BaseExtraList*)(allocMem ? (char*)InventoryEntryData_ctor(allocMem, owner, 1u) : 0);  // src: GUESS (medium)
             if (!*(void**)entry->data) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                BaseExtraList* refMem = (BaseExtraList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+                BaseExtraList* refMem = (BaseExtraList*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
                 BaseExtraList* refObj = 0;  // src: GUESS (low)
                 if (refMem)
                     refObj = ((ExtraDataList*)refMem)->Construct();
                 BSExtraData* list = entry->data;  // src: GUESS (medium)
                 if (refObj) {
                     if ((*(void**)list)) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        Struct_140228200* node = (Struct_140228200*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+                        Struct_140228200* node = (Struct_140228200*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
                         Struct_140228200* nodeOut = node;  // src: GUESS (low)
                         if (node) {
                             node->extraList = (*(void**)list);

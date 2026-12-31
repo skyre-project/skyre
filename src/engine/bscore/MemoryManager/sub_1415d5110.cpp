@@ -22,12 +22,9 @@ struct Struct_1415d5110_rec {
 static_assert(sizeof(Struct_1415d5110_rec) == 0x40, "Struct_1415d5110_rec layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* vector_void_ptr_EmplaceReallocate(void*, void*, void*);  // 140121b60
 extern "C" long long* std_string_assign_0d1b0(void*, const void*, unsigned long long);  // 14010d1b0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long* DAT_14369add0;
 extern "C" long long* DAT_14369add8;
 extern "C" char DAT_141b58020[];
@@ -41,9 +38,7 @@ inline void Release(void* p) {
 struct Rec {
     char b[0x48];
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+        return MemoryManager::Instance().Allocate(0x48, 0, 0);
     }
     static void operator delete(void*) {}
 };

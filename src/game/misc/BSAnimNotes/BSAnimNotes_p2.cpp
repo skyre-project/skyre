@@ -16,12 +16,9 @@
 struct Opaque_140f8abd0_noteArray;
 extern "C" char DAT_141a5c388[];
 extern "C" char DAT_1417fffb8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long DAT_14331c620;
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiObject* NiObject_ctor(NiObject* self);
 // 140edcbc0
 namespace {
@@ -43,9 +40,7 @@ void** BSAnimNotes::Destruct() {
             ((PolymorphicObject*)entry)->DeletingDtor(1);
     }
     Opaque_140f8abd0_noteArray* noteArray = (Opaque_140f8abd0_noteArray*)this->noteA;  // src: GUESS (medium) note array freed below
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(noteArray, 0);
+    MemoryManager::Instance().Deallocate(noteArray, 0);
     (*(void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return (void**)NiRefObject_vftable;
@@ -59,9 +54,7 @@ BSAnimNotes* BSAnimNotes::Create() {
     // per-thread block; the allocation tag is set for the duration of the call
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSAnimNotes* obj = (BSAnimNotes*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (high)
+    BSAnimNotes* obj = (BSAnimNotes*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (high)
     if (obj) {
         NiObject_ctor(obj);  // src: GUESS (low)
         (*(void**)obj) = BSAnimNotes_vftable;

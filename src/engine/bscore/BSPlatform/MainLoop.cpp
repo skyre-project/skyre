@@ -5,8 +5,6 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
@@ -73,7 +71,6 @@ struct Struct_14060d740_oldJob {
 static_assert(sizeof(Struct_14060d740_oldJob) == 0x10, "Struct_14060d740_oldJob layout");
 }
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned cap, int elemSize);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);
 extern "C" void BSFixedString_Release(void* p);
 extern "C" void CreateTaskGroup(void* self, void* name, char a3, unsigned a4, int a5, int a6, int a7, char a8, long long a9,
@@ -95,8 +92,7 @@ struct Functor {
 };
 }
 static __forceinline void* MMAlloc(unsigned size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 static __forceinline void AddJob(long long obj) {
     Functor f(&g_MainLoop_SetupJobs_BSTArrayHeapAllocator);

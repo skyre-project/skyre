@@ -241,9 +241,7 @@ void TESCondition::CopyFrom(void** src /* src: GUESS (medium) */) {
 void TESCondition::Load(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(1404a6870);
     if (apFile && apFile->GetCurrentSubRecordType() == 0x41445443) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1404a7390* mem = (Struct_1404a7390*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        Struct_1404a7390* mem = (Struct_1404a7390*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         Struct_1404a7390* node;  // src: GUESS (medium)
         if (mem)
             node = TESConditionItem_ctor((TESConditionItem*)mem);
@@ -287,9 +285,7 @@ void TESCondition::Copy(char** srcList /* src: GUESS (medium) */, Opaque_14048a4
     }
     Struct_1404a6ab0_srcNode* srcNode = (Struct_1404a6ab0_srcNode*)*srcList;  // src: GUESS (medium) // walks the source list
     while (srcNode) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1404a7390* mem = (Struct_1404a7390*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) // raw 0x38-byte allocation
+        Struct_1404a7390* mem = (Struct_1404a7390*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) // raw 0x38-byte allocation
         TESConditionItem* copy;  // src: GUESS (medium) // new node, or null if allocation failed [retyped copy -> TESConditionItem: GUESS (confidence: medium), read off the code]
         if (mem)
             copy = (TESConditionItem*)TESConditionItem_ctor((TESConditionItem*)mem);
@@ -455,9 +451,7 @@ char TESCondition::LoadCompact(TESFile* file /* src: GUESS (high) */) {
         if (!(unsigned char)result)
             break;
         if (file->GetCurrentSubRecordType() == 0x41445443) {  // TESFile::GetCurrentSubRecordType; 0x41445443 = 'CTDA'
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));  // MemoryManager::OneTimeInit
-            Opaque_1404a6980_allocated* allocated = (Opaque_1404a6980_allocated*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+            Opaque_1404a6980_allocated* allocated = (Opaque_1404a6980_allocated*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
             Struct_1404a7390* allocatedNonNull = (Struct_1404a7390*)allocated;  // src: GUESS (low)
             Struct_1404a7390* record;  // src: GUESS (medium)
             if (allocatedNonNull)

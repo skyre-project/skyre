@@ -45,8 +45,7 @@ struct Node {
     long long cd;
     Node() : a(0), b(0xffffffff), cd(0) {}
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // MemoryManager::GetThreadScrapHeap
+        return MemoryManager::Instance().Allocate(0x18, 0, false);  // MemoryManager::GetThreadScrapHeap
     }
 };
 #pragma pack(pop)

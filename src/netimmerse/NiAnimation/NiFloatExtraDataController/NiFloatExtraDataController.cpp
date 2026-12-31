@@ -20,9 +20,6 @@ struct Struct_140f69300_cur {
 };
 static_assert(sizeof(Struct_140f69300_cur) == 0x10, "Struct_140f69300_cur layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a550c0[];
 namespace {
@@ -59,9 +56,7 @@ NiFloatExtraDataController* NiFloatExtraDataController::CreateClone(char* kCloni
     int old = *slot;  // src: GUESS (low)
     *slot = 0x3F;
     TagRestore g = {slot, old};  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiFloatExtraDataController* obj = (NiFloatExtraDataController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiFloatExtraDataController* obj = (NiFloatExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->CControlRectTracker();  // src: GUESS (low)
         // Base-class init has run; install the derived vtable.
@@ -137,10 +132,8 @@ void NiFloatExtraDataController::Update(float* time /* src: GUESS (high) */) {
 void* NiFloatExtraDataController::CreatePoseInterpolator() {
     SKD_FN(140f69280);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         // 0x30-byte block from the memory manager; null means allocation failed
-        NiFloatInterpolator* allocated = (NiFloatInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        NiFloatInterpolator* allocated = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (allocated)
             return allocated->Construct_140f61650(this->extraData->value);
         return 0;
@@ -181,9 +174,7 @@ void* NiFloatExtraDataController::CreateBlendInterpolator(void* index /* src: GU
     SKD_FN(140f69370);
     try {
         // Lazily initialise the memory manager once (state word 2 = ready).
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiBlendFloatInterpolator* blendInterp = (NiBlendFloatInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+        NiBlendFloatInterpolator* blendInterp = (NiBlendFloatInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (blendInterp)
             return blendInterp->Construct_140f689d0(managerControlled, weightThreshold, arraySize);
         return 0;
@@ -219,9 +210,7 @@ NiFloatExtraDataController* NiFloatExtraDataController::CreateObject() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) per-thread block
     volatile int* tagSlot = (volatile int*)&tlsBlock->memContext;  // src: GUESS (medium) tag word inside the thread block
     TagScope tagScope(tagSlot);  // src: GUESS (medium) RAII guard that sets the tag for the duration of the call and restores it
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
-    NiExtraDataController* tracker = (NiExtraDataController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) new object, 0x60 bytes
+    NiExtraDataController* tracker = (NiExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) new object, 0x60 bytes
     if (tracker) {
         tracker->CControlRectTracker();  // src: GUESS (low) ctor CControlRectTracker::CControlRectTracker
         *(void**)tracker = NiFloatExtraDataController_vftable;  // vtable store after construction

@@ -144,7 +144,6 @@ struct Node1402fa190;
 struct IAllocatorFunctor;
 
 extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" char* bhkRagdollTemplateData_ctor_9e070(char* self);  // 14109e070
@@ -154,8 +153,6 @@ extern "C" void* vtbl_1417e16e8;
 extern "C" char DAT_143337690[];
 extern "C" char DAT_143337950[];
 extern "C" char DAT_143337a70[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
@@ -195,9 +192,7 @@ struct AllocFunctorNoDtor {
 struct Obj60 {
     char pad[0x60];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Obj60() {

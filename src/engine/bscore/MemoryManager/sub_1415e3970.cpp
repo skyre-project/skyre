@@ -23,8 +23,6 @@ extern "C" char DAT_14369aff8[];
 extern "C" char DAT_14369aea8[];
 extern "C" unsigned int DAT_14369aff0;
 extern "C" void* DAT_14369b000[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void FreeMarketplaceResources(void* p /* src: GUESS (medium) */);  // 140126bc0: FreeEntryList
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -41,9 +39,7 @@ extern "C" void sub_1415e3970() {
         if (registryEntry) {
             // Free the owned block, unregister the entry's embedded slot, then release the entry itself.
             Opaque_1415e3970_entryBlock* entryBlock = (Opaque_1415e3970_entryBlock*)*(void**)registryEntry;  // src: GUESS (low)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entryBlock, false);
+            MemoryManager::Instance().Deallocate(entryBlock, false);
             ReleaseMenuTexture(registryEntry + 0x10);
             operator_delete_sized(registryEntry, 0x18);
             entryCount = g_MemoryManager_Shutdown_bb9b0_count;

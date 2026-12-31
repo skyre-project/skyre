@@ -360,9 +360,6 @@ extern "C" __int64 BSLockFreeQueue_Push_eee50(unsigned int* ring, s64 value);  /
 struct IAllocatorFunctor_140fee400;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* DefaultAllocator_Allocate(Struct_14021fd70* self, unsigned long long size);  // 140ce3e60
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -825,9 +822,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
     if (self->alphaGroupIndex >= (int)self->alphaGroups.size) {
         bucketArray = (clib::BSTArray<void>*)&this->alphaGroups;
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            bucket = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38u, 0, false);
+            bucket = (void**)MemoryManager::Instance().Allocate(0x38u, 0, false);
             if (bucket) {
                 bucket[0] = 0;
                 ((Struct_140fee400_bucket*)bucket)->tailLink = bucket;

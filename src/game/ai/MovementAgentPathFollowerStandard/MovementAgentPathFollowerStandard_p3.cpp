@@ -184,7 +184,6 @@ extern "C" char BSPathingNode_GetActionAtNode(void* self, void** slot);  // 1412
 extern "C" unsigned long long sub_141245e50(char* a, char* b, float c, float d, float e, unsigned long long f);
 extern "C" long long PathFollowerStatePlayIdle_Init_457d0(void* a, long long b, void* c, void** d);  // 1412457d0
 extern "C" unsigned long long PathFollower_SetTargetLocation(char* a, char* b, char* c, float d, unsigned long long e);  // 141246b70
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void** self);  // 1411d25d0
 extern "C" char* PathIdleData_ctor(char* self);  // 1411d26a0
@@ -201,8 +200,6 @@ extern "C" float DAT_1420d3f20;
 extern "C" char DAT_143350a10[];
 extern "C" char DAT_143350a30[];
 extern "C" char DAT_143350b38[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct Obj60 {
@@ -235,10 +232,7 @@ struct AllocF8 {
     char data[0xF8];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

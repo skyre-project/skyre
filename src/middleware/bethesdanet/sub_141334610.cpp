@@ -33,16 +33,11 @@ struct Struct_141334610_rbx {
 static_assert(sizeof(Struct_141334610_rbx) == 0x48, "Struct_141334610_rbx layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_SizedDeallocate(void* p, unsigned size);  // 14010ed20
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141aefb70[];
 
 extern "C" void* sub_141334610(Struct_141334610_a1* source /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* p = MemoryManager::Instance().Allocate(0x50, 0, false);
     Struct_141334610_rdi* rdi = (Struct_141334610_rdi*)p;
     char* result;
     try {

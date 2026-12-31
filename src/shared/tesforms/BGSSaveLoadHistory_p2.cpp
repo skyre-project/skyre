@@ -11,8 +11,6 @@ struct Opaque_14061f7c0_element;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_14061f7c0  name: BGSSaveLoadHistory::~BGSSaveLoadHistory  // src: GUESS (confidence: high) (frees all strings and the array; run for the local history when loading ends)
 // Releases an array-backed object: per-element helper calls, two release passes, then finalizer.
@@ -26,9 +24,7 @@ long long BGSSaveLoadHistory::dtor() {
         while (first != last) {
             Opaque_14061f7c0_element* element = (Opaque_14061f7c0_element*)*first;  // src: GUESS (medium)
             // one-time init guard for the memory manager
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(element, false);
+            MemoryManager::Instance().Deallocate(element, false);
             ++first;
         }
         // first release pass

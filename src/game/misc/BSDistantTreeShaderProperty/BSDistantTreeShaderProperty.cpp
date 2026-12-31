@@ -15,11 +15,8 @@
 #include "types/NiCloningProcess.h"
 #include "global_names.h"  // global names
 struct BSDistantTreeShader;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b48c48[];
 extern "C" long long NiPointer_Release_b29d0(char** refSlot);  // 1401b29d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiPointer_InitNull(void*);  // 14024da60
 extern "C" void BSShaderProperty_RenderPassArray_Clear(void* p);  // 1414e77f0
@@ -39,9 +36,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 NiObject* BSDistantTreeShaderProperty::CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(1415588b0);
     BSDistantTreeShaderProperty* const self_ = this;  // src: GUESS (high) alias of this
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSDistantTreeShaderProperty* clone = (BSDistantTreeShaderProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);  // src: GUESS (high) newly allocated clone
+    BSDistantTreeShaderProperty* clone = (BSDistantTreeShaderProperty*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (high) newly allocated clone
     if (clone) {
         clone->Construct();
         *(void**)clone = BSDistantTreeShaderProperty_vftable;

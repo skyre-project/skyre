@@ -45,8 +45,6 @@ struct Rel {
     }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418f7160[];
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned DAT_14219e55c;
@@ -54,7 +52,6 @@ extern "C" ProcessLists* DAT_14219e570;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct Obj;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void DetectionCollector_ctor(void* p, unsigned n);  // 1407c4d10
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
@@ -151,9 +148,7 @@ unsigned long long DisguiseEffect::FinishLoadGame(BGSLoadGameBuffer* apLoadGameB
 long long DisguiseEffect::InitiateDetectionCheck() {
     SKD_FN(1405c5d70);
     *(unsigned*)&this->state = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    DisguiseEffect__DetectionChecker* mem = (DisguiseEffect__DetectionChecker*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+    DisguiseEffect__DetectionChecker* mem = (DisguiseEffect__DetectionChecker*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
     DisguiseEffect__DetectionChecker* rec = mem;  // src: GUESS (medium)
     if (mem) {
         DetectionCollector_ctor(mem, 8);
@@ -255,9 +250,7 @@ DisguiseEffect* DisguiseEffect::Instantiate(TESObjectREFR* apCaster /* name src:
     int* tagSlot = (int*)(*(((char**)__readgsqword(0x58))) + 0);  // src: GUESS (low) TLS tag slot
     tagSlot = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium) per-thread tag slot
     TagScope ts(tagSlot);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    DisguiseEffect* effect = (DisguiseEffect*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x98, 0, false);  // src: GUESS (medium) DisguiseEffect allocation
+    DisguiseEffect* effect = (DisguiseEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium) DisguiseEffect allocation
     if (effect) {
         effect->Construct(apCaster, apSpell, (void*)apEffect);  // src: GUESS (low)
         *(void**)effect = DisguiseEffect_vftable;

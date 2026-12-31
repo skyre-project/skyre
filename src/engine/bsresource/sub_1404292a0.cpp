@@ -19,8 +19,6 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* vtbl_1418bdef8[];
 extern "C" __m128i DAT_141b5c0d0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" BSResourceFaceGenBinaryFile* BSResourceFaceGenBinaryFile_ctor(void* self, void* aFileType);  // 1404271b0
@@ -29,7 +27,6 @@ extern "C" void BSResourceFaceGenBinaryFile_close(void* self);  // 140427720
 extern "C" void FutBinaryFileC_dtor(void* self);  // 140427820
 extern "C" void* sub_14042a190(void* self);
 extern "C" long long ReleaseContainerBuffer(void* self);  // 14042b070
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" bool fanReadFgFile_a15c0(void* file, void* out);  // 1415a15c0
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
@@ -128,10 +125,7 @@ struct FaceGenNode {
     InnerData inner;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}

@@ -29,11 +29,8 @@ extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14331e730[];
 extern "C" long DAT_14331c620;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiObject;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiObject* NiObject_ctor(NiObject* self);
 // 140edcbc0: src: GUESS (low)
 namespace {
@@ -199,9 +196,7 @@ NiPosData* NiPosData::CreateObject() {
     SKD_FN(140f71740);
     try {
         TagScope scope(0x3f);  // src: GUESS (high)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPosData* colorData = (NiPosData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        NiPosData* colorData = (NiPosData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (colorData) {
             NiObject_ctor(colorData);  // src: GUESS (low)
             // first qword is the vtable pointer for NiColorData
@@ -313,9 +308,7 @@ NiPosData* NiPosData::Create() {
     SKD_FN(140f71af0);
     try {
         TagScope_140f71af0 scope(0x3f);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPosData* posData = (NiPosData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        NiPosData* posData = (NiPosData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (posData) {
             NiObject_ctor(posData);  // src: GUESS (low)
             *(void**)posData = NiPosData_vftable;

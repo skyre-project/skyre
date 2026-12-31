@@ -199,12 +199,9 @@ struct Struct_140f07200_otherRec {
 static_assert(sizeof(Struct_140f07200_otherRec) == 0x48, "Struct_140f07200_otherRec layout");
 }
 typedef unsigned long long u64;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14331d7c0;
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiSkinPartition_Partition_ctor(void*);  // 140f07490
 extern "C" void NiSkinPartition_Partition_ReleaseBuffers(void*);  // 140f074d0
@@ -271,8 +268,7 @@ void NiSkinPartition::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
         if (mulHi) allocSize = ~0ull;
         u64 allocBytes = allocSize + 8;  // src: GUESS (medium)
         if (allocBytes < allocSize) allocBytes = ~0ull;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140f06bd0_allocBlock* allocBlock = (Struct_140f06bd0_allocBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium)
+        Struct_140f06bd0_allocBlock* allocBlock = (Struct_140f06bd0_allocBlock*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (medium)
         scratchSize = (u64*)allocBlock;
         unsigned partIdx = 0;  // src: GUESS (high)
         char* partArray;  // src: GUESS (medium)
@@ -342,15 +338,13 @@ void NiSkinPartition::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
                 attribSizes[attribIdx] = 4;
                 attribIdx++;
             }
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             unsigned vertexBytes = totalVertexBytes;  // src: GUESS (medium)
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             u64 vertexBuf = (u64)heap->Allocate(vertexBytes, 8);  // src: GUESS (medium)
             NiBinaryStream* ioStream5 = stream->iStr;  // src: GUESS (low)
             ioStream5->_absoluteCurrentPos += (((int (*)(char*, u64, unsigned int, unsigned int*, unsigned int))ioStream5->_readFn))((char*)ioStream5, vertexBuf, totalVertexBytes, attribSizes, attribIdx);
             vertexBlock = (Opaque_140f06bd0_vertexBlock*)((void* (*)(char*, unsigned int, unsigned long long, unsigned long long))(*(const IRendererResourceManager_vtbl**)IRendererResourceManager_pInstance)->CreateSkinPartitionBuffer)(IRendererResourceManager_pInstance, totalVertexBytes, vertexBuf, vertexDesc);
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap2->Deallocate(vertexBuf);
         }
         if (this->numPartitions) {
@@ -396,9 +390,7 @@ void NiSkinPartition::SaveBinary(NiStream* stream /* src: COMMONLIB (param a_str
         written = (((int (*)(char*, char*, int, int*, int))outStr4->_writeFn))((char*)outStr4, (char*)partitionData, 8, &elemSize, 1);
         *(int*)&outStr4->_absoluteCurrentPos += written;
         Struct_1404ab410* geom = (Struct_1404ab410*)partitionData->geom;  // src: GUESS (low) nested buffer owner
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140f07040_tmpBuf* tmpBuf = (Struct_140f07040_tmpBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 16, 0, 0);  // src: GUESS (low) 16-byte temp allocation
+        Struct_140f07040_tmpBuf* tmpBuf = (Struct_140f07040_tmpBuf*)MemoryManager::Instance().Allocate(16, 0, 0);  // src: GUESS (low) 16-byte temp allocation
         Opaque_1404ab410_rawVerts* data = (Opaque_1404ab410_rawVerts*)geom->unk20;  // src: GUESS (low) data block pointer
         elemSize = 1;
         tmpBuf->rawVertices = data;
@@ -572,9 +564,7 @@ void* NiSkinPartition::InitRTTI() {
 NiSkinPartition* NiSkinPartition::Create() {
     SKD_FN(140f08f10);
     TagScope tag((unsigned*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x40);  // src: GUESS (medium) (TLS slot tag held for the call)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSkinPartition* obj = (NiSkinPartition*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (high) (0x28 allocation sized to the struct)
+    NiSkinPartition* obj = (NiSkinPartition*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high) (0x28 allocation sized to the struct)
     if (obj) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);  // src: GUESS (low)
         (*(void**)obj) = NiSkinPartition_vftable;

@@ -206,8 +206,6 @@ extern "C" uint32_t DAT_14207b16c;
 extern "C" uint8_t DAT_14207b170;
 extern "C" uint32_t DAT_1431a56a0;
 extern "C" uint32_t DAT_1431a56a4;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Holder {  // scratch subrecord reader (sub_1401ceac0 / sub_1401cec10), 0x20 bytes
     char* base;
@@ -308,8 +306,6 @@ extern "C" void TESTexture_LoadTextureChunk(void* self, TESFile* rec);  // 1401f
 extern "C" void** TESObjectWEAP_ctor_8d970(void** self);  // 14028d970
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* base, void* functor, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* base);  // 140ce0ca0
@@ -467,9 +463,7 @@ struct Obj1B8 {
     void* pad[6];
     __forceinline Obj1B8() { TESObjectWEAP_ctor_8d970((void**)this); }
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*) noexcept {}
 };
@@ -1039,8 +1033,7 @@ bool TESObjectWEAP::Load(TESFile* mod) {
     uint8_t rangeSet = rangeSub ? rangeSub->projectileCount : defaultSet;  // src: GUESS (medium)
     if (!rangeSet) {
         if (defaultSet != 1 && !rangeSub) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            this->weaponData.rangedData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, false);
+            this->weaponData.rangedData = MemoryManager::Instance().Allocate(0x1c, 0, false);
         }
         Struct_140289810* rangeAfter = (Struct_140289810*)this->weaponData.rangedData;  // src: GUESS (medium)
         if (rangeAfter) rangeAfter->projectileCount = 1;
@@ -1237,9 +1230,7 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
         Arg arg = {0u, 3u, 0x1010001};  // src: GUESS (low)
         if (payload->data == 0) {
             BSQueuedResourceCollection* resource;  // src: GUESS (medium)
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &(*(int*)&MemoryManager_Instance_uiinitFence));
-            BSQueuedResourceCollection* mem = (BSQueuedResourceCollection*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+            BSQueuedResourceCollection* mem = (BSQueuedResourceCollection*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
             resource = mem;
             if (mem) {
                 ((void* (*)(char*, unsigned, char*))BSQueuedResourceCollectionBase_ctor_c8380)((char*)mem, payload->size, ((Struct_14028d7f0_payload*)payload)->unk10);
@@ -1288,9 +1279,7 @@ void TESObjectWEAP::SetLazyBlockFloat(float value /* src: GUESS (low) */) {
     // 0x168 falls inside the raw weaponData block, so it is addressed by offset.
     if (value != (*(float*)&g_TESFile_LoadDNAMData_float) && !this->weaponData.rangedData) {
         TagScope_14028bb50 scope(0x65);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        this->weaponData.rangedData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, false);
+        this->weaponData.rangedData = MemoryManager::Instance().Allocate(0x1c, 0, false);
     }
     float* subBlock = (float*)this->weaponData.rangedData;  // src: GUESS (medium)
     if (subBlock)
@@ -1304,9 +1293,7 @@ void* TESObjectWEAP::GetOrCreateSubRecord(char flag /* src: GUESS (medium) */) {
     Struct_14028be50* record;  // src: GUESS (medium)
     // The record pointer lives in the weaponData block at 0x168, which has no pointer member, so it is accessed by offset.
     if (flag != (*(char*)&g_BGSProjectile_GetPreCloneCount_flag) && !this->weaponData.rangedData) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        this->weaponData.rangedData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1C, 0, false);
+        this->weaponData.rangedData = MemoryManager::Instance().Allocate(0x1C, 0, false);
     }
     record = (Struct_14028be50*)this->weaponData.rangedData;
     if (record)
@@ -1321,10 +1308,7 @@ void TESObjectWEAP::SetLazyFloatBlockValue(float value /* src: GUESS (low) */) {
     // Block at +0x168 is allocated once, on first non-default store
     if (value != (*(float*)&g_TESFile_LoadDNAMData_float_4) && this->weaponData.rangedData == nullptr) {
         TagScope_14028bcb0 scope(0x65);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        this->weaponData.rangedData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, false);
+        this->weaponData.rangedData = MemoryManager::Instance().Allocate(0x1c, 0, false);
     }
     float* block = (float*)this->weaponData.rangedData;  // src: GUESS (medium)
     if (block) {
@@ -1340,9 +1324,7 @@ char* TESObjectWEAP::SetWeaponSubDataValue(float value /* src: GUESS (medium) */
     if (value != (*(float*)&g_TESFile_LoadDNAMData_float_2) && this->weaponData.rangedData == nullptr) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (g_tls_index));  // src: GUESS (medium)
         TagScope_14028bd80 scope((char*)tls);  // src: GUESS (medium)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        this->weaponData.rangedData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1C, 0, 0);
+        this->weaponData.rangedData = MemoryManager::Instance().Allocate(0x1C, 0, 0);
     }
     Struct_14028bd80_object* object = (Struct_14028bd80_object*)*(char**)&this->weaponData.rangedData;  // src: GUESS (medium)
     if (object)
@@ -1359,9 +1341,7 @@ void* TESObjectWEAP::SetWeaponDataValue(float value /* src: GUESS (medium) */) {
         {
             ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
             TagScope_14028be50 slotGuard((unsigned*)&tls->memContext, 0x65);  // src: GUESS (low)
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            allocated = (Struct_14028be50*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, 0);
+            allocated = (Struct_14028be50*)MemoryManager::Instance().Allocate(0x1c, 0, 0);
         }
         this->weaponData.rangedData = allocated;
     }

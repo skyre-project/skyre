@@ -43,7 +43,6 @@ extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
 extern "C" void UI3DSceneManager_DetachChild_8ac60(char* self, char* node, int slot);  // 14098ac60
 extern "C" long long UI3DSceneManager_PopLightScheme_8adc0(char* self, int lightScheme);  // 14098adc0
 extern "C" void UIBlurManager_DecrementBlurCount(char* a);  // 14098caa0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void** self);  // 14116f430
@@ -59,8 +58,6 @@ extern "C" char* DAT_143255c58;
 extern "C" unsigned short DAT_143255c60;
 extern "C" unsigned short DAT_143255c62;
 extern "C" char* DAT_143255c68;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefObj {
@@ -165,10 +162,7 @@ struct BookMenu_140906110 : Base0, Base30, Base48 {
         unsigned int ok = 1;
         char* checkStr = oldStr;
         if (g_BookMenu_dtor_06110_short < 1) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            curStr = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);  // MemoryManager::GetThreadScrapHeap
+            curStr = (char*)MemoryManager::Instance().Allocate(1, 0, false);  // MemoryManager::GetThreadScrapHeap
             g_BookMenu_data = curStr;
             checkStr = curStr;
             g_BookMenu_dtor_06110_short = (curStr != nullptr) ? 1 : 0;
@@ -188,10 +182,7 @@ struct BookMenu_140906110 : Base0, Base30, Base48 {
                 *(unsigned int*)&g_BookMenu_int = 0;
             }
             if (oldStr != newStr && oldStr) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(oldStr, false);  // MemoryManager::Deallocate
+                MemoryManager::Instance().Deallocate(oldStr, false);  // MemoryManager::Deallocate
             }
         }
 
@@ -329,11 +320,8 @@ __forceinline char* CloneGlobalString(unsigned int& outLen) {
     }
     outLen = len;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
     unsigned int allocSize = len + 1;
-    char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
+    char* buf = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);
     const char* src = str_Empty_19;
     if (g_BookMenu_data) {
         src = g_BookMenu_data;
@@ -512,10 +500,7 @@ void BookMenu::SetBookText() {
         FxValue_AssignAndInvokeCall(this->book, (int*)"SetBookText", (Provider*)&resp);
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(buf, false);
+    MemoryManager::Instance().Deallocate(buf, false);
 }
 
 // sub_140907b60  name: BookMenu::GetIMGTagFilename  // src: LE_MAP (?GetIMGTagFilename@BookMenu@@IAEXPADII0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

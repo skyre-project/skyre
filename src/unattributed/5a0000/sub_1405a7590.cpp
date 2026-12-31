@@ -7,8 +7,6 @@
 struct MemoryManager;
 
 extern "C" void* MemoryManager_func_de4a0(MemoryManager* self, void* oldPtr, unsigned long long newSize, unsigned int align, unsigned char aligned);  // 140cde4a0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" const char* DAT_143211020;
 
 extern "C" long long sub_1405a7590(Struct_1405a4eb0* self /* src: GUESS (medium) */, long long cursor /* src: GUESS (medium) */, int n /* src: GUESS (medium) */) {
@@ -22,9 +20,7 @@ extern "C" long long sub_1405a7590(Struct_1405a4eb0* self /* src: GUESS (medium)
     while (used + n > newCap)
         newCap *= 2;
     long long oldBase = self->outputStart;  // src: GUESS (medium) old buffer base
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* newBase = MemoryManager_func_de4a0(&MemoryManager_Instance_cbuffer, (void*)oldBase, newCap, 0, 0);  // src: GUESS (medium) reallocated buffer
+    void* newBase = MemoryManager_func_de4a0(&MemoryManager::Instance(), (void*)oldBase, newCap, 0, 0);  // src: GUESS (medium) reallocated buffer
     if (newBase) {
         self->outputCursor = (long long)newBase + used;
         self->outputEnd = (long long)newCap + (long long)newBase;

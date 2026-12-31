@@ -28,9 +28,6 @@ struct Table {
 };
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_Deallocate_de6a0(char* mm, void* p, int flags);  // 140cde6a0
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
@@ -42,9 +39,7 @@ extern "C" void* sub_140811300(Table* self) {
     unsigned cap = 2 * oldCap;  // src: GUESS (medium)
     if (!oldCap)
         cap = 8;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Node* fresh = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * cap, 0, false);  // src: GUESS (medium)
+    Node* fresh = (Node*)MemoryManager::Instance().Allocate(0x18ULL * cap, 0, false);  // src: GUESS (medium)
     u64 result = (u64)fresh;  // (last value computed; not used by the caller)  // src: GUESS (low)
     self->buckets = fresh;
     self->capacity = cap;
@@ -124,9 +119,7 @@ extern "C" void* sub_140811300(Table* self) {
                 }
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Deallocate_de6a0((char*)&MemoryManager_Instance_cbuffer, old, 0);
+        return MemoryManager_Deallocate_de6a0((char*)&MemoryManager::Instance(), old, 0);
     }
     return (void*)result;
 }

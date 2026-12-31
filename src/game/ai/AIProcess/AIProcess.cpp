@@ -735,8 +735,6 @@ extern "C" void Actor_WarpTo(Actor*, float*, float, float, void*, void*, bool); 
 extern "C" bool Actor_RefreshEquippedActorValueCharge_a58b0(Actor* self, void* a, float f, void* d);  // 1406a58b0
 extern "C" TES* DAT_1432303b8;
 extern "C" const float DAT_141b5be80;
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b5be50[];
 extern "C" char DAT_1417fde5c[];
 extern "C" char DAT_1419216c8[];

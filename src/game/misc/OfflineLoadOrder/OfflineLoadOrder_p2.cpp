@@ -100,12 +100,9 @@ extern "C" void UI_bottomBar_ShowButton(char* self, int id);  // 1415e5b00
 struct V4 {
     float f[4];
 };
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MenuList_ShowNoContentPlaceholder(OfflineLoadOrder* self);  // 1415e0c60
 extern "C" void UI_bottomBar_Initialize(void* self, MenuPageHost* arg);  // 1415e6c50
 extern "C" void LoadOrderBox_ResetSelection(LoadOrderBox* s);  // 141603c60
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420db8b8;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5c050;
@@ -196,9 +193,7 @@ void* OfflineLoadOrder::Init(MenuPageHost* owner /* src: GUESS (low) (stored at 
     float barValue = bar->top;  // src: GUESS (low) (float at bar+0x10)
     bar->top = barValue + (kFloat_1730 - barValue);
     bar->bottom = (kFloat_1730 - barValue) + bar->bottom;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    DescriptionBox* headerMem = (DescriptionBox*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF8, 0, false);  // src: GUESS (low) (0xF8 allocation)
+    DescriptionBox* headerMem = (DescriptionBox*)MemoryManager::Instance().Allocate(0xF8, 0, false);  // src: GUESS (low) (0xF8 allocation)
     DescriptionBox* headerEntry;  // src: GUESS (low) (first subobject)
     if (headerMem) {
         V4 t = *(V4*)kVec4_2000_180_3800_1900;
@@ -207,9 +202,7 @@ void* OfflineLoadOrder::Init(MenuPageHost* owner /* src: GUESS (low) (stored at 
         headerEntry = 0;
     }
     this->descriptionBox = headerEntry;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    LoadOrderBox* listMem = (LoadOrderBox*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (low) (0xB8 allocation)
+    LoadOrderBox* listMem = (LoadOrderBox*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (low) (0xB8 allocation)
     Opaque_1415e0160_listBox* listBox;  // src: GUESS (low) (second subobject)
     if (listMem) {
         V4 t = *(V4*)kVec4_150_230_1850_1600;

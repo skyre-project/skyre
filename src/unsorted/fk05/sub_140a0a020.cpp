@@ -2,6 +2,7 @@
 // sub_140a0a020: resolves/creates and binds a BSScript::ctor (form type 0x1A) into a BSScript::Variable
 #include <stdint.h>
 #include <intrin.h>
+#include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 struct BSScript__ObjectTypeInfo;
 
@@ -9,15 +10,12 @@ struct BSScript__ObjectTypeInfo;
 struct Opaque_140a0a020_a2;
 
 namespace {
-struct MemoryManager;
 struct BSScript__ObjectBindPolicy;
 struct Rec;
 struct BSScript__Object;
 struct Variant;
 }
 
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, void* once);  // 140cde810
 extern "C" void BSScript_ObjectBindPolicy_BindObject(BSScript__ObjectBindPolicy* self, void* a2, void* a3);  // 141489b40
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
@@ -27,8 +25,6 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -61,9 +57,7 @@ struct ScriptObjPtr {
         ScriptObj* obj = p;
         if (obj && !BSScript_Object_DecRef((BSScript__Object*)obj)) {
             BSScript_Object_Dtor(obj);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, (void*)&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, obj, false);
+            MemoryManager::Instance().Deallocate(obj, false);
         }
     }
 };

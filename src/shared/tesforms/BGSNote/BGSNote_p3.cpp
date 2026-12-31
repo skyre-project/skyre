@@ -8,15 +8,12 @@
 #include "types/BGSNote.h"
 #include <intrin.h>
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct TESDescription;
 struct TESTexture;
 extern "C" TESTexture* TESTexture_ctor(TESTexture* self);  // 1401f2950
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" TESDescription* TESDescription_ctor(TESDescription* self);  // 1401e1200
 namespace {
 struct TagScope {
@@ -46,18 +43,14 @@ TESDescription* BGSNote::SetNoteType(int newState /* src: GUESS (medium) */) {
         this->type = newState;
         int kindIdx = newState - 1;  // src: GUESS (low)
         if (!kindIdx) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            retVal = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ull, 0u, false);  // src: GUESS (low)
+            retVal = MemoryManager::Instance().Allocate(0x10ull, 0u, false);  // src: GUESS (low)
             if (retVal) {
                 retVal = TESDescription_ctor((TESDescription*)retVal);  // src: GUESS (low)
                 newHelper = (TESTopic*)retVal;
             }
             this->topic = newHelper;
         } else if (kindIdx == 1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            retVal = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ull, 0u, false);  // src: GUESS (low)
+            retVal = MemoryManager::Instance().Allocate(0x10ull, 0u, false);  // src: GUESS (low)
             if (retVal) {
                 retVal = TESTexture_ctor((TESTexture*)retVal);  // src: GUESS (low)
                 newHelper = (TESTopic*)retVal;

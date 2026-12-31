@@ -132,10 +132,7 @@ struct TagScope {
 struct MemoryManager;
 struct NiAVObject;
 struct TESObjectREFRSync__REFRSyncController;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1431df440[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size /* src: GUESS (low) */);  // 14010b9f0
 extern "C" char TESObjectREFRSync_REFRSyncController_Remove(NiAVObject* target /* src: GUESS (low) */);  // 140305760
 extern "C" TESObjectREFRSync__REFRSyncController* TESObjectREFRSync_REFRSyncController_ctor(TESObjectREFRSync__REFRSyncController* self, void* a2 /* src: GUESS (low) */, void* a3 /* src: GUESS (low) */, void* a4 /* src: GUESS (low) */, void* a5 /* src: GUESS (low) */, void* a6 /* src: GUESS (low) */, void* a7 /* src: GUESS (low) */);  // 140305860
@@ -169,9 +166,7 @@ struct SyncObjA {
 struct SyncObjB {
     char data[0x98];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline SyncObjB(int* a2 /* src: GUESS (low) */, char* a3 /* src: GUESS (low) */, char* a4 /* src: GUESS (low) */, int* a5 /* src: GUESS (low) */, void* a6 /* src: GUESS (low) */, char* a7 /* src: GUESS (low) */) {

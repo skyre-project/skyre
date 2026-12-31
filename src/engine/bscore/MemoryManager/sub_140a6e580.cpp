@@ -30,10 +30,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 struct JsonValueNode;
 struct MemoryManager;
 extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;  // global memory manager instance
 extern "C" char DAT_1417f5da0[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1419b3e74[];
@@ -65,10 +62,8 @@ extern "C" void sub_140a6e580(Struct_140a6eb30* a1 /* src: GUESS (low) */, Opaqu
     Json_Value_assign(rootNode, keyNode);
 
     strBuf.len = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     unsigned int maxLen = 2;  // src: GUESS (medium) (requested capacity)
-    char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 2, 0, 0);  // src: GUESS (medium)
+    char* buf = (char*)MemoryManager::Instance().Allocate(2, 0, 0);  // src: GUESS (medium)
     strBuf.p = buf;
     unsigned short allocSize = buf != nullptr ? 2 : 0;  // src: GUESS (medium)
     strBuf.cap = allocSize;
@@ -113,8 +108,6 @@ L19:
     Opaque_140a6e580_catalogNode* catalogNode = (Opaque_140a6e580_catalogNode*)Json_Value_at_7d8b0(catalogRoot, str_ContentCatalog);  // src: GUESS (low)
     Json_Value_assign(catalogNode, mergedNode);
     if (text) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(text, 0);
+        MemoryManager::Instance().Deallocate(text, 0);
     }
 }

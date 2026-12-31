@@ -36,8 +36,6 @@ extern "C" void TESLeveledList_dtor_e8810(void** self);  // 1401e8810
 extern "C" void TESBoundObject_dtor_79110(void** a);  // 140279110
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431a5480;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
 extern "C" bool ContainerItemExtra_Load(char* self, TESFile* file);  // 140155d30
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -49,7 +47,6 @@ extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401
 extern "C" bool TESModelTextureSwap_UnpackTextureSwapChunkData(TESModelTextureSwap* reg, unsigned* blob, unsigned size, unsigned version);  // 1401ecdc0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 
 struct TagScope {
@@ -81,9 +78,7 @@ struct LeveledEntry {
         LEVELED_OBJECT_dtor((char*)this);
     }
     static __forceinline void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static __forceinline void operator delete[](void*) noexcept {}
 };
@@ -94,9 +89,7 @@ struct ExtraDataItem {
         ContainerItemExtra_ctor((char*)this);
     }
     static __forceinline void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static __forceinline void operator delete(void*) noexcept {}
 };

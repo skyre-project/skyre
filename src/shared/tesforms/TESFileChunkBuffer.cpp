@@ -5,8 +5,6 @@
 #include "types/ScrapHeap.h"
 #include "types/TESFile.h"
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 // 140cdd7e0
 namespace {
@@ -54,8 +52,7 @@ void TESFileChunkBuffer::Destruct_1401cec10() noexcept {
     TESFileChunkBuffer* self /* src: GUESS (low) */ = this;
     // Flag at +0x18 (self[3]) gates the release of the block held in *self.
     if (self->unk18 != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         heap->Deallocate((unsigned long long)self->unk00);
     }
 }

@@ -46,7 +46,6 @@ extern "C" __declspec(thread) int _Init_thread_epoch;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTArrayHeapAllocator_ctor(void* obj);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void* arr);  // 140ce0970
 extern "C" void BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned count, unsigned elemSize);  // 140ce09f0
@@ -58,8 +57,6 @@ extern "C" void* crt_memset(void* dst, int v, unsigned long long n);  // 1415a97
 extern "C" int crt_atexit(void (*fn)());  // 1415a7930
 extern "C" void BSTScatterTable_Clear_On();  // 14174a6d0
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char DAT_1431dff88[];
@@ -104,9 +101,7 @@ extern "C" long long sub_14116e2d0(Struct_14116e2d0_self* self /* src: GUESS (me
             }
         }
     miss:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        clib::BSTArray<void>* rec = (clib::BSTArray<void>*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        clib::BSTArray<void>* rec = (clib::BSTArray<void>*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         hashOut.ptr = rec;
         if (rec) {
             BSTArrayHeapAllocator_ctor(rec);

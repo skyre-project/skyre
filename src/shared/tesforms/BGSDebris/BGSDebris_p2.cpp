@@ -50,8 +50,6 @@ extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" char vtbl_1417df548[];
 extern "C" char vtbl_14180c3e8[];
 extern "C" char vtbl_14180c5c8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct ArrField {
@@ -81,9 +79,7 @@ struct DebrisData {
 
     __forceinline ~DebrisData() {
         void* p = ptr8;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -148,7 +144,6 @@ struct BGSDebris_14025eb70 : Base1, Base2 {
 }
 extern "C" long long BSTempEffectDebris_ctor_aa290(char* self, void* a2, float a3, void* fileName, long long a5, int* a6, float* direction, float* a8, float* a9, float a10, char a11, char forceFlag);  // 1404aa290
 extern "C" void BSTempEffectParticle_Spawn_ae870(TESObjectCELL* self, float a2, void* a3, void* src, void* a5, float a6, int a7, void* a8);  // 1404ae870
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -185,10 +180,7 @@ struct SpawnObj {
     char pad[0x48];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*) noexcept {}
@@ -358,9 +350,7 @@ void* BGSDebris::AddDebrisData(char flags /* src: GUESS (medium) */, const char*
     while (str[len]);
     if (!len)
         return nullptr;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14025f9b0_rawAlloc* rawAlloc /* src: GUESS (medium) */ = (Struct_14025f9b0_rawAlloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    Struct_14025f9b0_rawAlloc* rawAlloc /* src: GUESS (medium) */ = (Struct_14025f9b0_rawAlloc*)MemoryManager::Instance().Allocate(0x40, 0, false);
     char* rec /* src: GUESS (medium) */ = (char*)rawAlloc;
     if (rawAlloc) {
         rawAlloc->unk00 = 0xA;
@@ -425,9 +415,7 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
                 if (cmp <= 0) goto L25;
             }
             if (!cur->next) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                void** nn = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list node
+                void** nn = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list node
                 if (nn) {
                     nn[0] = node;
                     ((Struct_14025fae0_nn*)nn)->next = 0;
@@ -440,9 +428,7 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
             goto L40;
         L25:
             if (prev) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                void** nn = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list node
+                void** nn = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list node
                 if (nn) {
                     nn[0] = node;
                     ((Struct_14025fae0_nn*)nn)->next = 0;
@@ -452,9 +438,7 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
                 goto L39;
             }
             if (head->existing) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                void** nn = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list node
+                void** nn = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list node
                 if (nn) {
                     nn[0] = head->existing;
                     ((Struct_14025fae0_nn*)nn)->next = 0;

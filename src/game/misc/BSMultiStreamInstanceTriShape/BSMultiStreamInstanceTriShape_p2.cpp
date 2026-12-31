@@ -55,12 +55,9 @@ struct Struct_140fe3870_instance {
 static_assert(sizeof(Struct_140fe3870_instance) == 0x50, "Struct_140fe3870_instance layout");
 }
 extern "C" void BSTriShape_CopyMembers(BSTriShape*, BSTriShape*, NiCloningProcess*);  // 140ef1ba0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long DAT_14332e210;
 extern "C" char DAT_1417e16e8[];
 struct IAllocatorFunctor;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* BSMultiStreamInstanceTriShape_InstanceGroup_ctor_e3fc0(BSMultiBoundAABB* self, void* a2, void* a3, bool flag, int a5, int instanceCount, void* a7, int scale);  // 140fe3fc0
 namespace {
@@ -114,10 +111,7 @@ struct BoundObj {
     char pad51[0x07];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}
@@ -179,10 +173,8 @@ unsigned int BSMultiStreamInstanceTriShape::CopyMembers(BSMultiStreamInstanceTri
 // sub_140fe2ae0: create a 0x58 record and store it in the first free slot of self's instance-group array under a spin lock; returns slot index
 unsigned BSMultiStreamInstanceTriShape::AddGroup(Struct_140fe2ae0* instanceDesc /* src: GUESS (low) */, void* instanceData /* src: GUESS (low) */) {
     SKD_FN(140fe2ae0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSMultiBoundAABB* record;  // src: GUESS (medium)
-    record = (BSMultiBoundAABB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    record = (BSMultiBoundAABB*)MemoryManager::Instance().Allocate(0x58, 0, false);
     Opaque_140fe2ae0_entry* entry;  // src: GUESS (medium)
     if (record) {
         unsigned stride = instanceDesc->unk1C;  // src: GUESS (low)
@@ -243,9 +235,7 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(Opaque_140fe2ff0_a2* stream /* 
     f.hi = 0;
     f.v15 = 0;
     BSIOStreamTraits_Read((char*)((Struct_140fe2ff0_a2*)stream)->resourceStream, &f.lo, 0x24);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSMultiBoundAABB* mem = (BSMultiBoundAABB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    BSMultiBoundAABB* mem = (BSMultiBoundAABB*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     BSMultiBoundAABB* inst;  // src: GUESS (medium)
     if (mem) {
         inst = ((BSMultiStreamInstanceTriShape__InstanceGroup*)mem)->InstanceGroup((int*)&f.lo, (int*)((char*)&f.lo + 0xC), true, f.v16, f.v17, (char*)stream, f.v18);
@@ -304,9 +294,7 @@ long long BSMultiStreamInstanceTriShape::AddGroupQueued(Struct_140fe2ae0* owner 
     unsigned long long slotIndex;  // src: GUESS (medium)
     void* allocArgs[3];  // src: GUESS (medium)
 
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    instance = (BSMultiBoundAABB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58u, 0, 0);
+    instance = (BSMultiBoundAABB*)MemoryManager::Instance().Allocate(0x58u, 0, 0);
     if (instance) {
         elemSize = owner->unk1C;
         totalSize = elemSize * (int)this->meshTriCount;

@@ -522,8 +522,7 @@ char Actor::MurderAlarm(TESForm* killer) {
             }
             alarm = ProcessLists_GetAlarmRunningOnPlayer((char*)ProcessLists_pInstance) ? true : false;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1407b6d60* mem = (Struct_1407b6d60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+        Struct_1407b6d60* mem = (Struct_1407b6d60*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
         ActorCrimeRecord* crime;  // src: GUESS (medium)
         if (mem) {
             unsigned hKiller, hVictim;  // src: GUESS (medium)

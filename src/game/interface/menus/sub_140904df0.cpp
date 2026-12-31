@@ -21,10 +21,7 @@ struct Struct_140904df0_childArray {
 static_assert(sizeof(Struct_140904df0_childArray) == 0x18, "Struct_140904df0_childArray layout");
 }
 struct Opaque_140904df0_initCtx;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizeField, void* alloc, unsigned int cap, unsigned int elemSize);  // 140ce0a20: BSTArrayBase::ReserveSlot
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1417e16e8[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 
@@ -39,9 +36,7 @@ struct TagScope {
 
 extern "C" StandardItemData* sub_140904df0(char* owner /* src: GUESS (medium) */, void* initData /* src: GUESS (low) */, Opaque_140904df0_initCtx* initCtx /* src: GUESS (low) */) {
     TagScope scope(0x46);  // src: GUESS (medium) alloc tag scope for the child object
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    StandardItemData* mem = (StandardItemData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium) raw child storage
+    StandardItemData* mem = (StandardItemData*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium) raw child storage
     StandardItemData* child = (StandardItemData*)(mem ? mem->Construct(owner, (uint64_t)initData, (const uint32_t*)initCtx) : 0);  // src: GUESS (medium) constructed child
     Struct_140904df0_childArray* childArray = (Struct_140904df0_childArray*)&((ItemList*)owner)->items.data;  // src: GUESS (medium) BSTArray owned by the parent
     void* fn[2];  // src: GUESS (low) allocator callback pair

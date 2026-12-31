@@ -46,8 +46,6 @@ struct MemoryManager;
 void BSScript_UnlinkedTypes_Property_Clear(void* prop);
 ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 void BSScript_ErrorLogger_PostError_99f20(void* logger, const char* scriptName, const char* msg, unsigned sev);
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern char str_141b26580[];
 extern char str_141b265a8[];
 extern char str_141b265d0[];
@@ -165,9 +163,8 @@ extern "C" unsigned char sub_1414a62a0(BSScript__CompiledScriptLoader* self, voi
             goto FAIL;
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        ScrapHeap* mm = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (high) (MemoryManager::GetThreadScrapHeap returns ScrapHeap*)
+        ScrapHeap* mm = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (high) (MemoryManager::GetThreadScrapHeap returns ScrapHeap*)
         void** blk = (void**)mm->Allocate(0x40, 8);  // src: GUESS (medium) (0x40 B block, back-pointer at -8)
         if (blk) *blk++ = mm;
         if (blk) propCopy = (BSScript__UnlinkedTypes__Property*)BSScript_UnlinkedTypes_Property_ctor(blk);

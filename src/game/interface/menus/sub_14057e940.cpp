@@ -17,7 +17,6 @@ extern "C" void sub_14057b940(void* callback);
 extern "C" void MarketplaceContentCollection_ShowLoginErrorMessage(void* eventId);  // 140580090
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSPlatform_BSBethesdaPlatform_GetStatus(void* self);  // 141253640
 
 extern "C" char vtbl_1418f03e8[];
@@ -26,21 +25,15 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 extern "C" char* DAT_1431e0138;
 extern "C" int DAT_143204de0;
 extern "C" void* DAT_143210df0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
 __forceinline void* MMAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 __forceinline void MMFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct MessageBoxData {

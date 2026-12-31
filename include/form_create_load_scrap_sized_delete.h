@@ -1,14 +1,11 @@
 // form_create_load_scrap_sized_delete.h -- helpers shared by the game10 reconstructions (form Create / Load for the
 // runnable TESForm host).  Everything here is file-local (anonymous namespace / inline).
 #pragma once
+#include "types/MemoryManager.h"
 #include <intrin.h>
 
 extern "C" __declspec(thread) unsigned tls_memContext;   // retail TLS +0x768
 
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;     // MemoryManager singleton
-extern "C" int  DAT_14369ac98;       // MemoryManager lazy-init state (2 = ready)
-extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020: TESForm::TESForm
 extern "C" void  operator_delete_sized(void* p, unsigned int n);  // 1415a743c: sized operator delete
 extern "C" void  TESForm_dtor_e3350(void*);  // 1401e3350: TESForm::~TESForm (EH unwind target)
@@ -27,8 +24,7 @@ namespace {
 
 // Allocator for form objects: retail MemoryManager::Allocate(size, 0, 0) behind the lazy singleton.
 inline void* g10_alloc(unsigned long long n) {
-    if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-    return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 
 // TESForm base sub-object.  FormBase0: ctor only (the new-expression is the sole EH scope).

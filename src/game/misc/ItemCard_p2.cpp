@@ -81,8 +81,6 @@ struct BSStr {
     uint16_t cap;
     uint32_t pad;
 };
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143230778;
 extern "C" void* DAT_143257fb0;
 extern "C" void* DAT_143257fb8;
@@ -123,7 +121,6 @@ extern "C" void sub_140941a60(char* worn, char** entry, float* difference, char 
 extern "C" void ItemCardUpdater_BuildEffectsString(void* a1, void* a2, void* a3);  // 1409492e0
 extern "C" void ItemCard_ExpandSurvivalTags(void* textOut);  // 140949980
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 namespace {
@@ -184,9 +181,7 @@ struct ScopedBSStr : BSStr {
     __forceinline ~ScopedBSStr() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -236,9 +231,7 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
     char* newData = oldData;
 
     if (cap < 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+        newData = (char*)MemoryManager::Instance().Allocate(1, 0, false);
         self->infoText.data = newData;
         cap = (newData != nullptr) ? 1 : 0;
         self->infoText.capacity = cap;
@@ -263,9 +256,7 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
             newData = self->infoText.data;
         }
         if (oldData != newData && oldData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+            MemoryManager::Instance().Deallocate(oldData, false);
         }
     }
 

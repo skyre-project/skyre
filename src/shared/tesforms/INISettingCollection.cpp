@@ -5,11 +5,8 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_142079650[];
 extern "C" char DAT_1420798d0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143327860;
 extern "C" char DAT_1417ee3a0[];
 
@@ -23,9 +20,7 @@ long long INISettingCollection::ProcessSettingTable() {
     do {
         INISettingCollection* instance = (INISettingCollection*)INISettingCollection_SettingT_INISettingCollection_pCollection;  // src: GUESS (medium) (cached singleton)
         if (!instance) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            instance = (INISettingCollection*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);
+            instance = (INISettingCollection*)MemoryManager::Instance().Allocate(0x128, 0, 0);
             if (instance) {
                 instance->handle = 0;
                 *(unsigned char*)&instance->subKey = 0;
@@ -40,9 +35,7 @@ long long INISettingCollection::ProcessSettingTable() {
         instance->ReadSetting(*(void**)(iter - 8));
         INISettingCollection* cached = (INISettingCollection*)INISettingCollection_SettingT_INISettingCollection_pCollection;  // src: GUESS (medium) (singleton reloaded after dispatch)
         if (!cached) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            INISettingCollection* created = (INISettingCollection*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);  // src: GUESS (medium) (new 0x128-byte object)
+            INISettingCollection* created = (INISettingCollection*)MemoryManager::Instance().Allocate(0x128, 0, 0);  // src: GUESS (medium) (new 0x128-byte object)
             cached = created;
             if (created) {
                 created->handle = 0;

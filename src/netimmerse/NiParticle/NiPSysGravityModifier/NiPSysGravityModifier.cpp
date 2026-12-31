@@ -48,9 +48,6 @@ struct Struct_140f9d470_cloning {
 static_assert(sizeof(Struct_140f9d470_cloning) == 0x30, "Struct_140f9d470_cloning layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 
 // Sets the TLS alloc tag for the clone's allocation and restores it on exit.
@@ -64,9 +61,7 @@ struct CloneObj {
     char pad[0x60];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -537,9 +532,7 @@ NiPSysGravityModifier* NiPSysGravityModifier::DeletingDtor(unsigned int deleteFl
 NiPSysGravityModifier* NiPSysGravityModifier::CreateObject() {
     SKD_FN(140f9c680);
     TagScope_140f9c680 tag(&tls_memContext, 0x42);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysGravityModifier* obj = (NiPSysGravityModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiPSysGravityModifier* obj = (NiPSysGravityModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (obj)
         obj = obj->Construct_140f9d550();  // src: GUESS (low)
     return obj;  // src: GUESS (low)

@@ -32,14 +32,11 @@ struct Opaque_140ef4d40_data;
 // Opaque_140ef4da0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ef4da0_key;
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a492b8[];
 extern "C" char DAT_1420cefbc[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct Node;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 struct BSStringPool__Entry;
 namespace {
@@ -60,9 +57,7 @@ NiObject* BSFlattenedBoneTree::CreateClone(void* cloning /* src: COMMONLIB (NiCl
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     unsigned* tagSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium) per-thread tag word
     TagScope guard(tagSlot, 0x3D);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSFlattenedBoneTree* allocated = (BSFlattenedBoneTree*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0, false);  // src: GUESS (medium) raw allocation from memory manager
+    BSFlattenedBoneTree* allocated = (BSFlattenedBoneTree*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium) raw allocation from memory manager
     BSFlattenedBoneTree* clone = allocated;  // src: GUESS (medium) new object being initialised
     if (allocated) {
         NiNode_Ctor((Node*)allocated, 0);
@@ -101,9 +96,7 @@ void BSFlattenedBoneTree::Destruct() {
             // Re-read after the loop, since the releases may have changed memory.
             Struct_140ef4390* entriesAfterRelease = (Struct_140ef4390*)this->boneEntries;  // src: GUESS (low)
             if (entriesAfterRelease) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(entriesAfterRelease, true);
+                MemoryManager::Instance().Deallocate(entriesAfterRelease, true);
             }
         }
     }
@@ -188,9 +181,7 @@ BSFlattenedBoneTree* BSFlattenedBoneTree::DeletingDtor_140ef5620(unsigned int fr
             } while (remainingBones);
             Struct_140ef4390* boneBuffer = (Struct_140ef4390*)this->boneEntries;  // src: GUESS (medium) shared buffer to release
             if (boneBuffer) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(boneBuffer, true);
+                MemoryManager::Instance().Deallocate(boneBuffer, true);
             }
         }
     }

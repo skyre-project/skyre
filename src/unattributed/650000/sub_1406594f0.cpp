@@ -16,8 +16,6 @@ extern "C" void bhkWorld_StopBatchingAdds(char* a, char b);  // 14104df60
 extern "C" void bhkWorld_EndDeferredOperation(char* a, char b);  // 14104e030
 extern "C" void sub_1407d85a0(void* a, QueuedAnimationObject* b);
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_1421a0598;
 extern "C" IOManager* DAT_14331f570;
 extern "C" char* DAT_14219e5c8;
@@ -34,9 +32,7 @@ extern "C" void sub_1406594f0() {
     __declspec(align(64)) char scratch[128];  // src: GUESS (medium) 128-byte aligned scratch buffer
     ScratchGuard g(scratch);
     CompactingStore_BatchDeallocateOperation_ctor(scratch);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    sub_140cdd4d0(&MemoryManager_Instance_cbuffer, scratch);
+    sub_140cdd4d0(&MemoryManager::Instance(), scratch);
     bhkWorld_IncRefCount(*(char**)ExteriorCellSingleton_pInstance);
     sub_14104e020(*(char**)ExteriorCellSingleton_pInstance);
     pIOManager->UpdateQueue();  // IOManager::UpdateQueue

@@ -11,13 +11,10 @@
 #include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiColorKey_LoadBinary(void* elem, NiStream* a1);  // 140f6f050
 extern "C" void EmptyFunction_a8ba0(void* p);  // 1402a8ba0
 extern "C" void NiLinColorKey_ctor(void* p);  // 1402a8ae0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __int64 NiColorKey_SaveBinary(__int64 a1, __int64 a2);  // 140f6f0a0
 extern "C" char NiAnimationKey_OkayToInsert(float a1, char* arr, unsigned count, unsigned* out, unsigned sz);  // 140f60810
 extern "C" void NiColorKey_GenInterpDefault(void* out, float x, char* arr, int flag, unsigned n, unsigned char sz);  // 140f6f310
@@ -62,10 +59,8 @@ void* NiLinColorKey::CreateFromStream(NiStream* initArg /* src: GUESS (low) */, 
     if (size < byteSize)
         size = 0xFFFFFFFFFFFFFFFFULL;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    unsigned long long* header = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);  // src: GUESS (medium) (header is count + array)
+    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(size, 0, 0);  // src: GUESS (medium) (header is count + array)
     char* data;  // src: GUESS (medium) (array start after header)
     if (header) {
         *header = n;
@@ -118,9 +113,7 @@ unsigned long long* NiLinColorKey::CreateArray(unsigned int count /* src: GUESS 
         u64 allocSize = bytes + 8;  // src: GUESS (medium) includes 8-byte count header
         if (allocSize < bytes)
             allocSize = 0xFFFFFFFFFFFFFFFFULL;
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        unsigned long long* header = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) raw block with count header
+        unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw block with count header
         if (!header)
             return nullptr;
         *header = count64;
@@ -152,10 +145,8 @@ char NiLinColorKey::Insert(float key /* src: GUESS (medium) */, s64* arrRef /* s
         u64 allocSize = bytes + 8;  // src: GUESS (medium)
         if (allocSize < bytes)
             allocSize = 0xFFFFFFFFFFFFFFFFull;
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         // allocate count prefix + records in one block
-        unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+        unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
         if (block) {
             *block = newCount;
             newArr = (char*)(block + 1);

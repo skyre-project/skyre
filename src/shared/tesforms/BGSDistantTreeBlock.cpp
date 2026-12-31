@@ -147,12 +147,9 @@ extern "C" void BSTArrayHeapAllocator_dtor(void** holder);  // 140ce0f30
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" NiNode* DAT_143203520;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1431f4e08;
 extern "C" char* DAT_1431f4e10;
 extern "C" unsigned int DAT_1431f4e20;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape_ctor_e2410(char* self, char* a2, unsigned int a3);  // 140fe2410
 extern "C" unsigned long long BSShaderProperty_SetFlags(char* self, char bit, char on);  // 1414e7ef0
 extern "C" char* BSDistantTreeShaderProperty_ctor(char* self);  // 141558a80
@@ -169,9 +166,7 @@ struct TagScope {
 };
 
 __forceinline void* MMAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct RefObj {
@@ -236,9 +231,7 @@ struct NiAlphaProp {
     char pad33[5];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -495,7 +488,6 @@ struct Struct_14050c410_extents {
 static_assert(sizeof(Struct_14050c410_extents) == 0x28, "Struct_14050c410_extents layout");
 }
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" BSTriShape* BSTriShape_Create(int triangleCount, const void* indices, unsigned int vertexCount, const NiPoint3* positions, const void* firstTexCoords, const void* secondTexCoords, const void* normals, const void* tangents, const void* bitangents, const void* colors, const void* boneWeights, const void* boneIndices, const void* extra0, const void* extra1, const void* extra2);
 namespace {
 struct TagScope_14050c410 {
@@ -1173,9 +1165,7 @@ unsigned BGSDistantTreeBlock::AllocateStaticDataForTreeType(void* extents__p) {
     SKD_FN(14050c410);
     Struct_14050c410_extents* extents /* src: GUESS (high) extent block at a1 */ = (Struct_14050c410_extents*)extents__p;
     TagScope_14050c410 tag(0x57);  // src: GUESS (medium) allocation tag scope for scratch buffers
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) scratch heap for mesh buffers
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) scratch heap for mesh buffers
     float* pos = (float*)heap->Allocate(0x60, 8);  // src: GUESS (medium) vertex positions
     float* uv = (float*)heap->Allocate(0x40, 8);  // src: GUESS (medium) uv pairs
     unsigned short* idx = (unsigned short*)heap->Allocate(0x18, 8);  // src: GUESS (medium) index buffer
@@ -1287,9 +1277,7 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
     bool reuse = node && node->count != 0x4b;  // src: GUESS (medium)
     Struct_14050acd0_nodeVal* outVar;  // src: GUESS (low)
     if (!reuse) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        node = (Struct_14050acd0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+        node = (Struct_14050acd0_node*)MemoryManager::Instance().Allocate(0x28, 0, false);
         outVar = (Struct_14050acd0_nodeVal*)node;
         if (node) {
             node->unk00 = 0;

@@ -235,18 +235,14 @@ void Script::SetText(const char* str /* src: GUESS (high) (new text argument) */
     SKD_FN(1403435e0);
     void* oldText = this->text;  // src: GUESS (high) (read from this->text before overwrite)
     if (oldText) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(oldText, false);
+        MemoryManager::Instance().Deallocate(oldText, false);
     }
     if (str) {
         unsigned long long len = ~0ULL;  // src: GUESS (medium) (strlen loop, ends at string length)
         do {
             ++len;
         } while (str[len]);
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        void* newText = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, len + 1, 0, false);  // src: GUESS (medium) (buffer for copy incl. terminator)
+        void* newText = MemoryManager::Instance().Allocate(len + 1, 0, false);  // src: GUESS (medium) (buffer for copy incl. terminator)
         crt_memset(newText, 0, len + 1);
         this->text = (char*)newText;
         crt_memcpy(newText, str, len);
@@ -263,9 +259,7 @@ void* Script::CloneLocals() {
     int* tlsTag /* src: GUESS (medium) */ = (int*)&tls_memContext;
     TagScope_1403436e0 tag(tlsTag);
     Node* node /* src: GUESS (medium) */;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    node = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low)
+    node = (Node*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low)
     if (node) {
         ((Struct_1403436e0_node*)node)->unk08 = nullptr;
         ((Struct_1403436e0_node*)node)->unk10 = nullptr;

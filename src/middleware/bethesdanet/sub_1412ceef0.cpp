@@ -41,7 +41,6 @@ struct Storage {
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" Storage* BSSystemFileStorage_ctor(Storage* self, void* a2, unsigned mode, unsigned a4);  // 140ec3260
 extern "C" unsigned char BSSystemFileStorage_IsGood(char* a);  // 140ec3320
 extern "C" int BSSystemFileStorage_RefreshFileAttributes(char* self, long long* out);  // 140ec33a0
@@ -70,8 +69,6 @@ extern "C" unsigned int DAT_1420d5024;
 extern "C" void* DAT_1431e0138;
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct UploadChunkStream {
@@ -145,9 +142,7 @@ extern "C" long long sub_1412ceef0(
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->platform)) {
         const char* modPath = modInfo->modPath;
         if (modPath && *modPath) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Storage* rawStorage = (Storage*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+            Storage* rawStorage = (Storage*)MemoryManager::Instance().Allocate(0x38, 0, false);
             Storage* storage = rawStorage ? BSSystemFileStorage_ctor(rawStorage, filePath, 0, 0) : nullptr;
             if (storage) {
                 if (BSSystemFileStorage_IsGood((char*)storage)) {
@@ -162,9 +157,7 @@ extern "C" long long sub_1412ceef0(
                             unsigned long long chunkSize = sub_141257e30(g_pBSPlatform_BSBethesdaPlatform);
                             handle->field_8 = 0;
                             handle->field_10 = 0;
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            UploadChunkStream* stream = (UploadChunkStream*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x40, 0, false);
+                            UploadChunkStream* stream = (UploadChunkStream*)MemoryManager::Instance().Allocate(0x40, 0, false);
                             if (stream) {
                                 Storage* s = movedStorage;
                                 movedStorage = nullptr;
@@ -178,9 +171,7 @@ extern "C" long long sub_1412ceef0(
                                 stream->buffer = nullptr;
                                 stream->field_38 = 0;
                                 if (stream->storage) {
-                                    if (MemoryManager_Instance_uiinitFence != 2)
-                                        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                    stream->buffer = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, chunkSize, 0, false);
+                                    stream->buffer = MemoryManager::Instance().Allocate(chunkSize, 0, false);
                                     BSSystemFileStorage_RefreshFileAttributes((char*)stream->storage, &stream->totalSize);
                                     unsigned long long sz = stream->totalSize;
                                     if (sz > chunkSize) {
@@ -276,9 +267,7 @@ extern "C" long long sub_1412ceef0(
 
                             std_shared_ptr_dtor_84e80(upRes.sub);
                             if (allocatedStr) {
-                                if (MemoryManager_Instance_uiinitFence != 2)
-                                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(allocatedStr, false);
+                                MemoryManager::Instance().Deallocate(allocatedStr, false);
                             }
                             bnet_Buffer_Close_6dff0(req.fc0);
                             void (*freeFn)(void*) = g_bnet_ModDetails_dtor_ptr;

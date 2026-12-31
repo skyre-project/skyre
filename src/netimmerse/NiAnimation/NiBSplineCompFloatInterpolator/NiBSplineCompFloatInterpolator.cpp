@@ -15,10 +15,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a57da0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int NiBSplineFloatInterpolator_CopyMembers(char* self, char* pkDest, char* kCloning);  // 140f7a420
 extern "C" NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_7a6c0(void* self, void* pkData, int kFloatCPHandle, void* pkBasisData);  // 140f7a6c0
 namespace {
@@ -41,9 +38,7 @@ struct Interpolator40 {
     uint32_t f3c;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -197,9 +192,7 @@ NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::DeletingDtor(uns
 NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::CreateObject() {
     SKD_FN(140f78e50);
     TagScope_140f78e50 tag(0x3F);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiBSplineCompFloatInterpolator* p = (NiBSplineCompFloatInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+    NiBSplineCompFloatInterpolator* p = (NiBSplineCompFloatInterpolator*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     if (p) {
         ((void (*)(NiBSplineFloatInterpolator* p, void*, unsigned b, void*, unsigned long long d))NiBSplineFloatInterpolator_ctor_7a6c0)(p, 0, 0xFFFF, 0, 0xFFFFFFFFFFFFFFFEULL);
         // vtable pointer store

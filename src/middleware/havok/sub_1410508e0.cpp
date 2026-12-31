@@ -2,6 +2,7 @@
 // sub_1410508e0: enter CS, if count<16 tag TLS word, allocate 0x258 block into slot, record thread id, restore tag, leave CS
 #include <windows.h>
 #include <intrin.h>
+#include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -34,11 +35,7 @@ static_assert(sizeof(Struct_1410508e0_self) == 0x130, "Struct_1410508e0_self lay
 }
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_143336548[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
 extern "C" void* HavokThread_ctor(void* obj, void* name, unsigned size, bool flag, unsigned tag);  // 1410a0d10
 extern "C" void hkThreadMemory_InitThreadState(void* p);  // 1410a1030
 
@@ -59,9 +56,7 @@ extern "C" void sub_1410508e0(Struct_1410508e0_self* memMgr /* src: GUESS (low) 
         Struct_1410508e0_blk* blk = (Struct_1410508e0_blk*)tls[g_tls_index];
         TagScope tag((int*)&blk->memContext, 0x2F);
         long long r14 = 2LL * self->threadCount;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x258, 0, false);
+        void* p = MemoryManager::Instance().Allocate(0x258, 0, false);
         if (p) {
             p = HavokThread_ctor(p, HavokThreadNameSC, 0x5000, true, 3);
         }

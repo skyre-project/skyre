@@ -15,12 +15,8 @@ struct Opaque_14100c2f0_srcData;
 
 typedef unsigned long long u64;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_143331f40[];
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSDynamicTriShape_ctor_fd540(void* self, unsigned long long a2, unsigned int vertexCount, int triangleCount, unsigned int dynamicDataSize);  // 140efd540
 extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* self);  // 140efd6b0
 extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
@@ -33,10 +29,7 @@ struct Obj180 {
     char pad[0x180];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}
@@ -64,10 +57,7 @@ extern "C" BSDynamicTriShape* sub_141017ee0(
     long long extraFirst /* src: GUESS (medium) */,
     long long extraSecond /* src: GUESS (medium) */,
     long long extraThird /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
     unsigned int outSize = 0;  // src: GUESS (low)
 
     float* pVerts = vertexData;  // src: GUESS (low)

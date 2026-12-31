@@ -124,9 +124,6 @@ extern "C" void PackageTarget_dtor(void*);  // 1404a5a20
 extern "C" void PackageTarget_SetTargType(void*, int);  // 1404a5bd0
 extern "C" void PackageTarget_SetTargReference(void*, void*);  // 1404a5c40
 extern "C" void operator_delete_sized(void*, unsigned);  // 1415a743c
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141936128[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -158,8 +155,7 @@ struct Obj1 {
     char d[0x18];
     __forceinline Obj1() { PackageLocation_ctor_a3370(this); }
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        return MemoryManager::Instance().Allocate(0x18, 0, 0);
     }
     static void operator delete(void* p, size_t n) { operator_delete_sized(p, n); }
 };
@@ -167,8 +163,7 @@ struct Obj2 {
     char d[0x18];
     __forceinline Obj2() { PackageTarget_ctor(this); }
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        return MemoryManager::Instance().Allocate(0x18, 0, 0);
     }
     static void operator delete(void* p, size_t n) { operator_delete_sized(p, n); }
 };
@@ -416,8 +411,7 @@ long long FleePackage::SetTeleportDoor(TESObjectREFR* ref /* src: GUESS (medium)
 // locals: src: GUESS (confidence: medium) (named from their use)
 char* FleePackage::CreateAvoidNodeArray() {
     SKD_FN(1407bb190);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1407bb190* recArr = (Struct_1407bb190*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    Struct_1407bb190* recArr = (Struct_1407bb190*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (recArr) {
         BSTArrayHeapAllocator_ctor((char*)recArr);  // src: GUESS (low)
         BSTArrayBase_ctor((char*)&recArr->avoidNodeCount);  // src: GUESS (low)

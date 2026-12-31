@@ -158,11 +158,8 @@ struct TagScope_1414e7dd0 {
 struct IAllocatorFunctor;
 extern "C" {
 extern char DAT_1417e16e8[];   // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vftable
-extern MemoryManager DAT_14369a810;   // MemoryManager singleton
-extern int DAT_14369ac98;      // MemoryManager once-init state (2 = ready)
 unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void operator_delete_sized(void* p, unsigned long long size);
 long _InterlockedIncrement(volatile long*);
 }
@@ -457,9 +454,7 @@ void BSShaderProperty::sub_141533280(char* item__p /* src: GUESS (medium) */) {
     }
     if ((*(char*)&static_cast<BSParticleShaderProperty*>(this)->textureAnimated) != 0) {
         if (item->textureAnims == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            unsigned long long* extra = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x270, 0, false);  // src: GUESS (medium) (0x270-byte extra block)
+            unsigned long long* extra = (unsigned long long*)MemoryManager::Instance().Allocate(0x270, 0, false);  // src: GUESS (medium) (0x270-byte extra block)
             if (extra) {
                 for (int i = 0; i < 0x4E; ++i)  // src: GUESS (high) (loop index zeroing 0x4E qwords)
                     extra[i] = 0;

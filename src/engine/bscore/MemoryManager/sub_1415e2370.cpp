@@ -55,8 +55,6 @@ struct BSArrOwner {
 };
 
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" bool BSTArray_BSString_assign(void* src, void* dst);  // 14010e100
@@ -91,9 +89,7 @@ extern "C" void sub_1415e2370(Opaque_1415e2370_ctx* ctx /* src: GUESS (low) */, 
                     do {
                         Opaque_1415e2370_obj* obj = (Opaque_1415e2370_obj*)*slot;  // src: GUESS (medium)
                         if (obj) {
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(obj, 0);
+                            MemoryManager::Instance().Deallocate(obj, 0);
                             *slot = nullptr;
                         }
                         slot += 2;
@@ -126,9 +122,7 @@ extern "C" void sub_1415e2370(Opaque_1415e2370_ctx* ctx /* src: GUESS (low) */, 
                         Struct_1415cad60* handle = (Struct_1415cad60*)FindMarketplaceItem_e2cc0(&lookupKey);  // src: GUESS (medium)
                         SendMarketplaceItemEvent(0x27u, handle);
                         if (oldData) {
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(oldData, 0);
+                            MemoryManager::Instance().Deallocate(oldData, 0);
                             bstrData = nullptr;
                         }
                         cur += 2;
@@ -143,9 +137,7 @@ extern "C" void sub_1415e2370(Opaque_1415e2370_ctx* ctx /* src: GUESS (low) */, 
                     do {
                         void* item = *cur;  // src: GUESS (medium)
                         if (*cur) {
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(item, 0);
+                            MemoryManager::Instance().Deallocate(item, 0);
                             *cur = nullptr;
                         }
                         cur += 2;

@@ -5,9 +5,6 @@
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <stdint.h>
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141943fa8[];
 #include <intrin.h>
@@ -62,9 +59,7 @@ static_assert(sizeof(Struct_1408bb700_threadState) == 0x160, "Struct_1408bb700_t
 
 extern "C" void** sub_1408bb700(Struct_1408bb700_outSlot* outSlot /* src: GUESS (high) */, int flags /* src: GUESS (low) */) {
     outSlot->controller = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatDisableAimController* controller = (CombatDisableAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (high)
+    CombatDisableAimController* controller = (CombatDisableAimController*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (high)
     if (controller) {
         Opaque_1408bb700_tls* tls = (Opaque_1408bb700_tls*)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1408bb700_threadBlock* threadBlock = (Struct_1408bb700_threadBlock*)((char**)tls)[g_tls_index];  // src: GUESS (medium)

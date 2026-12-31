@@ -67,8 +67,7 @@ struct FirstPlaces : Table<const char*> {  // which state had a function first
         }
         capacity = free = good = size;
         sentinel = g_BSScript_CompiledScriptLoader_VerifyFunctionSignatures_data;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* const heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+        void* const heap = MemoryManager::Instance().GetThreadScrapHeap(0);
         allocPad = (unsigned long long)heap;
         entries = count ? ScrapHeap_Allocate(heap, sizeof(Entry<const char*>) * (unsigned long long)size, 8) : nullptr;
         if (!entries) return;

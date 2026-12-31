@@ -311,7 +311,6 @@ struct HkArr {
 };
 }
 extern "C" void hkpCharacterRigidBody_setListener(char* self, char* obj);  // 140b98880
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
@@ -322,8 +321,6 @@ extern "C" void* vtbl_141827120[];
 extern "C" void* vtbl_141828198[];
 extern "C" int DAT_143337670;
 extern "C" int DAT_143337880;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefObj {
@@ -371,10 +368,7 @@ struct RigidBody : RigidBodyBase {
     Sub38 s38;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) noexcept {
         operator_delete_sized(p, size);

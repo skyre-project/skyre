@@ -13,9 +13,6 @@
 struct NiPoint3InterpController;
 extern "C" long long NiPoint3InterpController_CopyMembers(NiPoint3InterpController*, NiPoint3InterpController*, void*);  // 140f97bc0
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141b4d330[];
 namespace {
@@ -47,9 +44,7 @@ void* BSLightingShaderPropertyColorController::Create() {
     int savedTag = *tagSlot;  // src: GUESS (medium) value restored on scope exit
     TagScope g(tagSlot, savedTag);  // src: GUESS (medium) RAII restore of the tag word
     *tagSlot = 0x3D;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSLightingShaderPropertyColorController* allocation = (BSLightingShaderPropertyColorController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium) raw 0x58-byte block
+    BSLightingShaderPropertyColorController* allocation = (BSLightingShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) raw 0x58-byte block
     BSLightingShaderPropertyColorController* result;  // src: GUESS (medium) return value
     if (allocation) {
         allocation->NiPoint3InterpController::Construct();

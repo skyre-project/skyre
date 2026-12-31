@@ -124,7 +124,6 @@ extern "C" void* MenuControls_RegisterHandler(void* a, char* b);  // 14095f4b0
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/TESObject.h"
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" UI3DSceneManager* DAT_143230a00;
 extern "C" int DAT_1433363c4;
 extern "C" int DAT_1433363c8;
@@ -137,8 +136,6 @@ extern "C" float DAT_1420bada8;
 extern "C" float DAT_1420badc0;
 extern "C" float DAT_1420badd8;
 extern "C" float DAT_141974188;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_143230778[];
 extern "C" MenuControls* DAT_1431dfd78;
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
@@ -347,9 +344,7 @@ void* Inventory3DManager::Begin3D(unsigned handle /* src: GUESS (medium) */) {
     *(int*)&this->itemPosCopy.z = *(int*)&this->itemPos.z;
     *(int*)&this->itemScaleCopy = *(int*)&this->itemScale;
     // One-time init guard for the memory manager (state 2 = done).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TESObjectREFR* subObject = (TESObjectREFR*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);  // src: GUESS (medium)
+    TESObjectREFR* subObject = (TESObjectREFR*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (medium)
     if (subObject)
         subObject = subObject->Construct(unusedArg1, unusedArg2, (Opaque_1402dd7d0_handleArg4*)unusedArg3);
     this->tempRef = subObject;  // attached sub-object, stored at +0x38

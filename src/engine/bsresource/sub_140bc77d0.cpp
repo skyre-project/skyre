@@ -10,8 +10,6 @@
 struct Opaque_140bc77d0_mem;
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
@@ -28,8 +26,6 @@ extern "C" void sub_140bc77d0(Opaque_140bc77d0_mem* mem /* src: GUESS (medium) *
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB TLS array base)
     unsigned int* slot = &tls[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope tagGuard(slot, 0xC);  // src: GUESS (high) (RAII restore of previous tag on scope exit)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // sub_140cde6a0 = MemoryManager::Deallocate
-    MemoryManager_Instance_cbuffer.Deallocate(mem, false);
+    MemoryManager::Instance().Deallocate(mem, false);
 }

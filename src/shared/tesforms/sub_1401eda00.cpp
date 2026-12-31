@@ -48,14 +48,11 @@ static_assert(sizeof(Struct_1401eda00_kids) == 0x128, "Struct_1401eda00_kids lay
 }
 
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString dtor
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
@@ -100,9 +97,7 @@ extern "C" long long sub_1401eda00(Struct_1401eda00_node* node /* src: GUESS (me
                     strcpy_s((char*)entry, 0x80, name);
                     entry->index = *counter;
                     if (list->entry) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        Struct_1401eda00_link* newLink = (Struct_1401eda00_link*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                        Struct_1401eda00_link* newLink = (Struct_1401eda00_link*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                         Struct_1401eda00_link* link = newLink;  // src: GUESS (medium)
                         if (newLink) {
                             newLink->entry = list->entry;

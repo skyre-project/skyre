@@ -49,11 +49,8 @@ struct Struct_140737b60_cur {
 static_assert(sizeof(Struct_140737b60_cur) == 0x10, "Struct_140737b60_cur layout");
 }
 extern "C" char DAT_141922af0[];
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 extern "C" char DAT_14331dd58[];
@@ -106,9 +103,7 @@ BSDoorHavokController* BSDoorHavokController::CreateClone(Opaque_140737940_initD
     BSDoorHavokController* obj;  // src: GUESS (medium)
     try {
         // one-time init of the memory manager, guarded by the flag
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        obj = (BSDoorHavokController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (low)
+        obj = (BSDoorHavokController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (low)
         if (obj) {
             // NiTimeController base ctor, then install the BSDoorHavokController vtable
             obj->Construct();  // src: GUESS (low)
@@ -184,9 +179,7 @@ void BSDoorHavokController::Update(void* data) {
                         if (ref3D) {
                             EnterCriticalSection((LPCRITICAL_SECTION)BSDoorHavokController_ListCritSection);
                             if (DoorsToReenable) {
-                                if (MemoryManager_Instance_uiinitFence != 2)
-                                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                BSDoorPendingEntry* alloc = (BSDoorPendingEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+                                BSDoorPendingEntry* alloc = (BSDoorPendingEntry*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
                                 BSDoorPendingEntry* entry = alloc;  // src: GUESS (low)
                                 if (alloc) {
                                     alloc->item = DoorsToReenable;
@@ -258,9 +251,7 @@ void BSDoorHavokController::AttachController(TESObjectREFR* apDoor /* name src: 
         ((char*)controller)[0x48] = 1;
         return;
     }
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140737a70_v6* newController = (Struct_140737a70_v6*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (confidence: medium)
+    Struct_140737a70_v6* newController = (Struct_140737a70_v6*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (confidence: medium)
     if (newController) {
         NiTimeController_ctor((NiTimeController*)newController);
         newController->vtbl = BSDoorHavokController_vftable;

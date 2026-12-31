@@ -5,12 +5,9 @@
 #include "types/MemoryManager.h"
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
 namespace {
@@ -40,9 +37,7 @@ extern "C" void sub_1401d0fc0(Map* table /* src: GUESS (medium) */) {
     unsigned newCap = 2 * oldCap;  // src: GUESS (high)
     if (!oldCap)
         newCap = 8;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * newCap, 0, false);  // src: GUESS (high)
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate(0x18ull * newCap, 0, false);  // src: GUESS (high)
     table->entries = newEntries;
     table->cap = newCap;
     table->freeCount = newCap;
@@ -119,7 +114,5 @@ extern "C" void sub_1401d0fc0(Map* table /* src: GUESS (medium) */) {
             --table->freeCount;
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+    MemoryManager::Instance().Deallocate(oldEntries, false);
 }

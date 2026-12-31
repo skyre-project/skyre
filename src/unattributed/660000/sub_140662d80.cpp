@@ -3,21 +3,16 @@
 #include "types/MemoryManager.h"
 #include "types/RegSettingCollection.h"
 extern "C" void* DAT_14332fe10;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_1419141f0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" RegSettingCollection* sub_140662d80(void) {
     RegSettingCollection* settings = (RegSettingCollection*)RegSettingCollection_SettingT_RegSettingCollection_pCollection;  // src: GUESS (medium) cached singleton instance
     if (!settings) {
         // one-time init guard; 2 means already initialised
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        settings = (RegSettingCollection*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);  // src: GUESS (low)
+        settings = (RegSettingCollection*)MemoryManager::Instance().Allocate(0x128, 0, 0);  // src: GUESS (low)
         if (settings) {
             settings->handle = 0;
             *(char*)&settings->subKey = 0;

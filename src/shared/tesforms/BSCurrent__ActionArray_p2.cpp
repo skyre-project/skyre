@@ -130,8 +130,7 @@ unsigned long long* BSCurrent__ActionArray::ActionArray_140fcc2f0(void* src__p, 
     unsigned long long allocSize = (unsigned)(extraSlots * 16);  // src: GUESS (medium)
     table->effectiveSize = slotCount;
     table->actionCount = 0;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140fcc2f0_mem* mem = (Opaque_140fcc2f0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0x10, true);  // src: GUESS (medium)
+    Opaque_140fcc2f0_mem* mem = (Opaque_140fcc2f0_mem*)MemoryManager::Instance().Allocate(allocSize, 0x10, true);  // src: GUESS (medium)
     *(unsigned long long*)table = (unsigned long long)mem;
     crt_memset(mem, 0, allocSize);
     crt_memcpy_s_0c240((void*)*(unsigned long long*)table, allocSize, src, copyBytes);  // src: GUESS (low)

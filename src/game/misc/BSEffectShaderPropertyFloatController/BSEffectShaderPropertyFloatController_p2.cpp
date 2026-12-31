@@ -12,9 +12,6 @@
 struct NiFloatInterpController;
 extern "C" long long NiFloatInterpController_CopyMembers(NiFloatInterpController*, NiFloatInterpController*, void*);  // 140f97ed0
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 extern "C" char DAT_141b4d5f0[];
 namespace {
@@ -45,9 +42,7 @@ BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::Cr
     ModuleTlsBlock* base = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (unsigned)g_tls_index);  // src: GUESS (medium)
     int* tag = (int*)&base->memContext;  // src: GUESS (medium)
     TagScope g(tag, 0x3d);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSEffectShaderPropertyFloatController* obj = (BSEffectShaderPropertyFloatController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    BSEffectShaderPropertyFloatController* obj = (BSEffectShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->NiFloatInterpController::Construct();  // src: GUESS (low)
         (*(void**)obj) = BSEffectShaderPropertyFloatController_vftable;  // vtable store

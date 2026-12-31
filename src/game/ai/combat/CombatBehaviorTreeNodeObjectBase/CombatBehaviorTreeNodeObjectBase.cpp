@@ -2203,9 +2203,6 @@ extern "C" char DAT_143255428[];
 extern "C" void BSFixedString_Release_On_a25d0(void);  // 1417a25d0
 extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
 extern "C" void CombatBehaviorThread_SetCurrentNode(char* a, char* b);  // 140873020
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void WeightedRandomChildSelector_LoadGame(char* a, char* b);  // 14086ff90
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -6064,9 +6061,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDynamicSelect
     AITimer_LoadGame(&((Struct_1408b18c0_fields_2*)fields)->updateTimer, stream);
     char* tls = (char*)__readgsqword(0x58);
     Struct_1408b18c0_tlsData* tlsData = (Struct_1408b18c0_tlsData*)*(char**)(*(char**)(tls + (unsigned long long)g_tls_index * 8) + 0x6a0);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_1408b18c0_mem* mem = (Opaque_1408b18c0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198ULL, 0, false);  // src: GUESS (medium)
+    Opaque_1408b18c0_mem* mem = (Opaque_1408b18c0_mem*)MemoryManager::Instance().Allocate(0x198ULL, 0, false);  // src: GUESS (medium)
     if (mem)
         result = (char*)CombatBehaviorThread_ctor((void**)mem, tlsData->behaviorController, tlsData);
     fields->childThread = result;

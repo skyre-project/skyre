@@ -74,8 +74,6 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 namespace {
@@ -148,8 +146,6 @@ extern "C" int sub_140fc41e0(Struct_140fc41e0_nodeTable* nodeTable /* src: GUESS
         } while (index < nodeTable->count);
     }
     Opaque_140fc41e0_p* p = (Opaque_140fc41e0_p*)nodeTable->entries;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
     return TlsFree(nodeTable->tlsIndex);
 }

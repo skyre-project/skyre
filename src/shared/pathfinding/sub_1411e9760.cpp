@@ -28,8 +28,6 @@ static_assert(sizeof(Struct_1411e9760_self) == 0x28, "Struct_1411e9760_self layo
 }
 // Clears a fixed-stride (0x18) array of refcounted entries at self+0x20, then resets the list header.
 extern "C" void EmptyFunction_e9c20(void*, void*);  // 1411e9c20
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1411e9760(Struct_1411e9760_self* self /* src: GUESS (medium) */) {
     Struct_1411e9760_entry* entry = (Struct_1411e9760_entry*)self->entries;  // src: GUESS (medium) first array element
@@ -53,9 +51,7 @@ extern "C" void sub_1411e9760(Struct_1411e9760_self* self /* src: GUESS (medium)
             entry = (Struct_1411e9760_entry*)self->entries;
         }
         // One-time init of the allocator state before freeing the array.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
         *(unsigned long long*)&self->capacity = 0;
         self->entries = 0;
         self->lastFreeIndex = 0;

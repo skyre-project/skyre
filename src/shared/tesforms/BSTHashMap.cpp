@@ -11,8 +11,6 @@ extern "C" long long BSTScatterTableBase_ClearEachImpl(void* container, void* a2
 extern "C" void TESFormArray_Free(void* self);  // 1401fd4f0
 extern "C" void TESFormPtrArray_Clear(void* self);  // 1401fd5b0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct InnerNode {
     char pad[0x38];
@@ -63,10 +61,7 @@ struct Container {
                 } while (count);
                 buckets = *(uint64_t**)(self + 0x28);
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(buckets, false);
+            MemoryManager::Instance().Deallocate(buckets, false);
             *(uint32_t*)(self + 0x0C) = 0;
             *(uint64_t**)(self + 0x28) = nullptr;
         } else {
@@ -195,9 +190,7 @@ long long BSTHashMap::Destruct_140293b10() {
                 entry = (Struct_140293b10_entry*)self->entries;
             }
             // one-time init of the memory manager; state 2 means already initialised
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entry, false);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
             *(long long*)((Struct_140293b10_self*)self)->capacity = 0;
             self->entries = 0;
             self->good = 0;
@@ -232,9 +225,7 @@ void BSTHashMap::Destruct_14029c8f0() {
             } while (remaining);
             table = (Struct_14029c8f0_table*)self->entries;
         }
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(table, false);
+        MemoryManager::Instance().Deallocate(table, false);
         *(long long*)&self->capacity = zero;
         *(long long*)&self->entries = zero;
         self->good = 0;
@@ -268,9 +259,7 @@ void BSTHashMap::Destruct_14062bf20() {
             entries = (char*)self->entries;
         }
         // Lazily initialise the allocator once before handing the block back.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(unsigned long long*)((Struct_14062bf20_self*)self)->unk04 = 0;
         self->entries = 0;
         self->good = 0;
@@ -301,10 +290,8 @@ void BSTHashMap::Destruct_140cfbf10() {
                 } while (count);
                 entries = (Struct_140cfbf10_entries*)self->entries;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // MemoryManager::Deallocate(mm, array, false)
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+            MemoryManager::Instance().Deallocate(entries, false);
             *(long long*)&self->capacity = 0;
             self->entries = 0;
             self->good = 0;

@@ -13,12 +13,10 @@ struct ActorLockEntry1402682f0 {
     unsigned int unk04;  // 04
     // the caller passes the byte size already saturated on overflow
     static void* operator new[](unsigned long long size) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return (void*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        return (void*)MemoryManager::Instance().Allocate(size, 0, 0);
     }
     static void operator delete[](void* memory) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(memory, 0);
+        MemoryManager::Instance().Deallocate(memory, 0);
     }
 };
 // Struct_1402682f0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

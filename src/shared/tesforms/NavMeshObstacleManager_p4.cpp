@@ -200,9 +200,7 @@ char NavMeshObstacleManager::AddObstaclesFor3DRecursive(NiAVObject* self, Struct
                     layerIndex = refObjBase->broadPhaseHandle.collisionFilterInfo;
                 BGSCollisionLayer* layer = BGSCollisionLayer_LookupByFormID(layerIndex & 0x7F);  // src: GUESS (medium)
                 if (layer && ((layer->flags) >> 2) & 1) {
-                    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                    BSNavmeshObstacleData* jobMem = (BSNavmeshObstacleData*)(((void* (*)(char* mm, unsigned long long size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)((char*)&MemoryManager_Instance_cbuffer, 0xC0, 0x10, true));  // src: GUESS (medium)
+                    BSNavmeshObstacleData* jobMem = (BSNavmeshObstacleData*)(MemoryManager::Instance().Allocate(0xC0, 0x10, true));  // src: GUESS (medium)
                     BSNavmeshObstacleData* jobSlot = jobMem;  // src: GUESS (low)
                     BSNavmeshObstacleData* job;  // src: GUESS (low)
                     if (jobMem)

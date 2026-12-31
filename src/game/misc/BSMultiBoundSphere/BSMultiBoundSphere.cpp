@@ -28,10 +28,7 @@ static_assert(sizeof(Struct_140fe5770_aPlanes) == 0x64, "Struct_140fe5770_aPlane
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418003e0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSMultiBoundShape_ctor(char* self);  // 140fe4fb0
 extern "C" void BSMultiBoundShape_CopyMembers(char* a, char* obj, char* b);  // 140fe4f80
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
@@ -66,9 +63,7 @@ BSMultiBoundSphere* BSMultiBoundSphere::CreateClone(NiCloningProcess* initArg /*
     SKD_FN(140fe5190);
     BSMultiBoundSphere* result;  // src: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSMultiBoundSphere* mem = (BSMultiBoundSphere*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        BSMultiBoundSphere* mem = (BSMultiBoundSphere*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         result = mem;
         if (mem) {
             mem->BSMultiBoundShape::Construct();

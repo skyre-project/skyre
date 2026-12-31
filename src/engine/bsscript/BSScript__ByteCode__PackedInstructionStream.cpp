@@ -34,8 +34,6 @@ static_assert(sizeof(Struct_1414a3170_dstBytes) == 0x10, "Struct_1414a3170_dstBy
 }
 extern "C" void BSScript_ByteCode_Argument_ReleaseBitStream(__int64* cursorState /* src: GUESS (low) */, unsigned int lo /* src: GUESS (low) */, unsigned int hi /* src: GUESS (low) */);  // 1414a2730
 extern "C" bool BSScript_ByteCode_PackedInstructionStream_ScanInstruction(BSScript__ByteCode__PackedInstructionStream* self, long long* st, void* fn);  // 1414a37d0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct Cursor {
     uint64_t* p;  // src: GUESS (medium) current packed word pointer
@@ -119,9 +117,7 @@ void BSScript__ByteCode__PackedInstructionStream::RemoveInstructions() {
         index = (unsigned int)cursor[1] + 8u * ((unsigned int)cursor[0] - (unsigned int)begin);
     }
     void* buffer = self->instructions;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);
+    MemoryManager::Instance().Deallocate(buffer, 0);
     self->instructions = 0;
     *(long long*)self = 0;
 }

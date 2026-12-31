@@ -24,12 +24,9 @@ struct Storage;
 
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_143210eb0;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned want);  // 14019ebc0
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool ValidatePathPrefixes(const char* p);  // 140ec0c30
 extern "C" bool BSResource_NormalizePath(const char* src, char* dst, char flag);  // 140ec1280
 extern "C" Storage* BSSystemFileStorage_ctor(Storage* self, void* a2, unsigned mode, unsigned a4);  // 140ec3260
@@ -68,9 +65,7 @@ extern "C" __int64 sub_1405ff540(char* src /* src: GUESS (medium) */, __int64 si
             return 0;
         if (!ValidatePathPrefixes(String ? String : str_Empty_19))
             return 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        obj = (Struct_1405ff540_obj*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x160, 0, false);
+        obj = (Struct_1405ff540_obj*)MemoryManager::Instance().Allocate(0x160, 0, false);
         if (obj) {
             BSSystemFileStorage_ctor((Storage*)obj, String ? String : str_Empty_19, 2, 2);
             obj->unk140 = 0;

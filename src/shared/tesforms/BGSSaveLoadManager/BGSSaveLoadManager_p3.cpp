@@ -511,12 +511,9 @@ struct SaveHeader {
 };
 
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_1420baf10;
 extern "C" float DAT_1420baf14;
 extern "C" float DAT_1420baf18;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BGSSaveLoadRequest_ctor(bgs__saveload__Request* self, int flags, int id);  // 140632b30
 extern "C" __int64 BGSSaveLoadManager_Thread_RequestTask(char* self, void* pp);  // 14062a160
 extern "C" void* bgs_saveload_LoadEntryRequest_delete(void* self, unsigned char flag);  // 14062df80
@@ -765,9 +762,7 @@ struct MissingLists {
 __forceinline void FreeBSString(BSStr& s) {
     char* p = s.data;
     if (p) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 }
 
@@ -1593,9 +1588,7 @@ __int64 BGSSaveLoadManager::QueueSaveLoadTask(unsigned int cacheKey /* src: GUES
         g_noCreationsDownloadedCallback_Run_float_2 = valY;
         BGSSaveLoadManager_DestroyMembers(state);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    allocated = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    allocated = MemoryManager::Instance().Allocate(0x18, 0, false);
     ref = allocated;
     if (allocated)
         ref = BGSSaveLoadRequest_ctor((bgs__saveload__Request*)allocated, cacheKey, 1);
@@ -1625,16 +1618,12 @@ void BGSSaveLoadManager::PostLoadEntryRequest(BGSSaveLoadFileEntry* entry /* src
             BGSSaveLoadManager_DestroyMembers(oldCache);
             operator_delete_sized(oldCache, 0x78);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* newCache = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
+        char* newCache = (char*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
         if (newCache)
             newCache = (char*)BGSSaveLoadFileEntry_ctor(newCache, entry->fileName.data, (unsigned int)entry->deviceID);
         this->pendingLoadEntry = newCache;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140625a10_request* request = (Struct_140625a10_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    Struct_140625a10_request* request = (Struct_140625a10_request*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (request) {
         BGSSaveLoadRequest_ctor((bgs__saveload__Request*)request, 0x50001000, 1);
         request->vtbl = bgs_saveload_LoadEntryRequest_vftable;
@@ -1776,9 +1765,7 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
                     if (oldRef)
                         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
                     *(void**)&this->saveLoadFile = 0;
-                    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                    MemoryManager_CleanCompactingStore((char*)&MemoryManager_Instance_cbuffer, 0);
+                    MemoryManager_CleanCompactingStore((char*)&MemoryManager::Instance(), 0);
                 }
                 break;
             case 0x50000020u:
@@ -1883,9 +1870,7 @@ void* BGSSaveLoadManager::LoadSaveFiles() {
                 pathLen = 0;
                 BSGameDataSystemUtility* dataBuf = BSGameDataSystemUtility_QInstance();  // src: GUESS (low) (buffer owner)
                 BSString_Format_c9390(pathRec, str_SData, (char*)&dataBuf->modsStagingDirectory);
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                lastResult = (TESFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x4C8, 0, 0);  // src: GUESS (low)
+                lastResult = (TESFile*)MemoryManager::Instance().Allocate(0x4C8, 0, 0);  // src: GUESS (low)
                 TESFile* loaded;  // src: GUESS (medium) (opened file object)
                 if (lastResult) {
                     const char* dirPath = str_Empty_19;  // src: GUESS (medium) (default "data/" directory)
@@ -2514,9 +2499,7 @@ BGSSaveLoadManagerEntry* BGSSaveLoadManager::FindOrAllocateEntry(char* key /* sr
             entry->sentinel = g_BSTScatterTable_ctor_26c70_data;
             Opaque_140629e70_buffer* buffer;  // src: GUESS (medium)
             if (count) {
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                buffer = (Opaque_140629e70_buffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)pow2 * 0x18, 0, false);
+                buffer = (Opaque_140629e70_buffer*)MemoryManager::Instance().Allocate((unsigned long long)pow2 * 0x18, 0, false);
             } else {
                 buffer = 0;
             }

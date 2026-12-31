@@ -56,11 +56,8 @@ void bhkNiCollisionObject_SetWorldObject(void* a, void* b);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void* sub_14107f900(void* p);
 void bhkWorldObject_UpdateCFilter(void* p);
-extern unsigned DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 extern char DAT_143337678[];
 }
 namespace {
@@ -82,8 +79,7 @@ struct Ctl {
     char d[0x48];
     __forceinline Ctl() { sub_14107f900(this); }
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
 };

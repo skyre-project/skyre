@@ -38,8 +38,6 @@ static_assert(sizeof(Struct_1403a5580_entry) == 0x18, "Struct_1403a5580_entry la
 extern "C" int TESActorBase_GetSex(TESNPC* p);  // 1403afeb0
 extern "C" unsigned long long sub_140389790(void* p, int which, int v);
 extern "C" void EmptyFunction_c8190(void*, void*);  // 1401c8190
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_1403a4af0  name: BGSRelationship::GetParentAssociationLabel  // src: FO4_PDB (order: between 1403a48c0 and 1403a4b30; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 57, here 57)
 // sub_1403a4af0 -- if the pointer at +0x20 and the one at +0x30 are both set, return
@@ -74,9 +72,7 @@ void BGSRelationship::ClearNpcEntries() {
             entry = (Struct_1403a5580_entry*)this->npc1;
         }
         // one-time init guard for the memory manager before freeing the array
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(unsigned long long*)&((Struct_1403a5580_this*)this)->capacity = 0;
         this->npc1 = 0;
         ((Struct_1403a5580_this*)this)->unk0C = 0;

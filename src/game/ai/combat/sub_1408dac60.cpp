@@ -24,7 +24,6 @@ extern "C" unsigned int PathBuilderFlight_AppendWaypoint(void* self, void* src);
 extern "C" unsigned int BSTArray_Add_f9830(void* self, void* a2, void* vec3);  // 1404f9830
 extern "C" void ReleaseRefCountedArrayElements(void* self);  // 14071c030
 extern "C" char BSTScatterTable_Insert_dd390(void* table, void* key, void* value);  // 1408dd390
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" void* BSPathingSolution_ctor(void* self);  // 1411d7270
@@ -34,8 +33,6 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept
 
 extern "C" char* DAT_143254a80;
 extern "C" float DAT_14331c458;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -44,9 +41,7 @@ struct ObjB0 {
     char pad[0xAC];
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p, size_t s) noexcept {
         operator_delete_sized(p, s);

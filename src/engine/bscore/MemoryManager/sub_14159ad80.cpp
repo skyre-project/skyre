@@ -25,25 +25,18 @@ static_assert(sizeof(Struct_14159ad80_self) == 0x188, "Struct_14159ad80_self lay
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14159ad80(Struct_14159ad80_self* self /* src: GUESS (medium) */, const Opaque_14159ad80_src* src /* src: GUESS (high) */, unsigned int size /* src: GUESS (high) */) {
     try {
         if (src) {
             size_t byteCount = size;  // src: GUESS (medium)
             if (size) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Opaque_14159ad80_buf* newBuf = (Opaque_14159ad80_buf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteCount, 0, 0);  // src: GUESS (medium)
+                Opaque_14159ad80_buf* newBuf = (Opaque_14159ad80_buf*)MemoryManager::Instance().Allocate(byteCount, 0, 0);  // src: GUESS (medium)
                 Opaque_14159ad80_buf* oldBuf = (Opaque_14159ad80_buf*)self->buffer;  // src: GUESS (medium)
                 self->buffer = newBuf;
                 if (oldBuf) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
+                    MemoryManager::Instance().Deallocate(oldBuf, 0);
                 }
                 Opaque_14159ad80_buf* buf = (Opaque_14159ad80_buf*)self->buffer;  // src: GUESS (medium)
                 if (buf) {

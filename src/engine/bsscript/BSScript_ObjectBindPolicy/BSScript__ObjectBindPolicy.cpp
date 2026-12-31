@@ -188,7 +188,6 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* srcPtr);  // 140eb104
 extern "C" void BSFixedString_assign_b11e0(void* dst, void* src);  // 140eb11e0
 struct MemoryManager;
 extern "C" void BSScript_ObjectBindPolicy_ReadString(BSMemStorage* in, void* outStr);  // 14148aba0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSScript_BoundScript_Create_98000(void* dst, void* name, unsigned v, void* tmp);  // 141498000
 extern "C" void BSTScatterTableBase_dtor_bff00(void* p);  // 1409bff00
 extern "C" void BSScript_SimpleValue_dtor(void* elem);  // 141497120
@@ -1018,8 +1017,7 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
             m.q4 = 0;
             m.d = 0;
             m.vt = g_SkyrimScript_BuildPropertyCache_data;
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            m.alloc = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+            m.alloc = MemoryManager::Instance().GetThreadScrapHeap(0);
             m.z = 0;
             if (nSub) {
                 unsigned left = nSub;
@@ -1200,14 +1198,12 @@ bool BSScript__ObjectBindPolicy::ReadString(BSMemStorage* self, uint64_t* outStr
     }
     unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
     tls_memContext = 0x18;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    ScrapHeap* mgr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+    ScrapHeap* mgr = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
     char* buffer = (char*)mgr->Allocate((u64)length + 1, 8);  // src: GUESS (medium)
     bool readOk = self->Read(length, buffer) == 0;  // src: GUESS (medium)
     buffer[length] = 0;
     BSFixedString_write(outString, buffer);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    ScrapHeap* mgr2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (low)
+    ScrapHeap* mgr2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (low)
     mgr2->Deallocate((u64)buffer);
     tls_memContext = savedTlsTag;
     return readOk;  // src: GUESS (low)
@@ -1444,10 +1440,8 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
                             entry.count = newCount;
                             if (newCount > entry.capacity) {
                                 entry.capacity = newCount;
-                                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                                 size_t bytes = (size_t)newCount * 8;
-                                void* newBuf = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+                                void* newBuf = MemoryManager::Instance().Allocate(bytes, 0, false);
                                 curPtr = newBuf;
                                 if (curCount == 1) {
                                     if (!newBuf) {
@@ -1463,9 +1457,7 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
                                 } else {
                                     crt_memcpy_s_0c240(newBuf, bytes, entry.ptr, (size_t)curCount * 8);
                                     void* oldBuf = entry.ptr;
-                                    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                                    MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+                                    MemoryManager::Instance().Deallocate(oldBuf, false);
                                 }
                             }
                             ((int**)curPtr)[curCount] = *sSlot;

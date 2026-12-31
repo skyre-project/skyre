@@ -5,8 +5,6 @@
 #include "global_names.h"  // global names
 
 extern "C" void EmptyFunction_14a20(void*, void*) throw(...);  // 140314a20
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ScatterEntry1403142b0 {
@@ -26,9 +24,7 @@ struct ScatterTable1403142b0 {
     void ReleaseEntries() {
         ScatterEntry1403142b0* storage = entries;
         // one-time init of the allocator before freeing the array
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
     // destroy the occupied entries and optionally free the entry array
     void ClearEach(bool releaseStorage) {

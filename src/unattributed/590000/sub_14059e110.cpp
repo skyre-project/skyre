@@ -18,16 +18,11 @@ struct Struct_14059e110_header {
 };
 static_assert(sizeof(Struct_14059e110_header) == 0x10, "Struct_14059e110_header layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 extern "C" __declspec(dllimport) int rand(void);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* sub_14059e110(int w /* src: GUESS (medium) */, int h /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14059e110_header* header = (Struct_14059e110_header*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) header block
+    Struct_14059e110_header* header = (Struct_14059e110_header*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) header block
     s64 i = 0;  // src: GUESS (medium) byte index for fill loop
     if (header) {
         header->buffer = 0;
@@ -35,9 +30,7 @@ extern "C" void* sub_14059e110(int w /* src: GUESS (medium) */, int h /* src: GU
         header->height = h;
         int size = 4 * h * w;  // src: GUESS (medium) byte count, 4 bytes per pixel
         if (size > 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            header->buffer = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)(long long)size, 0, 0);  // src: GUESS (low)
+            header->buffer = MemoryManager::Instance().Allocate((unsigned long long)(long long)size, 0, 0);  // src: GUESS (low)
             if (size > 0LL) {
                 do {
                     *((char*)header->buffer + i) = rand();

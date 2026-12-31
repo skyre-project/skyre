@@ -37,12 +37,9 @@ struct Struct_141617af0_queue {
 static_assert(sizeof(Struct_141617af0_queue) == 0x18, "Struct_141617af0_queue layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* UI_DialogYesNo_InitChildWidgets(void* obj, void* a, void* b, void* c, void* d);  // 1415e8080
 extern "C" void* std_vector_EmplaceReallocate_2f9c0(void* vec, void* pos, void* item);  // 14012f9c0
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_14369acb8;
 extern "C" char DAT_141b59938[];
 extern "C" char DAT_141b5c690[];
@@ -51,9 +48,7 @@ extern "C" char DAT_141b5c690[];
 extern "C" void* sub_141617af0(char* archive /* src: GUESS (low) */, void* anchor /* src: GUESS (low) */, Struct_141617af0_holderA* holderB /* src: GUESS (low) */, Struct_141617af0_holderA* holderA /* src: GUESS (low) */) {
     (void)archive;
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        UI_DialogYesNo* dialog = (UI_DialogYesNo*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, false);  // src: GUESS (medium)
+        UI_DialogYesNo* dialog = (UI_DialogYesNo*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
         if (dialog) {
             dialog->UI_Dialog::Construct();
             *(void**)dialog = UI_DialogYesNo_vftable;

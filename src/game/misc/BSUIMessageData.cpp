@@ -6,8 +6,6 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141915648[];
 extern "C" char DAT_1418eec18[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
@@ -20,9 +18,7 @@ BSUIMessageData* BSUIMessageData::DeletingDtor(unsigned int flags /* src: GUESS 
     if (str) {
         char* heapData = (char*)*str;  // src: GUESS (low)
         if (heapData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(heapData, false);
+            MemoryManager::Instance().Deallocate(heapData, false);
             *str = 0;
         }
         ((void (*)(void*, unsigned))operator_delete_sized)(str, 0x10);

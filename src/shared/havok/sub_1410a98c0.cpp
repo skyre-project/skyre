@@ -50,14 +50,11 @@ extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" __m128 DAT_141829440;
 extern "C" float DAT_141a838f0;
 extern "C" void** DAT_1420bce08;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" long long hkArrayPair_Free(char* p);  // 140aaa250
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" void* bhkCompressedMeshShapeData_ctor(void* p);  // 1410a7c20
@@ -142,10 +139,7 @@ struct TargetObj {
     char pad2[0x100 - 0x90 - sizeof(ArrData)];
 
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0x10, true);
+        return MemoryManager::Instance().Allocate(0x100, 0x10, true);
     }
     static void operator delete(void*, size_t) noexcept {}
 

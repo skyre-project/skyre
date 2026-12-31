@@ -38,7 +38,6 @@ extern "C" void BSTArrayBase_dtor_086e0(void* self);  // 1404086e0
 extern "C" void BSTEventSource_SendEvent_09240(void* src, void* evt);  // 140409240
 extern "C" void ScriptEventSourceHolder_SendTriggerLeaveEvent(void* self, char** a2, char** a3);  // 140409900
 extern "C" __int64 Actor_HandleMustStopTrigger(__int64 self);  // 1406d70b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -51,8 +50,6 @@ extern "C" __int64 DAT_14219d6a8;
 extern "C" char DAT_14219dde1;
 extern "C" int DAT_14219deb8;
 extern "C" __int64 DAT_1431df300;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace trigger_update {
 
@@ -118,9 +115,7 @@ struct Visitors {  // TriggerEntry::RefList; src: LE_MAP (the name)
                 data[i++].isStillThere = false;
                 continue;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Event* const event = (Event*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Event), 0, false);
+            Event* const event = (Event*)MemoryManager::Instance().Allocate(sizeof(Event), 0, false);
             event->kind = Event::kLeave;
             event->visitor = data[i].formID;
             events.Add(event);

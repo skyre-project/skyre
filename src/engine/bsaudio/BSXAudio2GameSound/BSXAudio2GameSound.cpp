@@ -228,8 +228,6 @@ extern "C" char DAT_141a21110[];
 extern "C" char DAT_141a211e0[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_143273b28;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* BSXAudio2Audio_ReleaseSourceVoice(BSXAudio2Audio* self, BSXAudio2GameSound* sound);  // 140cd7a60
 extern "C" unsigned BSXAudio2_FreeBlock(char* item);  // 140cdc470
 extern "C" void BSGameSound_dtor_d57b0(BSGameSound* self);  // 140cd57b0
@@ -242,7 +240,6 @@ extern "C" char byte_1420cc908;
 extern "C" char DAT_141a21218[];
 extern "C" unsigned long long BSGameSound_OpenResult(BSGameSound* self, unsigned char on);  // 140cd53d0
 extern "C" void* BSFixedString_QEmptyString(void);  // 140cdb420
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char BSXAudio2DataSrc_DoQueuedSyncOpen(void* obj, void* out);  // 140cdb780
 extern "C" void DebugPrint_Stripped_c9850(int a, const char* b, ...);  // 1401c9850
 namespace {
@@ -291,10 +288,7 @@ struct TagScope_140cd9790 {
 struct FloatElem {
     float v;
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 }
@@ -408,10 +402,7 @@ struct GameSound : BaseSound {
         }
 
         void* v8 = field_130;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(v8, false);
+        MemoryManager::Instance().Deallocate(v8, false);
 
         for (int i = 0; i < 2; ++i) {
             if (arr_210[i]) {
@@ -533,9 +524,7 @@ void BSXAudio2GameSound::Destruct() {
             ((PolymorphicObject*)o)->DeletingDtor(1);
     }
     Opaque_140cd90c0_q* q = (Opaque_140cd90c0_q*)voice->dspSettings.pMatrixCoefficients;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(q, false);
+    MemoryManager::Instance().Deallocate(q, false);
     QW* packetSlot = (QW*)&voice->streamPackets[0];
     int n = 2;
     do {
@@ -560,9 +549,7 @@ unsigned long long BSXAudio2GameSound::SyncOpen_140cd9220() {
     TagScope tag((int*)&tls->memContext, 0x2C);  // src: GUESS (low) (restores the tag slot on exit)
     unsigned char playFlag = 0;  // src: GUESS (low) (passed as 'on' to sub_140cd53d0)
     this->flags |= 0x1000u;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSXAudio2DataSrc* newSrc = (BSXAudio2DataSrc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC0, 0, 0);  // src: GUESS (medium) (new data source from MemoryManager)
+    BSXAudio2DataSrc* newSrc = (BSXAudio2DataSrc*)MemoryManager::Instance().Allocate(0xC0, 0, 0);  // src: GUESS (medium) (new data source from MemoryManager)
     if (newSrc)
         newSrc = newSrc->Construct();
     BSXAudio2DataSrc* oldSrc = this->src;  // src: GUESS (low)
@@ -594,10 +581,8 @@ unsigned int BSXAudio2GameSound::StartAsyncOpen_140cd9380() {
     TagScope_140cd9380 tag((int*)&tls->memContext);  // src: GUESS (medium) (scoped tag written at TLS+0x768)
     unsigned char linked = 0;  // src: GUESS (medium) (return flag, set when handle is linked)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    BSXAudio2DataSrc* newSrc = (BSXAudio2DataSrc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC0, 0, false);  // src: GUESS (medium) (new handle for +0xD0)
+    BSXAudio2DataSrc* newSrc = (BSXAudio2DataSrc*)MemoryManager::Instance().Allocate(0xC0, 0, false);  // src: GUESS (medium) (new handle for +0xD0)
     if (newSrc)
         newSrc = newSrc->Construct();
 
@@ -680,9 +665,7 @@ unsigned long long BSXAudio2GameSound::HandleExternalOpen_140cd95f0() {
     if (requestHandle) {
         openResult = requestHandle->Request((BSResource__ID*)&this->resourceID, &sourceInfo);
         if (!openResult) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            BSXAudio2DataSrc* mmBlock = (BSXAudio2DataSrc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC0, 0, false);  // src: GUESS (low)
+            BSXAudio2DataSrc* mmBlock = (BSXAudio2DataSrc*)MemoryManager::Instance().Allocate(0xC0, 0, false);  // src: GUESS (low)
             if (mmBlock)
                 newSrc = mmBlock->Construct();
             BSXAudio2DataSrc* oldSrc = this->src;  // src: GUESS (medium)

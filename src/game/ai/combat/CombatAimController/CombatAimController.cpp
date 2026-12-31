@@ -67,9 +67,6 @@ struct HandlePair {
     char* ptr;
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_SaveGame();  // 140854f80
@@ -262,9 +259,7 @@ void* CombatAimController::Copy() {
     CombatAimController* alloc;  // src: GUESS (medium) raw memory block for the copy
     CombatAimController* result;  // src: GUESS (medium) returned object, nulled on allocation failure
     CombatController* link;  // src: GUESS (low) pointer read from copy+0x28, passed to sub_140562800
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    alloc = (CombatAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+    alloc = (CombatAimController*)MemoryManager::Instance().Allocate(0x48, 0, 0);
     result = alloc;
     if (alloc) {
         alloc->_refCount = 0;

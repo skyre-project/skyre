@@ -35,13 +35,10 @@ struct TagScope {
 }
 
 // memory manager singleton + lazy init
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/MovementAvoidanceManager.h"
 struct MovementAvoidanceManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 // thread base-class object (0x50 bytes; running flag at +0x48)
 extern "C" void BSThread_ctor(void* thr);  // 140ce3fa0
@@ -148,9 +145,7 @@ struct ThreadObj {
 
 extern "C" char sub_140653b40(void) {
     // VM init worker thread
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSThread* vmThread = (BSThread*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (confidence: medium) (read off the code: vmThread -> BSThread)
+    BSThread* vmThread = (BSThread*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (confidence: medium) (read off the code: vmThread -> BSThread)
     if (vmThread) {
         vmThread->Construct();
         *(void**)vmThread = VMInitThread_vftable;

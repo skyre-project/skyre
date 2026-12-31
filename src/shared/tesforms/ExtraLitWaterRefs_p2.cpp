@@ -202,9 +202,7 @@ unsigned long long* ExtraLitWaterRefs::AddReference(u64 key /* src: GUESS (mediu
 LABEL_4:
     if (key) {
         if (head->reference) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            unsigned long long* node = (unsigned long long*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+            unsigned long long* node = (unsigned long long*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
             Struct_140184890_newNode* newNode = (Struct_140184890_newNode*)node;  // src: GUESS (medium)
             if (node) {
                 *node = head->reference;

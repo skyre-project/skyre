@@ -24,12 +24,9 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 extern "C" void TaskQueueInterface_QueueActorStartCombat(void* queue /* src: GUESS (low) */, TESObjectREFR* actor /* src: GUESS (low) */, TESObjectREFR* target /* src: GUESS (low) */);  // 140668eb0
 extern "C" bool Actor_IsinDialogue(Actor* self);  // 1406a15e0
 extern "C" void SkyrimScript_LogFormError(const TESForm* item /* src: GUESS (low) */, const void* message /* src: GUESS (low) */, BSScript__IVirtualMachine* obj /* src: GUESS (low) */, int stackId /* src: GUESS (low) */, unsigned int severity /* src: GUESS (low) */);  // 1409cf6e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char* DAT_1431df300;
 extern "C" char* DAT_143242650;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct BSString {
@@ -43,10 +40,8 @@ struct BSString {
         cap = 0;
         if (str) {
             unsigned int slen = 0x15;  // src: GUESS (low)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             unsigned int allocSize = 0x16;  // src: GUESS (low)
-            char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x16, 0, false);  // src: GUESS (low)
+            char* buf = (char*)MemoryManager::Instance().Allocate(0x16, 0, false);  // src: GUESS (low)
             data = buf;
             uint16_t allocCap = buf != nullptr ? 0x16 : 0;  // src: GUESS (low)
             cap = allocCap;
@@ -75,9 +70,7 @@ struct BSString {
 
     __forceinline ~BSString() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
 };

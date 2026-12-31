@@ -32,7 +32,6 @@ extern "C" char DAT_1418eec28[];
 extern "C" void BGSSaveLoadManager_Thread_RequestTask(void* self, void* a2);  // 14062a160
 extern "C" void* bgs_saveload_LoadRequest_ctor(void* self, void** srcPtr, int a3, bool a4, bool a5);  // 14062b950
 extern "C" unsigned char sub_140a69f30(char* a1, char* srcArr);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char* DAT_1421a36f8;
@@ -45,8 +44,6 @@ extern "C" unsigned int DAT_14322ffe8;
 extern "C" void* DAT_14322fff0;
 extern "C" unsigned int DAT_143230000;
 extern "C" Main* DAT_143230530;  // class: Main (te: singleton (methods retail calls on it + heap scan))
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct TaskObj {
@@ -56,9 +53,7 @@ struct TaskObj {
     char pad[0x18];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}

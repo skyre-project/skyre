@@ -474,8 +474,6 @@ extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5
 extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* MersenneTwister_ctor(char* rng);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
@@ -521,8 +519,6 @@ extern "C" char DAT_143258a18[];
 extern "C" float DAT_14327560c;
 extern "C" unsigned int DAT_143275610;
 extern "C" char* DAT_14331f570;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143258660;
 extern "C" char* DAT_143258668;
 extern "C" char* DAT_143258670;
@@ -584,9 +580,7 @@ inline void requestClose(char* self) {
 
 inline void freeStr(char* data) {
     if (data) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 
@@ -1493,7 +1487,6 @@ static_assert(offsetof(FullVisitor, vec) == 0x74, "builder up axis (retail rbp-0
 struct ScrapArray;
 extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void** container);  // 14093b930
 extern "C" void UpdateStarText_ctor(void* self, void* a2, void* a3);  // 140981940
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" __int64 GFxMovieView_Invoke(char* self, void* pmethodName, char* methodArgFmt, ...);  // 140d00200
@@ -1522,10 +1515,7 @@ struct UpdateStarText {
         vtbl = vtbl_141980358;
         for (unsigned int j = 0; j < scrap_size; ++j) {  // src: GUESS (medium)
             uint64_t* data = scrap_data;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate(data[j]);
         }
         void* refObj = ref_obj;  // src: GUESS (medium)
@@ -2056,10 +2046,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
                     Opaque_140978580_v15* data = (Opaque_140978580_v15*)resetText.data;
                     if (data) {
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, data, false);
+                        MemoryManager::Instance().Deallocate(data, false);
                     }
                 }
                 StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], moveX, moveY);
@@ -2315,10 +2302,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
                 Opaque_140978580_v47* data = (Opaque_140978580_v47*)perkPromptText.data;
                 if (data) {
-                    if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, data, false);
+                    MemoryManager::Instance().Deallocate(data, false);
                 }
             }
         }

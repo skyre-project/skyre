@@ -85,19 +85,14 @@ struct Struct_140f09490_bucket {
 static_assert(sizeof(Struct_140f09490_bucket) == 0x18, "Struct_140f09490_bucket layout");
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" long long NiSkinInstance_PostCopy(NiSkinInstance* self, NiSkinInstance* clone, NiCloningProcess* cloneMap);  // 140f0a290
 extern "C" NiSkinInstance* NiSkinInstance_Create(void* self);  // 140f0a690
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Node {
     char pad[0x88];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Node() {
@@ -160,8 +155,7 @@ struct TagScope {
     ~TagScope() { tls_memContext = old; }
 };
 static __forceinline void* MMAlloc(unsigned long long size /* src: GUESS (medium) */) {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 }
 struct NiSkinPartition;
@@ -675,9 +669,7 @@ NiSkinInstance* NiSkinInstance::CreateAllocated() {
     // per-thread slot at +0x768 holds the allocation tag
     int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8) + 0x768);  // src: GUESS (medium)
     TagScope_140f0a4a0 tag(tagSlot);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiSkinInstance* instance = (NiSkinInstance*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x88u, 0, 0);  // src: GUESS (medium)
+    NiSkinInstance* instance = (NiSkinInstance*)MemoryManager::Instance().Allocate(0x88u, 0, 0);  // src: GUESS (medium)
     if (instance)
         instance = instance->Create();  // src: GUESS (low)
     return instance;  // src: GUESS (low)

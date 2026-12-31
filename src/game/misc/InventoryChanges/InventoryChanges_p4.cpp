@@ -18,12 +18,9 @@ static_assert(sizeof(Struct_140232ac0_isFlagged_obj) == 0x20, "Struct_140232ac0_
 
 extern "C" {
 struct MemoryManager;
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void* InventoryEntryData_ctor(void*, void*, int);
 void BSReadWriteLock_LockForRead(void*);
 void BSReadWriteLock_UnlockForRead(void*);
@@ -39,8 +36,7 @@ struct Form {
     unsigned flag22 : 1;
 };
 __forceinline void* mmAlloc(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 struct Node {
     void* item;

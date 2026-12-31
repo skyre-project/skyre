@@ -58,9 +58,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_141828f00[];
 extern "C" int DAT_143337978;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* bhkSphereShape_ctor_89e70(Struct_141089e70* p);
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -73,7 +70,6 @@ struct TagScope {
 };
 }
 typedef uint64_t u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConvexShape_GetCinfo(bhkRefObject* self, void* rec);  // 141083d00
 extern "C" float DAT_1433378e4;
 namespace {
@@ -177,9 +173,7 @@ void* bhkSphereShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(141089a50);
     unsigned int* tagSlot = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) (TLS tag field at +0x768)
     TagScope tag(tagSlot);  // src: GUESS (medium) (RAII tag set and restore)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_141089e70* allocated = (Struct_141089e70*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) (raw allocation before init)
+    Struct_141089e70* allocated = (Struct_141089e70*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (raw allocation before init)
     bhkSphereShape* obj;  // src: GUESS (medium) (result of the init helper, or null) [retyped obj -> bhkSphereShape: GUESS (confidence: medium), read off the code]
     if (allocated)
         obj = (bhkSphereShape*)bhkSphereShape_ctor_89e70(allocated);  // src: GUESS (low)
@@ -211,9 +205,7 @@ bhkSerializable* bhkSphereShape::GetOrCreateSerializable(bool* outCreated /* src
     bhkSerializable* serializable = this->serializable;
     *outCreated = (serializable == 0);
     if (!serializable) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         int* rec = (int*)heap->Allocate(8, 16);  // src: GUESS (medium)
         *rec = 0;
         ((float*)rec)[1] = g_bhkConvexVerticesShape_Create_af070_float;
@@ -234,9 +226,7 @@ void bhkSphereShape::ReleaseSerializable(char flag /* src: GUESS (medium) */) {
     if (flag) {
         u64 serial = (u64)this->serializable;  // src: GUESS (medium) -- serializable handle at +0x18
         if (serial) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate(serial);
             this->serializable = nullptr;
         }
@@ -316,9 +306,7 @@ bhkRefObject* bhkSphereShape::Construct_140804730(float value /* src: GUESS (low
 bhkSphereShape* bhkSphereShape::Create_1410899b0() {
     SKD_FN(1410899b0);
     TagScope_1410899b0 g;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkSphereShape* object = (bhkSphereShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28u, 0, 0);  // src: GUESS (medium) (raw allocation later handed to the constructor)
+    bhkSphereShape* object = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28u, 0, 0);  // src: GUESS (medium) (raw allocation later handed to the constructor)
     if (object)
         object = object->Construct();  // src: GUESS (low)
     return object;  // src: GUESS (low)

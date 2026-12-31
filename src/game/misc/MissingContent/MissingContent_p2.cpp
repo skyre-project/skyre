@@ -111,7 +111,6 @@ extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);  // 14012af60
 extern "C" void sub_140144a70(char* a, bool b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void operator_delete_sized(void* p, size_t n);  // 1415a743c
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
@@ -121,8 +120,6 @@ extern "C" Text* UI_Text_ctor_f4e80(Text* self, UI_element* parent, Str_141621fb
 extern "C" void UIComponent_SetLabelText(UI_Text* self, const char* s);  // 1415f54c0
 extern "C" void MissingContent_PopulateList();  // 141621a00
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 extern "C" char vtbl_141b5ba10[];
 extern "C" const float DAT_141b5beb4;
@@ -135,10 +132,7 @@ extern "C" const __m128 DAT_141b5c6d0;
 extern "C" const __m128 DAT_141b5c720;
 namespace {
 __forceinline void* mm_alloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct StrGuard {

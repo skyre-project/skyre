@@ -16,12 +16,9 @@ extern "C" char DAT_141a60160[];
 extern "C" void NiMeshParticleSystem_ClearParticleList(void* p);  // 140f9ea90
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 struct NiCloningProcess;
 extern "C" void* vtbl_141a60160[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" long long NiParticleSystem_CopyMembers(NiParticleSystem* src, void* dst, NiCloningProcess* a3);
 // 140f99cb0
 namespace {
@@ -43,10 +40,7 @@ struct BSStripParticleSystem_140f9fa70 {
     char pad2[0x47];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*) {}
@@ -119,10 +113,8 @@ NiParticleSystem* BSStripParticleSystem::CreateObject() {
     SKD_FN(140f9fbb0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];
     TagScope_140f9fbb0 tag((unsigned*)&tls->memContext, 0x42);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     NiParticleSystem* result = nullptr;
-    BSStripParticleSystem* p = (BSStripParticleSystem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, false);
+    BSStripParticleSystem* p = (BSStripParticleSystem*)MemoryManager::Instance().Allocate(0x198, 0, false);
     if (p) {
         NiParticleSystem_ctor((NiParticleSystem*)p);
         *(void**)p = BSStripParticleSystem_vftable;
@@ -138,10 +130,8 @@ NiParticleSystem* BSStripParticleSystem::CreateObject() {
 char* BSStripParticleSystem::Create() {
     SKD_FN(140f9fcb0);
     TagScope_140f9fcb0 t(0x42);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     char* r = nullptr;
-    BSStripParticleSystem* newObj = (BSStripParticleSystem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198ULL, 0, false);  // src: GUESS (confidence: medium)
+    BSStripParticleSystem* newObj = (BSStripParticleSystem*)MemoryManager::Instance().Allocate(0x198ULL, 0, false);  // src: GUESS (confidence: medium)
     if (newObj) {
         NiParticleSystem_ctor((NiParticleSystem*)newObj);
         *(char**)newObj = BSStripParticleSystem_vftable;

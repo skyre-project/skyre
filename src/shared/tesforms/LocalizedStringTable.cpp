@@ -124,13 +124,10 @@ extern "C" int crt_sprintf_s_18990(char* buf, unsigned long long cap, const char
 extern "C" void BSFixedString_ctor_b1040(void* dst, void* src);
 extern "C" void BSFixedString_write(void* dst, const char* s);
 extern "C" unsigned BSResource_OpenFileAtLocation(const char* path, void** stream, int a, int b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" void BSResource_ArchiveStream_Close(void* stream);
 extern "C" void sub_140210500(unsigned index, void* dir, unsigned count);
 extern "C" const char* DAT_142079538;
 extern "C" const char* DAT_1420779f0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Buf_14020e730 {
     void* p;
@@ -276,8 +273,7 @@ Struct_14020e730* LocalizedStringTable::Construct_14020e730(const char* name /* 
             ((TellFn)((const BSResource__Stream_vtbl*)(VT(*streamSlot)))->DoSeek)(*streamSlot, 0, 1, &pos);  // class: GUESS (confidence: medium) (read, not recorded)
             this->count = pos;
             if (cache) {
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Opaque_14020e730_blob* blob = (Opaque_14020e730_blob*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, dataSize, 0, 0);  // src: GUESS (medium)
+                Opaque_14020e730_blob* blob = (Opaque_14020e730_blob*)MemoryManager::Instance().Allocate(dataSize, 0, 0);  // src: GUESS (medium)
                 if (dirOk && readable((Struct_14020e730_readable_s*)*streamSlot) &&
                     ((ReadFn)((const BSResource__Stream_vtbl*)(VT(*streamSlot)))->DoRead)(*streamSlot, blob, dataSize, &got) == 0 && got == dataSize)  // class: GUESS (confidence: medium) (read, not recorded)
                     this->stringData = blob;

@@ -46,12 +46,9 @@ struct Rect {
 };
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" UI_Text3* UI_Text3_ctor(UI_Text3* self, void* a2, Str s, void* a4, const Rect* r);  // 1415e8bd0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141b5c180[];
 extern "C" char DAT_141b5c6b0[];
@@ -60,9 +57,7 @@ extern "C" float DAT_141b5bec4;
 extern "C" long long* sub_1415f5fa0(s64* out /* src: GUESS (medium) */) {
     Rect rect;  // src: GUESS (low)
     // one-time init of the memory manager (state 2 = ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_Text3* obj = (UI_Text3*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF8, 0, false);  // src: GUESS (medium)
+    UI_Text3* obj = (UI_Text3*)MemoryManager::Instance().Allocate(0xF8, 0, false);  // src: GUESS (medium)
     UI_Text3* record;  // src: GUESS (medium)
     if (obj) {
         Str initStr;  // src: GUESS (low)

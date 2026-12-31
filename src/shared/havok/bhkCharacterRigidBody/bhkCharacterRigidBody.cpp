@@ -88,9 +88,6 @@ extern "C" int DAT_1433399a8;
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkSerializable_CopyMembers(bhkSerializable* a, void* b, void* c);  // 141082860
@@ -107,7 +104,6 @@ extern "C" char DAT_1419fa2a8[];
 extern "C" char DAT_141a899b8[];
 extern "C" char DAT_141865b90[];
 extern "C" char DAT_1419ba510[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 namespace {
 // Sets a per-thread tag for the duration of the cinfo build and restores it on exit.
 struct TagScope_1410df200 {
@@ -205,10 +201,8 @@ NiObject* bhkCharacterRigidBody::CreateClone(void* cloning /* src: GUESS (high) 
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     int* tlsSlot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tlsSlot);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkCharacterRigidBody* result;  // src: GUESS (medium)
-    bhkCharacterRigidBody* instance = (bhkCharacterRigidBody*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    bhkCharacterRigidBody* instance = (bhkCharacterRigidBody*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (instance) {
         instance->Construct();
         ((void**)instance)[3] = 0;
@@ -236,9 +230,7 @@ long long bhkCharacterRigidBody::CreateCinfo(bool* out /* src: GUESS (medium) */
     if (r) {
         result = r;
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         u64* block = heap->Allocate(0x80, 0x10);  // src: GUESS (medium)
         if (block) {
             Struct_1410df200_p* p = (Struct_1410df200_p*)block;  // src: GUESS (low)
@@ -283,9 +275,7 @@ void bhkCharacterRigidBody::KillCinfo(char release /* src: GUESS (medium) */) {
         if (obj) {
             char* owner = obj - 0x80;  // src: GUESS (low)
             ((PolymorphicObject*)owner)->DeletingDtor(0);
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate((unsigned long long)owner);
             self->serializable = nullptr;
         }
@@ -343,9 +333,7 @@ bhkCharacterRigidBody* bhkCharacterRigidBody::Create_1410defd0() {
     int* slot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_1410defd0 scope(slot);
     bhkCharacterRigidBody* obj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkCharacterRigidBody* alloc = (bhkCharacterRigidBody*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    bhkCharacterRigidBody* alloc = (bhkCharacterRigidBody*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     obj = alloc;
     if (alloc) {
         obj->Construct();

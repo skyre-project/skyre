@@ -7,8 +7,6 @@
 #include <string.h>
 #include <new>
 #include "types/BSResource___A0xaea03715__DefaultLocationData.h"
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14331c370;
 extern "C" char vtbl_141a45588[];
 #include <stdint.h>
@@ -16,7 +14,6 @@ extern "C" char vtbl_141a45588[];
 struct BSResource__CacheDrive;
 struct MemoryManager;
 extern "C" char vtbl_1417ff6e0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned short SplitPathAtLastSeparator(void* path, void* a, void* b);  // 140ec0f70
 extern "C" int BSResource_EnsureTrailingBackslash(void* path, int size);  // 140ec4f00
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
@@ -34,8 +31,7 @@ struct PathPart {
 };
 struct Loc {
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p) {}
     void* vt;
@@ -54,8 +50,7 @@ struct Loc {
 };
 struct Drive {
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p) {}
     char d[0x30];

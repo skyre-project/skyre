@@ -60,8 +60,6 @@ struct StackTransform {
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 struct NiBlendInterpolator;
 namespace {
@@ -73,7 +71,6 @@ struct Struct_140f6cf00_a1 {
 static_assert(sizeof(Struct_140f6cf00_a1) == 0x4C, "Struct_140f6cf00_a1 layout");
 }
 extern "C" void* vtbl_141a55b70[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" long long NiBlendInterpolator_CopyMembers(NiBlendInterpolator* self, NiBlendInterpolator* a2, void* a3);
 extern "C" NiBlendInterpolator* NiBlendInterpolator_ctor_5ccf0(NiBlendInterpolator* self);
 // 140f5ccf0
@@ -95,10 +92,7 @@ struct BSBlendTreadTransfInterpolator_140f6cf00 {
     unsigned int field48;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}
@@ -320,9 +314,7 @@ BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::Create() {
     SKD_FN(140f6ce40);
     try {
         TagScope_140f6ce40 scope(0x3f);
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BSBlendTreadTransfInterpolator* interp = (BSBlendTreadTransfInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+        BSBlendTreadTransfInterpolator* interp = (BSBlendTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (interp) {
             interp->Construct_140f5ccf0();  // src: GUESS (low)
             *(void**)interp = BSBlendTreadTransfInterpolator_vftable;  // vtable pointer
@@ -341,9 +333,7 @@ BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::Create_140f6d650
     SKD_FN(140f6d650);
     try {
         TagScope_140f6d650 scope(0x3f);
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BSBlendTreadTransfInterpolator* interp = (BSBlendTreadTransfInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+        BSBlendTreadTransfInterpolator* interp = (BSBlendTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (interp) {
             interp->Construct_140f5ccf0();  // src: GUESS (low)
             (*(void**)interp) = BSBlendTreadTransfInterpolator_vftable;

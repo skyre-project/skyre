@@ -30,10 +30,7 @@ extern "C" char DAT_141a8bb98[];
 extern "C" void bhkSerializable_Kill(bhkSerializable* self);  // 141082b90
 extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self) throw(...);  // 141083bd0
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1433378e4;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 namespace {
 __forceinline char* tlsBase() {
     char** arr = (char**)__readgsqword(0x58);
@@ -71,7 +68,6 @@ extern "C" int DAT_1433378e0;
 extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141827e28[];
 extern "C" char DAT_141827fe0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope_1410ac550 {
@@ -117,10 +113,8 @@ void* bhkConvexSweepShape::GetOrCreateSerializable(bool* wasNull /* src: GUESS (
     if (this->serializable) {
         result = this->serializable;
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap (per known-names list)
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         // ScrapHeap::Allocate (per known-names list)
         Struct_1410ac640_record* record = (Struct_1410ac640_record*)heap->Allocate(0x18, 0x10);  // src: GUESS (medium)
         record->unk00 = 0;
@@ -142,9 +136,7 @@ void bhkConvexSweepShape::KillCinfo(bool freeRecord /* src: GUESS (high) */) {
     if (freeRecord) {
         bhkSerializable* serializablePtr = this->serializable;  // src: GUESS (medium)
         if (serializablePtr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate((unsigned long long)serializablePtr);
             this->serializable = nullptr;
         }
@@ -184,9 +176,7 @@ bhkConvexSweepShape* bhkConvexSweepShape::DeletingDtor(unsigned int flags /* src
 bhkConvexSweepShape* bhkConvexSweepShape::Create_1410ac550() {
     SKD_FN(1410ac550);
     TagScope_1410ac550 g((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x35);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConvexSweepShape* obj = (bhkConvexSweepShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkConvexSweepShape* obj = (bhkConvexSweepShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         obj->serializable = 0;

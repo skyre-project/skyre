@@ -18,7 +18,6 @@ extern "C" unsigned int stbi_get16be_79830(char* a1);  // 140579830
 extern "C" int ParseZlibStream(void* zstate, int parse_header);  // 14057ab40
 extern "C" long long sub_14057ae50(char* self);
 extern "C" void BufferedStream_Skip_7aec0(char* s, int n);  // 14057aec0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" unsigned char DAT_1420b4188[];
 extern "C" char DAT_1420b41b8;
@@ -28,8 +27,6 @@ extern "C" char DAT_1420b41bb;
 extern "C" const char* DAT_1432049e0;
 extern "C" int DAT_1432049e8;
 extern "C" int DAT_1432049ec;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -105,16 +102,12 @@ static __forceinline int err(const char* str) {
 
 // sub_140cde250 = MemoryManager::GetThreadScrapHeap (alloc); the once-flag guards lazy init.
 static __forceinline void* mm_alloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 // sub_140cde6a0 = MemoryManager::Deallocate.
 static __forceinline void mm_free(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 static __forceinline char* zlib_decode_malloc_guesssize_headerflag(const char* buffer, int len, int initial_size, int* outlen, int parse_header) {

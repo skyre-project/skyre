@@ -42,9 +42,6 @@ struct Struct_141281400_a3 {
 static_assert(sizeof(Struct_141281400_a3) == 0x40, "Struct_141281400_a3 layout");
 }
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_function_Reset_move_85900(void* dst, void* src);  // 141285900
 extern "C" void std_shared_ptr_ctor_80eb0(void* out, void* p);  // 141280eb0
 
@@ -117,10 +114,8 @@ LABEL_15:
     }
     {
         unsigned long long size = platform[3];
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         {
-            void* allocBlock = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+            void* allocBlock = MemoryManager::Instance().Allocate(size, 0, false);
             Struct_141281400_v15* newBlock;
             volatile long* useCount;
             callbackPair[0] = 0;

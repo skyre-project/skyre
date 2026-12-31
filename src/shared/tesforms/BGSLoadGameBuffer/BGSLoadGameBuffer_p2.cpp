@@ -179,8 +179,7 @@ char* BGSLoadGameBuffer::ReadString(char* out /* src: GUESS (medium) (written as
         TagScope_140637b30 scope(0x5b);  // src: GUESS (medium) (alloc tag scope for MemoryManager)
         if (!out) {
             unsigned long long n = (unsigned)len + 1;  // src: GUESS (high) (len plus NUL)
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            out = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);  // MemoryManager::GetThreadScrapHeap
+            out = (char*)MemoryManager::Instance().Allocate(n, 0, 0);  // MemoryManager::GetThreadScrapHeap
         }
         memcpy(out, ((char*)this->buffer) + this->bufferPosition, len);
         this->bufferPosition += len;

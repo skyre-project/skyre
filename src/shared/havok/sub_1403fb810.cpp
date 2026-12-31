@@ -5,13 +5,10 @@
 #include <intrin.h>
 #include "skd_ints.h"
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl sub_1403fb380(void* p);
 extern "C" void __cdecl ReleaseRefCountedSlot_b5ff0(void* p);  // 1402b5ff0
@@ -23,9 +20,7 @@ extern "C" unsigned long long* sub_1403fb810(unsigned int count /* src: GUESS (h
     if (hi) byteSize = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
     u64 totalSize = byteSize + 8;  // +8 for the count header
     if (totalSize < byteSize) totalSize = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time memory manager init
-    unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, totalSize, 0, 0);  // src: GUESS (medium) allocated block
+    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(totalSize, 0, 0);  // src: GUESS (medium) allocated block
     if (!block)
         return nullptr;
     *block = count64;  // store element count at +0

@@ -22,15 +22,12 @@ struct Struct_140a34c40_functor {
 static_assert(sizeof(Struct_140a34c40_functor) == 0x20, "Struct_140a34c40_functor layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419a3be0[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" SkyrimVM* DAT_1421a36e0;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct RefGuard {
@@ -46,9 +43,7 @@ struct RefGuard {
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_140a34c40(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, int param /* src: GUESS (low) */, TESFaction* source /* src: GUESS (low) */, bool flagA /* src: GUESS (low) */, bool flagB /* src: GUESS (low) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a34c40_functor* functor = (Struct_140a34c40_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ull, 0u, false);  // src: GUESS (medium)
+    Struct_140a34c40_functor* functor = (Struct_140a34c40_functor*)MemoryManager::Instance().Allocate(0x20ull, 0u, false);  // src: GUESS (medium)
     if (functor) {
         int sourceField = source->formID;  // src: GUESS (low)
         functor->refCount = 0;

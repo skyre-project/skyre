@@ -325,11 +325,9 @@ void TES::Destruct_14019f8d0() {
         g_pTESDataHandler = 0;
     }
     Opaque_14019f8d0_gridBufA* gridBufA = (Opaque_14019f8d0_gridBufA*)FLD<void*>(self, 0xc8);  // src: GUESS (medium) (first grid array, freed below)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(gridBufA, 0);
+    MemoryManager::Instance().Deallocate(gridBufA, 0);
     Opaque_14019f8d0_gridBufB* gridBufB = (Opaque_14019f8d0_gridBufB*)FLD<void*>(self, 0xd0);  // src: GUESS (medium) (second grid array, freed below)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(gridBufB, 0);
+    MemoryManager::Instance().Deallocate(gridBufB, 0);
 
     char* sub108 = (char*)&self->activeImageSpaceModifiers;
     char* blk = FLD<char*>(self, 0x110);

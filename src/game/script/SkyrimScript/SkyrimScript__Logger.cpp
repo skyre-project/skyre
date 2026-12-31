@@ -13,12 +13,9 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* PathConcat(void* obj, void* a, void* b, bool flag, unsigned int c, unsigned int d);  // 140ff9ac0
 extern "C" char BSLog_WriteEntry(void* obj, const char* a, unsigned char z);  // 140ffa1a0
 extern "C" char DAT_1420bca10;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_1409bbc30  name: SkyrimScript::Logger::~Logger  // src: LE_MAP (??1Logger@SkyrimScript@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 8.8)
 // sub_1409bbc30: SkyrimScript::Logger dtor (vptr reset, member release, sub-object dtors, tail to base dtor)
@@ -45,9 +42,7 @@ void SkyrimScript__Logger::LogMessage(void* arg /* src: GUESS (low) */) {
         if (helper)
             goto LABEL_8;
         // One-time heap setup for the allocator before the first allocation.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        helper = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        helper = MemoryManager::Instance().Allocate(0x58, 0, false);
         if (helper) {
             helper = PathConcat(helper, this->logName.data, this->logPath.data, true, 4, 0x800);
         }
@@ -88,9 +83,7 @@ void* SkyrimScript__Logger::GetLog() {
             return 0;
         obj = (Struct_140ff9ac0*)this->log;
         if (!obj) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            obj = (Struct_140ff9ac0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (low)
+            obj = (Struct_140ff9ac0*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (low)
             if (obj) {
                 obj = (Struct_140ff9ac0*)((long long (*)(void* a, const char* b, const char* c, bool d, int e, unsigned int f))PathConcat)(obj, this->logName.data, this->logPath.data, true, 4, 0x800);  // src: GUESS (low)
             }

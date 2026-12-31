@@ -334,8 +334,6 @@ struct Struct_141547210_refCounts {
 static_assert(sizeof(Struct_141547210_refCounts) == 0x28, "Struct_141547210_refCounts layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char vtbl_141b47420[];
 extern "C" char vtbl_141b47478[];
 extern "C" char vtbl_141b47490[];
@@ -349,13 +347,10 @@ extern "C" float DAT_143436414;
 extern "C" float DAT_1420d8d00;
 extern "C" float DAT_1420d8d18;
 extern "C" float DAT_1420d8d30;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_141562440(void* mgr, void* slot);
 namespace {
 __forceinline void* MMAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 }
 extern "C" char DAT_141b47420[];

@@ -19,9 +19,6 @@ extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" unsigned long long BSMasterParticleSystem_EmitParticles(BSMasterParticleSystem* self, NiPSysVolumeEmitter* a2, float a3, unsigned long long a4, void* a5, unsigned int nodeCount);  // 140ffba30
 extern "C" unsigned short DAT_1420cfa68;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a70b88[];
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
@@ -132,9 +129,7 @@ void BSPSysMultiTargetEmitterCtlr::EmitParticles(float weight /* src: GUESS (low
 BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::Create() {
     SKD_FN(140ff5970);
     TagScope ts(&tls_memContext);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSPSysMultiTargetEmitterCtlr* obj = (BSPSysMultiTargetEmitterCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xa0, 0, false);  // src: GUESS (medium)
+    BSPSysMultiTargetEmitterCtlr* obj = (BSPSysMultiTargetEmitterCtlr*)MemoryManager::Instance().Allocate(0xa0, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f9ba70();
         (*(void**)obj) = BSPSysMultiTargetEmitterCtlr_vftable;

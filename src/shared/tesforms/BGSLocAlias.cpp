@@ -32,12 +32,9 @@ struct Opaque_140392360_lookup;
 struct Opaque_140392360_lookupMem;
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 struct BSStringPool__Entry;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_4c4c0(char** out, const char* str);  // 14034c4c0
 extern "C" char DAT_1418560f8[];
 extern "C" char DAT_141856120[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 struct Node;
 extern "C" void* DAT_14209a3a0;
@@ -92,9 +89,7 @@ BGSLocAlias* BGSLocAlias::Construct_1403921b0() {
         *(long long*)&this->fromEventIndex = -1;
         this->externalQuest = 0;
         *(unsigned*)&this->externalAliasID = 0xFFFFFFFFu;
-        if (MemoryManager_Instance_uiinitFence != 2)  // one-time init of the memory manager
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1403921b0_allocBlock* allocBlock = (Opaque_1403921b0_allocBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium) (8-byte allocation)
+        Opaque_1403921b0_allocBlock* allocBlock = (Opaque_1403921b0_allocBlock*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) (8-byte allocation)
         if (allocBlock)
             lazyObj = TESCondition_ctor((char*)allocBlock);
         *(char**)&this->conditions = lazyObj;
@@ -122,9 +117,7 @@ BGSLocAlias* BGSLocAlias::Construct_140392280(TESQuest* owner /* src: GUESS (med
     this->externalQuest = 0;
     this->externalAliasID = -1;
     // one-time MemoryManager init, guarded by the flag value 2
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_140392280_mem* mem = (Opaque_140392280_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (medium)
+    Opaque_140392280_mem* mem = (Opaque_140392280_mem*)MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (medium)
     if (mem)
         initResult = TESCondition_ctor((char*)mem);
     *(char**)&this->conditions = initResult;
@@ -154,9 +147,7 @@ void* BGSLocAlias::Construct_140392360(Opaque_140392360_parent* parent /* src: G
     *(void**)&self_->externalQuest = 0;
     self->externalAliasID = 0xFFFFFFFF;
     // one-time init of the memory manager before the first allocation
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_140392360_lookupMem* lookupMem = (Opaque_140392360_lookupMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (medium)
+    Opaque_140392360_lookupMem* lookupMem = (Opaque_140392360_lookupMem*)MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (medium)
     if (lookupMem)
         lookup = (Opaque_140392360_lookup*)TESCondition_ctor((char*)lookupMem);
     *(void**)&self_->conditions = lookup;

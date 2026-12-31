@@ -12,13 +12,10 @@
 #include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiRotKey_LoadBinary(void* elem, BSStream* stream);  // 140f6f530
 extern "C" void NiStepRotKey_ctor(void* p);  // 140f93c20
 extern "C" void EmptyFunction_93c50(void* p);  // 140f93c50
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long NiRotKey_SaveBinary(long long a1, long long a2);  // 140f6f580
 namespace {
 // Struct_140f93a00_newArr_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -46,9 +43,7 @@ struct Elem20 {
     Elem20() { ((char* (*)(char* a1))NiStepRotKey_ctor)((char*)this); }
     ~Elem20() { EmptyFunction_93c50(this); }
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* p, size_t) noexcept {
         operator_delete_array_sized((__int64)p);
@@ -69,10 +64,8 @@ unsigned long long* NiStepRotKey::CreateFromStream(BSStream* initCtx /* src: GUE
     if (size < 8)
         size = ~0ULL;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    unsigned long long* header = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);  // src: GUESS (high) allocation with count header
+    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (high) allocation with count header
     unsigned long long* array;  // src: GUESS (medium) payload after the header
     if (header) {
         *header = n;
@@ -126,9 +119,7 @@ unsigned long long* NiStepRotKey::CreateArray(unsigned int count /* src: GUESS (
         u64 allocSize = bytes + 8;  // src: GUESS (medium)
         if (allocSize < bytes)
             allocSize = 0xFFFFFFFFFFFFFFFFULL;
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+        unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
         if (!block)
             return nullptr;
         *block = count64;

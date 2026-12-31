@@ -66,7 +66,6 @@ static_assert(sizeof(Struct_140626c70_self) == 0x48, "Struct_140626c70_self layo
 extern "C" unsigned DAT_1420b5530;
 struct MemoryManager;
 extern "C" char DAT_1420b55a8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void EmptyFunction_54ca0(void*, void*);
 namespace {
 
@@ -79,9 +78,7 @@ struct Entry {
 
 // Process allocator for the entry storage: runs its one-time setup first, then hands out the instance.
 inline MemoryManager& AllocatorInstance_140854890() {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
+    return MemoryManager::Instance();
 }
 
 // Frees the entry storage through the process allocator.
@@ -199,9 +196,7 @@ void* BSTScatterTable::Construct_140626c70() {
     hdr->lastFreeIndex = capacity;
     Opaque_140626c70_buffer* buffer;  // src: GUESS (medium) (slot array allocation, was v7)
     if (rawCount) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        buffer = (Opaque_140626c70_buffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, ((unsigned long long)capacity * 3) << 3, 0, 0);
+        buffer = (Opaque_140626c70_buffer*)MemoryManager::Instance().Allocate(((unsigned long long)capacity * 3) << 3, 0, 0);
     } else {
         buffer = 0;
     }

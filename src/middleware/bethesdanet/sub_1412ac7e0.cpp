@@ -13,8 +13,6 @@ struct Struct_1412ac7e0_a1 {
 };
 static_assert(sizeof(Struct_1412ac7e0_a1) == 0x30, "Struct_1412ac7e0_a1 layout");
 }
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -22,9 +20,7 @@ extern "C" void sub_1412ac7e0(Struct_1412ac7e0_a1* block /* src: GUESS (medium) 
     try {
         void* dataPtr = (void*)((__int64*)block)[7];
         if (dataPtr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(dataPtr, false);
+            MemoryManager::Instance().Deallocate(dataPtr, false);
         }
         FreeBlockAndNull((void**)&block->unk28);
         FreeBlockAndNull((void**)&block->unk18);

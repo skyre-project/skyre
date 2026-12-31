@@ -21,10 +21,7 @@ struct Struct_140fb9820_owner {
 static_assert(sizeof(Struct_140fb9820_owner) == 0x160, "Struct_140fb9820_owner layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a66c20[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
 // Tags allocations made while the clone is being built.
@@ -52,9 +49,7 @@ struct SpawnModifier {
     uint32_t pad4c;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -322,9 +317,7 @@ long long NiPSysSpawnModifier::CopyMembers_140fb9200(NiPSysSpawnModifier* pkDest
 unsigned short* NiPSysSpawnModifier::CreateObject() {
     SKD_FN(140fb9670);
     TagScope_140fb9670 scope;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysSpawnModifier* rawMem = (NiPSysSpawnModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    NiPSysSpawnModifier* rawMem = (NiPSysSpawnModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     NiPSysSpawnModifier* obj = rawMem;  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140fa12b0();

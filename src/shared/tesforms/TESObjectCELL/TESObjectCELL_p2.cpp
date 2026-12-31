@@ -1040,8 +1040,7 @@ struct FixedStr {
 };
 
 __forceinline void* AllocMM(size_t sz) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 }
@@ -1784,9 +1783,7 @@ struct TagScope_1402cbf50 {
 struct AllocObj {
     char pad[0x180];
     static void* operator new(size_t sz) noexcept {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AllocObj() {
@@ -3393,9 +3390,7 @@ TESRegionList* TESObjectCELL::GetRegionList(bool create /* src: GUESS (medium) *
         BaseExtraList* slot = (BaseExtraList*)(&this->extraList);  // src: GUESS (medium)
         result = (TESRegionList*)ExtraDataList_GetRegionList(slot);
         if (!result && create) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            TESRegionList* mem = (TESRegionList*)(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0));  // src: GUESS (medium)
+            TESRegionList* mem = (TESRegionList*)(MemoryManager::Instance().Allocate(0x20, 0, 0));  // src: GUESS (medium)
             if (mem)
                 result = mem->Construct_1402550a0(0);
             else
@@ -4651,9 +4646,7 @@ void* TESObjectCELL::CreateLootBagAtRef(TESObjectREFR* ref /* src: GUESS (medium
     } else {
         this->DetermineCOCPlacement((float*)&posBuf, (float*)rotBuf);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_1402c4fe0_rawMem* rawMem = (Opaque_1402c4fe0_rawMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);  // src: GUESS (medium) raw allocation from factory
+    Opaque_1402c4fe0_rawMem* rawMem = (Opaque_1402c4fe0_rawMem*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (medium) raw allocation from factory
     linked = rawMem;
     TESObjectREFR* obj;  // src: GUESS (medium) constructed 0xA0 object
     if (rawMem)
@@ -4810,9 +4803,7 @@ void* TESObjectCELL::InitHavok() {
     if (!resultPtr) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS block base)
         TagScope_1402c7d20 scope((char*)tlsBase, 0x39);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CellMopp* cellObj = (CellMopp*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF0ull, 0u, false);  // src: GUESS (low) (allocated cell object)
+        CellMopp* cellObj = (CellMopp*)MemoryManager::Instance().Allocate(0xF0ull, 0u, false);  // src: GUESS (low) (allocated cell object)
         if (cellObj)
             cellObj = (CellMopp*)CellMopp_ctor((Cell*)cellObj);
         ExtraDataList_SetCellHfCollision((char*)&this->extraList, (long long*)cellObj);
@@ -4900,18 +4891,14 @@ long long TESObjectCELL::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (high
         if (!handler) {
             long long allocPtr = 0;  // src: GUESS (medium)
             if (*(char*)&this->cellFlags & 1) {
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                void* allocated = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+                void* allocated = MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
                 allocPtr = (long long)allocated;
                 if (allocated)
                     handler = (SeenData*)IntSeenData_ctor(allocated, 0, 0);
                 else
                     handler = 0;
             } else {
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                void* allocated = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+                void* allocated = MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
                 allocPtr = (long long)allocated;
                 if (allocated)
                     handler = (SeenData*)SeenData_ctor((char*)allocated);
@@ -5080,9 +5067,7 @@ void TESObjectCELL::UpdateSeenData(float* pos) {
     } else {
         SeenData* rec = (SeenData*)ExtraDataList_GetSeenData(&this->extraList);
         if (!rec) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            Opaque_1402c89c0_mem* mem = (Opaque_1402c89c0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+            Opaque_1402c89c0_mem* mem = (Opaque_1402c89c0_mem*)MemoryManager::Instance().Allocate(0x28, 0, false);
             if (mem)
                 rec = (SeenData*)SeenData_ctor((char*)mem);
             else
@@ -5416,9 +5401,7 @@ unsigned TESObjectCELL::ClearRefCountedArrays() {
             } while (slotCount);
             slotArray = (char**)self->references.entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(slotArray, false);
+        MemoryManager::Instance().Deallocate(slotArray, false);
         self->references.entries = 0;
     }
     self->references.capacity = 0;
@@ -5521,9 +5504,7 @@ unsigned int TESObjectCELL::AddAnimatedRef(int* key /* src: GUESS (low) */) {
             int formKey = *key;  // src: GUESS (low)
             if (formKey) {
                 if (tmpl->largeAnimatedRefs) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    Struct_1402c24e0_cur* node = (Struct_1402c24e0_cur*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) list node
+                    Struct_1402c24e0_cur* node = (Struct_1402c24e0_cur*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) list node
                     Struct_1402d9100_nodeRef* nodeRef = (Struct_1402d9100_nodeRef*)node;  // src: GUESS (low)
                     if (node) {
                         node->largeAnimatedRefs = tmpl->largeAnimatedRefs;

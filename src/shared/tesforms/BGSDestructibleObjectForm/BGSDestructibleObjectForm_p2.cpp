@@ -22,12 +22,9 @@ struct Struct_1401d2fc0_rec {
 };
 static_assert(sizeof(Struct_1401d2fc0_rec) == 0x28, "Struct_1401d2fc0_rec layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" char DAT_14369ac98[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_1401d2fc0  name: BGSDestructibleObjectForm::AllocateStages  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BGSDestructibleObjectForm::AllocateStages: gets memory for as many stage pointers as given, null for 0; adding, removing and copying stages use it)
 // sub_1401d2fc0: allocate a pointer array of n (a2) zero-initialised 0x28-byte records via MM singleton.
@@ -40,16 +37,12 @@ void* BGSDestructibleObjectForm::AllocateStages(unsigned char count /* src: GUES
     unsigned long long lo = _umul128(8ull, count, &hi);
     unsigned long long size = hi ? ~0ull : lo;  // src: GUESS (medium) saturate on overflow
     // MM singleton lazy init: state 2 means ready (sub_140cde810 = MemoryManager::OneTimeInit)
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
     // sub_140cde250 = MemoryManager::GetThreadScrapHeap (allocator)
-    void** records = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);  // src: GUESS (medium)
+    void** records = (void**)MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (medium)
     unsigned char remaining = count;  // src: GUESS (high) loop counter
     void** cursor = records;  // src: GUESS (medium) write position in pointer array
     do {
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        Struct_1401d2fc0_rec* rec = (Struct_1401d2fc0_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        Struct_1401d2fc0_rec* rec = (Struct_1401d2fc0_rec*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (rec) {
             // zero-initialise the 0x28-byte record
             rec->unk00 = 0;

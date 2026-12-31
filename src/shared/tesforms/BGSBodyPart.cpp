@@ -164,11 +164,8 @@ namespace {
 }
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self);  // 140fc8380
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1417e2c48[];
 extern "C" char DAT_1417e2ce8[];
 extern "C" char DAT_1417e2dc8[];
@@ -349,9 +346,7 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
         initParams[1] = 3;
         initParams[2] = 0x1010001;
         if (!request->queuedHandles) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_14038aca0_obj* obj = (Struct_14038aca0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88ULL, 0, false);  // src: GUESS (medium)
+            Struct_14038aca0_obj* obj = (Struct_14038aca0_obj*)MemoryManager::Instance().Allocate(0x88ULL, 0, false);  // src: GUESS (medium)
             if (obj) {
                 char* flagsSlot = (char*)&obj->queuedCapacity;  // src: GUESS (low)
                 ((void* (*)(char*, unsigned, void*)) & BSQueuedResourceCollectionBase_ctor_c8380)((char*)obj, (((Struct_14038aca0_request_2*)request)->priority), (((Struct_14038aca0_request_2*)request)->queuedFile));

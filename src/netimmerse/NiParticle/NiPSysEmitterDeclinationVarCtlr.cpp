@@ -51,12 +51,9 @@ struct Struct_140fae220_entry {
 static_assert(sizeof(Struct_140fae220_entry) == 0x18, "Struct_140fae220_entry layout");
 }
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a632d0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 namespace {
 struct TagScope {
@@ -86,9 +83,7 @@ NiPSysEmitterDeclinationVarCtlr* NiPSysEmitterDeclinationVarCtlr::CreateClone(Ni
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     TagScope tagScope((unsigned*)&tlsBlock[tlsIndex]->memContext, 0x42);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysEmitterDeclinationVarCtlr* obj = (NiPSysEmitterDeclinationVarCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0u, false);  // src: GUESS (medium)
+    NiPSysEmitterDeclinationVarCtlr* obj = (NiPSysEmitterDeclinationVarCtlr*)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);  // src: GUESS (medium)
     NiPSysEmitterDeclinationVarCtlr* result;  // src: GUESS (medium)
     if (obj) {
         obj->Construct();  // base-class constructor
@@ -170,9 +165,7 @@ void** NiPSysEmitterDeclinationVarCtlr::CreateObject() {
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TEB->ThreadLocalStoragePointer)
     int* slot = (int*)(*(char**)(tlsBase + (unsigned long long)(*(unsigned int*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium) (per-thread tag slot)
     TagScope_140fae110 tag(slot, 0x42);  // src: GUESS (medium) (RAII tag restore)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the MM
-    NiPSysEmitterDeclinationVarCtlr* memory = (NiPSysEmitterDeclinationVarCtlr*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60ull, 0u, false);  // src: GUESS (high) (raw 0x60-byte allocation)
+    NiPSysEmitterDeclinationVarCtlr* memory = (NiPSysEmitterDeclinationVarCtlr*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (high) (raw 0x60-byte allocation)
     void** result = nullptr;  // src: GUESS (high) (returned object or null)
     if (memory) {
         memory->Construct();  // constructor

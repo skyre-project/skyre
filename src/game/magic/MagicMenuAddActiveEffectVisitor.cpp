@@ -32,13 +32,10 @@ static_assert(sizeof(Struct_1409555c0_self) == 0x18, "Struct_1409555c0_self layo
 }
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char vtbl_14197a908[];
 extern "C" char DAT_141b58020;
 extern "C" char DAT_1420bb248[];
 extern "C" char DAT_1420bb24c[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_1409555c0  name: MagicMenuAddActiveEffectVisitor::MagicMenuAddActiveEffectVisitor  // src: GUESS (confidence: medium) (sets vtable at entry, zeroes members, builds a string buffer; called from RebuildAddSpellList)
 // sub_1409555c0: MagicMenuAddActiveEffectVisitor constructor
@@ -70,10 +67,7 @@ MagicMenuAddActiveEffectVisitor* MagicMenuAddActiveEffectVisitor::Construct(void
         uint32_t requested = 0x801;  // src: GUESS (medium)
 
         if (capacity < 0x801u) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            char* newBuffer = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, requested, 0, false);  // src: GUESS (medium)
+            char* newBuffer = (char*)MemoryManager::Instance().Allocate(requested, 0, false);  // src: GUESS (medium)
             *(char**)&this->effectDescription = newBuffer;
             uint32_t newCapacity = newBuffer ? requested : 0;  // src: GUESS (medium)
             capacity = newCapacity;
@@ -108,10 +102,7 @@ MagicMenuAddActiveEffectVisitor* MagicMenuAddActiveEffectVisitor::Construct(void
             }
 
             if (oldBuffer != finalBuffer && oldBuffer) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, false);
+                MemoryManager::Instance().Deallocate(oldBuffer, false);
             }
         }
     } catch (...) {

@@ -51,7 +51,6 @@ extern "C" char* BSTerrainEffect_ctor(void* self);  // 1404b6ec0
 extern "C" int PathingRequestFlyLand_GetClassType(void);  // 1404f6ed0
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
 extern "C" void ProcessLists_AddTempEffect(void* a, BSTempEffect* b);  // 140784ad0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
@@ -59,8 +58,6 @@ extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);  // 1411cb160
 
 extern "C" void* DAT_1420b8b28;
 extern "C" ProcessLists* DAT_14219e570;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -118,10 +115,7 @@ struct EffectObj {
         BSTerrainEffect_ctor(this);
     }
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };

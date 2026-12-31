@@ -26,15 +26,12 @@ extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 14
 extern "C" void* SettingT_INIPrefSettingCollection_InitCollection();  // 1401b5310
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" void* vtbl_14197b678[];
 extern "C" char str_14197b690[];
 extern "C" char str_14197b6d8[];
 extern "C" unsigned char DAT_1420bb288;
 extern "C" char* DAT_143258210;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -42,15 +39,11 @@ struct DialogBoxData {
     char pad[0x50];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     __forceinline DialogBoxData() {
@@ -64,15 +57,11 @@ struct PurchasedDLCDialogCallback {
     unsigned int pad;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     __forceinline PurchasedDLCDialogCallback() : refCount(0) {
@@ -110,9 +99,7 @@ extern "C" void sub_14095d040() {
         unsigned int reqCap = 0x46;
 
         if ((uint16_t)cap < 0x46u) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* allocBuf = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, reqCap, 0, false);
+            void* allocBuf = MemoryManager::Instance().Allocate(reqCap, 0, false);
             dlg->messageText = allocBuf;
             uint16_t newCap = allocBuf ? (uint16_t)reqCap : 0;
             cap = newCap;
@@ -144,9 +131,7 @@ extern "C" void sub_14095d040() {
             }
 
             if (oldBuf != newBufCheck && oldBuf) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(oldBuf, false);
+                MemoryManager::Instance().Deallocate(oldBuf, false);
             }
         }
 

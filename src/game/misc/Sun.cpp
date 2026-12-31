@@ -211,11 +211,8 @@ struct Struct_14041bd90_d40 {
 };
 static_assert(sizeof(Struct_14041bd90_d40) == 0x138, "Struct_14041bd90_d40 layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSShaderAccumulator_ctor(void** p, unsigned long long param_2, unsigned long long param_3, unsigned long long param_4);  // 14151dea0
 extern "C" char DAT_14186a688[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 // Drops one reference; the last release calls the object's vtable slot 1.
 __forceinline void rel_ref(void* p) {
@@ -280,10 +277,7 @@ extern "C" float DAT_14331c460;
 namespace {
 
 static __forceinline void* mm_alloc(size_t sz /* src: GUESS (high) */) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct BillboardAlloc {
@@ -542,9 +536,7 @@ Sun* Sun::Construct_14041adf0() {
     rel_slot((char*)&this->cloudLight);
     *(int*)&this->glareScale = 0;
     this->doOcclusionTests = false;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_14041adf0_alloc* alloc = (Opaque_14041adf0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, false);  // src: GUESS (medium)
+    Opaque_14041adf0_alloc* alloc = (Opaque_14041adf0_alloc*)MemoryManager::Instance().Allocate(0x180, 0, false);  // src: GUESS (medium)
     BSShaderAccumulator* accumulator = nullptr;  // src: GUESS (medium)
     if (alloc) {
         void** (*f)(void**, unsigned long long) =  // src: GUESS (low)

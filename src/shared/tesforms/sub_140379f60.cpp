@@ -14,9 +14,6 @@ extern "C" void ProcessLists_AddTempEffect(void* a, BSTempEffect* b);  // 140784
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" void* DAT_1431dfb70;
 
@@ -30,9 +27,7 @@ extern "C" unsigned int sub_140379f60(SCRIPT_PARAMETER* apParameters /* name src
     if (parsed) {
         if (apRefObject) {
             // one-time init of the effect memory manager
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            BSTerrainEffect* mem = (BSTerrainEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, 0);  // src: GUESS (medium)
+            BSTerrainEffect* mem = (BSTerrainEffect*)MemoryManager::Instance().Allocate(0xB8, 0, 0);  // src: GUESS (medium)
             effectRef[0] = (long long)mem;
             BSTempEffect* effect;  // src: GUESS (medium)
             if (mem)

@@ -515,9 +515,6 @@ extern "C" long long BSBatchRenderer_EndPass(bool a);  // 1415608d0
 extern "C" char DAT_143698ab0[];
 extern "C" char DAT_143336401;
 extern "C" int DAT_1420cfca4;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* BSComputeShader_ctor(void* obj, void* arg);  // 141589c10
 extern "C" void BSComputeShader_LoadTechniquesFromStream(void* obj, void* arg);  // 141589d80
@@ -527,8 +524,7 @@ namespace {
 struct Helper {
     char b[0x50];  // src: GUESS (low) (object payload, size from new(0x50))
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, size_t n) { operator_delete_sized(p, n); }
     Helper(void* a) { BSComputeShader_ctor(this, a); }

@@ -10,8 +10,6 @@
 struct Opaque_1410bcf80_allocated;
 
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_143337a98;
 extern "C" int DAT_14333ace0;
 extern "C" int DAT_143338a40;
@@ -22,7 +20,6 @@ extern "C" char DAT_141a90450[];
 struct MemoryManager;
 extern "C" char DAT_141a90608[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */);  // 141082510
 
 namespace {
@@ -39,9 +36,7 @@ extern "C" bhkAngularDashpotAction* sub_1410bcf80() {
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     TagScope ts((unsigned*)&threadData->memContext, 0x31);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_1410bcf80_allocated* allocated = (Opaque_1410bcf80_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    Opaque_1410bcf80_allocated* allocated = (Opaque_1410bcf80_allocated*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     result = (void**)allocated;
     if (allocated) {
         bhkRefObject_ctor((bhkRefObject*)result);

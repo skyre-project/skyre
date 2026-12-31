@@ -70,12 +70,9 @@ static_assert(sizeof(Struct_1414c91e0_table_release) == 0x18, "Struct_1414c91e0_
 // Opaque_1414c91e0_node: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414c91e0_node;
 struct IAllocatorFunctor;
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 struct BSScript__ObjectTypeInfo;
 struct MemoryManager;
 extern "C" char DAT_1417e16e8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 struct BSStringPool__Entry;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -176,9 +173,7 @@ long long BSScript::LookupOrInsertRefCounted(void* owner__p, s64* value /* src: 
         found = 0;
         unsigned char ok = BSTHashMap_GetAt(owner->typeMap, (char*)&entry->name, &found);  // src: GUESS (low)
         if (!ok || found == nullptr) {
-            if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-            Opaque_1414c91e0_node* node = (Opaque_1414c91e0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28u, 0, 0);  // src: GUESS (medium) (new 0x28-byte node)
+            Opaque_1414c91e0_node* node = (Opaque_1414c91e0_node*)MemoryManager::Instance().Allocate(0x28u, 0, 0);  // src: GUESS (medium) (new 0x28-byte node)
             if (node)
                 inserted = (long long)sub_1414c6710(node, (long long*)&held_ref->name);
             if (inserted)

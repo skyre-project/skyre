@@ -56,12 +56,9 @@ struct BSScript__IVirtualMachine;
 struct MemoryManager;
 struct TESForm;
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char DAT_1419a8ec8[];
 extern "C" char DAT_1419a8e90[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: GUESS (low) */, unsigned requestId /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */, int motionType /* src: GUESS (high) */, bool flag /* src: GUESS (low) */) {  // src: GUESS (confidence: medium) (read off the code: task -> BSScript__Internal__VirtualMachine)
@@ -87,9 +84,7 @@ extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: G
     holder[2] = node3D;
     if (node3D) {
         _InterlockedIncrement((volatile long*)&node3D->refCount);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        functor = (Struct_140a491d0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+        functor = (Struct_140a491d0_functor*)MemoryManager::Instance().Allocate(0x28, 0, 0);
         holder[3] = functor;
         if (functor) {
             // TESObjectREFR::GetHandle: fills the ref handle used by the functor

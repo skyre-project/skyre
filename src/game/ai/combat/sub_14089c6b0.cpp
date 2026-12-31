@@ -34,8 +34,6 @@ struct Struct_14089c6b0_self {
 static_assert(sizeof(Struct_14089c6b0_self) == 0x28, "Struct_14089c6b0_self layout");
 }
 extern "C" void EmptyFunction_9e360(void*, void*);  // 14089e360
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ClearGuard {
@@ -62,9 +60,7 @@ extern "C" void sub_14089c6b0(Struct_14089c6b0_self* self) {
             } while (remaining);
             entry = (Struct_14089c6b0_entry*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);  // frees the array buffer
+        MemoryManager::Instance().Deallocate(entry, false);  // frees the array buffer
         *(unsigned long long*)&self->capacity = 0;
         self->entries = 0;
         self->unk0C = 0;

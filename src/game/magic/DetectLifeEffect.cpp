@@ -195,9 +195,7 @@ DetectLifeEffect* DetectLifeEffect::Instantiate(TESObjectREFR* ctxA /* src: GUES
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     volatile int* tagSlot = (volatile int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagScope_1405c5940 tagScope(tagSlot, 0x5F);  // src: GUESS (low)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    ActiveEffect* obj = (ActiveEffect*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (medium)
+    ActiveEffect* obj = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct(ctxA, ctxB, (void*)ctxC);  // src: GUESS (low)
         *(void**)obj = DetectLifeEffect_vftable;  // vtable pointer

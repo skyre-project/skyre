@@ -289,8 +289,6 @@ static_assert(offsetof(UI_Text, padE1) == 0xe1, "UI_Text layout");
 
 }
 extern "C" char DAT_141b5b168[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
 extern "C" char DAT_141b5c180[];
 struct GridContainer;
@@ -769,9 +767,7 @@ void SearchResultsPage::Destruct() {
     // unkB8 holds a pointer owned by this object; free it and clear it.
     Opaque_141615610_ownedPtr* ownedPtr = (Opaque_141615610_ownedPtr*)(*(int64_t*)&this->searchTitle);  // src: GUESS (medium)
     if (ownedPtr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ownedPtr, false);
+        MemoryManager::Instance().Deallocate(ownedPtr, false);
         this->searchTitle = nullptr;
     }
     this->UI_element::Destruct();

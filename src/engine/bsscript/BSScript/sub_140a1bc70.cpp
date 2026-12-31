@@ -55,8 +55,6 @@ struct OutGuard {
 };
 }  // namespace
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
@@ -162,10 +160,7 @@ LABEL_CLEANUP:
     ScriptBoundObjectRef* obj = boundObj;  // src: GUESS (medium) (object to release)
     if (obj && !BSScript_Object_DecRef((BSScript__Object*)obj)) {
         BSScript_Object_Dtor(obj);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(obj, false);
+        MemoryManager::Instance().Deallocate(obj, false);
     }
 
     return out;  // src: GUESS (low)

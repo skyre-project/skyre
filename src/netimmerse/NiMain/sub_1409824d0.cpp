@@ -67,7 +67,6 @@ struct Struct_1409824d0_b {
 static_assert(sizeof(Struct_1409824d0_b) == 0x68, "Struct_1409824d0_b layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_Clone_dc850(void* self);  // 140edc850
 extern "C" char* StatsNode_ctor(char* self, int a2, int flags40, int a4, char* ref50, char* ref58);  // 1409804a0
 extern "C" unsigned BSTArrayBase_AppendAddRef(void* arr, StatsNode* node);  // 140980fd0
@@ -76,8 +75,6 @@ extern "C" void SimpleAnimationGraphManagerHolder_ctor(char* self);  // 14055620
 extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(char* self, void* a2, void* a3, unsigned int a4);  // 140556360
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5be14;  // 0.5
 extern "C" float DAT_141b5be28;  // 1.0
 extern "C" float DAT_141b5bdb0;  // 1e-6
@@ -101,9 +98,7 @@ inline float F(char* b, int o) { return *(float*)(b + o); }
 inline unsigned U(char* b, int o) { return *(unsigned*)(b + o); }
 
 inline char* mmAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return (char*)MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline char* instance(char* model) {

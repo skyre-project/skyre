@@ -20,15 +20,12 @@ extern "C" bool BSSoundHandle_Stop(int* self);  // 140cc96a0
 extern "C" bool BSSoundHandle_IsPlaying(int* p);  // 140cc96e0
 extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
 extern "C" bool BSSoundHandle_NonForwardingRelease(int* self);  // 140cc9dd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" unsigned char DAT_1431e0d78;
 extern "C" unsigned char DAT_1431e0dac;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" unsigned int DAT_143275610;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct SoundNode {
     void* item;
@@ -38,9 +35,7 @@ struct SoundNode {
     __forceinline explicit SoundNode(void* it) : item(it), next(nullptr) {}
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p) {
         operator_delete_sized(p, 0x10);
@@ -73,8 +68,7 @@ struct SoundList {  // BSSimpleList<SkySound*>
     SoundList* next;
 
     static __forceinline SoundList* Make(SkySound* sound) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        SoundList* const node = (SoundList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(SoundList), 0, false);
+        SoundList* const node = (SoundList*)MemoryManager::Instance().Allocate(sizeof(SoundList), 0, false);
         if (node) {
             node->sound = sound;
             node->next = nullptr;

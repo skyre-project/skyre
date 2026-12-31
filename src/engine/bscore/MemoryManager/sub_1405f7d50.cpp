@@ -48,11 +48,8 @@ static_assert(sizeof(Struct_1405f7d50_block) == 0x48, "Struct_1405f7d50_block la
 
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418ffce0[];
 
 namespace {
@@ -65,9 +62,7 @@ struct RefPair {
 extern "C" long long sub_1405f7d50(void* owner /* src: GUESS (low) */, Struct_1405f7d50_request* request /* src: GUESS (medium) */, int respCode /* src: GUESS (low) */) {
     const char* srcStr = (char*)request->name;  // src: GUESS (medium)
     const char* text = srcStr ? srcStr : str_Empty_19;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405f7d50_block* block = (Struct_1405f7d50_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+    Struct_1405f7d50_block* block = (Struct_1405f7d50_block*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
     if (block) {
         block->refCount = 1;
         block->weakCount = 1;

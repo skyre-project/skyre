@@ -63,11 +63,8 @@ static_assert(sizeof(Struct_1409c6480_node) == 0x38, "Struct_1409c6480_node layo
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420bca38[];
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
 extern "C" char SkyrimScript_QuestCallbackMgr_GetQuestStageCallbacks(char* self, int* key, void** out);  // 1409cb510
 extern "C" bool BSTScatterTable_InsertOrAssign_ca870(char* self, int* key, void** out, void** out2);  // 1409ca870
@@ -101,9 +98,7 @@ long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS 
     if (hit && found)
         goto LABEL_20;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1409c6480_node* node = (Struct_1409c6480_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) allocated 0x38-byte node
+    Struct_1409c6480_node* node = (Struct_1409c6480_node*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) allocated 0x38-byte node
     Struct_1409c6480_newEntry* newEntry = (Struct_1409c6480_newEntry*)node;  // src: GUESS (medium) node as refcounted entry
     Struct_1409c6480_newNodeOut* newNodeOut = (Struct_1409c6480_newNodeOut*)node;  // src: GUESS (low) out-param for sub_1409ca870
     if (node) {

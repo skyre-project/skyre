@@ -323,8 +323,7 @@ void BaseExtraList::RemoveAll(bool destroy /* src: GUESS (high) (selects delete 
     }
     ExtraPresenceBits* bits = this->presence;  // src: GUESS (medium) (PresenceBitfield*, freed below)
     if (bits) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(bits, 0);
+        MemoryManager::Instance().Deallocate(bits, 0);
         this->presence = 0;
     }
 }

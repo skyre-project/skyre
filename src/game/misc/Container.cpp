@@ -13,11 +13,8 @@
 struct MemoryManager;
 struct SynchronizedPriorityQueue;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" SynchronizedPriorityQueue* SynchronizedPriorityQueue_Init(void* self, unsigned int count);
 extern "C" void PrunePendingNodeList(long long* self);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;
 // 1415a743c
 namespace {
@@ -72,17 +69,11 @@ struct TableObj {
             } while (i < count);
         }
         void* buf = slots;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(buf, false);
+        MemoryManager::Instance().Deallocate(buf, false);
         TlsFree(tlsIndex);
     }
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p, size_t s) noexcept {
         operator_delete_sized(p, s);
@@ -99,10 +90,7 @@ struct ListNode {
         }
     }
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p, size_t s) noexcept {
         operator_delete_sized(p, s);

@@ -143,9 +143,6 @@ extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self) throw(...);  /
 extern "C" char DAT_141a8bf08[];
 extern "C" int DAT_143338860;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
@@ -160,7 +157,6 @@ typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1433378e4;
 extern "C" __m128 DAT_14325a850[4];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* self, float* out);  // 141083d00
 namespace {
 struct TagScope_1410ace60 {
@@ -179,9 +175,7 @@ struct StateObj {
     __m128 m3;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) ScrapHeap used for state allocs
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) ScrapHeap used for state allocs
         return heap->Allocate(sz, 0x10);
     }
     static void operator delete(void*, size_t) noexcept {}
@@ -390,9 +384,7 @@ void* bhkConvexTransformShape::Clone(void* cloning /* src: GUESS (low) */) {
     // per-thread tag slot (TLS base + index * 8, field at +0x768); set to 0x35 for the duration of the call
     unsigned int* tagPtr = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope tag(tagPtr);  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConvexTransformShape* block = (bhkConvexTransformShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkConvexTransformShape* block = (bhkConvexTransformShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkConvexTransformShape* obj;  // src: GUESS (medium)
     if (block)
         obj = block->Construct();  // src: GUESS (low)
@@ -440,9 +432,7 @@ void bhkConvexTransformShape::KillCinfo(bool freeSerializable /* src: GUESS (low
         // raw pointer bits of serializable, passed on as an integer handle
         bhkSerializable* serializableBits = this->serializable;  // src: GUESS (medium)
         if (serializableBits) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate((unsigned long long)serializableBits);
             this->serializable = nullptr;
         }
@@ -561,9 +551,7 @@ bhkConvexTransformShape* bhkConvexTransformShape::DeletingDtor(int flags /* src:
 bhkConvexTransformShape* bhkConvexTransformShape::Create_1410ad470() {
     SKD_FN(1410ad470);
     TagScope_1410ad470 tag(0x35);  // src: GUESS (medium) -- RAII scope that sets the alloc tag and restores it on exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConvexTransformShape* wrapper = (bhkConvexTransformShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    bhkConvexTransformShape* wrapper = (bhkConvexTransformShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (wrapper)
         wrapper = wrapper->Construct();  // src: GUESS (low)
     return wrapper;  // src: GUESS (low)

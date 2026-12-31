@@ -9,8 +9,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;
@@ -18,7 +16,6 @@ extern "C" float DAT_1420ced50;
 extern "C" float DAT_1420ced58;
 extern "C" float DAT_1420ced5c;
 extern "C" float DAT_1420ced60;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 struct TagScope {
     unsigned old;
@@ -33,9 +30,7 @@ struct NiPoint3 {
 struct PlanarCollider {
     char pad[0x118];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };

@@ -35,9 +35,6 @@ struct Struct_1402546b0_cur {
 static_assert(sizeof(Struct_1402546b0_cur) == 0x10, "Struct_1402546b0_cur layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" bool sub_1402546b0(Struct_1402546b0* self, u64 value /* src: GUESS (medium) */) {
     Struct_1402546b0_cur* tail;  // src: GUESS (medium) last slot in the chain, where value gets stored
@@ -60,9 +57,7 @@ LABEL_5:
     for (node = (Struct_1402546b0_node*)self->unk10; node; node = (Struct_1402546b0_node*)node->next)
         tail = (Struct_1402546b0_cur*)node;
     if (tail->item) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newNode = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        newNode = (unsigned long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);
         if (newNode) {
             *newNode = value;
             newNode[1] = 0;

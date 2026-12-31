@@ -92,11 +92,8 @@ struct RefHold {
 };
 }
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418fab20[];
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long EffectItem_GetScript(long long);  // 140148a20
 // 140148a20
 namespace {
@@ -187,9 +184,7 @@ ScriptedRefEffect* ScriptedRefEffect::Instantiate_1405dddc0(TESObjectREFR* initA
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     volatile int* tagSlot = (volatile int*)&threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot, 0x5F);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScriptEffect* effect = (ScriptedRefEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);  // src: GUESS (medium)
+    ScriptEffect* effect = (ScriptedRefEffect*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (medium)
     if (effect) {
         effect->ActiveEffect::Construct(initArg, owner, extra);  // base ctor (src: GUESS (low))
         *(void**)effect = ScriptEffect_vftable;

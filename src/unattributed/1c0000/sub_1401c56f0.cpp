@@ -50,8 +50,6 @@ struct Struct_1401c56f0_table {
 static_assert(sizeof(Struct_1401c56f0_table) == 0x28, "Struct_1401c56f0_table layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
@@ -90,9 +88,7 @@ extern "C" void sub_1401c56f0(Struct_1401c56f0_table* table /* src: GUESS (mediu
         if (clearTable) {
             Struct_1401c56f0_arrayBase* arrayBase = (Struct_1401c56f0_arrayBase*)table->entries;  // src: GUESS (high)
             // Lazily initialise the memory manager's one-time state before freeing.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);
+            MemoryManager::Instance().Deallocate(arrayBase, false);
             table->capacity = 0;
             count = 0;
             table->entries = 0;

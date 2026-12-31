@@ -11,8 +11,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418eed58[];
 extern "C" char DAT_1419050f8[];
 extern "C" char* DAT_1432207b0;
@@ -20,7 +18,6 @@ extern "C" char* DAT_1432207b0;
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" long long sub_1406064d0() {
     MessageBoxData* record;  // src: GUESS (medium) the waiting-state record
@@ -37,10 +34,7 @@ extern "C" long long sub_1406064d0() {
     bool sameAddr;  // src: GUESS (low) buffer equals static text address
     unsigned short clampedLen;  // src: GUESS (low) text length clamped to 16 bits
 
-    // Lazy one-time init of the memory manager, guarded by the flag at DAT_14369ac98 (2 = ready).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    memPtr = (MessageBoxData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+    memPtr = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, 0);
     if (memPtr)
         record = memPtr->Construct_1405821b0();
     else
@@ -53,9 +47,7 @@ extern "C" long long sub_1406064d0() {
     bufAfter = oldBuf;
     allocSize = 0x15;  // 0x15 = 21 bytes: 20 characters plus terminator
     if ((unsigned short)bufSize < 0x15) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* newBuf = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x15, 0, 0);  // src: GUESS (low)
+        void* newBuf = MemoryManager::Instance().Allocate(0x15, 0, 0);  // src: GUESS (low)
         *(void**)&record->bodyText.data = newBuf;
         unsigned long long negNewBuf = -(unsigned long long)newBuf;  // src: GUESS (low) negated pointer used as non-zero test
         bufSize = negNewBuf != 0 ? 0x15 : 0;
@@ -98,16 +90,12 @@ LABEL_21:
 LABEL_25:
     // Release the previous buffer if it was replaced.
     if (oldBuf != bufAfter && oldBuf) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
+        MemoryManager::Instance().Deallocate(oldBuf, 0);
     }
 
 LABEL_30:
     (*(unsigned int*)&((MessageBoxData*)g_ShowDownloadWaitingMessageBox_pMessageBoxData)->warningType) = 0x19;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    cbObj = (IMessageBoxCallback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    cbObj = (IMessageBoxCallback*)MemoryManager::Instance().Allocate(0x10, 0, 0);
     if (cbObj) {
         cbObj->_refCount = 0;
         *(void**)cbObj = doDownloads_waitingCallback_vftable;

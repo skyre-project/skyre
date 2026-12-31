@@ -1,9 +1,9 @@
 // thread_queue_table_reset.h -- reset/destroy the per-thread queue table (FN/RECYCLE/CTOR set by the TU).
+#include "types/MemoryManager.h"
 #include "lock_free_queue_pop_push.h"
 extern "C" void RECYCLE(void*);
 extern "C" void* CTOR(void*, u32);
 extern "C" void operator_delete_sized(void*, unsigned int);  // 1415a743c
-extern "C" void MemoryManager_Deallocate_de6a0(void*, void*, int);  // 140cde6a0
 extern "C" __declspec(dllimport) int __stdcall TlsFree(unsigned long);
 
 struct QNodeR : MMObj { u64 a, b; QNodeR() { a = 0; b = 0; } };
@@ -38,8 +38,7 @@ extern "C" void FN(char* self, char keep) {
             } while (i < *tab);
         }
         void* arr = ((ThreadTable*)tab)->slots;
-        if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-        MemoryManager_Deallocate_de6a0(&DAT_14369a810, arr, 0);
+        MemoryManager::Instance().Deallocate(arr, 0);
         TlsFree(tab[1]);
         operator_delete_sized(tab, 0x18);
     }

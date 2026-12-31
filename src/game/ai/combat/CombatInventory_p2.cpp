@@ -224,8 +224,6 @@ struct Struct_140826ba0_Pairs_weapon {
 };
 static_assert(sizeof(Struct_140826ba0_Pairs_weapon) == 0x19E, "Struct_140826ba0_Pairs_weapon layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e32a0[];
 extern "C" int DAT_14219deb8;
@@ -263,7 +261,6 @@ struct Struct_140826ba0_actor {
 static_assert(sizeof(Struct_140826ba0_actor) == 0x200, "Struct_140826ba0_actor layout");
 }
 extern "C" float CombatUtilities_CalculateItemMaxRange(char* actor, char* form, void* a3);  // 14086afe0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool Actor_CanUseWeapon(char* actor, char* form, bool ignore);  // 14068ac70
 extern "C" void* BGSEquipSlot_GetRightHandSlot(void);  // 14038fa40
 extern "C" void* BGSEquipSlot_GetEitherHandSlot(void);  // 14038fa50
@@ -755,9 +752,7 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
         ActorRef who((char*)this->combatController);
         float rating = CombatInventoryItemTorch_CalculateScore_2e420((char*)this->combatController, form);
         float actorRating = CombatUtilities_CalculateItemMaxRange(who.actor, form, nullptr);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemTorch* mem = (CombatInventoryItemTorch*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+        CombatInventoryItemTorch* mem = (CombatInventoryItemTorch*)MemoryManager::Instance().Allocate(0x38, 0, false);
         CombatInventoryItemTorch* item = mem ? mem->Construct((TESObjectLIGH*)form, rating, actorRating) : 0;
         return CombatInventory_AddItem_269a0((char*)this, item, slot);
     }

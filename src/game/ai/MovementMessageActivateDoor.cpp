@@ -1,5 +1,6 @@
 // MovementMessageActivateDoor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementMessageActivateDoor.h
+#include "types/MemoryManager.h"
 #include "types/MovementControllerAI.h"
 #include "types/IMovementParameters.h"
 #include "types/IMovementMessageInterface.h"
@@ -87,16 +88,12 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" float DAT_141b5be28;
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_143350a40[];
 #include <stdint.h>
 #include "win_macro_names.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141ac4500[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" float IMovementState_DenormalizeSpeed(void* p, float x);  // 1411d6ac0
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
@@ -188,9 +185,7 @@ char MovementMessageActivateDoor::Prepare(Struct_1412176b0* ctx /* src: GUESS (l
     if (queue) {
         IMovementMessageInterface* msgSink = (IMovementMessageInterface*)((void* (*)(void*, void*))(*(const MovementControllerAI_vtbl**)queue)->GetInterface_3)(queue, IMovementMessageInterface_TypeString);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
         if (msgSink) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MovementMessageApproachingDoor* msg = (MovementMessageApproachingDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            MovementMessageApproachingDoor* msg = (MovementMessageApproachingDoor*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             MovementMessageApproachingDoor* msgRef = msg;  // src: GUESS (medium)
             // splitlocal_fix: retail stack record rsp+0x50..0x70 {messageSlot +0x0, messageRef +0x18} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v16[0x0 + 0x20];

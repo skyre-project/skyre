@@ -73,10 +73,6 @@ struct Record {
 
 }
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" long long BSProceduralGeometry_Lightning_CreateBranches(void* self /* src: GUESS (medium) */, int parentIndex /* src: GUESS (medium) */, unsigned short rangeHi /* src: GUESS (low) */, unsigned short rangeLo /* src: GUESS (low) */, unsigned short attr /* src: GUESS (low) */, short depth /* src: GUESS (medium) */);  // 1410068e0
 // 1410068e0
@@ -279,14 +275,10 @@ bool BSProceduralGeometry__Lightning::CreateInstance(const uint16_t* spec /* src
     uint32_t size8 = totalVerts * 8;
     uint32_t totalBytes = size16 + totalTris * 6 + size8 + size12;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* mem = static_cast<char*>(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, totalBytes, 0x10u, true));
+    char* mem = static_cast<char*>(MemoryManager::Instance().Allocate(totalBytes, 0x10u, true));
     char* volatile memSpill = mem;
     if (!mem) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, nullptr, true);
+        MemoryManager::Instance().Deallocate(nullptr, true);
         return false;
     }
 
@@ -408,10 +400,8 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
             float step = inv * len;  // src: GUESS (medium)
             float w = crt_powf(arParams->widthFalloff, gen) * arParams->width * half;  // src: GUESS (medium)
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             unsigned ringCount = segmentCount + 1;  // src: GUESS (medium)
-            float* line = (float*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(8ull * segmentCount + 8, 8);  // src: GUESS (medium)
+            float* line = (float*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(8ull * segmentCount + 8, 8);  // src: GUESS (medium)
             if (ringCount != 0) {
                 unsigned short k = 0;  // src: GUESS (medium)
                 do {
@@ -459,9 +449,7 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
                     v[11] = (lz - w) + cz;
                 } while (j <= n);
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)line);
+            MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)line);
             {
                 unsigned short j = 0;  // src: GUESS (medium)
                 do {

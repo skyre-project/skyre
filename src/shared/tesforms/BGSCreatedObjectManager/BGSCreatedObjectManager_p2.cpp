@@ -71,9 +71,7 @@ void BGSCreatedObjectManager::SetEffectItemData(TESForm* self, MagicItem* table 
         if (existing) {
             EffectItem_Copy(existing, *(char**)self + 0x28 * slot);
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Effect* rawRec = (Effect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) raw 0x28-byte allocation
+            Effect* rawRec = (Effect*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) raw 0x28-byte allocation
             Effect* newRec;  // src: GUESS (medium) record built from the allocation
             if (rawRec)
                 newRec = (Effect*)Effect_Copy((Rec*)rawRec, (Rec*)(*(char**)self + 0x28 * slot));

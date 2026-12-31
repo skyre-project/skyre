@@ -18,11 +18,7 @@ struct Opaque_141018210_srcData;
 typedef uint64_t u64;
 
 extern "C" char DAT_143331f40[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiBound_ComputeFromData(void* out, int n, void* p);  // 140efe640
 extern "C" BSSubIndexTriShape* BSSubIndexTriShape_ctor_f6550(BSSubIndexTriShape* self, void* a2, void* a3, short a4, int a5, unsigned int count);  // 140ff6550
 extern "C" BSGraphicsBufferPairRecord* BSGraphics_CreateVertexIndexBuffers(void* a1, const void* a2, unsigned int a3, long long a4, const void* a5, unsigned int a6);  // 14100b770
@@ -34,9 +30,7 @@ struct MeshObj {
     char pad[0x178];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
@@ -67,9 +61,7 @@ extern "C" char* sub_141018210(
     __int64 param14 /* src: GUESS (low) */,
     __int64 param15 /* src: GUESS (low) */,
     __int64 param16 /* src: GUESS (low) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* scrap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+    ScrapHeap* scrap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
 
     unsigned int size = 0;  // src: GUESS (medium) size query output
     BSGraphics_BuildVertexDescAndPackStreams(vertexCount, (NiPoint3*)srcFloats, (const char*)param6, (const char*)param7, (const void*)param8, (const void*)param9, (const void*)param10, (const void*)param11, (const void*)param12, (const void*)param13, (const void*)param14, (const void*)param15, (const void*)param16, nullptr, &size, nullptr, 0, nullptr, 0);

@@ -667,9 +667,7 @@ struct LaunchData {
 struct ProjAlloc {
     char pad[0x1F0];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ProjAlloc(LaunchData* ld, char** out) {
@@ -680,9 +678,7 @@ struct ProjAlloc {
 struct Ctx {
     char pad[0x18];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -1570,9 +1566,7 @@ GrenadeProjectile* Projectile::SpawnProjectileInInventory(void* projectileBase__
             launchData.originZ = g_HighProcessData_ctor_float_2;
             launchData.ammoSource = nullptr;
 
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            GrenadeProjectile* mem = (GrenadeProjectile*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x1F0, 0, false);  // src: GUESS (medium)
+            GrenadeProjectile* mem = (GrenadeProjectile*)MemoryManager::Instance().Allocate(0x1F0, 0, false);  // src: GUESS (medium)
             if (mem)
                 proj = mem->Construct_1407eb640((Struct_1407dfe20*)(&launchData));
             else
@@ -1585,9 +1579,7 @@ GrenadeProjectile* Projectile::SpawnProjectileInInventory(void* projectileBase__
                 if (shooter->formType == 0x3E)
                     actor = shooter;
                 if (actor) {
-                    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                    Ctx* cmem = (Ctx*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+                    Ctx* cmem = (Ctx*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
                     if (cmem)
                         cause = ActorCause_ctor(cmem, (char*)actor);
                     ((Projectile*)proj)->SetActorCause(cause);

@@ -63,9 +63,6 @@ struct Holder {
 struct Effect;
 struct MemoryManager;
 struct Script;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -235,9 +232,7 @@ ScriptEffect* ScriptEffect::Instantiate(Actor* apCaster /* name src: FO4_PDB */,
     ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)&tlsArr[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope guard(tagSlot);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScriptEffect* allocated = (ScriptEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (medium)
+    ScriptEffect* allocated = (ScriptEffect*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
     ScriptEffect* effect = allocated;  // src: GUESS (medium)
     if (allocated) {
         // base init (ActiveEffect ctor) on the fresh 0xA0 block

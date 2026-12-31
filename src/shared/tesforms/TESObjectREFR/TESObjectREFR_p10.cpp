@@ -316,9 +316,7 @@ extern "C" char vtbl_1418286a8[];
 extern "C" char vtbl_141828848[];
 namespace {
 __forceinline void* mmAlloc(unsigned size /* src: GUESS (high) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 // inline bhkSphereShape construction (m != 0) and radius set through vfunc[0x170]
 __forceinline void BuildSphere(char* sphereArg /* src: GUESS (medium) */, float* radiusVec /* src: GUESS (medium) */) {
@@ -397,9 +395,7 @@ __forceinline void* hkAlloc(unsigned size) {
     return ((void* (*)(void*, unsigned))(*(const hkMemoryAllocator_vtbl**)heap)->blockAlloc)(heap, size);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 __forceinline void* mmAlloc_1402ed6a0(unsigned size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 }
 extern "C" bool TESObjectDOOR_TestFlagsBit1(char* a);  // 1402830d0
@@ -1135,8 +1131,7 @@ struct MemoryTag {
     __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 __forceinline void* AllocateObject(unsigned size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Vector4 {

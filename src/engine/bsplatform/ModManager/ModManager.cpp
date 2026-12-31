@@ -74,14 +74,10 @@ extern "C" char DAT_141b58020[];
 extern "C" int DAT_1432049d4;
 extern "C" const char* DAT_1432049e0;
 extern "C" char DAT_143331f40[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 __forceinline void MMFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct ScrapBuf {

@@ -48,9 +48,6 @@ struct Struct_14158eaf0_table {
 static_assert(sizeof(Struct_14158eaf0_table) == 0x28, "Struct_14158eaf0_table layout");
 }
 // Constructs a 5-slot table object: zeroes slots, refs a2, allocates and zero-fills three MM blocks.
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* sub_14158eaf0(Struct_14158eaf0_table* table /* src: GUESS (medium) */, Opaque_14158eaf0_refObj* refObj /* src: GUESS (medium) */) {
     table->unk00 = 0;
@@ -60,9 +57,7 @@ extern "C" void* sub_14158eaf0(Struct_14158eaf0_table* table /* src: GUESS (medi
     table->refObject = (unsigned long long)refObj;
     if (refObj)
         _InterlockedIncrement((volatile long*)((Struct_14158eaf0_refObj*)refObj)->refCount);  // refcount at +8
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14158eaf0_block1* block1 = (Struct_14158eaf0_block1*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xBFFF4ull, 0, false);  // src: GUESS (medium)
+    Struct_14158eaf0_block1* block1 = (Struct_14158eaf0_block1*)MemoryManager::Instance().Allocate(0xBFFF4ull, 0, false);  // src: GUESS (medium)
     u64 count1 = 0xFFFF;  // src: GUESS (low)
     if (block1) {
         u64 slotsLeft = 0xFFFF;  // src: GUESS (low)
@@ -77,9 +72,7 @@ extern "C" void* sub_14158eaf0(Struct_14158eaf0_table* table /* src: GUESS (medi
         block1 = 0;
     }
     table->entries = (unsigned long long)block1;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14158eaf0_block2* block2 = (Struct_14158eaf0_block2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xFFFF0ull, 0, false);  // src: GUESS (medium)
+    Struct_14158eaf0_block2* block2 = (Struct_14158eaf0_block2*)MemoryManager::Instance().Allocate(0xFFFF0ull, 0, false);  // src: GUESS (medium)
     if (block2) {
         char* cursor = (char*)&block2->unk08;  // src: GUESS (low)
         do {
@@ -92,8 +85,6 @@ extern "C" void* sub_14158eaf0(Struct_14158eaf0_table* table /* src: GUESS (medi
         block2 = 0;
     }
     table->slots = (unsigned long long)block2;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    table->indices = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x5FFFAull, 0, false);  // src: GUESS (low)
+    table->indices = (unsigned long long)MemoryManager::Instance().Allocate(0x5FFFAull, 0, false);  // src: GUESS (low)
     return table;  // src: GUESS (low)
 }

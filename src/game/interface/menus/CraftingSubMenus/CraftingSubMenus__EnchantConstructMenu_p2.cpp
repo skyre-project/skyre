@@ -19,13 +19,10 @@ struct Inventory3DManager;
 struct InventoryEntryData;
 struct MemoryManager;
 extern "C" void Inventory3DManager_LoadInventoryItem_3ddd0(Inventory3DManager* ctx, InventoryEntryData* p);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 extern "C" long long CraftingSubMenus_EnchantConstructMenu_UpdateInterface(CraftingSubMenus__EnchantConstructMenu* self);
 extern "C" Inventory3DManager* DAT_1432309f8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 namespace {
 // Struct_140926720_DAT_1432309f8: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -108,9 +105,7 @@ long long CraftingSubMenus__EnchantConstructMenu::SetItemPreview_262d0(char* new
     char* newStr = oldStr;  // src: GUESS (low) replacement string pointer
     int allocOk = 1;  // src: GUESS (low) allocation succeeded
     if (!capacity) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newStr = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
+        newStr = (char*)MemoryManager::Instance().Allocate(1, 0, 0);
         this->customName.data = newStr;
         capacity = newStr != 0;
         this->customName.capacity = capacity;
@@ -149,9 +144,7 @@ LABEL_24:
 
 LABEL_28:
     if (oldStr != newStr && oldStr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldStr, 0);
+        MemoryManager::Instance().Deallocate(oldStr, 0);
     }
     return CraftingSubMenus_EnchantConstructMenu_UpdateInterface(this);
 }

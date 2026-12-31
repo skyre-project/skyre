@@ -35,8 +35,6 @@ static_assert(sizeof(Struct_1409eca40_owner) == 0x28, "Struct_1409eca40_owner la
 }
 extern "C" void EmptyFunction_f1900(void*, void*) throw(...);  // 1409f1900
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 // the key of an entry is a BSFixedString: its destructor releases the string stored at the entry's address
@@ -65,9 +63,7 @@ extern "C" void sub_1409eca40(Struct_1409eca40_owner* owner /* src: GUESS (low) 
             ++entries;
         }
         entries = (Struct_1409eca40_entries*)owner->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(unsigned long long*)&owner->capacity = 0;
         owner->entries = 0;
         owner->unk0C = 0;

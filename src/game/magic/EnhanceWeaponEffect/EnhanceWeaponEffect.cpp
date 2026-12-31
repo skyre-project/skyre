@@ -46,12 +46,9 @@ extern "C" char DAT_1418f6470[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct Opaque_14064d630_ctorArg3;
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14190e8f8[];
 struct MemoryManager;
 extern "C" char DAT_14190ea18[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -248,9 +245,7 @@ EnhanceWeaponEffect* EnhanceWeaponEffect::Instantiate_14064d630(Actor* ctorArg1 
     SKD_FN(14064d630);
     Opaque_14064d630_ctorArg3* ctorArg3 /* src: GUESS (low) */ = (Opaque_14064d630_ctorArg3*)ctorArg3__p;
     TagScope g;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    EnhanceWeaponEffect* weaponEffect = (EnhanceWeaponEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);  // src: GUESS (medium)
+    EnhanceWeaponEffect* weaponEffect = (EnhanceWeaponEffect*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium)
     if (weaponEffect) {
         weaponEffect->Construct(ctorArg1, ctorArg2, ctorArg3);  // base ctor
         (*(void**)weaponEffect) = EnhanceWeaponEffect_vftable;

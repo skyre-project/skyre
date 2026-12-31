@@ -101,15 +101,12 @@ struct MemoryManager;
 struct ScrapHeap;
 typedef unsigned long long u64;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420d6610[];
 // vtables 0x141b2d260 / 0x141b2d280: initdata exports them as DAT_141b2d240 + 0x20 (inside the vtbl_141b2d240 block) and DAT_141b2d280
 extern "C" char DAT_141b2d240[];
 extern "C" char DAT_141b2d280[];
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
@@ -133,10 +130,7 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 __forceinline ScrapHeap* GetHeap() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    return MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 }
 
 struct FixedStr {

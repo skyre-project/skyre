@@ -35,7 +35,6 @@ extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* refA, 
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" TESObjectREFR* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" void TESActionData_Process(char* a);  // 14078db80
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
@@ -46,8 +45,6 @@ extern "C" unsigned int DAT_1421a426c;
 extern "C" unsigned int DAT_1421a4270;
 extern "C" volatile unsigned long DAT_1421a4278;
 extern "C" unsigned int DAT_1421a4280[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -96,9 +93,7 @@ struct AllocObj {
     char data[0xa0];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

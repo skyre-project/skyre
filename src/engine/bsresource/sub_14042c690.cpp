@@ -6,8 +6,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
@@ -26,7 +24,5 @@ struct TagScope {
 extern "C" void sub_14042c690(Struct_14042a500* block /* src: GUESS (low) */) {
     TagScope s(0xC);
     // One-time MemoryManager init; sentinel value 2 means it has already run.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }

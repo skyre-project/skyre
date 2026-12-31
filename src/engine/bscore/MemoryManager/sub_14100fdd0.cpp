@@ -27,18 +27,13 @@ struct Opaque_14100fdd0_tagPtr;
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143330190;
 
 extern "C" void* sub_14100fdd0(void* unusedArg0 /* src: GUESS (low) */, const Opaque_14100fdd0_srcData* srcData /* src: GUESS (medium) */, unsigned long long dataSize /* src: GUESS (medium) */, void* unusedArg3 /* src: GUESS (low) */, Opaque_14100fdd0_tagPtr* tagPtr /* src: GUESS (medium) */) {
     (void)unusedArg0;
     (void)unusedArg3;
     // lazily initialise the MM pool on first use
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14100fdd0_record* record = (Struct_14100fdd0_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, dataSize + 0x68, 0, false);  // src: GUESS (medium)
+    Struct_14100fdd0_record* record = (Struct_14100fdd0_record*)MemoryManager::Instance().Allocate(dataSize + 0x68, 0, false);  // src: GUESS (medium)
     crt_memcpy_s_0c240(&record->bytecode, dataSize, srcData, dataSize);  // src: GUESS (low)
     record->tagPtr = tagPtr;
     record->dataSize = dataSize;

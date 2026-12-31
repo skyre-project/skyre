@@ -36,9 +36,6 @@ static_assert(sizeof(Struct_1414994a0_heap) == 0x28, "Struct_1414994a0_heap layo
 }
 typedef unsigned long long u64;
 extern "C" char DAT_1420bca20[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long* ScrapHeap_Allocate(ScrapHeap* heap, unsigned long long size, unsigned long long align);  // 140cdf660
 extern "C" char* sub_1414994a0(clib::BSTScatterTable* self /* src: GUESS (medium) */, unsigned int requestedCount /* src: GUESS (medium) */) {
     Struct_1414994a0_heap* heap = (Struct_1414994a0_heap*)((Struct_1414994a0_self*)self)->tableBody;  // src: GUESS (medium) sub-object at +8; holds a ScrapHeap* at its +0x18
@@ -55,9 +52,7 @@ extern "C" char* sub_1414994a0(clib::BSTScatterTable* self /* src: GUESS (medium
     self->sentinel = g_SkyrimScript_BuildPropertyCache_data;
     self->free = bucketCount;
     self->good = bucketCount;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    heap->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    heap->scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     u64 entries;  // src: GUESS (medium) array of 0x28-byte records
     if (requestedCount)
         entries = (u64)ScrapHeap_Allocate((ScrapHeap*)heap->scrapHeap, 0x28ULL * heap->count, 8);

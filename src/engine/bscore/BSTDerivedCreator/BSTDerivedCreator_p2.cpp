@@ -10,9 +10,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331c620[];
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14195a878[];
@@ -23,9 +20,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatApproachTargetSpeedController(
     SKD_FN(1408ea370);
     CombatApproachTargetSpeedController* obj;  // src: GUESS (medium) newly allocated object
     // Lazily initialise the memory manager (once-flag value 2 means done).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    obj = (CombatApproachTargetSpeedController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low)
+    obj = (CombatApproachTargetSpeedController*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
     if (!obj)
         return 0;
     *(void**)obj = NiRefObject_vftable;

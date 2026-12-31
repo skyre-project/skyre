@@ -4,8 +4,6 @@
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;  // 2 = the memory manager is ready
 
 namespace {
 struct Entry {
@@ -25,9 +23,7 @@ extern "C" void sub_14014fa20(clib::BSTScatterTableBody* table) {
                 entry->next = nullptr;
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(table->entries, false);
+        MemoryManager::Instance().Deallocate(table->entries, false);
         table->entries = nullptr;
     }
     table->capacity = 0;

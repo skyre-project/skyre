@@ -36,8 +36,6 @@ static_assert(sizeof(Struct_1401fd7f0_self) == 0x28, "Struct_1401fd7f0_self layo
 }
 
 extern "C" void EmptyFunction_fdc30(void*, void*);  // 1401fdc30
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401fd7f0(Struct_1401fd7f0_self* self) {
     Struct_1401fd7f0_element* element = (Struct_1401fd7f0_element*)self->entries;  // src: GUESS (medium) (cursor over element array at self+0x20)
@@ -55,9 +53,7 @@ extern "C" void sub_1401fd7f0(Struct_1401fd7f0_self* self) {
             } while (remaining);
             element = (Struct_1401fd7f0_element*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(element, false);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(element, false);  // MemoryManager::Deallocate
         *(uint64_t*)&self->capacity = 0;
         self->entries = 0;
         self->lastFreeIndex = 0;

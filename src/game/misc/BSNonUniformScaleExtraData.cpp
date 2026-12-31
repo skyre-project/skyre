@@ -17,12 +17,9 @@ struct NiCloningProcess;
 struct NiExtraData;
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess*);
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* NiExtraData_SetName(NiExtraData* self /* src: GUESS (medium) */, void* name /* src: GUESS (medium) */);
 extern "C" char DAT_14331d820[];
 extern "C" char DAT_14332ff48[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" float DAT_1420ced78;
 extern "C" float DAT_1420ced7c;
 extern "C" float DAT_1420ced80;
@@ -93,9 +90,7 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData::Create() {
     SKD_FN(141004d80);
     BSNonUniformScaleExtraData* extra;  // src: GUESS (medium) BSNonUniformScaleExtraData instance
     // one-time init guard for the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    extra = (BSNonUniformScaleExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28ULL, 0u, false);  // src: GUESS (low)
+    extra = (BSNonUniformScaleExtraData*)MemoryManager::Instance().Allocate(0x28ULL, 0u, false);  // src: GUESS (low)
     if (extra) {
         extra->Construct_140ef9a70();  // src: GUESS (low)
         *(void**)extra = BSNonUniformScaleExtraData_vftable;
@@ -118,9 +113,7 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData::Create_141004e60() {
     BSNonUniformScaleExtraData* ret;  // src: GUESS (medium) (returned object, or null on allocation failure)
     try {
         // One-time init of the MemoryManager instance before first allocation.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSNonUniformScaleExtraData* scaleExtra = (BSNonUniformScaleExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) (BSNonUniformScaleExtraData instance)
+        BSNonUniformScaleExtraData* scaleExtra = (BSNonUniformScaleExtraData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (BSNonUniformScaleExtraData instance)
         ret = scaleExtra;
         if (scaleExtra) {
             scaleExtra->Construct_140ef9a70();

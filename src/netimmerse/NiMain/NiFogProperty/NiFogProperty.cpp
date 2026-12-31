@@ -22,11 +22,8 @@ struct Struct_140f119c0_clone {
 };
 static_assert(sizeof(Struct_140f119c0_clone) == 0x50, "Struct_140f119c0_clone layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long NiCloningProcess_AddCloneMapping(long long self, long long value, char* owner);  // 140edc750
 extern "C" void NiProperty_CopyMembers();  // 140ef2650
 extern "C" void NiProperty_LoadBinary(__int64, __int64);  // 140ef2660
@@ -59,9 +56,7 @@ NiObject* NiFogProperty::CreateClone(NiCloningProcess* cloning /* src: GUESS (lo
     NiFogProperty* clone;  // src: GUESS (medium)
     if (this->controllers) {
         // one-time init guard for the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiFogProperty* alloc = (NiFogProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+        NiFogProperty* alloc = (NiFogProperty*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
         if (alloc)
             clone = alloc->Construct();  // src: GUESS (low)
         else
@@ -157,9 +152,7 @@ NiFogProperty* NiFogProperty::CreateObject() {
     SKD_FN(140f11d10);
     unsigned* tag = (unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);
     TagScope scope(tag, 0x3d);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiFogProperty* fogProperty = (NiFogProperty*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    NiFogProperty* fogProperty = (NiFogProperty*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (fogProperty)
         fogProperty = fogProperty->Construct();  // src: GUESS (low)
     return fogProperty;  // src: GUESS (low)
@@ -169,9 +162,7 @@ NiFogProperty* NiFogProperty::CreateObject() {
 // static
 NiFogProperty* NiFogProperty::_SDMInit() {
     SKD_FN(140f11db0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiFogProperty* obj = (NiFogProperty*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    NiFogProperty* obj = (NiFogProperty*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (obj)
         obj = obj->Construct();  // src: GUESS (low)
     NiFogProperty* prev = (NiFogProperty*)NiFogProperty_ms_spDefault;  // src: GUESS (medium)

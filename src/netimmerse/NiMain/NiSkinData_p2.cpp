@@ -68,11 +68,8 @@ struct Struct_140f0e540_record {
 };
 static_assert(sizeof(Struct_140f0e540_record) == 0x58, "Struct_140f0e540_record layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" int CompareIndices_0dfd0(const void* a, const void* b);
 extern "C" __declspec(dllimport) void qsort(void* base, size_t num, size_t size, int (*cmp)(const void*, const void*));
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_140f0e540  name: NiSkinData::SortAndMergeBoneData  // src: FO4_PDB (order: between 140f0dd70 and 140f0ed10; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 474, here 471)
 // Sorts each 0x58-byte record's (key,value) array, merges runs of equal keys by summing floats, and reallocates the array.
@@ -103,9 +100,7 @@ void NiSkinData::SortAndMergeBoneData() {
             unsigned long long mulLo = _umul128(uniqueCount, 8ULL, &mulHi);
             u64 allocBytes = mulHi ? ~0ULL : mulLo;  // src: GUESS (medium)
             // one-time init guard on the shared memory manager (state 2 = ready)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            float* merged = (float*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, false);  // src: GUESS (medium)
+            float* merged = (float*)MemoryManager::Instance().Allocate(allocBytes, 0, false);  // src: GUESS (medium)
             if (merged) {
                 u64 zeroLeft = uniqueCount;  // src: GUESS (low)
                 Struct_140f0e540_zeroPtr* zeroPtr = (Struct_140f0e540_zeroPtr*)merged;  // src: GUESS (low)
@@ -142,9 +137,7 @@ void NiSkinData::SortAndMergeBoneData() {
                 } while (outLeft);
             }
             Opaque_140f0e540_oldArray* oldArray = (Opaque_140f0e540_oldArray*)record->merged;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldArray, false);
+            MemoryManager::Instance().Deallocate(oldArray, false);
             record->merged = merged;
             record->weightCount = uniqueCount;
         }

@@ -7,12 +7,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a65718[];
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -31,9 +28,7 @@ NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::Create() {
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index of the per-thread block
     volatile int* tagSlot = (volatile int*)(((char**)__readgsqword(0x58))[tlsSlot] + 0x768);  // src: GUESS (medium) per-thread tag word
     TagScope tagScope(tagSlot, 0x42);  // src: GUESS (medium) RAII restore of the tag on exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
-    NiPSysModifierFloatCtlr* ctlr = (NiPSysModifierFloatCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (high) 0x60-byte allocation
+    NiPSysModifierFloatCtlr* ctlr = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (high) 0x60-byte allocation
     if (ctlr) {
         ctlr->Construct();  // src: GUESS (low)
         *(void***)ctlr = (void**)NiPSysInitialRotSpeedVarCtlr_vftable;

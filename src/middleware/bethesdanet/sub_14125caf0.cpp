@@ -18,8 +18,6 @@ static_assert(sizeof(Struct_14125caf0_a1) == 0x40, "Struct_14125caf0_a1 layout")
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
 extern "C" void sub_14125caf0(Struct_14125caf0_a1* self /* src: GUESS (high) */) {
     self->unk00 = -1;
@@ -30,8 +28,6 @@ extern "C" void sub_14125caf0(Struct_14125caf0_a1* self /* src: GUESS (high) */)
     void* v = self->buffer;
     self->buffer = 0;
     if (v) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v, 0);
+        MemoryManager::Instance().Deallocate(v, 0);
     }
 }

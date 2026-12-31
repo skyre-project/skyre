@@ -14,11 +14,8 @@
 #include "types/NiRefObject.h"
 #include "skd_ints.h"
 extern "C" char DAT_141b40040[];
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" void BSCRC32_GenerateCRC_e2510(unsigned* out, const char* buf, int n);  // 140ce2510
@@ -64,9 +61,7 @@ void BSLightingShaderMaterialParallaxOcc::Destruct() {
 void* BSLightingShaderMaterialParallaxOcc::Create() {
     SKD_FN(141526240);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSLightingShaderMaterialParallaxOcc* allocated = (BSLightingShaderMaterialParallaxOcc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);  // src: GUESS (high) raw allocation result
+        BSLightingShaderMaterialParallaxOcc* allocated = (BSLightingShaderMaterialParallaxOcc*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (high) raw allocation result
         BSLightingShaderMaterialParallaxOcc* material = allocated;  // src: GUESS (medium) new ParallaxOcc material
         if (allocated) {
             material->BSLightingShaderMaterialBase::Construct();  // src: GUESS (low)

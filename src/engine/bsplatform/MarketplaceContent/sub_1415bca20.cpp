@@ -52,8 +52,6 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 
@@ -96,9 +94,7 @@ extern "C" char sub_1415bca20(Struct_1415bca20_self* self /* src: GUESS (low) */
                 cmp = 1;
             }
             if (matched) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(matched, 0);
+                MemoryManager::Instance().Deallocate(matched, 0);
                 matched = 0;
                 tmp.data = 0;
             }

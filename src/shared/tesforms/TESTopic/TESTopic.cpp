@@ -73,8 +73,6 @@ extern "C" char DAT_1417e1430[];
 extern "C" char DAT_141862fe0[];
 extern "C" char DAT_1418631c0[];
 extern "C" char DAT_1417df548[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void TESForm_ClearData(void* self) throw(...);  // 1401e36b0
 struct BSStringPool__Entry;
 extern "C" void TESTopicInfo_SetInfoIndex(char* obj /* src: GUESS (low) */, unsigned short flags /* src: GUESS (low) */) throw(...);  // 1403f2620
@@ -138,7 +136,6 @@ struct IAllocatorFunctor;
 struct ScrapArray;
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -208,9 +205,7 @@ void TESTopic::Destruct() {
         }
     }
     Opaque_1403ed880_childArray* childArray = (Opaque_1403ed880_childArray*)this->topicInfos;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(childArray, false);
+    MemoryManager::Instance().Deallocate(childArray, false);
     this->topicInfos = nullptr;
     this->numTopicInfos = 0;
     TESForm_ClearData(this);
@@ -424,9 +419,7 @@ void TESTopic::ClearTopicInfos() {
             infos = savedInfos;
         }
         // Initialise the allocator's one-time state before releasing the array.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(infos, 0);
+        MemoryManager::Instance().Deallocate(infos, 0);
         this->topicInfos = nullptr;
         this->numTopicInfos = 0;
     }
@@ -533,16 +526,12 @@ void TESTopic::Compact() {
     }
     if (L.size != curCount) {
         TESTopicInfo** oldArray = this->topicInfos;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldArray, 0);
+        MemoryManager::Instance().Deallocate(oldArray, 0);
         Opaque_1403ed880_childArray* newArray = 0;  // src: GUESS (medium)
         unsigned newCount = L.size;  // src: GUESS (medium)
         if (newCount) {
             u64 allocSize = (unsigned long long)newCount * 8ULL;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            newArray = (Opaque_1403ed880_childArray*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);
+            newArray = (Opaque_1403ed880_childArray*)MemoryManager::Instance().Allocate(allocSize, 0, 0);
             unsigned j = 0;  // src: GUESS (high) (loop index)
             while (j < L.size) {
                 ((void**)newArray)[j] = ((void**)L.data)[j];
@@ -601,9 +590,7 @@ struct TopicDtorBody_1403f0910 {
             }
         }
         TESTopicInfo** oldInfos = topic->topicInfos;  // src: GUESS (medium)
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldInfos, false);
+        MemoryManager::Instance().Deallocate(oldInfos, false);
         topic->topicInfos = nullptr;
         topic->numTopicInfos = 0;
         TESForm_ClearData(topic);

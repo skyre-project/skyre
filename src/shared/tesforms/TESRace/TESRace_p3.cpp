@@ -41,13 +41,10 @@ struct Struct_1403e8850_arr {
 };
 static_assert(sizeof(Struct_1403e8850_arr) == 0x18, "Struct_1403e8850_arr layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_1417e16e8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -72,9 +69,7 @@ void TESRace::CreateFacialBoneRegion(int slot /* src: GUESS (medium) */, Opaque_
     Struct_1403e8850_slotTable* slotTable = (Struct_1403e8850_slotTable*)slotBase->slotTable;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
     if (!slotTable) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1403e8850_tableMem* tableMem = (Opaque_1403e8850_tableMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, false);  // src: GUESS (medium)
+        Opaque_1403e8850_tableMem* tableMem = (Opaque_1403e8850_tableMem*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
         if (tableMem)
             slotTable = (Struct_1403e8850_slotTable*)TESRace_FaceRelatedData_ctor(tableMem);
         else
@@ -83,9 +78,7 @@ void TESRace::CreateFacialBoneRegion(int slot /* src: GUESS (medium) */, Opaque_
     }
     Struct_1403e8850_arr* arr = (Struct_1403e8850_arr*)slotTable->boneRegions;  // src: GUESS (medium)
     if (!arr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1403e8850_arrMem* arrMem = (Opaque_1403e8850_arrMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        Opaque_1403e8850_arrMem* arrMem = (Opaque_1403e8850_arrMem*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         arr = (Struct_1403e8850_arr*)arrMem;
         if (arrMem) {
             BSTArrayHeapAllocator_ctor(arr);

@@ -242,10 +242,7 @@ struct Struct_140a51c50_functor {
 };
 static_assert(sizeof(Struct_140a51c50_functor) == 0x20, "Struct_140a51c50_functor layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1419937b8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SkyrimScript_DelayFunctorFactory_UnregisterFactory(int i) throw(...);  // 1409b29d0
 extern "C" void SkyrimScript_DelayFunctorFactory_dtor(void** a) throw(...);  // 1409b28f0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -309,9 +306,7 @@ long long ConcreteDelayFunctorFactory::Create_AttachAshPileFunctor(long long* sl
     long long ret;  // src: GUESS (medium)
     Struct_140a09090_newObj* newObj;  // src: GUESS (high)
     Struct_140a09090_newObj* oldObj;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ret = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low)
+    ret = (long long)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low)
     newObj = (Struct_140a09090_newObj*)ret;
     if (newObj) {
         ret = 0;
@@ -381,9 +376,7 @@ __int64 ConcreteDelayFunctorFactory::Create_ResurrectFunctor(__int64* slot /* sr
     __int64 ret;  // src: GUESS (medium) (return value carried through)
     Struct_140a09260_functor* functor;  // src: GUESS (medium) (newly allocated ResurrectFunctor)
     __int64 oldFunctor;  // src: GUESS (high) (previous value of *slot)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ret = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+    ret = (__int64)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
     functor = (Struct_140a09260_functor*)ret;
     if (ret) {
         ret = 0;
@@ -449,9 +442,7 @@ long long ConcreteDelayFunctorFactory::Create_MoveToPackLocFunctor(char** holder
     Struct_140a09260_functor* functor;  // src: GUESS (medium)
     Struct_140a09260_functor* oldFunctor;  // src: GUESS (medium)
     // lazy one-time init of the memory manager
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    functor = (Struct_140a09260_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    functor = (Struct_140a09260_functor*)MemoryManager::Instance().Allocate(0x20, 0, false);
     if (functor) {
         status = 0;
         // refcount at +8, vtable at +0
@@ -518,9 +509,7 @@ long long ConcreteDelayFunctorFactory::Create_AddRemoveConstraintFunctor(long lo
     Struct_140a28dc0_functor* functor;  // src: GUESS (high)
     long long oldFunctor;  // src: GUESS (high)
     // one-time init of the memory manager guard
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    functor = (Struct_140a28dc0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    functor = (Struct_140a28dc0_functor*)MemoryManager::Instance().Allocate(0x50, 0, false);
     if (functor) {
         result = 0;
         functor->refCount = 0;
@@ -590,9 +579,7 @@ long long ConcreteDelayFunctorFactory::Create_ScrollCastFunctor(long long* slot 
     long long ret;  // src: GUESS (low)
     Struct_140a321c0_functor* functor;  // src: GUESS (medium)
     Struct_140a321c0_functor* oldFunctor;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    functor = (Struct_140a321c0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    functor = (Struct_140a321c0_functor*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (functor) {
         ret = 0;
         functor->refCount = 0;
@@ -659,10 +646,8 @@ long long ConcreteDelayFunctorFactory::Create_CastFunctor(long long* slot /* src
     long long retval;  // src: GUESS (medium)
     Struct_140a33690_castFunctor* castFunctor;  // src: GUESS (medium)
     long long oldFunctor;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap: allocate 0x30-byte object
-    retval = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (low)
+    retval = (long long)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (low)
     castFunctor = (Struct_140a33690_castFunctor*)retval;
     if (retval) {
         retval = 0;
@@ -758,9 +743,7 @@ __int64 ConcreteDelayFunctorFactory::Create_AddItemFunctor(__int64* refSlot /* s
     Struct_140a4fa90_newObj* newObj;  // src: GUESS (medium) (freshly allocated 0x28-byte object)
     __int64 oldObj;  // src: GUESS (medium) (previous pointer in *refSlot)
     // lazy one-time init of the memory manager
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    result = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    result = (__int64)MemoryManager::Instance().Allocate(0x28, 0, 0);
     newObj = (Struct_140a4fa90_newObj*)result;
     if (newObj) {
         result = 0;
@@ -834,9 +817,7 @@ __int64 ConcreteDelayFunctorFactory::Create(__int64* slot /* src: GUESS (medium)
     __int64 retval;  // src: GUESS (medium)
     Struct_140a4fc60_newObj* newObj;  // src: GUESS (medium)
     Struct_140a4fc60_newObj* oldObj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    retval = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low)
+    retval = (__int64)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
     newObj = (Struct_140a4fc60_newObj*)retval;
     if (newObj) {
         retval = 0;
@@ -904,9 +885,7 @@ ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_RemoveIte
 // sub_140a4fe30: allocate MoveToFunctor (0x40 bytes), swap it into *a2 with refcount handling
 void ConcreteDelayFunctorFactory::Create_MoveToFunctor(void** slot /* src: GUESS (medium) */) {
     SKD_FN(140a4fe30);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a4fe30_functor* functor = (Struct_140a4fe30_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+    Struct_140a4fe30_functor* functor = (Struct_140a4fe30_functor*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     if (functor) {
         // +0x08 is the refcount, +0x00 the vtable
         functor->refCount = 0;
@@ -972,9 +951,7 @@ __int64 ConcreteDelayFunctorFactory::Create_MoveToOwnEditorLocFunctor(char** slo
     __int64 status;  // src: GUESS (medium)
     Struct_140a09260_functor* functor;  // src: GUESS (medium)
     Struct_140a09260_functor* oldFunctor;  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    status = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+    status = (__int64)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
     functor = (Struct_140a09260_functor*)status;
     if (functor) {
         status = 0;
@@ -1038,9 +1015,7 @@ long long ConcreteDelayFunctorFactory::Create_DamageObjectFunctor(long long* out
     long long lastRefCount;  // src: GUESS (low)
     Struct_140a501c0_alloc* newObj;  // src: GUESS (medium)
     Struct_140a501c0_alloc* oldObj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a501c0_alloc* alloc = (Struct_140a501c0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    Struct_140a501c0_alloc* alloc = (Struct_140a501c0_alloc*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     newObj = alloc;
     if (alloc) {
         lastRefCount = 0;
@@ -1107,9 +1082,7 @@ __int64 ConcreteDelayFunctorFactory::Create_EnableFunctor(void** slot /* src: GU
     Struct_140a50390_functor* functor;  // src: GUESS (medium) (newly allocated EnableFunctor)
     Struct_140a50390_functor* oldFunctor;  // src: GUESS (medium) (previous value of *slot)
     // one-time init of the memory manager guarded by a state flag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ret = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+    ret = (__int64)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
     functor = (Struct_140a50390_functor*)ret;
     if (ret) {
         ret = 0;
@@ -1171,9 +1144,7 @@ __int64 ConcreteDelayFunctorFactory::Create_DisableFunctor(__int64* slot /* src:
     __int64 ret;  // src: GUESS (medium)
     Struct_140a50570_functor* functor;  // src: GUESS (medium)
     Struct_140a50570_functor* oldFunctor;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ret = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28ULL, 0u, false);  // src: GUESS (low)
+    ret = (__int64)MemoryManager::Instance().Allocate(0x28ULL, 0u, false);  // src: GUESS (low)
     functor = (Struct_140a50570_functor*)ret;
     if (ret) {
         ret = 0;
@@ -1235,9 +1206,7 @@ long long ConcreteDelayFunctorFactory::Create_DeleteFunctor(void** slot /* src: 
     Struct_140a09260_functor* prevHolder;  // src: GUESS (medium)
     (void)((void*)this);
     // one-time init of the MM singleton (state 2 means ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    deleter = (Struct_140a09260_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    deleter = (Struct_140a09260_functor*)MemoryManager::Instance().Allocate(0x20, 0, 0);
     if (deleter) {
         result = 0;
         deleter->refCount = 0;
@@ -1294,9 +1263,7 @@ ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_DeleteFun
 void ConcreteDelayFunctorFactory::Create_NonLatentDeleteFunctor(void** slot /* src: GUESS (medium) */) {
     SKD_FN(140a50900);
     (void)((void*)this);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a09260_functor* functor = (Struct_140a09260_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    Struct_140a09260_functor* functor = (Struct_140a09260_functor*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (functor) {
         functor->refCount = 0;
         functor->unk10 = 0;
@@ -1353,9 +1320,7 @@ long long ConcreteDelayFunctorFactory::Create_SetPositionFunctor(void** slot /* 
     long long ret;  // src: GUESS (medium) (return value of the allocation path)
     Struct_140a321c0_functor* functor;  // src: GUESS (medium) (new SetPositionFunctor, 0x28 bytes)
     Struct_140a321c0_functor* oldFunctor;  // src: GUESS (medium) (previous value of *slot)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    ret = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low)
+    ret = (long long)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low)
     functor = (Struct_140a321c0_functor*)ret;
     if (ret) {
         ret = 0;
@@ -1416,9 +1381,7 @@ long long ConcreteDelayFunctorFactory::Create_SetAngleFunctor(void** functorSlot
     long long ret = 0;  // src: GUESS (medium)
     Struct_140a321c0_functor* newFunctor;  // src: GUESS (medium)
     Struct_140a321c0_functor* oldFunctor;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    newFunctor = (Struct_140a321c0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    newFunctor = (Struct_140a321c0_functor*)MemoryManager::Instance().Allocate(0x28, 0, false);
     if (newFunctor) {
         ret = 0;
         newFunctor->refCount = 0;
@@ -1480,9 +1443,7 @@ __int64 ConcreteDelayFunctorFactory::Create_DropObjectFunctor(__int64* slot /* s
     Struct_140a50e60_obj* obj;  // src: GUESS (medium)
     Struct_140a50e60_obj* oldObj;  // src: GUESS (medium)
     // Lazily initialise the memory manager once (state 2 = ready).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ret = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low)
+    ret = (__int64)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low)
     obj = (Struct_140a50e60_obj*)ret;
     if (ret) {
         ret = 0;
@@ -1544,9 +1505,7 @@ unsigned long long ConcreteDelayFunctorFactory::Create_ForceAddRemoveRagdollFunc
     Struct_140a51020_newObj* newObj;  // src: GUESS (medium)
     Struct_140a51020_newObj* oldObj;  // src: GUESS (medium)
     // lazily initialise the memory manager once (state 2 = done)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    result = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    result = (unsigned long long)MemoryManager::Instance().Allocate(0x28, 0, 0);
     newObj = (Struct_140a51020_newObj*)result;
     if (result) {
         result = 0;
@@ -1606,9 +1565,7 @@ long long ConcreteDelayFunctorFactory::Create_ApplyHavokImpulseFunctor(char** ou
     long long ret;  // src: GUESS (medium)
     Struct_140a511f0_newObj* newObj;  // src: GUESS (medium)
     Struct_140a511f0_newObj* oldObj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ret = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low)
+    ret = (long long)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
     newObj = (Struct_140a511f0_newObj*)ret;
     if (ret) {
         ret = 0;
@@ -1670,9 +1627,7 @@ __int64 ConcreteDelayFunctorFactory::Create_ResetFunctor(__int64* slot /* src: G
     Struct_140a513c0_functor* functor;  // src: GUESS (medium)
     __int64 prev;  // src: GUESS (medium)
     // One-time init guard for the allocator (2 = initialised).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    functor = (Struct_140a513c0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    functor = (Struct_140a513c0_functor*)MemoryManager::Instance().Allocate(0x20, 0, 0);
     if (functor) {
         ret = 0;
         functor->refCount = 0;
@@ -1732,9 +1687,7 @@ long long ConcreteDelayFunctorFactory::Create_TetherFunctor(long long* slot /* s
     Struct_140a501c0_alloc* functor;  // src: GUESS (medium)
     Struct_140a501c0_alloc* oldFunctor;  // src: GUESS (medium)
     (void)((long long)this);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    functor = (Struct_140a501c0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    functor = (Struct_140a501c0_alloc*)MemoryManager::Instance().Allocate(0x20, 0, false);
     if (functor) {
         result = 0;
         functor->refCount = 0;
@@ -1791,9 +1744,7 @@ long long ConcreteDelayFunctorFactory::Create_SetMotionTypeFunctor(long long* sl
     long long ret;
     Struct_140a519b0_newObj* newObj;  // src: GUESS (medium) new allocation, refcount starts at 1
     long long oldObj;  // src: GUESS (medium) previous value held in *slot
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ret = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low)
+    ret = (long long)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low)
     newObj = (Struct_140a519b0_newObj*)ret;
     if (newObj) {
         ret = 0;
@@ -1854,9 +1805,7 @@ long long ConcreteDelayFunctorFactory::Create_SetScaleFunctor(void** slot /* src
     Struct_140a51c50_functor* functor;  // src: GUESS (medium) new SetScaleFunctor, or null if allocation failed
     Struct_140a51c50_functor* oldFunctor;  // src: GUESS (medium) value previously held in *slot
     // one-time init guard for the memory manager
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    result = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    result = (long long)MemoryManager::Instance().Allocate(0x20, 0, false);
     functor = (Struct_140a51c50_functor*)result;
     if (result) {
         result = 0;

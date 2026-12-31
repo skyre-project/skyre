@@ -35,8 +35,6 @@ static_assert(sizeof(Struct_1407b66b0_self) == 0x8, "Struct_1407b66b0_self layou
 extern "C" void EmptyFunction_b6920();  // 1407b6920
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1407b66b0(clib::BSTScatterTableBody* self /* src: GUESS (high) */) {
     long long ret;  // src: GUESS (medium) return value of the free call
@@ -55,9 +53,7 @@ extern "C" long long sub_1407b66b0(clib::BSTScatterTableBody* self /* src: GUESS
             entry = (Struct_1407b66b0_entry*)self->entries;
         }
         // Lazily initialise the memory manager once before freeing.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ret = ((long long (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entry, false);
+        ret = ((long long (*)(MemoryManager*, void*, bool))MemoryManager_Deallocate_de6a0)(&MemoryManager::Instance(), entry, false);
         *(long long*)((Struct_1407b66b0_self*)self)->capacityAndFree = 0;
         self->entries = 0;
         self->good = 0;

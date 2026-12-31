@@ -364,8 +364,6 @@ struct Struct_1411d3ad0_self {
 };
 static_assert(sizeof(Struct_1411d3ad0_self) == 0x68, "Struct_1411d3ad0_self layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
@@ -377,8 +375,6 @@ extern "C" char DAT_141abece0[];
 extern "C" char DAT_141abed78[];
 extern "C" char DAT_141abeda8[];
 extern "C" char DAT_141abee98[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 extern "C" int DAT_1433509b8;
 extern "C" void* DAT_1433509b0;
@@ -773,11 +769,9 @@ MovementPathManagerArbiter* MovementPathManagerArbiter::Construct() {
         this->state = 0;
         this->request = 0;
         this->path = nullptr;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         {
             // Allocate a 0x30-byte ref-counted block; null on failure
-            unsigned int* allocated = (unsigned int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+            unsigned int* allocated = (unsigned int*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
             if (allocated) {
                 refObj = (Struct_1411d31c0*)allocated;
                 refObj->unk00 = 0;
@@ -1008,9 +1002,7 @@ __int64 MovementPathManagerArbiter::UpdatePathState() {
     g.p = (char*)&(*(unsigned char(*)[16])(&self->request));
     BSReadWriteLock_LockForWrite((volatile unsigned long*)&(*(unsigned char(*)[16])(&self->request)));
     if ((int)self->agentsA.capacity == 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        Struct_1411d3ad0_newObj* newObj = (Struct_1411d3ad0_newObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+        Struct_1411d3ad0_newObj* newObj = (Struct_1411d3ad0_newObj*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         Struct_1411d3ad0_newRef* newRef = (Struct_1411d3ad0_newRef*)newObj;  // src: GUESS (medium)
         if (newObj) {
             newObj->refCount = 0;
@@ -1116,9 +1108,7 @@ long long MovementPathManagerArbiter::SetPath(long long pathRef /* src: GUESS (l
     clib::BSReadWriteLock* lockPtr = (clib::BSReadWriteLock*)&(*(unsigned char(*)[16])(&self->request));  // src: GUESS (medium) lock at +0x50, unlocked on exit
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lockPtr);
     if ((int)self->agentsA.capacity == 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        Struct_1411d3da0_newSlot* newSlot = (Struct_1411d3da0_newSlot*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) new refcounted block
+        Struct_1411d3da0_newSlot* newSlot = (Struct_1411d3da0_newSlot*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) new refcounted block
         Struct_1411d3da0_block* block = (Struct_1411d3da0_block*)newSlot;  // src: GUESS (medium) block being initialised
         if (block) {
             block->refCount = 0;
@@ -1306,9 +1296,7 @@ long long MovementPathManagerArbiter::LoadGame(PathingStreamLoadGame* visitor /*
     }
     if ((int)this->state == 1) {
         // one-time init of the shared allocator
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_1411d4310_node* node = (Struct_1411d4310_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) new 0x30-byte refcounted node
+        Struct_1411d4310_node* node = (Struct_1411d4310_node*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) new 0x30-byte refcounted node
         Struct_1411d4310_nodeRef* nodeRef = (Struct_1411d4310_nodeRef*)node;  // src: GUESS (low)
         if (node) {
             node->refCount = 0;
@@ -1410,9 +1398,7 @@ void MovementPathManagerArbiter::CompletePath() {
         if (controller) {
             IMovementMessageInterface* callback = (IMovementMessageInterface*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)(controller, IMovementMessageInterface_TypeString);  // src: GUESS (low)
             if (callback) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MovementMessagePathComplete* newPath = (MovementMessagePathComplete*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+                MovementMessagePathComplete* newPath = (MovementMessagePathComplete*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
                 // splitlocal_fix: retail stack record rsp+0x50..0x60 {sendRef +0x0, newMessage +0x8} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_v9[0x0 + 0x10];
                 using slf_v9_t0 = void*;

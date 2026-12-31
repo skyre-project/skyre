@@ -80,11 +80,8 @@ static_assert(sizeof(Struct_1402102a0_entry) == 0x18, "Struct_1402102a0_entry la
 struct LocalizedStringTable;
 struct MemoryManager;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* LocalizedStringTable_ctor(LocalizedStringTable* self, const char* name, const char* ext, unsigned char cache, int index);
 extern "C" char NiTPointerMap_SetAt(void* table, void* key, void* value);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_1421a3e84;
 
 // sub_14020dd20  name: BGSLocalizedStrings::KillSDM  // src: FO4_PDB (?KillSDM@BGSLocalizedStrings@@YAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 4.1)
@@ -179,8 +176,7 @@ LocalizedStringTable* BGSLocalizedStrings::GetOrCreateStringTable(clib::BSTScatt
     }
     // miss: take the next table index and build a new table object
     int tableIndex = g_BGSLocalizedStrings_GetOrCreateStringTable_int++;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14020e730* tableObj = (Struct_14020e730*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+    Struct_14020e730* tableObj = (Struct_14020e730*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     Struct_14020e730* result = (Struct_14020e730*)(tableObj ? LocalizedStringTable_ctor((LocalizedStringTable*)tableObj, *(char**)name, ext, cache, tableIndex) : 0);  // src: GUESS (medium)
     // record the result even when null, so a failed load is remembered
     unsigned long long recorded = (unsigned long long)result;  // src: GUESS (medium)

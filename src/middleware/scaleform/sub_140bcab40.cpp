@@ -96,12 +96,9 @@ extern "C" void BShkbAnimationGraph_InterpPose(char* self, unsigned short interp
 extern "C" unsigned short BShkbAnimationGraph_BlendPoses(BShkbAnimationGraph* self, float blendWeight, void* outPoseRef, unsigned int maxBones);  // 140bccd60
 extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, char* character, unsigned long long behaviorGraph, char* outputBuf);  // 140bd72c0
 extern "C" long long SetBoneNodeTransforms(char* pose, char* nodes, int numBones);  // 140bdfa20
-extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
 
 extern "C" unsigned int DAT_14325a844;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -115,10 +112,7 @@ struct PoseGuard {
 
     __forceinline ~PoseGuard() {
         if (!flag) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            void* heap = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
+            void* heap = MemoryManager::Instance().GetThreadScrapHeap(0);
             ScrapHeap_Deallocate((char*)heap, (u64)ptr);
         }
     }

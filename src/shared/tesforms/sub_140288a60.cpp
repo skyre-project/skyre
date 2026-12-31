@@ -92,7 +92,6 @@ struct Struct_140288a60_self {
 static_assert(sizeof(Struct_140288a60_self) == 0x38, "Struct_140288a60_self layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" float DAT_1431a56a0;
 extern "C" float DAT_14207b160;
@@ -102,8 +101,6 @@ extern "C" float DAT_14207b168;
 extern "C" float DAT_1431a56a4;
 extern "C" uint8_t DAT_14207b170;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
@@ -129,10 +126,7 @@ extern "C" char* sub_140288a60(Struct_140288a60_self* self /* src: GUESS (medium
         (const uint8_t)src->unk32 != g_BGSProjectile_GetPreCloneCount_flag) {
         {
             TagScope scope(0x65);  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            self->rangedData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, false);  // src: GUESS (low)
+            self->rangedData = MemoryManager::Instance().Allocate(0x1c, 0, false);  // src: GUESS (low)
         }
         subStruct = (Struct_140288a60_subStruct*)self->rangedData;
         if (subStruct) {

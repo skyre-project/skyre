@@ -6,11 +6,8 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void* CombatInventoryItemMagic_ctor(void* self /* src: GUESS (high) */, long long a2, float a3);  // 14082e7f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* vtbl_14194c4d0[];
 extern "C" void* vtbl_14194c590[];
@@ -26,9 +23,7 @@ struct ItemBase {
 
     // Allocates from the global MemoryManager (sub_140cde250 is MemoryManager::GetThreadScrapHeap).
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }

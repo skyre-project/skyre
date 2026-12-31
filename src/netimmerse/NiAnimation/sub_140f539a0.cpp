@@ -6,8 +6,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
@@ -37,10 +35,7 @@ namespace {
 
 // MemoryManager::Instance(): runs the one-time setup while the state word is not 2, then hands out the allocator
 inline MemoryManager* Instance_140f539a0() {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
+    return &MemoryManager::Instance();
 }
 
 // the free-slot scan: walks down from the last handed-out slot to the next empty one, nullptr when none is left

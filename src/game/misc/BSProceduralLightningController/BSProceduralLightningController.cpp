@@ -80,10 +80,7 @@ struct Struct_140ffd9f0_entry {
 static_assert(sizeof(Struct_140ffd9f0_entry) == 0x18, "Struct_140ffd9f0_entry layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiObject_CreateSharedClone(unsigned long long a, char* b);  // 140edc970
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -387,9 +384,7 @@ NiObject* BSProceduralLightningController::CreateClone(void* cloning__p /* src: 
     // per-thread tag slot at TLS+0x768, restored on scope exit
     unsigned* tlsTag = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tlsTag);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSProceduralLightningController* block = (BSProceduralLightningController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x190ULL, 0, false);  // src: GUESS (medium)
+    BSProceduralLightningController* block = (BSProceduralLightningController*)MemoryManager::Instance().Allocate(0x190ULL, 0, false);  // src: GUESS (medium)
     uint16_t slot = 0;  // src: GUESS (high)
     BSProceduralLightningController* clone;  // src: GUESS (high)
     if (block)
@@ -642,9 +637,7 @@ struct Tasklet {  // BSProceduralLightningTasklet
         isComplete = false;
     }
     static __forceinline void* operator new(size_t size) {
-        if (*(volatile int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -1008,10 +1001,8 @@ BSProceduralLightningController* BSProceduralLightningController::CreateObject()
     g.p = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8) + 0x768);
     g.old = *g.p;
     *g.p = 0x3F;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // 0x190 bytes is the size of BSProceduralLightningController
-    BSProceduralLightningController* result = (BSProceduralLightningController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x190, 0, false);
+    BSProceduralLightningController* result = (BSProceduralLightningController*)MemoryManager::Instance().Allocate(0x190, 0, false);
     if (result)
         result = result->Construct();
     return result;
@@ -1076,9 +1067,7 @@ BSProceduralLightningController* BSProceduralLightningController::CreateObject_1
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium)
     // temporarily tag this thread's TLS word at +0x768, restored on scope exit
     TagScope_140ffdf50 tlsTag((unsigned*)&tlsBase->memContext, 0x3F);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
-    BSProceduralLightningController* obj = (BSProceduralLightningController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x190, 0, 0);  // src: GUESS (low)
+    BSProceduralLightningController* obj = (BSProceduralLightningController*)MemoryManager::Instance().Allocate(0x190, 0, 0);  // src: GUESS (low)
     if (obj)
         obj = obj->Construct();  // src: GUESS (low)
     return obj;  // src: GUESS (low)

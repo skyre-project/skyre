@@ -21,8 +21,6 @@ typedef unsigned long long u64;
 extern "C" float sub_1402bc690(char* a);
 extern "C" float sub_1402bc6b0(char* a);
 extern "C" int TESObjectCELL_GetSeenValue(float* pos);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" float BSFixedString_Release(void* self);
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);
@@ -31,8 +29,6 @@ extern "C" NiObjectNET* NiObjectNET_ctor(void** self);
 extern "C" BSTriShape* BSTriShape_Create(int triangleCount, const void* indices, unsigned vertexCount, long long positions, long long firstTexCoords, long long secondTexCoords, long long normals, long long tangents, long long bitangents, long long colors, long long boneWeights, int* boneIndices, long long extra0, long long extra1, long long extra2);
 extern "C" BSLightingShaderProperty* BSLightingShaderProperty_ctor(char* self);
 extern "C" TES* DAT_1432303b8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1417ff7dc;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be00;
@@ -42,9 +38,7 @@ namespace {
 struct ShaderProp {
     char pad[0x160];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ShaderProp() {
@@ -60,9 +54,7 @@ struct AlphaProp {  // NiAlphaProperty
     uint8_t threshold;
     char pad2[0x5];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AlphaProp() {
@@ -116,9 +108,7 @@ struct TexturePlace {
 };
 
 __forceinline ScrapHeap* ThreadScrapHeap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    return MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 }
 
 template <class T>

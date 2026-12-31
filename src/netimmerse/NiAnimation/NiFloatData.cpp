@@ -39,9 +39,6 @@ extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14331e700[];
 extern "C" long DAT_14331c620;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 struct Opaque_140f60d90_a2;
 // sub_140f60df0: forwards this+0x10/0x20 and two floats to sub_140f606c0, then stores the 64-bit result back to this+0x18
@@ -199,9 +196,7 @@ NiFloatData* NiFloatData::CreateObject() {
     *tlsSlot = 0x3D;
     NiFloatData* floatData = 0;  // src: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        floatData = (NiFloatData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+        floatData = (NiFloatData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
         if (floatData) {
             ((NiObject * (*)(NiObject * self)) NiObject_ctor)(floatData);  // src: GUESS (low)
             *(void**)floatData = NiFloatData_vftable;
@@ -307,9 +302,7 @@ void* NiFloatData::Create() {
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned* threadTag = &tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tagGuard(threadTag);  // restores the previous tag on return (src: GUESS (low))
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiObject* mem = (NiObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    NiObject* mem = (NiObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (!mem)
         return nullptr;
     ((NiObject * (*)(NiObject * self)) NiObject_ctor)(mem);

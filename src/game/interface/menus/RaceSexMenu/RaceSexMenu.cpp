@@ -176,8 +176,6 @@ extern "C" float DAT_143258520[];
 extern "C" float DAT_143258560[];
 extern "C" float DAT_14327560c;
 extern "C" int DAT_143275610;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" BSScaleformManager* DAT_14369b060;
 namespace {
 
@@ -190,9 +188,7 @@ struct BSStringHolder : BSStr {
     __forceinline ~BSStringHolder() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -769,9 +765,7 @@ struct BSStr_140969ea0 {
     }
     __forceinline ~BSStr_140969ea0() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
 };
@@ -1359,19 +1353,14 @@ struct BSStr_14096a420 {
     __forceinline ~BSStr_14096a420();
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 
 __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 __forceinline void MMFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 __forceinline BSStr_14096a420::BSStr_14096a420(const char* src) : data(nullptr), size_cap(0) {
@@ -1852,15 +1841,9 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
 
         BSFaceGenManager_ClearModelCache(BSFaceGenManager_pInstance);
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_CleanPools((char*)&MemoryManager_Instance_cbuffer);
+        MemoryManager_CleanPools((char*)&MemoryManager::Instance());
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_CompactCompactingStore(&MemoryManager_Instance_cbuffer);
+        MemoryManager_CompactCompactingStore(&MemoryManager::Instance());
 
         {
             FxResponseArgs0 args;
@@ -2076,12 +2059,8 @@ RaceSexMenu* RaceSexMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium)
         (*(void (**)(void*, int))((Struct_140972f20_vftable*)this->camera.__vftable)->unk08)(&self->camera, 0);
         RaceSexMenu_ReleasePreloadedAssets();
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->faderMenu, 3, 0);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_CompactCompactingStore(&MemoryManager_Instance_cbuffer);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_CleanPools((char*)&MemoryManager_Instance_cbuffer);
+        MemoryManager_CompactCompactingStore(&MemoryManager::Instance());
+        MemoryManager_CleanPools((char*)&MemoryManager::Instance());
         g_RaceSexMenu_flag_2 = 0;
         char* subobj;  // src: GUESS (low)
         if (this->unk170.data) {

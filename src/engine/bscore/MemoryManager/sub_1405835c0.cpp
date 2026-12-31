@@ -72,14 +72,10 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* p);  // 140ce0cb0
 
 extern "C" char DAT_141b58020[];  // empty string
 extern "C" void* DAT_1432049c0;  // request block
-extern "C" MemoryManager DAT_14369a810;  // the memory manager
-extern "C" int DAT_14369ac98;  // its init-once state
 
 namespace {
 __forceinline MemoryManager* Heap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
+    return &MemoryManager::Instance();
 }
 
 __forceinline const char* OrEmpty(const char* s) {

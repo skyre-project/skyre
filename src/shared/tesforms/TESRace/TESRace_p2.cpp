@@ -132,8 +132,6 @@ struct Struct_1403e3da0_model {
 static_assert(sizeof(Struct_1403e3da0_model) == 0x8, "Struct_1403e3da0_model layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1431e0400[];
 extern "C" char DAT_1431e0408[];
 extern "C" char vtbl_1417e16e8[];

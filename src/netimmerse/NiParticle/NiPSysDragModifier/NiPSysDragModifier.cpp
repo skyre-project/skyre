@@ -25,12 +25,9 @@ struct Struct_NiPSysData_particleInfo_el {
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 
 struct TagScope {
@@ -43,9 +40,7 @@ struct CloneObj {
     char pad[0x50];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -365,9 +360,7 @@ NiPSysDragModifier* NiPSysDragModifier::CreateObject() {
     SKD_FN(140facaa0);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) (TLS block via gs:0x58)
     TagScope_140facaa0 g((int*)&tls[(unsigned)g_tls_index]->memContext, 0x42);  // src: GUESS (low) (RAII tag guard)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysDragModifier* obj = (NiPSysDragModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) (0x50 bytes = sizeof NiPSysDragModifier)
+    NiPSysDragModifier* obj = (NiPSysDragModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) (0x50 bytes = sizeof NiPSysDragModifier)
     NiPSysDragModifier* result = obj;  // src: GUESS (medium) (returned allocation, or init result)
     if (obj)
         result = obj->Construct_140fad1e0();

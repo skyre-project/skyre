@@ -29,11 +29,8 @@ struct Struct_140fb0a90_node {
 static_assert(sizeof(Struct_140fb0a90_node) == 0x18, "Struct_140fb0a90_node layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 
 struct TagScope {
@@ -46,9 +43,7 @@ struct CloneObj {
     char pad[0x68];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -224,9 +219,7 @@ NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::CreateObject() {
     char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB ThreadLocalStoragePointer
     int* tagSlot = (int*)(*(char**)(tlsBlock + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) per-thread tag slot
     TagScope_140fb0610 tagGuard(tagSlot);  // src: GUESS (medium) RAII restore of tag
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysGravityFieldModifier* mem = (NiPSysGravityFieldModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium) 0x68-byte allocation sized for the class
+    NiPSysGravityFieldModifier* mem = (NiPSysGravityFieldModifier*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium) 0x68-byte allocation sized for the class
     if (mem)
         return mem->Construct_140fb0b70();  // src: GUESS (low)
     return mem;  // src: GUESS (low)

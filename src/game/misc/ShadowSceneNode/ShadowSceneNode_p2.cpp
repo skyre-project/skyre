@@ -70,8 +70,7 @@ struct FS {
 }
 // Allocates from the game's MemoryManager pool (lazy-inits the pool once).
 static __forceinline void* MMAlloc(unsigned size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20

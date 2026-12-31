@@ -15,12 +15,9 @@ struct MemoryManager;
 struct NiStream;
 struct NiTriShape;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void sub_140f17b80(void* aw1, void* aw2, long long aw3);
 extern "C" NiTriShape* NiTriShape_ctor_183f0(void* self);  // 140f183f0
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4f990[];
 namespace {
 struct TagScope {
@@ -40,9 +37,7 @@ struct BSLODTriShape_140f1b1c0 {
     char pad109[0x3F];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -193,9 +188,7 @@ BSLODTriShape* BSLODTriShape::Create() {
     SKD_FN(140f1b780);
     int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (confidence: medium)
     TagScope_140f1b780 g(tagSlot, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSLODTriShape* lodTriShape = (BSLODTriShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, false);
+    BSLODTriShape* lodTriShape = (BSLODTriShape*)MemoryManager::Instance().Allocate(0x148, 0, false);
     BSLODTriShape* shape;
     if (lodTriShape) {
         lodTriShape->Construct_140f183f0();

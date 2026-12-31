@@ -95,12 +95,9 @@ struct Struct_140eedda0_node {
 };
 static_assert(sizeof(Struct_140eedda0_node) == 0xF8, "Struct_140eedda0_node layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 extern "C" long long NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(clib::NiTArray<void>* self, unsigned int newSize);  // 140eee3f0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -240,9 +237,7 @@ NiObject* NiSwitchNode::CreateClone(void* ctx /* src: GUESS (medium) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) -- per-thread slot table
     int* tag = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium) -- TLS allocation tag slot
     TagScope ts(tag, 0x3D);  // src: GUESS (low) -- restores the previous tag on scope exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSwitchNode* mem = (NiSwitchNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x150, 0, false);  // src: GUESS (medium) -- raw 0x150-byte allocation
+    NiSwitchNode* mem = (NiSwitchNode*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (medium) -- raw 0x150-byte allocation
     NiSwitchNode* clone;  // src: GUESS (medium) -- new object returned to the caller
     if (mem)
         clone = mem->Construct();  // src: GUESS (low)
@@ -757,9 +752,7 @@ NiSwitchNode* NiSwitchNode::Create() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(unsigned)(*(int*)&g_tls_index)];  // src: GUESS (medium) (TLS block for current thread)
     int* tagSlot = (int*)&tlsBlock->memContext;  // src: GUESS (medium) (per-thread tag word at +0x768)
     TagScope_140eee1b0 tagGuard(tagSlot, 0x3d);  // src: GUESS (medium) (RAII restore of previous tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSwitchNode* node = (NiSwitchNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x150, 0, false);  // src: GUESS (medium) (allocated block, becomes the switch node)
+    NiSwitchNode* node = (NiSwitchNode*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (medium) (allocated block, becomes the switch node)
     if (node)
         node = node->Construct();  // src: GUESS (low)
     return node;  // src: GUESS (low)

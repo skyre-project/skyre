@@ -12,8 +12,6 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void hkpAllCdPointCollector_dtor_ffbe0(bhkCharacterPointCollector* self);  // 1403ffbe0
 extern "C" void crt_global_delete();  // 141177a80
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -46,9 +44,7 @@ extern "C" bhkCharacterPointCollector* sub_1403ffd00(bhkCharacterPointCollector*
         if ((flags & 4) != 0) {
             ((void (*)(char*, int))crt_global_delete)((char*)self, 0x230);
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(self, true);
+            MemoryManager::Instance().Deallocate(self, true);
         }
     }
     return self;

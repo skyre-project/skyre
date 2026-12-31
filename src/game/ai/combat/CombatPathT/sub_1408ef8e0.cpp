@@ -6,8 +6,6 @@
 #include <intrin.h>
 
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141968968[];
 
 #include <stdint.h>
@@ -25,16 +23,13 @@ static_assert(sizeof(Struct_1408ef8e0_request) == 0x14C, "Struct_1408ef8e0_reque
 }
 
 extern "C" void CombatPathingRequest_ctor_e4d90(void* self);  // 1408e4d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 
 #define EHCALL(x) try { x; } catch (...) { throw; }
 
 extern "C" CombatPathingRequestMultiGoal* sub_1408ef8e0(s64* smartPtr /* src: GUESS (high) */) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-  char* request = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x150, 0, 0);  // src: GUESS (medium)
+  char* request = (char*)MemoryManager::Instance().Allocate(0x150, 0, 0);  // src: GUESS (medium)
   if (request) {
     EHCALL(CombatPathingRequest_ctor_e4d90(request));
     *(void**)request = CombatPathingRequestMultiGoal_vftable;

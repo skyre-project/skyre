@@ -67,12 +67,9 @@ struct Struct_140faea20_entry {
 static_assert(sizeof(Struct_140faea20_entry) == 0x18, "Struct_140faea20_entry layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a637d0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 namespace {
@@ -112,9 +109,7 @@ struct NiPSysModifierFloatCtlr;
 void** NiPSysEmitterLifeSpanCtlr::CreateClone(NiCloningProcess* data /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fae7e0);
     TagScope g(&tls_memContext, 0x42);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium)
+    void** obj = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (obj) {
         ::NiPSysModifierFloatCtlr_ctor(obj);
@@ -198,10 +193,8 @@ NiPSysModifierFloatCtlr* NiPSysEmitterLifeSpanCtlr::CreateObject() {
     unsigned* threadTag = (unsigned*)(*(char**)(tlsBlock + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium) per-thread tag field at +0x768
     TagScope_140fae910 tagScope(threadTag, 0x42);  // src: GUESS (medium) RAII restore of the thread tag
 
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
 
-    NiPSysEmitterLifeSpanCtlr* obj = (NiPSysEmitterLifeSpanCtlr*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium) raw allocation before construction
+    NiPSysEmitterLifeSpanCtlr* obj = (NiPSysEmitterLifeSpanCtlr*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) raw allocation before construction
     if (obj) {
         obj->Construct();
         *(void**)obj = NiPSysEmitterLifeSpanCtlr_vftable;
@@ -216,10 +209,8 @@ NiPSysModifierFloatCtlr* NiPSysEmitterLifeSpanCtlr::CreateObject() {
 void** NiPSysEmitterLifeSpanCtlr::Create() {
     SKD_FN(140faeae0);
     TagScope_140faeae0 tg(&tls_memContext);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
     // allocate the 0x60-byte controller object from the memory manager (MemoryManager::GetThreadScrapHeap)
-    void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     void** result = nullptr;  // src: GUESS (medium)
     if (ctlr) {
         ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);

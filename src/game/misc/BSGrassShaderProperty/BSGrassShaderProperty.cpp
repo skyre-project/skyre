@@ -27,9 +27,6 @@ static_assert(sizeof(Struct_14151d790_fadeAlphas) == 0x18, "Struct_14151d790_fad
 }
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int BSLightingShaderProperty_CopyMembers(BSLightingShaderProperty* self, BSLightingShaderProperty* dst, NiCloningProcess* cloningProcess);  // 141518700
 extern "C" BSGrassShaderProperty* BSGrassShaderProperty_ctor(char* self);  // 14151d790
 namespace {
@@ -46,9 +43,7 @@ struct TagScope {
 struct CloneObj {
     char pad[0x1d0];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline CloneObj() {
@@ -114,9 +109,7 @@ struct TagScope_14151dcd0 {
 struct Obj1D0 {
     char pad[0x1d0];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Obj1D0() {
@@ -294,9 +287,7 @@ namespace {
 // The new-expression: memory from the MemoryManager singleton, then the constructor if there is memory; the block is
 // given back if the constructor throws.
 __forceinline BSGrassShaderProperty* NewGrassShaderProperty() {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1d0, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0x1d0, 0, 0);
     struct FreeOnThrow {
         void* block;
         ~FreeOnThrow() {

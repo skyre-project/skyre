@@ -80,8 +80,6 @@ extern "C" float DAT_1420d45b0;
 extern "C" float DAT_1420d45c8;
 extern "C" float DAT_14331c458;
 extern "C" volatile long DAT_14331c620;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" float Actor_GetBoundRadius(void* self);  // 140685900
 extern "C" CombatTargetLocationSearchResult* CombatTargetLocationSearchResult_ctor(CombatTargetLocationSearchResult* self, void* search);  // 14085a770
@@ -91,14 +89,12 @@ extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" long long CombatPath_AddPathRecord(char* self, unsigned* record);  // 1408d9320
 extern "C" void NiPointerAssign_d9500(void* self, void* rhs);  // 1408d9500
 extern "C" char* CombatPathDestinationRef_ctor(char* self, char* target, float radius);  // 1408dbce0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" float CombatAIFormulas_CalcFlankDistance(void* actor, void* target);  // 1408f20c0
 // 1408f20c0: how far away to stay from the target; src: GUESS (low)
 namespace {
 
 __forceinline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Controller {  // CombatController; src: COMMONLIB

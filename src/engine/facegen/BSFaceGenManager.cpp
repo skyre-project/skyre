@@ -379,7 +379,6 @@ extern "C" void BGSTextureSet_QueueTextureSet(BGSTextureSet* self, unsigned id, 
 extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* self, void** param_2);  // 1403c39c0
 extern "C" long long BSFaceGenDB_TRI_QueuedHandles_AddRequest(char* self, char* model, void* a3);  // 140428340
 extern "C" char* BSAutoQueuedResourceCollection_arrow_34850(char* self);  // 140434850
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
 extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned int prio, QueuedFile* arg);  // 140fc8380
@@ -396,8 +395,6 @@ extern "C" char vtbl_1418bf758[];
 extern "C" char vtbl_1418bf7f8[];
 extern "C" char vtbl_1418bf818[];
 extern "C" char DAT_1420b07d0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 }
@@ -466,9 +463,7 @@ struct AutoQueued {  // BSAutoQueuedResourceCollection: made when the first requ
     __forceinline char* Get() {
         if (handles)
             return handles;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        QueuedHandles* const made = (QueuedHandles*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(QueuedHandles), 0, false);
+        QueuedHandles* const made = (QueuedHandles*)MemoryManager::Instance().Allocate(sizeof(QueuedHandles), 0, false);
         if (!made)
             return nullptr;
         BSQueuedResourceCollectionBase_ctor_c8380((char*)made, priority, (QueuedFile*)parent);

@@ -131,7 +131,6 @@ struct Struct_141200960_entry {
 };
 static_assert(sizeof(Struct_141200960_entry) == 0x18, "Struct_141200960_entry layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
@@ -141,8 +140,6 @@ extern "C" char BSTScatterTable_Insert_022c0(char* a1, unsigned* a2, unsigned lo
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* vtbl_141ac1de8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct LockGuard {
@@ -188,9 +185,7 @@ struct BSPathingLOSGrid {
     unsigned long long unk20;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         operator_delete_sized(p, 0x28);

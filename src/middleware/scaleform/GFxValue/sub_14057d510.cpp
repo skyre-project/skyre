@@ -23,8 +23,6 @@ extern "C" void** DAT_143204d20;
 extern "C" unsigned int DAT_143204d28;
 extern "C" char* DAT_143204d30;
 extern "C" BSStr DAT_143204d90;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct TempBSStr {
@@ -37,9 +35,7 @@ struct TempBSStr {
     __forceinline ~TempBSStr() {
         char* p = s.data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

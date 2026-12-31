@@ -65,8 +65,6 @@ extern "C" char DAT_141b580c4[];
 extern "C" char DAT_141b5ae5c[];
 extern "C" const char* DAT_142077ea8;
 extern "C" char DAT_14332df60[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct FixedStrBuf {
@@ -74,9 +72,7 @@ struct FixedStrBuf {
     BSStr str;
     ~FixedStrBuf() {
         if (str.data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(str.data, false);
+            MemoryManager::Instance().Deallocate(str.data, false);
         }
     }
 };
@@ -145,9 +141,7 @@ extern "C" bool sub_1401c0550(Struct_1401c0550_pluginList* pluginList /* src: GU
                 char* hashData = hashStr.data;  // src: GUESS (medium)
                 BSString_Set_0d710(&hdr, hashData ? hashData : str_Empty_19, 0);
                 if (hashData) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(hashData, false);
+                    MemoryManager::Instance().Deallocate(hashData, false);
                 }
                 hdrData = hdr.data;
                 hdrLen = hdr.len;
@@ -213,9 +207,7 @@ extern "C" bool sub_1401c0550(Struct_1401c0550_pluginList* pluginList /* src: GU
             ret = true;
         }
         if (hdrData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(hdrData, false);
+            MemoryManager::Instance().Deallocate(hdrData, false);
         }
     } else {
         ret = false;

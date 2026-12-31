@@ -41,8 +41,6 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 typedef unsigned long long u64;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long TESFile_ReadUInt32_46260(TESFile* file, unsigned* out);  // 140146260
 extern "C" void TESDescription_LoadDescriptionData(void* a, TESFile* b);  // 1401e12f0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -248,10 +246,7 @@ bool BGSCollisionLayer::Load(TESFile* mod) {
                             ++idx;
                         } while (idx < count);
                     }
-                    if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    }
-                    ScrapHeap* heapFree = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+                    ScrapHeap* heapFree = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
                     heapFree->Deallocate((u64)tmp);
                 }
                 break;

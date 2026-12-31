@@ -49,12 +49,9 @@ static_assert(sizeof(Struct_140fb1260_entry) == 0x18, "Struct_140fb1260_entry la
 }
 #pragma comment(linker, "/alternatename:fc0920_3=sub_140fc0920")
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a64b20[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void fc0920_3(void* a, void* b, void* c);
 namespace {
@@ -92,9 +89,7 @@ NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::CreateClone(NiCloningProce
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
     unsigned* tlsTag = &tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagScope(tlsTag);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysModifierFloatCtlr* obj = (NiPSysModifierFloatCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0u, false);  // src: GUESS (medium)
+    NiPSysModifierFloatCtlr* obj = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         *(void**)obj = NiPSysGravityStrengthCtlr_vftable;
@@ -176,9 +171,7 @@ NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::DeletingDtor(unsigned int 
 NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::CreateObject() {
     SKD_FN(140fb1150);
     TagScope_140fb1150 tagScope(0x42);  // src: GUESS (low) (RAII restore of TLS alloc tag)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void** object = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) (allocated block, stored and returned)
+    void** object = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (allocated block, stored and returned)
     if (object) {
         NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)object);  // src: GUESS (low)
         *object = NiPSysGravityStrengthCtlr_vftable;

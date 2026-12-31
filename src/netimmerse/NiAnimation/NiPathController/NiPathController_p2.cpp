@@ -48,11 +48,8 @@ static_assert(sizeof(Struct_140f83e00_curve) == 0x14, "Struct_140f83e00_curve la
 struct Opaque_140f82170_newBuffer;
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t n);  // 1415a97ec
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void NiPosData_ReplaceAnim(void* p, void* dataPtr, int uiNumKeys, int eType);  // 140f71860
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a54250[];
 extern "C" char DAT_14331df50[];
 extern "C" char DAT_14181fa18[];
@@ -198,9 +195,7 @@ void NiPathController::ReplacePathData(void* replaceKeys /* src: GUESS (low) */,
     unsigned short flagsVal;  // src: GUESS (medium) working copy of unk48
 
     if (this->pathData == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        posData = (NiPosData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+        posData = (NiPosData*)MemoryManager::Instance().Allocate(0x28, 0, 0);
         if (posData) {
             NiObject_ctor(posData);
             *(void**)posData = NiPosData_vftable;
@@ -260,9 +255,7 @@ unsigned char NiPathController::ReplacePctData(void* pkKeys /* name src: FO4_PDB
     unsigned char flag;  // src: GUESS (low)
     int* keys;  // src: GUESS (low)
     if (this->pctData == 0) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        NiFloatData* newObj = (NiFloatData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        NiFloatData* newObj = (NiFloatData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         newData = newObj;
         if (newObj) {
             NiObject_ctor(newObj);  // retail: rcx = the new object (was &p: the constructor ran on the local pointer)

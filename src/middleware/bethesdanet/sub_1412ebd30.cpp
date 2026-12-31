@@ -4,15 +4,11 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1412ebd30(void* a1, void* buffer /* src: GUESS (medium) */) {
     (void)a1;
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
     } catch (...) {
         throw;
     }

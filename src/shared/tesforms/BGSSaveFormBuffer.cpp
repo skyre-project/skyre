@@ -50,10 +50,7 @@ extern "C" unsigned int sub_1406141a0(void* a);
 extern "C" unsigned int sub_1406141c0(void* a);
 extern "C" void SaveGameSizeToFile(void* stream, int val, int mode);
 extern "C" unsigned int BGSSaveLoadUtilities_CompressBuffer(void* dst, unsigned int dstLen, void* src, unsigned int srcLen);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" char* DAT_143223e60;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Stream {
     uint64_t pad0;
@@ -71,18 +68,14 @@ struct ScrapBuffer {
         if (sz <= 0x1000) {
             ptr = buf;
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);
             ptr = (char*)heap->Allocate(sz, 8);
         }
     }
 
     __forceinline ~ScrapBuffer() {
         if (ptr != buf) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);
             heap->Deallocate((u64)ptr);
         }
     }

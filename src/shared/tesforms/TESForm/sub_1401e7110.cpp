@@ -8,8 +8,6 @@
 struct Opaque_1401e7110_block;
 
 extern "C" void* DAT_1421a3c68;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 extern "C" __declspec(thread) int tls_memContext;  // module TLS +0x768
@@ -22,9 +20,7 @@ extern "C" void sub_1401e7110() {
         *tlsTag = 0x65;
         Opaque_1401e7110_block* block = (Opaque_1401e7110_block*)g_FreeStaticMemoryBlock_ptr;  // src: GUESS (low)
         // Lazily initialise the MM once-guard before first use.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         // Clear the global so the block is not freed twice.
         g_FreeStaticMemoryBlock_ptr = 0;
         // Restore the caller's TLS tag.

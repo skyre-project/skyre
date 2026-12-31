@@ -92,8 +92,6 @@ static_assert(sizeof(Struct_1404060e0_owner) == 0x30, "Struct_1404060e0_owner la
 }
 
 extern "C" char DAT_141863eb8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void crt_global_delete(void* block, unsigned int size) throw(...);  // 141177a80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 struct BSTEventSource;
@@ -162,9 +160,7 @@ namespace {
 // the block of the scalar deleting destructor: freed through the memory manager
 struct TrapTargetEntryBlock_1403f7990 {
     static void operator delete(void* block) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, true);
+        MemoryManager::Instance().Deallocate(block, true);
     }
 };
 }

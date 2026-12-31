@@ -6,15 +6,11 @@
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" char DAT_14369ac98[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" void* MemoryManager_Deallocate_de6a0(char* mm, void* p, bool aligned);  // 140cde6a0
 
 namespace {
 struct Entry {
@@ -46,9 +42,7 @@ extern "C" void sub_1403e01c0(clib::BSTScatterTableBody* self) {
     unsigned oldSize = self->capacity;  // src: GUESS (high) (read from self+4)
     Entry* oldEntries = (Entry*)self->entries;  // src: GUESS (high) (read from self+0x20)
     unsigned newSize = oldSize ? oldSize * 2 : 8;  // src: GUESS (medium) (doubling per header comment, 8 when empty)
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * newSize, 0, false);  // src: GUESS (medium) (allocation result)
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry) * newSize, 0, false);  // src: GUESS (medium) (allocation result)
     self->entries = newEntries;
     self->capacity = newSize;
     self->free = newSize;
@@ -96,8 +90,6 @@ extern "C" void sub_1403e01c0(clib::BSTScatterTableBody* self) {
             }
             ++src;
         }
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate_de6a0((char*)&MemoryManager_Instance_cbuffer, oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

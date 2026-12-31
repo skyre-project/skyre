@@ -40,13 +40,10 @@ struct Struct_14093b590_self {
 static_assert(sizeof(Struct_14093b590_self) == 0x60, "Struct_14093b590_self layout");
 }
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" char* sub_14093b590(Struct_14093b590_self* self /* src: GUESS (high) */) {
     try {
@@ -69,9 +66,7 @@ extern "C" char* sub_14093b590(Struct_14093b590_self* self /* src: GUESS (high) 
         unsigned allocSize = 0x101;  // src: GUESS (medium)
         // Capacity below 0x101: allocate a fresh 0x101-byte buffer for the string.
         if ((unsigned short)capacity < 0x101) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* newBuf = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x101, 0, 0);  // src: GUESS (high) (fixed 0x101-byte alloc)
+            void* newBuf = MemoryManager::Instance().Allocate(0x101, 0, 0);  // src: GUESS (high) (fixed 0x101-byte alloc)
             *(void**)&self->buffer = newBuf;
             capacity = newBuf != 0 ? 0x101 : 0;
             self->capacity = capacity;
@@ -107,9 +102,7 @@ extern "C" char* sub_14093b590(Struct_14093b590_self* self /* src: GUESS (high) 
             }
         L20:
             if (oldBuf != self->buffer && oldBuf) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
+                MemoryManager::Instance().Deallocate(oldBuf, 0);
             }
             return (char*)self;  // src: GUESS (low)
         }

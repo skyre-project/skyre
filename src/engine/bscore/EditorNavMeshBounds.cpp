@@ -95,9 +95,7 @@ struct SubElem {
     }
 
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high) (heap handle from MemoryManager)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (high) (heap handle from MemoryManager)
         heap->Deallocate((u64)p);
     }
 };
@@ -231,9 +229,7 @@ struct VertNode {
     VertArr tris;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (scrap heap from manager)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (scrap heap from manager)
         return heap->Allocate(sz, 8);
     }
     static void operator delete(void*, size_t) noexcept {}
@@ -284,9 +280,7 @@ struct ScrapAllocFunctor : IAllocatorFunctor_1411edea0 {
 };
 
 __forceinline char* GetScrapHeap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return (char*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    return (char*)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 }
 
 struct VertNode_1411edea0 {
@@ -730,9 +724,7 @@ void EditorNavMeshBounds::FromNavMeshBounds(void* input__p) {
     uint16_t triIdx = 0;  // src: GUESS (medium) (triangle loop index)
     if (numTris) {
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (scrap heap from manager)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (scrap heap from manager)
             VertNode** tri = (VertNode**)heap->Allocate(0x18, 8);  // src: GUESS (medium) (3-corner triangle record)
             VertNode** slot = tri;  // src: GUESS (low) (write cursor over corners)
             size_t idxOff = 6ULL * triIdx;  // src: GUESS (medium) (index buffer offset, 3 u16 per triangle)

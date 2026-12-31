@@ -27,12 +27,9 @@ struct Struct_140f619a0_interp {
 };
 static_assert(sizeof(Struct_140f619a0_interp) == 0x30, "Struct_140f619a0_interp layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a53598[];
 extern "C" float DAT_141a5590c;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiKeyBasedInterpolator_CopyMembers(char* self, void* dst, void* a2);  // 140f6e5a0
 namespace {
 struct TagScope {
@@ -91,8 +88,7 @@ struct Obj {
     uint32_t lastIndex;  // src: GUESS (low)
     uint32_t pad2C;  // src: GUESS (low)
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj() {
@@ -110,9 +106,7 @@ struct Obj {
 NiObject* NiFloatInterpolator::CreateClone(void* cloning) {
     SKD_FN(140f611a0);
     TagScope tag;  // src: GUESS (low) RAII tag guard for this call
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiFloatInterpolator* mem = (NiFloatInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30ull, 0u, false);  // src: GUESS (medium) allocated object storage
+    NiFloatInterpolator* mem = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30ull, 0u, false);  // src: GUESS (medium) allocated object storage
     NiFloatInterpolator* clone;  // src: GUESS (medium) new clone object
     if (mem) {
         mem->Construct_140f6e9c0();

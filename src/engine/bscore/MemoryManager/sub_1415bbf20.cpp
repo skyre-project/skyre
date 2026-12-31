@@ -100,13 +100,10 @@ void operator_delete_sized(void* p, size_t n);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" long long* BSStringPool_Intern(Opaque_1415c0ed0_ctx* a1, long long** a2);
 void sub_1415e10f0();
 extern "C" __int64 sub_1415c2640(__int64 a1, __int64*** srcVecRef);
 
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern float DAT_14369aca4, DAT_14369acac;
 extern unsigned char DAT_14369aca0, DAT_14369aca1, DAT_14369aca2, DAT_1420da570;
 extern unsigned DAT_14369aca8, DAT_14369acb4, DAT_14369acf0, DAT_14369aff0;
@@ -152,12 +149,10 @@ __declspec(dllimport) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 namespace {
 
 static __forceinline void* mmAlloc(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 static __forceinline void mmFree(void* p) noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 
 // printf-style string temp: {char* data; int cap}

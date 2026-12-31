@@ -101,9 +101,7 @@ struct TagScope_1407ff230 {
 
 // Allocates a 0x28-byte object via MemoryManager::GetThreadScrapHeap and initialises it with *value.
 __forceinline void* MakeObj(const float* value /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* obj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    void* obj = MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (obj)
         return bhkSphereShape_ctor_04730(obj, *value, true);
     return 0;

@@ -56,9 +56,6 @@ struct Struct_1408dc9d0;
 extern "C" void* DAT_143254a80;
 extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
 extern "C" void BSPathingRequest_CopyTo(long long src, BSPathingRequest* dst);  // 1411cbb10
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CombatPathRequestLanding_SaveGame(void* self, BGSSaveGameBuffer* w);  // 1408db1a0
 extern "C" void* CombatPathRequestLanding_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408db240
 extern "C" char DAT_141969f48[];
@@ -112,14 +109,10 @@ CombatPathingRequestAdapter* CombatPathT_Landing_Location::RebuildPathingRequest
     PathingRequestFlyLand* part;  // src: GUESS (medium)
     char* oldChain;  // src: GUESS (medium)
     // lazy one-time init of the allocator before the first allocation
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    chain = (Struct_1408ebdb0_chain*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120, 0, 0);  // src: GUESS (low)
+    chain = (Struct_1408ebdb0_chain*)MemoryManager::Instance().Allocate(0x120, 0, 0);  // src: GUESS (low)
     head = (char*)chain;
     if (chain) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        part = (PathingRequestFlyLand*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, 0);
+        part = (PathingRequestFlyLand*)MemoryManager::Instance().Allocate(0x148, 0, 0);
         if (part)
             part = part->Construct_1404f6d00();
         chain = (Struct_1408ebdb0_chain*)((CombatPathingRequestAdapter*)head)->Construct(part);  // src: GUESS (low)

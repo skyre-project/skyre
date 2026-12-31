@@ -61,9 +61,6 @@ struct Ref {
 };
 }
 struct CII;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool Actor_IsAttackState6(char* a);  // 1406cba10
 namespace {
 struct RelGuard {
@@ -202,9 +199,7 @@ CombatInventoryItemTorch* CombatInventoryItemTorch::CreateFromCII() {
     SKD_FN(14082e4e0);
     const CII* src /* src: GUESS (high) */ = (const CII*)this;
     // Lazily initialise the memory manager's allocator once (state 2 = ready).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatInventoryItemTorch* torch = (CombatInventoryItemTorch*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+    CombatInventoryItemTorch* torch = (CombatInventoryItemTorch*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     if (!torch)
         return nullptr;
     torch->Construct_14082cc90((void*)src);  // src: GUESS (low)

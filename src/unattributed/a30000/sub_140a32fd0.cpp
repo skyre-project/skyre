@@ -37,8 +37,6 @@ struct Struct_140a32fd0_functor {
 static_assert(sizeof(Struct_140a32fd0_functor) == 0x30, "Struct_140a32fd0_functor layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1419a2ec0[];
 extern "C" SkyrimVM* DAT_1421a36e0;
 
@@ -49,7 +47,6 @@ struct Actor;
 struct MemoryManager;
 struct TESObjectREFR;
 extern "C" unsigned int* Actor_GetActorHandle(Actor* obj, void* out);  // 140687400
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool SkyrimVM_QueueRenderSafeCall(void* self, void* out);  // 1409dad40
 
 extern "C" bool sub_140a32fd0(char* owner /* src: GUESS (low) */,
@@ -68,9 +65,7 @@ extern "C" bool sub_140a32fd0(char* owner /* src: GUESS (low) */,
     } guard;
     guard.p = 0;
     int tmpB, tmpC, tmpA;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a32fd0_functor* functor = (Struct_140a32fd0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    Struct_140a32fd0_functor* functor = (Struct_140a32fd0_functor*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (functor) {
         unsigned* valA = Actor_GetActorHandle((Actor*)srcB, &tmpA);  // src: GUESS (low)
         unsigned* valC = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)srcC, &tmpC);  // src: GUESS (low)

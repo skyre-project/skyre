@@ -92,10 +92,7 @@ struct Struct_140ff6550_self {
 static_assert(sizeof(Struct_140ff6550_self) == 0x178, "Struct_140ff6550_self layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a70f88[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long BSTriShape_CopyMembers(char* self, char* pkDest, void* kCloning);  // 140ef1ba0
 extern "C" BSTriShape* BSTriShape_ctor_f2250(BSTriShape* self);  // 140ef2250
 namespace {
@@ -112,15 +109,11 @@ struct TagScope {
 struct Seg20 {
     uint32_t d[5];
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -137,14 +130,10 @@ struct BSSubIndexTriShape_140ff5d10 {
     char pad3[6];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     __forceinline BSSubIndexTriShape_140ff5d10() {
@@ -187,8 +176,7 @@ struct TagScope_140ff6a40 {
 struct SubIndex {
     char d[0x178];
     static void* operator new(size_t n) throw() {  // src: GUESS (high) (allocation size)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     static void operator delete(void*) {}
     SubIndex() {
@@ -253,9 +241,7 @@ void BSSubIndexTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     this->LoadBinary_140ef1c30(stream);
     void* oldSegments = this->segmentData;  // src: GUESS (medium)
     if (oldSegments) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldSegments, false);
+        MemoryManager::Instance().Deallocate(oldSegments, false);
     }
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
     int readCount = 4;  // src: GUESS (medium)
@@ -265,9 +251,7 @@ void BSSubIndexTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     u64 hi;  // src: GUESS (low)
     unsigned long long lo = _umul128(0x14ull, *numSegments, &hi);  // src: GUESS (low)
     u64 allocSize = hi ? ~0ull : lo;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    *(void**)&this->segmentData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
+    *(void**)&this->segmentData = MemoryManager::Instance().Allocate(allocSize, 0, false);
     unsigned int i = 0;  // src: GUESS (medium)
     if (*numSegments > 0) {
         do {
@@ -363,9 +347,7 @@ BSSubIndexTriShape* BSSubIndexTriShape::Construct_140ff6550(BSGraphicsBufferPair
     // 0x14 * count, saturated to ~0 on overflow
     u64 allocSize = mulHi ? ~0ULL : mulLo;  // src: GUESS (medium)
     // lazily initialise the memory manager (guard value 2 = done)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    *(void**)&this->segmentData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
+    *(void**)&this->segmentData = MemoryManager::Instance().Allocate(allocSize, 0, false);
     self->needsSegmentUpdate = 1;
     this->type = 8;
     return (BSSubIndexTriShape*)self;
@@ -378,9 +360,7 @@ void BSSubIndexTriShape::Destruct() {
     *(void**)self = BSSubIndexTriShape_vftable;
     // field at +0x160 is freed below via MemoryManager::Deallocate
     SegmentData* subIndexData = self->segmentData;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(subIndexData, false);
+    MemoryManager::Instance().Deallocate(subIndexData, false);
     self->Destruct_140ef2290();
 }
 
@@ -414,9 +394,7 @@ BSSubIndexTriShape* BSSubIndexTriShape::DeletingDtor(unsigned int deleteFlag /* 
     BSSubIndexTriShape* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSSubIndexTriShape)
     *(void**)self = BSSubIndexTriShape_vftable;
     void* buffer = self->segmentData;  // src: GUESS (medium) owned 0x160 buffer
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+    MemoryManager::Instance().Deallocate(buffer, false);
     self->Destruct_140ef2290();
     if ((deleteFlag & 1) != 0)
         operator_delete_sized(self, 0x178);

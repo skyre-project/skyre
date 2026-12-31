@@ -596,12 +596,9 @@ static_assert(sizeof(Struct_140563320_table) == 0x40, "Struct_140563320_table la
 }
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTHashMap_Insert_644c0(char* self, void** key, unsigned* val, char* out);  // 1405644c0
 extern "C" char DAT_1420b9ff0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 // Struct_140563540_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140563540_node {
@@ -792,10 +789,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 namespace {
 
 __forceinline void* mm_alloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct SubA {
@@ -1974,15 +1968,11 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
                 unsigned newCapacity = 0x10;  // src: GUESS (medium)
                 if (2 * newCount > 0x10) newCapacity = 2 * newCount;
                 (((Struct_140563320_table_2*)table)->storageCapacity) = newCapacity;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Opaque_140563320_newData* newData = (Opaque_140563320_newData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCapacity, 0, 0);  // src: GUESS (medium)
+                Opaque_140563320_newData* newData = (Opaque_140563320_newData*)MemoryManager::Instance().Allocate(newCapacity, 0, 0);  // src: GUESS (medium)
                 table->valueStorage = newData;
                 if (oldData) {
                     crt_memcpy_s_0c240(newData, (((Struct_140563320_table_2*)table)->storageCapacity), oldData, (((Struct_140563320_table_2*)table)->storageSize));
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(oldData, 0);
+                    MemoryManager::Instance().Deallocate(oldData, 0);
                 }
             }
             slotOffset = (((Struct_140563320_table_2*)table)->storageSize);
@@ -2458,9 +2448,7 @@ void CombatController::StartHoldPosition(TESPackage* userData /* src: GUESS (low
     HandleGuard_140562e80 guard{(char*)resolved};  // src: GUESS (medium)
 
     if (resolved) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatAreaHoldPosition* mem = (CombatAreaHoldPosition*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+        CombatAreaHoldPosition* mem = (CombatAreaHoldPosition*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
         if (mem)
             created = mem->Construct_14080f590((char*)this, resolved, radius);
     } else {
@@ -2471,9 +2459,7 @@ void CombatController::StartHoldPosition(TESPackage* userData /* src: GUESS (low
         pos.ptr = nullptr;
         if (!((bool (*)(char*, PosData*))(*(BGSAIWorldLocationPointRadius_vtbl**)sourceRef)->vfF)((char*)sourceRef, &pos))
             return;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatAreaHoldPosition* mem = (CombatAreaHoldPosition*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+        CombatAreaHoldPosition* mem = (CombatAreaHoldPosition*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
         if (mem)
             created = CombatAreaReference_ctor(mem, this, &pos, radius);
     }

@@ -11,11 +11,8 @@ struct NiBSplineInterpolator;
 struct NiCloningProcess;
 extern "C" void* NiBSplineInterpolator_CopyMembers(NiBSplineInterpolator*, NiBSplineInterpolator*, NiCloningProcess*);  // 140f97450
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char DAT_141a57880[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -43,9 +40,7 @@ NiBSplineColorInterpolator* NiBSplineColorInterpolator::Create() {
     SKD_FN(140f783f0);
     try {
         TagScope scope(0x3f);  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiBSplineColorInterpolator* obj = (NiBSplineColorInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (high)
+        NiBSplineColorInterpolator* obj = (NiBSplineColorInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
         if (obj) {
             obj->Construct_140f97aa0(0, 0);  // src: GUESS (low)
             (*(void**)obj) = NiBSplineColorInterpolator_vftable;

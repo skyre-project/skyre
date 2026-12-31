@@ -83,9 +83,6 @@ struct Handle {
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct CII;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" bool Actor_IsAttackState6(char* a);  // 1406cba10
 namespace {
 struct RefRelease {
@@ -184,9 +181,7 @@ float CombatInventoryItemShield::CalculateScore(void* apCombatController /* name
 CombatInventoryItem* CombatInventoryItemShield::Clone() {
     SKD_FN(14082dec0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemShield* allocated = (CombatInventoryItemShield*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // this: GUESS (medium)
+        CombatInventoryItemShield* allocated = (CombatInventoryItemShield*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
         if (!allocated)
             return nullptr;
         allocated->Construct_14082cc90(this);  // this: GUESS (low)

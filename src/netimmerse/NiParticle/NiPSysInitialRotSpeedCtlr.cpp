@@ -58,11 +58,8 @@ struct Struct_140fb2620_entry {
 };
 static_assert(sizeof(Struct_140fb2620_entry) == 0x18, "Struct_140fb2620_entry layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a65498[];
 namespace {
@@ -94,9 +91,7 @@ void** NiPSysInitialRotSpeedCtlr::CreateClone(NiCloningProcess* context /* src: 
     // per-thread tag slot, set for the duration of the allocation
     int* tagSlot = (int*)(*(char**)(tls + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low)
     TagScope g(tagSlot, 0x42);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+    void** obj = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     if (obj) {
         ::NiPSysModifierFloatCtlr_ctor(obj);  // src: GUESS (low)
         *obj = NiPSysInitialRotSpeedCtlr_vftable;
@@ -182,9 +177,7 @@ NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr::CreateObject() {
     unsigned tlsSlotIndex = g_tls_index;  // src: GUESS (medium) (index into TLS block table)
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (gs:[0x58] TLS array)
     TagScope_140fb2510 tag((unsigned*)&tlsBlock[tlsSlotIndex]->memContext, 0x42);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium) (0x60-byte allocation)
+    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) (0x60-byte allocation)
     if (ctlr) {
         ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
         *ctlr = NiPSysInitialRotSpeedCtlr_vftable;

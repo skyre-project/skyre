@@ -89,8 +89,6 @@ struct Arr {
 }
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a83b28[];
 extern "C" char DAT_141a83b18[];
 
@@ -98,7 +96,6 @@ extern "C" void NiPointer_dtor_f84d0(char** arr /* src: GUESS (low) */);  // 140
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj /* src: GUESS (low) */);  // 140aa2770
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char NiTLargeObjectArray_SetSize(char* arr /* src: GUESS (low) */, unsigned int newCount /* src: GUESS (low) */);  // 141084fb0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, void (*dtor)(void*) /* src: GUESS (low) */);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
@@ -146,9 +143,7 @@ extern "C" unsigned int sub_14108b3e0(Struct_14108b3e0_self* self /* src: GUESS 
             a.f4 = 0.005f;
             NiTLargeObjectArray_SetSize((char*)&a.vt, 1);
             NiTLargeObjectArray_SetAt(&a.vt, 0, &g.r);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            hkNiTriStripsShape* mem = (hkNiTriStripsShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD0, 0x10, true);  // src: GUESS (medium)
+            hkNiTriStripsShape* mem = (hkNiTriStripsShape*)MemoryManager::Instance().Allocate(0xD0, 0x10, true);  // src: GUESS (medium)
             bhkNiTriStripsShape* result = 0;  // src: GUESS (medium)
             if (mem)
                 result = bhkNiTriStripsShape_ctor((bhkNiTriStripsShape*)mem, &a);

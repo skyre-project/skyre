@@ -172,10 +172,7 @@ struct ResolvedRef {
 };
 
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_14331c620;
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141943e28[];
@@ -191,9 +188,7 @@ struct Obj {
     char data[0xd0];
 
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void* p, size_t size) noexcept { ((void (*)(void*, unsigned int))operator_delete_sized)(p, size); }
 

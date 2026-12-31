@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -47,7 +48,6 @@ static_assert(sizeof(Struct_1409492e0_eff) == 0x18, "Struct_1409492e0_eff layout
 }
 
 namespace {
-struct MemoryManager;
 struct Obj;
 
 struct BSString {
@@ -79,9 +79,6 @@ extern "C" char* EffectItem_GetEffectName(char* a);  // 140148a10
 extern "C" void MagicItem_Traverse(char* self, char* param_2);  // 140151d10
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
 
 extern "C" void GetMagicItemDescriptionFunctor_delete_4a8f0();  // 14094a8f0
 extern "C" void GetMagicItemDescriptionFunctor_call_4a7b0();  // 14094a7b0
@@ -94,8 +91,6 @@ extern "C" char DAT_1420aefb8[];
 extern "C" Obj* DAT_143230778;
 extern "C" const char* DAT_143257fb0;
 extern "C" const char* DAT_143257fb8;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 // vtable of GetMagicItemDescriptionFunctor, retail 0x141978730
@@ -112,9 +107,7 @@ __forceinline void BSString_Set(BSString* str, const char* src) {
     char* dst = oldData;
     char* cur = oldData;
     if (need > cap) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        char* p = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, need, 0, false);
+        char* p = (char*)MemoryManager::Instance().Allocate(need, 0, false);
         str->data = p;
         uint32_t newCap32 = p ? need : 0;
         uint16_t newCap = 0xFFFF;
@@ -147,9 +140,7 @@ __forceinline void BSString_Set(BSString* str, const char* src) {
             str->len = 0;
         }
         if (oldData != cur && oldData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate_de6a0((MemoryManager*)MemoryManager_Instance_cbuffer, oldData, false);
+            MemoryManager::Instance().Deallocate(oldData, false);
         }
     }
 }
@@ -180,9 +171,7 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
         char* dst = oldData;
         char* cur = oldData;
         if ((uint16_t)need > cap) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            char* p = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, need, 0, false);
+            char* p = (char*)MemoryManager::Instance().Allocate(need, 0, false);
             descriptionOut->data = p;
             uint16_t newCap = p ? 1 : 0;
             descriptionOut->cap = newCap;
@@ -212,9 +201,7 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
                 descriptionOut->len = 0;
             }
             if (oldData != cur && oldData) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate_de6a0((MemoryManager*)MemoryManager_Instance_cbuffer, oldData, false);
+                MemoryManager::Instance().Deallocate(oldData, false);
             }
         }
     }

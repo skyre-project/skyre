@@ -14,9 +14,6 @@
 #include "global_names.h"  // global names
 #include "types/NiRefObject.h"
 extern "C" char DAT_141b3fe60[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" void* BSCRC32_GenerateCRC_e2510(void* dst, const void* src, int n);  // 140ce2510
@@ -86,9 +83,7 @@ void BSLightingShaderMaterialEnvmap::Destruct() {
 void* BSLightingShaderMaterialEnvmap::Create() {
     SKD_FN(141524b80);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSLightingShaderMaterialEnvmap* p = (BSLightingShaderMaterialEnvmap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);
+        BSLightingShaderMaterialEnvmap* p = (BSLightingShaderMaterialEnvmap*)MemoryManager::Instance().Allocate(0xB8, 0, false);
         if (!p)
             return nullptr;
         p->BSLightingShaderMaterialBase::Construct();

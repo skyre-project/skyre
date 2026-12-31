@@ -10,11 +10,8 @@
 struct NiPSysVolumeEmitter;
 extern "C" unsigned int NiPSysVolumeEmitter_CopyMembers(NiPSysVolumeEmitter*, NiPSysVolumeEmitter*, void*);  // 140fc0300
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char DAT_141a5ff68[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -41,9 +38,7 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter::Create() {
     SKD_FN(140f9f960);
     try {
         TagScope scope(0x42);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPSysCylinderEmitter* obj = (NiPSysCylinderEmitter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, false);  // src: GUESS (medium)
+        NiPSysCylinderEmitter* obj = (NiPSysCylinderEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
         if (obj) {
             obj->Construct_140fc05f0();  // src: GUESS (low)
             (*(void**)obj) = NiPSysCylinderEmitter_vftable;

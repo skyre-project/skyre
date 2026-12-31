@@ -34,8 +34,6 @@ struct Struct_1404e5b10_self {
 static_assert(sizeof(Struct_1404e5b10_self) == 0x28, "Struct_1404e5b10_self layout");
 }
 extern "C" void EmptyFunction_e66a0();  // 1404e66a0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1404e5b10(Struct_1404e5b10_self* self /* src: GUESS (medium) */) {
     Struct_1404e5b10_entry* entry = (Struct_1404e5b10_entry*)self->entries;  // src: GUESS (medium) array base of 0x18-byte slots
@@ -54,9 +52,7 @@ extern "C" void sub_1404e5b10(Struct_1404e5b10_self* self /* src: GUESS (medium)
             entry = (Struct_1404e5b10_entry*)self->entries;
         }
         // one-time init of the memory manager guard
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(long long*)&self->count = 0;
         self->entries = 0;
         self->good = 0;

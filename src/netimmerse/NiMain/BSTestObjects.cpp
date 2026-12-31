@@ -84,14 +84,11 @@ struct Opaque_140ff2710_ctx;
 // Opaque_140ff2710_parent: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ff2710_parent;
 struct Node;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14181aba0[];
 extern "C" char DAT_141921740[];
 struct MemoryManager;
 struct NiNode;
 extern "C" float DAT_1417e2820;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
 
 // sub_140ff1ba0  name: BSTestObjects::CreateBox  // src: FO4_PDB (?CreateBox@BSTestObjects@@SAPEAVNiAVObject@@AEBVNiPoint3@@PEBVNiColorA@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 8.5)
@@ -279,9 +276,7 @@ void* BSTestObjects::CreateCappedCylinder(void* ctx__p, void* parent__p, float v
     Opaque_140ff2710_parent* parent /* src: GUESS (low) */ = (Opaque_140ff2710_parent*)parent__p;
     Node* obj;  // src: GUESS (medium)
     // one-time init of the pool guarded by a state flag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiNode* rawMem = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128ull, 0, false);  // src: GUESS (high)
+    NiNode* rawMem = (NiNode*)MemoryManager::Instance().Allocate(0x128ull, 0, false);  // src: GUESS (high)
     if (rawMem)
         obj = (Node*)NiNode_Ctor(rawMem, 0);  // src: GUESS (low)
     else

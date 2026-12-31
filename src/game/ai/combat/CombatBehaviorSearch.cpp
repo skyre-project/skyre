@@ -182,8 +182,6 @@ extern "C" float DAT_14324430c;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" float BGSWorldLocation_GetDistanceSquared(const float* self, const float* pos2);  // 1402a0ef0
 extern "C" unsigned char Actor_GetCurrentPathfindingGoal_a6ff0(void* self, void* param_2);  // 1406a6ff0
@@ -198,7 +196,6 @@ extern "C" void CombatPathingGoalPolicySearch_dtor(char* self);  // 1408ce7d0
 extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d95e0
 extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -518,10 +515,7 @@ void CombatBehaviorSearch::Enter() {
             zero128.f.w4 = 0;
             zero128.f.b11 = 0;
 
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            Struct_1408c69a0_obj1* obj1 = (Struct_1408c69a0_obj1*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, false);
+            Struct_1408c69a0_obj1* obj1 = (Struct_1408c69a0_obj1*)MemoryManager::Instance().Allocate(0x98, 0, false);
             uint32_t ehFlags = 0;
             TempSearchInfo tsi;
             if (obj1 != nullptr) {
@@ -582,10 +576,7 @@ void CombatBehaviorSearch::Enter() {
                 lockArg = (char**)&lockTertiary;
                 ehFlags |= 8;
             } else {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                PathingLockData* lockData = (PathingLockData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
+                PathingLockData* lockData = (PathingLockData*)MemoryManager::Instance().Allocate(0x48, 0, false);
                 if (lockData != nullptr) {
                     Struct_1408c69a0_t6a0* t6a0 = (Struct_1408c69a0_t6a0*)tls->currentThread;
                     Struct_1408c69a0_tctx* tctx = (Struct_1408c69a0_tctx*)((Struct_1408c69a0_unk158_2*)t6a0->behaviorContext)->combatController;

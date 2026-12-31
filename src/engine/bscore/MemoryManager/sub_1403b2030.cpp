@@ -25,17 +25,10 @@ struct Opaque_1403b0930_v69;
 // Opaque_1403b2030_oldData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403b2030_oldData;
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_func_de4a0(MemoryManager* self, void* oldPtr, unsigned long long newSize, unsigned int align, unsigned char aligned);  // 140cde4a0
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 
 namespace {
-__forceinline void ensure_mm() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-}
 }
 
 extern "C" long long sub_1403b2030(TESAnimGroup* self /* src: GUESS (medium) */, unsigned int newCount /* src: GUESS (high) */) {
@@ -44,12 +37,10 @@ extern "C" long long sub_1403b2030(TESAnimGroup* self /* src: GUESS (medium) */,
     long long ret;  // src: GUESS (high)
     if (newCount) {
         if (oldCount) {
-            ensure_mm();
-            Opaque_1403b2030_oldData* oldData = (Opaque_1403b2030_oldData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * oldCount, 0, false);  // src: GUESS (medium)
+            Opaque_1403b2030_oldData* oldData = (Opaque_1403b2030_oldData*)MemoryManager::Instance().Allocate(0x18ULL * oldCount, 0, false);  // src: GUESS (medium)
             crt_memcpy(oldData, self->sounds, 0x18ULL * oldCount);
             Opaque_1403b0930_v69* oldElems = (Opaque_1403b0930_v69*)self->sounds;  // src: GUESS (medium)
             unsigned long long copySize = 0x18ULL * self->soundCount;  // src: GUESS (medium)
-            ensure_mm();
             Opaque_1403b0930_v69* newData = (Opaque_1403b0930_v69*)MemoryManager_func_de4a0(&MemoryManager_Instance_cbuffer, oldElems, copySize, 0, 0);  // src: GUESS (medium)
             bool fitsOld = oldCount <= self->soundCount;  // src: GUESS (medium)
             int copyCount = oldCount;  // src: GUESS (medium)
@@ -57,8 +48,7 @@ extern "C" long long sub_1403b2030(TESAnimGroup* self /* src: GUESS (medium) */,
             if (!fitsOld)
                 copyCount = self->soundCount;
             crt_memcpy(newData, oldData, 0x18LL * copyCount);
-            ensure_mm();
-            MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+            MemoryManager::Instance().Deallocate(oldData, false);
             for (unsigned int i = oldCount; i < self->soundCount; i++) {  // src: GUESS (medium)
                 long long k = 3LL * i;  // src: GUESS (medium)
                 *(unsigned long long*)((char*)self->sounds + k * 8 + 0x10) = 0;
@@ -69,8 +59,7 @@ extern "C" long long sub_1403b2030(TESAnimGroup* self /* src: GUESS (medium) */,
             }
         } else {
             u64 allocSize = 0x18ULL * newCount;  // src: GUESS (medium)
-            ensure_mm();
-            ret = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (low)
+            ret = (long long)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (low)
             *(long long*)&self->sounds = ret;
             for (unsigned int i = 0; i < self->soundCount; i++) {  // src: GUESS (medium)
                 long long k = 3LL * i;  // src: GUESS (medium)
@@ -83,8 +72,7 @@ extern "C" long long sub_1403b2030(TESAnimGroup* self /* src: GUESS (medium) */,
         }
     } else {
         Opaque_1403b0930_v69* data = (Opaque_1403b0930_v69*)self->sounds;  // src: GUESS (medium)
-        ensure_mm();
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
         self->sounds = 0;
     }
     return ret;  // src: GUESS (low)

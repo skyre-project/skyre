@@ -88,7 +88,6 @@ unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc,
 void IOManager_Pause(char* self);
 void IOManager_Resume(char* self);
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 char** BSFixedString_assign_b11e0(char** self, char** other);
 long RefCountImpl_AddRef(char* self);
 __int64 CharacterProgression_GetLevelInfo(unsigned int** a1, unsigned int* a2, float* a3);
@@ -115,8 +114,6 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern char* DAT_14331f570;
 extern char* DAT_14369b060;
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 
 extern char* DAT_143256718;
 extern char* DAT_143256720;
@@ -147,10 +144,7 @@ __forceinline void PushHUDObject(char* list /* src: GUESS (medium) */, void* ele
 }
 
 __forceinline void* AllocMem(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 __forceinline void AssignMovieView(char* objArg /* src: GUESS (medium) */, char* self /* src: GUESS (high) */) {

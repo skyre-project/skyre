@@ -226,14 +226,11 @@ struct Rect_1416007d0 {
 };
 
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" const char DAT_141b58020;
 extern "C" const float DAT_141b5beb4;
 extern "C" const __m128 DAT_141b5c180;
 extern "C" const __m128 DAT_141b5c470;
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" UI_Text3* UI_Text3_ctor(void* self, void* a2, Str s, void* a4, const Rect_1416007d0* r);  // 1415e8bd0
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" void LoadOrderEntry_SetupText(void* a, char* o, void* b, int v);  // 141600640
@@ -256,9 +253,7 @@ struct BtnCtrl {
     char data[0xf8];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) noexcept {
         operator_delete_sized(p, size);
@@ -282,9 +277,7 @@ struct ImgCtrl {
     void* tex;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) noexcept {
         operator_delete_sized(p, size);

@@ -13,9 +13,6 @@ namespace {
 struct MemoryManager;
 struct TESModelTextureSwap;
 extern "C" TESModelTextureSwap* BGSModelMaterialSwap_ctor(TESModelTextureSwap* self);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 }
 namespace {
@@ -38,9 +35,7 @@ void DestructibleObjectStage::CreateReplacementModel() {
     try {
         // Slot at +0x20 is created on first use only.
         if (!self->replacementModel) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            TESModelTextureSwap* obj = (TESModelTextureSwap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+            TESModelTextureSwap* obj = (TESModelTextureSwap*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
             if (obj)
                 obj = BGSModelMaterialSwap_ctor(obj);
             self->replacementModel = obj;
@@ -75,10 +70,8 @@ void DestructibleObjectStage::Copy(void* apCopy__p) {
     }
     dst->replacementModel = newObj;
     if (apCopy->replacementModel) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // allocate a new 0x38-byte object (TESModelTextureSwap ctor per known names) and clone the source's owned object into it
-        TESModelTextureSwap* mem = (TESModelTextureSwap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        TESModelTextureSwap* mem = (TESModelTextureSwap*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (mem)
             newObj = ((BGSModelMaterialSwap*)mem)->Construct();
         dst->replacementModel = newObj;

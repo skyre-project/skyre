@@ -84,10 +84,7 @@ union DF {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a59ab8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPoint3InterpController_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 140f97bc0
 extern "C" NiPoint3InterpController* NiPoint3InterpController_ctor(void* self);  // 140f97e10
 // 140f97e10
@@ -111,9 +108,7 @@ struct NiLightColorController_140f7e4c0 {
     char pad_52[0x06];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -362,9 +357,7 @@ void* NiLightColorController::CreateClone_140f7e4c0(__int64 cloneProc) {
 NiLightColorController* NiLightColorController::CreateObject() {
     SKD_FN(140f7e710);
     TagScope_140f7e710 scope(0x3F);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiLightColorController* obj = (NiLightColorController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (high)
+    NiLightColorController* obj = (NiLightColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high)
     if (obj) {
         obj->Construct();  // base ctor; src: GUESS (low)
         (*(const NiLightColorController_vtbl**)(obj)) = (const NiLightColorController_vtbl*)NiLightColorController_vftable;
@@ -382,9 +375,7 @@ NiLightColorController* NiLightColorController::Create() {
     SKD_FN(140f7eb60);
     int* tls = (int*)(((char**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope_140f7eb60 g(tls);  // src: GUESS (low)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiLightColorController* ctrl = (NiLightColorController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58ull, 0u, false);  // src: GUESS (medium)
+    NiLightColorController* ctrl = (NiLightColorController*)MemoryManager::Instance().Allocate(0x58ull, 0u, false);  // src: GUESS (medium)
     if (ctrl) {
         ctrl->NiPoint3InterpController::Construct();  // src: GUESS (low)
         (*(const NiLightColorController_vtbl**)(ctrl)) = (const NiLightColorController_vtbl*)NiLightColorController_vftable;  // vtable slot store

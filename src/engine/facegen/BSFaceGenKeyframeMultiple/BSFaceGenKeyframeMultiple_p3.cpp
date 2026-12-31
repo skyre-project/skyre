@@ -31,9 +31,7 @@ void* BSFaceGenKeyframeMultiple::Destruct() {
         if (this->count) {
             void* values = this->values;
             if (values) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(values, false);
+                MemoryManager::Instance().Deallocate(values, false);
                 this->values = 0;
             }
             this->count = 0;

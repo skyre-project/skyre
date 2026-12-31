@@ -6,8 +6,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSTArray_BSFixedString_dtor(char** self);  // 1401c6510
 extern "C" void BSSystemFileStorage_dtor_c32f0(void** self);  // 140ec32f0
@@ -84,10 +82,7 @@ struct TargetObj {
     __forceinline ~TargetObj() {
         void* p60 = m60;
         if (p60) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p60, false);
+            MemoryManager::Instance().Deallocate(p60, false);
         }
         SubObj160* p88 = m88;
         if (p88) {

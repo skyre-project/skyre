@@ -719,7 +719,6 @@ extern "C" void NiAVObject_CloneAndAttachConstraints(void* obj, unsigned char v)
 extern "C" char DAT_143327818[];
 struct MemoryManager;
 extern "C" char DAT_14332e278[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long BSPortalGraphEntry_GetVisibilityFromMap(long long, long long*);  // 140fd9900
 extern "C" bool BSLight_BoundWithinLightRadius(void*, void*, long long, float);  // 1415768e0
 extern "C" void BSLight_ComputeLuminance(void*, void*);  // 141577060
@@ -1882,9 +1881,7 @@ const unsigned int kAlwaysDraw = 1 << 11;       // src: COMMONLIB (NiAVObject::F
 __forceinline bool IsOfType(NiNode* node, const void* type) { return node && ((NiObject*)node)->GetRTTI() == type; }
 
 __forceinline ScrapHeap* ThreadScrapHeap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    return MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 }
 
 __forceinline bool ReachesInTheOpen(BSLight* light, clib::NiBound& bound) {

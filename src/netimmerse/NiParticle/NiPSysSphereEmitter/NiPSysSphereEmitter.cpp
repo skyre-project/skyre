@@ -10,10 +10,7 @@
 #include <stdint.h>
 #include "types/NiPSysModifier.h"
 #include "global_names.h"  // global names
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysVolumeEmitter_CopyMembers(char* a, char* b, void* c);  // 140fc0300
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a66df8[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
@@ -56,9 +53,7 @@ struct TagScope_140fba040 {
 NiObject* NiPSysSphereEmitter::CreateClone(void* initArg /* src: GUESS (low) */) {
     SKD_FN(140fb9a00);
     TagScope tag;  // src: GUESS (high) (RAII guard around the allocation tag word)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysSphereEmitter* alloc = (NiPSysSphereEmitter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, false);  // src: GUESS (medium)
+    NiPSysSphereEmitter* alloc = (NiPSysSphereEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
     NiPSysSphereEmitter* obj;  // src: GUESS (medium)
     if (alloc) {
         obj = alloc;
@@ -181,9 +176,7 @@ NiPSysSphereEmitter* NiPSysSphereEmitter::CreateObject() {
     SKD_FN(140fb9c40);
     try {
         TagScope_140fb9c40 scope(0x42);  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPSysSphereEmitter* self = (NiPSysSphereEmitter*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x80, 0, false);  // src: GUESS (medium)
+        NiPSysSphereEmitter* self = (NiPSysSphereEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
         if (self) {
             self->Construct_140fc05f0();
             (*(void**)self) = NiPSysSphereEmitter_vftable;
@@ -202,9 +195,7 @@ NiPSysSphereEmitter* NiPSysSphereEmitter::Create() {
     SKD_FN(140fba040);
     try {
         TagScope_140fba040 scope(0x42);  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPSysSphereEmitter* emitter = (NiPSysSphereEmitter*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x80, 0, false);  // src: GUESS (medium)
+        NiPSysSphereEmitter* emitter = (NiPSysSphereEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
         if (emitter) {
             emitter->Construct_140fc05f0();  // src: GUESS (low)
             (*(void**)emitter) = NiPSysSphereEmitter_vftable;

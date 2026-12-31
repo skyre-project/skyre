@@ -67,9 +67,6 @@ extern "C" void NiObject_ctor(void*);  // 140edcbc0
 extern "C" void* BSFixedString_ctor_9a7d0(void** p);  // 14019a7d0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void EHVectorConstructorIterator(void*, size_t, size_t, void*, void*);  // 1415a7fc4
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char vtbl_141836258[];
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char*, size_t, const char*);
 extern "C" __declspec(dllimport) int __cdecl strcat_s(char*, size_t, const char*);
@@ -90,8 +87,7 @@ struct Base {
 struct TexSet : Base {
     char data[0x58];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, size_t n) { ((void (*)(void*, size_t))operator_delete_sized)(p, n); }
     TexSet() {
@@ -255,8 +251,7 @@ void BGSTextureSet::QueueTextureSet(unsigned id /* src: GUESS (medium) */, Queue
             int tls = tls_textureReadLevel;  // src: GUESS (medium) -- thread-local value passed to populate
             if (!h.ref) {
                 // Lazily initialise the subsystem before the first allocation.
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                BSTextureDB__QueuedHandles* mem = (BSTextureDB__QueuedHandles*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);  // src: GUESS (medium) -- helper storage
+                BSTextureDB__QueuedHandles* mem = (BSTextureDB__QueuedHandles*)MemoryManager::Instance().Allocate(0x88, 0, 0);  // src: GUESS (medium) -- helper storage
                 if (mem) mem = (BSTextureDB__QueuedHandles*)BSTextureDB_QueuedHandles_ctor(mem, id, extra);
                 if (mem) {
                     _InterlockedIncrement((volatile long*)&mem->refCount);
@@ -278,9 +273,7 @@ char BGSTextureSet::CreateNullTextureSet() {
     unsigned long long r = (unsigned long long)base;  // src: GUESS (medium) (result holder, returned low byte)
     TagScope_14032dc60 tag((unsigned*)&base->memContext);  // src: GUESS (medium) (RAII guard on TLS slot 0x768)
     if (!BGSTextureSet_pNullTextureSet) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BGSTextureSet* p = (BGSTextureSet*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, 0);  // src: GUESS (medium) (raw allocation for the singleton)
+        BGSTextureSet* p = (BGSTextureSet*)MemoryManager::Instance().Allocate(0x130, 0, 0);  // src: GUESS (medium) (raw allocation for the singleton)
         BGSTextureSet* obj;  // src: GUESS (high) (SetFormID/SetFormEditorID vtbl slots 0x38/0x33)
         if (p)
             obj = p->Construct();

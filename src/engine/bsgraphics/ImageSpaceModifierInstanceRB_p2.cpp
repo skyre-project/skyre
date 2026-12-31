@@ -19,11 +19,8 @@ struct Struct_1402a4e20_tls {
 static_assert(sizeof(Struct_1402a4e20_tls) == 0x770, "Struct_1402a4e20_tls layout");
 }
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" TES* DAT_1432303b8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" float DAT_14181ee4c;
 
 // sub_1402a4e20  name: ImageSpaceModifierInstanceRB::Trigger  // src: FO4_PDB (?Trigger@ImageSpaceModifierInstanceRB@@SAPEAV1@MMMMMPEAVNiAVObject@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 7.5)
@@ -35,9 +32,7 @@ volatile long* ImageSpaceModifierInstanceRB::Trigger_1402a4e20(float posX /* src
     Struct_1402a4e20_tls* tls = (Struct_1402a4e20_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     int prevTag = tls->memContext;  // src: GUESS (medium)
     tls->memContext = 0x21;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ImageSpaceModifierInstanceRB* obj = (ImageSpaceModifierInstanceRB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+    ImageSpaceModifierInstanceRB* obj = (ImageSpaceModifierInstanceRB*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
     ImageSpaceModifierInstanceRB* result;  // src: GUESS (medium)
     if (obj) {
         outRec = 0;
@@ -55,9 +50,7 @@ volatile long* ImageSpaceModifierInstanceRB::Trigger_1402a4e20(float posX /* src
         for (; node; node = (volatile long**)node[1])
             insertPoint = node;
         if (*insertPoint) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            volatile long** newNode = (volatile long**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+            volatile long** newNode = (volatile long**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
             if (newNode) {
                 newNode[0] = (volatile long*)result;
                 _InterlockedIncrement((volatile long*)&result->_refCount);

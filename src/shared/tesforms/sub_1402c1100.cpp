@@ -36,10 +36,7 @@ static_assert(sizeof(Struct_1402c1100_alloc) == 0x10, "Struct_1402c1100_alloc la
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" int TESObjectCELL_CollectLoadedReferences(void* self, void* pp);  // 1402ceac0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 namespace {
@@ -59,9 +56,7 @@ extern "C" void* sub_1402c1100(Struct_1402c1100_self* self /* src: GUESS (medium
     unsigned long long*** nodeRefPtr;  // src: GUESS (medium)
 
     BSRecursiveLock_Lock(spinLock, 0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1402c1100_alloc* alloc = (Struct_1402c1100_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+    Struct_1402c1100_alloc* alloc = (Struct_1402c1100_alloc*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     node = (unsigned long long*)alloc;
     if (alloc) {
         alloc->item = 0;

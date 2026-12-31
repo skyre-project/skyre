@@ -25,10 +25,7 @@ struct Struct_140576840_self {
 static_assert(sizeof(Struct_140576840_self) == 0x18, "Struct_140576840_self layout");
 }
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void sub_1405763a0(void*);
 extern "C" void BSScaleformExternalTexture_ReleaseRefs_Thunk(void*);  // 1405763d0
@@ -47,9 +44,7 @@ extern "C" void sub_140576840(Struct_140576840_self* self, unsigned int count, v
     unsigned long long allocSize = byteCount + 8;
     if (allocSize < byteCount)
         allocSize = 0xFFFFFFFFFFFFFFFFULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140576840_p* p = (Struct_140576840_p*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, allocSize, 0, 0);
+    Struct_140576840_p* p = (Struct_140576840_p*)MemoryManager::Instance().Allocate(allocSize, 0, 0);
     char* elements;
     if (p) {
         p->elementCount = rbp;

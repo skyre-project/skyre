@@ -42,10 +42,7 @@ struct BSScript__IVirtualMachine;
 struct MemoryManager;
 struct TESForm;
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1431df300;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" char DAT_1419a8308[];
@@ -77,9 +74,7 @@ extern "C" char sub_140a48ae0(BSScript__IVirtualMachine* taskQueue /* src: GUESS
     }
         return 1;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    functor = (Struct_140a48ae0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    functor = (Struct_140a48ae0_functor*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (functor) {
         unsigned* refHandle = targetRef->GetHandle((unsigned*)&rotY);  // src: GUESS (low)
         functor->refCount = 0;

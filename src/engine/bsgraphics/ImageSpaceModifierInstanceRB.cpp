@@ -30,9 +30,6 @@ struct ImageSpaceModifierInstanceTemp;
 struct MemoryManager;
 struct NiAVObject;
 extern "C" ImageSpaceModifierInstanceTemp* ImageSpaceModifierInstanceTemp_ctor(void*, float, float, NiAVObject*, float);  // 1402a4630
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_1432303b8;
 extern "C" char vtbl_14181ec50[];
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -47,8 +44,7 @@ struct TagScope {
     __forceinline ~TagScope() { tls_memContext = old; }
 };
 __forceinline void* mmAlloc(unsigned long long sz /* src: GUESS (high) allocation size */) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+    return MemoryManager::Instance().Allocate(sz, 0, 0);
 }
 struct Obj {
     void* vt;

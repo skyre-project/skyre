@@ -122,10 +122,7 @@ extern "C" int DAT_143337ab0;
 extern "C" long long bhkBvTreeShape_CopyMembers(bhkBvTreeShape* self, bhkMoppBvTreeShape* a2, void* a3);  // 14108a0e0
 typedef unsigned long long u64;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __m128 DAT_14181fe60;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long bhkBvTreeShape_CopyCinfo(bhkRefObject* self, void* a2);  // 14108a330
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
 namespace {
@@ -143,10 +140,7 @@ struct SubObj60 {
     char pad[0x60];
 
     static void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         return heap->Allocate(sz, 0x10);
     }
 
@@ -215,7 +209,6 @@ extern "C" void* vtbl_141865eb0[];
 extern "C" void* vtbl_141866068[];
 extern "C" int DAT_143337858;
 extern "C" int DAT_143337990;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -241,10 +234,7 @@ struct ShapeObj {
     uint32_t pad24;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}
@@ -337,9 +327,7 @@ void bhkTriSampledHeightFieldBvTreeShape::KillCinfo(bool freeBlock /* src: GUESS
         // +0x18 holds the serializable block handle; it is released through the heap below
         u64 blockHandle = (u64)this->serializable;  // src: GUESS (medium)
         if (blockHandle) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate(blockHandle);
             this->serializable = 0;
         }

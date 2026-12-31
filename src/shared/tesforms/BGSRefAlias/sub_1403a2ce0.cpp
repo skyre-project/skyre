@@ -38,8 +38,6 @@ static_assert(sizeof(Struct_1403a2ce0_self) == 0x28, "Struct_1403a2ce0_self layo
 }
 
 extern "C" void EmptyFunction_a2fc0(void*, void*);  // 1403a2fc0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1403a2ce0(Struct_1403a2ce0_self* self /* src: GUESS (medium) */) {
     try {
@@ -59,9 +57,7 @@ extern "C" void sub_1403a2ce0(Struct_1403a2ce0_self* self /* src: GUESS (medium)
                 entries = (Struct_1403a2ce0_entries*)self->entries;
             }
             // one-time init of the memory manager before freeing
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+            MemoryManager::Instance().Deallocate(entries, false);
             *(u64*)&self->capacity = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
             self->entries = 0;
             self->unk0C = 0;

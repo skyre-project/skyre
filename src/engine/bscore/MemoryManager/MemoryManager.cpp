@@ -257,13 +257,11 @@ extern "C" long long DAT_14369ae70;
 void MemoryManager::RegisterMemoryManager() {
     SKD_FN(14063b3d0);
     // sub_140cde810 = OneTimeInit, guarded by the once-flag DAT_14369ac98 (2 = done)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // sub_140cde250 = MemoryManager::GetThreadScrapHeap (allocation request)
-    Opaque_14063b3d0_block16* block16 = (Opaque_14063b3d0_block16*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) 16-byte alloc
+    Opaque_14063b3d0_block16* block16 = (Opaque_14063b3d0_block16*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) 16-byte alloc
     Opaque_14063b3d0_result* result = 0;  // src: GUESS (medium)
     if (block16) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14063b3d0_block8* block8 = (Opaque_14063b3d0_block8*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium) 8-byte alloc
+        Opaque_14063b3d0_block8* block8 = (Opaque_14063b3d0_block8*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) 8-byte alloc
         Opaque_14063b3d0_inner* inner = 0;  // src: GUESS (low)
         if (block8) { TRYC(inner = (Opaque_14063b3d0_inner*)(BSNiAllocator_ctor(block8))); }
         TRYC(result = (Opaque_14063b3d0_result*)(sub_140eaea00(block16, inner)));

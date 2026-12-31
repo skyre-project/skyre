@@ -88,8 +88,6 @@ struct Struct_1409cd360_tlsOwner {
 static_assert(sizeof(Struct_1409cd360_tlsOwner) == 0x8, "Struct_1409cd360_tlsOwner layout");
 }
 struct IAllocatorFunctor;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1417e16e8[];
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
@@ -101,7 +99,6 @@ extern "C" void BSAudioManager_SetCompletionCallback(BSAudioManager* a, int b, v
 struct BSAudioManager;
 struct MemoryManager;
 extern "C" void sub_1409cdd70(char* a, char* b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -276,9 +273,7 @@ bool SkyrimScript__SoundCallbackMgr::WaitForSoundFinished(unsigned key /* src: G
     Struct_1409cd360_node* nodeOut = nullptr;  // src: GUESS (medium)
 
     if (!(BSTHashMap_Lookup_ce370(&table->lookupMap, &keyCopy, &guard) && guard)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* node = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        char* node = (char*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         Struct_1409cd360_nodeRef* nodeRef = (Struct_1409cd360_nodeRef*)node;  // src: GUESS (medium)
         nodeOut = (Struct_1409cd360_node*)node;
         if (node) {
@@ -408,9 +403,7 @@ long long SkyrimScript__SoundCallbackMgr::LoadGame(BSMemStorage* stream /* src: 
         }
         ok = entryOk;
         if (!entryReadResult) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            newBuf = (volatile long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+            newBuf = (volatile long*)MemoryManager::Instance().Allocate(0x20, 0, 0);
             buf = newBuf;
             slots[2] = (long long)newBuf;
             if (newBuf) {

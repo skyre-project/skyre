@@ -23,8 +23,6 @@ struct Opaque_14100cf20_ctx;
 struct Opaque_14100cf20_mem;
 // sub_14100cf20: refcount release (XADD at +0x20); on last ref, release +0x8/+0x0 children, free via MM, then free-thunk(size 0x38).
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_14100cf20(Opaque_14100cf20_ctx* ctx /* src: GUESS (low) */, volatile int* refObj /* src: GUESS (medium) */) {
     // Atomic decrement of the refcount at +0x20; only the last release tears the object down.
@@ -36,9 +34,7 @@ extern "C" __int64 sub_14100cf20(Opaque_14100cf20_ctx* ctx /* src: GUESS (low) *
         if (child0)
             ((void (*)(void*))(*(IUnknown_vtbl**)child0)->Release)(child0);
         Opaque_14100cf20_mem* mem = (Opaque_14100cf20_mem*)((Struct_14100cf20_refObj*)refObj)->memoryBlock;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(mem, false);
+        MemoryManager::Instance().Deallocate(mem, false);
         return ((__int64 (*)(volatile int*, unsigned int))operator_delete_sized)(refObj, 0x38);
     }
     return prevCount;  // src: GUESS (low)

@@ -148,15 +148,12 @@ struct Struct_140ff0110_record {
 static_assert(sizeof(Struct_140ff0110_record) == 0x38, "Struct_140ff0110_record layout");
 }
 struct Node;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" char BSTaskletManager_CreateTaskGroup(BSWin32TaskletManager* self, void** out);  // 140ec39f0
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a6f430[];
 namespace {
 struct TagScope {
@@ -607,18 +604,14 @@ void* BSParticleSystemManager::CreateClone(NiCloningProcess* ctx /* src: GUESS (
     unsigned* tag = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8) + 0x768);  // src: GUESS (medium) per-thread tag word
     TagScope g(tag);  // src: GUESS (medium) RAII restore of the tag word
     // lazy one-time init of the allocator
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSParticleSystemManager* raw = (BSParticleSystemManager*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, false);  // src: GUESS (high) allocation result
+    BSParticleSystemManager* raw = (BSParticleSystemManager*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (high) allocation result
     BSParticleSystemManager* inst = raw;  // src: GUESS (medium) object base, offsets used below
     if (inst) {
         NiNode_Ctor((Node*)raw, 0);  // base ctor
         *(void**)inst = BSParticleSystemManager_vftable;  // install vtable
         BSTArrayHeapAllocator_ctor((char*)&inst->addQueue);  // src: GUESS (low)
         BSTArrayBase_ctor((char*)&inst->addQueue.size);  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140fef310_slot* slot = (Struct_140fef310_slot*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (medium) 8-byte side allocation
+        Struct_140fef310_slot* slot = (Struct_140fef310_slot*)MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (medium) 8-byte side allocation
         Struct_140ec39f0* slotOut = (Struct_140ec39f0*)slot;  // src: GUESS (medium) null-checked result stored at +0x140
         if (slot)
             slot->unk00 = 0;
@@ -643,9 +636,7 @@ BSParticleSystemManager* BSParticleSystemManager::Construct() {
     Struct_140fef480_subobj* subobj = (Struct_140fef480_subobj*)&this->addQueue;  // src: GUESS (medium) inline sub-object at +0x128, no header member
     BSTArrayHeapAllocator_ctor((char*)subobj);
     BSTArrayBase_ctor((char*)&subobj->arraySize);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** alloc = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (medium) 8-byte allocation stored at +0x140
+    void** alloc = (void**)MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (medium) 8-byte allocation stored at +0x140
     if (alloc)
         *alloc = 0;
     else
@@ -899,9 +890,7 @@ __int64 BSParticleSystemManager::QueueMPS(Struct_140ff0110* ownedPtr /* src: GUE
     void* ctorArgs[3];  // src: GUESS (medium)
     Struct_140ff0110_record* record;  // src: GUESS (high)
     // One-time init of the memory manager's allocator handle.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140ff0110_rawBlock* rawBlock = (Struct_140ff0110_rawBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ULL, 0u, false);  // src: GUESS (low)
+    Struct_140ff0110_rawBlock* rawBlock = (Struct_140ff0110_rawBlock*)MemoryManager::Instance().Allocate(0x38ULL, 0u, false);  // src: GUESS (low)
     record = (Struct_140ff0110_record*)rawBlock;
     if (rawBlock) {
         allocArgs[0] = rawBlock;
@@ -1093,9 +1082,7 @@ BSMasterParticleSystem* BSParticleSystemManager::MakeMasterParticleSystem(NiPart
     SKD_FN(140ff0020);
     BSMasterParticleSystem* result = 0;  // src: GUESS (medium) (returned object, starts null)
     if (BSParticleSystemManager_CheckEmitterRecurse(self, false)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSMasterParticleSystem* mem = (BSMasterParticleSystem*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x168, 0, false);  // src: GUESS (medium) (raw 0x168-byte allocation)
+        BSMasterParticleSystem* mem = (BSMasterParticleSystem*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium) (raw 0x168-byte allocation)
         if (mem)
             result = mem->Construct();
         BSParticleSystemManager_ReplaceEmitterRecurse(self, result);

@@ -10,8 +10,6 @@ extern "C" char DAT_141b58020;
 extern "C" const char* DAT_1420d4e10;
 extern "C" const char* DAT_1420d4e18;
 extern "C" const char* DAT_1420d4e20;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct LocalBSString {
@@ -22,9 +20,7 @@ struct LocalBSString {
     __forceinline LocalBSString() : data(nullptr), sizeCap(0) {}
     __forceinline ~LocalBSString() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
 };
@@ -51,9 +47,7 @@ extern "C" uint32_t sub_14125bce0(char* haystack /* src: GUESS (medium) */) {
             def = buf;
         if (!BSstristr(haystack, def)) {
             if (buf) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(buf, false);
+                MemoryManager::Instance().Deallocate(buf, false);
             }
             s.data = nullptr;
             return 0xFFFFFFFF;
@@ -62,9 +56,7 @@ extern "C" uint32_t sub_14125bce0(char* haystack /* src: GUESS (medium) */) {
     }
 
     if (buf) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(buf, false);
+        MemoryManager::Instance().Deallocate(buf, false);
     }
     s.data = nullptr;
     return res;

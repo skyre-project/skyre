@@ -7,8 +7,6 @@
 
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSTScatterTableKernel_NoOpFunctor_ca900(void* a1, void* a2);  // 1414ca900
@@ -39,9 +37,7 @@ struct Entry {
     }
 
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 

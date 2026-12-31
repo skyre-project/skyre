@@ -69,7 +69,6 @@ extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* f
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);  // 140905790
 extern "C" void sub_1409732f0(void* arr, void* src);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -81,8 +80,6 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, in
 extern "C" void* vtbl_1417efb40[];
 extern "C" char DAT_141b58020[];
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -94,9 +91,7 @@ struct BSStr {
     __forceinline ~BSStr() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -183,9 +178,7 @@ extern "C" int sub_140972b20(Struct_140972b20_menuData* menuData /* src: GUESS (
             do {
                 ++nameLen;
             } while (name[nameLen]);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
             nameCopy = (char*)heap->Allocate(nameLen + 1, 8);
             strcpy_s(nameCopy, nameLen + 1, name);
             Struct_140972b20_strList* strList = (Struct_140972b20_strList*)menuData->strList;  // src: GUESS (low)

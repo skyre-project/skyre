@@ -50,8 +50,6 @@ struct SavedBones;
 extern "C" void ResetPose(NiNode* root, SavedBones* pose, bool enable, unsigned int motionType) throw(...);  // 14107c220
 extern "C" void bhkRagdollController_dtor_6c670(void* p);  // 14106c670
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void* vtbl_1418e9d00[];
 extern "C" clib::BSTScatterTableBody DAT_1420d1e78;
 extern "C" clib::BSTScatterTableBody DAT_1420d1f50;
@@ -665,9 +663,7 @@ bhkRagdollController* bhkRagdollController::DeletingDtor(unsigned flags /* src: 
             crt_global_delete(this, 0x3a0);
             return this;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(this, true);
+        MemoryManager::Instance().Deallocate(this, true);
         return this;
     } catch (...) {
         throw;

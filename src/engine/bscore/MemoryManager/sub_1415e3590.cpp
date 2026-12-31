@@ -19,8 +19,6 @@ struct Blob;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141b59718[];
 extern "C" char DAT_14369b000[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369aff0;
 
 extern "C" void* MarketplaceInterface_LoadInterfaceResource(const char* name /* src: GUESS (medium) */);  // 140126df0
@@ -50,9 +48,7 @@ extern "C" void sub_1415e3590(u64* totalSize /* src: GUESS (medium) */) {
         }
         if (nameHeapPtr) {
             // Lazily initialise the allocator once before freeing the name
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(nameHeapPtr, false);
+            MemoryManager::Instance().Deallocate(nameHeapPtr, false);
             nameStr = nullptr;
         }
         ++frameSlot;

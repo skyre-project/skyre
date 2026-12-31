@@ -119,10 +119,7 @@ static __forceinline void release_ref(char* holder /* src: GUESS (medium) */) {
         ((PolymorphicObject*)holder)->DeletingDtor(1);
 }
 extern "C" char DAT_141ac2978[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int BSPathingRequest_GetClassType();  // 1411cbad0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 namespace {
 struct PathCtx {
     void** vt;
@@ -320,9 +317,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_BSPathingRequest(char** o
             ctx.b = bVal;
             if (bVal)
                 _InterlockedIncrement(bVal);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ctx.c = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+            ctx.c = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
             ctx.flag = 0;
             result = ((unsigned char (*)(void* ctx))BSPathBuilder_BuildPath)(&ctx);
             ctx.vt = (void**)BSPathBuilder_vftable;

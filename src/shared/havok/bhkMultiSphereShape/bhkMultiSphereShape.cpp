@@ -90,11 +90,8 @@ static_assert(sizeof(Struct_1410b0bf0_buf) == 0x18, "Struct_1410b0bf0_buf layout
 extern "C" char DAT_141a8cdb8[];
 extern "C" int DAT_1433388c0;
 extern "C" void** bhkSphereRepShape_dtor_83b90(bhkSphereRepShape* self) throw(...);  // 141083b90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_143337858;
 extern "C" int DAT_1433378c8;
 extern "C" char DAT_141826ec8[];
@@ -107,7 +104,6 @@ struct CallGuard {
 }
 extern "C" __int64 bhkShape_CopyMembers(bhkShape*, bhkShape*, __int64);  // 141082e70
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkMultiSphereShape_CopySphereArray(bhkRefObject* self, char* owner);  // 1410b0e40
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
@@ -280,9 +276,7 @@ void** bhkMultiSphereShape::DeletingDtor_1410b0620(long long unused /* src: GUES
 void** bhkMultiSphereShape::CreateClone(unsigned long long extra /* src: GUESS (low) */) {
     SKD_FN(1410b0750);
     bhkShape* shape;  // src: GUESS (medium) [retyped shape -> bhkShape: GUESS (confidence: medium), read off the code]
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkShape* rawMem = (bhkShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkShape* rawMem = (bhkShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     shape = rawMem;
     if (rawMem) {
         rawMem->Construct();
@@ -335,9 +329,7 @@ bhkSerializable* bhkMultiSphereShape::GetOrCreateSerializable(bool* out /* src: 
     bhkSerializable* existing = this->serializable;  // src: GUESS (low)
     *out = (existing == 0);
     if (!existing) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (returned by MemoryManager::GetThreadScrapHeap)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (returned by MemoryManager::GetThreadScrapHeap)
         Struct_1410b08c0_record* record = (Struct_1410b08c0_record*)heap->Allocate(0x18, 0x10);  // src: GUESS (medium) (ScrapHeap::Allocate result, 0x18-byte record)
         record->unk00 = 0;
         record->spheres = 0;
@@ -365,9 +357,7 @@ void bhkMultiSphereShape::ReleaseSerializedData(char doRelease /* src: GUESS (me
             }
             record->spheres = 0;
             record->packedSize = 0x80000000;
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (high)
             heap->Deallocate((u64)record);
             this->serializable = nullptr;
         }
@@ -490,9 +480,7 @@ bhkMultiSphereShape* bhkMultiSphereShape::CreateClone_1410b0660() {
     SKD_FN(1410b0660);
     TagScope_1410b0660 ts;  // src: GUESS (low) RAII guard that restores the TLS tag
     void** shape;  // src: GUESS (medium) result slot, returned to caller
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** allocated = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) raw allocation
+    void** allocated = (void**)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) raw allocation
     shape = allocated;
     if (allocated) {
         bhkRefObject_ctor((bhkRefObject*)allocated);
@@ -549,9 +537,7 @@ void bhkMultiSphereShape::CopySphereArray(void* owner__p) {
 bhkMultiSphereShape* bhkMultiSphereShape::CreateClone_1410b0f40() {
     SKD_FN(1410b0f40);
     TagScope_1410b0f40 tag(0x35);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkMultiSphereShape* shape = (bhkMultiSphereShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    bhkMultiSphereShape* shape = (bhkMultiSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (shape) {
         shape->Construct();  // src: GUESS (low)
         shape->serializable = 0;  // serializable = null

@@ -84,12 +84,9 @@ static_assert(sizeof(Struct_1402220e0_cursor) == 0x10, "Struct_1402220e0_cursor 
 
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* self);  // 14020aea0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_Clone_dc920(NiObject* self, NiCloningProcess* x);  // 140edc920
 extern "C" char* BSTArray_ctor_22890(void* self, unsigned int n);  // 140222890
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
 extern "C" char DAT_142079518[];
@@ -133,8 +130,7 @@ struct CloneProc {
 };
 
 __forceinline void* MMAlloc(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+    return MemoryManager::Instance().Allocate(n, 0, false);
 }
 
 }

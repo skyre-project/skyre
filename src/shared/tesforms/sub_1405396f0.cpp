@@ -27,8 +27,6 @@ struct Struct_1405396f0_elements {
 };
 static_assert(sizeof(Struct_1405396f0_elements) == 0x20, "Struct_1405396f0_elements layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_39a00(void*, void*) throw(...);  // 140539a00
 namespace {
 // a BSTScatterTable instance: 0x18-byte entries, live while next is set
@@ -49,9 +47,7 @@ struct ScatterTable405396f0 {
     void ReleaseEntries() {
         ScatterEntry405396f0* storage = entries;
         // one-time init of the allocator before freeing the array
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
     // destroy the occupied entries and optionally free the entry array
     void ClearEach(bool releaseStorage) {

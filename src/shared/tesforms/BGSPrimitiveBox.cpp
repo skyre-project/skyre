@@ -34,7 +34,6 @@ struct M3 {
     __m128 r1;
     uint32_t r2;
 };
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" bool BSMultiBoundOBB_IsRotationAxisAligned(void* a);  // 140fd0af0
 extern "C" BSMultiBoundShape* BSMultiBoundShape_ctor(BSMultiBoundShape* self);  // 140fe4fb0
@@ -48,8 +47,6 @@ extern "C" uint32_t DAT_1420cedb8;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
@@ -61,9 +58,7 @@ struct TagScope {
 struct AABB {
     char pad[0x40];
     static void* operator new(size_t size /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AABB(const uint32_t* bits /* src: GUESS (medium) */) {

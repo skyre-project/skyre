@@ -19,10 +19,7 @@ extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* p);  // 
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void CombatPath_BuildRequest(void* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct TmpRef {
@@ -46,9 +43,7 @@ extern "C" int* sub_1408edbf0(long long initArg /* src: GUESS (low) */,
     TmpRef& ref = o.tmp;  // src: GUESS (medium) temp ref handed to the constructor
     unsigned long long(&buf)[4] = o.buf;  // src: GUESS (medium) array part, destroyed at end
     CombatPositionFinderArgs_ctor(&o, (const void*)fillArg);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathT* rawObj = (CombatPathT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58ULL, 0u, false);  // src: GUESS (medium) raw 0x58-byte allocation
+    CombatPathT* rawObj = (CombatPathT*)MemoryManager::Instance().Allocate(0x58ULL, 0u, false);  // src: GUESS (medium) raw 0x58-byte allocation
     int* newObj;  // src: GUESS (medium) constructed object, null on allocation failure
     if (rawObj)
         newObj = (int*)((CombatPathT_Hover_None*)rawObj)->Construct_1408ee9d0((Actor*)initArg, (Struct_1408ee9d0*)(&ref));  // src: GUESS (low)

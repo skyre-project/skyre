@@ -10,11 +10,8 @@
 // Opaque_1404b0dc0_holder150: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404b0dc0_holder150;
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_1404b0dc0  name: BSTempEffectSimpleDecal::CleanUpMemory  // src: LE_MAP (?CleanUpMemory@BSTempEffectSimpleDecal@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 5.0)
 // sub_1404b0dc0: gated teardown of slots 0x100..0x150, per-element release loop over array at 0x158, then holder reset.
@@ -22,9 +19,7 @@ void BSTempEffectSimpleDecal::CleanUpMemory() {
     SKD_FN(1404b0dc0);
     // Teardown only runs while validDecal is clear.
     if (!this->validDecal) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (high)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (high)
         u64 block100 = *(u64*)&this->planes.unk68;  // src: GUESS (low)
         if (block100)
             heap->Deallocate(block100);
@@ -54,10 +49,8 @@ void BSTempEffectSimpleDecal::CleanUpMemory() {
     unsigned int i = 0;  // src: GUESS (high)
     while (i < this->weldVertices.size) {
         char* entries = (char*)this->weldVertices.data;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         u64 offset = 8ULL * i;  // src: GUESS (medium)
-        MemoryManager_Instance_cbuffer.Deallocate(*(void**)(entries + offset), true);
+        MemoryManager::Instance().Deallocate(*(void**)(entries + offset), true);
         ++i;
         *(u64*)((char*)this->weldVertices.data + offset) = 0;
     }

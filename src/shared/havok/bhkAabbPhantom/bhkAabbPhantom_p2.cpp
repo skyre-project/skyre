@@ -8,14 +8,11 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" unsigned DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_143337898;
 extern "C" int DAT_1433378b0;
 extern "C" char DAT_1418272c0[];
 struct MemoryManager;
 extern "C" char DAT_141827460[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -47,9 +44,7 @@ bhkAabbPhantom* bhkAabbPhantom::Create_1410832e0() {
     SKD_FN(1410832e0);
     unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) per-thread tag slot
     TagScope tag(slot, 0x34);  // src: GUESS (medium) RAII restore of tag slot
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkAabbPhantom* phantom = (bhkAabbPhantom*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30ull, 0u, false);  // src: GUESS (medium) allocation is a bhkAabbPhantom
+    bhkAabbPhantom* phantom = (bhkAabbPhantom*)MemoryManager::Instance().Allocate(0x30ull, 0u, false);  // src: GUESS (medium) allocation is a bhkAabbPhantom
     if (phantom) {
         phantom->Construct();
         (*(void**)phantom) = bhkPhantom_vftable;
@@ -70,9 +65,7 @@ bhkAabbPhantom* bhkAabbPhantom::Create_1410832e0() {
 bhkAabbPhantom* bhkAabbPhantom::Create_141083a30() {
     SKD_FN(141083a30);
     TagScope_141083a30 tag(0x34);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkAabbPhantom* phantom = (bhkAabbPhantom*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    bhkAabbPhantom* phantom = (bhkAabbPhantom*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (phantom) {
         phantom->Construct();  // src: GUESS (low)
         *(void* volatile*)phantom = vtbl_1418272c0;

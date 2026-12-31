@@ -28,14 +28,11 @@ static_assert(sizeof(Struct_140874bc0_result) == 0x10, "Struct_140874bc0_result 
 }
 
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 
@@ -50,15 +47,11 @@ extern "C" void* sub_140874bc0(clib::CombatBehaviorStack* self, Struct_140874bc0
         if (doubled > newCap)
             newCap = doubled;
         buf->bufferSize = newCap;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140874bc0_newData* newData = (Opaque_140874bc0_newData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCap, 0, 0);  // src: GUESS (medium)
+        Opaque_140874bc0_newData* newData = (Opaque_140874bc0_newData*)MemoryManager::Instance().Allocate(newCap, 0, 0);  // src: GUESS (medium)
         buf->buffer = (char*)newData;
         if (oldData) {
             crt_memcpy_s_0c240(newData, buf->bufferSize, oldData, buf->size);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldData, 0);
+            MemoryManager::Instance().Deallocate(oldData, 0);
         }
     }
     unsigned oldCount = buf->size;  // src: GUESS (medium) — count before append

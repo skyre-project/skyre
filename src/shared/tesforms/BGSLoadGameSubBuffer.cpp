@@ -114,9 +114,6 @@ struct Struct_140638680_oldBlock {
 };
 static_assert(sizeof(Struct_140638680_oldBlock) == 0x8, "Struct_140638680_oldBlock layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void crt_memcpy_s_0c240(void*, long long, void*, long long);  // 14010c240
 extern "C" void BGSLoadGameBuffer_SetBuffer(BGSLoadGameBuffer*, void*, int, int);  // 1406379f0
 // 1406379f0
@@ -348,8 +345,7 @@ void BGSLoadGameSubBuffer::CreateLoadFormData(BGSLoadFormBuffer* recordPtr /* sr
         len = hdrOut[0];
         unsigned savedTag = tls_memContext;  // src: GUESS (high)
         tls_memContext = 0x5b;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+        heap = MemoryManager::Instance().GetThreadScrapHeap(0);
         buf = heap->Allocate(payloadSize, 8);
         tls_memContext = savedTag;
     }
@@ -362,8 +358,7 @@ void BGSLoadGameSubBuffer::CreateLoadFormData(BGSLoadFormBuffer* recordPtr /* sr
     BGSLoadGameBuffer_SetBuffer(recordPtr, &blk, hdrOut[0], 0);
 
     Struct_140638680_oldBlock* oldBlock = (Struct_140638680_oldBlock*)*srcSlot;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldBlock, 0);
+    MemoryManager::Instance().Deallocate(oldBlock, 0);
     *srcSlot = 0;
 }
 

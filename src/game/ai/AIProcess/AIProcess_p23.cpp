@@ -153,8 +153,6 @@ extern "C" char* DAT_143223e18;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
@@ -196,7 +194,6 @@ extern "C" void* ActorKnowledge_LoadGame(char* self, BGSLoadGameBuffer* stream);
 extern "C" long long ActorKnowledge_ForceAddDetectionListener(ActorKnowledge* self, void* a2);  // 1407c42d0
 extern "C" unsigned char BGSAnimationSystemUtils_LoadAnimationSet_dac80(BGSLoadGameBuffer* self, int a2, void* a3, void* a4, void** outSlot, bool a6);  // 1407dac80
 extern "C" unsigned char BGSAnimationSystemUtils_LoadAnimationSet_dada0(BGSLoadGameBuffer* a1, int a2, long long a3, long long a4, void* a5, void** a6, char a7);  // 1407dada0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -232,9 +229,7 @@ static_assert(sizeof(ActionDataStack) == 0x60, "ActionDataStack layout");
 constexpr unsigned kLowestFloat = 0xFF7FFFFFu;  // -FLT_MAX
 
 __forceinline void* MMAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 __forceinline unsigned char GetBufVersion(BGSLoadGameBuffer* buf) {

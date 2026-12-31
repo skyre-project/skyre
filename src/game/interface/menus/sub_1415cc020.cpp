@@ -36,15 +36,12 @@ static_assert(sizeof(Struct_1415cc020_self) == 0x98, "Struct_1415cc020_self layo
 }
 extern "C" char DAT_1420db8a4[];
 extern "C" char DAT_1420db8b8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct UI_bottomBar;
 struct UI_page;
 extern "C" char DAT_141b58240[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void UI_bottomBar_Initialize(void* self, void* arg);  // 1415e6c50: MenuEntry::BindWidget
 extern "C" UI_bottomBar* UI_bottomBar_ctor(void* self, void* parent);  // 1415e6cf0: UI_bottomBar::UI_bottomBar
 extern "C" void CreationsMenu_RebuildBottomBar(UI_page* self);  // 1415f2570: CreationsMenu::RebuildBottomBar
@@ -63,10 +60,8 @@ extern "C" void sub_1415cc020(Struct_1415cc020_self* self /* src: GUESS (high) *
     self->ratio = ratio;
     self->unk50 = 0xA;
     self->unk92 = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
     // allocate the 0x90-byte child object from the memory manager
-    Opaque_1415cc020_mem* mem /* src: GUESS (medium) */ = (Opaque_1415cc020_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // MemoryManager::GetThreadScrapHeap
+    Opaque_1415cc020_mem* mem /* src: GUESS (medium) */ = (Opaque_1415cc020_mem*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // MemoryManager::GetThreadScrapHeap
     if (mem)
         child = UI_bottomBar_ctor(mem, self);
     self->bottomBar = child;

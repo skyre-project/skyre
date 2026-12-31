@@ -14,8 +14,6 @@ struct Opaque_14053e250_ptr10;
 struct Opaque_14053e250_ptr18;
 extern "C" char DAT_1418e89f8[];
 extern "C" char DAT_1417fffb8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile long DAT_14331c620;
 namespace {
 struct RefRel {
@@ -32,15 +30,11 @@ void** BGSLOSData::Destruct() {
     RefRel g = {&NiRefObject_ms_uiObjects};  // src: GUESS (medium) (scope guard for the refcount decrement)
     *(void**)this = BGSLOSData_vftable;
     Opaque_14053e250_ptr10* ptr10 = (Opaque_14053e250_ptr10*)this->unk10;  // src: GUESS (low) (field at +0x10)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::Deallocate(mm, ptr10, false)
-    MemoryManager_Instance_cbuffer.Deallocate(ptr10, false);
+    MemoryManager::Instance().Deallocate(ptr10, false);
     Opaque_14053e250_ptr18* ptr18 = (Opaque_14053e250_ptr18*)this->unk18;  // src: GUESS (low) (field at +0x18)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::Deallocate(mm, ptr18, false)
-    MemoryManager_Instance_cbuffer.Deallocate(ptr18, false);
+    MemoryManager::Instance().Deallocate(ptr18, false);
     *(void**)this = NiRefObject_vftable;
     return (void**)NiRefObject_vftable;
 }
@@ -58,13 +52,9 @@ struct DtorBody14053e630 : DtorBase14053e630 {
     ~DtorBody14053e630() {
         *(void**)this = BGSLOSData_vftable;
         Opaque_14053e630_member* member = (Opaque_14053e630_member*)((BGSLOSData*)this)->unk10;  // src: GUESS (medium)
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(member, false);
+        MemoryManager::Instance().Deallocate(member, false);
         member = (Opaque_14053e630_member*)((BGSLOSData*)this)->unk18;
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(member, false);
+        MemoryManager::Instance().Deallocate(member, false);
     }
 };
 }

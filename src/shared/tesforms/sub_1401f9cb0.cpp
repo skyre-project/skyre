@@ -40,15 +40,12 @@ struct Struct_1401f9cb0_newNode {
 };
 static_assert(sizeof(Struct_1401f9cb0_newNode) == 0x40, "Struct_1401f9cb0_newNode layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct Actor;
 struct MemoryManager;
 struct TESObjectCELL;
 extern "C" char DAT_1420791f4[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" char BSTHashMap_InsertOrUpdate_fcad0(void* self, void* key, void* pv17, void* pv18);  // 1401fcad0
 extern "C" long long BGSConstructCellBlocksMap_AddCellForm(void* a, TESObjectCELL* b, Actor* c, int d, int e);  // 1401f96b0
@@ -82,9 +79,7 @@ extern "C" long long sub_1401f9cb0(clib::BSTScatterTable* self /* src: GUESS (me
     } else {
     LABEL_7:
         // Lazily initialise the allocator on first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newNode = (Struct_1401f9cb0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);
+        newNode = (Struct_1401f9cb0_newNode*)MemoryManager::Instance().Allocate(0x40, 0, 0);
         hashOut = (unsigned long long)newNode;
         result = (char*)newNode;
         if (newNode) {

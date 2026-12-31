@@ -11,11 +11,8 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObjectNET* BSFogProperty_ctor(void* p);  // 14155c300
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 struct TagScope {
@@ -42,9 +39,7 @@ extern "C" unsigned sub_141510eb0(ShadowSceneNode* self, volatile int* fogProper
             }
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiObjectNET* newFog = (NiObjectNET*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, false);  // src: GUESS (medium)
+        NiObjectNET* newFog = (NiObjectNET*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
         if (newFog)
             newFog = BSFogProperty_ctor(newFog);
         volatile int* oldFog = (volatile int*)self->fogProperty;  // src: GUESS (high)

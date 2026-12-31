@@ -82,7 +82,6 @@ extern "C" __int64 AIProcess_AddActorToDeadBodyArray(AIProcess* self, unsigned i
 extern "C" void Actor_AddUniqueToFormArray(char* self, int* val);  // 1407baad0
 extern "C" void CombatManager_AddSpectatorForCombatGroup(char* self, Actor* actor, Actor* target);  // 1408524d0
 struct BSStringPool__Entry;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" float DAT_1417e2820;
 extern "C" char vtbl_1418c4d48[];
@@ -94,8 +93,6 @@ extern "C" char vtbl_1418c4eb0[];
 extern "C" char* DAT_14219e570;
 extern "C" long long* DAT_143230778;
 extern "C" char* DAT_143254a78;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefGuard {
@@ -114,9 +111,7 @@ struct RefGuard {
 struct PackageLocationObj {
     char pad[0x18];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline PackageLocationObj() {

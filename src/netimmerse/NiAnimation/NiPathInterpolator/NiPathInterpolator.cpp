@@ -46,9 +46,6 @@ struct Struct_140f659c0_newRef {
 static_assert(sizeof(Struct_140f659c0_newRef) == 0xC, "Struct_140f659c0_newRef layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a54380[];
 extern "C" char DAT_14331ec90[];
 extern "C" float DAT_1420cf2c0[];
@@ -159,9 +156,7 @@ static_assert(sizeof(Struct_140f65880_p) == 0x25, "Struct_140f65880_p layout");
 NiPathInterpolator* NiPathInterpolator::CreateClone(char* cloning /* src: GUESS (low) */) {
     SKD_FN(140f64540);
     TagScope tag(0x3F);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPathInterpolator* clone = (NiPathInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
+    NiPathInterpolator* clone = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
     if (clone) {
         clone->Construct_140f6e9c0();
         *(void**)clone = NiPathInterpolator_vftable;
@@ -617,9 +612,7 @@ NiPathInterpolator* NiPathInterpolator::CreateObject() {
     SKD_FN(140f64e20);
     try {
         TagScope_140f64e20 scope(0x3f);  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPathInterpolator* self = (NiPathInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
+        NiPathInterpolator* self = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
         if (self) {
             self->Construct_140f6e9c0();
             (*(const NiPathInterpolator_vtbl**)(self)) = (const NiPathInterpolator_vtbl*)NiPathInterpolator_vftable;
@@ -652,9 +645,7 @@ void NiPathInterpolator::ReplacePathKeys(float* values /* src: GUESS (low) */, u
     long long chan = channel;  // src: GUESS (medium)
     if (this->pathData == nullptr) {
         // lazily create the pos-data object on first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        volatile Struct_140f65430_newData* newData = (Struct_140f65430_newData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        volatile Struct_140f65430_newData* newData = (Struct_140f65430_newData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         if (newData) {
             NiObject_ctor((NiObject*)newData);
             *(char**)newData = NiPosData_vftable;

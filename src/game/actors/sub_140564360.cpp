@@ -36,14 +36,11 @@ struct Struct_140564360_table {
 static_assert(sizeof(Struct_140564360_table) == 0x40, "Struct_140564360_table layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTHashMap_Insert_644c0(void* self, unsigned long long* pk, unsigned* pv, unsigned* pidx, unsigned long long state);  // 1405644c0
 
@@ -80,15 +77,11 @@ extern "C" unsigned int sub_140564360(Struct_140564360_table* table /* src: GUES
         if (2 * newCount > 0x10)
             newCapacity = 2 * newCount;
         table->capacity = newCapacity;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140564360_newSlots* newSlots = (Opaque_140564360_newSlots*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCapacity, 0, 0);  // src: GUESS (low) reallocated slot array
+        Opaque_140564360_newSlots* newSlots = (Opaque_140564360_newSlots*)MemoryManager::Instance().Allocate(newCapacity, 0, 0);  // src: GUESS (low) reallocated slot array
         table->slots = newSlots;
         if (oldSlots) {
             crt_memcpy_s_0c240(newSlots, table->capacity, oldSlots, table->usedBytes);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldSlots, 0);
+            MemoryManager::Instance().Deallocate(oldSlots, 0);
         }
     }
 

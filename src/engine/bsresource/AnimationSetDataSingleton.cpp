@@ -83,8 +83,6 @@ extern "C" char DAT_1432045d8[];
 extern "C" char DAT_1432045e0[];
 extern "C" char DAT_1432045e8[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
@@ -103,7 +101,6 @@ extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* stream, char* buf
 extern "C" const char* StripTrailingWhitespace(const char* s);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" void BSFixedString_Release(char** str);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);
 extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, char* outPath);
 extern "C" unsigned long long AnimationSystemUtils_BuildFileArrayFromDirectoryFile(const char* a1, char* a2);
@@ -265,8 +262,7 @@ __forceinline void Finish(Animations& animations, bool isRead, const unsigned (&
 
 // Puts the animations into the table, under the name of the project's file without its ending.
 __forceinline void Keep(Struct_140542d30_self_2* self, Animations& animations, const char* fileName) {
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    Animations* const memory = (Animations*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Animations), 0, false);
+    Animations* const memory = (Animations*)MemoryManager::Instance().Allocate(sizeof(Animations), 0, false);
     if (memory) memory->Init();
     Animations* kept = memory;
     const Animations empty = *kept;

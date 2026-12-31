@@ -73,8 +73,6 @@ struct LockGuard {
     }
 };
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct Struct_140eb27d0_node;
 }
@@ -246,9 +244,7 @@ void BSStringPool::KillSDM() {
             if (node) {
                 do {
                     void** nxt = (void**)*node;  // src: GUESS (medium) next link saved before free
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // lazy one-time init of the memory manager
-                    MemoryManager_Instance_cbuffer.Deallocate(node, false);  // MemoryManager::Deallocate
+                    MemoryManager::Instance().Deallocate(node, false);  // MemoryManager::Deallocate
                     node = nxt;
                 } while (node);
             }

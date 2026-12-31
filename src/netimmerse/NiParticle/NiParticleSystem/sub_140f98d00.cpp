@@ -65,11 +65,8 @@ static_assert(sizeof(Struct_140f98d00_src) == 0x198, "Struct_140f98d00_src layou
 struct MemoryManager;
 struct NiCloningProcess;
 extern "C" long long NiParticles_CopyMembers(void* a, void* b, NiCloningProcess* c);  // 140f04e40
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" float NiTransform_MakeIdentity(void* a);  // 140ef5b60
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
@@ -90,9 +87,7 @@ extern "C" __int64 sub_140f98d00(NiParticleSystem* src /* src: GUESS (high) */, 
         NiObject* newRefObj = newRef;  // src: GUESS (medium)
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140f98d00_newNode* newNode = (Struct_140f98d00_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        Struct_140f98d00_newNode* newNode = (Struct_140f98d00_newNode*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (newNode) {
             newNode->next = 0;
             newNode->prev = 0;

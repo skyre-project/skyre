@@ -25,8 +25,6 @@ static_assert(sizeof(Struct_1415c3cc0_elems) == 0x10, "Struct_1415c3cc0_elems la
 // Opaque_1415c3cc0_held: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c3cc0_held;
 extern "C" char DAT_141b582f0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 extern "C" void ReleaseEntryArray_0bf00(void* p);  // 14010bf00
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
@@ -36,7 +34,6 @@ extern "C" char DAT_141b5c590[];
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" UI_image* UI_image_ctor(UI_image* self, UI_element* a2);  // 1415f5e30
 
 // sub_1415c3700  name: DownloadProgressBar::Update  // src: GUESS (confidence: low) (gated by flag +0x70, calls two child vtable slots, forwards float x to the second only)
@@ -90,9 +87,7 @@ void DownloadProgressBar::Destruct() {
     ReleaseEntryArray_0bf00(&this->callbacks);
     Opaque_1415c3cc0_held* held = (Opaque_1415c3cc0_held*)*(void**)&this->unk78;  // src: GUESS (medium) held object at +0x78
     if (held) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(held, false);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(held, false);  // MemoryManager::Deallocate
         *(void**)&this->unk78 = 0;
     }
     return this->UI_element::Destruct();
@@ -118,9 +113,7 @@ DownloadProgressBar* DownloadProgressBar::Construct(char* parent /* src: GUESS (
     BSTArrayBase_ctor(&this->callbacks.size);
 
     // allocate first UI_image3 (0xB8 bytes) and store at +0x58
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* mem = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, 0);  // src: GUESS (low)
+    char* mem = (char*)MemoryManager::Instance().Allocate(0xB8, 0, 0);  // src: GUESS (low)
     char* uiImage58;  // src: GUESS (medium)
     if (mem) {
         UI_image_ctor((UI_image*)mem, this);  // src: GUESS (low)
@@ -132,9 +125,7 @@ DownloadProgressBar* DownloadProgressBar::Construct(char* parent /* src: GUESS (
     this->backgroundImage = uiImage58;
 
     // allocate second UI_image3 (0xB8 bytes) and store at +0x60
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    mem = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, 0);  // src: GUESS (low)
+    mem = (char*)MemoryManager::Instance().Allocate(0xB8, 0, 0);  // src: GUESS (low)
     char* uiImage60;  // src: GUESS (medium)
     if (mem) {
         UI_image_ctor((UI_image*)mem, this);  // src: GUESS (low)

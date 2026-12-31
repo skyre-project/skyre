@@ -30,8 +30,6 @@ extern "C" char DAT_141b58020[];
 extern "C" char* DAT_143210e00;
 extern "C" char* DAT_143210e08;
 extern "C" char* DAT_143210e10;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // Registers a string in the global name vector if not already present (case-insensitive).
 extern "C" void sub_140581960(int argCount /* src: GUESS (medium) */, char*** args /* src: GUESS (medium) */) {
@@ -74,8 +72,6 @@ extern "C" void sub_140581960(int argCount /* src: GUESS (medium) */, char*** ar
         g_MarketplaceMenu_ctor_pBSStr += 0x10;
     }
     if (added) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(added, 0);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(added, 0);  // MemoryManager::Deallocate
     }
 }

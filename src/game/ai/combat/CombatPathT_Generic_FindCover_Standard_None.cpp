@@ -98,11 +98,8 @@ static_assert(sizeof(Struct_1408d5af0_self) == 0x48, "Struct_1408d5af0_self layo
 struct PathingRequest;
 extern "C" void CombatPath_dtor_d8c20(unsigned long long* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct Struct_14089b3c0;
 extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  // 1408e4d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
@@ -267,9 +264,7 @@ unsigned int CombatPathT_Generic_FindCover_Standard_None::GetDestinationRef() {
 void* CombatPathT_Generic_FindCover_Standard_None::CreatePathingRequest_1408d5880() {
     SKD_FN(1408d5880);
     Struct_1408d5880_request* request;  // src: GUESS (medium) newly allocated 0x130-byte request
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    request = (Struct_1408d5880_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (low)
+    request = (Struct_1408d5880_request*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (low)
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
         request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover_Comba_vftable;
@@ -299,9 +294,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CreatePathingRequest_1408d588
 // Clone CombatPathingRequest from a1+0x38 into a new 0x130-byte object and swap it into a1+0x38, releasing the old one.
 void* CombatPathT_Generic_FindCover_Standard_None::CopyCombatPathingRequest_1408d5980() {
     SKD_FN(1408d5980);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatPathingRequestGeneric* alloc = (CombatPathingRequestGeneric*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, 0);  // src: GUESS (medium)
+    CombatPathingRequestGeneric* alloc = (CombatPathingRequestGeneric*)MemoryManager::Instance().Allocate(0x130, 0, 0);  // src: GUESS (medium)
     CombatPathingRequestGeneric* clone = alloc;  // src: GUESS (medium)
     if (clone) {
         CombatPathingRequest* src = (CombatPathingRequest*)this->request;  // src: GUESS (medium)

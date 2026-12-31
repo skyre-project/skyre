@@ -359,7 +359,6 @@ extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" unsigned BSAudioUtil_ClampFadeTimeSeconds(float x);  // 140cd4860
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
 extern "C" void BSSoundCategoryHandle_Pause(void** self, unsigned short a2);  // 140cd48f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -396,8 +395,6 @@ extern "C" unsigned char DAT_143258d21;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" BSScaleformManager* DAT_14369b060;
 namespace {
 
@@ -459,10 +456,7 @@ struct MoveHandler {
     float f1C;
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -483,10 +477,7 @@ struct LookHandler {
     uint8_t pad19[7];
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -504,10 +495,7 @@ struct ZoomHandler {
     void* menu;
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -2026,9 +2014,7 @@ void MapMenu::PlaceMarker() {
             BSTArray_BSString_dtor((char*)&arr);
             long long bstrData = bstr.heapPtr;  // src: GUESS (medium) buffer to free
             if (bstrData) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate((void*)bstrData, 0);
+                MemoryManager::Instance().Deallocate((void*)bstrData, 0);
             }
         } else {
             this->PlacePlayerSetMarker(*(float*)&((Struct_14099e7f0_DAT_143210e38*)g_pMenuCursor)->cursorX, *(float*)&((Struct_14099e7f0_DAT_143210e38*)g_pMenuCursor)->cursorY);

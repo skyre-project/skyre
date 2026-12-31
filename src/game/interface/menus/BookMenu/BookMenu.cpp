@@ -123,7 +123,6 @@ extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void BSTEventSource_Event_SendEvent_08df0(void* self, void* arg);  // 140908df0
 extern "C" long long sub_140909090(long long* self, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 extern "C" float HalfToFloat(unsigned short h);  // 140909100
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -149,8 +148,6 @@ extern "C" void* DAT_143255c38;
 extern "C" char* DAT_143255c68;
 extern "C" int DAT_14333617c;
 extern "C" int DAT_143336180;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
@@ -412,10 +409,7 @@ void* BookMenu::InitBook() {
             uint16_t vertexCount = ((Struct_140907d90_geo*)geo)->vertexCount;
             if (vertexCount >= 4 && (geo->vertexDesc.desc & 0x80200000000000ULL) != 0) {
                 BSGeometryRendererData* triBuf = geo->rendererData;  // src: GUESS (medium)
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                Struct_140907d90_vertBuf* vertBuf = (Struct_140907d90_vertBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+                Struct_140907d90_vertBuf* vertBuf = (Struct_140907d90_vertBuf*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
                 uint64_t vbBase = (uint64_t)triBuf->rawVertexData;  // src: GUESS (low)
                 vertBuf->vbBase = vbBase;
                 vertBuf->indexData = (uint64_t)triBuf->rawIndexData;

@@ -58,8 +58,6 @@ struct TagScope {
 extern "C" unsigned int hkColor_rgbFromChars(void* a, void* b, void* c, void* d);  // 140aa53f0
 extern "C" void EmptyFunction_824a0(void*, unsigned int);  // 1410824a0
 extern "C" char DAT_141a85518[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_14108eaa0  name: bhkAvoidBox::Init  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2e of bhkSerializable; 6 of 6 other sourced functions in this slot have the name)
@@ -127,9 +125,7 @@ bhkAvoidBox* bhkAvoidBox::DeletingDtor(int flags /* src: GUESS (medium) */) noex
     // bit 0 set: free the block; bit 2 picks the alternate free path with size 0x80
     if (flags & 1) {
         if ((flags & 4) == 0) {
-            if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(this, true);
+            MemoryManager::Instance().Deallocate(this, true);
         } else {
             crt_global_delete(this, 0x80);
         }

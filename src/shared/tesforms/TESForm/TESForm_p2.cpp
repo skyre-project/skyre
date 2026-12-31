@@ -427,8 +427,7 @@ struct TagScope_1401e6eb0 {
 };
 struct Mem {
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
 };
@@ -478,9 +477,7 @@ struct BSString {
 };
 
 __forceinline void FreeOld(char* oldData) noexcept {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+    MemoryManager::Instance().Deallocate(oldData, false);
 }
 }
 namespace {
@@ -888,9 +885,7 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
                     } while (count);
                     entries = (Struct_1401e7910_entries*)instance->entries;
                 }
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+                MemoryManager::Instance().Deallocate(entries, false);
                 instance->entries = 0;
             }
             instance->unk0C = 0;
@@ -1152,8 +1147,7 @@ void TESForm::InitializeFormDataStructures() {
             tbl1->freeCount = cap1;
             tbl1->lastFreeIndex = cap1;
             tbl1->sentinel = g_TESForm_InitializeFormDataStructures_data_2;
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            unsigned long long* entries = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * cap1, 0, 0);  // src: GUESS (medium) (24-byte entry table)
+            unsigned long long* entries = (unsigned long long*)MemoryManager::Instance().Allocate(0x18ull * cap1, 0, 0);  // src: GUESS (medium) (24-byte entry table)
             tbl1->entries = entries;
             if (entries) {
                 int remaining = tbl1->capacity;  // src: GUESS (medium) (entry count)
@@ -1185,8 +1179,7 @@ void TESForm::InitializeFormDataStructures() {
             tbl2->freeCount = cap2;
             tbl2->lastFreeIndex = cap2;
             tbl2->sentinel = g_TESForm_InitializeFormDataStructures_data;
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            unsigned long long* entries = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * cap2, 0, 0);  // src: GUESS (medium) (24-byte entry table)
+            unsigned long long* entries = (unsigned long long*)MemoryManager::Instance().Allocate(0x18ull * cap2, 0, 0);  // src: GUESS (medium) (24-byte entry table)
             tbl2->entries = entries;
             if (entries) {
                 int remaining = tbl2->capacity;  // src: GUESS (medium) (entry count)
@@ -1302,10 +1295,8 @@ void TESForm::ResetSourceFiles() {
 void TESForm::InitGlobalFormTable() {
     SKD_FN(1402a17c0);
     if (pExteriorCellLoader == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap allocates the 0x38-byte table header
-        Struct_1402a1b90* table = (Struct_1402a1b90*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        Struct_1402a1b90* table = (Struct_1402a1b90*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (table) {
             BSReadWriteLock_ctor((unsigned int*)table);
             unsigned int capacity = 1;  // src: GUESS (medium)
@@ -1319,9 +1310,7 @@ void TESForm::InitGlobalFormTable() {
             table->unk18 = capacity;
             table->unk1C = capacity;
             table->unk20 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_4;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1402a17c0_entries* entries = (Opaque_1402a17c0_entries*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18ULL * capacity, 0, false);  // src: GUESS (medium)
+            Opaque_1402a17c0_entries* entries = (Opaque_1402a17c0_entries*)MemoryManager::Instance().Allocate(0x18ULL * capacity, 0, false);  // src: GUESS (medium)
             table->entries = entries;
             if (entries) {
                 int remaining = table->capacity;  // src: GUESS (medium)
@@ -1374,9 +1363,7 @@ void TESForm::BuildMapTexturePath(void* outPath__p) {
     uint16_t newLen = 0xFFFF;  // src: GUESS (medium)
 
     if (needed > cap) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        char* newData = (char*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, needed, 0, false);  // src: GUESS (medium)
+        char* newData = (char*)MemoryManager::Instance().Allocate(needed, 0, false);  // src: GUESS (medium)
         outPath->data = newData;
         uint32_t newCapRaw = newData ? needed : 0;  // src: GUESS (medium)
         uint16_t newCap = 0xFFFF;

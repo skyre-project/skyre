@@ -94,8 +94,6 @@ struct ObjLock {
     }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -105,7 +103,6 @@ extern "C" unsigned DAT_14219e55c;
 #include "polymorphic_object.h"
 #include "types/TESObjectCELL.h"
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);  // 14017e640
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct Pt {
     float x, y, z;
@@ -117,8 +114,7 @@ struct Rec {
     float r;
     unsigned handle;
     static __forceinline void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static __forceinline void operator delete(void*) {}
     __forceinline Rec() {
@@ -221,8 +217,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept
 namespace {
 
 __forceinline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Counted {  // BSIntrusiveRefCounted behind a vtable: requests, locks
@@ -533,9 +528,7 @@ bool AIProcess::LoadInstantInteractionAnimations(Actor* animSource /* src: GUESS
         Struct_1406f2770_guard* guard;  // src: GUESS (medium)
         ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->middleHigh->lock);
         if (BSFixedString_length(&actionData->animEvent)) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            InstantInteractionCallback* allocated = (InstantInteractionCallback*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+            InstantInteractionCallback* allocated = (InstantInteractionCallback*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
             InstantInteractionCallback* newObj;  // src: GUESS (low)
             if (allocated)
                 newObj = allocated->Construct(animSource, (void* const*)&actionData->animEvent);

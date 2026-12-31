@@ -124,12 +124,9 @@ struct BGSMaterialObject_1403210b0 : BaseTESForm, BaseTESModel, BaseBSMaterialOb
     }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -316,8 +313,7 @@ bool BGSMaterialObject::Load(TESFile* mod /* src: GUESS (high) */) {
             unsigned n = mod->actualChunkSize;  // src: GUESS (medium)
             b.size = n;
             if (n) {
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                b.data = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+                b.data = MemoryManager::Instance().Allocate(n, 0, false);
                 mod->ReadData(b.data, n);
                 unsigned i;  // src: GUESS (medium)
                 {
@@ -328,8 +324,7 @@ bool BGSMaterialObject::Load(TESFile* mod /* src: GUESS (high) */) {
                     *(Blob*)((Struct_1403212d0_data_el*)this->fileData.data)[i].buffer = b;
                 b.data = 0;
             }
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(b.data, false);
+            MemoryManager::Instance().Deallocate(b.data, false);
             break;
         }
         case 0x444E424F:  // OBND

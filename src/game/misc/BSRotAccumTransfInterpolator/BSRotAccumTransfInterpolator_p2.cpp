@@ -12,13 +12,10 @@ extern "C" long long NiTransformInterpolator_CopyMembers(NiTransformInterpolator
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a5ca78[];
 extern "C" __m128 DAT_1420cf010;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiCloningProcess;
 struct NiTransformData;
 struct NiTransformInterpolator;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiTransformInterpolator* NiTransformInterpolator_ctor_63730(NiTransformInterpolator* self, NiTransformData* data);
 // 140f63730
 namespace {
@@ -39,9 +36,7 @@ struct BSRotAccumTransfInterpolator_140f8c170 {
     float field48[4];  // retail: 16 bytes at +0x48 (movups), object 0x58 -- an __m128 member moved it to +0x50
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*) {}

@@ -78,17 +78,13 @@ bool ReadStringIndex(void* strtab, void* store, unsigned* out);
 void BSScrapArray_BSFixedString_dtor(void* arr);
 void ScrapHeap_Deallocate(void* heap, void* p);
 void BSScript_StringTable_DestroyArena(void* strtab, void* arena);
-extern int DAT_14369ac98;
 struct MemoryManager;
-extern MemoryManager DAT_14369a810;
-void* MemoryManager_GetThreadScrapHeap_dd7e0(void* mm, void* name);
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_14124fc10.h"
 #include "array_element.h"
 struct MemoryManager;
 void BSTArrayBase_ctor(void* sizeMember);
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void* MemoryManager_GetThreadScrapHeap_e3f00(void* arena);
 void BSScript_StringArray_DestroyEntries(void* arr, unsigned first, unsigned count);
 void sub_1414ae980(void* arr, unsigned first, unsigned count);
@@ -128,8 +124,7 @@ extern "C" bool sub_1414aa500(CompiledScriptStringTable* strtab, Store* store, i
     entries = (Struct_1414aa500_entries*)strtab->arena;
     if (!entries) {
         // Entry array is allocated lazily on first use
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = (ScrapHeap*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = (ScrapHeap*)MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         unsigned long long* hdrBlock = heap->Allocate(0x28, 8);  // src: GUESS (medium)
         unsigned long long* entryBlock = hdrBlock;  // src: GUESS (medium)
         if (hdrBlock) {
@@ -157,8 +152,7 @@ extern "C" bool sub_1414aa500(CompiledScriptStringTable* strtab, Store* store, i
     char* arena = (char*)strtab->data;
     if (!arena) {
         // Page arena is allocated lazily on first use
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        unsigned long long* arenaBlock = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+        unsigned long long* arenaBlock = (unsigned long long*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
         arena = (char*)arenaBlock;
         if (arenaBlock) {
             MemoryManager_GetThreadScrapHeap_e3f00(arenaBlock);

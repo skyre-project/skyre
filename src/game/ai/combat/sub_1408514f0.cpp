@@ -80,8 +80,6 @@ extern "C" void CombatPathManager_dtor(void*, unsigned long long);  // 1408dc9a0
 
 extern "C" void* DAT_143254a70;
 extern "C" void* DAT_143254a80;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 typedef void (*pp_fn)(void*, void*);
@@ -139,9 +137,7 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
                 } while (remaining);
                 arr = (Struct_1408514f0_arr*)cache->entries;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
+            MemoryManager::Instance().Deallocate(arr, 0);
             cache->entries = 0;
         }
         cache->unk14 = 0;

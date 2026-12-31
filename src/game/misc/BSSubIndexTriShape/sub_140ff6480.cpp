@@ -18,11 +18,8 @@ struct Struct_140ff6480_tls {
 static_assert(sizeof(Struct_140ff6480_tls) == 0x770, "Struct_140ff6480_tls layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a70f88[];
 
 namespace {
@@ -38,9 +35,7 @@ extern "C" BSTriShape* sub_140ff6480() {
     Struct_140ff6480_tls* tls = (Struct_140ff6480_tls*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium)
     TlsRestore tlsRestore = {(int*)&tls->memContext, tls->memContext};  // src: GUESS (medium)
     tls->memContext = 0x3d;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSSubIndexTriShape* obj = (BSSubIndexTriShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x178ULL, 0, false);  // src: GUESS (medium)
+    BSSubIndexTriShape* obj = (BSSubIndexTriShape*)MemoryManager::Instance().Allocate(0x178ULL, 0, false);  // src: GUESS (medium)
     BSSubIndexTriShape* result = 0;  // src: GUESS (high)
     if (obj) {
         obj->Construct_140ef2250();

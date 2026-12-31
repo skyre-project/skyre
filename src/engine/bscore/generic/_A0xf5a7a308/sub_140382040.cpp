@@ -59,8 +59,6 @@ extern "C" unsigned int FindNameIndexCaseInsensitive(void* typeInfo, const void*
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" void* DAT_1431dfb70;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -148,9 +146,7 @@ extern "C" long long sub_140382040(_A0xf5a7a308__PrintPapyrusObjectsToConsole* v
             BSScript__Object* held = objPtr;  // src: GUESS (medium)
             if (held && !held->DecRef()) {
                 held->Dtor();
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(held, false);
+                MemoryManager::Instance().Deallocate(held, false);
             }
             BSScript_Variable_Cleanup(&var);
         }

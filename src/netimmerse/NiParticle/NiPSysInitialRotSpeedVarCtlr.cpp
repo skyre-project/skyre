@@ -68,12 +68,9 @@ struct Struct_140fb2a20_item {
 };
 static_assert(sizeof(Struct_140fb2a20_item) == 0x18, "Struct_140fb2a20_item layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a65718[];
 namespace {
 struct TagScope {
@@ -104,9 +101,7 @@ void** NiPSysInitialRotSpeedVarCtlr::CreateClone(long long ctx /* src: GUESS (lo
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned int* tagSlot = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+    void** obj = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     if (obj) {
         ::NiPSysModifierFloatCtlr_ctor(obj);  // src: GUESS (low)
         *obj = NiPSysInitialRotSpeedVarCtlr_vftable;
@@ -192,9 +187,7 @@ NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::CreateObject() {
     unsigned int* tagSlot = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (medium) per-thread allocator tag
     // hold allocator tag 0x42 for the duration of this allocation
     TagScope_140fb2910 scope(tagSlot, 0x42);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
-    void** ctrl = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (high) allocated NiPSysInitialRotSpeedVarCtlr storage
+    void** ctrl = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (high) allocated NiPSysInitialRotSpeedVarCtlr storage
     if (ctrl) {
         ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctrl);  // constructor (src: GUESS (low))
         *ctrl = NiPSysInitialRotSpeedVarCtlr_vftable;  // set vtable

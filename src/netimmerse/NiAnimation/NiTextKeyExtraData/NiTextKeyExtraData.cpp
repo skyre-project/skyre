@@ -29,14 +29,11 @@ struct Struct_140f88ad0_block {
 static_assert(sizeof(Struct_140f88ad0_block) == 0x10, "Struct_140f88ad0_block layout");
 }
 struct NiCloningProcess;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiExtraData_CopyMembers(NiExtraData* self, NiExtraData* dst, NiCloningProcess* ctx);  // 140ef9840
 extern "C" void BSFixedString_Release_AtOffset_0x8(char* a);  // 140f985c0
 extern "C" void BSFixedString_assign_AtOffset_0x8(char* a);  // 140f985d0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void sub_140f88f40(void* p);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a5bd30[];
 extern "C" char DAT_14331ef90[];
@@ -76,9 +73,7 @@ NiTextKeyExtraData* NiTextKeyExtraData::CreateClone(char* cloneCtx /* src: GUESS
     NiTextKeyExtraData* clone /* src: GUESS (medium) */ = nullptr;
     unsigned i /* src: GUESS (medium) */ = 0;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    clone = (NiTextKeyExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+    clone = (NiTextKeyExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
     if (clone) {
         clone->Construct_140ef9a70();  // src: GUESS (low)
         (*(void**)clone) = NiTextKeyExtraData_vftable;
@@ -102,9 +97,7 @@ NiTextKeyExtraData* NiTextKeyExtraData::CreateClone(char* cloneCtx /* src: GUESS
         if (sz < bytes)
             sz = ~0ULL;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        u64* keyBlock /* src: GUESS (medium) */ = (u64*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        u64* keyBlock /* src: GUESS (medium) */ = (u64*)MemoryManager::Instance().Allocate(sz, 0, 0);
         Struct_140f88790_key* keyArray /* src: GUESS (medium) */;
         if (keyBlock) {
             *keyBlock = n;
@@ -149,8 +142,7 @@ unsigned long long NiTextKeyExtraData::LoadBinary_140f88ad0(NiStream* stream /* 
         u64 byteCount = hi ? ~0ULL : lo;  // src: GUESS (medium) saturated byte size
         u64 allocSize = byteCount + 8;  // src: GUESS (medium) includes count header
         if (allocSize < byteCount) allocSize = ~0ULL;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140f88ad0_block* block = (Struct_140f88ad0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) allocation
+        Struct_140f88ad0_block* block = (Struct_140f88ad0_block*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) allocation
         unsigned i = 0;  // src: GUESS (medium) element index
         char* keys;  // src: GUESS (medium) element array base
         if (block) {

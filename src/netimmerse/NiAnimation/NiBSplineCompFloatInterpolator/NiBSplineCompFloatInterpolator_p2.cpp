@@ -12,11 +12,8 @@ struct NiBSplineFloatInterpolator;
 struct NiCloningProcess;
 extern "C" unsigned int NiBSplineFloatInterpolator_CopyMembers(NiBSplineFloatInterpolator* self, NiBSplineFloatInterpolator* pkDest, NiCloningProcess* kCloning);  // 140f7a420
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char DAT_141a57da0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -47,9 +44,7 @@ unsigned int NiBSplineCompFloatInterpolator::CopyMembers(NiBSplineCompFloatInter
 unsigned int* NiBSplineCompFloatInterpolator::Create() {
     SKD_FN(140f790e0);
     TagScope tg;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBSplineCompFloatInterpolator* obj = (NiBSplineCompFloatInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+    NiBSplineCompFloatInterpolator* obj = (NiBSplineCompFloatInterpolator*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f7a6c0(0, 0xFFFF, 0);
         (*(void**)obj) = NiBSplineCompFloatInterpolator_vftable;

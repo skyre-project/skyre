@@ -13,10 +13,7 @@ struct Opaque_141033c50_block;
 // Opaque_141033c50_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141033c50_unused;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* sub_141033c50(Opaque_141033c50_unused* unused /* src: GUESS (high) */, u64 recordCount /* src: GUESS (high) */) {
     unsigned long long byteSize = (recordCount * 3) << 4;  // src: GUESS (medium) (recordCount * 0x30)
@@ -31,16 +28,12 @@ extern "C" void* sub_141033c50(Opaque_141033c50_unused* unused /* src: GUESS (hi
         goto big;
     if (byteSize == 0)
         return nullptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, 0, 0);
+    return MemoryManager::Instance().Allocate(byteSize, 0, 0);
 big:
     paddedSize = byteSize + 0x27;
     if (paddedSize < byteSize)
         paddedSize = ~0ULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    block = (Opaque_141033c50_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, paddedSize, 0, 0);
+    block = (Opaque_141033c50_block*)MemoryManager::Instance().Allocate(paddedSize, 0, 0);
     blockSaved = block;
     if (!block)
         _invalid_parameter_noinfo_noreturn();

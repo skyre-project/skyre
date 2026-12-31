@@ -117,7 +117,6 @@ extern "C" bool TESFile_SetDependenciesChecked(TESFile*);  // 1401cc550
 extern "C" char* DAT_14219ded8;
 extern "C" void TESDataHandler_AddCompiledFile(char* self, TESFile* param_2) throw(...);  // 1401bdb30
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 namespace {
 // sets the TLS tag on construction and restores the previous value on scope exit
 struct TagScope_1401cc730 {
@@ -725,9 +724,7 @@ L4:
         for (cursor = (Struct_1401cc730_list_head*)list_head->next; cursor; cursor = (Struct_1401cc730_list_head*)cursor->next)
             list_head = cursor;
         if (list_head->file) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            long long* new_node = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+            long long* new_node = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
             if (new_node) {
                 *new_node = (long long)this;
                 new_node[1] = 0;
@@ -1140,8 +1137,7 @@ void TESFile::DecompressCurrentForm() {
             void* store = this->reservedDecompressionBuffer;  // src: GUESS (medium) (backing store for the body)
             if (store) {
                 if (outLen > this->reservedDecompressionBufferSize) {
-                    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    store = MemoryManager_func_de4a0(&MemoryManager_Instance_cbuffer, store, outLen, 0, false);
+                    store = MemoryManager_func_de4a0(&MemoryManager::Instance(), store, outLen, 0, false);
                     this->reservedDecompressionBufferSize = outLen;
                     this->reservedDecompressionBuffer = store;
                 }

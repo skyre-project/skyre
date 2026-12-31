@@ -26,9 +26,6 @@ struct Struct_140f76330_keyData_b {
     unsigned char boolValue;  // 04  src: GUESS (medium)
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a57288[];
 namespace {
@@ -71,9 +68,7 @@ struct TagScope_140f761f0 {
 NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::Create(void* initData /* src: GUESS (low) */) {
     SKD_FN(140f760b0);
     TagScope tg((int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768), 0x3F);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBoolTimelineInterpolator* memBlock = (NiBoolTimelineInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+    NiBoolTimelineInterpolator* memBlock = (NiBoolTimelineInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     NiBoolTimelineInterpolator* interp = memBlock;  // src: GUESS (medium)
     if (memBlock) {
         memBlock->Construct_140f75a80(0);
@@ -237,9 +232,7 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::CreateObject() {
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high)
     Struct_140f761f0_base* base = (Struct_140f761f0_base*)*(char**)(tls + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
     TagScope_140f761f0 tg((int*)&base->memContext);  // src: GUESS (high)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    NiBoolTimelineInterpolator* obj = (NiBoolTimelineInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (high)
+    NiBoolTimelineInterpolator* obj = (NiBoolTimelineInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct_140f75a80(0);
         *(char**)obj = NiBoolTimelineInterpolator_vftable;

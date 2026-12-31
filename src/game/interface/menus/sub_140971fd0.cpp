@@ -39,8 +39,6 @@ static_assert(sizeof(Struct_140971fd0_payload) == 0x10, "Struct_140971fd0_payloa
 
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" UIMessageQueue* DAT_1421a05c0;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1432584e8[];
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
@@ -49,7 +47,6 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 struct IUIMessageData;
 struct MemoryManager;
 extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key);  // 14062e6a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 
 extern "C" void sub_140971fd0(Opaque_140971fd0_menu* menu /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) {
@@ -57,10 +54,8 @@ extern "C" void sub_140971fd0(Opaque_140971fd0_menu* menu /* src: GUESS (low) */
         // msg: record that is posted to the UI message queue
         Struct_140971fd0_msg* msg = (Struct_140971fd0_msg*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
         BSFixedString_assign_b11e0(&((Struct_140971fd0_msg_2*)msg)->type, g_strVirtualKeyboardDone_2);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // payload: 0x10-byte block that carries src
-        Struct_140971fd0_payload* payload = (Struct_140971fd0_payload*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+        Struct_140971fd0_payload* payload = (Struct_140971fd0_payload*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
         if (payload) {
             payload->string = 0;
             payload->stringLength = 0;

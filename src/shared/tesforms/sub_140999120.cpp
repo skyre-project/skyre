@@ -27,10 +27,7 @@ static_assert(sizeof(Struct_140999120_record) == 0x38, "Struct_140999120_record 
 }
 
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 namespace {
@@ -56,9 +53,7 @@ extern "C" char* sub_140999120(Struct_140999120_record* record /* src: GUESS (me
         // per-thread tag slot; scope restores the previous tag on exit
         volatile int* tlsTag = (volatile int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
         TagScope scope(tlsTag);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESFullName* obj = (TESFullName*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        TESFullName* obj = (TESFullName*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (obj)
             result = obj->Construct(owner);  // FullName-style init on the new object (TESFullName)
         record->fullName = result;

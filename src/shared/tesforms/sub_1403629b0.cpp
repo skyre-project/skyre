@@ -26,8 +26,6 @@ static_assert(sizeof(Struct_1403629b0_linkNode) == 0x10, "Struct_1403629b0_linkN
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void* DAT_1431dfbd8;
 extern "C" void* DAT_1431dfbe0;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60
@@ -36,7 +34,6 @@ extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short ma
 struct MemoryManager;
 struct TESObjectREFR;
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* a);  // 1402e4ac0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char sub_1403629b0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* param2 /* src: GUESS (low) */, TESObjectREFR* form /* src: GUESS (medium) */) {
     if (form) {
@@ -46,9 +43,7 @@ extern "C" char sub_1403629b0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                 TESForm_SetInGameFormFlags(form, 1, true);
                 if (g_Script_data_3) {
                     // push onto the global deferred-delete list (head DAT_1431dfbd8, tail DAT_1431dfbe0)
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    Struct_1403629b0_linkNode* node = (Struct_1403629b0_linkNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+                    Struct_1403629b0_linkNode* node = (Struct_1403629b0_linkNode*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
                     Struct_1403629b0_linkNode* linkNode = node;  // src: GUESS (medium)
                     if (node) {
                         *(void**)node = g_Script_data_3;

@@ -35,15 +35,12 @@ struct Struct_140f7b1c0_source {
 static_assert(sizeof(Struct_140f7b1c0_source) == 0x60, "Struct_140f7b1c0_source layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a58a80[];
 extern "C" float DAT_1420cf250;
 extern "C" float DAT_1420cf254;
 extern "C" float DAT_1420cf258;
 extern "C" char DAT_14331dde8[];
 extern "C" float DAT_141a53380;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* NiBSplineInterpolator_CopyMembers(NiBSplineInterpolator* dst, NiBSplineInterpolator* src, NiCloningProcess* cloning);
 extern "C" NiBSplineInterpolator* NiBSplineInterpolator_ctor(NiBSplineInterpolator* self, NiBSplineData* a2, NiBSplineBasisData* a3);
 // 140f97aa0
@@ -68,9 +65,7 @@ struct NiBSplineTransformInterpolator_140f7b1c0 {
     uint32_t pad5C;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

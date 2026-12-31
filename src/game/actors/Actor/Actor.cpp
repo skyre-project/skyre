@@ -2787,8 +2787,6 @@ extern "C" unsigned char sub_1407022c0(char* a);
 extern "C" void* sub_140702650(AIProcess* a);
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* self);  // 140722110
 extern "C" NiNode* AIProcess_GetDamageNode(AIProcess* self, int index);  // 140727420
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long bhkWorldObject_GetAVObject(void* t, int key);  // 141048140
 extern "C" bool bhkWorld_SetDisabled(NiNode* target, unsigned char value, unsigned char flag, char force);  // 14104d300
@@ -2807,8 +2805,6 @@ extern "C" const char* DAT_142099290[];
 extern "C" unsigned char DAT_1420d19f8;
 extern "C" void* DAT_1431e0b60;
 extern "C" int DAT_14323042c;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct FixedStr {
@@ -3198,9 +3194,7 @@ struct AllocFunctor {
 struct HeapItem {
     char storage[0x20];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline HeapItem() {
@@ -4463,9 +4457,7 @@ struct ProcessData {
     char pad[0x140];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*) noexcept {}
@@ -4851,8 +4843,7 @@ extern "C" char* ActorTurnDeltaChannel_Actor_float_ctor(char* a);  // 1407c6bd0
 extern "C" unsigned int sub_140bec830(char* a, char* b);
 namespace {
 inline char* allocChannel(unsigned long long size) {
-  if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-  return (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+  return (char*)MemoryManager::Instance().Allocate(size, 0, 0);
 }
 inline void append(char* channels /* src: GUESS (medium) */, char* ch /* src: GUESS (medium) */) {
   ScrapFunctor f;  // src: GUESS (low)
@@ -6422,17 +6413,13 @@ char Actor::InitCharacterPhysics() {
         if ((void*)this == TESObjectREFR_pPlayerRefr || !bUseCharacterRB_HAVOK || (raceRef && (((Struct_14066ff80_v19*)raceRef)->raceFlags & 1) != 0)) {
             Obj80 proxyInfo;
             this->BuildCharacterControllerInfo(proxyInfo.buf);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x5B0, 0x10, true);
+            void* mem = MemoryManager::Instance().Allocate(0x5B0, 0x10, true);
             Struct_14066ff80_v26* proxyBlock = (Struct_14066ff80_v26*)(mem ? bhkCharProxyController_ctor(mem, proxyInfo.buf) : nullptr);
             charCtrl = (bhkCharacterController*)(proxyBlock ? (char*)&proxyBlock->controller : nullptr);
         } else {
             Obj79 rigidInfo;
             this->BuildCharacterControllerInfo(rigidInfo.buf);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x5B0, 0x10, true);
+            void* mem = MemoryManager::Instance().Allocate(0x5B0, 0x10, true);
             charCtrl = (bhkCharacterController*)(mem ? bhkCharRigidBodyController_ctor(mem, rigidInfo.buf) : nullptr);
         }
 
@@ -6501,9 +6488,7 @@ char Actor::InitCharacterPhysics() {
     SmartPtr penetrationRef;
     AIProcess* currentProc = this->currentProcess;
     if (!currentProc || !currentProc->GetRagdollPenetrationUtil(&penetrationRef.p)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        bhkRagdollPenetrationUtil* penetrationUtil = (bhkRagdollPenetrationUtil*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0x10, true);
+        bhkRagdollPenetrationUtil* penetrationUtil = (bhkRagdollPenetrationUtil*)MemoryManager::Instance().Allocate(0x48, 0x10, true);
         RefObj* penetrationObj = penetrationUtil ? (RefObj*)penetrationUtil->Construct() : nullptr;
         penetrationRef.assign(penetrationObj);
         this->currentProcess->SetRagdollPenetrationUtil((long long*)&penetrationRef.p);
@@ -10377,9 +10362,7 @@ unsigned long long Actor::UpdateCellPresence() {
             } else {
                 this->boolFlags |= 0x1000u;
                 if (!wasFlagged || (result = (unsigned long long)ExtraDataList_GetTrespassPackage(&this->extraList)) == 0) {
-                    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                    TrespassPackage* allocated = (TrespassPackage*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, 0);  // src: GUESS (low)
+                    TrespassPackage* allocated = (TrespassPackage*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (low)
                     TrespassPackage* newObj = allocated;  // src: GUESS (low)
                     if (allocated) {
                         unsigned flagsArg = DAT_1420A0778;  // src: GUESS (low)
@@ -11704,8 +11687,7 @@ void Actor::LoadGame(BGSLoadFormBuffer* a2__p) {
   char hasCombatData = 0;
   loadBuffer->LoadDataEndian(&hasCombatData, 1);
   if (hasCombatData) {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatController* mem = (CombatController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xE0, 0, false);
+    CombatController* mem = (CombatController*)MemoryManager::Instance().Allocate(0xE0, 0, false);
     char* newCombat = 0;
     if (mem) newCombat = CombatController_ctor(mem, 0, 0);
     *(char**)&this->combatController = newCombat;
@@ -12698,9 +12680,7 @@ void Actor::CreateMovementController() {
         // Per-thread slot holding the active tag word; scoped to this block.
         unsigned* tagSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
         TagScope_1406a51c0 tagScope(tagSlot, 0x50);  // src: GUESS (high)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MovementControllerNPC* newCtrl = (MovementControllerNPC*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1d0, 0, 0);  // src: GUESS (medium)
+        MovementControllerNPC* newCtrl = (MovementControllerNPC*)MemoryManager::Instance().Allocate(0x1d0, 0, 0);  // src: GUESS (medium)
         if (newCtrl)
             newCtrl = newCtrl->Construct(this->formID);
         MovementControllerNPC* oldCtrl = this->movementController;  // src: GUESS (medium)
@@ -13148,9 +13128,7 @@ unsigned int Actor::InitKFAnimation_1406b0010(BSFadeNode* refArg /* src: GUESS (
 bool Actor::ConstructAnimationGraph(void** animGraphSlot /* src: GUESS (medium) */) {
     SKD_FN(1406b00b0);
     Actor* holder /* src: GUESS (medium) */ = this;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &(*(int*)&MemoryManager_Instance_uiinitFence));
-    BShkbAnimationGraph* graph = (BShkbAnimationGraph*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x250, 0x10, true);  // src: GUESS (medium)
+    BShkbAnimationGraph* graph = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);  // src: GUESS (medium)
     if (graph) {
         // holder+0x1c0 leads to a sub-object whose flags byte 0x108 gates the rebind flag
         unsigned flags = ((Struct_Actor_magicCasters*)holder->magicCasters[3])->unk108;  // src: GUESS (medium)
@@ -14108,9 +14086,7 @@ ActorMover* Actor::CreateActorMover() {
     ActorMover* oldMover = this->actorMover;  // src: GUESS (medium)
     if (oldMover)
         oldMover->__vecDelDtor(1);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ActorMover* newMover = (ActorMover*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    ActorMover* newMover = (ActorMover*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     if (newMover) {
         newMover = (ActorMover*)ActorMover_ctor((char*)newMover, (char*)this);  // src: GUESS (low) ActorMover ctor
         this->actorMover = newMover;
@@ -14233,9 +14209,7 @@ float Actor::DoGetLookingHeight_1406b5a10() {
 char Actor::DoMakeDefaultMovementParameters(void** slot /* src: GUESS (medium) */) {
     SKD_FN(1406b5a40);
     ActorState* self /* src: GUESS (high) */ = this;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &(*(int*)&MemoryManager_Instance_uiinitFence));
-    MovementParameters* params = (MovementParameters*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) new MovementParameters
+    MovementParameters* params = (MovementParameters*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) new MovementParameters
     if (params) {
         __m128i initVec = _mm_loadu_si128((const __m128i*)g_Actor_DoMakeDefaultMovementParameters_vector);  // src: GUESS (medium) default vector
         float initScalar = *(float*)g_Actor_DoMakeDefaultMovementParameters_float;  // src: GUESS (medium) default scalar
@@ -14991,9 +14965,7 @@ void* Actor::DetachArrow(void* arrowName /* src: GUESS (medium) */) {
                     attachedObj = (Struct_1406c84c0_attachedObj*)((void* (*)(void*, void*))(*(NiAVObject_vtbl**)attachNode)->GetObjectByName)(attachNode, resolvedName);
                     BSFixedString_Release((clib::BSFixedString*)fixedStr);
                     if (ownedName) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate((void*)ownedName, false);
+                        MemoryManager::Instance().Deallocate((void*)ownedName, false);
                     }
                     goto LABEL_14;
                 }
@@ -16134,9 +16106,7 @@ ActorMagicCaster* Actor::GetMagicCaster(int slotIndex /* src: GUESS (medium) */)
     Struct_1406d4b90_slot* slot = (Struct_1406d4b90_slot*)&((Struct_1406d4b90_this_el*)this)[(long long)slotIndex];  // src: GUESS (medium) (per-slot pointer)
     ActorMagicCaster* caster = (ActorMagicCaster*)slot->caster;  // src: GUESS (medium) (cached per-slot object)
     if (!caster) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        caster = (ActorMagicCaster*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, false);  // src: GUESS (low)
+        caster = (ActorMagicCaster*)MemoryManager::Instance().Allocate(0x100, 0, false);  // src: GUESS (low)
         if (caster)
             caster = caster->Construct(this, slotIndex);  // src: GUESS (low)
         slot->caster = caster;
@@ -16964,9 +16934,7 @@ void Actor::QueueNearbyReference(char* ref /* src: GUESS (medium) */) {
         cur = next;
 
     if (cur->item) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ListNode* node = (ListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+        ListNode* node = (ListNode*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
         if (node) {
             node->item = ref;
             node->next = nullptr;
@@ -17659,9 +17627,7 @@ bool Actor::SendAnimationEvent(char* dispatchArg /* src: GUESS (low) */, int* ev
 // Retail builds the goal as a by-value temporary first (one extra AddRef / Release of a2+0x20 around the ctor).
 CombatPath* Actor::CreateFindTargetLocationCombatPath(Struct_1408875c0* goalSrc /* src: GUESS (medium) */, char* posSrc /* src: GUESS (low) */, char* policySrc /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408875c0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathT_Generic_FindTargetLocation_Standard_Ref* obj = (CombatPathT_Generic_FindTargetLocation_Standard_Ref*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium)
+    CombatPathT_Generic_FindTargetLocation_Standard_Ref* obj = (CombatPathT_Generic_FindTargetLocation_Standard_Ref*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium)
     if (obj) {
         uint64_t goalHeader = goalSrc->unk00;  // src: GUESS (low)
         uint16_t goalShort = goalSrc->unk08;  // src: GUESS (low)
@@ -17712,9 +17678,7 @@ long long Actor::Create(int* srcSnap /* src: GUESS (medium) */, Opaque_1408cdfe0
     CombatPathT_Generic_SearchWander_Standard_None* obj;  // src: GUESS (medium) new 0x88-byte object
     {
         Guard g;
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&(*(int*)&MemoryManager_Instance_uiinitFence));  // MemoryManager::OneTimeInit
-        obj = (CombatPathT_Generic_SearchWander_Standard_None*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // MemoryManager::GetThreadScrapHeap (allocate 0x88)
+        obj = (CombatPathT_Generic_SearchWander_Standard_None*)MemoryManager::Instance().Allocate(0x88, 0, false);  // MemoryManager::GetThreadScrapHeap (allocate 0x88)
         if (obj) {
             g.rc = 0;
             int srcInt = srcSnap[0];  // src: GUESS (low) int at +0
@@ -17770,8 +17734,7 @@ long long Actor::Create_1408ecad0(int* posIn /* src: GUESS (medium) */, float sp
     // flag pattern 0 or 0x140000 selects the Standard variant, otherwise Flight
     if (flagBits == 0 || flagBits == 0x140000) {
         // lazy-init the allocator's once-guard before first use
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* path = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+        char* path = (char*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
         if (path) {
             ((CombatPath*)path)->Construct(this);
             ((Struct_1408ecad0_path*)path)->request = 0;
@@ -17786,8 +17749,7 @@ long long Actor::Create_1408ecad0(int* posIn /* src: GUESS (medium) */, float sp
             result = 0;
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* path = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+        char* path = (char*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
         result = path;
         if (path) {
             ((CombatPath*)path)->Construct(this);
@@ -17821,9 +17783,7 @@ CombatPath* Actor::Create_1408ece50(CombatPathRequestDescriptor* request__p /* s
     unsigned (&arrSize)[2] = arr.arrSize;  // src: GUESS (medium)
     if ((int)request->flags == 1)
         return (CombatPath*)(CombatPathUtilities_CreatePath_ecad0(this, request->target, *(float*)((char*)request->target + 0x18), priority));
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    goal = (Struct_1408ece50_goal*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (low)
+    goal = (Struct_1408ece50_goal*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (low)
     if (goal) {
         goalSrc = (Opaque_1408ece50_goalSrc*)sub_1408eec60((void**)&arr, request);
         allocated = 1;
@@ -17864,10 +17824,7 @@ CombatPath* Actor::Create_1408ed2d0(CombatPathDesc* goal__p /* src: GUESS (mediu
         return (CombatPath*)((void*)res);
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Struct_1408ed2d0_path* path = (Struct_1408ed2d0_path*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);  // src: GUESS (medium)
+    Struct_1408ed2d0_path* path = (Struct_1408ed2d0_path*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (medium)
 
     TempDest dest;
     TempReq req;
@@ -17927,9 +17884,7 @@ void* Actor::Create_1408ed770(int* origin /* src: GUESS (medium) */, float radiu
     Ref_1408ed770 ref;
     RelGuard g = { &ref };
     sub_1408daf60((char*)&ref, radius);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408ed770_path* path = (Struct_1408ed770_path*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);  // src: GUESS (medium)
+    Struct_1408ed770_path* path = (Struct_1408ed770_path*)MemoryManager::Instance().Allocate(0x70, 0, 0);  // src: GUESS (medium)
     if (path) {
         ((CombatPath*)path)->Construct(this);  // src: GUESS (low)
         // object keeps a ref-counted reference to the destination
@@ -17964,9 +17919,7 @@ void* Actor::CreateCombatPath(TESObjectREFR* ref /* src: GUESS (medium) */, unsi
     float posZ = *((float*)outRec + 2);                    // src: GUESS (medium)
     unsigned long long extra = outRec->cellOrWorld;  // src: GUESS (low)
     CombatPathRequestLanding_ctor_db080(&r.refObj, ref, ref->data.angle.z, landingType, 0.0f);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1408ed8d0_landing* landing = (Struct_1408ed8d0_landing*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);  // src: GUESS (medium)
+    Struct_1408ed8d0_landing* landing = (Struct_1408ed8d0_landing*)MemoryManager::Instance().Allocate(0x70, 0, 0);  // src: GUESS (medium)
     if (landing) {
         ((CombatPath*)landing)->Construct(this);  // src: GUESS (low)
         landing->landingRef = r.refObj;
@@ -18001,9 +17954,7 @@ void* Actor::CreateLandingPath(float* pos /* src: GUESS (medium) */, float speed
     OutRec out;  // src: GUESS (medium)
     CombatPathRequestLanding_ctor_db080(&out, 0, speedA, flagA, speedB);
     // Lazy one-time init of the MemoryManager guard before first allocation.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408eda70_path* path = (Struct_1408eda70_path*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium)
+    Struct_1408eda70_path* path = (Struct_1408eda70_path*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
     char* landing = (char*)path;  // src: GUESS (medium)
     if (path) {
         ((CombatPath*)path)->Construct(this);

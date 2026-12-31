@@ -86,8 +86,6 @@ static_assert(sizeof(Struct_140257590_link) == 0x10, "Struct_140257590_link layo
 extern "C" char DAT_14180a2e0[];
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dba80[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_1431a5414;
 extern "C" int DAT_1431a5418;
 extern "C" int DAT_1431a541c;
@@ -240,9 +238,7 @@ struct Node50 {
     Node50* parent;                     // 0x48
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -362,9 +358,7 @@ TESRegionObject* TESRegionObject::Construct_140257590(TESRegionObject* parent /*
     } else {
         this->data.generateNearRadius = weightRaw;
     }
-    if (*(volatile int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140258710* block = (Struct_140258710*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    Struct_140258710* block = (Struct_140258710*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     Struct_140258710* node;  // src: GUESS (medium)
     if (block) {
         node = TESRegionObjectList_ctor(block, true);
@@ -454,8 +448,8 @@ TESRegionObject* TESRegionObject::Construct_140257730(char* parent /* src: GUESS
         break;
     }
 L16:
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        ((MemoryManager*)unk_14369a810)->OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_140258710* mem = (Struct_140258710*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369a810, 0x20, 0, 0);  // src: GUESS (medium)
     Struct_140258710* list;  // src: GUESS (medium)
     hdrBuf = (long long)mem;
@@ -527,9 +521,7 @@ TESRegionObject* TESRegionObject::Construct_140257960(char* parentRegion /* src:
     this->data.yAngleVariance = ((Struct_140257960_src*)src)->angleVarianceY;
     this->data.zAngleVariance = ((Struct_140257960_src*)src)->angleVarianceZ;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    mem = (Opaque_140257960_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ull, 0u, false);
+    mem = (Opaque_140257960_mem*)MemoryManager::Instance().Allocate(0x20ull, 0u, false);
     if (mem) {
         childList = TESRegionObjectList_ctor((Struct_140258710*)mem, true);
     } else {
@@ -623,10 +615,7 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
         unsigned long long hi = 0;  // src: GUESS (medium) (high half of the 128-bit product)
         unsigned long long lo = _umul128(0x34, newCapacity, &hi);  // src: GUESS (medium) (low half of the 128-bit product)
         unsigned long long allocSize = (hi != 0) ? ~0ull : lo;  // src: GUESS (medium) (byte size, saturates on overflow)
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        void* newData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) (new record array)
+        void* newData = MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) (new record array)
         apData->records = newData;
         memcpy(newData, oldData, (unsigned long long)(unsigned int)apData->recordIndex * 0x34);
         operator_delete_sized(oldData, 0x34);

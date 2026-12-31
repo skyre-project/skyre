@@ -39,13 +39,10 @@ static_assert(sizeof(Struct_1412ba360_a2) == 0x40, "Struct_1412ba360_a2 layout")
 }
 
 extern "C" char DAT_1431e0138[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141adde58[];
 extern "C" char DAT_141ad4928[];
 extern "C" char DAT_141addb28[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
@@ -90,9 +87,7 @@ extern "C" long long sub_1412ba360(unsigned long long* inputs /* src: GUESS (med
         curCbuf = nullptr;
         result = res[1];
         if (result != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+            void* p = MemoryManager::Instance().Allocate(0x88, 0, 0);
             void** r;
             if (p)
                 r = BSPlatform_BSAsyncRequest_ctor_99a70((void**)p, res, (void**)object);

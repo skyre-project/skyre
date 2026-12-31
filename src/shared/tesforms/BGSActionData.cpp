@@ -46,10 +46,7 @@ extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* self, unsigned int size);  // 1415a743c
 struct Obj;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1418058c0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* ActionInput_ctor(ActionInput* self, int value, Actor* refA, BGSKeyword* extra, char* refB);  // 1401f3a20
 extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
 extern "C" void ActionInput_SetRef(void* self, uint64_t a2);  // 1401f3980
@@ -72,9 +69,7 @@ struct BGSActionDataObj : ActionInputBase {
     uint32_t pad5C;
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

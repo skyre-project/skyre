@@ -95,8 +95,6 @@ static_assert(sizeof(Struct_140897b80_res28) == 0x108, "Struct_140897b80_res28 l
 // CombatController in sub_140897b80: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 // CombatInventory in sub_140897b80: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" unsigned int _tls_index;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_14331c620;
 extern "C" float DAT_1420a2338;
 extern "C" float DAT_1420a1f00;
@@ -111,7 +109,6 @@ extern "C" void* CreateFindTargetLocationCombatPath_875c0(void* self, void* goal
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void NiPointerAssign_d9500(long long* p, void* ctrl);  // 1408d9500
 extern "C" char* CombatPathDestinationRef_ctor(char* self, char* target, float radius);  // 1408dbce0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 
@@ -169,10 +166,7 @@ struct PathGoal {
 
 // Lazily initializes the memory manager once, then allocates from it.
 __forceinline void* MMAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 }

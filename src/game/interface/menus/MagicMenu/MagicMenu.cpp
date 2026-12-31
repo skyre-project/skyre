@@ -228,7 +228,6 @@ extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* self, void** a2);  // 140
 extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
 extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -284,8 +283,6 @@ extern "C" uint64_t DAT_1432581e8;
 extern "C" uint64_t DAT_1432581f0;
 extern "C" int DAT_1433363c4;
 extern "C" int DAT_1433363c8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct TagScope {
@@ -614,9 +611,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
         void* view = this->uiMovie;
         ((GFxMovieView*)view)->vtbl->Invoke((GFxMovieView*)view, (const char*)("_root.GetInventoryItemList"), (void*)&listValue, nullptr, 0);  // class: GUESS (confidence: medium) (read, not recorded)
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140952080_v33* newItemList = (Struct_140952080_v33*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        Struct_140952080_v33* newItemList = (Struct_140952080_v33*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (newItemList) {
             GRefCountImplCore* movie = (GRefCountImplCore*)this->uiMovie;
             if (movie) {
@@ -659,15 +654,11 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
         }
         *(char**)&this->itemList = (char*)newItemList;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140952080_v37* cardStorage = (Opaque_140952080_v37*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+        Opaque_140952080_v37* cardStorage = (Opaque_140952080_v37*)MemoryManager::Instance().Allocate(0x40, 0, false);
         void* newCard = cardStorage ? ItemCard_ctor((char*)cardStorage, &this->uiMovie) : nullptr;
         *(void**)&this->itemCard = newCard;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MenuItemEntry* menuItemEntry = (MenuItemEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+        MenuItemEntry* menuItemEntry = (MenuItemEntry*)MemoryManager::Instance().Allocate(0x18, 0, false);
         MenuItemEntry* newBottomBar = (MenuItemEntry*)(menuItemEntry ? PlayerInfoUpdater_ctor(menuItemEntry, &this->uiMovie) : nullptr);
         *(void**)&this->bottomBar = newBottomBar;
 
@@ -814,9 +805,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
                                 }
                                 BSTArray_BSString_dtor(arr);
                                 if (str.data) {
-                                    if (MemoryManager_Instance_uiinitFence != 2)
-                                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                    MemoryManager_Instance_cbuffer.Deallocate(str.data, false);
+                                    MemoryManager::Instance().Deallocate(str.data, false);
                                 }
                             }
                         }

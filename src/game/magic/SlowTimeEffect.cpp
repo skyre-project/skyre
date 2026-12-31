@@ -51,10 +51,7 @@ struct Opaque_1405e2500_initA;
 // Opaque_1405e2500_initB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405e2500_initB;
 struct Opaque_1405e2500_tlsBlock;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" void ScriptEffect_ctor(void* self, void* apCaster, void* apSpell, void* apEffect);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -174,9 +171,7 @@ SlowTimeEffect* SlowTimeEffect::Instantiate_1405e2500(void* initA__p, void* init
     Opaque_1405e2500_tlsBlock* tlsBlock = (Opaque_1405e2500_tlsBlock*)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
     Struct_1405e2500_threadCtx* threadCtx = (Struct_1405e2500_threadCtx*)((char**)tlsBlock)[g_tls_index];  // src: GUESS (medium) per-thread slot base
     TagScope g((volatile int*)&threadCtx->memContext);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    SlowTimeEffect* effect = (SlowTimeEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);  // src: GUESS (medium) newly allocated 0xB0 object
+    SlowTimeEffect* effect = (SlowTimeEffect*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium) newly allocated 0xB0 object
     if (effect) {
         ScriptEffect_ctor(effect, initA, initB, initC);  // src: GUESS (low)
         (*(void**)effect) = SlowTimeEffect_vftable;

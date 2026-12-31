@@ -136,7 +136,6 @@ struct Struct_14132d640_cbBase {
 };
 static_assert(sizeof(Struct_14132d640_cbBase) == 0x4D0, "Struct_14132d640_cbBase layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void* bnet_Buffer_Close_6ded0(void** self);  // 14126ded0
 extern "C" void bnet_SearchParams_Clear(char* self);  // 141281fb0
@@ -151,8 +150,6 @@ extern "C" void DestroyObject_3b770(void*** a);  // 14133b770
 extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* self);  // 14133d920
 extern "C" char vtbl_141ad18c8[];
 extern "C" char vtbl_141aefc90[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct ArgCleanup {
@@ -307,10 +304,7 @@ struct ResultObj {
 struct HeapTask {
     char pad[0x88];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline HeapTask(void* res, char* a2) {
@@ -618,10 +612,7 @@ struct CallbackObj_14132d250 {
 
 struct AllocHolder {
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -716,9 +707,7 @@ struct alignas(16) StackBlock {
 struct AsyncReqAlloc {
     uint64_t data[17];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AsyncReqAlloc(void* res, uint64_t a2) {
@@ -844,9 +833,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
                 defStr = strData;
             uint32_t doubleCount = count * 2;
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            volatile long* block = (volatile long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x708, 0, false);
+            volatile long* block = (volatile long*)MemoryManager::Instance().Allocate(0x708, 0, false);
             if (block) {
                 block[2] = 1;
                 block[3] = 1;
@@ -947,9 +934,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
 
             result = holder.handle;
             if (result != -1) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Opaque_14132be60_taskMem* taskMem = (Opaque_14132be60_taskMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);
+                Opaque_14132be60_taskMem* taskMem = (Opaque_14132be60_taskMem*)MemoryManager::Instance().Allocate(0x88, 0, false);
                 Opaque_14132be60_taskObj* taskObj = nullptr;
                 if (taskMem)
                     taskObj = (Opaque_14132be60_taskObj*)BSPlatform_BSAsyncRequest_ctor_34960((void**)taskMem, &holder, owner);
@@ -977,9 +962,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
         BSTArrayHeapAllocator_dtor(&arr);
 
         if (strData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(strData, false);
+            MemoryManager::Instance().Deallocate(strData, false);
         }
         bnet_SearchParams_dtor(searchReq);
     }
@@ -1035,8 +1018,7 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent(char* urlSrc /* src
         ResGuard resGuard(&result[2]);  // src: GUESS (low)
         pending = (long long)result[1];
         if (pending != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_14132d640_reqObj* reqObj = (Opaque_14132d640_reqObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium) (0x88-byte request object)
+            Opaque_14132d640_reqObj* reqObj = (Opaque_14132d640_reqObj*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) (0x88-byte request object)
             long long reqResult;  // src: GUESS (medium)
             if (reqObj)
                 reqResult = BSAsyncRequest_std_function_ctor(reqObj, &result[0], ctx);  // src: GUESS (low)
@@ -1099,8 +1081,7 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req
         ResGuard rg(&resp[2]);  // src: GUESS (low)
         ret = (long long)resp[1];
         if (ret != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_14132d840_pending* pending = (Opaque_14132d840_pending*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium) (pending-request object, 0x88 bytes)
+            Opaque_14132d840_pending* pending = (Opaque_14132d840_pending*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) (pending-request object, 0x88 bytes)
             long long handle;  // src: GUESS (low)
             if (pending)
                 handle = BSAsyncRequest_std_function_ctor(pending, &resp[0], owner);  // src: GUESS (low)
@@ -1290,10 +1271,7 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
 
         result = res.handle;
         if (result != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            void** asyncReq = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            void** asyncReq = (void**)MemoryManager::Instance().Allocate(0x88, 0, false);
             if (asyncReq) {
                 void* (*initAsync)(void**, void*) = (void* (*)(void**, void*)) & BSAsyncRequestBase_ctor;
                 initAsync(asyncReq, &res);

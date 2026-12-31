@@ -19,9 +19,6 @@ extern "C" long long DAT_1431ecac8;
 extern "C" long long DAT_1431ecad0;
 extern "C" long long DAT_1431ecae0;
 extern "C" long long DAT_1431ecae8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 
 // sub_1404a9190  name: ConcreteTempEffectFactory<BSTempEffect,7>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VBSTempEffect@@$06@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VBSTempEffect@@$06)
 // sub_1404a9190: ITempEffectFactory ctor (one-time static table init, vtable store, optional sized free)
@@ -111,10 +108,8 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9690(uns
 void* ConcreteTempEffectFactory::Create_SummonPlacementEffect() {
     SKD_FN(1405e2e20);
     try {
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap: allocate a 0xA0-byte block
-        SummonPlacementEffect* block = (SummonPlacementEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);  // src: GUESS (medium)
+        SummonPlacementEffect* block = (SummonPlacementEffect*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (medium)
         if (block)
             return block->Construct_1405e5120();
         return 0;

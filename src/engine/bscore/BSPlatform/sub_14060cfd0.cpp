@@ -22,8 +22,6 @@ extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src)
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void* BSPlatform_AddNameValueEntry_08580(InstalledContent* self, const char* a2, const char* a3);  // 140608580
 extern "C" void sub_140608470(InstalledContent* self, const char* name, const char* name2, void* src);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420b57a0;
 extern "C" const char* DAT_1420b4cf8[];
@@ -36,8 +34,7 @@ struct BS {
     BS() : data(0), info(0) {}
     ~BS() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
 };

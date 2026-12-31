@@ -10,11 +10,8 @@
 struct MemoryManager;
 struct NiObject;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a5bac0[];
 
@@ -31,9 +28,7 @@ struct TagScope {
 extern "C" NiStringPalette* sub_140f88660() {
     int* slot = (int*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (low) (TLS slot holding the alloc tag)
     TagScope tagScope(slot);  // src: GUESS (low) (RAII tag set/restore around the alloc)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (0x20-byte object allocation)
+    void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20-byte object allocation)
     if (obj) {
         NiObject_ctor((NiObject*)obj);  // src: GUESS (low)
         obj[0] = NiStringPalette_vftable;

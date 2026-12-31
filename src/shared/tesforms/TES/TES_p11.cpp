@@ -164,9 +164,7 @@ void TES::InitGridCellArray(bool flag /* src: GUESS (medium) */) {
     void* oldObj = *slot;  // src: GUESS (medium) previous object at +0x78
     if (oldObj)
         ((PolymorphicObject*)oldObj)->DeletingDtor(1);  // release old object via vtbl[0]
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init guard
-    GridCellArray* newObj = (GridCellArray*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) allocate 0x30 bytes from MM
+    GridCellArray* newObj = (GridCellArray*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) allocate 0x30 bytes from MM
     if (newObj)
         newObj = newObj->Construct();  // src: GUESS (low) init allocated object
     self->gridCells = newObj;

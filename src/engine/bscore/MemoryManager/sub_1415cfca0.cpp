@@ -10,13 +10,10 @@ extern "C" char DAT_1417e16e8[];
 extern "C" void* DAT_14369adb0;
 extern "C" unsigned DAT_14369adb8;
 extern "C" unsigned DAT_14369adc0;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned GenerateUnusedFormId(void);  // 1415cff60
 extern "C" MemoryManager* MarketplaceCategory_ctor(MemoryManager* self /* src: GUESS (medium) */, const char* s /* src: GUESS (medium) */, int a /* src: GUESS (low) */, int b /* src: GUESS (low) */);  // 1415d11f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */);  // 140ce0a20
@@ -34,9 +31,7 @@ struct SizeFunctor {
 extern "C" MemoryManager* sub_1415cfca0(long long nameHandle /* src: GUESS (low) */, bool useAlt /* src: GUESS (medium) */) {
     MemoryManager* result;  // src: GUESS (medium) [retyped result -> MemoryManager: GUESS (confidence: low), read off the code]
     if (useAlt) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* node = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
+        char* node = (char*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
         if (node) {
             unsigned ticket = GenerateUnusedFormId();  // src: GUESS (low)
             result = MarketplaceCategory_ctor((MemoryManager*)node, (const char*)nameHandle, ticket, 0x3c);
@@ -44,9 +39,7 @@ extern "C" MemoryManager* sub_1415cfca0(long long nameHandle /* src: GUESS (low)
             result = 0;
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* node = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
+        char* node = (char*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
         if (node) {
             unsigned ticket = GenerateUnusedFormId();  // src: GUESS (low)
             result = MarketplaceCategory_ctor((MemoryManager*)node, (const char*)nameHandle, ticket, 0x3b);

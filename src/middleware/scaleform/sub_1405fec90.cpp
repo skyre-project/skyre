@@ -41,13 +41,10 @@ static_assert(sizeof(Struct_1405fec90_a3) == 0x40, "Struct_1405fec90_a3 layout")
 // sub_1405fec90: lazy-init singleton, alloc 0xB8 record, fill via sub_1405ff1b0, append to global array, release refs.
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_143211b10[];
 extern "C" unsigned DAT_143211b08;
 extern "C" void* DAT_143211b00;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* TargetObj_ctor_ff1b0(void* obj, long long a1, void* ref, void* out, void* a4);  // 1405ff1b0
 
@@ -69,9 +66,7 @@ extern "C" long long sub_1405fec90(long long requestId /* src: GUESS (low) */, S
     void* unk00;
 
     functorRecord[2] = (void*)0xFFFFFFFFFFFFFFFEull;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0xB8, 0, false);
+    memory = MemoryManager::Instance().Allocate(0xB8, 0, false);
     functorRecord[3] = memory;
     if (memory) {
         functorRecord[4] = functionCopy;

@@ -48,7 +48,6 @@ extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, vo
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void ReportDownloadProgress(unsigned int code, int value);  // 140598760
 extern "C" unsigned int BNETRequester_HasRequest(void* a1, long long a2);  // 1405f3e70
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
@@ -67,8 +66,6 @@ extern "C" BSStr DAT_143210f78;
 extern "C" uint32_t DAT_143210fbc;
 extern "C" uint32_t DAT_143210fc0;
 extern "C" uint64_t DAT_143210fc8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 __forceinline PtrVec::~PtrVec() {
@@ -98,10 +95,7 @@ extern "C" void sub_1405988a0(Struct_1405869a0* src /* src: GUESS (medium) */, s
     unsigned int needCap = 1;  // src: GUESS (medium)
     uint16_t bufCap = g_InitializeGlobalState_short_2;  // src: GUESS (medium)
     if (needCap > bufCap) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, needCap, 0, false);
+        buf = (char*)MemoryManager::Instance().Allocate(needCap, 0, false);
         g_InitializeGlobalState_data = buf;
         bufCap = (buf != nullptr) ? 1 : 0;
         g_InitializeGlobalState_short_2 = bufCap;
@@ -133,10 +127,7 @@ extern "C" void sub_1405988a0(Struct_1405869a0* src /* src: GUESS (medium) */, s
             }
         }
         if (oldBuf != buf && oldBuf) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+            MemoryManager::Instance().Deallocate(oldBuf, false);
         }
     }
 

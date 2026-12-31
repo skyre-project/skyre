@@ -29,12 +29,9 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, cons
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_ReportStatusEvent(unsigned int, unsigned int);  // 140597ee0
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143210f18;
 extern "C" unsigned short DAT_143210f22;
 extern "C" unsigned short DAT_143210f20;
@@ -65,9 +62,7 @@ extern "C" void sub_140598020(Struct_1405869a0* cfg /* src: GUESS (low) */, s64 
     // lazily create the global string buffer on first use
     if (!g_RefreshSharedStringBuffer_short_2) {
         // once-guard: 2 means the one-time init has already run
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
+        buf = (char*)MemoryManager::Instance().Allocate(1, 0, 0);
         g_RefreshSharedStringBuffer_data = buf;
         bufSize = buf != nullptr;
         g_RefreshSharedStringBuffer_short_2 = bufSize;
@@ -105,9 +100,7 @@ extern "C" void sub_140598020(Struct_1405869a0* cfg /* src: GUESS (low) */, s64 
     LABEL_21:
         // release the previous buffer if the global was replaced
         if (oldBuf != buf && oldBuf) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
+            MemoryManager::Instance().Deallocate(oldBuf, 0);
         }
     }
     g_BSPlatform_ContentId = cfg->contentKind;

@@ -477,8 +477,6 @@ struct Holder {
 }
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
 extern "C" void ProcessLists_SuspendReferenceTempEffects(ProcessLists* self, int* key);  // 140785040
 extern "C" char* BipedAnim_LoadAndAttachAddOn(TESModel* self, int slot, TESObjectREFR* actor, void** biped, void** root);  // 14021c5f0
@@ -859,9 +857,7 @@ struct BSStringLocal {
     __forceinline BSStringLocal() : data(nullptr), sizeAndCap(0) {}
     __forceinline ~BSStringLocal() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
 };
@@ -1791,8 +1787,7 @@ struct FormattedText {
     unsigned length = 0;
     __forceinline ~FormattedText() {
         if (!data) return;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 };
 
@@ -1957,8 +1952,7 @@ void BipedAnim::AttachBipedAmmo(TESForm* form /* src: GUESS (high) */) {
                     ((void (*)(void*, void*))NiObjectNET_SetName)(this->objects[41].partClone, &tmp);
                 }
                 if (s) {
-                    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                    MemoryManager_Instance_cbuffer.Deallocate(s, 0);
+                    MemoryManager::Instance().Deallocate(s, 0);
                 }
                 holdRef->Release();
             }

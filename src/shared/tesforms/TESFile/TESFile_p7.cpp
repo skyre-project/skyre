@@ -68,10 +68,7 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 namespace {
 
 __forceinline void* MMAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct TagScope {
@@ -297,16 +294,12 @@ void* TESFile::OpenGroup(void* payload__p) {
     TagScope_1401ccb40 tag(slot);
     if (payload) {
         // Lazily run the one-time init for the memory manager before first use.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_1401ccb40_node* node = (Struct_1401ccb40_node*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x1C, 0, false);  // src: GUESS (medium) (0x1C list node)
+        Struct_1401ccb40_node* node = (Struct_1401ccb40_node*)MemoryManager::Instance().Allocate(0x1C, 0, false);  // src: GUESS (medium) (0x1C list node)
         current = node;
         if (node) {
             // Existing head is moved into a chain link so the tail list keeps it.
             if (list->grouplist) {
-                if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                void** chainNode = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (0x10 chain link)
+                void** chainNode = (void**)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) (0x10 chain link)
                 Struct_1401ccb40_chainLink* chainLink = (Struct_1401ccb40_chainLink*)chainNode;  // src: GUESS (medium) (chain link, nullptr on alloc failure)
                 if (chainNode) {
                     *chainNode = list->grouplist;
@@ -339,9 +332,7 @@ void TESFile::SetTypeForTransientFormID(unsigned key /* src: GUESS (medium) */, 
     Struct_1401cff50_registry* registry = (Struct_1401cff50_registry*)g_TESFile_ptr;  // src: GUESS (high) global registry pointer
     Struct_1401d00f0* extraOut = 0;  // src: GUESS (medium) 4th out-slot passed to insert
     if (!registry) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        registry = (Struct_1401cff50_registry*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+        registry = (Struct_1401cff50_registry*)MemoryManager::Instance().Allocate(0x30, 0, false);
         extraOut = (Struct_1401d00f0*)registry;
         if (registry) {
             Struct_1401cff50_table* table = (Struct_1401cff50_table*)&registry->fileMap;  // src: GUESS (medium) scatter table inside registry
@@ -356,9 +347,7 @@ void TESFile::SetTypeForTransientFormID(unsigned key /* src: GUESS (medium) */, 
             table->freeCount = cap;
             table->freeIndex = cap;
             table->sentinel = g_TESFile_SetTypeForTransientFormID_data;
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            unsigned long long* entries = (unsigned long long*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18ull * cap, 0, false);  // src: GUESS (medium) 24-byte entries
+            unsigned long long* entries = (unsigned long long*)MemoryManager::Instance().Allocate(0x18ull * cap, 0, false);  // src: GUESS (medium) 24-byte entries
             table->entries = entries;
             if (entries) {
                 unsigned remaining = table->capacity;  // src: GUESS (medium) entries left to clear

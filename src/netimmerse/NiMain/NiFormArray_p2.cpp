@@ -17,8 +17,6 @@ extern "C" void* crt_memmove(void* d, const void* s, unsigned long long n);  // 
 extern "C" void* crt_NiMalloc(unsigned long long sz);  // 140eac790
 extern "C" void crt_NiFree(void* p);  // 140eaca30
 extern "C" char DAT_1431df550[];
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e66f8[];
 extern "C" char DAT_14182cf70[];
@@ -26,7 +24,6 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void* RTDynamicCast_a97da(void* obj, long vfdelta, void* from, void* to, int isRef);  // 1415a97da
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 // Struct_1403b9be0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b9be0_form {

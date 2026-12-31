@@ -36,8 +36,6 @@ static_assert(sizeof(Struct_14031f380_self) == 0x28, "Struct_14031f380_self layo
 }
 
 extern "C" void EmptyFunction_1f740(void*, void*);  // 14031f740
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14031f380(Struct_14031f380_self* self) {
     Struct_14031f380_entry* entry = (Struct_14031f380_entry*)self->entries;  // src: GUESS (medium) first entry of the array
@@ -55,9 +53,7 @@ extern "C" void sub_14031f380(Struct_14031f380_self* self) {
             entry = (Struct_14031f380_entry*)self->entries;
         }
         // one-time init of the allocator handle before freeing
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(unsigned long long*)&self->count = 0;
         self->entries = 0;
         self->unk0C = 0;

@@ -24,8 +24,7 @@ bool BSTArrayHeapAllocator::Allocate(unsigned want /* src: GUESS (high) */, int 
     SKD_FN(140ce0cd0);
     clib::BSTArray<void>* arr /* src: GUESS (high) */ = (clib::BSTArray<void>*)this;
     unsigned capacity = (4 < want) ? want : 4;  // src: GUESS (high) minimum capacity is 4
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140ce0cd0_buffer* buffer = (Opaque_140ce0cd0_buffer*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, capacity * elemSize, 0, 0);  // src: GUESS (medium) MemoryManager alloc
+    Opaque_140ce0cd0_buffer* buffer = (Opaque_140ce0cd0_buffer*)MemoryManager::Instance().Allocate(capacity * elemSize, 0, 0);  // src: GUESS (medium) MemoryManager alloc
     arr->data = buffer;
     if (buffer) arr->capacity = capacity;
     return buffer != 0;
@@ -75,9 +74,7 @@ void BSTArrayHeapAllocator::Deallocate() {
     clib::BSTArray<void>* arrayHolder /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     Opaque_140ce0ed0_buffer* buffer = (Opaque_140ce0ed0_buffer*)(arrayHolder->data);  // src: GUESS (medium)
     // Initialise the MemoryManager singleton on first use (state 2 = ready).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);
+    MemoryManager::Instance().Deallocate(buffer, 0);
     arrayHolder->data = 0;
     arrayHolder->capacity = 0;  // reset the count slot
 }

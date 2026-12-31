@@ -237,9 +237,7 @@ long long NiBlendInterpolator::CopyMembers(char* dst__p /* src: GUESS (medium) *
         unsigned long long allocSize = bytes + 8;  // src: GUESS (medium)
         if (allocSize < bytes)
             allocSize = ~0ULL;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+        unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
         AllocGuard guard(block);  // src: GUESS (high)
         if (block) {
             *block = count64;
@@ -807,9 +805,7 @@ long long NiBlendInterpolator::Construct_140f5cba0(char flag /* src: GUESS (low)
         u64 sz = hi ? ~0ULL : lo;  // src: GUESS (low)
         unsigned long long allocBytes = sz + 8;  // src: GUESS (low)
         if (allocBytes < sz) allocBytes = ~0ULL;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140f5cba0_block* block = (Struct_140f5cba0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium)
+        Struct_140f5cba0_block* block = (Struct_140f5cba0_block*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (medium)
         if (block) {
             block->count = n;
             elements = (char*)&block->entries;

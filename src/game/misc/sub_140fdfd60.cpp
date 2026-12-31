@@ -8,9 +8,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a6c3b0[];
 
 namespace {
@@ -22,9 +19,7 @@ struct DebrisGuard {
 extern "C" BSDebrisNode* sub_140fdfd60() {
     DebrisGuard guard;  // src: GUESS (low) (RAII scope guard, no members used)
     // Lazy-init the memory manager once (state 2 means already initialised).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSDebrisNode* mem = (BSDebrisNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130u, 0, false);  // src: GUESS (high) (raw allocation result)
+    BSDebrisNode* mem = (BSDebrisNode*)MemoryManager::Instance().Allocate(0x130u, 0, false);  // src: GUESS (high) (raw allocation result)
     BSDebrisNode* node = mem;  // src: GUESS (medium) (node is the allocation viewed as a debris node)
     if (!mem)
         return nullptr;

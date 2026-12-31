@@ -625,11 +625,8 @@ struct FxResponseArgsList : FxResponseArgsBase {
 }
 typedef unsigned long long u64;
 extern "C" TESDataHandler* DAT_14219ded8;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14197f040[];
 extern "C" char DAT_14196f398[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" int sub_140972b20(void* a, void* b);
 extern "C" void FxResponseArgsList_ctor(void* p);  // 1409725e0
 namespace {
@@ -1468,9 +1465,7 @@ void RaceSexMenu::PopulateRaceList() {
         SAGuard g(&scrapArr, scrapCount);  // src: GUESS (low)
         char* blocks = (char*)scrapArr.hi;  // src: GUESS (medium) scrap array head
         for (unsigned idx = 0; idx < (unsigned)scrapCount[0]; ++idx) {  // src: GUESS (medium) loop index
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) ScrapHeap from manager
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) ScrapHeap from manager
             heap->Deallocate(*(u64*)(blocks + 8 * idx));
         }
         ReleaseGFxValueArray((char*)args.f8, args.f10);

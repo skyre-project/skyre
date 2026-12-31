@@ -154,11 +154,8 @@ extern "C" void NiBound_LoadBinary(void* dst, NiStream* strm);  // 140eff4a0
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void NiStream_SetLastError(void* strm, int v);  // 140ee4810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int NiStricmp(const char* a, const char* b);  // 140eacd90
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -166,9 +163,7 @@ extern "C" char DAT_14331c480[];
 extern "C" void (*DAT_1420d91c0)(const char* msg, const char* title);
 namespace {
 __forceinline void* Alloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 __forceinline void ReadN(char* strm, void* dst, int n, unsigned long long* info) {
     NiBinaryStream* s = (NiBinaryStream*)((NiStream*)strm)->iStr;
@@ -237,8 +232,7 @@ struct Obj {
     unsigned f58;                       // +0x58
     char pad5c[4];
     static void* operator new(size_t n) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     Obj() {
@@ -474,16 +468,12 @@ NiSkinData* NiSkinData::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
         for (unsigned int index = 0; index < this->bones; ++index) {  // src: GUESS (high)
             size_t entryOffset = (size_t)index * 0x58;  // src: GUESS (medium)
             Opaque_140f0ebc0_boneRef* boneRef = (Opaque_140f0ebc0_boneRef*)((Struct_140f0ebc0_boneData*)((char*)this->boneData + entryOffset))->boneVertData;  // src: GUESS (low)
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(boneRef, false);
+            MemoryManager::Instance().Deallocate(boneRef, false);
             ((Struct_140f0ebc0_boneData*)((char*)this->boneData + entryOffset))->boneVertData = 0;
         }
     }
     Opaque_140f09cb0_boneData* boneArray = (Opaque_140f09cb0_boneData*)this->boneData;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(boneArray, false);
+    MemoryManager::Instance().Deallocate(boneArray, false);
     volatile NiSkinPartition* rootRef = this->skinPartition;  // src: GUESS (medium)
     // Release the refcounted root; the last release goes through vtable slot 1.
     if (rootRef && _InterlockedExchangeAdd((volatile long*)&rootRef->_refCount, -1) == 1)
@@ -505,16 +495,12 @@ void** NiSkinData::Destruct_140f0e240() {
         for (unsigned index = 0; index < ((Struct_140f0e240_self*)self)->bones; ++index) {  // src: GUESS (high)
             s64 entryOffset = 0x58LL * index;  // src: GUESS (medium)
             Opaque_140f0e240_boneBuffer* boneBuffer = (Opaque_140f0e240_boneBuffer*)*(void**)(((char*)self->heapsByContext[7]) + entryOffset + 0x48);  // src: GUESS (medium)
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(boneBuffer, 0);
+            MemoryManager::Instance().Deallocate(boneBuffer, 0);
             *(void**)(((char*)self->heapsByContext[7]) + entryOffset + 0x48) = 0;
         }
     }
     void* buffer = self->heapsByContext[7];  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);
+    MemoryManager::Instance().Deallocate(buffer, 0);
     NiRefObject* refCounted = (NiRefObject*)self->allowOtherContextAllocs;  // src: GUESS (medium)
     // drop one reference; the last owner releases through vtbl slot 8
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
@@ -535,10 +521,8 @@ void NiSkinData::FreeBoneVertData() {
                 do {
                     u64 entryOffset = (uint64_t)index * 0x58;  // src: GUESS (medium) [retyped entryOffset -> u64: GUESS (confidence: low), read off the code]
                     Opaque_140f0e720_ptr* ptr = (Opaque_140f0e720_ptr*)*(void**)((char*)this->boneData + entryOffset + 0x48);  // src: GUESS (medium)
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     // Release the entry's block through the memory manager (MemoryManager::Deallocate).
-                    MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+                    MemoryManager::Instance().Deallocate(ptr, false);
                     *(void**)((char*)this->boneData + entryOffset + 0x48) = 0;
                     ++index;
                 } while (index < this->bones);
@@ -581,9 +565,7 @@ NiSkinData* NiSkinData::Create_140f0eab0() {
     ModuleTlsBlock** tlsTable = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block table
     char* threadCtx = (char*)tlsTable[tlsIndex];  // src: GUESS (medium) per-thread context
     TagScope_140f0eab0 tagScope(threadCtx);  // src: GUESS (medium) RAII tag guard
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSkinData* skinData = (NiSkinData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (high) NiSkinData instance
+    NiSkinData* skinData = (NiSkinData*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (high) NiSkinData instance
     if (skinData) {
         NiObject_ctor(skinData);  // src: GUESS (low)
         *(void**)skinData = NiSkinData_vftable;

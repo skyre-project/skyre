@@ -14,8 +14,7 @@ NavMeshInfoMap* TES::GetNavMeshInfoMap() {
     NavMeshInfoMap* cached = (NavMeshInfoMap*)(*(LoadedAreaBound**)&this->navMeshInfoMap);  // src: GUESS (high)
     if (!cached) {
         TagScope tag(0x4d);
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NavMeshInfoMap* allocation = (NavMeshInfoMap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xf0, 0, 0);  // src: GUESS (medium)
+        NavMeshInfoMap* allocation = (NavMeshInfoMap*)MemoryManager::Instance().Allocate(0xf0, 0, 0);  // src: GUESS (medium)
         NavMeshInfoMap* navMeshInfo = 0;  // src: GUESS (medium)
         if (allocation) navMeshInfo = allocation->Construct_1404c3a50();
         this->navMeshInfoMap = navMeshInfo;

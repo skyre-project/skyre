@@ -51,12 +51,9 @@ static_assert(sizeof(Struct_1403f7090_node) == 0x18, "Struct_1403f7090_node layo
 }
 extern "C" char DAT_141863f08[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141863ec8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_141863ee8[];
 namespace {
 // Struct_1403f7290_v33: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -189,9 +186,7 @@ struct alignas(16) TrapTargetEntry {
     long long pad68;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0x10, true);
+        return MemoryManager::Instance().Allocate(sz, 0x10, true);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -323,9 +318,7 @@ BGSZoneTargetListener* BGSZoneTargetListener::DeletingDtor(unsigned int flags /*
 TargetEntry* BGSZoneTargetListener::CreateTargetEntry(int* srcId /* src: GUESS (low) */, void* data /* src: GUESS (low) */, bool a4 /* src: GUESS (low) */) {
     SKD_FN(1403f7a90);
     // one-time MM singleton init guard
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1403f7a90_entry* entry = (Struct_1403f7a90_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0x10, true);  // src: GUESS (medium)
+    Struct_1403f7a90_entry* entry = (Struct_1403f7a90_entry*)MemoryManager::Instance().Allocate(0x60, 0x10, true);  // src: GUESS (medium)
     if (!entry)
         return 0;
     entry->handle = *srcId;
@@ -347,9 +340,7 @@ ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(int* priority /* src: GUESS (m
     SKD_FN(1403f7b30);
     ZoneEntry* entry;  // src: GUESS (high)
     // one-time init of the MM singleton before first allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    entry = (ZoneEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (low)
+    entry = (ZoneEntry*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (low)
     if (!entry)
         return 0;
     // ZoneEntry is not in the header yet, so fields are written by raw offset

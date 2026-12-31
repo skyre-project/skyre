@@ -231,15 +231,11 @@ int TESContainer::CopyComponent_1401e0060(BaseFormComponent* rhs) {
             // byte size of the pointer array, saturated on overflow
             u64 allocSize = mulHi ? 0xFFFFFFFFFFFFFFFFull : mulLo;  // src: GUESS (medium)
             u64 remaining = formCount;  // src: GUESS (medium)
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             unsigned int index = formCount - 1;  // src: GUESS (medium)
-            char* nodeArray = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+            char* nodeArray = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
             unsigned long long byteOffset = 0;  // src: GUESS (medium)
             do {
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                Struct_1401dff00* node = (Struct_1401dff00*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+                Struct_1401dff00* node = (Struct_1401dff00*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
                 if (node) {
                     node->count = 1;
                     node->item = 0;
@@ -320,9 +316,7 @@ void TESContainer::ClearContainerObjects() {
         }
     }
     ContainerObject** objectArray = this->containerObjects;  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(objectArray, false);
+    MemoryManager::Instance().Deallocate(objectArray, false);
     this->containerObjects = nullptr;
     this->numContainerObjects = 0;
 }
@@ -335,9 +329,7 @@ void* TESContainer::AddObject(unsigned int* record /* src: GUESS (medium) */) {
     tls_memContext = 0x65;
     ContainerObject* result;  // src: GUESS (medium)
     if (record) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(&(*&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        ContainerObject* alloc = (ContainerObject*)MemoryManager_Allocate_size_align_aligned(&(*&MemoryManager_Instance_cbuffer), 0x18, 0, 0);  // src: GUESS (medium)
+        ContainerObject* alloc = (ContainerObject*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         ContainerObject* newRec = alloc;  // src: GUESS (medium)
         unsigned int copyIdx = 0;  // src: GUESS (low)
         if (alloc) {
@@ -369,9 +361,7 @@ void* TESContainer::AddObject(unsigned int* record /* src: GUESS (medium) */) {
             u64 hi;
             unsigned long long lo = _umul128(8, newCount, &hi);
             u64 bytes = hi ? ~0ull : lo;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&(*&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            unsigned long long* grown = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&(*&MemoryManager_Instance_cbuffer), bytes, 0, 0);  // src: GUESS (medium)
+            unsigned long long* grown = (unsigned long long*)MemoryManager::Instance().Allocate(bytes, 0, 0);  // src: GUESS (medium)
             grown[0] = (unsigned long long)newRec;
             if (this->numContainerObjects) {
                 u64 copyNext;  // src: GUESS (low)
@@ -381,9 +371,7 @@ void* TESContainer::AddObject(unsigned int* record /* src: GUESS (medium) */) {
                 } while ((unsigned int)copyNext < this->numContainerObjects);
             }
             Struct_1401e0610* oldSlots = (Struct_1401e0610*)this->containerObjects;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&(*&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate_de6a0(&(*&MemoryManager_Instance_cbuffer), oldSlots, 0);
+            MemoryManager::Instance().Deallocate(oldSlots, 0);
             ++this->numContainerObjects;
             *(unsigned long long**)&this->containerObjects = grown;
         }
@@ -487,9 +475,7 @@ void* TESContainer::AddObject_1401e0450(char* key /* src: GUESS (medium) */, int
         }
     }
     // No match: allocate and link a new entry.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1401e0450_rawAlloc* rawAlloc = (Struct_1401e0450_rawAlloc*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    Struct_1401e0450_rawAlloc* rawAlloc = (Struct_1401e0450_rawAlloc*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     entry = (Struct_1401e0450_entry*)rawAlloc;
     if (rawAlloc) {
         rawAlloc->count = 1;
@@ -502,9 +488,7 @@ void* TESContainer::AddObject_1401e0450(char* key /* src: GUESS (medium) */, int
     entry->boundObject = key;
     if (subKey) {
         char* newChild = 0;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1401e0450_rawAlloc2* rawAlloc2 = (Opaque_1401e0450_rawAlloc2*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        Opaque_1401e0450_rawAlloc2* rawAlloc2 = (Opaque_1401e0450_rawAlloc2*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (rawAlloc2)
             newChild = ContainerItemExtra_ctor(rawAlloc2);
         entry->entryChild = newChild;
@@ -524,10 +508,8 @@ void TESContainer::AddDuplicateObject(void* initArg__p) {
         unsigned int tlsIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium)
         int* tlsTag = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
         TagScope_1401e07e0 tag(tlsTag, 0x65);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // sub_140cde250 is MemoryManager::GetThreadScrapHeap (allocator on the global MemoryManager instance)
-        Struct_1401dff00* allocated = (Struct_1401dff00*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        Struct_1401dff00* allocated = (Struct_1401dff00*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         Struct_1401dff00* obj;  // src: GUESS (medium)
         if (allocated) {
             allocated->count = 1;

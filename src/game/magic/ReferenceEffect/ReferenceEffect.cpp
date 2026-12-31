@@ -146,11 +146,8 @@ typedef void (*Fn3ull)(char*, unsigned long long, unsigned);
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de278[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141828b08[];
 extern "C" char DAT_141828c28[];
 extern "C" void BSTempEffect_FinishLoadGame();  // 1404a9a60
@@ -397,9 +394,7 @@ long long ReferenceEffect::LoadGame_1405db910(BGSLoadGameBuffer* buf) {
     }
     ((char*)this)[0x41] = 1;
     if (cownedControllerType == 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1405db910_p* p = (Struct_1405db910_p*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+        Struct_1405db910_p* p = (Struct_1405db910_p*)MemoryManager::Instance().Allocate(0x30, 0, 0);
         scratch = (OwnedCameraEffectController*)p;
         if (!p)
             goto L17;
@@ -412,9 +407,7 @@ long long ReferenceEffect::LoadGame_1405db910(BGSLoadGameBuffer* buf) {
         controller = (char*)p;
         result = (long long)p;
     } else if (cownedControllerType == 2) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1405db910_p* p = (Struct_1405db910_p*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
+        Struct_1405db910_p* p = (Struct_1405db910_p*)MemoryManager::Instance().Allocate(0x38, 0, 0);
         scratch = (OwnedCameraEffectController*)p;
         if (!p)
             goto L17;

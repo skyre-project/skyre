@@ -7,7 +7,6 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -29,23 +28,17 @@ struct Struct_1408efae0_slot {
 };
 static_assert(sizeof(Struct_1408efae0_slot) == 0x8, "Struct_1408efae0_slot layout");
 }
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" CombatPathingRequestAdapter* sub_1408efae0(Struct_1408efae0_slot* slot /* src: GUESS (high) */) {
     CombatPathingRequestAdapter* newObj;  // src: GUESS (medium) object to publish into *slot
     CombatPathingRequestAdapter* primary;  // src: GUESS (medium) 0x120-byte alloc, first half of the pair
     PathingRequestFly* request;  // src: GUESS (medium) 0x128-byte PathingRequestFly, initialised by sub_1404f5230
     Struct_1408efae0_oldObj* oldObj;  // src: GUESS (medium) previous value of *slot
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    newObj = (CombatPathingRequestAdapter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120, 0, false);  // src: GUESS (low)
+    newObj = (CombatPathingRequestAdapter*)MemoryManager::Instance().Allocate(0x120, 0, false);  // src: GUESS (low)
     primary = newObj;
     if (newObj) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        request = (PathingRequestFly*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);
+        request = (PathingRequestFly*)MemoryManager::Instance().Allocate(0x128, 0, false);
         if (request)
             request = request->Construct_1404f5230();
         newObj = primary->Construct(request);  // src: GUESS (low)

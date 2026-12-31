@@ -26,10 +26,7 @@ struct Opaque_140f1da70_rec4;
 // Opaque_140f1dcb0_recordPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f1dcb0_recordPtr;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4fed8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiTriShape_ctor_183f0(void* obj /* src: GUESS (high) */);  // 140f183f0
 extern "C" void sub_140f17b80(__int64 srcObj /* src: GUESS (medium) */, __int64 dstObj /* src: GUESS (medium) */, __int64 cloningProcess /* src: GUESS (medium) */);
 namespace {
@@ -46,9 +43,7 @@ struct TagScope {
 struct SegmentEntry {
     uint32_t data[5];
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
@@ -63,14 +58,10 @@ struct BSSegmentedTriShape_140f1d700 {
     char pad14A[6];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     __forceinline BSSegmentedTriShape_140f1d700() {
@@ -155,9 +146,7 @@ NiObject* BSSegmentedTriShape::CreateClone(void* cloningProcess__p) {
     sub_140f17b80((__int64)src, (__int64)dst, cloningProcess);
     SegmentEntry* oldSegs = dst->segments;  // default-built segment array, freed before copy  // src: GUESS (medium)
     if (oldSegs) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldSegs, false);
+        MemoryManager::Instance().Deallocate(oldSegs, false);
     }
     if (src->segmentDataSegments) {
         dst->numSegments = src->segmentDataNumSegments;
@@ -184,15 +173,13 @@ char* BSSegmentedTriShape::LoadBinary_140f1da70(NiStream* loadStream /* src: GUE
     NiTriShape_LoadBinary((char*)this, (char*)loadStream);
     Opaque_140f1da70_oldTable* oldTable = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (medium) previous record table, freed below
     if (oldTable) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
     NiBinaryStream* stream = loadStream->iStr;  // src: GUESS (medium) stream vtbl object
     int bytesRead = 4;  // src: GUESS (low) in/out byte count for stream read
     *(int*)&stream->_absoluteCurrentPos += (((FnStream)stream->_readFn))(stream, &this->segmentDataNumSegments, 4, &bytesRead, 1);
     u64 tableBytes = (unsigned long long)this->segmentDataNumSegments * 0x14ull;  // src: GUESS (high) 20 bytes per record
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* ret = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, tableBytes, 0, false);  // src: GUESS (medium) new table
+    char* ret = (char*)MemoryManager::Instance().Allocate(tableBytes, 0, false);  // src: GUESS (medium) new table
     this->segmentDataSegments = ret;
     for (unsigned recordIndex = 0; recordIndex < this->segmentDataNumSegments; ++recordIndex) {
         NiBinaryStream* recStream = loadStream->iStr;  // src: GUESS (low)
@@ -260,9 +247,7 @@ void BSSegmentedTriShape::Destruct() {
     try {
         (*(void**)this) = BSSegmentedTriShape_vftable;
         Opaque_140f1da70_oldTable* allocation = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (medium) field freed below
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
         NiTriShape_dtor_183c0((void**)this);  // base dtor takes a generic void** this
     } catch (...) {
         throw;
@@ -301,9 +286,7 @@ BSSegmentedTriShape* BSSegmentedTriShape::DeletingDtor(unsigned int freeStorage 
         (*(void**)this) = BSSegmentedTriShape_vftable;
         // buffer at +0x138 is released below
         Opaque_140f1da70_oldTable* buffer = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
         NiTriShape_dtor_183c0((void**)this);  // src: GUESS (low)
         // bit 0 set: also free the object's storage (sized delete, 0x150)
         if ((freeStorage & 1) != 0)
@@ -324,9 +307,7 @@ void BSSegmentedTriShape::CopyMembers_140f1d900(void* dst__p, void* unused /* sr
     ((void (*)(void*, void*, long long))sub_140f17b80)(src, dst, (long long)unused);
     void* oldBuffer = dst->buffer;  // src: GUESS (medium) dst's previous record buffer
     if (oldBuffer) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, false);
+        MemoryManager::Instance().Deallocate(oldBuffer, false);
     }
     if (src->segmentDataSegments) {
         dst->segmentDataNumSegments = src->segmentDataNumSegments;
@@ -336,9 +317,7 @@ void BSSegmentedTriShape::CopyMembers_140f1d900(void* dst__p, void* unused /* sr
         unsigned long long byteCount = _umul128(recordCount, 0x14ULL, &hi);  // src: GUESS (medium) count * stride
         if (hi)
             byteCount = ~0ULL;  // saturate on overflow
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        dst->buffer = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, byteCount, 0, false);
+        dst->buffer = MemoryManager::Instance().Allocate(byteCount, 0, false);
         for (unsigned i = 0; i < src->segmentDataNumSegments; ++i) {  // src: GUESS (high) loop index
             u64 offset = 0x14ULL * i;  // src: GUESS (medium) byte offset of record i
             char* srcBuf = (char*)src->segmentDataSegments;  // src: GUESS (medium) source record buffer
@@ -360,9 +339,7 @@ BSSegmentedTriShape* BSSegmentedTriShape::CreateObject_140f1de00() {
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
     int* slot = (int*)&base->memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope_140f1de00 tag(slot, 0x3D);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSSegmentedTriShape* obj = (BSSegmentedTriShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x150, 0, false);  // src: GUESS (high)
+    BSSegmentedTriShape* obj = (BSSegmentedTriShape*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct_140f183f0();
         (*(void**)obj) = BSSegmentedTriShape_vftable;
@@ -386,10 +363,8 @@ BSSegmentedTriShape* BSSegmentedTriShape::Create() {
     g.old = *g.slot;
     *g.slot = 0x3d;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    BSSegmentedTriShape* obj = (BSSegmentedTriShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x150, 0, false);  // src: GUESS (medium)
+    BSSegmentedTriShape* obj = (BSSegmentedTriShape*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f183f0();
         (*(void**)obj) = BSSegmentedTriShape_vftable;

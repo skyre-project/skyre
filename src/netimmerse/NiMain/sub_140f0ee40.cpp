@@ -12,11 +12,8 @@
 struct MemoryManager;
 struct Opaque_140f0ee40_tls;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a4c690[];
 
 namespace {
@@ -33,9 +30,7 @@ extern "C" NiObject* /* src: FO4_PDB */ sub_140f0ee40() {
     int* tagSlot = (int*)tls;  // src: GUESS (medium) per-thread tag word
     TagScope g{tagSlot, *tagSlot};  // src: GUESS (medium) restores previous tag on scope exit
     *tagSlot = 0x3D;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiObjectNET* obj = (NiObjectNET*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30ull, 0, false);  // src: GUESS (medium) allocated NiShadeProperty
+    NiObjectNET* obj = (NiObjectNET*)MemoryManager::Instance().Allocate(0x30ull, 0, false);  // src: GUESS (medium) allocated NiShadeProperty
     NiObjectNET* created;  // src: GUESS (medium) factory return value
     if (obj) {
         obj->Construct();

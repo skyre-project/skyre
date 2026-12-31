@@ -35,10 +35,7 @@ static_assert(sizeof(Struct_14157c6b0_node) == 0x10, "Struct_14157c6b0_node layo
 
 // Opaque_14157c260_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14157c260_ctx;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPoint3InterpController_CopyMembers(void* self, void* dst, void* ctx);  // 140f97bc0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b4d888[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
@@ -87,10 +84,8 @@ struct TagScope_14157c460 {
 BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::CreateClone(Opaque_14157c260_ctx* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157c260);
     TagScope guard(0x3D);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSEffectShaderPropertyColorController* obj =  // src: GUESS (medium)
-        (BSEffectShaderPropertyColorController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        (BSEffectShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->NiPoint3InterpController::Construct();
         (*(void**)obj) = BSEffectShaderPropertyColorController_vftable;
@@ -247,9 +242,7 @@ BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::Cr
     Struct_14157c460_base* base = (Struct_14157c460_base*)*(char**)(tls + (long long)idx * 8);  // src: GUESS (medium)
     int* p = &base->allocTag;  // src: GUESS (medium)
     TagScope_14157c460 scope(p);  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSEffectShaderPropertyColorController* mem = (BSEffectShaderPropertyColorController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    BSEffectShaderPropertyColorController* mem = (BSEffectShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     BSEffectShaderPropertyColorController* obj = mem;  // src: GUESS (medium)
     if (mem) {
         mem->Construct();

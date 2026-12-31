@@ -61,9 +61,6 @@ typedef unsigned long long u64;
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14207bf4c[];
 extern "C" char DAT_14207bf48[];
 extern "C" int DebugPrintf(char* Format, ...);  // 14031c530
@@ -151,9 +148,7 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile /* name src: FO4_PDB */) {
             if (subrecordType == 0x4D414E44) {
                 chunkSize = apFile->actualChunkSize;
                 entryCount = apFile->actualChunkSize >> 3;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+                heap = MemoryManager::Instance().GetThreadScrapHeap(0);
                 entries = (unsigned*)heap->Allocate(chunkSize, 8);
                 apFile->ReadData(entries, chunkSize);
                 entryIdx = 0;
@@ -204,9 +199,7 @@ LABEL_19:
                     }
                 }
 LABEL_21:
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+                heap2 = MemoryManager::Instance().GetThreadScrapHeap(0);
                 heap2->Deallocate((u64)entries);
             }
             if (apFile->NextChunk()) {

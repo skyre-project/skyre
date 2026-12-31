@@ -129,8 +129,6 @@ struct BSScript__ObjectTypeInfo;
 struct CompiledScriptStringTable;
 struct MemoryManager;
 struct Rec;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
@@ -187,9 +185,7 @@ struct ArrayPtr {
         volatile long* v = p;
         if (v && _InterlockedExchangeAdd(v, -1) == 1) {
             BSScript_Array_dtor((void*)v);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)v, false);
+            MemoryManager::Instance().Deallocate((void*)v, false);
         }
     }
 };
@@ -201,9 +197,7 @@ struct ObjectPtr {
         BSScript__Object* v = p;
         if (v && !v->DecRef()) {
             BSScript_Object_Dtor(v);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(v, false);
+            MemoryManager::Instance().Deallocate(v, false);
         }
     }
 };
@@ -923,9 +917,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
             bool res = wrote && !BSStorage_Write_unsigned_int64(stream, (unsigned long long)handle);
             if (obj && !obj->DecRef()) {
                 obj->Dtor();
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(obj, false);
+                MemoryManager::Instance().Deallocate(obj, false);
             }
             return res;
         }

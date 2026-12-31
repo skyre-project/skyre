@@ -52,9 +52,6 @@ struct Struct_140fec690_entry {
 };
 static_assert(sizeof(Struct_140fec690_entry) == 0x18, "Struct_140fec690_entry layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
@@ -76,10 +73,7 @@ struct InnerArray {
     __forceinline InnerArray() : data(nullptr), capacity(0), size(0) {}
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p) noexcept {
@@ -203,9 +197,7 @@ NiObject* NiBSBoneLODController::CreateClone(void* cloning /* src: GUESS (medium
     NiBSBoneLODController* memBlock;  // src: GUESS (medium)
     NiBSBoneLODController* newObj;  // src: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        memBlock = (NiBSBoneLODController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68u, 0, 0);
+        memBlock = (NiBSBoneLODController*)MemoryManager::Instance().Allocate(0x68u, 0, 0);
         if (memBlock)
             newObj = memBlock->Construct();  // src: GUESS (low)
         else
@@ -572,8 +564,7 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
             do {
                 ++nameLen;
             } while (matchedName[nameLen]);
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            char* nameCopy = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, nameLen + 1, 0, false);  // src: GUESS (medium)
+            char* nameCopy = (char*)MemoryManager::Instance().Allocate(nameLen + 1, 0, false);  // src: GUESS (medium)
             strcpy_s(nameCopy, nameLen + 1, matchedName);
             Opaque_140fec380_firstTok* firstTok = (Opaque_140fec380_firstTok*)strtok_s(nameCopy, str_Char23, &Context);  // src: GUESS (medium)
             if (firstTok) {
@@ -615,8 +606,7 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
                     }
                 }
             }
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(nameCopy, false);
+            MemoryManager::Instance().Deallocate(nameCopy, false);
         }
     }
     if (node->childCount) {
@@ -638,9 +628,7 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
 NiBSBoneLODController* NiBSBoneLODController::CreateObject() {
     SKD_FN(140fecc00);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiBSBoneLODController* mem = (NiBSBoneLODController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium) raw block, not yet constructed
+        NiBSBoneLODController* mem = (NiBSBoneLODController*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium) raw block, not yet constructed
         if (mem)
             return mem->Construct();
         return nullptr;
@@ -655,9 +643,7 @@ NiBSBoneLODController* NiBSBoneLODController::CreateObject() {
 NiBSBoneLODController* NiBSBoneLODController::Create() {
     SKD_FN(140feba70);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        NiBSBoneLODController* block = (NiBSBoneLODController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium) 0x68-byte block from MM
+        NiBSBoneLODController* block = (NiBSBoneLODController*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium) 0x68-byte block from MM
         if (block)
             return block->Construct();  // constructs NiBSBoneLODController in the block
         return nullptr;

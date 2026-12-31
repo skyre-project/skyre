@@ -67,8 +67,7 @@ namespace {
 struct Rec {
     __forceinline Rec(void* a2, void* a3) { BSResourceStreamRequest_ctor(this, a2, a3); }
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+        return MemoryManager::Instance().Allocate(0x28, 0, 0);
     }
     static void operator delete(void* p) { operator_delete_sized(p, 0x28); }
 };

@@ -192,10 +192,7 @@ struct Opaque_14049f9a0_head;
 extern "C" char vtbl_1418d5930[];
 extern "C" void BGSPackageDataList_ctor(void*);  // 14044b560
 extern "C" char DAT_1418d5930[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BGSPackageDataList_Load(char* a, TESFile* b, int c);  // 14044b5a0
 extern "C" char* LoadProcedureTreeItem(char* a);  // 14048a1f0
@@ -372,9 +369,7 @@ TESCustomPackageData* TESCustomPackageData::Construct_14049ed10(TESFile* source 
     *(unsigned long long*)&this->templateParent = templateFormId;
     if (!templateFormId) {
         *(char**)&this->procedureTree = LoadProcedureTreeItem((char*)source);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESCustomPackageData* allocated = (TESCustomPackageData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        TESCustomPackageData* allocated = (TESCustomPackageData*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (allocated)
             newNameMap = (volatile long*)((BGSPackageDataNameMap*)allocated)->Construct();
         volatile Struct_14049ed10_oldNameMap* oldNameMap = (Struct_14049ed10_oldNameMap*)this->nameMap;  // src: GUESS (medium)
@@ -425,9 +420,7 @@ long long TESCustomPackageData::Copy_14049ef00(TESPackageData* package, TESForm*
                 }
             }
             if (((Struct_14049ef00_package*)package)->nameMap) {
-                if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                TESCustomPackageData* allocated = (TESCustomPackageData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+                TESCustomPackageData* allocated = (TESCustomPackageData*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
                 TESCustomPackageData* newNameMap = 0;  // src: GUESS (medium)
                 if (allocated)
                     newNameMap = ((BGSPackageDataNameMap*)allocated)->Construct();

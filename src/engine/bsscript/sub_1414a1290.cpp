@@ -16,8 +16,6 @@ static_assert(sizeof(Struct_1414a1290_recBytes) == 0x3C, "Struct_1414a1290_recBy
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1414a1290(int* rec /* src: GUESS (medium) (record with flag at +0, array at +8, count at +0x38) */) {
     int flag = rec[0];  // src: GUESS (medium) (sign bit selects inline vs heap storage)
@@ -35,9 +33,7 @@ extern "C" void sub_1414a1290(int* rec /* src: GUESS (medium) (record with flag 
             do {
                 void* entry = *cursor;  // src: GUESS (medium)
                 if (entry) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(entry, false);  // MemoryManager::Deallocate
+                    MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
                 }
                 cursor += 2;  // entries are two pointers wide
                 --remaining;

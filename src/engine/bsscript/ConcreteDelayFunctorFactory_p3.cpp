@@ -21,9 +21,6 @@ struct Struct_140a35f40_functor {
 };
 static_assert(sizeof(Struct_140a35f40_functor) == 0x20, "Struct_140a35f40_functor layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1419a3be0[];
 
 // sub_140a35f40  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::SendPlayerToJailFunctor,19>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there)
@@ -33,9 +30,7 @@ long long ConcreteDelayFunctorFactory::Create_SendPlayerToJailFunctor(char** slo
     Struct_140a35f40_functor* functor;  // src: GUESS (medium) newly allocated SendPlayerToJailFunctor
     Struct_140a35f40_functor* oldObj;  // src: GUESS (medium) object previously held in *slot
     // One-time init guard for the memory manager (flag value 2 means initialised).
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    ret = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+    ret = (long long)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
     functor = (Struct_140a35f40_functor*)ret;
     if (functor) {
         // Refcount lives at +8; vtable pointer at +0 is set below.

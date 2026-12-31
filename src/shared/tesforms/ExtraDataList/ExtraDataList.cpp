@@ -484,9 +484,7 @@ BSExtraData* ExtraDataList::SetAnimationGraphManager(void** initArg /* src: GUES
         result = block;
     } else {
         // lazy one-time init of the MM singleton before the fallback allocation
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ExtraAnimGraphManager* fallbackBlock = (ExtraAnimGraphManager*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) 0x18 block
+        ExtraAnimGraphManager* fallbackBlock = (ExtraAnimGraphManager*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) 0x18 block
         if (fallbackBlock)
             result = fallbackBlock->Construct(initArg);
         else
@@ -792,9 +790,7 @@ void ExtraDataList::SetEnchantmentData(unsigned long long data /* src: GUESS (me
             record->charge = flags;
             *(unsigned char*)&record->removeOnUnequip = flag;
         } else {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            ExtraEnchantment* newRecord = (ExtraEnchantment*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+            ExtraEnchantment* newRecord = (ExtraEnchantment*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
             if (newRecord) {
                 newRecord->next = nullptr;
                 *(void**)newRecord = ExtraEnchantment_vftable;

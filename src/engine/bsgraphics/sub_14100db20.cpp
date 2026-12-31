@@ -16,11 +16,8 @@ struct Opaque_14100db20_ctx;
 // Opaque_14100db20_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100db20_unused;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long DAT_14369a278;
 extern "C" void* DAT_143330190;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 // Temporarily sets a per-thread tag word to 0x28 and restores the old value on scope exit.
@@ -70,9 +67,7 @@ extern "C" BSGraphicsHandleBlock* sub_14100db20(Opaque_14100db20_ctx* ctx /* src
     char* service = (char*)BSGraphics_pDevice;  // src: GUESS (medium)
     int hr = ((int (*)(void*, void*, int, void*))(*(ID3D11Device_vtbl**)service)->CreateTexture1D)(service, &request, 0, &handle);  // src: GUESS (low)
     if (hr >= 0 && handle) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSGraphicsHandleBlock* mem = (BSGraphicsHandleBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        BSGraphicsHandleBlock* mem = (BSGraphicsHandleBlock*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         result = mem;
         void* volatile memVol = mem;  // src: GUESS (low)
         if (mem) {

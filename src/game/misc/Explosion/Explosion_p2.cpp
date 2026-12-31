@@ -244,7 +244,6 @@ static_assert(sizeof(Struct_1407e65b0_refNode) == 0x20, "Struct_1407e65b0_refNod
 }
 extern "C" void sub_1407ea080(float* matrix);
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" bool bhkWorldObject_MoveToWorld(char* self, char* obj);  // 141047d00
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
@@ -267,8 +266,6 @@ extern "C" int DAT_1433378e0;
 extern "C" int DAT_143337918;
 extern "C" int DAT_143337930;
 extern "C" int DAT_143337978;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
@@ -286,9 +283,7 @@ struct bhkSphereShape_local {
     uint32_t pad24;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -362,9 +357,7 @@ struct bhkSimpleShapePhantom {
     uint8_t pad29[7];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

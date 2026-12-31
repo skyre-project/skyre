@@ -17,17 +17,12 @@ static_assert(sizeof(Struct_14014b320_r) == 0x7C, "Struct_14014b320_r layout");
 
 struct EffectSettingT;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" EffectSettingT* EffectSetting_ctor(EffectSettingT* self);  // 140149d30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" void* sub_14014b320() {
   try {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14014b320_r* r = (Struct_14014b320_r*)MemoryManager_Allocate_size_align_aligned((char*)&MemoryManager_Instance_cbuffer, 0x198, 0, 0);
+    Struct_14014b320_r* r = (Struct_14014b320_r*)MemoryManager::Instance().Allocate(0x198, 0, 0);
     if (r)
       r = (Struct_14014b320_r*)EffectSetting_ctor((EffectSettingT*)r);
     r->unk68 = 0;

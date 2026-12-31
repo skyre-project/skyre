@@ -207,11 +207,8 @@ struct TagScope_140511400 {
     ~TagScope_140511400() { tls_memContext = old; }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned char DAT_1420b37a8;
 extern "C" unsigned char DAT_1420b37d8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 inline void addref(char* p) { _InterlockedIncrement((volatile long*)&((NiShadeProperty*)p)->_refCount); }
 inline void release(char* p) {
@@ -497,9 +494,7 @@ unsigned int BGSTerrainChunk::Prepare() {
                 BSGeometry* child = (BSGeometry*)(char*)((NiObject*)element)->AsGeometry();  // class: RECORDED (receiver seen in the original game)
                 if (!child)
                     continue;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                BSWaterShaderProperty* rawMem = (BSWaterShaderProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, false);  // src: GUESS (medium) raw allocation
+                BSWaterShaderProperty* rawMem = (BSWaterShaderProperty*)MemoryManager::Instance().Allocate(0x100, 0, false);  // src: GUESS (medium) raw allocation
                 BSWaterShaderProperty* newProp = rawMem ? rawMem->Construct_14152c530() : 0;  // src: GUESS (medium) constructed shader property
                 unsigned flags = newProp->waterFlags | 2;  // src: GUESS (medium) shader flags
                 newProp->waterFlags = flags;

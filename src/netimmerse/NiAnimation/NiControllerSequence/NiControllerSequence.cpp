@@ -235,10 +235,7 @@ __forceinline void AssignRef(RefObj*& dst, RefObj* src) {
 }
 
 __forceinline void* MMAlloc(size_t size) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Elem20 {
@@ -369,10 +366,7 @@ __forceinline void* MMAllocArray(unsigned long long count, unsigned long long el
     if (total < bytes) {
         total = ~0ULL;
     }
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    unsigned long long* raw = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, total, 0, false);
+    unsigned long long* raw = (unsigned long long*)MemoryManager::Instance().Allocate(total, 0, false);
     AllocGuard g(raw);
     if (!raw) {
         return nullptr;
@@ -481,10 +475,7 @@ struct Elem1 {
     }
 
     static void* operator new[](size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* p, size_t size) noexcept {
         reinterpret_cast<void (*)(void*, size_t)>(&operator_delete_array_sized)(p, size);
@@ -502,10 +493,7 @@ struct Elem2 {
     }
 
     static void* operator new[](size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* p, size_t size) noexcept {
         reinterpret_cast<void (*)(void*, size_t)>(&operator_delete_array_sized)(p, size);
@@ -543,9 +531,7 @@ NiObject* NiControllerSequence::CreateClone(void* cloning__p /* src: GUESS (medi
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium) TLS thread-tag slot
     TagScope_140f53f60 g(tagSlot, 0x3F);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiControllerSequence* mem = (NiControllerSequence*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8ull, 0u, false);  // src: GUESS (medium) raw MM block
+    NiControllerSequence* mem = (NiControllerSequence*)MemoryManager::Instance().Allocate(0xB8ull, 0u, false);  // src: GUESS (medium) raw MM block
     NiControllerSequence* obj;  // src: GUESS (medium) constructed object
     if (mem)
         obj = mem->Construct_140f593e0();
@@ -1121,9 +1107,7 @@ __forceinline int CountTransforms(const NiControllerSequence* sequence, NiDefaul
 }
 
 __forceinline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 __forceinline void* NewTransformController(unsigned short numTransforms) {
     NiMultiTargetTransformController* const controller = (NiMultiTargetTransformController*)Allocate(sizeof(NiMultiTargetTransformController));

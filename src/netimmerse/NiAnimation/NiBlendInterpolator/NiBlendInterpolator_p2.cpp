@@ -35,14 +35,11 @@ struct Struct_140f5b9c0_entry {
 static_assert(sizeof(Struct_140f5b9c0_entry) == 0x18, "Struct_140f5b9c0_entry layout");
 }
 extern "C" void NiInterpolator_LoadBinary();  // 140f6cbb0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void EHVectorConstructorIterator(void* p, unsigned long long elemSize, unsigned long long count,
                                             void (*ctor)(void*), void (*dtor)(void*));
 extern "C" void NiBlendInterpolator_InterpArrayItem_ctor(void*);  // 140f5d440
 extern "C" void NiPointer_DecRefAndRelease(void*);  // 140f5d460
 extern "C" NiObject* NiStream_ResolveLinkID(NiStream* self);  // 140ee5310
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct EhGuard {
     ~EhGuard() {}
@@ -83,8 +80,7 @@ void* NiBlendInterpolator::LoadBinary(BSStream* stream /* src: GUESS (medium) */
     bytes = hi ? ~0ull : lo;
     unsigned long long total = bytes + 8;  // src: GUESS (medium)
     if (total < bytes) total = ~0ull;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, total, 0, false);  // src: GUESS (medium)
+    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(total, 0, false);  // src: GUESS (medium)
     char* entries = 0;  // src: GUESS (medium)
     if (block) {
         *block = count;

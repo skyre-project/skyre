@@ -43,10 +43,7 @@ extern "C" void NiPoint3_UnitizeVectors(float* normals, unsigned long long count
 extern "C" unsigned* DAT_14331d980;
 extern "C" float DAT_141b5be28;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TagScope {
     unsigned* slot;
@@ -361,9 +358,7 @@ NiTriShapeData* NiTriShapeData::CreateObject() {
     SKD_FN(140f17350);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
     TagScope g((unsigned*)&tls->memContext, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiTriShapeData* p = (NiTriShapeData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
+    NiTriShapeData* p = (NiTriShapeData*)MemoryManager::Instance().Allocate(0x80, 0, 0);
     if (p) {
         p->Construct_140f1f020();
         *(void**)p = NiTriShapeData_vftable;
@@ -402,9 +397,7 @@ void* NiTriShapeData::GetTriList() {
 NiTriShapeData* NiTriShapeData::Create() {
     SKD_FN(140f17950);
     TagScope_140f17950 ts;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiTriShapeData* obj = (NiTriShapeData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, false);  // src: GUESS (medium)
+    NiTriShapeData* obj = (NiTriShapeData*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f1f020();  // src: GUESS (low)
         (*(void**)obj) = NiTriShapeData_vftable;

@@ -62,7 +62,6 @@ struct Opaque_1411ef920_ref;
 struct Opaque_1411ef920_ref2;
 typedef unsigned long long u64;
 extern "C" char AppendToCircularList(u64** listHead, u64* value);  // 1411f0270
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
 extern "C" int BSNavmeshInfo_PrintDebugText(int* self, char* dst, unsigned int cap);  // 1411eacf0
@@ -72,17 +71,13 @@ extern "C" char BSPathingLocation_ResolveNavMeshInfoOnly(char* self);  // 1411b7
 extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);  // 1411b6dc0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void FreeTeleportLinkList(u64* listHead);  // 1411f00c0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long _InterlockedIncrement(long volatile*);
 extern "C" long _InterlockedExchangeAdd(long volatile*, long);
 #pragma intrinsic(_InterlockedIncrement, _InterlockedExchangeAdd)
 namespace {
 
 static __forceinline char* scrapHeap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return (char*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    return (char*)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 }
 
 static __forceinline u64* allocNode() {

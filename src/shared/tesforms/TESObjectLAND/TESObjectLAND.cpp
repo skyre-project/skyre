@@ -551,7 +551,6 @@ extern "C" long long* IntrusivePtr_Assign(long long* self, long long* p);  // 14
 extern "C" void TESLandTexture_QueueTexture(void* self, unsigned int id, void* a3);  // 1402b6f70
 struct MemoryManager;
 extern "C" bool TESObjectCELL_GetLoadingTempData();  // 1402c5ec0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" QueuedFile* QueuedFile_ctor(char* self, unsigned char prio, void* arg);  // 140fc7900
@@ -1064,10 +1063,7 @@ bool TESObjectLAND::Load(TESFile* mod) {
             tls_memContext = 0x39;
             if (hasLandscape) {
                 unsigned moppSize = mod->actualChunkSize;
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                }
-                ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+                ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);
                 u64* moppBuffer = heap->Allocate(moppSize, 8);
                 mod->ReadData(moppBuffer, moppSize);
                 char* loadedBlock = ((char*)this->loadedData);
@@ -1075,10 +1071,7 @@ bool TESObjectLAND::Load(TESFile* mod) {
                 if (this->ReadMoppCodeFromBuffer((const char*)moppBuffer, moppSize, moppTarget)) {
                     *(unsigned*)((char*)this + offsetof(TESObjectLAND, data.flags)) |= 0x800u;
                 }
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                }
-                ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+                ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(0);
                 heap2->Deallocate((u64)moppBuffer);
                 tls_memContext = oldTag2;
             } else {
@@ -2207,9 +2200,7 @@ unsigned char TESObjectLAND::InitLandscape() {
         s64 slotOff = 0;  // src: GUESS (low)
         long long texOff = 0x48B0;  // src: GUESS (low)
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            BSLightingShaderProperty* prop = (BSLightingShaderProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x160, 0, false);  // src: GUESS (medium)
+            BSLightingShaderProperty* prop = (BSLightingShaderProperty*)MemoryManager::Instance().Allocate(0x160, 0, false);  // src: GUESS (medium)
             char* shaderProp;  // src: GUESS (medium)
             if (prop)
                 shaderProp = (char*)prop->Construct();

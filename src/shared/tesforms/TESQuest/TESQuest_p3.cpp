@@ -410,9 +410,7 @@ struct ListNode {
     __forceinline ListNode(char* it) : item(it), next(nullptr) {}
 
     static void* operator new(size_t sz) noexcept {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 };
@@ -609,9 +607,7 @@ extern "C" void* RTDynamicCast_a97da(void* p, long off, void* from, void* to, in
 namespace {
 
 __forceinline void* MMAlloc(size_t sz) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct WriteLockGuard {
@@ -1101,9 +1097,7 @@ void TESQuest::InsertSortedStageIndex(unsigned short* key /* src: GUESS (medium)
             if (!next && !cur->stageIdPtr) break;
             if (*(unsigned short*)cur->stageIdPtr > value) {
                 if (cur->stageIdPtr) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    long long* newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                    long long* newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                     allocNode = (Opaque_1403cfa80_allocNode*)newNode;
                     if (newNode) {
                         newNode[0] = cur->stageIdPtr;
@@ -1124,9 +1118,7 @@ void TESQuest::InsertSortedStageIndex(unsigned short* key /* src: GUESS (medium)
         sub_1403df0e0((long long*)head, (long long*)&allocNode, 0, 0);
     } else {
         if (head->stageIdPtr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            long long* newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+            long long* newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
             allocNode = (Opaque_1403cfa80_allocNode*)newNode;
             if (newNode) {
                 newNode[0] = head->stageIdPtr;
@@ -1460,9 +1452,7 @@ char* TESQuest::BuildConditionCopy(Struct_1403d0970* srcList /* src: GUESS (low)
     SKD_FN(1403d0970);
     char* container;  // src: GUESS (medium) result of the first allocation
     char* item;  // src: GUESS (medium) per-node wrapper
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_1403d0970_allocBlock* allocBlock = (Opaque_1403d0970_allocBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (low) raw block
+    Opaque_1403d0970_allocBlock* allocBlock = (Opaque_1403d0970_allocBlock*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (low) raw block
     if (allocBlock)
         container = TESCondition_ctor((char*)allocBlock);  // src: GUESS (low)
     else
@@ -1472,9 +1462,7 @@ char* TESQuest::BuildConditionCopy(Struct_1403d0970* srcList /* src: GUESS (low)
     TESCondition_ForceTrailingAnd(container);  // src: GUESS (low)
     if (srcList) {
         for (Struct_1403d0970_node* node = (Struct_1403d0970_node*)srcList->unk30; node; node = node->next) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            Struct_1404a7390* nodeBlock = (Struct_1404a7390*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (low) raw block
+            Struct_1404a7390* nodeBlock = (Struct_1404a7390*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low) raw block
             if (nodeBlock)
                 item = TESConditionItem_ctor(nodeBlock);
             else
@@ -2474,9 +2462,7 @@ unsigned char TESQuest::FillAliases(unsigned long long eventRec /* src: GUESS (l
                 if (this->startEventData) {
                     unsigned old = tls_memContext;
                     tls_memContext = 0x5a;
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    QuestAliasLoadContext* q = (QuestAliasLoadContext*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
+                    QuestAliasLoadContext* q = (QuestAliasLoadContext*)MemoryManager::Instance().Allocate(0x38, 0, 0);
                     long long res = 0;
                     if (q) res = BGSStoryEvent_ctor_32790(q, this->startEventData);
                     *(long long*)&this->startEventData = res;
@@ -2591,9 +2577,7 @@ void TESQuest::ClearPartialAliasFill() {
             } while (count1);
             table1 = (Slot16*)this->refAliasMap.entries;
         }
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(table1, false);
+        MemoryManager::Instance().Deallocate(table1, false);
         this->refAliasMap.entries = nullptr;
     }
     this->refAliasMap.capacity = 0;
@@ -2613,9 +2597,7 @@ void TESQuest::ClearPartialAliasFill() {
             } while (count2);
             table2 = (Slot24*)this->aliasedLocMap.entries;
         }
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(table2, false);
+        MemoryManager::Instance().Deallocate(table2, false);
         this->aliasedLocMap.entries = nullptr;
     }
     this->aliasedLocMap.capacity = 0;

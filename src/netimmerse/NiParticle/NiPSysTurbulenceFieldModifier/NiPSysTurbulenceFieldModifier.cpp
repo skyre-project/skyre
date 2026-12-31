@@ -40,12 +40,9 @@ struct Struct_140fbb920_node {
 static_assert(sizeof(Struct_140fbb920_node) == 0x18, "Struct_140fbb920_node layout");
 }
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a671d0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysFieldModifier_ctor_c12a0(void* p);  // 140fc12a0
 namespace {
 struct TagScope {
@@ -130,9 +127,7 @@ __forceinline float RandUnit() {
 NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::CreateField(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fbaf90);
     TagScope tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x42);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    float* field = (float*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    float* field = (float*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (field) {
         NiPSysFieldModifier_ctor_c12a0(field);  // src: GUESS (low)
         *(void**)field = NiPSysTurbulenceFieldModifier_vftable;
@@ -283,9 +278,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::DeletingDtor(unsig
 NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::CreateObject() {
     SKD_FN(140fbb270);
     TagScope_140fbb270 tag;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysTurbulenceFieldModifier* obj = (NiPSysTurbulenceFieldModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiPSysTurbulenceFieldModifier* obj = (NiPSysTurbulenceFieldModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140fc12a0();  // src: GUESS (low)
         (*(void**)obj) = NiPSysTurbulenceFieldModifier_vftable;

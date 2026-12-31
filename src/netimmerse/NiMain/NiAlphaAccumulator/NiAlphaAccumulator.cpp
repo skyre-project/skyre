@@ -22,10 +22,7 @@ struct Struct_140f0f370_self {
 static_assert(sizeof(Struct_140f0f370_self) == 0x58, "Struct_140f0f370_self layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4c860[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long NiBackToFrontAccumulator_CopyMembers(void* aw1, void* aw2, void* aw3);  // 140f1e630
 extern "C" NiBackToFrontAccumulator* NiBackToFrontAccumulator_ctor(NiBackToFrontAccumulator* self);  // 140f1e770
 namespace {
@@ -47,9 +44,7 @@ struct NiAlphaAccumulatorObj {
     char pad53[5];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -159,9 +154,7 @@ NiAlphaAccumulator* NiAlphaAccumulator::CreateObject() {
     unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (medium)
     TagScope_140f0f2b0 scope(tagSlot, 0x3D);  // src: GUESS (medium)
     NiAlphaAccumulator* obj;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    obj = (NiAlphaAccumulator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
+    obj = (NiAlphaAccumulator*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
     if (obj) {
         NiBackToFrontAccumulator_ctor((NiBackToFrontAccumulator*)obj);  // src: GUESS (low)
         *(void**)obj = NiAlphaAccumulator_vftable;
@@ -180,9 +173,7 @@ NiAlphaAccumulator* NiAlphaAccumulator::CreateInstance() {
     // Per-thread TLS block; the tag is restored on scope exit.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index));  // src: GUESS (high) (TLS base via gs:[0x58] index)
     TagScope_140f0f3e0 tagGuard((unsigned*)&tlsBase->memContext, 0x3D);  // src: GUESS (low) (scoped TLS slot tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
-    NiAlphaAccumulator* accum = (NiAlphaAccumulator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium) (allocated NiAlphaAccumulator)
+    NiAlphaAccumulator* accum = (NiAlphaAccumulator*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) (allocated NiAlphaAccumulator)
     if (accum) {
         NiBackToFrontAccumulator_ctor((NiBackToFrontAccumulator*)accum);  // src: GUESS (low)
         (*(void**)accum) = NiAlphaAccumulator_vftable;  // vtable pointer at offset 0

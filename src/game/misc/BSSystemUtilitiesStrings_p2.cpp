@@ -11,12 +11,9 @@ struct Struct_14159dcc0_slot {
 };
 static_assert(sizeof(Struct_14159dcc0_slot) == 0x10, "Struct_14159dcc0_slot layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 
@@ -28,9 +25,7 @@ void BSSystemUtilitiesStrings::SetString(int slotIndex /* src: GUESS (medium) */
         Struct_14159dcc0_slot* slot = (Struct_14159dcc0_slot*)(&((unsigned long long*)this)[(long long)slotIndex]);  // src: GUESS (medium)  // 8-byte slot stride; string pointer at slot+8
         void* oldStr = slot->text;  // src: GUESS (medium)
         if (oldStr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldStr, false);
+            MemoryManager::Instance().Deallocate(oldStr, false);
             slot->text = 0;
         }
         if (src) {
@@ -39,9 +34,7 @@ void BSSystemUtilitiesStrings::SetString(int slotIndex /* src: GUESS (medium) */
                 ++len;
             while (src[len]);
             u64 size = len + 1;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* newStr = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);  // src: GUESS (medium)
+            void* newStr = MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (medium)
             slot->text = newStr;
             crt_memset(newStr, 0, size);
             strcpy_s((char*)slot->text, size, src);

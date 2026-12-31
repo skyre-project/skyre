@@ -307,15 +307,11 @@ void ArchiveManager::Shutdown() {
         Opaque_140eb46a0_cachedPtr* cachedPtr = (Opaque_140eb46a0_cachedPtr*)(ArchiveManager_sArchiveInvalidationFile);  // src: GUESS (medium)
         if (cachedPtr) {
             // once-flag value 2 means the MM singleton is already initialised
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(cachedPtr, false);
+            MemoryManager::Instance().Deallocate(cachedPtr, false);
         }
         cachedPtr = (Opaque_140eb46a0_cachedPtr*)(ArchiveManager_sMasterArchiveList);
         if (cachedPtr) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(cachedPtr, false);
+            MemoryManager::Instance().Deallocate(cachedPtr, false);
         }
     } catch (...) {
         throw;
@@ -574,9 +570,7 @@ void ArchiveManager::AddToFileList(Struct_140eb3600* nodeList /* src: GUESS (med
                         --nodeCount;
                     } while (nodeCount);
                 }
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));  // MemoryManager::OneTimeInit
-                MemoryManager_Instance_cbuffer.Deallocate(matches, false);  // MemoryManager::Deallocate
+                MemoryManager::Instance().Deallocate(matches, false);  // MemoryManager::Deallocate
             }
         }
     }

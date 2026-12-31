@@ -1,12 +1,8 @@
 // mem_tag_rwlock_pair_guards.h -- shared helpers for bsa23 reconstructions (anonymous namespace).
 #pragma once
+#include "types/MemoryManager.h"
 #include <intrin.h>
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
-extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
-extern "C" void  MemoryManager_Deallocate_de6a0(void*, void*, int);  // 140cde6a0
 extern "C" void  BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
 extern "C" void  BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
 extern "C" void  BSReadWriteLock_LockForRead(void*);  // 140ce3250
@@ -29,7 +25,6 @@ struct LockB {
   __forceinline ~LockB() { if (p) BSReadWriteLock_UnlockForRead(p); }
 };
 static __forceinline void* MMAlloc(unsigned long long size) {
-  if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-  return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, size, 0, 0);
+  return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 }

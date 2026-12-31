@@ -11,11 +11,8 @@
 #include "types/BSShaderProperty.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSGraphics_Renderer_IncRef(void* cs, void* p);  // 14100d880
 extern "C" long long BSGraphics_Renderer_DecRef(void* context, void* refObj);  // 14100d890
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_143331f40[];
 extern "C" char DAT_141b4c5a0[];
@@ -43,9 +40,7 @@ BSMultiIndexTriShape* BSMultiIndexTriShape::CreateClone(void* cloning /* src: GU
     SKD_FN(141574e40);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope tagScope((unsigned*)&tlsBlock->memContext, 0x3d);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSMultiIndexTriShape* clone = (BSMultiIndexTriShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1d8, 0, false);  // src: GUESS (high)
+    BSMultiIndexTriShape* clone = (BSMultiIndexTriShape*)MemoryManager::Instance().Allocate(0x1d8, 0, false);  // src: GUESS (high)
     if (clone) {
         clone->Construct_140ef2250();  // src: GUESS (low)
         *(void**)(clone) = BSMultiIndexTriShape_vftable;

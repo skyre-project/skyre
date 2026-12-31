@@ -56,13 +56,10 @@ struct Struct_1411c9f70_bucket {
 };
 static_assert(sizeof(Struct_1411c9f70_bucket) == 0x18, "Struct_1411c9f70_bucket layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 namespace {
@@ -78,9 +75,8 @@ extern "C" void sub_1411c9f70(clib::BSTScatterTableBody* map /* src: GUESS (medi
         _ReadWriteBarrier();
         newCap = 8;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     int newCapInt = newCap;  // src: GUESS (medium)
-    long long newTable = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newCap * 0x18, 0, 0);  // src: GUESS (medium)
+    long long newTable = (long long)MemoryManager::Instance().Allocate((unsigned long long)newCap * 0x18, 0, 0);  // src: GUESS (medium)
     *(long long*)&map->entries = newTable;
     map->capacity = newCapInt;
     map->free = newCapInt;
@@ -158,7 +154,6 @@ extern "C" void sub_1411c9f70(clib::BSTScatterTableBody* map /* src: GUESS (medi
             }
             oldEntry = oldEntry + 3;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, 0);
+        MemoryManager::Instance().Deallocate(oldTable, 0);
     }
 }

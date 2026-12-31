@@ -676,8 +676,6 @@ struct BGSRefAlias_14039f0c0 : BGSBaseAlias {
 
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14209a380[];
 extern "C" char DAT_14209a3b0[];
 extern "C" char DAT_14209a3e0[];
@@ -697,7 +695,6 @@ extern "C" char* BGSOverridePackCollection_ctor(char* a);  // 1401daa80
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSTScatterTable_Insert_a21e0(char* map, unsigned long long* key, char** val, char* out);  // 1403a21e0
 extern "C" bool BSTScatterTable_u64_u64_insert_or_assign_a26c0(char* map, unsigned long long* key, char** val, char* out);  // 1403a26c0
 extern "C" bool BSTScatterTable_Insert_a2520(char* map, unsigned long long* key, char** val, char* out);  // 1403a2520
@@ -1018,9 +1015,7 @@ bool BGSRefAlias::Load(TESFile* mod) {
             if (v)
                 condObj = (BGSOverridePackCollection*)v;
             if (!condObj) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                char* mem = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+                char* mem = (char*)MemoryManager::Instance().Allocate(0x28, 0, false);
                 condObj = (BGSOverridePackCollection*)(mem ? BGSOverridePackCollection_ctor(mem) : 0);
                 unsigned long long key = (unsigned long long)this;
                 BSTScatterTable_Insert_a2520(g_BGSRefAlias_Load_data_6, &key, (char**)&condObj, &dummy);
@@ -1030,9 +1025,7 @@ bool BGSRefAlias::Load(TESFile* mod) {
             if (v)
                 refList = v;
             if (!refList) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                char* mem = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+                char* mem = (char*)MemoryManager::Instance().Allocate(0x18, 0, false);
                 refList = mem ? TESContainer_ctor(mem) : 0;
                 unsigned long long key = (unsigned long long)this;
                 BSTScatterTable_u64_u64_insert_or_assign_a26c0(g_BGSRefAlias_Load_data, &key, &refList, &dummy);
@@ -1089,9 +1082,7 @@ bool BGSRefAlias::Load(TESFile* mod) {
                     Struct_1403a0490_obj* obj = (Struct_1403a0490_obj*)refList;
                     if (!obj->containerObjects) {
                         unsigned long long sz = 8ULL * cnt;
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        void* p = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+                        void* p = MemoryManager::Instance().Allocate(sz, 0, false);
                         *(void**)&obj->containerObjects = p;
                         memset(p, 0, 8ULL * cnt);
                         ((Struct_1403a0490_refList*)refList)->objectCount = cnt;

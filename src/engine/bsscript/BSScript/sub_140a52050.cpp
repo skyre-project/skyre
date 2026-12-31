@@ -44,8 +44,6 @@ struct Rec;
 struct Variant;
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
@@ -111,10 +109,7 @@ struct RecGuard {
         Rec* r = p;
         if (r && !BSScript_Object_DecRef((BSScript__Object*)r)) {
             BSScript_Object_Dtor(r);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(r, false);
+            MemoryManager::Instance().Deallocate(r, false);
         }
     }
 };

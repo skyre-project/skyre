@@ -31,15 +31,12 @@ static_assert(sizeof(Struct_1405ee040_obj) == 0x58, "Struct_1405ee040_obj layout
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de310[];
 extern "C" char desc_1420de338[];
 extern "C" char desc_1420de418[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -50,10 +47,7 @@ struct BSString {
     uint32_t pad0C;
 
     static __forceinline void FreeOld(char* oldData) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+        MemoryManager::Instance().Deallocate(oldData, false);
     }
 
     __forceinline void Set(const char* str) {
@@ -69,10 +63,7 @@ struct BSString {
         char* newData = oldData;
 
         if (req > curCap) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            char* allocData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, req, 0, false);
+            char* allocData = (char*)MemoryManager::Instance().Allocate(req, 0, false);
             this->data = allocData;
             uint32_t newCap32 = allocData ? req : 0;
             uint16_t newCap16 = 0xFFFF;

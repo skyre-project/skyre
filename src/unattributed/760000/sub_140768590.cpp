@@ -31,8 +31,6 @@ struct Struct_140768590_self {
 static_assert(sizeof(Struct_140768590_self) == 0x8, "Struct_140768590_self layout");
 }
 extern "C" void EmptyFunction_6b180(void*, void*);  // 14076b180
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // Releases per-entry resources of the array at self+0x20 (count at self+4), then frees the array and resets fields.
 namespace {
@@ -60,9 +58,7 @@ extern "C" long long sub_140768590(clib::BSTScatterTableBody* self /* src: GUESS
             entries = (Struct_140768590_entries*)self->entries;
         }
         // one-time init guard for the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(long long*)((Struct_140768590_self*)self)->capacityAndFree = 0;
         self->entries = 0;
         self->good = 0;

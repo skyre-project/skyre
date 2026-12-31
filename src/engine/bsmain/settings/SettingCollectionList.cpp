@@ -47,14 +47,11 @@ struct Struct_140192450_node {
 static_assert(sizeof(Struct_140192450_node) == 0x10, "Struct_140192450_node layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct SettingCollection;
 extern "C" char DAT_1417ed910[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void sub_140fc22c0(const char* fmt, ...);
 namespace {
 struct Node {
@@ -119,8 +116,7 @@ void SettingCollectionList::InsertSetting(char* apSetting /* name src: FO4_PDB *
     }
     if (!apSetting) return;
     if (head->item) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Node* n = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) (new 16-byte list node)
+        Node* n = (Node*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) (new 16-byte list node)
         if (n) {
             n->item = head->item;
             n->next = 0;

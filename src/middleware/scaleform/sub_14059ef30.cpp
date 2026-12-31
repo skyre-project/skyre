@@ -29,15 +29,12 @@ static_assert(sizeof(Struct_14059ef30_mgr) == 0x70, "Struct_14059ef30_mgr layout
 
 struct BSStr;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void SignalWorkerThread_At50(char* a);  // 140fc27b0
 extern "C" void* sub_14059dac0(void* self);
 extern "C" void LockFreeQueue_Push(void* self, void* payload);  // 14059e7e0
 
 extern "C" char DAT_141b58020[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143210fe0;
 
 namespace {
@@ -96,10 +93,7 @@ struct Node {
     uint64_t f40;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}

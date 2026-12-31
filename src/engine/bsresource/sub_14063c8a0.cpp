@@ -25,8 +25,6 @@ struct Struct_14063c8a0_self {
 static_assert(sizeof(Struct_14063c8a0_self) == 0x28, "Struct_14063c8a0_self layout");
 }
 extern "C" void EmptyFunction_3d4a0(void*, void*);  // 14063d4a0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 struct ArrGuard {
@@ -54,9 +52,7 @@ extern "C" void sub_14063c8a0(Struct_14063c8a0_self* self /* src: GUESS (high) *
             entry = (Struct_14063c8a0_entry*)self->entries;
         }
         // one-time init of the MM singleton before freeing the array buffer
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->unk0C = 0;

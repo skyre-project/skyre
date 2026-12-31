@@ -264,7 +264,6 @@ extern "C" void Actor_StopMoving(Actor* p1, float p2);  // 1406a6050
 extern "C" MovementParameters* Actor_MakeMovementParametersWalk(Actor* self, void** paramsSlot);  // 1406a65b0
 extern "C" void Actor_ClearLookAtTarget(Actor* self);  // 1406a6c90
 extern "C" char* BSPathingAvoidNodeArray_ctor(char* self);  // 14071b590
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" Rec_140715c20* BSPathingLocation_assign(Rec_140715c20* self, const Rec_140715c20* src);  // 1411b6ae0
@@ -279,8 +278,6 @@ extern "C" float DAT_1420a0f10;
 extern "C" float DAT_1420a0f40;
 extern "C" Pathing* DAT_1431df208;
 extern "C" float DAT_14324430c;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct HandleGuard {
@@ -735,10 +732,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */) {
             PathingRequest* newRef = (PathingRequest*)(allocRaw ? (char*)allocRaw->Construct_1404e3260() : nullptr);  // src: GUESS (low)
             BSTSmartPointer_PathingRequest_assign((char**)&this->high->request, newRef);
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            PathingRequestFlee* mmBlock = (PathingRequestFlee*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x108, 0, false);  // src: GUESS (low)
+            PathingRequestFlee* mmBlock = (PathingRequestFlee*)MemoryManager::Instance().Allocate(0x108, 0, false);  // src: GUESS (low)
             PathingRequestFlee* pathData = (PathingRequestFlee*)(mmBlock ? (char*)mmBlock->Construct_1404f4e80() : nullptr);  // src: GUESS (medium)
             if (pathData) {
                 _InterlockedIncrement((volatile long*)&pathData->_refCount);
@@ -768,10 +762,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */) {
         uint32_t pathFlag = ((~(actor->race->data.flags >> 20)) & 1) * 4 + 8;  // src: GUESS (low)
         pathObj->actorAttributes.data = (pathObj->actorAttributes.data & 0xFFFFFFF3u) | pathFlag;
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        Struct_140715c20_listMem* listMem = (Struct_140715c20_listMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+        Struct_140715c20_listMem* listMem = (Struct_140715c20_listMem*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
         Struct_1407bb190* pathList;  // src: GUESS (low)
         if (listMem) {
             listMem->unk00 = 0;

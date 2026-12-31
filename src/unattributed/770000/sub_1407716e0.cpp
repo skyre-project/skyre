@@ -13,8 +13,6 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -35,12 +33,8 @@ struct ScatterTable {
     Entry* table;
 };
 
-// Lazily initialised memory manager singleton (once-guard at DAT_14369ac98)
 __forceinline char* GetMemoryManager() {  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return (char*)&MemoryManager_Instance_cbuffer;
+    return (char*)&MemoryManager::Instance();
 }
 
 // Copies one 0x20-byte entry; a null destination is an invalid parameter

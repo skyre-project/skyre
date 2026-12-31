@@ -104,9 +104,6 @@ static_assert(sizeof(Struct_140f573e0_ent) == 0x20, "Struct_140f573e0_ent layout
 }
 
 extern "C" char DAT_141a525c8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -326,9 +323,7 @@ NiControllerSequence* NiControllerSequence::Construct_140f55200(void* src /* src
     if (count) {
         u64 count64 = count;  // src: GUESS (medium) widened count
         u64 allocSize = SatMulAdd8(count64, 0x20);  // src: GUESS (medium) saturating size of 0x20-byte elements
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140f55200_interpMem* interpMem = (Struct_140f55200_interpMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) raw block, count header + elements
+        Struct_140f55200_interpMem* interpMem = (Struct_140f55200_interpMem*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw block, count header + elements
         char* interpData;  // src: GUESS (medium) element base after count header
         if (interpMem) {
             interpMem->count = count64;
@@ -341,9 +336,7 @@ NiControllerSequence* NiControllerSequence::Construct_140f55200(void* src /* src
 
         u64 count2 = this->arraySize;  // src: GUESS (medium) element count re-read for second array
         u64 allocSize2 = SatMulAdd8(count2, 0x28);  // src: GUESS (medium) saturating size of 0x28-byte elements
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140f55200_idTagMem* idTagMem = (Struct_140f55200_idTagMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize2, 0, false);  // src: GUESS (medium) raw block, count header + elements
+        Struct_140f55200_idTagMem* idTagMem = (Struct_140f55200_idTagMem*)MemoryManager::Instance().Allocate(allocSize2, 0, false);  // src: GUESS (medium) raw block, count header + elements
         if (idTagMem) {
             idTagMem->count = count2;
             idTagData = (char*)&idTagMem->items;
@@ -606,9 +599,7 @@ long long NiControllerSequence::Create() {
     char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB thread-local block
     Struct_140f52d70_threadCtx* threadCtx = (Struct_140f52d70_threadCtx*)*ARRAY_ELEMENT(char*, tlsBlock, (unsigned)g_tls_index);  // src: GUESS (medium) per-thread context
     TagScope scope((int*)&threadCtx->memContext);  // src: GUESS (medium) tag slot restored on return
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));  // lazy one-time init of MM singleton
-    long long allocated = (long long)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xC8u, 0, false);  // src: GUESS (medium) 0xC8-byte object
+    long long allocated = (long long)MemoryManager::Instance().Allocate(0xC8u, 0, false);  // src: GUESS (medium) 0xC8-byte object
     if (allocated)
         allocated = NiControllerManager_ctor_52a70((void*)allocated);  // src: GUESS (low)
     return allocated;  // src: GUESS (low)
@@ -621,9 +612,7 @@ NiControllerSequence* NiControllerSequence::AllocateAndConstruct() {
     SKD_FN(140f5add0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium) (per-thread block base)
     TagScope_140f5add0 g((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (medium) (tag guard for the duration of the allocation)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiControllerSequence* sequence = (NiControllerSequence*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium)
+    NiControllerSequence* sequence = (NiControllerSequence*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium)
     if (sequence)
         sequence = sequence->Construct_140f593e0();  // src: GUESS (low)
     return sequence;  // src: GUESS (low)

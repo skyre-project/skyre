@@ -34,8 +34,6 @@ static_assert(sizeof(Struct_14116c7c0_self) == 0x8, "Struct_14116c7c0_self layou
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void EmptyFunction_6cf40();  // 14116cf40
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14116c7c0(clib::BSTScatterTableBody* self /* src: GUESS (medium) */) {
     Struct_14116c7c0_element* element = (Struct_14116c7c0_element*)self->entries;  // src: GUESS (medium) first array element

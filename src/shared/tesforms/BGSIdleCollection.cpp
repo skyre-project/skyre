@@ -32,8 +32,6 @@ struct Opaque_1401d82b0_out__p;
 // Opaque_1401d77a0_newIdles: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d77a0_newIdles;
 extern "C" char vtbl_1417f7ee8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
@@ -50,14 +48,10 @@ struct TagScope {
 };
 
 __forceinline void MMFree(void* p) noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t size);  // 1415a97ec
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1420dfd38[];
@@ -155,9 +149,7 @@ struct BGSIdleCollection_1401d84c0 : BaseFormComponent_1401d84c0 {
         unsigned oldTag = *tagPtr;
         *tagPtr = 0x65;
         void* p = idles;
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
         count = 0;
         idles = nullptr;
         *tagPtr = oldTag;
@@ -208,9 +200,7 @@ long long BGSIdleCollection::CopyComponent_1401d77a0(BaseFormComponent* rhs /* s
     if (src) {
         this->idleFlags = src->idleFlags;
         TESIdleForm** oldIdles = this->idles;  // src: GUESS (medium)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(oldIdles, 0);
+        MemoryManager::Instance().Deallocate(oldIdles, 0);
         this->idles = 0;
         this->idleCount = 0;
         unsigned char count = src->idleCount;  // src: GUESS (medium)
@@ -218,9 +208,7 @@ long long BGSIdleCollection::CopyComponent_1401d77a0(BaseFormComponent* rhs /* s
             u64 allocSize = 8ULL * count;  // src: GUESS (medium)
             if (count > 0x1FFFFFFFFFFFFFFFULL)
                 allocSize = 0xFFFFFFFFFFFFFFFFULL;
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            Opaque_1401d77a0_newIdles* newIdles = (Opaque_1401d77a0_newIdles*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+            Opaque_1401d77a0_newIdles* newIdles = (Opaque_1401d77a0_newIdles*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
             this->idles = (TESIdleForm**)newIdles;
             crt_memcpy(newIdles, src->idles, 8ULL * (unsigned char)src->idleCount);
             this->idleCount = src->idleCount;
@@ -256,9 +244,7 @@ void BGSIdleCollection::InitItem(BGSIdleMarker* loadFile /* src: GUESS (medium) 
                 if ((unsigned char)count == 1) {
                     this->idleCount = 0;
                     Opaque_1401d77a0_newIdles* oldEntries = (Opaque_1401d77a0_newIdles*)this->idles;  // src: GUESS (medium) buffer to free
-                    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                    MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+                    MemoryManager::Instance().Deallocate(oldEntries, false);
                     this->idles = nullptr;
                 } else {
                     unsigned char newCount = count - 1;  // src: GUESS (high) count after removal
@@ -266,18 +252,14 @@ void BGSIdleCollection::InitItem(BGSIdleMarker* loadFile /* src: GUESS (medium) 
                     u64 mulHi;
                     unsigned long long mulLo = _umul128(8ULL, newCount, &mulHi);  // src: GUESS (medium) byte size, saturates on overflow
                     u64 newBytes = mulHi ? ~0ULL : mulLo;  // src: GUESS (medium) allocation size
-                    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                    char* newEntries = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newBytes, 0, false);  // src: GUESS (medium) new entry buffer
+                    char* newEntries = (char*)MemoryManager::Instance().Allocate(newBytes, 0, false);  // src: GUESS (medium) new entry buffer
                     if ((int)index > 0)
                         crt_memcpy(newEntries, this->idles, 8LL * (int)index);
                     if ((int)*(unsigned char*)&this->idleCount - (int)index > 0)
                         crt_memcpy(&newEntries[8ULL * index], &((unsigned long long*)this->idles)[srcIndex],
                                    8LL * ((int)*(unsigned char*)&this->idleCount - (int)index));
                     Opaque_1401d77a0_newIdles* oldEntries2 = (Opaque_1401d77a0_newIdles*)this->idles;  // src: GUESS (medium) old buffer to free
-                    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                    MemoryManager_Instance_cbuffer.Deallocate(oldEntries2, false);
+                    MemoryManager::Instance().Deallocate(oldEntries2, false);
                     *(char**)&this->idles = newEntries;
                 }
             }
@@ -425,18 +407,14 @@ void BGSIdleCollection::RemoveIdleAtIndex(unsigned int index /* src: GUESS (medi
         if (count == 1) {
             this->idleCount = 0;
             Opaque_1401d77a0_newIdles* oldEntry = (Opaque_1401d77a0_newIdles*)this->idles;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldEntry, 0);
+            MemoryManager::Instance().Deallocate(oldEntry, 0);
             this->idles = 0;
         } else {
             this->idleCount = (char)(count - 1);
             unsigned long long hi;  // src: GUESS (medium)
             unsigned long long lo = _umul128(8ull, (unsigned long long)(unsigned)(count - 1), &hi);  // src: GUESS (medium)
             u64 size = hi ? ~0ull : lo;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1401d77a0_newIdles* newData = (Opaque_1401d77a0_newIdles*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, 0);  // src: GUESS (medium)
+            Opaque_1401d77a0_newIdles* newData = (Opaque_1401d77a0_newIdles*)MemoryManager::Instance().Allocate(size, 0, 0);  // src: GUESS (medium)
             void** newEntries = (void**)newData;  // src: GUESS (medium)
             if ((int)index > 0)
                 ((void* (*)(void* d, const void* s, unsigned long long n))crt_memcpy)(newData, this->idles, 8ull * (unsigned long long)(int)index);
@@ -447,9 +425,7 @@ void BGSIdleCollection::RemoveIdleAtIndex(unsigned int index /* src: GUESS (medi
                                                                                       8ull * (unsigned long long)(long long)remaining);
             }
             Opaque_1401d77a0_newIdles* oldData = (Opaque_1401d77a0_newIdles*)this->idles;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldData, 0);
+            MemoryManager::Instance().Deallocate(oldData, 0);
             *(void**)&this->idles = newEntries;
         }
     }

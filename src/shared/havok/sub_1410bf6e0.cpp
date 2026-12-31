@@ -18,8 +18,6 @@ struct Struct_1410bf6e0_node {
 static_assert(sizeof(Struct_1410bf6e0_node) == 0x10, "Struct_1410bf6e0_node layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void** sub_1410bf6e0(Opaque_1410bf6e0_mm* mm /* src: GUESS (medium) */, void** outNext /* src: GUESS (medium) */, void*** nodeRef /* src: GUESS (medium) */) {
     Struct_1410bf6e0_node* node = (Struct_1410bf6e0_node*)*nodeRef;  // src: GUESS (medium) list node being removed
@@ -28,9 +26,7 @@ extern "C" void** sub_1410bf6e0(Opaque_1410bf6e0_mm* mm /* src: GUESS (medium) *
     ((void**)node->next)[1] = node->prev;  // next->prev = prev
     node->prev = 0;
     node->next = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)  // one-time init of the allocator
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(node, false);  // MemoryManager::Deallocate(node)
+    MemoryManager::Instance().Deallocate(node, false);  // MemoryManager::Deallocate(node)
     *outNext = next;
     return outNext;  // src: GUESS (low)
 }

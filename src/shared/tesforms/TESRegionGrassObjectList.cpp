@@ -100,10 +100,7 @@ struct Struct_1402547c0_list {
 };
 static_assert(sizeof(Struct_1402547c0_list) == 0x20, "Struct_1402547c0_list layout");
 }
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 struct TESRegionGrassObjectList;
 extern "C" void* TESRegionGrassObjectList_Find(TESRegionGrassObjectList* self, int a, int b);  // 140254c30
 extern "C" void BSSimpleList_TESRegionGrassObject_RemoveAll(Struct_1402549f0* n, void*, unsigned long long);  // 140254ff0
@@ -225,11 +222,8 @@ void TESRegionGrassObjectList::AddTailSimple(TESRegionGrassObject* payload /* sr
         node = (void**)cur->next;
     }
     if (tail->grassObject != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
         // allocate a 16-byte link node from the pool
-        node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        node = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);
         if (node != nullptr) {
             node[0] = payload;
             node[1] = nullptr;
@@ -374,9 +368,7 @@ TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectLis
     TESRegionGrassObjectList* list = existing;  // src: GUESS (medium)
     if (!existing) {
         // allocate a new grass object list when the caller supplied none
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        list = (TESRegionGrassObjectList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+        list = (TESRegionGrassObjectList*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
         if (list) {
             unsigned char flag = this->ownsTESRegionGrassObjectMemory;  // src: GUESS (medium)
             list->item = 0;

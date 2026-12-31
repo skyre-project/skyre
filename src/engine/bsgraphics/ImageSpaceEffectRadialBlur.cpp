@@ -35,16 +35,9 @@ struct Opaque_14150b630_oldPixelGroup;
 // Opaque_14150b630_oldVertexGroup: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14150b630_oldVertexGroup;
 extern "C" long long ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, unsigned int n);  // 141553df0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned DAT_1420d9130;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-__forceinline void EnsureMM() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-}
 // saturating 4 * (int64)(4 * n) allocation size
 __forceinline unsigned long long ArrSize(int n) {
     unsigned long long hi;
@@ -129,8 +122,7 @@ void* ImageSpaceEffectRadialBlur::Setup(char* src__p /* src: GUESS (low) */) {
     SKD_FN(141565cd0);
     try {
         ImageSpaceEffect_SetEffectCount(this, 1);
-        EnsureMM();
-        ImageSpaceShaderParam* record = (ImageSpaceShaderParam*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium)
+        ImageSpaceShaderParam* record = (ImageSpaceShaderParam*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
         ImageSpaceShaderParam* pass = 0;  // src: GUESS (medium)
         if (record)
             pass = record->Construct();
@@ -143,21 +135,17 @@ void* ImageSpaceEffectRadialBlur::Setup(char* src__p /* src: GUESS (low) */) {
         unsigned savedTag = tls_memContext;  // src: GUESS (medium)
         tls_memContext = 0x21;
         Opaque_14150b630_oldVertexGroup* oldBuf30 = (Opaque_14150b630_oldVertexGroup*)pass->vertexConstantGroup;  // src: GUESS (low)
-        EnsureMM();
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf30, 0);
+        MemoryManager::Instance().Deallocate(oldBuf30, 0);
         Opaque_14150b630_oldPixelGroup* oldBuf40 = (Opaque_14150b630_oldPixelGroup*)pass->pixelConstantGroup;  // src: GUESS (low)
-        EnsureMM();
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf40, 0);
+        MemoryManager::Instance().Deallocate(oldBuf40, 0);
         if (countB > 0) {
             unsigned long long sz = ArrSize(countB);
-            EnsureMM();
-            pass->vertexConstantGroup = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+            pass->vertexConstantGroup = MemoryManager::Instance().Allocate(sz, 0, 0);
             pass->vertexConstantGroupSize = countB;
         }
         if (countA > 0) {
             unsigned long long sz = ArrSize(countA);
-            EnsureMM();
-            pass->pixelConstantGroup = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+            pass->pixelConstantGroup = MemoryManager::Instance().Allocate(sz, 0, 0);
             pass->pixelConstantGroupSize = countA;
         }
         tls_memContext = savedTag;

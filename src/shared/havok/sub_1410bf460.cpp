@@ -7,11 +7,8 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -41,9 +38,7 @@ extern "C" void sub_1410bf460(Table* self) {
     uint32_t newCap = oldCap ? (oldCap * 2) : 8;
 
     // One-time init guard for the allocator singleton.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newCap, 0, false);
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate(0x18ULL * newCap, 0, false);
 
     self->entries = newEntries;
     self->capacity = newCap;
@@ -113,8 +108,6 @@ extern "C" void sub_1410bf460(Table* self) {
             ++cur;
         }
         // Release the old entry array through the same allocator guard.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

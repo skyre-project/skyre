@@ -17,8 +17,7 @@ extern "C" void* sub_140eeca10(unsigned elemCount /* src: GUESS (medium) */) {
     if (hi) sz = ~0ull;  // saturate on overflow
     unsigned long long tot = sz + 8;  // src: GUESS (medium) payload plus count header
     if (tot < sz) tot = ~0ull;  // saturate on overflow
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned long long* p = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, tot, 0, false);  // src: GUESS (medium) allocated block with header
+    unsigned long long* p = (unsigned long long*)MemoryManager::Instance().Allocate(tot, 0, false);  // src: GUESS (medium) allocated block with header
     if (p) {
         *p = cnt;  // store count in header
         EHVectorConstructorIterator(p + 1, 8, cnt, sub_140eec8f0, BSTSmartPointer_Release_4da90);

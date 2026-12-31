@@ -19,13 +19,10 @@ extern "C" void BSTasklet_dtor(void* tasklet);  // 140ec3ce0
 struct BSTaskletManager;
 struct MemoryManager;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned int cap, unsigned int elem);  // 140ce0a20
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_14331b510[];
 extern "C" long long DAT_14331b518;
 extern "C" int DAT_14331b520;
 extern "C" char DAT_14331b528[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char vtbl_141a44e20[];
 extern "C" char vtbl_141866280[];
 extern "C" char vtbl_1417e16e8[];
@@ -41,8 +38,7 @@ struct Task {
     int i28;                            // +0x28
     long long a1, a2, a3, a4;           // +0x30 list, +0x38 completion callback, +0x40/+0x48 callback pair
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     Task(long long x1, long long x2, long long x3, long long x4) {
         b8 = 0;

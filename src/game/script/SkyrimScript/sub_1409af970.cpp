@@ -35,8 +35,6 @@ static_assert(sizeof(Struct_1409af970_okOut) == 0x8, "Struct_1409af970_okOut lay
 
 extern "C" char vtbl_14198a548[];
 extern "C" char DAT_1420bc9d8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -45,7 +43,6 @@ extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199
 extern "C" bool SkyrimScript_Internal_AnimationCallbacks_Load(SkyrimScript__Internal__AnimationCallbacks* self, void* a2, BSMemStorage* stream, void* outFailed);  // 1409aee80
 extern "C" unsigned int SkyrimScript_AnimCallbackMgr_ProcessAnimationEvent(void* self, void* obj, BSAnimationGraphEvent* arg);  // 1409afce0
 extern "C" char BSTHashMap_InsertOrUpdate_b0700(void* a1, void* a2, void* a3, void* a4);  // 1409b0700
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 
@@ -86,9 +83,7 @@ struct AnimCallbackObj {
     uint64_t field48;
 
     static void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

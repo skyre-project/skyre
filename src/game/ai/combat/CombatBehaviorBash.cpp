@@ -124,8 +124,6 @@ struct RelPtr128 {
     unsigned int pad;
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141959be0[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
@@ -137,7 +135,6 @@ struct Struct_140881210_node {
 static_assert(sizeof(Struct_140881210_node) == 0x8, "Struct_140881210_node layout");
 }
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a);  // 1408752f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_1408806e0  name: CombatBehaviorBash::Enter  // src: FO4_PDB (order: between 1408806a0 and 140880fb0; position, no other candidate close, 2 direct neighbours paired; FO4 size 517, here 500)
 // static
@@ -225,9 +222,7 @@ void CombatBehaviorBash::Enter() {
 CombatBehaviorTreeNode* CombatBehaviorBash::Create() {
     SKD_FN(140881210);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (!node)
             return nullptr;
         ((Struct_140881210_node*)node)->unk00 = 0;

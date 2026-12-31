@@ -30,10 +30,7 @@ struct Variant {  // BSScript::Variable: type 5 = bool
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040: BSFixedString copy
 extern "C" SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor* SkyrimScript_AddRemoveConstraintFunctor_delete(void* str, char flags);  // 140a28d50: BSFixedString release
 extern "C" long long BSFixedString_length(void* str);  // 140eb1380: BSFixedString length
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" char vtbl_14199e7f8[];  // the add / remove constraint functor
 
@@ -82,9 +79,7 @@ extern "C" bool sub_140a237c0(BSScript__Internal__VirtualMachine* vm /* src: EXE
         unsigned int handleB;
         refA->GetHandle(&handleA);
         refB->GetHandle(&handleB);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ConstraintFunctor* f = (ConstraintFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(ConstraintFunctor), 0, false);
+        ConstraintFunctor* f = (ConstraintFunctor*)MemoryManager::Instance().Allocate(sizeof(ConstraintFunctor), 0, false);
         if (f) {
             f->refCount = 0;
             f->stackId = stackId;

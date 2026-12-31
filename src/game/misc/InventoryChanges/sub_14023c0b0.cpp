@@ -45,7 +45,6 @@ struct MemoryManager;
 struct TESBoundObject;
 struct TESForm;
 extern "C" bool InventoryEntryData_HasExtra(InventoryEntryData*, unsigned char);  // 1402286c0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void ExtraDataList_SetOutfitItemExtra(void*, BGSOutfit*);  // 1401627a0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" int sub_140228760(InventoryEntryData*);
@@ -53,8 +52,6 @@ extern "C" void ExtraDataList_SetCount(void*, unsigned short);  // 140160760
 extern "C" bool ContainerItemExtra_IsDefault(const void*);  // 140155ef0
 extern "C" void ContainerItemExtra_AddToExtraDataList(void*, ExtraDataList*, TESBoundObject*);  // 140156060
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" Main* DAT_143230530;  // class: Main (te: singleton (methods retail calls on it + heap scan))
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 
@@ -88,9 +85,7 @@ extern "C" void sub_14023c0b0(InventoryChanges* self /* src: GUESS (high) */, St
                     if (!ContainerItemExtra_IsDefault((const void*)(recOffset + recordList->entries + 0x10)))
                         ContainerItemExtra_AddToExtraDataList((void*)(recOffset + recordList->entries + 0x10), 0,
                                                               (TESBoundObject*)*(long long*)(recOffset + recordList->entries));
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ExtraDataList* mem = (ExtraDataList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) [retyped mem -> ExtraDataList: GUESS (confidence: medium), read off the code]
+                    ExtraDataList* mem = (ExtraDataList*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) [retyped mem -> ExtraDataList: GUESS (confidence: medium), read off the code]
                     void* helper = mem ? mem->Construct() : 0;  // src: GUESS (medium)
                     ExtraDataList_SetOutfitItemExtra(helper, (BGSOutfit*)srcForm);
                     self->AddItem((TESForm*)*(long long*)(recOffset + recordList->entries), (void**)helper, 1, 0);
@@ -100,9 +95,7 @@ extern "C" void sub_14023c0b0(InventoryChanges* self /* src: GUESS (high) */, St
                     operator_delete_sized(existing, 0x18);
                 }
             } else {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ExtraDataList* mem = (ExtraDataList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+                ExtraDataList* mem = (ExtraDataList*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
                 void* helper = mem ? mem->Construct() : 0;  // src: GUESS (medium)
                 ExtraDataList_SetLevelItemExtra(helper, flagValue);
                 long long recOffset = 0x28ull * idx;  // src: GUESS (medium)

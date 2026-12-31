@@ -610,12 +610,8 @@ static_assert(sizeof(ResetBlock) == 0x4c, "retail layout");
 static_assert(offsetof(ResetBlock, z1) == 4 && offsetof(ResetBlock, f) == 0x1c, "retail layout");
 
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" MovementMessagePlayIdle* MovementMessagePlayIdle_ctor_1a870(MovementMessagePlayIdle* self /* src: GUESS (medium) */, void* a2 /* src: GUESS (low) */, void* a3 /* src: GUESS (low) */, void* a4 /* src: GUESS (low) */);  // 14121a870
 extern "C" void MovementControllerNPC_PlayIdleInternal(void* p /* src: GUESS (medium) */);  // 140798c30
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void ReturnObjectArrayToPool(char* self, char flag);  // 1406bd610
 extern "C" void AnimationFileManagerSingleton_CancelRequest(char* self, void* arg);  // 140be7920
 extern "C" unsigned MovementMessagePlayIdle_GetClassType();  // 14121a9c0
@@ -839,9 +835,7 @@ struct AllocObj {
     char pad[0x9C];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1436,9 +1430,7 @@ unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low
     MovementControllerNPC* self /* src: GUESS (medium) */ = this;
     Struct_140795c60_lockRecord* lockGuard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&lockGuard, &(*(unsigned char(*)[16])(&self->unk070)));
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MovementMessagePlayIdle* obj = (MovementMessagePlayIdle*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA8, 0, 0);  // src: GUESS (medium)
+    MovementMessagePlayIdle* obj = (MovementMessagePlayIdle*)MemoryManager::Instance().Allocate(0xA8, 0, 0);  // src: GUESS (medium)
     MovementMessagePlayIdle* newValue;  // src: GUESS (medium)
     if (obj)
         newValue = MovementMessagePlayIdle_ctor_1a870(obj, src, arg3, target);

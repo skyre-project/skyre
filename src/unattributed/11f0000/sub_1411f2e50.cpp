@@ -59,15 +59,12 @@ struct Struct_1411f2e50_queue {
 };
 static_assert(sizeof(Struct_1411f2e50_queue) == 0x10D0, "Struct_1411f2e50_queue layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141ac11a0[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BSTaskletManager;
 struct MemoryManager;
 extern "C" char DAT_1420d4090[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
@@ -87,9 +84,7 @@ struct TagScope {
 
 extern "C" char sub_1411f2e50(Struct_1411f2e50* outQueue /* src: GUESS (medium) */) {
     TagScope tag(0x4E);  // src: GUESS (low) (RAII guard for the TLS alloc tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1411f2e50_queue* queue = (Struct_1411f2e50_queue*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10E0, 0, false);  // src: GUESS (medium)
+    Struct_1411f2e50_queue* queue = (Struct_1411f2e50_queue*)MemoryManager::Instance().Allocate(0x10E0, 0, false);  // src: GUESS (medium)
     if (queue) {
         queue->unk00 = 0;
         queue->unk08 = 0;

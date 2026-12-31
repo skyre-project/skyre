@@ -133,8 +133,6 @@ extern "C" float DAT_141b5bdc4;
 extern "C" float DAT_141b5be28;
 extern "C" unsigned int DAT_143275610;
 extern "C" char DAT_14331dd58[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417f63c0[];
 extern "C" char vtbl_141829910[];
 namespace {
@@ -364,8 +362,7 @@ char ModelReferenceEffect::CheckArtReady() {
     if (!(this->flags & kVisible)) this->UpdatePosition();
     if (this->loadGameSubBuffer.buffer.buffer) RestoreAnimation(this);
     void* const saved = (void*)this->loadGameSubBuffer.buffer.buffer;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(saved, false);
+    MemoryManager::Instance().Deallocate(saved, false);
     *(void**)&this->loadGameSubBuffer.buffer.buffer = nullptr;
     SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask((char*)static_cast<SimpleAnimationGraphManagerHolder*>(this));
     this->flags |= kReady;
@@ -414,9 +411,7 @@ void ModelReferenceEffect::RestoreLoadedAnimationData() {
         BGSLoadGameBuffer_dtor(head);
     }
     Opaque_1405d77d0_bufferData* buffer = (Opaque_1405d77d0_bufferData*)self->loadGameSubBuffer.buffer.buffer;  // src: GUESS (medium) (buffer to release)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);  // MemoryManager::Deallocate
+    MemoryManager::Instance().Deallocate(buffer, 0);  // MemoryManager::Deallocate
     self->loadGameSubBuffer.buffer.buffer = nullptr;
     SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask((char*)&static_cast<SimpleAnimationGraphManagerHolder&>(*this));
     self->flags |= 0x10u;

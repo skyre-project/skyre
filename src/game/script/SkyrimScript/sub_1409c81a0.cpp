@@ -85,8 +85,6 @@ struct Struct_1409c81a0_fresh {
 static_assert(sizeof(Struct_1409c81a0_fresh) == 0x10, "Struct_1409c81a0_fresh layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
@@ -94,7 +92,6 @@ extern "C" unsigned ScriptEventQueue_PushEntry(void* array, void* record);  // 1
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" bool sub_1409cb360(char* table, unsigned* keyPtr, void** outRef);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void operator_delete_sized();  // 1415a743c
@@ -168,9 +165,7 @@ extern "C" unsigned int sub_1409c81a0(Struct_1409c81a0_self* self /* src: GUESS 
         entry = nullptr;
         if (sub_1409cb360((char*)&self->callbackTable, &lookupKey, (void**)&entry) && entry)
             goto LABEL_20;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        fresh = (Struct_1409c81a0_fresh*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        fresh = (Struct_1409c81a0_fresh*)MemoryManager::Instance().Allocate(0x20, 0, false);
         newEntry = (Struct_1409c81a0_newEntry*)&fresh->refCount;
         allocSlot = &fresh->refCount;
         if (fresh) {

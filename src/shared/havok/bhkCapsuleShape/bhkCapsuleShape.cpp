@@ -48,9 +48,6 @@ extern "C" char DAT_141a844f8[];
 extern "C" int DAT_143337948;
 extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
@@ -61,7 +58,6 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 }
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkCapsuleShape_GetCapsuleData(bhkRefObject* self, unsigned long long* p);  // 141088f50
 extern "C" unsigned int DAT_1433378e4;
 namespace {
@@ -123,9 +119,7 @@ void* bhkCapsuleShape::AllocateAndDispatch(void* arg /* src: GUESS (low) */) {
     // Per-thread slot whose field at +0x768 is tagged for the duration of the call.
     unsigned int* tagSlot = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope tag(tagSlot);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkCapsuleShape* allocated = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkCapsuleShape* allocated = (bhkCapsuleShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkCapsuleShape* result;  // src: GUESS (medium)
     if (allocated)
         result = allocated->Construct_141089080();
@@ -161,9 +155,7 @@ bhkSerializable* bhkCapsuleShape::GetOrCreateSerializable(bool* out) {
     bhkSerializable* existing = this->serializable;  // src: GUESS (high) (value of this->serializable)
     *out = (existing == 0);
     if (!existing) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) (memory manager's heap)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) (memory manager's heap)
         unsigned long long* block = heap->Allocate(0x30, 0x10);  // src: GUESS (medium) (0x30-byte new block)
         *(unsigned int*)block = 0;
         *((unsigned int*)block + 1) = g_bhkConvexVerticesShape_Create_af070_float;
@@ -195,9 +187,7 @@ void bhkCapsuleShape::KillCinfo(bool releaseSerializable /* src: GUESS (low) */)
     AllocTagScope1410886e0 tag(0x35);
     if (releaseSerializable && this->serializable) {
         void* object = this->serializable;
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)object);
+        MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)object);
         this->serializable = 0;
     }
 }

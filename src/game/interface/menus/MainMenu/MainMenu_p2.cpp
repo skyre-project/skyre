@@ -324,12 +324,9 @@ struct TagScope {
 extern "C" unsigned int GetGlobal_7b9b0(long long);  // 14057b9b0
 struct MemoryManager;
 extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418f03d0[];
 extern "C" void* DAT_1420abc78;
 
@@ -611,9 +608,7 @@ char MainMenu::CreateDefaultMessage() {
     if (!GetGlobal_7b9b0(owner))
         return 0;
     // Lazily init the pool the first time it is used (state 2 means ready).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    pooled = (MessageBoxData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50ULL, 0u, false);
+    pooled = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50ULL, 0u, false);
     if (pooled)
         record = pooled->Construct_1405821b0();
     else
@@ -625,9 +620,7 @@ char MainMenu::CreateDefaultMessage() {
     curBuffer = oldBuffer;
     newCapacity = 0x10;
     if ((unsigned short)length < 0x10u) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newBuffer = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL, 0u, false);
+        newBuffer = (char*)MemoryManager::Instance().Allocate(0x10ULL, 0u, false);
         record->bodyText.data = newBuffer;
         allocNonZero = -(unsigned long long)newBuffer;
         length = allocNonZero != 0 ? 0x10 : 0;
@@ -646,9 +639,7 @@ char MainMenu::CreateDefaultMessage() {
     LABEL_26:
         // Release the old buffer if the record now points at a different one.
         if (oldBuffer != curBuffer && oldBuffer) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, false);
+            MemoryManager::Instance().Deallocate(oldBuffer, false);
         }
     LABEL_31:
         BSTArray_AppendStringSlot(&record->buttonText, sOk);

@@ -45,15 +45,11 @@ extern "C" void* BSResource_DAP_Allocate(unsigned long long size);  // 140ecf950
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_1420b6390[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 __forceinline unsigned* NewEntry(const unsigned* key) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned* e = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+    unsigned* e = (unsigned*)MemoryManager::Instance().Allocate(0x30, 0, 0);
     if (e) {
         e[0] = key[0];
         e[1] = key[1];

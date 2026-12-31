@@ -521,10 +521,8 @@ BGSAcousticSpaceListener* BGSAcousticSpaceListener::GetSingleton() {
     TlsTagScope tag(0x38);  // src: GUESS (low) scope guard, restores tag on exit
     void* instance = g_BGSAcousticSpaceListener_GetSingleton_ptr;  // src: GUESS (medium) cached singleton pointer
     if (!instance) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap allocates the 0x50-byte listener object
-        instance = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (low)
+        instance = MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (low)
         if (instance) {
             BGSAcousticSpaceListener* listener = (BGSAcousticSpaceListener*)instance;  // src: GUESS (medium) object viewed as bytes for field init
             (*(unsigned long long*)&listener->trackedObjects) = 0;

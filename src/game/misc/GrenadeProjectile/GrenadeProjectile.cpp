@@ -94,15 +94,12 @@ static_assert(sizeof(Struct_1407eb550_self) == 0x40, "Struct_1407eb550_self layo
 // Opaque_1407ebd40_spinLock: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407ebd40_spinLock;
 extern "C" void Projectile_ctor_f8850(char* self);  // 1407f8850
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* self);  // 140ce0cb0
 extern "C" char DAT_14193fb90[];
 extern "C" char DAT_1419401a8[];
 extern "C" char DAT_1419401c0[];
 extern "C" char DAT_1419401d8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void MagicCaster_GetDefaultProjectileOrigin(void** self, unsigned* out, char* apCasterREFR);  // 1405cdea0
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
@@ -180,9 +177,7 @@ GrenadeProjectile* GrenadeProjectile::Construct_1407eb550() {
     self->unk38 = GrenadeProjectile_vftable_IAnimationGraphManagerHolder;
     ((GrenadeProjectile*)self)->collisionGroupReset = false;
     ((GrenadeProjectile*)self)->formType = 0x41;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1407eb550* pooled = (Struct_1407eb550*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    Struct_1407eb550* pooled = (Struct_1407eb550*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     char* result;  // src: GUESS (medium)
     if (pooled) {
         pooled->unk00 = 0x101;
@@ -278,8 +273,7 @@ GrenadeProjectile* GrenadeProjectile::Construct_1407eb640(Struct_1407dfe20* laun
         self->SetAngle(ang);
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1407eb550* blk = (Struct_1407eb550*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) collision-data block
+    Struct_1407eb550* blk = (Struct_1407eb550*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) collision-data block
     if (blk) {
         blk->unk00 = 0x101;
         BSTArrayHeapAllocator_ctor((char*)&blk->unk08);

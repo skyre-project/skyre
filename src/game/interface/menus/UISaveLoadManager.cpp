@@ -59,8 +59,6 @@ extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, voi
 extern "C" unsigned char GFxMovieView_CreateString(GFxMovieView* view, void* value, char* text);  // 14116f100
 extern "C" long long BSScaleformExternalTexture_SetTexture(volatile long** self, volatile long* newObj);  // 14116f4f0
 extern "C" int DAT_141908e30;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefObj {
@@ -151,9 +149,7 @@ struct BSString {
     __forceinline BSString() : data(nullptr), lenCap(0) {}
     __forceinline ~BSString() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
 };

@@ -36,9 +36,6 @@ struct Struct_140346aa0_tail {
 };
 static_assert(sizeof(Struct_140346aa0_tail) == 0x10, "Struct_140346aa0_tail layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 // Walks the next-pointer chain (offset 8) and appends to its last node.
 extern "C" void sub_140346aa0(Struct_140346aa0_head* head /* src: GUESS (medium) */, s64* src /* src: GUESS (high) */, long long (*callback /* src: GUESS (medium) */)(long long, long long), s64 arg /* src: GUESS (medium) */) {
     long long value = *src;  // src: GUESS (high)
@@ -54,8 +51,7 @@ extern "C" void sub_140346aa0(Struct_140346aa0_head* head /* src: GUESS (medium)
             *(long long*)&tail->next = callback(value, arg);
         } else {
             // one-time init of the MM allocator guard
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_140346aa0_newNode* newNode = (Struct_140346aa0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+            Struct_140346aa0_newNode* newNode = (Struct_140346aa0_newNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
             if (newNode) {
                 newNode->item = *src;
                 newNode->next = 0;

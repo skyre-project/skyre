@@ -15,8 +15,6 @@ struct Struct_1407383f0_a0 {
     void* unk48;  // 48
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -30,7 +28,6 @@ struct Struct_1407384e0_node {
 static_assert(sizeof(Struct_1407384e0_node) == 0x10, "Struct_1407384e0_node layout");
 }
 extern "C" char DAT_141922e78[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char vtbl_141922e78[];
 extern "C" char DAT_14331c4a8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -48,9 +45,7 @@ extern "C" char DAT_14219e5f0[];
 // BSSimpleScaleController allocate + init (sub_140738300)
 NiObject* BSSimpleScaleController::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140738300);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSSimpleScaleController* mem = (BSSimpleScaleController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (high) raw allocation result
+    BSSimpleScaleController* mem = (BSSimpleScaleController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high) raw allocation result
     BSSimpleScaleController* clone = mem;  // src: GUESS (medium) new object, null on alloc failure
     if (mem) {
         mem->NiTimeController::Construct();

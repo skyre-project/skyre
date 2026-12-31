@@ -34,7 +34,6 @@ struct Struct_140ffdd60_self {
 static_assert(sizeof(Struct_140ffdd60_self) == 0x156, "Struct_140ffdd60_self layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" char BSTaskletManager_CreateTaskGroup(BSTaskletManager* self, void* out);  // 140ec39f0
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a30
@@ -43,8 +42,6 @@ extern "C" unsigned char BSTaskletManager_CloseTaskGroup(BSTaskletManager* a, vo
 extern "C" void BSTasklet_dtor(void* a);  // 140ec3ce0
 extern "C" BSProceduralLightningController* BSProceduralLightningController_Init(BSProceduralLightningController* self);  // 140ffe000
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a72018[];
 extern "C" char DAT_141866280[];
 
@@ -64,9 +61,7 @@ extern "C" void sub_140ffdd60(BSProceduralLightningController* self /* src: GUES
         BSTaskletManager_CreateTaskGroup(slot, &self->unkA0[27]);
     }
     if (!ctlr->unkA0[28]) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSProceduralLightningTasklet* task = (BSProceduralLightningTasklet*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);  // src: GUESS (medium)
+        BSProceduralLightningTasklet* task = (BSProceduralLightningTasklet*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium)
         if (task) {
             task->yielding = 0;
             task->groupData = 0;

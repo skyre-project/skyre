@@ -39,12 +39,9 @@ static_assert(sizeof(Struct_1401893c0_e) == 0x10, "Struct_1401893c0_e layout");
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstsz, const void* src, unsigned long long srcsz);  // 14010c240
 extern "C" void SmallArray16_AllocateBuffer(void* hdr);  // 14018feb0
@@ -88,10 +85,7 @@ void ExtraMissingLinkedRefIDs::Append(BGSKeyword* elemA /* src: GUESS (medium) *
         if (hi != 0) {
             size = ~0ull;  // saturate on overflow
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);  // src: GUESS (medium) newly allocated buffer
+        char* buf = (char*)MemoryManager::Instance().Allocate(size, 0, 0);  // src: GUESS (medium) newly allocated buffer
         crt_memset(buf, 0, (unsigned long long)newc * 0x10);
 
         unsigned long long inl[2] = {oldHdr0, oldHdr1};  // src: GUESS (medium) copy of inline elements

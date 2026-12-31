@@ -39,8 +39,6 @@ struct Struct_1409cae60_self {
 static_assert(sizeof(Struct_1409cae60_self) == 0x28, "Struct_1409cae60_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void EmptyFunction_cb900(void* entry /* src: GUESS (low) */, void* sub /* src: GUESS (low) */);  // 1409cb900
 extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */);  // 1415a743c
@@ -74,9 +72,7 @@ extern "C" void sub_1409cae60(Struct_1409cae60_self* self /* src: GUESS (medium)
             entry = (Struct_1409cae60_entry*)self->entries;
         }
         // one-time MemoryManager init guard
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(unsigned long long*)&self->capacity = 0;
         self->entries = 0;
         self->goodIndex = 0;

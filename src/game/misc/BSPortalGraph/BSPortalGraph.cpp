@@ -417,8 +417,7 @@ struct OccluderItem_140fd9eb0 {
     void* item;                    // 10
     OccluderItem_140fd9eb0() : prev(nullptr) {}
     static void* operator new(size_t) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        return MemoryManager::Instance().Allocate(0x18, 0, 0);
     }
 };
 }

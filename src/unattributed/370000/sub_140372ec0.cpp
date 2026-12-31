@@ -43,7 +43,6 @@ static_assert(sizeof(Struct_140372ec0_cameraObj) == 0xA0, "Struct_140372ec0_came
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
 extern "C" float* NiMatrix3_times(const void* A, void* out, const void* B);  // 1401d6580
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" BSOcclusionPlane* BSOcclusionPlane_ctor_e8640(BSOcclusionPlane* self, void* a2, void* a3, void* a4);  // 140fe8640
 extern "C" void BSPortalGraph_AddOccluder(BSPortalGraph* self, BSOcclusionShape* data);  // 140fd9eb0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
@@ -53,8 +52,6 @@ extern "C" SceneGraph* DAT_143230740;
 extern "C" __m128 DAT_141844d70;
 extern "C" __m128 DAT_141844d50;
 extern "C" float DAT_141b5be28;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -70,9 +67,7 @@ struct RefObj {
     char pad[0x108];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t) noexcept {
         operator_delete_sized((__int64)p);

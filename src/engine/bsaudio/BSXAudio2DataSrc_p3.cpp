@@ -35,8 +35,6 @@ extern "C" void* vtbl_141a216b0[];
 extern "C" uint32_t DAT_143273b38;
 extern "C" char DAT_141a216b0[];
 extern "C" char DAT_141a216a0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 
 // sub_140cdb520  name: BSXAudio2DataSrc::BSXAudio2DataSrc  // src: FO4_PDB (BSXAudio2DataSrc::BSXAudio2DataSrc, confidence: high; stands at the same place in 3 paired functions; 3 neighbours of the same source file paired; size 0.64; callees same 0, other 2)
@@ -102,20 +100,14 @@ void BSXAudio2DataSrc::Destruct() {
         } else {
             char* mem = (char*)(void*)this->asyncBufferPacketBuffer;  // src: GUESS (low)
             if (mem) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(mem, false);
+                MemoryManager::Instance().Deallocate(mem, false);
             } else {
                 mem = (char*)this->audioData;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(mem, false);
+                MemoryManager::Instance().Deallocate(mem, false);
             }
         }
         char* lastMem = (char*)this->decodedPacketCumulativeBytes;  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(lastMem, false);
+        MemoryManager::Instance().Deallocate(lastMem, false);
         --(*(int*)&g_BSXAudio2DataSrc_count);
         *tlsSlot = savedSlot;
         *((void**)this) = BSAudioDataSrc_BSXAudio2DataSrc_vftable;

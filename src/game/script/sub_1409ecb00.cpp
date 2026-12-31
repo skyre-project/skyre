@@ -38,8 +38,6 @@ static_assert(sizeof(Struct_1409ecb00_self) == 0x28, "Struct_1409ecb00_self layo
 }
 
 extern "C" void EmptyFunction_bb600(void*, void*);  // 1409bb600
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 struct EhScope {
@@ -65,9 +63,7 @@ extern "C" void sub_1409ecb00(Struct_1409ecb00_self* self) {
             } while (count);
             records = (Struct_1409ecb00_records*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(records, false);
+        MemoryManager::Instance().Deallocate(records, false);
         *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->good = 0;

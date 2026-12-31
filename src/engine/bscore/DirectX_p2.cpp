@@ -109,20 +109,15 @@ struct Struct_141030bb0_dst {
 };
 static_assert(sizeof(Struct_141030bb0_dst) == 0x30, "Struct_141030bb0_dst layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool DirectX_LoadScanline(void* p, unsigned long long a, const void* b, unsigned long long c, int d);  // 14102c9d0
 extern "C" void DirectX_ConvertScanline(void* p, unsigned long long a, unsigned b, unsigned c, int d);  // 141030120
 extern "C" bool DirectX_StoreScanline(void* p, unsigned long long a, int b, const void* c, unsigned long long d);  // 14102e270
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct MMRel {
     void* p;
     ~MMRel() {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, true);
+            MemoryManager::Instance().Deallocate(p, true);
         }
     }
 };
@@ -487,9 +482,7 @@ unsigned int DirectX::ConvertSurface(Struct_14102bc90* self /* src: GUESS (mediu
     // releases the scratch buffer on every return path
     MMRel guard;  // src: GUESS (low)
     allocSize = 0x10ULL * *(unsigned long long*)self;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0x10u, true);
+    buf = (char*)MemoryManager::Instance().Allocate(allocSize, 0x10u, true);
     guard.p = buf;
     if (!buf)
         return 0x8007000E;

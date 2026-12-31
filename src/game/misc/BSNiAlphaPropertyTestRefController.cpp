@@ -31,10 +31,7 @@ static_assert(sizeof(Struct_14157cb60_node) == 0x10, "Struct_14157cb60_node layo
 // Opaque_14157c870_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14157c870_extra;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b4db20[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiFloatInterpController_CopyMembers();  // 140f97ed0
 namespace {
 struct TagScope {
@@ -69,9 +66,7 @@ BSNiAlphaPropertyTestRefController* BSNiAlphaPropertyTestRefController::CreateCl
     SKD_FN(14157c870);
     int* tagSlot = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (high)
     TagScope tag(tagSlot, 0x3d);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiFloatInterpController* allocated = (NiFloatInterpController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    NiFloatInterpController* allocated = (NiFloatInterpController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (allocated) {
         allocated->Construct();  // src: GUESS (low)
         *(void**)allocated = BSNiAlphaPropertyTestRefController_vftable;
@@ -182,9 +177,7 @@ NiSingleInterpController* BSNiAlphaPropertyTestRefController::CreateObject() {
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS array base (retail: mov rax,gs:[0x58]; blk = [rax+idx*8])
     int* slot = (int*)(*(char**)(tls + (unsigned)(*(volatile int*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium)
     TagScope_14157c9a0 tag(slot, 0x3D);  // src: GUESS (medium) RAII tag set for the allocation
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSNiAlphaPropertyTestRefController* block = (BSNiAlphaPropertyTestRefController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (high) raw allocation, 0x50 bytes
+    BSNiAlphaPropertyTestRefController* block = (BSNiAlphaPropertyTestRefController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (high) raw allocation, 0x50 bytes
     BSNiAlphaPropertyTestRefController* result = block;  // src: GUESS (high) return value
     if (block) {
         block->Construct();

@@ -27,12 +27,9 @@ struct EmptyCollection {
 };
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431a5730;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned) throw(...);  // 140cde250
 
 extern "C" __declspec(thread) unsigned tls_memContext;
 
@@ -46,9 +43,7 @@ struct MemoryTagScope {
 
 extern "C" void* sub_1402963c0() throw(...) {
     MemoryTagScope tag(0x59);  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(BGSLoadedReferenceCollection), 0, false);  // src: GUESS (high)
+    void* memory = MemoryManager::Instance().Allocate(sizeof(BGSLoadedReferenceCollection), 0, false);  // src: GUESS (high)
     BGSLoadedReferenceCollection* collection = memory ? (BGSLoadedReferenceCollection*)new (memory) EmptyCollection : nullptr;  // src: GUESS (high)
     pLoadedReferenceCollection = collection;
     return collection;

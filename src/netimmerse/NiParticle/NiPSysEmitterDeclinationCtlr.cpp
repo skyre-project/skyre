@@ -67,12 +67,9 @@ struct Struct_140fade20_item {
 static_assert(sizeof(Struct_140fade20_item) == 0x18, "Struct_140fade20_item layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a63050[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 namespace {
@@ -103,9 +100,7 @@ struct TagScope_140fadd10 {
 void** NiPSysEmitterDeclinationCtlr::CreateClone(NiCloningProcess* initArg /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fadbe0);
     TagScope g(&tls_memContext, 0x42);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** alloc = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium)
+    void** alloc = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (alloc) {
         ::NiPSysModifierFloatCtlr_ctor(alloc);
@@ -194,9 +189,7 @@ NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::CreateObject() {
     // restores the previous tag when the scope ends
     TagScope_140fadd10 tagGuard(tagSlot, 0x42);  // src: GUESS (medium)
     NiPSysEmitterDeclinationCtlr* result;  // src: GUESS (medium) [retyped result -> NiPSysEmitterDeclinationCtlr: GUESS (confidence: low), read off the code]
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysEmitterDeclinationCtlr* mem = (NiPSysEmitterDeclinationCtlr*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60ull, 0u, false);  // src: GUESS (high)
+    NiPSysEmitterDeclinationCtlr* mem = (NiPSysEmitterDeclinationCtlr*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (high)
     result = mem;
     if (mem) {
         mem->Construct();

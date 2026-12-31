@@ -536,10 +536,7 @@ struct TagScope {
 extern "C" char IsDynamicMotionType(int* p);  // 14105a590
 extern "C" float bhkRigidBody_GetInverseMass(void* p);  // 140b4f4b0
 extern "C" float DAT_1433376d0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143336e28;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkCharacterController_SetShapes(char* self, const char* desc);  // 141067540
 extern "C" void* bhkQuadOrientationController_ctor(void* p);  // 1410c9c50
 namespace {
@@ -552,9 +549,7 @@ struct TagScope_141067390 {
 struct SubObj {
     char pad[0x60];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0x10, true);
+        return MemoryManager::Instance().Allocate(s, 0x10, true);
     }
     static void operator delete(void*, size_t) {}
     __forceinline SubObj() { bhkQuadOrientationController_ctor(this); }

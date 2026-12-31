@@ -107,9 +107,6 @@ struct MemoryManager;
 struct Opaque_140fbd180_subBuf;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a675c0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiPSysData* NiPSysData_ctor(NiPSysData* self);
 // 140fab530
 namespace {
@@ -149,10 +146,7 @@ struct BSStripPSysData_140fbd180 {
     unsigned char padBF;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*) {}
@@ -453,10 +447,8 @@ BSStripPSysData* BSStripPSysData::CreateObject() {
     SKD_FN(140fbd880);
     try {
         TagScope_140fbd880 scope(0x42);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // BSStripPSysData object, 0xc0 bytes
-        BSStripPSysData* strip = (BSStripPSysData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xc0, 0, false);  // src: GUESS (medium)
+        BSStripPSysData* strip = (BSStripPSysData*)MemoryManager::Instance().Allocate(0xc0, 0, false);  // src: GUESS (medium)
         if (strip) {
             strip->NiPSysData::Construct();  // src: GUESS (low)
             *(void**)strip = BSStripPSysData_vftable;

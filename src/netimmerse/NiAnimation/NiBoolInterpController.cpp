@@ -21,10 +21,7 @@ struct Struct_140f98840_rtti {
 };
 static_assert(sizeof(Struct_140f98840_rtti) == 0x10, "Struct_140f98840_rtti layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long NiBoolInterpolator_ctor_75ae0(NiBoolInterpolator* self, unsigned char b);  // 140f75ae0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331eda8[];
 extern "C" long long NiBoolInterpolator_SetPoseValue(void* a, char b);  // 140f75c00
 extern "C" char DAT_141a5e938[];
@@ -36,9 +33,7 @@ NiInterpolator* NiBoolInterpController::CreatePoseInterpolator(uint16_t index) {
     SKD_FN(140f987c0);
     unsigned char bValue /* name src: FO4_PDB */;  // name was: poseFlag (GUESS low) (byte out-param of vf3D)
     ((void (*)(char*, unsigned char*))(*(const NiBoolInterpController_vtbl**)this)->GetTargetBoolValue)((char*)this, &bValue);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBoolInterpolator* interp = (NiBoolInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation sized for NiBoolInterpolator)
+    NiBoolInterpolator* interp = (NiBoolInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation sized for NiBoolInterpolator)
     if (interp)
         return (NiInterpolator*)(NiBoolInterpolator_ctor_75ae0(interp, bValue));
     return nullptr;
@@ -77,9 +72,7 @@ void NiBoolInterpController::SynchronizePoseInterpolator(NiInterpolator* obj /* 
 namespace {
 // a new NiBlendBoolInterpolator from the game heap; the block is given back if the constructor throws
 __forceinline NiBlendBoolInterpolator* NewBlend_140f72bc0(bool managerControlled, float weightThreshold, unsigned char arraySize) {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     struct FreeOnThrow {
         void* block;
         ~FreeOnThrow() {

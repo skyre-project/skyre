@@ -150,14 +150,11 @@ static_assert(sizeof(Struct_1408b3f80_state) == 0x40, "Struct_1408b3f80_state la
 }
 extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" float DAT_1420a2b18;
 extern "C" float DAT_1420a2b00;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(int* src, long long* out);  // 1402676c0
 extern "C" long long MagicSystem_GetMagicCastingSource(long long node);  // 1401536e0
 extern "C" TESForm* MagicItem_GetAVEffect(long long a);  // 140150aa0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 // 140cde250
 template <class R, class... A>
 static __forceinline R vcall(void* o, int off, A... a) {
@@ -780,9 +777,7 @@ long long* CombatBehaviorContextMagic::Construct_1408b3f80(CombatInventoryItemMa
     } else {
         return combat;  // src: GUESS (low)
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatProjectileAimController* stateObj = (CombatProjectileAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD0, 0, 0);  // src: GUESS (medium)
+    CombatProjectileAimController* stateObj = (CombatProjectileAimController*)MemoryManager::Instance().Allocate(0xD0, 0, 0);  // src: GUESS (medium)
     if (stateObj) {
         // retail +0x17f: rcx = thread (TLS +0x6A0); rdx = [rcx+0x158]; rdi = [rdx+0x20] = the combat controller
         // (2026-11-17: one dereference too many here -> a garbage controller -> c0000005 in sub_140562800 <- sub_140809ee0)

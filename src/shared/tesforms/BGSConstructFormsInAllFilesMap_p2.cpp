@@ -42,15 +42,12 @@ struct Struct_1401fb790_node {
 static_assert(sizeof(Struct_1401fb790_node) == 0x48, "Struct_1401fb790_node layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420791fc[];
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);
 extern "C" void BGSConstructFormsInFileMap_AddForm(void* bucket, TESForm* form, int a3);
 struct MemoryManager;
 struct TESForm;
 extern "C" bool BSScatterTable_InsertOrAssign(void* map, const void* key, const void* val, void* a4);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
 // 140ce25f0
 namespace {
@@ -101,8 +98,7 @@ void BGSConstructFormsInAllFilesMap::AddForm(TESFaction* form /* src: GUESS (hig
     }
     {
         TagScope scope(0x59);  // src: GUESS (medium) (RAII alloc tag 0x59 for the bucket allocation)
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        node = (Struct_1401fb790_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
+        node = (Struct_1401fb790_node*)MemoryManager::Instance().Allocate(0x48, 0, false);
         u.node = (unsigned long long)node;
         if (node) {
             (*(unsigned long long*)&node->capacity) = 0;

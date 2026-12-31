@@ -37,8 +37,6 @@ static_assert(sizeof(Struct_1409ecbc0_self) == 0x28, "Struct_1409ecbc0_self layo
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void EmptyFunction_f1910(void*, void*);  // 1409f1910
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1409ecbc0(Struct_1409ecbc0_self* self /* src: GUESS (high) */) {
     char* elementBase = (char*)self->elementBase;  // src: GUESS (medium) (array base at +0x20)
@@ -63,9 +61,7 @@ extern "C" void sub_1409ecbc0(Struct_1409ecbc0_self* self /* src: GUESS (high) *
             elementBase = (char*)self->elementBase;
         }
         // One-time init guard before releasing the block.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(elementBase, false);
+        MemoryManager::Instance().Deallocate(elementBase, false);
         *(unsigned long long*)&self->remainingCount = 0;
         self->elementBase = 0;
         self->lastFreeIndex = 0;

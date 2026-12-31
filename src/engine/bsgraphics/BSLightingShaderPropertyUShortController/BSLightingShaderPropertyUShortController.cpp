@@ -40,10 +40,7 @@ extern "C" long long NiFloatInterpController_SaveBinary(NiFloatInterpController*
 extern "C" char DAT_141b4d098[];
 extern "C" char DAT_1433d49d8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141b4d098[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiFloatInterpController_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 140f97ed0
 extern "C" void* NiFloatInterpController_ctor(void* self);  // 140f980c0
 // 1415a743c
@@ -66,9 +63,7 @@ struct ControllerClone {
     unsigned pad54;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) { ((void (*)(void* p, size_t size))operator_delete_sized)(p, size); }
 
@@ -197,9 +192,7 @@ BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortControll
     SKD_FN(14157b2e0);
     TagScope_14157b2e0 tag(0x3D);
     BSLightingShaderPropertyUShortController* obj;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSLightingShaderPropertyUShortController* alloc = (BSLightingShaderPropertyUShortController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58u, 0, 0);  // src: GUESS (high)
+    BSLightingShaderPropertyUShortController* alloc = (BSLightingShaderPropertyUShortController*)MemoryManager::Instance().Allocate(0x58u, 0, 0);  // src: GUESS (high)
     obj = alloc;
     if (alloc) {
         // runs NiFloatInterpController::NiFloatInterpController on the new block
@@ -234,9 +227,7 @@ BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortControll
     BSLightingShaderPropertyUShortController* result;  // src: GUESS (high)
     {
         TagScope_14157b470 g(tagSlot, 0x3d);
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BSLightingShaderPropertyUShortController* alloc = (BSLightingShaderPropertyUShortController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        BSLightingShaderPropertyUShortController* alloc = (BSLightingShaderPropertyUShortController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         result = alloc;
         if (alloc) {
             alloc->NiFloatInterpController::Construct();

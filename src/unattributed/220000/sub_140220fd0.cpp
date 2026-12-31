@@ -25,12 +25,9 @@ struct Struct_140220fd0_self {
 };
 static_assert(sizeof(Struct_140220fd0_self) == 0x28, "Struct_140220fd0_self layout");
 }
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void PointerTable_SetSlot(char* list /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */);  // 140221580
 
 extern "C" char sub_140220fd0(Struct_140220fd0_self* self /* src: GUESS (low) */, int key /* src: GUESS (medium) */, s64 value /* src: GUESS (medium) */) {
@@ -48,9 +45,7 @@ extern "C" char sub_140220fd0(Struct_140220fd0_self* self /* src: GUESS (low) */
     }
     if (matchIndex == 0xFFFFFFFF) {
         // lazily initialise the memory manager's once-guard before allocating
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140220fd0_entry* record = (Struct_140220fd0_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+        Struct_140220fd0_entry* record = (Struct_140220fd0_entry*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
         Struct_140220fd0_entry* recordOut = record;  // src: GUESS (low)
         if (record) {
             record->key = key;

@@ -13,11 +13,8 @@
 struct MemoryManager;
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418fcc48[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct TagScope {
@@ -35,9 +32,7 @@ extern "C" void* sub_1405e69d0(TESObjectREFR* initArg0 /* src: GUESS (low) */, M
     // per-thread slot; TagScope sets 0x5F here and restores it on return
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (low) RAII guard for the TLS tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TelekinesisEffect* effect = (TelekinesisEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);  // src: GUESS (medium) new TelekinesisEffect instance
+    TelekinesisEffect* effect = (TelekinesisEffect*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium) new TelekinesisEffect instance
     if (effect) {
         effect->Construct(initArg0, initArg1, (void*)initArg2);  // src: GUESS (low)
         *(void**)effect = TelekinesisEffect_vftable;  // vtable

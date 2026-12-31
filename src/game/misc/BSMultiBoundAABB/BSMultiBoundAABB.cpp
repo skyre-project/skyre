@@ -52,7 +52,6 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 struct MemoryManager;
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSIOStreamTraits_Read(char* s, void* a, unsigned b);  // 140fe45a0
 extern "C" char DAT_1418000e0[];
 extern "C" void* DAT_14331d7c0;
@@ -109,9 +108,7 @@ namespace {
 struct Obj {
     char d[0x40];
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, unsigned long long n) { operator_delete_sized(p, n); }
     Obj() { BSMultiBoundAABB_ctor_cea20((BSMultiBoundAABB*)this); }
@@ -142,9 +139,7 @@ NiObject* BSMultiBoundAABB::CreateClone(void* cloning) {
     SKD_FN(140fce760);
     BSMultiBoundAABB* clone;  // src: GUESS (medium)
     BSMultiBoundAABB* mem;  // src: GUESS (low)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    mem = (BSMultiBoundAABB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    mem = (BSMultiBoundAABB*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (mem)
         clone = mem->Construct_140fcea20();  // src: GUESS (low)
     else
@@ -423,9 +418,7 @@ float BSMultiBoundAABB::GetLength() {
 BSMultiBoundAABB* BSMultiBoundAABB::CreateObject() {
     SKD_FN(140fce9b0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BSMultiBoundAABB* mem = (BSMultiBoundAABB*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+        BSMultiBoundAABB* mem = (BSMultiBoundAABB*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
         if (mem)
             return mem->Construct_140fcea20();
         return nullptr;

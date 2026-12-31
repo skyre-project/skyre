@@ -34,8 +34,6 @@ struct VObj;
 extern "C" char DAT_1419a7f48[];
 extern "C" char DAT_1419ab068[];
 extern "C" char DAT_1419ab088[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" bool TESContainer_ContainerCanHoldForm(TESForm* self);  // 1401e0c50
@@ -46,7 +44,6 @@ struct BSScript__IVirtualMachine;
 struct MemoryManager;
 struct TESForm;
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct Slot {
@@ -69,9 +66,7 @@ extern "C" char sub_140a44bb0(volatile int* owner /* src: GUESS (low) */, unsign
         goto tail;
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a44bb0_item* item = (Struct_140a44bb0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) allocated queue item
+        Struct_140a44bb0_item* item = (Struct_140a44bb0_item*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) allocated queue item
         if (item) {
             int formId = form->formID;  // src: GUESS (medium) form ID copied into item
             int tmpKey;  // src: GUESS (low)

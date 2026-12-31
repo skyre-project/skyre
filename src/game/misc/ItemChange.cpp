@@ -56,8 +56,7 @@ extern "C" void ExtraDataList_SetOwnership(ExtraDataList* p, TESForm* item);  //
 extern "C" void ExtraDataList_dtor_c6f30(void* node, int flag);  // 1401c6f30
 namespace {
 __forceinline void* mmAlloc(unsigned long long sz) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+    return MemoryManager::Instance().Allocate(sz, 0, 0);
 }
 }
 namespace {

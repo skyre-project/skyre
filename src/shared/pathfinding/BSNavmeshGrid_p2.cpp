@@ -20,7 +20,6 @@ struct Struct_1411ddaa0_raw {
 };
 static_assert(sizeof(Struct_1411ddaa0_raw) == 0x10, "Struct_1411ddaa0_raw layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -28,8 +27,6 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void BSTArray_dtor_de8a0(void* p);  // 1411de8a0
 extern "C" void BSTArray_ctor_de870(void* p);  // 1411de870
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 typedef void (*VisFn)(void*, void*);
 __forceinline void vcall(void* obj, int idx, void* p /* src: GUESS (medium) visit payload */) {
@@ -72,9 +69,7 @@ void BSNavmeshGrid::Read(PathingStreamMasterFileRead* visitor /* src: GUESS (med
         unsigned long long allocSize = bytes + 8;  // src: GUESS (medium) size including count header
         if (allocSize < bytes) allocSize = ~0ULL;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1411ddaa0_raw* raw = (Struct_1411ddaa0_raw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) raw allocation
+        Struct_1411ddaa0_raw* raw = (Struct_1411ddaa0_raw*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw allocation
         char* newElems;  // src: GUESS (medium) new element table base
         if (raw) {
             raw->count = remaining;
@@ -165,9 +160,7 @@ void BSNavmeshGrid::CopyTo(void* dstHeader__p) {
     if (allocSize < bytes)
         allocSize = 0xFFFFFFFFFFFFFFFFULL;
 
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    unsigned long long* rawBlock = (unsigned long long*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) MemoryManager allocation
+    unsigned long long* rawBlock = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) MemoryManager allocation
     char* newArray;  // src: GUESS (low)
     if (rawBlock) {
         *rawBlock = count;

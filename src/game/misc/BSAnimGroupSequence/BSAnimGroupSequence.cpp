@@ -137,8 +137,6 @@ struct Struct_14021fea0_src {
 };
 static_assert(sizeof(Struct_14021fea0_src) == 0xC0, "Struct_14021fea0_src layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long NiControllerSequence_CreateSequenceFromFile_55750(const NiStream* a1, unsigned int a2, void* out);  // 140f55750
 struct MemoryManager;
 struct NiStream;
@@ -176,7 +174,6 @@ struct Struct_140220120_initBlob {
 };
 static_assert(sizeof(Struct_140220120_initBlob) == 0x78, "Struct_140220120_initBlob layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_14021ff10  name: BSAnimGroupSequence::BSAnimGroupSequence  // src: LE_MAP (??0BSAnimGroupSequence@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 13.1, 2.1 above the next one)
 // sub_14021ff10 -- BSAnimGroupSequence ctor.
@@ -553,9 +550,7 @@ long long BSAnimGroupSequence::Create_140220120(char* srcName /* src: GUESS (low
     NiStream* srcMgr /* src: GUESS (low) */ = (NiStream*)this;
     NiControllerSequence* srcSeq = 0;  // src: GUESS (medium) resolved source sequence
     NiControllerSequence_CreateSequenceFromFile_55750(srcMgr, (unsigned int)srcName, &srcSeq);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSAnimGroupSequence* newSeq = (BSAnimGroupSequence*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC0, 0, 0);  // src: GUESS (low)
+    BSAnimGroupSequence* newSeq = (BSAnimGroupSequence*)MemoryManager::Instance().Allocate(0xC0, 0, 0);  // src: GUESS (low)
     long long ret = (long long)newSeq;
     if (newSeq) {
         NiControllerSequence* src = (NiControllerSequence*)srcSeq;  // src: GUESS (low)

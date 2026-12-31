@@ -116,10 +116,7 @@ struct Struct_140ef4f50_entry {
 };
 static_assert(sizeof(Struct_140ef4f50_entry) == 0x70, "Struct_140ef4f50_entry layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct BSStringPool__Entry;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -158,10 +155,7 @@ struct Elem {
     }
 
     static void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete[](void* p, size_t size) noexcept { operator_delete_sized(p, (unsigned int)size); }
@@ -499,9 +493,7 @@ NiNode* BSFlattenedBoneTree::GetOrCreateBoneNode(int recordIndex /* src: GUESS (
     NiNode* existingObj = (NiNode*)record->boneNode;  // src: GUESS (medium) (cached bone object, if already created)
     if (existingObj || !createIfMissing) return (NiNode*)existingObj;
     NiNode* parentNode = (NiNode*)this->GetOrCreateBoneNode((int)record->parentIndex, true);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiNode* memory = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);  // src: GUESS (medium)
+    NiNode* memory = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (medium)
     NiNode* boneObj;  // src: GUESS (medium)
     if (memory)
         boneObj = (NiNode*)NiNode_Ctor((Node*)memory, 0);  // src: GUESS (low)
@@ -662,9 +654,7 @@ void BSFlattenedBoneTree::ReleaseEntries() {
                 } while (remaining);
                 entries = (Struct_140ef54c0_entries*)this->extra;
             }
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate((char*)entries, false);
+            MemoryManager::Instance().Deallocate((char*)entries, false);
             *(unsigned long long*)&((Struct_140ef54c0_this*)this)->count = 0;
             this->extra = 0;
             *(uint32_t*)&this->unk0C = 0;

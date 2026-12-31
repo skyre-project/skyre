@@ -16,8 +16,6 @@ struct TagScope {
 };
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BSScript__Object;
@@ -25,7 +23,6 @@ struct BSScript__ObjectTypeInfo;
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* p);  // 14148eeb0
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
@@ -48,9 +45,7 @@ extern "C" bool sub_1414bd4f0(BSScript__Internal__VirtualMachine* self /* src: G
     bool ok = (*(bool (**)(void*, long long, void*))(*(long long*)self + 0x48))(self, query, &handle);
     if (ok) {
         unsigned long long count = (unsigned)BSScript_ObjectTypeInfo_GetVariableCount((char*)handle);  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScriptObjectHandleEntry* mem = (ScriptObjectHandleEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ull * (count + 3), 0, false);  // src: GUESS (low)
+        ScriptObjectHandleEntry* mem = (ScriptObjectHandleEntry*)MemoryManager::Instance().Allocate(0x10ull * (count + 3), 0, false);  // src: GUESS (low)
         if (mem)
             newRef = (long long)BSScript_Object_ctor(mem, &handle, (void*)((long long*)self)[0x12], 0);
         long long prevRef = (long long)*outRef;  // src: GUESS (medium)

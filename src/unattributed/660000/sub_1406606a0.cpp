@@ -35,8 +35,6 @@ struct Struct_1406606a0_head {
 static_assert(sizeof(Struct_1406606a0_head) == 0x10, "Struct_1406606a0_head layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUESS (medium) */) {
     Struct_1406606a0_head* head = (Struct_1406606a0_head*)list_slot->head;  // src: GUESS (medium)
@@ -47,9 +45,8 @@ extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUES
             // walk the ring, freeing each node; the head slot is re-read every pass
             do {
                 next = (void**)*cur;
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 try {
-                    MemoryManager_Instance_cbuffer.Deallocate(cur, false);
+                    MemoryManager::Instance().Deallocate(cur, false);
                 } catch (...) { throw; }
                 cur = next;
                 head = (Struct_1406606a0_head*)list_slot->head;
@@ -59,9 +56,8 @@ extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUES
         *(void**)list_slot->head = list_slot->head;
         Struct_1406606a0_last* last = list_slot->head;  // src: GUESS (medium)
         if (last) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             try {
-                MemoryManager_Instance_cbuffer.Deallocate(last, false);
+                MemoryManager::Instance().Deallocate(last, false);
             } catch (...) { throw; }
             list_slot->head = 0;
         }

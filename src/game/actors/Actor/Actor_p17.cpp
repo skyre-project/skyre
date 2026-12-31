@@ -331,9 +331,7 @@ struct RefGuard {
 struct AllocObj {
     char pad[0x140];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AllocObj() {
@@ -1443,8 +1441,7 @@ void Actor::StartFurnitureScaleAnim(float magnitude /* src: GUESS (medium) */) {
     if (owner) {
         BSSimpleScaleController* effect = (BSSimpleScaleController*)owner->GetController(BSSimpleScaleController_ms_RTTI);  // src: GUESS (medium)
         if (effect == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            BSSimpleScaleController* newObj = (BSSimpleScaleController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+            BSSimpleScaleController* newObj = (BSSimpleScaleController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
             if (newObj == 0)
                 effect = 0;
             else

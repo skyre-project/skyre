@@ -16,8 +16,6 @@ extern "C" char DAT_141a899b8[];
 extern "C" char DAT_141865b90[];
 extern "C" char DAT_1419ba510[];
 extern "C" char DAT_141820b98[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_1410998c0  name: bhkCharRigidBodyControllerCinfo::bhkCharRigidBodyControllerCinfo  // src: LE_MAP (??0bhkCharRigidBodyControllerCinfo@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -68,9 +66,7 @@ namespace {
 // what `delete` does with the block: the one-time memory manager init, then Deallocate(block, aligned)
 struct DeleteBlock_14109c280 {
     static void operator delete(void* block) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, true);  // src: GUESS (low)
+        MemoryManager::Instance().Deallocate(block, true);  // src: GUESS (low)
     }
 };
 }

@@ -14,10 +14,7 @@
 #include "global_names.h"  // global names
 using u64 = uint64_t;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a83b28[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* self, void* data);  // 141082fb0
 extern "C" void hkNiTriStripsShape_CopyShapeData(void* shape, void* data);  // 141084920
 namespace {
@@ -45,10 +42,7 @@ struct ShapeDataBlock {
     uint64_t scaleZAndW;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         return heap->Allocate(sz, 0x10);
     }
     static void operator delete(void*) noexcept {}
@@ -121,9 +115,7 @@ void bhkNiTriStripsShape::FreeSerializableData(char releaseArray /* src: GUESS (
                 CRT_EHVectorDestructorIterator(arr, 0x10, *(unsigned long long*)header, NiPointer_dtor_f84d0);
                 operator_delete_array_sized(header, 0x10ULL * *(unsigned long long*)header + 8);
             }
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (high)
             heap->Deallocate((unsigned long long)ser);
             this->serializable = nullptr;
         }

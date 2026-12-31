@@ -2,8 +2,6 @@
 // Walks a0 slots of 16 bytes starting at index a2, frees each non-null pointer via the MM singleton, and zeroes the slot.
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14010f570(char* table /* src: GUESS (medium) */, unsigned int firstIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
   if (count) {
@@ -12,9 +10,7 @@ extern "C" void sub_14010f570(char* table /* src: GUESS (medium) */, unsigned in
     do {
       void* v = *(void**)p;
       if (v) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-          MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(v, 0);
+        MemoryManager::Instance().Deallocate(v, 0);
       }
       *(void**)p = 0;
       p += 16;

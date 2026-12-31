@@ -194,14 +194,11 @@ extern "C" void* bhkBvTreeShape_dtor_8a0a0(bhkBvTreeShape* self, long long a2); 
 extern "C" char DAT_141a8d9c0[];
 extern "C" int DAT_143338908;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141826ec8[];
 extern "C" char vtbl_141865eb0[];
 extern "C" char vtbl_141a8d9c0[];
 extern "C" int DAT_143337858;
 extern "C" int DAT_143337990;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -221,9 +218,7 @@ struct MoppShape {
     uint32_t pad24;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -243,7 +238,6 @@ struct MoppShape {
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" long long bhkBvTreeShape_CopyMembers(bhkBvTreeShape* shape /* src: GUESS (medium) */, bhkMoppBvTreeShape* childIndex /* src: GUESS (low) */, char* child /* src: GUESS (low) */);  // 14108a0e0
 typedef uint64_t u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long bhkBvTreeShape_CopyCinfo(bhkRefObject* shape /* src: GUESS (medium) */, void* info /* src: GUESS (medium) */);  // 14108a330
 namespace {
 struct TagScope_1410b2b60 {
@@ -510,9 +504,7 @@ bhkSerializable* bhkMoppBvTreeShape::GetOrCreateMoppInfo(bool* isNewInfo /* src:
     bhkSerializable* existing = this->serializable;  // src: GUESS (medium)
     *isNewInfo = (existing == nullptr);
     if (!existing) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         Struct_14108a330* block = (Struct_14108a330*)heap->Allocate(0x20, 0x10);  // src: GUESS (medium)
         (*(unsigned int*)block) = 0;
         block->unk08 = 0;
@@ -557,9 +549,7 @@ void bhkMoppBvTreeShape::KillCinfo(bool freeBlock /* src: GUESS (high) */) {
     AllocTagScope1410b2cb0 tag(0x39);
     if (freeBlock && this->serializable) {
         void* object = this->serializable;
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)object);
+        MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)object);
         this->serializable = 0;
     }
 }
@@ -787,10 +777,8 @@ void bhkMoppBvTreeShape::Destruct_1402b4e20() {
 bhkMoppBvTreeShape* bhkMoppBvTreeShape::Create() {
     SKD_FN(1410b2780);
     TagScope_1410b2780 tag;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // raw allocation of 0x28 bytes from the memory manager, before construction
-    bhkRefObject* rawMem = (bhkRefObject*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28ull, 0u, false);  // src: GUESS (medium)
+    bhkRefObject* rawMem = (bhkRefObject*)MemoryManager::Instance().Allocate(0x28ull, 0u, false);  // src: GUESS (medium)
     bhkMoppBvTreeShape* obj = (bhkMoppBvTreeShape*)rawMem;  // src: GUESS (medium)
     if (rawMem) {
         rawMem->Construct();
@@ -819,9 +807,7 @@ struct AllocTagScope1410b32d0 {
 struct NewObject1410b32d0 {
     unsigned char unk00[0x28];
     static void* operator new(unsigned long long size) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
     NewObject1410b32d0() {

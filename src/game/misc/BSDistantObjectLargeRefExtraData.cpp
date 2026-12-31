@@ -13,11 +13,8 @@ extern "C" char DAT_141a711f8[];
 extern "C" char DAT_14332e468[];
 extern "C" char DAT_141a4ce38[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331d820[];
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140ef9b50
 typedef void (*Fn2)(void*, const void*);
 
@@ -74,9 +71,7 @@ BSDistantObjectLargeRefExtraData* BSDistantObjectLargeRefExtraData::Create() {
     BSDistantObjectLargeRefExtraData* obj;  // src: GUESS (medium) allocated 0x20-byte object, null on failure
     try {
         // one-time init guard for the MM singleton
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        obj = (BSDistantObjectLargeRefExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+        obj = (BSDistantObjectLargeRefExtraData*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
         if (obj) {
             // base NiExtraData constructor (sub_140ef9a70)
             obj->Construct_140ef9a70();  // src: GUESS (low)
@@ -102,9 +97,7 @@ BSDistantObjectLargeRefExtraData* BSDistantObjectLargeRefExtraData::Create_140ff
     BSDistantObjectLargeRefExtraData* object = 0;  // src: GUESS (medium)
     try {
         // Run MM one-time init unless the singleton is already ready (state 2).
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSDistantObjectLargeRefExtraData* mem = (BSDistantObjectLargeRefExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        BSDistantObjectLargeRefExtraData* mem = (BSDistantObjectLargeRefExtraData*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         object = mem;
         if (mem) {
             mem->Construct_140ef9a70();

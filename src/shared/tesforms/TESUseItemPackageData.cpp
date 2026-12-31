@@ -17,11 +17,8 @@ extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, v
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char desc_1420f9430[];
 extern "C" char desc_1420f9608[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char PackageLocation_Compare(void*, void*);  // 1404a39f0
 extern "C" char DAT_1420f9430[];
 extern "C" char DAT_1420f9608[];
@@ -55,9 +52,7 @@ void* TESUseItemPackageData::Copy(char* package /* src: GUESS (medium) */) {
             this->searchLocation = nullptr;
         }
         if (packageData->searchLocation) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1404a13e0_block* block = (Opaque_1404a13e0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            Opaque_1404a13e0_block* block = (Opaque_1404a13e0_block*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             if (block)
                 newData = (PackageLocation*)PackageLocation_ctor_a3370((char*)block);
             this->searchLocation = newData;
@@ -108,9 +103,7 @@ void TESUseItemPackageData::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (mediu
         char bhasLocation /* name src: FO4_PDB */ = 0;  // name was: flag (GUESS high)
         buf->LoadDataEndian(&bhasLocation, 1);
         if (bhasLocation) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            Opaque_1404a15a0_object* object = (Opaque_1404a15a0_object*)(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0));  // src: GUESS (medium)
+            Opaque_1404a15a0_object* object = (Opaque_1404a15a0_object*)(MemoryManager::Instance().Allocate(0x18, 0, 0));  // src: GUESS (medium)
             void* volatile keepAlive = object;  // src: GUESS (low)
             if (object)
                 object = (Opaque_1404a15a0_object*)(PackageLocation_ctor_a3370((char*)object));

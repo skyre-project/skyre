@@ -193,15 +193,12 @@ extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
 extern "C" void sub_140449bb0(char* self, TESFile* stream);
 extern "C" char* BGSAttackData_ctor(BGSAttackData* self);  // 140449d80
 extern "C" void BSTHashMap_Insert_4ade0(char* self, char** str, void* sp, void** out);  // 14044ade0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1417efb40[];
 extern "C" void* vtbl_1417e1408[];
 namespace {
@@ -213,9 +210,7 @@ struct AttackDataObj {
     char data[0x38];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -437,9 +432,7 @@ void BGSAttackDataMap::Load(void* /*a2*/, TESFile* stream /* src: GUESS (high) *
     // 0x444B5441 = 'ATKD', 0x524B5441 = 'ATKR' (little-endian FourCC)
     unsigned sig /* src: GUESS (high) */ = stream->GetCurrentSubRecordType();
     if (sig == 0x444B5441) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140449d80* mem = (Struct_140449d80*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+        Struct_140449d80* mem = (Struct_140449d80*)MemoryManager::Instance().Allocate(0x50, 0, false);
         void* allocMem /* src: GUESS (medium) */ = mem;
         AttackDataObj* obj = mem ? (AttackDataObj*)BGSAttackData_ctor((BGSAttackData*)mem) : nullptr;
         SmartPtr sp(obj);
@@ -616,9 +609,7 @@ void BGSAttackDataMap::Copy(Struct_14044a880* other /* src: GUESS (medium) */) {
         do {
             ++cur;
         } while ((char*)cur < end && !cur->next);
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140449d80* mem = (Struct_140449d80*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) (raw allocation)
+        Struct_140449d80* mem = (Struct_140449d80*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) (raw allocation)
         BGSAttackData* newObj = (BGSAttackData*)(mem ? (char*)BGSAttackData_ctor((BGSAttackData*)mem) : 0);  // src: GUESS (medium) (new clone)
         BGSAttackData* newObjOwned = newObj;  // src: GUESS (medium)
         if (newObj)

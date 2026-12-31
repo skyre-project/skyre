@@ -18,18 +18,14 @@ struct Struct_1402b7850_self {
 };
 static_assert(sizeof(Struct_1402b7850_self) == 0x18, "Struct_1402b7850_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct Buf24;
 extern "C" void BGSTerrainVisibilityData_dtor(void* pp);  // 14051cf40
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_1402b7850(Struct_1402b7850_self* self /* src: GUESS (medium) */) {
     Opaque_1402b7850_ownedBlock* ownedBlock = (Opaque_1402b7850_ownedBlock*)self->ownedBlock;  // src: GUESS (medium) // block owned by self, released below
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::Deallocate(mm, ownedBlock, false)
-    MemoryManager_Instance_cbuffer.Deallocate(ownedBlock, false);
+    MemoryManager::Instance().Deallocate(ownedBlock, false);
     Opaque_1402b7850_optObj* optObj = (Opaque_1402b7850_optObj*)self->optObj;  // src: GUESS (low) // optional sub-object at +0x10
     if (optObj) {
         BGSTerrainVisibilityData_dtor(optObj);

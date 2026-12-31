@@ -32,8 +32,6 @@ struct Struct_1403acf60_tlsBase {
 static_assert(sizeof(Struct_1403acf60_tlsBase) == 0x2A10, "Struct_1403acf60_tlsBase layout");
 }
 extern "C" bool BGSSceneAction_Load(BGSSceneAction* self, TESFile* mod);  // 1403aad70
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_1421a0590;
 extern "C" char DAT_14219feb0[];
@@ -44,7 +42,6 @@ struct Table;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -146,9 +143,7 @@ void BGSSceneActionTimer::EndAction(BGSScene* scene /* src: GUESS (medium) */) {
     if (this->scriptEndRun)
         return;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    resultRec = (_A0x77e528f2__SceneActionResultsCallBack*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    resultRec = (_A0x77e528f2__SceneActionResultsCallBack*)MemoryManager::Instance().Allocate(0x18, 0, false);
     if (resultRec) {
         idxMasked = (int)this->index & 0x3FFFFFFF;
         formIdA = scene->formID;

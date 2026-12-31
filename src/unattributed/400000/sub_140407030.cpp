@@ -27,8 +27,6 @@ static_assert(sizeof(Struct_140407030_self) == 0x30, "Struct_140407030_self layo
 }
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Guard {
@@ -45,9 +43,7 @@ extern "C" void** sub_140407030(Struct_140407030_self* self) {
     Opaque_140407030_head* head = (Opaque_140407030_head*)self->ownedBuffer;  // src: GUESS (medium) owned pointer released below
     if (head) {
         // one-time allocator init before the first release
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(head, 0);
+        MemoryManager::Instance().Deallocate(head, 0);
     }
     self->ownedBuffer = 0;
     if (self->listCount) {

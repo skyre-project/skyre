@@ -5,17 +5,13 @@
 #include "global_names.h"  // global names
 struct Opaque_141791b80_p;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143211208;
 
 extern "C" void sub_141791b80() {
   Opaque_141791b80_p* p = (Opaque_141791b80_p*)(g_strModsStagingPath);
   if (p) {
     try {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(p, false);
+      MemoryManager::Instance().Deallocate(p, false);
     } catch (...) {
       throw;
     }

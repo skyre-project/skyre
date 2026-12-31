@@ -18,8 +18,6 @@ static_assert(sizeof(Struct_1415be5d0_arg_slot) == 0x8, "Struct_1415be5d0_arg_sl
 struct Opaque_1415be5d0_p;
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369ad10;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
@@ -166,10 +164,8 @@ extern "C" void sub_1415be5d0(Struct_1415be5d0_arg_slot* slot /* src: GUESS (med
 
     Opaque_1415be5d0_p* p = (Opaque_1415be5d0_p*)slot->collectionName;  // src: GUESS (medium) (pointer to release)
     if (p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
         slot->collectionName = nullptr;
     }
 }

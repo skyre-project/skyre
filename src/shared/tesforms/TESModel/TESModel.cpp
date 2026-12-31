@@ -252,9 +252,7 @@ struct TESQueuedHandles : QueuedBase {
     Sub58 member58;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -364,9 +362,7 @@ struct TESModelObj : BaseComp {
         arr10 = nullptr;
         cnt20 = 0;
         void* p18 = arr18;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(p18, false);
+        MemoryManager::Instance().Deallocate(p18, false);
         arr18 = nullptr;
         cnt22 = 0;
     }
@@ -617,9 +613,7 @@ void TESModel::ClearDataComponent() {
     this->textures = nullptr;
     this->numTextures = 0;
     char* addonBuf = (char*)this->addons;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(addonBuf, false);
+    MemoryManager::Instance().Deallocate(addonBuf, false);
     this->addons = nullptr;
     // numAddons (uint16 at 0x22) is cleared with a single byte store; kept as-is to match the code.
     *(char*)&this->numAddons = 0;
@@ -847,9 +841,7 @@ unsigned long long TESModel::QueueTextures(BSAutoQueuedResourceCollection* slot 
         do {
             if (!(slot->queuedHandles)) {
                 // lazily initialise the MM allocator once
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Opaque_1401eb7e0_mem* mem = (Opaque_1401eb7e0_mem*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+                Opaque_1401eb7e0_mem* mem = (Opaque_1401eb7e0_mem*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
                 void* newObj;  // src: GUESS (medium)
                 if (mem)
                     newObj = ((void* (*)(void*, unsigned, void*))BSTextureDB_QueuedHandles_ctor)(mem, (((Struct_1401eb7e0_slot*)slot)->priority), (void*)((((Struct_1401eb7e0_slot*)slot)->parent)));

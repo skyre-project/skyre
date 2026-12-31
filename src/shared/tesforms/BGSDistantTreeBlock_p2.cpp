@@ -141,13 +141,10 @@ struct Struct_14050c6d0_input {
 static_assert(sizeof(Struct_14050c6d0_input) == 0x28, "Struct_14050c6d0_input layout");
 }
 typedef uint64_t u64;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431f4e10;
 extern "C" unsigned int DAT_1431f4e20;
 extern "C" float DAT_141b5bde4;
 extern "C" float DAT_1417e2820;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" float Float16ToFloat32(uint16_t h);  // 140fde8b0
 namespace {
 struct TagScope_14050c6d0 {
@@ -262,10 +259,7 @@ void BGSDistantTreeBlock::SetupInstanceVB(BSInstanceTriShape* input__p) {
         count = input->count;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) heap from manager
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) heap from manager
     uint16_t* buf = (uint16_t*)heap->Allocate(0x20ULL * count, 8);  // src: GUESS (medium) half-float instance buffer
 
     float maxScale = kFloat_0p1;  // src: GUESS (medium) running max of scale values

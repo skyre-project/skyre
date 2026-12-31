@@ -41,8 +41,6 @@ extern "C" char DAT_1417df548[];
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* p, unsigned long long size);  // 1415a7f50
 extern "C" void LEVELED_OBJECT_dtor(void* p);  // 1401e8790
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
@@ -60,7 +58,6 @@ extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
 extern "C" void ContainerItemExtra_Copy(char* a, char* b);  // 140155ed0
 extern "C" bool ContainerItemExtra_IsDefault(void* a);  // 140155ef0
 extern "C" void LEVELED_OBJECT_ctor(void* self);  // 1401ea700
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 namespace {
 
@@ -89,10 +86,7 @@ struct LeveledObject {
     }
 
     static void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void*) noexcept {}
 };
@@ -105,10 +99,7 @@ struct ContainerExtra {
     }
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 };
@@ -130,14 +121,10 @@ struct TagScope_1401ea230 {
 struct PtrSlot {
     char* p;
     static void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 }
@@ -156,9 +143,7 @@ struct TagScope_1401ea490 {
 struct Elem {
     void* p;
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 }
@@ -195,9 +180,7 @@ void TESLeveledList::ClearEntries() {
         *(unsigned long long*)&this->entries = 0;
         this->numEntries = 0;
         Opaque_1401e8970_unk18Data* unk18Data = (Opaque_1401e8970_unk18Data*)this->scriptAddedEntries;  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(unk18Data, false);
+        MemoryManager::Instance().Deallocate(unk18Data, false);
         this->scriptAddedEntries = nullptr;
         this->scriptAddedCount = 0;
     } catch (...) { throw; }
@@ -246,10 +229,7 @@ void TESLeveledList::CopyComponent(BaseFormComponent* rhs) {
             totalSize = ~0ULL;
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        uint64_t* raw = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, totalSize, 0, false);
+        uint64_t* raw = (uint64_t*)MemoryManager::Instance().Allocate(totalSize, 0, false);
         LeveledObject* arr = nullptr;
         if (raw) {
             *raw = n;
@@ -334,9 +314,7 @@ void TESLeveledList::AddScriptAddedLeveledObject(TESForm* form /* src: GUESS (hi
         newArr[this->scriptAddedCount].p = item;
         ++this->scriptAddedCount;
         this->scriptAddedEntries = newArr;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldArr, false);
+        MemoryManager::Instance().Deallocate(oldArr, false);
         // vfunc slot 0x0A (+0x50) is AddChange; flag 0x80000000 marks the form as changed
         form->AddChange(0x80000000u);
     }
@@ -397,9 +375,7 @@ void TESLeveledList::LoadGame(char* stream__p /* src: GUESS (medium) */) {
                         crt_memcpy_s_0c240(newArr, oldBytes + 8, oldArr, oldBytes);
                         ((char**)newArr)[(this->scriptAddedCount)++] = entry;
                         this->scriptAddedEntries = newArr;
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(oldArr, false);
+                        MemoryManager::Instance().Deallocate(oldArr, false);
                         owner->AddChange(0x80000000u);
                     }
                 }

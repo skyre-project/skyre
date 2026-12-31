@@ -8,8 +8,6 @@
 // Opaque_140fd7d40_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fd7d40_p;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" void sub_140fd7d40(Opaque_140fd7d40_p* p /* src: GUESS (low) */) {
@@ -20,9 +18,7 @@ extern "C" void sub_140fd7d40(Opaque_140fd7d40_p* p /* src: GUESS (low) */) {
     *tlsTag = 0xC;
     try {
         // run the one-time init only until the guard word reaches 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     } catch (...) {
         // restore the tag before rethrowing so the caller sees the old value
         *tlsTag = savedTag;

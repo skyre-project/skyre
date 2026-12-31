@@ -46,14 +46,11 @@ struct Struct_140a16d00_forceAlias {
 };
 static_assert(sizeof(Struct_140a16d00_forceAlias) == 0x58, "Struct_140a16d00_forceAlias layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void** BSScript_TypeTraits_BGSLocation_QTypeInfo(void** out, void* owner);  // 140a16b70
 extern "C" void Papyrus_LocationAlias_Clear(BSScript__Internal__VirtualMachine* a1, unsigned int a2, BGSLocAlias* alias);  // 140a16c30
 extern "C" void Papyrus_LocationAlias_GetLocation();  // 140a16c80
 extern "C" void LocationAlias_ForceLocationTo();  // 140a16ca0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_14199a8e0[];
 extern "C" void* vtbl_14199a9a0[];
 extern "C" void* vtbl_14199aa60[];
@@ -75,9 +72,7 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
     Opaque_140a16d00_resultBuf* resultBuf;  // src: GUESS (medium) out-param for sub_140a16b70
 
     // Lazily one-time-initialise the allocator; state 2 means already done.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a16d00_clearAlias* clearAlias = (Struct_140a16d00_clearAlias*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a16d00_clearAlias* clearAlias = (Struct_140a16d00_clearAlias*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (clearAlias) {
         BSScript_NF_util_NativeFunctionBase_ctor(clearAlias, "Clear", "LocationAlias", false, 0);
         clearAlias->_refCount = vtbl_14199a8e0;
@@ -91,9 +86,7 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
     HOOK(clearAlias);
     FLAG("LocationAlias", "Clear");
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a16d00_clearAlias* getAlias = (Struct_140a16d00_clearAlias*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a16d00_clearAlias* getAlias = (Struct_140a16d00_clearAlias*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (getAlias) {
         BSScript_NF_util_NativeFunctionBase_ctor(getAlias, "GetLocation", "LocationAlias", false, 0);
         getAlias->_refCount = vtbl_14199a9a0;
@@ -108,9 +101,7 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
     HOOK(getAlias);
     FLAG("LocationAlias", "GetLocation");
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a16d00_forceAlias* forceAlias = (Struct_140a16d00_forceAlias*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a16d00_forceAlias* forceAlias = (Struct_140a16d00_forceAlias*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (forceAlias) {
         BSScript_NF_util_NativeFunctionBase_ctor(forceAlias, "ForceLocationTo", "LocationAlias", false, 1);
         forceAlias->_refCount = vtbl_14199aa60;

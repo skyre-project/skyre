@@ -44,10 +44,7 @@ extern "C" void NiStream_ReadLinkID(NiStream* self);  // 140ee50f0
 struct NiStream;
 extern "C" void NiPSysModifierCtlr_LinkObject(char*, char*);  // 140fa09e0
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiFloatInterpolator* NiFloatInterpolator_ctor_615f0(void* a, NiFloatData* b);  // 140f615f0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a53190[];
 namespace {
 struct Flags {
@@ -93,9 +90,7 @@ NiFloatInterpolator* NiPSysModifierFloatCtlr::LinkObject_140fc0970(NiStream* str
     // Only resolve for files older than 0xA010068; newer versions keep the existing ref.
     if (stream->nifMaxVersion < 0xA010068u) {
         NiFloatData* parentObj = (NiFloatData*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newObj = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30u, 0, false);  // src: GUESS (low)
+        newObj = (__int64)MemoryManager::Instance().Allocate(0x30u, 0, false);  // src: GUESS (low)
         if (newObj)
             newObj = (__int64)NiFloatInterpolator_ctor_615f0((void*)newObj, parentObj);  // src: GUESS (low)
         volatile NiInterpolator* oldRef = this->interpolator;  // src: GUESS (medium)
@@ -168,11 +163,9 @@ long long NiPSysModifierFloatCtlr::CreatePoseInterpolator() {
         float fValue /* name src: FO4_PDB */;  // name was: time (GUESS low) (out-param filled by vf3E)
         ((void (*)(char*, float*))(*(const NiPSysModifierFloatCtlr_vtbl**)this)->GetTargetFloatValue)((char*)this, &fValue);
         // one-time init of the MM global before allocating
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // 0x30-byte allocation from the MM; NULL on failure
         NiFloatInterpolator* block;  // src: GUESS (medium)
-        block = (NiFloatInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+        block = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, false);
         if (block)
             return (long long)block->Construct_140f61650(fValue);
         return 0;
@@ -213,9 +206,7 @@ void* NiPSysModifierFloatCtlr::SynchronizePoseInterpolator(void* object /* src: 
 namespace {
 // a new NiBlendFloatInterpolator from the game heap; the block is given back if the constructor throws
 __forceinline NiBlendFloatInterpolator* NewBlend_140f689d0(bool managerControlled, float weightThreshold, unsigned char arraySize) {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     struct FreeOnThrow {
         void* block;
         ~FreeOnThrow() {

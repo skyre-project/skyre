@@ -35,19 +35,14 @@ extern "C" void* crt_NiMalloc(unsigned long long size);  // 140eac790
 extern "C" void NiStream_GetGroupFromID(char* self, int v);  // 140ee54b0
 extern "C" int NiBound_LoadBinary(char* self, NiStream* kStream);  // 140eff4a0
 extern "C" void NiStream_ReadLinkID(NiStream* self);  // 140ee50f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int NiQuaternion_LoadBinary(char* self, NiStream* stream);  // 140ef9490
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void NiColorA_LoadBinary_f31c0(char* self, NiStream* stream);  // 140ef31c0
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);  // 1415a97f8
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420cf010[];
 namespace {
 __forceinline void* MMAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 // count * elem with overflow saturating to ~0 (retail's checked multiply)
 __forceinline unsigned long long Mul(unsigned long long count, unsigned long long elem) {
@@ -360,9 +355,7 @@ unsigned int NiParticlesData::RemoveParticle_140f14e40(unsigned short particleIn
 namespace {
 // frees one particle buffer: the one-time MM init guard, then the block goes back to the memory manager
 __forceinline void MMFree_140f150a0(void* block) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, 0);
+    MemoryManager::Instance().Deallocate(block, 0);
 }
 
 // the destructor body of NiParticlesData: the buffers are released, then the vptr is the base's and the live object count drops
@@ -408,10 +401,7 @@ NiParticlesData* NiParticlesData::CreateObject() {
     char* tlsBase = (char*)tlsSlots[g_tls_index];  // src: GUESS (low) (per-thread block for this module's slot)
     int* tagSlot = (int*)(tlsBase + 0x768);  // src: GUESS (medium) (TLS tag word at 0x768)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium) (RAII restore of the tag word)
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    NiParticlesData* alloc = (NiParticlesData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x90, 0, false);  // src: GUESS (medium) (raw 0x90-byte block from MemoryManager)
+    NiParticlesData* alloc = (NiParticlesData*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium) (raw 0x90-byte block from MemoryManager)
     if (alloc) {
         alloc = alloc->Construct();  // src: GUESS (low)
     }
@@ -424,9 +414,7 @@ NiParticlesData* NiParticlesData::CreateObject() {
 NiParticlesData* NiParticlesData::CreateOldRotatingParticlesObject() {
     SKD_FN(140f14f80);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiParticlesData* particles = static_cast<NiParticlesData*>(((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x90, 0, 0));  // src: GUESS (medium)
+        NiParticlesData* particles = static_cast<NiParticlesData*>(MemoryManager::Instance().Allocate(0x90, 0, 0));  // src: GUESS (medium)
         if (particles)
             particles = particles->Construct();  // src: GUESS (low)
         particles->hasRotations = true;  // flag at +0x10 set on the returned object
@@ -452,11 +440,8 @@ NiParticlesData* NiParticlesData::Create() {
     char* tlsBase = (char*)tlsArray[g_tls_index];  // src: GUESS (medium)
     int* tagSlot = (int*)(tlsBase + 0x768);  // src: GUESS (medium)
     TagScope guard(tagSlot);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
     // Raw allocation is reinterpreted as the particle-data object it will be constructed into.
-    NiParticlesData* particles = (NiParticlesData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x90, 0, false);  // src: GUESS (medium)
+    NiParticlesData* particles = (NiParticlesData*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
     if (particles) {
         particles = particles->Construct();  // src: GUESS (low)
     }

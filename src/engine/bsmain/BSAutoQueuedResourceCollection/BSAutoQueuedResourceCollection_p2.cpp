@@ -35,12 +35,9 @@ struct Struct_14019b980_self {
 };
 static_assert(sizeof(Struct_14019b980_self) == 0x20, "Struct_14019b980_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BShkbHkxDB_QueuedHandles_ctor_c5560(void* obj, unsigned int a, void* b);  // 140bc5560
 
 // sub_14019b980  name: BSAutoQueuedResourceCollection<BShkbHkxDB::QueuedHandles>::operator->  // src: LE_MAP (??C?$BSAutoQueuedResourceCollection@VQueuedHandles@BShkbHkxDB@@@@QAEABV?$BSTSmartPointer@VQueuedHandles@BShkbHkxDB@@UBSTSmartPointerGamebryoRefCount@@@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -50,9 +47,7 @@ void* BSAutoQueuedResourceCollection::sub_14019b980() {
     if (this->queuedHandles)
         return &this->queuedHandles;
     // one-time init guard for the memory manager (2 means already initialised)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BShkbHkxDB__QueuedHandles* obj = (BShkbHkxDB__QueuedHandles*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium) [retyped obj -> BShkbHkxDB__QueuedHandles: GUESS (confidence: medium), read off the code]
+    BShkbHkxDB__QueuedHandles* obj = (BShkbHkxDB__QueuedHandles*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium) [retyped obj -> BShkbHkxDB__QueuedHandles: GUESS (confidence: medium), read off the code]
     if (obj)
         obj = (BShkbHkxDB__QueuedHandles*)BShkbHkxDB_QueuedHandles_ctor_c5560(obj, (((Struct_14019b980_this*)this)->priority), (((Struct_14019b980_this*)this)->parent));
     char* old = (char*)this->queuedHandles;  // src: GUESS (medium)

@@ -14,8 +14,6 @@ extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned int key);  // 140ce2570
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -45,7 +43,7 @@ namespace {
 
 // one-time setup of the process allocator; state 2 means it is already set up
 inline void EnsureAllocator_1409cbd30() {
-    int state = *(int*)&MemoryManager_Instance_uiinitFence;
+    int state = MemoryManager_Instance_uiinitFence;
     if (state != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }

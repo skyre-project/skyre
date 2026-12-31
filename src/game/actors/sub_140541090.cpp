@@ -6,16 +6,12 @@
 #include "global_names.h"  // global names
 struct Opaque_140541090_object;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140541090(u64* taggedPtr /* src: GUESS (low) */) {
     try {
         // low bit of the stored value is a flag; strip it to get the real pointer
         Opaque_140541090_object* object = (Opaque_140541090_object*)(*taggedPtr & 0xFFFFFFFFFFFFFFFEull);  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     } catch (...) {
         throw;
     }

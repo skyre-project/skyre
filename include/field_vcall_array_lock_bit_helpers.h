@@ -1,5 +1,6 @@
 // field_vcall_array_lock_bit_helpers.h -- helpers shared by the bsa26 reconstructions.
 #pragma once
+#include "types/MemoryManager.h"
 #include "slots.h"
 #include "engine_views.h"  // CountedObject, HandleObject, SpinLockWords
 #include <stddef.h>
@@ -18,11 +19,6 @@ extern "C" char vtbl_1417e16e8[];              // BSTArrayAllocatorFunctor<BSTAr
 extern "C" char vtbl_1417e1408[];              // BSTArrayBase::IAllocatorFunctor::vftable
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned n, int sz);  // 140ce0a20
 
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
-extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MM singleton lazy init
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250: MM::Allocate(size, align, aligned)
-extern "C" void  MemoryManager_Deallocate_de6a0(void*, void*, int);  // 140cde6a0: MM::Free(p, aligned)
 extern "C" void  BSReadWriteLock_LockForWrite(void*);  // 140ce32d0: lock
 extern "C" void  BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520: unlock
 
@@ -42,12 +38,10 @@ static __forceinline bool Bit_(unsigned v, int n) { return ((v >> n) & 1) != 0; 
 static __forceinline void RelRef(void* obj);
 static __forceinline void RelNi(void* obj);
 static __forceinline void* MMAlloc(unsigned long long size) {
-  if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-  return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, size, 0, 0);
+  return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 static __forceinline void MMFree(void* p) {
-  if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-  MemoryManager_Deallocate_de6a0(&DAT_14369a810, p, 0);
+  MemoryManager::Instance().Deallocate(p, 0);
 }
 struct TagScope {
   unsigned old;

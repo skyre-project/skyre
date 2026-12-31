@@ -22,12 +22,9 @@ struct Vec3 {
     char* end;
 };
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" unsigned long long DAT_141ae4400;
 
 extern "C" unsigned int BSPlatform_GetBNetResultFromError(__int64 key);  // 1412b4840
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long size);  // 1415a97ec
 extern "C" void Vector_EmplaceReallocate8(void* vec, void* where, void** val);  // 1412eb6e0
 extern "C" void* std_vector_Emplace_reallocate_0e400(Vec3* v, char* where, void** val);  // 14010e400
@@ -68,9 +65,7 @@ extern "C" void sub_1412eb060(long long** request /* src: GUESS (medium) */, __i
         unsigned long long size = *(unsigned long long*)(completion[1] + 0x38);
         void* chunkSize = (void*)size;
         if (size) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* chunkMem = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+            void* chunkMem = MemoryManager::Instance().Allocate(size, 0, false);
             void* chunkData = chunkMem;
             crt_memcpy(chunkMem, (const void*)((*request)[6]), size);
             long long* chunkVector = *request;

@@ -37,13 +37,10 @@ struct Struct_140fc59f0_node {
 };
 static_assert(sizeof(Struct_140fc59f0_node) == 0x18, "Struct_140fc59f0_node layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" int sub_140fc41e0(void* p);
 extern "C" void* SynchronizedMap_Initialize(void* p, unsigned int v);
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TagScope {
     unsigned int* slot;
@@ -99,9 +96,7 @@ long long SynchronizedMap::Clear(char reallocate /* src: GUESS (low) */) {
             } while (bucketIndex < this->unk10);
         }
         if (!reallocate) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_140fc3e90* mmAlloc = (Struct_140fc3e90*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+            Struct_140fc3e90* mmAlloc = (Struct_140fc3e90*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
             Struct_140fc3e90* newHead = 0;  // src: GUESS (medium)
             if (mmAlloc) {
                 newHead = (Struct_140fc3e90*)SynchronizedMap_Initialize(mmAlloc, headFlags);

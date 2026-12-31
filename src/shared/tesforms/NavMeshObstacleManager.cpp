@@ -251,9 +251,6 @@ extern "C" float DAT_141b5be90;
 extern "C" unsigned DAT_143275610;
 extern "C" void NavMesh_CompactEdgeRecords(void* p);  // 1411e75a0
 extern "C" void BSScatterTable_Insert_d2180(char* self, unsigned* k, void** v, void** out, unsigned long long st);  // 1404d2180
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct HNode {
     unsigned key;
@@ -1617,9 +1614,7 @@ ObstacleTaskData* NavMeshObstacleManager::GetTaskForNavMesh(unsigned* keyPtr /* 
             } while (node != (HNode*)this->currentNavMeshTaskMap.sentinel);
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ObstacleTaskData* newNode = (ObstacleTaskData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (medium)
+    ObstacleTaskData* newNode = (ObstacleTaskData*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
     hashOrNode = newNode;
     ObstacleTaskData* found;  // src: GUESS (medium) (lookup result, null when allocation failed)
     if (newNode)
@@ -2193,9 +2188,7 @@ struct ObstaclesPointer {
 
 __forceinline BSNavmeshReferenceObstacleArray* NewObstacles() {
     typedef BSNavmeshReferenceObstacleArray Obstacles;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Obstacles* const made = (Obstacles*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Obstacles), 0, false);
+    Obstacles* const made = (Obstacles*)MemoryManager::Instance().Allocate(sizeof(Obstacles), 0, false);
     if (!made)
         return nullptr;
     *(void**)made = vtbl_1417fffb8;  // NiRefObject
@@ -2728,9 +2721,7 @@ void NavMeshObstacleManager::ClearAllObstacles() {
             } while (count);
             entry = (Struct_1404c9450_entry*)self->entries;
         }
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         self->entries = 0;
     }
     self->count = 0;

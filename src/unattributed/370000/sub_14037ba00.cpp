@@ -7,8 +7,6 @@
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
 struct SkyrimVM;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14207e580[];
 extern "C" SkyrimVM* DAT_1421a36e0;
 
@@ -18,7 +16,6 @@ extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 struct MemoryManager;
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString dtor
 extern "C" unsigned char BSTScatterTable_InsertIfAbsent(void* out, void* a, void* b, void* c);  // 140383480
@@ -61,9 +58,7 @@ extern "C" char sub_14037ba00(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             countB = 1;
             countC = 1;
             payloadPtr = g_ReloadScript_Execute_data;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            handle = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+            handle = (long long)MemoryManager::Instance().Allocate(0x10, 0, 0);
             payloadHandle = handle;
             if (handle) {
                 count = countA;

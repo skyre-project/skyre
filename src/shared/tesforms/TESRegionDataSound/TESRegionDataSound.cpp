@@ -193,9 +193,6 @@ extern "C" void* BGSAudio_GetSoundDescriptor_59a10(unsigned key);  // 140559a10
 extern "C" void* RTDynamicCast_a97da(void* obj, long from, void* toDesc, void* fromDesc, int isRef);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de250[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Base_140253340 {
     void* vftable;
@@ -236,9 +233,7 @@ struct TESRegionDataSound_140253340 : Base_140253340 {
     SoundList_140253340 sounds;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

@@ -825,8 +825,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                                     ok = (targetRoom != 0);
                                 }
                                 if (ok) {
-                                    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                    BSLightLinkNode* node = (BSLightLinkNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+                                    BSLightLinkNode* node = (BSLightLinkNode*)MemoryManager::Instance().Allocate(0x18, 0, 0);
                                     if (node != 0) node->prev = 0;
                                     *(long long*)&node->target = lVar11;
                                     node->next = 0;
@@ -999,8 +998,7 @@ afterDispatch:
         lVar11 = (long long)this->loadedData;
         if (lVar11 != 0 && waterHandle != 0) {
             if (((Struct_1402d77d0_lVar11*)lVar11)->waterHandle != 0) {
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Struct_1402d77d0_nn* nn = (Struct_1402d77d0_nn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+                Struct_1402d77d0_nn* nn = (Struct_1402d77d0_nn*)MemoryManager::Instance().Allocate(0x10, 0, 0);
                 if (nn != 0) {
                     ((unsigned*)nn)[0] = ((Struct_1402d77d0_lVar11*)lVar11)->waterHandle;
                     nn->next = 0;

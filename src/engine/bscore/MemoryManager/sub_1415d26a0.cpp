@@ -39,8 +39,6 @@ extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* s);  // 1415e2cc0
 extern "C" void LoadOrder_RenameMod(void* mgr, void* p);  // 1415eeeb0
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_14369acb8;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1415d26a0(int mode /* src: GUESS (low) */, char**** ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     try {
@@ -75,9 +73,7 @@ extern "C" void sub_1415d26a0(int mode /* src: GUESS (low) */, char**** ctx /* s
                 LoadOrder_RenameMod(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr, result);
             if (deferredName) {
                 // Lazily initialise the once-flag before releasing the deferred name.
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(deferredName, 0);
+                MemoryManager::Instance().Deallocate(deferredName, 0);
             }
         }
     } catch (...) {

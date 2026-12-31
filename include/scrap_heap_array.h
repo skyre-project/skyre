@@ -3,8 +3,7 @@
 typedef unsigned long long u64;
 
 // MemoryManager singleton + lazy once-init guard, per-thread ScrapHeap getter / allocator / free.
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
+#include "types/MemoryManager.h"
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MM singleton init
 extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(void*, const char*);  // 140cdd7e0: get calling thread's ScrapHeap
 extern "C" void* ScrapHeap_Allocate(void* heap, u64 size, u64 align);  // 140cdf660: ScrapHeap::Allocate

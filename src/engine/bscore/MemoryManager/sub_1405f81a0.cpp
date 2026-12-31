@@ -42,13 +42,10 @@ struct BSStr;
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0
 
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418ffce0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct RefPair {
@@ -72,9 +69,7 @@ extern "C" void sub_1405f81a0(Struct_1405f81a0_self* self /* src: GUESS (medium)
     RefPair pairGuard;  // src: GUESS (low) RAII holder for the ref pair handed to sub_1405f7ea0
     const char* defaultName = str_Empty_19;  // src: GUESS (low) fallback string
     const char* name = request->unk08 ? (char*)request->unk08 : str_Empty_19;  // src: GUESS (low) request name or fallback
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405f81a0_block* block = (Struct_1405f81a0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium) refcounted block
+    Struct_1405f81a0_block* block = (Struct_1405f81a0_block*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) refcounted block
     if (block) {
         block->useCount = 1;
         block->weakCount = 1;

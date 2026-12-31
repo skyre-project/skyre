@@ -264,8 +264,6 @@ typedef void (*copy5_fn)(char* buf /* src: GUESS (medium) */, const void* src /*
 extern "C" float crt_tanf(float x);  // 1415a9942
 extern "C" float DAT_1418121c8;
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_143337858;
 extern "C" int DAT_1433378c8;
 extern "C" int DAT_1433378e0;
@@ -274,7 +272,6 @@ extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141827e28[];
 extern "C" char DAT_141827fe0[];
 extern "C" char DAT_141828f00[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct TagScope {
     char* tls;
@@ -583,9 +580,7 @@ bhkShape* ConeProjectile::GetCollisionShape() {
     SKD_FN(1407e1e60);
     TagScope ts(0x35);  // src: GUESS (medium) (scope guard for TLS tag)
     if (!this->collisionShape) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        bhkSphereShape* shape = (bhkSphereShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        bhkSphereShape* shape = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         if (shape) {
             float radius = this->initialCollisionSphereRadius;  // src: GUESS (medium)
             shape->bhkRefObject::Construct();

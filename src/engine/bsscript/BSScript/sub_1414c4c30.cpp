@@ -41,8 +41,6 @@ static_assert(sizeof(Struct_1414c4c30_self) == 0x28, "Struct_1414c4c30_self layo
 extern "C" void BSScript_Stack_Dtor(BSScript__Stack* self);  // 14149e350: BSScript::Stack::Dtor
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1414c4c30(Struct_1414c4c30_self* self /* src: GUESS (medium) */, void (*releaseSlot /* src: GUESS (medium) */)(char*, char*), bool freeStore /* src: GUESS (medium) */) {
     Struct_1414c4c30_slot_2* slot = (Struct_1414c4c30_slot_2*)self->store;  // src: GUESS (medium)
@@ -69,9 +67,7 @@ extern "C" void sub_1414c4c30(Struct_1414c4c30_self* self /* src: GUESS (medium)
         }
         if (freeStore) {
             Struct_1414c4c30_slot* store = (Struct_1414c4c30_slot*)self->store;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(store, 0);
+            MemoryManager::Instance().Deallocate(store, 0);
             self->capacity = 0;
             count = 0;
             self->store = 0;

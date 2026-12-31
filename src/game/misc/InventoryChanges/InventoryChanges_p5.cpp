@@ -207,7 +207,6 @@ struct Struct_14022c310_v68 {
 static_assert(sizeof(Struct_14022c310_v68) == 0x10, "Struct_14022c310_v68 layout");
 }
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long);  // 14010b9f0
 extern "C" BaseExtraList* ExtraDataList_ctor(void*);  // 140157420
 extern "C" void ExtraDataList_dtor_57470(void*);  // 140157470
@@ -239,8 +238,6 @@ extern "C" void* Inventory_GetEventSource();  // 140241aa0
 extern "C" void BSTEventSource_T_SendEvent_411a0(void*, void*);  // 1402411a0
 extern "C" void InventoryChanges_EntryList_dtor(void*, int);  // 140240480
 extern "C" void InventoryEntryData_dtor(void*);  // 140228110
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* DAT_14219e5c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
@@ -262,9 +259,7 @@ struct ChangeRec {
 };
 
 __forceinline void* mmAlloc(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 
 // new 0x10 list head node {0,0}
@@ -580,9 +575,7 @@ struct TagScope_140231280 {
 };
 
 __forceinline void* mmAlloc_140231280(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 __forceinline void** newHeadPool_140231280() {
     void** p = (void**)mmAlloc_140231280(0x10);
@@ -1013,9 +1006,7 @@ struct ListNode_14023cb30 {
     ListNode_14023cb30* next;
 
     static void* operator new(size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1047,9 +1038,7 @@ struct Entry {
     unsigned int pad;
 
     static void* operator new(size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1577,8 +1566,7 @@ void InventoryChanges::AddContainerItems(TESContainer* container /* src: GUESS (
                         if (ContainerItemExtra_IsDefault(extra)) extra = nullptr;
                     }
                     if (extra || extraSource) {
-                        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                        ExtraDataList* memBlock = (ExtraDataList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) raw 0x20-byte allocation [retyped memBlock -> ExtraDataList: GUESS (confidence: medium), read off the code]
+                        ExtraDataList* memBlock = (ExtraDataList*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) raw 0x20-byte allocation [retyped memBlock -> ExtraDataList: GUESS (confidence: medium), read off the code]
                         if (memBlock) memBlock = (ExtraDataList*)memBlock->Construct();
                         list = (BaseExtraList*)memBlock;
                         if (extra) ContainerItemExtra_AddToExtraDataList((char**)extra, memBlock, nullptr);
@@ -1686,9 +1674,7 @@ void InventoryChanges::AddAliasContainerObject(char* formData /* src: GUESS (low
         extraEntry = 0;
     long long extraListPtr = 0;  // src: GUESS (medium)
     if (extraEntry || aliasData) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BaseExtraList* allocated = (BaseExtraList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        BaseExtraList* allocated = (BaseExtraList*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (allocated)
             extraListPtr = (long long)((ExtraDataList*)allocated)->Construct();
         else
@@ -4629,9 +4615,7 @@ int* InventoryChanges::LoadGame(void* invChanges__p) {
     if (entryCount) {
         u64 remaining = entryCount;  // src: GUESS (medium)
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            InventoryEntryData* node = (InventoryEntryData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+            InventoryEntryData* node = (InventoryEntryData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
             InventoryEntryData* entry = node;  // src: GUESS (medium)
             if (node) {
                 node->object = 0;
@@ -4650,9 +4634,7 @@ int* InventoryChanges::LoadGame(void* invChanges__p) {
             clib::BSSimpleList<InventoryEntryData*>* head = this->entryList;  // src: GUESS (medium)
             if (entry) {
                 if (head->item) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    clib::BSSimpleList<InventoryEntryData*>* newNode = (clib::BSSimpleList<InventoryEntryData*>*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+                    clib::BSSimpleList<InventoryEntryData*>* newNode = (clib::BSSimpleList<InventoryEntryData*>*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
                     clib::BSSimpleList<InventoryEntryData*>* link = newNode;  // src: GUESS (medium)
                     if (newNode) {
                         newNode->item = head->item;

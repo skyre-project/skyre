@@ -44,13 +44,10 @@ struct Struct_1408512d0_outObj {
 static_assert(sizeof(Struct_1408512d0_outObj) == 0x30, "Struct_1408512d0_outObj layout");
 }
 extern "C" void* CombatCoverMap_ctor(void* p);  // 140812110
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* CombatTargetMap_ctor(void* p);  // 14085bd20
 extern "C" char* CombatMagicEffectDataManager_ctor(void* p);  // 140833180
 extern "C" char* CombatPathManager_ctor(void* p);  // 1408dc950
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" unsigned char DAT_1420b9d30;
 extern "C" char DAT_1420b9d40[];
@@ -74,10 +71,8 @@ extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
     Struct_1408512d0_outObj* outObj;  // src: GUESS (low)
 
     // DAT_14369ac98 == 2 means the MM allocator is already initialised; otherwise init it first.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        CombatCoverMap* alloc0 = (CombatCoverMap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        CombatCoverMap* alloc0 = (CombatCoverMap*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (alloc0)
             subObj = CombatCoverMap_ctor(alloc0);
         else
@@ -85,10 +80,8 @@ extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
     }
     ((Struct_1408512d0_self*)self)->coverMap = subObj;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        CombatThreatMap* alloc1 = (CombatThreatMap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+        CombatThreatMap* alloc1 = (CombatThreatMap*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
         if (alloc1)
             subObj = alloc1->Construct();
         else
@@ -96,10 +89,8 @@ extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
     }
     ((Struct_1408512d0_self*)self)->threatMap = subObj;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        Struct_14085bd20* alloc2 = (Struct_14085bd20*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        Struct_14085bd20* alloc2 = (Struct_14085bd20*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (alloc2)
             subObj = CombatTargetMap_ctor(alloc2);
         else
@@ -108,14 +99,10 @@ extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
     ((Struct_1408512d0_self*)self)->targetMap = subObj;
 
     if (bDebugCombat_Combat) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((Struct_1408512d0_self*)self)->debugInfo = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+        ((Struct_1408512d0_self*)self)->debugInfo = MemoryManager::Instance().Allocate(1, 0, false);
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    outObj = (Struct_1408512d0_outObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (low)
+    outObj = (Struct_1408512d0_outObj*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (low)
     if (outObj) {
         *(unsigned long long*)((Struct_1408512d0_outObj_2*)outObj)->unk0C = 0;
         outObj->unk14 = 0;

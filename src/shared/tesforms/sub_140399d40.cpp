@@ -66,7 +66,6 @@ unsigned long long InstanceDataParserFunc_GetRelationshipText(char** a1, const c
 void Calendar_GetTimeDateStringForValue(void* a1, float a2, void* a3);
 struct MemoryManager;
 ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 char** BSFixedString_ctor_b0f90(char** out, const char* str);
 void BSFixedString_Release(char** str);
 char* crt_strchr_a97e0(const char* str, int c);
@@ -77,8 +76,6 @@ __declspec(dllimport) int isupper(int c);
 __declspec(dllimport) int toupper(int c);
 
 extern char DAT_141b58020[];
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern char* DAT_1431e0210;
 extern char* DAT_1431e0218;
 extern char* DAT_1431e0220;
@@ -111,10 +108,8 @@ extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_1403
         strLen = rawLen;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     uint32_t allocSize = strLen + 1;
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     char* copyBuf = (char*)heap->Allocate(allocSize, 8);  // src: GUESS (medium)
     const char* srcStr = bstr->data ? bstr->data : str_Empty_19;  // src: GUESS (medium)
     strcpy_s(copyBuf, allocSize, srcStr);
@@ -125,9 +120,7 @@ extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_1403
     char* curData = oldData;
     char* newData = oldData;
     if (capOld < 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+        newData = (char*)MemoryManager::Instance().Allocate(1, 0, false);
         bstr->data = newData;
         capOld = newData != nullptr ? 1 : 0;
         bstr->cap = capOld;
@@ -150,9 +143,7 @@ extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_1403
             newData = bstr->data;
         }
         if (oldData != newData && oldData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+            MemoryManager::Instance().Deallocate(oldData, false);
         }
     }
 
@@ -378,8 +369,6 @@ extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_1403
     }
 
     BSString_Append_497e0(bstr, curPos);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     heap2->Deallocate((u64)copyBuf);
 }

@@ -47,9 +47,6 @@ struct Struct_140882270_tlsBlock {
 };
 static_assert(sizeof(Struct_140882270_tlsBlock) == 0x6A8, "Struct_140882270_tlsBlock layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 // Struct_140882580_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -159,9 +156,7 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 void* CombatBehaviorContextCloseMovement::Enter() {
     SKD_FN(140882270);
     CombatTrackTargetAimController** slot /* src: GUESS (medium) */ = (CombatTrackTargetAimController**)this;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (obj) {
         // Walk TLS -> per-thread block -> sub-objects to fetch the context for init.
         Struct_140882270_tlsBlock* tlsBlock = (Struct_140882270_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)

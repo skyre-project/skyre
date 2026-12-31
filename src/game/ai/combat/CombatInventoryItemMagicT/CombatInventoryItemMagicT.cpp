@@ -200,10 +200,7 @@ struct Struct_140843ec0_item {
 };
 static_assert(sizeof(Struct_140843ec0_item) == 0x50, "Struct_140843ec0_item layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Struct_14084cb60* CombatMagicCasterScript_ctor(Struct_14084cb60* mem, volatile long* inner);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct CII;
 extern "C" void* CombatInventoryItem_ctor_2cc90(CombatInventoryItem* self, void* src__p) throw(...);  // 14082cc90
 extern "C" char DAT_141948200[];
@@ -309,9 +306,7 @@ struct Obj_14084c840 {
     char d[0x20];
     Obj_14084c840(void* a);
     static void* operator new(size_t n) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) noexcept {}
 };
@@ -448,9 +443,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_Comb
     SKD_FN(14083c550);
     try {
         // Initialise the memory manager once; state 2 means it is ready.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14084cb60* obj = (Struct_14084cb60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        Struct_14084cb60* obj = (Struct_14084cb60*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (obj)
             return ((long long)CombatMagicCasterScript_ctor(obj, (volatile long*)this));
         return 0;
@@ -463,9 +456,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_Comb
 // Allocates a 0x50-byte CombatInventoryItemMagic copy of src (base copy + field copy + vtable fixups); returns null on alloc failure.
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemScroll_CombatMagicCasterScript() {
     SKD_FN(14083c5e0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14083c5e0_copy* copy = (Struct_14083c5e0_copy*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (high)
+    Struct_14083c5e0_copy* copy = (Struct_14083c5e0_copy*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // this: GUESS (high)
     if (!copy)
         return 0;
     ((CombatInventoryItem*)copy)->Construct_14082cc90(this);  // base-class copy; this: GUESS (low)
@@ -507,9 +498,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterScript() {
     SKD_FN(14083c7a0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14084cb60* block = (Struct_14084cb60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0u, false);  // src: GUESS (medium) raw 0x20-byte allocation from MemoryManager::GetThreadScrapHeap
+        Struct_14084cb60* block = (Struct_14084cb60*)MemoryManager::Instance().Allocate(0x20, 0u, false);  // src: GUESS (medium) raw 0x20-byte allocation from MemoryManager::GetThreadScrapHeap
         if (block)
             return CombatMagicCasterScript_ctor(block, (volatile long*)this);
         return 0;
@@ -544,10 +533,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterScript() {
     SKD_FN(14083c9b0);
     try {
-        // one-time init of the memory manager, guarded by DAT_14369ac98
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14084cb60* alloc = (Struct_14084cb60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        Struct_14084cb60* alloc = (Struct_14084cb60*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (alloc)
             return ((long long)CombatMagicCasterScript_ctor(alloc, (volatile long*)this));
         return 0;
@@ -583,9 +569,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_Comba
     SKD_FN(14083ccc0);
     try {
         // one-time MM init, skipped once the guard is 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14084cb60* allocation = (Struct_14084cb60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (high)
+        Struct_14084cb60* allocation = (Struct_14084cb60*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (high)
         if (allocation)
             // sub_14084cb60 is CombatMagicCasterScript::CombatMagicCasterScript (known name)
             return ((long long)CombatMagicCasterScript_ctor(allocation, (volatile long*)this));
@@ -623,9 +607,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip(CombatInventoryItemMagicT* acto
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterScript() {
     SKD_FN(14083cfd0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14084cb60* alloc = (Struct_14084cb60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (0x20-byte allocation)
+        Struct_14084cb60* alloc = (Struct_14084cb60*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20-byte allocation)
         if (alloc)
             return CombatMagicCasterScript_ctor(alloc, (volatile long*)this);
         return 0;
@@ -671,10 +653,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterParalyze() {
     SKD_FN(14083d270);
     try {
-        // one-time MemoryManager init, guarded by DAT_14369ac98 == 2
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterParalyze* object = (CombatMagicCasterParalyze*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterParalyze* object = (CombatMagicCasterParalyze*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (object)
             return ((void*)CombatMagicCasterParalyze_ctor_4caf0(object, (CombatInventoryItemMagic*)this));
         return 0;  // allocation failed
@@ -720,9 +699,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 // sub_14083d580: lazy-init MM singleton, allocate 0x20 bytes, construct via sub_14084caf0 (or return 0).
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterParalyze() {
     SKD_FN(14083d580);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14084caf0* mem = (Struct_14084caf0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (allocated 0x20-byte object)
+    Struct_14084caf0* mem = (Struct_14084caf0*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (allocated 0x20-byte object)
     if (mem)
         return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)mem, (CombatInventoryItemMagic*)this);
     return 0;
@@ -755,10 +732,8 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatM
     SKD_FN(14083d820);
     try {
         // MemoryManager::OneTimeInit runs once; the guard value 2 means already initialised
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // 0x20-byte block from the memory manager (MemoryManager::GetThreadScrapHeap per known names)
-        Struct_14084caf0* block = (Struct_14084caf0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        Struct_14084caf0* block = (Struct_14084caf0*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (block)
             return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)block, (CombatInventoryItemMagic*)this);
         return 0;
@@ -804,9 +779,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterParalyze() {
     SKD_FN(14083db00);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14084caf0* obj = (Struct_14084caf0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Struct_14084caf0* obj = (Struct_14084caf0*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (obj)
             return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)obj, (CombatInventoryItemMagic*)this);
         return 0;
@@ -856,9 +829,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_Comba
     SKD_FN(14083dda0);
     try {
         // One-time MM init; state 2 means already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14084caf0* obj = (Struct_14084caf0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        Struct_14084caf0* obj = (Struct_14084caf0*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (obj)
             return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)obj, (CombatInventoryItemMagic*)this);
         return 0;
@@ -908,9 +879,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_Comb
     volatile CombatInventoryItemMagicT* flag /* src: GUESS (low) */ = this;
     try {
         // Initialise the MM singleton once before the allocation.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterReanimate* obj = (CombatMagicCasterReanimate*)(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0));  // src: GUESS (medium)
+        CombatMagicCasterReanimate* obj = (CombatMagicCasterReanimate*)(MemoryManager::Instance().Allocate(0x30, 0, 0));  // src: GUESS (medium)
         if (obj)
             return ((long long)obj->Construct((volatile long*)flag));
         return 0;
@@ -931,10 +900,8 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterReanimate() {
     SKD_FN(14083e4a0);
     volatile CombatInventoryItemMagicT* owner /* src: GUESS (low) */ = this;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     try {
-        Opaque_14083e4a0_block* block = (Opaque_14083e4a0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+        Opaque_14083e4a0_block* block = (Opaque_14083e4a0_block*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         if (block)
             return ((long long)((CombatMagicCasterReanimate*)block)->Construct((volatile long*)owner));
     } catch (...) {
@@ -980,9 +947,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMag
     volatile CombatInventoryItemMagicT* refCount /* src: GUESS (low) */ = this;
     try {
         // Init the memory manager once; state 2 means already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14083e7b0_mem* mem = (Opaque_14083e7b0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        Opaque_14083e7b0_mem* mem = (Opaque_14083e7b0_mem*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (mem)
             return ((CombatMagicCasterReanimate*)mem)->Construct((volatile long*)refCount);
         return 0;
@@ -1031,10 +996,8 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatM
     volatile CombatInventoryItemMagicT* ctx /* src: GUESS (low) */ = this;
     try {
         // DAT_14369ac98 is a one-time init guard; 2 means the MM singleton is ready.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // sub_140cde250 is MemoryManager::GetThreadScrapHeap (allocation); 0x30 is the caster size.
-        Opaque_14083eaa0_obj* obj = (Opaque_14083eaa0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        Opaque_14083eaa0_obj* obj = (Opaque_14083eaa0_obj*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (obj)
             return ((__int64)((CombatMagicCasterReanimate*)obj)->Construct((volatile long*)ctx));
         return 0;
@@ -1047,9 +1010,7 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatM
 // Clones a CombatInventoryItemMagic source into a new 0x50-byte CombatInventoryItemShout/Reanimate object.
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemShout_CombatMagicCasterReanimate() {
     SKD_FN(14083eb30);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (high)
+    Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (high)
     if (!clone)
         return 0;
     ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // src: GUESS (low)
@@ -1077,9 +1038,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterReanimate() {
     SKD_FN(14083ed20);
     volatile CombatInventoryItemMagicT* param /* src: GUESS (low) */ = this;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_14083ed20_block* block = (Opaque_14083ed20_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) 0x30-byte allocation
+    Opaque_14083ed20_block* block = (Opaque_14083ed20_block*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) 0x30-byte allocation
     if (block)
         return ((long long)((CombatMagicCasterReanimate*)block)->Construct((volatile long*)param));
     return 0;
@@ -1100,9 +1059,7 @@ struct CopyItem14083edb0 {
 
     // storage comes from the process allocator, after its one-time setup
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     explicit CopyItem14083edb0(CII* src) {
@@ -1150,11 +1107,8 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterTargetEffect() {
     SKD_FN(14083f070);
     try {
-        // one-time init of the memory manager singleton (guard value 2 = ready)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // MemoryManager::GetThreadScrapHeap: 0x20-byte allocation
-        CombatMagicCasterTargetEffect* block = (CombatMagicCasterTargetEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterTargetEffect* block = (CombatMagicCasterTargetEffect*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (block)
             return CombatMagicCasterTargetEffect_ctor(block, (volatile long*)this);
         return 0;
@@ -1169,10 +1123,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::Clone_CombatInventoryItemS
     SKD_FN(14083f110);
     const CII* src /* src: GUESS (high) */ = (const CII*)this;
     try {
-        // one-time init of the memory manager singleton
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatInventoryItemMagicT* inst = (CombatInventoryItemMagicT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+        CombatInventoryItemMagicT* inst = (CombatInventoryItemMagicT*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (!inst)
             return nullptr;
         CombatInventoryItem_ctor_2cc90((CombatInventoryItem*)inst, (void*)src);  // src: GUESS (low)
@@ -1218,9 +1169,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterTargetEffect() {
     SKD_FN(14083f390);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));  // MemoryManager::OneTimeInit
-        Opaque_14083f390_block* block = (Opaque_14083f390_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) 0x20-byte allocation from MM
+        Opaque_14083f390_block* block = (Opaque_14083f390_block*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) 0x20-byte allocation from MM
         if (block)
             return ((long long)CombatMagicCasterTargetEffect_ctor((CombatMagicCaster*)block, (volatile long*)this));  // CombatMagicCasterTargetEffect ctor
         return 0;
@@ -1234,10 +1183,8 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_Comb
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemPotion_CombatMagicCasterTargetEffect() {
     SKD_FN(14083f430);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // 0x50-byte allocation; raw byte pointer because fields are copied by offset
-        Struct_14083c5e0_copy* item = (Struct_14083c5e0_copy*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // this: GUESS (medium)
+        Struct_14083c5e0_copy* item = (Struct_14083c5e0_copy*)MemoryManager::Instance().Allocate(0x50, 0, false);  // this: GUESS (medium)
         if (!item)
             return 0;
         ((CombatInventoryItem*)item)->Construct_14082cc90(this);
@@ -1281,10 +1228,8 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterTargetEffect() {
     SKD_FN(14083f720);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // MemoryManager::GetThreadScrapHeap: allocates the 0x20-byte block
-        Opaque_14083f720_mem* mem = (Opaque_14083f720_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Opaque_14083f720_mem* mem = (Opaque_14083f720_mem*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (mem)
             return ((long long)CombatMagicCasterTargetEffect_ctor((CombatMagicCaster*)mem, (volatile long*)this));
         return 0;
@@ -1298,9 +1243,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_Comba
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCasterTargetEffect() {
     SKD_FN(14083f7c0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        void* alloc = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (high) MM allocation result
+        void* alloc = MemoryManager::Instance().Allocate(0x50, 0, 0);  // this: GUESS (high) MM allocation result
         Struct_14083ca40_obj* item = (Struct_14083ca40_obj*)alloc;  // this: GUESS (medium) new CombatInventoryItemMagicT instance
         if (!item)
             return 0;
@@ -1343,9 +1286,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMag
     SKD_FN(14083fa10);
     try {
         // Run the one-time MemoryManager init unless the once-flag is already set to 2.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterTargetEffect* allocation = (CombatMagicCasterTargetEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        CombatMagicCasterTargetEffect* allocation = (CombatMagicCasterTargetEffect*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (allocation)
             return CombatMagicCasterTargetEffect_ctor(allocation, (volatile long*)this);
         return nullptr;
@@ -1358,9 +1299,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMag
 // sub_14083fb30: lazy-init MM singleton, allocate 0x50-byte CombatInventoryItemMagicT, copy fields from src
 CombatInventoryItemMagicT* CombatInventoryItemMagicT::Clone_CombatInventoryItemShout_CombatMagicCasterTargetEffect() {
     SKD_FN(14083fb30);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatInventoryItemMagicT* alloc = (CombatInventoryItemMagicT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // MemoryManager::GetThreadScrapHeap (src: GUESS (low))
+    CombatInventoryItemMagicT* alloc = (CombatInventoryItemMagicT*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // MemoryManager::GetThreadScrapHeap (src: GUESS (low))
     CombatInventoryItemMagicT* obj = alloc;  // src: GUESS (medium)
     if (!obj)
         return nullptr;
@@ -1391,9 +1330,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_Comba
     SKD_FN(14083fda0);
     Guard g = {((long long)this)};
     // one-time init of the MM singleton; state 2 means already initialised
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_14083fda0_block* block = (Opaque_14083fda0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    Opaque_14083fda0_block* block = (Opaque_14083fda0_block*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (block)
         return ((long long)CombatMagicCasterTargetEffect_ctor((CombatMagicCaster*)block, (volatile long*)this));
     return 0;
@@ -1405,9 +1342,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::Clone_CombatInventoryItemM
     SKD_FN(14083fe40);
     const CII* source /* src: GUESS (medium) */ = (const CII*)this;
     Struct_140843630_srcBytes* src = (Struct_140843630_srcBytes*)source;  // src: GUESS (medium) byte view of the source item
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    CombatInventoryItemMagicT* obj = (CombatInventoryItemMagicT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) new item storage
+    CombatInventoryItemMagicT* obj = (CombatInventoryItemMagicT*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) new item storage
     if (!obj)
         return nullptr;
     CombatInventoryItem_ctor_2cc90((CombatInventoryItem*)obj, (void*)source);  // src: GUESS (low) copy-construct base item
@@ -1437,9 +1372,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_Comb
     SKD_FN(140840160);
     try {
         // MemoryManager is lazily initialised; state 2 means it is ready.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatMagicCasterArmor* block = (CombatMagicCasterArmor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        CombatMagicCasterArmor* block = (CombatMagicCasterArmor*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (block)
             return (long long)block->Construct((volatile long*)this);
         return 0;
@@ -1461,9 +1394,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_Comb
     SKD_FN(140840440);
     try {
         // Run the MM init once; the flag at DAT_14369ac98 == 2 means already initialised.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterArmor* block = (CombatMagicCasterArmor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterArmor* block = (CombatMagicCasterArmor*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (block)
             // Known as CombatMagicCasterArmor::CombatMagicCasterArmor: builds the caster in the block for this.
             return (long long)block->Construct((volatile long*)this);
@@ -1479,9 +1410,7 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemPotion_CombatMagicCast
     SKD_FN(1408404d0);
     CII* source /* src: GUESS (medium) */ = (CII*)this;
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagicT* clone = (CombatInventoryItemMagicT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+        CombatInventoryItemMagicT* clone = (CombatInventoryItemMagicT*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
         if (!clone)
             return 0;
         CombatInventoryItem_ctor_2cc90((CombatInventoryItem*)clone, source);  // src: GUESS (low)
@@ -1527,10 +1456,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterArmor() {
     SKD_FN(140840750);
     try {
-        // Lazily initialise the memory manager on first use (state 2 = ready).
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatMagicCasterArmor* obj = (CombatMagicCasterArmor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ULL, 0, false);  // src: GUESS (medium)
+        CombatMagicCasterArmor* obj = (CombatMagicCasterArmor*)MemoryManager::Instance().Allocate(0x20ULL, 0, false);  // src: GUESS (medium)
         if (obj)
             return (long long)obj->Construct((volatile long*)this);
         return 0;
@@ -1544,9 +1470,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_Comba
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCasterArmor() {
     SKD_FN(1408407e0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (medium) (MM alloc of 0x50 bytes)
+        Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // this: GUESS (medium) (MM alloc of 0x50 bytes)
         if (!clone)
             return 0;
         ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // this: GUESS (low)
@@ -1577,9 +1501,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_Comba
     SKD_FN(1408409f0);
     try {
         // Run the MM singleton init once; state 2 means already initialised.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterArmor* block = (CombatMagicCasterArmor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        CombatMagicCasterArmor* block = (CombatMagicCasterArmor*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (block)
             return (long long)block->Construct((volatile long*)this);
         return 0;
@@ -1595,9 +1517,7 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemShout_CombatMagicCaste
     const CII* src /* src: GUESS (high) */ = (const CII*)this;
     try {
         // One-time init of the MM pool guarded by a flag.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+        Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (!clone)
             return 0;
         // Base CombatInventoryItem copy-construct; then overwrite the vtable and copy the derived fields.
@@ -1640,11 +1560,8 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterArmor() {
     SKD_FN(140840d40);
     try {
-        // one-time init of the MemoryManager; state 2 means it is already initialised
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // 0x20-byte block from the MemoryManager; null means the allocation failed
-        CombatMagicCasterArmor* allocated = (CombatMagicCasterArmor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterArmor* allocated = (CombatMagicCasterArmor*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (allocated)
             return (long long)allocated->Construct((volatile long*)this);
         else
@@ -1659,9 +1576,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_Comba
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemMagic_CombatMagicCasterArmor() {
     SKD_FN(140840e00);
     try {
-        // lazy one-time init of the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14083c5e0_copy* obj = (Struct_14083c5e0_copy*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+        Struct_14083c5e0_copy* obj = (Struct_14083c5e0_copy*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
         if (!obj) return 0;
         ((CombatInventoryItem*)obj)->Construct_14082cc90(this);  // src: GUESS (low)
         // vtable slot set to the base type first, then the derived one once fields are copied
@@ -1713,9 +1628,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMa
 // sub_1408410e0: allocate 0x50-byte CombatInventoryItemMagicT, base-construct from a1, copy fields, set final vtable
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemScroll_CombatMagicCasterBoundItem() {
     SKD_FN(1408410e0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14083ca40_obj* obj = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (medium) (MemoryManager allocation, 0x50 bytes)
+    Struct_14083ca40_obj* obj = (Struct_14083ca40_obj*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // this: GUESS (medium) (MemoryManager allocation, 0x50 bytes)
     if (!obj)
         return 0;
     ((CombatInventoryItem*)obj)->Construct_14082cc90(this);  // base constructor (this: GUESS (low))
@@ -1753,9 +1666,7 @@ unsigned long long* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemS
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterBoundItem() {
     SKD_FN(1408412a0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1408412a0_alloc* alloc = (Opaque_1408412a0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) MemoryManager allocation of 0x20 bytes
+        Opaque_1408412a0_alloc* alloc = (Opaque_1408412a0_alloc*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) MemoryManager allocation of 0x20 bytes
         if (alloc)
             return ((long long)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)alloc, (volatile long*)this));
         return 0;
@@ -1770,9 +1681,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::Clone_CombatInventoryItemP
     SKD_FN(140841330);
     try {
         // one-time init of the MM allocator
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagicT* clone = (CombatInventoryItemMagicT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // this: GUESS (medium)
+        CombatInventoryItemMagicT* clone = (CombatInventoryItemMagicT*)MemoryManager::Instance().Allocate(0x50, 0, false);  // this: GUESS (medium)
         if (!clone)
             return nullptr;
         CombatInventoryItem_ctor_2cc90((CombatInventoryItem*)clone, this);  // this: GUESS (low)
@@ -1815,10 +1724,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterBoundItem() {
     SKD_FN(140841550);
     try {
-        // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140841550_allocated* allocated = (Opaque_140841550_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        Opaque_140841550_allocated* allocated = (Opaque_140841550_allocated*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (allocated)
             return ((long long)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)allocated, (volatile long*)this));
         return 0;
@@ -1832,9 +1738,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_Comba
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCasterBoundItem() {
     SKD_FN(1408415e0);
     Struct_14083ca40_obj* copy;  // this: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    copy = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (low)
+    copy = (Struct_14083ca40_obj*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // this: GUESS (low)
     if (!copy)
         return 0;
     ((CombatInventoryItem*)copy)->Construct_14082cc90(this);  // this: GUESS (low)
@@ -1872,9 +1776,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterBoundItem() {
     SKD_FN(1408417f0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Opaque_1408417f0_alloc* alloc = (Opaque_1408417f0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) 0x20-byte allocation from MM
+        Opaque_1408417f0_alloc* alloc = (Opaque_1408417f0_alloc*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) 0x20-byte allocation from MM
         if (alloc)
             return ((__int64)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)alloc, (volatile long*)this));
         return 0;
@@ -1886,10 +1788,7 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatM
 // sub_140841880  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterBoundItem>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterBoundItem@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterBoundItem@@)
 char* CombatInventoryItemMagicT::Clone_CombatInventoryItemShout_CombatMagicCasterBoundItem() {
     SKD_FN(140841880);
-    // Lazily initialise the memory manager on first use.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (medium)
+    Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // this: GUESS (medium)
     if (!clone)
         return 0;
     ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // this: GUESS (low)
@@ -1928,9 +1827,7 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatM
     SKD_FN(140841ad0);
     try {
         // Run MM singleton init once; the flag is checked against 2.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Opaque_140841ad0_block* block = (Opaque_140841ad0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Opaque_140841ad0_block* block = (Opaque_140841ad0_block*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (block)
             return ((__int64)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)block, (volatile long*)this));
         return 0;
@@ -1945,9 +1842,7 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemMagic_CombatMagicCaste
     SKD_FN(140841b60);
     Struct_14083ca40_obj* clone;  // this: GUESS (medium)
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        clone = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (low)
+        clone = (Struct_14083ca40_obj*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // this: GUESS (low)
         if (!clone)
             return 0;
         ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // this: GUESS (low)
@@ -1979,9 +1874,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMa
     SKD_FN(140841da0);
     try {
         // one-time MemoryManager init guard (state 2 = ready)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14084c990* alloc = (Struct_14084c990*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        Struct_14084c990* alloc = (Struct_14084c990*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (alloc)
             return CombatMagicCasterInvisibility_ctor_4c990(alloc, (CombatInventoryItemMagic*)this);
         return nullptr;
@@ -1995,9 +1888,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMa
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemScroll_CombatMagicCasterInvisibility() {
     SKD_FN(140841e30);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14083ca40_obj* obj = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (medium)
+        Struct_14083ca40_obj* obj = (Struct_14083ca40_obj*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // this: GUESS (medium)
         if (!obj)
             return 0;
         ((CombatInventoryItem*)obj)->Construct_14082cc90(this);  // this: GUESS (low)
@@ -2038,9 +1929,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_Comb
     SKD_FN(140842080);
     try {
         // Initialise the memory manager once before allocating.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14084c990* allocated = (Struct_14084c990*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Struct_14084c990* allocated = (Struct_14084c990*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (allocated)
             // Constructs a CombatMagicCasterInvisibility in the new block (per known callee name).
             return ((long long)CombatMagicCasterInvisibility_ctor_4c990(allocated, (CombatInventoryItemMagic*)this));
@@ -2055,9 +1944,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_Comb
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemPotion_CombatMagicCasterInvisibility() {
     SKD_FN(140842140);
     // Lazily initialise the MM singleton (once-flag == 2 means done).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14083c5e0_copy* clone = (Struct_14083c5e0_copy*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (medium)
+    Struct_14083c5e0_copy* clone = (Struct_14083c5e0_copy*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // this: GUESS (medium)
     if (!clone)
         return 0;
     ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // this: GUESS (low)
@@ -2097,10 +1984,8 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMag
     SKD_FN(140842320);
     try {
         // one-time MemoryManager init; the flag value 2 means already initialised
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // sub_140cde250 = MemoryManager::GetThreadScrapHeap; allocates the 0x20-byte block
-        Struct_14084c990* block = (Struct_14084c990*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Struct_14084c990* block = (Struct_14084c990*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (block)
             // sub_14084c990 = CombatMagicCasterInvisibility ctor, built in the new block
             return CombatMagicCasterInvisibility_ctor_4c990(block, (CombatInventoryItemMagic*)this);
@@ -2116,9 +2001,7 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCaste
     SKD_FN(1408423b0);
     const CII* item /* src: GUESS (medium) */ = (const CII*)this;
     const Struct_14083ca40_srcBytes* srcBytes = (Struct_14083ca40_srcBytes*)item;  // src: GUESS (medium) raw view for field copies
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) new object
+    Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) new object
     if (!clone)
         return 0;
     ((CombatInventoryItem*)clone)->Construct_14082cc90((void*)item);  // src: GUESS (low)
@@ -2148,9 +2031,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMag
     SKD_FN(140842630);
     try {
         // MemoryManager one-time this, guarded by DAT_14369ac98 == 2
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14084c990* block = (Struct_14084c990*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Struct_14084c990* block = (Struct_14084c990*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (block)
             return CombatMagicCasterInvisibility_ctor_4c990(block, (CombatInventoryItemMagic*)this);
         return 0;
@@ -2165,9 +2046,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::Clone_CombatInventoryItemS
     SKD_FN(1408426c0);
     CombatInventoryItemMagicT* item;  // this: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        item = (CombatInventoryItemMagicT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // MemoryManager::GetThreadScrapHeap (this: GUESS (low))
+        item = (CombatInventoryItemMagicT*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // MemoryManager::GetThreadScrapHeap (this: GUESS (low))
         if (!item)
             return nullptr;
         CombatInventoryItem_ctor_2cc90((CombatInventoryItem*)item, this);  // this: GUESS (low)
@@ -2210,10 +2089,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterInvisibility() {
     SKD_FN(140842920);
     try {
-        // one-time init of the memory manager, guarded by the flag (2 = ready)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14084c990* mem = (Struct_14084c990*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Struct_14084c990* mem = (Struct_14084c990*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (mem)
             return ((long long)CombatMagicCasterInvisibility_ctor_4c990(mem, (CombatInventoryItemMagic*)this));
         return 0;
@@ -2227,10 +2103,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_Comba
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemMagic_CombatMagicCasterInvisibility() {
     SKD_FN(1408429d0);
     const CII* src /* src: GUESS (medium) */ = (const CII*)this;
-    // lazy-init the memory manager once before allocating
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14083d060_item* alloc = (Struct_14083d060_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    Struct_14083d060_item* alloc = (Struct_14083d060_item*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     Struct_14083d060_item* clone = alloc;  // src: GUESS (medium)
     if (!clone)
         return 0;
@@ -2271,9 +2144,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterLight() {
     SKD_FN(140842be0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatMagicCasterLight* block = (CombatMagicCasterLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        CombatMagicCasterLight* block = (CombatMagicCasterLight*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (block)
             return ((long long)CombatInventoryItemMagicT_ctor_4ca00((CombatInventoryItemMagicT*)block, (volatile long*)this));  // sub_14084ca00 = CombatInventoryItemMagicT ctor
         return 0;
@@ -2287,9 +2158,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_Comb
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemScroll_CombatMagicCasterLight() {
     SKD_FN(140842c60);
     CII* src /* src: GUESS (high) */ = (CII*)this;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14083ca40_obj* item = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) (allocated object)
+    Struct_14083ca40_obj* item = (Struct_14083ca40_obj*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) (allocated object)
     Struct_14083ca40_obj* result = item;  // src: GUESS (high) (returned to caller)
     if (!item)
         return 0;
@@ -2331,9 +2200,7 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_Combat
     SKD_FN(140842ee0);
     CombatInventoryItemMagicT* alloc;  // src: GUESS (medium) (0x20-byte block returned by MemoryManager::GetThreadScrapHeap)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        alloc = (CombatInventoryItemMagicT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        alloc = (CombatInventoryItemMagicT*)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (alloc)
             return ((__int64)alloc->Construct_14084ca00((volatile long*)this));
         else
@@ -2348,9 +2215,7 @@ namespace {
 struct NewPotionLightItem {
     Struct_14083ca40_obj item;
     static void* operator new(unsigned long long size) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        return MemoryManager::Instance().Allocate(size, 0, 0);
     }
     static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, size); }
     NewPotionLightItem(CombatInventoryItemMagicT* source) {
@@ -2388,10 +2253,8 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterLight() {
     SKD_FN(140843140);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // allocate the 0x20-byte instance block; construct only if the allocation succeeded
-        CombatMagicCasterLight* block = (CombatMagicCasterLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        CombatMagicCasterLight* block = (CombatMagicCasterLight*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (block)
             return ((long long)CombatInventoryItemMagicT_ctor_4ca00((CombatInventoryItemMagicT*)block, (volatile long*)this));
         return 0;
@@ -2405,10 +2268,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_Comba
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCasterLight() {
     SKD_FN(1408431c0);
     try {
-        // one-time init of the memory manager, gated on the DAT_14369ac98 state word
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14083d060_item* obj = (Struct_14083d060_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (medium)
+        Struct_14083d060_item* obj = (Struct_14083d060_item*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // this: GUESS (medium)
         if (!obj)
             return 0;
         ((CombatInventoryItem*)obj)->Construct_14082cc90(this);  // this: GUESS (low)
@@ -2454,9 +2314,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMag
     CombatMagicCasterLight* block;  // src: GUESS (medium) (0x20-byte allocation from MM, becomes the new object)
     try {
         // one-time init of the MM singleton
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        block = (CombatMagicCasterLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+        block = (CombatMagicCasterLight*)MemoryManager::Instance().Allocate(0x20, 0, 0);
         if (block)
             return CombatInventoryItemMagicT_ctor_4ca00((CombatInventoryItemMagicT*)block, (volatile long*)this);
         return 0;
@@ -2470,9 +2328,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMag
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemShout_CombatMagicCasterLight() {
     SKD_FN(140843430);
     CII* src /* src: GUESS (high) */ = (CII*)this;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14083d060_item* clone = (Struct_14083d060_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) (MemoryManager alloc of 0x50 bytes)
+    Struct_14083d060_item* clone = (Struct_14083d060_item*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) (MemoryManager alloc of 0x50 bytes)
     if (!clone)
         return 0;
     ((CombatInventoryItem*)clone)->Construct_14082cc90(src);  // src: GUESS (low)
@@ -2513,9 +2369,7 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatM
     SKD_FN(1408435b0);
     try {
         // one-time MM init; state 2 means already initialised
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatMagicCasterLight* alloc = (CombatMagicCasterLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterLight* alloc = (CombatMagicCasterLight*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (alloc)
             return ((__int64)CombatInventoryItemMagicT_ctor_4ca00((CombatInventoryItemMagicT*)alloc, (volatile long*)this));
         return 0;
@@ -2561,9 +2415,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterCloak() {
     SKD_FN(1408438b0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterCloak* mem = (CombatMagicCasterCloak*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (0x20-byte allocation)
+        CombatMagicCasterCloak* mem = (CombatMagicCasterCloak*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (0x20-byte allocation)
         if (mem)
             return ((long long)CombatInventoryItemMagicT_ctor_4c8b0((CombatInventoryItemMagicT*)mem, (volatile long*)this));  // construct the item in the new block
         return 0;
@@ -2612,9 +2464,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_Comb
     SKD_FN(140843ba0);
     try {
         // Init flag 2 means the MemoryManager is already initialised.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterCloak* block = (CombatMagicCasterCloak*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) 0x20-byte allocation
+        CombatMagicCasterCloak* block = (CombatMagicCasterCloak*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) 0x20-byte allocation
         if (block)
             return ((long long)CombatInventoryItemMagicT_ctor_4c8b0((CombatInventoryItemMagicT*)block, (volatile long*)this));
         return 0;
@@ -2661,10 +2511,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterCloak() {
     SKD_FN(140843e30);
     try {
-        // one-time init of the memory manager, skipped once the flag reads 2
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterCloak* allocated = (CombatMagicCasterCloak*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        CombatMagicCasterCloak* allocated = (CombatMagicCasterCloak*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (allocated)
             return ((long long)CombatInventoryItemMagicT_ctor_4c8b0((CombatInventoryItemMagicT*)allocated, (volatile long*)this));
         return 0;
@@ -2677,9 +2524,7 @@ namespace {
 // storage of the items the Clone functions build
 struct ClonedItem {
     static void* operator new(size_t bytes) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+        return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
     static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, size); }
 };
@@ -2736,9 +2581,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterCloak() {
     SKD_FN(140844140);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterCloak* allocated = (CombatMagicCasterCloak*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        CombatMagicCasterCloak* allocated = (CombatMagicCasterCloak*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (allocated)
             return ((long long)CombatInventoryItemMagicT_ctor_4c8b0((CombatInventoryItemMagicT*)allocated, (volatile long*)this));
         return 0;
@@ -2802,9 +2645,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMag
     SKD_FN(1408443e0);
     try {
         // one-time MemoryManager init; the guard value 2 means already initialised
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatMagicCasterCloak* block = (CombatMagicCasterCloak*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterCloak* block = (CombatMagicCasterCloak*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (block)
             return CombatInventoryItemMagicT_ctor_4c8b0((CombatInventoryItemMagicT*)block, (volatile long*)this);
         return 0;
@@ -2839,9 +2680,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterDisarm() {
     SKD_FN(1408446f0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatMagicCasterDisarm* allocated = (CombatMagicCasterDisarm*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (high)
+        CombatMagicCasterDisarm* allocated = (CombatMagicCasterDisarm*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (high)
         if (allocated)
             return ((long long)CombatMagicCasterDisarm_ctor(allocated, (volatile long*)this));
         return 0;
@@ -2878,10 +2717,8 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 long long CombatInventoryItemMagicT::Create_140844980() {
     SKD_FN(140844980);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap: allocate a 0x20-byte block
-        CombatMagicCasterDisarm* allocation = (CombatMagicCasterDisarm*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) holds the new block
+        CombatMagicCasterDisarm* allocation = (CombatMagicCasterDisarm*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) holds the new block
         if (allocation)
             // sub_14084c920 is CombatMagicCasterDisarm's constructor; it initialises the new block from this
             return ((long long)CombatMagicCasterDisarm_ctor(allocation, (volatile long*)this));
@@ -2919,9 +2756,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterDisarm() {
     SKD_FN(140844c80);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterDisarm* mem = (CombatMagicCasterDisarm*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) 0x20-byte allocation
+        CombatMagicCasterDisarm* mem = (CombatMagicCasterDisarm*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) 0x20-byte allocation
         if (mem)
             return ((long long)CombatMagicCasterDisarm_ctor(mem, (volatile long*)this));  // placement ctor (CombatMagicCasterDisarm, known name)
         return 0;
@@ -2966,10 +2801,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterDisarm() {
     SKD_FN(140844ee0);
     try {
-        // One-time init of the memory manager singleton; state 2 means already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140844ee0_alloc* alloc = (Opaque_140844ee0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Opaque_140844ee0_alloc* alloc = (Opaque_140844ee0_alloc*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (alloc)
             return ((long long)CombatMagicCasterDisarm_ctor((CombatMagicCaster*)alloc, (volatile long*)this));
         return 0;
@@ -3015,11 +2847,8 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterDisarm() {
     SKD_FN(1408451e0);
     try {
-        // one-time MM initialisation, guarded by the DAT_14369ac98 flag
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // 0x20-byte block that the caster constructor is run on
-        Opaque_1408451e0_obj* obj = (Opaque_1408451e0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) 0x20-byte allocation
+        Opaque_1408451e0_obj* obj = (Opaque_1408451e0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) 0x20-byte allocation
         if (obj)
             return ((long long)CombatMagicCasterDisarm_ctor((CombatMagicCaster*)obj, (volatile long*)this));
         return 0;
@@ -3067,9 +2896,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMa
     CombatMagicCaster* block;  // src: GUESS (medium) allocated 0x20-byte object
     try {
         // Run MemoryManager one-time init until the once-flag reads 2.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        block = (CombatMagicCaster*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (block)
             return CombatMagicCasterStagger_ctor(block, (volatile long*)this);
         return 0;
@@ -3116,10 +2943,8 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_Combat
     SKD_FN(140845670);
     try {
         // Run the one-time init unless the once-flag already reads 2.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // Allocate the 0x20-byte object block from the MemoryManager singleton.
-        Struct_14084cbd0* block = (Struct_14084cbd0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (0x20-byte allocation)
+        Struct_14084cbd0* block = (Struct_14084cbd0*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20-byte allocation)
         if (block)
             return ((__int64)CombatMagicCasterStagger_ctor((CombatMagicCaster*)block, (volatile long*)this));
         return 0;
@@ -3151,15 +2976,12 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 }
 
 // sub_140845900  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>::CreateCaster, vtable sim 0.60)
-// sub_140845900: lazy-init MemoryManager, allocate 0x20 bytes, forward to sub_14084cbd0(obj, a1) or return 0.
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterStagger() {
     SKD_FN(140845900);
     try {
         Opaque_140845900_obj* obj;  // src: GUESS (medium) (32-byte allocation passed to sub_14084cbd0)
         // one-time MemoryManager init; the guard value 2 means already initialised
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        obj = (Opaque_140845900_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        obj = (Opaque_140845900_obj*)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (obj)
             return ((long long)CombatMagicCasterStagger_ctor((CombatMagicCaster*)obj, (volatile long*)this));
         return 0;
@@ -3205,10 +3027,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterStagger() {
     SKD_FN(140845b80);
     try {
-        // Lazy-init the MemoryManager singleton once (state 2 = initialised).
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14084cbd0* block = (Struct_14084cbd0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // 0x20-byte allocation  // src: GUESS (medium)
+        Struct_14084cbd0* block = (Struct_14084cbd0*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // 0x20-byte allocation  // src: GUESS (medium)
         if (block)
             return ((long long)CombatMagicCasterStagger_ctor((CombatMagicCaster*)block, (volatile long*)this));
         return 0;
@@ -3247,10 +3066,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMag
     SKD_FN(140845e70);
     CombatMagicCaster* block;  // src: GUESS (medium)
     try {
-        // One-time MemoryManager init, guarded by the DAT_14369ac98 state word.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        block = (CombatMagicCaster*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (block)
             return CombatMagicCasterStagger_ctor(block, (volatile long*)this);
         return 0;
@@ -3297,9 +3113,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterSummon() {
     SKD_FN(1408460f0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatMagicCasterSummon* obj = (CombatMagicCasterSummon*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) new 0x20-byte object
+        CombatMagicCasterSummon* obj = (CombatMagicCasterSummon*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) new 0x20-byte object
         if (obj)
             return CombatInventoryItemMagicT_ctor_4cc40((CombatInventoryItemMagicT*)obj, (volatile long*)this);
         return 0;
@@ -3369,9 +3183,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMa
     SKD_FN(140846400);
     try {
         // Init guard: 2 means the MemoryManager singleton is already set up.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatMagicCasterSummon* allocated = (CombatMagicCasterSummon*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (high)
+        CombatMagicCasterSummon* allocated = (CombatMagicCasterSummon*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (high)
         if (allocated)
             return CombatInventoryItemMagicT_ctor_4cc40((CombatInventoryItemMagicT*)allocated, (volatile long*)this);
         return 0;
@@ -3392,10 +3204,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterSummon() {
     SKD_FN(140846710);
     try {
-        // one-time init of the memory manager before the first allocation
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterSummon* block = (CombatMagicCasterSummon*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        CombatMagicCasterSummon* block = (CombatMagicCasterSummon*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (block)
             // forwards to CombatInventoryItemMagicT::CombatInventoryItemMagicT (known name)
             return ((long long)CombatInventoryItemMagicT_ctor_4cc40((CombatInventoryItemMagicT*)block, (volatile long*)this));
@@ -3430,9 +3239,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterSummon() {
     SKD_FN(140846980);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterSummon* block = (CombatMagicCasterSummon*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterSummon* block = (CombatMagicCasterSummon*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (block)
             return (long long)CombatInventoryItemMagicT_ctor_4cc40((CombatInventoryItemMagicT*)block, (volatile long*)this);
         else
@@ -3484,9 +3291,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterSummon() {
     SKD_FN(140846c90);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatMagicCasterSummon* block = (CombatMagicCasterSummon*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterSummon* block = (CombatMagicCasterSummon*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (block)
             return ((long long)CombatInventoryItemMagicT_ctor_4cc40((CombatInventoryItemMagicT*)block, (volatile long*)this));
         else
@@ -3534,9 +3339,7 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_Combat
     SKD_FN(140846f30);
     try {
         // one-time MemoryManager init; state 2 means already initialised
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterRestore* block = (CombatMagicCasterRestore*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) 0x30-byte allocation
+        CombatMagicCasterRestore* block = (CombatMagicCasterRestore*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) 0x30-byte allocation
         if (block)
             // hand the fresh block and this to the constructor-like routine
             return (__int64)block->Construct(this);
@@ -3600,10 +3403,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterRestore() {
     SKD_FN(140847270);
     try {
-        // Lazily initialise the memory manager on first use (once-flag != 2).
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Opaque_140847270_alloc* alloc = (Opaque_140847270_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        Opaque_140847270_alloc* alloc = (Opaque_140847270_alloc*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         // Construct the object in the fresh block (CombatMagicCasterRestore ctor per known names).
         if (alloc)
             return ((long long)((CombatMagicCasterRestore*)alloc)->Construct(this));
@@ -3653,10 +3453,7 @@ __int64 CombatInventoryItemMagicT::Unequip_CombatInventoryItemPotion(CombatContr
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterRestore() {
     SKD_FN(140847540);
     try {
-        // one-time init of the memory manager singleton
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Opaque_140847540_block* block = (Opaque_140847540_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+        Opaque_140847540_block* block = (Opaque_140847540_block*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         if (block)
             return ((long long)((CombatMagicCasterRestore*)block)->Construct(this));
         return 0;
@@ -3705,9 +3502,7 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMag
     SKD_FN(1408477c0);
     Opaque_1408477c0_mem* mem;  // src: GUESS (medium) allocated 0x30-byte object
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        mem = (Opaque_1408477c0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // MemoryManager::GetThreadScrapHeap
+        mem = (Opaque_1408477c0_mem*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // MemoryManager::GetThreadScrapHeap
         if (mem)
             return ((CombatMagicCasterRestore*)mem)->Construct(this);  // CombatMagicCasterRestore ctor on the new block
         return 0;
@@ -3767,9 +3562,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 // sub_140847a00: lazy-init MM singleton, allocate 0x30 bytes, and call sub_140834c00 on it (else return 0).
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterRestore() {
     SKD_FN(140847a00);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_140847a00_mem* mem = (Opaque_140847a00_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) 0x30-byte block from MM
+    Opaque_140847a00_mem* mem = (Opaque_140847a00_mem*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) 0x30-byte block from MM
     if (mem) {
         try {
             return ((CombatMagicCasterRestore*)mem)->Construct(this);
@@ -3820,9 +3613,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_Comb
     SKD_FN(140847d40);
     try {
         // Run the one-time init unless the singleton is already marked ready (2).
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14084cd20* mem = (Struct_14084cd20*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) (allocates 0x28-byte object)
+        Struct_14084cd20* mem = (Struct_14084cd20*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (allocates 0x28-byte object)
         if (mem)
             // sub_14084cd20 is the CombatMagicCasterWard constructor (known name, comment only)
             return CombatMagicCasterWard_ctor(mem, (long long)this);
@@ -3875,9 +3666,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterWard() {
     SKD_FN(140848050);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14084cd20* alloc = (Struct_14084cd20*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) 0x28-byte object from MM
+        Struct_14084cd20* alloc = (Struct_14084cd20*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) 0x28-byte object from MM
         if (alloc)
             return CombatMagicCasterWard_ctor(alloc, (long long)this);
         return 0;
@@ -3924,9 +3713,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_Comba
     SKD_FN(1408482f0);
     try {
         // Run the memory manager's one-time init until the guard reads 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14084cd20* allocated = (Struct_14084cd20*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        Struct_14084cd20* allocated = (Struct_14084cd20*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         // Fresh 0x28-byte block is initialised by sub_14084cd20 (CombatMagicCasterWard ctor).
         if (allocated)
             return CombatMagicCasterWard_ctor(allocated, (long long)this);
@@ -3973,9 +3760,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterWard() {
     SKD_FN(140848600);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the MemoryManager singleton
-        Struct_14084cd20* obj = (Struct_14084cd20*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) allocated 0x28-byte object
+        Struct_14084cd20* obj = (Struct_14084cd20*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) allocated 0x28-byte object
         if (obj)
             return CombatMagicCasterWard_ctor(obj, (long long)this);
         return 0;
@@ -4018,14 +3803,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 }
 
 // sub_140848870  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard>::CreateCaster, vtable sim 0.71)
-// sub_140848870: lazy-init MemoryManager, allocate 0x28 bytes, and init the object via sub_14084cd20 (0 if alloc fails).
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterWard() {
     SKD_FN(140848870);
     try {
-        // Lazily initialise the MemoryManager singleton once (state 2 means ready).
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14084cd20* obj = (Struct_14084cd20*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        Struct_14084cd20* obj = (Struct_14084cd20*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         if (obj)
             return CombatMagicCasterWard_ctor(obj, (long long)this);
         return 0;
@@ -4045,10 +3826,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterOffensive() {
     SKD_FN(140848bb0);
     try {
-        // one-time init of the memory manager singleton
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatMagicCasterOffensive* obj = (CombatMagicCasterOffensive*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterOffensive* obj = (CombatMagicCasterOffensive*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (obj)
             // sub_14084ca70 is the CombatMagicCasterOffensive constructor; it takes the new object and this
             return (__int64)obj->Construct((volatile long*)this);
@@ -4096,9 +3874,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_Comb
     try {
         Opaque_140848df0_alloc* alloc;  // src: GUESS (medium) (0x30-byte allocation from MemoryManager)
         // Run the one-time MemoryManager init unless the once-flag is already 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        alloc = (Opaque_140848df0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+        alloc = (Opaque_140848df0_alloc*)MemoryManager::Instance().Allocate(0x30, 0, false);
         if (alloc)
             // sub_14084ca70 is CombatMagicCasterOffensive's constructor; it takes the new block and this.
             return ((long long)((CombatMagicCasterOffensive*)alloc)->Construct((volatile long*)this));
@@ -4144,10 +3920,8 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterOffensive() {
     SKD_FN(1408490d0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // MemoryManager::GetThreadScrapHeap: allocate the 0x30-byte object
-        CombatMagicCasterOffensive* obj = (CombatMagicCasterOffensive*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterOffensive* obj = (CombatMagicCasterOffensive*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (obj)
             // sub_14084ca70 = CombatMagicCasterOffensive ctor, runs on the new object
             return (long long)obj->Construct((volatile long*)this);
@@ -4195,10 +3969,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_Comba
     SKD_FN(1408493b0);
     try {
         Opaque_1408493b0_newObj* newObj;  // src: GUESS (medium) newly allocated 0x30-byte object
-        // one-time MM init guard: DAT_14369ac98 == 2 means already initialised
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newObj = (Opaque_1408493b0_newObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+        newObj = (Opaque_1408493b0_newObj*)MemoryManager::Instance().Allocate(0x30, 0, 0);
         if (newObj)
             return (long long)((CombatMagicCasterOffensive*)newObj)->Construct((volatile long*)this);
         else
@@ -4237,9 +4008,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterOffensive() {
     SKD_FN(140849620);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatMagicCasterOffensive* allocated = (CombatMagicCasterOffensive*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) 0x30-byte block passed on as obj
+        CombatMagicCasterOffensive* allocated = (CombatMagicCasterOffensive*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) 0x30-byte block passed on as obj
         if (allocated)
             return (__int64)allocated->Construct((volatile long*)this);  // likely CombatMagicCasterOffensive ctor on the new block
         return 0;

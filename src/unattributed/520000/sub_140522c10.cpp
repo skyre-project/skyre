@@ -88,7 +88,6 @@ static_assert(sizeof(Struct_140522c10_waterNode) == 0x128, "Struct_140522c10_wat
 extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
 extern "C" void* TESObjectACTI_ctor(char* self);  // 140279580
 extern "C" unsigned long long TESWaterSystem_GetWaterRoot(char* a);  // 14052c540
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" void* BSMultiBound_ctor(char* self);  // 140fcd890
 extern "C" void* BSMultiBoundAABB_ctor_cea20(char* self);  // 140fcea20
@@ -99,8 +98,6 @@ extern "C" char* BSWaterShaderProperty_ctor(char* self);  // 14152c530
 
 extern "C" char* DAT_1421a05e8;
 extern "C" TES* DAT_1432303b8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bf14;
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_141b5be14;
@@ -109,9 +106,7 @@ extern "C" float DAT_1417ed6c0;
 namespace {
 
 __forceinline void* MMAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Obj100 {

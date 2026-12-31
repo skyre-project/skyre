@@ -56,8 +56,6 @@ extern "C" __declspec(dllimport) int _localtime64_s(void* tm, const long long* t
 extern "C" __declspec(dllimport) unsigned long long strftime(char* s, unsigned long long max, const char* fmt, const void* tm);
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct TmS {
     int f[9];
@@ -221,9 +219,7 @@ char BSLog::WriteEntry(const char* msg /* src: GUESS (medium) */, unsigned char 
                 suffix = "\n";
             ((int (*)(char* dst, u64 cap, const char* fmt, ...))crt_sprintf_s_18990)(out, totalLen + 1, "%s %s%s", Buffer, msg, suffix);
             BSLog_WriteData(self, out, totalLen, flag);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* m = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* m = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             m->Deallocate((u64)out);
         } else {
             // untimestamped path: same allocate/format/forward/release sequence without the prefix
@@ -235,9 +231,7 @@ char BSLog::WriteEntry(const char* msg /* src: GUESS (medium) */, unsigned char 
                 suffix = "\n";
             ((int (*)(char* dst, u64 cap, const char* fmt, ...))crt_sprintf_s_18990)(out, totalLen + 1, "%s%s", msg, suffix);
             BSLog_WriteData(self, out, totalLen, flag);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* m = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* m = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             m->Deallocate((u64)out);
         }
     }

@@ -21,18 +21,13 @@ struct BSStr;
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 
 extern "C" Struct_1405f7250* sub_1405fcf60(int id /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, Opaque_1405fcf60_payload* payload /* src: GUESS (low) */, Struct_1405fcf60_head* head /* src: GUESS (medium) */) {
     // Lazily initialise the allocator the first time it is used.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Allocate the 0x50-byte node from the global MemoryManager.
-    Struct_1405f7250* node = (Struct_1405f7250*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (high)
+    Struct_1405f7250* node = (Struct_1405f7250*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (high)
     if (node) {
         node->unk00 = id;
         node->unk08 = 0;

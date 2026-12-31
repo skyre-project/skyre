@@ -61,9 +61,6 @@ static_assert(sizeof(Struct_1405ec490_node) == 0x10, "Struct_1405ec490_node layo
 extern "C" void TESTopicInfo_ClearResponseList(void* head);  // 1403f1010
 extern "C" void* TESTopicInfo_GetResponseList_Thunk(TESTopicInfo* a, void* out);  // 1403f2a60
 extern "C" char* DialogueResponse_ctor(void* self, TESTopic* a2, TESTopicInfo* topicInfo, TESObjectREFR* refr, void* srcDesc);  // 1405ed020
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct ListGuard {
     void* p;
@@ -109,9 +106,7 @@ namespace {
 struct Item40 {
     char pad[0x40];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Item40() {
@@ -123,9 +118,7 @@ struct ListNode_1405ecb90 {
     Item40* item;
     ListNode_1405ecb90* next;
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ListNode_1405ecb90(Item40* it) : item(it), next(nullptr) {}
@@ -189,9 +182,7 @@ DialogueItem* DialogueItem::Ctor(TESQuest* ownerForm /* src: GUESS (low) */, TES
         guard.p = 0;
         TESTopicInfo_GetResponseList_Thunk(srcContainer, &guard.p);
         for (Struct_1405ec490_entry* entry = (Struct_1405ec490_entry*)guard.p; entry; entry = entry->next) {  // src: GUESS (medium) walks result list
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1405ec490_record* record = (Opaque_1405ec490_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium) 0x40-byte record
+            Opaque_1405ec490_record* record = (Opaque_1405ec490_record*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium) 0x40-byte record
             void* item;  // src: GUESS (medium) built record
             if (record)
                 item = DialogueResponse_ctor(record, this->topic, srcContainer, (TESObjectREFR*)ctxData, entry);
@@ -202,9 +193,7 @@ DialogueItem* DialogueItem::Ctor(TESQuest* ownerForm /* src: GUESS (low) */, TES
                 for (Struct_1405ec490_cursor* cursor = (Struct_1405ec490_cursor*)this->responses.next; cursor; cursor = cursor->next)  // src: GUESS (medium) list walk
                     tail = (Struct_1405ec490_node*)cursor;
                 if (tail->item) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    Struct_1405ec490_node* node = (Struct_1405ec490_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) 0x10-byte link node
+                    Struct_1405ec490_node* node = (Struct_1405ec490_node*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) 0x10-byte link node
                     if (node) {
                         node->item = item;
                         node->next = 0;

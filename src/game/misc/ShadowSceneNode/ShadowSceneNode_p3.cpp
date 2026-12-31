@@ -714,9 +714,7 @@ long long ShadowSceneNode::SetSunLight(char* lightObj /* src: GUESS (medium) */)
     }
     if (!lightObj) {
         // no caller-supplied light: create a 0x158 NiDirectionalLight and initialise its fields
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSLight* dirLightMem = (BSLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, 0);  // src: GUESS (medium)
+        BSLight* dirLightMem = (BSLight*)MemoryManager::Instance().Allocate(0x158, 0, 0);  // src: GUESS (medium)
         if (dirLightMem)
             lightObj = (char*)NiDirectionalLight_Ctor((NiDirectionalLight*)dirLightMem);
         else
@@ -725,9 +723,7 @@ long long ShadowSceneNode::SetSunLight(char* lightObj /* src: GUESS (medium) */)
         ((Struct_14150f3d0_lightObj*)lightObj)->unk118 = *(unsigned*)g_TESObjectLIGH_GenDynamic_float;
         *(double*)((Struct_14150f3d0_lightObj*)lightObj)->diffuse = *(double*)NiColor_BLACK;
         ((Struct_14150f3d0_lightObj*)lightObj)->unk124 = *(unsigned*)g_TESObjectLIGH_GenDynamic_float;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSLight* wrapperMem = (BSLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);  // src: GUESS (medium)
+        BSLight* wrapperMem = (BSLight*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (medium)
         if (wrapperMem)
             newSunLight = wrapperMem->Construct();
         this->sunLight = newSunLight;
@@ -736,9 +732,7 @@ long long ShadowSceneNode::SetSunLight(char* lightObj /* src: GUESS (medium) */)
         return ((long long (*)(char**, char*))(*(const BSLight_vtbl**)o)->SetLight)(o, lightObj);
     }
     // caller supplied a light: create the 0x140 sun light and dispatch to it
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSLight* sunMem = (BSLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);  // src: GUESS (medium)
+    BSLight* sunMem = (BSLight*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (medium)
     if (sunMem)
         newSunLight = sunMem->Construct();
     this->sunLight = newSunLight;
@@ -761,15 +755,11 @@ __int64 ShadowSceneNode::SetCloudLight(__int64 allocNiLight /* src: GUESS (mediu
         this->cloudLight = nullptr;
     }
     if (allocNiLight) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BSLight* mem = (BSLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);  // src: GUESS (medium) [retyped mem -> BSLight: GUESS (confidence: medium), read off the code]
+        BSLight* mem = (BSLight*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (medium) [retyped mem -> BSLight: GUESS (confidence: medium), read off the code]
         if (mem)
             newCloudLight = mem->Construct();
     } else {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        NiDirectionalLight* mem = (NiDirectionalLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, 0);  // src: GUESS (medium)
+        NiDirectionalLight* mem = (NiDirectionalLight*)MemoryManager::Instance().Allocate(0x158, 0, 0);  // src: GUESS (medium)
         if (mem)
             allocNiLight = (__int64)mem->Ctor();
         else
@@ -779,9 +769,7 @@ __int64 ShadowSceneNode::SetCloudLight(__int64 allocNiLight /* src: GUESS (mediu
         ((Struct_14150f580_allocNiLight*)allocNiLight)->unk118 = (*(int*)&g_TESObjectLIGH_GenDynamic_float);
         *(double*)((Struct_14150f580_allocNiLight*)allocNiLight)->diffuse = (*(double*)&NiColor_BLACK);
         ((Struct_14150f580_allocNiLight*)allocNiLight)->unk124 = (*(int*)&g_TESObjectLIGH_GenDynamic_float);
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BSLight* mem2 = (BSLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);  // src: GUESS (medium)
+        BSLight* mem2 = (BSLight*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (medium)
         if (mem2)
             newCloudLight = mem2->Construct();
     }

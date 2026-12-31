@@ -23,8 +23,6 @@ struct Struct_1415d5de0_probeResult {
 static_assert(sizeof(Struct_1415d5de0_probeResult) == 0x10, "Struct_1415d5de0_probeResult layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" int stbi_parse_png_file(void* z, int, int);  // 1415d6020
 
 extern "C" void* sub_1415d5de0(Opaque_1415d5de0_probeSeed* probeSeed /* src: GUESS (low) */,
@@ -45,16 +43,9 @@ extern "C" void* sub_1415d5de0(Opaque_1415d5de0_probeSeed* probeSeed /* src: GUE
     } else {
         failedPtr = (Opaque_1415d5de0_failedPtr*)loc[3];
     }
-    // The MM lock is taken lazily: MemoryManager::OneTimeInit (sub_140cde810) runs only until DAT_14369ac98 reaches 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::Deallocate (sub_140cde6a0)
-    MemoryManager_Instance_cbuffer.Deallocate(failedPtr, false);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(loc[2], false);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(loc[1], false);
+    MemoryManager::Instance().Deallocate(failedPtr, false);
+    MemoryManager::Instance().Deallocate(loc[2], false);
+    MemoryManager::Instance().Deallocate(loc[1], false);
     return resultPtr;  // src: GUESS (low)
 }

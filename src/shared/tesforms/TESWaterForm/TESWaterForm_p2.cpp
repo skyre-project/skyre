@@ -8,8 +8,6 @@
 #include <windows.h>
 #include "types/BSWaterShaderMaterial.h"
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -39,7 +37,6 @@ struct Struct_140307460_this {
 static_assert(sizeof(Struct_140307460_this) == 0x1B0, "Struct_140307460_this layout");
 }
 extern "C" void* TESObjectACTI_ctor(char* self);  // 140279580
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 __forceinline float f32(const char* p) { return *(const float*)p; }
 __forceinline float fmin_(float a, float b) { return a < b ? a : b; }
@@ -71,9 +68,7 @@ TESObjectACTI* TESWaterForm::GetProceduralWater() {
     SKD_FN(140307300);
     TESObjectACTI* result = this->placeableAutoWater;  // src: GUESS (medium)
     if (!result) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESObjectACTI* newObj = (TESObjectACTI*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, false);  // src: GUESS (medium)
+        TESObjectACTI* newObj = (TESObjectACTI*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
         if (newObj)
             newObj = newObj->Construct();
         this->placeableAutoWater = newObj;
@@ -92,9 +87,7 @@ TESBoundObject* TESWaterForm::GetPlaceableLODWater() {
     SKD_FN(1403073b0);
     TESObjectACTI* cached = this->placeableLODWater;  // src: GUESS (medium)
     if (!cached) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        void* obj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, false);  // src: GUESS (medium)
+        void* obj = MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
         if (obj)
             obj = TESObjectACTI_ctor((char*)obj);
         this->placeableLODWater = (TESObjectACTI*)obj;

@@ -278,12 +278,10 @@ extern "C" long long Precipitation_CreatePrecip(void* a1, BGSShaderParticleGeome
 extern "C" void Sky_SetMode(Sky* self, int newState);  // 140411660
 namespace {
 inline void mm_ensure() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 }
 inline void mm_free(void* p) {
     mm_ensure();
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -923,8 +921,7 @@ Sky* Sky::GetInstance() {
     SKD_FN(1401c7d00);
     if (!g_pSky) {
         TagScope tag(0x5d);
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Sky* memory = (Sky*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2c8, 0, 0);  // src: GUESS (medium) raw node allocation
+        Sky* memory = (Sky*)MemoryManager::Instance().Allocate(0x2c8, 0, 0);  // src: GUESS (medium) raw node allocation
         Sky* node = 0;  // src: GUESS (medium) constructed Sky instance
         if (memory) node = memory->Construct_140410cd0();
         g_pSky = node;
@@ -1051,10 +1048,8 @@ __forceinline void Construct(clib::BSTArray<T>& array) {
 }
 
 __forceinline clib::BSSimpleList<void*>* NewSoundList() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     typedef clib::BSSimpleList<void*> List;
-    List* const list = (List*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(List), 0, false);
+    List* const list = (List*)MemoryManager::Instance().Allocate(sizeof(List), 0, false);
     if (list) {
         list->item = nullptr;
         list->next = nullptr;

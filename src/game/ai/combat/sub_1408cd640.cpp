@@ -33,8 +33,6 @@ struct Struct_1408cd640_heldRef {
 static_assert(sizeof(Struct_1408cd640_heldRef) == 0x108, "Struct_1408cd640_heldRef layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14195b1b0[];
 struct CombatPathBuilderStandard;
 extern "C" char DAT_141964610[];
@@ -42,7 +40,6 @@ extern "C" char DAT_141964610[];
 #include "global_names.h"  // global names
 struct CombatPathBuilderOpen;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" CombatPathBuilderOpen* CombatPathBuilderOpen_ctor(void* self, void* refs, void* a2);  // 1408e1620
 
 extern "C" CombatPathBuilderT* sub_1408cd640(PathingRequest* owner /* src: GUESS (medium) */, Opaque_1408cd640_ctx* arspSolution /* name src: FO4_PDB */) {
@@ -58,9 +55,7 @@ extern "C" CombatPathBuilderT* sub_1408cd640(PathingRequest* owner /* src: GUESS
     // Flag bit 0x104&1 selects the Standard builder (0x1A0) over the Open builder (0xD8).
     if (((((Struct_1408cd640_owner*)owner)->flags) & 1) != 0) {
         // Lazy one-time init of the memory manager heap; value 2 means already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, 0);  // src: GUESS (low)
+        builder = MemoryManager::Instance().Allocate(0x1A0, 0, 0);  // src: GUESS (low)
         if (builder) {
             // Each take adds a reference on owner (+8 is treated as its refcount).
             ownerRef0 = owner;
@@ -89,9 +84,7 @@ extern "C" CombatPathBuilderT* sub_1408cd640(PathingRequest* owner /* src: GUESS
         }
     } else {
         // Same flow as the Standard path, for the Open builder.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);  // src: GUESS (low)
+        builder = MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (low)
         if (builder) {
             ownerRef2 = owner;
             _InterlockedIncrement((volatile long*)&owner->_refCount);

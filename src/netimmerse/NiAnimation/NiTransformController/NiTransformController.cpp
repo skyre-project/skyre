@@ -107,11 +107,8 @@ struct Struct_140f69b40_matchedInterp {
 };
 static_assert(sizeof(Struct_140f69b40_matchedInterp) == 0x40, "Struct_140f69b40_matchedInterp layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a553a0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiSingleInterpController_CopyMembers(NiSingleInterpController* self, void* obj, void* a2);  // 140f62de0
 namespace {
 // Restores the TLS tag word when the scope exits.
@@ -174,9 +171,7 @@ NiTransformController* NiTransformController::CreateAndAttach(void* kCloning /* 
     *tagSlot = 0x3F;
     TagRestore restore = {tagSlot, savedTag};  // src: GUESS (low)
     NiTransformController* result;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSingleInterpController* mem = (NiSingleInterpController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    NiSingleInterpController* mem = (NiSingleInterpController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     result = (NiTransformController*)mem;
     if (mem) {
         mem->Construct();
@@ -310,10 +305,8 @@ long long NiTransformController::CreatePoseInterpolator() {
     float transX = targetObj->local.translate.x;  // src: GUESS (medium)
     float transY = targetObj->local.translate.y;  // src: GUESS (medium)
     float transZ = targetObj->local.translate.z;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // Allocated block is constructed in place by sub_140f637d0 (NiTransformInterpolator ctor).
-    NiTransformInterpolator* interp = (NiTransformInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+    NiTransformInterpolator* interp = (NiTransformInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     if (!interp)
         return 0;
     char xform[0x20];  // src: GUESS (medium) (translation, rotation, scale record)
@@ -390,9 +383,7 @@ NiBlendAccumTransformInterpolator* NiTransformController::CreateBlendInterpolato
     (void)((char*)this);
     (void)extra;
     if (accumulate) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        NiBlendAccumTransformInterpolator* blendInterp = (NiBlendAccumTransformInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+        NiBlendAccumTransformInterpolator* blendInterp = (NiBlendAccumTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
         if (!blendInterp)
             return 0;
         blendInterp->Construct_140f5cba0(blendFlags, weightThreshold, arraySize);  // src: GUESS (low)
@@ -411,9 +402,7 @@ NiBlendAccumTransformInterpolator* NiTransformController::CreateBlendInterpolato
             unsigned long long allocSize = _umul128(0x68, remaining, &overflowHi);  // src: GUESS (high)
             if (overflowHi)
                 allocSize = ~0ULL;
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            char* keyArray = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+            char* keyArray = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
             if (keyArray) {
                 Struct_140f69c90_cur* cur = (Struct_140f69c90_cur*)(keyArray + 0xc);  // src: GUESS (medium) per-element cursor
                 do {
@@ -443,9 +432,7 @@ NiBlendAccumTransformInterpolator* NiTransformController::CreateBlendInterpolato
         }
         return blendInterp;  // src: GUESS (low)
     } else {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        NiBlendTransformInterpolator* plainInterp = (NiBlendTransformInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (low)
+        NiBlendTransformInterpolator* plainInterp = (NiBlendTransformInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (low)
         if (!plainInterp)
             return 0;
         return (NiBlendAccumTransformInterpolator*)plainInterp->Construct_140f67ce0(blendFlags, weightThreshold, arraySize);
@@ -489,9 +476,7 @@ NiTransformController* NiTransformController::DeletingDtor(unsigned int flags /*
 NiTransformController* NiTransformController::CreateObject() {
     SKD_FN(140f69680);
     TagScope tag;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiTransformController* ctrl = (NiTransformController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50ull, 0u, false);  // src: GUESS (medium)
+    NiTransformController* ctrl = (NiTransformController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium)
     if (ctrl) {
         ctrl->Construct();  // src: GUESS (low)
         (*(void**)ctrl) = NiTransformController_vftable;  // vtable pointer of NiTransformController

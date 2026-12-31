@@ -35,12 +35,9 @@ struct Struct_1416049c0_list {
 };
 static_assert(sizeof(Struct_1416049c0_list) == 0x18, "Struct_1416049c0_list layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369acb8;
 extern "C" char DAT_141b59938[];
 extern "C" char DAT_141b5c690[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long UI_DialogYesNo_InitChildWidgets(void* self, void* out16, long long labelText, void* yesHandler, void* noHandler);  // 1415e8080
 extern "C" void std_vector_EmplaceReallocate_2f9c0(void* vec, void* pos, void* item);  // 14012f9c0
 typedef unsigned long long u64;
@@ -102,9 +99,7 @@ long long Options::CreateYesNoDialog(long long labelText /* src: GUESS (medium) 
     typedef long long v20_ff_t;
     v20_ff_t& statusB = v19_ff.v20;
     __m128i outBuf;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_DialogYesNo* allocated = (UI_DialogYesNo*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, 0);  // src: GUESS (medium)
+    UI_DialogYesNo* allocated = (UI_DialogYesNo*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (medium)
     dialog = allocated;
     dialogSlot = allocated;
     if (allocated) {
@@ -228,9 +223,7 @@ void Options::SelectPreviousEntry() {
 long long Options::InitWidgets(OptionsValueList* arg /* src: GUESS (medium) */) {
     SKD_FN(141606a20);
     this->pageStack = arg;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** elemA = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xb8, 0, false);  // src: GUESS (low)
+    void** elemA = (void**)MemoryManager::Instance().Allocate(0xb8, 0, false);  // src: GUESS (low)
     if (elemA) {
         UI_image_ctor((char*)elemA, this);
         *elemA = UI_image3_vftable;
@@ -239,9 +232,7 @@ long long Options::InitWidgets(OptionsValueList* arg /* src: GUESS (medium) */) 
     }
     this->unk80 = elemA;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** elemB = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xb8, 0, false);  // src: GUESS (low)
+    void** elemB = (void**)MemoryManager::Instance().Allocate(0xb8, 0, false);  // src: GUESS (low)
     if (elemB) {
         UI_image_ctor((char*)elemB, this);
         *elemB = UI_image3_vftable;
@@ -250,9 +241,7 @@ long long Options::InitWidgets(OptionsValueList* arg /* src: GUESS (medium) */) 
     }
     this->selectionImage = elemB;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_Text3* widget = (UI_Text3*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xf8, 0, false);  // src: GUESS (low)
+    UI_Text3* widget = (UI_Text3*)MemoryManager::Instance().Allocate(0xf8, 0, false);  // src: GUESS (low)
     UI_Text3* widgetResult;  // src: GUESS (low)
     if (widget) {
         Str s;  // src: GUESS (medium)
@@ -271,9 +260,7 @@ long long Options::InitWidgets(OptionsValueList* arg /* src: GUESS (medium) */) 
     this->unkA0 = 0;  // pad area, no member
     this->selectedIndex = 0;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_bottomBar* panel = (UI_bottomBar*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, false);  // src: GUESS (low)
+    UI_bottomBar* panel = (UI_bottomBar*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (low)
     UI_bottomBar* panelInit = 0;  // src: GUESS (low)
     if (panel)
         panelInit = panel->Construct(this);  // src: GUESS (low)

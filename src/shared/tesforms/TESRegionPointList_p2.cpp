@@ -82,10 +82,7 @@ struct Struct_140259ae0_list {
 };
 static_assert(sizeof(Struct_140259ae0_list) == 0x38, "Struct_140259ae0_list layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" double* sub_1402591c0(void* obj, const void* rec);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 // Struct_140259d60_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140259d60_newNode {
@@ -174,10 +171,7 @@ struct CacheEntry {
     }
 
     static void* operator new(size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* p, size_t size) noexcept {
@@ -329,9 +323,7 @@ char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
     u64 hi;  // src: GUESS (medium) high half of the 128-bit product
     unsigned long long lo = _umul128(recordCount, 8ull, &hi);
     u64 size = hi ? ~0ull : lo;  // src: GUESS (medium) saturating size
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140259ae0_records* records = (Struct_140259ae0_records*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);  // src: GUESS (medium)
+    Struct_140259ae0_records* records = (Struct_140259ae0_records*)MemoryManager::Instance().Allocate(size, 0, 0);  // src: GUESS (medium)
     apFile->ReadData(records, chunkSize);
     list->count = 0;  // src: GUESS (medium) reset record counter
     unsigned index = 0;  // src: GUESS (medium)
@@ -341,9 +333,7 @@ char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
             *(unsigned*)&((char*)records)[8 * index] = _byteswap_ulong(srcWord[-1]);
             *srcWord = _byteswap_ulong(*srcWord);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140259ae0_p* p = (Opaque_140259ae0_p*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium) pooled 8-byte record
+        Opaque_140259ae0_p* p = (Opaque_140259ae0_p*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) pooled 8-byte record
         float* rec;  // src: GUESS (medium)
         if (p)
             rec = (float*)sub_1402591c0(p, &((char*)records)[8 * index]);
@@ -358,9 +348,7 @@ char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
         if (rec[1] > list->maxY)  // src: GUESS (medium) bounds max y
             list->maxY = rec[1];
         if (list->item != nullptr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            unsigned long long* node = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+            unsigned long long* node = (unsigned long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
             Struct_140259ae0_node* nodeOut = (Struct_140259ae0_node*)node;  // src: GUESS (medium)
             if (node) {
                 *node = (unsigned long long)list->item;
@@ -376,9 +364,7 @@ char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
         ++index;
         srcWord += 2;
     } while (index < recordCount);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(records, 0);
+    MemoryManager::Instance().Deallocate(records, 0);
     return 1;
 }
 
@@ -409,9 +395,7 @@ char TESRegionPointList::Add(float* point /* src: GUESS (medium) */, float minDi
     if (TESRegionPoint_GetDistanceSquared(firstPoint, point) < (float)(minDist * minDist))
         return 0;
     if (list->item) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        node = (Struct_140259d60_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        node = (Struct_140259d60_newNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);
         newNode = node;
         if (node) {
             *(long long*)node = (long long)list->item;
@@ -675,9 +659,7 @@ void* TESRegionPointList::Copy(void* existingNode__p) {
     Opaque_14025aa30_existingNode* existingNode /* src: GUESS (medium) */ = (Opaque_14025aa30_existingNode*)existingNode__p;
     Struct_14025aa30_node* node = (Struct_14025aa30_node*)existingNode;  // src: GUESS (medium)
     if (!existingNode) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        node = (Struct_14025aa30_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (low)
+        node = (Struct_14025aa30_node*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (low)
         if (node) {
             // flag byte at +0x18 is inherited from the first list item
             node->ownsPointMemory = itemList->ownsPointMemory;

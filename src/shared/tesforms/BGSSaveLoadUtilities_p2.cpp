@@ -12,12 +12,9 @@
 typedef unsigned char u8;
 typedef unsigned long long u64;
 struct ZStream;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" int inflate_95710(void* stream, int flushMode);
 extern "C" int inflateEnd(void* s);
 extern "C" int zlib_inflateInit(void* strm, const char* version, int stream_size);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" void SaveLoadInflateArenaAlloc();
 extern "C" void EmptyFunction_36c80();
 // 140636c80
@@ -64,9 +61,7 @@ void BGSSaveLoadUtilities::DecompressBuffer(s64 srcPtr /* src: GUESS (low) */, i
     ScrapHeap* heap;  // src: GUESS (high) returned by sub_140cdd7e0
     ScrapHeap* heapFree;  // src: GUESS (medium) second lookup for the free
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     allocInfo[0] = (__int64)heap->Allocate(0x9be8, 8);
     allocInfo[1] = 0x9be8;
     {
@@ -74,8 +69,6 @@ void BGSSaveLoadUtilities::DecompressBuffer(s64 srcPtr /* src: GUESS (low) */, i
         StreamGuard g(srcPtr, srcLen, dstPtr, dstLen, (void*)allocInfo);
         inflate_95710(&g, 2);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    heapFree = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    heapFree = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     heapFree->Deallocate(allocInfo[0]);
 }

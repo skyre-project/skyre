@@ -34,15 +34,12 @@ struct Struct_1414ac720_set {
 static_assert(sizeof(Struct_1414ac720_set) == 0x30, "Struct_1414ac720_set layout");
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
 extern "C" void BSFixedString_Release(void* str);
 extern "C" void operator_delete_sized(void* p, unsigned long long size);
 extern "C" unsigned long long BSScriptHashTable_FindOrInsert(void* a, void* b);
 extern "C" bool HashMap_Insert_add10(void* a, void* b, void* c, void* d);
 extern "C" bool BSScript_TypeAsString(void* a, void* b);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420d65e8[];
 namespace {
 // Struct_1414aca90_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -99,8 +96,7 @@ long long BSScript__Internal__WritableTypeTable::AddToTypeTable(s64* nodeSlot /*
     Struct_1414ac720_set* set = (Struct_1414ac720_set*)(*setSlot);  // src: GUESS (medium)
     if (!set) {
         // string-set is created lazily on first use
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         unsigned long long* block = heap->Allocate(0x38, 8);  // src: GUESS (medium)
         set = (Struct_1414ac720_set*)block;
         if (block) {
@@ -111,8 +107,7 @@ long long BSScript__Internal__WritableTypeTable::AddToTypeTable(s64* nodeSlot /*
             (*(unsigned long long*)&set->capacity) = 0;
             set->lastFreeIndex = 0;
             set->sentinel = g_BSScript_Internal_WritableTypeTable_AddToTypeTable_data;
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ret = (long long)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
+            ret = (long long)MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (low)
             set->heap = ret;
             set->entries = 0;
         } else {

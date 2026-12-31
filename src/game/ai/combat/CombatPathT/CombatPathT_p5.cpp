@@ -83,9 +83,6 @@ extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, void* param_2);  // 
 extern "C" void* DAT_143254a80;
 extern "C" unsigned char CombatPathManager_QueueRequest(void* mgr, void* self, void* out);  // 1408dc9d0
 extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(CombatPathingRequest* self);  // 1408e4d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_141954a38[];
 extern "C" char DAT_141954488[];
 extern "C" char DAT_1419549c8[];

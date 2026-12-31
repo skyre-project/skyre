@@ -45,8 +45,6 @@ extern "C" char DAT_141b58020[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1419b36d8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431e0138;
 
 struct Rec;
@@ -57,7 +55,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);  // 14125b1d0
@@ -177,9 +174,7 @@ extern "C" void sub_140a6b590(Struct_140a67fa0* self /* src: GUESS (medium) */) 
             t.b.len = 0;
             CALL(BSString_Set_0d710(&t.b, r.b.p ? r.b.p : str_Empty_19, 0));
             fn.impl = 0;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void** impl = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
+            void** impl = (void**)MemoryManager::Instance().Allocate(0x38, 0, 0);
             impl[0] = vtbl_1419b36d8;
             ((Struct_140a6b590_impl*)impl)->owner = self;
             CALL(BSPlatform_ContentId_ContentId_Copy((Rec*)&((Struct_140a6b590_impl*)impl)->contentID[0], (const Rec*)&t));

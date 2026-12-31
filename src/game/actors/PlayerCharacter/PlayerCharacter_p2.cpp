@@ -741,8 +741,6 @@ extern "C" float DAT_1420ced98[4];
 extern "C" float DAT_1420ceda8[4];
 extern "C" unsigned int DAT_1420cedb8;
 extern "C" void* DAT_143244aa8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* BipedAnim_ctor(char* self, long long owner, NiAVObject* root);  // 140217c10
 extern "C" void BipedAnim_dtor(char* self);  // 140217d30
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
@@ -754,7 +752,6 @@ extern "C" long long sub_1408f8e30(char* self, long long a2);
 extern "C" __int64 PlayerCamera_Init3rdPersonCamera3D(__int64 self, __int64 a2);  // 1408f8fa0
 extern "C" void* PlayerCamera_InitCameraCaster(char* self, int a);  // 1408fa4a0
 extern "C" void PlayerCharacter_ClearHeldPointerPair(char* self);  // 1408fa570
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int BSModelDB_Demand_c92c0(void* a, char** out, void* args);  // 140fc92c0
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, BSFadeNode* p2);  // 1414e7f80
 namespace {
@@ -1844,9 +1841,7 @@ __forceinline void FindRootBone(PlayerCharacter* player) {
 }
 
 __forceinline BipedAnim* NewBiped(PlayerCharacter* player, NiAVObject* root) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* const memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(BipedAnim), 0, false);
+    void* const memory = MemoryManager::Instance().Allocate(sizeof(BipedAnim), 0, false);
     return memory ? (BipedAnim*)BipedAnim_ctor((char*)memory, (long long)player, root) : nullptr;
 }
 

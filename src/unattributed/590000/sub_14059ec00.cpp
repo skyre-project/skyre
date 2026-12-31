@@ -55,12 +55,9 @@ struct Struct_14059ec00_table {
 static_assert(sizeof(Struct_14059ec00_table) == 0x10, "Struct_14059ec00_table layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
 extern "C" unsigned int SynchronizedQueue_ReclaimRetiredNodes(void* p);  // 14059ee10
 extern "C" void* SynchronizedQueue_AllocateTable(void* p, unsigned count);  // 14059d9a0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 namespace {
@@ -94,9 +91,7 @@ extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (me
             } while (i < table->count);
         }
         Opaque_14059ec00_slots* slots = (Opaque_14059ec00_slots*)table->slots;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(slots, 0);
+        MemoryManager::Instance().Deallocate(slots, 0);
         TlsFree(table->tlsIndex);
         operator_delete_sized(table, 0x18);
     }
@@ -113,9 +108,7 @@ extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (me
         } while (next);
     }
     if (!rebuild) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14059ec00_block* block = (Struct_14059ec00_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+        Struct_14059ec00_block* block = (Struct_14059ec00_block*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
         if (block) {
             block->item = 0;
             block->next = 0;
@@ -124,9 +117,7 @@ extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (me
         }
         self->next = (char*)block;
         self->tail = (char*)block;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ret = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+        ret = (long long)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
         if (ret) {
             ret = (long long)SynchronizedQueue_AllocateTable((void*)ret, count);  // src: GUESS (low)
             newTable = ret;

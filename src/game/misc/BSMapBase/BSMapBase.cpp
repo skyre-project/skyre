@@ -8,8 +8,6 @@
 // Opaque_140303f90_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140303f90_buffer;
 extern "C" char DAT_1417fb400[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_141824550[];
 extern "C" char DAT_14182a598[];
@@ -37,10 +35,7 @@ void BSMapBase::Destruct_1401edc50() {
         *(char**)this = BSMapBase_int_TEX_SWAP_Ptr_vftable;
         char* heapBuffer = (char*)this->buckets;  // src: GUESS (medium) (pointer at +0x10 freed by MM)
         if (heapBuffer) {
-            // one-time init of the memory manager before the free
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(heapBuffer, false);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(heapBuffer, false);  // MemoryManager::Deallocate
         }
     } catch (...) {
         throw;
@@ -55,10 +50,8 @@ BSMapBase* BSMapBase::DeletingDtor_Int(unsigned int flags /* src: GUESS (medium)
     void* heldPtr = this->buckets;  // src: GUESS (medium) (pointer released below)
     if (heldPtr) {
         // one-time init guard for the allocator before first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate
-        MemoryManager_Instance_cbuffer.Deallocate(heldPtr, false);
+        MemoryManager::Instance().Deallocate(heldPtr, false);
     }
     if (flags & 1)
         operator_delete_sized(this, 0x20);
@@ -74,9 +67,7 @@ void** BSMapBase::Destruct_1402d0c00() {
         (*(void**)this) = BSMapBase_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_bool_vftable;  // vtable slot at +0x00
         void* heapPtr = ((void**)this)[2];  // src: GUESS (medium) (ptr at +0x10, freed below)
         if (heapPtr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(heapPtr, false);
+            MemoryManager::Instance().Deallocate(heapPtr, false);
             return vtable;  // src: GUESS (low)
         }
         return vtable;  // src: GUESS (low)
@@ -92,10 +83,7 @@ BSMapBase* BSMapBase::DeletingDtor_TESObjectREFR_Bool(unsigned int deleteFlags /
     *(char**)this = BSMapBase_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_bool_vftable;  // reset vtable before freeing storage
     char* buffer = (char*)this->buckets;  // src: GUESS (medium)
     if (buffer) {
-        // one-time init guard for the memory manager
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
     }
     // bit 0 set: deleting dtor also frees the object itself
     if (deleteFlags & 1)
@@ -113,9 +101,7 @@ void** BSMapBase::Destruct_140303f90() {
         (*(void**)self) = vtbl;
         Opaque_140303f90_buffer* buffer = (Opaque_140303f90_buffer*)self->buckets;  // src: GUESS (medium) owned allocation at +0x10
         if (buffer) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
         }
         return vtbl;  // src: GUESS (low)
     } catch (...) {
@@ -124,7 +110,6 @@ void** BSMapBase::Destruct_140303f90() {
 }
 
 // sub_140303ff0  name: ~ClassDestructor_FreeHeapBlock  // src: GUESS (confidence: low) (sets vtable at self[0], frees self[2] via MemoryManager::Deallocate, teardown shape)
-// Teardown: set vtable at +0; if +0x10 non-null, lazy-init MM guard and free it via MemoryManager.
 void** BSMapBase::sub_140303ff0() {
     SKD_FN(140303ff0);
     void** vtable = (void**)BSMapBase_TESObjectREFR_Ptr_bool_vftable;  // src: GUESS (high) (stored into this[0] as vtable)
@@ -133,9 +118,7 @@ void** BSMapBase::sub_140303ff0() {
         void* heap = ((void**)this)[2];  // src: GUESS (medium) (+0x10 owned allocation, freed below)
         if (heap) {
             // Init-once guard for the MemoryManager instance before freeing.
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(heap, false);
+            MemoryManager::Instance().Deallocate(heap, false);
             return vtable;  // src: GUESS (low)
         }
         return vtable;  // src: GUESS (low)
@@ -154,9 +137,7 @@ struct BucketsGuard_140304230 {
     ~BucketsGuard_140304230() throw(...) {
         void* buckets = owner->buckets;  // src: GUESS (medium)
         if (buckets) {
-            if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(buckets, false);
+            MemoryManager::Instance().Deallocate(buckets, false);
         }
     }
 };
@@ -186,7 +167,7 @@ struct BlockRelease1403042c0 {
 
 // gives a block back to the memory manager: one-time init first, then the release object takes over the block
 void FreeBlock_1403042c0(void* block) noexcept {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+    if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BlockRelease1403042c0 release(block);
 }
@@ -219,9 +200,7 @@ void** BSMapBase::Reset() {
         *((void**)this) = BSMapBase_BGSImpactData_Ptr_bool_vftable;
         void* node = ((void**)this)[2];  // src: GUESS (medium) (held node pointer freed below)
         if (node) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(node, false);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(node, false);  // MemoryManager::Deallocate
         }
         return vtbl;  // src: GUESS (low)
     } catch (...) {
@@ -238,11 +217,8 @@ void BSMapBase::Destruct_14031f190() {
         *(void**)this = BSMapBase_BGSTextureSet_Ptr_bool_vftable;
         void* heapBlock = this->buckets;  // src: GUESS (medium) buffer pointer at +0x10, freed below
         if (heapBlock) {
-            // one-time init of the memory manager before first use
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             // MemoryManager::Deallocate(heapBlock, false)
-            MemoryManager_Instance_cbuffer.Deallocate(heapBlock, false);
+            MemoryManager::Instance().Deallocate(heapBlock, false);
         }
     } catch (...) {
         throw;
@@ -258,9 +234,7 @@ struct DtorBody14031f480 {
     ~DtorBody14031f480() noexcept {
         void* memory = buffer;
         if (memory) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+            MemoryManager::Instance().Deallocate(memory, false);
         }
     }
 };
@@ -285,9 +259,7 @@ BSMapBase* BSMapBase::DeletingDtor_BGSTextureSet(unsigned int shouldFree /* src:
     (*(void**)this) = vtbl_141831be0;
     void* buffer = this->buckets;  // src: GUESS (high)
     if (buffer) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
     }
     if (shouldFree & 1)
         operator_delete_sized(this, 0x20);
@@ -303,9 +275,7 @@ void** BSMapBase::Destruct_TESGlobal() {
         *((void**)this) = vtable;
         void* buffer = ((void**)this)[2];  // src: GUESS (medium) pointer at offset 0x10, freed if set
         if (buffer) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
         }
     } catch (...) {
         throw;
@@ -321,9 +291,7 @@ struct Buckets_14061e890 {
     void* buckets;
     // gives a block back to the memory manager; the caller has checked that it is non-null
     static void Release_14061e890(void* memory) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
     ~Buckets_14061e890() {
         if (void* memory = buckets) {
@@ -353,10 +321,7 @@ void BSMapBase::Destruct_14086f000() {
         *(void**)this = BSMapBase_int_CombatBehaviorThread_Ptr_vftable;
         void* buffer = this->buckets;  // src: GUESS (low) (heap pointer at +0x10, released below)
         if (buffer) {
-            // one-time init of the memory manager singleton before release
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(buffer, false);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(buffer, false);  // MemoryManager::Deallocate
         }
     } catch (...) {
         throw;
@@ -364,11 +329,8 @@ void BSMapBase::Destruct_14086f000() {
 }
 
 namespace {
-// the block release of the destructor: lazy init of the memory manager, then Deallocate
 void Free_14086f250(void* block) noexcept {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 // the destructor body of BSMapBase<uint, CombatBehaviorThread*>: frees the bucket array at +0x10
 struct DtorBody_14086f250 {
@@ -405,9 +367,7 @@ void** BSMapBase::Destruct_1409959e0() {
     void* bucketArray = ((void**)this)[2];  // src: GUESS (medium) (bucket array pointer at offset 16)
     try {
         if (bucketArray) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(bucketArray, false);
+            MemoryManager::Instance().Deallocate(bucketArray, false);
         }
     } catch (...) {
         throw;
@@ -420,11 +380,9 @@ namespace {
 struct MMRelease140995dd0 {
     void* block;
     explicit MMRelease140995dd0(void* b) noexcept : block(b) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
     ~MMRelease140995dd0() noexcept {
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(block, false);  // MemoryManager::Deallocate
     }
 };
 // the object's own storage is released with its size when the guard leaves scope
@@ -459,9 +417,7 @@ void BSMapBase::Destruct_141521a70() {
         void* ownedPtr = this->buckets;  // src: GUESS (medium) (pointer at +0x10 that is freed in dtor)
         if (ownedPtr) {
             // one-time init of the MM singleton before the free
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(ownedPtr, false);
+            MemoryManager::Instance().Deallocate(ownedPtr, false);
         }
     } catch (...) {
         throw;
@@ -471,9 +427,7 @@ void BSMapBase::Destruct_141521a70() {
 namespace {
 // Gives a block back to the memory manager; the one-time init guard runs first.
 void Free_141521d20(void* block) noexcept {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 }
 

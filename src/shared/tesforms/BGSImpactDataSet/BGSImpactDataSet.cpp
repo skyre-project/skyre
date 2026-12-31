@@ -95,8 +95,6 @@ struct TagScope_14031e5f0 {
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 typedef uint64_t u64;
 extern "C" unsigned int _tls_index;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141831ba0[];
 extern "C" char vtbl_141831c20[];
 extern "C" char vtbl_1417e2c48[];
@@ -108,9 +106,6 @@ extern "C" void TESModel_QueueChildData(void* self, void* ref, unsigned int a3);
 extern "C" void** BSScrapMap_BGSImpactData_bool_dtor(char* self);  // 14031f1f0
 extern "C" void** BSScrapMap_BGSTextureSet_bool_dtor(char* self);  // 14031f2b0
 extern "C" void BGSTextureSet_QueueTextureSet(char* self, unsigned id, void* extra);  // 14032dad0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
@@ -347,9 +342,7 @@ struct Impact {  // entry of the map
 __forceinline ModuleTlsBlock* ThreadBlock() { return (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index]; }
 
 __forceinline ScrapHeap* ThreadScrapHeap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    return MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 }
 
 // BSScrapMap<T*, bool>: here it only tells what has been done. The functions of its vtable make its nodes.
@@ -425,9 +418,7 @@ static_assert(sizeof(QueuedHandles) == 0x88, "retail layout");
 
 // With one reference, for the collection that asks for it
 __forceinline QueuedHandles* NewHandles(Struct_14031e890* collection) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    QueuedHandles* const handles = (QueuedHandles*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(QueuedHandles), 0, false);
+    QueuedHandles* const handles = (QueuedHandles*)MemoryManager::Instance().Allocate(sizeof(QueuedHandles), 0, false);
     if (!handles)
         return nullptr;
     BSQueuedResourceCollectionBase_ctor_c8380((char*)handles, collection->unk18, collection->unk10);
@@ -501,9 +492,7 @@ char BGSImpactDataSet::CreateDefaultImpactDataSet() {
     BGSImpactDataSet_pDefaultImpactDataSet = form;
     if (!form) {
         TESForm* newForm = 0;  // src: GUESS (medium)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BGSImpactDataSet* mem = (BGSImpactDataSet*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
+        BGSImpactDataSet* mem = (BGSImpactDataSet*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
         if (mem)
             newForm = mem->Construct();
         BGSImpactDataSet_pDefaultImpactDataSet = newForm;

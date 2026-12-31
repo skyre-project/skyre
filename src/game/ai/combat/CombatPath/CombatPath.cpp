@@ -715,9 +715,7 @@ struct MovementParameters_tu {
     int pad24;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         MovementParameters_delete(p, 0);
@@ -1039,9 +1037,7 @@ long long CombatPath::AddPathRecord(unsigned* record /* src: GUESS (medium) */) 
         _InterlockedIncrement((volatile long*)&ownerRef->refCount);
         Struct_1407a9f20* holder = (Struct_1407a9f20*)ownerRef->pathRecords;  // src: GUESS (medium)
         if (!holder) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            Opaque_1408d9320_newHolder* newHolder = (Opaque_1408d9320_newHolder*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+            Opaque_1408d9320_newHolder* newHolder = (Opaque_1408d9320_newHolder*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
             holder = (Struct_1407a9f20*)newHolder;
             if (newHolder) {
                 BSTArrayHeapAllocator_ctor((char*)newHolder);

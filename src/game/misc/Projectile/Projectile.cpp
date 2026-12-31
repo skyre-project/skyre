@@ -1032,7 +1032,6 @@ __forceinline void DetachRef(char* off /* src: GUESS (high) */) {
 }
 }
 extern "C" unsigned int BGSProjectile_GetCollisionLayer(void* self);  // 1402660b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
 extern "C" unsigned long long bhkWorldObject_GetAVObject_48090(char* self, int key);  // 141048090
@@ -1046,8 +1045,6 @@ extern "C" void* DAT_1420bce08;
 extern "C" volatile int DAT_143337898;
 extern "C" volatile int DAT_143337918;
 extern "C" volatile int DAT_143337930;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 #pragma pack(push, 4)  // retail lays the qword fields at 4-byte aligned offsets
@@ -1119,9 +1116,7 @@ struct bhkPhantomBase {
     unsigned char pad29[7];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1601,8 +1596,6 @@ static_assert(offsetof(DecalParams, unkB8) == 0xC0, "unkB8");
 extern "C" char DAT_1420b94d8;
 extern "C" long long DAT_1421a05e8;
 extern "C" const float DAT_141b5bdd0;
-extern "C" char unk_14369A810[];
-extern "C" int dword_14369AC98;
 extern "C" long long Actor_GetClosestBone(long long a, float* pos, float* dir);  // 140697030
 extern "C" int Actor_GetDamageLocation(long long a, long long b);  // 1406972a0
 extern "C" long long TESHavokUtilities_FindCollidableObject(long long a);  // 1402236d0
@@ -3187,8 +3180,7 @@ struct MemoryTag {
 };
 
 __forceinline void* Allocate(unsigned size) {
-    if (dword_14369AC98 != 2) ((MemoryManager*)unk_14369A810)->OneTimeInit(&dword_14369AC98);
-    return MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369A810, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 
 __forceinline Projectile__ImpactData* NewImpact() {

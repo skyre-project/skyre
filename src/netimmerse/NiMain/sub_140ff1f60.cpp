@@ -51,12 +51,9 @@ struct Struct_140ff1f60_shape {
 static_assert(sizeof(Struct_140ff1f60_shape) == 0x130, "Struct_140ff1f60_shape layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" char DAT_141a6fb60[];
 extern "C" void* DAT_14331d7c0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct NiPoint3 {
@@ -153,9 +150,7 @@ extern "C" NiAVObject* /* src: FO4_PDB */ sub_140ff1f60(
         colors[7] = *leftColor;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140ff1f60_idxBuf* idxBuf = (Opaque_140ff1f60_idxBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+    Opaque_140ff1f60_idxBuf* idxBuf = (Opaque_140ff1f60_idxBuf*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     memcpy(idxBuf, kInt4_60004_0_20006_30001_copy2, 0x48);
 
     NiColorA* colorPtr = (leftColor || rightColor) ? colors : nullptr;  // src: GUESS (medium)

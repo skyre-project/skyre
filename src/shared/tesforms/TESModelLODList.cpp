@@ -28,13 +28,10 @@ extern "C" char DAT_1417df548[];
 extern "C" void* RTDynamicCast_a97da(void* self, long, void* from, void* to, int);  // 1415a97da
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420e00f0[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/BGSModelMaterialSwap.h"
 extern "C" unsigned int DAT_14369a278;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 namespace {
@@ -115,9 +112,7 @@ long long TESModelLODList::CopyFrom(void* input /* src: GUESS (low) */) {
     if (count) {
         long long byteOff = 0;  // src: GUESS (medium)
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            TESModelTextureSwap* newAlloc = (TESModelTextureSwap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+            TESModelTextureSwap* newAlloc = (TESModelTextureSwap*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
             TESModelTextureSwap* newObj = newAlloc ? ((BGSModelMaterialSwap*)newAlloc)->Construct() : 0;  // src: GUESS (medium)
             *(void**)(byteOff + (char*)(*(void**)&this->lodModels)) = newObj;
             void* obj = *(void**)(byteOff + (char*)(*(void**)&this->lodModels));  // src: GUESS (medium)

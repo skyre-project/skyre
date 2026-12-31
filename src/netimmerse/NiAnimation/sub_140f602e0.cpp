@@ -49,12 +49,9 @@ static_assert(sizeof(Struct_140f602e0_groupPtr) == 0x58, "Struct_140f602e0_group
 extern "C" unsigned char DAT_14331eb80[];  // per-type element stride in bytes
 extern "C" void* (*DAT_14331e5e0[])(unsigned count);  // per-type array allocator
 extern "C" void (*DAT_14331e4c0[])(void* dst, void* src);  // per-type element copy
-extern "C" MemoryManager DAT_14369a810;  // memory manager
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;  // memory manager init flag
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void EHVectorConstructorIterator(void* p, unsigned long long size, long long count, void (*ctor)(), void (*dtor)());  // 1415a7fc4
 extern "C" void NiEulerRotKey_ctor();  // 140f60860
 extern "C" void EmptyFunction_608c0();  // 140f608c0
@@ -79,9 +76,7 @@ extern "C" void sub_140f602e0(
             childTypes[i] = childType;
             sub_140f602e0(0, childType, *(char**)(data + 0x30 + 8 * i), *(unsigned*)(data + 0x14 + 4 * i), hiLimit, loLimit, (Struct_140f602e0_outPtr*)(&childData[i]), &childCounts[i]);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        long long* block = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+        long long* block = (long long*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
         Struct_140f602e0_groupPtr* group;  // src: GUESS (medium)
         if (block) {
             *block = 1;

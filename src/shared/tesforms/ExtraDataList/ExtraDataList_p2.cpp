@@ -429,9 +429,8 @@ char* ExtraDataList::SetLightPtr(Struct_14015f7f0* val /* src: GUESS (medium) */
         }
         node->lightData = val;
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* volatile spill;  // src: GUESS (low) -- keeps allocation result live across the call
-        void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) -- new 0x18-byte entry
+        void* mem = MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) -- new 0x18-byte entry
         spill = mem;
         if (mem != 0)
             node = (Struct_14015f7f0_node*)ExtraLight_ctor(mem, val);

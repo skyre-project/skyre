@@ -53,10 +53,7 @@ struct Struct_1404b4ae0_effect {
 };
 static_assert(sizeof(Struct_1404b4ae0_effect) == 0x50, "Struct_1404b4ae0_effect layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418d6978[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_1431eca74[];
@@ -159,11 +156,7 @@ struct ShaderReferenceEffect : MidEffect {
     uint64_t m130;
 
     static __forceinline void* operator new(size_t sz) {
-        // lazy-init the memory manager once before the first allocation
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {}
 
@@ -199,9 +192,7 @@ extern "C" char DAT_1418fbc68[];
 BSTempEffect* ConcreteTempEffectFactory::Create() {
     SKD_FN(1404a9100);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiObject* memory = (NiObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        NiObject* memory = (NiObject*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         BSTempEffect* tempEffect = (BSTempEffect*)memory;  // src: GUESS (medium)
         if (memory) {
             NiObject_ctor(memory);  // src: GUESS (low)
@@ -225,10 +216,7 @@ BSTempEffect* ConcreteTempEffectFactory::Create() {
 BSTempEffect* ConcreteTempEffectFactory::CreateTempEffect() {
     SKD_FN(1404a9200);
     try {
-        // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiObject* allocated = (NiObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+        NiObject* allocated = (NiObject*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         BSTempEffect* tempEffect = (BSTempEffect*)allocated;  // src: GUESS (medium)
         if (allocated) {
             NiObject_ctor(allocated);  // src: GUESS (low)
@@ -251,10 +239,7 @@ BSTempEffect* ConcreteTempEffectFactory::CreateTempEffect() {
 BSTempEffect* ConcreteTempEffectFactory::Create_1404a9300() {
     SKD_FN(1404a9300);
     try {
-        // one-time init of the memory manager, guarded by the flag
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        NiObject* allocation = (NiObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (high) returned directly
+        NiObject* allocation = (NiObject*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (high) returned directly
         BSTempEffect* tempEffect = (BSTempEffect*)allocation;  // src: GUESS (medium) holds the new BSTempEffect
         if (allocation) {
             NiObject_ctor(allocation);  // src: GUESS (low)
@@ -276,9 +261,7 @@ BSTempEffect* ConcreteTempEffectFactory::Create_1404a9300() {
 // BSTempEffect factory: MM-allocate 0x30 bytes, ctor, set vtable and zero fields; returns obj or null.
 BSTempEffect* ConcreteTempEffectFactory::Create_1404a9400() {
     SKD_FN(1404a9400);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSTempEffect* effect = (BSTempEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (MemoryManager allocation result)
+    BSTempEffect* effect = (BSTempEffect*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (MemoryManager allocation result)
     BSTempEffect* obj = effect;  // src: GUESS (high) (copy of allocation result, null-checked below)
     if (effect) {
         NiObject_ctor(effect);  // src: GUESS (low)
@@ -310,10 +293,7 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9490(uns
 // sub_1404a9500  name: ConcreteTempEffectFactory<BSTempEffect,4>::Create  // src: FO4_PDB (ConcreteTempEffectFactory<BSTempEffect,4>::Create, vtable sim 0.94)
 void* ConcreteTempEffectFactory::Create_1404a9500() {
     SKD_FN(1404a9500);
-    // one-time init of the memory manager
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    ConcreteTempEffectFactory* mem = (ConcreteTempEffectFactory*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (high) (raw allocation result)
+    ConcreteTempEffectFactory* mem = (ConcreteTempEffectFactory*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (high) (raw allocation result)
     ConcreteTempEffectFactory* self = mem;  // src: GUESS (low)
     if (mem) {
         NiObject_ctor((NiObject*)mem);  // src: GUESS (low)
@@ -333,10 +313,7 @@ void* ConcreteTempEffectFactory::Create_1404a9500() {
 void* ConcreteTempEffectFactory::CreateEffect() {
     SKD_FN(1404a9600);
     try {
-        // one-time init of the allocator, guarded by DAT_14369ac98 == 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSTempEffect* effect = (BSTempEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        BSTempEffect* effect = (BSTempEffect*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (effect) {
             NiObject_ctor(effect);  // src: GUESS (low)
             // first qword is the vtable pointer for the effect class
@@ -359,9 +336,7 @@ void* ConcreteTempEffectFactory::CreateEffect() {
 BSTempEffect* ConcreteTempEffectFactory::Create_BSTempEffectSPG() {
     SKD_FN(1404b4ae0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSTempEffect* effect = (BSTempEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+        BSTempEffect* effect = (BSTempEffect*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (effect) {
             effect->Construct_1404a9860(0, 0.0f);  // src: GUESS (low)
             (*(void**)effect) = BSTempEffectSPG_vftable;
@@ -408,9 +383,7 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_BSTempEffectS
 // BSTerrainEffect factory: allocate 0xB8-byte object, construct members, register into the terrain manager.
 BSTerrainEffect* ConcreteTempEffectFactory::Create_BSTerrainEffect() {
     SKD_FN(1404b6940);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSTerrainEffect* effect = (BSTerrainEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium)
+    BSTerrainEffect* effect = (BSTerrainEffect*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium)
     BSTerrainEffect* p = effect;
     if (p) {
         p->Construct_1404a9860(nullptr, 0.0f);
@@ -476,9 +449,7 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_BSTerrainEffe
 // sub_1405d6660: lazy-init MM, allocate 0xD8-byte ModelReferenceEffect, construct and zero fields; returns object or null.
 ReferenceEffect* ConcreteTempEffectFactory::Create_ModelReferenceEffect() {
     SKD_FN(1405d6660);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ModelReferenceEffect* effect = (ModelReferenceEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xd8, 0, 0);  // src: GUESS (medium) allocated effect object
+    ModelReferenceEffect* effect = (ModelReferenceEffect*)MemoryManager::Instance().Allocate(0xd8, 0, 0);  // src: GUESS (medium) allocated effect object
     if (effect) {
         effect->Construct_1405dafd0();  // src: GUESS (low)
         // embedded holder at +0x48 is constructed in place
@@ -539,9 +510,7 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ModelReferenc
 ReferenceEffect* ConcreteTempEffectFactory::Create_ReferenceEffect() {
     SKD_FN(1405daee0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ReferenceEffect* effect = (ReferenceEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+        ReferenceEffect* effect = (ReferenceEffect*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
         if (effect) {
             effect->Construct_1404a9860(nullptr, 0.0f);  // src: GUESS (low)
             // overwrite vtable after base construction, then clear trailing fields

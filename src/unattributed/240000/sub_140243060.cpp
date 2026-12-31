@@ -31,8 +31,6 @@ struct Struct_140243060_self {
 };
 static_assert(sizeof(Struct_140243060_self) == 0x40, "Struct_140243060_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // MemoryManager::Deallocate is sub_140cde6a0; the guard is initialised on first use.
 extern "C" void sub_140243060(Struct_140243060_self* self /* src: GUESS (medium) */) {
@@ -43,24 +41,16 @@ extern "C" void sub_140243060(Struct_140243060_self* self /* src: GUESS (medium)
             first = (Opaque_140243060_first*)slots->unk00;
         else
             first = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(first, false);
+        MemoryManager::Instance().Deallocate(first, false);
 
         Struct_140243060_ptrAt10* ptrAt10 = (Struct_140243060_ptrAt10*)self->slots;  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ptrAt10, false);
+        MemoryManager::Instance().Deallocate(ptrAt10, false);
 
         Opaque_140243060_ptrAt18* ptrAt18 = (Opaque_140243060_ptrAt18*)self->unk18;  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ptrAt18, false);
+        MemoryManager::Instance().Deallocate(ptrAt18, false);
 
         Opaque_140243060_ptrAt38* ptrAt38 = (Opaque_140243060_ptrAt38*)self->unk38;  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ptrAt38, false);
+        MemoryManager::Instance().Deallocate(ptrAt38, false);
     } catch (...) {
         throw;
     }

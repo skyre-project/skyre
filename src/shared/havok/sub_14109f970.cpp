@@ -8,8 +8,6 @@
 #include <intrin.h>
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141865328[];
 extern "C" char DAT_1418654c8[];
 extern "C" char DAT_14192a358[];
@@ -20,7 +18,6 @@ extern "C" int DAT_143337a50;
 struct MemoryManager;
 extern "C" int DAT_143338790;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct TlsTagGuard {
@@ -37,10 +34,8 @@ struct TlsTagGuard {
 
 extern "C" bhkMouseSpringAction* sub_14109f970() {
     TlsTagGuard g;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // allocation goes through the MemoryManager (sub_140cde250)
-    bhkAction* action = (bhkAction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    bhkAction* action = (bhkAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (action) {
         action->Construct();  // src: GUESS (low)
         ((void**)action)[3] = 0;

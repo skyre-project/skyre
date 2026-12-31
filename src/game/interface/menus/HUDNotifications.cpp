@@ -147,8 +147,6 @@ extern "C" char GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* self
 extern "C" __int64 CharacterProgression_GetLevelInfo(unsigned int** self, unsigned int* outValue, float* outFloat);  // 14078dc60
 extern "C" char DAT_141b58020[];
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct GFxVal {
@@ -338,7 +336,6 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" unsigned BSTArray_BSStringPair_Push(void* arr, void* src);  // 14093c370
 extern "C" char* sub_14093b590(char* self);
 extern "C" char** BSFixedString_assign_b11e0(char** self, void* other);  // 140eb11e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -528,9 +525,7 @@ void HUDNotifications::CleanUp() {
     this->levelPoints = hudScale;
 
     if (fmtText) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(fmtText, false);
+        MemoryManager::Instance().Deallocate(fmtText, false);
     }
 }
 
@@ -771,9 +766,7 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
         char* old = d;
         unsigned dx = rec.name.cap;
         if (dx < 1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            d = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+            d = (char*)MemoryManager::Instance().Allocate(1, 0, false);
             rec.name.data = d;
             dx = (d != nullptr);
             rec.name.cap = dx;
@@ -797,9 +790,7 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
                 rec.name.len = esi > 0xFFFFu ? 0xFFFFu : esi;
             }
             if (old != rec.name.data && old) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(old, false);
+                MemoryManager::Instance().Deallocate(old, false);
             }
         }
         StrPair tp;
@@ -921,9 +912,7 @@ HUDData* HUDNotifications::ShowNotification(int hudType /* src: GUESS (medium) *
                         finalText = builtStr;
                     ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&hud->text, finalText, 0);
                     if (builtStr) {
-                        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                        MemoryManager_Instance_cbuffer.Deallocate(builtStr, false);
+                        MemoryManager::Instance().Deallocate(builtStr, false);
                     }
                 }
                 g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 0, hud);

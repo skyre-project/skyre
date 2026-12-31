@@ -104,9 +104,7 @@ struct Node {
     void* next;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -189,9 +187,7 @@ void* SynchronizedQueue::DeletingDtor_14019b100(char unused) {
     try {
         SynchronizedQueue_Reset_9e1a0(this, true);
         Opaque_14019b100_allocBlock* allocBlock = (Opaque_14019b100_allocBlock*)((void**)this)[4];  // src: GUESS (medium) block owned by this, freed below
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocBlock, false);
+        MemoryManager::Instance().Deallocate(allocBlock, false);
         *((void**)this) = InterfacedClass_vftable;
     } catch (...) {
         throw;
@@ -206,9 +202,7 @@ void** SynchronizedQueue::Destruct() {
     *(char**)this = SynchronizedQueue_NiPointer_IOTask_vftable;
     sub_14019e400((char*)this, true);
     Opaque_14019b100_allocBlock* payload = (Opaque_14019b100_allocBlock*)this->interfaceSlots;  // src: GUESS (medium) queued-object pointer at +0x20, freed below
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(payload, false);  // MemoryManager::Deallocate
+    MemoryManager::Instance().Deallocate(payload, false);  // MemoryManager::Deallocate
     *(char**)this = InterfacedClass_vftable;
     return (void**)InterfacedClass_vftable;
 }
@@ -222,9 +216,7 @@ SynchronizedQueue* SynchronizedQueue::DeletingDtor_AttachDistant3DTask(unsigned 
     SynchronizedQueue_Reset_9e1a0(this, true);
     Opaque_14019b100_allocBlock* buffer = (Opaque_14019b100_allocBlock*)this->interfaceSlots;  // src: GUESS (low) buffer owned at offset 0x20
     // one-time init of the memory manager before freeing
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+    MemoryManager::Instance().Deallocate(buffer, false);
     // final vtable
     (*(void**)this) = InterfacedClass_vftable;
     if (flagBits & 1)
@@ -240,9 +232,7 @@ SynchronizedQueue* SynchronizedQueue::DeletingDtor_IOTask(unsigned int flags /* 
     (*(void**)this) = SynchronizedQueue_NiPointer_IOTask_vftable;
     ((void (*)(void* p, bool b))sub_14019e400)(this, true);
     Opaque_14019b100_allocBlock* item = (Opaque_14019b100_allocBlock*)(*(int64_t*)&this->interfaceSlots);  // src: GUESS (low) (member at 0x20 read before the drain call)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(item, false);
+    MemoryManager::Instance().Deallocate(item, false);
     (*(void**)this) = InterfacedClass_vftable;
     if (freeFlags & 1)
         operator_delete_sized(this, 0x40);
@@ -263,9 +253,7 @@ void* SynchronizedQueue::CreatePairIterator(int index /* src: GUESS (medium) */)
 void* SynchronizedQueue::AllocateRecord(int index /* src: GUESS (medium) */) {
     SKD_FN(14019c710);
     TagScope_14019c710 tag(4);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14019c710_record* record = (Struct_14019c710_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (high)
+    Struct_14019c710_record* record = (Struct_14019c710_record*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (high)
     if (!record)
         return 0;
     unsigned slot = 2 * index;  // src: GUESS (medium)

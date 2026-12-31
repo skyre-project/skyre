@@ -35,8 +35,7 @@ struct Functor {
 };
 struct Node {
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        return MemoryManager::Instance().Allocate(0x10, 0, 0);
     }
     static void operator delete(void*) {}
     Node(void* first /* src: GUESS (medium) */, void* second /* src: GUESS (medium) */) { TESFileArray_ctor(this, first, second); }
@@ -72,8 +71,7 @@ struct Node_1401e2300 {
     char** data;
     unsigned n;
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        return MemoryManager::Instance().Allocate(0x10, 0, 0);
     }
     static void operator delete(void*) {}
     Node_1401e2300() : data(0), n(0) {}
@@ -115,8 +113,7 @@ struct Rec {
     void** data;
     unsigned int count;
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        return MemoryManager::Instance().Allocate(0x10, 0, 0);
     }
     Rec(unsigned int n) : data(0), count(n) { BSStaticArray_TESFile_AllocateElements((FormEntryArray*)this); }
 };

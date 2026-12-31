@@ -140,13 +140,10 @@ struct ImageSpaceEffectFullScreenBlur_141583ea0 : BasePart {
 };
 }
 extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, unsigned n);  // 141553df0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* ImageSpaceShaderParam_ctor(void* self);  // 14152ae10
 extern "C" void ImageSpaceShaderParam_SetBlurClearMode(void* self);  // 14152b1e0
 extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b1b0(void* self, unsigned a, const void* tbl, unsigned n);  // 14152b1b0
 extern "C" void ImageSpaceShaderParam_AllocateConstantGroups(void* self, int a, int b);  // 14150b630
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420d7410[];
 namespace {
 // NiTPrimitiveArray<T*> at +0x30 (data +0x30, size u16 +0x3a, count u16 +0x3c): SetAt
@@ -171,9 +168,7 @@ __forceinline void SetAt(char* array /* src: GUESS (medium) */, unsigned short i
 
 // builds one 0x80-byte record and returns the target it is bound to via tgt
 __forceinline void* MakeRecord(char* src /* src: GUESS (low) */, char*& tgt /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* mem /* src: GUESS (medium) */ = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
+    void* mem /* src: GUESS (medium) */ = MemoryManager::Instance().Allocate(0x80, 0, 0);
     void* rec /* src: GUESS (medium) */ = 0;
     if (mem)
         rec = ImageSpaceShaderParam_ctor(mem);

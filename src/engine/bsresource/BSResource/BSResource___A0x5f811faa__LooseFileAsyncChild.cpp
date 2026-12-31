@@ -6,7 +6,6 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <new>
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -62,8 +61,6 @@ struct Struct_140ed53e0_parent {
 };
 static_assert(sizeof(Struct_140ed53e0_parent) == 0x48, "Struct_140ed53e0_parent layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSTSmartPointer_BSResource_Stream_assign_ca3f0(void** slot /* src: GUESS (low) */, void* p /* src: GUESS (low) */);  // 140eca3f0
 extern "C" char vtbl_141a42c70[];
 extern "C" char vtbl_141a452a8[];
@@ -100,8 +97,7 @@ struct Obj {
         }
     }
     static void* operator new(size_t n /* src: GUESS (medium) object size */) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
 };
 struct TagScope {

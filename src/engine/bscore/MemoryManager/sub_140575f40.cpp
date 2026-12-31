@@ -19,8 +19,6 @@ static_assert(sizeof(Struct_140575f40_record) == 0x40, "Struct_140575f40_record 
 struct Opaque_140575f40_slot;
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140575f40(Struct_140575240* recordTable /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     if (count) {
@@ -31,9 +29,7 @@ extern "C" void sub_140575f40(Struct_140575240* recordTable /* src: GUESS (mediu
                 Opaque_140575f40_slot* slot = (Opaque_140575f40_slot*)record->unk10;  // src: GUESS (medium)
                 if (slot) {
                     // the allocator's one-time init guard must be set before freeing
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(slot, false);
+                    MemoryManager::Instance().Deallocate(slot, false);
                 }
                 FreeBlockAndNull(record);
                 FreeBlockAndNull((char*)record - 0x10);

@@ -36,11 +36,8 @@ struct Struct_1412a6b80_v5 {
 static_assert(sizeof(Struct_1412a6b80_v5) == 0x18, "Struct_1412a6b80_v5 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void bnet_SteamExternalAuthInfo_ctor(void* dst, void* src, unsigned long long n);  // 14131a960
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141ad8440[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -56,9 +53,7 @@ extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** auth
         char* ticket = (char*)ticketData;
         if (ticket && size > 0) {
             volatile char* copy = ticket;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1412a6b80_v5* newAuthInfo = (Struct_1412a6b80_v5*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x468, 0, false);
+            Struct_1412a6b80_v5* newAuthInfo = (Struct_1412a6b80_v5*)MemoryManager::Instance().Allocate(0x468, 0, false);
             Struct_1412a6b80_v6* authInfo = (Struct_1412a6b80_v6*)newAuthInfo;
             if (newAuthInfo) {
                 newAuthInfo->refCount = 1;

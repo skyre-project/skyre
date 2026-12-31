@@ -34,15 +34,11 @@ extern "C" unsigned int BSBufferedStream_Write(void* obj, void* buf, unsigned lo
 extern "C" unsigned BSResourceNiBinaryStream_Read_01830(BSResourceNiBinaryStream* stream /* src: GUESS (low) */, char* buf /* src: GUESS (low) */, unsigned size /* src: GUESS (low) */);  // 140f01830
 extern "C" void SwapEndianFieldRecords(void* buf, unsigned int total_size, void* field_sizes, unsigned int field_count);  // 140eae2e0
 typedef unsigned long long u64;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" void MemoryManager_Free_21210(void* p);  // 140121210
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned BSResourceNiBinaryStream_Read_018a0(BSResourceNiBinaryStream* self, const void* a2, unsigned a3);  // 140f018a0
 
 // sub_140f01720  name: BSResourceNiBinaryStream::GetLine  // src: LE_MAP (?GetLine@BSResourceNiBinaryStream@@QAEIPADIH@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -187,9 +183,7 @@ unsigned BSResourceNiBinaryStream::WrSwap(const void* src /* src: GUESS (low) */
         return this->Read_140f018a0((long long)src, srcSize);
     Opaque_140f01a70_fallback* fallback = 0;  // src: GUESS (medium)
     // one-time init guard for the scratch allocator
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* scratchHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+    ScrapHeap* scratchHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
     u64* block = scratchHeap->Allocate(size, 8);  // src: GUESS (medium)
     u64 blockAddr = (u64)block;  // src: GUESS (medium)
     void* scratch;  // src: GUESS (medium)
@@ -197,9 +191,7 @@ unsigned BSResourceNiBinaryStream::WrSwap(const void* src /* src: GUESS (low) */
         scratch = block;
     } else {
         // scratch heap exhausted: fall back to the general allocator
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        fallback = (Opaque_140f01a70_fallback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        fallback = (Opaque_140f01a70_fallback*)MemoryManager::Instance().Allocate(size, 0, 0);
         scratch = fallback;
     }
     crt_memcpy_s_0c240(scratch, size, src, size);
@@ -207,9 +199,7 @@ unsigned BSResourceNiBinaryStream::WrSwap(const void* src /* src: GUESS (low) */
     unsigned result = BSResourceNiBinaryStream_Read_018a0(this, scratch, size);  // src: GUESS (medium)
     if (blockAddr) {
         // release the pooled block back to its heap
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         heap->Deallocate(blockAddr);
         return result;
     }

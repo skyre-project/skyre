@@ -78,8 +78,6 @@ extern "C" void TESFormArray_Free(void* p);  // 1401fd4f0
 extern "C" void BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(void* p);  // 1401fd730
 extern "C" void BSContainer_ClearHashMap(void* p, bool f);  // 1401fc460
 extern "C" void operator_delete_sized(void* p, unsigned sz);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -101,9 +99,7 @@ struct NodeV {
 
 // frees a block through the global memory manager, initialising it on first use
 __forceinline void MMFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 }

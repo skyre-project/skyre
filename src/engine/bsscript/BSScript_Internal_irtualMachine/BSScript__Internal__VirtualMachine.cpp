@@ -1,5 +1,6 @@
 // BSScript__Internal__VirtualMachine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__VirtualMachine.h
+#include "types/MemoryManager.h"
 #include "types/BSScript__IStackCallbackFunctor.h"
 #include "types/BSScript__ObjectBindPolicy.h"
 #include "types/NiRefObject.h"
@@ -1026,12 +1027,8 @@ struct LockRelease {
     }
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
 extern "C" void BSTHashMap_Insert_c5840(void* table, void* key, void** val, void* scratch);  // 1414c5840
 extern "C" unsigned char BSScript_ObjectTypeInfo_BindNativeFunction(void* rec, void* apFunction, long long arErrorLogger);  // 141494c60
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 namespace {
 struct TagScope_1414b1ff0 {
     unsigned old;  // src: GUESS (medium) saved previous alloc tag
@@ -1147,7 +1144,6 @@ extern "C" unsigned char HashTable_FindAndErase(char* self, u64* key_ptr, int* o
 extern "C" void BSScript_Object_SetHandle(char* lock, void* newPtr);  // 14148fb60
 extern "C" char BSTScatterTable_Insert_c6220(void* tbl, unsigned long long* key, void* arr1, void* arr2);  // 1414c6220
 extern "C" void BSScript_Object_ClearObjectVariables(unsigned long long self);  // 14148fa10
-extern "C" void MemoryManager_Deallocate_de6a0(void* self, void* p, bool aligned);  // 140cde6a0
 namespace {
 
 // small array of tagged (low bit) pointers: size, then an inline slot (size == 1) or a heap buffer pointer (size > 1)
@@ -1179,9 +1175,7 @@ struct AutoLock {
 };
 
 __forceinline void FreeBuf(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 // release elements (size > 1: buffer entries, then the buffer itself)
@@ -1461,9 +1455,7 @@ struct RefPtr_1414b3ca0 {
 struct QueuedCall {
     char data[0x50];
     static void* operator new(size_t s) noexcept {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline QueuedCall(int a2, volatile long** a3, void* const* a4, unsigned long long* a5, char* a6) {
@@ -1484,9 +1476,7 @@ struct RecPtr {
         char* v = p;
         if (v && !((BSScript__Object*)v)->DecRef()) {
             ((BSScript__Object*)v)->Dtor();
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, v, false);
+            MemoryManager::Instance().Deallocate(v, false);
         }
     }
     __forceinline void assign(char* np) {
@@ -1643,10 +1633,7 @@ struct ObjPtr_1414b4840 {
     __forceinline ~ObjPtr_1414b4840() {
         if (p && !((BSScript__Object*)p)->DecRef()) {
             ((BSScript__Object*)p)->Dtor();
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            }
-            MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -1782,7 +1769,6 @@ struct TagScope_1414b5e10 {
 };
 }
 namespace {
-struct MemoryManager;
 struct IAllocatorFunctor_1414b7160;
 struct Rec_1414b7160;
 struct Store;
@@ -2862,9 +2848,7 @@ unsigned long long BSScript__Internal__VirtualMachine::GetOrCreateHandleRecord(v
     volatile long* cur = outRec;  // src: GUESS (medium)
     char scratch[8];  // src: GUESS (low) scratch buffer for the insert call
     if (!found || !outRec) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        Struct_1414b1ff0_newRec* newRec = (Struct_1414b1ff0_newRec*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) new 0x38-byte record
+        Struct_1414b1ff0_newRec* newRec = (Struct_1414b1ff0_newRec*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) new 0x38-byte record
         if (newRec) {
             newRec->_refCount = 0;
             BSFixedString_ctor_b1040((void**)&newRec->name, (void* const*)keyCopy);
@@ -3331,9 +3315,7 @@ unsigned int BSScript__Internal__VirtualMachine::CallHandleMethod(void* data /* 
     if (held && !held->DecRef()) {
         // release path: object is not referenced elsewhere
         held->Dtor();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, held, 0);
+        MemoryManager::Instance().Deallocate(held, 0);
     }
     return (unsigned int)(unsigned char)(result);
 }
@@ -3485,9 +3467,7 @@ unsigned int BSScript__Internal__VirtualMachine::LookupAndReleaseObject(void* lo
     // release only when the object is not still referenced (DecRef returns zero)
     if (obj && !obj->DecRef()) {
         obj->Dtor();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, obj, false);
+        MemoryManager::Instance().Deallocate(obj, false);
     }
     return (unsigned int)(unsigned char)(result);
 }
@@ -3792,9 +3772,7 @@ void BSScript__Internal__VirtualMachine::RemoveAndReleaseKeyedEntries(void* key 
                     ++j;
                 } while (j < (unsigned)count);
                 Opaque_1414b54d0_heapPtr* heapPtr = (Opaque_1414b54d0_heapPtr*)slots[0];  // src: GUESS (medium) (heap block to free)
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, heapPtr, false);  // MemoryManager::Deallocate
+                MemoryManager::Instance().Deallocate(heapPtr, false);  // MemoryManager::Deallocate
             }
             leftover = 0;
             count = 0;
@@ -3884,9 +3862,7 @@ void BSScript__Internal__VirtualMachine::RemoveObjectBindings(long long key /* s
                     heapIdx = (unsigned)(heapIdx + 1);
                 } while ((unsigned)heapIdx < (unsigned)count);
                 Opaque_1414b5820_heapPtr* heapPtr = (Opaque_1414b5820_heapPtr*)slots[0];  // src: GUESS (medium)
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
-                MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, heapPtr, false);  // MemoryManager::Deallocate
+                MemoryManager::Instance().Deallocate(heapPtr, false);  // MemoryManager::Deallocate
             }
             releaseFlag = 0;
             count = 0;
@@ -3931,9 +3907,7 @@ unsigned int BSScript__Internal__VirtualMachine::CreateObject(void* request /* s
     ok = ((BSScript__IVirtualMachine*)&((Struct_1414b5e10_this*)this)[-1].unk00[0])->GetScriptObjectType1(request, handles);
     if (ok) {
         unsigned count = BSScript_ObjectTypeInfo_GetVariableCount(handles[0]);  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScriptObjectHandleEntry* mem = (ScriptObjectHandleEntry*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, ((unsigned long long)count + 3) << 4, 0, false);  // src: GUESS (low)
+        ScriptObjectHandleEntry* mem = (ScriptObjectHandleEntry*)MemoryManager::Instance().Allocate(((unsigned long long)count + 3) << 4, 0, false);  // src: GUESS (low)
         handles[2] = mem;
         if (mem)
             built = BSScript_Object_ctor(mem, handles, self->handlePolicy, flags);
@@ -4101,10 +4075,7 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
                             }
                             if (obj && BSScript_Object_DecRef(obj) == 0) {
                                 BSScript_Object_Dtor(obj);
-                                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                                    MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                                }
-                                MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, obj, false);
+                                MemoryManager::Instance().Deallocate(obj, false);
                             }
                         }
                     }
@@ -4414,9 +4385,7 @@ struct CodeTasklet_1414b8eb0 {
 };
 // the new-expression: memory from the MemoryManager singleton, then the constructor if there is memory
 __forceinline CodeTasklet_1414b8eb0* NewCodeTasklet_1414b8eb0(void* stack, char* machine) {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sizeof(CodeTasklet_1414b8eb0), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(CodeTasklet_1414b8eb0), 0, false);
     struct FreeOnThrow {
         void* block;
         ~FreeOnThrow() {

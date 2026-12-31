@@ -1248,8 +1248,7 @@ bool TESDataHandler::SortAndLoadPluginsFromPluginsFile(bool keepActive /* src: G
         char** slot = &order.data[k];  // src: GUESS (high) order entry being pushed
         if (!*slot) continue;
         if (dh->files.item) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Node* node = (Node*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (high) new list node
+            Node* node = (Node*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (high) new list node
             if (node) {
                 node->item = (char*)dh->files.item;
                 node->next = 0;

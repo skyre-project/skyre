@@ -429,9 +429,6 @@ __forceinline void copy40(char* d, const char* s) {
     } while (--cnt);
 }
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* TESRace_FaceRelatedData_ctor(void* p);  // 1403eafe0
 namespace {
 struct Node;
@@ -1019,10 +1016,7 @@ struct IAllocatorFunctor_1403e7d10 {
 namespace {
 
 __forceinline void* MMAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct TagGuard {
@@ -1083,9 +1077,7 @@ struct PtrArray {
     uint32_t pad14;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1101,9 +1093,7 @@ struct SlotObj {
     char padA0[0x28];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1811,9 +1801,7 @@ void TESRace::SetSlotData(int slot /* src: GUESS (high) */, Opaque_1403e6fc0_val
         long long off = 8 * (long long)slot;  // byte offset of the slot pointer  // src: GUESS (medium)
         if (((Struct_1403e6fc0_this*)((char*)this + off))->faceRelatedData == 0) {
             // one-time init of the memory manager's allocation state
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* slotObj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, 0);  // src: GUESS (medium)
+            void* slotObj = MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
             if (slotObj)
                 slotObj = TESRace_FaceRelatedData_ctor(slotObj);
             ((Struct_1403e6fc0_this*)((char*)this + off))->faceRelatedData = slotObj;
@@ -2114,9 +2102,7 @@ void TESRace::SetDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, unsign
     Struct_1403e6980_slotPtr* slotPtr = (Struct_1403e6980_slotPtr*)(self + 8LL * slotIndex);  // src: GUESS (medium)
     Struct_1403e6980_owner* owner = (Struct_1403e6980_owner*)slotPtr->faceData;  // src: GUESS (medium)
     if (!owner) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1403e6980_allocated* allocated = (Opaque_1403e6980_allocated*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xC8, 0, false);  // src: GUESS (medium)
+        Opaque_1403e6980_allocated* allocated = (Opaque_1403e6980_allocated*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
         if (allocated)
             owner = (Struct_1403e6980_owner*)TESRace_FaceRelatedData_ctor(allocated);
         else
@@ -2125,9 +2111,7 @@ void TESRace::SetDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, unsign
     }
     Struct_1403e6980_entryArray* entryArray = (Struct_1403e6980_entryArray*)owner->defaultHeadParts;  // src: GUESS (medium)
     if (!entryArray) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1403e6980_newEntryArray* newEntryArray = (Struct_1403e6980_newEntryArray*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        Struct_1403e6980_newEntryArray* newEntryArray = (Struct_1403e6980_newEntryArray*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         entryArray = (Struct_1403e6980_entryArray*)newEntryArray;
         if (newEntryArray) {
             ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(newEntryArray);

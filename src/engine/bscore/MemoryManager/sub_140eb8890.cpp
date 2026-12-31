@@ -34,10 +34,7 @@ struct ArchiveFile;
 struct MemoryManager;
 struct Archive;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void* sub_140eb8890(Archive* archive /* src: GUESS (low) */, Struct_140eb8890_record* record /* src: GUESS (medium) */, int nameMode /* src: GUESS (medium) */, char* name /* src: GUESS (medium) */) {
     Opaque_140eb8890_result* result = 0;  // src: GUESS (medium)
@@ -47,18 +44,14 @@ extern "C" void* sub_140eb8890(Archive* archive /* src: GUESS (low) */, Struct_1
         int archiveBit = (archive->archiveFlags >> 3) & 1;  // src: GUESS (medium)
         if (signBit == archiveBit && (sizeFlags & 0x7fffffff) != 0) {
             if (((((unsigned)(int)record->dataOffset) >> 0x1e) ^ (unsigned char)(((unsigned)(int)archive->flags.flag) >> 2)) & 1) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                CompressedArchiveFile* allocated = (CompressedArchiveFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1b0, 0, 0);  // src: GUESS (medium)
+                CompressedArchiveFile* allocated = (CompressedArchiveFile*)MemoryManager::Instance().Allocate(0x1b0, 0, 0);  // src: GUESS (medium)
                 if (allocated) {
                     unsigned size = record->sizeFlags & 0x7fffffff;  // src: GUESS (medium)
                     unsigned offset = record->dataOffset & 0x3fffffff;  // src: GUESS (medium)
                     return allocated->Construct(name, archive, (void*)(unsigned long long)size, offset, nameMode);
                 }
             } else {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ArchiveFile* allocated = (ArchiveFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x190, 0, 0);  // src: GUESS (medium) [retyped allocated -> ArchiveFile: GUESS (confidence: medium), read off the code]
+                ArchiveFile* allocated = (ArchiveFile*)MemoryManager::Instance().Allocate(0x190, 0, 0);  // src: GUESS (medium) [retyped allocated -> ArchiveFile: GUESS (confidence: medium), read off the code]
                 if (allocated) {
                     unsigned size = record->sizeFlags & 0x7fffffff;  // src: GUESS (medium)
                     unsigned offset = record->dataOffset & 0x3fffffff;  // src: GUESS (medium)

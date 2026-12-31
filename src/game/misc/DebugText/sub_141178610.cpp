@@ -68,7 +68,6 @@ static_assert(sizeof(Struct_141178610_new_rec) == 0x20, "Struct_141178610_new_re
 }
 
 extern "C" DebugText* DebugText_Instance(char);  // 1411784f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -77,8 +76,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14333c578;
 extern "C" char DAT_14333c579;
 extern "C" InterfaceStrings* DAT_1421a05c8;
@@ -122,9 +119,7 @@ extern "C" long long sub_141178610(void) {
         ++job_list->poolUsed;
     } else {
         // Ring is full: allocate an overflow node from the heap.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_141178610_new_rec* heap_rec = (Struct_141178610_new_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        Struct_141178610_new_rec* heap_rec = (Struct_141178610_new_rec*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         Struct_141178610_new_rec* alloc_copy = heap_rec;  // src: GUESS (low)
         if (heap_rec) {
             Opaque_141178610_init_src* init_src = (Opaque_141178610_init_src*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)

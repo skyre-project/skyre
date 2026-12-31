@@ -7,8 +7,6 @@
 #include "global_names.h"  // global names
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570: 32-bit key hash
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ScatterEntry32 {
@@ -17,9 +15,7 @@ struct ScatterEntry32 {
     ScatterEntry32* next;
 };
 __forceinline MemoryManager& ReadyMemoryManager32() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
+    return MemoryManager::Instance();
 }
 // The next empty slot, searching down from the free cursor.
 __forceinline ScatterEntry32* TakeFreeEntry32(clib::BSTScatterTableBody* table, ScatterEntry32* entries) {

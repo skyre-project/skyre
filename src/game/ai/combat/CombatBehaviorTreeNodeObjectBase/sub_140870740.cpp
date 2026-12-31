@@ -32,15 +32,12 @@ static_assert(sizeof(Struct_140870740_self) == 0x20, "Struct_140870740_self layo
 }
 
 extern "C" unsigned DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void CombatBehaviorThread_SetCurrentNode(void* a, void* b);  // 140873020
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" long long CombatBehaviorThread_Load(BGSLoadGameBuffer* a, long long b);  // 1408734d0
@@ -63,10 +60,8 @@ extern "C" long long sub_140870740(Struct_140870740_self* self /* src: GUESS (hi
         u64 remaining = count;  // src: GUESS (medium) loop counter
         do {
             long long slotArray = self->slotArray;  // src: GUESS (medium) slot array base
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // Each slot holds a CombatBehaviorTreeNodeObjectBase constructed in place.
-            CombatBehaviorTreeNodeObjectBase* obj = (CombatBehaviorTreeNodeObjectBase*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, false);  // src: GUESS (medium) 0x198-byte object
+            CombatBehaviorTreeNodeObjectBase* obj = (CombatBehaviorTreeNodeObjectBase*)MemoryManager::Instance().Allocate(0x198, 0, false);  // src: GUESS (medium) 0x198-byte object
             if (obj)
                 obj = (CombatBehaviorTreeNodeObjectBase*)CombatBehaviorThread_ctor((void**)obj, ctx->controller, ctx);
             *(void**)(slotArray + offset) = obj;

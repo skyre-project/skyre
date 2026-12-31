@@ -50,8 +50,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_14053c880(Struct_14053c880_self* self /* src: GUESS (high) */, bool resetSlots /* src: GUESS (medium) */) {
     Struct_14053c880_slotArray* slotArray = (Struct_14053c880_slotArray*)self->entries;  // src: GUESS (high) (array base at +0x28)
@@ -88,9 +86,7 @@ extern "C" void sub_14053c880(Struct_14053c880_self* self /* src: GUESS (high) *
     }
     if (resetSlots) {
         Opaque_14053c880_arrayToFree* arrayToFree = (Opaque_14053c880_arrayToFree*)self->entries;  // src: GUESS (medium) (array handed to allocator)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(arrayToFree, false);
+        MemoryManager::Instance().Deallocate(arrayToFree, false);
         self->capacity = 0;
         self->entries = 0;
         count = 0;

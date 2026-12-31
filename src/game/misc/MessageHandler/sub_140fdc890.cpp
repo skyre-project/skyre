@@ -6,8 +6,6 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 extern "C" void* DAT_14332ded0;
 #include <stdint.h>
@@ -25,7 +23,6 @@ static_assert(sizeof(Struct_140fdc890_result) == 0x76C, "Struct_140fdc890_result
 }
 extern "C" char DAT_141a6bdc8[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" BSCoreMessage* BSCoreMessage_ctor(void* a);  // 140ce1bb0
@@ -46,9 +43,7 @@ extern "C" void* sub_140fdc890() {
     TagScope tag_guard((unsigned*)&result->allocTag);  // src: GUESS (medium) (tag word at +0x768)
     MessageHandler* instance;  // src: GUESS (medium) (MessageHandler singleton, byte-offset access)
     if (g_pCondDelObj) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        result = (Struct_140fdc890_result*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28ULL, 0u, false);
+        result = (Struct_140fdc890_result*)MemoryManager::Instance().Allocate(0x28ULL, 0u, false);
         instance = (MessageHandler*)result;
         if (result) {
             BSCoreMessage_ctor(instance);

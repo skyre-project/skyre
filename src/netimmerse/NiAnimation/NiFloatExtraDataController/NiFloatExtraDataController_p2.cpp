@@ -9,9 +9,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a550c0[];
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -32,10 +29,8 @@ void* NiFloatExtraDataController::CreateClone_140f69440() {
     SKD_FN(140f69440);
     TagScope g((int*)((char*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768));
     NiFloatExtraDataController* ret;  // src: GUESS (medium) return value
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // allocation of sizeof(NiFloatExtraDataController) == 0x60
-    NiFloatExtraDataController* ctrl = (NiFloatExtraDataController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiFloatExtraDataController* ctrl = (NiFloatExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     ret = ctrl;
     if (ctrl) {
         ctrl->CControlRectTracker();

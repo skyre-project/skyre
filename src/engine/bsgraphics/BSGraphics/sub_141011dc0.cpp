@@ -20,8 +20,6 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void EmptyFunction_14be0(void*, void*);  // 141014be0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1433347c8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Elem {
@@ -86,9 +84,7 @@ extern "C" void sub_141011dc0() {
                 }
             }
             Opaque_141011dc0_old_data* old_data = (Opaque_141011dc0_old_data*)entry->data;  // src: GUESS (medium) array freed below
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(old_data, false);
+            MemoryManager::Instance().Deallocate(old_data, false);
             entry->data = 0;
         }
         entry->count = 0;

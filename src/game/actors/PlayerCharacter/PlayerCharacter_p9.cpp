@@ -2284,8 +2284,7 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
             ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->capacity = n;
             ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->freeCount = n;
             ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->lastFree = n;
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            Struct_14074afa0_ents* ents = (Struct_14074afa0_ents*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)n << 4, 0, 0);
+            Struct_14074afa0_ents* ents = (Struct_14074afa0_ents*)MemoryManager::Instance().Allocate((unsigned long long)n << 4, 0, 0);
             ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->entries = (char*)ents;
             if (ents) {
                 unsigned c = ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->capacity;
@@ -2453,8 +2452,7 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
                 BSTArrayBase_InitialReserve(&valList.size, valFunctor, 0x10, 8);
                 sub_1403d1900((char*)key, (char*)&valList, g_PlayerCharacter_RefreshQuestTargets_data, 0);
                 if (valList.size) {
-                    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                    clib::BSTArray<void>* newArr = (clib::BSTArray<void>*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) fresh 0x18-byte array
+                    clib::BSTArray<void>* newArr = (clib::BSTArray<void>*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) fresh 0x18-byte array
                     if (newArr) {
                         BSTArrayHeapAllocator_ctor((char*)newArr);
                         BSTArrayBase_ctor((char*)&newArr->size);

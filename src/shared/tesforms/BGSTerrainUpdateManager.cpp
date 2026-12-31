@@ -82,12 +82,9 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1418e3050[];
 extern "C" char vtbl_1418e3088[];
 extern "C" char vtbl_1418e30c0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_143203340;
 extern "C" char* DAT_1431fd0e8;
 extern "C" char BSStripedWorkQueue_DrainLanes(char* obj, char drain);  // 140513f00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void EHVectorConstructorIterator(void* arr, unsigned long long size, unsigned long long count, void (*ctor)(void*), void (*dtor)(void*));  // 1415a7fc4
 extern "C" void sub_14051c180(void* p);
 extern "C" void BSResource_ReleaseEntryRef_12840(void* p);  // 140512840
@@ -299,8 +296,7 @@ bool QueueFirstLoad(Struct_140516c90* updates, BGSTerrainNode* node) {
 }
 
 __forceinline void QueueDowngrade(Struct_140516c90* updates, BGSTerrainNode* node) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* const memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(QueuedLoad), 0, false);
+    void* const memory = MemoryManager::Instance().Allocate(sizeof(QueuedLoad), 0, false);
     QueuedLoad* const update = memory ? new (memory) QueuedLoad(vtbl_1418e3130, node) : nullptr;
     if (update) LoadObjects(&update->handle, node);
     Queue(updates, update);
@@ -450,8 +446,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
     if ((flags >> 1) & 1) {
         if (node) {
             // upgrade: one task holding four per-quadrant terrain refs
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_14051b6d0_task* task = (Struct_14051b6d0_task*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+            Struct_14051b6d0_task* task = (Struct_14051b6d0_task*)MemoryManager::Instance().Allocate(0x38, 0, false);
             if (task) {
                 ((BGSQueuedTerrainUpgrade*)task)->isCancelled = 0;
                 *(void**)task = vtbl_1418e3050;
@@ -524,8 +519,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
     }
 
     if ((terrainNode->nodeState >> 3) & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14051b6d0_task* task = (Struct_14051b6d0_task*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        Struct_14051b6d0_task* task = (Struct_14051b6d0_task*)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (task) {
             ((BGSQueuedTerrainUpgrade*)task)->isCancelled = 0;
             *(void**)task = vtbl_1418e3088;

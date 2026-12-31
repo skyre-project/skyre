@@ -29,8 +29,6 @@ struct TESDataHandler;
 struct TESObjectREFR;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" TESDataHandler* DAT_14219ded8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned char DAT_1420b56a0[];
 extern "C" unsigned int DAT_1420788c8;
 extern "C" TESForm* DAT_1421a3678;
@@ -41,7 +39,6 @@ extern "C" const char* const DAT_1420b53a8[];
 extern "C" __declspec(thread) unsigned char tls_saveLoad;
 extern "C" void* BGSSaveFormBuffer_ctor(void* self);  // 140639590
 extern "C" void BGSSaveGameBuffer_dtor(void* self);  // 140639920
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned int* hash, unsigned int key);  // 140ce2570
 extern "C" TESFile* TESDataHandler_GetCompiledFile(TESDataHandler* self, unsigned int index);  // 1401c35d0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int formID);  // 1401e5860
@@ -107,9 +104,7 @@ struct ScrapMap : clib::BSTScatterTableBody {
         free = 0;
         good = 0;
         sentinel = g_BGSSaveLoadStatsMap_BuildStatsMap_data;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        allocPad = (unsigned long long)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        allocPad = (unsigned long long)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         entries = nullptr;
     }
     __forceinline ~ScrapMap() { BSScrapArray_ClearAndFree(this); }
@@ -573,7 +568,6 @@ struct Struct_140635b60_target {
 static_assert(sizeof(Struct_140635b60_target) == 0x20, "Struct_140635b60_target layout");
 }
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct Entry_140635bb0 {
@@ -587,9 +581,7 @@ struct ListNode {
     ListNode* next;
 
     static void* operator new(size_t n) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1348,8 +1340,7 @@ unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: G
             outBuf = stackBuf;
             outBase = stackBuf;
         } else {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+            heap = MemoryManager::Instance().GetThreadScrapHeap(0);
             outBuf = (char*)heap->Allocate(inSize, 8);
             outBase = outBuf;
         }
@@ -1357,8 +1348,7 @@ unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: G
         outSize = 0;
         if (!bCompressBuffer_SaveGame || inSize < 0x20) goto LABEL_16;
 
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+        heap = MemoryManager::Instance().GetThreadScrapHeap(0);
         zWork[0] = (u64)heap->Allocate(0x41720, 8);
         zWork[1] = 0x41720;
         strm.zalloc = (void*)SaveLoadInflateArenaAlloc;
@@ -1379,8 +1369,7 @@ unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: G
         }
         deflateEnd(&strm);
 
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+        heap = MemoryManager::Instance().GetThreadScrapHeap(0);
         heap->Deallocate(zWork[0]);
 
         outBuf = outBase;
@@ -1389,8 +1378,7 @@ unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: G
             outSize = in->serializedSize;
 
         if (outBuf != stackBuf) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+            heap = MemoryManager::Instance().GetThreadScrapHeap(0);
             heap->Deallocate((u64)outBase);
         }
     } catch (...) {
@@ -1419,9 +1407,7 @@ void BGSSaveLoadStatsMap::WriteFile_140635b60(const char* s) {
 void BGSSaveLoadStatsMap::AddMiscSaveStat(const char* name /* src: GUESS (high) */, unsigned int valueA /* src: GUESS (medium) */, unsigned int valueB /* src: GUESS (medium) */) {
     SKD_FN(140635bb0);
     BGSSaveLoadStatsMap* owner /* src: GUESS (medium) */ = this;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Entry_140635bb0* entry = (Entry_140635bb0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10C, 0, false);  // src: GUESS (medium)
+    Entry_140635bb0* entry = (Entry_140635bb0*)MemoryManager::Instance().Allocate(0x10C, 0, false);  // src: GUESS (medium)
     strcpy_s(entry->name, 0x104, name);
     entry->a = valueA;
     entry->b = valueB;

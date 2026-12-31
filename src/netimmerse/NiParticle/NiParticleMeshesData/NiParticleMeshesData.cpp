@@ -33,11 +33,8 @@ extern "C" void NiParticlesData_RegisterStreamables();  // 140f14050
 extern "C" bool NiParticlesData_IsEqual();  // 140f14540
 struct Node;
 extern "C" char DAT_141a4e2d0[];
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 typedef long long(__fastcall* VFn_140f156b0)(void*, unsigned short);
 extern "C" __int64 NiParticlesData_RemoveParticle(NiParticlesData* self, unsigned short idx);  // 140f14e40
@@ -129,9 +126,7 @@ NiParticleMeshesData* NiParticleMeshesData::Construct() {
     this->NiParticlesData::Construct();
     (*(void**)this) = NiParticleMeshesData_vftable;
     this->particleMeshes = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiNode* allocated = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128u, 0, false);  // src: GUESS (medium) (raw 0x128-byte block)
+    NiNode* allocated = (NiNode*)MemoryManager::Instance().Allocate(0x128u, 0, false);  // src: GUESS (medium) (raw 0x128-byte block)
     if (allocated)
         node = (NiNode*)NiNode_Ctor((Node*)allocated, 0);
     NiNode* unk90 = this->particleMeshes;  // src: GUESS (medium) (previous refcounted member value)
@@ -247,21 +242,16 @@ NiParticleMeshesData* NiParticleMeshesData::Create() {
     NiNode* node = 0;  // src: GUESS (medium)
     NiNode* nodeBlock;  // src: GUESS (medium)
     NiNode* oldNode;  // src: GUESS (medium)
-    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2 (initialised)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // 0x98 = sizeof(NiParticleMeshesData)
-    rawBlock = (NiParticleMeshesData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x98, 0, false);
+    rawBlock = (NiParticleMeshesData*)MemoryManager::Instance().Allocate(0x98, 0, false);
     meshes = rawBlock;
     if (rawBlock) {
         rawBlock->NiParticlesData::Construct();
         // install the vtable at DAT_141a4e2d0
         (*(void**)meshes) = NiParticleMeshesData_vftable;
         meshes->particleMeshes = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // 0x128-byte helper object, refcount lives at +8
-        nodeBlock = (NiNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x128, 0, false);
+        nodeBlock = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);
         if (nodeBlock)
             node = ((NiNode * (*)(NiNode * self, unsigned short n)) NiNode_Ctor)(nodeBlock, 0);
         oldNode = meshes->particleMeshes;

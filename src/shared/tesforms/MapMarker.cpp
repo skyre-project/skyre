@@ -33,11 +33,8 @@ static_assert(sizeof(Struct_14099a1a0_entry) == 0x10, "Struct_14099a1a0_entry la
 }
 extern "C" TESObjectREFR* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int DAT_143258c08;
 extern "C" char DAT_1421a4280[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct TESFullName;
 namespace {
 struct Obj;
@@ -100,9 +97,7 @@ struct FullName {
         MapMarkerData_dtor(&vt);
     }
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*) noexcept {}
 };
@@ -149,10 +144,7 @@ char MapMarker::CreatePlayerMarker() {
     if ((flags & 0x4000000) != 0 && (flags & 0x3f00000) == tag && (entry->handleRef->unk08 >> 11) == slot) {
         return 0;
     }
-    // One-time init of the allocator guarded by DAT_14369ac98 (2 = done).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_14099a1a0_block* block = (Opaque_14099a1a0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xa0, 0, 0);  // src: GUESS (medium) 0xa0-byte allocation
+    Opaque_14099a1a0_block* block = (Opaque_14099a1a0_block*)MemoryManager::Instance().Allocate(0xa0, 0, 0);  // src: GUESS (medium) 0xa0-byte allocation
     TESObjectREFR* cached;  // src: GUESS (medium) newly built object
     if (block) {
         void* (*init_fn)(void*) = (void* (*)(void*))TESObjectREFR_ctor;  // src: GUESS (medium) init routine

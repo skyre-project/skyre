@@ -9,11 +9,8 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void sub_140f17b80(void*, void*, long long);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" char DAT_141a4f990[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
@@ -75,9 +72,7 @@ int BSLODTriShape::GetStartIndex() {
 BSLODTriShape* BSLODTriShape::CreateObject() {
     SKD_FN(140f1b420);
     TagScope tag(&tls_memContext, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSLODTriShape* p = static_cast<BSLODTriShape*>(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, 0));  // src: GUESS (medium)
+    BSLODTriShape* p = static_cast<BSLODTriShape*>(MemoryManager::Instance().Allocate(0x148, 0, 0));  // src: GUESS (medium)
     if (p) {
         p->Construct_140f183f0();
         *(void**)p = BSLODTriShape_vftable;  // vtable pointer store

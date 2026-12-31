@@ -21,15 +21,11 @@ struct Struct_1403f68b0_entries {
 static_assert(sizeof(Struct_1403f68b0_entries) == 0x10, "Struct_1403f68b0_entries layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void EmptyFunction_f6a20(void*, void*);  // 1403f6a20
 namespace {
 // frees the entry storage through the memory manager singleton
 void FreeEntries_1403f68b0(void* entries) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+    MemoryManager::Instance().Deallocate(entries, false);
 }
 
 // empty base: its destructor does nothing, but its lifetime makes the derived destructor carry the unwind state

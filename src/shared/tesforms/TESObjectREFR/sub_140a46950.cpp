@@ -33,11 +33,8 @@ struct BSScript__IVirtualMachine;
 struct MemoryManager;
 struct TESForm;
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void* DAT_1431df300;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419a8068[];
 extern "C" SkyrimVM* DAT_1421a36e0;
 
@@ -69,10 +66,8 @@ extern "C" char sub_140a46950(BSScript__Internal__VirtualMachine* self /* src: G
         self->PostErrorToLogger_2("Cannot move the player because they are dead", flags, 2);
         goto L21;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        Struct_140a46950_request* request = (Struct_140a46950_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Struct_140a46950_request* request = (Struct_140a46950_request*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (request) {
             unsigned tmpOut;  // src: GUESS (low)
             unsigned* srcInfo = ref->GetHandle(&tmpOut);  // src: GUESS (low)

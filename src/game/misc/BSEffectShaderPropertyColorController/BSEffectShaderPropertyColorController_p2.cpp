@@ -11,9 +11,6 @@
 struct NiPoint3InterpController;
 extern "C" long long NiPoint3InterpController_CopyMembers(NiPoint3InterpController*, NiPoint3InterpController*, void*);  // 140f97bc0
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141b4d888[];
 namespace {
@@ -42,10 +39,8 @@ BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::Cr
     SKD_FN(14157c730);
     unsigned* tlsSlot = (unsigned*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tlsSlot);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSEffectShaderPropertyColorController* ctrl =  // src: GUESS (low)
-        (BSEffectShaderPropertyColorController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        (BSEffectShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     BSEffectShaderPropertyColorController* ret = ctrl;  // src: GUESS (low)
     if (ctrl) {
         ctrl->NiPoint3InterpController::Construct();  // src: GUESS (low)

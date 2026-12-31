@@ -1479,9 +1479,7 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
     const Opaque_14100c2f0_srcData* srcData /* src: GUESS (medium) */ = (const Opaque_14100c2f0_srcData*)srcData__p;
     int* tlsTag = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope tag(tlsTag);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14100c2f0_record* record = (Struct_14100c2f0_record*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    Struct_14100c2f0_record* record = (Struct_14100c2f0_record*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     record->rowBits = rowBits;
     record->refCount = 1;
     record->unk18 = -1;
@@ -1489,9 +1487,7 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
     u64 mulHi;  // src: GUESS (low)
     unsigned long long mulLo = _umul128(2ULL, count, &mulHi);  // src: GUESS (low)
     u64 bufBytes = mulHi ? 0xFFFFFFFFFFFFFFFFULL : mulLo;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_14100c2f0_buf* buf = (Opaque_14100c2f0_buf*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bufBytes, 0, false);  // src: GUESS (medium)
+    Opaque_14100c2f0_buf* buf = (Opaque_14100c2f0_buf*)MemoryManager::Instance().Allocate(bufBytes, 0, false);  // src: GUESS (medium)
     record->buffer = (unsigned long long)buf;
     crt_memcpy_s_0c240(buf, 2ULL * count, srcData, 2ULL * count);
     if (flag) {
@@ -1564,9 +1560,7 @@ long long BSGraphics__Renderer::MapDynamicTriShapeDynamicData(Struct_14100c6d0* 
 // sub_14100d270: allocate a 0x38-byte node, fill its fields, and dispatch two vtable fill calls.
 void* BSGraphics__Renderer::CreateDynamicLineShape(s64 srcA /* src: GUESS (low) */, int slot /* src: GUESS (low) */, size_t count /* src: GUESS (low) */, int scale /* src: GUESS (low) */, s64 extra /* src: GUESS (low) */, int weight /* src: GUESS (low) */) {
     SKD_FN(14100d270);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14100d270_node* node = (Struct_14100d270_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Struct_14100d270_node), 0, false);
+    Struct_14100d270_node* node = (Struct_14100d270_node*)MemoryManager::Instance().Allocate(sizeof(Struct_14100d270_node), 0, false);
     node->count = count;
     node->refCount = 1;
     node->unk18 = -1;
@@ -1755,9 +1749,7 @@ void* BSGraphics__Renderer::CreateTextureFromFile(const char* path /* src: GUESS
         }
         long long outValue = 0;  // src: GUESS (medium)
         if (DirectX_CreateShaderResourceView(((Struct_14100e080_DAT_143330188*)(*(void**)&BSGraphics_pData))->device, (void*)frame.b, frame.a[0], argBuf, &outValue) >= 0) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            Struct_14100e080_record* record = (Struct_14100e080_record*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28u, 0, 0);  // src: GUESS (medium)
+            Struct_14100e080_record* record = (Struct_14100e080_record*)MemoryManager::Instance().Allocate(0x28u, 0, 0);  // src: GUESS (medium)
             if (record) {
                 record->unk00 = 0;
                 record->unk08 = 0;
@@ -1940,9 +1932,7 @@ u64* BSGraphics__Renderer::CreatePixelShaderFromStream(void* src__p) {
     BSIOStreamTraits_Read(payload, &magic, 4);  // src: GUESS (low)
     if (magic != 0x11223344)
         return nullptr;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    u64* allocated = (u64*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (low)
+    u64* allocated = (u64*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (low)
     u64* rec = allocated;  // src: GUESS (medium)
     if (allocated) {
         ((Struct_Script_data*)allocated)->unk10 = 0;
@@ -1960,10 +1950,8 @@ u64* BSGraphics__Renderer::CreatePixelShaderFromStream(void* src__p) {
     BSIOStreamTraits_Read(payload, rec, 4);  // src: GUESS (low)
     BSIOStreamTraits_Read(payload, rec + 8, 0x40);  // src: GUESS (low)
     BSIOStreamTraits_Read(payload, tag, 4);  // src: GUESS (low)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     unsigned blockSize = recSize;  // src: GUESS (medium)
-    ScrapHeap* mgr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (low)
+    ScrapHeap* mgr = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (low)
     u64* blockMem = mgr->Allocate(blockSize, 8);  // src: GUESS (medium)
     BSIOStreamTraits_Read(payload, blockMem, recSize);  // src: GUESS (low)
     u64 val0;  // src: GUESS (low)
@@ -1989,9 +1977,7 @@ u64* BSGraphics__Renderer::CreatePixelShaderFromStream(void* src__p) {
     ((Struct_Script_data*)rec)->unk30 = val2;
     char* owner = (*(char**)&BSGraphics_pDevice);  // src: GUESS (low)
     ((void (*)(char*, void*, unsigned int, int, void*))(*(ID3D11Device_vtbl**)owner)->CreatePixelShader)(owner, blockMem, recSize, 0, &((Struct_Script_data*)rec)->unk08);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    ScrapHeap* mgr2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (low)
+    ScrapHeap* mgr2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (low)
     mgr2->Deallocate((u64)blockMem);
     return rec;  // src: GUESS (low)
 }
@@ -2011,10 +1997,8 @@ void* BSGraphics__Renderer::CreateComputeShaderFromStream(BSIStream* stream /* s
         return nullptr;
     unsigned dataSize;  // src: GUESS (medium)
     BSIOStreamTraits_Read(reader, &dataSize, 4);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Record is allocated with a 0x90-byte header followed by dataSize payload bytes.
-    Struct_1410102d0_record* record = (Struct_1410102d0_record*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, dataSize + 0x90ULL, 0, 0);  // src: GUESS (medium)
+    Struct_1410102d0_record* record = (Struct_1410102d0_record*)MemoryManager::Instance().Allocate(dataSize + 0x90ULL, 0, 0);  // src: GUESS (medium)
     record->dataSize = dataSize;
     BSIOStreamTraits_Read(reader, &record->unk68, 4);  // src: GUESS (low)
     BSIOStreamTraits_Read(reader, &record->unk70, 0x20);  // src: GUESS (low)

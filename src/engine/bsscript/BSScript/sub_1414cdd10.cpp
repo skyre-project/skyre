@@ -49,8 +49,6 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  /
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 
 extern "C" __declspec(thread) unsigned int tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -101,10 +99,7 @@ struct VariableCleanup {
         Rec* cur = p;
         if (cur && !BSScript_Object_DecRef((BSScript__Object*)cur)) {
             BSScript_Object_Dtor(cur);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(cur, false);
+            MemoryManager::Instance().Deallocate(cur, false);
         }
     }
 };

@@ -31,8 +31,6 @@ struct NiCloningProcess;
 namespace {
 }
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess*);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 namespace {
 // Struct_140ffefe0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,15 +44,13 @@ struct Struct_140ffefe0_obj {
 static_assert(sizeof(Struct_140ffefe0_obj) == 0x28, "Struct_140ffefe0_obj layout");
 }
 extern "C" char DAT_14331d820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self /* src: GUESS (high) */);
 // 140ef9b50
 namespace {
 struct InvMarker {
     char d[0x28];
     static void* operator new(size_t n) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     static void operator delete(void*) {}
     InvMarker() {
@@ -176,9 +172,7 @@ __int64 BSInvMarker::CopyMembers(void* pDest__p, NiCloningProcess* arCloneData /
 BSInvMarker* BSInvMarker::CreateObject() {
     SKD_FN(140ffefe0);
     BSInvMarker* obj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSInvMarker* alloc = (BSInvMarker*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    BSInvMarker* alloc = (BSInvMarker*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     obj = alloc;
     if (alloc) {
         alloc->Construct_140ef9a70();

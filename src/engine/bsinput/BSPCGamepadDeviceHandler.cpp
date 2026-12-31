@@ -32,10 +32,7 @@ struct BSGamepadDevice;
 struct BSPCGamepadDeviceHandler;
 struct MemoryManager;
 extern "C" void BSInputEventQueue_AddDeviceConnectEvent(void* mgr, int kind, unsigned char flag);  // 140cfb5d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* crt_memset(void* dst, int val, unsigned long long n);  // 1415a97f8
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a3d7f8[];
 extern "C" char DAT_141a3d778[];
 extern "C" void* DAT_14325a7d8;
@@ -83,9 +80,7 @@ void** BSPCGamepadDeviceHandler::InitializeDelegate() {
             int queryFailed = scePadReadState(deviceIndex, padInfo);  // src: GUESS (low) (nonzero on failure)
             if (!queryFailed) {
                 if (padInfo[0x4C]) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1F8, 0, 0);  // src: GUESS (low)
+                    void* mem = MemoryManager::Instance().Allocate(0x1F8, 0, 0);  // src: GUESS (low)
                     device = (Struct_140e12020_device*)mem;
                     if (mem) {
                         memset(mem, 0, 0x1F8);
@@ -104,10 +99,8 @@ void** BSPCGamepadDeviceHandler::InitializeDelegate() {
     }
 
     deviceIndex = padIndex;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);  // src: GUESS (low)
+        void* mem = MemoryManager::Instance().Allocate(0x128, 0, 0);  // src: GUESS (low)
         device = (Struct_140e12020_device*)mem;
         if (mem) {
             memset(mem, 0, 0x128);

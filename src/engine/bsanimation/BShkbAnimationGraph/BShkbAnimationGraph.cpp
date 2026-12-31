@@ -1282,8 +1282,6 @@ struct Guard {
 };
 }
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 // Struct_140bd0690_mapPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bd0690_mapPtr {
@@ -2780,9 +2778,7 @@ BShkbAnimationGraph* BShkbAnimationGraph::DeletingDtor(unsigned int deleteFlags 
             crt_global_delete(this, 0x250);
             return this;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(this, true);
+        MemoryManager::Instance().Deallocate(this, true);
     } catch (...) {
         throw;
     }

@@ -6,9 +6,6 @@
 #include "global_names.h"  // global names
 namespace {
 }
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;
 }
@@ -23,9 +20,7 @@ unsigned long long* BGSSaveLoadScrapBuffer::AllocateBuffer(unsigned int allocSiz
         unsigned* tag = &tls_memContext;  // src: GUESS (medium)
         unsigned previousTag = *tag;  // src: GUESS (medium)
         *tag = 0x5B;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         owner->scrapHeap = heap;
         unsigned long long* block = heap->Allocate((unsigned long long)allocSize, 8);  // src: GUESS (low)
         owner->buffer = block;

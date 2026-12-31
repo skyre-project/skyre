@@ -17,12 +17,9 @@ struct Struct_14018feb0_self {
 };
 static_assert(sizeof(Struct_14018feb0_self) == 0x18, "Struct_14018feb0_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 
 extern "C" void sub_14018feb0(Struct_14018feb0_self* self /* src: GUESS (medium) (object whose +0 holds the buffer and +0x10 holds count) */) {
@@ -33,10 +30,7 @@ extern "C" void sub_14018feb0(Struct_14018feb0_self* self /* src: GUESS (medium)
         if (mulHi != 0) {
             allocSize = ~0ull;  // saturate on overflow
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        Opaque_14018feb0_buf* buf = (Opaque_14018feb0_buf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) (allocated block stored at +0)
+        Opaque_14018feb0_buf* buf = (Opaque_14018feb0_buf*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) (allocated block stored at +0)
         self->buffer = buf;
         crt_memset(buf, 0, count << 4);  // zero-fill count * 16 bytes
     }

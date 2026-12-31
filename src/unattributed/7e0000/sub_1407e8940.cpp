@@ -39,10 +39,7 @@ struct TagScope {
     ~TagScope() { *(unsigned*)(p + 0x768) = old; }
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" long long sub_1407e8940(long long ignored /* src: GUESS (low) */, long long list /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, float priority /* src: GUESS (medium) */) {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
@@ -73,16 +70,12 @@ extern "C" long long sub_1407e8940(long long ignored /* src: GUESS (low) */, lon
         best->priority = priority;
     } else {
     L14:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        best = (Struct_1407e8940_best*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);
+        best = (Struct_1407e8940_best*)MemoryManager::Instance().Allocate(8, 0, 0);
         created = (char*)best;
         best->key = key;
         best->priority = priority;
         if (head->elem) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            newLink = (Link*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+            newLink = (Link*)MemoryManager::Instance().Allocate(0x10, 0, 0);
             linkTail = newLink;
             if (newLink) {
                 newLink->elem = head->elem;

@@ -20,10 +20,7 @@ static_assert(sizeof(Struct_140251310_unk00) == 0x28, "Struct_140251310_unk00 la
 struct Opaque_140251310_outList;
 namespace {
 }
-extern "C" char DAT_14369ac98[];
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char TESRegionDataList_Add(void* a, void* b);
 
 // sub_140251310  name: TESRegionDataList::Copy  // src: FO4_PDB (TESRegionDataList::Copy, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.860), agrees with candidate rank 1)
@@ -35,9 +32,7 @@ Struct_140250f40* TESRegionDataList::Copy(void* apCopyIntoList__p) {
     Struct_140250f40* dest = (Struct_140250f40*)apCopyIntoList;  // src: GUESS (medium)
     if (!apCopyIntoList) {
         // Lazily initialise the allocator once, then allocate a fresh 0x18-byte head.
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        dest = (Struct_140250f40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+        dest = (Struct_140250f40*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
         if (dest) {
             dest->unk10 = srcList->bOwnsDataMemory;
             dest->regionData = 0;

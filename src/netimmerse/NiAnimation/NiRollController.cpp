@@ -33,10 +33,7 @@ extern "C" char DAT_14331c4a8[];
 struct MemoryManager;
 struct NiTimeController;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a5b180[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiTimeController* NiTimeController_ctor(NiTimeController* self);
 // 140ef8230
 namespace {
@@ -55,10 +52,7 @@ struct NiRollController_140f85f80 {
     char pad[0x58];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*) {}
@@ -200,9 +194,7 @@ NiRollController* NiRollController::CreateObject() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread's heap table
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) per-thread block from TEB
     TagScope_140f860c0 tagScope((unsigned*)&tlsBase->memContext, 0x3F);  // src: GUESS (medium) allocation tag, restored on exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
-    NiFloatController* rollController = (NiFloatController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (high) allocation of 0x58 bytes
+    NiFloatController* rollController = (NiFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high) allocation of 0x58 bytes
     if (rollController) {
         rollController->Construct();  // src: GUESS (low)
         rollController->floatData = 0;
@@ -219,9 +211,7 @@ NiRollController* NiRollController::CreateObject() {
 NiRollController* NiRollController::Create() {
     SKD_FN(140f86410);
     TagScope_140f86410 t(0x3F);  // src: GUESS (low) (RAII allocation tag scope)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiFloatController* obj = (NiFloatController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium) (new object being constructed)
+    NiFloatController* obj = (NiFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) (new object being constructed)
     if (obj) {
         obj->Construct();  // base controller ctor (NiTimeController::Construct)
         obj->floatData = 0;

@@ -51,14 +51,11 @@ extern "C" char DAT_141b58020[];
 extern "C" char DAT_141a72468[];
 extern "C" void sub_140fffdb0(void* self);
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char vtbl_141a72468[];
 extern "C" char DAT_14332fe80[];
 struct MemoryManager;
 struct NiExtraData;
 extern "C" char DAT_14331d820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData*);  // 140ef9a70
 extern "C" void NiExtraData_dtor_f9b00(NiExtraData*);  // 140ef9b00
 extern "C" void* NiExtraData_SetName(NiExtraData*, void*);  // 140ef9b50
@@ -94,9 +91,7 @@ struct Pair : ArrA {
 struct Obj : Mid {
     Pair markers;
     static void* operator new(unsigned long long n /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p /* src: GUESS (high) */, unsigned long long n /* src: GUESS (high) */) { ((void (*)(void*, unsigned long long))operator_delete_sized)(p, n); }
     Obj() { NiExtraData_SetName((NiExtraData*)this, g_strBSBoneLOD); }
@@ -418,9 +413,7 @@ insert: {
 // static
 BSBoneLODExtraData* BSBoneLODExtraData::Create() {
     SKD_FN(140fffa90);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSBoneLODExtraData* obj = (BSBoneLODExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    BSBoneLODExtraData* obj = (BSBoneLODExtraData*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     BSBoneLODExtraData* result = obj;  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140ef9a70();

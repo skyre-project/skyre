@@ -1,12 +1,12 @@
 // bs_string_helpers.h -- BSString-style {char* data; u16 len; u16 cap} helpers used by several h8 TUs.
 // The inline length / Set / Append shapes mirror what retail's BSString methods compile to.
 #pragma once
+#include "types/MemoryManager.h"
 #include "mem_tag_aligned_stl_free.h"
 
 struct BSStr { char* data; unsigned short len; unsigned short cap; };
 
 extern "C" {
-void  MemoryManager_Deallocate_de6a0(void* mm, void* p, int);                                      // MemoryManager::Free
 void  crt_memmove_s_0c1d0(void* dst, unsigned dstsz, const void* src, unsigned long long cnt);    // memcpy_s-like
 void  crt_memcpy_s_0c240(void* dst, unsigned long long dstsz, const void* src, unsigned long long cnt);    // memmove_s-like
 void  BSString_Set_0d710(BSStr* s, const void* src, unsigned n);                       // BSString::Realloc / Set(src, n)
@@ -24,8 +24,7 @@ static __forceinline unsigned long long BSLen(BSStr* s) {
 }
 
 static __forceinline void MMFree(void* p) {
-    if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-    MemoryManager_Deallocate_de6a0(&DAT_14369a810, p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 
 extern "C" const char DAT_141b58020[];   // "" (shared empty literal)

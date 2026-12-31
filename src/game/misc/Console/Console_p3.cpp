@@ -7,7 +7,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char* ScriptCompiler_ctor(void* a);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
@@ -25,8 +24,6 @@ extern "C" int DAT_1420ba970;
 extern "C" int DAT_1420ba974;
 extern "C" int DAT_1420ba978;
 extern "C" int DAT_1420ba97c;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_143255e38;
 
 // sub_140909ba0  name: Console::InitModifierKeyCodes  // src: GUESS (confidence: medium) (looks up L/R Shift/Ctrl/Alt key names and stores each device key code in globals, then caches a resu)
@@ -74,9 +71,7 @@ char* Console::InitModifierKeyCodes() {
         g_Console_InitModifierKeyCodes_int_6 = BSInputDeviceManager_GetKeyFromName(g_Main_ctor_ptr, 0, keyName);
     }
     BSFixedString_Release(&keyBuf);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    name = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);  // src: GUESS (low)
+    name = (char*)MemoryManager::Instance().Allocate(1, 0, 0);  // src: GUESS (low)
     keyBuf = (char**)name;
     if (name) {
         name = ScriptCompiler_ctor(name);  // src: GUESS (low)

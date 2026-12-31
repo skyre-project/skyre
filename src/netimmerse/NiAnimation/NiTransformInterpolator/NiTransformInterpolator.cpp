@@ -96,11 +96,8 @@ struct Struct_140f637d0_srcBytes {
 };
 static_assert(sizeof(Struct_140f637d0_srcBytes) == 0x20, "Struct_140f637d0_srcBytes layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiKeyBasedInterpolator_CopyMembers();  // 140f6e5a0
 extern "C" char DAT_14369a278[];
-extern "C" char unk_14369A810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a53ea0[];
 extern "C" float DAT_1420cf250;
 extern "C" float DAT_1420cf254;
@@ -150,7 +147,6 @@ struct SlotGuard {
 extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a);  // 140f6e600
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct NiKeyBasedInterpolator;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TagScope_140f63620 {
     unsigned* slot;  // src: GUESS (medium)
@@ -177,9 +173,7 @@ NiTransformInterpolator* NiTransformInterpolator::CreateClone(char* extra /* src
     unsigned tlsIndex = *(unsigned*)g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
     TagScope tag((char*)tlsBlock);  // src: GUESS (low) RAII guard restoring the TLS tag on exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)unk_14369A810)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiTransformInterpolator* clone = (NiTransformInterpolator*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369A810, 0x48, 0, false);  // src: GUESS (medium)
+    NiTransformInterpolator* clone = (NiTransformInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     if (clone) {
         clone->Construct_140f6e9c0();  // src: GUESS (low)
         *(void**)clone = NiTransformInterpolator_vftable;
@@ -800,9 +794,7 @@ NiTransformInterpolator* NiTransformInterpolator::CreateObject() {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index));  // src: GUESS (medium)
     // Tag the per-thread slot at +0x768 for the duration of the allocation.
     TagScope_140f63620 tag((unsigned*)&tls->memContext);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiTransformInterpolator* obj = (NiTransformInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48u, 0, false);  // src: GUESS (medium)
+    NiTransformInterpolator* obj = (NiTransformInterpolator*)MemoryManager::Instance().Allocate(0x48u, 0, false);  // src: GUESS (medium)
     if (obj) {
         // Base NiInterpolator constructor.
         obj->Construct_140f6e9c0();

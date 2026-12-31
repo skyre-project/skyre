@@ -36,13 +36,10 @@ struct Struct_1403e7310_slotBase {
 };
 static_assert(sizeof(Struct_1403e7310_slotBase) == 0x4B0, "Struct_1403e7310_slotBase layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_1417e16e8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -63,9 +60,7 @@ extern "C" void sub_1403e7310(char* self /* src: GUESS (medium) */, int slotInde
     Struct_1403e7310_slotObj* slotObj = (Struct_1403e7310_slotObj*)slotBase->slotObj;  // src: GUESS (medium)
     if (!slotObj) {
         // Lazy init guarded by the one-time flag (2 = already initialised).
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1403e7310_rawSlot* rawSlot = (Opaque_1403e7310_rawSlot*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, 0);  // src: GUESS (medium)
+        Opaque_1403e7310_rawSlot* rawSlot = (Opaque_1403e7310_rawSlot*)MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
         if (rawSlot)
             slotObj = (Struct_1403e7310_slotObj*)TESRace_FaceRelatedData_ctor(rawSlot);
         else
@@ -74,9 +69,7 @@ extern "C" void sub_1403e7310(char* self /* src: GUESS (medium) */, int slotInde
     }
     Struct_1403e7310_array* array = (Struct_1403e7310_array*)slotObj->entryArray;  // src: GUESS (medium)
     if (!array) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* arrayRaw = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        char* arrayRaw = (char*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         array = (Struct_1403e7310_array*)arrayRaw;
         if (arrayRaw) {
             BSTArrayHeapAllocator_ctor(arrayRaw);

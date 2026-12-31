@@ -7,9 +7,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BSStaticArray_TESFile_AllocateElements(FormEntryArray* self);  // 1401e2d10
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_1401e2770  name: TESFileArray::TESFileArray  // src: COMMUNITY (CrashLogger; the code agrees: allocates TESFile static array and copies entries from source)
 // sub_1401e2770: init array-view {data, count} and copy count qwords from src into data; returns self
@@ -37,8 +34,7 @@ void FormEntryArray::AllocateEntryArray() {
     unsigned int count = this->count;  // src: GUESS (medium)
     if (count != 0) {
         // lazy-init the memory manager on first use (MemoryManager::OneTimeInit), then allocate count * 8 bytes (MemoryManager::GetThreadScrapHeap)
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        this->data = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)count << 3, 0, 0);
+        this->data = MemoryManager::Instance().Allocate((unsigned long long)count << 3, 0, 0);
         return;
     }
     this->data = 0;

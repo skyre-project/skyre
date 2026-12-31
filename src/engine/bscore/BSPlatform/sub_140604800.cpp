@@ -22,7 +22,6 @@ struct Allocator;
 }
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void* std_Func_impl_no_alloc_ctor_04d10(char* self, char* src);  // 140604d10
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long sub_141256330(char* self, void* id, void* cb);  // asks the shop: which download, whom to call; -1 if it fails
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
@@ -39,8 +38,6 @@ extern "C" unsigned int DAT_143211ba8;
 extern "C" char DAT_143211be0[];  // 30 bytes behind the start of the list of downloads
 extern "C" unsigned int DAT_1432147a0;  // questions on their way
 extern "C" bool DAT_1432147a4;  // all are answered
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, Allocator* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
 namespace {
@@ -146,8 +143,7 @@ __forceinline bool Ask(const Download& download, unsigned index, const Function&
     Function answered;
     {
         Question question(download, index, function);
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* const memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Question) + 8, 0, false);
+        void* const memory = MemoryManager::Instance().Allocate(sizeof(Question) + 8, 0, false);
         std_Func_impl_no_alloc_ctor_04d10((char*)memory, (char*)&question);
         answered.target = (Function::Target*)memory;
     }

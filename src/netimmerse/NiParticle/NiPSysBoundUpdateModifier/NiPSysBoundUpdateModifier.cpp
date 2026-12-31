@@ -64,8 +64,6 @@ struct StrTemp {
     ~StrTemp() { BSFixedString_Release((clib::BSFixedString*)this); }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331f1f8[];
 extern "C" char DAT_14331f4d8[];
 extern "C" float DAT_14331c458, DAT_14331c45c, DAT_14331c460;
@@ -87,7 +85,6 @@ __forceinline bool IsKindOf(char* obj /* src: GUESS (medium) */, const char* tar
 }
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct V4 {
     float x, y, z, w;
@@ -128,8 +125,7 @@ struct TagScope_140fa8d80 {
 struct Obj_140fa8d80 {
     char d[0x40];
     static void* operator new(size_t n) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj_140fa8d80() {
@@ -207,10 +203,8 @@ void NiPSysBoundUpdateModifier::Destruct_140fa8060() {
     try {
         (*(void**)this) = NiPSysBoundUpdateModifier_vftable;
         Opaque_140fa8060_heap* heap = (Opaque_140fa8060_heap*)this->skipBounds;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // free the member block owned at +0x38 before chaining to the base dtor
-        MemoryManager_Instance_cbuffer.Deallocate(heap, false);
+        MemoryManager::Instance().Deallocate(heap, false);
     } catch (...) {
         throw;
     }
@@ -361,9 +355,7 @@ NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::DeletingDtor(unsigned int 
     SKD_FN(140fa8e80);
     (*(void**)this) = NiPSysBoundUpdateModifier_vftable;
     Opaque_140fa8060_heap* block = (Opaque_140fa8060_heap*)this->skipBounds;  // src: GUESS (low)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
     this->Destruct();
     // bit 0 of deleteFlags: also free the object itself (size 0x40)
     if (deleteFlags & 1)
@@ -379,18 +371,14 @@ void NiPSysBoundUpdateModifier::SetUpdateSkip(short newCount /* src: GUESS (high
     try {
         self->updateSkip = newCount;
         Opaque_140fa8f20_oldData* oldData = (Opaque_140fa8f20_oldData*)self->skipBounds;  // src: GUESS (high) (read from self->data before free)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldData, 0);
+        MemoryManager::Instance().Deallocate(oldData, 0);
         short elemCount = 1;  // src: GUESS (medium) (minimum of one element)
         if (newCount > 1) elemCount = newCount;
         long long total = elemCount;  // src: GUESS (medium) (element count widened)
         unsigned long long mulHi;  // src: GUESS (medium) (high half of 128-bit multiply)
         unsigned long long mulLo = _umul128(total, 0x10, &mulHi);
         u64 byteSize = mulHi ? ~0ULL : mulLo;  // src: GUESS (medium) (saturates on overflow)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        V4* elems = (V4*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, 0, 0);  // src: GUESS (high) (new element array)
+        V4* elems = (V4*)MemoryManager::Instance().Allocate(byteSize, 0, 0);  // src: GUESS (high) (new element array)
         if (elems) {
             V4* cur = elems;  // src: GUESS (medium) (walking pointer)
             for (long long remaining = total; remaining; --remaining, ++cur) {  // src: GUESS (medium) (loop counter)
@@ -430,9 +418,7 @@ long long NiPSysBoundUpdateModifier::CopyMembers_140fa7d70(NiPSysModifier* pkDes
 NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::CreateObject() {
     SKD_FN(140fa7f20);
     TagScope tag(0x42);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysBoundUpdateModifier* obj = (NiPSysBoundUpdateModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+    NiPSysBoundUpdateModifier* obj = (NiPSysBoundUpdateModifier*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
     NiPSysBoundUpdateModifier* result;  // src: GUESS (high)
     if (obj) {
         obj->Construct_140fa12b0();

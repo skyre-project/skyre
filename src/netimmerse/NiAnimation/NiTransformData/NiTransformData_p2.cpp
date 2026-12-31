@@ -78,10 +78,7 @@ struct NiPtr {
 };
 }
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiObject* NiObject_ctor(NiObject* self);
 // 140edcbc0: src: GUESS (low)
 namespace {
@@ -111,8 +108,7 @@ struct Obj {
     char d[0x40];
     static void* operator new(size_t n) {
         // Lazily initialise the memory manager on first use.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj() {
@@ -295,9 +291,7 @@ NiObject* NiTransformData::CreateObject() {
     int* tagSlot = (int*)(*(char**)(tls + (unsigned long long)idx * 8) + 0x768);  // src: GUESS (medium)
     TagGuard guard(tagSlot, 0x3f);  // src: GUESS (medium)
     NiTransformData* result;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiTransformData* mem = (NiTransformData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+    NiTransformData* mem = (NiTransformData*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     result = mem;
     if (mem) {
         NiObject_ctor(mem);

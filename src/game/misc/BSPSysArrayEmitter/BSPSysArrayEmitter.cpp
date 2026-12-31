@@ -51,7 +51,6 @@ struct Struct_140fe0960_slots {
 };
 static_assert(sizeof(Struct_140fe0960_slots) == 0x98, "Struct_140fe0960_slots layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysVolumeEmitter_CopyMembers();  // 140fc0300
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -59,8 +58,6 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void* BSPSysArrayEmitter_ctor_e1390(void* p);  // 140fe1390
 extern "C" void NiTPointerArray_Resize(char* p, unsigned int n);  // 140fe2070
 extern "C" void ReleaseGlobalRefObject_b2430(void);  // 1417b2430
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14332e1e0;
 extern "C" long long DAT_14332e1d8;
@@ -169,9 +166,7 @@ struct HoldRef {
 // Refreshes per-thread refcounted slot table of object a1 (TLS-indexed) and returns the slot block of a new/cached record.
 char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* src: GUESS (low) */) {
     SKD_FN(140fe0960);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140fe1390* block = (Struct_140fe1390*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium)
+    Struct_140fe1390* block = (Struct_140fe1390*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
     Struct_140fe0960_slots* slots;  // src: GUESS (medium) (slot table record)
     if (block)
         slots = (Struct_140fe0960_slots*)BSPSysArrayEmitter_ctor_e1390(block);  // src: GUESS (low)
@@ -419,9 +414,7 @@ __int64 BSPSysArrayEmitter::Construct_140fe1390() {
 void* BSPSysArrayEmitter::Create() {
     SKD_FN(140fe0d60);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BSPSysArrayEmitter* block = (BSPSysArrayEmitter*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium) 0x98 == sizeof(BSPSysArrayEmitter)
+        BSPSysArrayEmitter* block = (BSPSysArrayEmitter*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium) 0x98 == sizeof(BSPSysArrayEmitter)
         if (block)
             return BSPSysArrayEmitter_ctor_e1390(block);
         return 0;

@@ -68,12 +68,9 @@ namespace {
 struct Vec;
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void** std_vector_void_Reallocate_insert_2cb60(long long* vec, void* pos, long long* val);  // 14012cb60
 extern "C" char* std_vector_function_Emplace_reallocate(Vec* v, char* where, const void* val);  // 140131960
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void UI_Text2_SetText_08c20(void* a1, const char* text);  // 141608c20
 extern "C" char* UI_Text2_Init(char* self);  // 141608cd0
@@ -112,9 +109,7 @@ struct Widget {
     char data[0xE8];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     static void* operator new(size_t, void* p) noexcept { return p; }

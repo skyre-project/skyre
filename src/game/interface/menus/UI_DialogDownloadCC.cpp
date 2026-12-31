@@ -123,8 +123,6 @@ struct Struct_14160fea0_w {
 };
 static_assert(sizeof(Struct_14160fea0_w) == 0xE8, "Struct_14160fea0_w layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 extern "C" unsigned char DAT_1420daa87;
 extern "C" char vtbl_141b5acd8[];
@@ -159,7 +157,6 @@ extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;  // 14011
 extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);  // 14012af60
 extern "C" void** std_vector_void_Reallocate_insert_2cb60(long long* vec, void* pos, long long* val);  // 14012cb60
 extern "C" void sub_14013f270(char* a, bool b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" uint64_t* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
@@ -178,9 +175,7 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 namespace {
 
 static __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct StdStr {

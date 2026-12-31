@@ -45,8 +45,6 @@ static_assert(sizeof(Struct_14127b630_fnDst) == 0x40, "Struct_14127b630_fnDst la
 }
 
 extern "C" char* DAT_1431e0138;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141ad16e8[];
 extern "C" void* vtbl_141ad1768[];
 extern "C" void* vtbl_141ad1b48[];
@@ -56,7 +54,6 @@ extern "C" void bnet_Messages_StartListRequest(void* outReq, uint64_t ctx, void*
 extern "C" void DestroyObject_84e40(void*** a);  // 141284e40
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void bnet_FixedVector_dtor_81c90(void* p);  // 141281c90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void** a2);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -146,9 +143,7 @@ extern "C" uint64_t sub_14127b630(uint64_t contextKey /* src: GUESS (medium) */,
 
         reqId = req.handle;
         if (reqId != 0xFFFFFFFFFFFFFFFFULL) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_14127b630_asyncReq* asyncReq = (Struct_14127b630_asyncReq*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88ULL, 0, false);
+            Struct_14127b630_asyncReq* asyncReq = (Struct_14127b630_asyncReq*)MemoryManager::Instance().Allocate(0x88ULL, 0, false);
             if (asyncReq) {
                 BSAsyncRequestBase_ctor((void**)asyncReq, (void**)&req);
                 asyncReq->vtbl = vtbl_141ad16e8;

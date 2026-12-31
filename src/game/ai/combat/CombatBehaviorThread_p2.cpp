@@ -470,8 +470,7 @@ void CombatBehaviorThread::Destruct_140872c20() {
     BSTArrayBase_dtor_e0ca0(&self->stackFrames.size);
 
     Opaque_140872c20_object* object = (Opaque_140872c20_object*)self->stack.buffer;  // src: GUESS (low) block pointer passed back to MemoryManager
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(object, 0);
+    MemoryManager::Instance().Deallocate(object, 0);
 }
 
 // sub_1408730d0  name: CombatBehaviorThread::CheckRelated  // src: FO4_PDB (CombatBehaviorThread::CheckRelated, exact hash of the masked bytes, unique on both sides)

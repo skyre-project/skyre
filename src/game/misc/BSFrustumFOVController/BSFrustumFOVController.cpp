@@ -54,10 +54,7 @@ static_assert(sizeof(Struct_140f8d840_entry) == 0x10, "Struct_140f8d840_entry la
 // Opaque_140f8d4e0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f8d4e0_cloning;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a5d070[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiFloatInterpController_CopyMembers();  // 140f97ed0
 namespace {
 struct TagScope {
@@ -104,9 +101,7 @@ BSFrustumFOVController* BSFrustumFOVController::CreateClone(Opaque_140f8d4e0_clo
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)&tlsSlots[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiFloatInterpController* niVis = (NiFloatInterpController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50ull, 0u, false);  // src: GUESS (medium)
+    NiFloatInterpController* niVis = (NiFloatInterpController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium)
     if (niVis) {
         niVis->Construct();  // src: GUESS (low)
         *(void**)niVis = BSFrustumFOVController_vftable;
@@ -234,9 +229,7 @@ BSFrustumFOVController* BSFrustumFOVController::CreateObject() {
     unsigned int* tag = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low) TLS tag slot
     TagScope_140f8d610 guard(tag);
     BSFrustumFOVController* obj;  // src: GUESS (medium) returned instance
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSFrustumFOVController* mem = (BSFrustumFOVController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50ull, 0u, false);  // src: GUESS (medium) raw allocation
+    BSFrustumFOVController* mem = (BSFrustumFOVController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium) raw allocation
     obj = mem;
     if (mem) {
         mem->Construct();

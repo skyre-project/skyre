@@ -513,8 +513,6 @@ struct ShadowSceneNode;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" void BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(NiAVObject* p, unsigned char* f);  // 1401eec60
 extern "C" {
-extern int DAT_14369ac98;
-void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);
 void* MemoryManager_Allocate_0b9f0(unsigned long long);
 void* BGSDefaultObjectManager_GetDefaultObject(int);
 extern "C" void TESObjectREFR_RemoveOutfitItems(char*, char*);  // 1402e7ea0
@@ -535,8 +533,7 @@ struct Pair {
     void* a;
     void* b;
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     __forceinline Pair() : a(0), b(0) {}

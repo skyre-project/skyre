@@ -12,8 +12,6 @@ struct ClearOnExit {
 };
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14322fec0;
 
 
@@ -22,8 +20,6 @@ extern "C" void sub_141794120() {
   Opaque_141794120_v0* saveBuf = (Opaque_141794120_v0*)(g_BGSSaveLoadManager_data_2);
   if (saveBuf) {
     ClearOnExit g = {&g_BGSSaveLoadManager_data_2};
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(saveBuf, false);
+    MemoryManager::Instance().Deallocate(saveBuf, false);
   }
 }

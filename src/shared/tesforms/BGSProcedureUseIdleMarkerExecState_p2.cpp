@@ -19,11 +19,8 @@ struct Actor;
 struct MemoryManager;
 struct PathingRequest;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSTSmartPointer_PathingRequest_assign(void* self, PathingRequest* n);  // 140467bc0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, void* param_2);  // 1406a56b0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1431e7768[];
 extern "C" char DAT_14209f9e0[];
 extern "C" char DAT_1420a0e68[];
@@ -53,9 +50,7 @@ unsigned BGSProcedureUseIdleMarkerExecState::StartMoving(char*** actorHandle /* 
         BSPointerHandleManagerInterface_GetSmartPointer(&this->targetHandle, &resolved);
         TESObjectREFR* target = resolved;  // src: GUESS (medium)
         if (target) {
-            if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-            PathingRequest* allocObj = (PathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, false);  // src: GUESS (low)
+            PathingRequest* allocObj = (PathingRequest*)MemoryManager::Instance().Allocate(0x100, 0, false);  // src: GUESS (low)
             PathingRequest* newObj = nullptr;  // src: GUESS (low)
             if (allocObj)
                 newObj = allocObj->Construct_1404e3260();

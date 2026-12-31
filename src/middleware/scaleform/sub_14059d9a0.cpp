@@ -16,9 +16,6 @@ struct Struct_14059d9a0_q {
 static_assert(sizeof(Struct_14059d9a0_q) == 0x10, "Struct_14059d9a0_q layout");
 }
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
@@ -38,9 +35,7 @@ extern "C" Struct_14019a5f0* sub_14059d9a0(Struct_14019a5f0* table /* src: GUESS
     table->slotCount = 0;
     table->slotCapacity = count;
     unsigned long long size = (unsigned long long)count * 0x10ull;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* p = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+    char* p = (char*)MemoryManager::Instance().Allocate(size, 0, false);
     if (p) {
         unsigned long long n = count;
         Struct_14059d9a0_q* q = (Struct_14059d9a0_q*)p;

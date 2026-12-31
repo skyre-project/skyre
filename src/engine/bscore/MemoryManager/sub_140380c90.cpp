@@ -11,8 +11,6 @@
 
 extern "C" void* DAT_1431e0138;
 extern "C" void* DAT_1431dfb70;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
 extern "C" int sub_141253270(void* a, void* b);
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
@@ -53,9 +51,7 @@ extern "C" char sub_140380c90(SCRIPT_PARAMETER* bnetCtxA /* src: GUESS (low) */,
     const char* nameToRelease = out.s;  // src: GUESS (medium)
     if (nameToRelease) {
         // Lazily run the one-time init guard before releasing the string.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)nameToRelease, 0);
+        MemoryManager::Instance().Deallocate((void*)nameToRelease, 0);
     }
     return 1;
 }

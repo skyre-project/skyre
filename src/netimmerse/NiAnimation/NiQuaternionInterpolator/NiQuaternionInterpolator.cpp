@@ -75,11 +75,8 @@ struct Struct_140f85aa0_keyArray {
 static_assert(sizeof(Struct_140f85aa0_keyArray) == 0x18, "Struct_140f85aa0_keyArray layout");
 }
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a5ad80[];
 extern "C" char DAT_14331ec90[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiKeyBasedInterpolator_CopyMembers();  // 140f6e5a0
 namespace {
 struct TagScope {
@@ -151,9 +148,7 @@ NiQuaternionInterpolator* NiQuaternionInterpolator::CreateClone(void* cloning /*
     unsigned int idx = g_tls_index;  // this: GUESS (medium) TLS slot index
     int* tag = (int*)(((char**)__readgsqword(0x58))[idx] + 0x768);  // this: GUESS (medium)
     TagScope ts(tag);  // this: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiQuaternionInterpolator* clone = (NiQuaternionInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // this: GUESS (medium)
+    NiQuaternionInterpolator* clone = (NiQuaternionInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
     if (clone) {
         clone->Construct_140f6e9c0();  // this: GUESS (low)
         (*(void**)clone) = NiQuaternionInterpolator_vftable;
@@ -448,9 +443,7 @@ NiQuaternionInterpolator* NiQuaternionInterpolator::DeletingDtor(unsigned int fr
 NiQuaternionInterpolator* NiQuaternionInterpolator::CreateObject() {
     SKD_FN(140f856a0);
     TagScope_140f856a0 tag(&tls_memContext, 0x3f);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiQuaternionInterpolator* obj = (NiQuaternionInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (high)
+    NiQuaternionInterpolator* obj = (NiQuaternionInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct_140f6e9c0();
         (*(void**)obj) = NiQuaternionInterpolator_vftable;

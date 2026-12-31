@@ -20,7 +20,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiCloningProcess;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" BSTriShape* BSTriShape_ctor_f2250(void* self);  // 140ef2250
@@ -30,8 +29,6 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4a408[];
 extern "C" void* DAT_14331d7c0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct TagScope {
     unsigned* p;
@@ -49,10 +46,7 @@ struct TagScope {
 struct DynTriShape {
     char pad[0x180];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline DynTriShape() {

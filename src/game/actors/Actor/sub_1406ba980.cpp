@@ -29,8 +29,6 @@ static_assert(sizeof(Struct_1406ba980_container) == 0x28, "Struct_1406ba980_cont
 // sub_1406ba980: clear/release array of 0x18-byte refcounted entries at container->data, then free the array via MM.
 extern "C" void EmptyFunction_beb40(void*, void*);  // 1406beb40
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_1406ba980(Struct_1406ba980_container* container /* src: GUESS (medium) */) {
     __int64 freeResult;  // src: GUESS (low)
@@ -54,9 +52,7 @@ extern "C" __int64 sub_1406ba980(Struct_1406ba980_container* container /* src: G
             } while (remaining);
             entries = (Struct_1406ba980_entries*)container->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        freeResult = ((__int64 (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entries, false);
+        freeResult = ((__int64 (*)(MemoryManager*, void*, bool))MemoryManager_Deallocate_de6a0)(&MemoryManager::Instance(), entries, false);
         *(unsigned long long*)&container->capacity = 0;
         container->entries = 0;
         container->lastFreeIndex = 0;

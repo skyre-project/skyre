@@ -27,9 +27,6 @@ struct Struct_1414e2c00_fields {
 static_assert(sizeof(Struct_1414e2c00_fields) == 0x28, "Struct_1414e2c00_fields layout");
 }
 extern "C" char DAT_1420d661c[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 // Offsets below are relative to the cache object, not to ScrapHeap, so the header is not used here.
 extern "C" char* sub_1414e2c00(Struct_1414e2c00_self* self /* src: GUESS (high) */) {
@@ -38,8 +35,7 @@ extern "C" char* sub_1414e2c00(Struct_1414e2c00_self* self /* src: GUESS (high) 
     fields->lastFreeIndex = 0;
     fields->sentinel = g_BSScript_LinkerProcessor_ConvertState_data;
     // One-time init guard for the allocator manager.
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    fields->heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    fields->heap = MemoryManager::Instance().GetThreadScrapHeap(0);
     fields->entries = 0;
     return (char*)self;  // src: GUESS (low)
 }

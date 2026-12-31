@@ -74,11 +74,8 @@ static_assert(sizeof(Struct_14085c1a0_self) == 0x38, "Struct_14085c1a0_self layo
 }
 extern "C" CombatTargetLocation* CombatTargetReservation_ReserveTarget_5b170(void* self, void* targetIdPtr, const void* angles);  // 14085b170
 extern "C" char BSTScatterTable_Insert_5fd60(void* a1, void* a2, void* a3, void* a4);  // 14085fd60
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct LockGuard {
@@ -115,10 +112,7 @@ struct Node {
     Inner inner;
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

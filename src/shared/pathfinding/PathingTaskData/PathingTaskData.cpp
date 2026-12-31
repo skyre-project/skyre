@@ -400,13 +400,10 @@ struct PathingTaskData_1411f41b0 : BaseTask {
 };
 
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431ec8d8;
 extern "C" char** BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" char BSActorPathingMessageQueue_Push(char* self, void* msg);  // 1411f2ab0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSPathingSolution_ctor(char* self);  // 1411d7270
 extern "C" bool BSPathing_BuildPath(void* self, char** movie, long** req);  // 1411b90f0
 extern "C" void PathingTaskData_AddTaskEntry(char* holder, void* msg);  // 1411f5580
@@ -778,9 +775,7 @@ unsigned PathingTaskData::Process_1411f44d0() {
             *((char*)&this->yielding) = 1;
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1411f44d0_mem* mem /* src: GUESS (medium) */ = (Opaque_1411f44d0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);
+        Opaque_1411f44d0_mem* mem /* src: GUESS (medium) */ = (Opaque_1411f44d0_mem*)MemoryManager::Instance().Allocate(0xB0, 0, 0);
         char* st /* src: GUESS (medium) */ = mem ? BSPathingSolution_ctor((char*)mem) : 0;
         char* old /* src: GUESS (medium) */ = (char*)this->solution;
         if (st != old) {
@@ -895,9 +890,7 @@ unsigned PathingTaskData::GetRayCastPath(Struct_141207fd0* key0 /* src: GUESS (m
     }
 not_found:
     // Lazily initialise the allocator once-flag before allocating.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1411f7420* block = (Struct_1411f7420*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+    Struct_1411f7420* block = (Struct_1411f7420*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
     Struct_1411f7420* entry;  // src: GUESS (medium)
     if (block) {
         memset(block, 0, 0x88);
@@ -919,9 +912,7 @@ not_found:
     BSPathingLocation_assign(&entry->unk10[0], key0);
     BSPathingLocation_assign(&entry->unk40[0], key1);
     *(unsigned*)entry = 2;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1411f4b40_cursorEntry* cursorEntry = (Struct_1411f4b40_cursorEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    Struct_1411f4b40_cursorEntry* cursorEntry = (Struct_1411f4b40_cursorEntry*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (cursorEntry) {
         cursorEntry->typeAndState = 0;
         cursorEntry->pathEntries = 0;
@@ -999,9 +990,7 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
         }
         releaseGate((char*)this);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1411f7420* mem = (Struct_1411f7420*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+        Struct_1411f7420* mem = (Struct_1411f7420*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
         Struct_1411f4e90_entry* entry = 0;  // src: GUESS (medium)
         if (mem) {
             memset(mem, 0, 0x88);
@@ -1019,9 +1008,7 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
         BSTArray_CopyAssign_e2eb0(outFirst, &entry->edgeLocations);
         entry->type = flag ^ 1;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1411f4e90_mem2* mem2 = (Struct_1411f4e90_mem2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        Struct_1411f4e90_mem2* mem2 = (Struct_1411f4e90_mem2*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         unsigned* state = 0;  // src: GUESS (medium)
         if (mem2) {
             state = (unsigned*)mem2;

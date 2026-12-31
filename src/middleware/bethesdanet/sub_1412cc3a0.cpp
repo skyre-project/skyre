@@ -58,8 +58,6 @@ extern "C" void NameList_Add(const char* s, void*);  // 1412cdfa0
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct AllocFunctor {
@@ -71,7 +69,7 @@ struct StrTmp {
     void* p;
     unsigned n;
     ~StrTmp() {
-        if (p) ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, 0);
+        if (p) MemoryManager_Instance_cbuffer.Deallocate(p, 0);
     }
 };
 }
@@ -106,9 +104,7 @@ extern "C" unsigned sub_1412cc3a0(Struct_1412cc3a0_a1* self /* src: GUESS (mediu
         const char* t = nameBuffer ? (const char*)nameBuffer : str_Empty_19;
         BSString_Set_0d710((BSStr*)el, t, 0);
         if (nameBuffer) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(nameBuffer, 0);
+            MemoryManager::Instance().Deallocate(nameBuffer, 0);
             strTmp.p = 0;
         }
     }

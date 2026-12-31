@@ -77,12 +77,9 @@ static_assert(sizeof(Struct_1410bfbb0_tlsBlock) == 0x60, "Struct_1410bfbb0_tlsBl
 extern "C" void bhkUnaryAction_dtor_90bb0(bhkUnaryAction* self) throw(...);  // 141090bb0
 extern "C" char DAT_141a90f28[];
 extern "C" int DAT_143338a90;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkUnaryAction_CopyMembers(bhkSerializable* self, bhkSerializable* dst, void* a3);  // 141090d30
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141865328[];
 extern "C" char DAT_1418654c8[];
@@ -98,7 +95,6 @@ struct TlsRestore {
 typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1419ba670[4];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* refObj /* src: GUESS (low) */, void* block /* src: GUESS (low) */);  // 141090fa0
 namespace {
 struct TagScope {
@@ -120,9 +116,7 @@ struct Block30 {
     uint8_t pad[7];
 
     static void* operator new(size_t sz /* src: GUESS (medium) */) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         return heap->Allocate(sz, 0x10);
     }
     static void operator delete(void*, size_t) noexcept {}
@@ -211,9 +205,7 @@ bhkMotorAction* bhkMotorAction::Create(void* context /* src: GUESS (low) */) {
     int savedSlot /* src: GUESS (medium) */ = *tlsSlot;
     *tlsSlot = 0x31;
     TlsRestore guard /* src: GUESS (low) */ = {tlsSlot, savedSlot};
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkMotorAction* rawMem /* src: GUESS (medium) */ = (bhkMotorAction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20u, 0, 0);
+    bhkMotorAction* rawMem /* src: GUESS (medium) */ = (bhkMotorAction*)MemoryManager::Instance().Allocate(0x20u, 0, 0);
     bhkMotorAction* action /* src: GUESS (medium) */ = rawMem;
     if (rawMem) {
         rawMem->Construct();
@@ -274,9 +266,7 @@ void bhkMotorAction::KillCinfo(bool doFree) {
         // +0x18 holds the serializable pointer; handled as a raw 64-bit value
         u64 block = (u64)this->serializable;  // src: GUESS (medium)
         if (block) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
             heap->Deallocate(block);
             this->serializable = nullptr;
         }
@@ -402,9 +392,7 @@ bhkMotorAction* bhkMotorAction::Create_1410bf7a0() {
     TagScope_1410bf7a0 tag;
     void** obj;  // src: GUESS (medium) new object, vtable slots written below
     // one-time init of the allocator before first use
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void** mem = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) raw allocation of 0x20 bytes
+    void** mem = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw allocation of 0x20 bytes
     obj = mem;
     if (mem) {
         bhkRefObject_ctor((bhkRefObject*)mem);
@@ -428,9 +416,7 @@ bhkMotorAction* bhkMotorAction::Create_1410bfea0() {
     SKD_FN(1410bfea0);
     unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) TLS slot for tag
     TagScope_1410bfea0 tag(slot, 0x31);  // src: GUESS (medium) scope guard restoring the tag
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    bhkMotorAction* motor = (bhkMotorAction*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) freshly allocated bhkMotorAction
+    bhkMotorAction* motor = (bhkMotorAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) freshly allocated bhkMotorAction
     if (motor) {
         motor->Construct();  // src: GUESS (low) base ctor runs first
         motor->serializable = nullptr;

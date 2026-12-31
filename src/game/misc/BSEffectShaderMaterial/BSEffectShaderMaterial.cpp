@@ -27,9 +27,6 @@ struct Struct_141556270_other {
 static_assert(sizeof(Struct_141556270_other) == 0x50, "Struct_141556270_other layout");
 }
 extern "C" void BSShaderMaterial_dtor_75600(void** a);  // 141575600
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSShaderMaterial_CopyMembers(BSShaderMaterial* self, BSShaderMaterial* src);  // 141575700
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 namespace {
@@ -146,10 +143,8 @@ void BSEffectShaderMaterial::Destruct() {
 void* BSEffectShaderMaterial::Create() {
     SKD_FN(141556200);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // 0x88 matches sizeof(BSEffectShaderMaterial)
-        BSEffectShaderMaterial* material = (BSEffectShaderMaterial*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium) (0x88 block sized like BSEffectShaderMaterial)
+        BSEffectShaderMaterial* material = (BSEffectShaderMaterial*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) (0x88 block sized like BSEffectShaderMaterial)
         if (material)
             return material->Construct();
         return nullptr;

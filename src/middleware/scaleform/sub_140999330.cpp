@@ -71,14 +71,11 @@ struct ScrapArray {
 extern "C" char vtbl_141985ca0[];
 extern "C" char* DAT_143230778;
 extern "C" unsigned char DAT_143258d90;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void BGSInstancedQuestObjective_GetDisplayText(void* self, void* a2);  // 140391bf0
 extern "C" unsigned char PlayerCharacter_GetQuestTargetArray(char* self, unsigned long long* a2, unsigned long long* a3);  // 14074ae00
 extern "C" void** BSScrapMap_unsigned_int_unsigned_int_dtor(char* self);  // 140995a50
 extern "C" void MapMenu_UpdateTargets(void* targetList, void* ctx);  // 14099a810
-extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -92,9 +89,7 @@ struct TempBuf {
     uint32_t pad;
     ~TempBuf() {
         if (ptr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
         }
     }
 };
@@ -195,9 +190,7 @@ extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputAr
                 MapMenu_UpdateTargets(data->ptr, &callParams);
             }
             if (objectiveText.ptr) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(objectiveText.ptr, false);
+                MemoryManager::Instance().Deallocate(objectiveText.ptr, false);
                 objectiveText.ptr = nullptr;
             }
         }
@@ -212,9 +205,7 @@ extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputAr
 
     uint32_t reloadedCount = object->count;
     if (reloadedCount > count) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* scrapHeapRef = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, nullptr);
+        void* scrapHeapRef = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 
         uint32_t diff = reloadedCount - count;
         u.map.count = 0;

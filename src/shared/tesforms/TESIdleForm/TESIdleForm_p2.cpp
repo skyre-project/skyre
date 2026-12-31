@@ -48,9 +48,6 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)());  // 1415a7930
 extern "C" int BSFixedString_length(void* p);  // 140eb1380
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14182ce30[];
 extern "C" void NiTLargeArray_Compact(NiFormArray* p);  // 14024af00
 extern "C" long long TESIdleManager_RemoveAsActionRoot(void* g, TESForm* a);  // 1403b8f90
@@ -170,9 +167,7 @@ void TESIdleForm::LinkChildIdle(unsigned int idx /* src: GUESS (high) */, TESIdl
             NiFormArray* arr = this->childIdles;  // src: GUESS (medium)
             TESIdleForm* prevNode = 0;  // src: GUESS (medium)
             if (!arr) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                arr = (NiFormArray*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+                arr = (NiFormArray*)MemoryManager::Instance().Allocate(0x20, 0, 0);
                 if (arr) {
                     *(void**)&arr->_capacity = 0;
                     arr->_growthSize = 1;
@@ -222,9 +217,7 @@ void TESIdleForm::AddChildIdle(BGSCameraPath* key /* src: GUESS (low) */, TESIdl
     NiFormArray* arr = this->childIdles;  // src: GUESS (medium)
     if (!arr) {
         // First use: allocate the child array record.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        arr = (NiFormArray*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        arr = (NiFormArray*)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (arr) {
             *(char**)&arr->_capacity = 0;
             arr->_growthSize = 1;

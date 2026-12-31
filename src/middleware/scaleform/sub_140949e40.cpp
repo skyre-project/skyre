@@ -27,8 +27,6 @@ struct BSStr {
 }
 
 extern "C" char DAT_141b58020[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
@@ -37,7 +35,6 @@ extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 140
 extern "C" unsigned int BSString_GetLength_49ae0(void* self);  // 140149ae0
 extern "C" const char* ItemCard_FormatEffectTag(void* ctx, const char* tag, const char* mod, const char* arg);  // 14094a430
 extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
 extern "C" char* crt_strchr_a97e0(const char* str, int c);  // 1415a97e0
@@ -53,9 +50,7 @@ struct ScrapBuf {
     __forceinline ScrapBuf(char* ptr) : p(ptr) {}
     __forceinline ~ScrapBuf() {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* heap = (char*)MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
+            char* heap = (char*)MemoryManager::Instance().GetThreadScrapHeap(0);
             ScrapHeap_Deallocate(heap, (u64)p);
         }
     }
@@ -80,10 +75,8 @@ extern "C" void sub_140949e40(BSStr* textOut /* src: GUESS (low) */, void* tagCo
         return;
 
     unsigned int len = StrLen(textOut);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     unsigned int allocSize = len + 1;
-    char* heap = (char*)MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
+    char* heap = (char*)MemoryManager::Instance().GetThreadScrapHeap(0);
     char* buf = (char*)ScrapHeap_Allocate(heap, allocSize, 8);
     ScrapBuf guard(buf);
 
@@ -97,9 +90,7 @@ extern "C" void sub_140949e40(BSStr* textOut /* src: GUESS (low) */, void* tagCo
         char* newData = oldData;
         uint16_t req = 1;
         if (req > cap) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            newData = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 1, 0, false);
+            newData = (char*)MemoryManager::Instance().Allocate(1, 0, false);
             textOut->data = newData;
             cap = newData != nullptr ? 1 : 0;
             textOut->cap = cap;
@@ -122,9 +113,7 @@ extern "C" void sub_140949e40(BSStr* textOut /* src: GUESS (low) */, void* tagCo
                 textOut->len = 0;
             }
             if (oldData != newData && oldData) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(oldData, false);
+                MemoryManager::Instance().Deallocate(oldData, false);
             }
         }
     }

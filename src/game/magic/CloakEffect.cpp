@@ -175,11 +175,8 @@ struct EffectCheck {
 
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -317,9 +314,7 @@ CloakEffect* CloakEffect::Instantiate(TESObjectREFR* initArg1 /* src: GUESS (low
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)&threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CloakEffect* obj = (CloakEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (high)
+    CloakEffect* obj = (CloakEffect*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (high)
     if (obj) {
         obj->ActiveEffect::Construct(initArg1, initArg2, (void*)initArg3);  // src: GUESS (low)
         *(void**)obj = CloakEffect_vftable;

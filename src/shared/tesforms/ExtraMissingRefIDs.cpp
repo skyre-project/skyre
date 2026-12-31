@@ -9,9 +9,6 @@
 struct MemoryManager;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstsz, const void* src, unsigned long long srcsz);  // 14010c240
 extern "C" void sub_14018fe30(void* hdr);
@@ -50,10 +47,7 @@ void ExtraMissingRefIDs::AppendKeyFloatPair(unsigned int key /* src: GUESS (medi
         if (mulHi != 0) {
             allocSize = ~0ull;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        char* newBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+        char* newBuf = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
         crt_memset(newBuf, 0, (unsigned long long)newCount * 8);
 
         unsigned long long inlineStore = oldHeader;  // src: GUESS (medium)

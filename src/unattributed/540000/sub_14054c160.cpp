@@ -30,8 +30,6 @@ struct Struct_14054c160_self {
 };
 static_assert(sizeof(Struct_14054c160_self) == 0x28, "Struct_14054c160_self layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_4c460(void*, void*);  // 14054c460
 extern "C" void sub_14054c160(Struct_14054c160_self* self) noexcept {
     Struct_14054c160_elems* elems = (Struct_14054c160_elems*)self->elems;  // src: GUESS (medium) element storage pointer
@@ -50,8 +48,7 @@ extern "C" void sub_14054c160(Struct_14054c160_self* self) noexcept {
             elems = (Struct_14054c160_elems*)self->elems;
         }
         // one-time init guard for the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(elems, 0);  // free the storage
+        MemoryManager::Instance().Deallocate(elems, 0);  // free the storage
         *(long long*)&self->count = zero;
         self->elems = zero;
         self->good = zero;

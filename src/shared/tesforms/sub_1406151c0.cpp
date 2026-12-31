@@ -33,8 +33,6 @@ static_assert(sizeof(Struct_1406151c0_self) == 0x8, "Struct_1406151c0_self layou
 
 // Opaque_1406151c0_arr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406151c0_arr;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1406151c0(clib::BSTScatterTableBody* self, long long (*visit /* src: GUESS (medium) */)(char*, char*), bool releaseArray /* src: GUESS (medium) */) {
     long long lastResult;  // src: GUESS (low)
@@ -55,9 +53,7 @@ extern "C" long long sub_1406151c0(clib::BSTScatterTableBody* self, long long (*
         if (releaseArray) {
             // Entry array is freed under a one-time init guard.
             Opaque_1406151c0_arr* arr = (Opaque_1406151c0_arr*)self->entries;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(arr, false);
+            MemoryManager::Instance().Deallocate(arr, false);
             self->capacity = 0;
             count = 0;
             self->entries = 0;

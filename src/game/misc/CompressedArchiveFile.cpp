@@ -35,8 +35,7 @@ extern "C" void operator_delete_sized(void* p /* src: GUESS (high) */, unsigned 
 // sized operator delete
 namespace {
 static __forceinline void MMFree(void* mem /* src: GUESS (high) */) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(mem, 0);
+    MemoryManager::Instance().Deallocate(mem, 0);
 }
 struct BaseDtor {
     char* self;
@@ -86,16 +85,12 @@ void CompressedArchiveFile::Destruct() {
     if (owned190) {
         // inflateEnd (sub_140a96fb0)
         inflateEnd(owned190);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate (sub_140cde6a0)
-        MemoryManager_Instance_cbuffer.Deallocate(owned190, false);
+        MemoryManager::Instance().Deallocate(owned190, false);
     }
     owned190 = (Struct_140a95710*)this->uncompressedBuffer;  // src: GUESS (low) (member at +0x198 released in dtor)
     if (owned190) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(owned190, false);
+        MemoryManager::Instance().Deallocate(owned190, false);
     }
     // base dtor, tail call
     this->ArchiveFile::Destruct();

@@ -121,9 +121,6 @@ struct Comp {
 };
 }
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420e0050[];
@@ -280,9 +277,7 @@ struct ListNode_1401efe90 {
     }
 
     static void* operator new(size_t sz) noexcept {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t) noexcept {
         ((void (*)(__int64 aw1))operator_delete_sized)((__int64)p);
@@ -290,9 +285,7 @@ struct ListNode_1401efe90 {
 };
 
 __forceinline Item* AllocItem() {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    return (Item*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    return (Item*)MemoryManager::Instance().Allocate(0x10, 0, false);
 }
 
 }
@@ -380,9 +373,7 @@ TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs
             Struct_1401ef9e0_newNodeSaved* srcData = (Struct_1401ef9e0_newNodeSaved*)srcLink->reaction;  // src: GUESS (medium)
             if (!srcData)
                 break;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1401ef9e0_newNodeSaved* newNode = (Struct_1401ef9e0_newNodeSaved*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+            Struct_1401ef9e0_newNodeSaved* newNode = (Struct_1401ef9e0_newNodeSaved*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
             Struct_1401ef9e0_newNodeSaved* newNodeSaved = newNode;  // src: GUESS (medium)
             newNode->faction = srcData->faction;
             newNode->unk08 = srcData->unk08;
@@ -391,9 +382,7 @@ TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs
             for (Struct_1401ef9e0_walk* walk = (Struct_1401ef9e0_walk*)tail->next; walk; walk = walk->next)
                 last = (Struct_1401ef9e0_last*)walk;
             if (last->reaction) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Struct_1401ef9e0_linkNode* linkNode = (Struct_1401ef9e0_linkNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                Struct_1401ef9e0_linkNode* linkNode = (Struct_1401ef9e0_linkNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                 if (linkNode) {
                     linkNode->reaction = newNodeSaved;
                     linkNode->next = 0;
@@ -469,9 +458,7 @@ void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
         if (count) {
             u64 remaining = count;  // src: GUESS (high)
             do {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Struct_1401f05e0_node* node = (Struct_1401f05e0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+                Struct_1401f05e0_node* node = (Struct_1401f05e0_node*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
                 int key = 0;
                 BGSLoadGameBuffer_LoadFormID_37ab0(reader, &key);  // reads the saved form ID (ReadTag3)
                 node->form = TESForm_GetFormByNumericID(key);  // resolve saved ID to a live form
@@ -479,9 +466,7 @@ void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
                 BGSLoadGameBuffer_LoadDataEndian(reader, &node->unk0C, 4);
                 if (node->form) {
                     if (this->reactions.item) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        Struct_1401ef9e0_last* newNode = (Struct_1401ef9e0_last*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+                        Struct_1401ef9e0_last* newNode = (Struct_1401ef9e0_last*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
                         if (newNode) {
                             newNode->reaction = this->reactions.item;
                             newNode->linkNode = 0;

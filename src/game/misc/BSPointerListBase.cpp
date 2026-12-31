@@ -5,12 +5,9 @@
 extern "C" char DAT_141867e80[];
 extern "C" char DAT_141867e60[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" char DAT_14369ac98[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_140408490  name: BSPointerListBase<TriggerEntry::TriggerEvent *>::~TriggerEvent *>  // src: EXE (stores the vtables BSPointerListBase<TriggerEntry::TriggerEvent *> -> BSListBase<TriggerEntry::TriggerEvent *> into its object in this order (RTTI))
 void** BSPointerListBase::Destruct_TriggerEvent() {
@@ -43,18 +40,14 @@ BSPointerListBase* BSPointerListBase::DeletingDtor_TriggerEvent(unsigned int fla
 // sub_140408fc0: lazy-init MemoryManager singleton guard, then allocate 0x18 bytes (tail call).
 void* BSPointerListBase::AllocateMemoryManagerBlock0x18() {
     SKD_FN(140408fc0);
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    return MemoryManager::Instance().Allocate(0x18, 0, false);
 }
 
 // sub_1404aa160  name: BSPointerListBase<BSTempEffectDebris * __ptr64>::NewItem  // src: FO4_PDB (BSPointerListBase<BSTempEffectDebris * __ptr64>::NewItem, vtable sim 1.00)
 // Lazy-initialises the MM singleton if needed, then allocates 0x18 bytes (tail-call).
 void* BSPointerListBase::NewItem_BSTempEffectDebris() {
     SKD_FN(1404aa160);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    return MemoryManager::Instance().Allocate(0x18, 0, false);
 }
 
 // sub_1404aa1c0  name: BSPointerListBase<BSTempEffectDebris *>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSListBase<BSTempEffectDebris *>; 1 of 1 other sourced functions in this slot have the name)

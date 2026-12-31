@@ -8,9 +8,6 @@ struct Opaque_1408dd5f0_a1;
 struct MemoryManager;
 extern "C" void CombatPath_ReleaseMembers(void* self);
 extern "C" void EmptyFunction_ddc40(void*, void*);
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct Entry {
@@ -48,10 +45,7 @@ struct Table {
                 } while (n);
                 p = entries;
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             *reinterpret_cast<uint64_t*>(&capacity) = 0;
             entries = nullptr;
             freeOffset = 0;

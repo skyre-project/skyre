@@ -9,10 +9,7 @@
 #include "types/NiTriStrips.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a4f418[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
@@ -33,9 +30,7 @@ struct TagScope {
 NiTriStrips* NiTriStrips::Create_140f19d90() {
     SKD_FN(140f19d90);
     TagScope tag(0x3D);  // src: GUESS (medium) (RAII restore of alloc tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiTriStrips* obj = (NiTriStrips*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138ULL, 0, false);  // src: GUESS (high)
+    NiTriStrips* obj = (NiTriStrips*)MemoryManager::Instance().Allocate(0x138ULL, 0, false);  // src: GUESS (high)
     NiTriStrips* created;  // src: GUESS (medium) (returned object or null)
     if (obj) {
         obj->Construct_140f1f450();

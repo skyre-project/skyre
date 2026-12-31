@@ -348,8 +348,6 @@ struct BGSLocation_1402980f0 : BaseTESForm, BaseTESFullName, BaseBGSKeywordForm 
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14207b6f0[];
 extern "C" char DAT_14207b6c0[];
 extern "C" char vtbl_1417e16e8[];
@@ -403,12 +401,11 @@ struct HeapFunctor {
 };
 
 inline void guard() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 }
 // MemoryManager scrap-heap block (guarded manager access)
 inline char* scrapG(unsigned long long size) {
     guard();
-    return (char*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(size, 8);
+    return (char*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(size, 8);
 }
 inline void scrapFreeG(void* p) {
     guard();

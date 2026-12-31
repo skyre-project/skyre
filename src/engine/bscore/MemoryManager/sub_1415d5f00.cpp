@@ -18,8 +18,6 @@ static_assert(sizeof(Struct_1415d5f00_rcx) == 0x10, "Struct_1415d5f00_rcx layout
 
 struct Png;
 extern "C" int stbi_parse_png_file(void* z, int scan, int req_comp);  // 1415d6020
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1415d5f00(MemoryManager* self, int* out /* src: GUESS (medium) */, int* height /* src: GUESS (low) */, int* components /* src: GUESS (low) */) {
@@ -34,9 +32,7 @@ extern "C" long long sub_1415d5f00(MemoryManager* self, int* out /* src: GUESS (
             *components = rcx->components;
     }
     void* staleHeap = self->heapsByContext[0];
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(staleHeap, 0);
+    MemoryManager::Instance().Deallocate(staleHeap, 0);
     bool initialized = MemoryManager_Instance_uiinitFence == 2;
     void* allowOtherContextAllocs = self->allowOtherContextAllocs;
     *(void**)((char*)self + offsetof(MemoryManager, heapsByContext[0])) = 0;

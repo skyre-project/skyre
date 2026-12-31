@@ -21,10 +21,7 @@ extern "C" char DAT_1418d5730[];
 extern "C" void* RTDynamicCast_a97da(void* obj, long, void* from, void* to, int);  // 1415a97da
 extern "C" char DAT_1420f9430[];
 extern "C" char DAT_1420f95a8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char PackageLocation_Compare(void*, void*);  // 1404a39f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
@@ -56,9 +53,7 @@ TESFollowPackageData* TESFollowPackageData::Copy(TESPackageData* pkg /* src: GUE
             this->startLocation = newLocation;
         }
         if (src->startLocation) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1404a0d70_mem* mem = (Opaque_1404a0d70_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) pool allocation
+            Opaque_1404a0d70_mem* mem = (Opaque_1404a0d70_mem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) pool allocation
             if (mem)
                 newLocation = (PackageLocation*)PackageLocation_ctor_a3370((char*)mem);
             this->startLocation = newLocation;
@@ -113,9 +108,7 @@ void TESFollowPackageData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS 
     bhasLocation = 0;
     loadBuffer->LoadDataEndian(&bhasLocation, 1);
     if (bhasLocation) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        location = (PackageLocation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        location = (PackageLocation*)MemoryManager::Instance().Allocate(0x18, 0, 0);
         if (location)
             location = (PackageLocation*)PackageLocation_ctor_a3370((char*)location);
         this->startLocation = location;

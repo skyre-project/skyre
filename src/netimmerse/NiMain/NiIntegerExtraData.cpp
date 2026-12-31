@@ -25,10 +25,7 @@ struct Struct_140f12100_self {
 static_assert(sizeof(Struct_140f12100_self) == 0x20, "Struct_140f12100_self layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4da08[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self) throw(...);  // 140ef9a70
 namespace {
@@ -50,9 +47,7 @@ struct NiIntegerExtraData_140f11ff0 {
     int pad1C;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -81,8 +76,7 @@ struct Obj {
     unsigned value;
     char pad[4];
     static void* operator new(size_t n) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     Obj() {
@@ -188,9 +182,7 @@ void* NiIntegerExtraData::Create_140f122c0() {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium)
     // Tag 0x3E marks the allocation scope for the memory manager.
     TagScope_140f122c0 tag((unsigned*)&tls->memContext, 0x3E);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiIntegerExtraData* extraData = (NiIntegerExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ULL, 0u, false);  // src: GUESS (high)
+    NiIntegerExtraData* extraData = (NiIntegerExtraData*)MemoryManager::Instance().Allocate(0x20ULL, 0u, false);  // src: GUESS (high)
     NiIntegerExtraData* result;  // src: GUESS (medium)
     if (extraData) {
         extraData->Construct_140ef9a70();

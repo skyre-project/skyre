@@ -5,10 +5,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
@@ -28,8 +25,7 @@ struct TagScope {
 bhkBoxShape* Havok::CreateObject0x28() {
     SKD_FN(141089880);
     TagScope g(0x35);  // src: GUESS (low) RAII guard that restores the previous alloc tag
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkBoxShape* obj = (bhkBoxShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    bhkBoxShape* obj = (bhkBoxShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (obj) obj = obj->Construct_141089910();  // src: GUESS (low)
     return obj;  // src: GUESS (low)
 }

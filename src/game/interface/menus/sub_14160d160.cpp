@@ -75,7 +75,6 @@ extern "C" long long std_string_find_first_of_3a140(char* str, const unsigned ch
 extern "C" Str14013a310* std_string_append_3a310(Str14013a310* s, unsigned long long count, char ch);
 extern "C" char* std_vector_void_Emplace_reallocate_3c130(char** v, char* where, unsigned long long* val);  // 14013c130
 extern "C" long long FindFirstNotOf(const unsigned char* s, long long n, long long, const unsigned char* set, long long setLen);  // 14013c390
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" Text* UI_Text_ctor_f4e80(Text* self, void* parent, void* src, void*, const float* rect);  // 1415f4e80
@@ -88,8 +87,6 @@ extern "C" char DAT_141b584c4[];
 extern "C" unsigned char DAT_141b5ae44[];
 extern "C" char DAT_141b5ae48[];
 extern "C" __m128 DAT_141b5c180;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -229,9 +226,7 @@ extern "C" bool sub_14160d160(Struct_14160d160_owner* owner /* src: GUESS (low) 
         *outCount = count;
         std_string_assign_0d1b0((long long*)&s_sub, str_Dash, 1);
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        UI_Text* mem = (UI_Text*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xE8, 0, false);
+        UI_Text* mem = (UI_Text*)MemoryManager::Instance().Allocate(0xE8, 0, false);
         u64 elem = (u64)mem;
         if (mem) {
             u64 temp_str[5];

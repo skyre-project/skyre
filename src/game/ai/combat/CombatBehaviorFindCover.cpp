@@ -19,8 +19,6 @@
 #include "skd_ints.h"
 #include "types/BGSSaveGameBuffer.h"
 struct CombatCoverSearch;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141966748[];
 extern "C" float DAT_1420a2728;
 extern "C" float DAT_14324430c;
@@ -32,7 +30,6 @@ extern "C" long long CombatPath_AddPathRecord(char* self, unsigned* record);  //
 extern "C" void* CombatPath_SetSearchRadius(void* self, float value);  // 1408d9ca0
 extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" float CombatAIFormulas_CalcBlockThreatChance(char* self);  // 1408f21f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_1408f2120(void* self, float* outMin, float* outMax);
 extern "C" CombatCoverSearchResult* CombatCoverSearchResult_ctor(CombatCoverSearchResult* self, void* search);  // 1408145f0
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d95e0
@@ -41,8 +38,7 @@ extern "C" float Actor_GetBoundRadius(void* self);  // 140685900
 namespace {
 
 __forceinline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct SearchData {  // CombatCoverSearchData

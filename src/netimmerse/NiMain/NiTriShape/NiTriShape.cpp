@@ -21,14 +21,11 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiTriBasedGeom;
 extern "C" char DAT_141a4ee60[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiGeometry_CopyMembers_Thunk(void*, void*, void*);  // 140f1f360
 extern "C" NiTriShapeData* NiTriShapeData_ctor(void* p, unsigned short a2, NiPoint3* a3, NiPoint3* a4, long long a5, long long geoData, int a7, unsigned int vertexCount, long long triList);  // 140f17410
 extern "C" NiTriBasedGeom* NiTriBasedGeom_ctor_1f420(void* self, void* p);  // 140f1f420
@@ -62,9 +59,7 @@ struct TagScope_140f18420 {
 NiObject* NiTriShape::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f17ab0);
     TagScope tag(0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiTriBasedGeom* raw = (NiTriBasedGeom*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, false);  // src: GUESS (medium)
+    NiTriBasedGeom* raw = (NiTriBasedGeom*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
     NiTriBasedGeom* result;  // src: GUESS (medium)
     if (raw) {
         result = raw;
@@ -84,9 +79,7 @@ void* NiTriShape::Construct_140f17ca0(unsigned short flags /* src: GUESS (low) *
     SKD_FN(140f17ca0);
     try {
         void** slot = (void**)&((void*)this);  // src: GUESS (high) (address of this, read and written back below)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        void* shape = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium) (MemoryManager alloc of 0x80 bytes)
+        void* shape = MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium) (MemoryManager alloc of 0x80 bytes)
         if (shape)
             shape = NiTriShapeData_ctor(shape, flags, point, normals, colors, texcoords, a7, triangleCount, triangleList);
         NiTriBasedGeom_ctor_1f420(*slot, shape);  // src: GUESS (low)
@@ -103,9 +96,7 @@ NiTriShape* NiTriShape::Construct_140f182d0(unsigned short initA /* src: GUESS (
     SKD_FN(140f182d0);
     try {
         // one-time init guard for the memory manager
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        NiTriShapeData* shape = (NiTriShapeData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium)
+        NiTriShapeData* shape = (NiTriShapeData*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
         if (shape)
             shape = NiTriShapeData_ctor_17780(shape, initA, initB, initC, initD);
         this->Construct_140f1f420((NiSkinInstance*)shape);
@@ -155,9 +146,7 @@ void* NiTriShape::CreateObject() {
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned* tagSlot = &threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_140f17be0 tagGuard(tagSlot, 0x3d);  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_140f17be0_memBlock* memBlock = (Opaque_140f17be0_memBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, false);  // src: GUESS (medium)
+    Opaque_140f17be0_memBlock* memBlock = (Opaque_140f17be0_memBlock*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
     void** object = (void**)memBlock;  // src: GUESS (medium)
     if (object) {
         NiTriBasedGeom_ctor_1f450((NiTriBasedGeom*)object);  // src: GUESS (low)
@@ -176,9 +165,7 @@ void* NiTriShape::Create() {
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
     unsigned* threadSlot = &tlsBlocks[tlsIndex]->memContext;  // src: GUESS (low) per-thread flag at +0x768
     TagScope_140f18420 g(threadSlot);  // src: GUESS (low) RAII guard; restores the flag on every return path
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));  // one-time init of the memory manager
-    NiTriShape* obj = (NiTriShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, false);  // src: GUESS (medium) allocate NiTriShape-sized block
+    NiTriShape* obj = (NiTriShape*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium) allocate NiTriShape-sized block
     if (obj) {
         obj->Construct_140f1f450();  // constructor body
         *(void**)obj = NiTriShape_vftable;  // NiTriShape vtable

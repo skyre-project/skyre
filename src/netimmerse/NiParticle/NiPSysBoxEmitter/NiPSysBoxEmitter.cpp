@@ -14,10 +14,7 @@
 struct MemoryManager;
 struct NiPSysVolumeEmitter;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a621d8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int NiPSysVolumeEmitter_CopyMembers(NiPSysVolumeEmitter* aw1, NiPSysVolumeEmitter* aw2, void* aw3);  // 140fc0300
 extern "C" NiPSysVolumeEmitter* NiPSysVolumeEmitter_ctor_c05f0(void* self);  // 140fc05f0
 namespace {
@@ -39,9 +36,7 @@ struct NiPSysBoxEmitter_140fa9180 {
     uint32_t pad84;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -147,9 +142,7 @@ NiPSysBoxEmitter* NiPSysBoxEmitter::CreateObject() {
     SKD_FN(140fa94c0);
     try {
         TagScope_140fa94c0 scope(0x42);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPSysBoxEmitter* emitter = (NiPSysBoxEmitter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (high) (allocation size 0x88 = sizeof NiPSysBoxEmitter)
+        NiPSysBoxEmitter* emitter = (NiPSysBoxEmitter*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (high) (allocation size 0x88 = sizeof NiPSysBoxEmitter)
         if (emitter) {
             emitter->Construct_140fc05f0();  // src: GUESS (low)
             // install NiPSysBoxEmitter vtable
@@ -212,9 +205,7 @@ NiPSysBoxEmitter* NiPSysBoxEmitter::Create() {
     SKD_FN(140fa98b0);
     try {
         TagScope_140fa98b0 scope(0x42);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPSysBoxEmitter* emitter = (NiPSysBoxEmitter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+        NiPSysBoxEmitter* emitter = (NiPSysBoxEmitter*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
         if (emitter) {
             emitter->Construct_140fc05f0();  // src: GUESS (low)
             (*(void**)emitter) = NiPSysBoxEmitter_vftable;

@@ -278,8 +278,6 @@ extern "C" float* NiPlane_ctor_f74a0(float* out, const float* normal, const floa
 extern "C" char* BSShaderAccumulator_ctor(void* mem, unsigned type);  // 14151dea0
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1434869a8[];
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_1433362d4[];

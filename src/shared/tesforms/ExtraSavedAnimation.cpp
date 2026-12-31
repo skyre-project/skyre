@@ -9,8 +9,6 @@ struct Opaque_140184f80_allocation;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417ea0f8[];
 extern "C" char DAT_1417e5f20[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_14017da30  name: ExtraSavedAnimation::~ExtraSavedAnimation  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraSavedAnimation())
 // sub_14017da30: calls sub_140184f80; if (flag & 1) calls sub_1415a743c(a1, 0x18); returns a1.
@@ -32,9 +30,7 @@ void** ExtraSavedAnimation::Destruct() {
     try {
         (*(void**)self) = ExtraSavedAnimation_vftable;
         Opaque_140184f80_allocation* allocation = (Opaque_140184f80_allocation*)(self->animationBuffer.buffer.buffer);  // src: GUESS (medium) heap block at +0x10 owned by this object
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
         self->animationBuffer.buffer.buffer = 0;
         (*(void**)self) = BSExtraData_vftable;
         return (void**)BSExtraData_vftable;

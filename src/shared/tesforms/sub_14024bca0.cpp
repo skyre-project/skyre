@@ -47,13 +47,10 @@ static_assert(sizeof(Struct_14024bca0_subObj) == 0x8, "Struct_14024bca0_subObj l
 extern "C" unsigned char RagDollData_CountRagDollBones(void*);  // 14024bbe0
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long);  // 14010ba30
 extern "C" unsigned char RagDollData_UpdateRagDollDataFromNode(void*, void*, void*, char);  // 14024bdd0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void sub_14024bca0(Struct_14024b4e0* self /* src: GUESS (medium) */, void** obj /* src: GUESS (medium) */, Opaque_14024bca0_unusedA* unusedA /* src: GUESS (low) unused by this body */, char unusedB /* src: GUESS (low) unused by this body */) {
     self->boneCount = 0;
     void* oldTable = self->boneArray;  // src: GUESS (medium) previous slot table, freed below
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldTable, 0);
+    MemoryManager::Instance().Deallocate(oldTable, 0);
     if (obj != 0 && ((void* (*)(void*))((void**)*obj)[0x380 / 8])(obj) != 0) {
         Struct_14024bca0_subObj* subObj = (Struct_14024bca0_subObj*)((void* (*)(void*))((void**)*obj)[0x380 / 8])(obj);  // src: GUESS (medium) sub-object at +0x380
         unsigned long long key = 0;  // src: GUESS (low) value fetched from sub-object vtbl slot 3

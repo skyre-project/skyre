@@ -307,13 +307,11 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned minCapacity /* src: GUESS (high) *
         if (((BGSSaveLoadManager*)pSaveLoadManager)->simulatedMode == 0) {
             unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             tls_memContext = 0x5b;
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* newBuffer = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, capacity, 0, 0);  // src: GUESS (medium)
+            void* newBuffer = MemoryManager::Instance().Allocate(capacity, 0, 0);  // src: GUESS (medium)
             this->buffer = newBuffer;
             tls_memContext = savedTag;
             if (oldBuffer != 0) memcpy(this->buffer, oldBuffer, oldSize);
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, 0);
+            MemoryManager::Instance().Deallocate(oldBuffer, 0);
         }
     }
 }

@@ -64,8 +64,6 @@ static_assert(sizeof(Struct_140277bb0_cloneMap) == 0x38, "Struct_140277bb0_clone
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141802318[];
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
@@ -75,7 +73,6 @@ extern "C" __declspec(dllimport) int strcat_s(char*, unsigned long long, const c
 
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** obj);  // 140eb1100
 extern "C" NiAVObject* NiObject_Clone_dc920(NiAVObject* self, void* x);  // 140edc920
@@ -136,9 +133,7 @@ extern "C" BSFadeNode* sub_140277bb0(TESForm* form /* src: GUESS (high) */, Opaq
             NiObjectNET_SetName((char*)clonedObj, extraData);
         result = clonedObj->AsFadeNode();
         if (!result) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            BSFadeNode* t = (BSFadeNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, false);
+            BSFadeNode* t = (BSFadeNode*)MemoryManager::Instance().Allocate(0x158, 0, false);
             editorIdBuf = t;
             if (t)
                 result = t->Construct_1414e5a20();

@@ -45,9 +45,6 @@ extern "C" char DAT_141a8d290[];
 extern "C" int DAT_1433388d8;
 extern "C" long long bhkShape_CopyMembers(bhkShape* shape /* src: GUESS (medium) */, bhkShape* ctx /* src: GUESS (low) */, void* scaleSource /* src: GUESS (low) */);  // 141082e70
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name) throw(...);  // 140cdd7e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
@@ -74,7 +71,6 @@ extern "C" __int64 bhkShape_SaveBinary(bhkShape* self /* src: GUESS (medium) */,
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 struct bhkRefObject;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
 extern "C" void SpinLock_Acquire(void);
 extern "C" void SpinLock_Release(void);
@@ -104,10 +100,7 @@ struct PlaneShapeObj {
     uint32_t pad24;
 
     static void* operator new(size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}
@@ -219,9 +212,7 @@ bhkSerializable* bhkPlaneShape::GetOrCreateSerializable(bool* wasNull /* src: GU
     bhkSerializable* serializable = this->serializable;
     *wasNull = serializable == 0;
     if (!serializable) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         Struct_1410b1450_record* record = (Struct_1410b1450_record*)heap->Allocate(0x40, 0x10);  // src: GUESS (medium)
         if (record) {
             record->unk00 = 0;
@@ -251,9 +242,7 @@ void bhkPlaneShape::KillCinfo(bool freeSerializable /* src: GUESS (medium) */) {
     if (freeSerializable) {
         bhkSerializable* block = this->serializable;  // src: GUESS (medium)
         if (block) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((unsigned long long)block);
+            MemoryManager::Instance().GetThreadScrapHeap(nullptr)->Deallocate((unsigned long long)block);
             this->serializable = nullptr;
         }
     }
