@@ -5,7 +5,7 @@
 
 extern "C" void hkpFirstPersonGun_dtor_a6b20(hkpFirstPersonGun* self);  // 140ba6b20: hkpFirstPersonGun::~hkpFirstPersonGun
 
-extern "C" hkpFirstPersonGun* sub_140ba6ec0(hkpFirstPersonGun* self, unsigned int flags) {
+extern "C" hkpFirstPersonGun* sub_140ba6ec0(hkpFirstPersonGun* self, unsigned flags) throw(...) {
     hkpFirstPersonGun_dtor_a6b20(self);
     return havok::FreeDestroyed(self, flags);
 }

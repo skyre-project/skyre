@@ -5,7 +5,7 @@
 
 extern "C" void hkpCharacterRigidBody_dtor_987a0(hkpCharacterRigidBody* self);  // 140b987a0: hkpCharacterRigidBody::~hkpCharacterRigidBody
 
-extern "C" hkpCharacterRigidBody* sub_140b99940(hkpCharacterRigidBody* self, unsigned int flags) {
+extern "C" hkpCharacterRigidBody* sub_140b99940(hkpCharacterRigidBody* self, unsigned flags) throw(...) {
     hkpCharacterRigidBody_dtor_987a0(self);
     return havok::FreeDestroyed(self, flags);
 }

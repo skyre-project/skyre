@@ -2,6 +2,7 @@
 // Layout: types/NiPSysSpawnModifier.h
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
@@ -88,54 +89,26 @@ NiObject* NiPSysSpawnModifier::CreateClone(void* aw3__p /* src: GUESS (low) */) 
 }
 
 // sub_140fb9260  name: NiPSysSpawnModifier::LoadBinary  // src: FO4_PDB (NiPSysSpawnModifier::LoadBinary, vttail_end sim 0.66)
-int NiPSysSpawnModifier::SaveBinary_140fb9260(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysSpawnModifier::SaveBinary_140fb9260(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fb9260);
-    int ioSize;  // src: GUESS (low)
-    int written;  // src: GUESS (medium)
-    NiBinaryStream* binStream;  // src: GUESS (medium)
 
     this->NiPSysModifier::LoadBinary(stream);
 
-    binStream = stream->iStr;
-    ioSize = 2;
-    written = (((WriteFn)binStream->_readFn))(binStream, &this->numSpawnGenerations, 2, &ioSize, 1);
-    ioSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->numSpawnGenerations);
 
-    binStream = stream->iStr;
-    written = (((WriteFn)binStream->_readFn))(binStream, &this->percentageSpawned, 4, &ioSize, 1);
-    ioSize = 2;
-    *(int*)&binStream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->percentageSpawned);
 
-    binStream = stream->iStr;
-    written = (((WriteFn)binStream->_readFn))(binStream, &this->minNumToSpawn, 2, &ioSize, 1);
-    ioSize = 2;
-    *(int*)&binStream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->minNumToSpawn);
 
-    binStream = stream->iStr;
-    written = (((WriteFn)binStream->_readFn))(binStream, &this->maxNumToSpawn, 2, &ioSize, 1);
-    ioSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->maxNumToSpawn);
 
-    binStream = stream->iStr;
-    written = (((WriteFn)binStream->_readFn))(binStream, &this->spawnSpeedChaos, 4, &ioSize, 1);
-    ioSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->spawnSpeedChaos);
 
-    binStream = stream->iStr;
-    written = (((WriteFn)binStream->_readFn))(binStream, &this->spawnDirChaos, 4, &ioSize, 1);
-    ioSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->spawnDirChaos);
 
-    binStream = stream->iStr;
-    written = (((WriteFn)binStream->_readFn))(binStream, &this->lifeSpan, 4, &ioSize, 1);
-    ioSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->lifeSpan);
 
-    binStream = stream->iStr;
-    written = (((WriteFn)binStream->_readFn))(binStream, &this->lifeSpanVar, 4, &ioSize, 1);
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    return written;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->lifeSpanVar);
 }
 
 // sub_140fb9430  name: NiPSysSpawnModifier::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysSpawnModifier@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

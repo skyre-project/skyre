@@ -5,7 +5,7 @@
 
 extern "C" void hkDataWorldDict_dtor_5b960(hkDataWorldDict* self);  // 140c5b960: hkDataWorldDict::~hkDataWorldDict
 
-extern "C" hkDataWorldDict* sub_140c5e910(hkDataWorldDict* self, unsigned int flags) {
+extern "C" hkDataWorldDict* sub_140c5e910(hkDataWorldDict* self, unsigned flags) throw(...) {
     hkDataWorldDict_dtor_5b960(self);
     return havok::FreeDestroyed(self, flags);
 }

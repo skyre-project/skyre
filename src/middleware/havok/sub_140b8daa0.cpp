@@ -5,7 +5,7 @@
 
 extern "C" void hkpConvexPieceStreamData_dtor_8d9d0(hkpConvexPieceStreamData* self);  // 140b8d9d0: the destructor proper
 
-extern "C" hkpConvexPieceStreamData* sub_140b8daa0(hkpConvexPieceStreamData* self, unsigned int flags) {
+extern "C" hkpConvexPieceStreamData* sub_140b8daa0(hkpConvexPieceStreamData* self, unsigned flags) throw(...) {
     hkpConvexPieceStreamData_dtor_8d9d0(self);
     return havok::FreeDestroyed(self, flags);
 }

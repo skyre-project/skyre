@@ -1,20 +1,12 @@
 // name: bnet::Mods::DeleteListContentResponse_14143f500  // src: GUESS (confidence: medium) (runs the destructor bnet::Mods::ListContentResponse::~ListContentResponse and frees the object)
-#include <windows.h>
-#include "global_names.h"  // global names
+// sub_14143f500: destroys an object of the client library and frees its memory.
+#include "bnet_containers.h"
 
-extern "C" void* bnet_Catalog_BundlePreview_dtor(void* item);  // 1412a1d30
-extern "C" long long DAT_143356368;
-extern "C" void* DAT_143356370;
+extern "C" void bnet_Catalog_BundlePreview_dtor(void* self);
 
-extern "C" void* sub_14143f500(void* item /* src: GUESS (medium) */) {
-    void* result = 0;
-    if (item) {
-        result = bnet_Catalog_BundlePreview_dtor(item);
-        if (g_bnet_ModDetails_dtor_pItem) {
-            result = g_bnet_ModDetails_dtor_ptr;
-            if (result)
-                return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(item);
-        }
+extern "C" void sub_14143f500(void* self) {
+    if (self) {
+        bnet_Catalog_BundlePreview_dtor(self);
+        bnet::Free(self);
     }
-    return result;
 }

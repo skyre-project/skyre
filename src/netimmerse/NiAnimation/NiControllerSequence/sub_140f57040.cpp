@@ -3,10 +3,10 @@
 // sub_140ee4a50 is NiStream::SaveFixedString; each call saves one array slot.
 #include "types/NiStream.h"
 
-extern "C" long long sub_140f57040(void** items /* src: GUESS (low) */, NiStream* context /* src: GUESS (low) */) {
+extern "C" void sub_140f57040(void** items /* src: GUESS (low) */, NiStream* context /* src: GUESS (low) */) {
     context->SaveFixedString((long long*)items);
     context->SaveFixedString((long long*)(items + 1));
     context->SaveFixedString((long long*)(items + 2));
     context->SaveFixedString((long long*)(items + 3));
-    return context->SaveFixedString((long long*)(items + 4));
+    context->SaveFixedString((long long*)(items + 4));
 }

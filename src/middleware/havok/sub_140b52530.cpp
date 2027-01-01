@@ -3,7 +3,7 @@
 #include "types/hkpPulleyConstraintData.h"
 #include "havok_object.h"
 
-extern "C" hkpPulleyConstraintData* sub_140b52530(hkpPulleyConstraintData* self, unsigned int flags) {
+extern "C" hkpPulleyConstraintData* sub_140b52530(hkpPulleyConstraintData* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

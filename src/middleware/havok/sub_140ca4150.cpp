@@ -5,7 +5,7 @@
 
 extern "C" void hkxVertexBuffer_dtor_a40e0(hkxVertexBuffer* self);  // 140ca40e0: the destructor proper
 
-extern "C" hkxVertexBuffer* sub_140ca4150(hkxVertexBuffer* self, unsigned int flags) {
+extern "C" hkxVertexBuffer* sub_140ca4150(hkxVertexBuffer* self, unsigned flags) throw(...) {
     hkxVertexBuffer_dtor_a40e0(self);
     return havok::FreeDestroyed(self, flags);
 }

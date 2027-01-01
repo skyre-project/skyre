@@ -9,6 +9,7 @@
 #include "types/BSShaderMaterial.h"
 #include "types/BSTextureSet.h"
 #include <windows.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 
@@ -279,10 +280,7 @@ void BSLightingShaderMaterialEye::SaveBinary(NiStream* kStream /* name src: FO4_
     SKD_FN(141525770);
     typedef int (*Fn)(char*, char*, int, int*, int);  // src: GUESS (low)
     this->BSLightingShaderMaterialBase::SaveBinary(kStream);
-    NiBinaryStream* obj = kStream->oStr;  // src: GUESS (low)
-    int v = 4;  // src: GUESS (low)
-    // envMapScale is passed by address to the callee as an output slot
-    *(int*)&obj->_absoluteCurrentPos += ((Fn)obj->_writeFn)((char*)obj, (char*)&this->envMapScale, 4, &v, 1);
+    NiStreamSaveBinary(*kStream, this->envMapScale);
     NiPoint3_SaveBinary((char*)this->eyeCenter, kStream);
     NiPoint3_SaveBinary((char*)&this->eyeCenter[1], kStream);
 }
@@ -292,11 +290,8 @@ void BSLightingShaderMaterialEye::SaveBinary(NiStream* kStream /* name src: FO4_
 void BSLightingShaderMaterialEye::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(1415257f0);
     typedef int (*Fn)(char*, char*, int, int*, int);
-    int elementSize;  // src: GUESS (low)
     this->BSLightingShaderMaterialBase::LoadBinary(kStream);
-    NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (medium)
-    elementSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += ((Fn)binStream->_readFn)((char*)binStream, (char*)&this->envMapScale, 4, &elementSize, 1);
+    NiStreamLoadBinary(*kStream, this->envMapScale);
     ReadNiPoint3((char*)&this->eyeCenter[0], kStream);
     ReadNiPoint3((char*)&this->eyeCenter[1], kStream);
 }

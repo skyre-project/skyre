@@ -7,6 +7,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -138,10 +139,7 @@ NiObject* BSLightingShaderPropertyFloatController::CreateClone(void* kCloning /*
 void BSLightingShaderPropertyFloatController::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157aa00);
     NiFloatInterpController_LoadBinary((char*)this, (char*)kStream);
-    NiBinaryStream* iStr = kStream->iStr;
-    int count = 4;  // src: GUESS (low) passed by address to the callee, value 4 on entry
-    int delta = ((int (*)(void*, void*, int, int*, int))iStr->_readFn)(iStr, &this->type, 4, &count, 1);  // src: GUESS (low) returned count of bytes, added to the counter below
-    *(int*)&iStr->_absoluteCurrentPos += delta;
+    NiStreamLoadBinary(*kStream, this->type);
     return;  // src: GUESS (low)
 }
 
@@ -164,14 +162,10 @@ long long BSLightingShaderPropertyFloatController::LinkObject(BSStream* kStream 
 
 // sub_14157aad0  name: BSLightingShaderPropertyFloatController::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
 // sub_14157aad0: forwards to sub_140f97f10, then calls obj->fn(a1+0x50, 4, &v, 1) on a2->[0x2a0] and accumulates into obj+8.
-int BSLightingShaderPropertyFloatController::LoadBinary_14157aad0(NiStream* stream /* src: GUESS (low) */) {
+void BSLightingShaderPropertyFloatController::LoadBinary_14157aad0(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(14157aad0);
     ((void (*)(char*, char*))NiFloatInterpController_SaveBinary)((char*)this, (char*)stream);
-    NiBinaryStream* sink = stream->oStr;  // src: GUESS (low) object held at stream+0x2a0
-    int count = 4;  // src: GUESS (low) passed by pointer as the element count
-    int result = (((int (*)(char*, char*, int, int*, int))sink->_writeFn))((char*)sink, (char*)&this->type, 4, &count, 1);  // src: GUESS (medium) result of the slot call
-    *(int*)&sink->_absoluteCurrentPos += result;
-    return result;
+    NiStreamSaveBinary(*stream, this->type);
 }
 
 // sub_14157abf0  name: BSLightingShaderPropertyFloatController::BSLightingShaderPropertyFloatController  // src: LE_MAP (??0BSLightingShaderPropertyFloatController@@QAE@XZ, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever B))

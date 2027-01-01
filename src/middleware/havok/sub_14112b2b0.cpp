@@ -5,7 +5,7 @@
 
 extern "C" void hkpMoppCodeGenerator_dtor_2b050(hkpMoppCodeGenerator* self);  // 14112b050
 
-extern "C" hkpMoppCodeGenerator* sub_14112b2b0(hkpMoppCodeGenerator* self, unsigned flags) {
+extern "C" hkpMoppCodeGenerator* sub_14112b2b0(hkpMoppCodeGenerator* self, unsigned flags) throw(...) {
     hkpMoppCodeGenerator_dtor_2b050(self);  // ~hkpMoppCodeGenerator
     havok::FinishDelete(self, flags, 0x30);
     return self;

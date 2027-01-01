@@ -5,7 +5,7 @@
 
 extern "C" void hkpKeyframedRigidMotion_dtor_66fd0(hkpFixedRigidMotion* self);  // 140b66fd0: hkpKeyframedRigidMotion::~hkpKeyframedRigidMotion
 
-extern "C" hkpFixedRigidMotion* sub_140b4c4c0(hkpFixedRigidMotion* self, unsigned int flags) {
+extern "C" hkpFixedRigidMotion* sub_140b4c4c0(hkpFixedRigidMotion* self, unsigned flags) throw(...) {
     hkpKeyframedRigidMotion_dtor_66fd0(self);
     return havok::FreeDestroyed(self, flags);
 }

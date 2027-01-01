@@ -9,6 +9,7 @@
 #include "types/BSPSysStripUpdateModifier.h"
 #include <windows.h>
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiObject.h"
@@ -75,21 +76,15 @@ void BSPSysStripUpdateModifier::LoadBinary(NiStream* stream /* src: GUESS (high)
     SKD_FN(141002970);
     this->NiPSysModifier::LoadBinary(stream);
     this->order = 0x1F40;
-    NiBinaryStream* ioStream = stream->iStr;  // src: GUESS (medium) stream's binary I/O object
-    int count = 4;  // src: GUESS (medium) element size passed by pointer to the callee
-    int written = (*(int(__fastcall**)(char*, char*, int, int*, int))(&ioStream->_readFn))((char*)ioStream, (char*)&this->updateDeltaTime, 4, &count, 1);  // src: GUESS (low) I/O write through stream vtable slot
-    *(int*)&ioStream->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->updateDeltaTime);
     return;  // src: GUESS (low)
 }
 
 // sub_1410029f0  name: BSPSysStripUpdateModifier::SaveBinary  // src: LE_MAP (?SaveBinary@BSPSysStripUpdateModifier@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 void BSPSysStripUpdateModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(1410029f0);
-    int elemSize = 4;  // src: GUESS (low) (passed as the size argument of the write call)
     this->NiPSysModifier::SaveBinary(kStream);
-    NiBinaryStream* outStream = kStream->oStr;  // src: GUESS (medium) output stream; its vtbl is not in a header yet
-    int written = ((int (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, &this->updateDeltaTime, 4, &elemSize, 1);  // src: GUESS (medium)
-    *(int*)&outStream->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*kStream, this->updateDeltaTime);
     return;  // src: GUESS (low)
 }
 

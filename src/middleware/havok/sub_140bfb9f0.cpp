@@ -5,7 +5,7 @@
 
 extern "C" void hkaSplineCompressedAnimation_dtor_4d5b0(hkaSplineCompressedAnimation* self);  // 140c4d5b0: the destructor proper
 
-extern "C" hkaSplineCompressedAnimation* sub_140bfb9f0(hkaSplineCompressedAnimation* self, unsigned int flags) {
+extern "C" hkaSplineCompressedAnimation* sub_140bfb9f0(hkaSplineCompressedAnimation* self, unsigned flags) throw(...) {
     hkaSplineCompressedAnimation_dtor_4d5b0(self);
     return havok::FreeDestroyed(self, flags);
 }

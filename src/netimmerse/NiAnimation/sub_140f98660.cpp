@@ -1,5 +1,6 @@
 // name: NiControllerSequence::LoadBinary  // src: GUESS (confidence: low) (reads a 4-byte value into owner via stream vtable slot, then tail-calls a base loader on owner+8)
 // sub_140f98660: call obj->fn(obj, a1, 4, &v, 1), add result to obj->+8, tail-call sub_140ee4990(a2, a1+8).
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 
@@ -16,8 +17,7 @@ static_assert(sizeof(Struct_140f98660_owner) == 0x10, "Struct_140f98660_owner la
 struct Opaque_140f98660_owner;
 
 static __forceinline void ReadValue_140f98660(NiBinaryStream* stream, void* value) {
-    int readValue = 4;  // src: GUESS (low) -- passed by address as an out value
-    *(int*)&stream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))stream->_readFn)(stream, value, 4, &readValue, 1);
+    NiStreamLoadBinary(*stream, (unsigned int*)value, 1);
 }
 
 // body: MUDCRAB (unmapped/support/FreeFunction_f98660.cpp)

@@ -5,7 +5,7 @@
 
 extern "C" void hkBufferedStreamReader_dtor_ac380(hkBufferedStreamReader* self);  // 140aac380
 
-extern "C" hkBufferedStreamReader* sub_140aac840(hkBufferedStreamReader* self, unsigned flags) {
+extern "C" hkBufferedStreamReader* sub_140aac840(hkBufferedStreamReader* self, unsigned flags) throw(...) {
     hkBufferedStreamReader_dtor_ac380(self);  // ~hkBufferedStreamReader
     havok::FinishDelete(self, flags, 0x38);
     return self;

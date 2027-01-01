@@ -3,7 +3,7 @@
 #include "types/hkbIntEventPayload.h"
 #include "havok_object.h"
 
-extern "C" hkbIntEventPayload* sub_140ae3f10(hkbIntEventPayload* self, unsigned int flags) {
+extern "C" hkbIntEventPayload* sub_140ae3f10(hkbIntEventPayload* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

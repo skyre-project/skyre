@@ -16,6 +16,7 @@
 #include "types/NiRefObject.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkListShape.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include <windows.h>
 #include "types/NiExtraData.h"
@@ -561,9 +562,8 @@ long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
             ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->buffer);
         }
         unsigned writeCount = elemCount;
-        NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
         elemCount = 4;
-        *(int*)&out->_absoluteCurrentPos += (((int (*)(char*, unsigned int*, int, int*, int))out->_writeFn))((char*)out, &writeCount, 4, &elemCount, 1);
+        NiStreamSaveBinary(*stream, writeCount);
         for (unsigned i = 0; i < writeCount; ++i) {
             Struct_1410b47c0_child* child = (Struct_1410b47c0_child*)*(char**)(buf + 8LL * (int)i);  // src: GUESS (low)
             NiObject* linkObj;
@@ -715,40 +715,26 @@ unsigned int bhkListShape::LoadCInfo(NiStream* inStream /* src: GUESS (medium) *
     int startPos = stream0->tell();  // src: GUESS (medium)
     bhkSerializable* fieldBuf = (bhkSerializable*)this->CreateCinfo((bool*)&ioLen0);  // src: GUESS (low)
 
-    NiBinaryStream* streamBuf = inStream->iStr;  // src: GUESS (medium)
     ioLen1 = 4;
-    int bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, fieldBuf, 4, &ioLen1, 1);  // src: GUESS (medium)
+    NiStreamLoadBinary(*inStream, (unsigned int*)fieldBuf, 1);  // src: GUESS (medium)
     ioLen0 = 4;
-    *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = inStream->iStr;
-    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &ioLen1, 4, &ioLen0, 1);
+    NiStreamLoadBinary(*inStream, ioLen1);
     ioLen0 = 4;
-    *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = inStream->iStr;
-    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &firstWord, 4, &ioLen0, 1);
+    NiStreamLoadBinary(*inStream, firstWord);
     ioLen0 = 4;
-    *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = inStream->iStr;
-    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &secondWord, 4, &ioLen0, 1);
+    NiStreamLoadBinary(*inStream, secondWord);
     ioLen0 = 4;
-    *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = inStream->iStr;
-    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &ioLen1, 4, &ioLen0, 1);
+    NiStreamLoadBinary(*inStream, ioLen1);
     ioLen0 = 4;
-    *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = inStream->iStr;
-    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &firstWord, 4, &ioLen0, 1);
+    NiStreamLoadBinary(*inStream, firstWord);
     ioLen0 = 4;
-    *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = inStream->iStr;
-    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &secondWord, 4, &ioLen0, 1);
-    *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
+    NiStreamLoadBinary(*inStream, secondWord);
 
     NiBinaryStream* streamEnd = inStream->iStr;  // src: GUESS (low)
     return (int)streamEnd->tell() - startPos;

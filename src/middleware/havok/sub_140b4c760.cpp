@@ -3,7 +3,7 @@
 #include "types/hkpThinBoxMotion.h"
 #include "havok_object.h"
 
-extern "C" hkpThinBoxMotion* sub_140b4c760(hkpThinBoxMotion* self, unsigned int flags) {
+extern "C" hkpThinBoxMotion* sub_140b4c760(hkpThinBoxMotion* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

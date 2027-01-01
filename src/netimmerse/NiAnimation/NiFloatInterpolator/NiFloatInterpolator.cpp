@@ -10,6 +10,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/NiObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiFloatData.h"
 #include "types/NiStream.h"
@@ -171,9 +172,7 @@ void NiFloatInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) 
     SKD_FN(140f61440);
     NiKeyBasedInterpolator_SaveBinary();
     // stream->oStr (offset 0x2A0) is the output binary stream whose vfunc+0x18 does the write
-    NiBinaryStream* oStr = kStream->oStr;  // src: GUESS (medium)
-    int itemSize = 4;  // src: GUESS (low)
-    *(int*)&oStr->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->floatValue, 4, &itemSize, 1);
+    NiStreamSaveBinary(*kStream, this->floatValue);
     // tail call: stream vtbl slot 0x0C (SaveLinkID position) with the float data pointer
     return (void)(kStream->SaveLinkID((NiObject*)(*(__int64*)&this->floatData)));
 }

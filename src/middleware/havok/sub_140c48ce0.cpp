@@ -5,7 +5,7 @@
 
 extern "C" void hkxNodeSelectionSet_dtor_47ed0(hkxNodeSelectionSet* self);  // 140c47ed0: the destructor proper
 
-extern "C" hkxNodeSelectionSet* sub_140c48ce0(hkxNodeSelectionSet* self, unsigned int flags) {
+extern "C" hkxNodeSelectionSet* sub_140c48ce0(hkxNodeSelectionSet* self, unsigned flags) throw(...) {
     hkxNodeSelectionSet_dtor_47ed0(self);
     return havok::FreeDestroyed(self, flags);
 }

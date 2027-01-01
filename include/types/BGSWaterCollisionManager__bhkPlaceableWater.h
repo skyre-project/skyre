@@ -61,7 +61,7 @@ struct BGSWaterCollisionManager__bhkPlaceableWater {
     void* unk38;                              // 58
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSWaterCollisionManager__bhkPlaceableWater* Destruct_1402f9440(unsigned int flags /* src: GUESS (medium) */); // sub_1402f9440
+    __declspec(noinline) BGSWaterCollisionManager__bhkPlaceableWater* Destruct_1402f9440(unsigned flags /* src: GUESS (medium) */) noexcept; // sub_1402f9440
     SKD_METHOD void CastRayAndVisitHit(Opaque_140525e50_origin* origin /* src: GUESS (low) */, Struct_140525e50* ctx /* src: GUESS (low) */, void* visitor /* src: GUESS (medium) */); // sub_140525e50
     SKD_METHOD float GetWaterCollisionFloat();          // sub_140525f40
     SKD_METHOD void ProcessCollisionEntries();          // sub_140525fa0

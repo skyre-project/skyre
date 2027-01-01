@@ -2,6 +2,7 @@
 // Layout: types/NiPSysMeshUpdateModifier.h
 #include "mem_context.h"
 #include "types/Struct_140fa2320.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysMeshUpdateModifier.h"
@@ -332,11 +333,9 @@ bool NiPSysMeshUpdateModifier::RegisterStreamables(NiStream* kStream /* name src
 int NiPSysMeshUpdateModifier::SaveBinary_140fa1930(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa1930);
     this->NiPSysModifier::SaveBinary(stream);
-    NiBinaryStream* oStr = stream->oStr;
     unsigned int count = this->meshes.freeIdx;  // src: GUESS (medium) element count, passed by pointer to the counter fn
-    int elemSize = 4;  // src: GUESS (medium) element size, passed by pointer to the counter fn
-    int bytesWritten = ((int (*)(void*, unsigned int*, int, int*, int))(*(char**)&oStr->_writeFn))(oStr, &count, 4, &elemSize, 1);  // src: GUESS (low) byte count from counter fn
-    *(int*)&oStr->_absoluteCurrentPos += bytesWritten;
+    int bytesWritten;  // src: GUESS (medium) element size, passed by pointer to the counter fn
+    NiStreamSaveBinary(*stream, count);
     // dispatch each entry through SaveLinkID (vtbl slot 0x0C)
     for (unsigned int i = 0; i < count; i++) {  // src: GUESS (high) loop index
         NiObject* elem = *(NiObject**)((char*)(this->meshes.data) + 8 * (size_t)i);  // src: GUESS (medium) list entry

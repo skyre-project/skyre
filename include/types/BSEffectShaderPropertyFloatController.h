@@ -131,9 +131,9 @@ struct BSEffectShaderPropertyFloatController : public NiFloatInterpController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSEffectShaderPropertyFloatController* CreateClone(Opaque_14157bba0_ctx* kCloning /* name src: FO4_PDB */);           // sub_14157bba0
-    SKD_METHOD int LoadBinary_14157bcb0(NiStream* kStream /* name src: FO4_PDB */); // sub_14157bcb0
+    SKD_METHOD void LoadBinary_14157bcb0(NiStream* kStream /* name src: FO4_PDB */); // sub_14157bcb0
     SKD_METHOD void LinkObject(BSStream* kStream /* name src: FO4_PDB */);       // sub_14157bd10
-    SKD_METHOD int BSEffectShaderPropertyFloatController:: LoadBinary_14157bd80(NiStream* stream /* src: GUESS (medium) */); // sub_14157bd80
+    SKD_METHOD void LoadBinary_14157bd80(NiStream* stream /* src: GUESS (medium) */); // sub_14157bd80
     SKD_METHOD BSEffectShaderPropertyFloatController* Construct();           // sub_14157bea0
     SKD_METHOD void Update(float* time /* src: GUESS (high) */);           // sub_14157bed0
     SKD_METHOD char InterpTargetIsCorrectType(void* source /* src: GUESS (medium) */); // sub_14157c0a0

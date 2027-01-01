@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "types/BSShaderResourceManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSGeometry.h"
 #include "types/NiStream.h"
@@ -166,14 +167,8 @@ NiObject* BSDynamicLines::CreateClone(void* cloning /* src: GUESS (low) */) {
 void BSDynamicLines::LoadBinary(NiStream* nifStream /* src: GUESS (high) */) {
     SKD_FN(141571020);
     this->BSGeometry::LoadBinary(nifStream);
-    NiBinaryStream* binStream = nifStream->iStr;  // src: GUESS (medium) (iStr is the NiBinaryStream)
-    int readSize = 4;  // src: GUESS (low) (element size passed by pointer to the read)
-    int bytesRead = ((int (*)(void*, void*, int, int*, int))(*(char**)&binStream->_readFn))(binStream, &this->dynamicDataSize, 4, &readSize, 1);  // src: GUESS (medium)
-    readSize = 1;
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
-    NiBinaryStream* binStream2 = nifStream->iStr;  // src: GUESS (medium) (same stream, second read)
-    *(int*)&binStream2->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned int, int*, int))(*(char**)&binStream2->_readFn))(
-        binStream2, this->dynamicData, this->dynamicDataSize, &readSize, 1);
+    NiStreamLoadBinary(*nifStream, this->dynamicDataSize);  // src: GUESS (medium)
+    NiStreamLoadBinary(*nifStream, (unsigned char*)this->dynamicData, this->dynamicDataSize);
     BSShaderResourceManager* obj = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (low) (global whose vtbl slot 0x15 is called)
     long long result = ((long long (*)(void*, void*, void*, unsigned short, unsigned int))(*(BSShaderResourceManager_vtbl**)(obj))->vf15)(  // src: GUESS (low) (return value stored into rendererData)
         obj, nifStream, (void*)this->vertexDesc.desc, this->vertexCount,
@@ -188,11 +183,8 @@ void BSDynamicLines::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141571120);
     this->BSGeometry::SaveBinary(stream);
     // oStr at 0x2A0 is the output stream; its vtable slot 0x18 does the write
-    NiBinaryStream* obj = stream->oStr;  // src: GUESS (medium)
-    int sizeArg = 4;  // src: GUESS (low)
     // unk160 is the buffer passed to the stream write; only its address is used
-    int written = ((int (*)(void*, void*, unsigned int, int*, int))obj->_writeFn)(obj, &this->dynamicDataSize, 4u, &sizeArg, 1);  // src: GUESS (low)
-    *(int*)&obj->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, this->dynamicDataSize);
     return;  // src: GUESS (low)
 }
 

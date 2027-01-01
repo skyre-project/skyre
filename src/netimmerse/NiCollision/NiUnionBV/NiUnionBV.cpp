@@ -1,12 +1,13 @@
 // NiUnionBV: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiUnionBV.h
 #include "types/MemoryManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiBoundingVolume.h"
 #include "types/NiUnionBV.h"
 #include <windows.h>
-#include "ni_stream_read.h"
+#include "ni_stream_binary.h"
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
@@ -254,26 +255,22 @@ static_assert(sizeof(Struct_140f3e0f0_self) == 0x28, "Struct_140f3e0f0_self layo
 extern "C" char NiBoundingVolume_FindTriIntersect(float, const NiBoundingVolume*, const NiPoint3*, const NiPoint3*, const NiPoint3*, const NiPoint3*, const NiPoint3*, void*, NiPoint3*, char, NiPoint3*, NiPoint3*);
 
 // sub_140f3d4e0  name: NiUnionBV::SaveBinary  // src: FO4_PDB (NiUnionBV::SaveBinary, vtable sim 0.89)
-__int64 NiUnionBV::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
+void NiUnionBV::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f3d4e0);
     this->NiBoundingVolume::SaveBinary(stream);
-    NiBinaryStream* oStream = stream->oStr;  // src: GUESS (medium) output stream pointer
     int value = this->boundingVolume.freeIdx;  // src: GUESS (medium) child count written as a 4-byte field
-    int size = 4;  // src: GUESS (low) element size passed to the stream write
-    int written = ((int (*)(void*, int*, int, int*, int))oStream->_writeFn)(oStream, &value, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&oStream->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, value);
     unsigned int i = 0;  // src: GUESS (low)
-    __int64 returnValue = written;  // src: GUESS (low)
+    unsigned childCount = 0;  // src: GUESS (medium)
     if (this->boundingVolume.freeIdx) {
         do {
             char* child = *(char**)((char*)(this->boundingVolume.data) + 8 * (__int64)i);  // src: GUESS (medium) child object array
             if (child)
                 (*(void (**)(void*, void*))(*(char**)child + 8))(child, stream);
-            returnValue = this->boundingVolume.freeIdx;
+            childCount = this->boundingVolume.freeIdx;
             i = i + 1;
-        } while (i < (unsigned int)returnValue);
+        } while (i < childCount);
     }
-    return returnValue;  // src: GUESS (low)
 }
 
 // sub_140f3d580  name: NiUnionBV::NiUnionBV  // src: EXE (RTTI .?AVNiUnionBV@@ vtable vtbl_141a512e0 stored first; member NiTPrimitiveArray<NiBoundingVolume*> vtbl_141a512d0)
@@ -450,7 +447,7 @@ void NiUnionBV::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f3d390);
     NiBoundingVolume_LoadBinary();
     unsigned count;  // src: GUESS (high)
-    ni_stream::Read(*stream, count);
+    NiStreamLoadBinary(*stream, count);
     for (unsigned i = 0; i < count; ++i) {
         NiBoundingVolume* const volume = NiBoundingVolume_CreateFromStream(stream);
         if (volume && !Contains(this->boundingVolume, volume))

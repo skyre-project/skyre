@@ -6,6 +6,7 @@
 #include "types/bhkCharacterController.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_1410698f0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -15,10 +16,7 @@ struct Struct_1410698f0_tls {
 };
 static_assert(sizeof(Struct_1410698f0_tls) == 0x60, "Struct_1410698f0_tls layout");
 }
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" char DAT_141820b98[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace {
 // Struct_1410c7c20_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c7c20_a2 {
@@ -31,29 +29,11 @@ extern "C" void bhkCharacterController_SwitchState(void* a);
 
 // sub_1410698f0  name: bhkCharacterStateClimbing::~bhkCharacterStateClimbing  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterStateClimbing() override)
 // hkBaseObject scalar deleting dtor: set vtable, conditional free / TLS-manager release.
-bhkCharacterStateClimbing* bhkCharacterStateClimbing::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+bhkCharacterStateClimbing* bhkCharacterStateClimbing::DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410698f0);
-    try {
-        *(void**)this = hkBaseObject_vftable;
-        if ((flags & 1) == 0)
-            return this;  // src: GUESS (low)
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x10);
-            return this;  // src: GUESS (low)
-        }
-        unsigned short storedSize = this->memSizeAndFlags;  // src: GUESS (medium)
-        unsigned int allocSize;  // src: GUESS (medium)
-        if (storedSize == 0xFFFF)
-            allocSize = 0x10;
-        else
-            allocSize = storedSize;
-        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-        hkMemoryAllocator* manager = tls->heap;  // src: GUESS (low)
-        manager->blockFree(this, allocSize);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = hkBaseObject_vftable;
+    havok::FinishDelete(this, flags, 0x10);
+    return this;
 }
 
 // sub_1410c7c20  name: bhkCharacterStateClimbing::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of bhkCharacterState; the LE vtable of the class has the same number of slots and this function there)

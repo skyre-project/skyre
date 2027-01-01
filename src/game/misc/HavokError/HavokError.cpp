@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_1403fecb0_unk10_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -50,10 +51,8 @@ struct Alloc140aa66b0;
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, void* text);  // 140aa3a70
 extern "C" void hkMapBase_dtor();  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
-extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
 extern "C" char vtbl_141820b98[];
 extern "C" char vtbl_141866d98[];
-extern "C" uint32_t DAT_14325a844;
 namespace {
 
 typedef void (*DeallocFn)(__int64, uint32_t);
@@ -190,21 +189,11 @@ HavokError* HavokError::Construct_1403fdfb0() {
 
 // sub_1403fe3e0  name: HavokError::~HavokError  // src: FNV_XBOX_PDB (vtable slot 0x0 of HavokError, by order between named slots)
 // sub_1403fe3e0: HavokError scalar deleting destructor
-HavokError* HavokError::DeletingDtor(unsigned int flags /* src: GUESS (medium) (free flags bitmask) */) {
+HavokError* HavokError::DeletingDtor(unsigned flags /* src: GUESS (medium) (free flags bitmask) */) noexcept {
     SKD_FN(1403fe3e0);
     HavokError* self = this;
     ((HavokError_1403fe3e0*)self)->HavokError_1403fe3e0::~HavokError_1403fe3e0();
-    if (flags & 1) {
-        if (flags & 4) {
-            ((DeallocFn)crt_global_delete)((__int64)self, 0x138);
-        } else {
-            uint16_t sz = *(uint16_t*)&self->memSizeAndRefCount;  // src: GUESS (medium) (stored size; 0xFFFF means default)
-            uint32_t realSz = (sz == 0xFFFF) ? 0x138 : sz;  // src: GUESS (medium) (size to free)
-            hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (thread-local context)
-            hkMemoryAllocator* mem = tls->heap;  // src: GUESS (medium) (allocator object)
-            mem->blockFree(self, realSz);
-        }
-    }
+    havok::FinishDelete(this, flags, 0x138);
     return self;
 }
 

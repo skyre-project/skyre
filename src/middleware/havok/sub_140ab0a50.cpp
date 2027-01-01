@@ -5,7 +5,7 @@
 
 extern "C" void hkBaseObject_dtor_b0950(hkStatisticsCollector* self);  // 140ab0950
 
-extern "C" hkStatisticsCollector* sub_140ab0a50(hkStatisticsCollector* self, unsigned flags) {
+extern "C" hkStatisticsCollector* sub_140ab0a50(hkStatisticsCollector* self, unsigned flags) throw(...) {
     hkBaseObject_dtor_b0950(self);  // the destructor proper
     havok::FinishDelete(self, flags, 0x28);
     return self;

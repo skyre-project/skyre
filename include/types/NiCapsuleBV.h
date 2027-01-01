@@ -58,7 +58,7 @@ struct NiCapsuleBV : public NiBoundingVolume {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void LoadBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_140f38640
-    SKD_METHOD int SaveBinary(NiStream* stream /* src: GUESS (medium) */);           // sub_140f386f0
+    SKD_METHOD void SaveBinary(NiStream* stream /* src: GUESS (medium) */);           // sub_140f386f0
     SKD_METHOD NiCapsuleBV* Construct(float halfHeight /* src: GUESS (low) */, float radius /* src: GUESS (medium) */, unsigned int* minPt /* src: GUESS (low) */, unsigned int* maxPt /* src: GUESS (low) */);           // sub_140f387a0
     SKD_METHOD NiCapsuleBV* CreateCopy();               // sub_140f38a30
     SKD_METHOD bool operator==(char* other /* src: GUESS (medium) */); // sub_140f38b40

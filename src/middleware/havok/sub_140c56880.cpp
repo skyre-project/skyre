@@ -5,7 +5,7 @@
 
 extern "C" void hkpMeshShape_dtor_28fa0(hkpMeshShape* self);  // 140c28fa0: hkpMeshShape::~hkpMeshShape
 
-extern "C" hkpMeshShape* sub_140c56880(hkpMeshShape* self, unsigned int flags) {
+extern "C" hkpMeshShape* sub_140c56880(hkpMeshShape* self, unsigned flags) throw(...) {
     hkpMeshShape_dtor_28fa0(self);
     return havok::FreeDestroyed(self, flags);
 }

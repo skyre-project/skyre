@@ -522,7 +522,6 @@ __forceinline void ShareElements(clib::hkArrayOf<T>& array, const clib::hkArray&
 }
 }
 extern "C" void bhkCompressedMeshShapeData_dtor_a7d20(bhkCompressedMeshShapeData* self) throw(...);  // 1410a7d20
-extern "C" void crt_global_delete(void* block, unsigned int size) throw(...);  // 141177a80
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // module TLS +0x768

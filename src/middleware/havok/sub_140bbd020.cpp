@@ -5,7 +5,7 @@
 
 extern "C" void hkaAnimationBinding_dtor_bcf30(hkaAnimationBinding* self);  // 140bbcf30: the destructor proper
 
-extern "C" hkaAnimationBinding* sub_140bbd020(hkaAnimationBinding* self, unsigned int flags) {
+extern "C" hkaAnimationBinding* sub_140bbd020(hkaAnimationBinding* self, unsigned flags) throw(...) {
     hkaAnimationBinding_dtor_bcf30(self);
     return havok::FreeDestroyed(self, flags);
 }

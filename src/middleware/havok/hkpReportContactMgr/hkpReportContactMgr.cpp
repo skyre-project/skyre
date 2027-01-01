@@ -10,6 +10,7 @@
 #include "types/hkpReportContactMgr__Factory.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140b7ea80_toiEvent: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -304,9 +305,7 @@ struct Blk {
 };
 }
 extern "C" __int64 hkpReportContactMgr_ctor(void* a, void* b, void* c, void* d);  // 140b7e510
-extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141820b98[];
-extern "C" void crt_global_delete();  // 141177a80
 
 // sub_140b7e580  name: hkpReportContactMgr::addContactPointImpl  // src: HAVOK_SDK (vtable slot 0x3 of hkpReportContactMgr, declared by hkpContactMgr: std::uint16_t addContactPointImpl(hkpCdBody* a, hkpCdBody* b, hkpProcessCollisionInput* input, hkpProcessCollisionOutput* output, hkpGskCache* contactCache, hkContactPoint* cp))
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -549,20 +548,10 @@ __int64 hkpReportContactMgr::createContactMgr(char* collidableA /* src: GUESS (m
 
 // sub_140b7ebf0  name: hkpReportContactMgr::Factory::~Factory  // src: EXE (RTTI: slot 0 of hkpReportContactMgr::Factory's vtable, the deleting destructor)
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* hkpReportContactMgr::Destruct_140b7ebf0(char flags) {
+void* hkpReportContactMgr::Destruct_140b7ebf0(unsigned flags) {
     SKD_FN(140b7ebf0);
     hkpReportContactMgr__Factory* self = (hkpReportContactMgr__Factory*)this;
     *(void**)self = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(self, 0x18);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int bucketSize = (w == 0xFFFF) ? 0x18u : (unsigned int)w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, bucketSize);
+    havok::FinishDelete(this, flags, 0x18);
     return self;
 }

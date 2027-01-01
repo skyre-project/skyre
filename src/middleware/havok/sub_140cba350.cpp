@@ -5,7 +5,7 @@
 
 extern "C" void hkPlatformObjectWriter_Cache_dtor_b9e50(hkPlatformObjectWriter__Cache* self);  // 140cb9e50: hkPlatformObjectWriter::Cache::~Cache
 
-extern "C" hkPlatformObjectWriter__Cache* sub_140cba350(hkPlatformObjectWriter__Cache* self, unsigned int flags) {
+extern "C" hkPlatformObjectWriter__Cache* sub_140cba350(hkPlatformObjectWriter__Cache* self, unsigned flags) throw(...) {
     hkPlatformObjectWriter_Cache_dtor_b9e50(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -6,6 +6,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSOrderedNode.h"
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiNode.h"
 #include "types/NiStream.h"
@@ -74,10 +75,7 @@ unsigned int BSOrderedNode::LoadBinary_1415702b0(NiStream* stream) {
     SKD_FN(1415702b0);
     this->NiNode::LoadBinary(stream);
     NiBound_LoadBinary(&this->orderedBound, stream);
-    NiBinaryStream* iStrBase = stream->iStr;  // src: GUESS (low) binary stream object
-    int flag = 1;  // src: GUESS (low) in/out count argument
-    *(int*)&iStrBase->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))(iStrBase->_readFn))(
-        iStrBase, &this->useStaticBound, 1, &flag, 1);
+    NiStreamLoadBinary(*stream, this->useStaticBound);
     bool hasStaticBound = this->useStaticBound && this->orderedBound.radius != 0.0f;  // src: GUESS (medium) selects flag 0x2000
     unsigned int result = this->flags & 0xFFFFDFFFu;
     unsigned int newFlags = this->flags | 0x2000u;  // src: GUESS (low)
@@ -101,10 +99,7 @@ void BSOrderedNode::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(141570390);
     this->NiNode::SaveBinary(kStream);
     NiBound_SaveBinary(&this->orderedBound, kStream);
-    NiBinaryStream* oStr = kStream->oStr;  // the stream's output NiBinaryStream
-    int one = 1;  // count argument passed by address (src: GUESS (low))
-    int result = ((Fn18)oStr->_writeFn)((char*)oStr, (char*)&this->useStaticBound, 1, &one, 1);  // src: GUESS (low)
-    *(int*)&oStr->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*kStream, this->useStaticBound);
     return;
 }
 

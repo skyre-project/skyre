@@ -7,6 +7,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_14108f110_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -18,9 +19,7 @@ static_assert(sizeof(Struct_14108f110_DAT_1420bce08) == 0x28, "Struct_14108f110_
 }
 
 extern "C" __int64 hkpAabbPhantom_dtor_4e440(char* self);  // 140b4e440
-extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
 extern "C" void* DAT_1420bce08;
-extern "C" unsigned int DAT_14325a844;
 
 namespace {
 struct BaseGuard {
@@ -30,7 +29,7 @@ struct BaseGuard {
 };
 }
 
-extern "C" void* sub_14108f110(hkAvoidBox* self /* src: GUESS (medium) */, unsigned int freeFlags /* src: GUESS (medium) */) {
+extern "C" void* sub_14108f110(hkAvoidBox* self /* src: GUESS (medium) */, unsigned freeFlags /* src: GUESS (medium) */) noexcept {
     {
         BaseGuard base(((char*)self));
         volatile long* refObj = (volatile long*)(void*)self->unk148;
@@ -48,16 +47,6 @@ extern "C" void* sub_14108f110(hkAvoidBox* self /* src: GUESS (medium) */, unsig
         *(int*)&self->areaCapacityAndFlags = 0x80000000;
     }
 
-    if (freeFlags & 1) {
-        if (freeFlags & 4) {
-            ((void (*)(void*, unsigned int))(uintptr_t)crt_global_delete)(self, 0x1F0);
-        } else {
-            uint16_t memSize = self->memSizeAndFlags;
-            unsigned int sz = (memSize == 0xFFFF) ? 0x1F0 : memSize;
-            hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            hkMemoryAllocator* alloc = tls->heap;
-            alloc->blockFree(self, sz);
-        }
-    }
+    havok::FinishDelete(self, freeFlags, 0x1f0);
     return self;
 }

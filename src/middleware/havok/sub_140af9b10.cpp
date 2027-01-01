@@ -5,7 +5,7 @@
 
 extern "C" void hkbAnimationBindingWithTriggers_dtor_f9970(hkbAnimationBindingWithTriggers* self);  // 140af9970
 
-extern "C" hkbAnimationBindingWithTriggers* sub_140af9b10(hkbAnimationBindingWithTriggers* self, unsigned flags) {
+extern "C" hkbAnimationBindingWithTriggers* sub_140af9b10(hkbAnimationBindingWithTriggers* self, unsigned flags) throw(...) {
     hkbAnimationBindingWithTriggers_dtor_f9970(self);  // ~hkbAnimationBindingWithTriggers
     havok::FinishDelete(self, flags, 0x28);
     return self;

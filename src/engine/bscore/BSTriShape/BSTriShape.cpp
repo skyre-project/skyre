@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "types/IRendererResourceManager.h"
 #include "types/BSGeometryRendererData.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/BSGeometry.h"
@@ -127,19 +128,10 @@ NiObject* BSTriShape::CreateClone(void* cloningProcess /* src: GUESS (medium) */
 unsigned long long BSTriShape::LoadBinary_140ef1c30(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140ef1c30);
     this->BSGeometry::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int ioSize = 2;  // src: GUESS (low)
-    int readTriCount = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->triangleCount, 2, &ioSize, 1);  // src: GUESS (low)
-    ioSize = 2;
-    *(int*)&binStream->_absoluteCurrentPos += readTriCount;
-    binStream = stream->iStr;
-    int readVertCount = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->vertexCount, 2, &ioSize, 1);  // src: GUESS (low)
-    ioSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += readVertCount;
-    binStream = stream->iStr;
+    NiStreamLoadBinary(*stream, this->triangleCount);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->vertexCount);  // src: GUESS (low)
     int hasVertexData = 0;  // src: GUESS (low)
-    int readFlag = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &hasVertexData, 4, &ioSize, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += readFlag;
+    NiStreamLoadBinary(*stream, hasVertexData);
     unsigned long long rendererResult;  // src: GUESS (low)
     if (hasVertexData) {
         unsigned short vertCount = this->vertexCount;  // src: GUESS (medium)
@@ -155,11 +147,8 @@ unsigned long long BSTriShape::LoadBinary_140ef1c30(NiStream* stream /* src: GUE
         rendererResult = 0;
     }
     *(unsigned long long*)&this->rendererData = rendererResult;
-    binStream = stream->iStr;
-    ioSize = 4;
     unsigned dataSize;  // src: GUESS (medium)
-    int readSize4 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &dataSize, 4, &ioSize, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += readSize4;
+    NiStreamLoadBinary(*stream, dataSize);
     unsigned long long result = dataSize;
     if (dataSize) {
         unsigned allocCount = dataSize + 2;  // src: GUESS (low)
@@ -168,10 +157,7 @@ unsigned long long BSTriShape::LoadBinary_140ef1c30(NiStream* stream /* src: GUE
         u64 allocSize = mulHi ? ~0ull : mulLo;  // src: GUESS (low)
         Struct_140ef1c30_buf* buf = (Struct_140ef1c30_buf*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
         this->particleDataBlock = buf;
-        binStream = stream->iStr;
-        ioSize = 2;
-        int readBytes2 = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &buf->particleData, 2 * dataSize, &ioSize, 1);  // src: GUESS (low)
-        *(int*)&binStream->_absoluteCurrentPos += readBytes2;
+        NiStreamLoadBinary(*stream, (unsigned short*)&buf->particleData, dataSize);
         void* dataPtr = this->particleDataBlock;  // src: GUESS (low)
         *(int*)dataPtr = 1;
         result = (unsigned long long)dataPtr;

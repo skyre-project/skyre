@@ -5,6 +5,7 @@
 #include "types/NiTimeController.h"
 #include "types/bhkBlendController.h"
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include <windows.h>
 #include "types/NiBinaryStream.h"
@@ -74,9 +75,8 @@ void bhkBlendController::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     this->NiTimeController::LoadBinary(stream);
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) (stream's input stream field)
     unsigned recordCount = 0;  // src: GUESS (medium) (out count for first read)
-    int recordCountSize = 4;  // src: GUESS (medium) (in/out size for first read)
-    int readResult = (*(int (**)(void*, unsigned*, unsigned, int*, int))(&binStream->_readFn))(binStream, &recordCount, 4u, &recordCountSize, 1);  // src: GUESS (medium) (return value of the read)
-    *(int*)&binStream->_absoluteCurrentPos += readResult;
+    int readResult;  // src: GUESS (medium) (in/out size for first read)
+    NiStreamLoadBinary(*stream, recordCount);
     for (unsigned recordIndex = 0; recordIndex < recordCount; ++recordIndex) {  // src: GUESS (medium) (record loop index)
         binStream = stream->iStr;
         char recordBuf[64];  // src: GUESS (low) (scratch for a 12-byte record)
@@ -91,12 +91,9 @@ void bhkBlendController::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 void bhkBlendController::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410c1650);
     this->NiTimeController::SaveBinary(stream);
-    NiBinaryStream* outStream = stream->oStr;  // src: GUESS (medium) (the oStr field of the stream)
     int zero = 0;  // src: GUESS (medium) (buffer argument, value 0)
-    int four = 4;  // src: GUESS (medium) (count argument, value 4)
     // write callback is stored in the stream object at _writeFn
-    int written = ((int (*)(void*, int*, int, int*, int))outStream->_writeFn)(outStream, &zero, 4, &four, 1);  // src: GUESS (medium) (return value of the stream call)
-    *(int*)&outStream->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, zero);
     return;  // src: GUESS (low)
 }
 

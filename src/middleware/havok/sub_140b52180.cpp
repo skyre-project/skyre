@@ -5,7 +5,7 @@
 
 extern "C" void hkpLinearParametricCurve_dtor_517f0(hkpLinearParametricCurve* self);  // 140b517f0
 
-extern "C" hkpLinearParametricCurve* sub_140b52180(hkpLinearParametricCurve* self, unsigned flags) {
+extern "C" hkpLinearParametricCurve* sub_140b52180(hkpLinearParametricCurve* self, unsigned flags) throw(...) {
     hkpLinearParametricCurve_dtor_517f0(self);  // the destructor proper
     havok::FinishDelete(self, flags, 0x50);
     return self;

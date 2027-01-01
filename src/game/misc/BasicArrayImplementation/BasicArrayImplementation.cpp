@@ -10,6 +10,7 @@
 #include <string.h>
 #include "types/RealArrayImplementation.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c636e0_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -49,11 +50,8 @@ struct Struct_140c636e0_data {
 };
 static_assert(sizeof(Struct_140c636e0_data) == 0x10, "Struct_140c636e0_data layout");
 }
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" char DAT_141a17908[];
 extern "C" char DAT_141a173a0[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" char DAT_141a17dc8[];
 extern "C" char DAT_141a183b8[];
 extern "C" char DAT_141a18158[];
@@ -71,7 +69,7 @@ struct ArrData_140c63750 {
 
 // sub_140c5dbb0  name: BasicArrayImplementation<unsigned char,1>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkDataRefCounted; the LE vtable of the class has the same number of slots and this function there; 19 of 19 other sourced functions in this slot have the name)
 // Dtor for BasicArray<u8> -> hkDataRefCounted: release buffer, then free self (direct or via TLS memory manager).
-BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_UChar(unsigned int flags /* src: GUESS (medium) */) {
+BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_UChar(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dbb0);
     *(void**)this = BasicArrayImplementation_char_1_vftable;
     void* allocator = this->allocator;  // src: GUESS (medium) (vtable call target for buffer free)
@@ -83,26 +81,12 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_UChar(unsigned 
     this->elements = 0;
     this->capacityAndFlags = 0x80000000;
     *(void**)this = hkDataRefCounted_vftable;
-    if ((flags & 1) == 0)
-        return this;  // src: GUESS (low)
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x28);
-        return this;  // src: GUESS (low)
-    }
-    unsigned short sizeField = this->memSizeAndFlags;  // src: GUESS (low) (0xFFFF means default 0x28 block size)
-    unsigned int allocSize;  // src: GUESS (medium) (block size to return to the pool)
-    if (sizeField == 0xFFFF)
-        allocSize = 0x28;
-    else
-        allocSize = sizeField;
-    hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (per-thread context)
-    hkMemoryAllocator* memMgr = tlsData->heap;  // src: GUESS (medium) (memory manager from TLS context)
-    memMgr->blockFree(this, allocSize);
-    return this;  // src: GUESS (low)
+    havok::FinishDelete(this, flags, 0x28);
+    return this;
 }
 
 // sub_140c5dc70  name: BasicArrayImplementation<float,3>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkDataRefCounted; the LE vtable of the class has the same number of slots and this function there; 19 of 19 other sourced functions in this slot have the name)
-BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_float(unsigned int flags /* src: GUESS (medium) */) {
+BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_float(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dc70);
     (*(void**)(this)) = BasicArrayImplementation_float_3_vftable;
     void* data = this->allocator;  // src: GUESS (medium)
@@ -113,22 +97,13 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_float(unsigned 
     this->elements = 0;
     this->capacityAndFlags = 0x80000000;
     (*(void**)(this)) = hkDataRefCounted_vftable;
-    if ((flags & 1) == 0)
-        return this;  // src: GUESS (low)
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x28);
-        return this;  // src: GUESS (low)
-    }
-    unsigned short sizeField = this->memSizeAndFlags;  // src: GUESS (low)
-    unsigned int allocSize = (sizeField == 0xFFFF) ? 0x28u : (unsigned int)sizeField;  // src: GUESS (low)
-    Struct_140c5dbb0_tlsData* manager = (Struct_140c5dbb0_tlsData*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (low)
-    (*(void (**)(void*, void*, unsigned int))(*(char**)manager->tlsAllocator + 0x10))(manager->tlsAllocator, this, allocSize);
-    return this;  // src: GUESS (low)
+    havok::FinishDelete(this, flags, 0x28);
+    return this;
 }
 
 // sub_140c5dd40  name: BasicArrayImplementation<char *,10>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkDataRefCounted; 19 of 19 other sourced functions in this slot have the name)
 // sub_140c5dd40: hkArray-style teardown; frees buffer via allocator, flag-driven self-free.
-BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_char(unsigned int flags /* src: GUESS (medium) */) {
+BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_char(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dd40);
     (*(void**)this) = BasicArrayImplementation_char_Ptr_10_vftable;
     void* allocator = this->allocator;  // src: GUESS (medium) allocator interface at +0x20
@@ -142,24 +117,13 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_char(unsigned i
     this->elements = 0;
     this->capacityAndFlags = 0x80000000u;
     (*(void**)this) = hkDataRefCounted_vftable;
-    if ((flags & 1) == 0)
-        return this;  // src: GUESS (low)
-    if ((flags & 4) != 0) {
-        // flag 4: free via the fixed-size path (0x28-byte object)
-        crt_global_delete(this, 0x28);
-        return this;  // src: GUESS (low)
-    }
-    unsigned short sizeField = this->memSizeAndFlags;  // src: GUESS (low) raw size word at +0x08
-    unsigned int size = (sizeField == 0xFFFF) ? 0x28u : (unsigned int)sizeField;  // src: GUESS (medium) 0xFFFF means default 0x28
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) thread-local context block
-    hkMemoryAllocator* alloc = tls->heap;  // src: GUESS (medium) allocator from thread context +0x58
-    alloc->blockFree(this, size);
-    return this;  // src: GUESS (low)
+    havok::FinishDelete(this, flags, 0x28);
+    return this;
 }
 
 // sub_140c5de10  name: BasicArrayImplementation<hkDataObjectImpl *,8>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkDataRefCounted; 19 of 19 other sourced functions in this slot have the name)
 // sub_140c5de10: hkArray-style ref-counted array dtor (free buffer, optional delete via sub_141177a80 or TLS allocator).
-BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_hkDataObjectImpl(unsigned int flags /* src: GUESS (medium) */) {
+BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_hkDataObjectImpl(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5de10);
     (*(void**)this) = BasicArrayImplementation_hkDataObjectImpl_Ptr_8_vftable;
     void* allocator = this->allocator;  // src: GUESS (medium) allocator stored at +0x20
@@ -172,22 +136,8 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_hkDataObjectImp
     this->elements = 0;
     this->capacityAndFlags = 0x80000000;
     (*(void**)this) = hkDataRefCounted_vftable;
-    if ((flags & 1) == 0)
-        return this;  // src: GUESS (low)
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x28);
-        return this;  // src: GUESS (low)
-    }
-    unsigned short sizeField = this->memSizeAndFlags;  // src: GUESS (low) 0xFFFF means default size
-    unsigned int freeSize;  // src: GUESS (medium) size passed to the allocator
-    if (sizeField == 0xFFFF)
-        freeSize = 0x28;
-    else
-        freeSize = sizeField;
-    Struct_140c5dbb0_tlsData* tls = (Struct_140c5dbb0_tlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) thread-local context
-    void* tlsAllocator = tls->tlsAllocator;  // src: GUESS (medium) TLS allocator at +0x58
-    ((hkMemoryAllocator*)tlsAllocator)->blockFree(this, freeSize);
-    return this;  // src: GUESS (low)
+    havok::FinishDelete(this, flags, 0x28);
+    return this;
 }
 
 // sub_140c63600  name: BasicArrayImplementation<unsigned char,1>::setSize  // src: LE_MAP (?setSize@?$BasicArrayImplementation@E$00@@UAEXH@Z, matched by vtable slot 0x4 of ?$BasicArrayImplementation@E$00 +1 more)

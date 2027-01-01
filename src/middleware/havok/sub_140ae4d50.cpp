@@ -5,23 +5,12 @@
 #include "types/hkbRealEventPayload.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkbRealEventPayload* sub_140ae4d50(hkbRealEventPayload* self, char flags) {
+extern "C" hkbRealEventPayload* sub_140ae4d50(hkbRealEventPayload* self, unsigned flags) throw(...) {
     *(void**)self = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(self, 0x18);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int sz = (w == 0xFFFF) ? 0x18u : (unsigned int)w;
-    hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, sz);
+    havok::FinishDelete(self, flags, 0x18);
     return self;
 }

@@ -11,6 +11,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiUpdateData.h"
 #include "types/NiCollisionObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSFlattenedBoneTree.h"
 #include "types/PerformOpFunc.h"
@@ -582,16 +583,13 @@ void NiNode::SaveBinary(NiStream* stream) {
     selfBytes->NiAVObject::SaveBinary(stream);
     NiBinaryStream* oStr = stream->oStr;  // src: GUESS (medium) (output stream at +0x2A0)
     unsigned childCount = this->children.freeIdx;  // src: GUESS (high) (u16 child count at +0x122)
-    int byteCount = 4;  // src: GUESS (medium) (size of the u32 written)
-    *(int*)&oStr->_absoluteCurrentPos += (((IoFn)oStr->_writeFn))(oStr, &childCount, 4, &byteCount, 1);
+    NiStreamSaveBinary(*stream, childCount);
     // vtbl slot 0x60 / 8 = 0x0C is NiStream::SaveLinkID
     for (unsigned long long childIndex = 0; (unsigned)childIndex < childCount; childIndex = (unsigned)(childIndex + 1))  // src: GUESS (high) (loop index over children)
         stream->SaveLinkID((NiObject*)((void**)this->children.data)[childIndex]);
     oStr = stream->oStr;
     int zeroTrailer = 0;  // src: GUESS (medium) (trailing 0 u32 terminator)
-    byteCount = 4;
-    int written = (((IoFn)oStr->_writeFn))(oStr, &zeroTrailer, 4, &byteCount, 1);  // src: GUESS (medium) (bytes written)
-    *(int*)&oStr->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, zeroTrailer);
 }
 
 // sub_140ee17b0  name: NiNode::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

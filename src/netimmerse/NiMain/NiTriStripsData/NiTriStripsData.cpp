@@ -2,6 +2,7 @@
 // Layout: types/NiTriStripsData.h
 #include "mem_context.h"
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiTriBasedGeomData.h"
@@ -71,13 +72,9 @@ struct MemoryManager;
 void NiTriStripsData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f18540);
     NiTriStripsData* self = this;
-    int flagWord = 2;  // src: GUESS (low)
-    int ioSize;  // src: GUESS (low)
+    unsigned char hasStripLists;  // src: GUESS (high)
     this->NiTriBasedGeomData::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low)
-    flagWord = 2;
-    int bytesRead = (((VFive)binStream->_readFn))(binStream, &self->strips, 2, &flagWord, 1);  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*stream, self->strips);
     if (this->strips) {
         Opaque_140f18540_allocator* allocator = (Opaque_140f18540_allocator*)self->GetGroup();  // src: GUESS (medium)
         unsigned short stripCount = this->strips;  // src: GUESS (medium)
@@ -91,16 +88,9 @@ void NiTriStripsData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
             stripLengths = (char*)crt_NiMalloc(2LL * stripCount);
         }
         this->pusStripLengths = stripLengths;
-        NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (low)
-        int readSize = 2 * (int)this->strips;  // src: GUESS (low)
-        ioSize = 2;
-        int readResult1 = (((VFive)binStream2->_readFn))(binStream2, stripLengths, readSize, &ioSize, 1);  // src: GUESS (low)
-        ioSize = 1;
-        *(int*)&binStream2->_absoluteCurrentPos += readResult1;
-        NiBinaryStream* binStream3 = stream->iStr;  // src: GUESS (low)
-        bytesRead = (((VFive)binStream3->_readFn))(binStream3, &flagWord, 1, &ioSize, 1);
-        *(int*)&binStream3->_absoluteCurrentPos += bytesRead;
-        if ((unsigned char)flagWord) {
+        NiStreamLoadBinary(*stream, (unsigned short*)stripLengths, this->strips);
+        NiStreamLoadBinary(*stream, hasStripLists);
+        if (hasStripLists) {
             unsigned short totalCount = this->triangles + (unsigned short)(this->strips * 2);  // src: GUESS (low)
             unsigned int totalBytes = 2u * totalCount;  // src: GUESS (low)
             char* stripLists;  // src: GUESS (medium)
@@ -113,10 +103,7 @@ void NiTriStripsData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
                 stripLists = (char*)crt_NiMalloc(2LL * totalCount);
             }
             this->pusStripLists = stripLists;
-            NiBinaryStream* binStream4 = stream->iStr;  // src: GUESS (low)
-            ioSize = 2;
-            bytesRead = (((VFive)binStream4->_readFn))(binStream4, stripLists, totalBytes, &ioSize, 1);
-            *(int*)&binStream4->_absoluteCurrentPos += bytesRead;
+            NiStreamLoadBinary(*stream, (unsigned short*)stripLists, totalCount);
         }
     }
     return;  // src: GUESS (low)
@@ -128,9 +115,7 @@ int NiTriStripsData::SaveBinary_140f18700(NiStream* stream /* src: GUESS (low) *
     SKD_FN(140f18700);
     NiStream* ctx = stream;  // src: GUESS (medium)
     this->NiTriBasedGeomData::SaveBinary(stream);
-    NiBinaryStream* writer = ctx->oStr;  // src: GUESS (low)
-    int headerElemSize = 2;  // src: GUESS (low)
-    *(int*)&writer->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, void*, int))writer->_writeFn))(writer, &this->strips, 2u, &headerElemSize, 1);
+    NiStreamSaveBinary(*ctx, this->strips);
     int count = this->strips;  // src: GUESS (medium)
     int result = count;  // src: GUESS (low)
     if ((unsigned short)result) {
@@ -140,10 +125,8 @@ int NiTriStripsData::SaveBinary_140f18700(NiStream* stream /* src: GUESS (low) *
         int lengthsWritten = (((int (*)(void*, void*, unsigned int, void*, int))lengthWriter->_writeFn))(lengthWriter, lengths, 2u * (unsigned short)result, &elemSize, 1);  // src: GUESS (low)
         elemSize = 1;
         *(int*)&lengthWriter->_absoluteCurrentPos += lengthsWritten;
-        NiBinaryStream* flagWriter = ctx->oStr;  // src: GUESS (low)
         bool flag = this->pusStripLists != 0;  // src: GUESS (medium)
-        result = (((int (*)(void*, void*, unsigned int, void*, int))flagWriter->_writeFn))(flagWriter, &flag, 1u, &elemSize, 1);
-        *(int*)&flagWriter->_absoluteCurrentPos += result;
+        NiStreamSaveBinary(*ctx, flag);
         if (flag) {
             NiBinaryStream* listWriter = ctx->oStr;  // src: GUESS (low)
             Opaque_140f18700_lists* lists = (Opaque_140f18700_lists*)(this->pusStripLists);  // src: GUESS (medium)

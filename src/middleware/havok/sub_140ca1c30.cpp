@@ -5,7 +5,7 @@
 
 extern "C" void hkpArrayAction_dtor_a1b20(hkpArrayAction* self);  // 140ca1b20: hkpArrayAction::~hkpArrayAction
 
-extern "C" hkpArrayAction* sub_140ca1c30(hkpArrayAction* self, unsigned int flags) {
+extern "C" hkpArrayAction* sub_140ca1c30(hkpArrayAction* self, unsigned flags) throw(...) {
     hkpArrayAction_dtor_a1b20(self);
     return havok::FreeDestroyed(self, flags);
 }

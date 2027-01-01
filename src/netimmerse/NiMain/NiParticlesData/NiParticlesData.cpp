@@ -1,7 +1,7 @@
 // NiParticlesData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiParticlesData.h
 #include "mem_context.h"
-#include "ni_stream_read.h"
+#include "ni_stream_binary.h"
 #include "types/NiPoint3.h"
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
@@ -93,12 +93,12 @@ const unsigned int kFirstWithoutValues = 19;  // version of the file
 template <class T>
 __forceinline void Skip(NiStream& file) {
     T value;
-    ni_stream::Read(file, value);
+    NiStreamLoadBinary(file, value);
 }
 
 __forceinline bool ReadBool(NiStream& file) {
     char value;
-    ni_stream::Read(file, value);
+    NiStreamLoadBinary(file, value);
     return value != 0;
 }
 
@@ -154,9 +154,9 @@ void NiParticlesData::LoadBinary(NiStream* stream /* src: COMMONLIB */) {
     const bool hasValues = file.header.version < kFirstWithoutValues;
     NiObject_LoadBinary((char*)this, (char*)stream);
     int groupID;
-    ni_stream::Read(file, groupID);
+    NiStreamLoadBinary(file, groupID);
     NiStream_GetGroupFromID((char*)stream, groupID);
-    ni_stream::Read(file, this->maxNumVertices);
+    NiStreamLoadBinary(file, this->maxNumVertices);
     const unsigned short& count = this->maxNumVertices;
 
     // The positions, normals and colors of the vertices: only whether there are colors matters.
@@ -175,10 +175,10 @@ void NiParticlesData::LoadBinary(NiStream* stream /* src: COMMONLIB */) {
 
     this->radii = crt_NiMalloc(sizeof(float) * count);
     if (ReadBool(file) && hasValues)
-        ni_stream::ReadArray(file, (float*)this->radii, count);
+        NiStreamLoadBinary(file, (float*)this->radii, count);
     else
         FillWithOnes((float*&)this->radii, count);
-    ni_stream::Read(file, this->active);
+    NiStreamLoadBinary(file, this->active);
     Skip<bool>(file);
     this->sizes = crt_NiMalloc(sizeof(float) * count);
     FillWithOnes((float*&)this->sizes, count);
@@ -186,7 +186,7 @@ void NiParticlesData::LoadBinary(NiStream* stream /* src: COMMONLIB */) {
     LoadRotations(this, file);
     if (ReadBool(file)) {
         this->rotationAngles = crt_NiMalloc(sizeof(float) * count);
-        for (unsigned short i = 0; hasValues && i < count; ++i) ni_stream::Read(file, ((float*)this->rotationAngles)[i]);
+        for (unsigned short i = 0; hasValues && i < count; ++i) NiStreamLoadBinary(file, ((float*)this->rotationAngles)[i]);
     }
     if (ReadBool(file)) {
         this->rotationAxes = NewPoints(count);
@@ -196,19 +196,19 @@ void NiParticlesData::LoadBinary(NiStream* stream /* src: COMMONLIB */) {
         this->textureIndices = crt_NiMalloc(count);
         crt_memset(this->textureIndices, 0, count);
     }
-    ni_stream::Read(file, this->subTextureOffsetsCount);
+    NiStreamLoadBinary(file, this->subTextureOffsetsCount);
     if (this->subTextureOffsetsCount) {
         this->subtextureOffsets = (NiColorA*)crt_NiMalloc(sizeof(clib::NiColorA) * this->subTextureOffsetsCount);
         for (unsigned short i = 0; i < this->subTextureOffsetsCount; ++i) NiColorA_LoadBinary_f31c0((char*)&((clib::NiColorA*)this->subtextureOffsets)[i], stream);
     }
 
-    ni_stream::Read(file, this->aspectRatio);
+    NiStreamLoadBinary(file, this->aspectRatio);
     unsigned char* const flags = (unsigned char*)&this->velocityAlignStretchFlags;
-    ni_stream::Read(file, flags[0]);
-    ni_stream::Read(file, flags[1]);
-    ni_stream::Read(file, this->speedToAspectAspect2);
-    ni_stream::Read(file, this->speedToAspectAspect1);
-    ni_stream::Read(file, this->speedToAspectSpeed2);
+    NiStreamLoadBinary(file, flags[0]);
+    NiStreamLoadBinary(file, flags[1]);
+    NiStreamLoadBinary(file, this->speedToAspectAspect2);
+    NiStreamLoadBinary(file, this->speedToAspectAspect1);
+    NiStreamLoadBinary(file, this->speedToAspectSpeed2);
 }
 
 // sub_140f14060  name: NiParticlesData::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)

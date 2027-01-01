@@ -9,20 +9,18 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 // Opaque_140c63ad0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c63ad0_key;
 
 extern "C" char DAT_141a17c98[];
 extern "C" char DAT_141a173a0[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" char DAT_141a17b68[];
 
 // sub_140c5dee0  name: ArrayOfTuplesImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GArrayOfTuplesImplementation@@UAEPAXI@Z, matched by vtable slot 0x0 of ArrayOfTuplesImplementation)
 // sub_140c5dee0: ArrayOfTuplesImplementation teardown (release refs at +0x10/+0x20, then free/TLS-dealloc per a2 flags)
-ArrayOfTuplesImplementation* ArrayOfTuplesImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+ArrayOfTuplesImplementation* ArrayOfTuplesImplementation::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dee0);
     (*(void**)this) = ArrayOfTuplesImplementation_vftable;
     ArrayOfTuplesImplementation* refObj = (ArrayOfTuplesImplementation*)this->impl;  // src: GUESS (medium) -- refcounted object at +0x10
@@ -36,21 +34,7 @@ ArrayOfTuplesImplementation* ArrayOfTuplesImplementation::DeletingDtor(unsigned 
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
     (*(void**)this) = hkDataRefCounted_vftable;
-    if ((flags & 1) == 0)
-        return this;
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x28);
-        return this;
-    }
-    uint16_t storedSize = this->memSize;  // src: GUESS (medium) -- allocation size stored in the object
-    unsigned int allocSize;  // src: GUESS (medium) -- allocation size: 0x28 when the stored size is 0xFFFF, else the stored size
-    if (storedSize == 0xFFFF)
-        allocSize = 0x28;
-    else
-        allocSize = storedSize;
-    hkMemoryRouter* tlsBlock = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) -- per-thread context block
-    hkMemoryAllocator* memoryManager = tlsBlock->heap;  // src: GUESS (low) -- memory manager pointer from the TLS block
-    memoryManager->blockFree(this, allocSize);
+    havok::FinishDelete(this, flags, 0x28);
     return this;
 }
 

@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 namespace {
 // Struct_1410c88b0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c88b0_a2 {
@@ -50,8 +51,6 @@ struct StackParam {
 namespace {
 }
 extern "C" char DAT_141820b98[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_1410c88b0  name: bhkCharacterStateSwimming::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of bhkCharacterState; the LE vtable of the class has the same number of slots and this function there)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -146,23 +145,10 @@ done:
 }
 
 // sub_1410c8b50  name: bhkCharacterStateSwimming::~bhkCharacterStateSwimming  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterStateSwimming() override)
-__int64 bhkCharacterStateSwimming::Destruct_1410c8b50(char flags /* src: GUESS (medium) */) {
+__int64 bhkCharacterStateSwimming::Destruct_1410c8b50(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410c8b50);
     bhkCharacterStateSwimming* self /* src: GUESS (high) */ = this;
-    try {
-        self->unk00 = hkBaseObject_vftable;
-        if ((flags & 1) == 0)
-            return (__int64)self;
-        if ((flags & 4) == 0) {
-            unsigned short capacity = self->unk08;  // src: GUESS (low)
-            unsigned int allocSize = (capacity == 0xFFFF) ? 0x10u : (unsigned int)capacity;  // src: GUESS (low)
-            __int64 allocator = *((__int64*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0xB);  // src: GUESS (low)
-            (*(void (**)(__int64, __int64, unsigned int))(*(__int64*)allocator + 0x10))(allocator, (__int64)self, allocSize);
-            return (__int64)self;
-        }
-        crt_global_delete(self, 0x10);
-        return (__int64)self;
-    } catch (...) {
-        throw;
-    }
+    self->unk00 = hkBaseObject_vftable;
+    havok::FinishDelete(this, flags, 0x10);
+    return (__int64)self;
 }

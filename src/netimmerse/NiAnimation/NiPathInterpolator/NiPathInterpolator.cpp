@@ -2,6 +2,7 @@
 // Layout: types/NiPathInterpolator.h
 #include "mem_context.h"
 #include "types/Struct_140f6ecb0.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -170,37 +171,19 @@ NiPathInterpolator* NiPathInterpolator::CreateClone(char* cloning /* src: GUESS 
 void NiPathInterpolator::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f64890);
     NiKeyBasedInterpolator_LoadBinary();
-    int byteCount;  // src: GUESS (medium)  in/out size argument for each transfer
     int readValue;  // src: GUESS (low)     value read back and stored to unk54
-    NiBinaryStream* binStream;  // src: GUESS (medium)  stream object from stream->iStr
-    int transferred;  // src: GUESS (medium)  byte count returned by the transfer call
 
     // each transfer goes through the binary stream's vtable slot at +0x10 and adds its result to the counter at +0x8
-    binStream = stream->iStr;
-    byteCount = 2;
-    transferred = (((int (*)(void*, void*, int, void*, int))binStream->_readFn))(binStream, &this->flags, 2, &byteCount, 1);
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
+    NiStreamLoadBinary(*stream, this->flags);
 
-    byteCount = 4;
-    binStream = stream->iStr;
-    transferred = (((int (*)(void*, void*, int, void*, int))binStream->_readFn))(binStream, &readValue, 4, &byteCount, 1);
-    byteCount = 4;
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
+    NiStreamLoadBinary(*stream, readValue);
     this->bankDir = readValue;
 
-    binStream = stream->iStr;
-    transferred = (((int (*)(void*, void*, int, void*, int))binStream->_readFn))(binStream, &this->maxBankAngle, 4, &byteCount, 1);
-    byteCount = 4;
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
+    NiStreamLoadBinary(*stream, this->maxBankAngle);
 
-    binStream = stream->iStr;
-    transferred = (((int (*)(void*, void*, int, void*, int))binStream->_readFn))(binStream, &this->smoothing, 4, &byteCount, 1);
-    byteCount = 2;
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
+    NiStreamLoadBinary(*stream, this->smoothing);
 
-    binStream = stream->iStr;
-    transferred = (((int (*)(void*, void*, int, void*, int))binStream->_readFn))(binStream, &this->followAxis, 2, &byteCount, 1);
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
+    NiStreamLoadBinary(*stream, this->followAxis);
 
     NiStream_ReadLinkID((char*)stream);
     return NiStream_ReadLinkID((char*)stream);
@@ -267,26 +250,11 @@ void NiPathInterpolator::SaveBinary(NiStream* a2__p) {
     SKD_FN(140f64b30);
     NiStream* stream = a2__p;
     NiKeyBasedInterpolator_SaveBinary();
-    int elemSize;  // src: GUESS (medium) (written as 2 or 4, matches channel element sizes)
-    NiBinaryStream* sink = stream->oStr;  // src: GUESS (low) (vfunc-driven object at stream+0x2a0)
-    elemSize = 2;
-    int ret1 = (((int (*)(void*, void*, int, int*, int))sink->_writeFn))(sink, &this->flags, 2, &elemSize, 1);  // src: GUESS (low) (return value accumulated into sink+8)
-    elemSize = 4;
-    *(int*)&sink->_absoluteCurrentPos += ret1;
-    NiBinaryStream* sink2 = stream->oStr;  // src: GUESS (low) (same sink object re-read)
-    int ret2 = (((int (*)(void*, void*, int, int*, int))sink2->_writeFn))(sink2, &this->bankDir, 4, &elemSize, 1);  // src: GUESS (low) (second write result)
-    elemSize = 4;
-    *(int*)&sink2->_absoluteCurrentPos += ret2;
-    NiBinaryStream* sink3 = stream->oStr;  // src: GUESS (low) (same sink object re-read)
-    int ret3 = (((int (*)(void*, void*, int, int*, int))sink3->_writeFn))(sink3, &this->maxBankAngle, 4, &elemSize, 1);  // src: GUESS (low) (third write result)
-    elemSize = 4;
-    *(int*)&sink3->_absoluteCurrentPos += ret3;
-    NiBinaryStream* sink4 = stream->oStr;  // src: GUESS (low) (same sink object re-read)
-    int ret4 = (((int (*)(void*, void*, int, int*, int))sink4->_writeFn))(sink4, &this->smoothing, 4, &elemSize, 1);  // src: GUESS (low) (fourth write result)
-    elemSize = 2;
-    *(int*)&sink4->_absoluteCurrentPos += ret4;
-    NiBinaryStream* sink5 = stream->oStr;  // src: GUESS (low) (same sink object re-read)
-    *(int*)&sink5->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))sink5->_writeFn))(sink5, &this->followAxis, 2, &elemSize, 1);
+    NiStreamSaveBinary(*stream, this->flags);  // src: GUESS (low) (return value accumulated into sink+8)
+    NiStreamSaveBinary(*stream, this->bankDir);  // src: GUESS (low) (second write result)
+    NiStreamSaveBinary(*stream, this->maxBankAngle);  // src: GUESS (low) (third write result)
+    NiStreamSaveBinary(*stream, this->smoothing);  // src: GUESS (low) (fourth write result)
+    NiStreamSaveBinary(*stream, this->followAxis);
     a2__p->SaveLinkID(this->pathData);
     a2__p->SaveLinkID(this->pctData);
 }

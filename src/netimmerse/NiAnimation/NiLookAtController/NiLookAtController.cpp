@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "types/NiAVObject.h"
 #include "types/NiCloningProcess.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiTimeController.h"
 #include "types/NiLookAtController.h"
@@ -157,11 +158,8 @@ void NiLookAtController::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f7f370);
     this->NiTimeController::LoadBinary(stream);
     // iStr at +0x298 is the stream object; its _readFn at +0x10 is called
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
     // passed by pointer to the callee, likely an in/out count
-    int ioCount = 2;  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(char*, char*, unsigned, int*, int))binStream->_readFn)(
-        (char*)binStream, (char*)&this->lookAtFlags, 2, &ioCount, 1);
+    NiStreamLoadBinary(*stream, this->lookAtFlags);
     return NiStream_ReadLinkID((char*)stream);
 }
 
@@ -196,9 +194,7 @@ void NiLookAtController::SaveBinary(NiStream* stream /* src: GUESS (medium) */) 
     SKD_FN(140f7f470);
     this->NiTimeController::SaveBinary(stream);
     // oStr is the output stream object held at NiStream +0x2A0; its vtable is used for the link write
-    NiBinaryStream* oStr = stream->oStr;  // src: GUESS (medium)
-    int linkCount = 2;  // src: GUESS (low) -- passed by pointer to the oStr vcall
-    *(int*)&oStr->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->lookAtFlags, 2, &linkCount, 1);
+    NiStreamSaveBinary(*stream, this->lookAtFlags);
     stream->SaveLinkID(this->lookAt);
 }
 

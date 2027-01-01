@@ -101,7 +101,7 @@ struct BSGrabIKNote : public BSAnimNote {
     unsigned char _pad_24[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int SaveBinary_140f8af40(NiStream* stream /* src: GUESS (high) */); // sub_140f8af40
+    SKD_METHOD void SaveBinary_140f8af40(NiStream* stream /* src: GUESS (high) */); // sub_140f8af40
     SKD_METHOD void* CreateClone(NiCloningProcess* ctx /* src: GUESS (low) */); // sub_140f8b210
     SKD_METHOD BSGrabIKNote* Construct_140f8b310(float timeSec /* src: GUESS (medium) */, int unk18Arg /* src: GUESS (low) */, float unk1CArg /* src: GUESS (low) */, int unk20Arg /* src: GUESS (low) */); // sub_140f8b310
     SKD_METHOD BSGrabIKNote* Construct_140f8b380(float time /* src: GUESS (high) */); // sub_140f8b380

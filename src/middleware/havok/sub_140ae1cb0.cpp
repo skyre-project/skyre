@@ -5,7 +5,7 @@
 
 extern "C" void hkbBlenderGenerator_dtor_01690(hkbBlenderGenerator* self);  // 140b01690: hkbBlenderGenerator::~hkbBlenderGenerator
 
-extern "C" hkbBlenderGenerator* sub_140ae1cb0(hkbBlenderGenerator* self, unsigned int flags) {
+extern "C" hkbBlenderGenerator* sub_140ae1cb0(hkbBlenderGenerator* self, unsigned flags) throw(...) {
     hkbBlenderGenerator_dtor_01690(self);
     return havok::FreeDestroyed(self, flags);
 }

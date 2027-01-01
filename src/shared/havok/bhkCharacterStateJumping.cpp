@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_1410c8030_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -31,8 +32,6 @@ extern "C" float DAT_1417f423c;
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" __m128 DAT_141b5c730;
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_1410c8030  name: bhkCharacterStateJumping::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of bhkCharacterState; the LE vtable of the class has the same number of slots and this function there)
 // sub_1410c8030: updates character jump/fall physics state and notifies controller
@@ -113,23 +112,9 @@ void bhkCharacterStateJumping::Update(char* self__p /* src: GUESS (high) */) {
 
 // sub_1410c8210  name: bhkCharacterStateJumping::~bhkCharacterStateJumping  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterStateJumping() override)
 // hkBaseObject scalar deleting dtor: reset vptr, optional TLS-allocator free (flags & 4) or deallocate via TLS manager vtable slot 2 (flags & 1).
-bhkCharacterStateJumping* bhkCharacterStateJumping::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+bhkCharacterStateJumping* bhkCharacterStateJumping::DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410c8210);
-    try {
-        *(void**)this = hkBaseObject_vftable;
-        if ((flags & 1) == 0)
-            return this;  // src: GUESS (low)
-        if ((flags & 4) != 0) {
-            // flag 4: free through the shared sub_141177a80 path with size 0x10
-            crt_global_delete(this, 0x10);
-            return this;  // src: GUESS (low)
-        }
-        unsigned short storedSize = this->memSizeAndFlags;  // src: GUESS (medium) (size field at +8, 0xFFFF = default)
-        unsigned int size = (storedSize == 0xFFFF) ? 0x10u : (unsigned int)storedSize;  // src: GUESS (medium) (allocation size)
-        char* memManager = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) (TLS memory manager)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)memManager + 0x10))(memManager, this, size);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = hkBaseObject_vftable;
+    havok::FinishDelete(this, flags, 0x10);
+    return this;
 }

@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "types/NiExtraData.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiStringsExtraData.h"
 #include "types/NiBinaryStream.h"
@@ -89,9 +90,7 @@ long long NiStringsExtraData::LoadBinary_140eee790(NiStream* stream) {
     long long retval;  // src: GUESS (medium) last return value / allocation result
     this->NiExtraData::LoadBinary(stream);
     // Reads the 4-byte count into this->size via the stream's read vfunc.
-    NiBinaryStream* ioStream = stream->iStr;  // src: GUESS (medium) binary stream from iStr
-    int count = 4;  // src: GUESS (medium) read size passed by pointer
-    *(int*)&ioStream->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))ioStream->_readFn)((char*)ioStream, (char*)&this->size, 4, &count, 1);
+    NiStreamLoadBinary(*stream, this->size);
     retval = this->size;
     if ((unsigned int)retval) {
         retval = reinterpret_cast<long long (*)(long long)>(&crt_NiMalloc)(8LL * (unsigned int)retval);
@@ -112,11 +111,7 @@ long long NiStringsExtraData::LoadBinary_140eee790(NiStream* stream) {
 void NiStringsExtraData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140eee870);
     this->NiExtraData::SaveBinary(stream);
-    NiBinaryStream* oStr = stream->oStr;
-    int recordSize = 4;  // src: GUESS (medium) (byte count of the size field written below)
-    // write the 4-byte size field through the output stream's write callback (_writeFn at +0x18)
-    int bytesWritten = ((int (*)(void*, void*, unsigned, int*, int))oStr->_writeFn)(oStr, &this->size, 4, &recordSize, 1);  // src: GUESS (medium) (return value added to stream counter)
-    *(int*)&oStr->_absoluteCurrentPos += bytesWritten;
+    NiStreamSaveBinary(*stream, this->size);
     for (unsigned i = 0; i < this->size; i = i + 1)  // src: GUESS (high) (loop index over entries)
         stream->SaveCString((const char*)*(void**)((char*)this->value + 8 * i));
 }

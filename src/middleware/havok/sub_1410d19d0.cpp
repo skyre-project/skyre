@@ -4,28 +4,12 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkbCameraShakeEventPayload* sub_1410d19d0(hkbCameraShakeEventPayload* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+extern "C" hkbCameraShakeEventPayload* sub_1410d19d0(hkbCameraShakeEventPayload* self /* src: GUESS (high) */, unsigned freeFlags /* src: GUESS (high) */) throw(...) {
     *(void**)self = hkBaseObject_vftable;
-    if ((freeFlags & 1) == 0)
-        return self;
-    if ((freeFlags & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(self, 0x18);
-        return self;
-    }
-    unsigned short sz = self->memSizeAndFlags;
-    unsigned int allocSize;
-    if (sz == 0xFFFF)
-        allocSize = 0x18;
-    else
-        allocSize = sz;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, freeFlags, 0x18);
     return self;
 }

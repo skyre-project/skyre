@@ -5,28 +5,13 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" void hkBufferedStreamWriter_dtor_ac9a0(hkBufferedStreamWriter* p);  // 140aac9a0
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkBufferedStreamWriter* sub_140aacd60(hkBufferedStreamWriter* self, char flags) {
+extern "C" hkBufferedStreamWriter* sub_140aacd60(hkBufferedStreamWriter* self, unsigned flags) throw(...) {
     hkBufferedStreamWriter_dtor_ac9a0(self);
-    if (!(flags & 1))
-        return self;
-    if (flags & 4) {
-        ((void (*)(void*, unsigned))crt_global_delete)(self, 0x30);
-        return self;
-    }
-    unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned allocSize;
-    if (memSizeAndFlags == 0xFFFF)
-        allocSize = 0x30;
-    else
-        allocSize = memSizeAndFlags;
-    hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x30);
     return self;
 }

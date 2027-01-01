@@ -5,7 +5,7 @@
 
 extern "C" void hkObjectCopier_dtor_2fc90(hkObjectCopier* self);  // 140b2fc90: the destructor proper
 
-extern "C" hkObjectCopier* sub_140b31810(hkObjectCopier* self, unsigned int flags) {
+extern "C" hkObjectCopier* sub_140b31810(hkObjectCopier* self, unsigned flags) throw(...) {
     hkObjectCopier_dtor_2fc90(self);
     return havok::FreeDestroyed<0x20>(self, flags);
 }

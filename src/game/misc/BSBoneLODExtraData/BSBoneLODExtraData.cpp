@@ -1,5 +1,6 @@
 // BSBoneLODExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSBoneLODExtraData.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
 #include "types/BSBoneLODExtraData.h"
@@ -230,9 +231,7 @@ struct Opaque_140fffb50_unused;
 namespace {
 // reads one 4-byte value and counts the bytes on the stream
 inline void ReadWord_fff490(NiBinaryStream* binStream, void* value) {
-    int readSize = 4;
-    int bytesRead = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, value, 4, &readSize, 1);
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*binStream, (unsigned int*)value, 1);
 }
 // the LOD table as an array of 0x10-byte entries: grows or shrinks it to the given size
 inline void Resize_fff490(Struct_140fff490_arr* arr, unsigned count) {
@@ -287,30 +286,21 @@ void BSBoneLODExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) */) th
 
 // sub_140fff640  name: BSBoneLODExtraData::SaveBinary  // src: FO4_PDB (BSBoneLODExtraData::SaveBinary, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.768), agrees with candidate rank 1)
 // sub_140fff640: serialize count + per-element 16-byte records via stream vfn at +0x18, then sub_140ee4a50 per element
-__int64 BSBoneLODExtraData::SaveBinary_140fff640(NiStream* stream /* src: GUESS (high) */) {
+void BSBoneLODExtraData::SaveBinary_140fff640(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fff640);
     unsigned int count;  // src: GUESS (high) - element count, read from this->unk28
-    int sizeBytes;  // src: GUESS (medium) - byte length passed to the stream write
-    __int64 result;  // src: GUESS (medium) - last write/serialize return value
     unsigned int i;  // src: GUESS (high) - loop index over elements
-    NiBinaryStream* binStream;  // src: GUESS (medium) - the stream's binary backend (stream->oStr)
     Struct_140fff640_record* record;  // src: GUESS (medium) - current 16-byte element record
 
     // base class record first, then this class's count and elements
     this->NiExtraData::SaveBinary(stream);
-    binStream = stream->oStr;
     count = this->boneLODA.size;
-    sizeBytes = 4;
-    result = (((int (*)(void*, unsigned int*, unsigned int, int*, int))binStream->_writeFn))(binStream, &count, 4, &sizeBytes, 1);
-    *(int*)&binStream->_absoluteCurrentPos += (int)result;
+    NiStreamSaveBinary(*stream, count);
     for (i = 0; i < count; ++i) {
-        binStream = stream->oStr;
         record = (Struct_140fff640_record*)((char*)(*(void**)&this->boneLODA) + ((unsigned __int64)i << 4));
-        sizeBytes = 4;
-        *(int*)&binStream->_absoluteCurrentPos += (((int (*)(void*, char*, unsigned int, int*, int))binStream->_writeFn))(binStream, (char*)record, 4, &sizeBytes, 1);
-        result = stream->SaveFixedString((long long*)&record->name);
+        NiStreamSaveBinary(*stream, (const unsigned int*)record, 1);
+        stream->SaveFixedString((long long*)&record->name);
     }
-    return result;
 }
 
 // sub_140fff850  name: BSBoneLODExtraData::~BSBoneLODExtraData  // src: FO4_PDB (order: between 140fff640 and 140fffe50; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 42, here 41)

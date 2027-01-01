@@ -1,7 +1,7 @@
 // havok_scrap_local_array.h -- scrap-memory local array helper shared by the Havok-world reconstructions.
 #pragma once
 #include "slots.h"
-extern "C" unsigned DAT_14325a844;
+extern "C" unsigned long DAT_14325a844;
 extern "C" char* DAT_1420bce08;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void*, int);  // 140aa31a0: scrap heap slow path (tls, bytes): retail passes the size in edx

@@ -10,7 +10,6 @@
 
 // hkbBehaviorGraphData in sub_140b2ab00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" unsigned DAT_14325a844;
 extern "C" char vtbl_1419dd7a8[];
 extern "C" void* hkbBehaviorGraphData_ctor(void* p);  // 140b004c0
 extern "C" void hkbBehaviorGraph_setData(hkbBehaviorGraph* self, void* d);  // 140acd630

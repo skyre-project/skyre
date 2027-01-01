@@ -97,7 +97,7 @@ struct NiBoolData : public NiObject {
     unsigned char _pad_25[0x3];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LoadBinary_140f74e40(NiStream* stream /* src: GUESS (high) */); // sub_140f74e40
+    SKD_METHOD void LoadBinary_140f74e40(NiStream* stream /* src: GUESS (high) */); // sub_140f74e40
     SKD_METHOD void LoadBinary_140f74f60(NiStream* stream /* name src: FO4_PDB */); // sub_140f74f60
     SKD_METHOD NiBoolData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept;       // sub_140f75590
     SKD_METHOD void** Destruct();                       // sub_140f75180

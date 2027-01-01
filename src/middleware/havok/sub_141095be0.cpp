@@ -3,7 +3,7 @@
 #include "types/hkProductFeatures.h"
 #include "havok_object.h"
 
-extern "C" hkProductFeatures* sub_141095be0(hkProductFeatures* self, unsigned int flags) {
+extern "C" hkProductFeatures* sub_141095be0(hkProductFeatures* self, unsigned flags) noexcept {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

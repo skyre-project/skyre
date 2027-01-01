@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "types/NiInterpolator.h"
 #include "types/MemoryManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -77,27 +78,18 @@ void* NiBlendFloatInterpolator::CreateClone(char* cloning /* src: GUESS (medium)
 
 // sub_140f687e0  name: NiBlendFloatInterpolator::LoadBinary  // src: FO4_PDB (NiBlendFloatInterpolator::LoadBinary, vttail_end sim 0.89)
 // sub_140f687e0: calls sub_140f5b9c0, then vfunc+0x10 on a2->[0x298] with (a1+0x48, 4, &v, 1), accumulates result into obj+8.
-int NiBlendFloatInterpolator::LoadBinary_140f687e0(NiStream* stream /* src: GUESS (medium) */) {
+void NiBlendFloatInterpolator::LoadBinary_140f687e0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f687e0);
     // base class loads first, then the float is read through the stream's binary stream
     this->NiBlendInterpolator::LoadBinary((BSStream*)stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low)
-    int size = 4;  // src: GUESS (low)
-    int bytesRead = ((int (*)(void*, void*, int, int*, int))binStream->_readFn)(  // src: GUESS (low)
-        binStream, &this->floatValue, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
-    return bytesRead;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->floatValue);
 }
 
 // sub_140f68860  name: NiBlendFloatInterpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBlendFloatInterpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-int NiBlendFloatInterpolator::SaveBinary_140f68860(NiStream* kStream /* name src: FO4_PDB */) {
+void NiBlendFloatInterpolator::SaveBinary_140f68860(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f68860);
     ((NiBlendInterpolator*)this)->SaveBinary((char*)kStream);
-    NiBinaryStream* ioObj = kStream->oStr;  // src: GUESS (low) (stream field at 0x2a0 holds an I/O object with vfunc table)
-    int dataSize = 4;  // src: GUESS (medium) (size argument passed by pointer to the write call)
-    int bytesWritten = (((int (*)(void*, void*, int, int*, int))ioObj->_writeFn))(ioObj, &this->floatValue, 4, &dataSize, 1);  // src: GUESS (medium) (result is added to the I/O object's counter)
-    *(int*)&ioObj->_absoluteCurrentPos += bytesWritten;
-    return bytesWritten;  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, this->floatValue);
 }
 
 // sub_140f688c0  name: NiBlendFloatInterpolator::IsEqual  // src: FO4_PDB (NiBlendFloatInterpolator::IsEqual, Diaphora partial match (Local affinity, ratio 0.795), agrees with candidate rank 1)

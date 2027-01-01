@@ -1,6 +1,7 @@
 // NiBlendInterpolator__InterpArrayItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendInterpolator__InterpArrayItem.h
 #include "types/NiBlendInterpolator__InterpArrayItem.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiObject.h"
 #include "types/NiStream.h"
@@ -46,7 +47,7 @@ namespace {
 }
 
 // sub_140f5d110  name: NiBlendInterpolator::InterpArrayItem::LoadBinary  // src: FO4_PDB (order: between 140f5cd50 and 140f5d540; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 202, here 264)
-int NiBlendInterpolator__InterpArrayItem::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
+void NiBlendInterpolator__InterpArrayItem::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f5d110);
     NiBlendInterpolator__InterpArrayItem* self /* src: GUESS (high) */ = this;
     NiObject* newObj = NiStream_ResolveLinkID(stream);  // src: GUESS (medium)
@@ -59,23 +60,10 @@ int NiBlendInterpolator__InterpArrayItem::LoadBinary(NiStream* stream /* src: GU
             oldObj->DeleteThis();
     }
     // Stream the four fields; each write's byte count is added to the stream's running total at +8.
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int size1 = 4;  // src: GUESS (low)
-    int res1 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->weight, 4, &size1, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += res1;
-    binStream = stream->iStr;
-    int size2 = 4;  // src: GUESS (low)
-    int res2 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->normalizedWeight, 4, &size2, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += res2;
-    binStream = stream->iStr;
-    int size3 = 1;  // src: GUESS (low)
-    int res3 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->priority, 1, &size3, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += res3;
-    binStream = stream->iStr;
-    int size4 = 4;  // src: GUESS (low)
-    int res4 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->easeSpinner, 4, &size4, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += res4;
-    return res4;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, self->weight);
+    NiStreamLoadBinary(*stream, self->normalizedWeight);
+    NiStreamLoadBinary(*stream, self->priority);
+    NiStreamLoadBinary(*stream, self->easeSpinner);
 }
 
 // sub_140f5d220  name: NiBlendInterpolator::InterpArrayItem::SaveBinary  // src: FO4_PDB (?SaveBinary@InterpArrayItem@NiBlendInterpolator@@QEAAXAEAVNiStream@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 5.1 above the next one)

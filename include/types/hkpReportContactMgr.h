@@ -64,7 +64,7 @@ struct hkpReportContactMgr : public hkpDynamicsContactMgr {
     SKD_METHOD unsigned __int64 removeToiImpl_140b7e9f0(__int64 constraintOwner /* src: GUESS (medium) */, __int64 propsIn /* src: GUESS (medium) */); // sub_140b7e9f0
     SKD_METHOD unsigned long long confirmToi_140b7ea80(unsigned long long* toiEvent /* src: GUESS (medium) */, float value /* src: GUESS (low) */); // sub_140b7ea80
     SKD_METHOD __int64 createContactMgr(char* collidableA /* src: GUESS (medium) */, char* collidableB /* src: GUESS (medium) */); // sub_140b7eb80
-    SKD_METHOD void* Destruct_140b7ebf0(char flags);    // sub_140b7ebf0
+    SKD_METHOD void* Destruct_140b7ebf0(unsigned flags);    // sub_140b7ebf0
 };
 
 static_assert(sizeof(hkpReportContactMgr) == 0x20, "hkpReportContactMgr layout");

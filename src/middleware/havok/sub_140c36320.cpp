@@ -5,7 +5,7 @@
 
 extern "C" void hkpPoweredChainData_dtor_35610(hkpPoweredChainData* self);  // 140c35610: hkpPoweredChainData::~hkpPoweredChainData
 
-extern "C" hkpPoweredChainData* sub_140c36320(hkpPoweredChainData* self, unsigned int flags) {
+extern "C" hkpPoweredChainData* sub_140c36320(hkpPoweredChainData* self, unsigned flags) throw(...) {
     hkpPoweredChainData_dtor_35610(self);
     return havok::FreeDestroyed(self, flags);
 }

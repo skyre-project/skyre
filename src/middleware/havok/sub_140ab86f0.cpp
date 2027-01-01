@@ -3,7 +3,7 @@
 #include "types/hkSocket.h"
 #include "havok_b_delete.h"
 
-extern "C" hkSocket* sub_140ab86f0(hkSocket* self, unsigned flags) {
+extern "C" hkSocket* sub_140ab86f0(hkSocket* self, unsigned flags) throw(...) {
     havok::ResetToBaseObject(&self->writer);
     havok::ResetToBaseObject(&self->reader);
     havok::ResetToBaseObject(self);

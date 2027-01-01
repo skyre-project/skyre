@@ -121,11 +121,11 @@ void NiPSysModifierCtlr::LoadBinary(NiStream* stream /* src: GUESS (medium) */) 
 
 // sub_140fa0a00  name: NiPSysModifierCtlr::SaveBinary  // src: FO4_PDB (NiPSysModifierCtlr::SaveBinary, vttail_end sim 1.00)
 // sub_140fa0a00: call sub_140f62f20((NiSingleInterpController*)a1, a2), then tail-call sub_140ee4a50(a2, a1+0x50).
-long long NiPSysModifierCtlr::LoadBinary_140fa0a00(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysModifierCtlr::LoadBinary_140fa0a00(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fa0a00);
     this->NiSingleInterpController::SaveBinary((char**)stream);
     // tail call passes the unk50 field's address as the second argument
-    return stream->SaveFixedString((long long*)&this->modifierName);
+    stream->SaveFixedString((long long*)&this->modifierName);
 }
 
 // sub_140fa0a40  name: NiPSysModifierCtlr::IsEqual  // src: FO4_PDB (NiPSysModifierCtlr::IsEqual, Diaphora partial match (Local affinity, ratio 0.782), agrees with candidate rank 1)

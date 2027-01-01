@@ -5,11 +5,11 @@
 extern "C" void sub_1410ba040(havok::ConstraintCinfo<hkpRagdollLimitsData>* self, NiStream* stream) {
     hkConstraintCinfo_SaveBinary(self, stream);
     const auto& atoms = self->data->atoms;
-    havok::WriteField(stream, &atoms.rotations.rotationA);
-    havok::WriteField(stream, &atoms.rotations.rotationB);
-    havok::WriteField(stream, &atoms.coneLimit.maxAngle);
-    havok::WriteField(stream, &atoms.planesLimit.minAngle);
-    havok::WriteField(stream, &atoms.planesLimit.maxAngle);
-    havok::WriteField(stream, &atoms.twistLimit.minAngle);
-    havok::WriteField(stream, &atoms.twistLimit.maxAngle);
+    NiStreamSaveBinary(*stream, atoms.rotations.rotationA);
+    NiStreamSaveBinary(*stream, atoms.rotations.rotationB);
+    NiStreamSaveBinary(*stream, atoms.coneLimit.maxAngle);
+    NiStreamSaveBinary(*stream, atoms.planesLimit.minAngle);
+    NiStreamSaveBinary(*stream, atoms.planesLimit.maxAngle);
+    NiStreamSaveBinary(*stream, atoms.twistLimit.minAngle);
+    NiStreamSaveBinary(*stream, atoms.twistLimit.maxAngle);
 }

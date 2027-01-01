@@ -5,7 +5,7 @@
 
 extern "C" void hkpEasePenetrationAction_dtor_42270(hkpEasePenetrationAction* self);  // 140c42270: the destructor proper
 
-extern "C" hkpEasePenetrationAction* sub_140c424b0(hkpEasePenetrationAction* self, unsigned int flags) {
+extern "C" hkpEasePenetrationAction* sub_140c424b0(hkpEasePenetrationAction* self, unsigned flags) throw(...) {
     hkpEasePenetrationAction_dtor_42270(self);
     return havok::FreeDestroyed(self, flags);
 }

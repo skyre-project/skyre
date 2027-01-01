@@ -2,6 +2,7 @@
 // Layout: types/NiTCBRotKey.h
 #include "types/NiTCBRotKey.h"
 #include "types/NiQuaternion.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
@@ -155,15 +156,9 @@ void* NiTCBRotKey::CreateFromStream(NiStream* self /* src: GUESS (medium) */, un
             // per-record init (NiAnimation::LoadBinary per known name); record starts at rec - 0x18
             NiRotKey_LoadBinary(rec - 0x18, self);
             // three 4-byte reads from the input stream, into rec-4, rec and rec+4
-            NiBinaryStream* stream = self->iStr;  // src: GUESS (medium) (stream object at ctx+0x298)
-            int chunkSize = 4;  // src: GUESS (medium) (in/out byte count for stream call)
-            *(int*)&stream->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))stream->_readFn))((char*)stream, rec - 4, 4, &chunkSize, 1);
-            stream = self->iStr;
-            chunkSize = 4;
-            *(int*)&stream->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))stream->_readFn))((char*)stream, rec, 4, &chunkSize, 1);
-            stream = self->iStr;
-            chunkSize = 4;
-            *(int*)&stream->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))stream->_readFn))((char*)stream, rec + 4, 4, &chunkSize, 1);
+            NiStreamLoadBinary(*self, (unsigned int*)(rec - 4), 1);
+            NiStreamLoadBinary(*self, (unsigned int*)rec, 1);
+            NiStreamLoadBinary(*self, (unsigned int*)(rec + 4), 1);
             rec += 0x40;
         } while (--remaining);
     }
@@ -172,23 +167,13 @@ void* NiTCBRotKey::CreateFromStream(NiStream* self /* src: GUESS (medium) */, un
 
 // sub_140f95e50  name: NiTCBRotKey::LoadBinary  // src: FO4_PDB (?LoadBinary@NiTCBRotKey@@IEAAXAEAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 10.0)
 // sub_140f95e50: calls sub_140f6f530, then three obj->[+0x10] writes at a1+0x14/0x18/0x1C with byte-count accumulation into obj+8
-int NiTCBRotKey::LoadBinary(NiStream* ctx /* src: GUESS (low) */) {
+void NiTCBRotKey::LoadBinary(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(140f95e50);
     char* self /* src: GUESS (medium) */ = (char*)this;
     NiRotKey_LoadBinary(self, ctx);
-    NiBinaryStream* stream = ctx->iStr;  // src: GUESS (medium) stream object at ctx+0x298
-    int byteCount = 4;  // src: GUESS (medium) in/out byte count for the call
-    int written0 = (*(int (**)(void*, void*, int, int*, int))(&stream->_readFn))(stream, self + 0x14, 4, &byteCount, 1);  // src: GUESS (medium)
-    byteCount = 4;
-    *(int*)&stream->_absoluteCurrentPos += written0;
-    NiBinaryStream* stream2 = ctx->iStr;  // src: GUESS (medium) same stream, reloaded
-    int written1 = (*(int (**)(void*, void*, int, int*, int))(&stream2->_readFn))(stream2, self + 0x18, 4, &byteCount, 1);  // src: GUESS (medium)
-    byteCount = 4;
-    *(int*)&stream2->_absoluteCurrentPos += written1;
-    NiBinaryStream* stream3 = ctx->iStr;  // src: GUESS (medium) same stream, reloaded
-    int result = (*(int (**)(void*, void*, int, int*, int))(&stream3->_readFn))(stream3, self + 0x1C, 4, &byteCount, 1);  // src: GUESS (medium)
-    *(int*)&stream3->_absoluteCurrentPos += result;
-    return result;
+    NiStreamLoadBinary(*ctx, (unsigned int*)(self + 0x14), 1);  // src: GUESS (medium)
+    NiStreamLoadBinary(*ctx, (unsigned int*)(self + 0x18), 1);  // src: GUESS (medium)
+    NiStreamLoadBinary(*ctx, (unsigned int*)(self + 0x1C), 1);
 }
 
 // sub_140f95f10  name: NiTCBRotKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiTCBRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 4.3)

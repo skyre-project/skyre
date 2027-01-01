@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c5dfa0_heap: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -26,10 +27,8 @@ struct Struct_140c5dfa0_tls {
 };
 static_assert(sizeof(Struct_140c5dfa0_tls) == 0x60, "Struct_140c5dfa0_tls layout");
 }
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" char DAT_141a17908[];
 extern "C" char DAT_141a173a0[];
-extern "C" unsigned long DAT_14325a844;
 struct ArrData;
 namespace {
 // Struct_140c62d40_arr: a record only this function uses (the hkArray-style byte buffer at this+0x10: data, size, capacity|flags); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
@@ -47,7 +46,7 @@ extern "C" void hkString_memCpy(void* a, const char* b, void* c);  // 140aa5f70
 
 // sub_140c5dfa0  name: ByteArrayImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GByteArrayImplementation@@UAEPAXI@Z, LE matcher haiku pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140c5dfa0: hkArray-style buffer release/dtor; optional free (flag&4) or TLS-allocator dealloc (flag&1)
-ByteArrayImplementation* ByteArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+ByteArrayImplementation* ByteArrayImplementation::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dfa0);
     (*(void**)(this)) = BasicArrayImplementation_char_1_vftable;
     hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->allocator;  // src: GUESS (low) (vtable-dispatched free target)
@@ -58,22 +57,7 @@ ByteArrayImplementation* ByteArrayImplementation::DeletingDtor(unsigned int flag
     this->elements = 0;
     this->capacityAndFlags = 0x80000000;
     (*(void**)(this)) = hkDataRefCounted_vftable;
-    if ((flags & 1) == 0)
-        return this;
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x28);
-        return this;
-    }
-    unsigned short sizeHint = this->memSizeAndFlags;  // src: GUESS (low) (0xFFFF means default size)
-    unsigned int allocSize;  // src: GUESS (low) (byte size passed to the allocator)
-    if (sizeHint == 0xFFFF)
-        allocSize = 0x28;
-    else
-        allocSize = sizeHint;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (thread-local allocator table)
-    void* obj = ((Struct_140c5dfa0_heap*)tls->heap)->unk00;  // src: GUESS (low) (allocator object dispatched below, first load is overwritten)
-    obj = tls->heap;
-    ((hkMemoryAllocator*)obj)->blockFree(this, allocSize);
+    havok::FinishDelete(this, flags, 0x28);
     return this;
 }
 

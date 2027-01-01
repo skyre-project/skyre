@@ -5,6 +5,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/BSWindModifier.h"
 #include <windows.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiObject.h"
@@ -59,11 +60,7 @@ NiObject* BSWindModifier::CreateClone(void* cloning__p /* src: GUESS (low) */) {
 void BSWindModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fd8bd0);
     this->NiPSysModifier::LoadBinary(stream);
-    NiBinaryStream* obj = stream->iStr;
-    int count = 4;  // src: GUESS (low) in/out count passed by pointer
-    // _readFn at +0x10 of the stream object is called with (stream, dst, 4, &count, 1)
-    int written = ((int (*)(void*, void*, int, int*, int))obj->_readFn)(obj, &this->strength, 4, &count, 1);  // src: GUESS (low)
-    *(int*)&obj->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->strength);
     return;  // src: GUESS (low)
 }
 
@@ -72,12 +69,8 @@ void BSWindModifier::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fd8c50);
     // The base class writes its own data first.
     this->NiPSysModifier::SaveBinary(stream);
-    NiBinaryStream* obj = stream->oStr;  // src: GUESS (medium)
-    int elemCount = 4;  // src: GUESS (low)
     // Writes the strength float as one element; the stream's virtual call returns the count written.
-    int written = ((int (*)(void*, void*, int, int*, int))obj->_writeFn)(obj, &this->strength, 4, &elemCount, 1);  // src: GUESS (medium)
-    // Keeps the output stream's running count at +8 in step with what was written.
-    *(int*)&obj->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, this->strength);
     return;  // src: GUESS (low)
 }
 

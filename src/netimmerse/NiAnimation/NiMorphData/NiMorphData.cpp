@@ -2,6 +2,7 @@
 // Layout: types/NiMorphData.h
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiMorphData.h"
 #include <stdint.h>
@@ -146,19 +147,16 @@ void NiMorphData::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(140f81210);
     NiObject_LoadBinary();
 
-    NiBinaryStream* targetCountStream = stream->iStr;  // src: GUESS (medium)
     unsigned int elemSz = 4;  // src: GUESS (medium)
-    targetCountStream->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))targetCountStream->_readFn)((Stream*)targetCountStream, &this->numTargets, 4, &elemSz, 1);
+    NiStreamLoadBinary(*stream, this->numTargets);
 
-    NiBinaryStream* vertexCountStream = stream->iStr;  // src: GUESS (medium)
     elemSz = 4;
     unsigned int* pSubCount = &this->numVertsPerTarget;  // src: GUESS (medium)
-    vertexCountStream->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))vertexCountStream->_readFn)((Stream*)vertexCountStream, pSubCount, 4, &elemSz, 1);
+    NiStreamLoadBinary(*stream, (unsigned int*)pSubCount, 1);
 
-    NiBinaryStream* relativeFlagStream = stream->iStr;  // src: GUESS (medium)
     elemSz = 1;
     char flagByte;  // src: GUESS (medium)
-    relativeFlagStream->_absoluteCurrentPos += ((int (*)(Stream*, void*, unsigned int, unsigned int*, unsigned int))relativeFlagStream->_readFn)((Stream*)relativeFlagStream, &flagByte, 1, &elemSz, 1);
+    NiStreamLoadBinary(*stream, flagByte);
     this->relativeTargets = (flagByte == 1);
 
     unsigned int count = this->numTargets;  // src: GUESS (medium)
@@ -246,7 +244,7 @@ long long NiMorphData::SaveBinary_140f81530(NiStream* stream /* src: GUESS (high
         do {
             int vertsPerTarget = this->numVertsPerTarget;  // src: GUESS (medium) (cached count)
             Struct_140f81530_target* target = (Struct_140f81530_target*)((char*)this->morphTargets + 0x20 * targetIdx);  // src: GUESS (medium) (32-byte entry)
-            written = stream->SaveFixedString((long long*)&target->name);  // src: GUESS (low) (NiStream::SaveFixedString per entry)
+            stream->SaveFixedString((long long*)&target->name);  // src: GUESS (low) (NiStream::SaveFixedString per entry)
             if (vertsPerTarget) {
                 NiBinaryStream* out = stream->oStr;  // src: GUESS (low) (output stream object)
                 Opaque_140f81530_targetData* targetData = (Opaque_140f81530_targetData*)target->targetData;  // src: GUESS (low) (per-target data pointer)

@@ -5,29 +5,13 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" void hkXmlStreamParser_dtor_6e0e0(hkXmlStreamParser*);  // 140c6e0e0
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);
-extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkXmlStreamParser* sub_140cc1920(hkXmlStreamParser* parserObj /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+extern "C" hkXmlStreamParser* sub_140cc1920(hkXmlStreamParser* parserObj /* src: GUESS (high) */, unsigned freeFlags /* src: GUESS (high) */) throw(...) {
     hkXmlStreamParser_dtor_6e0e0(parserObj);
-    if ((freeFlags & 1) == 0)
-        return parserObj;
-    if ((freeFlags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(parserObj, 0xB8);
-        return parserObj;
-    }
-    unsigned short memSizeRaw = parserObj->memSizeAndFlags;
-    unsigned int allocSize;
-    if (memSizeRaw == 0xFFFF)
-        allocSize = 0xB8;
-    else
-        allocSize = memSizeRaw;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree((void*)((__int64)parserObj), allocSize);
+    havok::FinishDelete(parserObj, freeFlags, 0xb8);
     return parserObj;
 }

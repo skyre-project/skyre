@@ -5,7 +5,7 @@
 
 extern "C" void hkIArchive_dtor_c0580(hkIArchive* self);  // 140cc0580: hkIArchive::~hkIArchive
 
-extern "C" hkIArchive* sub_140cc0770(hkIArchive* self, unsigned int flags) {
+extern "C" hkIArchive* sub_140cc0770(hkIArchive* self, unsigned flags) throw(...) {
     hkIArchive_dtor_c0580(self);
     return havok::FreeDestroyed(self, flags);
 }

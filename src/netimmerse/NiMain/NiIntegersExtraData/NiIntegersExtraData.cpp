@@ -1,6 +1,7 @@
 // NiIntegersExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiIntegersExtraData.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
 #include "types/NiStream.h"
@@ -14,10 +15,7 @@
 #include "new_object.h"
 struct NiExtraData;
 
-// Opaque_140f12590_buffer: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f12590_buffer;
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
-typedef int (*Fn)(void*, void*, unsigned, int*, int);
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);  // 140ef9a70
 extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" char DAT_141a4dc10[];
@@ -25,28 +23,17 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 struct MemoryManager;
 // sub_140f12590  name: NiIntegersExtraData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // sub_140f12590: size-prefixed buffer setup via a2->[0x298] callback; allocates 4*count bytes at a1+0x20 when count != 0.
-int NiIntegersExtraData::LoadBinary_140f12590(NiStream* stream) {
+void NiIntegersExtraData::LoadBinary_140f12590(NiStream* stream) {
     SKD_FN(140f12590);
     this->NiExtraData::LoadBinary(stream);
-    NiBinaryStream* ioStream = stream->iStr;  // src: GUESS (medium)
-    int readSize = 4;  // src: GUESS (medium)
-    ioStream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))ioStream->_readFn)(
-        ioStream, &this->size, 4, &readSize, 1);
-    int result = this->size;  // src: GUESS (medium)
-    if (result) {
-        typedef void* (*alloc_fn)(long long);
-        u64 n = this->size;  // src: GUESS (confidence: low) (read off the code: n -> u64)
-        Opaque_140f12590_buffer* buffer = (Opaque_140f12590_buffer*)((alloc_fn)&crt_NiMalloc)(n << 2);  // src: GUESS (medium)
-        this->value = buffer;
-        NiBinaryStream* ioStream2 = stream->iStr;  // src: GUESS (medium)
-        readSize = 4;
-        result = ((int (*)(void*, void*, unsigned int, int*, int))ioStream2->_readFn)(
-            ioStream2, buffer, this->size * 4, &readSize, 1);
-        ioStream2->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, this->size);
+    if (this->size) {
+        unsigned int* values = (unsigned int*)crt_NiMalloc((u64)this->size * sizeof(unsigned int));
+        this->value = (decltype(this->value))values;
+        NiStreamLoadBinary(*stream, values, this->size);
     } else {
         this->value = 0;
     }
-    return result;
 }
 
 // sub_140f12670  name: NiIntegersExtraData::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
@@ -54,14 +41,8 @@ int NiIntegersExtraData::LoadBinary_140f12590(NiStream* stream) {
 void NiIntegersExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f12670);
     this->NiExtraData::SaveBinary(kStream);
-    NiBinaryStream* outStream = kStream->oStr;  // src: GUESS (medium)
-    int writeSize = 4;  // src: GUESS (medium)
-    int sizeWritten = (((Fn)outStream->_writeFn))(outStream, &this->size, 4, &writeSize, 1);  // src: GUESS (medium)
-    writeSize = 4;
-    *(int*)&outStream->_absoluteCurrentPos += sizeWritten;
-    NiBinaryStream* outStream2 = kStream->oStr;  // src: GUESS (medium)
-    int written = (((Fn)outStream2->_writeFn))(outStream2, this->value, 4 * (int)this->size, &writeSize, 1);  // src: GUESS (medium)
-    *(int*)&outStream2->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*kStream, this->size);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, (const unsigned int*)this->value, (int)this->size);
     return;  // src: GUESS (low)
 }
 

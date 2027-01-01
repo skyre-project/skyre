@@ -8,6 +8,7 @@
 #include "types/NiLight.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiPointLight.h"
 #include "types/NiStream.h"
@@ -171,22 +172,12 @@ NiObject* NiPointLight::CreateClone(void* cloning /* src: GUESS (high) */) {
 // sub_140efe1f0: calls sub_140eecf00, then three indirect calls via obj+0x10 on stream->0x298, accumulating results into obj+8.
 void NiPointLight::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140efe1f0);
-    int size;  // src: GUESS (medium) (in/out byte count passed to the stream read)
     // base NiLight load first
     this->NiLight::LoadBinary(stream);
     // each read goes through the binary stream's read callback at +0x10; byte count accumulates at +8
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low)
-    size = 4;
-    int bytesRead = ((int (*)(char*, char*, int, int*, int))binStream->_readFn)((char*)binStream, (char*)&this->constAttenuation, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium)
-    int bytesRead2 = ((int (*)(char*, char*, int, int*, int))binStream2->_readFn)((char*)binStream2, (char*)&this->linearAttenuation, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&binStream2->_absoluteCurrentPos += bytesRead2;
-    NiBinaryStream* binStream3 = stream->iStr;  // src: GUESS (medium)
-    int lastBytesRead = ((int (*)(char*, char*, int, int*, int))binStream3->_readFn)((char*)binStream3, (char*)&this->quadraticAttenuation, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&binStream3->_absoluteCurrentPos += lastBytesRead;
+    NiStreamLoadBinary(*stream, this->constAttenuation);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->linearAttenuation);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->quadraticAttenuation);
     return;  // src: GUESS (low)
 }
 
@@ -195,18 +186,9 @@ void NiPointLight::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 void NiPointLight::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140efe2e0);
     this->NiLight::SaveBinary(stream);
-    NiBinaryStream* binStream = stream->oStr;  // src: GUESS (medium) oStr is the write-side stream object
-    int count = 4;  // src: GUESS (medium) in/out byte count for the write call
-    int written = ((int (*)(void*, void*, int, int*, int))binStream->_writeFn)(binStream, &this->constAttenuation, 4, &count, 1);  // src: GUESS (medium)
-    count = 4;
-    binStream->_absoluteCurrentPos += written;  // accumulate bytes written into the stream position
-    NiBinaryStream* binStream2 = stream->oStr;  // src: GUESS (medium) second write reuses oStr
-    int written2 = ((int (*)(void*, void*, int, int*, int))binStream2->_writeFn)(binStream2, &this->linearAttenuation, 4, &count, 1);  // src: GUESS (medium)
-    count = 4;
-    binStream2->_absoluteCurrentPos += written2;  // accumulate bytes written into the stream position
-    NiBinaryStream* binStream3 = stream->oStr;  // src: GUESS (medium) third write reuses oStr
-    written = ((int (*)(void*, void*, int, int*, int))binStream3->_writeFn)(binStream3, &this->quadraticAttenuation, 4, &count, 1);  // src: GUESS (medium)
-    binStream3->_absoluteCurrentPos += written;  // accumulate bytes written into the stream position
+    NiStreamSaveBinary(*stream, this->constAttenuation);  // src: GUESS (medium)
+    NiStreamSaveBinary(*stream, this->linearAttenuation);  // src: GUESS (medium)
+    NiStreamSaveBinary(*stream, this->quadraticAttenuation);  // accumulate bytes written into the stream position
     return;  // src: GUESS (low)
 }
 

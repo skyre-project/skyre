@@ -1,17 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_1414817d0  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// sub_1414817d0: if (self[1]) self[0]-bearing call via self[1]; then self[0] = 0; returns call result.
-#include <windows.h>
+// sub_1414817d0: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
 
-extern "C" void* sub_1414817d0(void** self /* src: GUESS (high) */) noexcept {
-    void* result;
-    {
-        result = self[1];
-        if (result) {
-            result = ((void* (*)(void*))result)(self[0]);
-            self[0] = 0;
-        } else {
-            self[0] = 0;
-        }
-    }
-    return result;
+extern "C" void sub_1414817d0(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

@@ -5,6 +5,7 @@
 #include "types/NiBound.h"
 #include "types/NiParticleSystem.h"
 #include "types/MemoryManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysBoundUpdateModifier.h"
@@ -123,17 +124,14 @@ struct Obj_140fa8d80 {
 void NiPSysBoundUpdateModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa7db0);
     int ioBuf;  // src: GUESS (low) -- scratch int; size arg in the new-version branch
-    int ioLen;  // src: GUESS (low) -- length argument in the legacy branch
     uint16_t value;  // src: GUESS (medium) -- value passed to sub_140fa8f20
     this->NiPSysModifier::LoadBinary(stream);
-    NiBinaryStream* iStr = stream->iStr;  // src: GUESS (medium) -- binary stream object; vtable call target at +0x10
     if (stream->nifMaxVersion > 0xA010064u) {
         ioBuf = 2;
-        *(int*)&iStr->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))iStr->_readFn)((char*)iStr, (char*)&this->updateSkip, 2, &ioBuf, 1);
+        NiStreamLoadBinary(*stream, this->updateSkip);
         value = this->updateSkip;
     } else {
-        ioLen = 2;
-        *(int*)&iStr->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))iStr->_readFn)((char*)iStr, (char*)&ioBuf, 2, &ioLen, 1);
+        NiStreamLoadBinary(*stream, (unsigned short*)(&ioBuf), 1);
         value = ioBuf;
     }
     return (void)(NiPSysBoundUpdateModifier_SetUpdateSkip((char*)this, value));
@@ -144,10 +142,7 @@ void NiPSysBoundUpdateModifier::LoadBinary(NiStream* stream /* src: GUESS (high)
 void NiPSysBoundUpdateModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fa7e70);
     this->NiPSysModifier::SaveBinary(kStream);
-    NiBinaryStream* binStream = kStream->oStr;  // src: GUESS (medium) (output stream field of NiStream)
-    int arg = 2;  // src: GUESS (low) (passed by pointer to the dispatched call)
-    int result = ((int (*)(void*, void*, int, int*, int))(binStream->_writeFn))(binStream, &this->updateSkip, 2, &arg, 1);  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*kStream, this->updateSkip);
     return;
 }
 

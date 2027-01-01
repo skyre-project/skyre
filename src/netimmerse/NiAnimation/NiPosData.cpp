@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "types/NiPosDataKey.h"
 #include "types/NiPosData.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiObject.h"
@@ -68,18 +69,12 @@ NiPosData* NiPosData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high)
 void NiPosData::LoadBinary_140f714c0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f714c0);
     NiObject_LoadBinary();
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) binary stream reached via +0x298
     unsigned keyCount;  // src: GUESS (high) first value read; zero means no keys
     int keyType;  // src: GUESS (high) second value read; indexes the per-type tables
-    int readSize = 4;  // src: GUESS (medium) byte count passed to the read call
-    int bytesRead = ((StreamRead)binStream->_readFn)(binStream, &keyCount, 4, &readSize, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*stream, keyCount);
     if (keyCount != 0) {
-        NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium) same loader object as above
-        int readSize2 = 4;  // src: GUESS (medium) byte count passed to the read call
-        int bytesRead2 = ((StreamRead)binStream2->_readFn)(binStream2, &keyType, 4, &readSize2, 1);  // src: GUESS (low)
-        s64 typeIndex = keyType;  // src: GUESS (medium) sign-extended key type used as table index
-        *(int*)&binStream2->_absoluteCurrentPos += bytesRead2;
+        NiStreamLoadBinary(*stream, keyType);  // src: GUESS (low)
+        s64 typeIndex = keyType;
         s64 tableOffset = 8 * typeIndex + 0x30;  // src: GUESS (medium) offset of this type's table entry
         this->keySize = g_NiTransformData_SetPosAnim_data[typeIndex];
         NiPosDataKey* keyData = ((NiPosDataKey * (*)(void*, unsigned))(*(void**)(g_NiUVData_LoadBinary_data + tableOffset)))(stream, keyCount);  // src: GUESS (medium) allocate key array (NiPosDataKey per the header the file already uses)

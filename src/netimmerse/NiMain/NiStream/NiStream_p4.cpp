@@ -10,6 +10,7 @@
 #include "polymorphic_object.h"
 #include "nif_stream_loader_model.h"
 #include "types/Struct_140ee50f0.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiObject.h"
@@ -548,11 +549,8 @@ unsigned NiStream::GetLinkIDFromObject_140ee5060(void* pkObject__p) {
 // (sub_140ce0a20 on array+0x18, element size 4); store at base+idx*4 unless allocation failed.
 void NiStream::ReadLinkID() noexcept {
     SKD_FN(140ee50f0);
-    NiBinaryStream* stream = this->iStr;  // src: GUESS (high)
-    int size = 4;  // src: GUESS (medium)
     uint32_t value;  // src: GUESS (medium)
-    int bytesRead = ((ReadFn)stream->_readFn)(stream, &value, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*this, value);
     Struct_140ee50f0* scrap = (Struct_140ee50f0*)tls_linkIDs;  // module TLS scrap block, src: GUESS (medium)
     Functor functor;  // src: GUESS (medium)
     functor.vtbl = vtbl_1417efb40;
@@ -567,10 +565,8 @@ void NiStream::ReadLinkID() noexcept {
 // sub_140ee5310: fetch-index helper; calls obj->[0x298]->fn(+0x10), accumulates result, returns table[idx] or 0 if idx==-1
 NiObject* NiStream::ResolveLinkID() {
     SKD_FN(140ee5310);
-    NiBinaryStream* stream = this->iStr;
-    int inOutSize = 4;  // src: GUESS (low)
     uint32_t index;  // src: GUESS (medium)
-    *(int*)&stream->_absoluteCurrentPos += ((int (*)(void*, uint32_t*, int, int*, int))stream->_readFn)(stream, &index, 4, &inOutSize, 1);
+    NiStreamLoadBinary(*this, index);
     if (index == 0xFFFFFFFFu)
         return nullptr;
     return (NiObject*)(((__int64*)this->objects.data)[(size_t)index]);

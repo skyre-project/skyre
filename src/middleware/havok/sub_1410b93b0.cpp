@@ -5,16 +5,16 @@
 extern "C" void sub_1410b93b0(havok::ConstraintCinfo<hkpRagdollConstraintData>* self, NiStream* stream) {
     hkConstraintCinfo_SaveBinary(self, stream);
     const auto& atoms = self->data->atoms;
-    havok::WriteField(stream, &atoms.transforms.transformA);
-    havok::WriteField(stream, &atoms.transforms.transformB);
-    havok::WriteField(stream, &atoms.coneLimit.maxAngle);
-    havok::WriteField(stream, &atoms.planesLimit.minAngle);
-    havok::WriteField(stream, &atoms.planesLimit.maxAngle);
-    havok::WriteField(stream, &atoms.twistLimit.minAngle);
-    havok::WriteField(stream, &atoms.twistLimit.maxAngle);
-    havok::WriteField(stream, &atoms.angFriction.maxFrictionTorque);
+    NiStreamSaveBinary(*stream, atoms.transforms.transformA);
+    NiStreamSaveBinary(*stream, atoms.transforms.transformB);
+    NiStreamSaveBinary(*stream, atoms.coneLimit.maxAngle);
+    NiStreamSaveBinary(*stream, atoms.planesLimit.minAngle);
+    NiStreamSaveBinary(*stream, atoms.planesLimit.maxAngle);
+    NiStreamSaveBinary(*stream, atoms.twistLimit.minAngle);
+    NiStreamSaveBinary(*stream, atoms.twistLimit.maxAngle);
+    NiStreamSaveBinary(*stream, atoms.angFriction.maxFrictionTorque);
     // One motor serves all three axes.
     const hkpConstraintMotor* motor = atoms.ragdollMotors.motors[0];
     hkConstraintCinfo_SaveMotor(self, motor, stream);
-    if (atoms.ragdollMotors.motors[0]) havok::WriteField(stream, &atoms.ragdollMotors.isEnabled);
+    if (atoms.ragdollMotors.motors[0]) NiStreamSaveBinary(*stream, atoms.ragdollMotors.isEnabled);
 }

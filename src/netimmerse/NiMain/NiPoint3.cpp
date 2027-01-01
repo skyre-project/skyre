@@ -1,6 +1,7 @@
 // NiPoint3: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPoint3.h
 #include "types/NiPoint3.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <xmmintrin.h>
@@ -65,18 +66,9 @@ float NiPoint3::GetZAngleFromVector() {
 void NiPoint3::SaveBinary(NiStream* ctx) {
     SKD_FN(140edc070);
     char* dst = (char*)this;
-    NiBinaryStream* stream = ctx->oStr;  // src: GUESS (medium) (oStr is the output stream; layout not in header)
-    int sizeInOut = 4;  // src: GUESS (high) (passed by address to read callback)
-    int bytesRead = ((ReadFn)stream->_writeFn)(stream, dst, 4, &sizeInOut, 1);  // src: GUESS (medium) (read callback result)
-    sizeInOut = 4;
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
-    stream = ctx->oStr;
-    bytesRead = ((ReadFn)stream->_writeFn)(stream, dst + 4, 4, &sizeInOut, 1);
-    sizeInOut = 4;
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
-    stream = ctx->oStr;
-    bytesRead = ((ReadFn)stream->_writeFn)(stream, dst + 8, 4, &sizeInOut, 1);
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
+    NiStreamSaveBinary(*ctx, (const unsigned int*)dst, 1);  // src: GUESS (medium) (read callback result)
+    NiStreamSaveBinary(*ctx, (const unsigned int*)(dst + 4), 1);
+    NiStreamSaveBinary(*ctx, (const unsigned int*)(dst + 8), 1);
 }
 
 // sub_140edc130  name: NiPoint3::InitSqrtTable  // src: LE_MAP (?InitSqrtTable@NiPoint3@@KAPAIXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2)

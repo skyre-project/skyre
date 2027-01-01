@@ -5,24 +5,13 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" void hkxMesh_dtor_a41f0(hkxMesh* p);  // 140ca41f0
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" hkxMesh* sub_140ca4660(hkxMesh* self, char flags) {
+extern "C" hkxMesh* sub_140ca4660(hkxMesh* self, unsigned flags) throw(...) {
     hkxMesh_dtor_a41f0(self);
-    if (!(flags & 1))
-        return self;
-    if (flags & 4) {
-        ((void (*)(void*, int))crt_global_delete)(self, 0x30);
-        return self;
-    }
-    unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int allocSize = (memSizeAndFlags == 0xFFFF) ? 0x30u : (unsigned int)memSizeAndFlags;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x30);
     return self;
 }

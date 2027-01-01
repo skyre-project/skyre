@@ -5,6 +5,7 @@
 #include "types/NiParticlesData.h"
 #include "types/BSMasterParticleSystem.h"
 #include "types/NiNode.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include <windows.h>
 #include "types/NiParticles.h"
@@ -203,12 +204,8 @@ unsigned int BSMasterParticleSystem::GetChildParticleCount() {
 // sub_140ffb1f0: call sub_140ee1560, indirect vtbl+0x10 call on a2->0x298 with (a1+0x162,2,&v,1), accumulate into obj+8, tail-call sub_140ee51a0((NiStream*)a2).
 void BSMasterParticleSystem::LoadBinary(NiStream* stream) {
     SKD_FN(140ffb1f0);
-    int inOutCount;  // src: GUESS (low)
     this->NiNode::LoadBinary(stream);
-    NiBinaryStream* iStr = stream->iStr;  // src: GUESS (medium)
-    inOutCount = 2;
-    // vtbl+0x10 call on the binary stream; writes into the stream's counter at +8
-    *(int*)&iStr->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))iStr->_readFn)(iStr, &this->maxEmitterObj, 2, &inOutCount, 1);
+    NiStreamLoadBinary(*stream, this->maxEmitterObj);
     return (void)(NiStream_ReadMultipleLinkIDs(stream));
 }
 
@@ -265,15 +262,9 @@ bool BSMasterParticleSystem::RegisterStreamables(NiStream* stream /* src: COMMON
 void BSMasterParticleSystem::SaveBinary(NiStream* stream) {
     SKD_FN(140ffb3a0);
     this->NiNode::SaveBinary(stream);
-    NiBinaryStream* outStream = stream->oStr;  // src: GUESS (medium)
-    int itemSize = 2;  // src: GUESS (low)
-    int bytesWritten = ((int (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, &this->maxEmitterObj, 2, &itemSize, 1);  // src: GUESS (medium)
-    itemSize = 4;
-    *(int*)&outStream->_absoluteCurrentPos += bytesWritten;
-    NiBinaryStream* outStream2 = stream->oStr;  // src: GUESS (medium)
+    NiStreamSaveBinary(*stream, this->maxEmitterObj);  // src: GUESS (medium)
     unsigned count = this->particles.size;  // src: GUESS (medium)
-    long long status = ((long long (*)(void*, unsigned*, int, int*, int))outStream2->_writeFn)(outStream2, &count, 4, &itemSize, 1);  // src: GUESS (low)
-    *(int*)&outStream2->_absoluteCurrentPos += (int)status;
+    NiStreamSaveBinary(*stream, count);
     for (unsigned i = 0; i < count; i++)  // src: GUESS (high)
         stream->SaveLinkID((NiObject*)(*(void**)((char*)this->particles.data + 8 * i)));
     return;  // src: GUESS (low)

@@ -5,7 +5,7 @@
 
 extern "C" void hkbHandIkDriverInfo_dtor_e0e20(hkbHandIkDriverInfo* self);  // 140ae0e20: the destructor proper
 
-extern "C" hkbHandIkDriverInfo* sub_140ae3d80(hkbHandIkDriverInfo* self, unsigned int flags) {
+extern "C" hkbHandIkDriverInfo* sub_140ae3d80(hkbHandIkDriverInfo* self, unsigned flags) throw(...) {
     hkbHandIkDriverInfo_dtor_e0e20(self);
     return havok::FreeDestroyed(self, flags);
 }

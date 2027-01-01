@@ -1,7 +1,7 @@
 // name: Fail  // src: GUESS (confidence: medium) (virtual function 4 of a request: puts the error into the callback and gives the callback away)
 // Ends a request with an error: the callback, with the error in it, goes to the caller.
-#include "bnet_request.h"
+#include "bnet_fail_request.h"
 
-extern "C" bnet::OwnedPointer* sub_141351b00(bnet::Request* self, bnet::OwnedPointer* result, long long error) {
-    return bnet::FailRequest<bnet::OwnedPointer>(self, result, error);
+extern "C" bnet::OwnedPointer* sub_141351b00(bnet::Request* self, bnet::OwnedPointer* result, long long error) noexcept {
+    return bnet::FailKeptRequest<bnet::OwnedPointer>(self, result, error);
 }

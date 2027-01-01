@@ -131,7 +131,7 @@ struct NiExtraDataController : public NiSingleInterpController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char ProcessVisitor(NiStream* visitor /* src: GUESS (low) */); // sub_140f96e40
-    SKD_METHOD long long LoadBinary_140f96e90(NiStream* kStream /* name src: FO4_PDB */); // sub_140f96e90
+    SKD_METHOD void LoadBinary_140f96e90(NiStream* kStream /* name src: FO4_PDB */); // sub_140f96e90
     SKD_METHOD void Destruct_140f96f40();               // sub_140f96f40
     SKD_METHOD unsigned long long ProcessClone(NiCloningProcess* map /* src: GUESS (medium) */);     // sub_140f97060
     SKD_METHOD void PostLinkObject();                   // sub_140f97180

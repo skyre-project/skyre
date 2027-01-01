@@ -3,6 +3,7 @@
 #include "types/NiTransform.h"
 #include <math.h>
 #include "skd_ints.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
@@ -71,32 +72,23 @@ void NiTransform::Invert(float* inverse /* src: GUESS (medium) */) {
 
 // sub_140ef5d50  name: NiTransform::LoadBinary  // src: FO4_PDB (order: between 140ef5b60 and 140ef5dc0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 74, here 91)
 // sub_140ef5d50: calls two init helpers, then invokes the function pointer at obj+0x10 on a2->+0x298 and accumulates the result into obj+8.
-int NiTransform::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
+void NiTransform::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(140ef5d50);
     NiTransform* obj /* src: GUESS (medium) */ = this;
     NiMatrix3_LoadBinary(obj, ctx);
     ReadNiPoint3(&obj->translate, ctx);
-    NiBinaryStream* stream = ctx->iStr;  // src: GUESS (low)
-    int limit = 4;  // src: GUESS (low)
-    // Calls the stream's read function (_readFn at +0x10); the callee writes into obj+0x30 and returns a count.
-    int count = ((int (*)(char*, char*, int, int*, int))stream->_readFn)((char*)stream, (char*)&obj->scale, 4, &limit, 1);  // src: GUESS (low)
-    *(int*)&stream->_absoluteCurrentPos += count;
-    return count;  // src: GUESS (low)
+    NiStreamLoadBinary(*ctx, obj->scale);
 }
 
 // sub_140ef5dc0  name: NiTransform::SaveBinary  // src: FO4_PDB (NiTransform::SaveBinary, grow rv6 G1)
 // sub_140ef5dc0: calls sub_140edfb70 and sub_140edc070, then calls obj->fn(obj, a1+0x30, 4, &v, 1) and adds the result to obj->+8.
-int NiTransform::SaveBinary(NiStream* stream /* name src: FO4_PDB */) {
+void NiTransform::SaveBinary(NiStream* stream /* name src: FO4_PDB */) {
     SKD_FN(140ef5dc0);
     NiTransform* base /* src: GUESS (low) */ = this;
     NiMatrix3_SaveBinary(base, stream);
     NiPoint3_SaveBinary(&base->translate, stream);
     // Stream object is not typed here; +0x18 is a function-pointer slot read directly from it.
-    NiBinaryStream* oStr = stream->oStr;
-    int count = 4;  // src: GUESS (low)
-    int bytes = (((int (*)(char*, char*, int, int*, int))oStr->_writeFn))((char*)oStr, (char*)&base->scale, 4, &count, 1);  // src: GUESS (low)
-    *(int*)&oStr->_absoluteCurrentPos += bytes;
-    return bytes;  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, base->scale);
 }
 
 // sub_140ef5c60  name: NiTransform::IsIdentity  // src: FO4_PDB (?IsIdentity@NiTransform@@QEBA_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 8.2 above the next one)

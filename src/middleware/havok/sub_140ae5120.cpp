@@ -3,7 +3,7 @@
 #include "types/hkbRotateCharacterModifierInternalState.h"
 #include "havok_object.h"
 
-extern "C" hkbRotateCharacterModifierInternalState* sub_140ae5120(hkbRotateCharacterModifierInternalState* self, unsigned int flags) {
+extern "C" hkbRotateCharacterModifierInternalState* sub_140ae5120(hkbRotateCharacterModifierInternalState* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

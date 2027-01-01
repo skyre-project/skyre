@@ -3,7 +3,7 @@
 #include "types/hkbCombineTransformsModifierInternalState.h"
 #include "havok_object.h"
 
-extern "C" hkbCombineTransformsModifierInternalState* sub_140ae25c0(hkbCombineTransformsModifierInternalState* self, unsigned int flags) {
+extern "C" hkbCombineTransformsModifierInternalState* sub_140ae25c0(hkbCombineTransformsModifierInternalState* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

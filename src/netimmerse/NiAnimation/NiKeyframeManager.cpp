@@ -2,6 +2,7 @@
 // Layout: types/NiKeyframeManager.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiTimeController.h"
 #include "types/NiKeyframeManager.h"
@@ -100,11 +101,7 @@ static_assert(sizeof(Struct_140f7dc40_table) == 0x28, "Struct_140f7dc40_table la
 long long NiKeyframeManager::LoadNameTable(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f7d690);
     int skipped = 0;  // src: GUESS (medium) count of records with a clear flag
-    NiBinaryStream* ioStream;  // src: GUESS (medium) stream's I/O interface pointer
     int recordCount;  // src: GUESS (high) leading count, loop bound
-    int inSize;  // src: GUESS (medium) byte size passed to read
-    int flagSize;  // src: GUESS (medium) byte size for flag read
-    int idSize;  // src: GUESS (medium) byte size for id read
     char flag;  // src: GUESS (medium) per-record presence flag
     unsigned int id;  // src: GUESS (medium) record id read from stream
     long long entry;  // src: GUESS (low) allocated record object
@@ -115,22 +112,16 @@ long long NiKeyframeManager::LoadNameTable(NiStream* stream /* src: GUESS (high)
 
     // Base load first, then the leading record count via the stream's I/O read slot (+0x10).
     this->NiTimeController::LoadBinary(stream);
-    ioStream = stream->iStr;
-    inSize = 4;
-    *(int*)&ioStream->_absoluteCurrentPos += ((int (*)(long long, int*, long long, int*, int))((long long)ioStream->_readFn))((long long)ioStream, &recordCount, 4, &inSize, 1);
+    NiStreamLoadBinary(*stream, recordCount);
     for (remaining = recordCount; recordCount; remaining = recordCount) {
         recordCount = remaining - 1;
-        NiBinaryStream* loopStream = stream->iStr;
-        flagSize = 1;
-        *(int*)&loopStream->_absoluteCurrentPos += ((int (*)(long long, char*, long long, int*, int))((long long)loopStream->_readFn))((long long)loopStream, &flag, 1, &flagSize, 1);
+        NiStreamLoadBinary(*stream, flag);
         if (flag) {
             name = nullptr;
             NiStream_LoadCString(stream, &name);
             key = 0;
             NiStream_LoadCString(stream, &key);
-            NiBinaryStream* idStream = stream->iStr;
-            idSize = 4;
-            *(int*)&idStream->_absoluteCurrentPos += ((int (*)(long long, unsigned int*, long long, int*, int))((long long)idStream->_readFn))((long long)idStream, &id, 4, &idSize, 1);
+            NiStreamLoadBinary(*stream, id);
             char* srcName = name;  // src: GUESS (low)
             entry = 0;
             NiSequence_CreateFromKFFile_87430(key, id, &entry, name);

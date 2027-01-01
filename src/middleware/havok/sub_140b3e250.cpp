@@ -5,7 +5,7 @@
 
 extern "C" void hkpRemoveTerminalsMoppModifier_dtor_40e10(hkpRemoveTerminalsMoppModifier* self);  // 140b40e10: hkpRemoveTerminalsMoppModifier::~hkpRemoveTerminalsMoppModifier
 
-extern "C" hkpRemoveTerminalsMoppModifier* sub_140b3e250(hkpRemoveTerminalsMoppModifier* self, unsigned int flags) {
+extern "C" hkpRemoveTerminalsMoppModifier* sub_140b3e250(hkpRemoveTerminalsMoppModifier* self, unsigned flags) throw(...) {
     hkpRemoveTerminalsMoppModifier_dtor_40e10(self);
     return havok::FreeDestroyed(self, flags);
 }

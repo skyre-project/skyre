@@ -3,7 +3,7 @@
 #include "types/hkpTransformAgent.h"
 #include "havok_object.h"
 
-extern "C" hkpTransformAgent* sub_140c8ab00(hkpTransformAgent* self, unsigned int flags) {
+extern "C" hkpTransformAgent* sub_140c8ab00(hkpTransformAgent* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

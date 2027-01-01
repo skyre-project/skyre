@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <math.h>
 #include "field_vcall_fixed_strings_ref.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <emmintrin.h>
@@ -265,35 +266,21 @@ void NiQuaternion::FromEulerAnglesXYZ(float a /* src: GUESS (low) first Euler an
 
 // sub_140ef9490  name: NiQuaternion::LoadBinary  // src: FO4_PDB (NiQuaternion::LoadBinary, name bridge: our GUESS name, sim 0.67, call graph consistent)
 // sub_140ef9490: read four consecutive 4-byte values via stream at a2+0x298, accumulating counts at +8
-int NiQuaternion::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
+void NiQuaternion::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140ef9490);
     NiQuaternion* values /* src: GUESS (medium) */ = this;
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int size;  // src: GUESS (medium)
-    size = 4;
-    int r = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, values, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += r;
+    NiStreamLoadBinary(*stream, (unsigned int*)values, 1);  // src: GUESS (medium)
 
-    binStream = stream->iStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &values->x, 4, &size, 1);
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += r;
+    NiStreamLoadBinary(*stream, values->x);
 
-    binStream = stream->iStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &values->y, 4, &size, 1);
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += r;
+    NiStreamLoadBinary(*stream, values->y);
 
-    binStream = stream->iStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &values->z, 4, &size, 1);
-    *(int*)&binStream->_absoluteCurrentPos += r;
-    return r;
+    NiStreamLoadBinary(*stream, values->z);
 }
 
 // sub_140ef9580  name: NiQuaternion::SaveBinary  // src: FO4_PDB (NiQuaternion::SaveBinary, grow rv6 G1)
 // Flush tiny nonzero floats to zero, then write the 4 floats via a2->+0x2A0 vtable slot 0x18, accumulating counts at +8.
-int NiQuaternion::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
+void NiQuaternion::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140ef9580);
     NiQuaternion* values /* src: GUESS (medium) */ = this;
     if (fabsf(((float*)values)[1]) <= 1e-8f && ((float*)values)[1] != 0.0f)
@@ -305,26 +292,13 @@ int NiQuaternion::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     if (fabsf(*(float*)values) <= 1e-8f && *(float*)values != 0.0f)
         *(unsigned*)values = 0;
 
-    NiBinaryStream* obj = stream->oStr;  // src: GUESS (medium) output binary stream
-    int size = 4;  // src: GUESS (medium) in/out element size for the write call
-    int written = (((int (*)(void*, void*, int, int*, int))obj->_writeFn))(obj, values, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&obj->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, (const unsigned int*)values, 1);  // src: GUESS (medium)
 
-    obj = stream->oStr;
-    written = (((int (*)(void*, void*, int, int*, int))obj->_writeFn))(obj, &values->x, 4, &size, 1);
-    size = 4;
-    *(int*)&obj->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, values->x);
 
-    obj = stream->oStr;
-    written = (((int (*)(void*, void*, int, int*, int))obj->_writeFn))(obj, &values->y, 4, &size, 1);
-    size = 4;
-    *(int*)&obj->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, values->y);
 
-    obj = stream->oStr;
-    written = (((int (*)(void*, void*, int, int*, int))obj->_writeFn))(obj, &values->z, 4, &size, 1);
-    *(int*)&obj->_absoluteCurrentPos += written;
-    return written;  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, values->z);
 }
 
 // sub_140ef96e0  name: NiQuaternion::operator*=  // src: FO4_PDB (NiQuaternion::operator*=, grow rv6 G1)

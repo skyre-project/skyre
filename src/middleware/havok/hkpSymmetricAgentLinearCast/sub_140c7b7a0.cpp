@@ -3,7 +3,7 @@
 #include "types/hkReferencedObject.h"
 #include "havok_object.h"
 
-extern "C" hkReferencedObject* sub_140c7b7a0(hkReferencedObject* self, unsigned int flags) {
+extern "C" hkReferencedObject* sub_140c7b7a0(hkReferencedObject* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed<0x28>(self, flags);
 }

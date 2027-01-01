@@ -42,7 +42,7 @@ struct bhkCharacterStateOnGround : public bhkCharacterState {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Update(char* controller__p /* src: GUESS (medium) */);           // sub_1410c82d0
-    SKD_METHOD bhkCharacterStateOnGround* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410c87f0
+    __declspec(noinline) bhkCharacterStateOnGround* DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept;       // sub_1410c87f0
 };
 
 static_assert(sizeof(bhkCharacterStateOnGround) == 0x18, "bhkCharacterStateOnGround layout");

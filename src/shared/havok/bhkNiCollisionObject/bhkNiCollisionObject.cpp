@@ -26,6 +26,7 @@
 #include "tls_block.h"
 #include "types/Actor.h"
 #include "types/TESBoundObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/bhkSimpleShapePhantom.h"
 #include "types/NiCollisionObject.h"
@@ -503,9 +504,7 @@ long long bhkNiCollisionObject::CloneBodyReference(bhkNiCollisionObject* dst /* 
 void bhkNiCollisionObject::LoadBinary(NiStream* stream) {
     SKD_FN(14106abf0);
     NiCollisionObject_LoadBinary(0, stream);
-    NiBinaryStream* binaryStream = stream->iStr;  // src: GUESS (medium) iStr's target, accessed via raw offsets
-    int sizeIn = 2;  // src: GUESS (low) value passed by pointer to the stream callback
-    *(int*)&binaryStream->_absoluteCurrentPos += (((int (*)(void*, char*, int, int*, int))binaryStream->_readFn))(binaryStream, (char*)&this->flags, 2, &sizeIn, 1);
+    NiStreamLoadBinary(*stream, (unsigned short*)(&this->flags), 1);
     NiStream_ReadLinkID((char*)stream);
     *(unsigned short*)&this->flags |= 0x80;
     return;
@@ -526,9 +525,7 @@ void bhkNiCollisionObject::SaveBinary(NiStream* stream /* src: GUESS (high) */) 
     SKD_FN(14106ad00);
     this->NiCollisionObject::SaveBinary(stream);
     // oStr is the output binary stream; its vfn18 writes the object's flags field
-    NiBinaryStream* oStr = stream->oStr;  // src: GUESS (medium)
-    int mode = 2;  // src: GUESS (low)
-    *(int*)&oStr->_absoluteCurrentPos += (*(int (**)(char*, char*, int, int*, int))(*(char**)oStr == 0 ? 0 : ((char*)&oStr->_writeFn)))((char*)oStr, (char*)&this->flags, 2, &mode, 1);
+    NiStreamSaveBinary(*stream, (const unsigned short*)(&this->flags), 1);
     return (void)(stream->SaveLinkID(this->body));
 }
 

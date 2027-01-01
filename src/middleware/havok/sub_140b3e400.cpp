@@ -3,7 +3,7 @@
 #include "types/hkpTriangleShape.h"
 #include "havok_object.h"
 
-extern "C" hkpTriangleShape* sub_140b3e400(hkpTriangleShape* self, unsigned int flags) {
+extern "C" hkpTriangleShape* sub_140b3e400(hkpTriangleShape* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed<0x70>(self, flags);
 }

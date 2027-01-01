@@ -3,7 +3,7 @@
 #include "types/hkaDetectRagdollPenetration.h"
 #include "havok_object.h"
 
-extern "C" hkaDetectRagdollPenetration* sub_1410c5a30(hkaDetectRagdollPenetration* self, unsigned int flags) {
+extern "C" hkaDetectRagdollPenetration* sub_1410c5a30(hkaDetectRagdollPenetration* self, unsigned flags) throw(...) {
     havok::FreeArray<4>(self->boneStates);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

@@ -5,7 +5,7 @@
 
 extern "C" void hkLoader_dtor_3c300(hkLoader* self);  // 140c3c300: hkLoader::~hkLoader
 
-extern "C" hkLoader* sub_140bc7040(hkLoader* self, unsigned int flags) {
+extern "C" hkLoader* sub_140bc7040(hkLoader* self, unsigned flags) noexcept {
     hkLoader_dtor_3c300(self);
     return havok::FreeDestroyed(self, flags);
 }

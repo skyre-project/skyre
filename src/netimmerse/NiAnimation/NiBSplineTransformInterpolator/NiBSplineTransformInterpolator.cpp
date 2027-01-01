@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "types/NiBSplineTransformInterpolator.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiObject.h"
@@ -169,24 +170,13 @@ unsigned int NiBSplineTransformInterpolator::CopyMembers(NiBSplineTransformInter
 
 // sub_140f7b380  name: NiBSplineTransformInterpolator::LoadBinary  // src: FO4_PDB (NiBSplineTransformInterpolator::LoadBinary, vttail_end sim 0.72)
 // sub_140f7b380: calls two helpers, then three vtable calls on a2+0x298 accumulating results into obj+8; returns last result.
-int NiBSplineTransformInterpolator::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
+void NiBSplineTransformInterpolator::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f7b380);
     NiBSplineInterpolator_LoadBinary((NiBSplineInterpolator*)this, stream);
     NiQuatTransform_LoadBinary(&this->transformValueTranslate.x, stream);
-    NiBinaryStream* binStream0 = stream->iStr;  // src: GUESS (medium) iStr at 0x298, read per call
-    int byteCount = 4;  // src: GUESS (low) element size passed by pointer
-    // _readFn (stored at +0x10 of the binary stream) is called with the stream as first argument
-    int bytes0 = ((int (*)(void*, void*, int, int*, int))binStream0->_readFn)(binStream0, &this->transCPHandle, 4, &byteCount, 1);  // src: GUESS (low)
-    byteCount = 4;
-    binStream0->_absoluteCurrentPos += bytes0;
-    NiBinaryStream* binStream1 = stream->iStr;  // src: GUESS (medium)
-    int bytes1 = ((int (*)(void*, void*, int, int*, int))binStream1->_readFn)(binStream1, &this->rotCPHandle, 4, &byteCount, 1);  // src: GUESS (low)
-    byteCount = 4;
-    binStream1->_absoluteCurrentPos += bytes1;
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium)
-    int bytesDone = ((int (*)(void*, void*, int, int*, int))binStream2->_readFn)(binStream2, &this->scaleCPHandle, 4, &byteCount, 1);  // src: GUESS (low)
-    binStream2->_absoluteCurrentPos += bytesDone;
-    return bytesDone;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->transCPHandle);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->rotCPHandle);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->scaleCPHandle);
 }
 
 // sub_140f7b460  name: NiBSplineTransformInterpolator::RegisterStreamables  // src: FO4_PDB (NiBSplineTransformInterpolator::RegisterStreamables, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
@@ -198,24 +188,13 @@ bool NiBSplineTransformInterpolator::RegisterStreamables(NiStream* extra /* src:
 
 // sub_140f7b480  name: NiBSplineTransformInterpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplineTransformInterpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140f7b480: calls two helpers, then three vtable+0x18 stream reads at a1+0x50/0x54/0x58 accumulating into the stream's +8 counter.
-int NiBSplineTransformInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
+void NiBSplineTransformInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f7b480);
-    int transferSize;  // src: GUESS (low)
     NiBSplineInterpolator_SaveBinary((NiBSplineInterpolator*)this, kStream);
     NiQuatTransform_SaveBinary(&this->transformValueTranslate.x, kStream);
-    NiBinaryStream* outStream = kStream->oStr;  // src: GUESS (medium)
-    transferSize = 4;
-    int bytesRead1 = ((int (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, &this->transCPHandle, 4, &transferSize, 1);  // src: GUESS (low)
-    transferSize = 4;
-    *(int*)&outStream->_absoluteCurrentPos += bytesRead1;
-    NiBinaryStream* outStream2 = kStream->oStr;  // src: GUESS (medium)
-    int bytesRead2 = ((int (*)(void*, void*, int, int*, int))outStream2->_writeFn)(outStream2, &this->rotCPHandle, 4, &transferSize, 1);  // src: GUESS (low)
-    transferSize = 4;
-    *(int*)&outStream2->_absoluteCurrentPos += bytesRead2;
-    NiBinaryStream* outStream3 = kStream->oStr;  // src: GUESS (medium)
-    int bytesRead3 = ((int (*)(void*, void*, int, int*, int))outStream3->_writeFn)(outStream3, &this->scaleCPHandle, 4, &transferSize, 1);  // src: GUESS (low)
-    *(int*)&outStream3->_absoluteCurrentPos += bytesRead3;
-    return bytesRead3;  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, this->transCPHandle);  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, this->rotCPHandle);  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, this->scaleCPHandle);
 }
 
 // sub_140f7b550  name: NiBSplineTransformInterpolator::IsEqual  // src: LE_MAP (?IsEqual@NiBSplineTransformInterpolator@@UAE_NPAVNiObject@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

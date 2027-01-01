@@ -5,6 +5,7 @@
 #include "types/NiParticlesData.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiParticleSystem.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
@@ -136,35 +137,19 @@ NiObject* NiPSysRotationModifier::CreateClone(void* cloning__p /* src: GUESS (me
 // sub_140fb8770: serialize-style stream reads of 4-byte fields at a1+0x30..0x3c, two flags, then sub_140edbfb0(a1+0x40, a2).
 void NiPSysRotationModifier::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fb8770);
-    int readSize;  // src: GUESS (medium)
-    char flag;  // src: GUESS (medium)
-    int itemSize;  // src: GUESS (medium)
     this->NiPSysModifier::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    readSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += (((StreamFn)binStream->_readFn))(binStream, &this->initialRotSpeed, 4, &readSize, 1);
+    NiStreamLoadBinary(*stream, this->initialRotSpeed);
     if (stream->nifMaxVersion >= 0x14000002u) {
-        binStream = stream->iStr;
-        itemSize = 4;
-        int readBytes = (((StreamFn)binStream->_readFn))(binStream, &this->initialRotSpeedVar, 4, &itemSize, 1);  // src: GUESS (low)
-        itemSize = 4;
-        *(int*)&binStream->_absoluteCurrentPos += readBytes;
-        binStream = stream->iStr;
-        readBytes = (((StreamFn)binStream->_readFn))(binStream, &this->initialRotAngle, 4, &itemSize, 1);
-        itemSize = 4;
-        *(int*)&binStream->_absoluteCurrentPos += readBytes;
-        binStream = stream->iStr;
-        readBytes = (((StreamFn)binStream->_readFn))(binStream, &this->initialRotAngleVar, 4, &itemSize, 1);
-        itemSize = 1;
-        *(int*)&binStream->_absoluteCurrentPos += readBytes;
-        binStream = stream->iStr;
-        *(int*)&binStream->_absoluteCurrentPos += (((StreamFn)binStream->_readFn))(binStream, &readSize, 1, &itemSize, 1);
-        this->randomRotSpeedSign = readSize != 0;
+        NiStreamLoadBinary(*stream, this->initialRotSpeedVar);  // src: GUESS (low)
+        NiStreamLoadBinary(*stream, this->initialRotAngle);
+        NiStreamLoadBinary(*stream, this->initialRotAngleVar);
+        unsigned char randomSign;  // src: GUESS (high)
+        NiStreamLoadBinary(*stream, randomSign);
+        this->randomRotSpeedSign = randomSign != 0;
     }
-    binStream = stream->iStr;
-    readSize = 1;
-    *(int*)&binStream->_absoluteCurrentPos += (((StreamFn)binStream->_readFn))(binStream, &flag, 1, &readSize, 1);
-    this->randomInitialAxis = flag != 0;
+    unsigned char randomAxis;  // src: GUESS (high)
+    NiStreamLoadBinary(*stream, randomAxis);
+    this->randomInitialAxis = randomAxis != 0;
     ReadNiPoint3((char*)&this->initialAxis, stream);
 }
 
@@ -173,32 +158,14 @@ void NiPSysRotationModifier::LoadBinary(NiStream* stream /* src: GUESS (medium) 
 void NiPSysRotationModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fb8900);
     this->NiPSysModifier::SaveBinary(kStream);
-    // each write goes through the stream's binary-stream vtable (+0x18) and bumps its byte count (+8)
-    NiBinaryStream* outA = kStream->oStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (medium) element size in bytes
-    int wroteA = (((int (*)(void*, void*, int, int*, int))outA->_writeFn))(outA, &this->initialRotSpeed, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outA->_absoluteCurrentPos += wroteA;
-    NiBinaryStream* outB = kStream->oStr;  // src: GUESS (medium)
-    int wroteB = (((int (*)(void*, void*, int, int*, int))outB->_writeFn))(outB, &this->initialRotSpeedVar, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outB->_absoluteCurrentPos += wroteB;
-    NiBinaryStream* outC = kStream->oStr;  // src: GUESS (medium)
-    int wroteC = (((int (*)(void*, void*, int, int*, int))outC->_writeFn))(outC, &this->initialRotAngle, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outC->_absoluteCurrentPos += wroteC;
-    NiBinaryStream* outD = kStream->oStr;  // src: GUESS (medium)
-    int wroteD = (((int (*)(void*, void*, int, int*, int))outD->_writeFn))(outD, &this->initialRotAngleVar, 4, &size, 1);  // src: GUESS (low)
-    int one = 1;  // src: GUESS (medium) count for the byte writes
-    *(int*)&outD->_absoluteCurrentPos += wroteD;
-    NiBinaryStream* outE = kStream->oStr;  // src: GUESS (medium)
-    *(char*)&size = this->randomRotSpeedSign;
-    int wroteE = (((int (*)(void*, void*, int, int*, int))outE->_writeFn))(outE, &size, 1, &one, 1);  // src: GUESS (low)
-    one = 1;
-    *(int*)&outE->_absoluteCurrentPos += wroteE;
-    NiBinaryStream* outF = kStream->oStr;  // src: GUESS (medium)
-    *(char*)&size = this->randomInitialAxis;
-    *(int*)&outF->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))outF->_writeFn))(outF, &size, 1, &one, 1);
+    NiStreamSaveBinary(*kStream, this->initialRotSpeed);
+    NiStreamSaveBinary(*kStream, this->initialRotSpeedVar);
+    NiStreamSaveBinary(*kStream, this->initialRotAngle);
+    NiStreamSaveBinary(*kStream, this->initialRotAngleVar);
+    const unsigned char randomSign = this->randomRotSpeedSign;  // src: GUESS (high)
+    NiStreamSaveBinary(*kStream, randomSign);
+    const unsigned char randomAxis = this->randomInitialAxis;  // src: GUESS (high)
+    NiStreamSaveBinary(*kStream, randomAxis);
     return NiPoint3_SaveBinary((char*)&this->initialAxis, kStream);
 }
 

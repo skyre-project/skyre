@@ -50,7 +50,7 @@ struct BShkbHkxDB__StreamAdaptor : public hkStreamReader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct_140bc69c0();             // sub_140bc69c0
-    SKD_METHOD BShkbHkxDB__StreamAdaptor* Destruct_140bc6fb0(unsigned int flags /* src: GUESS (high) */); // sub_140bc6fb0
+    __declspec(noinline) BShkbHkxDB__StreamAdaptor* Destruct_140bc6fb0(unsigned flags /* src: GUESS (high) */) noexcept; // sub_140bc6fb0
     SKD_METHOD long long ReadBytes(void* arg /* src: GUESS (low) */, int value /* src: GUESS (low) */); // sub_140bc9620
 };
 

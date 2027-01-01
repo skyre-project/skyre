@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiPSysVolumeEmitter.h"
 #include "types/NiPSysSphereEmitter.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiNode.h"
@@ -49,11 +50,7 @@ NiObject* NiPSysSphereEmitter::CreateClone(void* initArg /* src: GUESS (low) */)
 void NiPSysSphereEmitter::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fb9b10);
     this->NiPSysVolumeEmitter::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;
-    int count = 4;  // src: GUESS (low) element count passed by pointer
-    // _readFn is called directly; the slot signature differs from the header's seek(), so keep the raw call
-    int result = ((int (*)(void*, void*, int, int*, int))binStream->_readFn)(binStream, &this->emitterRadius, 4, &count, 1);  // src: GUESS (low) result of the stream call
-    *(int*)&binStream->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, this->emitterRadius);
     return;
 }
 
@@ -61,10 +58,7 @@ void NiPSysSphereEmitter::LoadBinary(NiStream* stream /* src: GUESS (medium) */)
 void NiPSysSphereEmitter::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fb9b90);
     this->NiPSysVolumeEmitter::SaveBinary(kStream);
-    NiBinaryStream* obj = kStream->oStr;  // src: GUESS (low) raw stream object reached through oStr
-    int count = 4;  // src: GUESS (low) element count passed by pointer
-    int written = ((int (*)(void*, void*, int, int*, int))obj->_writeFn)(obj, &this->emitterRadius, 4, &count, 1);  // src: GUESS (low)
-    obj->_absoluteCurrentPos += written;  // accumulates bytes written into the stream position
+    NiStreamSaveBinary(*kStream, this->emitterRadius);  // accumulates bytes written into the stream position
     return;  // src: GUESS (low)
 }
 

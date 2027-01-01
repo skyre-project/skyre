@@ -5,7 +5,7 @@
 
 extern "C" void hkbExpressionDataArray_dtor_e0cb0(hkbExpressionDataArray* self);  // 140ae0cb0: the destructor proper
 
-extern "C" hkbExpressionDataArray* sub_140ae35b0(hkbExpressionDataArray* self, unsigned int flags) {
+extern "C" hkbExpressionDataArray* sub_140ae35b0(hkbExpressionDataArray* self, unsigned flags) throw(...) {
     hkbExpressionDataArray_dtor_e0cb0(self);
     return havok::FreeDestroyed(self, flags);
 }

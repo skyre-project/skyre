@@ -5,7 +5,7 @@
 
 extern "C" void hkBaseObject_dtor_6ccd0(hkpSimulation* self);  // 140b6ccd0: the destructor proper
 
-extern "C" hkpSimulation* sub_140b528f0(hkpSimulation* self, unsigned int flags) {
+extern "C" hkpSimulation* sub_140b528f0(hkpSimulation* self, unsigned flags) throw(...) {
     hkBaseObject_dtor_6ccd0(self);
     return havok::FreeDestroyed(self, flags);
 }

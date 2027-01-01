@@ -7,6 +7,7 @@
 #include "types/Projectile__ImpactData.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_1407de9e0_ret_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -61,9 +62,6 @@ struct AllocFunctor {
 }
 extern "C" long long BarrierProjectile_OnLeaveBarrier(void* self, unsigned idx);  // 1407dfa20
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 
 // sub_1407de820  name: BarrierPhantomCallbackShape::phantomEnterEvent  // src: LE_MAP (?phantomEnterEvent@BarrierPhantomCallbackShape@@UAEXPBVhkpCollidable@@0ABUhkpCollisionInput@@@Z, matched by vtable slot 0xb of BarrierPhantomCallbackShape)
 // sub_1407de820: finds or appends actor sound entry in array at +0x1E8, spawns sound via vfunc +0x5E8, and increments count
@@ -165,23 +163,9 @@ long long BarrierPhantomCallbackShape::phantomLeaveEvent(void* collidable /* src
 
 // sub_1407dfb80  name: BarrierPhantomCallbackShape::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkBaseObject; the LE vtable of the class has the same number of slots and this function there; 605 of 608 other sourced functions in this slot have the name)
 // hkBaseObject scalar deleting dtor: set vptr, free/release via TLS manager when flag bit 0 set.
-BarrierPhantomCallbackShape* BarrierPhantomCallbackShape::DeletingDtor(unsigned int flags) {
+BarrierPhantomCallbackShape* BarrierPhantomCallbackShape::DeletingDtor(unsigned flags) noexcept {
     SKD_FN(1407dfb80);
-    try {
-        (*(void**)(this)) = hkBaseObject_vftable;
-        if ((flags & 1) == 0)
-            return this;
-        if (flags & 4) {
-            crt_global_delete(this, 0x20);
-            return this;
-        }
-        // 0xFFFF in the size field means "use the default 0x20"
-        unsigned short sizeField = this->memSizeAndFlags;  // src: GUESS (low)
-        unsigned int allocBytes = (sizeField == 0xFFFF) ? 0x20u : (unsigned int)sizeField;  // src: GUESS (low)
-        char* manager = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)manager + 0x10))(manager, this, allocBytes);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    (*(void**)(this)) = hkBaseObject_vftable;
+    havok::FinishDelete(this, flags, 0x20);
+    return this;
 }

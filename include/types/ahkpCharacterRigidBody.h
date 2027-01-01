@@ -34,7 +34,7 @@ struct ahkpCharacterRigidBody : public hkpCharacterRigidBody {
     // flat union member was: const ahkpCharacterRigidBody_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ahkpCharacterRigidBody* DeletingDtor(unsigned flags /* src: GUESS (high) */);       // sub_1410df640
+    __declspec(noinline) ahkpCharacterRigidBody* DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept;       // sub_1410df640
 };
 
 static_assert(sizeof(ahkpCharacterRigidBody) == 0x90, "ahkpCharacterRigidBody layout");

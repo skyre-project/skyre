@@ -5,7 +5,7 @@
 
 extern "C" void hkpContinuousSimulation_dtor_d4220(hkpContinuousSimulation* self);  // 1410d4220: hkpContinuousSimulation::~hkpContinuousSimulation
 
-extern "C" hkpContinuousSimulation* sub_1410d9ee0(hkpContinuousSimulation* self, unsigned int flags) {
+extern "C" hkpContinuousSimulation* sub_1410d9ee0(hkpContinuousSimulation* self, unsigned flags) throw(...) {
     hkpContinuousSimulation_dtor_d4220(self);
     return havok::FreeDestroyed<0x70>(self, flags);
 }

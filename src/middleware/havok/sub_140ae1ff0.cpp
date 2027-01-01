@@ -5,15 +5,14 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 struct Obj;
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_1420bce08[];
-extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkbBoneIndexArray* sub_140ae1ff0(hkbBoneIndexArray* self, unsigned char deleteFlags /* src: GUESS (high) */) {
+extern "C" hkbBoneIndexArray* sub_140ae1ff0(hkbBoneIndexArray* self, unsigned deleteFlags /* src: GUESS (high) */) throw(...) {
     int capacity = self->boneIndices.capacityAndFlags;
     self->boneIndices.size = 0;
     if (capacity >= 0) {
@@ -22,16 +21,6 @@ extern "C" hkbBoneIndexArray* sub_140ae1ff0(hkbBoneIndexArray* self, unsigned ch
     self->boneIndices.data = 0;
     self->boneIndices.capacityAndFlags = 0x80000000u;
     hkbNode_dtor_d1a70((Obj*)self);
-    if ((deleteFlags & 1) == 0)
-        return self;
-    if ((deleteFlags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x40);
-        return self;
-    }
-    unsigned short memSize = self->memSizeAndFlags;
-    unsigned int allocSize = (memSize == 0xFFFF) ? 0x40u : (unsigned int)memSize;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, deleteFlags, 0x40);
     return self;
 }

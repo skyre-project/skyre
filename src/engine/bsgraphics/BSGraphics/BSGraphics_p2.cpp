@@ -22,6 +22,7 @@
 #include "skd_ints.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
@@ -1179,10 +1180,8 @@ void* BSGraphics::CreateGeometryBuffers(void* ctx__p, NiStream* stream /* src: G
 
     record->indexData = MemoryManager::Instance().Allocate(idxBytes, 0, false);  // src: GUESS (low)
 
-    NiBinaryStream* ioObj = stream->iStr;  // src: GUESS (medium)
     dataCount = 1;
-    ioObj->_absoluteCurrentPos += (((unsigned int (*)(void*, void*, unsigned int, unsigned int*, int))ioObj->_readFn))(
-        ioObj, record->vertexData, bufBytes, &dataCount, 1);
+    NiStreamLoadBinary(*stream, (unsigned char*)record->vertexData, bufBytes);
 
     // D3D11_BUFFER_DESC {ByteWidth, Usage, BindFlags, CPU, Misc, Stride} and D3D11_SUBRESOURCE_DATA must stay contiguous;
     // a split layout made CreateBuffer read garbage flags and fail.
@@ -1193,11 +1192,9 @@ void* BSGraphics::CreateGeometryBuffers(void* ctx__p, NiStream* stream /* src: G
         ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)obj)->CreateBuffer)(obj, vbDesc, vbData, record);
     }
 
-    NiBinaryStream* ioObj2 = stream->iStr;  // src: GUESS (medium)
     dataCount = 1;
     unsigned int idxCount = 2 * count64;  // src: GUESS (medium)
-    ioObj2->_absoluteCurrentPos += (((unsigned int (*)(void*, void*, unsigned int, unsigned int*, int))ioObj2->_readFn))(
-        ioObj2, record->indexData, idxCount, &dataCount, 1);
+    NiStreamLoadBinary(*stream, (unsigned char*)record->indexData, idxCount);
 
     unsigned int ibDesc[6] = {idxCount, 0, 2, 0, 0, 0};  // D3D11_BIND_INDEX_BUFFER (src: GUESS (low))
     unsigned long long ibData[2] = {*(unsigned long long*)&record->indexData, 0};  // src: GUESS (low)

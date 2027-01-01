@@ -5,27 +5,12 @@
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" DWORD DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkTrackerArrayLayoutHandler* sub_140ac4180(hkTrackerArrayLayoutHandler* self, char flags) {
+extern "C" hkTrackerArrayLayoutHandler* sub_140ac4180(hkTrackerArrayLayoutHandler* self, unsigned flags) throw(...) {
     *(void**)self = hkBaseObject_vftable;
-    if (!(flags & 1))
-        return self;
-    if (flags & 4) {
-        ((void (*)(char*, int))crt_global_delete)((char*)self, 0x10);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int v;
-    if (w == 0xFFFF)
-        v = 0x10;
-    else
-        v = w;
-    hkMemoryRouter* raw = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* mm = raw->heap;
-    mm->blockFree(self, v);
+    havok::FinishDelete(self, flags, 0x10);
     return self;
 }

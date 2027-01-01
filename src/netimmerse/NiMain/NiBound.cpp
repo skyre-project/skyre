@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/Struct_140ff4150.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "field_vcall_fixed_strings_ref.h"
@@ -257,29 +258,20 @@ bool NiBound::FindIntersect(float dt, const float* sphereA, void* velA__p, const
 }
 
 // sub_140eff4a0  name: NiBound::LoadBinary  // src: FO4_PDB (NiBound::LoadBinary, grow rv6 G1)
-int NiBound::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
+void NiBound::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140eff4a0);
     Struct_140ff4150* dst /* src: GUESS (medium) */ = (Struct_140ff4150*)this;
     ReadNiPoint3(dst, kStream);
-    NiBinaryStream* stream = kStream->iStr;  // src: GUESS (medium) iStr is the input stream
-    int size = 4;  // src: GUESS (medium) in/out size passed by pointer to the read call
-    // Read into dst+0xC through the stream's read slot (+0x10); accumulate the byte count at stream+8.
-    int bytesRead = ((int (*)(char*, char*, unsigned int, int*, int))stream->_readFn)((char*)stream, (char*)&dst->unk0C, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
-    return bytesRead;  // src: GUESS (low)
+    NiStreamLoadBinary(*kStream, (unsigned int*)(&dst->unk0C), 1);
 }
 
 // sub_140eff500  name: NiBound::SaveBinary  // src: FO4_PDB (NiBound::SaveBinary, grow rv6 G1)
-int NiBound::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
+void NiBound::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140eff500);
     char* dst /* src: GUESS (medium) */ = (char*)this;
     NiPoint3_SaveBinary(dst, kStream);
     // The write goes through the function pointer stored at _writeFn (+0x18), not through the vtable.
-    NiBinaryStream* outStream = kStream->oStr;  // src: GUESS (low)
-    int elemSize = 4;  // src: GUESS (low)
-    int written = ((int (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, dst + 0xC, 4, &elemSize, 1);  // src: GUESS (low)
-    *(int*)&outStream->_absoluteCurrentPos += written;
-    return written;  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, (const unsigned int*)(dst + 0xC), 1);
 }
 
 // sub_140efe640  name: NiBound::ComputeFromData  // src: LE_MAP (?ComputeFromData@NiBound@@QAEXHPBVNiPoint3@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 8.5 above the next one)

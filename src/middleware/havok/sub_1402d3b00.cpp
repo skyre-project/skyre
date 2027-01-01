@@ -5,7 +5,7 @@
 
 extern "C" void hkpWorldCinfo_dtor_d1c30(hkpWorldCinfo* self);  // 1402d1c30
 
-extern "C" hkpWorldCinfo* sub_1402d3b00(hkpWorldCinfo* self, unsigned flags) {
+extern "C" hkpWorldCinfo* sub_1402d3b00(hkpWorldCinfo* self, unsigned flags) noexcept {
     hkpWorldCinfo_dtor_d1c30(self);  // ~hkpWorldCinfo
     havok::FinishDelete(self, flags, 0x100);
     return self;

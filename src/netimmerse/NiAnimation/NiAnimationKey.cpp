@@ -1,6 +1,7 @@
 // NiAnimationKey: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiAnimationKey.h
 #include "types/NiAnimationKey.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/Struct_140f6ebf0.h"
@@ -28,14 +29,10 @@ extern "C" __int64 NiAnimationKey_GuaranteeKeyAtStartAndEnd(s64 tableRow, int ki
 
 // sub_140f601e0  name: NiAnimationKey::LoadBinary  // src: LE_MAP (?LoadBinary@NiAnimationKey@@IAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f601e0: forwards dst to the object at self->[0x298] via fnptr +0x10, accumulates result into obj+8.
-int NiAnimationKey::LoadBinary(NiStream* self /* src: GUESS (high) */) {
+void NiAnimationKey::LoadBinary(NiStream* self /* src: GUESS (high) */) {
     SKD_FN(140f601e0);
     void* dst /* src: GUESS (medium) */ = (void*)this;
-    NiBinaryStream* stream = self->iStr;  // src: GUESS (low)
-    int inOutSize = 4;  // passed by pointer; callee may update it (src: GUESS (low))
-    int bytes = ((int (*)(void*, void*, unsigned, int*, int))stream->_readFn)(stream, dst, 4, &inOutSize, 1);  // src: GUESS (low)
-    *(int*)&stream->_absoluteCurrentPos += bytes;  // running total kept on the stream
-    return bytes;  // src: GUESS (low)
+    NiStreamLoadBinary(*self, (unsigned int*)dst, 1);  // running total kept on the stream
 }
 
 // sub_140f60230  name: NiAnimationKey::SaveBinary  // src: FO4_PDB (?SaveBinary@NiAnimationKey@@KAXAEAVNiStream@@PEAV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 11.3)

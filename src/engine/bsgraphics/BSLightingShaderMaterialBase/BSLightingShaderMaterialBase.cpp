@@ -9,6 +9,7 @@
 #include "types/BSTextureSet.h"
 #include <string.h>
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiSourceTexture.h"
@@ -300,42 +301,22 @@ unsigned int BSLightingShaderMaterialBase::GetTextures(void** out /* src: GUESS 
 void BSLightingShaderMaterialBase::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141524030);
     // Each block reloads oStr and calls its Write vtable slot (+0x18), then adds the byte count to the stream's total at +8.
-    NiBinaryStream* out0 = stream->oStr;  // src: GUESS (medium)
-    int ioSize = 4;  // src: GUESS (medium)
-    int wrote0 = ((int (*)(void*, void*, int, int*, int))out0->_writeFn)(out0, &this->pad74, 4, &ioSize, 1);  // src: GUESS (medium)
-    ioSize = 4;
-    out0->_absoluteCurrentPos += wrote0;
+    NiStreamSaveBinary(*stream, this->pad74);  // src: GUESS (medium)
 
-    NiBinaryStream* out1 = stream->oStr;  // src: GUESS (medium)
-    int wrote1 = ((int (*)(void*, void*, int, int*, int))out1->_writeFn)(out1, &this->materialAlpha, 4, &ioSize, 1);  // src: GUESS (medium)
-    ioSize = 4;
-    out1->_absoluteCurrentPos += wrote1;
+    NiStreamSaveBinary(*stream, this->materialAlpha);  // src: GUESS (medium)
 
-    NiBinaryStream* out2 = stream->oStr;  // src: GUESS (medium)
-    int wrote2 = ((int (*)(void*, void*, int, int*, int))out2->_writeFn)(out2, &this->refractionPower, 4, &ioSize, 1);  // src: GUESS (medium)
-    ioSize = 4;
-    out2->_absoluteCurrentPos += wrote2;
+    NiStreamSaveBinary(*stream, this->refractionPower);  // src: GUESS (medium)
 
-    NiBinaryStream* out3 = stream->oStr;  // src: GUESS (medium)
-    out3->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))out3->_writeFn)(out3, &this->specularPower, 4, &ioSize, 1);
+    NiStreamSaveBinary(*stream, this->specularPower);
 
     // Serializes the specular color block through a helper before the remaining scalars.
     NiColor_SaveBinary(&this->specularColor, stream);
 
-    NiBinaryStream* out4 = stream->oStr;  // src: GUESS (medium)
-    ioSize = 4;
-    int wrote4 = ((int (*)(void*, void*, int, int*, int))out4->_writeFn)(out4, &this->specularColorScale, 4, &ioSize, 1);  // src: GUESS (medium)
-    ioSize = 4;
-    out4->_absoluteCurrentPos += wrote4;
+    NiStreamSaveBinary(*stream, this->specularColorScale);  // src: GUESS (medium)
 
-    NiBinaryStream* out5 = stream->oStr;  // src: GUESS (medium)
-    int wrote5 = ((int (*)(void*, void*, int, int*, int))out5->_writeFn)(out5, &this->subSurfaceLightRolloff, 4, &ioSize, 1);  // src: GUESS (medium)
-    ioSize = 4;
-    out5->_absoluteCurrentPos += wrote5;
+    NiStreamSaveBinary(*stream, this->subSurfaceLightRolloff);  // src: GUESS (medium)
 
-    NiBinaryStream* out6 = stream->oStr;  // src: GUESS (medium)
-    int lastWritten = ((int (*)(void*, void*, int, int*, int))out6->_writeFn)(out6, &this->rimLightPower, 4, &ioSize, 1);  // src: GUESS (medium)
-    out6->_absoluteCurrentPos += lastWritten;
+    NiStreamSaveBinary(*stream, this->rimLightPower);
     return;  // src: GUESS (low)
 }
 
@@ -343,50 +324,15 @@ void BSLightingShaderMaterialBase::SaveBinary(NiStream* stream /* src: GUESS (hi
 // Serializes 0x1c bytes of 4-byte fields from a1 through the stream at a2->+0x298, accumulating byte counts into stream+8.
 void BSLightingShaderMaterialBase::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1415241d0);
-    NiBinaryStream* streamPtr1;  // src: GUESS (medium)
-    int fieldSize;  // src: GUESS (high) (always 4 = size of each field)
-    NiBinaryStream* streamPtr2;  // src: GUESS (medium)
-    int written70;  // src: GUESS (medium)
-    NiBinaryStream* streamPtr3;  // src: GUESS (medium)
-    int written80;  // src: GUESS (medium)
-    NiBinaryStream* streamPtr4;  // src: GUESS (medium)
-    int written84;  // src: GUESS (medium)
-    NiBinaryStream* streamPtr5;  // src: GUESS (medium)
-    NiBinaryStream* streamPtr6;  // src: GUESS (medium)
-    int written8C;  // src: GUESS (medium)
-    NiBinaryStream* streamPtr7;  // src: GUESS (medium)
-    int written90;  // src: GUESS (medium)
-    NiBinaryStream* streamPtr8;  // src: GUESS (medium)
-    int written94;  // src: GUESS (medium)
 
-    streamPtr1 = stream->iStr;
-    fieldSize = 4;
-    written70 = (((StreamWriteFn)streamPtr1->_readFn))(streamPtr1, &this->pad74, 4, &fieldSize, 1);
-    fieldSize = 4;
-    *(int*)&streamPtr1->_absoluteCurrentPos += written70;
-    streamPtr2 = stream->iStr;
-    written80 = (((StreamWriteFn)streamPtr2->_readFn))(streamPtr2, &this->materialAlpha, 4, &fieldSize, 1);
-    fieldSize = 4;
-    *(int*)&streamPtr2->_absoluteCurrentPos += written80;
-    streamPtr3 = stream->iStr;
-    written84 = (((StreamWriteFn)streamPtr3->_readFn))(streamPtr3, &this->refractionPower, 4, &fieldSize, 1);
-    fieldSize = 4;
-    *(int*)&streamPtr3->_absoluteCurrentPos += written84;
-    streamPtr4 = stream->iStr;
-    *(int*)&streamPtr4->_absoluteCurrentPos += (((StreamWriteFn)streamPtr4->_readFn))(streamPtr4, &this->specularPower, 4, &fieldSize, 1);
+    NiStreamLoadBinary(*stream, this->pad74);
+    NiStreamLoadBinary(*stream, this->materialAlpha);
+    NiStreamLoadBinary(*stream, this->refractionPower);
+    NiStreamLoadBinary(*stream, this->specularPower);
     NiColor_LoadBinary(&this->specularColor, stream);  // writes the specular color block
-    streamPtr5 = stream->iStr;
-    fieldSize = 4;
-    written8C = (((StreamWriteFn)streamPtr5->_readFn))(streamPtr5, &this->specularColorScale, 4, &fieldSize, 1);
-    fieldSize = 4;
-    *(int*)&streamPtr5->_absoluteCurrentPos += written8C;
-    streamPtr6 = stream->iStr;
-    written90 = (((StreamWriteFn)streamPtr6->_readFn))(streamPtr6, &this->subSurfaceLightRolloff, 4, &fieldSize, 1);
-    fieldSize = 4;
-    *(int*)&streamPtr6->_absoluteCurrentPos += written90;
-    streamPtr7 = stream->iStr;
-    written94 = (((StreamWriteFn)streamPtr7->_readFn))(streamPtr7, &this->rimLightPower, 4, &fieldSize, 1);
-    *(int*)&streamPtr7->_absoluteCurrentPos += written94;
+    NiStreamLoadBinary(*stream, this->specularColorScale);
+    NiStreamLoadBinary(*stream, this->subSurfaceLightRolloff);
+    NiStreamLoadBinary(*stream, this->rimLightPower);
     return;  // src: GUESS (low)
 }
 

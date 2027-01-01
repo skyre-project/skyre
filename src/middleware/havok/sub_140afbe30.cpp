@@ -5,7 +5,7 @@
 
 extern "C" void hkbHandIkDriver_dtor_fbda0(hkbHandIkDriver* self);  // 140afbda0: the destructor proper
 
-extern "C" hkbHandIkDriver* sub_140afbe30(hkbHandIkDriver* self, unsigned int flags) {
+extern "C" hkbHandIkDriver* sub_140afbe30(hkbHandIkDriver* self, unsigned flags) throw(...) {
     hkbHandIkDriver_dtor_fbda0(self);
     return havok::FreeDestroyed<0x28>(self, flags);
 }

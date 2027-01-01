@@ -5,7 +5,7 @@
 
 extern "C" void hkxNode_dtor_a2aa0(hkxNode* self);  // 140ca2aa0: hkxNode::~hkxNode
 
-extern "C" hkxNode* sub_140c48c60(hkxNode* self, unsigned int flags) {
+extern "C" hkxNode* sub_140c48c60(hkxNode* self, unsigned flags) throw(...) {
     hkxNode_dtor_a2aa0(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140527480_x_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -127,8 +128,6 @@ struct Functor {
 }
 extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(char* self);  // 140524ee0
 extern "C" __int64 hkpAabbPhantom_dtor_4e440(hkpAabbPhantom* self);  // 140b4e440
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-extern "C" unsigned long DAT_14325a844;
 struct BGSWaterCollisionManager__bshkAutoWater;
 extern "C" BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager_bshkAutoWater_delete(void* self, unsigned int flags);
 
@@ -267,32 +266,14 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
 
 // sub_140527ac0  name: BGSWaterCollisionManager::bshkAutoWater::`scalar deleting destructor'  // src: LE_MAP (??_GbshkAutoWater@BGSWaterCollisionManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSWaterCollisionManager::bshkAutoWater)
 // sub_140527ac0: flag-driven dispatch on a1 (release a1 subobject, then unlink/forward a1 or a1+0x170 to TLS-owned manager vcall +0x10)
-BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater::Destruct_140527ac0(unsigned int flags /* src: GUESS (medium) */) {
+BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater::Destruct_140527ac0(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140527ac0);
-    try {
-        // release the subobject at +0x130
-        BGSWaterCollisionManager_BGSWaterUpdateI_dtor((char*)&static_cast<BGSWaterCollisionManager__BGSWaterUpdateI&>(*this));
-        // hkpAabbPhantom-layout base teardown
-        hkpAabbPhantom_dtor_4e440(this);
-        if ((flags & 1) == 0)
-            return this;
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x170);
-            return this;
-        }
-        // 0xFFFF means "no fixed size": fall back to 0x170
-        uint16_t memSize = this->memSizeAndFlags;  // src: GUESS (medium)
-        unsigned int size;  // src: GUESS (medium)
-        if (memSize == 0xFFFF)
-            size = 0x170;
-        else
-            size = memSize;
-        hkMemoryAllocator* obj = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
-        obj->blockFree(this, size);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    // release the subobject at +0x130
+    BGSWaterCollisionManager_BGSWaterUpdateI_dtor((char*)&static_cast<BGSWaterCollisionManager__BGSWaterUpdateI&>(*this));
+    // hkpAabbPhantom-layout base teardown
+    hkpAabbPhantom_dtor_4e440(this);
+    havok::FinishDelete(this, flags, 0x170);
+    return this;
 }
 
 // sub_140527a68  name: BGSWaterCollisionManager::bshkAutoWater::~bshkAutoWater`adjustor{304}'  // src: GUESS (confidence: medium) (slot 0 of BGSWaterCollisionManager::bshkAutoWater's vtable for its +0x130 subobject (RTTI); adjustor thunk: this-0x130 then jmp sub_140527ac0 = BGSWaterCollisionManager__bshkAutoWater::~BGSWaterCollisionManager__bshkAutoWater)

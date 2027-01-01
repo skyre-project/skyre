@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "havok_thread_heap.h"
 
-extern "C" void crt_global_delete(void* block, size_t size);  // 141177a80: the global operator delete
+extern "C" void crt_global_delete(void* block, size_t size) throw(...);  // 141177a80: the global operator delete
 extern "C" char DAT_141820b98[];                          // vtable of hkBaseObject
 
 namespace havok {
@@ -15,7 +15,7 @@ enum DeleteFlags : unsigned {
 };
 
 // Classes without a reference count.
-__forceinline void FinishPlainDelete(void* object, unsigned flags, int classSize) {
+__forceinline void FinishPlainDelete(void* object, unsigned flags, int classSize) throw(...) {
     if (!(flags & kFreeBlock))
         return;
     if (flags & kOperatorDelete)
@@ -24,16 +24,22 @@ __forceinline void FinishPlainDelete(void* object, unsigned flags, int classSize
         ThreadRouter()->heap->blockFree(object, classSize);
 }
 
-// A reference-counted object knows the size of its block; 0xFFFF stands for the size of the class.
-__forceinline void FinishDelete(void* object, unsigned flags, int classSize) {
-    if (!(flags & kFreeBlock))
-        return;
-    if (flags & kOperatorDelete) {
-        crt_global_delete(object, classSize);
-        return;
+// `operator delete' of the reference-counted classes. Such an object knows the size of its block; 0xFFFF stands for the
+// size of the class.
+__forceinline void DeleteCounted(void* object, size_t classSize) throw(...) {
+    const int size = ((ObjectHeader*)object)->memSizeAndFlags == 0xFFFF ? (int)classSize : ((ObjectHeader*)object)->memSizeAndFlags;
+    ThreadRouter()->heap->blockFree(object, size);
+}
+
+// The end of the deleting destructor of a reference-counted object. Havok's own functions are written `throw(...)'; those the
+// game's files instantiate are `noexcept', as both were built with different settings for exceptions.
+__forceinline void FinishDelete(void* object, unsigned flags, size_t classSize) throw(...) {
+    if (flags & kFreeBlock) {
+        if (!(flags & kOperatorDelete))
+            DeleteCounted(object, classSize);
+        else
+            crt_global_delete(object, classSize);
     }
-    const int blockSize = ((ObjectHeader*)object)->memSizeAndFlags;
-    ThreadRouter()->heap->blockFree(object, blockSize == 0xFFFF ? classSize : blockSize);
 }
 
 // All that is left to destroy of a class without members of its own: the vtable of the root class comes back.

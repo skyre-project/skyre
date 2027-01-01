@@ -3,7 +3,7 @@
 #include "types/hkResource.h"
 #include "havok_object.h"
 
-extern "C" hkResource* sub_140c3d300(hkResource* self, unsigned int flags) {
+extern "C" hkResource* sub_140c3d300(hkResource* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

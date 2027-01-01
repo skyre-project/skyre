@@ -7,7 +7,7 @@
 extern "C" char DAT_1419e6bb8[];  // vtable of hkpSingleShapeContainer
 extern "C" char DAT_1419e6b78[];  // vtable of hkpShapeContainer
 
-extern "C" hkpConvexTransformShape* sub_140b3ddb0(hkpConvexTransformShape* self, unsigned int flags) {
+extern "C" hkpConvexTransformShape* sub_140b3ddb0(hkpConvexTransformShape* self, unsigned flags) throw(...) {
     havok::SetVtbl(&self->childShape, hkpSingleShapeContainer_vftable);
     if (self->childShape.childShape) hkReferencedObject_RemoveReference(self->childShape.childShape);
     havok::SetVtbl(&self->childShape, hkpShapeContainer_vftable);

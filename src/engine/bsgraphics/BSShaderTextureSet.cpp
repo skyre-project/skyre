@@ -6,6 +6,7 @@
 #include "types/BSShaderTextureSet.h"
 #include <windows.h>
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiSourceTexture.h"
@@ -80,12 +81,10 @@ BSShaderTextureSet* BSShaderTextureSet::DeletingDtor(unsigned int flags /* src: 
 long long BSShaderTextureSet::LoadBinary_14153b1b0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14153b1b0);
     NiObject_LoadBinary();
-    NiBinaryStream* binaryStream = stream->iStr;  // src: GUESS (low)
     int i = 0;  // src: GUESS (low)
-    int elemSize = 4;  // src: GUESS (low) (passed as size argument to binary stream query)
     int count = 0;  // src: GUESS (medium) (output of binary stream query, bounds the loop)
-    long long result = ((int (*)(void*, int*, int, int*, int))binaryStream->_readFn)(binaryStream, &count, 4, &elemSize, 1);
-    *(int*)&binaryStream->_absoluteCurrentPos += (int)result;
+    long long result;  // src: GUESS (medium) (output of binary stream query, bounds the loop)
+    NiStreamLoadBinary(*stream, count);
     if (count > 0) {
         do {
             result = NiStream_LoadCStringAsFixedString(stream, &((void**)this->textureNames)[i]);  // src: GUESS (low)
@@ -100,11 +99,8 @@ long long BSShaderTextureSet::LoadBinary_14153b1b0(NiStream* stream /* src: GUES
 void BSShaderTextureSet::SaveBinary(NiStream* stream) {
     SKD_FN(14153b250);
     NiObject_SaveBinary();
-    NiBinaryStream* binStream = stream->oStr;  // src: GUESS (medium)
-    int stride = 4;  // src: GUESS (low)
     int elemCount = 9;  // src: GUESS (low)
-    // notify the output stream's counter with the (count, stride) pair
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(void*, int*, int, int*, int))(binStream->_writeFn))(binStream, &elemCount, 4, &stride, 1);
+    NiStreamSaveBinary(*stream, elemCount);
     char* entry = (char*)this + 0x10;  // src: GUESS (medium)
     int remaining = 9;  // src: GUESS (medium)
     // NiStream::SaveCString for each of the 9 stored entries

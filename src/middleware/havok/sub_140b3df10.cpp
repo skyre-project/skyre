@@ -5,7 +5,7 @@
 
 extern "C" void hkpConvexVerticesConnectivity_dtor_3d9a0(hkpConvexVerticesConnectivity* self);  // 140b3d9a0: the destructor proper
 
-extern "C" hkpConvexVerticesConnectivity* sub_140b3df10(hkpConvexVerticesConnectivity* self, unsigned int flags) {
+extern "C" hkpConvexVerticesConnectivity* sub_140b3df10(hkpConvexVerticesConnectivity* self, unsigned flags) throw(...) {
     hkpConvexVerticesConnectivity_dtor_3d9a0(self);
     return havok::FreeDestroyed(self, flags);
 }

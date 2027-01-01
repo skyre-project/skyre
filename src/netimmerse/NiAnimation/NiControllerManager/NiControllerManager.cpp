@@ -11,6 +11,7 @@
 #include "types/NiAVObjectPalette.h"
 #include <windows.h>
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiObject.h"
 #include "types/NiTimeController.h"
@@ -361,12 +362,9 @@ NiObject* NiControllerManager::CreateClone(void* cloning /* src: GUESS (low) */)
 __int64 NiControllerManager::LoadBinary_140f4f360(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f4f360);
     char cumulativeByte;  // src: GUESS (medium)
-    int count;  // src: GUESS (low)
     // base class load first, then the cumulative flag is read from the input stream
     this->NiTimeController::LoadBinary(stream);
-    NiBinaryStream* iStrObj = stream->iStr;  // src: GUESS (medium)
-    count = 1;
-    *(int*)&iStrObj->_absoluteCurrentPos += ((int (*)(void*, char*, int, int*, int))iStrObj->_readFn)(iStrObj, &cumulativeByte, 1, &count, 1);
+    NiStreamLoadBinary(*stream, cumulativeByte);
     this->cumulative = cumulativeByte != 0;
     NiStream_ReadMultipleLinkIDs(stream);
     __int64 newPalette = (__int64)NiStream_ResolveLinkID(stream);  // src: GUESS (medium)
@@ -479,15 +477,10 @@ bool NiControllerManager::RegisterStreamables(NiStream* stream) {
 void NiControllerManager::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f4f680);
     this->NiTimeController::SaveBinary(stream);
-    NiBinaryStream* outStream = stream->oStr;  // oStr is the binary output stream (src: GUESS (low))
     unsigned char cumulativeByte = *(&this->cumulative);  // this->cumulative (src: GUESS (low))
-    int elemSize = 1;  // byte-sized write first (src: GUESS (low))
-    int written = (((int (*)(void*, void*, int, void*, int))outStream->_writeFn))(outStream, &cumulativeByte, 1, &elemSize, 1);  // src: GUESS (medium)
-    elemSize = 4;
-    *(int*)&outStream->_absoluteCurrentPos += written;
-    NiBinaryStream* outStream2 = stream->oStr;  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, cumulativeByte);  // src: GUESS (medium)
     unsigned int seqCount = this->sequenceArray.freeIdx;  // src: GUESS (medium)
-    *(int*)&outStream2->_absoluteCurrentPos += (((int (*)(void*, void*, int, void*, int))outStream2->_writeFn))(outStream2, &seqCount, 4, &elemSize, 1);
+    NiStreamSaveBinary(*stream, seqCount);
     unsigned int liveCount = seqCount;  // src: GUESS (low)
     for (unsigned int idx = 0; idx < liveCount; idx++) {
         if (*(void**)((char*)this->sequenceArray.data + 8 * idx)) {

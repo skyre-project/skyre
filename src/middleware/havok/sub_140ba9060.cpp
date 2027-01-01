@@ -5,7 +5,7 @@
 
 extern "C" void hkpGunProjectile_dtor_a8760(hkpGunProjectile* self);  // 140ba8760: hkpGunProjectile::~hkpGunProjectile
 
-extern "C" hkpGunProjectile* sub_140ba9060(hkpGunProjectile* self, unsigned int flags) {
+extern "C" hkpGunProjectile* sub_140ba9060(hkpGunProjectile* self, unsigned flags) throw(...) {
     hkpGunProjectile_dtor_a8760(self);
     return havok::FreeDestroyed(self, flags);
 }

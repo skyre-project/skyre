@@ -1,16 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_1412dc3c0  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// Calls a function pointer stored at a1[1] with a1[0] if non-null, then clears a1[0]; returns the pointer or call result.
-#include <windows.h>
-typedef void* (*FnT)(void*);
-extern "C" FnT sub_1412dc3c0(void** self /* src: GUESS (medium) */) noexcept {
-    FnT r = (FnT)self[1];
-    {
-        if (r) {
-            r = (FnT)r(self[0]);
-            self[0] = 0;
-        } else {
-            self[0] = 0;
-        }
-    }
-    return r;
+// sub_1412dc3c0: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
+
+extern "C" void sub_1412dc3c0(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

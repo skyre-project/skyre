@@ -1,20 +1,26 @@
 // name: std::function::~function_141336230  // src: GUESS (confidence: high) (destroys the stored callable through its slot 4 and clears the pointer)
-// Releases the owned child at +0x38 via vtable slot 0x20 (arg: child != this), then nulls the slot.
-
+// sub_141336230: destroys the callable that the function object holds: in its own buffer it stays where it is, else it is freed.
 namespace {
-// Struct_141336230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141336230_self {
-    unsigned char _pad_0[0x38];
-    char* callable;  // 38  src: GUESS (medium)
+
+struct Callable {
+    virtual void Copy();
+    virtual void Move();
+    virtual void Call();
+    virtual void TargetType();
+    virtual void Delete(bool freeMemory);  // slot 4
 };
-static_assert(sizeof(Struct_141336230_self) == 0x40, "Struct_141336230_self layout");
-}
-extern "C" __int64 sub_141336230(Struct_141336230_self* self) {
-    __int64 result;
-    char* v = self->callable;
-    if (v) {
-        result = (*(__int64 (**)(void*, bool))(*(char**)v + 0x20))(v, v != (char*)self);
-        self->callable = 0;
+
+struct Function {
+    unsigned char buffer[0x38];  // 00  room for a small callable
+    Callable* callable;          // 38
+};
+
+}  // namespace
+
+extern "C" void sub_141336230(Function* self) {
+    Callable* callable = self->callable;
+    if (callable) {
+        callable->Delete(callable != (Callable*)self);
+        self->callable = nullptr;
     }
-    return result;
 }

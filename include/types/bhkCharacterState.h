@@ -40,7 +40,7 @@ struct bhkCharacterState : public hkpCharacterState {
     // flat union member was: const bhkCharacterState_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkCharacterState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141069860
+    __declspec(noinline) bhkCharacterState* DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept;       // sub_141069860
 };
 
 static_assert(sizeof(bhkCharacterState) == 0x10, "bhkCharacterState layout");

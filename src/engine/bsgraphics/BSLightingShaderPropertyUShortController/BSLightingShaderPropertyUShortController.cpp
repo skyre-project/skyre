@@ -2,6 +2,7 @@
 // Layout: types/BSLightingShaderPropertyUShortController.h
 #include "mem_context.h"
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiInterpolator.h"
@@ -82,10 +83,7 @@ extern "C" int DAT_14369a278;
 void BSLightingShaderPropertyUShortController::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157b1a0);
     NiFloatInterpController_LoadBinary(this, kStream);
-    NiBinaryStream* obj = kStream->iStr;  // src: GUESS (low)
-    int bufferSize = 4;  // src: GUESS (low)
-    int result = (((int (*)(void*, void*, unsigned int, int*, int))obj->_readFn))(obj, &this->type, 4u, &bufferSize, 1);  // src: GUESS (low)
-    *(int*)&obj->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*kStream, this->type);
     return;
 }
 
@@ -101,14 +99,10 @@ void BSLightingShaderPropertyUShortController::PostLinkObject(NiStream* stream) 
 }
 
 // sub_14157b270  name: BSLightingShaderPropertyUShortController::SaveBinary  // src: FO4_PDB (order: between 14157b200 and 14157b390; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 62, here 79)
-int BSLightingShaderPropertyUShortController::LoadBinary_14157b270(NiStream* ctx /* src: GUESS (low) */) {
+void BSLightingShaderPropertyUShortController::LoadBinary_14157b270(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(14157b270);
     NiFloatInterpController_SaveBinary(this, ctx);
-    NiBinaryStream* helper = ctx->oStr;  // src: GUESS (low)
-    int elemSize = 4;  // src: GUESS (low) passed by pointer as the size argument
-    int count = (((int (*)(void*, void*, int, int*, int))helper->_writeFn))(helper, &this->type, 4, &elemSize, 1);  // src: GUESS (low)
-    *(int*)&helper->_absoluteCurrentPos += count;
-    return count;  // src: GUESS (low)
+    NiStreamSaveBinary(*ctx, this->type);
 }
 
 // sub_14157b390  name: BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController  // src: FO4_PDB (BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController, name bridge: our GUESS name, sim 0.95, call graph consistent)

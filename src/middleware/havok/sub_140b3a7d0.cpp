@@ -3,7 +3,7 @@
 #include "types/hkpHeightFieldShape.h"
 #include "havok_object.h"
 
-extern "C" hkpHeightFieldShape* sub_140b3a7d0(hkpHeightFieldShape* self, unsigned int flags) {
+extern "C" hkpHeightFieldShape* sub_140b3a7d0(hkpHeightFieldShape* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

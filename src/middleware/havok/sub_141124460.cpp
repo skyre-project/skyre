@@ -5,7 +5,7 @@
 
 extern "C" void hkRemoteObjectProcess_dtor_24040(hkRemoteObjectProcess* self);  // 141124040: hkRemoteObjectProcess::~hkRemoteObjectProcess
 
-extern "C" hkRemoteObjectProcess* sub_141124460(hkRemoteObjectProcess* self, unsigned int flags) {
+extern "C" hkRemoteObjectProcess* sub_141124460(hkRemoteObjectProcess* self, unsigned flags) throw(...) {
     hkRemoteObjectProcess_dtor_24040(self);
     return havok::FreeDestroyed(self, flags);
 }

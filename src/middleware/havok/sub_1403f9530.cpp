@@ -5,7 +5,7 @@
 
 extern "C" void hkpUnaryAction_dtor_50130(hkpUnaryAction* self);  // 140b50130
 
-extern "C" hkpUnaryAction* sub_1403f9530(hkpUnaryAction* self, unsigned flags) {
+extern "C" hkpUnaryAction* sub_1403f9530(hkpUnaryAction* self, unsigned flags) noexcept {
     hkpUnaryAction_dtor_50130(self);  // ~hkpUnaryAction
     havok::FinishDelete(self, flags, 0x38);
     return self;

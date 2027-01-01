@@ -22,6 +22,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/BSStreamParserData.h"
 #include "types/GFxDrawTextManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/Struct_14116f630.h"
 #include "types/MemoryManager.h"
@@ -333,8 +334,7 @@ __forceinline bool ReadToken(StreamParser* p, BSStr* out, const char* delims) {
             NiBinaryStream* src = (NiBinaryStream*)((void* (*)(void**))(*(const BSStreamParserData_vtbl**)stream)->GetStream)(stream);  // class: GUESS (confidence: medium) (read, not recorded)
             if (!src)
                 break;
-            unsigned n = (*(FunctionPointer<unsigned(void*, char*, unsigned, unsigned*, int)>*)(&src->_readFn))(
-                src, p->buf, 0x100 - elem, &elem, 1);
+            const unsigned n = ((NiStreamFunction)src->_readFn)(src, p->buf, 0x100 - elem, &elem, 1);
             src->_absoluteCurrentPos += n;
             unsigned cnt = n / elem;
             s = p->buf;

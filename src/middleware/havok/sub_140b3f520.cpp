@@ -6,7 +6,7 @@
 
 extern "C" char DAT_1419e6b78[];  // vtable of hkpShapeContainer
 
-extern "C" hkpShapeCollection* sub_140b3f520(hkpShapeCollection* self, unsigned int flags) {
+extern "C" hkpShapeCollection* sub_140b3f520(hkpShapeCollection* self, unsigned flags) throw(...) {
     havok::SetVtbl(static_cast<hkpShapeContainer*>(self), hkpShapeContainer_vftable);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

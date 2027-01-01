@@ -16,7 +16,7 @@ struct NiQuatTransform {
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x8];
     float scale;                        // 1C  src: GUESS (confidence: medium) (named from its use)
-    SKD_METHOD int LoadBinary(NiStream* kStream /* name src: FO4_PDB */); // sub_140f60100
-    SKD_METHOD long long SaveBinary(NiStream* kStream /* name src: FO4_PDB */); // sub_140f60170
+    SKD_METHOD void LoadBinary(NiStream* kStream /* name src: FO4_PDB */); // sub_140f60100
+    SKD_METHOD void SaveBinary(NiStream* kStream /* name src: FO4_PDB */); // sub_140f60170
     SKD_METHOD void Invert(void* dst__p);               // sub_140f5fc20
 };

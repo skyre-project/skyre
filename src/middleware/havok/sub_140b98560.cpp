@@ -5,7 +5,7 @@
 
 extern "C" void hkpCharacterStateManager_dtor_98490(hkpCharacterStateManager* self);  // 140b98490: hkpCharacterStateManager::~hkpCharacterStateManager
 
-extern "C" hkpCharacterStateManager* sub_140b98560(hkpCharacterStateManager* self, unsigned int flags) {
+extern "C" hkpCharacterStateManager* sub_140b98560(hkpCharacterStateManager* self, unsigned flags) throw(...) {
     hkpCharacterStateManager_dtor_98490(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -73,7 +73,7 @@ struct bhkVelocityConstraintMotor : public hkpVelocityConstraintMotor {
     // flat union member was: const bhkVelocityConstraintMotor_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkVelocityConstraintMotor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410d0300
+    __declspec(noinline) bhkVelocityConstraintMotor* DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept;       // sub_1410d0300
     SKD_METHOD bhkVelocityConstraintMotor* Construct_1410d0100(); // sub_1410d0100
 };
 

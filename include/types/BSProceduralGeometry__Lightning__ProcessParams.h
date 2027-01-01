@@ -8,7 +8,7 @@
 
 struct NiStream;  // classhdr: method type
 struct BSProceduralGeometry__Lightning__ProcessParams {
-    SKD_METHOD int SaveBinary(NiStream* stream /* src: GUESS (medium) */); // sub_141005910
+    SKD_METHOD void SaveBinary(NiStream* stream /* src: GUESS (medium) */); // sub_141005910
     SKD_METHOD int LoadBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_141005ac0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

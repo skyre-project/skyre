@@ -1,19 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_141461bd0  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// sub_141461bd0: if (a->fn) a->fn(a->obj); a->obj = 0;  (fn==null path just zeroes obj)
-namespace {
-struct Holder {
-    void* obj;
-    void (*fn)(void*);
-};
-}
+// sub_141461bd0: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
 
-extern "C" void sub_141461bd0(Holder* holder /* src: GUESS (high) */) noexcept {
-    {
-        if (holder->fn) {
-            holder->fn(holder->obj);
-            holder->obj = 0;
-        } else {
-            holder->obj = 0;
-        }
-    }
+extern "C" void sub_141461bd0(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

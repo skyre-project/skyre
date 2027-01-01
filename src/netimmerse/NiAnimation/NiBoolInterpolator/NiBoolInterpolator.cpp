@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/NiObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiBoolData.h"
@@ -135,10 +136,8 @@ NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) *
 long long NiBoolInterpolator::LoadBinary_140f757d0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f757d0);
     NiKeyBasedInterpolator_LoadBinary();
-    NiBinaryStream* streamObj = kStream->iStr;  // src: GUESS (medium)
-    int flag = 1;  // src: GUESS (low)
     typedef int (*Fn)(void*, void*, int, int*, int);
-    *(int*)&streamObj->_absoluteCurrentPos += ((Fn)(streamObj->_readFn))(streamObj, &this->boolValue, 1, &flag, 1);
+    NiStreamLoadBinary(*kStream, this->boolValue);
     NiObject* newData = NiStream_ResolveLinkID(kStream);  // src: GUESS (medium)
     volatile NiBoolData* oldData = this->boolData;  // src: GUESS (medium)
     // swap the refcounted boolData link: addref new, release old

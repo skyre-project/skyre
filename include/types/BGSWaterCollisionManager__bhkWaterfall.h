@@ -57,7 +57,7 @@ struct BGSWaterCollisionManager__bhkWaterfall {
     void* unk38;                              // 58
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSWaterCollisionManager__bhkWaterfall* Destruct_1402f96a0(char flags /* src: GUESS (medium) */); // sub_1402f96a0
+    __declspec(noinline) BGSWaterCollisionManager__bhkWaterfall* Destruct_1402f96a0(unsigned flags /* src: GUESS (medium) */) noexcept; // sub_1402f96a0
     SKD_METHOD void ProcessCollisionEntries(float f /* src: GUESS (low) */); // sub_140526290
     SKD_METHOD void** bhkWaterfall();                   // sub_1405261e0
     SKD_METHOD BGSWaterCollisionManager__bhkWaterfall* Destruct_1402f8c18(char deleteFlags /* src: GUESS (high) */); // sub_1402f8c18

@@ -1,6 +1,7 @@
 // NiQuatTransform: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiQuatTransform.h
 #include "types/NiQuatTransform.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiQuaternion.h"
@@ -17,31 +18,22 @@ extern "C" NiQuaternion* NiQuaternion_UnitInverse(void*, void*);
 // sub_140f60100  name: NiQuatTransform::LoadBinary  // src: FO4_PDB (NiQuatTransform::LoadBinary, grow rv6 G1)
 // sub_140f60100: calls sub_140edbfb0 and sub_140ef9490, then dispatches through the fn ptr at (a2->0x298)+0x10 and accumulates the result into +8.
 // Known callee names: sub_140edbfb0 = ReadNiPoint3, sub_140ef9490 = NiQuaternion::LoadBinary.
-int NiQuatTransform::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
+void NiQuatTransform::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f60100);
     char* base /* src: GUESS (low) */ = (char*)this;
     ReadNiPoint3(base, kStream);
     NiQuaternion_LoadBinary(base + 0xC, kStream);
-    NiBinaryStream* stream = kStream->iStr;  // src: GUESS (medium) iStr at +0x298, used as vtable-bearing object
-    int sizeInOut = 4;  // src: GUESS (low) in/out size passed by pointer
-    // _readFn lives at +0x10 of NiBinaryStream; call it directly through the stored pointer
-    int transferred = ((int (*)(void*, void*, int, int*, int))stream->_readFn)(stream, base + 0x1C, 4, &sizeInOut, 1);  // src: GUESS (low) byte count returned by dispatch
-    stream->_absoluteCurrentPos += transferred;
-    return transferred;  // src: GUESS (low)
+    NiStreamLoadBinary(*kStream, (unsigned int*)(base + 0x1C), 1);
 }
 
 // sub_140f60170  name: NiQuatTransform::SaveBinary  // src: LE_MAP (?SaveBinary@NiQuatTransform@@QAEXAAVNiStream@@@Z, grow rv6 G1)
 // Calls two setup routines, then invokes the function pointer at obj+0x18 with (obj, a1+0x1C, 4, &v6, 1) and accumulates the result into obj+8.
-long long NiQuatTransform::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
+void NiQuatTransform::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f60170);
     char* self /* src: GUESS (medium) */ = (char*)this;
     NiPoint3_SaveBinary(self, kStream);
     NiQuaternion_SaveBinary(self + 0xC, kStream);
-    NiBinaryStream* stream = kStream->oStr;  // src: GUESS (high) oStr is the stream this call dispatches on
-    int size = 4;  // src: GUESS (low) passed by address as an in/out int
-    long long written = ((long long (*)(char*, char*, int, int*, int))stream->_writeFn)((char*)stream, self + 0x1C, 4, &size, 1);  // src: GUESS (low) return value
-    *(int*)&stream->_absoluteCurrentPos += written;  // accumulate the result into the stream's counter
-    return written;  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, (const unsigned int*)(self + 0x1C), 1);  // accumulate the result into the stream's counter
 }
 
 // sub_140f5fc20  name: NiQuatTransform::Invert  // src: FO4_PDB (NiQuatTransform::Invert, Diaphora partial match (Same rare KOKA hash, ratio 0.823), agrees with candidate rank 1)

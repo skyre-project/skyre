@@ -3,7 +3,7 @@
 #include "types/hkbEventDrivenModifierInternalState.h"
 #include "havok_object.h"
 
-extern "C" hkbEventDrivenModifierInternalState* sub_140ae30d0(hkbEventDrivenModifierInternalState* self, unsigned int flags) {
+extern "C" hkbEventDrivenModifierInternalState* sub_140ae30d0(hkbEventDrivenModifierInternalState* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

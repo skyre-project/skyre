@@ -1,17 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_1412f18e0  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// Reset a {context, invoker} pair: call invoker(context) if present, then null the context slot.
-typedef void* (*InvokeFn)(void*);
+// sub_1412f18e0: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
 
-extern "C" InvokeFn sub_1412f18e0(void** self /* src: GUESS (medium) */) noexcept {
-    InvokeFn result;
-    {
-        result = (InvokeFn)self[1];
-        if (result) {
-            result = (InvokeFn)result(self[0]);
-            self[0] = 0;
-        } else {
-            self[0] = 0;
-        }
-    }
-    return result;
+extern "C" void sub_1412f18e0(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

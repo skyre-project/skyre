@@ -5,7 +5,7 @@
 
 extern "C" void hkpTriggerVolume_dtor_a3cb0(hkpTriggerVolume* self);  // 140ba3cb0
 
-extern "C" hkpTriggerVolume* sub_140ba4880(hkpTriggerVolume* self, unsigned flags) {
+extern "C" hkpTriggerVolume* sub_140ba4880(hkpTriggerVolume* self, unsigned flags) throw(...) {
     hkpTriggerVolume_dtor_a3cb0(self);  // ~hkpTriggerVolume
     havok::FinishDelete(self, flags, 0x58);
     return self;

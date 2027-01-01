@@ -3,7 +3,7 @@
 #include "types/hkXmlTagfileWriter.h"
 #include "havok_b_delete.h"
 
-extern "C" hkXmlTagfileWriter* sub_140c2bd90(hkXmlTagfileWriter* self, unsigned flags) {
+extern "C" hkXmlTagfileWriter* sub_140c2bd90(hkXmlTagfileWriter* self, unsigned flags) throw(...) {
     havok::ResetToBaseObject(self);
     havok::FinishDelete(self, flags, 0x10);
     return self;

@@ -5,6 +5,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSAnimNote.h"
 #include "types/BSLookIKNote.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiObject.h"
@@ -59,15 +60,8 @@ struct NiCloningProcess;
 void BSLookIKNote::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f8b880);
     this->BSAnimNote::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (medium)
-    int transferred = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->gain, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
-    binStream = stream->iStr;
-    size = 4;
-    int transferredSecond = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->state, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += transferredSecond;
+    NiStreamLoadBinary(*stream, this->gain);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->state);
     return;  // src: GUESS (low)
 }
 
@@ -83,14 +77,8 @@ bool BSLookIKNote::RegisterStreamables(NiStream* stream /* src: GUESS (medium) *
 void BSLookIKNote::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f8b940);
     this->BSAnimNote::SaveBinary(stream);
-    NiBinaryStream* binStream = stream->oStr;  // src: GUESS (medium) (oStr output stream)
-    int writeSize = 4;  // src: GUESS (medium) (byte count passed by pointer)
-    int written1 = (*(int (**)(void*, void*, int, int*, int))(&binStream->_writeFn))(binStream, &this->gain, 4, &writeSize, 1);  // src: GUESS (medium)
-    writeSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written1;
-    NiBinaryStream* binStream2 = stream->oStr;  // src: GUESS (medium) (oStr output stream)
-    int written2 = (*(int (**)(void*, void*, int, int*, int))(&binStream2->_writeFn))(binStream2, &this->state, 4, &writeSize, 1);  // src: GUESS (medium)
-    *(int*)&binStream2->_absoluteCurrentPos += written2;
+    NiStreamSaveBinary(*stream, this->gain);  // src: GUESS (medium)
+    NiStreamSaveBinary(*stream, this->state);
     return;  // src: GUESS (low)
 }
 

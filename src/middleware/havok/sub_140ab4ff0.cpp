@@ -5,7 +5,7 @@
 
 extern "C" void hkTrackerSerializableScanSnapshot_dtor_b4b40(hkTrackerSerializableScanSnapshot* self);  // 140ab4b40
 
-extern "C" hkTrackerSerializableScanSnapshot* sub_140ab4ff0(hkTrackerSerializableScanSnapshot* self, unsigned flags) {
+extern "C" hkTrackerSerializableScanSnapshot* sub_140ab4ff0(hkTrackerSerializableScanSnapshot* self, unsigned flags) throw(...) {
     hkTrackerSerializableScanSnapshot_dtor_b4b40(self);  // ~hkTrackerSerializableScanSnapshot
     havok::FinishDelete(self, flags, 0x80);
     return self;

@@ -3,7 +3,7 @@
 #include "types/hkpDefaultWorldMaintenanceMgr.h"
 #include "havok_object.h"
 
-extern "C" hkpDefaultWorldMaintenanceMgr* sub_140b80c40(hkpDefaultWorldMaintenanceMgr* self, unsigned int flags) {
+extern "C" hkpDefaultWorldMaintenanceMgr* sub_140b80c40(hkpDefaultWorldMaintenanceMgr* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed<0x18>(self, flags);
 }

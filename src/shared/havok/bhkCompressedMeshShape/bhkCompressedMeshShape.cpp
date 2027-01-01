@@ -8,6 +8,7 @@
 #include "types/Struct_1410a90e0.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/bhkCompressedMeshShape.h"
 #include "types/NiStream.h"
@@ -270,15 +271,11 @@ struct TagScope_1410aa340 {
 void bhkCompressedMeshShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410a9040);
     char scratch;  // src: GUESS (low) out-param for Unk_2F
-    int count1;  // src: GUESS (low) byte count for first callback
     int count2;  // src: GUESS (low) byte count for second callback
     // Unk_2F fills a buffer whose +0x10 and +0x20 fields are read by the callbacks below
     Struct_1410a9040_dataBlock* dataBlock = (Struct_1410a9040_dataBlock*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
     this->bhkShape::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    count1 = 4;
-    int readCount1 = ((int (*)(void*, char*, unsigned, int*, int))binStream->_readFn)(binStream, (char*)&dataBlock->unk10, 4, &count1, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += readCount1;
+    NiStreamLoadBinary(*stream, (unsigned int*)(&dataBlock->unk10), 1);
     NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium)
     count2 = 4;
     int readCount2 = ((int (*)(void*, char*, unsigned, int*, int))binStream2->_readFn)(binStream2, (char*)&dataBlock->unk20, 0x10, &count2, 1);  // src: GUESS (low)
@@ -324,19 +321,15 @@ void bhkCompressedMeshShape::SaveBinary(NiStream* stream /* src: GUESS (high) */
     int byteCount;  // src: GUESS (medium)
     float value;  // src: GUESS (low)
     Struct_1410a91a0_refObj* refObj;  // src: GUESS (medium)
-    NiBinaryStream* binStream;  // src: GUESS (medium)
-    int written;  // src: GUESS (low)
     NiBinaryStream* binStreamReload;  // src: GUESS (medium)
 
     this->CreateCinfo((bool*)&savedFlags);
     refObj = (Struct_1410a91a0_refObj*)this->referencedObject;
     this->bhkShape::SaveBinary(stream);
-    binStream = stream->oStr;
     value = refObj->unk40;
     byteCount = 4;
-    written = (((int (*)(void*, void*, int, int*, int))binStream->_writeFn))(binStream, &value, 4, &byteCount, 1);
+    NiStreamSaveBinary(*stream, value);
     byteCount = 0x10;
-    *(int*)&binStream->_absoluteCurrentPos += written;
     binStreamReload = stream->oStr;
     *(int*)&binStreamReload->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))binStreamReload->_writeFn))(binStreamReload, ((Struct_1410a91a0_refObj_2*)refObj)->unk120, 0x10, &byteCount, 1);
     stream->SaveLinkID(this->data);

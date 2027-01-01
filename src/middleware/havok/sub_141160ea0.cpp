@@ -3,7 +3,7 @@
 #include "types/hkKdTreeBuildInput__Mediator.h"
 #include "havok_object.h"
 
-extern "C" hkKdTreeBuildInput__Mediator* sub_141160ea0(hkKdTreeBuildInput__Mediator* self, unsigned int flags) {
+extern "C" hkKdTreeBuildInput__Mediator* sub_141160ea0(hkKdTreeBuildInput__Mediator* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

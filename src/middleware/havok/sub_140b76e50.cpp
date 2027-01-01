@@ -3,7 +3,7 @@
 #include "types/hkpConstraintChainData.h"
 #include "havok_object.h"
 
-extern "C" hkpConstraintChainData* sub_140b76e50(hkpConstraintChainData* self, unsigned int flags) {
+extern "C" hkpConstraintChainData* sub_140b76e50(hkpConstraintChainData* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

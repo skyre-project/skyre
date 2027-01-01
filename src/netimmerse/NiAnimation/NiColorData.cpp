@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/NiColorData.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <windows.h>
@@ -124,16 +125,11 @@ NiColorData* NiColorData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
 void NiColorData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f61c00);
     NiObject_LoadBinary();
-    NiBinaryStream* inStream = stream->iStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (medium)
     unsigned int count;  // src: GUESS (medium)
-    long long result = ((long long (*)(void*, unsigned int*, int, int*, int))inStream->_readFn)(inStream, &count, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&inStream->_absoluteCurrentPos += (int)result;
+    NiStreamLoadBinary(*stream, count);
     if (count) {
-        NiBinaryStream* dataStream = stream->iStr;  // src: GUESS (medium)
-        size = 4;
         int typeIndex;  // src: GUESS (medium)
-        *(int*)&dataStream->_absoluteCurrentPos += (int)((long long (*)(void*, int*, int, int*, int))dataStream->_readFn)(dataStream, &typeIndex, 4, &size, 1);
+        NiStreamLoadBinary(*stream, typeIndex);
         int idx = typeIndex;  // src: GUESS (medium)
         long long data = ((long long (*)(void*, unsigned int))(((void**)g_NiColorData_LoadBinary_data)[idx]))(stream, count);  // src: GUESS (medium)
         return (void)(this->ReplaceAnim((void*)data, count, idx));

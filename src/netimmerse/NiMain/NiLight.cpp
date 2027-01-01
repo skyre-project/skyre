@@ -1,5 +1,6 @@
 // NiLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiLight.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiAVObject.h"
 #include "types/NiLight.h"
@@ -36,9 +37,7 @@ unsigned int NiLight::CopyMembers(char* pDest /* name src: FO4_PDB */, void* kCl
 void NiLight::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140eecf00);
     this->NiAVObject::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) (input NiBinaryStream object, read via its callback table)
-    int readSize = 4;  // src: GUESS (low) (byte count passed by pointer to the read callback)
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(char*, void*, int, int*, int))binStream->_readFn)((char*)binStream, &this->fade, 4, &readSize, 1);
+    NiStreamLoadBinary(*stream, this->fade);
     NiColor_LoadBinary(&this->ambient, stream);
     NiColor_LoadBinary(&this->diffuse, stream);
     return (void)(NiColor_LoadBinary(&this->radius, stream));
@@ -51,9 +50,7 @@ void NiLight::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 void NiLight::SaveBinary(NiStream* stream) {
     SKD_FN(140eecfb0);
     this->NiAVObject::SaveBinary(stream);
-    NiBinaryStream* oStr = stream->oStr;  // src: GUESS (medium) (binary output stream from +0x2a0)
-    int count = 4;  // src: GUESS (low) (byte size passed by pointer to write callback)
-    *(int*)&oStr->_absoluteCurrentPos += ((int (*)(char*, void*, int, int*, int))oStr->_writeFn)((char*)oStr, &this->fade, 4, &count, 1);
+    NiStreamSaveBinary(*stream, this->fade);
     NiColor_SaveBinary(&this->ambient, stream);
     NiColor_SaveBinary(&this->diffuse, stream);
     NiColor_SaveBinary(&this->radius, stream);

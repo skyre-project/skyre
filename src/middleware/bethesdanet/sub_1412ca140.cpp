@@ -1,28 +1,17 @@
 // name: bnet_std::Functional::CopyableCallable::Copy_1412ca140  // src: EXE (RTTI: vtable slot 2 of bnet_std::detail::FunctionImpl<>::CopyableCallable<>)
-// locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1412ca140: forward-call into sub_1412c7820, move 16-byte result to *a2 and zero the source, then run optional cleanup fn.
-#include <windows.h>
+// sub_1412ca140: builds a new functional for the same callable, in the caller's buffer or on the heap. The lambda captures nothing.
+#include "bnet_functional_result.h"
+#include "skd.h"
 
-extern "C" void* bnet_std_Functional_ctor_c7820(void* out, void** src, void* buffer, unsigned long long room);  // 1412c7820
+extern "C" bnet::FunctionalResult* bnet_std_Functional_ctor_c7820(bnet::FunctionalResult* self, const void* lambda, void* buffer, size_t room);
 
-namespace {
-struct Tmp {
-    unsigned long long ctx;
-    void (*fn)(unsigned long long);
-    ~Tmp() {
-        if (fn)
-            fn(ctx);
-    }
+struct CopyableCallable_1412ca140 {
+    bnet::FunctionalResult Copy(void* buffer, size_t room) const;
 };
-}
 
-extern "C" void* sub_1412ca140(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    Tmp t;
-    void* sourcePtr = out;
-    void** functional = (void**)bnet_std_Functional_ctor_c7820(&t, &sourcePtr, buffer, room);
-    out[0] = functional[0];
-    out[1] = functional[1];
-    functional[0] = 0;
-    functional[1] = 0;
-    return out;
+bnet::FunctionalResult CopyableCallable_1412ca140::Copy(void* buffer, size_t room) const {
+    SKD_FN(1412ca140);
+    bnet::FunctionalResult built;
+    char lambda;  // an empty object: there is nothing to copy
+    return static_cast<bnet::FunctionalResult&&>(*bnet_std_Functional_ctor_c7820(&built, &lambda, buffer, room));
 }

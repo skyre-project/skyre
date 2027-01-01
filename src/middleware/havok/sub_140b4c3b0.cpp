@@ -3,7 +3,7 @@
 #include "types/hkpCharacterMotion.h"
 #include "havok_object.h"
 
-extern "C" hkpCharacterMotion* sub_140b4c3b0(hkpCharacterMotion* self, unsigned int flags) {
+extern "C" hkpCharacterMotion* sub_140b4c3b0(hkpCharacterMotion* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

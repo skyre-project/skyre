@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
 #include "types/bhkRagdollTemplate.h"
@@ -101,11 +102,9 @@ struct RagdollTemplate : Mid {
 void bhkRagdollTemplate::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14109d960);
     this->NiExtraData::LoadBinary(stream);
-    NiBinaryStream* iStr = stream->iStr;  // src: GUESS (medium) -- binary stream read by the count call
     unsigned int i = 0;  // loop index for the object loop below (src: GUESS (low))
-    int size = 4;  // src: GUESS (low) -- element size passed by pointer to the read call
     unsigned int count = 0;  // src: GUESS (medium) -- count read from the stream
-    *(int*)&iStr->_absoluteCurrentPos += (*(int (**)(char*, unsigned int*, unsigned int, int*, int))(&iStr->_readFn))((char*)iStr, &count, 4, &size, 1);
+    NiStreamLoadBinary(*stream, count);
     BSTArray_hkRefPtr_SetSize((char*)&this->ragdollTemplateA, count);
     if (count) {
         do {
@@ -163,13 +162,9 @@ unsigned int bhkRagdollTemplate::RegisterStreamables_14109da90(NiStream* context
 void bhkRagdollTemplate::SaveBinary_14109db20(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14109db20);
     uint32_t linkCount;  // src: GUESS (medium) loop count taken from this->unk28
-    int elemSize;  // src: GUESS (low) element size written as 4 bytes
     this->NiExtraData::SaveBinary(stream);
-    NiBinaryStream* binStream = stream->oStr;  // src: GUESS (medium) output stream of the NiStream
     linkCount = this->ragdollTemplateA.size;
-    elemSize = 4;
-    int bytesWritten = (*(int (**)(void*, unsigned*, int, int*, int))(&binStream->_writeFn))(binStream, &linkCount, 4, &elemSize, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += bytesWritten;
+    NiStreamSaveBinary(*stream, linkCount);
     for (unsigned i = 0; i < linkCount; i++) {
         stream->SaveLinkID((NiObject*)(((void**)(*(void**)&this->ragdollTemplateA))[i]));
     }

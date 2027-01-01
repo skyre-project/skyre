@@ -2,6 +2,7 @@
 // Layout: types/BGSLoadFormBuffer.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSLoadFormBuffer.cpp.
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/MemoryManager.h"
@@ -65,16 +66,13 @@ void BGSLoadFormBuffer::LoadDataFromFile(NiBinaryStream* source /* src: GUESS (l
     Opaque_140637590_dest* dest = (Opaque_140637590_dest*)(this->buffer);  // src: GUESS (medium)
 
     typedef int(__fastcall * ReadFn)(char*, void*, unsigned int, int*, int);
-    int readStatus;  // src: GUESS (low)
 
     if (compSize) {
         TempBuf buf(readSize);
-        readStatus = 1;
-        source->_absoluteCurrentPos += (((ReadFn)source->_readFn))((char*)source, buf.ptr, readSize, &readStatus, 1);
+        NiStreamLoadBinary(*source, (unsigned char*)(buf.ptr), readSize);
         BGSSaveLoadUtilities_DecompressBuffer(buf.ptr, readSize, dest, this->bufferSize);
     } else {
-        readStatus = 1;
-        source->_absoluteCurrentPos += (((ReadFn)source->_readFn))((char*)source, dest, this->bufferSize, &readStatus, 1);
+        NiStreamLoadBinary(*source, (unsigned char*)dest, this->bufferSize);
     }
 }
 

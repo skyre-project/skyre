@@ -9,6 +9,7 @@
 #include "types/NiPSysSphericalCollider.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiPSysCollider.h"
 #include "types/NiStream.h"
@@ -168,19 +169,15 @@ char* NiPSysSphericalCollider::CreateClone(char* ctx /* src: GUESS (low) */) {
 
 // sub_140fba260  name: NiPSysSphericalCollider::LoadBinary  // src: FO4_PDB (NiPSysSphericalCollider::LoadBinary, vttail_end sim 0.91)
 // sub_140fba260: calls two helpers, then if obj->+0x100 >= 0xA000113 forwards a 4-byte record through obj->+0x298 and accumulates the result into that object's +8.
-int NiPSysSphericalCollider::SaveBinary_140fba260(NiStream* kStream /* name src: FO4_PDB */) {
+void NiPSysSphericalCollider::SaveBinary_140fba260(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fba260);
     this->NiPSysCollider::LoadBinary(kStream);
     NiStream_ReadLinkID((char*)kStream);
     if (kStream->nifMaxVersion >= 0xA000113u) {
         // iStr is a NiBinaryStream*; its vtable slot 0x10 does the write
-        NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (medium)
-        int recordSize = 4;  // src: GUESS (medium)
-        int written = ((int (*)(char*, char*, int, int*, int))binStream->_readFn)((char*)binStream, (char*)&this->radius, 4, &recordSize, 1);  // src: GUESS (medium)
-        *(int*)&binStream->_absoluteCurrentPos += written;
-        return written;  // src: GUESS (low)
+        NiStreamLoadBinary(*kStream, this->radius);
+        return;  // src: GUESS (low)
     }
-    return 0;
 }
 
 // sub_140fba2d0  name: NiPSysSphericalCollider::LinkObject  // src: FO4_PDB (NiPSysSphericalCollider::LinkObject, vttail_end sim 1.00)
@@ -199,10 +196,7 @@ void NiPSysSphericalCollider::SaveBinary(NiStream* kStream /* name src: FO4_PDB 
     SKD_FN(140fba320);
     this->NiPSysCollider::SaveBinary(kStream);
     kStream->SaveLinkID((NiObject*)this->colliderObj);
-    NiBinaryStream* binStream = kStream->oStr;  // src: GUESS (medium) oStr used as the vcall receiver
-    int count = 4;  // element size argument, passed by pointer (src: GUESS (low))
-    int result = (((int (*)(void*, void*, int, int*, int))binStream->_writeFn))(binStream, &this->radius, 4, &count, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += result;  // running total kept on the stream object
+    NiStreamSaveBinary(*kStream, this->radius);  // running total kept on the stream object
     return;
 }
 

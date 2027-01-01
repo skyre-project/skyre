@@ -141,7 +141,7 @@ struct NiBSplineFloatInterpolator : public NiBSplineInterpolator {
     uint32_t floatCPHandle;                   // 34  std::uint32_t  // src: FNV_XBOX_PDB
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int SaveBinary_140f7a460(NiStream* stream /* src: GUESS (medium) */); // sub_140f7a460
+    SKD_METHOD void SaveBinary_140f7a460(NiStream* stream /* src: GUESS (medium) */); // sub_140f7a460
     SKD_METHOD bool RegisterStreamables_140f7a500(NiStream* context /* src: GUESS (low) */); // sub_140f7a500
     SKD_METHOD NiBSplineFloatInterpolator* Construct_140f7a6c0(NiObject* pkData /* name src: FO4_PDB */, int kFloatCPHandle /* name src: FO4_PDB */, NiObject* pkBasisData /* name src: FO4_PDB */); // sub_140f7a6c0
     SKD_METHOD NiBSplineFloatInterpolator* Construct_140f7a700(float kPoseValue /* name src: FO4_PDB */); // sub_140f7a700

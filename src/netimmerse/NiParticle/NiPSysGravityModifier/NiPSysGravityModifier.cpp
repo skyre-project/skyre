@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiParticleSystem.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
@@ -122,31 +123,21 @@ void NiPSysGravityModifier::LoadBinary(NiStream* kStream /* name src: FO4_PDB */
     this->NiPSysModifier::LoadBinary(kStream);
     NiStream_ReadLinkID((char*)kStream);
     ReadNiPoint3((char*)&this->gravityAxis, kStream);
-    NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (medium) NiBinaryStream vtbl access
     bytes = 4;
-    int decayRead = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &this->decay, 4, &bytes, 1);  // src: GUESS (medium) bytes read for decay
+    NiStreamLoadBinary(*kStream, this->decay);  // src: GUESS (medium) bytes read for decay
     bytes = 4;
-    *(int*)&binStream->_absoluteCurrentPos += decayRead;
-    NiBinaryStream* strengthStream = kStream->iStr;  // src: GUESS (medium) NiBinaryStream vtbl access
-    int strengthRead = (((int (*)(void*, void*, unsigned int, int*, int))strengthStream->_readFn))(strengthStream, &this->strength, 4, &bytes, 1);  // src: GUESS (medium) bytes read for strength
+    NiStreamLoadBinary(*kStream, this->strength);  // src: GUESS (medium) bytes read for strength
     bytes = 4;
-    *(int*)&strengthStream->_absoluteCurrentPos += strengthRead;
-    NiBinaryStream* forceTypeStream = kStream->iStr;  // src: GUESS (medium) NiBinaryStream vtbl access
-    *(int*)&forceTypeStream->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))forceTypeStream->_readFn))(forceTypeStream, &readBytes, 4, &bytes, 1);
+    NiStreamLoadBinary(*kStream, readBytes);
     this->forceType = readBytes;
     if (kStream->nifMaxVersion >= 0xA00010Eu) {
-        NiBinaryStream* turbulenceStream = kStream->iStr;  // src: GUESS (medium) NiBinaryStream vtbl access
         bytes = 4;
-        int turbulenceRead = (((int (*)(void*, void*, unsigned int, int*, int))turbulenceStream->_readFn))(turbulenceStream, &this->turbulence, 4, &bytes, 1);  // src: GUESS (medium) bytes read for turbulence
+        NiStreamLoadBinary(*kStream, this->turbulence);  // src: GUESS (medium) bytes read for turbulence
         bytes = 4;
-        *(int*)&turbulenceStream->_absoluteCurrentPos += turbulenceRead;
-        NiBinaryStream* scaleStream = kStream->iStr;  // src: GUESS (medium) NiBinaryStream vtbl access
-        *(int*)&scaleStream->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))scaleStream->_readFn))(scaleStream, &this->scale, 4, &bytes, 1);
+        NiStreamLoadBinary(*kStream, this->scale);
     }
-    NiBinaryStream* worldAlignedStream = kStream->iStr;  // src: GUESS (medium) NiBinaryStream vtbl access
     bytes = 1;
-    int worldAlignedRead = (((int (*)(void*, void*, unsigned int, int*, int))worldAlignedStream->_readFn))(worldAlignedStream, &this->worldAligned, 1, &bytes, 1);  // src: GUESS (medium) bytes read for worldAligned
-    *(int*)&worldAlignedStream->_absoluteCurrentPos += worldAlignedRead;
+    NiStreamLoadBinary(*kStream, this->worldAligned);
     return;  // src: GUESS (low)
 }
 
@@ -163,38 +154,18 @@ void NiPSysGravityModifier::LinkObject(NiStream* kStream /* name src: FO4_PDB */
 // sub_140f9c450: calls sub_140fa1090, dispatches a2 vtable+0x60, sub_140edc070, then six stream writes (5x4-byte, 1x1-byte) accumulating into stream+8.
 void NiPSysGravityModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f9c450);
-    int size;  // src: GUESS (medium) byte count passed by pointer to the write call
     int written;  // src: GUESS (medium) return value of each stream write
-    NiBinaryStream* binStream;  // src: GUESS (medium) oStr, used for the write vtable call
 
     this->NiPSysModifier::SaveBinary(kStream);
     kStream->SaveLinkID(this->gravityObj);
     NiPoint3_SaveBinary((char*)&this->gravityAxis, kStream);
     // Each write goes through oStr's vtable slot 0x18 and adds its returned byte count to oStr+8.
-    size = 4;
-    binStream = kStream->oStr;
-    written = (((int (*)(char*, char*, int, int*, int))binStream->_writeFn))((char*)binStream, (char*)&this->decay, 4, &size, 1);
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    binStream = kStream->oStr;
-    written = (((int (*)(char*, char*, int, int*, int))binStream->_writeFn))((char*)binStream, (char*)&this->strength, 4, &size, 1);
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    binStream = kStream->oStr;
-    written = (((int (*)(char*, char*, int, int*, int))binStream->_writeFn))((char*)binStream, (char*)&this->forceType, 4, &size, 1);
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    binStream = kStream->oStr;
-    written = (((int (*)(char*, char*, int, int*, int))binStream->_writeFn))((char*)binStream, (char*)&this->turbulence, 4, &size, 1);
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    binStream = kStream->oStr;
-    written = (((int (*)(char*, char*, int, int*, int))binStream->_writeFn))((char*)binStream, (char*)&this->scale, 4, &size, 1);
-    size = 1;
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    binStream = kStream->oStr;
-    written = (((int (*)(char*, char*, int, int*, int))binStream->_writeFn))((char*)binStream, (char*)&this->worldAligned, 1, &size, 1);
-    *(int*)&binStream->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*kStream, this->decay);
+    NiStreamSaveBinary(*kStream, this->strength);
+    NiStreamSaveBinary(*kStream, this->forceType);
+    NiStreamSaveBinary(*kStream, this->turbulence);
+    NiStreamSaveBinary(*kStream, this->scale);
+    NiStreamSaveBinary(*kStream, this->worldAligned);
     return (void)((unsigned int)written);
 }
 

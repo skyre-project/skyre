@@ -6,6 +6,7 @@
 #include "types/NiBillboardNode.h"
 #include "types/NiNode.h"
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <stdint.h>
@@ -90,11 +91,8 @@ NiBillboardNode* NiBillboardNode::CreateClone(void* cloning /* src: GUESS (mediu
 void NiBillboardNode::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f02ce0);
     this->NiNode::LoadBinary(stream);
-    NiBinaryStream* obj = stream->iStr;  // src: GUESS (medium) stream's binary stream (iStr)
-    int inOutCount = 2;  // src: GUESS (low) in/out count passed by pointer
     typedef int (*fn_t)(void*, void*, int, int*, int);
-    int written = ((fn_t)(obj->_readFn))(obj, &this->userFlags, 2, &inOutCount, 1);  // src: GUESS (medium)
-    *(int*)&obj->_absoluteCurrentPos += written;
+    NiStreamLoadBinary(*stream, this->userFlags);
     return;  // src: GUESS (low)
 }
 
@@ -104,10 +102,7 @@ void NiBillboardNode::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f02d60);
     this->NiNode::SaveBinary(stream);
     // base NiNode::SaveBinary runs first, then the billboard's userFlags word is written through the output stream
-    NiBinaryStream* binStream = stream->oStr;  // src: GUESS (medium) (stream->oStr, the output stream)
-    int mode = 2;  // src: GUESS (low) (passed by address as the 2nd value)
-    int delta = ((int (*)(void*, void*, int, int*, int))binStream->_writeFn)(binStream, &this->userFlags, 2, &mode, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += delta;
+    NiStreamSaveBinary(*stream, this->userFlags);
     return;  // src: GUESS (low)
 }
 

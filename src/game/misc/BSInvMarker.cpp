@@ -1,5 +1,6 @@
 // BSInvMarker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSInvMarker.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSInvMarker.h"
 #include "types/NiStream.h"
@@ -66,28 +67,16 @@ struct InvMarker {
 void BSInvMarker::LoadBinary(NiStream* stream) {
     SKD_FN(140ffed90);
     this->NiExtraData::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) stream the values are read from
     float value18 = 1.0f;  // src: GUESS (low) float stored at self+0x18
     unsigned int packedXY = 0;  // src: GUESS (medium) two shorts stored at self+0x1c / +0x1e
     unsigned short flags20 = 0;  // src: GUESS (medium) stored at self+0x20
-    int readSize = 2;  // src: GUESS (low) byte count passed to the read call
-    int bytesRead = ((StreamFn)binStream->_readFn)(binStream, &packedXY, 2, &readSize, 1);  // src: GUESS (low)
-    readSize = 2;
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
-    NiBinaryStream* streamB = stream->iStr;  // src: GUESS (low) second read on the same stream
-    int bytesReadB = ((StreamFn)streamB->_readFn)(streamB, (char*)&packedXY + 2, 2, &readSize, 1);  // src: GUESS (low)
-    readSize = 2;
-    *(int*)&streamB->_absoluteCurrentPos += bytesReadB;
-    NiBinaryStream* streamC = stream->iStr;  // src: GUESS (low) third read on the same stream
-    int bytesReadC = ((StreamFn)streamC->_readFn)(streamC, &flags20, 2, &readSize, 1);  // src: GUESS (low)
-    readSize = 4;
-    *(int*)&streamC->_absoluteCurrentPos += bytesReadC;
-    NiBinaryStream* streamD = stream->iStr;  // src: GUESS (low) fourth read, the float
-    *(int*)&streamD->_absoluteCurrentPos += ((StreamFn)streamD->_readFn)(streamD, &value18, 4, &readSize, 1);
+    NiStreamLoadBinary(*stream, (unsigned short*)(&packedXY), 1);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, (unsigned short*)(((char*)&packedXY + 2)), 1);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, flags20);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, value18);
     float valueCopy = value18;  // src: GUESS (low) copy kept for the return path
     this->rotationX = packedXY;
     this->rotationY = packedXY >> 16;
-    s64 retVal = flags20;  // src: GUESS (low) widened copy of flags20
     this->rotationZ = flags20;
     this->zoom = valueCopy;
     return;  // src: GUESS (low)
@@ -98,23 +87,14 @@ void BSInvMarker::LoadBinary(NiStream* stream) {
 void BSInvMarker::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140ffeee0);
     this->NiExtraData::SaveBinary(stream);
-    int elemSize;  // src: GUESS (low) (in/out size passed by pointer to the writer)
     NiBinaryStream* oStr = stream->oStr;
-    elemSize = 2;
-    int written = (((VFn18)oStr->_writeFn))(oStr, &this->rotationX, 2, &elemSize, 1);  // src: GUESS (low) (result added to running total)
-    elemSize = 2;
-    *(int*)&oStr->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, this->rotationX);  // src: GUESS (low) (result added to running total)
     oStr = stream->oStr;
-    written = (((VFn18)oStr->_writeFn))(oStr, &this->rotationY, 2, &elemSize, 1);
-    elemSize = 2;
-    *(int*)&oStr->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, this->rotationY);
     oStr = stream->oStr;
-    written = (((VFn18)oStr->_writeFn))(oStr, &this->rotationZ, 2, &elemSize, 1);
-    elemSize = 4;
-    *(int*)&oStr->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, this->rotationZ);
     oStr = stream->oStr;
-    written = (((VFn18)oStr->_writeFn))(oStr, &this->zoom, 4, &elemSize, 1);
-    *(int*)&oStr->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, this->zoom);
     return;  // src: GUESS (low)
 }
 

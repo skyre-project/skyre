@@ -3,6 +3,7 @@
 // Returns 4 + 2*count.
 #include "mem_context.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <stdint.h>
@@ -33,9 +34,7 @@ extern "C" int sub_1410aaa40(NiStream* self, ArrData* arr /* src: GUESS (medium)
     arr->cap = 0x80000000u;
 
     int count = 0;  // src: GUESS (medium)
-    NiBinaryStream* stream = self->iStr;  // src: GUESS (medium)
-    int readSize = 4;  // src: GUESS (low)
-    *(int*)&stream->_absoluteCurrentPos += (((StreamRead)stream->_readFn))(stream, &count, 4, &readSize, 1);
+    NiStreamLoadBinary(*self, count);
 
     if (count > 0) {
         int n = count;  // src: GUESS (low)
@@ -47,9 +46,7 @@ extern "C" int sub_1410aaa40(NiStream* self, ArrData* arr /* src: GUESS (medium)
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, arr, nc, 2);
         }
         arr->n = n;
-        stream = self->iStr;
-        readSize = 2;
-        *(int*)&stream->_absoluteCurrentPos += (((StreamRead)stream->_readFn))(stream, arr->p, count * 2, &readSize, 1);
+        NiStreamLoadBinary(*self, (unsigned short*)arr->p, count);
     }
     return count * 2 + 4;
 }

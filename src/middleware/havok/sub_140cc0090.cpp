@@ -5,7 +5,7 @@
 
 extern "C" void hkPackfileData_dtor_bf630(hkPackfileData* self);  // 140cbf630: hkPackfileData::~hkPackfileData
 
-extern "C" hkPackfileData* sub_140cc0090(hkPackfileData* self, unsigned int flags) {
+extern "C" hkPackfileData* sub_140cc0090(hkPackfileData* self, unsigned flags) throw(...) {
     hkPackfileData_dtor_bf630(self);
     return havok::FreeDestroyed<0x98>(self, flags);
 }

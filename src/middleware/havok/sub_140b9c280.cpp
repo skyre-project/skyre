@@ -5,7 +5,7 @@
 
 extern "C" void hkpUnaryAction_dtor_50130(hkpMotorAction* self);  // 140b50130: hkpUnaryAction::~hkpUnaryAction
 
-extern "C" hkpMotorAction* sub_140b9c280(hkpMotorAction* self, unsigned int flags) {
+extern "C" hkpMotorAction* sub_140b9c280(hkpMotorAction* self, unsigned flags) throw(...) {
     hkpUnaryAction_dtor_50130(self);
     return havok::FreeDestroyed(self, flags);
 }

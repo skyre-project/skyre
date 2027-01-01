@@ -5,7 +5,7 @@
 
 extern "C" void hkxIndexBuffer_dtor_47c90(hkxIndexBuffer* self);  // 140c47c90
 
-extern "C" hkxIndexBuffer* sub_140c48900(hkxIndexBuffer* self, unsigned flags) {
+extern "C" hkxIndexBuffer* sub_140c48900(hkxIndexBuffer* self, unsigned flags) throw(...) {
     hkxIndexBuffer_dtor_47c90(self);  // ~hkxIndexBuffer
     havok::FinishDelete(self, flags, 0x40);
     return self;

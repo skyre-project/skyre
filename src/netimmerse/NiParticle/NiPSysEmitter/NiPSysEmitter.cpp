@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysEmitter.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiParticleSystem.h"
@@ -149,61 +150,28 @@ void NiPSysEmitter::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
 // sub_140fa0070: six-field stream-read helper at a1+0x34..0x48, sub call at 0x4c, four more reads 0x5c..0x68.
 void NiPSysEmitter::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa0070);
-    int size;  // src: GUESS (medium)
-    NiBinaryStream* outStream1;  // src: GUESS (low)
-    int written1;  // src: GUESS (low)
     this->NiPSysModifier::SaveBinary(stream);
-    outStream1 = stream->oStr;
-    size = 4;
-    written1 = (((int (*)(void*, void*, int, int*, int))outStream1->_writeFn))(outStream1, &this->speed, 4, &size, 1);
-    size = 4;
-    *(int*)&outStream1->_absoluteCurrentPos += written1;
+    NiStreamSaveBinary(*stream, this->speed);
 
-    NiBinaryStream* outStream2 = stream->oStr;  // src: GUESS (low)
-    int written2 = (*(int (**)(void*, void*, int, int*, int))(&outStream2->_writeFn))(outStream2, &this->speedVar, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outStream2->_absoluteCurrentPos += written2;
+    NiStreamSaveBinary(*stream, this->speedVar);  // src: GUESS (low)
 
-    NiBinaryStream* outStream3 = stream->oStr;  // src: GUESS (low)
-    int written3 = (*(int (**)(void*, void*, int, int*, int))(&outStream3->_writeFn))(outStream3, &this->declination, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outStream3->_absoluteCurrentPos += written3;
+    NiStreamSaveBinary(*stream, this->declination);  // src: GUESS (low)
 
-    NiBinaryStream* outStream4 = stream->oStr;  // src: GUESS (low)
-    int written4 = (*(int (**)(void*, void*, int, int*, int))(&outStream4->_writeFn))(outStream4, &this->declinationVar, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outStream4->_absoluteCurrentPos += written4;
+    NiStreamSaveBinary(*stream, this->declinationVar);  // src: GUESS (low)
 
-    NiBinaryStream* outStream5 = stream->oStr;  // src: GUESS (low)
-    int written5 = (*(int (**)(void*, void*, int, int*, int))(&outStream5->_writeFn))(outStream5, &this->planarAngle, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outStream5->_absoluteCurrentPos += written5;
+    NiStreamSaveBinary(*stream, this->planarAngle);  // src: GUESS (low)
 
-    NiBinaryStream* outStream6 = stream->oStr;  // src: GUESS (low)
-    int written6 = (*(int (**)(void*, void*, int, int*, int))(&outStream6->_writeFn))(outStream6, &this->planarAngleVar, 4, &size, 1);  // src: GUESS (low)
-    *(int*)&outStream6->_absoluteCurrentPos += written6;
+    NiStreamSaveBinary(*stream, this->planarAngleVar);
 
     NiColorA_SaveBinary_f32b0(&this->initialColorR, stream);
 
-    NiBinaryStream* outStream7 = stream->oStr;  // src: GUESS (low)
-    size = 4;
-    int written7 = (*(int (**)(void*, void*, int, int*, int))(&outStream7->_writeFn))(outStream7, &this->initialRadius, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outStream7->_absoluteCurrentPos += written7;
+    NiStreamSaveBinary(*stream, this->initialRadius);  // src: GUESS (low)
 
-    NiBinaryStream* outStream8 = stream->oStr;  // src: GUESS (low)
-    int written8 = (*(int (**)(void*, void*, int, int*, int))(&outStream8->_writeFn))(outStream8, &this->radiusVar, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outStream8->_absoluteCurrentPos += written8;
+    NiStreamSaveBinary(*stream, this->radiusVar);  // src: GUESS (low)
 
-    NiBinaryStream* outStream9 = stream->oStr;  // src: GUESS (low)
-    int written9 = (*(int (**)(void*, void*, int, int*, int))(&outStream9->_writeFn))(outStream9, &this->lifeSpan, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    *(int*)&outStream9->_absoluteCurrentPos += written9;
+    NiStreamSaveBinary(*stream, this->lifeSpan);  // src: GUESS (low)
 
-    NiBinaryStream* outStream10 = stream->oStr;  // src: GUESS (low)
-    int lastWritten = (*(int (**)(void*, void*, int, int*, int))(&outStream10->_writeFn))(outStream10, &this->lifeSpanVar, 4, &size, 1);  // src: GUESS (low)
-    *(int*)&outStream10->_absoluteCurrentPos += lastWritten;
+    NiStreamSaveBinary(*stream, this->lifeSpanVar);
     return;  // src: GUESS (low)
 }
 

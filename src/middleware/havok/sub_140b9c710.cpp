@@ -5,7 +5,7 @@
 
 extern "C" void hkpBinaryAction_dtor_2e4f0(hkpSpringAction* self);  // 140c2e4f0: hkpBinaryAction::~hkpBinaryAction
 
-extern "C" hkpSpringAction* sub_140b9c710(hkpSpringAction* self, unsigned int flags) {
+extern "C" hkpSpringAction* sub_140b9c710(hkpSpringAction* self, unsigned flags) throw(...) {
     hkpBinaryAction_dtor_2e4f0(self);
     return havok::FreeDestroyed(self, flags);
 }

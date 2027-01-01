@@ -3,7 +3,7 @@
 #include "types/hkpListAgent.h"
 #include "havok_object.h"
 
-extern "C" hkpListAgent* sub_140c8b550(hkpListAgent* self, unsigned int flags) {
+extern "C" hkpListAgent* sub_140c8b550(hkpListAgent* self, unsigned flags) throw(...) {
     havok::FreeArray<8>(self->agentTrack.sectors);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

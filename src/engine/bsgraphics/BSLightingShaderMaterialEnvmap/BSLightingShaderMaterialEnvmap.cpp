@@ -8,6 +8,7 @@
 #include "types/BSShaderMaterial.h"
 #include "types/BSTextureSet.h"
 #include <windows.h>
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include <stdint.h>
 #include "types/NiBinaryStream.h"
@@ -258,10 +259,7 @@ void BSLightingShaderMaterialEnvmap::SaveBinary(NiStream* kStream /* name src: F
     SKD_FN(141525020);
     this->BSLightingShaderMaterialBase::SaveBinary(kStream);
     // oStr is the output stream; the vtable call below writes through it as raw bytes
-    NiBinaryStream* oStr = kStream->oStr;  // src: GUESS (medium)
-    int count = 4;  // src: GUESS (low)
-    int result = (((int (*)(void*, char*, int, int*, int))oStr->_writeFn))(oStr, (char*)&this->envMapScale, 4, &count, 1);  // src: GUESS (low)
-    *(int*)&oStr->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*kStream, this->envMapScale);
     return;
 }
 
@@ -270,11 +268,8 @@ void BSLightingShaderMaterialEnvmap::SaveBinary(NiStream* kStream /* name src: F
 void BSLightingShaderMaterialEnvmap::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(141525080);
     this->BSLightingShaderMaterialBase::LoadBinary(kStream);
-    NiBinaryStream* binStream = kStream->iStr;
-    int expectedSize = 4;  // src: GUESS (low) (in/out size passed by pointer)
     // read via the stream's _readFn; returns the count, which is added to the stream position
-    int bytesRead = ((int (*)(void*, void*, int, int*, int))binStream->_readFn)(binStream, &this->envMapScale, 4, &expectedSize, 1);  // src: GUESS (medium) (read count returned by stream call)
-    binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*kStream, this->envMapScale);
     return;  // src: GUESS (low)
 }
 

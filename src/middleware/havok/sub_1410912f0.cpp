@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <intrin.h>
@@ -54,10 +55,7 @@ extern "C" void* sub_1410912f0(void* unusedArg /* src: GUESS (low) */, NiStream*
     long long curP;
     *(int*)&curP = 1;
     void* positionConstraintMotor = 0;
-    NiBinaryStream* text = stream->iStr;
-    int r = ((int (*)(void*, unsigned char*, unsigned int, long long*, unsigned int))
-                 text->_readFn)(text, &motorType, 1, &curP, 1);
-    *(int*)&text->_absoluteCurrentPos += r;
+    NiStreamLoadBinary(*stream, motorType);
     switch (motorType) {
     case 1: {
         Struct_1410912f0_tv* tv = (Struct_1410912f0_tv*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

@@ -5,7 +5,7 @@
 
 extern "C" void hkbModifierList_dtor_13520(hkbModifierList* self);  // 140b13520: hkbModifierList::~hkbModifierList
 
-extern "C" hkbModifierList* sub_140ae45c0(hkbModifierList* self, unsigned int flags) {
+extern "C" hkbModifierList* sub_140ae45c0(hkbModifierList* self, unsigned flags) throw(...) {
     hkbModifierList_dtor_13520(self);
     return havok::FreeDestroyed(self, flags);
 }

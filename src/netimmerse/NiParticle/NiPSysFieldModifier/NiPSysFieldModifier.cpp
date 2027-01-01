@@ -1,6 +1,7 @@
 // NiPSysFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysFieldModifier.h
 #include "types/NiCloningProcess.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiStream.h"
@@ -54,28 +55,15 @@ unsigned long long NiPSysFieldModifier::CopyFields(char* dst /* src: GUESS (medi
 // sub_140fc0e10: serialize-read sequence on stream at a2+0x298; stores bool at +0x40 and squared float at +0x48
 void NiPSysFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fc0e10);
-    int ioSize;  // src: GUESS (medium) in/out byte count passed to each read
     char flag;  // src: GUESS (medium) bool read from stream
     // base class load first, then the stream-side setup
     this->NiPSysModifier::LoadBinary(stream);
     NiStream_ReadLinkID((char*)stream);
-    NiBinaryStream* binStream0 = stream->iStr;  // src: GUESS (medium) binary stream object
-    ioSize = 4;
-    int bytesRead0 = ((int (*)(char*, char*, unsigned, int*, int))binStream0->_readFn)((char*)binStream0, (char*)&this->magnitude, 4, &ioSize, 1);  // src: GUESS (medium) read float at 0x38
-    ioSize = 4;
-    *(int*)&binStream0->_absoluteCurrentPos += bytesRead0;
-    NiBinaryStream* binStream1 = stream->iStr;  // src: GUESS (medium) binary stream object
-    int bytesRead1 = ((int (*)(char*, char*, unsigned, int*, int))binStream1->_readFn)((char*)binStream1, (char*)&this->attenuation, 4, &ioSize, 1);  // src: GUESS (medium) read float at 0x3C
-    ioSize = 1;
-    *(int*)&binStream1->_absoluteCurrentPos += bytesRead1;
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium) binary stream object
-    int bytesRead2 = ((int (*)(char*, char*, unsigned, int*, int))binStream2->_readFn)((char*)binStream2, &flag, 1, &ioSize, 1);  // src: GUESS (medium) read bool
-    ioSize = 4;
-    *(int*)&binStream2->_absoluteCurrentPos += bytesRead2;
+    NiStreamLoadBinary(*stream, this->magnitude);  // src: GUESS (medium) read float at 0x38
+    NiStreamLoadBinary(*stream, this->attenuation);  // src: GUESS (medium) read float at 0x3C
+    NiStreamLoadBinary(*stream, flag);  // src: GUESS (medium) read bool
     this->useMaxDistance = flag != 0;
-    NiBinaryStream* binStream3 = stream->iStr;  // src: GUESS (medium) binary stream object
-    int bytesRead3 = ((int (*)(char*, char*, unsigned, int*, int))binStream3->_readFn)((char*)binStream3, (char*)&this->maxDistance, 4, &ioSize, 1);  // src: GUESS (medium) read float at 0x44
-    *(int*)&binStream3->_absoluteCurrentPos += bytesRead3;
+    NiStreamLoadBinary(*stream, this->maxDistance);
     // stored value is the squared float read above
     this->maxDistanceSqr = this->maxDistance * this->maxDistance;
     return;  // src: GUESS (low)
@@ -98,23 +86,11 @@ void NiPSysFieldModifier::SaveBinary(NiStream* stream /* src: GUESS (medium) */)
     this->NiPSysModifier::SaveBinary(stream);
     // Link ID for the object stored at +0x30 is written before the field data.
     stream->SaveLinkID((NiObject*)this->fieldObj);
-    NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
-    int elemSize = 4;  // src: GUESS (low)
-    int writtenFloat38 = ((int (*)(void*, void*, int, int*, int))out->_writeFn)(out, &this->magnitude, 4, &elemSize, 1);  // src: GUESS (low)
-    elemSize = 4;
-    *(int*)&out->_absoluteCurrentPos += writtenFloat38;
-    NiBinaryStream* outSecond = stream->oStr;  // src: GUESS (medium)
-    int writtenFloat3C = ((int (*)(void*, void*, int, int*, int))outSecond->_writeFn)(outSecond, &this->attenuation, 4, &elemSize, 1);  // src: GUESS (low)
-    elemSize = 1;
-    *(int*)&outSecond->_absoluteCurrentPos += writtenFloat3C;
-    NiBinaryStream* outThird = stream->oStr;  // src: GUESS (medium)
+    NiStreamSaveBinary(*stream, this->magnitude);  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->attenuation);  // src: GUESS (low)
     unsigned char byte40 = this->useMaxDistance;  // src: GUESS (medium)
-    int writtenByte40 = ((int (*)(void*, void*, int, int*, int))outThird->_writeFn)(outThird, &byte40, 1, &elemSize, 1);  // src: GUESS (low)
-    elemSize = 4;
-    *(int*)&outThird->_absoluteCurrentPos += writtenByte40;
-    NiBinaryStream* outLast = stream->oStr;  // src: GUESS (medium)
-    int writtenFloat44 = ((int (*)(void*, void*, int, int*, int))outLast->_writeFn)(outLast, &this->maxDistance, 4, &elemSize, 1);  // src: GUESS (low)
-    *(int*)&outLast->_absoluteCurrentPos += writtenFloat44;
+    NiStreamSaveBinary(*stream, byte40);  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->maxDistance);
     return;  // src: GUESS (low)
 }
 

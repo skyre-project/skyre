@@ -3,7 +3,7 @@
 #include "types/hkpDeferredConstraintOwner.h"
 #include "havok_object.h"
 
-extern "C" hkpDeferredConstraintOwner* sub_14110c3c0(hkpDeferredConstraintOwner* self, unsigned int flags) {
+extern "C" hkpDeferredConstraintOwner* sub_14110c3c0(hkpDeferredConstraintOwner* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed<0x650>(self, flags);
 }

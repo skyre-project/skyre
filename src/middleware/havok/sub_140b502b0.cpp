@@ -7,7 +7,7 @@
 extern "C" char DAT_1419ebee8[];  // vtable of hkpAction
 extern "C" void hkStringPtr_dtor(void* string);  // 140aa77d0: ~hkStringPtr
 
-extern "C" hkpAction* sub_140b502b0(hkpAction* self, unsigned int flags) {
+extern "C" hkpAction* sub_140b502b0(hkpAction* self, unsigned flags) throw(...) {
     havok::SetVtbl(self, hkpAction_vftable_2);
     hkStringPtr_dtor(&self->name);
     havok::DestroyBase(self);

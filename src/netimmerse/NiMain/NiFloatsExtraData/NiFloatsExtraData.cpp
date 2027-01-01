@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/NiExtraData.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiFloatsExtraData.h"
 #include "types/NiBinaryStream.h"
@@ -128,18 +129,13 @@ unsigned long long NiFloatsExtraData::LoadBinary_140f11340(NiStream* kStream /* 
     SKD_FN(140f11340);
     u64 ret;  // src: GUESS (medium) (returned byte/size value)
     this->NiExtraData::LoadBinary(kStream);
-    NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (medium) (stream's iStr, used for vtable transfers)
-    int byteCount = 4;  // src: GUESS (medium) (size of the count field in bytes)
-    binStream->_absoluteCurrentPos += (((unsigned int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &this->size, 4, &byteCount, 1);
+    NiStreamLoadBinary(*kStream, this->size);
     ret = this->size;
     if ((unsigned int)ret) {
         Opaque_140f11340_buffer* buffer = (Opaque_140f11340_buffer*)crt_NiMalloc((unsigned long long)ret << 2);  // src: GUESS (medium) (4-byte float array allocation)
         int count = this->size;  // src: GUESS (medium) (number of floats)
         this->value = buffer;
-        NiBinaryStream* binStream2 = kStream->iStr;  // src: GUESS (medium) (same iStr, reloaded after allocation)
-        byteCount = 4;
-        ret = (((unsigned int (*)(void*, void*, unsigned int, int*, int))binStream2->_readFn))(binStream2, buffer, 4 * count, &byteCount, 1);
-        binStream2->_absoluteCurrentPos += (unsigned int)ret;
+        NiStreamLoadBinary(*kStream, (unsigned int*)buffer, count);
     } else {
         this->value = nullptr;
     }
@@ -152,15 +148,9 @@ unsigned long long NiFloatsExtraData::LoadBinary_140f11340(NiStream* kStream /* 
 void NiFloatsExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f11420);
     this->NiExtraData::SaveBinary(kStream);
-    NiBinaryStream* oStream = kStream->oStr;  // src: GUESS (medium)
-    int byteCount = 4;  // src: GUESS (medium)
     // _writeFn is a data member of the stream object, called indirectly
-    int written = ((Fn)oStream->_writeFn)(oStream, &this->size, 4, &byteCount, 1);  // src: GUESS (medium)
-    byteCount = 4;
-    *(int*)&oStream->_absoluteCurrentPos += written;
-    NiBinaryStream* oStream2 = kStream->oStr;  // src: GUESS (low)
-    int valuesWritten = ((Fn)oStream2->_writeFn)(oStream2, this->value, 4 * (int)this->size, &byteCount, 1);  // src: GUESS (medium)
-    *(int*)&oStream2->_absoluteCurrentPos += valuesWritten;
+    NiStreamSaveBinary(*kStream, this->size);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, (const unsigned int*)this->value, (int)this->size);
     return;  // src: GUESS (low)
 }
 

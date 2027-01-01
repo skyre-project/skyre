@@ -2,6 +2,7 @@
 // Layout: types/NiBSBoneLODController.h
 #include "skd_ints.h"
 #include "types/Struct_140fec380.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiBSBoneLODController.h"
@@ -319,28 +320,17 @@ void NiBSBoneLODController::SaveBinary(NiStream* stream__p /* src: GUESS (medium
     SKD_FN(140feb7f0);
     NiStream* stream = stream__p;
     this->NiTimeController::SaveBinary(stream);
-    NiBinaryStream* writer = stream->oStr;  // src: GUESS (medium) sub-stream written through its vtbl slot 3
-    int size;  // src: GUESS (medium) byte count passed to the write call
     int value;  // src: GUESS (medium) scratch value written to the stream
     u64 ret;  // src: GUESS (medium) last write result, returned
     unsigned idx;  // src: GUESS (medium) entry index
 
     // LOD fields (0x48, 0x4C) are written first.
-    size = 4;
-    unsigned lodWritten = (((unsigned int (*)(void*, void*, unsigned int, int*, int))writer->_writeFn))(writer, &this->LOD, 4, &size, 1);  // src: GUESS (medium) lodWritten
-    size = 4;
-    *(int*)&writer->_absoluteCurrentPos += (int)lodWritten;
+    NiStreamSaveBinary(*stream, this->LOD);  // src: GUESS (medium) lodWritten
 
-    writer = stream->oStr;
-    size = 4;
-    unsigned numWritten = (((unsigned int (*)(void*, void*, unsigned int, int*, int))writer->_writeFn))(writer, &this->numLODs, 4, &size, 1);  // src: GUESS (medium) numWritten
-    size = 4;
-    *(int*)&writer->_absoluteCurrentPos += (int)numWritten;
+    NiStreamSaveBinary(*stream, this->numLODs);  // src: GUESS (medium) numWritten
 
-    writer = stream->oStr;
     value = this->lodBoneArrays.freeIdx;
-    ret = (((unsigned int (*)(void*, void*, unsigned int, int*, int))writer->_writeFn))(writer, &value, 4, &size, 1);
-    *(int*)&writer->_absoluteCurrentPos += (int)ret;
+    NiStreamSaveBinary(*stream, value);
 
     // Per-entry child lists; the count is the 16-bit field at 0x62.
     idx = 0;
@@ -348,19 +338,15 @@ void NiBSBoneLODController::SaveBinary(NiStream* stream__p /* src: GUESS (medium
         do {
             Struct_140feb7f0_entry** entries = ((Struct_140feb7f0_entry**)this->lodBoneArrays.data);  // src: GUESS (low)
             Struct_140feb7f0_entry* entry = entries[idx];  // src: GUESS (low)
-            NiBinaryStream* entryWriter = stream->oStr;  // src: GUESS (low)
-            size = 4;
             if (entry) {
                 value = entry->boneCount;
-                unsigned entryWritten = (((unsigned int (*)(void*, void*, unsigned int, int*, int))entryWriter->_writeFn))(entryWriter, &value, 4, &size, 1);  // src: GUESS (medium) entryWritten
-                *(int*)&entryWriter->_absoluteCurrentPos += (int)entryWritten;
+                NiStreamSaveBinary(*stream, value);
                 for (unsigned k = 0; k < (unsigned int)entry->boneCount; ++k) {  // src: GUESS (medium) loop index over child count
                     (*(NiStream_vtbl**)stream)->SaveLinkID(stream, ((NiObject**)entry->bones)[k]);
                 }
             } else {
                 value = 0;
-                unsigned nullWritten = (((unsigned int (*)(void*, void*, unsigned int, int*, int))entryWriter->_writeFn))(entryWriter, &value, 4, &size, 1);  // src: GUESS (medium) nullWritten
-                *(int*)&entryWriter->_absoluteCurrentPos += (int)nullWritten;
+                NiStreamSaveBinary(*stream, value);
             }
             ret = this->lodBoneArrays.freeIdx;
             ++idx;

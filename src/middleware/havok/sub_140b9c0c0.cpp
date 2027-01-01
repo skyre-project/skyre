@@ -5,7 +5,7 @@
 
 extern "C" void hkpDisableEntityCollisionFilter_dtor_a5b10(hkpDisableEntityCollisionFilter* self);  // 140ba5b10: hkpDisableEntityCollisionFilter::~hkpDisableEntityCollisionFilter
 
-extern "C" hkpDisableEntityCollisionFilter* sub_140b9c0c0(hkpDisableEntityCollisionFilter* self, unsigned int flags) {
+extern "C" hkpDisableEntityCollisionFilter* sub_140b9c0c0(hkpDisableEntityCollisionFilter* self, unsigned flags) throw(...) {
     hkpDisableEntityCollisionFilter_dtor_a5b10(self);
     return havok::FreeDestroyed(self, flags);
 }

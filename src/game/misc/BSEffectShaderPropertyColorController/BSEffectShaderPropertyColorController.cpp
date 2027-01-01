@@ -4,6 +4,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/NiInterpolator.h"
 #include "types/MemoryManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiPoint3InterpController.h"
 #include "types/BSEffectShaderPropertyColorController.h"
@@ -93,26 +94,18 @@ BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::Cr
 
 // sub_14157c370  name: BSEffectShaderPropertyColorController::LoadBinary  // src: FO4_PDB (BSEffectShaderPropertyColorController::LoadBinary, vttail_end sim 0.89)
 // sub_14157c370: forwards to sub_140f97bd0, then calls obj->vfunc[+0x10](obj, a1+0x50, 4, &v, 1) and adds the result into obj->+8.
-int BSEffectShaderPropertyColorController::SaveBinary_14157c370(NiStream* kStream /* name src: FO4_PDB */) {
+void BSEffectShaderPropertyColorController::SaveBinary_14157c370(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157c370);
     ((void (*)(char*, char*))NiPoint3InterpController_LoadBinary)((char*)this, (char*)kStream);
-    NiBinaryStream* stream = kStream->iStr;  // src: GUESS (medium) iStr at +0x298, vfunc+0x10 is the write hook
-    int elemSize = 4;  // src: GUESS (low) passed by pointer as the element size
-    int written = ((int (*)(void*, char*, int, int*, int))stream->_readFn)(stream, (char*)&this->type, 4, &elemSize, 1);  // src: GUESS (low)
-    *(int*)&stream->_absoluteCurrentPos += written;
-    return written;  // src: GUESS (low)
+    NiStreamLoadBinary(*kStream, this->type);
 }
 
 // sub_14157c3f0  name: BSEffectShaderPropertyColorController::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
 // sub_14157c3f0: calls sub_140f97c00, then invokes obj->fn(obj, a1+0x50, 4, &len, 1) and accumulates the result into obj->+8.
-int BSEffectShaderPropertyColorController::LoadBinary_14157c3f0(NiStream* ctx /* src: GUESS (low) */) {
+void BSEffectShaderPropertyColorController::LoadBinary_14157c3f0(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(14157c3f0);
     NiPoint3InterpController_SaveBinary((char*)this, (char*)ctx);
-    NiBinaryStream* owner = ctx->oStr;  // src: GUESS (low) object at ctx+0x2a0, class unknown
-    int len = 4;  // src: GUESS (medium) element count passed by pointer
-    int result = (((int (*)(void*, void*, int, int*, int))owner->_writeFn))(owner, &this->type, 4, &len, 1);  // src: GUESS (medium) call result
-    *(int*)&owner->_absoluteCurrentPos += result;  // accumulate into owner
-    return result;
+    NiStreamSaveBinary(*ctx, this->type);  // accumulate into owner
 }
 
 // sub_14157c510  name: BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController  // src: FO4_PDB (BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController, name bridge: our GUESS name, sim 0.95, call graph consistent)

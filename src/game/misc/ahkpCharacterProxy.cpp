@@ -13,9 +13,8 @@
 #include "types/bhkRefObject.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 extern "C" void* hkpCharacterProxy_dtor_9cb80(hkpCharacterProxy* self);  // 140b9cb80
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" unsigned long DAT_14325a844;
 namespace {
 // Struct_1410deb70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410deb70_self {
@@ -53,24 +52,11 @@ struct LockGuard {
 // sub_1410deed0  name: ahkpCharacterProxy::~ahkpCharacterProxy  // src: COMMONLIB (vtable slot 0x0: ~ahkpCharacterProxy() override)
 // sub_1410deed0: cloned from sub_1402d3b00 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410deed0: flag-gated dispatch on a1 via sub_140b9cb80, sub_141177a80, or TLS object vtable slot 0x10
-ahkpCharacterProxy* ahkpCharacterProxy::DeletingDtor(int flags /* src: GUESS (medium) */) {
+ahkpCharacterProxy* ahkpCharacterProxy::DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410deed0);
-    try {
-        hkpCharacterProxy_dtor_9cb80(this);
-        if ((flags & 1) == 0)
-            return this;
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x100);
-            return this;
-        }
-        unsigned short memFlags = this->memSizeAndFlags;  // src: GUESS (medium)
-        unsigned int size = (memFlags == 0xFFFF) ? 0x100u : (unsigned int)memFlags;  // src: GUESS (low)
-        hkMemoryAllocator* tlsCtx = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
-        tlsCtx->blockFree(this, size);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    hkpCharacterProxy_dtor_9cb80(this);
+    havok::FinishDelete(this, flags, 0x100);
+    return this;
 }
 
 // sub_1410deb70  name: ahkpCharacterProxy::RemoveEntityListeners  // src: LE_MAP (?RemoveEntityListeners@ahkpCharacterProxy@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 4.6)

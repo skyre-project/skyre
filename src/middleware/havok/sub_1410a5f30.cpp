@@ -5,7 +5,7 @@
 
 extern "C" void hkpSuspendInactiveAgentsUtil_dtor_a5840(hkpSuspendInactiveAgentsUtil* self);  // 1410a5840: hkpSuspendInactiveAgentsUtil::~hkpSuspendInactiveAgentsUtil
 
-extern "C" hkpSuspendInactiveAgentsUtil* sub_1410a5f30(hkpSuspendInactiveAgentsUtil* self, unsigned int flags) {
+extern "C" hkpSuspendInactiveAgentsUtil* sub_1410a5f30(hkpSuspendInactiveAgentsUtil* self, unsigned flags) throw(...) {
     hkpSuspendInactiveAgentsUtil_dtor_a5840(self);
     return havok::FreeDestroyed(self, flags);
 }

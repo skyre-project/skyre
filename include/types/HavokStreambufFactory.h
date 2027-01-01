@@ -33,7 +33,7 @@ struct HavokStreambufFactory : public hkNativeFileSystem {
     // flat union member was: const HavokStreambufFactory_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD HavokStreambufFactory* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403fe6b0
+    __declspec(noinline) HavokStreambufFactory* DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept;       // sub_1403fe6b0
     SKD_METHOD void* openWriter_1403ff190(const char* apName /* name src: FO4_PDB */); // sub_1403ff190
 };
 

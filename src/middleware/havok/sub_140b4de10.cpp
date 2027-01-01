@@ -5,28 +5,13 @@
 #include "types/hkpRigidBody.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" void hkpRigidBody_dtor_4cbb0(void** a);  // 140b4cbb0
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_140b4de10(hkpRigidBody* self, char flags /* src: GUESS (high) */) {
+extern "C" void* sub_140b4de10(hkpRigidBody* self, unsigned flags /* src: GUESS (high) */) throw(...) {
     hkpRigidBody_dtor_4cbb0((void**)self);
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x2D0);
-        return self;
-    }
-    unsigned short sizeField = self->memSizeAndFlags;
-    unsigned int allocSize;
-    if (sizeField == 0xFFFF)
-        allocSize = 0x2D0;
-    else
-        allocSize = sizeField;
-    hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x2d0);
     return self;
 }

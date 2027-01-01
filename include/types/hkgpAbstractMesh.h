@@ -19,12 +19,12 @@ struct hkgpAbstractMesh : public hkReferencedObject {
     virtual ~hkgpAbstractMesh();                 // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD hkgpAbstractMesh* DeletingDtor_1410ebca0(unsigned int flags /* src: GUESS (high) */); // sub_1410ebca0
+    SKD_METHOD hkgpAbstractMesh* DeletingDtor_1410ebca0(unsigned flags /* src: GUESS (high) */); // sub_1410ebca0
     SKD_METHOD long long Reset();                       // sub_1410ec0e0
-    SKD_METHOD void* DeletingDtor_1410f9d70(unsigned int flags); // sub_1410f9d70
+    SKD_METHOD void* DeletingDtor_1410f9d70(unsigned flags); // sub_1410f9d70
     SKD_METHOD long long Shutdown();                    // sub_141100bc0
-    SKD_METHOD void* DeletingDtor_hkContainerHeapAllocator(unsigned int flags); // sub_141151200
-    SKD_METHOD hkgpAbstractMesh* DeletingDtor_1411512c0(unsigned int flags /* src: GUESS (medium) */); // sub_1411512c0
+    SKD_METHOD void* DeletingDtor_hkContainerHeapAllocator(unsigned flags); // sub_141151200
+    SKD_METHOD hkgpAbstractMesh* DeletingDtor_1411512c0(unsigned flags /* src: GUESS (medium) */); // sub_1411512c0
     SKD_METHOD __int64 reset_hkgpTriangulatorType();    // sub_1411582a0
     SKD_METHOD long long reset_1411582c0();             // sub_1411582c0
 };

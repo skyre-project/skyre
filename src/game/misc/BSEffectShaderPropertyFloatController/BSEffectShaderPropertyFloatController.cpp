@@ -6,6 +6,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiFloatInterpController.h"
 #include "types/BSEffectShaderPropertyFloatController.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/BSStream.h"
@@ -87,14 +88,10 @@ BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::Cr
 
 // sub_14157bcb0  name: BSEffectShaderPropertyFloatController::LoadBinary  // src: FO4_PDB (BSEffectShaderPropertyFloatController::LoadBinary, vttail_end sim 0.89)
 // sub_14157bcb0: calls sub_140f97ee0, then dispatches a function pointer at (a2->0x298)+0x10 and accumulates its result into +8.
-int BSEffectShaderPropertyFloatController::LoadBinary_14157bcb0(NiStream* kStream /* name src: FO4_PDB */) {
+void BSEffectShaderPropertyFloatController::LoadBinary_14157bcb0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157bcb0);
     NiFloatInterpController_LoadBinary((char*)this, (char*)kStream);
-    NiBinaryStream* ioStream = kStream->iStr;  // src: GUESS (low) NiBinaryStream* from stream+0x298
-    int byteCount = 4;  // src: GUESS (low) byte count passed by pointer to the callee
-    int bytesRead = ((int (*)(NiBinaryStream*, char*, int, int*, int))ioStream->_readFn)(ioStream, (char*)&this->type, 4, &byteCount, 1);  // src: GUESS (low) result of indirect call via _readFn
-    *(int*)&ioStream->_absoluteCurrentPos += bytesRead;
-    return bytesRead;  // src: GUESS (low)
+    NiStreamLoadBinary(*kStream, this->type);
 }
 
 // sub_14157bd10  name: BSEffectShaderPropertyFloatController::LinkObject  // src: FO4_PDB (BSEffectShaderPropertyFloatController::LinkObject, vttail_end sim 0.86)
@@ -116,14 +113,10 @@ void BSEffectShaderPropertyFloatController::LinkObject(BSStream* kStream /* name
 
 // sub_14157bd80  name: BSEffectShaderPropertyFloatController::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
 // sub_14157bd80: calls sub_140f97f10, dispatches via *(a2+0x2a0)+0x18 with (a1+0x50,4,&v,1), adds result into obj+8, returns it.
-int BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController::LoadBinary_14157bd80(NiStream* stream /* src: GUESS (medium) */) {
+void BSEffectShaderPropertyFloatController::LoadBinary_14157bd80(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(14157bd80);
     NiFloatInterpController_SaveBinary((char*)this, (char*)stream);
-    NiBinaryStream* owner = stream->oStr;  // src: GUESS (low) object loaded from stream+0x2a0
-    int elemSize = 4;  // src: GUESS (low) passed by pointer as the size argument
-    int delta = ((int (*)(void*, void*, int, int*, int))(owner->_writeFn))(owner, &this->type, 4, &elemSize, 1);  // src: GUESS (low) return value added into owner+8
-    *(int*)&owner->_absoluteCurrentPos += delta;
-    return delta;  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->type);
 }
 
 // sub_14157bea0  name: BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController  // src: FO4_PDB (BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController, name bridge: our GUESS name, sim 0.95, call graph consistent)

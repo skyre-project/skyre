@@ -2,6 +2,7 @@
 // Layout: types/NiParticleInfo.h
 #include "types/NiParticleInfo.h"
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
@@ -53,7 +54,7 @@ void* NiParticleInfo::Construct_140fc1330() {
 }
 
 // sub_140fc1370  name: NiParticleInfo::LoadBinary  // src: FO4_PDB (NiParticleInfo::LoadBinary, grow rv6 G3)
-int NiParticleInfo::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
+void NiParticleInfo::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(140fc1370);
     char* dst /* src: GUESS (medium) */ = (char*)this;
     struct Tmp {
@@ -67,56 +68,28 @@ int NiParticleInfo::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
         ReadNiPoint3(&t, ctx);
     }
     NiBinaryStream* iStr = ctx->iStr;
-    int count = 4;  // src: GUESS (low)
-    int bytesRead = (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, dst + 0xC, 4, &count, 1);  // src: GUESS (medium)
-    count = 4;
-    *(int*)&iStr->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*ctx, (unsigned int*)(dst + 0xC), 1);  // src: GUESS (medium)
     iStr = ctx->iStr;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, dst + 0x10, 4, &count, 1);
-    count = 4;
-    *(int*)&iStr->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*ctx, (unsigned int*)(dst + 0x10), 1);
     iStr = ctx->iStr;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, dst + 0x14, 4, &count, 1);
-    count = 2;
-    *(int*)&iStr->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*ctx, (unsigned int*)(dst + 0x14), 1);
     iStr = ctx->iStr;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, dst + 0x18, 2, &count, 1);
-    count = 2;
-    *(int*)&iStr->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*ctx, (unsigned short*)(dst + 0x18), 1);
     iStr = ctx->iStr;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, dst + 0x1A, 2, &count, 1);
-    *(int*)&iStr->_absoluteCurrentPos += bytesRead;
-    return bytesRead;  // src: GUESS (low)
+    NiStreamLoadBinary(*ctx, (unsigned short*)(dst + 0x1A), 1);
 }
 
 // sub_140fc14c0  name: NiParticleInfo::SaveBinary  // src: FO4_PDB (NiParticleInfo::SaveBinary, grow rv6 G3)
 // sub_140fc14c0: prelude call, then five stream writes (4,4,4,2,2 bytes) at a1+0xC..a1+0x1C, accumulating counts into stream+8.
-int NiParticleInfo::SaveBinary(NiStream* niStream /* src: GUESS (medium) */) {
+void NiParticleInfo::SaveBinary(NiStream* niStream /* src: GUESS (medium) */) {
     SKD_FN(140fc14c0);
     char* dst /* src: GUESS (medium) */ = (char*)this;
     NiPoint3_SaveBinary(dst, niStream);
-    int itemSize;  // src: GUESS (medium)
-    NiBinaryStream* oStr0 = niStream->oStr;  // src: GUESS (low)
-    itemSize = 4;
-    int written0 = ((StreamWriteFn)oStr0->_writeFn)(oStr0, dst + 0xc, 4, &itemSize, 1);  // src: GUESS (medium)
-    itemSize = 4;
-    oStr0->_absoluteCurrentPos += written0;
-    NiBinaryStream* oStr1 = niStream->oStr;  // src: GUESS (low)
-    int written1 = ((StreamWriteFn)oStr1->_writeFn)(oStr1, dst + 0x10, 4, &itemSize, 1);  // src: GUESS (medium)
-    itemSize = 4;
-    oStr1->_absoluteCurrentPos += written1;
-    NiBinaryStream* oStr2 = niStream->oStr;  // src: GUESS (low)
-    int written2 = ((StreamWriteFn)oStr2->_writeFn)(oStr2, dst + 0x14, 4, &itemSize, 1);  // src: GUESS (medium)
-    itemSize = 2;
-    oStr2->_absoluteCurrentPos += written2;
-    NiBinaryStream* oStr3 = niStream->oStr;  // src: GUESS (low)
-    int written3 = ((StreamWriteFn)oStr3->_writeFn)(oStr3, dst + 0x18, 2, &itemSize, 1);  // src: GUESS (medium)
-    itemSize = 2;
-    oStr3->_absoluteCurrentPos += written3;
-    NiBinaryStream* oStr4 = niStream->oStr;  // src: GUESS (low)
-    int result = ((StreamWriteFn)oStr4->_writeFn)(oStr4, dst + 0x1a, 2, &itemSize, 1);  // src: GUESS (medium)
-    oStr4->_absoluteCurrentPos += result;
-    return result;
+    NiStreamSaveBinary(*niStream, (const unsigned int*)(dst + 0xc), 1);  // src: GUESS (medium)
+    NiStreamSaveBinary(*niStream, (const unsigned int*)(dst + 0x10), 1);  // src: GUESS (medium)
+    NiStreamSaveBinary(*niStream, (const unsigned int*)(dst + 0x14), 1);  // src: GUESS (medium)
+    NiStreamSaveBinary(*niStream, (const unsigned short*)(dst + 0x18), 1);  // src: GUESS (medium)
+    NiStreamSaveBinary(*niStream, (const unsigned short*)(dst + 0x1a), 1);
 }
 
 // sub_140fc15e0  name: NiParticleInfo::IsEqual  // src: FO4_PDB (NiParticleInfo::IsEqual, exact hash of the masked bytes, unique on both sides)

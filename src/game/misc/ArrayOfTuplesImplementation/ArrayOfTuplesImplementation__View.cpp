@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c62ef0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -38,10 +39,7 @@ struct Struct_140c63bc0_count {
 static_assert(sizeof(Struct_140c63bc0_count) == 0x18, "Struct_140c63bc0_count layout");
 }
 
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" char DAT_141a173a0[];
-extern "C" DWORD DAT_14325a844;
-extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" char DAT_141a17b68[];
 namespace {
 // Struct_140c5f650_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -78,22 +76,11 @@ static_assert(sizeof(Struct_140c63590_owner) == 0x18, "Struct_140c63590_owner la
 
 // sub_140c5e480  name: ArrayOfTuplesImplementation::View::`scalar deleting destructor'  // src: FO4_PDB (ArrayOfTuplesImplementation::View::`scalar deleting destructor', vtinherit sim 0.88)
 // sub_140c5e480: hkDataRefCounted-style ctor; sets vptr, flag-driven release via TLS manager at +0x58.
-ArrayOfTuplesImplementation* ArrayOfTuplesImplementation__View::Destruct_140c5e480(char flags /* src: GUESS (medium) */) {
+ArrayOfTuplesImplementation* ArrayOfTuplesImplementation__View::Destruct_140c5e480(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e480);
     ArrayOfTuplesImplementation* self = (ArrayOfTuplesImplementation*)this;
     (*(void**)self) = hkDataRefCounted_vftable;
-    if (!(flags & 1))
-        return self;
-    if (flags & 4) {
-        crt_global_delete(self, 0x20);
-        return self;
-    }
-    unsigned short rawCapacity = self->hkDataRefCounted::memSize;  // src: GUESS (medium)
-    // 0xFFFF is the "default capacity" sentinel
-    unsigned capacity = (rawCapacity == 0xFFFF) ? 0x20u : (unsigned)rawCapacity;  // src: GUESS (medium)
-    hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
-    hkMemoryAllocator* memMgr = tlsData->heap;  // src: GUESS (low)
-    memMgr->blockFree(self, capacity);
+    havok::FinishDelete(this, flags, 0x20);
     return self;
 }
 

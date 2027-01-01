@@ -2,6 +2,7 @@
 // Layout: types/NiParticles.h
 #include "mem_context.h"
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiRefObject.h"
 #include "types/NiCollisionObject.h"
@@ -166,18 +167,10 @@ void NiParticles::LoadBinary(NiStream* stream) {
     }
     unsigned int streamVersion = stream->header.version;  // src: GUESS (medium) stream header version
     if (streamVersion >= 0x49) {
-        NiBinaryStream* iStrObj = stream->iStr;  // src: GUESS (medium) input stream object
-        int recLen0 = 2;  // src: GUESS (low) record length, passed by pointer
-        *(int*)&iStrObj->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))iStrObj->_readFn))((char*)iStrObj, (char*)&this->farFadeBegin, 2, &recLen0, 1);
-        NiBinaryStream* iStrObj1 = stream->iStr;  // src: GUESS (medium) input stream object
-        int recLen1 = 2;  // src: GUESS (low) record length, passed by pointer
-        *(int*)&iStrObj1->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))iStrObj1->_readFn))((char*)iStrObj1, (char*)&this->farFadeEnd, 2, &recLen1, 1);
-        NiBinaryStream* iStrObj2 = stream->iStr;  // src: GUESS (medium) input stream object
-        int recLen2 = 2;  // src: GUESS (low) record length, passed by pointer
-        *(int*)&iStrObj2->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))iStrObj2->_readFn))((char*)iStrObj2, (char*)&this->nearFadeBegin, 2, &recLen2, 1);
-        NiBinaryStream* iStrObj3 = stream->iStr;  // src: GUESS (medium) input stream object
-        int recLen3 = 2;  // src: GUESS (low) record length, passed by pointer
-        *(int*)&iStrObj3->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))iStrObj3->_readFn))((char*)iStrObj3, (char*)&this->nearFadeEnd, 2, &recLen3, 1);
+        NiStreamLoadBinary(*stream, this->farFadeBegin);
+        NiStreamLoadBinary(*stream, this->farFadeEnd);
+        NiStreamLoadBinary(*stream, this->nearFadeBegin);
+        NiStreamLoadBinary(*stream, this->nearFadeEnd);
         streamVersion = stream->header.version;
     }
     if (streamVersion >= 0x64u)
@@ -223,30 +216,11 @@ char NiParticles::RegisterStreamables_140f05220(NiStream* stream) {
 // sub_140f05260: calls sub_140efc400, four vtbl+0x18 accumulations on a2->[0x2A0] into +8, then tail-calls a2 vtbl+0x60.
 void NiParticles::SaveBinary(NiStream* stream) {
     SKD_FN(140f05260);
-    int itemSize;  // src: GUESS (low) element size passed by pointer to the stream writer
-    NiBinaryStream* outStream;  // src: GUESS (medium) stream->oStr, the output NiBinaryStream
-    int wrote0;  // src: GUESS (low) bytes written by the first write
-    NiBinaryStream* outStream1;  // src: GUESS (medium) outStream reloaded for the second write
-    int wrote1;  // src: GUESS (low) bytes written by the second write
-    NiBinaryStream* outStream2;  // src: GUESS (medium) outStream reloaded for the third write
-    int wrote2;  // src: GUESS (low) bytes written by the third write
-    NiBinaryStream* outStream3;  // src: GUESS (medium) outStream reloaded for the fourth write
     this->BSGeometry::SaveBinary(stream);
-    outStream = stream->oStr;
-    itemSize = 2;
-    wrote0 = (((int (*)(void*, void*, int, int*, int))outStream->_writeFn))(outStream, &this->farFadeBegin, 2, &itemSize, 1);
-    itemSize = 2;
-    *(int*)&outStream->_absoluteCurrentPos += wrote0;
-    outStream1 = stream->oStr;
-    wrote1 = (((int (*)(void*, void*, int, int*, int))outStream1->_writeFn))(outStream1, &this->farFadeEnd, 2, &itemSize, 1);
-    itemSize = 2;
-    *(int*)&outStream1->_absoluteCurrentPos += wrote1;
-    outStream2 = stream->oStr;
-    wrote2 = (((int (*)(void*, void*, int, int*, int))outStream2->_writeFn))(outStream2, &this->nearFadeBegin, 2, &itemSize, 1);
-    itemSize = 2;
-    *(int*)&outStream2->_absoluteCurrentPos += wrote2;
-    outStream3 = stream->oStr;
-    *(int*)&outStream3->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))outStream3->_writeFn))(outStream3, &this->nearFadeEnd, 2, &itemSize, 1);
+    NiStreamSaveBinary(*stream, this->farFadeBegin);
+    NiStreamSaveBinary(*stream, this->farFadeEnd);
+    NiStreamSaveBinary(*stream, this->nearFadeBegin);
+    NiStreamSaveBinary(*stream, this->nearFadeEnd);
     return (void)(stream->SaveLinkID(this->particleData));
 }
 

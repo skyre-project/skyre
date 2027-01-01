@@ -1,6 +1,7 @@
 // BSProceduralGeometry__Lightning__ProcessParams: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSProceduralGeometry__Lightning__ProcessParams.h
 #include "types/BSProceduralGeometry__Lightning__ProcessParams.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 namespace {
@@ -27,59 +28,41 @@ __forceinline int Last(char* ctx /* src: GUESS (medium) */, char* src /* src: GU
 
 // sub_141005910  name: BSProceduralGeometry::Lightning::ProcessParams::SaveBinary  // src: LE_MAP (?SaveBinary@ProcessParams@Lightning@BSProceduralGeometry@@QAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Writes 5 dwords and 3 bytes through the stream at a2+0x2A0 (vtable +0x18), accumulating byte counts at stream+8.
-int BSProceduralGeometry__Lightning__ProcessParams::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
+void BSProceduralGeometry__Lightning__ProcessParams::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(141005910);
     char* buffer /* src: GUESS (medium) */ = (char*)this;
-    int count;  // src: GUESS (medium)
-    int written;  // src: GUESS (medium)
     {
         NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
-        count = 4;
-        written = (*(int (**)(void*, void*, int, int*, int))(&out->_writeFn))(out, buffer, 4, &count, 1);
-        count = 4;
-        *(int*)&out->_absoluteCurrentPos += written;  // running byte total for the stream
+        NiStreamSaveBinary(*stream, (const unsigned int*)buffer, 1);
     }
     {
         NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
-        written = (*(int (**)(void*, void*, int, int*, int))(&out->_writeFn))(out, buffer + 4, 4, &count, 1);
-        count = 4;
-        *(int*)&out->_absoluteCurrentPos += written;
+        NiStreamSaveBinary(*stream, (const unsigned int*)(buffer + 4), 1);
     }
     {
         NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
-        written = (*(int (**)(void*, void*, int, int*, int))(&out->_writeFn))(out, buffer + 8, 4, &count, 1);
-        count = 4;
-        *(int*)&out->_absoluteCurrentPos += written;
+        NiStreamSaveBinary(*stream, (const unsigned int*)(buffer + 8), 1);
     }
     {
         NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
-        written = (*(int (**)(void*, void*, int, int*, int))(&out->_writeFn))(out, buffer + 0xC, 4, &count, 1);
-        count = 4;
-        *(int*)&out->_absoluteCurrentPos += written;
+        NiStreamSaveBinary(*stream, (const unsigned int*)(buffer + 0xC), 1);
     }
     {
         NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
-        written = (*(int (**)(void*, void*, int, int*, int))(&out->_writeFn))(out, buffer + 0x10, 4, &count, 1);
-        count = 1;
-        *(int*)&out->_absoluteCurrentPos += written;
+        NiStreamSaveBinary(*stream, (const unsigned int*)(buffer + 0x10), 1);
     }
     {
         NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
-        written = (*(int (**)(void*, void*, int, int*, int))(&out->_writeFn))(out, buffer + 0x18, 1, &count, 1);
-        count = 1;
-        *(int*)&out->_absoluteCurrentPos += written;
+        NiStreamSaveBinary(*stream, (const unsigned char*)(buffer + 0x18), 1);
     }
     {
         NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
-        written = (*(int (**)(void*, void*, int, int*, int))(&out->_writeFn))(out, buffer + 0x19, 1, &count, 1);
-        count = 1;
-        *(int*)&out->_absoluteCurrentPos += written;
+        NiStreamSaveBinary(*stream, (const unsigned char*)(buffer + 0x19), 1);
     }
     {
         NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
-        int result = (*(int (**)(void*, void*, int, int*, int))(&out->_writeFn))(out, buffer + 0x1A, 1, &count, 1);  // src: GUESS (medium)
-        *(int*)&out->_absoluteCurrentPos += result;
-        return result;
+        NiStreamSaveBinary(*stream, (const unsigned char*)(buffer + 0x1A), 1);
+        return;
     }
 }
 

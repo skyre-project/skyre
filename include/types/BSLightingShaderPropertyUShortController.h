@@ -128,7 +128,7 @@ struct BSLightingShaderPropertyUShortController : public NiFloatInterpController
     unsigned char _pad_54[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int LoadBinary_14157b270(NiStream* ctx /* src: GUESS (low) */); // sub_14157b270
+    SKD_METHOD void LoadBinary_14157b270(NiStream* ctx /* src: GUESS (low) */); // sub_14157b270
     SKD_METHOD BSLightingShaderPropertyUShortController* Construct();           // sub_14157b390
     SKD_METHOD char InterpTargetIsCorrectType(void* obj /* src: GUESS (low) */); // sub_14157b3f0
     SKD_METHOD BSLightingShaderPropertyUShortController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14157b520

@@ -3,7 +3,7 @@
 #include "types/hkbDetectCloseToGroundModifierInternalState.h"
 #include "havok_object.h"
 
-extern "C" hkbDetectCloseToGroundModifierInternalState* sub_140ae2db0(hkbDetectCloseToGroundModifierInternalState* self, unsigned int flags) {
+extern "C" hkbDetectCloseToGroundModifierInternalState* sub_140ae2db0(hkbDetectCloseToGroundModifierInternalState* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

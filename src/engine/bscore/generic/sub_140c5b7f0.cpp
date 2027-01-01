@@ -4,6 +4,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/_A0x860cb2af__InternedStringRefCounted.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c5b7f0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -13,26 +14,10 @@ struct Struct_140c5b7f0_tlsData {
 };
 static_assert(sizeof(Struct_140c5b7f0_tlsData) == 0x60, "Struct_140c5b7f0_tlsData layout");
 }
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" char DAT_141820b98[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" _A0x860cb2af__InternedStringRefCounted* sub_140c5b7f0(_A0x860cb2af__InternedStringRefCounted* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+extern "C" _A0x860cb2af__InternedStringRefCounted* sub_140c5b7f0(_A0x860cb2af__InternedStringRefCounted* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) throw(...) {
     *(void**)self = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;  // src: GUESS (low)
-    if ((flags & 4) != 0) {
-        crt_global_delete(self, 0x18);
-        return self;  // src: GUESS (low)
-    }
-    unsigned short storedSize = self->memSizeAndFlags;  // src: GUESS (medium)
-    unsigned int allocSize;  // src: GUESS (medium)
-    if (storedSize == 0xFFFF)
-        allocSize = 0x18;
-    else
-        allocSize = storedSize;
-    hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-    tlsData->heap->blockFree(self, allocSize);
-    return self;  // src: GUESS (low)
+    havok::FinishDelete(self, flags, 0x18);
+    return self;
 }

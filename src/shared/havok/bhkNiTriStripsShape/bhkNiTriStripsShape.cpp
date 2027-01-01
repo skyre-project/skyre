@@ -8,6 +8,7 @@
 #include "types/hkNiTriStripsShape.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -281,11 +282,7 @@ void bhkNiTriStripsShape::LoadBinary(NiStream* niStream /* src: GUESS (high) */)
     NiStream_ReadMultipleLinkIDs(niStream);
 
     unsigned int itemCount = 0;  // src: GUESS (medium)
-    NiBinaryStream* binStream = niStream->iStr;  // src: GUESS (medium)
-    int elemSize = 4;  // src: GUESS (medium)
-    unsigned int readBytes = (((unsigned int (*)(char*, unsigned int*, unsigned int, int*, int))binStream->_readFn))(
-        (char*)binStream, &itemCount, 4, &elemSize, 1);
-    binStream->_absoluteCurrentPos += readBytes;
+    NiStreamLoadBinary(*niStream, itemCount);
 
     // Byte-swap the leading word when the stream is not in native order.
     if (niStream->sourceIsLittleEndian != 1) {
@@ -296,11 +293,7 @@ void bhkNiTriStripsShape::LoadBinary(NiStream* niStream /* src: GUESS (high) */)
     if (itemCount > 0) {
         do {
             TempItem item;
-            NiBinaryStream* s = niStream->iStr;  // src: GUESS (low)
-            int sz = 4;  // src: GUESS (low)
-            unsigned int rb = (((unsigned int (*)(char*, unsigned int*, unsigned int, int*, int))s->_readFn))(
-                (char*)s, &item.val, 4, &sz, 1);
-            s->_absoluteCurrentPos += rb;
+            NiStreamLoadBinary(*niStream, item.val);
 
             unsigned int curSize = itemArray->size;  // src: GUESS (low)
             if (curSize >= itemArray->itemCapacity) {
@@ -421,27 +414,18 @@ void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
 
     this->bhkShape::SaveBinary(stream);
 
-    NiBinaryStream* stream1 = stream->oStr;
-    unsigned int compSize1 = 4;
-    stream1->_absoluteCurrentPos += ((unsigned int (*)(void*, int*, unsigned int, unsigned int*, unsigned int))stream1->_writeFn)(
-        stream1, &count, 4, &compSize1, 1);
+    NiStreamSaveBinary(*stream, count);
 
     char* base = tempArr.m_pBase;
     for (int i = 0; i < count; ++i) {
         stream->SaveLinkID((NiObject*)(*(void**)(base + 0x10ULL * (unsigned int)i)));
     }
 
-    NiBinaryStream* stream2 = stream->oStr;
-    unsigned int compSize2 = 4;
-    stream2->_absoluteCurrentPos += ((unsigned int (*)(void*, int*, unsigned int, unsigned int*, unsigned int))stream2->_writeFn)(
-        stream2, &count, 4, &compSize2, 1);
+    NiStreamSaveBinary(*stream, count);
 
     for (int j = 0; j < count; ++j) {
         unsigned int val = *(unsigned int*)(base + 0x10ULL * (unsigned int)j + 8);
-        NiBinaryStream* stream3 = stream->oStr;
-        unsigned int compSize3 = 4;
-        stream3->_absoluteCurrentPos += ((unsigned int (*)(void*, unsigned int*, unsigned int, unsigned int*, unsigned int))stream3->_writeFn)(
-            stream3, &val, 4, &compSize3, 1);
+        NiStreamSaveBinary(*stream, val);
     }
 
     if (stream->saveLittleEndian != 1) {

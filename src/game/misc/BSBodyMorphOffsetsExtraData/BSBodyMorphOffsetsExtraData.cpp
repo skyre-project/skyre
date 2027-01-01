@@ -1,6 +1,7 @@
 // BSBodyMorphOffsetsExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSBodyMorphOffsetsExtraData.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
@@ -30,10 +31,8 @@ extern "C" unsigned DAT_14369a278;
 long long BSBodyMorphOffsetsExtraData::LoadBinary_140fea960(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fea960);
     this->NiExtraData::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // iStr: NiBinaryStream*, used via its vtbl (src: GUESS (low))
     int elemSize = 4;  // stride passed to the read callback (src: GUESS (low))
-    unsigned bytesRead = ((unsigned (*)(char*, char*, unsigned, int*, int))(binStream->_readFn))((char*)binStream, (char*)&this->morphOffsetCount, 4, &elemSize, 1);  // src: GUESS (medium)
-    binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*stream, this->morphOffsetCount);
     unsigned count = this->morphOffsetCount;  // src: GUESS (low)
     if (count) {
         unsigned long long hi;  // high half of the 128-bit product (src: GUESS (medium))
@@ -57,12 +56,9 @@ void BSBodyMorphOffsetsExtraData::SaveBinary(NiStream* context /* src: GUESS (lo
     SKD_FN(140feaa80);
     NiStream* ctx = context;  // src: GUESS (low)
     this->NiExtraData::SaveBinary(context);
-    NiBinaryStream* obj = ctx->oStr;  // src: GUESS (low)
     int mode = 4;  // src: GUESS (low)
-    int written = (((int (*)(void*, void*, unsigned int, int*, int))obj->_writeFn))(  // src: GUESS (low)
-        obj, &this->morphOffsetCount, 4u, &mode, 1);  // src: GUESS (low)
+    NiStreamSaveBinary(*ctx, this->morphOffsetCount);  // src: GUESS (low)
     mode = 2;
-    *(int*)&obj->_absoluteCurrentPos += written;
     NiBinaryStream* obj2 = ctx->oStr;  // src: GUESS (low)
     unsigned int byteCount = 6u * (unsigned int)(int)this->morphOffsetCount;  // src: GUESS (low)
     int res = (((int (*)(void*, void*, unsigned int, int*, int))obj2->_writeFn))(  // src: GUESS (low)

@@ -3,7 +3,7 @@
 #include "types/hkbDelayedModifierInternalState.h"
 #include "havok_object.h"
 
-extern "C" hkbDelayedModifierInternalState* sub_140ae2c80(hkbDelayedModifierInternalState* self, unsigned int flags) {
+extern "C" hkbDelayedModifierInternalState* sub_140ae2c80(hkbDelayedModifierInternalState* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

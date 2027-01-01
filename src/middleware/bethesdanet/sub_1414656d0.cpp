@@ -1,31 +1,20 @@
 // name: bnet_std::Functional::CopyableCallable::Copy_1414656d0  // src: GUESS (confidence: medium) (copies the stored value into a new callable, in the caller's buffer when it fits, and returns it)
-#include <windows.h>
+// sub_1414656d0: builds a new functional for the same callable, in the caller's buffer or on the heap. The lambda captured one word.
+#include "bnet_functional_result.h"
+#include "skd.h"
 
-namespace {
-// Struct_1414656d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414656d0_a1 {
-    unsigned char _pad_0[0x8];
-    void* capturedState;  // 08  src: GUESS (low)
+extern "C" bnet::FunctionalResult* bnet_std_Functional_ctor_5d400(bnet::FunctionalResult* self, const void* lambda, void* buffer, size_t room);
+
+struct CopyableCallable_1414656d0 {
+    const void* vtbl;  // 00
+    void* captured;    // 08
+
+    bnet::FunctionalResult Copy(void* buffer, size_t room) const;
 };
-static_assert(sizeof(Struct_1414656d0_a1) == 0x10, "Struct_1414656d0_a1 layout");
-}
-extern "C" void** bnet_std_Functional_ctor_5d400(void* buf, void* key, void* buffer, void* room);  // 14145d400
-namespace {
-struct Pending {
-    void* ctx;
-    void (*fn)(void*);
-    ~Pending() {
-        if (fn) fn(ctx);
-    }
-};
-}
-extern "C" void** sub_1414656d0(Struct_1414656d0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
-    void* key = self->capturedState;
-    Pending p;
-    void** v = bnet_std_Functional_ctor_5d400(&p, &key, buffer, room);
-    out[0] = v[0];
-    out[1] = v[1];
-    v[0] = 0;
-    v[1] = 0;
-    return out;
+
+bnet::FunctionalResult CopyableCallable_1414656d0::Copy(void* buffer, size_t room) const {
+    SKD_FN(1414656d0);
+    bnet::FunctionalResult built;
+    void* lambda = captured;
+    return static_cast<bnet::FunctionalResult&&>(*bnet_std_Functional_ctor_5d400(&built, &lambda, buffer, room));
 }

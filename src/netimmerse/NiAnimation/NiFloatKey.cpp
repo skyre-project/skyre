@@ -1,6 +1,7 @@
 // NiFloatKey: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFloatKey.h
 #include "types/NiFloatKey.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/Struct_140f6ebf0.h"
@@ -37,15 +38,11 @@ extern "C" float DAT_14331ecc8;
 
 // sub_140f6eb80  name: NiFloatKey::LoadBinary  // src: LE_MAP (?LoadBinary@NiFloatKey@@IAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f6eb80: calls sub_140f601e0(a1, a2), then invokes fnptr at obj+0x10 on obj=a2->[0x298] with (a1+4, 4, &6-ish count), accumulates result into obj+8.
-int NiFloatKey::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
+void NiFloatKey::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f6eb80);
     NiFloatKey* ctx /* src: GUESS (low) */ = this;
     NiAnimationKey_LoadBinary(ctx, stream);
-    NiBinaryStream* iStr = stream->iStr;
-    int count = 4;  // src: GUESS (medium) element count passed by pointer
-    int bytesRead = (((int (*)(void*, void*, unsigned int, int*, int))iStr->_readFn))(iStr, ctx->keyValue, 4u, &count, 1);  // src: GUESS (medium) result of stream call
-    *(int*)&iStr->_absoluteCurrentPos += bytesRead;
-    return bytesRead;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, (unsigned int*)ctx->keyValue, 1);
 }
 
 // sub_140f6ebf0  name: NiFloatKey::SaveBinary  // src: LE_MAP (?SaveBinary@NiFloatKey@@KAXAAVNiStream@@PAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

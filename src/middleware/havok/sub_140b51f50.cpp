@@ -4,28 +4,13 @@
 #include "types/hkpHingeConstraintData.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkpHingeConstraintData* sub_140b51f50(hkpHingeConstraintData* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+extern "C" hkpHingeConstraintData* sub_140b51f50(hkpHingeConstraintData* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) throw(...) {
     *(void**)self = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(char*, unsigned int))crt_global_delete)((char*)self, 0xE0);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int allocSize;
-    if (w == 0xFFFF)
-        allocSize = 0xE0;
-    else
-        allocSize = w;
-    void** value = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* obj = value[0xB];
-    ((hkMemoryAllocator*)obj)->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0xe0);
     return self;
 }

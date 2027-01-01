@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140bc69c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -48,8 +49,6 @@ static_assert(sizeof(Struct_140bc9620_inner) == 0x18, "Struct_140bc9620_inner la
 }
 extern "C" char DAT_141a06228[];
 extern "C" char DAT_141820b98[];
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" DWORD DAT_14325a844;
 
 // sub_140bc69c0  name: BShkbHkxDB::StreamAdaptor::~StreamAdaptor  // src: EXE (RTTI BShkbHkxDB::StreamAdaptor; destructor stores vtbl_141a06228)
 void** BShkbHkxDB__StreamAdaptor::Destruct_140bc69c0() {
@@ -82,28 +81,11 @@ void** BShkbHkxDB__StreamAdaptor::Destruct_140bc69c0() {
 
 // sub_140bc6fb0  name: BShkbHkxDB::StreamAdaptor::`scalar deleting destructor'  // src: FO4_PDB (BShkbHkxDB::StreamAdaptor::`scalar deleting destructor', vtable sim 0.62)
 // sub_140bc6fb0: release/free-or-dispatch helper; flag bit 0 gates, bit 2 takes the sub_141177a80 path, else vtable+0x10 dispatch on TLS-held allocator.
-BShkbHkxDB__StreamAdaptor* BShkbHkxDB__StreamAdaptor::Destruct_140bc6fb0(unsigned int flags /* src: GUESS (high) */) {
+BShkbHkxDB__StreamAdaptor* BShkbHkxDB__StreamAdaptor::Destruct_140bc6fb0(unsigned flags /* src: GUESS (high) */) noexcept {
     SKD_FN(140bc6fb0);
-    try {
-        this->Destruct_140bc69c0();
-        if ((flags & 1) == 0)
-            return this;
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x20);
-            return this;
-        }
-        unsigned short rawSize = this->memSizeAndFlags;  // src: GUESS (medium)
-        unsigned int size;  // src: GUESS (medium)
-        if (rawSize == 0xFFFF)
-            size = 0x20;
-        else
-            size = rawSize;
-        char* allocator = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)allocator + 0x10))(allocator, this, size);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->Destruct_140bc69c0();
+    havok::FinishDelete(this, flags, 0x20);
+    return this;
 }
 
 // sub_140bc9620  name: BShkbHkxDB::StreamAdaptor::read  // src: FO4_PDB (order: between 140bc69c0 and 140bcb290; same size, bytes alike, no other candidate close; FO4 size 48, here 48)

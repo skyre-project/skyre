@@ -5,7 +5,7 @@
 
 extern "C" void hkStringPtr_dtor(void* string);  // 140aa77d0: ~hkStringPtr
 
-extern "C" hkbNamedRealEventPayload* sub_140ae4920(hkbNamedRealEventPayload* self, unsigned int flags) {
+extern "C" hkbNamedRealEventPayload* sub_140ae4920(hkbNamedRealEventPayload* self, unsigned flags) throw(...) {
     hkStringPtr_dtor(&self->name);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

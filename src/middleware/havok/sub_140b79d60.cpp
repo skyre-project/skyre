@@ -5,28 +5,13 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" void hkpMalleableConstraintData_dtor_79ae0(void* p);  // 140b79ae0
-extern "C" void crt_global_delete();  // 141177a80
-extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkpMalleableConstraintData* sub_140b79d60(hkpMalleableConstraintData* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+extern "C" hkpMalleableConstraintData* sub_140b79d60(hkpMalleableConstraintData* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) throw(...) {
     hkpMalleableConstraintData_dtor_79ae0(self);
-    if ((flags & 1) == 0)
-        return self;
-    if (flags & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x40);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int allocSize;
-    if (w == 0xFFFF)
-        allocSize = 0x40;
-    else
-        allocSize = w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x40);
     return self;
 }

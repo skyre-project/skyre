@@ -8,6 +8,7 @@
 #include <windows.h>
 #include "types/ArrayOfTuplesImplementation.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c5e3b0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -19,9 +20,6 @@ static_assert(sizeof(Struct_140c5e3b0_tlsData) == 0x60, "Struct_140c5e3b0_tlsDat
 }
 extern "C" char DAT_141a18028[];
 extern "C" char DAT_141a173a0[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 namespace {
 struct ArrData {
     void* data;  // src: GUESS (medium)
@@ -44,7 +42,7 @@ static_assert(sizeof(Struct_140c61120_self) == 0x2C, "Struct_140c61120_self layo
 
 // sub_140c5e3b0  name: VecArrayImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GVecArrayImplementation@@UAEPAXI@Z, matched by vtable slot 0x0 of VecArrayImplementation)
 // sub_140c5e3b0: hkArray-style dtor; frees buffer via allocator, then optionally frees self (flags a2&1/&4).
-void* VecArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+void* VecArrayImplementation::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e3b0);
     VecArrayImplementation* obj /* src: GUESS (high) */ = this;
     VecArrayImplementation* self = obj;  // src: GUESS (medium) object being destroyed
@@ -61,18 +59,8 @@ void* VecArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (med
     // Reset capacity to the "external/static buffer" state so a second dtor pass won't free it.
     self->dataCapacityAndFlags = (int)0x80000000;
     *(void**)self = hkDataRefCounted_vftable;
-    if ((flags & 1) == 0)
-        return obj;  // src: GUESS (low)
-    if ((flags & 4) != 0) {
-        crt_global_delete(obj, 0x30);
-        return obj;  // src: GUESS (low)
-    }
-    unsigned short sizeField = self->memSize;  // src: GUESS (low) allocation size, 0xFFFF = default
-    unsigned freeSize = (sizeField == 0xFFFF) ? 0x30u : (unsigned)sizeField;  // src: GUESS (low)
-    hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread context
-    hkMemoryAllocator* allocator = tlsData->heap;  // src: GUESS (medium) memory manager from TLS context
-    allocator->blockFree(obj, freeSize);
-    return obj;  // src: GUESS (low)
+    havok::FinishDelete(this, flags, 0x30);
+    return obj;
 }
 
 // sub_140c63930  name: VecArrayImplementation::setSize  // src: LE_MAP (?setSize@VecArrayImplementation@@UAEXH@Z, matched by vtable slot 0x4 of VecArrayImplementation)

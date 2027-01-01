@@ -1,6 +1,7 @@
 // BSLightingShaderMaterialMultiLayerParallax: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLightingShaderMaterialMultiLayerParallax.h
 #include "types/NiSourceTexture.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/BSLightingShaderMaterialBase.h"
@@ -273,29 +274,13 @@ __int64 BSLightingShaderMaterialMultiLayerParallax::ReceiveValuesFromRootMateria
 // each adding the bytes-read result to stream+8.
 void BSLightingShaderMaterialMultiLayerParallax::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(1415288d0);
-    int readSize;  // src: GUESS (low) read-size scratch passed as &sz
     this->BSLightingShaderMaterialBase::SaveBinary(kStream);
     // stream->oStr is the binary stream; its +0x18 slot is the read callback, +8 the byte counter
-    NiBinaryStream* binStream = kStream->oStr;  // src: GUESS (medium)
-    readSize = 4;
-    int bytesRead0 = ((ReadFn)binStream->_writeFn)(binStream, &this->parallaxLayerThickness, 4, &readSize, 1);  // src: GUESS (medium)
-    readSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead0;
-    NiBinaryStream* binStream1 = kStream->oStr;  // src: GUESS (medium)
-    int bytesRead1 = ((ReadFn)binStream1->_writeFn)(binStream1, &this->parallaxRefractionScale, 4, &readSize, 1);  // src: GUESS (medium)
-    readSize = 4;
-    *(int*)&binStream1->_absoluteCurrentPos += bytesRead1;
-    NiBinaryStream* binStream2 = kStream->oStr;  // src: GUESS (medium)
-    int bytesRead2 = ((ReadFn)binStream2->_writeFn)(binStream2, &this->parallaxInnerLayerUScale, 4, &readSize, 1);  // src: GUESS (medium)
-    readSize = 4;
-    *(int*)&binStream2->_absoluteCurrentPos += bytesRead2;
-    NiBinaryStream* binStream3 = kStream->oStr;  // src: GUESS (medium)
-    int bytesRead3 = ((ReadFn)binStream3->_writeFn)(binStream3, &this->parallaxInnerLayerVScale, 4, &readSize, 1);  // src: GUESS (medium)
-    readSize = 4;
-    *(int*)&binStream3->_absoluteCurrentPos += bytesRead3;
-    NiBinaryStream* binStream4 = kStream->oStr;  // src: GUESS (medium)
-    int result = ((ReadFn)binStream4->_writeFn)(binStream4, &this->envmapScale, 4, &readSize, 1);  // src: GUESS (medium)
-    *(int*)&binStream4->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*kStream, this->parallaxLayerThickness);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->parallaxRefractionScale);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->parallaxInnerLayerUScale);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->parallaxInnerLayerVScale);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->envmapScale);
     return;
 }
 
@@ -305,34 +290,22 @@ void BSLightingShaderMaterialMultiLayerParallax::SaveBinary(NiStream* kStream /*
 void BSLightingShaderMaterialMultiLayerParallax::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(141528a00);
     NiStream* streamBytes = kStream;  // src: GUESS (medium)
-    int bytesRead;  // src: GUESS (medium)
     NiBinaryStream* iStr;  // src: GUESS (high)
-    int readSize;  // src: GUESS (medium)
     this->BSLightingShaderMaterialBase::LoadBinary(kStream);
     iStr = streamBytes->iStr;
-    readSize = 4;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, &this->parallaxLayerThickness, 4, &readSize, 1);
-    readSize = 4;
-    *(int*)&iStr->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*streamBytes, this->parallaxLayerThickness);
     iStr = streamBytes->iStr;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, &this->parallaxRefractionScale, 4, &readSize, 1);
-    readSize = 4;
-    *(int*)&iStr->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*streamBytes, this->parallaxRefractionScale);
     iStr = streamBytes->iStr;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, &this->parallaxInnerLayerUScale, 4, &readSize, 1);
-    readSize = 4;
-    *(int*)&iStr->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*streamBytes, this->parallaxInnerLayerUScale);
     iStr = streamBytes->iStr;
-    bytesRead = (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, &this->parallaxInnerLayerVScale, 4, &readSize, 1);
-    *(int*)&iStr->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*streamBytes, this->parallaxInnerLayerVScale);
     // version gate: the envmap scale exists only in newer streams
     if ((int)streamBytes->header.version <= 0x4A) {
         *(int*)&this->envmapScale = 0;
     } else {
         iStr = streamBytes->iStr;
-        readSize = 4;
-        bytesRead = (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, &this->envmapScale, 4, &readSize, 1);
-        *(int*)&iStr->_absoluteCurrentPos += bytesRead;
+        NiStreamLoadBinary(*streamBytes, this->envmapScale);
     }
     return;  // src: GUESS (low)
 }

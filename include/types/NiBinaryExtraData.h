@@ -98,7 +98,7 @@ struct NiBinaryExtraData : public NiExtraData {
     unsigned char _pad_24[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int LoadBinary_140f0f9c0(NiStream* stream /* src: GUESS (high) */); // sub_140f0f9c0
+    SKD_METHOD void LoadBinary_140f0f9c0(NiStream* stream /* src: GUESS (high) */); // sub_140f0f9c0
     SKD_METHOD NiBinaryExtraData* DeletingDtor(unsigned int flags);       // sub_140f0fcf0
     SKD_METHOD long long CopyMembers(NiBinaryExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f0f950
     static __declspec(noinline) NiBinaryExtraData* Create();      // sub_140f0fb70

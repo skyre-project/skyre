@@ -1,4 +1,5 @@
 // name: ReadHeaderAndLoadSubobject  // src: GUESS (confidence: low) (reads 4 bytes via stream vfunc at +0x10, bumps byte count at +8, then calls a helper on a1+8)
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 
@@ -15,9 +16,6 @@ static_assert(sizeof(Struct_140fff290_buffer) == 0x10, "Struct_140fff290_buffer 
 struct Opaque_140fff290_buffer;
 
 extern "C" void* sub_140fff290(Opaque_140fff290_buffer* buffer /* src: GUESS (low) */, NiStream* self /* src: GUESS (medium) */) {
-    NiBinaryStream* stream = self->iStr;  // src: GUESS (medium) (object's stream pointer at +0x298)
-    int size = 4;  // src: GUESS (low) (element size passed by pointer to the stream's read vfunc)
-    // Read through the stream's vfunc at +0x10, then accumulate the byte count at +8.
-    *(int*)&stream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))(stream->_readFn))(stream, buffer, 4, &size, 1);
+    NiStreamLoadBinary(*self, (unsigned int*)buffer, 1);
     return self->LoadFixedString((long long*)((Struct_140fff290_buffer*)buffer)->name);
 }

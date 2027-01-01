@@ -6,7 +6,7 @@
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(void* map, hkMemoryAllocator* allocator);  // 140aa66b0: hkMapBase::clearAndDeallocate
 extern "C" void hkMapBase_dtor(void* map);  // 140aa6510: the destructor of the map
 
-extern "C" hkVtableClassRegistry* sub_140b2e3b0(hkVtableClassRegistry* self, unsigned int flags) {
+extern "C" hkVtableClassRegistry* sub_140b2e3b0(hkVtableClassRegistry* self, unsigned flags) throw(...) {
     hkMapBase_clearAndDeallocate_a66b0(&self->map, havok::ContainerHeap());
     hkMapBase_dtor(&self->map);
     havok::DestroyBase(self);

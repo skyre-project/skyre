@@ -5,7 +5,7 @@
 
 extern "C" void hkTrackerTypeTreeTextCache_dtor_b4f80(hkTrackerTypeTreeTextCache* self);  // 140ab4f80
 
-extern "C" hkTrackerTypeTreeTextCache* sub_140ab5070(hkTrackerTypeTreeTextCache* self, unsigned flags) {
+extern "C" hkTrackerTypeTreeTextCache* sub_140ab5070(hkTrackerTypeTreeTextCache* self, unsigned flags) throw(...) {
     hkTrackerTypeTreeTextCache_dtor_b4f80(self);  // the destructor proper
     havok::FinishDelete(self, flags, 0x30);
     return self;

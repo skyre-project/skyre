@@ -5,7 +5,7 @@
 
 extern "C" void hkaMirroredSkeleton_dtor_fbec0(hkaMirroredSkeleton* self);  // 140bfbec0: hkaMirroredSkeleton::~hkaMirroredSkeleton
 
-extern "C" hkaMirroredSkeleton* sub_140bfd1c0(hkaMirroredSkeleton* self, unsigned int flags) {
+extern "C" hkaMirroredSkeleton* sub_140bfd1c0(hkaMirroredSkeleton* self, unsigned flags) throw(...) {
     hkaMirroredSkeleton_dtor_fbec0(self);
     return havok::FreeDestroyed(self, flags);
 }

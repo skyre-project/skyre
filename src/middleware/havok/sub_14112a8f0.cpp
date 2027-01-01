@@ -5,7 +5,7 @@
 
 extern "C" void hkBaseObject_dtor_29550(hkpMoppDefaultSplitter* self);  // 141129550: the destructor proper
 
-extern "C" hkpMoppDefaultSplitter* sub_14112a8f0(hkpMoppDefaultSplitter* self, unsigned int flags) {
+extern "C" hkpMoppDefaultSplitter* sub_14112a8f0(hkpMoppDefaultSplitter* self, unsigned flags) throw(...) {
     hkBaseObject_dtor_29550(self);
     return havok::FreeDestroyed<0x78>(self, flags);
 }

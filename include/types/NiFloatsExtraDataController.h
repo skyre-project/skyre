@@ -129,7 +129,7 @@ struct NiFloatsExtraDataController : public NiExtraDataController {
     clib::BSFixedString ctlrID;               // 68  BSFixedString  // src: GAMEBRYO_SRC +0x68 (old: unk68)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int LoadBinary_140f7c670(NiStream* ctx /* src: GUESS (low) */); // sub_140f7c670
+    SKD_METHOD void LoadBinary_140f7c670(NiStream* ctx /* src: GUESS (low) */); // sub_140f7c670
     SKD_METHOD long long Construct_140f7c7f0(long long baseArg /* src: GUESS (low) */, int value60 /* src: GUESS (low) */); // sub_140f7c7f0
     SKD_METHOD void Destruct();                         // sub_140f7c850
     SKD_METHOD NiFloatsExtraDataController* Construct_140f7cbd0(); // sub_140f7cbd0

@@ -5,7 +5,7 @@
 
 extern "C" void hkCachedHashMap_dtor_b55b0(void* map);  // 140ab55b0: the destructor of a string map
 
-extern "C" hkDefaultClassNameRegistry* sub_140b2e700(hkDefaultClassNameRegistry* self, unsigned int flags) {
+extern "C" hkDefaultClassNameRegistry* sub_140b2e700(hkDefaultClassNameRegistry* self, unsigned flags) throw(...) {
     hkCachedHashMap_dtor_b55b0(&self->map);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

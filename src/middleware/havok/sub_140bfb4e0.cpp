@@ -3,7 +3,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "havok_object.h"
 
-extern "C" hkaAnimatedReferenceFrame* sub_140bfb4e0(hkaAnimatedReferenceFrame* self, unsigned int flags) {
+extern "C" hkaAnimatedReferenceFrame* sub_140bfb4e0(hkaAnimatedReferenceFrame* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

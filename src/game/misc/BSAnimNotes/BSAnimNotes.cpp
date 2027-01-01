@@ -1,6 +1,7 @@
 // BSAnimNotes: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAnimNotes.h
 #include "polymorphic_object.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
@@ -46,15 +47,11 @@ extern "C" unsigned DAT_14369a278;
 // sub_140f8a820: refresh a counter via vtable call, then (if count != 0) allocate count*8 bytes into a1+0x10 and call sub_140ee50f0 once per element.
 void* BSAnimNotes::LoadBinary_140f8a820(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(140f8a820);
-    NiBinaryStream* ioStream;  // src: GUESS (medium) (stream's iStr, vtable-called)
     unsigned long long size;  // src: GUESS (medium) (count*8, clamped)
     int i;  // src: GUESS (high) (loop index over numNotes)
-    int count;  // src: GUESS (medium) (in/out count for vtable call)
     void* retval;  // src: GUESS (low) (reused for numNotes and noteA)
     NiObject_LoadBinary();
-    ioStream = arStream->iStr;
-    count = 2;
-    *(int*)&ioStream->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))ioStream->_readFn))((char*)ioStream, (char*)&this->numNotes, 2, &count, 1);
+    NiStreamLoadBinary(*arStream, this->numNotes);
     retval = (void*)this->numNotes;
     if ((unsigned short)retval) {
         size = 8ULL * (unsigned short)retval;

@@ -5,23 +5,13 @@
 #include <windows.h>
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
-extern "C" unsigned long DAT_14325a844;
 extern "C" void hkbClipTriggerArray_dtor_e09b0(hkbClipTriggerArray*);  // 140ae09b0
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_140ae24b0(hkbClipTriggerArray* self, char deleteFlags /* src: GUESS (high) */) {
+extern "C" void* sub_140ae24b0(hkbClipTriggerArray* self, unsigned deleteFlags /* src: GUESS (high) */) throw(...) {
     hkbClipTriggerArray_dtor_e09b0(self);
-    if (!(deleteFlags & 1)) return self;
-    if (deleteFlags & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x20);
-        return self;
-    }
-    unsigned short memSize = self->memSizeAndFlags;
-    unsigned int allocSize = (memSize == 0xFFFF) ? 0x20u : (unsigned int)memSize;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, allocSize);
+    havok::FinishDelete(self, deleteFlags, 0x20);
     return self;
 }

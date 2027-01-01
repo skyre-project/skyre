@@ -51,7 +51,7 @@ struct HavokFileStreambufWriter {
     SKD_METHOD HavokFileStreambufWriter* Construct(const char* name /* src: GUESS (medium) */);           // sub_1403fddc0
     SKD_METHOD int write(Opaque_1403fdee0_buf* buf /* src: GUESS (low) */, Opaque_1403fdee0_data* data /* src: GUESS (low) */);      // sub_1403fdee0
     SKD_METHOD int seek(int offset, int whence);                              // sub_1403fdf30
-    SKD_METHOD HavokFileStreambufWriter* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1403fe5f0
+    __declspec(noinline) HavokFileStreambufWriter* DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept;       // sub_1403fe5f0
     SKD_METHOD void** Destruct_1403fde80();             // sub_1403fde80
     SKD_METHOD int tell();                              // sub_1403fdf60
     SKD_METHOD char* isOk(char* out /* src: GUESS (medium) */); // sub_1403fdf90

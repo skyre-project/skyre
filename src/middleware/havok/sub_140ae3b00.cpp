@@ -5,27 +5,12 @@
 #include "types/hkbGetUpModifierInternalState.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" DWORD DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkbGetUpModifierInternalState* sub_140ae3b00(hkbGetUpModifierInternalState* self, char flags) {
+extern "C" hkbGetUpModifierInternalState* sub_140ae3b00(hkbGetUpModifierInternalState* self, unsigned flags) throw(...) {
     *(char**)self = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x20);
-        return self;
-    }
-    unsigned short w = self->memSizeAndFlags;
-    unsigned int n;
-    if (w == 0xFFFF)
-        n = 0x20;
-    else
-        n = w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, n);
+    havok::FinishDelete(self, flags, 0x20);
     return self;
 }

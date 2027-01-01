@@ -1,6 +1,7 @@
 // NiCapsuleBV: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiCapsuleBV.h
 #include "types/MemoryManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiCapsuleBV.h"
 #include "types/NiStream.h"
@@ -80,8 +81,7 @@ struct Obj {
 // sub_140f38640  name: NiCapsuleBV::LoadBinary  // src: FO4_PDB (NiCapsuleBV::LoadBinary, vtable sim 0.83)
 // reads one 4-byte value from the binary stream and moves its position on by the bytes read
 static __forceinline void ReadValue_140f38640(NiBinaryStream* stream, char* value) {
-    int size = 4;  // src: GUESS (high) byte count passed by pointer to the read call
-    *(int*)&stream->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))(stream->_readFn))((char*)stream, value, 4, &size, 1);
+    NiStreamLoadBinary(*stream, (unsigned int*)value, 1);
 }
 
 // body: MUDCRAB (gamebryo/nimain/NiCapsuleBV_f38640.cpp)
@@ -97,20 +97,13 @@ void NiCapsuleBV::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
 
 // sub_140f386f0  name: NiCapsuleBV::SaveBinary  // src: FO4_PDB (NiCapsuleBV::SaveBinary, vtable sim 0.77)
 // sub_140f386f0: calls two helpers, then two indirect [obj+0x18] calls accumulating into obj+8; returns last result.
-int NiCapsuleBV::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
+void NiCapsuleBV::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f386f0);
     this->NiBoundingVolume::SaveBinary(stream);
     NiPoint3_SaveBinary((char*)&this->center, stream);
     NiPoint3_SaveBinary((char*)&this->axisX, stream);
-    NiBinaryStream* oStr = stream->oStr;  // src: GUESS (low)
-    int byteCount = 4;  // src: GUESS (low)
-    int wroteFirst = ((int (*)(char*, char*, int, int*, int))oStr->_writeFn)((char*)oStr, (char*)&this->extent, 4, &byteCount, 1);  // src: GUESS (low)
-    byteCount = 4;
-    *(int*)&oStr->_absoluteCurrentPos += wroteFirst;
-    NiBinaryStream* oStr2 = stream->oStr;  // src: GUESS (low)
-    int wroteSecond = ((int (*)(char*, char*, int, int*, int))oStr2->_writeFn)((char*)oStr2, (char*)&this->capsuleRadius, 4, &byteCount, 1);  // src: GUESS (low)
-    *(int*)&oStr2->_absoluteCurrentPos += wroteSecond;
-    return wroteSecond;  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->extent);  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->capsuleRadius);
 }
 
 // sub_140f387a0  name: NiCapsuleBV::NiCapsuleBV  // src: FO4_PDB (NiCapsuleBV::NiCapsuleBV, grow rv6 G3)

@@ -2,6 +2,7 @@
 // Layout: types/NiBSplineBasisData.h
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -114,15 +115,11 @@ struct Obj_140f76a30 {
 }
 
 // sub_140f76670  name: NiBSplineBasisData::LoadBinary  // src: FO4_PDB (NiBSplineBasisData::LoadBinary, vttail_end sim 0.89)
-int NiBSplineBasisData::SaveBinary_140f76670(void* owner__p /* src: GUESS (low) */) {
+void NiBSplineBasisData::SaveBinary_140f76670(void* owner__p /* src: GUESS (low) */) {
     NiStream* owner = (NiStream*)owner__p;
     SKD_FN(140f76670);
     NiObject_LoadBinary();
-    NiBinaryStream* target = owner->iStr;  // src: GUESS (low)
-    int count = 4;  // src: GUESS (medium)
-    int result = (((int (*)(void*, char*, int, int*, int))target->_readFn))(target, (char*)(&this->basisDegree3Quantity), 4, &count, 1);  // src: GUESS (medium)
-    *(int*)&target->_absoluteCurrentPos += result;
-    return result;
+    NiStreamLoadBinary(*owner, this->basisDegree3Quantity);
 }
 
 // sub_140f766f0  name: NiBSplineBasisData::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplineBasisData@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -131,10 +128,7 @@ void NiBSplineBasisData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f766f0);
     NiStream* ctx = kStream;
     NiObject_SaveBinary();
-    NiBinaryStream* owner = ctx->oStr;  // src: GUESS (low)
-    int elemSize = 4;  // src: GUESS (low)
-    int written = ((int (*)(void*, void*, int, int*, int))(owner->_writeFn))(owner, &this->basisDegree3Quantity, 4, &elemSize, 1);  // src: GUESS (low)
-    *(int*)&owner->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*ctx, this->basisDegree3Quantity);
     return;  // src: GUESS (low)
 }
 

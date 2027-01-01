@@ -5,7 +5,7 @@
 
 extern "C" void hkpHavokSnapshot_ConvertListener_dtor_97b50(hkpHavokSnapshot__ConvertListener* self);  // 140b97b50: hkpHavokSnapshot::ConvertListener::~ConvertListener
 
-extern "C" hkpHavokSnapshot__ConvertListener* sub_140b983d0(hkpHavokSnapshot__ConvertListener* self, unsigned int flags) {
+extern "C" hkpHavokSnapshot__ConvertListener* sub_140b983d0(hkpHavokSnapshot__ConvertListener* self, unsigned flags) throw(...) {
     hkpHavokSnapshot_ConvertListener_dtor_97b50(self);
     return havok::FreeDestroyed(self, flags);
 }

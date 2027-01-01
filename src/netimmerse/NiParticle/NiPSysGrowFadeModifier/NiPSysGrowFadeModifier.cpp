@@ -1,6 +1,7 @@
 // NiPSysGrowFadeModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysGrowFadeModifier.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysGrowFadeModifier.h"
@@ -105,63 +106,28 @@ extern "C" unsigned long DAT_14369a278;
 void NiPSysGrowFadeModifier::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fb1580);
     this->NiPSysModifier::LoadBinary(stream);
-    int typeSize;  // src: GUESS (low) (value passed as int* to the stream call)
-    NiBinaryStream* binStream;  // src: GUESS (medium) (stream->iStr; char* kept for +8 / +0x10 offset access)
-    int transferred;  // src: GUESS (low) (per-call byte count)
-    int result;  // src: GUESS (low) (byte count of the last transfer, returned)
 
-    binStream = stream->iStr;
-    typeSize = 4;
-    transferred = (((int (*)(void*, char*, unsigned int, int*, int))binStream->_readFn))(binStream, (char*)&this->growTime, 4, &typeSize, 1);
-    typeSize = 2;
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
+    NiStreamLoadBinary(*stream, this->growTime);
 
-    binStream = stream->iStr;
-    transferred = (((int (*)(void*, char*, unsigned int, int*, int))binStream->_readFn))(binStream, (char*)&this->growGeneration, 2, &typeSize, 1);
-    typeSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
+    NiStreamLoadBinary(*stream, this->growGeneration);
 
-    binStream = stream->iStr;
-    transferred = (((int (*)(void*, char*, unsigned int, int*, int))binStream->_readFn))(binStream, (char*)&this->fadeTime, 4, &typeSize, 1);
-    typeSize = 2;
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
+    NiStreamLoadBinary(*stream, this->fadeTime);
 
-    binStream = stream->iStr;
-    transferred = (((int (*)(void*, char*, unsigned int, int*, int))binStream->_readFn))(binStream, (char*)&this->fadeGeneration, 2, &typeSize, 1);
-    typeSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
+    NiStreamLoadBinary(*stream, this->fadeGeneration);
 
-    binStream = stream->iStr;
-    result = (((int (*)(void*, char*, unsigned int, int*, int))binStream->_readFn))(binStream, (char*)&this->baseScale, 4, &typeSize, 1);
-    *(int*)&binStream->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, this->baseScale);
     return;
 }
 
 // sub_140fb16c0  name: NiPSysGrowFadeModifier::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysGrowFadeModifier@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 void NiPSysGrowFadeModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fb16c0);
-    int typeSize;  // src: GUESS (low)
     this->NiPSysModifier::SaveBinary(kStream);
-    NiBinaryStream* out = kStream->oStr;  // src: GUESS (medium)
-    typeSize = 4;
-    int written = (((int (*)(void*, void*, int, int*, int))out->_writeFn))(out, &this->growTime, 4, &typeSize, 1);  // src: GUESS (medium)
-    typeSize = 2;
-    *(int*)&out->_absoluteCurrentPos += written;  // accumulate bytes written into the stream counter
-    out = kStream->oStr;
-    written = (((int (*)(void*, void*, int, int*, int))out->_writeFn))(out, &this->growGeneration, 2, &typeSize, 1);
-    typeSize = 4;
-    *(int*)&out->_absoluteCurrentPos += written;
-    out = kStream->oStr;
-    written = (((int (*)(void*, void*, int, int*, int))out->_writeFn))(out, &this->fadeTime, 4, &typeSize, 1);
-    typeSize = 2;
-    *(int*)&out->_absoluteCurrentPos += written;
-    out = kStream->oStr;
-    written = (((int (*)(void*, void*, int, int*, int))out->_writeFn))(out, &this->fadeGeneration, 2, &typeSize, 1);
-    typeSize = 4;
-    *(int*)&out->_absoluteCurrentPos += written;
-    out = kStream->oStr;
-    written = (((int (*)(void*, void*, int, int*, int))out->_writeFn))(out, &this->baseScale, 4, &typeSize, 1);
-    *(int*)&out->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*kStream, this->growTime);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->growGeneration);
+    NiStreamSaveBinary(*kStream, this->fadeTime);
+    NiStreamSaveBinary(*kStream, this->fadeGeneration);
+    NiStreamSaveBinary(*kStream, this->baseScale);
     return;  // src: GUESS (low)
 }
 

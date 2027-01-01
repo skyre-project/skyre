@@ -5,6 +5,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiInterpolator.h"
 #include <stddef.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiBlendInterpolator.h"
 #include "types/NiBlendBoolInterpolator.h"
@@ -92,28 +93,20 @@ void* NiBlendBoolInterpolator::CreateClone(char* cloningProcess /* src: GUESS (m
 
 // sub_140f729d0  name: NiBlendBoolInterpolator::LoadBinary  // src: FO4_PDB (NiBlendBoolInterpolator::LoadBinary, vttail_end sim 0.89)
 // sub_140f729d0: forwards to sub_140f5b9c0, then calls obj->fn(obj, a1+0x48, 1, &one, 1) and accumulates the result into obj->count.
-int NiBlendBoolInterpolator::LoadBinary_140f729d0(NiStream* stream /* src: GUESS (high) */) {
+void NiBlendBoolInterpolator::LoadBinary_140f729d0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f729d0);
     this->NiBlendInterpolator::LoadBinary((BSStream*)stream);
     // binary stream pointer taken from the NiStream's iStr field; its vtable slot 0x10 is called below
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int one = 1;  // src: GUESS (medium)
-    int result = ((int (*)(char*, char*, int, int*, int))(binStream->_readFn))((char*)binStream, (char*)&this->boolValue, 1, &one, 1);  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += result;
-    return result;
+    NiStreamLoadBinary(*stream, this->boolValue);
 }
 
 // sub_140f72a50  name: NiBlendBoolInterpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBlendBoolInterpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140f72a50: calls sub_140f5be50, then virtual +0x18 on a2->[0x2a0] and adds result to its dword +8.
-int NiBlendBoolInterpolator::SaveBinary_140f72a50(NiStream* kStream /* name src: FO4_PDB */) {
+void NiBlendBoolInterpolator::SaveBinary_140f72a50(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f72a50);
     ((NiBlendInterpolator*)this)->SaveBinary((char*)kStream);  // class: GUESS (confidence: medium) (read, not recorded)
-    NiBinaryStream* subObj = kStream->oStr;  // src: GUESS (low) sub-object loaded from ctx+0x2a0
-    int flagValue = 1;  // src: GUESS (low) passed by pointer as a count/flag
     // unk48 is the byte field this call passes by address
-    int delta = (((int (*)(void*, void*, int, int*, int))subObj->_writeFn))(subObj, &this->boolValue, 1, &flagValue, 1);  // src: GUESS (low)
-    *(int*)&subObj->_absoluteCurrentPos += delta;
-    return delta;  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, this->boolValue);
 }
 
 // sub_140f72ab0  name: NiBlendBoolInterpolator::IsEqual  // src: FO4_PDB (NiBlendBoolInterpolator::IsEqual, Diaphora partial match (Local affinity, ratio 0.711), agrees with candidate rank 1)

@@ -2,6 +2,7 @@
 // Layout: types/NiPSysModifier.h
 #include "types/_nested.h"
 #include "types/NiPSysModifier.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiObject.h"
 #include "types/NiBinaryStream.h"
@@ -88,19 +89,14 @@ void NiPSysModifier::CopyMembers(NiPSysModifier* dst /* src: GUESS (high) */, vo
 void NiPSysModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa0f40);
     char activeByte;  // src: GUESS (medium)
-    int elemSize;  // src: GUESS (high)
     NiObject_LoadBinary();
     if (stream->nifMaxVersion >= 0x14010001u)
         stream->LoadFixedString((long long*)&this->name);
     else
         stream->LoadCStringAsFixedString(&this->name);
-    NiBinaryStream* in = stream->iStr;  // src: GUESS (medium)
-    elemSize = 4;
-    *(int*)&in->_absoluteCurrentPos += (((StreamReadFn)in->_readFn))((char*)in, &this->order, 4, &elemSize, 1);
+    NiStreamLoadBinary(*stream, this->order);
     NiStream_ReadLinkID(stream);
-    in = stream->iStr;
-    elemSize = 1;
-    *(int*)&in->_absoluteCurrentPos += (((StreamReadFn)in->_readFn))((char*)in, &activeByte, 1, &elemSize, 1);
+    NiStreamLoadBinary(*stream, activeByte);
     bool result = activeByte != 0;  // src: GUESS (medium)
     this->active = result;
     return;
@@ -132,17 +128,11 @@ void NiPSysModifier::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa1090);
     NiObject_SaveBinary();
     stream->SaveFixedString((long long*)&this->name);
-    NiBinaryStream* oStr = stream->oStr;  // src: GUESS (medium) (name from stream->oStr)
     int buf = 4;  // src: GUESS (low) (sizeof order, reused below for active byte)
-    *(int*)&oStr->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(
-        oStr, &this->order, 4, &buf, 1);
+    NiStreamSaveBinary(*stream, this->order);
     stream->SaveLinkID((NiObject*)this->target);
-    NiBinaryStream* oStrLink = stream->oStr;  // src: GUESS (low) (reloaded after SaveLinkID)
     *(unsigned char*)&buf = *(unsigned char*)&this->active;
-    int elemSize = 1;  // src: GUESS (low) (element size for the flag write)
-    int written = ((int (*)(void*, int*, int, int*, int))oStrLink->_writeFn)(  // src: GUESS (low)
-        oStrLink, &buf, 1, &elemSize, 1);  // src: GUESS (medium) (bytes written)
-    *(int*)&oStrLink->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, (const unsigned char*)(&buf), 1);
     return;  // src: GUESS (low)
 }
 

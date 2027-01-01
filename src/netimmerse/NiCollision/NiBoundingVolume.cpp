@@ -1,5 +1,6 @@
 // NiBoundingVolume: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBoundingVolume.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiBoundingVolume.h"
@@ -38,14 +39,10 @@ typedef char (*TestFn)(float time, const Struct_140f25e20_volume* volume, void* 
 extern "C" TestFn* DAT_14331dcf0;
 
 // sub_140f25b40  name: NiBoundingVolume::SaveBinary  // src: FO4_PDB (NiBoundingVolume::SaveBinary, vtable sim 0.82)
-int NiBoundingVolume::SaveBinary(NiStream* niStream /* src: GUESS (medium) */) {
+void NiBoundingVolume::SaveBinary(NiStream* niStream /* src: GUESS (medium) */) {
     SKD_FN(140f25b40);
     int value = ((int (*)(void*))(*(const NiBoundingVolume_vtbl**)this)->Type)(this);  // src: GUESS (medium)
-    NiBinaryStream* outStream = niStream->oStr;  // src: GUESS (medium) NiBinaryStream layout not shown
-    int valueSize = 4;  // src: GUESS (high)
-    int written = ((int (*)(void*, int*, int, int*, int))outStream->_writeFn)(outStream, &value, 4, &valueSize, 1);  // src: GUESS (medium)
-    *(int*)&outStream->_absoluteCurrentPos += written;  // src: GUESS (medium) running byte count on the stream
-    return written;  // src: GUESS (low)
+    NiStreamSaveBinary(*niStream, value);  // src: GUESS (medium) running byte count on the stream
 }
 
 // sub_140f38340  name: NiBoundingVolume::`scalar deleting destructor'  // src: FO4_PDB (NiBoundingVolume::`scalar deleting destructor', vtable sim 0.73)

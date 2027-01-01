@@ -17,7 +17,7 @@ using namespace user_content;
 // sub_140585a10: scalar deleting destructor for a 0x2a8-byte object (dtor, then optional sized free); returns this.
 struct UserContent;
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(UserContent* self);  // 14125d0f0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, size_t size);  // 1415a743c: operator delete
 extern "C" char DAT_1418f0928[];
 extern "C" char DAT_141b58020[];
 extern "C" void BSString_Set_0d710(void* self, const char* src, unsigned reserve) throw(...);  // 14010d710
@@ -471,7 +471,7 @@ long long BSPlatform__BSUserContent::Destruct_140599c40() {
     for (Struct_140599c40_node* node = g_MissingContent_CancelAndClear_pNode; node;) {
         Struct_140599c40_node* next = node->next;
         BSPlatform_ContentId_dtor(node);
-        ((void (*)(void* block, unsigned long long size))operator_delete_sized)(node, 0x30);
+        operator_delete_sized(node, 0x30);
         node = next;
     }
     g_MissingContent_CancelAndClear_pNode = nullptr;

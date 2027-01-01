@@ -2,6 +2,7 @@
 // Layout: types/NiFogProperty.h
 #include "mem_context.h"
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiFogProperty.h"
@@ -76,20 +77,10 @@ NiObject* NiFogProperty::CreateClone(NiCloningProcess* cloning /* src: GUESS (lo
 // sub_140f11b10: calls sub_140ef2660, two indirect submits via *(a2+0x298)+0x10 accumulating into +8, tail-calls sub_140ef2f10.
 void NiFogProperty::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f11b10);
-    int sizeArg;  // src: GUESS (low)
-    int bytesWritten;  // src: GUESS (medium)
-    int bytesRead;  // src: GUESS (low)
-    NiBinaryStream* ioStream;  // src: GUESS (medium) -- stream->iStr, NiBinaryStream object
     NiProperty_LoadBinary((__int64)this, (__int64)kStream);
     // the byte counts returned by the stream's Write/Read slots are accumulated into iStr+8
-    ioStream = kStream->iStr;
-    sizeArg = 2;
-    bytesWritten = (((int (*)(char*, long long, int, int*, int))ioStream->_readFn))((char*)ioStream, (__int64)&this->flags, 2, &sizeArg, 1);
-    sizeArg = 4;
-    *(int*)&ioStream->_absoluteCurrentPos += bytesWritten;
-    ioStream = kStream->iStr;
-    bytesRead = (((int (*)(char*, long long, int, int*, int))ioStream->_readFn))((char*)ioStream, (__int64)&this->depth, 4, &sizeArg, 1);
-    *(int*)&ioStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*kStream, this->flags);
+    NiStreamLoadBinary(*kStream, this->depth);
     return (void)(NiColor_LoadBinary((__int64)&this->nearColor, kStream));
 }
 
@@ -97,21 +88,11 @@ void NiFogProperty::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
 // sub_140f11bd0: calls sub_140ef2690, two vtable-slot writes into a2[0x54] object, then tail-calls sub_140ef2fd0(a1+0x38, (NiStream*)a2).
 long long NiFogProperty::SaveBinary_140f11bd0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f11bd0);
-    NiBinaryStream* binStream;  // src: GUESS (medium)
-    NiBinaryStream* reloadedStream;  // src: GUESS (medium)
-    int bytesWritten;  // src: GUESS (medium)
-    int count;  // src: GUESS (low)
 
     NiProperty_SaveBinary((char*)this, (char*)kStream);
-    binStream = kStream->oStr;
-    count = 2;
-    // write unk30 as a 2-byte field through the stream's write slot
-    bytesWritten = (((int (*)(char*, char*, int, int*, int))binStream->_writeFn))((char*)binStream, (char*)&this->flags, 2, &count, 1);
-    count = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytesWritten;
+    NiStreamSaveBinary(*kStream, this->flags);
     // reload the stream and write unk34 as a 4-byte float
-    reloadedStream = kStream->oStr;
-    *(int*)&reloadedStream->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))reloadedStream->_writeFn))((char*)reloadedStream, (char*)&this->depth, 4, &count, 1);
+    NiStreamSaveBinary(*kStream, this->depth);
     return NiColor_SaveBinary((char*)&this->nearColor, kStream);
 }
 

@@ -15,6 +15,7 @@
 #include "field_vcall_ref_extra_handle.h"
 #include "types/NiAVObject.h"
 #include "types/NiMultiTargetTransformController.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiTimeController.h"
 #include "types/NiObject.h"
@@ -596,9 +597,7 @@ void NiObjectNET::SaveBinary(NiStream* stream) {
         if ((char)(*(VF*)(*(char**)c + 0x128))(c)) ++count;
         ++bi;
     }
-    NiBinaryStream* w = stream->oStr;  // src: GUESS (medium) (raw-writer object at stream+0x2a0)
-    int four = 4;  // src: GUESS (medium) (byte size of the u32 count)
-    *(int*)&w->_absoluteCurrentPos += (int)(((VF)w->_writeFn))((char*)w, &count, 4, &four, 1);
+    NiStreamSaveBinary(*stream, count);
     if (this->extraDataSize) {
         unsigned short i = 0;  // src: GUESS (low) (save-pass loop index)
         do {

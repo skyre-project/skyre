@@ -5,7 +5,7 @@
 
 extern "C" void hkBaseObject_dtor_5c710(hkpEndOfStepCallbackUtil* self);  // 140b5c710
 
-extern "C" hkpEndOfStepCallbackUtil* sub_140b81be0(hkpEndOfStepCallbackUtil* self, unsigned flags) {
+extern "C" hkpEndOfStepCallbackUtil* sub_140b81be0(hkpEndOfStepCallbackUtil* self, unsigned flags) throw(...) {
     hkBaseObject_dtor_5c710(self);  // the destructor proper
     havok::FinishDelete(self, flags, 0x50);
     return self;

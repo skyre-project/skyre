@@ -20,8 +20,8 @@ struct NiTransform {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Invert(float* inverse /* src: GUESS (medium) */); // sub_1406bdfd0
-    SKD_METHOD int LoadBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140ef5d50
-    SKD_METHOD int SaveBinary(NiStream* stream /* name src: FO4_PDB */); // sub_140ef5dc0
+    SKD_METHOD void LoadBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140ef5d50
+    SKD_METHOD void SaveBinary(NiStream* stream /* name src: FO4_PDB */); // sub_140ef5dc0
     SKD_METHOD bool IsIdentity();                       // sub_140ef5c60
     SKD_METHOD bool IsDifferent(const clib::NiTransform* b__p); // sub_140ef5bc0
 };

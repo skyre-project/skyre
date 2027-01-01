@@ -1,4 +1,5 @@
 // name: SerializeRecordWithPayload  // src: GUESS (confidence: low) (writes dword count, 16-byte block, flag byte, then count-sized payload via stream vtable +0x18 with )
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include <intrin.h>
@@ -25,25 +26,15 @@ extern "C" long long sub_1410949f0(NiStream* self /* src: GUESS (medium) */, Str
     if (!src) return 0;
     NiStream* selfBytes = self;  // src: GUESS (medium)
     Struct_1410949f0_srcBytes* srcBytes = src;  // src: GUESS (medium)
-    NiBinaryStream* stream = selfBytes->oStr;  // src: GUESS (medium)
     unsigned dwordValue = srcBytes->dwordValue;  // src: GUESS (medium)
-    int written = 4;  // src: GUESS (medium)
-    int bytesWritten = (((int (*)(void*, unsigned int*, unsigned int, int*, int))stream->_writeFn))(stream, &dwordValue, 4, &written, 1);  // src: GUESS (medium)
-    written = 0x10;
-    *(int*)&stream->_absoluteCurrentPos += bytesWritten;
-    NiBinaryStream* stream2 = selfBytes->oStr;  // src: GUESS (medium)
+    NiStreamSaveBinary(*selfBytes, dwordValue);  // src: GUESS (medium)
     __m128 blockValue = _mm_loadu_ps(&srcBytes->unk10);  // src: GUESS (medium)
-    int bytesWritten2 = (((int (*)(void*, __m128*, unsigned int, int*, int))stream2->_writeFn))(stream2, &blockValue, 0x10, &written, 1);  // src: GUESS (medium)
-    written = 1;
-    *(int*)&stream2->_absoluteCurrentPos += bytesWritten2;
-    NiBinaryStream* stream3 = selfBytes->oStr;  // src: GUESS (medium)
+    NiStreamSaveBinary(*selfBytes, blockValue);  // src: GUESS (medium)
     char byteValue = srcBytes->byteValue;  // src: GUESS (medium)
-    *(int*)&stream3->_absoluteCurrentPos += (((int (*)(void*, char*, unsigned int, int*, int))stream3->_writeFn))(stream3, &byteValue, 1, &written, 1);
+    NiStreamSaveBinary(*selfBytes, byteValue);
     if (dwordValue) {
-        NiBinaryStream* stream4 = selfBytes->oStr;  // src: GUESS (medium)
         Opaque_1410949f0_payload* payload = (Opaque_1410949f0_payload*)srcBytes->elements;  // src: GUESS (medium)
-        written = 1;
-        *(int*)&stream4->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))stream4->_writeFn))(stream4, payload, dwordValue, &written, 1);
+        NiStreamSaveBinary(*selfBytes, (const unsigned char*)payload, dwordValue);
         return dwordValue;  // src: GUESS (low)
     }
     return dwordValue;  // src: GUESS (low)

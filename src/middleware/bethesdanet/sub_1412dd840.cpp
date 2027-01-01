@@ -1,17 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_1412dd840  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-#include <windows.h>
+// sub_1412dd840: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
 
-// Calls the callback stored at p+8 with the object at p+0 (if set), then clears p+0.
-extern "C" void sub_1412dd840(void* p) noexcept {
-    struct Slot {
-        void* obj;
-        void (*fn)(void*);
-    };
-    Slot* s = (Slot*)p;
-    {
-        if (s->fn) {
-            s->fn(s->obj);
-        }
-        s->obj = 0;
-    }
+extern "C" void sub_1412dd840(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

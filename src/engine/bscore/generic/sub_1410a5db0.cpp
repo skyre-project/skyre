@@ -3,6 +3,7 @@
 #include "types/_A0x422024b4__Clear1nTracksFilter.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_1410a5db0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -18,27 +19,13 @@ extern "C" char DAT_1419e6908[];
 extern "C" char DAT_1419e68e0[];
 extern "C" char DAT_1419e68b0[];
 extern "C" char DAT_141820b98[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
-extern "C" _A0x422024b4__Clear1nTracksFilter* sub_1410a5db0(_A0x422024b4__Clear1nTracksFilter* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" _A0x422024b4__Clear1nTracksFilter* sub_1410a5db0(_A0x422024b4__Clear1nTracksFilter* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) throw(...) {
     *(void**)((__int64)self + 0x28) = hkpRayCollidableFilter_vftable;
     *(void**)((__int64)self + 0x20) = hkpRayShapeCollectionFilter_vftable;
     *(void**)((__int64)self + 0x18) = hkpShapeCollectionFilter_vftable;
     *(void**)((__int64)self + 0x10) = hkpCollidableCollidableFilter_vftable;
     *(void**)self = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;  // src: GUESS (low)
-    // bit 2 set: free through the fixed-size path
-    if ((flags & 4) != 0) {
-        crt_global_delete(self, 0x50);
-        return self;  // src: GUESS (low)
-    }
-    unsigned short storedSize = self->memSizeAndFlags;  // src: GUESS (low)
-    unsigned int size = (storedSize == 0xFFFF) ? 0x50u : (unsigned int)storedSize;  // src: GUESS (low)
-    // per-thread context lookup for the allocator
-    Struct_1410a5db0_tls* tls = (Struct_1410a5db0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-    void* allocator = tls->allocator;  // src: GUESS (low)
-    (*(void (**)(void*, __int64, unsigned int))(*(char**)allocator + 0x10))(allocator, (__int64)self, size);
-    return self;  // src: GUESS (low)
+    havok::FinishDelete(self, flags, 0x50);
+    return self;
 }

@@ -73,7 +73,7 @@ struct bhkSpringDamperConstraintMotor : public hkpSpringDamperConstraintMotor {
     // flat union member was: const bhkSpringDamperConstraintMotor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkSpringDamperConstraintMotor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410d0660
+    __declspec(noinline) bhkSpringDamperConstraintMotor* DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept;       // sub_1410d0660
 };
 
 static_assert(sizeof(bhkSpringDamperConstraintMotor) == 0x28, "bhkSpringDamperConstraintMotor layout");

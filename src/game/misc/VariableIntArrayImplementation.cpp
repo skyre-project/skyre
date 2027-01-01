@@ -10,6 +10,7 @@
 #include "types/ArrayOfTuplesImplementation.h"
 #include "global_names.h"  // global names
 #include "types/hkMemoryRouter.h"
+#include "havok_b_delete.h"
 struct VariableIntArrayImplementation;
 
 // Opaque_140c63380_value: an object the code only passes on; src: SHAPE (class not known)
@@ -74,8 +75,6 @@ struct Struct_140c5e330_tls {
 static_assert(sizeof(Struct_140c5e330_tls) == 0x60, "Struct_140c5e330_tls layout");
 }
 extern "C" void* VariableIntArrayImplementation_dtor(VariableIntArrayImplementation* self);
-extern "C" void crt_global_delete(void* block, int size);
-extern "C" unsigned long DAT_14325a844;
 
 // sub_140c60440  name: VariableIntArrayImplementation::clear  // src: LE_MAP (?clear@VariableIntArrayImplementation@@UAEXXZ, matched by vtable slot 0x2 of VariableIntArrayImplementation)
 // Resets a buffer record at a1: clears counters, frees/releases the owned block via vtable +0x20 when count >= 0, sets flags.
@@ -258,23 +257,9 @@ void VariableIntArrayImplementation::reserve(int count /* src: GUESS (high) */) 
 
 // sub_140c5e330  name: VariableIntArrayImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GVariableIntArrayImplementation@@UAEPAXI@Z, matched by vtable slot 0x0 of VariableIntArrayImplementation)
 // sub_140c5e330: flag-driven release/dispatch on a[1]-tagged object; returns the object pointer.
-VariableIntArrayImplementation* VariableIntArrayImplementation::sub_140c5e330(char flags /* src: GUESS (medium) */) {
+VariableIntArrayImplementation* VariableIntArrayImplementation::sub_140c5e330(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e330);
     VariableIntArrayImplementation_dtor(this);  // src: GUESS (low)
-    if ((flags & 1) == 0)
-        return this;  // src: GUESS (low)
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x48);
-        return this;  // src: GUESS (low)
-    }
-    unsigned short type = this->hkDataRefCounted::memSize;  // src: GUESS (low)
-    unsigned int typeIndex;  // src: GUESS (low)
-    if (type == 0xFFFF)
-        typeIndex = 0x48;
-    else
-        typeIndex = type;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-    hkMemoryAllocator* obj = tls->heap;  // src: GUESS (low)
-    obj->blockFree(this, typeIndex);
-    return this;  // src: GUESS (low)
+    havok::FinishDelete(this, flags, 0x48);
+    return this;
 }

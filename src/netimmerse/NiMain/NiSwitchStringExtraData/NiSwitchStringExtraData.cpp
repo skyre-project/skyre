@@ -1,6 +1,7 @@
 // NiSwitchStringExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSwitchStringExtraData.h
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
@@ -108,18 +109,11 @@ NiObject* NiSwitchStringExtraData::CreateClone(void* cloningProcess__p /* src: G
 // sub_140f16930: enumerate a1 array via a2 object's callback, alloc+fill pointer table, second callback
 void NiSwitchStringExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f16930);
-    NiBinaryStream* ioStream = stream->iStr;  // src: GUESS (medium)
-    int sizeValue;  // src: GUESS (medium)
     unsigned int count;  // src: GUESS (medium)
     unsigned int i;  // src: GUESS (medium)
-    NiBinaryStream* streamPtr;  // src: GUESS (low)
-    int bytesWritten;  // src: GUESS (medium)
     this->NiExtraData::LoadBinary(stream);
-    ioStream = stream->iStr;
-    sizeValue = 4;
     // write the count field, then fill the pointer table if non-empty
-    *(int*)&ioStream->_absoluteCurrentPos += ((int (*)(char*, char*, long long, int*, int))(ioStream->_readFn))(
-        (char*)ioStream, (char*)&this->size, 4, &sizeValue, 1);
+    NiStreamLoadBinary(*stream, this->size);
     count = this->size;
     if (count) {
         i = 0;
@@ -129,11 +123,7 @@ void NiSwitchStringExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) *
     } else {
         this->ppcValue = nullptr;
     }
-    streamPtr = stream->iStr;
-    sizeValue = 4;
-    bytesWritten = ((int (*)(char*, char*, long long, int*, int))(streamPtr->_readFn))(
-        (char*)streamPtr, (char*)&this->index, 4, &sizeValue, 1);
-    *(int*)&streamPtr->_absoluteCurrentPos += bytesWritten;
+    NiStreamLoadBinary(*stream, this->index);
     return;  // src: GUESS (low)
 }
 
@@ -141,15 +131,10 @@ void NiSwitchStringExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) *
 void NiSwitchStringExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f16a30);
     this->NiExtraData::SaveBinary(kStream);
-    NiBinaryStream* outStream = kStream->oStr;  // src: GUESS (medium)
-    int recordLen = 4;  // src: GUESS (medium)
-    *(int*)&outStream->_absoluteCurrentPos += (((int (*)(void*, void*, long long, int*, int))outStream->_writeFn))(outStream, &this->size, 4, &recordLen, 1);
+    NiStreamSaveBinary(*kStream, this->size);
     for (unsigned i = 0; i < this->size; i++)  // src: GUESS (high)
         kStream->SaveCString((const char*)((void**)this->ppcValue)[i]);
-    NiBinaryStream* outStream2 = kStream->oStr;  // src: GUESS (medium)
-    recordLen = 4;
-    int bytesWritten = (((int (*)(void*, void*, long long, int*, int))outStream2->_writeFn))(outStream2, &this->index, 4, &recordLen, 1);  // src: GUESS (medium)
-    *(int*)&outStream2->_absoluteCurrentPos += bytesWritten;
+    NiStreamSaveBinary(*kStream, this->index);
     return;  // src: GUESS (low)
 }
 

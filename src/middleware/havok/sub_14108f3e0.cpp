@@ -1,6 +1,7 @@
 // name: hkLimitedHingeConstraintCinfo::LoadBinary  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 10 of 10 other sourced functions in this slot have the name)
 // sub_14108f3e0: size-gated buffer refresh + coefficient scaling on a per-object record, finishes via sub_140aa4160.
 #include "types/hkLimitedHingeConstraintCinfo.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSStream.h"
@@ -40,7 +41,6 @@ extern "C" float DAT_141b5be80;
 extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* cinfo /* src: GUESS (medium) */, BSStream* stream /* src: GUESS (medium) */) {
     Struct_14108f3e0_rdi* rdi;
     BSStream* rsi = stream;
-    int readBytes;
     int r;
     NiBinaryStream* obj;
 
@@ -54,21 +54,16 @@ extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* cinfo /* src: GUESS
 
     obj = rsi->iStr;
     r = (((int (*)(void*, void*, int, void*, int))obj->_readFn))(obj, (char*)&rdi->transformB, 0x40, 0, 0);
-    readBytes = 4;
     *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = rsi->iStr;
-    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->minAngle, 4, &readBytes, 1);
-    readBytes = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
+    NiStreamLoadBinary(*rsi, rdi->minAngle);
 
     obj = rsi->iStr;
-    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->maxAngle, 4, &readBytes, 1);
-    readBytes = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
+    NiStreamLoadBinary(*rsi, rdi->maxAngle);
 
     obj = rsi->iStr;
-    *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkE0, 4, &readBytes, 1);
+    NiStreamLoadBinary(*rsi, rdi->unkE0);
 
     if (rsi->sourceIsLittleEndian != 1) {
         SwapTransformBytes((char*)&rdi->transformA);
@@ -80,8 +75,7 @@ extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* cinfo /* src: GUESS
         hkpLimitedHingeConstraintData_setMotor(rdi, motor);
         if (motor) {
             obj = rsi->iStr;
-            readBytes = 1;
-            *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->isMotorEnabled, 1, &readBytes, 1);
+            NiStreamLoadBinary(*rsi, (unsigned char*)(&rdi->isMotorEnabled), 1);
             hkReferencedObject_RemoveReference((RefObj*)motor);
         }
     }

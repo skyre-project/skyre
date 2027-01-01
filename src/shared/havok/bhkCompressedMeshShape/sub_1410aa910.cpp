@@ -3,6 +3,7 @@
 // into the hkArray<char> a2 (data +0, size +8, capDndFlags +0xc); releases the old storage first. Returns 4 + count.
 #include "mem_context.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <stdint.h>
@@ -33,9 +34,7 @@ extern "C" int sub_1410aa910(NiStream* self /* src: GUESS (high) */, ArrData* ar
     array->cap = 0x80000000u;
 
     int count = 0;  // src: GUESS (high) element count read from the stream
-    NiBinaryStream* s = self->iStr;  // src: GUESS (medium) stream object
-    int elemSize = 4;  // src: GUESS (high) size in bytes of the count field
-    *(int*)&s->_absoluteCurrentPos += (((StreamRead)s->_readFn))(s, &count, 4, &elemSize, 1);
+    NiStreamLoadBinary(*self, count);
 
     if (count > 0) {
         int n = count;  // src: GUESS (medium) byte count to read
@@ -47,9 +46,7 @@ extern "C" int sub_1410aa910(NiStream* self /* src: GUESS (high) */, ArrData* ar
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, array, nc, 1);
         }
         array->n = n;
-        s = self->iStr;
-        elemSize = 1;
-        *(int*)&s->_absoluteCurrentPos += (((StreamRead)s->_readFn))(s, array->p, count, &elemSize, 1);
+        NiStreamLoadBinary(*self, (unsigned char*)array->p, count);
     }
     return count + 4;
 }

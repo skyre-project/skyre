@@ -1,21 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_141390f00  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// Releases a {handle, deleter} pair: calls deleter(handle) if set, then nulls the handle.
-#include <stddef.h>
+// sub_141390f00: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
 
-namespace {
-struct HandlePair {
-    void* handle;
-    void (*deleter)(void*);
-};
-
-struct ClearOnExit {
-    void** slot;
-    __forceinline ~ClearOnExit() { *slot = 0; }
-};
-}
-
-extern "C" void sub_141390f00(HandlePair* p) noexcept {
-    ClearOnExit g{&p->handle};
-    if (p->deleter)
-        p->deleter(p->handle);
+extern "C" void sub_141390f00(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

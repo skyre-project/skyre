@@ -3,13 +3,11 @@
 // thread. The object remembers its size (hkReferencedObject::memSizeAndFlags).
 // Names src: HAVOK_SDK (hkReferencedObject, hkArray, hkContainerHeapAllocator) and GUESS (confidence: high) for the helpers
 #pragma once
-#include "havok_thread_heap.h"
+#include "havok_b_delete.h"
 #include "types/_hk.h"
 #include "types/hkMemoryAllocator.h"
 
-extern "C" char DAT_141820b98[];  // vtable of hkBaseObject
 extern "C" char DAT_1420bce08[];  // the allocator of Havok's containers
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80: the global operator delete
 extern "C" void hkReferencedObject_RemoveReference(void* object);  // 140aa2770: hkReferencedObject::RemoveReference
 extern "C" void hkReferencedObject_AddReference(void* object);  // 140aa26b0: hkReferencedObject::AddReference
 extern "C" int hkArrayUtil_reserveMore(void* allocator, void* array, int elementBytes);  // 140aa3780: hkArrayUtil::_reserveMore
@@ -56,18 +54,11 @@ constexpr unsigned int kFreeMemory = 1;
 constexpr unsigned int kGlobalDelete = 4;
 
 // The last step of a deleting destructor: returns the memory of the destroyed object, if the caller wants that.
-template <int kClassBytes, class T> __forceinline T* FreeDestroyed(T* object, unsigned int flags) {
-    if (!(flags & kFreeMemory)) return object;
-    if (flags & kGlobalDelete) {
-        crt_global_delete(object, kClassBytes);
-        return object;
-    }
-    constexpr unsigned short kSizeUnknown = 0xFFFF;
-    unsigned short size = ((ObjectHeader*)object)->memSizeAndFlags;
-    ThreadRouter()->heap->blockFree(object, size == kSizeUnknown ? kClassBytes : size);
+template <int kClassBytes, class T> __forceinline T* FreeDestroyed(T* object, unsigned int flags) throw(...) {
+    FinishDelete(object, flags, kClassBytes);
     return object;
 }
-template <class T> __forceinline T* FreeDestroyed(T* object, unsigned int flags) { return FreeDestroyed<(int)sizeof(T)>(object, flags); }
+template <class T> __forceinline T* FreeDestroyed(T* object, unsigned int flags) throw(...) { return FreeDestroyed<(int)sizeof(T)>(object, flags); }
 
 // The same for a class that does not count references and so has no size in the object.
 template <int kClassBytes, class T> __forceinline T* FreeDestroyedPlain(T* object, unsigned int flags) {

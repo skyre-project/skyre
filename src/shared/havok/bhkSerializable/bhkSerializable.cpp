@@ -9,6 +9,7 @@
 #include "types/ahkpWorld.h"
 #include "types/bhkRefObject.h"
 #include <intrin.h>
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -69,13 +70,10 @@ void bhkSerializable::LinkObject(NiStream* stream) {
 void bhkSerializable::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410827d0);
     unsigned char flag;  // src: GUESS (low)
-    int writeFlag;  // src: GUESS (low)
     long long dataSize = this->CreateCinfo((bool*)&flag);  // src: GUESS (low)
     ((void (*)(void*, void*))NiObject_SaveBinary)(this, stream);
     unsigned int count = ((unsigned int (*)(void*))(*(const bhkSerializable_vtbl**)this)->QCinfoSize)(this);  // src: GUESS (medium)
-    NiBinaryStream* oStrObj = stream->oStr;  // src: GUESS (medium)
-    writeFlag = 1;
-    *(int*)&oStrObj->_absoluteCurrentPos += ((int (*)(char*, long long, unsigned int, int*, int))oStrObj->_writeFn)((char*)oStrObj, dataSize, count, &writeFlag, 1);
+    NiStreamSaveBinary(*stream, (const unsigned char*)dataSize, count);
     return (void)(((long long (*)(void*, unsigned char))(*(const bhkSerializable_vtbl**)this)->KillCinfo)(this, flag));
 }
 

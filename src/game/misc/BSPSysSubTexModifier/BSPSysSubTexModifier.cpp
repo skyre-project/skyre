@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
@@ -114,78 +115,31 @@ NiObject* BSPSysSubTexModifier::CreateClone(void* cloning__p /* src: GUESS (medi
 
 // sub_141002f20  name: BSPSysSubTexModifier::LoadBinary  // src: FO4_PDB (BSPSysSubTexModifier::LoadBinary, vttail_end sim 0.66)
 // Calls sub_140fa0f40((NiPSysModifier*)self, ctx), then issues 7 stream writes of 4-byte fields at self+0x30..+0x48, accumulating counts into stream+8.
-int BSPSysSubTexModifier::SaveBinary_141002f20(NiStream* ctx /* src: GUESS (medium) */) {
+void BSPSysSubTexModifier::SaveBinary_141002f20(NiStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(141002f20);
-    NiBinaryStream* stream;  // src: GUESS (medium)
-    int bytes;  // src: GUESS (low)
-    int written;  // src: GUESS (medium)
     this->NiPSysModifier::LoadBinary(ctx);
     // each write goes through the stream's virtual write slot (+0x10); the byte count is accumulated at stream+8
-    stream = ctx->iStr;
-    bytes = 4;
-    written = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, &this->startFrame, 4, &bytes, 1);
-    bytes = 4;
-    *(int*)&stream->_absoluteCurrentPos += written;
-    stream = ctx->iStr;
-    written = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, &this->startFrameFudge, 4, &bytes, 1);
-    bytes = 4;
-    *(int*)&stream->_absoluteCurrentPos += written;
-    stream = ctx->iStr;
-    written = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, &this->endFrame, 4, &bytes, 1);
-    bytes = 4;
-    *(int*)&stream->_absoluteCurrentPos += written;
-    stream = ctx->iStr;
-    written = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, &this->loopStartFrame, 4, &bytes, 1);
-    bytes = 4;
-    *(int*)&stream->_absoluteCurrentPos += written;
-    stream = ctx->iStr;
-    written = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, &this->loopStartFrameFudge, 4, &bytes, 1);
-    bytes = 4;
-    *(int*)&stream->_absoluteCurrentPos += written;
-    stream = ctx->iStr;
-    written = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, &this->frameCount, 4, &bytes, 1);
-    bytes = 4;
-    *(int*)&stream->_absoluteCurrentPos += written;
-    stream = ctx->iStr;
-    written = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, &this->frameCountFudge, 4, &bytes, 1);
-    *(int*)&stream->_absoluteCurrentPos += written;
-    return written;  // src: GUESS (low)
+    NiStreamLoadBinary(*ctx, this->startFrame);
+    NiStreamLoadBinary(*ctx, this->startFrameFudge);
+    NiStreamLoadBinary(*ctx, this->endFrame);
+    NiStreamLoadBinary(*ctx, this->loopStartFrame);
+    NiStreamLoadBinary(*ctx, this->loopStartFrameFudge);
+    NiStreamLoadBinary(*ctx, this->frameCount);
+    NiStreamLoadBinary(*ctx, this->frameCountFudge);
 }
 
 // sub_1410030c0  name: BSPSysSubTexModifier::SaveBinary  // src: LE_MAP (?SaveBinary@BSPSysSubTexModifier@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 void BSPSysSubTexModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(1410030c0);
-    int size;  // src: GUESS (medium) (byte count passed to the write call, reset to 4 each time)
     // Base class serializes first, then the seven subtexture floats follow.
     this->NiPSysModifier::SaveBinary(kStream);
-    NiBinaryStream* out0 = kStream->oStr;  // src: GUESS (medium) (output binary stream)
-    size = 4;
-    int wrote0 = ((SerFn)out0->_writeFn)(out0, (char*)&this->startFrame, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&out0->_absoluteCurrentPos += wrote0;
-    NiBinaryStream* out1 = kStream->oStr;  // src: GUESS (medium)
-    int wrote1 = ((SerFn)out1->_writeFn)(out1, (char*)&this->startFrameFudge, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&out1->_absoluteCurrentPos += wrote1;
-    NiBinaryStream* out2 = kStream->oStr;  // src: GUESS (medium)
-    int wrote2 = ((SerFn)out2->_writeFn)(out2, (char*)&this->endFrame, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&out2->_absoluteCurrentPos += wrote2;
-    NiBinaryStream* out3 = kStream->oStr;  // src: GUESS (medium)
-    int wrote3 = ((SerFn)out3->_writeFn)(out3, (char*)&this->loopStartFrame, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&out3->_absoluteCurrentPos += wrote3;
-    NiBinaryStream* out4 = kStream->oStr;  // src: GUESS (medium)
-    int wrote4 = ((SerFn)out4->_writeFn)(out4, (char*)&this->loopStartFrameFudge, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&out4->_absoluteCurrentPos += wrote4;
-    NiBinaryStream* out5 = kStream->oStr;  // src: GUESS (medium)
-    int wrote5 = ((SerFn)out5->_writeFn)(out5, (char*)&this->frameCount, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&out5->_absoluteCurrentPos += wrote5;
-    NiBinaryStream* out6 = kStream->oStr;  // src: GUESS (medium)
-    int lastWritten = ((SerFn)out6->_writeFn)(out6, (char*)&this->frameCountFudge, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&out6->_absoluteCurrentPos += lastWritten;
+    NiStreamSaveBinary(*kStream, this->startFrame);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->startFrameFudge);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->endFrame);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->loopStartFrame);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->loopStartFrameFudge);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->frameCount);  // src: GUESS (medium)
+    NiStreamSaveBinary(*kStream, this->frameCountFudge);
     return;  // src: GUESS (low)
 }
 

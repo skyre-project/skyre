@@ -8,6 +8,6 @@
 
 struct NiStream;  // classhdr: method type
 struct NiPoint2 {
-    SKD_METHOD int LoadBinary(NiStream* stream /* src: GUESS (medium) */); // sub_140eecd50
-    SKD_METHOD int SaveBinary(NiStream* stream /* src: GUESS (medium) */); // sub_140eecde0
+    SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (medium) */); // sub_140eecd50
+    SKD_METHOD void SaveBinary(NiStream* stream /* src: GUESS (medium) */); // sub_140eecde0
 };

@@ -5,7 +5,7 @@
 
 extern "C" void hkbAssetLoader_dtor(hkbAssetLoader* self);  // 140be3740: BSTArrayBase::FreeStorage
 
-extern "C" hkbAssetLoader* sub_140be40c0(hkbAssetLoader* self, unsigned int flags) {
+extern "C" hkbAssetLoader* sub_140be40c0(hkbAssetLoader* self, unsigned flags) noexcept {
     hkbAssetLoader_dtor(self);
     return havok::FreeDestroyed<0x20>(self, flags);
 }

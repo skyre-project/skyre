@@ -5,7 +5,7 @@
 
 extern "C" void hkbWorld_dtor_d9310(hkbWorld* self);  // 140ad9310: hkbWorld::~hkbWorld
 
-extern "C" hkbWorld* sub_140adb990(hkbWorld* self, unsigned int flags) {
+extern "C" hkbWorld* sub_140adb990(hkbWorld* self, unsigned flags) throw(...) {
     hkbWorld_dtor_d9310(self);
     return havok::FreeDestroyed<0x160>(self, flags);
 }

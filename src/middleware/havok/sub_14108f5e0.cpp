@@ -5,11 +5,11 @@
 extern "C" void sub_14108f5e0(havok::ConstraintCinfo<hkpLimitedHingeConstraintData>* self, NiStream* stream) {
     hkConstraintCinfo_SaveBinary(self, stream);
     const auto& atoms = self->data->atoms;
-    havok::WriteField(stream, &atoms.transforms.transformA);
-    havok::WriteField(stream, &atoms.transforms.transformB);
-    havok::WriteField(stream, &atoms.angLimit.minAngle);
-    havok::WriteField(stream, &atoms.angLimit.maxAngle);
-    havok::WriteField(stream, &atoms.angFriction.maxFrictionTorque);
+    NiStreamSaveBinary(*stream, atoms.transforms.transformA);
+    NiStreamSaveBinary(*stream, atoms.transforms.transformB);
+    NiStreamSaveBinary(*stream, atoms.angLimit.minAngle);
+    NiStreamSaveBinary(*stream, atoms.angLimit.maxAngle);
+    NiStreamSaveBinary(*stream, atoms.angFriction.maxFrictionTorque);
     hkConstraintCinfo_SaveMotor(self, atoms.angMotor.motor, stream);
-    if (atoms.angMotor.motor) havok::WriteField(stream, &atoms.angMotor.isEnabled);
+    if (atoms.angMotor.motor) NiStreamSaveBinary(*stream, atoms.angMotor.isEnabled);
 }

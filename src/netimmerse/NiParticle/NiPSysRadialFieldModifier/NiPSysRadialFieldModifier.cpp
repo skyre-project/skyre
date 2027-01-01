@@ -6,6 +6,7 @@
 #include "types/NiPSysRadialFieldModifier.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiPSysFieldModifier.h"
@@ -106,24 +107,16 @@ NiObject* NiPSysRadialFieldModifier::CreateClone(void* kCloning /* name src: FO4
 void NiPSysRadialFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fb77a0);
     this->NiPSysFieldModifier::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) binary stream from iStr, no full layout in headers
-    int readSize = 4;  // src: GUESS (low) in/out size passed by pointer
-    int bytesProcessed = ((int (*)(char*, char*, int, int*, int))binStream->_readFn)((char*)binStream, (char*)&this->radialType, 4, &readSize, 1);  // src: GUESS (low) bytes read via stream dispatch
-    *(int*)&binStream->_absoluteCurrentPos += bytesProcessed;
+    NiStreamLoadBinary(*stream, this->radialType);
     return;  // src: GUESS (low)
 }
 
 // sub_140fb7820  name: NiPSysRadialFieldModifier::SaveBinary  // src: FO4_PDB (order: between 140fb77a0 and 140fb7880; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 62, here 79)
 // sub_140fb7820: calls sub_140fc0f70, then obj=*(a2+0x2A0); r=obj->fn18(obj,a1+0x50,4,&v,1); obj->+8 += r; return r
-int NiPSysRadialFieldModifier::LoadBinary_140fb7820(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysRadialFieldModifier::LoadBinary_140fb7820(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fb7820);
-    int initialValue = 4;  // src: GUESS (low) passed by pointer as the 4th call arg
     this->NiPSysFieldModifier::SaveBinary(stream);
-    NiBinaryStream* obj = stream->oStr;  // oStr is the stream's binary I/O object
-    // _writeFn at +0x18 is called with the field at +0x50 as the destination buffer
-    int result = ((int (*)(void*, void*, int, int*, int))obj->_writeFn)(obj, &this->radialType, 4, &initialValue, 1);  // src: GUESS (medium) write callback in _writeFn
-    *(int*)&obj->_absoluteCurrentPos += result;
-    return result;
+    NiStreamSaveBinary(*stream, this->radialType);
 }
 
 // sub_140fb7880  name: NiPSysRadialFieldModifier::IsEqual  // src: FO4_PDB (NiPSysRadialFieldModifier::IsEqual, vttail_end sim 1.00)

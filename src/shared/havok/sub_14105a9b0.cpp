@@ -2,17 +2,17 @@
 // Reads the description of a rigid body as files older than version 0x4D have it: the values are those of
 // hkpRigidBodyCinfo, but the time factor and the rolling friction are missing. Returns the number of bytes read.
 #include "havok_rigid_body_cinfo.h"
-#include "ni_stream_read.h"
+#include "ni_stream_binary.h"
 
 namespace {
 // size is one variable of the caller, which all the reads share: the stream wants its address.
 template <class T> __forceinline void Read(NiStream& stream, unsigned& size, T& value) {
     size = sizeof(T);
-    ni_stream::ReadBytes(stream, &value, sizeof(T), &size, 1);
+    NiStreamLoadBinary(stream, value);
 }
 }  // namespace
 
-extern "C" int sub_14105ba80(NiStream* stream, void* properties);  // reads over the three words of the property array
+extern "C" void sub_14105ba80(NiStream* stream, void* properties);  // reads over the three words of the property array
 
 extern "C" unsigned sub_14105a9b0(havok::OldRigidBodyCinfo* cinfo, NiStream* reader) {
     char unused;  // values that are in the file only to keep its layout

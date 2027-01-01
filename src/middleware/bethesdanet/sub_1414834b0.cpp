@@ -1,24 +1,20 @@
 // name: bnet_std::Functional::CopyableCallable::Copy_1414834b0  // src: GUESS (confidence: medium) (copies the stored value into a new callable, in the caller's buffer when it fits, and returns it)
-// sub_1414834b0: move-assign a 2-qword pair from sub_14147ef20 result into *out, release holder fn
-extern "C" void* bnet_std_Functional_ctor_7ef20(void*, void*, void*, unsigned long long);  // 14147ef20
+// sub_1414834b0: builds a new functional for the same callable, in the caller's buffer or on the heap. The lambda captured one word.
+#include "bnet_functional_result.h"
+#include "skd.h"
 
-namespace {
-struct Holder {
-    long long obj;
-    void (*fn)(long long);
-    ~Holder() {
-        if (fn) fn(obj);
-    }
+extern "C" bnet::FunctionalResult* bnet_std_Functional_ctor_7ef20(bnet::FunctionalResult* self, const void* lambda, void* buffer, size_t room);
+
+struct CopyableCallable_1414834b0 {
+    const void* vtbl;  // 00
+    void* captured;    // 08
+
+    bnet::FunctionalResult Copy(void* buffer, size_t room) const;
 };
-}
 
-extern "C" unsigned long long* sub_1414834b0(unsigned long long* source /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    Holder h;
-    unsigned long long tmp = source[1];
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_7ef20(&h, &tmp, buffer, room);
-    out[0] = functional[0];
-    out[1] = functional[1];
-    functional[0] = 0;
-    functional[1] = 0;
-    return out;
+bnet::FunctionalResult CopyableCallable_1414834b0::Copy(void* buffer, size_t room) const {
+    SKD_FN(1414834b0);
+    bnet::FunctionalResult built;
+    void* lambda = captured;
+    return static_cast<bnet::FunctionalResult&&>(*bnet_std_Functional_ctor_7ef20(&built, &lambda, buffer, room));
 }

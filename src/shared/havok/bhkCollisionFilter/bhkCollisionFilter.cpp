@@ -10,6 +10,7 @@
 #include "types/bhkCollisionFilter.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_14107c5a0_chainA: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -137,14 +138,12 @@ extern "C" unsigned int DAT_1433376c8;
 extern "C" unsigned char bhkCollisionFilter_CompareFilterInfo(bhkCollisionFilter* self, unsigned int infoA, unsigned int infoB);  // 14107c870
 extern "C" int dword_1433376C8;
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void crt_global_delete(void* self, unsigned size);  // 141177a80
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" char DAT_1419e68c8[];
 extern "C" char DAT_1419e6908[];
 extern "C" char DAT_1419e68e0[];
 extern "C" char DAT_1419e68b0[];
 extern "C" char DAT_141820b98[];
-extern "C" DWORD DAT_14325a844;
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
 #define CALL1(x) try { x; } catch (...) { throw; }
 // Calls sub_14107c870 with (a1-0x10, a3->+0x2C, a4->+0x2C), stores the byte result to a2, returns a2.
@@ -250,7 +249,7 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* result /* s
 // sub_14107f300: Havok ray-filter destructor (scalar deleting form): destroys two pointer arrays,
 // resets the vtables, and (a2 bit0) frees the object through the thread's allocator unless bit2 selects
 // the in-place release path.
-bhkCollisionFilter* bhkCollisionFilter::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+bhkCollisionFilter* bhkCollisionFilter::DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14107f300);
     CALL1(CRT_EHVectorDestructorIterator(this->collisionBoneNames, 8, 0x20, (void (*)(void*))BSFixedString_Release));
     CALL1(CRT_EHVectorDestructorIterator(this->collisionLayerNames, 8, 0x40, (void (*)(void*))BSFixedString_Release));
@@ -260,22 +259,7 @@ bhkCollisionFilter* bhkCollisionFilter::DeletingDtor(unsigned int flags /* src: 
     (*(void**)&static_cast<hkpShapeCollectionFilter&>(*this)) = hkpShapeCollectionFilter_vftable;
     (*(void**)&static_cast<hkpCollidableCollidableFilter&>(*this)) = hkpCollidableCollidableFilter_vftable;
     (*(void**)this) = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return this;
-    if ((flags & 4) == 0) {
-    unsigned short memSize = this->memSizeAndFlags; // src: GUESS (medium)
-    unsigned int allocSize; // src: GUESS (medium)
-    if (memSize == 0xFFFF)
-        allocSize = 0x7E0;
-    else
-        allocSize = memSize;
-    char* tlsData; // src: GUESS (medium)
-    CALL1(tlsData = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memManager = ((Struct_14107f300_tlsData*)tlsData)->heapAllocator; // src: GUESS (low)
-    CALL1(((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)memManager)->blockFree)(memManager, (void*)this, allocSize));  // class: GUESS (confidence: medium) (read, not recorded)
-    return this;
-    }
-    CALL1(crt_global_delete((void*)this, 0x7E0));
+    havok::FinishDelete(this, flags, 0x7e0);
     return this;
 }
 

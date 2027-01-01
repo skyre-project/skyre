@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "types/BSTreeNode.h"
 #include <windows.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/BSStream.h"
@@ -298,10 +299,8 @@ NiObject* BSTreeNode::CreateClone(void* arCloneData /* name src: FO4_PDB */) {
 void BSTreeNode::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1414e8cb0);
     BSLeafAnimNode_LoadBinary((char*)this, (char*)stream);
-    NiBinaryStream* ioStr = stream->iStr;  // src: GUESS (medium)
-    int bytesToRead = 4;  // src: GUESS (low)
     int count;  // src: GUESS (medium)
-    *(int*)&ioStr->_absoluteCurrentPos += ((int (*)(char*, int*, int, int*, int))ioStr->_readFn)((char*)ioStr, &count, 4, &bytesToRead, 1);
+    NiStreamLoadBinary(*stream, count);
     int i = 0;  // src: GUESS (high)
     unsigned slotCount = count;  // src: GUESS (medium)
     bool countIsZero = count == 0;  // src: GUESS (low)
@@ -316,9 +315,7 @@ void BSTreeNode::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     if (countIsZero || (int)slotCount == (int)(this->trunkBones.size) || slotCount <= this->trunkBones.capacity || (this->trunkBones.capacity ? BSTArrayHeapAllocator_Reallocate((void**)&this->trunkBones, slotCount, this->trunkBones.size, 0, 0, 8) : BSTArrayHeapAllocator_Allocate((void**)&this->trunkBones, slotCount, this->trunkBones.capacity + 8))) {
         this->trunkBones.size = slotCount;
     }
-    NiBinaryStream* ioStr2 = stream->iStr;  // src: GUESS (medium)
-    bytesToRead = 4;
-    *(int*)&ioStr2->_absoluteCurrentPos += ((int (*)(char*, int*, int, int*, int))ioStr2->_readFn)((char*)ioStr2, &count, 4, &bytesToRead, 1);
+    NiStreamLoadBinary(*stream, count);
     int j = 0;  // src: GUESS (high)
     int count2 = count;  // src: GUESS (medium)
     if (count2 > 0) {
@@ -387,19 +384,15 @@ void BSTreeNode::SaveBinary(NiStream* arStream /* name src: FO4_PDB */) {
     NiStream* stream = arStream;
     BSLeafAnimNode_SaveBinary((char*)this, (char*)stream);
     // stream+0x2A0 holds the buffer object used for the count/child writes
-    NiBinaryStream* ioBuf = stream->oStr;  // src: GUESS (low)
     int count = this->trunkBones.size;  // src: GUESS (medium)
     int size = 4;  // src: GUESS (medium)
-    // first write: child count, then each child via the stream vtbl (slot 0x18)
-    *(int*)&ioBuf->_absoluteCurrentPos += ((int (*)(void*, int*, int, int*, int))(ioBuf->_writeFn))(ioBuf, &count, 4, &size, 1);
+    NiStreamSaveBinary(*stream, count);
     unsigned int idx = 0;  // src: GUESS (medium)
     for (idx = 0; idx < this->trunkBones.size; ++idx)
         arStream->SaveLinkID((NiObject*)(*(void**)((char*)(*(void**)&this->trunkBones) + 8 * (size_t)idx)));
-    NiBinaryStream* ioBuf2 = stream->oStr;  // src: GUESS (low)
     count = this->branchBones.size;
     size = 4;
-    int written = ((int (*)(void*, int*, int, int*, int))(ioBuf2->_writeFn))(ioBuf2, &count, 4, &size, 1);  // src: GUESS (low)
-    *(int*)&ioBuf2->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*stream, count);
     unsigned int childIdx = 0;  // src: GUESS (medium)
     if (this->branchBones.size) {
         do {

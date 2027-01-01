@@ -1,5 +1,6 @@
 // BSTableCurve: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTableCurve.h
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/BSTableCurve.h"
@@ -234,21 +235,15 @@ void** BSTableCurve::Destruct() {
 }
 
 // sub_141007790  name: BSTableCurve::LoadBinary  // src: FO4_PDB (?LoadBinary@BSTableCurve@@QEAAXAEAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.6, gap 6.8)
-int BSTableCurve::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
+void BSTableCurve::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
     SKD_FN(141007790);
-    NiBinaryStream* binStream = niStream->iStr;  // src: GUESS (medium)
-    int count = 4;  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned int, int*, int))binStream->_readFn))((char*)binStream, (char*)&this->tableSize, 4, &count, 1);
+    NiStreamLoadBinary(*niStream, this->tableSize);
     u64 hi;  // src: GUESS (low)
     u64 lo = _umul128(4, (unsigned)this->tableSize, &hi);  // src: GUESS (low) low half of the 128-bit byte count
     u64 byteCount = hi ? ~0ull : lo;  // src: GUESS (medium)
     Opaque_141007670_entry* buffer = (Opaque_141007670_entry*)MemoryManager::Instance().Allocate(byteCount, 0, false);  // src: GUESS (medium)
     this->pfTableA = buffer;
-    binStream = niStream->iStr;
-    count = 4;
-    int written = (((int (*)(char*, void*, unsigned int, int*, int))binStream->_readFn))((char*)binStream, buffer, 4 * (unsigned)this->tableSize, &count, 1);  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    return written;  // src: GUESS (low)
+    NiStreamLoadBinary(*niStream, (unsigned int*)buffer, (unsigned)this->tableSize);
 }
 
 // sub_141007970  name: BSTableCurve::`scalar deleting destructor'  // src: LE_MAP (??_GBSTableCurve@@UAEPAXI@Z, matched by vtable slot 0x0 of BSTableCurve)
@@ -313,16 +308,8 @@ float BSTableCurve::GetSample(float t) {
 
 // sub_141007880  name: BSTableCurve::SaveBinary  // src: FO4_PDB (?SaveBinary@BSTableCurve@@QEAAXAEAVNiStream@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 8.5 above the next one)
 // Calls the function pointer at +0x18 of a2->[0x2A0] twice (over a1 fields), accumulating results into +8.
-int BSTableCurve::SaveBinary(NiStream* ctx /* src: GUESS (low) */) {
+void BSTableCurve::SaveBinary(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(141007880);
-    NiBinaryStream* inner = ctx->oStr;  // src: GUESS (low)
-    int count = 4;  // src: GUESS (medium)
-    int written = (((int (*)(char*, char*, unsigned int, int*, int))inner->_writeFn))((char*)inner, (char*)&this->tableSize, 4, &count, 1);  // src: GUESS (medium)
-    count = 4;
-    *(int*)&inner->_absoluteCurrentPos += written;
-    NiBinaryStream* inner2 = ctx->oStr;  // src: GUESS (low)
-    int secondCount = (((int (*)(char*, char*, unsigned int, int*, int))inner2->_writeFn))(  // src: GUESS (low)
-        (char*)inner2, (char*)this->pfTableA, 4 * this->tableSize, &count, 1);  // src: GUESS (medium)
-    *(int*)&inner2->_absoluteCurrentPos += secondCount;
-    return secondCount;  // src: GUESS (low)
+    NiStreamSaveBinary(*ctx, this->tableSize);  // src: GUESS (medium)
+    NiStreamSaveBinary(*ctx, (const unsigned int*)this->pfTableA, this->tableSize);
 }

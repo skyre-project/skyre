@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410b9eb0: prelude call, then six vtable writes (0x30,0x30,4,4,4,4 bytes) at a1->+8 offsets, accumulating counters at a2->0x298->+8.
 #include "types/hkRagdollLimitsConstraintCinfo.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 
@@ -31,9 +32,8 @@ extern "C" __int64 sub_1410b9eb0(hkRagdollLimitsConstraintCinfo* self /* src: GU
 
     obj = stream->iStr;
     componentSize = 0x30;
-    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->firstFrame, 0x30, &componentSize, 1);
+    NiStreamLoadBinary(*stream, unk08->firstFrame);
     componentSize = 0x30;
-    *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = stream->iStr;
     r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->secondFrame, 0x30, &componentSize, 1);
@@ -41,27 +41,22 @@ extern "C" __int64 sub_1410b9eb0(hkRagdollLimitsConstraintCinfo* self /* src: GU
     *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = stream->iStr;
-    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->unkB0, 4, &componentSize, 1);
+    NiStreamLoadBinary(*stream, (unsigned int*)(&unk08->unkB0), 1);
     componentSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = stream->iStr;
-    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->unkC0, 4, &componentSize, 1);
+    NiStreamLoadBinary(*stream, unk08->unkC0);
     componentSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = stream->iStr;
-    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->unkC4, 4, &componentSize, 1);
+    NiStreamLoadBinary(*stream, unk08->unkC4);
     componentSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = stream->iStr;
-    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->maxFriction, 4, &componentSize, 1);
+    NiStreamLoadBinary(*stream, unk08->maxFriction);
     componentSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = stream->iStr;
-    r = (((int (*)(void*, long long, int, int*, int))obj->_readFn))(obj, (__int64)&unk08->unk9C, 4, &componentSize, 1);
-    *(int*)&obj->_absoluteCurrentPos += r;
+    NiStreamLoadBinary(*stream, (unsigned int*)(&unk08->unk9C), 1);
     return r;
 }

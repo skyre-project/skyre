@@ -1,5 +1,6 @@
 // name: BSGraphics_InvokeCallbackUnderRendererLock  // src: GUESS (confidence: low) (wraps Renderer Lock/Unlock around a callback via vtable +0x18, then releases refcounted *objPtr)
 // Calls global-object helpers, accumulates a callback result into a3+8, then releases *a1 (refcount at +8).
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -48,8 +49,7 @@ extern "C" void sub_140665eb0(Struct_140665eb0_objPtr* objPtr /* src: GUESS (med
     Opaque_140665eb0_globalObj* globalObj = (Opaque_140665eb0_globalObj*)BSGraphics_gRenderer;  // src: GUESS (medium)
     BSGraphics_Renderer_Lock(globalObj);  // Renderer::Lock
     BSGraphics_MapBuffer(globalObj, child, 1, &out);  // MapBuffer (src: GUESS (low))
-    int count = 1;  // src: GUESS (low)
-    *(int*)&callbackObj->_absoluteCurrentPos += (((int (*)(char*, long long, unsigned int, int*, int))callbackObj->_writeFn))((char*)callbackObj, out.p, out.n, &count, 1);
+    NiStreamSaveBinary(*callbackObj, (const unsigned char*)(out.p), out.n);
     sub_14100e460(globalObj, child);  // src: GUESS (low)
     BSGraphics_Renderer_Unlock(globalObj);  // Renderer::Unlock
     NiRefObject* obj = (NiRefObject*)objPtr->sourceRef;  // src: GUESS (medium)

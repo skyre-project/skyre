@@ -2,6 +2,7 @@
 // Layout: types/bhkPoseArray.h
 #include "mem_context.h"
 #include "mem_context.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
@@ -72,7 +73,7 @@ struct BSStringPool__Entry;
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void BSFixedString_Release(BSStringPool__Entry* str);  // 140eb1100
 extern "C" void NiObject_LoadBinary();  // 140edc790
-extern "C" long long sub_141094f30(NiStream* self, __m128* out);
+extern "C" void sub_141094f30(NiStream* self, __m128* out);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 namespace {
 
@@ -297,36 +298,24 @@ unsigned int bhkPoseArray::RegisterStreamables_1410c2a70(NiStream* stream /* src
 // sub_1410c2af0: enqueue two counted arrays of records via a2+0x2A0 dispatcher and per-item callees
 long long bhkPoseArray::SaveBinary_1410c2af0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410c2af0);
-    NiBinaryStream* oStream;  // src: GUESS (medium)  stream->oStr dispatch target
-    NiBinaryStream* oStream2;  // src: GUESS (medium)  stream->oStr reloaded for second array
     long long result;  // src: GUESS (medium)  last write call's return value
     unsigned int i;  // src: GUESS (high)  bone loop index
     unsigned int j;  // src: GUESS (high)  pose loop index
     unsigned int k;  // src: GUESS (high)  record loop index
     char* poseBase;  // src: GUESS (medium)  this->poseA
-    NiBinaryStream* poseStream;  // src: GUESS (medium)  stream->oStr reloaded per pose
     Struct_1410c2af0_poseEntry* poseEntry;  // src: GUESS (medium)  element of poseA
-    int countValue;  // src: GUESS (medium)  in/out count passed by pointer
     int recordCount;  // src: GUESS (medium)  count read from poseEntry+0x10
 
     NiObject_SaveBinary();
-    oStream = stream->oStr;
-    countValue = 4;
-    *(int*)&oStream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))oStream->_writeFn)(oStream, &this->numBones, 4, &countValue, 1);
+    NiStreamSaveBinary(*stream, this->numBones);
     for (i = 0; i < this->numBones; i++)
         stream->SaveFixedString((long long*)((char*)this->boneNameA + 8 * i));
-    oStream2 = stream->oStr;
-    countValue = 4;
-    result = (((int (*)(void*, void*, int, int*, int))oStream2->_writeFn))(oStream2, &this->numPose, 4, &countValue, 1);
-    *(int*)&oStream2->_absoluteCurrentPos += (int)result;
+    NiStreamSaveBinary(*stream, this->numPose);
     for (j = 0; j < this->numPose; j++) {
         poseBase = (char*)this->poseA;
-        poseStream = stream->oStr;
-        countValue = 4;
         poseEntry = (Struct_1410c2af0_poseEntry*)*(char**)(poseBase + 8 * j);
         recordCount = poseEntry->recordCount;
-        result = (((int (*)(void*, int*, int, int*, int))poseStream->_writeFn))(poseStream, &recordCount, 4, &countValue, 1);
-        *(int*)&poseStream->_absoluteCurrentPos += (int)result;
+        NiStreamSaveBinary(*stream, recordCount);
         for (k = 0; k < (unsigned int)poseEntry->recordCount; k++)
             result = sub_141094d30(stream, (char*)poseEntry->transforms + 0x30 * k);
     }

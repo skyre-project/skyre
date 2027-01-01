@@ -5,7 +5,7 @@
 
 extern "C" void hkArray_dtor_77ce0(hkpStiffSpringChainData* self);  // 140b77ce0
 
-extern "C" hkpStiffSpringChainData* sub_140b78310(hkpStiffSpringChainData* self, unsigned flags) {
+extern "C" hkpStiffSpringChainData* sub_140b78310(hkpStiffSpringChainData* self, unsigned flags) throw(...) {
     hkArray_dtor_77ce0(self);  // ~hkArray<hkpStiffSpringChainData::ConstraintInfo, hkContainerHeapAllocator>
     havok::FinishDelete(self, flags, 0x50);
     return self;

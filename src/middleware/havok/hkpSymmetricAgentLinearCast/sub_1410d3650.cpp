@@ -6,7 +6,7 @@
 
 extern "C" char DAT_141a95f60[];  // vtable of hkpHeightFieldAgent
 
-extern "C" hkpHeightFieldAgent* sub_1410d3650(hkpHeightFieldAgent* self, unsigned int flags) {
+extern "C" hkpHeightFieldAgent* sub_1410d3650(hkpHeightFieldAgent* self, unsigned flags) throw(...) {
     havok::SetVtbl(self, hkpHeightFieldAgent_vftable);
     havok::FreeArray<2>(self->contactPointId);
     havok::DestroyBase(self);

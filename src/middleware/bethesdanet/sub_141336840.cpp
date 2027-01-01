@@ -1,20 +1,26 @@
 // name: std::function::~function_141336840  // src: GUESS (confidence: high) (destroys the stored callable through its slot 4 and clears the pointer)
-// sub_141336840: if self->+0x38 is non-null, call its vfunc[+0x20](obj, obj != self) and clear the slot.
-
+// sub_141336840: destroys the callable that the function object holds: in its own buffer it stays where it is, else it is freed.
 namespace {
-// Struct_141336840_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141336840_self {
-    unsigned char _pad_0[0x38];
-    char* callable;  // 38  src: GUESS (medium)
+
+struct Callable {
+    virtual void Copy();
+    virtual void Move();
+    virtual void Call();
+    virtual void TargetType();
+    virtual void Delete(bool freeMemory);  // slot 4
 };
-static_assert(sizeof(Struct_141336840_self) == 0x40, "Struct_141336840_self layout");
-}
-extern "C" long long sub_141336840(Struct_141336840_self* self) {
-    char* p = self->callable;
-    long long r;
-    if (p) {
-        r = (*(long long (**)(void*, bool))(*(char**)p + 0x20))(p, p != (char*)self);
-        self->callable = 0;
+
+struct Function {
+    unsigned char buffer[0x38];  // 00  room for a small callable
+    Callable* callable;          // 38
+};
+
+}  // namespace
+
+extern "C" void sub_141336840(Function* self) {
+    Callable* callable = self->callable;
+    if (callable) {
+        callable->Delete(callable != (Callable*)self);
+        self->callable = nullptr;
     }
-    return r;
 }

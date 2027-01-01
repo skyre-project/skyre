@@ -1,15 +1,7 @@
 // name: bnet::OwnedPointer::~OwnedPointer_141319940  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// Reset a callback slot: invoke self[1](self[0]) if set, then clear self[0]; returns the callback result.
-extern "C" unsigned long long sub_141319940(unsigned long long* self /* src: GUESS (high) */) noexcept {
-    unsigned long long r;
-    {
-        r = self[1];
-        if (r) {
-            r = ((unsigned long long (*)(unsigned long long))r)(self[0]);
-            self[0] = 0;
-        } else {
-            self[0] = 0;
-        }
-    }
-    return r;
+// sub_141319940: an owned pointer lets go: its deleter gets the object, and the pointer to it is cleared.
+#include "bnet_containers.h"
+
+extern "C" void sub_141319940(bnet::OwnedPointer* self) noexcept {
+    self->Reset();
 }

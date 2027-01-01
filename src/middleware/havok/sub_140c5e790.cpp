@@ -6,7 +6,7 @@
 
 extern "C" char DAT_141a173a0[];  // vtable of hkDataRefCounted
 
-extern "C" hkDataObjectImpl* sub_140c5e790(hkDataObjectImpl* self, unsigned int flags) {
+extern "C" hkDataObjectImpl* sub_140c5e790(hkDataObjectImpl* self, unsigned flags) throw(...) {
     havok::SetVtbl(self, hkDataRefCounted_vftable);
     return havok::FreeDestroyed(self, flags);
 }

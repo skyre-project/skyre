@@ -3,7 +3,7 @@
 #include "types/hkpContactMgrFactory.h"
 #include "havok_object.h"
 
-extern "C" hkpContactMgrFactory* sub_140b5ca30(hkpContactMgrFactory* self, unsigned int flags) {
+extern "C" hkpContactMgrFactory* sub_140b5ca30(hkpContactMgrFactory* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

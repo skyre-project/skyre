@@ -23,6 +23,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <new>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <windows.h>
@@ -328,9 +329,8 @@ NiObject* BSLightingShaderProperty::CreateClone(NiCloningProcess* cloning__p /* 
 void BSLightingShaderProperty::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141518860);
     BSResourceNiBinaryStream* binStream = (BSResourceNiBinaryStream*)stream->iStr;  // src: GUESS (medium) (read through the stream's binary stream)
-    int readSize = 4;  // src: GUESS (medium) (in/out byte count for the read)
     unsigned int materialId;  // src: GUESS (medium) (id read from the stream, passed to CreateMaterial)
-    *(int*)&binStream->_absoluteCurrentPos += ((int (*)(char*, unsigned int*, unsigned int, int*, int))binStream->_readFn)((char*)binStream, &materialId, 4, &readSize, 1);  // src: GUESS (confidence: medium) (read off the code: class BSResourceNiBinaryStream)
+    NiStreamLoadBinary(*binStream, materialId);  // src: GUESS (confidence: medium) (read off the code: class BSResourceNiBinaryStream)
     BSLightingShaderMaterialBase* newMaterial = (BSLightingShaderMaterialBase*)BSLightingShaderMaterialBase_CreateOnScrapHeap(materialId);  // src: GUESS (medium) (result of CreateMaterial)
     this->SetMaterial(0, false);
     this->material = newMaterial;
@@ -348,9 +348,7 @@ void BSLightingShaderProperty::LoadBinary(NiStream* stream /* src: GUESS (high) 
         emissive->redGreen = color.rg;
         emissive->blue = color.b;
     }
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (low) (second read of the same binary stream)
-    readSize = 4;
-    *(int*)&binStream2->_absoluteCurrentPos += ((int (*)(char*, char*, unsigned int, int*, int))binStream2->_readFn)((char*)binStream2, (char*)&this->emissiveMult, 4, &readSize, 1);
+    NiStreamLoadBinary(*stream, this->emissiveMult);
     return (void)(((__int64 (*)(char*, char*))(*(BSLightingShaderMaterialBase_vtbl**)newMaterial)->LoadBinary)((char*)newMaterial, (char*)stream));
 }
 
@@ -420,10 +418,7 @@ void BSLightingShaderProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB
     SKD_FN(141518bd0);
     BSShaderMaterial* material = this->material;  // src: GUESS (medium)
     int value = ((int (*)(void*))(*(BSShaderMaterial_vtbl**)material)->GetFeature)(material);  // src: GUESS (low)
-    int elemSize = 4;  // src: GUESS (low)
-    NiBinaryStream* sink = kStream->oStr;  // src: GUESS (medium)
-    int written = (*(int (**)(void*, void*, int, void*, int))(&sink->_writeFn))(sink, &value, 4, &elemSize, 1);  // src: GUESS (low)
-    *(int*)&sink->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*kStream, value);
     this->BSShaderProperty::SaveBinary(kStream);
     kStream->SaveLinkID((NiObject*)(((Struct_141518b80_mat*)this->material)->textureSet));
     NiColor* emissiveColor = this->emissiveColor;  // src: GUESS (medium)
@@ -431,26 +426,14 @@ void BSLightingShaderProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB
         NiColor_SaveBinary(emissiveColor, kStream);
     } else {
         // no emissive color: write three zero ints as placeholder
-        NiBinaryStream* sink2 = kStream->oStr;  // src: GUESS (medium)
         value = 0;
-        elemSize = 4;
-        int written2 = (*(int (**)(void*, void*, int, void*, int))(&sink2->_writeFn))(sink2, &value, 4, &elemSize, 1);  // src: GUESS (low)
-        elemSize = 4;
-        *(int*)&sink2->_absoluteCurrentPos += written2;
-        NiBinaryStream* sink3 = kStream->oStr;  // src: GUESS (medium)
+        NiStreamSaveBinary(*kStream, value);  // src: GUESS (low)
         value = 0;
-        int written3 = (*(int (**)(void*, void*, int, void*, int))(&sink3->_writeFn))(sink3, &value, 4, &elemSize, 1);  // src: GUESS (low)
-        elemSize = 4;
-        *(int*)&sink3->_absoluteCurrentPos += written3;
-        NiBinaryStream* sink4 = kStream->oStr;  // src: GUESS (medium)
+        NiStreamSaveBinary(*kStream, value);  // src: GUESS (low)
         value = 0;
-        int written4 = (*(int (**)(void*, void*, int, void*, int))(&sink4->_writeFn))(sink4, &value, 4, &elemSize, 1);  // src: GUESS (low)
-        *(int*)&sink4->_absoluteCurrentPos += written4;
+        NiStreamSaveBinary(*kStream, value);
     }
-    NiBinaryStream* sink5 = kStream->oStr;  // src: GUESS (medium)
-    elemSize = 4;
-    int written5 = (*(int (**)(void*, void*, int, void*, int))(&sink5->_writeFn))(sink5, &this->emissiveMult, 4, &elemSize, 1);  // src: GUESS (low)
-    *(int*)&sink5->_absoluteCurrentPos += written5;
+    NiStreamSaveBinary(*kStream, this->emissiveMult);
     BSShaderMaterial* material2 = this->material;  // src: GUESS (medium)
     return (void)((*(long long (**)(void*, void*))(*(char**)material2 + 0x60))(material2, kStream));
 }

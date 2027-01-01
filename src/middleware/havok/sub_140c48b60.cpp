@@ -5,7 +5,7 @@
 
 extern "C" void hkxMaterialShader_dtor_47d30(hkxMaterialShader* self);  // 140c47d30: the destructor proper
 
-extern "C" hkxMaterialShader* sub_140c48b60(hkxMaterialShader* self, unsigned int flags) {
+extern "C" hkxMaterialShader* sub_140c48b60(hkxMaterialShader* self, unsigned flags) throw(...) {
     hkxMaterialShader_dtor_47d30(self);
     return havok::FreeDestroyed(self, flags);
 }

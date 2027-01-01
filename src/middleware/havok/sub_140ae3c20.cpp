@@ -3,7 +3,7 @@
 #include "types/hkbGetWorldFromModelModifierInternalState.h"
 #include "havok_object.h"
 
-extern "C" hkbGetWorldFromModelModifierInternalState* sub_140ae3c20(hkbGetWorldFromModelModifierInternalState* self, unsigned int flags) {
+extern "C" hkbGetWorldFromModelModifierInternalState* sub_140ae3c20(hkbGetWorldFromModelModifierInternalState* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

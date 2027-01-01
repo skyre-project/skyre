@@ -19,6 +19,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/BSStream.h"
@@ -349,19 +350,11 @@ void* bhkBlendCollisionObject::CreateClone(NiCloningProcess* cloning /* src: GUE
 
 // sub_14108ca40  name: bhkBlendCollisionObject::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // sub_14108ca40: call sub_14105cd60, then two indirect writes via *(a2+0x298) accumulating into +8; returns second result
-int bhkBlendCollisionObject::SaveBinary_14108ca40(NiStream* stream /* src: GUESS (high) */) {
+void bhkBlendCollisionObject::SaveBinary_14108ca40(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14108ca40);
     bhkCollisionObject_LoadBinary((char*)this, (char*)stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int byteCount = 4;  // src: GUESS (medium)
-    // the function pointer stored at +0x10 (_readFn) is called with the stream as first argument
-    int written = ((int (*)(char*, char*, int, int*, int))binStream->_readFn)((char*)binStream, (char*)&this->heirGain, 4, &byteCount, 1);  // src: GUESS (medium)
-    byteCount = 4;
-    binStream->_absoluteCurrentPos += written;
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (low)
-    int writtenSecond = ((int (*)(char*, char*, int, int*, int))binStream2->_readFn)((char*)binStream2, (char*)&this->velGain, 4, &byteCount, 1);  // src: GUESS (medium)
-    binStream2->_absoluteCurrentPos += writtenSecond;
-    return writtenSecond;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, this->heirGain);  // src: GUESS (medium)
+    NiStreamLoadBinary(*stream, this->velGain);
 }
 
 // sub_14108cad0  name: bhkBlendCollisionObject::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 103 of 107 other functions with a known name in this slot have it)
@@ -383,18 +376,11 @@ unsigned int bhkBlendCollisionObject::LinkObject(BSStream* initArg /* src: GUESS
 
 // sub_14108cb40  name: bhkBlendCollisionObject::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
 // sub_14108cb40: calls sub_14105cd90, then two vtable+0x18 writes into a2->0x2A0 object, accumulating counts at +8.
-int bhkBlendCollisionObject::Save(NiStream* ctx /* src: GUESS (low) */) {
+void bhkBlendCollisionObject::Save(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(14108cb40);
     bhkCollisionObject_SaveBinary((char*)this, (char*)ctx);
-    NiBinaryStream* stream = ctx->oStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (low)
-    int written = (((int (*)(void*, void*, int, int*, int))stream->_writeFn))(stream, &this->heirGain, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&stream->_absoluteCurrentPos += written;
-    NiBinaryStream* stream2 = ctx->oStr;  // src: GUESS (medium)
-    int written2 = (((int (*)(void*, void*, int, int*, int))stream2->_writeFn))(stream2, &this->velGain, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&stream2->_absoluteCurrentPos += written2;
-    return written2;  // src: GUESS (low)
+    NiStreamSaveBinary(*ctx, this->heirGain);  // src: GUESS (medium)
+    NiStreamSaveBinary(*ctx, this->velGain);
 }
 
 // sub_14108cbd0  name: bhkBlendCollisionObject::IsEqual  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1c of NiObject; 169 of 171 other sourced functions in this slot have the name)

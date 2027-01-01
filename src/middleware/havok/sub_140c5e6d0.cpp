@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140c5e6d0_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -18,12 +19,10 @@ static_assert(sizeof(Struct_140c5e6d0_v) == 0x10, "Struct_140c5e6d0_v layout");
 
 extern "C" char DAT_141a17680[];
 extern "C" char DAT_141a173a0[];
-extern "C" unsigned long DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" void hkDataObjectDict_selfDestruct(void*);  // 140c62ae0
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_140c5e6d0(hkDataObjectDict* self, char deleteFlags /* src: GUESS (high) */) {
+extern "C" void* sub_140c5e6d0(hkDataObjectDict* self, unsigned deleteFlags /* src: GUESS (high) */) throw(...) {
     (*(void**)self) = hkDataObjectDict_vftable;
     hkDataObjectDict_selfDestruct(self);
     Struct_140c5e6d0_v* v = (Struct_140c5e6d0_v*)self->dataClass;
@@ -33,20 +32,6 @@ extern "C" void* sub_140c5e6d0(hkDataObjectDict* self, char deleteFlags /* src: 
     }
     self->dataClass = 0;
     (*(void**)self) = hkDataRefCounted_vftable;
-    if ((deleteFlags & 1) == 0)
-        return self;
-    if ((deleteFlags & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(self, 0x28);
-        return self;
-    }
-    unsigned short w = self->memSize;
-    unsigned int blockBytes;
-    if (w == 0xFFFF)
-        blockBytes = 0x28;
-    else
-        blockBytes = w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, blockBytes);
+    havok::FinishDelete(self, deleteFlags, 0x28);
     return self;
 }

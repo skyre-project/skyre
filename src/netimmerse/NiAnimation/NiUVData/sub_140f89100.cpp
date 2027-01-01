@@ -1,5 +1,6 @@
 // name: NiUVData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // sub_140f89100: deserializes four typed buffer slots from a NiStream
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include <stddef.h>
 #include "types/NiStream.h"
@@ -35,9 +36,8 @@ extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) 
 
     NiObject_LoadBinary();
 
-    NiBinaryStream* s = ctx->iStr;
     elemSize = 4;
-    s->_absoluteCurrentPos += ((int (*)(Stream*, void*, uint32_t, int*, int))s->_readFn)((Stream*)s, &count, 4, &elemSize, 1);
+    NiStreamLoadBinary(*ctx, count);
     if (count > 0) {
         Stream* secondStream = (Stream*)ctx->iStr;
         elemSize = 4;
@@ -67,9 +67,8 @@ extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) 
         }
     }
 
-    s = ctx->iStr;
     elemSize = 4;
-    s->_absoluteCurrentPos += ((int (*)(Stream*, void*, uint32_t, int*, int))s->_readFn)((Stream*)s, &count, 4, &elemSize, 1);
+    NiStreamLoadBinary(*ctx, count);
     if (count > 0) {
         Stream* secondStream = (Stream*)ctx->iStr;
         elemSize = 4;
@@ -99,9 +98,8 @@ extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) 
         }
     }
 
-    s = ctx->iStr;
     elemSize = 4;
-    s->_absoluteCurrentPos += ((int (*)(Stream*, void*, uint32_t, int*, int))s->_readFn)((Stream*)s, &count, 4, &elemSize, 1);
+    NiStreamLoadBinary(*ctx, count);
     if (count > 0) {
         Stream* secondStream = (Stream*)ctx->iStr;
         elemSize = 4;
@@ -130,9 +128,8 @@ extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) 
         }
     }
 
-    s = ctx->iStr;
     elemSize = 4;
-    s->_absoluteCurrentPos += ((int (*)(Stream*, void*, uint32_t, int*, int))s->_readFn)((Stream*)s, &count, 4, &elemSize, 1);
+    NiStreamLoadBinary(*ctx, count);
     if (count > 0) {
         Stream* secondStream = (Stream*)ctx->iStr;
         elemSize = 4;

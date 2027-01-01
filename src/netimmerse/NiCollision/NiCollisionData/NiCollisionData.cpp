@@ -5,6 +5,7 @@
 #include "types/NiOBBRoot.h"
 #include "types/NiBoundingVolume.h"
 #include "types/MemoryManager.h"
+#include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiCollisionData.h"
 #include "types/NiCollisionObject.h"
@@ -167,32 +168,20 @@ static_assert(sizeof(Struct_140f24380_node) == 0x48, "Struct_140f24380_node layo
 void NiCollisionData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f233d0);
     char hasObject;  // src: GUESS (medium) flag byte read from the stream
-    int readSize;  // src: GUESS (medium) element size passed to the stream read
     int value;  // src: GUESS (medium) first int read from the stream
     NiBinaryStream* iStrData;  // src: GUESS (medium) stream buffer pointer
-    NiBinaryStream* iStrData2;  // src: GUESS (medium) stream buffer pointer
-    NiBinaryStream* iStrData3;  // src: GUESS (medium) stream buffer pointer
     int readCount;  // src: GUESS (medium) bytes read by the first call
-    int readBytes;  // src: GUESS (medium) bytes read by the second call
     long long result;  // src: GUESS (medium) return of the last read
     void* obj;  // src: GUESS (medium) object fetched when the flag is set
 
     NiCollisionObject_LoadBinary(0, stream);
     iStrData = stream->iStr;
-    readSize = 4;
     readCount = (*(const NiBinaryStream_vtbl**)iStrData)->__vecDelDtor ? 0 : 0;
-    readCount = (((int (*)(void*, void*, int, void*, int))iStrData->_readFn))(iStrData, &value, 4, &readSize, 1);
-    readSize = 4;
-    *(int*)&iStrData->_absoluteCurrentPos += readCount;
+    NiStreamLoadBinary(*stream, value);
     this->propagationMode = value;
-    iStrData2 = stream->iStr;
-    readBytes = (((int (*)(void*, void*, int, void*, int))iStrData2->_readFn))(iStrData2, &value, 4, &readSize, 1);
-    readSize = 1;
-    *(int*)&iStrData2->_absoluteCurrentPos += readBytes;
+    NiStreamLoadBinary(*stream, value);
     this->collisionMode = value;
-    iStrData3 = stream->iStr;
-    result = (((long long (*)(void*, void*, int, void*, int))iStrData3->_readFn))(iStrData3, &hasObject, 1, &readSize, 1);
-    *(int*)&iStrData3->_absoluteCurrentPos += (int)result;
+    NiStreamLoadBinary(*stream, hasObject);
     if (hasObject) {
         obj = (void*)NiBoundingVolume_CreateFromStream(stream);
         this->modelABV = obj;
@@ -214,27 +203,20 @@ void NiCollisionData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f234e0);
     this->NiCollisionObject::SaveBinary(stream);
     // oStr is the binary output stream; its vtable slot 0x18 is the write call
-    NiBinaryStream* ostr = stream->oStr;  // src: GUESS (medium)
     int dataSize = 4;  // src: GUESS (medium)
-    int written = (*(int (**)(void*, void*, int, int*, int))(&ostr->_writeFn))(ostr, &this->propagationMode, 4, &dataSize, 1);  // src: GUESS (medium)
+    NiStreamSaveBinary(*stream, this->propagationMode);  // src: GUESS (medium)
     dataSize = 4;
-    *(int*)&ostr->_absoluteCurrentPos += written;
-    NiBinaryStream* ostr2 = stream->oStr;  // src: GUESS (medium)
-    int written2 = (*(int (**)(void*, void*, int, int*, int))(&ostr2->_writeFn))(ostr2, &this->collisionMode, 4, &dataSize, 1);  // src: GUESS (medium)
-    int sizeOne = 1;  // src: GUESS (low)
-    *(int*)&ostr2->_absoluteCurrentPos += written2;
-    NiBinaryStream* ostr3 = stream->oStr;  // src: GUESS (medium)
+    NiStreamSaveBinary(*stream, this->collisionMode);  // src: GUESS (medium)
     if (this->modelABV) {
         // unk38 is an optional child: write a presence flag, then let the child save itself
         *(unsigned char*)&dataSize = 1;
-        *(int*)&ostr3->_absoluteCurrentPos += (*(int (**)(void*, void*, int, int*, int))(&ostr3->_writeFn))(ostr3, &dataSize, 1, &sizeOne, 1);
+        NiStreamSaveBinary(*stream, (const unsigned char*)(&dataSize), 1);
         NiBoundingVolume* unk38Obj = (NiBoundingVolume*)this->modelABV;  // src: GUESS (medium)
         return (void)((*(int (**)(void*, void*))(*(char**)unk38Obj + 8))(unk38Obj, stream));
     }
     // no child: write a zero flag
     *(unsigned char*)&dataSize = 0;
-    int result = (*(int (**)(void*, void*, int, int*, int))(&ostr3->_writeFn))(ostr3, &dataSize, 1, &sizeOne, 1);  // src: GUESS (medium)
-    *(int*)&ostr3->_absoluteCurrentPos += result;
+    NiStreamSaveBinary(*stream, (const unsigned char*)(&dataSize), 1);
     return;
 }
 

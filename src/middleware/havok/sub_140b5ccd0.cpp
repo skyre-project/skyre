@@ -5,7 +5,7 @@
 
 extern "C" void hkpWorld_dtor_5b5e0(hkpWorld* self);  // 140b5b5e0
 
-extern "C" hkpWorld* sub_140b5ccd0(hkpWorld* self, unsigned flags) {
+extern "C" hkpWorld* sub_140b5ccd0(hkpWorld* self, unsigned flags) throw(...) {
     hkpWorld_dtor_5b5e0(self);  // ~hkpWorld
     havok::FinishDelete(self, flags, 0x430);
     return self;

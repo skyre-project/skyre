@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <windows.h>
@@ -35,9 +36,7 @@ typedef int (*StreamFn)(void*, void*, int, void*, int);
 extern "C" unsigned int sub_141094580(NiStream* self, Struct_141094580_arr* arr /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_HAVOK_SYSTEM);  // src: GUESS (medium)
     int count = 0;  // src: GUESS (medium)
-    int readSize = 4;  // src: GUESS (medium)
-    NiBinaryStream* obj = self->iStr;  // src: GUESS (medium)
-    *(int*)&obj->_absoluteCurrentPos += ((StreamFn)obj->_readFn)(obj, &count, 4, &readSize, 1);
+    NiStreamLoadBinary(*self, count);
     arr->count = 0;
     int allocFlags = arr->allocFlags;  // src: GUESS (medium)
     if (allocFlags >= 0) {

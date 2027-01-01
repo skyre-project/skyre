@@ -3,7 +3,7 @@
 #include "types/hkbSimulationControlCommand.h"
 #include "havok_object.h"
 
-extern "C" hkbSimulationControlCommand* sub_1410d2170(hkbSimulationControlCommand* self, unsigned int flags) {
+extern "C" hkbSimulationControlCommand* sub_1410d2170(hkbSimulationControlCommand* self, unsigned flags) throw(...) {
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -5,29 +5,14 @@
 #include "types/hkSocket__WriterAdapter.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 extern "C" char DAT_141820b98[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_140ab8660(hkSocket__WriterAdapter* self, unsigned char flags) {
+extern "C" void* sub_140ab8660(hkSocket__WriterAdapter* self, unsigned flags) throw(...) {
     hkSocket__WriterAdapter* p = self;
     *(char**)p = hkBaseObject_vftable;
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x18);
-        return self;
-    }
-    unsigned short sz = p->memSizeAndFlags;
-    unsigned int blockSize;
-    if (sz == 0xFFFF)
-        blockSize = 0x18;
-    else
-        blockSize = sz;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, blockSize);
+    havok::FinishDelete(self, flags, 0x18);
     return self;
 }

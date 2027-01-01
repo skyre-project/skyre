@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140ae3cb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,14 +23,12 @@ static_assert(sizeof(Struct_140ae3cb0_self) == 0x60, "Struct_140ae3cb0_self layo
 struct Obj;
 
 extern "C" char DAT_1420bce08[];
-extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
-extern "C" void crt_global_delete(Obj*);  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" Obj* sub_140ae3cb0(Obj* self, unsigned char flags) {
+extern "C" Obj* sub_140ae3cb0(Obj* self, unsigned flags) throw(...) {
     int capacity = ((Struct_140ae3cb0_self*)self)->capacityAndFlags;
     ((Struct_140ae3cb0_self*)self)->entryCount = 0;
     if (capacity >= 0) {
@@ -40,20 +39,6 @@ extern "C" Obj* sub_140ae3cb0(Obj* self, unsigned char flags) {
     ((Struct_140ae3cb0_self*)self)->capacityAndFlags = 0x80000000u;
     hkStringPtr_dtor(((Struct_140ae3cb0_self*)self)->name);
     hkbNode_dtor_d1a70(self);
-    if ((flags & 1) == 0)
-        return self;
-    if ((flags & 4) != 0) {
-        crt_global_delete(self);
-        return self;
-    }
-    unsigned short w = ((Struct_140ae3cb0_self*)self)->memSize;
-    unsigned allocSize;
-    if (w == 0xFFFF)
-        allocSize = 0x60;
-    else
-        allocSize = w;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* h = tls->heap;
-    h->blockFree(self, allocSize);
+    havok::FinishDelete(self, flags, 0x60);
     return self;
 }

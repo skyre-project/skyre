@@ -6,6 +6,7 @@
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
 #include "types/Struct_140637950.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/BGSLoadGameBuffer.h"
 #include <stdint.h>
@@ -61,14 +62,7 @@ void BGSLoadGameBuffer::Load(NiBinaryStream* stream /* src: GUESS (low) */) {
     AutoMemContext scope(MC_GAME_SAVELOAD);  // src: GUESS (medium) -- RAII restore of the TLS allocation tag
     this->bufferSize = count;
     BGSSaveLoadScrapBuffer_AllocateBuffer((char*)&this->buffer, count);
-    unsigned int ioCount = 1;  // src: GUESS (low) -- in/out count passed by pointer to the stream read
-    int readBytes = (((int (*)(char*, void*, unsigned int, unsigned int*, unsigned int))stream->_readFn))(
-        (char*)stream,
-        this->buffer,
-        this->bufferSize,
-        &ioCount,
-        1);  // src: GUESS (low) -- byte count returned by the stream read
-    stream->_absoluteCurrentPos += readBytes;
+    NiStreamLoadBinary(*stream, (unsigned char*)this->buffer, this->bufferSize);
 }
 
 // sub_140637950  name: BGSLoadGameBuffer::Load  // src: LE_MAP (?Load@BGSLoadGameBuffer@@QAEXPAVBGSSaveLoadFile@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -8,6 +8,7 @@
 #include "types/NiPSysTurbulenceFieldModifier.h"
 #include <intrin.h>
 #include <string.h>
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiPSysFieldModifier.h"
@@ -135,10 +136,7 @@ void NiPSysTurbulenceFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (h
     SKD_FN(140fbb110);
     this->NiPSysFieldModifier::LoadBinary(stream);
     // Binary stream vtable is called directly; its type is not in the shown headers.
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (low)
-    int result = ((int (*)(char*, char*, int, int*, int))binStream->_readFn)((char*)binStream, (char*)&this->frequency, 4, &size, 1);  // src: GUESS (low)
-    binStream->_absoluteCurrentPos += result;
+    NiStreamLoadBinary(*stream, this->frequency);
     float freq = this->frequency;  // src: GUESS (high)
     float updateTime;  // src: GUESS (medium)
     if (freq >= 0.0001f)
@@ -150,14 +148,10 @@ void NiPSysTurbulenceFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (h
 }
 
 // sub_140fbb1c0  name: NiPSysTurbulenceFieldModifier::SaveBinary  // src: FO4_PDB (order: between 140fbb110 and 140fbb220; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 62, here 79)
-int NiPSysTurbulenceFieldModifier::LoadBinary_140fbb1c0(NiStream* stream /* src: GUESS (high) */) {
+void NiPSysTurbulenceFieldModifier::LoadBinary_140fbb1c0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fbb1c0);
     this->NiPSysFieldModifier::SaveBinary(stream);
-    NiBinaryStream* binStream = stream->oStr;  // src: GUESS (medium) (raw oStr stream object)
-    int bytesRequested = 4;  // src: GUESS (low) (size passed to the read call)
-    int bytesRead = ((int (*)(void*, void*, int, int*, int))binStream->_writeFn)(binStream, &this->frequency, 4, &bytesRequested, 1);  // src: GUESS (medium)
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
-    return bytesRead;  // src: GUESS (low)
+    NiStreamSaveBinary(*stream, this->frequency);
 }
 
 // sub_140fbb220  name: NiPSysTurbulenceFieldModifier::IsEqual  // src: FO4_PDB (NiPSysTurbulenceFieldModifier::IsEqual, vttail_end sim 0.71)

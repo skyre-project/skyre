@@ -5,7 +5,7 @@
 
 extern "C" void hkbBehaviorGraph_GlobalTransitionData_dtor_cc7e0(hkbBehaviorGraph__GlobalTransitionData* self);  // 140acc7e0
 
-extern "C" hkbBehaviorGraph__GlobalTransitionData* sub_140ad1bf0(hkbBehaviorGraph__GlobalTransitionData* self, unsigned flags) {
+extern "C" hkbBehaviorGraph__GlobalTransitionData* sub_140ad1bf0(hkbBehaviorGraph__GlobalTransitionData* self, unsigned flags) throw(...) {
     hkbBehaviorGraph_GlobalTransitionData_dtor_cc7e0(self);  // ~GlobalTransitionData
     havok::FinishDelete(self, flags, 0x60);
     return self;

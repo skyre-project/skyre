@@ -5,7 +5,7 @@
 
 extern "C" void hkpConvexVerticesShape_dtor_3ab10(hkCharControllerShape* self);  // 140c3ab10: hkpConvexVerticesShape::~hkpConvexVerticesShape
 
-extern "C" hkCharControllerShape* sub_1410c9210(hkCharControllerShape* self, unsigned int flags) {
+extern "C" hkCharControllerShape* sub_1410c9210(hkCharControllerShape* self, unsigned flags) noexcept {
     hkpConvexVerticesShape_dtor_3ab10(self);
     return havok::FreeDestroyed(self, flags);
 }

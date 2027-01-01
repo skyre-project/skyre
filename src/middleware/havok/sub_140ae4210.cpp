@@ -5,7 +5,7 @@
 
 extern "C" void hkbManualSelectorGenerator_dtor_033d0(hkbManualSelectorGenerator* self);  // 140b033d0: hkbManualSelectorGenerator::~hkbManualSelectorGenerator
 
-extern "C" hkbManualSelectorGenerator* sub_140ae4210(hkbManualSelectorGenerator* self, unsigned int flags) {
+extern "C" hkbManualSelectorGenerator* sub_140ae4210(hkbManualSelectorGenerator* self, unsigned flags) throw(...) {
     hkbManualSelectorGenerator_dtor_033d0(self);
     return havok::FreeDestroyed(self, flags);
 }

@@ -3,7 +3,7 @@
 #include "types/hkbRealVariableSequencedData.h"
 #include "havok_object.h"
 
-extern "C" hkbRealVariableSequencedData* sub_140ae4de0(hkbRealVariableSequencedData* self, unsigned int flags) {
+extern "C" hkbRealVariableSequencedData* sub_140ae4de0(hkbRealVariableSequencedData* self, unsigned flags) throw(...) {
     havok::FreeArray<8>(self->samples);
     havok::DestroyBase(self);
     return havok::FreeDestroyed(self, flags);

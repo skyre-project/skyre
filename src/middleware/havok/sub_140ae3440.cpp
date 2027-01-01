@@ -5,6 +5,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
+#include "havok_b_delete.h"
 
 namespace {
 // Struct_140ae3440_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -17,11 +18,9 @@ static_assert(sizeof(Struct_140ae3440_vt) == 0x28, "Struct_140ae3440_vt layout")
 
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
-extern "C" unsigned int DAT_14325a844;
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" hkbEventsFromRangeModifierInternalState* sub_140ae3440(hkbEventsFromRangeModifierInternalState* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+extern "C" hkbEventsFromRangeModifierInternalState* sub_140ae3440(hkbEventsFromRangeModifierInternalState* self /* src: GUESS (high) */, unsigned deleteFlags /* src: GUESS (high) */) throw(...) {
     int capacity = self->wasActiveInPreviousFrame.capacityAndFlags;
     self->wasActiveInPreviousFrame.size = 0;
     if (capacity >= 0) {
@@ -32,16 +31,6 @@ extern "C" hkbEventsFromRangeModifierInternalState* sub_140ae3440(hkbEventsFromR
     self->wasActiveInPreviousFrame.data = 0;
     self->wasActiveInPreviousFrame.capacityAndFlags = 0x80000000u;
     *(void**)self = hkBaseObject_vftable;
-    if ((deleteFlags & 1) == 0)
-        return self;
-    if ((deleteFlags & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(self, 0x20);
-        return self;
-    }
-    unsigned short memSize = self->memSizeAndFlags;
-    unsigned int allocSize = (memSize == 0xFFFF) ? 0x20u : (unsigned int)memSize;
-    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj2 = tls->heap;
-    obj2->blockFree(self, allocSize);
+    havok::FinishDelete(self, deleteFlags, 0x20);
     return self;
 }

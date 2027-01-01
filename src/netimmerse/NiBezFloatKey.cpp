@@ -1,6 +1,7 @@
 // NiBezFloatKey: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBezFloatKey.h
 #include "types/NiBezFloatKey.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
@@ -98,14 +99,8 @@ void* NiBezFloatKey::CreateFromStream(NiStream* self, unsigned int count /* src:
         char* q = (char*)&elements->outTangent;  // src: GUESS (low) points at element field, offset by -0xc in calls
         do {
             NiFloatKey_LoadBinary(q - 0xc, self);
-            NiBinaryStream* o = self->iStr;  // src: GUESS (low) stream object used for both writes
-            int tmp = 4;  // src: GUESS (low) byte count in/out for the stream call
-            int r = (((StreamFn)o->_readFn))(o, q - 4, 4, &tmp, 1);  // src: GUESS (low) bytes written
-            *(int*)&o->_absoluteCurrentPos += r;
-            o = self->iStr;
-            tmp = 4;
-            r = (((StreamFn)o->_readFn))(o, q, 4, &tmp, 1);
-            *(int*)&o->_absoluteCurrentPos += r;
+            NiStreamLoadBinary(*self, (unsigned int*)(q - 4), 1);
+            NiStreamLoadBinary(*self, (unsigned int*)q, 1);
             q += 0x10;
             remaining--;
         } while (remaining);
@@ -115,21 +110,12 @@ void* NiBezFloatKey::CreateFromStream(NiStream* self, unsigned int count /* src:
 
 // sub_140f8dc70  name: NiBezFloatKey::LoadBinary  // src: FO4_PDB (?LoadBinary@NiBezFloatKey@@IEAAXAEAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 3.2)
 // sub_140f8dc70: calls sub_140f6eb80, then two vtable+0x10 writes into a2->+0x298 object's counter at +8.
-int NiBezFloatKey::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
+void NiBezFloatKey::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f8dc70);
     char* buffer /* src: GUESS (low) */ = (char*)this;
-    int size;  // src: GUESS (low)
     ((void (*)(char* a1, NiStream* a2))NiFloatKey_LoadBinary)(buffer, stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    size = 4;
-    int written = (*(int (**)(void*, ...))(&binStream->_readFn))(binStream, buffer + 8, 4, &size, 1);  // src: GUESS (low)
-    size = 4;
-    // bump the stream's running byte counter (+8) by the bytes just written
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium)
-    int written2 = (*(int (**)(void*, ...))(&binStream2->_readFn))(binStream2, buffer + 0xC, 4, &size, 1);  // src: GUESS (low)
-    *(int*)&binStream2->_absoluteCurrentPos += written2;
-    return written2;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, (unsigned int*)(buffer + 8), 1);  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, (unsigned int*)(buffer + 0xC), 1);
 }
 
 // sub_140f8dd00  name: NiBezFloatKey::SaveToStream  // src: LE_MAP (?SaveToStream@NiBezFloatKey@@KAXAAVNiStream@@PAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

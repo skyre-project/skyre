@@ -5,7 +5,7 @@
 
 extern "C" void hkStdioStreamWriter_dtor_ad1c0(hkStdioStreamWriter* self);  // 140aad1c0
 
-extern "C" hkStdioStreamWriter* sub_140aad2f0(hkStdioStreamWriter* self, unsigned flags) {
+extern "C" hkStdioStreamWriter* sub_140aad2f0(hkStdioStreamWriter* self, unsigned flags) throw(...) {
     hkStdioStreamWriter_dtor_ad1c0(self);  // ~hkStdioStreamWriter
     havok::FinishDelete(self, flags, 0x20);
     return self;

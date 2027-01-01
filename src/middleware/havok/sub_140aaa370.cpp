@@ -5,7 +5,7 @@
 
 extern "C" void hkStringPtr_dtor(void* stringPtr);  // 140aa77d0: ~hkStringPtr
 
-extern "C" hkLocalFrameGroup* sub_140aaa370(hkLocalFrameGroup* self, unsigned flags) {
+extern "C" hkLocalFrameGroup* sub_140aaa370(hkLocalFrameGroup* self, unsigned flags) throw(...) {
     hkStringPtr_dtor(&self->name);
     havok::ResetToBaseObject(self);
     havok::FinishDelete(self, flags, 0x18);

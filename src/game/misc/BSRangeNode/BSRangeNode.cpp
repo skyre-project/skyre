@@ -2,6 +2,7 @@
 // Layout: types/BSRangeNode.h
 #include "types/MemoryManager.h"
 #include "types/BSRangeNode.h"
+#include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiNode.h"
 #include "types/NiStream.h"
@@ -61,21 +62,12 @@ unsigned char BSRangeNode::CopyMembers(BSRangeNode* node /* src: GUESS (medium) 
 unsigned int BSRangeNode::LoadBinary_140fdd4d0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fdd4d0);
     unsigned char cval /* name src: FO4_PDB */;  // name was: readByte (GUESS medium)
-    int readCount;  // src: GUESS (medium)
     this->NiNode::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low)
-    readCount = 1;
-    int bytesRead = ((int (*)(void*, unsigned char*, int, int*, int))binStream->_readFn)(binStream, &cval, 1, &readCount, 1);  // src: GUESS (low)
-    readCount = 1;
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*stream, cval);  // src: GUESS (low)
     this->min = cval;
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (low)
-    int bytesRead2 = ((int (*)(void*, unsigned char*, int, int*, int))binStream2->_readFn)(binStream2, &cval, 1, &readCount, 1);  // src: GUESS (low)
-    readCount = 1;
-    *(int*)&binStream2->_absoluteCurrentPos += bytesRead2;
+    NiStreamLoadBinary(*stream, cval);  // src: GUESS (low)
     this->max = cval;
-    NiBinaryStream* binStream3 = stream->iStr;  // src: GUESS (low)
-    *(int*)&binStream3->_absoluteCurrentPos += ((int (*)(void*, unsigned char*, int, int*, int))binStream3->_readFn)(binStream3, &cval, 1, &readCount, 1);
+    NiStreamLoadBinary(*stream, cval);
     return (unsigned int)(unsigned char)(this->SetCurrent(cval));
 }
 
@@ -92,27 +84,16 @@ void BSRangeNode::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fdd5f0);
     NiStream* streamBytes = stream;  // src: GUESS (low)
     char flagByte;  // src: GUESS (medium)
-    int count;  // src: GUESS (medium)
-    int written;  // src: GUESS (medium)
     this->NiNode::SaveBinary(stream);
 
-    NiBinaryStream* counter = streamBytes->oStr;  // src: GUESS (medium)
     flagByte = ((char*)this)[0x12a];
-    count = 1;
-    written = (((int (*)(void*, char*, int, int*, int))counter->_writeFn))(counter, &flagByte, 1, &count, 1);
-    count = 1;
-    *(int*)&counter->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*streamBytes, flagByte);
 
-    counter = streamBytes->oStr;
     flagByte = ((char*)this)[0x12b];
-    written = (((int (*)(void*, char*, int, int*, int))counter->_writeFn))(counter, &flagByte, 1, &count, 1);
-    count = 1;
-    *(int*)&counter->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*streamBytes, flagByte);
 
-    counter = streamBytes->oStr;
     flagByte = ((char*)this)[0x129];
-    written = (((int (*)(void*, char*, int, int*, int))counter->_writeFn))(counter, &flagByte, 1, &count, 1);
-    *(int*)&counter->_absoluteCurrentPos += written;
+    NiStreamSaveBinary(*streamBytes, flagByte);
     return;  // src: GUESS (low)
 }
 
