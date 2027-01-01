@@ -1,5 +1,6 @@
 // NiPSysMeshUpdateModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysMeshUpdateModifier.h
+#include "ni_object_array.h"
 #include "mem_context.h"
 #include "types/Struct_140fa2320.h"
 #include "ni_stream_binary.h"
@@ -68,14 +69,7 @@ struct Opaque_140fa1eb0_entry;
 extern "C" unsigned NiStream_ReadMultipleLinkIDs(NiStream* self);  // 140ee51a0
 struct NiStream;
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
-extern "C" void NiTArray_NiPointer_NiTNewInterface_SetSize(char* self, unsigned int newCount);  // 1402d6180
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void ReleaseGlobalRefObject_b1d80(void);  // 1417b1d80
-extern "C" int DAT_14331c4e0;
-extern "C" void* DAT_14331c4d8;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
@@ -264,26 +258,18 @@ void NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src: GUE
             NiRefObject* obj = (NiRefObject*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
             if (obj)
                 _InterlockedIncrement(&obj->_refCount);
-            if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard > (int)*tlsSlot) {
-                crt_Init_thread_header(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-                if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard == -1) {
-                    NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp = 0;
-                    crt_atexit(ReleaseGlobalRefObject_b1d80);
-                    crt_Init_thread_footer(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-                }
-            }
             long long slotArray;  // src: GUESS (medium)
             if (index < this->meshes.freeIdx) {
                 slotArray = (long long)this->meshes.data;
-                if ((obj) == NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
-                    if (*(void**)(byteOffset + slotArray) != NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
+                if ((obj) == ni::EmptySlot()) {
+                    if (*(void**)(byteOffset + slotArray) != ni::EmptySlot())
                         --this->meshes.size;
-                } else if (*(void**)(byteOffset + slotArray) == NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
+                } else if (*(void**)(byteOffset + slotArray) == ni::EmptySlot()) {
                     ++this->meshes.size;
                 }
             } else {
                 this->meshes.freeIdx = index + 1;
-                if ((obj) != NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
+                if ((obj) != ni::EmptySlot())
                     ++this->meshes.size;
                 slotArray = (long long)this->meshes.data;
             }

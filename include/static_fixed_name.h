@@ -8,6 +8,7 @@ extern "C" void SKD_BY_ADDRESS(140eb1100)(void* string);                        
 
 struct StaticFixedName {
     char* data;
+    __forceinline StaticFixedName() : data(nullptr) {}  // starts empty, filled by the function
     __forceinline StaticFixedName(const char* text) { SKD_BY_ADDRESS(140eb0f90)(&data, text); }
     __forceinline ~StaticFixedName() { SKD_BY_ADDRESS(140eb1100)(&data); }
 };

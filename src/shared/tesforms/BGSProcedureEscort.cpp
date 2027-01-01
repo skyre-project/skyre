@@ -1,5 +1,6 @@
 // BGSProcedureEscort: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureEscort.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSProcessContext.h"
 #include "types/BGSPackageDataList.h"
@@ -18,7 +19,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/BGSPackageDataLocation.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/IProcedureTreeExecState.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingRequest.h"
@@ -162,19 +162,10 @@ extern "C" char DAT_1418cab40[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140465730_factoryArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140465730_factoryArg;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void StaticObject_AtExitDtor_8b5b0(void);  // 14178b5b0
 extern "C" char DAT_1431ec758[];
-extern "C" int DAT_1431ec768;
-extern "C" unsigned int DAT_14369a278;
-extern "C" void* DAT_1420b1368;
 extern "C" char DAT_1418cad40[];
 namespace {
 // Scoped BSFixedString-style temporary; destructor releases the string.
@@ -730,21 +721,7 @@ void BGSProcedureEscort::InitSDM() {
         char* escortName = (char*)BSFixedString_ctor_b0f90(&t.p, "Escort");  // src: GUESS (medium)
         BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_ProcedureTypeName, escortName);
     }
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (low)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (low)
-    int tlsValue = tlsBlock->initThreadEpoch;  // src: GUESS (low)
-    if (BGSProcedureEscort_InitSDM_guard > tlsValue) {
-        // guard lock: only the thread that sees -1 performs the registration
-        crt_Init_thread_header(&BGSProcedureEscort_InitSDM_guard);
-        if (BGSProcedureEscort_InitSDM_guard == -1) {
-            Opaque_140465730_factoryArg* factoryArg = (Opaque_140465730_factoryArg*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_7;  // src: GUESS (low)
-            ProcedureFactory::CreatorMap* factory = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (medium)
-            BSTScatterTable_InsertOrAssign_5c9f0((long long)factory, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_ProcedureTypeName, (long long*)&factoryArg);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_7 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_7;
-            crt_atexit(StaticObject_AtExitDtor_8b5b0);
-            crt_Init_thread_footer(&BGSProcedureEscort_InitSDM_guard);
-        }
-    }
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_7);
 }
 
 // sub_140465810  name: BGSProcedureEscort::ProcessHigh  // src: FO4_PDB (order: between 140465730 and 1404662f0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 4080, here 2776)

@@ -191,14 +191,6 @@ struct Struct_1406be2f0_ctrl {
 static_assert(sizeof(Struct_1406be2f0_ctrl) == 0x348, "Struct_1406be2f0_ctrl layout");
 }
 namespace {
-// Struct_1406be2f0_c340: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406be2f0_c340 {
-    unsigned char _pad_0[0x10];
-    char* unk10;  // 10
-};
-static_assert(sizeof(Struct_1406be2f0_c340) == 0x18, "Struct_1406be2f0_c340 layout");
-}
-namespace {
 // Struct_1406be2f0_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406be2f0_rb {
     unsigned char _pad_0[0x18];
@@ -262,10 +254,7 @@ extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b708
 extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
 extern "C" Pt* BSNavmesh_GetNormal(char* mesh, Pt* out, unsigned short tri);  // 1411e2320
 extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long self, unsigned short triIndex, float* query, float* outHeight);  // 1411e3a50
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
-extern "C" extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" extern float DAT_1417e2820;
 extern "C" extern float DAT_1417f4248;
 extern "C" extern float DAT_1417fde5c;
@@ -281,10 +270,6 @@ extern "C" extern float DAT_1420d1984;
 extern "C" extern unsigned int DAT_1420d1988;
 extern "C" extern Self* DAT_1431df208;
 extern "C" extern TES* DAT_1432303b8;
-extern "C" extern float DAT_1432432d4;
-extern "C" extern int DAT_1432432d8;
-extern "C" extern float DAT_1432432dc;
-extern "C" extern int DAT_1432432e0;
 extern "C" extern __m128 DAT_143337700;
 namespace {
 struct NavQueryGuard {
@@ -458,20 +443,8 @@ unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUE
     BSFadeNode* ownerObj = (BSFadeNode*)((void* (*)(char*))(*(Actor_vtbl**)this)->Get3D2)((char*)this);  // src: GUESS (low) (vtbl slot 0x70 result)
     BSFadeNode* ownerRes = (BSFadeNode*)(ownerObj ? ((void* (*)(void*))(*(BSFadeNode_vtbl**)ownerObj)->AsFadeNode)(ownerObj) : nullptr);  // src: GUESS (low) (vtbl slot 5 result)
 
-    if (Actor_SnapToNavmeshAndUpdateController_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Actor_SnapToNavmeshAndUpdateController_guard);
-        if (Actor_SnapToNavmeshAndUpdateController_guard == -1) {
-            Actor_SnapToNavmeshAndUpdateController_static_float = fVisibleNavmeshMoveDist_Actor * fVisibleNavmeshMoveDist_Actor;
-            crt_Init_thread_footer(&Actor_SnapToNavmeshAndUpdateController_guard);
-        }
-    }
-    if (Actor_SnapToNavmeshAndUpdateController_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&Actor_SnapToNavmeshAndUpdateController_guard_2);
-        if (Actor_SnapToNavmeshAndUpdateController_guard_2 == -1) {
-            Actor_SnapToNavmeshAndUpdateController_static_float_2 = fNotVisibleNavmeshMoveDist_Actor * fNotVisibleNavmeshMoveDist_Actor;
-            crt_Init_thread_footer(&Actor_SnapToNavmeshAndUpdateController_guard_2);
-        }
-    }
+    static const float visibleDistanceSquared = fVisibleNavmeshMoveDist_Actor * fVisibleNavmeshMoveDist_Actor;
+    static const float notVisibleDistanceSquared = fNotVisibleNavmeshMoveDist_Actor * fNotVisibleNavmeshMoveDist_Actor;
 
     float* cam = (float*)Main_WorldRootCamera();
     float dz = this->data.location.z - ((NiAVObject*)cam)->world.translate.z;
@@ -494,11 +467,11 @@ unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUE
     }
 
     if (nearCamera) {
-        if (distSq <= Actor_SnapToNavmeshAndUpdateController_static_float) {
+        if (distSq <= visibleDistanceSquared) {
             return result;
         }
     } else {
-        if (distSq <= Actor_SnapToNavmeshAndUpdateController_static_float_2) {
+        if (distSq <= notVisibleDistanceSquared) {
             return result;
         }
     }

@@ -8,6 +8,8 @@
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
+extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 extern "C" char CopyTrimmed(char* Destination, char* Source, unsigned int MaxCount, int toBytes);  // 140bdcce0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 

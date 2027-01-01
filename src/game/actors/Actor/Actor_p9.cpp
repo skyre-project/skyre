@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/PlayerCharacter.h"
 #include "types/BSHandleRefObject.h"
@@ -91,6 +92,7 @@ struct Struct_140672a70_defaultObjs {
     signed char isInitialized;  // C31  src: GUESS (low)
 };
 }
+extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
 namespace {
 // Struct_1401649e0_extraData: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -427,10 +429,6 @@ struct CountActorValueEffects : ForEachActiveEffectVisitor {
 };
 }
 extern "C" void* FixedStrings_ctor(char* a);  // 140224be0
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" NiNode* BSUtilities_GetObjectByName(NiAVObject* root, char** name, bool fallback);  // 140fddac0
 namespace {
@@ -558,9 +556,6 @@ struct Struct_140673d40_threadBase {
 static_assert(sizeof(Struct_140673d40_threadBase) == 0x2A10, "Struct_140673d40_threadBase layout");
 }
 extern "C" char ActorMover_IsPathValid(ActorMover* self);  // 140791db0
-extern "C" void BSFixedString_Release_On_98280(void);  // 141798280
-extern "C" char DAT_143243270[];
-extern "C" int DAT_143243278;
 namespace {
 // Struct_140673ea0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140673ea0_entry {
@@ -1634,16 +1629,8 @@ bool Actor::CheckActorStuckPathingWhileAnimationDriven() {
     char* tebTls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     // per-thread slot lookup for the lazily initialised setting key
     Struct_140673d40_threadBase* threadBase = (Struct_140673d40_threadBase*)*ARRAY_ELEMENT(char*, tebTls, tlsSlot);  // src: GUESS (low)
-    if (Actor_CheckActorStuckPathingWhileAnimationDriven_guard > threadBase->initThreadEpoch) {
-        crt_Init_thread_header(&Actor_CheckActorStuckPathingWhileAnimationDriven_guard);
-        if (Actor_CheckActorStuckPathingWhileAnimationDriven_guard == -1) {
-            char** fixedStr = BSFixedString_ctor_b0f90((char**)&g_strbAnimationDrivenDialogue, "bAnimationDrivenDialogue");  // src: GUESS (low)
-            (void)fixedStr;
-            crt_atexit(BSFixedString_Release_On_98280);
-            crt_Init_thread_footer(&Actor_CheckActorStuckPathingWhileAnimationDriven_guard);
-        }
-    }
-    subObj->GetGraphVariableImpl3(g_strbAnimationDrivenDialogue, &dialogueOut);
+    static StaticFixedName animationDrivenDialogueName("bAnimationDrivenDialogue");
+    subObj->GetGraphVariableImpl3((char*)&animationDrivenDialogueName.data, &dialogueOut);
     return canTalk && hasFlag && (dialogueOut != 0);
 }
 

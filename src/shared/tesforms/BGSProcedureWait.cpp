@@ -1,5 +1,6 @@
 // BGSProcedureWait: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureWait.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSProcessParams.h"
 #include "types/AIProcess.h"
@@ -65,32 +66,14 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 struct Opaque_140494620_factory;
 // Opaque_140494620_factoryEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140494620_factoryEntry;
-namespace {
-// Struct_140494620_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140494620_tlsBase {
-    unsigned char _pad_0[0x2A08];
-    unsigned int currentVersion;  // 2A08  src: GUESS (low)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_140494620_tlsBase) == 0x2A10, "Struct_140494620_tlsBase layout");
-}
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(void* self, void* key, void* value);
-extern "C" void* ProcedureFactory_GetSingleton(void);
 // 14045d250
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" void BSFixedString_Release(void* str);
 extern "C" char* BSFixedString_MoveAssign(void* a, void* b);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void AtExit_AutoRegisterFactory_8bbc0(void);
 extern "C" char DAT_141b54550[];
 extern "C" char DAT_1431eca18[];
-extern "C" int DAT_1431eca28;
-extern "C" void* DAT_1420b2250;
 extern "C" char DAT_1418d2938[];
-extern "C" unsigned int DAT_14369a278;
 
 // sub_140494500  name: BGSProcedureWait::Process  // src: LE_MAP (?Process@BGSProcedureWait@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureWait)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -150,29 +133,11 @@ BGSProcedureWait* BGSProcedureWait::DeletingDtor(unsigned int flags) {
 // sub_140494620  name: BGSProcedureWait::InitSDM  // src: FO4_PDB (?InitSDM@BGSProcedureWait@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 13.5)
 // sub_140494620: thread-safe-static init registering BGSProcedureWait in the IProcedure factory, plus atexit dtor
 // static
-unsigned int BGSProcedureWait::InitSDM() {
+void BGSProcedureWait::InitSDM() {
     SKD_FN(140494620);
-    try {
-        char* nameHandle;  // src: GUESS (low)
-        BSFixedString_ctor_b0f90(&nameHandle, str_Wait);  // builds BSFixedString for the procedure name
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName, &nameHandle);  // assign takes the source handle by pointer
-        BSFixedString_Release(&nameHandle);
-        Struct_140494620_tlsBase* tlsBase = (Struct_140494620_tlsBase*)((char**)__readgsqword(0x58))[g_tls_index];  // per-thread slot table (src: GUESS (low))
-        unsigned int currentVersion = tlsBase->currentVersion;  // src: GUESS (low)
-        if (BGSProcedureWait_InitSDM_guard > (int)currentVersion) {
-            crt_Init_thread_header(&BGSProcedureWait_InitSDM_guard);  // enter thread-safe static guard
-            if (BGSProcedureWait_InitSDM_guard == -1) {
-                Opaque_140494620_factoryEntry* factoryEntry = (Opaque_140494620_factoryEntry*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_32;  // src: GUESS (medium)
-                Opaque_140494620_factory* factory = (Opaque_140494620_factory*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (medium)
-                ((unsigned long long (*)(long long, long long*, long long*, char**))BSTScatterTable_InsertOrAssign_5c9f0)(
-                    (long long)factory, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName, (long long*)&factoryEntry, &nameHandle);
-                g_AutoRegisterFactory_BSFixedString_IProcedure_256_32 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_31;  // register BGSProcedureWait vtable
-                crt_atexit(AtExit_AutoRegisterFactory_8bbc0);  // atexit: destructor for the registration
-                crt_Init_thread_footer(&BGSProcedureWait_InitSDM_guard);  // leave guard
-            }
-        }
-        return currentVersion;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    char* nameHandle;  // src: GUESS (low)
+    BSFixedString_ctor_b0f90(&nameHandle, str_Wait);  // builds BSFixedString for the procedure name
+    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName, &nameHandle);  // assign takes the source handle by pointer
+    BSFixedString_Release(&nameHandle);
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_31);
 }

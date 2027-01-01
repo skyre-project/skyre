@@ -1,5 +1,6 @@
 // CombatPath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPath.h
+#include "combat_type_hashes.h"
 #include "types/IMovementSetGoal.h"
 #include "ref_release.h"
 #include "types/IMovementQueryPathingState.h"
@@ -30,7 +31,6 @@
 #include "types/MovementControllerNPC.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSPathingRequest.h"
 #include "global_names.h"  // global names
 #include "types/ActorState.h"
@@ -102,15 +102,6 @@ static_assert(sizeof(Struct_1402a10c0_CombatPath_1408d8ba0_body) == 0x20, "Struc
 }
 
 namespace {
-// Struct_14089f020_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089f020_unk158 {
-    unsigned char _pad_0[0x20];
-    char* unk20;  // 20
-};
-static_assert(sizeof(Struct_14089f020_unk158) == 0x28, "Struct_14089f020_unk158 layout");
-}
-
-namespace {
 // Struct_1408d9950_movementObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d9950_movementObj {
     unsigned char _pad_0[0x8];
@@ -120,65 +111,8 @@ static_assert(sizeof(Struct_1408d9950_movementObj) == 0xC, "Struct_1408d9950_mov
 }
 
 namespace {
-// Struct_1402a10c0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a10c0_form {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402a10c0_form) == 0x48, "Struct_1402a10c0_form layout");
-}
-
-namespace {
 struct Struct_140882fb0_p158;
 }
-namespace {
-// Struct_140882fb0_tlsCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140882fb0_tlsCtx {
-    unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
-    Struct_140882fb0_p158* unk158;      // 158
-};
-static_assert(sizeof(Struct_140882fb0_tlsCtx) == 0x160, "Struct_140882fb0_tlsCtx layout");
-}
-
-namespace {
-// Struct_140882fb0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140882fb0_target {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-};
-static_assert(sizeof(Struct_140882fb0_target) == 0x10, "Struct_140882fb0_target layout");
-}
-
-namespace {
-// Struct_140882fb0_pathData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140882fb0_pathData {
-    unsigned char _pad_0[0x60];
-    float unk60;  // 60
-    unsigned char _pad_64[0x4];
-    unsigned int unk68;  // 68
-};
-static_assert(sizeof(Struct_140882fb0_pathData) == 0x6C, "Struct_140882fb0_pathData layout");
-}
-
-namespace {
-// Struct_14089f020_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089f020_unk6A0 {
-    unsigned char _pad_0[0x158];
-    char* unk158;  // 158
-};
-static_assert(sizeof(Struct_14089f020_unk6A0) == 0x160, "Struct_14089f020_unk6A0 layout");
-}
-
-namespace {
-// Struct_14089f020_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089f020_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14089f020_unk20) == 0x10, "Struct_14089f020_unk20 layout");
-}
-
 namespace {
 // Struct_1408d9000_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d9000_node {
@@ -274,51 +208,8 @@ static_assert(sizeof(Struct_140882fb0_p20) == 0x20, "Struct_140882fb0_p20 layout
 }
 
 namespace {
-// Struct_140882fb0_pathSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140882fb0_pathSub {
-    unsigned char _pad_0[0x2C];
-    unsigned char unk2C;  // 2C
-    unsigned char _pad_2D[0x3];
-};
-static_assert(sizeof(Struct_140882fb0_pathSub) == 0x30, "Struct_140882fb0_pathSub layout");
-}
-
-namespace {
-// Struct_14089f020_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089f020_heldRef {
-    unsigned char _pad_0[0x20];
-    Struct_14089f020_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14089f020_heldRef) == 0x30, "Struct_14089f020_heldRef layout");
-}
-
-namespace {
 struct Struct_14089f020_list;
 }
-namespace {
-// Struct_14089f020_listMgr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089f020_listMgr2 {
-    Struct_14089f020_list* unk00;  // 00
-    unsigned char _pad_8[0x20];
-    unsigned int unk28;  // 28
-    unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
-    unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
-};
-static_assert(sizeof(Struct_14089f020_listMgr2) == 0xD8, "Struct_14089f020_listMgr2 layout");
-}
-
-namespace {
-// Struct_14089f020_procCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089f020_procCtx {
-    unsigned char _pad_0[0x6A0];
-    Struct_14089f020_unk6A0* unk6A0;  // 6A0
-};
-static_assert(sizeof(Struct_14089f020_procCtx) == 0x6A8, "Struct_14089f020_procCtx layout");
-}
-
 namespace {
 // Struct_1408d9320_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d9320_dst {
@@ -785,21 +676,6 @@ struct Struct_1408ede90_owner {
 };
 static_assert(sizeof(Struct_1408ede90_owner) == 0x120, "Struct_1408ede90_owner layout");
 }
-namespace {
-// Struct_1408ede90_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ede90_tlsBlock {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1408ede90_tlsBlock) == 0x2A10, "Struct_1408ede90_tlsBlock layout");
-}
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_143255908;
-extern "C" int DAT_143255904;
-extern "C" char DAT_141969080[];
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" unsigned char MovementUtils_CanStrafe(void* a);  // 14120eb60
 extern "C" float InterpolateTwoSegmentClamped(float, float, float, float, float, float, float);  // 1408f1c10
 extern "C" int DAT_1420b9f80[];
@@ -1552,30 +1428,12 @@ unsigned CombatPath::UpdateTargetState_1408dc4d0(unsigned* other /* src: GUESS (
 // sub_1408ede90  name: CombatPathUtilities::GetPathingRequest  // src: LE_MAP (?GetPathingRequest@CombatPathUtilities@@SAPAVBSPathingRequest@@PAVCombatPath@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 3.1 above the next one)
 CombatPathingRequest* CombatPath::ResolveCombatOwner() {
     SKD_FN(1408ede90);
-    try {
-        Struct_1408ede90_owner* owner = (Struct_1408ede90_owner*)this->GetRequest();  // src: GUESS (medium) (vcall result is the owning object)
-        if (owner) {
-            unsigned tlsSlotIndex = g_tls_index;  // src: GUESS (medium) (index into TLS slot table)
-            ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB thread-local storage pointer)
-            Struct_1408ede90_tlsBlock* tlsBlock = (Struct_1408ede90_tlsBlock*)tlsBase[tlsSlotIndex];  // src: GUESS (medium) (per-thread block for this index)
-            if (CombatPathUtilities_GetPathingRequest_guard > tlsBlock->initThreadEpoch) {
-                crt_Init_thread_header(&CombatPathUtilities_GetPathingRequest_guard);
-                if (CombatPathUtilities_GetPathingRequest_guard == -1) {
-                    unsigned initValue = 0;  // src: GUESS (low) (one-time init output)
-                    BSCRC32_GenerateCRC_e2240(&initValue, str_CombatPathingRequestAdapter, 0);
-                    CombatPathUtilities_GetPathingRequest_static_int = initValue;
-                    crt_Init_thread_footer(&CombatPathUtilities_GetPathingRequest_guard);
-                }
-            }
-            int cachedValue = CombatPathUtilities_GetPathingRequest_static_int;  // src: GUESS (medium) (cached value from init)
-            if ((int)((BSPathingRequest*)owner)->GetType() == cachedValue)
-                return (CombatPathingRequest*)(owner->adaptedRequest);
-            return (CombatPathingRequest*)owner;
-        }
-        return (CombatPathingRequest*)owner;
-    } catch (...) {
-        throw;
+    Struct_1408ede90_owner* owner = (Struct_1408ede90_owner*)this->GetRequest();  // src: GUESS (medium) (vcall result is the owning object)
+    if (owner) {
+        if ((int)((BSPathingRequest*)owner)->GetType() == (int)CombatPathingRequestAdapterType())
+            return (CombatPathingRequest*)(owner->adaptedRequest);
     }
+    return (CombatPathingRequest*)owner;
 }
 
 // sub_1408d9bb0  name: CombatPath::CalculateSpeed  // src: LE_MAP (?CalculateSpeed@CombatPath@@SAMPAVActor@@W4SPEED@1@W4DIRECTION@1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

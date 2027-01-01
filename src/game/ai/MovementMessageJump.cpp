@@ -1,12 +1,12 @@
 // MovementMessageJump: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementMessageJump.h
+#include "static_name_hash.h"
 #include "types/IMovementParameters.h"
 #include "types/Struct_14121b450.h"
 #include "types/MovementMessageJump.h"
 #include "types/IPathFollowerAction.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/PathingStreamLoadGame.h"
 #include "global_names.h"  // global names
 
@@ -34,14 +34,6 @@ static_assert(sizeof(Struct_14121b2e0_self) == 0x1C, "Struct_14121b2e0_self layo
 }
 extern "C" char vtbl_141ac4f70[];
 extern "C" char vtbl_141ac4fa8[];
-extern "C" int DAT_143350ae4;
-extern "C" int DAT_143350ae0;
-extern "C" unsigned int DAT_14369a278;
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-namespace {
-}
 namespace {
 // Struct_14121b430_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121b430_a1 {
@@ -110,15 +102,8 @@ MovementMessageJump* MovementMessageJump::Construct_14121b2e0(float jumpHeight /
 // static
 int MovementMessageJump::GetClassType() {
     SKD_FN(14121b360);
-    ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (per-thread TLS block)
-    if (MovementMessageJump_GetClassType_guard <= threadBlock->initThreadEpoch)
-        return MovementMessageJump_GetClassType_static_data;
-    crt_Init_thread_header(&MovementMessageJump_GetClassType_guard);
-    if (MovementMessageJump_GetClassType_guard != -1)
-        return MovementMessageJump_GetClassType_static_data;
-    MovementMessageJump_GetClassType_static_data = BSCRC32_GenerateCRC_e2240(&MovementMessageJump_GetClassType_static_data, "MovementMessageJump", 0);
-    crt_Init_thread_footer(&MovementMessageJump_GetClassType_guard);
-    return MovementMessageJump_GetClassType_static_data;
+    static const unsigned type = BSCRC32_HashInline("MovementMessageJump");
+    return type;
 }
 
 // sub_14121b410  name: MovementMessageJump::Read  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of MovementMessage; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)

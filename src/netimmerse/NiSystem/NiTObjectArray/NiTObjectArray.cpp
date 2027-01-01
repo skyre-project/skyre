@@ -1,5 +1,8 @@
 // NiTObjectArray: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTObjectArray.h
+#include "shared_empty_slots.h"
+#include "ni_object_array.h"
+#include "ni_pointer.h"
 #include "types/MemoryManager.h"
 #include "types/NiTObjectArray.h"
 #include <intrin.h>
@@ -8,7 +11,6 @@
 #include <stdint.h>
 #include "types/NiRefObject.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -112,20 +114,11 @@ extern "C" char DAT_1418fb570[];
 extern "C" void ReleaseRefCountedPtr_473f0(void* p);  // 1401473f0
 extern "C" void* vtbl_141a46520[];
 extern "C" {
-void ReleaseGlobalRefObject_b1d80(void);
 int crt_atexit(void (*func)(void));  // atexit
 void crt_Init_thread_header(int* guard);  // _Init_thread_header
 void crt_Init_thread_footer(int* guard);  // _Init_thread_footer
-// retail's thread-safe static null sentinel (shared with sub_140ee3540): object DAT_14331c4d8, guard DAT_14331c4e0
-extern char DAT_14331c4d8[];
-extern int DAT_14331c4e0;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 }
 namespace {
-// null sentinel (retail: a function-local static of a smart-pointer type, always null), laid over DAT_14331c4d8
-struct NullHolder {
-    Obj* p;
-};
 struct Arr16 {
     void** vt;
     Obj** data;
@@ -144,10 +137,6 @@ extern "C" void NiPointer_Release_131d0(void*);  // 140f131d0
 extern "C" char DAT_141a51d50[];
 extern "C" void dtor_140220e30(void* p);
 extern "C" void NiTArray_SetSize_53d80(NiTObjectArray* self, unsigned int newCount);  // 140f53d80
-extern "C" void ReleaseGlobalRefCountedObject_b2090();  // 1417b2090
-extern "C" void* DAT_14331dd68;
-extern "C" int DAT_14331dd70;
-extern "C" unsigned int _tls_index;
 namespace {
 struct RefObj {
     Struct_140f53620_vtbl* vtbl;
@@ -172,9 +161,6 @@ extern "C" char DAT_141a65d78[];
 extern "C" char DAT_141b409f8[];
 extern "C" void NiPointer_Release_b29d0(void* p);  // 1401b29d0
 extern "C" void NiTObjectArray_SetSize_368a0(void* self, unsigned int newMaxSize);  // 1415368a0
-extern "C" void sub_1417c2cb0();
-extern "C" void* DAT_143436008;
-extern "C" int DAT_143436010;
 namespace {
 
 struct RefObj_141536550 {
@@ -512,32 +498,24 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_NiAVObject(unsigned int flags /* sr
 // sub_140ee3840  name: NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::SetAt  // src: LE_MAP (?SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QAEXIABV?$NiPointer@VNiAVObject@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140ee3840 -- SetAt for the 16-bit-indexed ref-counted pointer array (data +8, capacity +0x10, size +0x12,
 // live-entry count +0x14, grow step +0x16): stores *pv at idx, keeping the live-entry count in step with the
-// process-wide null sentinel (retail's thread-safe static DAT_14331c4d8, guard DAT_14331c4e0, atexit sub_1417b1d80),
+// the empty pointer that marks a free slot
 // add-refs the new object and releases the old one.
 void NiTObjectArray::SetAt(unsigned idx /* src: GUESS (high) */, void* value__p) {
     SKD_FN(140ee3840);
     NiTObjectArray* arr /* src: GUESS (high) */ = this;
     Obj** value /* src: GUESS (high) */ = (Obj**)value__p;
-    if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-        if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard == -1) {
-            *(Obj**)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp = 0;
-            crt_atexit(ReleaseGlobalRefObject_b1d80);
-            crt_Init_thread_footer(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-        }
-    }
-    NullHolder& nul = *reinterpret_cast<NullHolder*>(NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp);  // src: GUESS (high) null sentinel view
+    Obj* const empty = (Obj*)ni::EmptySlot();
     Obj** d;  // src: GUESS (medium) data array base
     if (idx >= arr->_freeIdx) {
         arr->_freeIdx = idx + 1;
-        if (*value != nul.p) ++arr->_size;
+        if (*value != empty) ++arr->_size;
         d = (Obj**)arr->_data;
     } else {
         d = (Obj**)arr->_data;
         Obj* cur = d[idx];  // src: GUESS (medium) entry being replaced
-        if (*value == nul.p) {
-            if (cur != nul.p) --arr->_size;
-        } else if (cur == nul.p) {
+        if (*value == empty) {
+            if (cur != empty) --arr->_size;
+        } else if (cur == empty) {
             ++arr->_size;
         }
     }
@@ -647,20 +625,10 @@ unsigned int NiTObjectArray::InsertRef(void* newRef__p) {
     }
 
     // Per-thread guard: wait for the global init lock when the TLS counter is behind.
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    if (NiControllerSequence_CreateAllSequencesFromFile_55900_guard > tlsBase->initThreadEpoch) {
-        crt_Init_thread_header(&NiControllerSequence_CreateAllSequencesFromFile_55900_guard);
-        if (NiControllerSequence_CreateAllSequencesFromFile_55900_guard == -1) {
-            g_pNiRefObject_2 = nullptr;
-            crt_atexit(ReleaseGlobalRefCountedObject_b2090);
-            crt_Init_thread_footer(&NiControllerSequence_CreateAllSequencesFromFile_55900_guard);
-        }
-    }
-
     RefObj** entries;  // src: GUESS (medium)
     size_t idx;  // src: GUESS (medium)
     if (count < (unsigned int)this->_freeIdx) {
-        RefObj* emptySentinel = (RefObj*)g_pNiRefObject_2;  // src: GUESS (medium)
+        RefObj* emptySentinel = (RefObj*)EmptySequenceSlot();  // src: GUESS (medium)
         idx = count;
         entries = (RefObj**)this->_data;
         if (*newRef == emptySentinel) {
@@ -671,7 +639,7 @@ unsigned int NiTObjectArray::InsertRef(void* newRef__p) {
         }
     } else {
         this->_freeIdx = count + 1;
-        if (*newRef != (RefObj*)g_pNiRefObject_2)
+        if (*newRef != (RefObj*)EmptySequenceSlot())
             ++this->_size;
         entries = (RefObj**)this->_data;
         idx = count;
@@ -875,30 +843,23 @@ unsigned int NiTObjectArray::AddFirstEmpty(void* elem__p) {
         NiTObjectArray_SetSize_368a0(self, (unsigned)idx + self->_growthSize);
 
     // One-time guarded initialisation of the shared sentinel pointer.
-    if (NiTObjectArray_AddFirstEmpty_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&NiTObjectArray_AddFirstEmpty_guard);
-        if (NiTObjectArray_AddFirstEmpty_guard == -1) {
-            NiTObjectArray_AddFirstEmpty_static_pRefObj = 0;
-            crt_atexit(sub_1417c2cb0);
-            crt_Init_thread_footer(&NiTObjectArray_AddFirstEmpty_guard);
-        }
-    }
+    static ni::Pointer<NiRefObject> empty;
 
     NiPtr* data;
     if (idx < self->_freeIdx) {
         // Overwriting an existing slot: adjust the live count by empty/non-empty transitions.
         data = (NiPtr*)self->_data;
-        if (elem->p == (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj) {
-            if (data[idx].p != (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj)
+        if (elem->p == (RefObj_141536550*)empty.object) {
+            if (data[idx].p != (RefObj_141536550*)empty.object)
                 --self->_size;
         } else {
-            if (data[idx].p == (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj)
+            if (data[idx].p == (RefObj_141536550*)empty.object)
                 ++self->_size;
         }
     } else {
         // Appending past the high-water mark.
         self->_freeIdx = end + 1;
-        if (elem->p != (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj)
+        if (elem->p != (RefObj_141536550*)empty.object)
             ++self->_size;
         data = (NiPtr*)self->_data;
     }

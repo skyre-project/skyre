@@ -80,6 +80,7 @@ struct BipedAnim;
 #include "types/BSAnimationGraphManager.h"
 #include "creator_managers.h"
 
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 namespace {
 // Struct_RefHold_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_RefHold_p {

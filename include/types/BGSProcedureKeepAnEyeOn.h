@@ -70,7 +70,7 @@ struct BGSProcedureKeepAnEyeOn : public BGSProcedureTyped {
     SKD_METHOD void* Process(Struct_140475d80* arContext /* name src: FO4_PDB */);  // sub_140475d80
     SKD_METHOD bool ConsiderPursuingActor(Actor* apTarget /* name src: FO4_PDB */, char* arContext /* name src: FO4_PDB */); // sub_140476100
     SKD_METHOD BGSProcedureKeepAnEyeOn* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140476870
-    static SKD_METHOD long long InitSDM();              // sub_140475e30
+    static SKD_METHOD void InitSDM();              // sub_140475e30
     SKD_METHOD void ProcessHigh(BGSProcessContext* ctx /* src: GUESS (medium) */);           // sub_140475f10
 };
 

@@ -1371,10 +1371,7 @@ extern "C" void BSTEventSource_Pickpocket_Event_Notify(void* source, void* event
 extern "C" void* Pickpocket_QEventSource();  // 14076ef70
 extern "C" char* MersenneTwister_ctor(char* rng);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" char DAT_1420ad650[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void ProcessLists_MoveActorsToJailMarker(void*, void*, void*, int);  // 140781620
 extern "C" char* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" void sub_140772a10(char* a);
@@ -1685,10 +1682,6 @@ extern "C" unsigned char DAT_1432303b2;
 extern "C" unsigned char DAT_1432303b3;
 extern "C" unsigned char DAT_143244a94;
 extern "C" long long DAT_143244a98;
-extern "C" unsigned char DAT_1432452f8;
-extern "C" int DAT_1432452fc;
-extern "C" float DAT_143245300;
-extern "C" int DAT_143245304;
 extern "C" char* DAT_143254a78;
 namespace {
 struct ArrAlloc {
@@ -4958,26 +4951,14 @@ __forceinline void UpdateChase() {
 
 // The settings do not change while the game runs, so these two are static.
 __forceinline bool DependsOnHealth() {
-    if (PlayerCharacter_UpdateTimers_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_UpdateTimers_guard);
-        if (PlayerCharacter_UpdateTimers_guard == -1) {
-            PlayerCharacter_UpdateTimers_static_flag = fPlayerHealthHeartbeatSlow != fPlayerHealthHeartbeatFast && fLowHealthIModStrengthMax_Display != fLowHealthIModStrengthMin_Display;
-            crt_Init_thread_footer(&PlayerCharacter_UpdateTimers_guard);
-        }
-    }
-    return PlayerCharacter_UpdateTimers_static_flag != 0;
+    static const bool dependsOnHealth = fPlayerHealthHeartbeatSlow != fPlayerHealthHeartbeatFast && fLowHealthIModStrengthMax_Display != fLowHealthIModStrengthMin_Display;
+    return dependsOnHealth;
 }
 __forceinline float StrengthPerHealth(bool dependsOnHealth) {
-    if (PlayerCharacter_UpdateTimers_guard_2 > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_UpdateTimers_guard_2);
-        if (PlayerCharacter_UpdateTimers_guard_2 == -1) {
-            PlayerCharacter_UpdateTimers_static_float = dependsOnHealth
-                                                            ? (fLowHealthIModStrengthMax_Display - fLowHealthIModStrengthMin_Display) / (fPlayerHealthHeartbeatFast - fPlayerHealthHeartbeatSlow)
-                                                            : 1.0f;
-            crt_Init_thread_footer(&PlayerCharacter_UpdateTimers_guard_2);
-        }
-    }
-    return PlayerCharacter_UpdateTimers_static_float;
+    static const float strengthPerHealth = dependsOnHealth
+        ? (fLowHealthIModStrengthMax_Display - fLowHealthIModStrengthMin_Display) / (fPlayerHealthHeartbeatFast - fPlayerHealthHeartbeatSlow)
+        : 1.0f;
+    return strengthPerHealth;
 }
 
 // With little health left the picture pulses, the stronger the less there is.
@@ -5259,7 +5240,6 @@ char PlayerCharacter::AddPerkImpl(BGSPerk* perk /* src: GUESS (medium) */, bool 
                 return 0;
         }
     }
-
 
     Struct_140761800_newEntry* newEntry = (Struct_140761800_newEntry*)MemoryManager::Instance().Allocate(16, 0, false);  // src: GUESS (medium)
     if (newEntry) {

@@ -1,5 +1,6 @@
 // CombatPathingRequestGeneric: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingRequestGeneric.h
+#include "combat_type_hashes.h"
 #include "types/CombatNavmeshSearch.h"
 #include "types/CombatPathingGoalPolicySearch.h"
 #include "types/CombatPathingGoalPolicySearchWander.h"
@@ -515,13 +516,6 @@ extern "C" void CombatPathingSearchPolicyStandard_SaveGame(Struct_14089b3c0* src
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 extern "C" long long CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* buffer);  // 1408e45b0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-extern "C" int DAT_143254fd0;
-extern "C" int DAT_143254fcc;
-extern "C" unsigned DAT_14369a278;
-extern "C" char DAT_141954428[];
-extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" int CombatPathingGoalPolicyRetreat_GetClassType();  // 140889a80
 extern "C" void CombatPathingGoalPolicyRetreat_LoadGame(void* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 1408ee740
 extern "C" void CombatPathingGoalPolicyRetreat_SaveGame(void* sub, BGSSaveGameBuffer* dst);  // 1408ee6e0
@@ -674,23 +668,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyRetreat(Comba
 // sub_14088b5f0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::GetType  // src: LE_MAP (?GetType@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@UBEIXZ, matched by vtable slot 0x1 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@)
 unsigned CombatPathingRequestGeneric::GetType_CombatPathingGoalPolicyRetreat() {
     SKD_FN(14088b5f0);
-    // Per-thread slot index is read from TLS; the value at +0x2a08 is compared against the init guard.
-    int threadEpoch = *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08);  // src: GUESS (medium)
-    if (CombatPathT_GetGenericRequestHash_guard <= threadEpoch)
-        return CombatPathT_GetGenericRequestHash_static_int;
-    crt_Init_thread_header(&CombatPathT_GetGenericRequestHash_guard);
-    // Another thread finished initialising while we waited for the lock.
-    if (CombatPathT_GetGenericRequestHash_guard != -1)
-        return CombatPathT_GetGenericRequestHash_static_int;
-    unsigned rawSeed = 0;  // src: GUESS (medium)
-    BSCRC32_GenerateCRC_e2240(&rawSeed, str_CombatPathingRequestGeneric, 0);
-    int seedValue = rawSeed;  // src: GUESS (medium)
-    int cookie = CombatPathingGoalPolicyRetreat_GetClassType();  // src: GUESS (low)
-    cookie = cookie ^ (int)CombatNavmeshSearch_GetSearchPolicy();
-    cookie = cookie ^ seedValue;
-    CombatPathT_GetGenericRequestHash_static_int = cookie;
-    crt_Init_thread_footer(&CombatPathT_GetGenericRequestHash_guard);
-    return CombatPathT_GetGenericRequestHash_static_int;
+    return CombatPathingRequestRetreatType();
 }
 
 // sub_14088bec0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0xc of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@)

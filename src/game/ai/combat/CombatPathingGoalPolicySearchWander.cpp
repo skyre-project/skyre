@@ -1,5 +1,6 @@
 // CombatPathingGoalPolicySearchWander: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingGoalPolicySearchWander.h
+#include "static_name_hash.h"
 #include "types/CombatPathingGoalPolicySearchWander.h"
 #include "global_names.h"  // global names
 #include "types/BSHandleRefObject.h"
@@ -161,23 +162,6 @@ struct Struct_1408ce940_srcRc {
 };
 static_assert(sizeof(Struct_1408ce940_srcRc) == 0x84, "Struct_1408ce940_srcRc layout");
 }
-namespace {
-// Struct_1408cfb00_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408cfb00_tlsBlock {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1408cfb00_tlsBlock) == 0x2A10, "Struct_1408cfb00_tlsBlock layout");
-}
-extern "C" int DAT_14369a278;
-extern "C" int DAT_1432556e8;
-extern "C" int DAT_1432556e4;
-extern "C" char DAT_141964bc8[];
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-
 // sub_1408c9d50  name: CombatPathingGoalPolicySearchWander::IsGoal  // src: LE_MAP (?IsGoal@CombatPathingGoalPolicySearchWander@@QAE?AW4RESULT@CombatPathingGoalPolicy@@ABUBSFastNavmeshTriLocation@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408c9d50: squared-distance gate, then hashed lookup of a keyed entry; returns 0/1/2.
 int CombatPathingGoalPolicySearchWander::IsGoal(void* entry__p) {
@@ -350,17 +334,6 @@ char* CombatPathingGoalPolicySearchWander::sub_1408ce940(void* src__p) {
 // static
 int CombatPathingGoalPolicySearchWander::GetClassType() {
     SKD_FN(1408cfb00);
-    char* tlsSlots = (char*)__readgsqword(0x58);  // src: GUESS (high) (gs:0x58 is the TLS slot array)
-    Struct_1408cfb00_tlsBlock* tlsBlock = (Struct_1408cfb00_tlsBlock*)*(char**)(tlsSlots + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium) (per-thread block for this module)
-    // Fast path: the per-thread generation already covers the guard.
-    if (CombatPathingGoalPolicySearchWander_GetClassType_guard <= tlsBlock->initThreadEpoch)
-        return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
-    crt_Init_thread_header(&CombatPathingGoalPolicySearchWander_GetClassType_guard);
-    if (CombatPathingGoalPolicySearchWander_GetClassType_guard != -1)
-        return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
-    unsigned cachedId = 0;  // src: GUESS (medium) (out-param filled from the named string)
-    BSCRC32_GenerateCRC_e2240(&cachedId, str_CombatPathingGoalPolicySearchWander, 0);
-    CombatPathingGoalPolicySearchWander_GetClassType_static_int = cachedId;
-    crt_Init_thread_footer(&CombatPathingGoalPolicySearchWander_GetClassType_guard);
-    return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
+    static const unsigned type = BSCRC32_HashInline("CombatPathingGoalPolicySearchWander");
+    return type;
 }

@@ -224,8 +224,6 @@ extern "C" char bhkWorld_RemoveObjects(char* obj, unsigned char b, unsigned char
 extern "C" char bhkWorld_UpdatePosition(char* a1, char a2, char a3);  // 14104cc30
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" char DAT_1417ed6c0[];
 extern "C" char DAT_1420a4aa8[];
@@ -236,7 +234,6 @@ extern "C" char DAT_1431df300[];
 extern "C" char DAT_143223e18[];
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_143242650[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 // NiPointer<NiAVObject>: refcount at +8, DeleteThis at vtable slot 1
@@ -498,8 +495,6 @@ struct Struct_1407f3080_list {
 };
 static_assert(sizeof(Struct_1407f3080_list) == 0x38, "Struct_1407f3080_list layout");
 }
-extern "C" int DAT_143252974;
-extern "C" float DAT_143252970;
 extern "C" char DAT_1420a4ad0[];
 extern "C" char* DAT_142099290[];
 extern "C" char DAT_142079518[];
@@ -878,13 +873,7 @@ unsigned long long MissileProjectile::Initialize3D() {
 // dynamic: position/transform refresh, collision layer of the shooter, impulse from its velocity * 0.5 * mass.
 void MissileProjectile::ProcessImpale() {
     SKD_FN(1407f3080);
-    if (MissileProjectile_ProcessImpale_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&MissileProjectile_ProcessImpale_guard);
-        if (MissileProjectile_ProcessImpale_guard == -1) {
-            MissileProjectile_ProcessImpale_static_float = ((Struct_1407f3080_DAT_1420a4ad0*)Setting_fCombatMissileImpaleDepth)->impaleDepth;
-            crt_Init_thread_footer(&MissileProjectile_ProcessImpale_guard);
-        }
-    }
+    static const float impaleDepth = ((Struct_1407f3080_DAT_1420a4ad0*)Setting_fCombatMissileImpaleDepth)->impaleDepth;
     const bool keep = ((*(unsigned*)(*(char**)pSaveLoadGame + 0x340) >> 1) & 1) != 0;
     if (!this->impacts.next && !this->impacts.item)
         goto stop;
@@ -1023,7 +1012,7 @@ void MissileProjectile::ProcessImpale() {
                 cw[11] = rz;
                 float rs = r[12];
                 cw[12] = rs;
-                ry = ry - MissileProjectile_ProcessImpale_static_float;
+                ry = ry - impaleDepth;
                 cw[10] = ry;
                 NiAVObject* childNode = (NiAVObject*)*(char**)cn->children.data;
                 childNode->local.translate.x = rx;
@@ -1121,7 +1110,7 @@ void MissileProjectile::ProcessImpale() {
                         float R[9];
                         memcpy(R, &(*(unsigned char(*)[4])(&projectileNode->world.rotate.entry[0])), 0x24);
                         float worldScale = projectileNode->world.scale;
-                        float S = MissileProjectile_ProcessImpale_static_float;
+                        float S = impaleDepth;
                         float offsetZ = -NiPoint3_UNIT_Y[2] * S;
                         float offsetY = -NiPoint3_UNIT_Y[1] * S;
                         float offsetX = -(NiPoint3_UNIT_Y[0] * S);

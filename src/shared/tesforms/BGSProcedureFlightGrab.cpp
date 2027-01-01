@@ -1,5 +1,6 @@
 // BGSProcedureFlightGrab: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFlightGrab.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "mem_context.h"
 #include "types/IAITarget.h"
@@ -32,6 +33,7 @@
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
+extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 namespace {
 // Struct_14046da20_procObj: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14046da20_procObj {
@@ -65,18 +67,11 @@ struct HandleGuard {
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418cbab0[];
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_1431ec7d8;
 extern "C" char DAT_1431ec7c8[];
-extern "C" char DAT_1420b1518[];
 extern "C" char DAT_1418c8870[];
 extern "C" char DAT_1418cbcb0[];
 struct BSStringPool__Entry;
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14178b690(void);
 namespace {
 struct Tmp {
     char** p;
@@ -372,7 +367,6 @@ BGSProcedureFlightGrab* BGSProcedureFlightGrab::DeletingDtor(unsigned int delete
 void BGSProcedureFlightGrab::InitSDM() {
     SKD_FN(14046d710);
     char* tmpStr;  // src: GUESS (low)
-    char* strOut;  // src: GUESS (low)
     {
         // scope guard: releases the temporary string returned by sub_140eb0f90
         Tmp g = {(char**)&tmpStr};
@@ -380,20 +374,7 @@ void BGSProcedureFlightGrab::InitSDM() {
         BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureFlightGrabParamTypes_ProcedureTypeName, strPtr);
     }
     // per-thread counter slot, indexed from the TLS array
-    int* tlsCounter = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08);  // src: GUESS (medium)
-    if (BGSProcedureFlightGrab_InitSDM_guard > *tlsCounter) {
-        crt_Init_thread_header(&BGSProcedureFlightGrab_InitSDM_guard);
-        if (BGSProcedureFlightGrab_InitSDM_guard == -1) {
-            creator_managers::Procedures* procedures = creator_managers::Procedures::GetSingleton();
-            strOut = g_AutoRegisterFactory_BSFixedString_IProcedure_256_10;
-            ((unsigned long long (*)(void*, void*, void*, void*))BSTScatterTable_InsertOrAssign_5c9f0)(
-                &procedures->creators, BGSProcedureTyped_kProcedureFlightGrabParamTypes_ProcedureTypeName, &strOut, &tmpStr);
-            // register the vftable for the built procedure object
-            *(void**)g_AutoRegisterFactory_BSFixedString_IProcedure_256_10 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_10;
-            crt_atexit(dtor_14178b690);
-            crt_Init_thread_footer(&BGSProcedureFlightGrab_InitSDM_guard);
-        }
-    }
+    static ProcedureCreator creator(BGSProcedureTyped_kProcedureFlightGrabParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_10);
 }
 
 // sub_14046d870  name: BGSProcedureFlightGrab::UpdateExecState  // src: FO4_PDB (order: between 14046d710 and 14046e260; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 400, here 416)

@@ -1,5 +1,6 @@
 // BGSProcedureUseIdleMarker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseIdleMarker.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSPackageDataList.h"
 #include "types/Struct_14048d500.h"
@@ -10,7 +11,6 @@
 #include "types/BGSProcedureUseIdleMarkerExecState.h"
 #include "types/Actor.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/Struct_BSPointerHandleManager_5_HandleEntries_el.h"
@@ -92,17 +92,8 @@ struct Opaque_14048d760_key;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* fs);  // 140eb1100
 extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*fn)());  // 1415a7930
-extern "C" void* ProcedureFactory_GetSingleton();  // 14045d250
-extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* mgr, void* key, void* creator);  // 14045c9f0
-extern "C" void dtor_14178bb20();
 extern "C" char DAT_1431ec9d0[];
-extern "C" int DAT_1431ec9e0;
-extern "C" void* DAT_1420b1d68;
 extern "C" char DAT_1418d1850[];
-extern "C" unsigned DAT_14369a278;
 namespace {
 struct FS {
     void* p;
@@ -222,16 +213,6 @@ void BGSProcedureUseIdleMarker::InitSDM() {
         Opaque_14048d760_key* key = (Opaque_14048d760_key*)BSFixedString_ctor_b0f90(&tmp, "UseIdleMarker");  // src: GUESS (high) (factory key string)
         BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName, key);
     }
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (thread-local block)
     // one-time guard: the init-thread header/footer bracket the registration
-    if (BGSProcedureUseIdleMarker_InitSDM_guard > tls->initThreadEpoch) {
-        crt_Init_thread_header(&BGSProcedureUseIdleMarker_InitSDM_guard);
-        if (BGSProcedureUseIdleMarker_InitSDM_guard == -1) {
-            Opaque_14048d760_creatorSlot* creatorSlot = (Opaque_14048d760_creatorSlot*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_29;  // src: GUESS (medium) (creator slot out-param)
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName, &creatorSlot);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_29 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_28;
-            crt_atexit(dtor_14178bb20);  // register cleanup to run at process exit
-            crt_Init_thread_footer(&BGSProcedureUseIdleMarker_InitSDM_guard);
-        }
-    }
+    static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_28);
 }

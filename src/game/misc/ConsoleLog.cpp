@@ -14,6 +14,7 @@
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
 
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 namespace {
 // Struct_14090f1e0_history_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090f1e0_history_el {

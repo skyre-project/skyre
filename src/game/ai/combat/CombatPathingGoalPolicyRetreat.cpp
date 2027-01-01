@@ -1,5 +1,6 @@
 // CombatPathingGoalPolicyRetreat: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingGoalPolicyRetreat.h
+#include "static_name_hash.h"
 #include "types/CombatPathingGoalPolicyRetreat.h"
 #include <windows.h>
 #include <intrin.h>
@@ -8,35 +9,15 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" int DAT_143254ed8;
-extern "C" int DAT_143254ed4;
-extern "C" unsigned DAT_14369a278;
 extern "C" void* BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned a5);
-namespace {
-}
 
 // sub_140889a80  name: CombatPathingGoalPolicyRetreat::GetClassType  // src: LE_MAP (?GetClassType@CombatPathingGoalPolicyRetreat@@SAIXZ, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
 // sub_140889a80: TLS-gated static init; caches sub_140ce2240("CombatPathingGoalPolicyRetreat") in DAT_143254ed4.
 // static
 int CombatPathingGoalPolicyRetreat::GetClassType() {
     SKD_FN(140889a80);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index global)
-    char* tlsBlock = ((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread block from TEB->ThreadLocalStoragePointer)
-    unsigned long long tlsOffset = 0x2a08;  // src: GUESS (medium) (fixed offset inside the TLS block)
-    int tlsValue = *(int*)(tlsBlock + tlsOffset);  // src: GUESS (medium) (per-thread generation value)
-    if (CombatPathingGoalPolicyRetreat_GetClassType_guard <= tlsValue)
-        return CombatPathingGoalPolicyRetreat_GetClassType_static_int;
-    crt_Init_thread_header(&CombatPathingGoalPolicyRetreat_GetClassType_guard);
-    if (CombatPathingGoalPolicyRetreat_GetClassType_guard != -1)
-        return CombatPathingGoalPolicyRetreat_GetClassType_static_int;
-    unsigned policyId = 0;  // src: GUESS (high) (out parameter of sub_140ce2240)
-    BSCRC32_GenerateCRC_e2240(&policyId, "CombatPathingGoalPolicyRetreat", 0);
-    CombatPathingGoalPolicyRetreat_GetClassType_static_int = policyId;
-    crt_Init_thread_footer(&CombatPathingGoalPolicyRetreat_GetClassType_guard);
-    return CombatPathingGoalPolicyRetreat_GetClassType_static_int;
+    static const unsigned type = BSCRC32_HashInline("CombatPathingGoalPolicyRetreat");
+    return type;
 }
 
 // sub_1408ee630  name: CombatPathingGoalPolicyRetreat::IsGoal  // src: LE_MAP (?IsGoal@CombatPathingGoalPolicyRetreat@@QAE_NABUBSFastNavmeshTriLocation@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

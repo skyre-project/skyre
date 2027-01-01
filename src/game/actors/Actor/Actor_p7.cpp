@@ -1,6 +1,8 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "sneak_variable_name.h"
+#include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/PackageTarget.h"
 #include "types/Calendar.h"
@@ -550,15 +552,6 @@ static_assert(sizeof(Struct_1406b4ec0_res) == 0x2C, "Struct_1406b4ec0_res layout
 }
 
 namespace {
-// Struct_1406b6f30_newCtrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b6f30_newCtrl {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_1406b6f30_newCtrl) == 0xC, "Struct_1406b6f30_newCtrl layout");
-}
-
-namespace {
 // Struct_140684740_pathReq: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140684740_pathReq {
     unsigned char _pad_0[0x8];
@@ -802,15 +795,6 @@ static_assert(sizeof(Struct_1406d9f20_tlsBlock) == 0x76C, "Struct_1406d9f20_tlsB
 }
 
 namespace {
-// Struct_1402e01b0_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e01b0_handler {
-    unsigned char _pad_0[0x30];
-    void* unk30;  // 30
-};
-static_assert(sizeof(Struct_1402e01b0_handler) == 0x38, "Struct_1402e01b0_handler layout");
-}
-
-namespace {
 // Struct_140673940_lookupResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140673940_lookupResult {
     unsigned char _pad_0[0x20];
@@ -928,16 +912,6 @@ struct Struct_1406ad3f0_arrBase {
     unsigned int size;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ad3f0_arrBase) == 0x14, "Struct_1406ad3f0_arrBase layout");
-}
-
-namespace {
-// Struct_1406b6f30_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b6f30_ctrl {
-    unsigned char _pad_0[0x128];
-    unsigned char unk128[0x98];         // 128  src: SHAPE (embedded object: address only)
-    int unk1C0;                         // 1C0
-};
-static_assert(sizeof(Struct_1406b6f30_ctrl) == 0x1C4, "Struct_1406b6f30_ctrl layout");
 }
 
 namespace {
@@ -2338,14 +2312,7 @@ struct RefG_1406abb90 {
 };
 }
 extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void _Init_thread_header(int*);
-extern "C" void _Init_thread_footer(int*);
-extern "C" int atexit(void (*)(void));
-extern "C" void dtor_1417994d0(void);
-extern "C" int DAT_143243320;
-extern "C" char DAT_143243318[];
 extern "C" void RefrInteraction_ClearInteraction(TESObjectREFR*);  // 14078d0d0
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void* AIProcess_GetActorMountEntryPosition(AIProcess*);  // 140725be0
 extern "C" bool bhkCharacterController_CheckGoodPos(Actor*, void*, const void*, bool);  // 141063e80
 extern "C" BGSSoundDescriptorForm* TESAudio_GetNoActivationSound();  // 1405e9ae0
@@ -2608,29 +2575,6 @@ struct ScrapArray16 : ScrapArray_1406ad3f0 {
 }
 struct Biped;
 extern "C" void AIProcess_Set3DUpdateFlag(char* a, char* b);  // 140724600
-extern "C" char DAT_143243280[];
-extern "C" int DAT_143243288;
-extern "C" char DAT_143243290[];
-extern "C" int DAT_143243298;
-extern "C" char DAT_1432432a0[];
-extern "C" int DAT_1432432a8;
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_1417996d0();
-extern "C" void dtor_1417996e0();
-extern "C" void dtor_1417996f0();
-namespace {
-struct InitGuard {
-    unsigned* p;
-    ~InitGuard() {
-        if (p) *p = -1;
-    }
-};
-}
-extern "C" char DAT_1432432b0[];
-extern "C" int DAT_1432432b8;
-extern "C" void dtor_141799700(void);
 extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* self, void* p2, unsigned int value);  // 140553580
 extern "C" void Actor_ApplySpell(Actor*, void*, void*, int);  // 1406d6c50
 extern "C" void ActorState_DoSetMoveModeBits(void*, unsigned);  // 1406e14b0
@@ -6705,16 +6649,9 @@ bool Actor::InitiateDismountPackage() {
     if (this->GetMount(&mountRef.p)) {
         bool jumpFree = !this->IsInMidair();
         if (jumpFree) {
-            if (Actor_InitiateDismountPackage_guard > _Init_thread_epoch) {
-                _Init_thread_header(&Actor_InitiateDismountPackage_guard);
-                if (Actor_InitiateDismountPackage_guard == -1) {
-                    BSFixedString_ctor_b0f90((char**)g_strbInJumpState, "bInJumpState");
-                    atexit(dtor_1417994d0);
-                    _Init_thread_footer(&Actor_InitiateDismountPackage_guard);
-                }
-            }
+            static StaticFixedName inJumpStateName("bInJumpState");
             int jumpState = 0;  // src: GUESS (medium) (graph variable value)
-            if (((bool (*)(void*, void*, int*))(*(const IAnimationGraphManagerHolder_vtbl**)&static_cast<IAnimationGraphManagerHolder&>(*this))->GetGraphVariableImpl2)(&static_cast<IAnimationGraphManagerHolder&>(*this), g_strbInJumpState, &jumpState))
+            if (((bool (*)(void*, void*, int*))(*(const IAnimationGraphManagerHolder_vtbl**)&static_cast<IAnimationGraphManagerHolder&>(*this))->GetGraphVariableImpl2)(&static_cast<IAnimationGraphManagerHolder&>(*this), (char*)&inJumpStateName.data, &jumpState))
                 jumpFree = jumpState == 0;
         }
         if (jumpFree) {
@@ -6979,37 +6916,13 @@ char Actor::SetWantCasting(char hand /* src: GUESS (medium) */, unsigned char va
     unsigned bit = (1u << hand) & 7;  // src: GUESS (medium) (hand bit mask: Left=1, Right=2, Voice=4)
     if (bit) {
         int* threadEpoch = &_Init_thread_epoch;  // src: GUESS (low) (thread-local init generation)
-        if (Actor_SetWantCasting_guard > *threadEpoch) {
-            InitGuard g{nullptr};  // src: GUESS (low) (scope guard resetting the init flag)
-            crt_Init_thread_header(&Actor_SetWantCasting_guard);
-            if (Actor_SetWantCasting_guard == -1) {
-                BSFixedString_ctor_b0f90((char**)g_strbWantCastLeft, "bWantCastLeft");
-                crt_atexit(dtor_1417996d0);
-                crt_Init_thread_footer(&Actor_SetWantCasting_guard);
-            }
-        }
-        if (Actor_SetWantCasting_guard_2 > *threadEpoch) {
-            InitGuard g{nullptr};  // src: GUESS (low) (scope guard resetting the init flag)
-            crt_Init_thread_header(&Actor_SetWantCasting_guard_2);
-            if (Actor_SetWantCasting_guard_2 == -1) {
-                BSFixedString_ctor_b0f90((char**)g_strbWantCastRight, "bWantCastRight");
-                crt_atexit(dtor_1417996e0);
-                crt_Init_thread_footer(&Actor_SetWantCasting_guard_2);
-            }
-        }
-        if (Actor_SetWantCasting_guard_3 > *threadEpoch) {
-            InitGuard g{nullptr};  // src: GUESS (low) (scope guard resetting the init flag)
-            crt_Init_thread_header(&Actor_SetWantCasting_guard_3);
-            if (Actor_SetWantCasting_guard_3 == -1) {
-                BSFixedString_ctor_b0f90((char**)g_strbWantCastVoice, "bWantCastVoice");
-                crt_atexit(dtor_1417996f0);
-                crt_Init_thread_footer(&Actor_SetWantCasting_guard_3);
-            }
-        }
-        const char* key = g_strbWantCastLeft;  // src: GUESS (medium) (graph variable key string for the chosen hand)
+        static StaticFixedName wantCastLeftName("bWantCastLeft");
+        static StaticFixedName wantCastRightName("bWantCastRight");
+        static StaticFixedName wantCastVoiceName("bWantCastVoice");
+        const char* key = (char*)&wantCastLeftName.data;  // src: GUESS (medium) (graph variable key string for the chosen hand)
         if (bit != 1) {
-            key = g_strbWantCastRight;
-            if (bit != 2) key = g_strbWantCastVoice;
+            key = (char*)&wantCastRightName.data;
+            if (bit != 2) key = (char*)&wantCastVoiceName.data;
         }
         // IAnimationGraphManagerHolder sub-object lives at Actor+0x38
         ((IAnimationGraphManagerHolder*)&(((Struct_VATS_target*)this)->unk38))->SetGraphVariableBool((void*)key, val);
@@ -7019,21 +6932,13 @@ char Actor::SetWantCasting(char hand /* src: GUESS (medium) */, unsigned char va
 
 // sub_1406aee40  name: Actor::SetSneaking  // src: LE_MAP (?SetSneaking@Actor@@QAE_N_N@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1406aee40 -- toggles the "iIsInSneak" graph variable: lazily constructs the shared
-// BSFixedString key (DAT_1432432b0, thread-safe-static guard DAT_1432432b8, atexit dtor), sets it
+// BSFixedString key ((char*)SneakVariableName(), thread-safe-static guard DAT_1432432b8, atexit dtor), sets it
 // on the sub-object at this+0x38, optionally dispatches event 0x45, then updates the flag set at
 // this+0xc0 (set when `on`, clear 0x200 otherwise). Always returns true.
 char Actor::SetSneaking(char on /* src: GUESS (high) */) {
     SKD_FN(1406aee40);
-    if (Actor_SetSneaking_guard > _Init_thread_epoch) {
-        _Init_thread_header(&Actor_SetSneaking_guard);
-        if (Actor_SetSneaking_guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_striIsInSneak, "iIsInSneak");
-            atexit(dtor_141799700);
-            _Init_thread_footer(&Actor_SetSneaking_guard);
-        }
-    }
     // +0x38 is the IAnimationGraphManagerHolder sub-object
-    IAnimationGraphManagerHolder_SetGraphVariableInt(&(((Struct_1406aee40_this*)this)->animGraphHolder), g_striIsInSneak, on);
+    IAnimationGraphManagerHolder_SetGraphVariableInt(&(((Struct_1406aee40_this*)this)->animGraphHolder), (char*)SneakVariableName(), on);
     if (on) {
         TESForm* pspell /* name src: FO4_PDB */ = 0;  // name was: ev (GUESS medium) (event out-param filled by sub_14038cff0)
         BGSEntryPoint_HandleEntryPoint(0x45, this, &pspell);

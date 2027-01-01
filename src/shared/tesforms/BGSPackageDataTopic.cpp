@@ -1,5 +1,6 @@
 // BGSPackageDataTopic: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPackageDataTopic.h
+#include "creator_managers.h"
 #include "types/BGSPackageDataTopic.h"
 #include "types/TESFile.h"
 #include <intrin.h>
@@ -16,6 +17,7 @@ struct Struct_140454450_topicData {
 };
 static_assert(sizeof(Struct_140454450_topicData) == 0x10, "Struct_140454450_topicData layout");
 }
+extern "C" char IBSTCreator_IPackageData_vftable[];
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" __int64 sub_1403ae7d0(void*, void*);
 extern "C" char desc_1420ee670[];
@@ -38,27 +40,10 @@ struct Opaque_1404546e0_allocBase;
 struct Opaque_1404546e0_creatorPtr;
 // Opaque_1404546e0_ctorResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404546e0_ctorResult;
-namespace {
-// Struct_1404546e0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404546e0_tlsSlot {
-    unsigned char _pad_0[0x2A08];
-    unsigned int threadEpoch;  // 2A08  src: GUESS (low)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1404546e0_tlsSlot) == 0x2A10, "Struct_1404546e0_tlsSlot layout");
-}
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" Struct_1404524f0* BSTSingletonImplicit_QInstance_50ac0(void);  // 140450ac0
-extern "C" void BSTScatterTable_Insert_502c0(void* a, void* b, void* c, void* d);  // 1404502c0
-extern "C" void dtor_14178b110(void);
 extern "C" char DAT_1431e91e0[];
-extern "C" int DAT_1431e91e8;
-extern "C" unsigned int DAT_14369a278;
-extern "C" void* DAT_1420b0f60;
 extern "C" char DAT_1418c6198[];
 extern "C" void* BGSTopicSubtypeUnion_GetTopicInfo(void*, void*, void*, void*);  // 1403ae570
 
@@ -160,6 +145,18 @@ BGSPackageDataTopic* BGSPackageDataTopic::DeletingDtor(unsigned int freeFlag /* 
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// AutoRegisterCreator<BGSPackageDataTopic, IPackageData>
+struct TopicCreator : auto_register::Creator {
+    __forceinline TopicCreator() {
+        void* self = this;
+        ((creator_managers::PackageData*)BSTSingletonImplicit_QInstance_50ac0())->creators.Insert(&BGSPackageDataTopic_Type, self);
+        vftable = AutoRegisterCreator_BSFixedString_IPackageData_256_vftable;
+    }
+    __forceinline ~TopicCreator() { vftable = IBSTCreator_IPackageData_vftable; }
+};
+}
+
 // sub_1404546e0  name: BGSPackageDataTopic::InitSDM  // src: FO4_PDB (order: between 140454550 and 140454890; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 290, here 206)
 // static
 void BGSPackageDataTopic::InitSDM() {
@@ -168,22 +165,7 @@ void BGSPackageDataTopic::InitSDM() {
     Opaque_1404546e0_ctorResult* ctorResult = (Opaque_1404546e0_ctorResult*)BSFixedString_ctor_b0f90(&topicName, "Topic");  // src: GUESS (medium) (return of ctor8)
     BSFixedString_MoveAssign(BGSPackageDataTopic_Type, (char*)ctorResult);
     BSFixedString_Release((clib::BSFixedString*)&topicName);
-    char* threadBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS array base from gs:[0x58])
-    Struct_1404546e0_tlsSlot* tlsSlot = (Struct_1404546e0_tlsSlot*)((char**)threadBlock)[(unsigned long long)g_tls_index];  // src: GUESS (medium) (per-thread slot lookup)
-    unsigned int threadEpoch = tlsSlot->threadEpoch;  // src: GUESS (low) (per-thread counter)
-    if (BGSPackageDataTopic_InitSDM_guard > (int)threadEpoch) {
-        crt_Init_thread_header(&BGSPackageDataTopic_InitSDM_guard);
-        if (BGSPackageDataTopic_InitSDM_guard == -1) {
-            Opaque_1404546e0_creatorPtr* creatorPtr = (Opaque_1404546e0_creatorPtr*)&g_AutoRegisterFactory_BSFixedString_IPackageData_256;  // src: GUESS (low) (address passed to registration)
-            Opaque_1404546e0_allocBase* allocBase = (Opaque_1404546e0_allocBase*)(((char*)BSTSingletonImplicit_QInstance_50ac0()) + 8);  // src: GUESS (low) (allocation past header)
-            BSTScatterTable_Insert_502c0(allocBase, BGSPackageDataTopic_Type, &creatorPtr, &topicName);
-            g_AutoRegisterFactory_BSFixedString_IPackageData_256 = AutoRegisterCreator_BSFixedString_IPackageData_256_vftable;
-            crt_atexit(dtor_14178b110);  // register atexit dtor
-            crt_Init_thread_footer(&BGSPackageDataTopic_InitSDM_guard);
-            return;
-        }
-    }
-    return;
+    static TopicCreator creator;
 }
 
 // sub_140454530  name: BGSPackageDataTopic::GetTopicInfo  // src: FO4_PDB (BGSPackageDataTopic::GetTopicInfo; confidence: medium; stands at the same place in 1 paired function; size 1.0)

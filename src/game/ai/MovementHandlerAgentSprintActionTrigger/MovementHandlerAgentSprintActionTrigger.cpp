@@ -22,6 +22,7 @@
 #include <new>
 #include "global_names.h"  // global names
 #include "singletons.h"
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100: releases a BSFixedString
 
 namespace {
 // Struct_1407a61e0_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)

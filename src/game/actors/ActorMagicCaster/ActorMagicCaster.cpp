@@ -1,5 +1,6 @@
 // ActorMagicCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorMagicCaster.h
+#include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/TESModel.h"
@@ -189,14 +190,6 @@ struct RefHold {
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" bool BShkbAnimationGraph_SetGraphVariableBool_d3040(char* self, long long* key, unsigned char val);  // 140bd3040
 extern "C" bool BShkbAnimationGraph_SetGraphVariableInt_d31d0(char* self, long long* key, int val);  // 140bd31d0
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_91d10();  // 141791d10
-extern "C" char* DAT_143211410;
-extern "C" int DAT_143211418;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_RegisterSink(long long* eventSource /* src: GUESS (low) */, long long sinkArg /* src: GUESS (low) */);  // 1402fe580
 namespace {
 struct Tmp10 {
@@ -693,15 +686,8 @@ bool ActorMagicCaster::InitializeAnimationGraphVariables(char** aspNewGraph /* n
             typedef bool (*VFunc)(char*, char*, int*);
             VFunc fn = ((VFunc)(*(const IAnimationGraphManagerHolder_vtbl**)subobject)->GetGraphVariableImpl2);  // class: GUESS (confidence: medium) (read, not recorded)
             if (fn((char*)subobject, varKey, &handTypeValue)) {
-                if (ActorMagicCaster_InitializeAnimationGraphVariables_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&ActorMagicCaster_InitializeAnimationGraphVariables_guard);
-                    if (ActorMagicCaster_InitializeAnimationGraphVariables_guard == -1) {
-                        BSFixedString_ctor_b0f90(&g_striHandType, "iHandType");
-                        crt_atexit(BSFixedString_Release_On_91d10);
-                        crt_Init_thread_footer(&ActorMagicCaster_InitializeAnimationGraphVariables_guard);
-                    }
-                }
-                BShkbAnimationGraph_SetGraphVariableInt_d31d0(*aspNewGraph, (long long*)&g_striHandType, handTypeValue);
+                static StaticFixedName handTypeName("iHandType");
+                BShkbAnimationGraph_SetGraphVariableInt_d31d0(*aspNewGraph, (long long*)&handTypeName.data, handTypeValue);
             }
         }
     }

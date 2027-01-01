@@ -1,5 +1,6 @@
 // CombatNavmeshSearchT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatNavmeshSearchT.h
+#include "combat_type_hashes.h"
 #include "types/CombatArea.h"
 #include "placeholder_slots.h"
 #include "types/BSPathingRequest.h"
@@ -1407,31 +1408,6 @@ struct BaseInitGuard {
 }
 extern "C" float CombatPathingGoalPolicyRetreat_GetHeuristic(const float* sphere, const char* candidate);  // 1408ee680
 extern "C" int CombatPathingGoalPolicyRetreat_GetClassType();  // 140889a80
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" unsigned int DAT_143254ecc;
-extern "C" int DAT_143254ed0;
-extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-namespace {
-struct InitThreadGuard {
-    int* guard;
-    __forceinline InitThreadGuard(int* g) : guard(g) {
-        crt_Init_thread_header(g);
-    }
-    __forceinline void complete() {
-        int* g = guard;
-        guard = nullptr;
-        crt_Init_thread_footer(g);
-    }
-    __forceinline ~InitThreadGuard() {
-        if (guard) {
-            // Unwind path (e.g. _Init_thread_abort)
-            crt_Init_thread_footer(guard);
-        }
-    }
-};
-}
 namespace {
 
 struct IAllocatorFunctor {
@@ -2225,20 +2201,7 @@ long long CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyRetreat(int
 // sub_140889bb0: CombatPathingGoalPolicyLocation RTTI interface cast (+0x1E8)
 void* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyStandard(unsigned int typeId /* src: GUESS (medium) */) {
     SKD_FN(140889bb0);
-    if (GetCombatPathingGoalPolicyLocation_guard > _Init_thread_epoch) {
-        try {
-            crt_Init_thread_header(&GetCombatPathingGoalPolicyLocation_guard);
-            if (GetCombatPathingGoalPolicyLocation_guard == -1) {
-                unsigned int crc = 0;  // src: GUESS (medium)
-                BSCRC32_GenerateCRC_e2240(&crc, "CombatPathingGoalPolicyLocation", 0);
-                GetCombatPathingGoalPolicyLocation_static_int = crc;
-                crt_Init_thread_footer(&GetCombatPathingGoalPolicyLocation_guard);
-            }
-        } catch (...) {
-            throw;
-        }
-    }
-    if (GetCombatPathingGoalPolicyLocation_static_int == typeId) {
+    if (CombatPathingGoalPolicyLocationType() == typeId) {
         return this ? ((char*)((Struct_140889b60_this*)this)->goalPolicy) : nullptr;
     }
     return nullptr;

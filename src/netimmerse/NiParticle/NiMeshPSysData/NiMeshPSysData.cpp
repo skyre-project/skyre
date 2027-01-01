@@ -1,5 +1,6 @@
 // NiMeshPSysData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiMeshPSysData.h
+#include "ni_object_array.h"
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiNode.h"
@@ -70,17 +71,6 @@ struct Struct_140fa31b0_record {
 static_assert(sizeof(Struct_140fa31b0_record) == 0x18, "Struct_140fa31b0_record layout");
 }
 
-namespace {
-// Struct_140fa31b0_selfBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fa31b0_selfBytes {
-    unsigned char _pad_0[0xC0];
-    long long unkC0;  // C0
-    unsigned char _pad_C8[0x2];
-    unsigned short unkCA;  // CA
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_140fa31b0_selfBytes) == 0xD0, "Struct_140fa31b0_selfBytes layout");
-}
 namespace {
 struct E {
     volatile long* p;
@@ -239,12 +229,6 @@ struct Struct_140fa2320_entry {
 };
 static_assert(sizeof(Struct_140fa2320_entry) == 0x18, "Struct_140fa2320_entry layout");
 }
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void ReleaseGlobalRefObject_b1d80(void);  // 1417b1d80
-extern "C" int DAT_14331c4e0;
-extern "C" void* DAT_14331c4d8;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 // Scope guard: drops one reference on the held pointer when it goes out of scope.
@@ -742,28 +726,20 @@ long long NiMeshPSysData::FillPool(unsigned int slot /* src: GUESS (medium) */, 
                     NiObject* newPtr = cloned;  // src: GUESS (medium)
                     if (cloned)
                         _InterlockedIncrement((volatile long*)(&cloned->_refCount));
-                    if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard > *tlsCounter) {
-                        crt_Init_thread_header(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-                        if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard == -1) {
-                            NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp = 0;
-                            crt_atexit(ReleaseGlobalRefObject_b1d80);
-                            crt_Init_thread_footer(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-                        }
-                    }
                     char** arr;  // src: GUESS (medium)
                     unsigned int idx;  // src: GUESS (medium)
                     if (i < entry->freeIndex) {
                         idx = i;
                         arr = (char**)entry->items;
-                        if ((char*)newPtr == (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
-                            if (arr[idx] != (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
+                        if ((char*)newPtr == (char*)ni::EmptySlot()) {
+                            if (arr[idx] != (char*)ni::EmptySlot())
                                 --entry->elementCount;
-                        } else if (arr[idx] == (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
+                        } else if (arr[idx] == (char*)ni::EmptySlot()) {
                             ++entry->elementCount;
                         }
                     } else {
                         entry->freeIndex = i + 1;
-                        if ((char*)newPtr != (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
+                        if ((char*)newPtr != (char*)ni::EmptySlot())
                             ++entry->elementCount;
                         arr = (char**)entry->items;
                         idx = i;

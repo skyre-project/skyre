@@ -5,21 +5,7 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_InitUnpackScale_tlsBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_InitUnpackScale_tlsBlock {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-};
-}
-
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header (the packet names it)
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer (the packet names it)
-
-extern "C" int DAT_143272f90;  // src: GUESS (medium) (once-only guard of the unpack scale)
-extern "C" float DAT_143272f8c;  // src: GUESS (medium) (the unpack scale, set on first use)
 extern "C" float DAT_141a162c0;  // the constant the unpack scale is set from
-extern "C" unsigned int DAT_14369a278;  // src: GUESS (high) (TLS index of the per-thread block)
 extern "C" float DAT_141b5be28;  // src: GUESS (medium) (1.0f)
 
 namespace {
@@ -29,17 +15,10 @@ struct PackedQuat {
 };
 static_assert(sizeof(PackedQuat) == 0x6, "PackedQuat layout");
 
-// Runs the once-only setup of the unpack scale for this thread's TLS block; src: GUESS (medium) (static local initialisation)
-__forceinline void InitUnpackScale() {
-    unsigned char** tlsArray = (unsigned char**)__readgsqword(0x58);
-    unsigned char* tlsBlock = tlsArray[g_tls_index];
-    if (hkQuaternion_UnpackSmallestThree48_guard > ((Struct_InitUnpackScale_tlsBlock*)tlsBlock)->initThreadEpoch) {
-        crt_Init_thread_header(&hkQuaternion_UnpackSmallestThree48_guard);
-        if (hkQuaternion_UnpackSmallestThree48_guard == -1) {
-            DAT_143272f8c = DAT_141a162c0;
-            crt_Init_thread_footer(&hkQuaternion_UnpackSmallestThree48_guard);
-        }
-    }
+// The unpack scale.
+__forceinline float UnpackScale() {
+    static const float scale = DAT_141a162c0;
+    return scale;
 }
 
 // Turns a 15-bit field into a component value; src: GUESS (medium)
@@ -49,10 +28,9 @@ __forceinline float DecodeField(unsigned short field, float scale) {
 }  // namespace
 
 extern "C" long long sub_140c53990(const PackedQuat* packed /* src: GUESS (high) */, __m128* outQuat /* src: GUESS (high) */) {
-    InitUnpackScale();
+    const float scale = UnpackScale();
     const unsigned int omitted = ((packed->fields[1] >> 15) << 1) | (packed->fields[0] >> 15);
     const bool negative = (packed->fields[2] & 0x8000u) != 0;
-    const float scale = DAT_143272f8c;
 
     *outQuat = _mm_setzero_ps();
 

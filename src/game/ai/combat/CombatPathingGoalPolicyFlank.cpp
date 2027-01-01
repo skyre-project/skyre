@@ -1,5 +1,6 @@
 // CombatPathingGoalPolicyFlank: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingGoalPolicyFlank.h
+#include "static_name_hash.h"
 #include "types/CombatPathingGoalPolicyFlank.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_14085d210.h"
@@ -10,13 +11,6 @@
 #include "global_names.h"  // global names
 #include "types/BGSSaveGameBuffer.h"
 
-namespace {
-// Struct_14089d8a0_tlsBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14089d8a0_tlsBlock {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-};
-}
 struct BGSLoadGameBuffer;
 extern "C" long long CombatPathingGoalPolicyFindTargetLocation_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 14085d210
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
@@ -31,12 +25,6 @@ struct Struct_14089c9f0_newPtr {
 static_assert(sizeof(Struct_14089c9f0_newPtr) == 0xC, "Struct_14089c9f0_newPtr layout");
 }
 extern "C" char* sub_140860ba0(BSTArrayAllocatorFunctor* self, void* a2);
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_143255124;
-extern "C" int DAT_143255120;
 struct BGSSaveGameBuffer;
 struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
@@ -89,19 +77,8 @@ char* CombatPathingGoalPolicyFlank::sub_14089c9f0(Struct_140860ba0* other /* src
 // static
 int CombatPathingGoalPolicyFlank::GetClassType() {
     SKD_FN(14089d8a0);
-    unsigned int tlsSlotIndex = g_tls_index;  // src: GUESS (medium)
-    char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    // Fast path: the per-thread epoch slot is already at or past the global guard.
-    if (CombatPathingGoalPolicyFlank_GetClassType_guard <= ((Struct_14089d8a0_tlsBlock*)(((char**)tlsBlock)[(unsigned long long)tlsSlotIndex]))->initThreadEpoch)
-        return CombatPathingGoalPolicyFlank_GetClassType_static_int;
-    crt_Init_thread_header(&CombatPathingGoalPolicyFlank_GetClassType_guard);
-    if (CombatPathingGoalPolicyFlank_GetClassType_guard != -1)
-        return CombatPathingGoalPolicyFlank_GetClassType_static_int;
-    unsigned int policyId = 0;  // src: GUESS (high)
-    BSCRC32_GenerateCRC_e2240(&policyId, "CombatPathingGoalPolicyFlank", 0);
-    CombatPathingGoalPolicyFlank_GetClassType_static_int = policyId;
-    crt_Init_thread_footer(&CombatPathingGoalPolicyFlank_GetClassType_guard);
-    return CombatPathingGoalPolicyFlank_GetClassType_static_int;
+    static const unsigned type = BSCRC32_HashInline("CombatPathingGoalPolicyFlank");
+    return type;
 }
 
 // sub_140899d90  name: CombatPathingGoalPolicyFlank::SaveGame  // src: FO4_PDB (order: between 140899c20 and 14089af30; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 43, here 43)

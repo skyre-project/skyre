@@ -75,7 +75,7 @@ struct BGSProcedureHover : public BGSProcedureTyped {
     SKD_METHOD long long InitActorAnimPose(Struct_140474aa0* arContext /* name src: FO4_PDB */);  // sub_140474aa0
     SKD_METHOD long long Process(char** arContext /* name src: FO4_PDB */);      // sub_140474b30
     SKD_METHOD BGSProcedureHover* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140475b20
-    static SKD_METHOD int InitSDM();                    // sub_140474c00
+    static SKD_METHOD void InitSDM();                    // sub_140474c00
     SKD_METHOD void ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS (medium) */);  // sub_140474d60
     SKD_METHOD void ProcessLow(Struct_140474b30* args /* src: GUESS (low) */); // sub_1404751f0
 };

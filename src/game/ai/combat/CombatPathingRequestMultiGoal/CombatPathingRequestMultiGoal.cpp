@@ -1,5 +1,6 @@
 // CombatPathingRequestMultiGoal: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingRequestMultiGoal.h
+#include "combat_type_hashes.h"
 #include "types/CombatPathBuilderStandard.h"
 #include "types/Struct_1408df2b0.h"
 #include "types/Struct_1408e5530.h"
@@ -21,7 +22,6 @@
 #include "types/PathingRequest.h"
 #include "types/CombatPathBuilderT.h"
 #include "types/MemoryManager.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
@@ -269,13 +269,6 @@ extern "C" char DAT_14195b1b0[];
 struct CombatPathBuilderStandard;
 extern "C" char DAT_141969110[];
 extern "C" void CombatPathBuilderOpen_ctor(void* self, void* refs, void* a2);  // 1408e1620
-extern "C" int DAT_143255910;
-extern "C" int DAT_14325590c;
-extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_1419690a0[];
-extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 // sub_1408e54f0  name: CombatPathingRequestMultiGoal::SetupSearch  // src: LE_MAP (?SetupSearch@CombatPathingRequestMultiGoal@@UAE_NPAVCombatNavmeshSearch@@@Z, matched by vtable slot 0x7 of CombatPathingRequestMultiGoal)
 // sub_1408e54f0: if (!(a1->flags104 & 1)) { r = a2->vfunc[0x38](a2, sub_140861130()); r->b8 = 1; } return true;
@@ -735,20 +728,7 @@ CombatPathBuilderT* CombatPathingRequestMultiGoal::CreateBuilder(void* arspSolut
 // static
 int CombatPathingRequestMultiGoal::GetType_1408e7c60() {
     SKD_FN(1408e7c60);
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
-    int threadGen = tlsBase->initThreadEpoch;  // src: GUESS (low)
-    if (CombatPathUtilities_GetGoalIndex_guard <= threadGen)
-        return CombatPathUtilities_GetGoalIndex_static_int;
-    crt_Init_thread_header(&CombatPathUtilities_GetGoalIndex_guard);
-    if (CombatPathUtilities_GetGoalIndex_guard != -1)
-        return CombatPathUtilities_GetGoalIndex_static_int;
-    unsigned cachedValue = 0;  // src: GUESS (medium)
-    // sub_140ce2240 is BSCRC32::Calculate: hashes the fixed key string into the cached value.
-    BSCRC32_GenerateCRC_e2240(&cachedValue, str_CombatPathingRequestMultiGoal, 0);
-    CombatPathUtilities_GetGoalIndex_static_int = cachedValue;
-    crt_Init_thread_footer(&CombatPathUtilities_GetGoalIndex_guard);
-    return CombatPathUtilities_GetGoalIndex_static_int;
+    return CombatPathingRequestMultiGoalType();
 }
 
 // sub_1408e73c0  name: CombatPathingRequestMultiGoal::~CombatPathingRequestMultiGoal  // src: FO4_PDB (??1CombatPathingRequestMultiGoal@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.0, gap 4.1)

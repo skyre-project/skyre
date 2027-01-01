@@ -95,7 +95,7 @@ struct CombatPathT {
     SKD_METHOD void* GetRequest_CombatPathRequestFlyingAttack(); // sub_1408ec3f0
     __declspec(noinline) int GetMultiGoalPathingRequest();        // sub_1408eddc0
     static __declspec(noinline) int GetTypeHash();                // sub_1408efbe0
-    static SKD_METHOD unsigned GetGenericRequestHash(); // sub_1408f0700
+    static __declspec(noinline) unsigned GetGenericRequestHash(); // sub_1408f0700
     static __declspec(noinline) unsigned GetDestinationLocationHash(); // sub_1408f0830
     static __declspec(noinline) unsigned ComputeCachedHash();     // sub_1408f08b0
     static __declspec(noinline) unsigned GetStaticNameHash();     // sub_1408f09b0

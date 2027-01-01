@@ -6,43 +6,15 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_CachedScale_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_CachedScale_ret {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-};
-}
-
-// Scale global: static-local style guard. The cached value lives in DAT_143272f7c, the guard in DAT_143272f80 and the per-thread
-// epoch is read from the thread's TLS block at +0x2A08. src: GUESS (confidence: medium) (MSVC thread-safe static init pattern)
-extern "C" int DAT_143272f80;  // init guard; src: GUESS (confidence: medium)
-extern "C" float DAT_143272f7c;  // cached scale; src: GUESS (confidence: medium)
 extern "C" float DAT_141a162d8;  // scale constant (bits 0x3C37E485); src: GUESS (confidence: medium)
 extern "C" float DAT_141b5be28;  // 1.0f; src: GUESS (confidence: medium)
-extern "C" unsigned int DAT_14369a278;  // TLS index of the thread block array; src: GUESS (confidence: medium)
-
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer
 
 namespace {
 
-// The thread's TLS block for this module (the array entry at the TLS index).
-__forceinline char* ThreadLocalBlock() {
-    void** tlsArray = (void**)__readgsqword(0x58);
-    return (char*)tlsArray[g_tls_index];
-}
-
-// Returns the scale 1/k that the packed components are multiplied by; computed once, guarded like a static local.
+// The scale 1/k that the packed components are multiplied by.
 __forceinline float CachedScale() {
-    if (UnpackSmallestThreeQuaternion24_guard > ((Struct_CachedScale_ret*)(ThreadLocalBlock()))->initThreadEpoch) {
-        crt_Init_thread_header(&UnpackSmallestThreeQuaternion24_guard);
-        if (UnpackSmallestThreeQuaternion24_guard == -1) {
-            DAT_143272f7c = DAT_141a162d8;
-            crt_Init_thread_footer(&UnpackSmallestThreeQuaternion24_guard);
-        }
-    }
-    return DAT_143272f7c;
+    static const float scale = DAT_141a162d8;
+    return scale;
 }
 
 }  // namespace

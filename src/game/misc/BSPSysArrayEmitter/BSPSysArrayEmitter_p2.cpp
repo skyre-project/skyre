@@ -1,6 +1,7 @@
 // BSPSysArrayEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysArrayEmitter.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPSysArrayEmitter.cpp.
+#include "shared_empty_slots.h"
 #include "types/Struct_140fe0b60.h"
 #include "types/NiRefObject.h"
 #include "types/BSPSysArrayEmitter.h"
@@ -22,27 +23,8 @@ static_assert(sizeof(Struct_140fe0b60_newObj) == 0xC, "Struct_140fe0b60_newObj l
 
 // Opaque_140fe0b60_oldVal: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fe0b60_oldVal;
-namespace {
-// Struct_140fe0b60_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fe0b60_dst {
-    unsigned char _pad_0[0x88];
-    long long unk88;  // 88
-    unsigned char _pad_90[0x2];
-    unsigned short unk92;               // 92
-    unsigned short unk94;               // 94
-    unsigned char _pad_96[0x2];
-};
-static_assert(sizeof(Struct_140fe0b60_dst) == 0x98, "Struct_140fe0b60_dst layout");
-}
 extern "C" void NiPSysVolumeEmitter_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 140fc0300
 extern "C" __int64 NiTPointerArray_Resize(clib::NiTArray<void>* ptrArray, unsigned int newCount);  // 140fe2070
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void ReleaseGlobalRefObject_b2430();  // 1417b2430
-extern "C" void* DAT_14332e1d8;
-extern "C" int DAT_14332e1e0;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void NiTObjectArray_SetAtGrow(char* self /* src: GUESS (low) */, unsigned int idx /* src: GUESS (low) */, void* ref /* src: GUESS (low) */);  // 140fe1f50
 extern "C" __int64 DAT_14332e1d0;
 namespace {
@@ -71,29 +53,21 @@ void BSPSysArrayEmitter::CopyMembers(Struct_140fe0b60* dst__p, __int64 ctx /* sr
             byteOff -= 8;
             __int64 srcBase = (long long)this->objectsBase;  // src: GUESS (medium) (source array base)
             --count;
-            if (NiTObjectArray_SetAtGrow_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&NiTObjectArray_SetAtGrow_guard);
-                if (NiTObjectArray_SetAtGrow_guard == -1) {
-                    NiTObjectArray_SetAtGrow_static_pNiRefObject = nullptr;
-                    crt_atexit(ReleaseGlobalRefObject_b2430);
-                    crt_Init_thread_footer(&NiTObjectArray_SetAtGrow_guard);
-                }
-            }
             __int64 dstBase;  // src: GUESS (medium) (destination array base)
             if (count >= dst->unk92) {
                 // Destination count grows to cover this index; track the sentinel-slot count.
                 dst->unk92 = count + 1;
-                if (*(void**)(srcBase + byteOff) != NiTObjectArray_SetAtGrow_static_pNiRefObject)
+                if (*(void**)(srcBase + byteOff) != (void*)EmptyGrowSlot())
                     ++dst->usedEntryCount;
                 dstBase = dst->unk88;
             } else {
                 dstBase = dst->unk88;
                 Opaque_140fe0b60_oldVal* oldVal = (Opaque_140fe0b60_oldVal*)*(void**)(dstBase + byteOff);  // src: GUESS (medium) (value being overwritten)
-                if (*(void**)(srcBase + byteOff) != NiTObjectArray_SetAtGrow_static_pNiRefObject) {
-                    if (oldVal == NiTObjectArray_SetAtGrow_static_pNiRefObject)
+                if (*(void**)(srcBase + byteOff) != (void*)EmptyGrowSlot()) {
+                    if (oldVal == (void*)EmptyGrowSlot())
                         ++dst->usedEntryCount;
                 } else {
-                    if (oldVal != NiTObjectArray_SetAtGrow_static_pNiRefObject)
+                    if (oldVal != (void*)EmptyGrowSlot())
                         --dst->usedEntryCount;
                 }
             }

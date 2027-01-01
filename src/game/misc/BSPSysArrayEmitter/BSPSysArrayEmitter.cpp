@@ -1,5 +1,6 @@
 // BSPSysArrayEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysArrayEmitter.h
+#include "shared_empty_slots.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -55,20 +56,12 @@ struct Struct_140fe0960_slots {
 static_assert(sizeof(Struct_140fe0960_slots) == 0x98, "Struct_140fe0960_slots layout");
 }
 extern "C" void NiPSysVolumeEmitter_CopyMembers();  // 140fc0300
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void* BSPSysArrayEmitter_ctor_e1390(void* p);  // 140fe1390
 extern "C" void NiTPointerArray_Resize(char* p, unsigned int n);  // 140fe2070
-extern "C" void ReleaseGlobalRefObject_b2430(void);  // 1417b2430
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14332e1e0;
-extern "C" long long DAT_14332e1d8;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" volatile signed __int32** NiTArray_NiPointer_NiTMallocInterface_RemoveAt(char* table, volatile signed __int32** out, unsigned int index);  // 140fe1e70
 extern "C" void NiTArray_NiPointer_NiTMallocInterface_Compact(char* self);  // 140fe1c80
-extern "C" void dtor_1417b2430();
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefObj {
@@ -105,17 +98,6 @@ struct Struct_140fe11c0_self {
 };
 static_assert(sizeof(Struct_140fe11c0_self) == 0x88, "Struct_140fe11c0_self layout");
 }
-namespace {
-// Struct_140fe11c0_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fe11c0_child {
-    unsigned char _pad_0[0x118];
-    void* unk118;  // 118
-    unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140fe11c0_child) == 0x128, "Struct_140fe11c0_child layout");
-}
 extern "C" void ReleaseRefCountedEntries_e1df0(void* self);  // 140fe1df0
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 extern "C" void sub_140fe1440(void* self, void* arg);
@@ -140,17 +122,6 @@ static_assert(sizeof(Struct_140fe1390_arr) == 0x18, "Struct_140fe1390_arr layout
 extern "C" char DAT_141a6ccb8[];
 extern "C" char DAT_141a6cca8[];
 struct MemoryManager;
-namespace {
-// Struct_140fe1440_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fe1440_parent {
-    unsigned char _pad_0[0x118];
-    void* unk118;  // 118
-    unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140fe1440_parent) == 0x128, "Struct_140fe1440_parent layout");
-}
 extern "C" void NiTObjectArray_SetAtGrow(void* self, unsigned int idx, void* item);  // 140fe1f50
 extern "C" char DAT_14332e1d0[];
 namespace {
@@ -186,26 +157,18 @@ char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* s
             --count;
             offset -= 8;
             char* srcTable = (char*)this->objectsBase;  // src: GUESS (medium)
-            if (NiTObjectArray_SetAtGrow_guard > *tlsCounter) {
-                crt_Init_thread_header(&NiTObjectArray_SetAtGrow_guard);
-                if (NiTObjectArray_SetAtGrow_guard == -1) {
-                    NiTObjectArray_SetAtGrow_static_pNiRefObject = 0;
-                    crt_atexit(ReleaseGlobalRefObject_b2430);
-                    crt_Init_thread_footer(&NiTObjectArray_SetAtGrow_guard);
-                }
-            }
             char* dstTable;  // src: GUESS (medium)
             if (count < slots->objectsSize) {
                 dstTable = (char*)slots->table;
-                if (*(long long*)(srcTable + offset) == NiTObjectArray_SetAtGrow_static_pNiRefObject) {
-                    if (*(long long*)(offset + dstTable) != NiTObjectArray_SetAtGrow_static_pNiRefObject)
+                if (*(long long*)(srcTable + offset) == (long long)EmptyGrowSlot()) {
+                    if (*(long long*)(offset + dstTable) != (long long)EmptyGrowSlot())
                         --slots->avObjectUsedCount;
-                } else if (*(long long*)(offset + dstTable) == NiTObjectArray_SetAtGrow_static_pNiRefObject) {
+                } else if (*(long long*)(offset + dstTable) == (long long)EmptyGrowSlot()) {
                     ++slots->avObjectUsedCount;
                 }
             } else {
                 slots->objectsSize = count + 1;
-                if (*(long long*)(srcTable + offset) != NiTObjectArray_SetAtGrow_static_pNiRefObject)
+                if (*(long long*)(srcTable + offset) != (long long)EmptyGrowSlot())
                     ++slots->avObjectUsedCount;
                 dstTable = (char*)slots->table;
             }
@@ -273,18 +236,9 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
                             ++matched;
                             RefObj keepAlive(raw);  // src: GUESS (low)
 
-                            if (NiTObjectArray_SetAtGrow_guard > _Init_thread_epoch) {
-                                crt_Init_thread_header(&NiTObjectArray_SetAtGrow_guard);
-                                if (NiTObjectArray_SetAtGrow_guard == -1) {
-                                    (*(volatile signed __int32**)&NiTObjectArray_SetAtGrow_static_pNiRefObject) = 0;
-                                    crt_atexit(dtor_1417b2430);
-                                    crt_Init_thread_footer(&NiTObjectArray_SetAtGrow_guard);
-                                }
-                            }
-
                             uint64_t arr;  // src: GUESS (low)
                             if (count < slot->objectsSize) {
-                                volatile signed __int32* emptyVal = (*(volatile signed __int32**)&NiTObjectArray_SetAtGrow_static_pNiRefObject);  // src: GUESS (medium)
+                                volatile signed __int32* emptyVal = (volatile signed __int32*)EmptyGrowSlot();  // src: GUESS (medium)
                                 arr = (unsigned long long)slot->objectsBase;
                                 if (raw == emptyVal) {
                                     if (*(volatile signed __int32**)(arr + offset) != emptyVal) {
@@ -297,7 +251,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
                                 }
                             } else {
                                 slot->objectsSize = count + 1;
-                                if (raw != (*(volatile signed __int32**)&NiTObjectArray_SetAtGrow_static_pNiRefObject)) {
+                                if (raw != (volatile signed __int32*)EmptyGrowSlot()) {
                                     ++(slot->avObjectUsedCount);
                                 }
                                 arr = (unsigned long long)slot->objectsBase;

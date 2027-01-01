@@ -1,5 +1,6 @@
 // BGSProcedureSay: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSay.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/IAITarget.h"
 #include "types/BGSPackageDataRef.h"
@@ -16,7 +17,6 @@
 #include "types/BGSProcedureSay.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -100,17 +100,8 @@ struct Opaque_140483380_key;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* fs);  // 140eb1100
 extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*fn)());  // 1415a7930
-extern "C" void* ProcedureFactory_GetSingleton();  // 14045d250
-extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* mgr, void* key, void* creator);  // 14045c9f0
-extern "C" void dtor_14178b9a0();
 extern "C" char DAT_1431ec920[];
-extern "C" int DAT_1431ec930;
-extern "C" void* DAT_1420b1ba8;
 extern "C" char DAT_1418cfce0[];
-extern "C" unsigned DAT_14369a278;
 namespace {
 struct FS {
     void* p;
@@ -253,16 +244,6 @@ void BGSProcedureSay::InitSDM() {
         BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureSayParamTypes_ProcedureTypeName, key);
     }
     // per-thread base pointer, used for the once-guard check below
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS slot read)
     // once-guard: only the thread that flips the guard to -1 performs registration
-    if (BGSProcedureSay_InitSDM_guard > tlsBase->initThreadEpoch) {
-        crt_Init_thread_header(&BGSProcedureSay_InitSDM_guard);
-        if (BGSProcedureSay_InitSDM_guard == -1) {
-            Opaque_140483380_creator* creator = (Opaque_140483380_creator*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_24;  // src: GUESS (medium) (creator object passed to the factory manager)
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_BGSProcedureBase_kProcedureSayParamTypes_ProcedureTypeName, &creator);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_24 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_23;
-            crt_atexit(dtor_14178b9a0);  // register atexit cleanup
-            crt_Init_thread_footer(&BGSProcedureSay_InitSDM_guard);
-        }
-    }
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureSayParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_23);
 }

@@ -1,6 +1,7 @@
 // BGSProcedureUseWeapon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseWeapon.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureUseWeapon.cpp.
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSLoadedReferenceCollection.h"
 #include "types/PackageTarget.h"
@@ -22,7 +23,6 @@
 #include "types/Actor.h"
 #include <intrin.h>
 #include "types/ActorEquipManager.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "types/CombatUtilities.h"
 #include "types/Struct_1404740b0.h"
@@ -394,17 +394,8 @@ inline float settingF(Struct_140491990_settingF_setting* setting) { return setti
 struct Opaque_1404918b0_creatorSlot;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*fn)());  // 1415a7930
-extern "C" void* ProcedureFactory_GetSingleton();  // 14045d250
-extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* mgr, void* key, void* creator);  // 14045c9f0
-extern "C" void dtor_14178bb90();
 extern "C" char DAT_1431eca00[];
-extern "C" int DAT_1431eca10;
-extern "C" void* DAT_1420b2218;
 extern "C" char DAT_1418d2620[];
-extern "C" unsigned DAT_14369a278;
 namespace {
 struct FS {
     void* p;
@@ -1297,17 +1288,7 @@ void BGSProcedureUseWeapon::InitSDM() {
         BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName, keyStr);
     }
     // per-thread TLS block; the offset 0x2a08 holds the init-guard generation
-    ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS block pointer)
-    if (BGSProcedureUseWeapon_InitSDM_guard > threadLocal->initThreadEpoch) {
-        crt_Init_thread_header(&BGSProcedureUseWeapon_InitSDM_guard);
-        if (BGSProcedureUseWeapon_InitSDM_guard == -1) {
-            Opaque_1404918b0_creatorSlot* creatorSlot = (Opaque_1404918b0_creatorSlot*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_31;  // src: GUESS (medium) (address of creator slot passed to registration)
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName, &creatorSlot);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_31 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_30;
-            crt_atexit(dtor_14178bb90);  // register atexit cleanup
-            crt_Init_thread_footer(&BGSProcedureUseWeapon_InitSDM_guard);
-        }
-    }
+    static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_30);
 }
 
 // sub_140493670  name: BGSProcedureUseWeapon::ProcessLow  // src: LE_MAP (?ProcessLow@BGSProcedureUseWeapon@@IBEXAAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

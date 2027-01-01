@@ -261,16 +261,7 @@ struct ResPtr {
     }
 };
 }
-extern "C" extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" extern char DAT_14219f204;
-extern "C" extern int DAT_14219f240;
-extern "C" extern void* DAT_14219f208;
-extern "C" extern void* DAT_14219f210;
-extern "C" extern void* DAT_14219f218;
-extern "C" extern void* DAT_14219f220;
-extern "C" extern void* DAT_14219f228;
-extern "C" extern void* DAT_14219f230;
-extern "C" extern void* DAT_14219f238;
 extern "C" extern void* DAT_1420a66c8;
 extern "C" extern void* DAT_1420a66e0;
 extern "C" extern void* DAT_1420a94e8;
@@ -280,8 +271,6 @@ extern "C" extern void* DAT_1420a6728;
 extern "C" extern void* DAT_1420a66b0;
 extern "C" void TES_AddTemporaryParticleObjectToCache(char* self, RefObj_1401a8ce0* src);  // 1401a8e70
 extern "C" int BSModelDB_Demand_c92c0(void* a, char** out, void* req);  // 140fc92c0
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 namespace {
 struct Struct_1401a9080_next;
 }
@@ -1498,20 +1487,10 @@ void TES::SetupTemporaryParticleCache() {
         AutoMemContext tag(MC_GAME_EFFECTS);
         TES_SetupTemporaryParticleCache_bdoOnce = 1;
         ResPtr result;  // src: GUESS (medium)
-        if (TES_SetupTemporaryParticleCache_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&TES_SetupTemporaryParticleCache_guard);
-            if (TES_SetupTemporaryParticleCache_guard == -1) {
-                TES_SetupTemporaryParticleCache_static_data = sDismemberParticleDefault;
-                TES_SetupTemporaryParticleCache_static_ptr = sDismemberRobotParticleDefault;
-                TES_SetupTemporaryParticleCache_static_ptr_2 = sSplashParticles;
-                TES_SetupTemporaryParticleCache_static_ptr_3 = sBloodParticleMeleeDefault;
-                TES_SetupTemporaryParticleCache_static_ptr_4 = sImpactParticleWoodDefault;
-                TES_SetupTemporaryParticleCache_static_ptr_5 = sImpactParticleMetalDefault;
-                TES_SetupTemporaryParticleCache_static_ptr_6 = sBloodParticleDefault;
-                crt_Init_thread_footer(&TES_SetupTemporaryParticleCache_guard);
-            }
-        }
-        void** modelSlot = &TES_SetupTemporaryParticleCache_static_data;  // src: GUESS (high) (walks the seven model globals)
+        static void* modelNames[7] = {
+            sDismemberParticleDefault, sDismemberRobotParticleDefault, sSplashParticles, sBloodParticleMeleeDefault,
+            sImpactParticleWoodDefault, sImpactParticleMetalDefault, sBloodParticleDefault };
+        void** modelSlot = modelNames;  // src: GUESS (high) (walks the seven model globals)
         ptrdiff_t remaining = 7;  // src: GUESS (high) (loop counter)
         do {
             Req request;  // src: GUESS (medium) (BSModelDB::Demand request block)

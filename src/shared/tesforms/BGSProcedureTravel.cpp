@@ -1,5 +1,6 @@
 // BGSProcedureTravel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTravel.h
+#include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
 #include "types/BGSPackageDataList.h"
 #include "types/BGSAIWorldLocation.h"
@@ -81,19 +82,6 @@ static_assert(sizeof(Struct_140487fb0_keyEntry) == 0x10, "Struct_140487fb0_keyEn
 }
 
 namespace {
-// Struct_1404880c0_refData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404880c0_refData {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char _pad_18[0xA];
-    char unk22;  // 22
-    unsigned char _pad_23[0x5];
-};
-static_assert(sizeof(Struct_1404880c0_refData) == 0x28, "Struct_1404880c0_refData layout");
-}
-
-namespace {
 // Struct_140488150_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140488150_inner {
     unsigned char _pad_0[0x8];
@@ -110,29 +98,11 @@ extern "C" char Actor_CanUseMount(Actor* a);  // 1406acc10
 extern "C" char Actor_FindHorsetoRideOnLoad(Actor* a);  // 1406abc90
 extern "C" char DAT_1418d0db0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_1404882b0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404882b0_tlsBlock {
-    unsigned char _pad_0[0x2A08];
-    unsigned int counter;  // 2A08  src: GUESS (low)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1404882b0_tlsBlock) == 0x2A10, "Struct_1404882b0_tlsBlock layout");
-}
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_AutoRegisterFactory_8ba60(void);  // 14178ba60
 extern "C" char DAT_1431ec970[];
-extern "C" int DAT_1431ec980;
-extern "C" unsigned int DAT_14369a278;
-extern "C" void* DAT_1420b1d48;
 extern "C" char DAT_1418d0fb0[];
 
 // sub_140487fb0  name: BGSProcedureTravel::Process  // src: LE_MAP (?Process@BGSProcedureTravel@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureTravel)
@@ -256,33 +226,13 @@ BGSProcedureTravel* BGSProcedureTravel::DeletingDtor(unsigned int flags /* src: 
 // sub_1404882b0  name: BGSProcedureTravel::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureTravel@@SAXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1404882b0: BGSProcedureTravel factory registration (thread-guarded one-time init), returns TLS-indexed counter.
 // static
-long long BGSProcedureTravel::InitSDM() {
+void BGSProcedureTravel::InitSDM() {
     SKD_FN(1404882b0);
-    try {
-        char* travelName;  // src: GUESS (medium)
-        long long travelArgs;  // src: GUESS (low)
-        char** nameRet = BSFixedString_ctor_b0f90(&travelName, "Travel");  // src: GUESS (medium)
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_ProcedureTypeName, (char*)nameRet);
-        BSFixedString_Release((clib::BSFixedString*)&travelName);
-        unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-        Struct_1404882b0_tlsBlock* tlsBlock = (Struct_1404882b0_tlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-        unsigned int counter = tlsBlock->counter;  // src: GUESS (medium)
-        // Per-thread counter gates the one-time registration below.
-        if (BGSProcedureTravel_InitSDM_guard > (int)counter) {
-            crt_Init_thread_header(&BGSProcedureTravel_InitSDM_guard);
-            if (BGSProcedureTravel_InitSDM_guard == -1) {
-                travelArgs = (long long)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_28;
-                char* registry = (char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (low)
-                ((unsigned long long (*)(char*, char*, long long*, void*))BSTScatterTable_InsertOrAssign_5c9f0)(
-                    registry, BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_ProcedureTypeName, &travelArgs, &travelName);
-                g_AutoRegisterFactory_BSFixedString_IProcedure_256_28 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_27;
-                crt_atexit(AtExit_AutoRegisterFactory_8ba60);
-                crt_Init_thread_footer(&BGSProcedureTravel_InitSDM_guard);
-                return counter;  // src: GUESS (low)
-            }
-        }
-        return counter;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    char* travelName;  // src: GUESS (medium)
+    long long travelArgs;  // src: GUESS (low)
+    char** nameRet = BSFixedString_ctor_b0f90(&travelName, "Travel");  // src: GUESS (medium)
+    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_ProcedureTypeName, (char*)nameRet);
+    BSFixedString_Release((clib::BSFixedString*)&travelName);
+    // Per-thread counter gates the one-time registration below.
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_27);
 }

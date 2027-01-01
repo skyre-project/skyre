@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "static_fixed_name.h"
 #include "mem_context.h"
 struct BipedAnim;
 #include "types/PackageTarget.h"
@@ -410,15 +411,6 @@ static_assert(sizeof(Struct_14067a7e0_o) == 0xF4, "Struct_14067a7e0_o layout");
 }
 
 namespace {
-// Struct_140687080_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140687080_owner {
-    unsigned char _pad_0[0xF8];
-    int unkF8;  // F8
-};
-static_assert(sizeof(Struct_140687080_owner) == 0xFC, "Struct_140687080_owner layout");
-}
-
-namespace {
 // Struct_140687080_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140687080_q {
     unsigned char _pad_0[0x230];
@@ -726,26 +718,6 @@ static_assert(sizeof(Struct_140689370_v31) == 0x28, "Struct_140689370_v31 layout
 }
 
 namespace {
-// Struct_14068d490_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14068d490_self {
-    unsigned char _pad_0[0xCC];
-    unsigned char unkCC;  // CC
-    unsigned char _pad_CD[0x43];
-    unsigned int unk110;  // 110
-};
-static_assert(sizeof(Struct_14068d490_self) == 0x114, "Struct_14068d490_self layout");
-}
-
-namespace {
-// Struct_14068fb70_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14068fb70_cur {
-    unsigned char _pad_0[0x24];
-    char unk24;  // 24
-};
-static_assert(sizeof(Struct_14068fb70_cur) == 0x25, "Struct_14068fb70_cur layout");
-}
-
-namespace {
 // Struct_14068fb70_lVar10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14068fb70_lVar10 {
     unsigned char _pad_0[0x20];
@@ -968,18 +940,6 @@ struct Struct_140689370_rbx2 {
     void* worldWrapper;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140689370_rbx2) == 0x438, "Struct_140689370_rbx2 layout");
-}
-
-namespace {
-// Struct_14068e150_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14068e150_v9 {
-    unsigned char _pad_0[0x24];
-    unsigned char unk24;  // 24
-    unsigned char _pad_25[0xD3];
-    unsigned int unkF8;  // F8
-    unsigned char _pad_FC[0x4];
-};
-static_assert(sizeof(Struct_14068e150_v9) == 0x100, "Struct_14068e150_v9 layout");
 }
 
 namespace {
@@ -1836,9 +1796,6 @@ struct InitGuard {
     }
 };
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" char* DAT_1432432c0;
-extern "C" int DAT_1432432c8;
 extern "C" unsigned char DAT_1420b6bc8;
 extern "C" int BGSEquipType_GetEquipTypeID(char* p);  // 1401d74a0
 extern "C" float TESObjectREFR_GetScale(TESObjectREFR* self);  // 1402e6f30
@@ -1848,11 +1805,6 @@ extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406e
 extern "C" bool BShkbAnimationGraph_SetGraphVariableBool_d3040(char* self, long long* key, unsigned char val);  // 140bd3040
 extern "C" bool BShkbAnimationGraph_SetGraphVariableFloat_d3100(char* self, long long* key, float val);  // 140bd3100
 extern "C" bool BShkbAnimationGraph_SetGraphVariableInt_d31d0(char* self, long long* key, int val);  // 140bd31d0
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_1417996c0();
 extern "C" char DAT_1420cefc0[];
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
 extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float param_1, float param_2, float param_3, float* param_4);  // 14120e350
@@ -5376,15 +5328,7 @@ bool Actor::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (
     BGSKeyword* raceForm = (BGSKeyword*)(mgr->isInitialized ? mgr->beastRaceKeyword : nullptr);  // src: GUESS (low) race from manager
 
     // one-time init of the IsBeastRace graph-variable key
-    if (Actor_InitializeAnimationGraphVariables_guard > _Init_thread_epoch) {
-        InitGuard g{nullptr};
-        crt_Init_thread_header(&Actor_InitializeAnimationGraphVariables_guard);
-        if (Actor_InitializeAnimationGraphVariables_guard == -1) {
-            BSFixedString_ctor_b0f90(&g_strIsBeastRace, "IsBeastRace");
-            crt_atexit(dtor_1417996c0);
-            crt_Init_thread_footer(&Actor_InitializeAnimationGraphVariables_guard);
-        }
-    }
+    static StaticFixedName isBeastRaceName("IsBeastRace");
 
     // each sN below is a FixedStrings singleton lookup; the offset selects the graph variable name
     float scale = TESObjectREFR_GetScale((TESObjectREFR*)((char*)actor - 0x38));
@@ -5393,7 +5337,7 @@ bool Actor::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (
 
     char* self = (char*)actor - 0x38;  // src: GUESS (medium) actor base object
     unsigned char isBeast = ((TESObjectREFR*)self)->HasKeywordHelper(raceForm);
-    BShkbAnimationGraph_SetGraphVariableBool_d3040(*graphHandle, (long long*)&g_strIsBeastRace, isBeast);
+    BShkbAnimationGraph_SetGraphVariableBool_d3040(*graphHandle, (long long*)&isBeastRaceName.data, isBeast);
 
     FixedStrings* playerVar = FixedStrings_GetSingleton();
     BShkbAnimationGraph_SetGraphVariableBool_d3040(*graphHandle, (long long*)&playerVar->isPlayer, 0);

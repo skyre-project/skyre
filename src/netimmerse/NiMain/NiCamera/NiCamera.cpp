@@ -27,15 +27,6 @@
 MADE_BY(NiCamera, 0x188, 140eef9a0);
 
 namespace {
-// Struct_140224660_RD_stream: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140224660_RD_stream {
-    unsigned char _pad_0[0x298];
-    char* unk298;  // 298
-};
-static_assert(sizeof(Struct_140224660_RD_stream) == 0x2A0, "Struct_140224660_RD_stream layout");
-}
-
-namespace {
 // Struct_140935fb0_src_block_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140935fb0_src_block_2 {
     float rowX;  // 00  src: GUESS (medium)
@@ -57,15 +48,6 @@ static_assert(sizeof(Struct_140935fb0_src_block) == 0x34, "Struct_140935fb0_src_
 }
 
 namespace {
-// Struct_140224660_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140224660_unk00 {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140224660_unk00) == 0x2A0C, "Struct_140224660_unk00 layout");
-}
-
-namespace {
 // Struct_140935fb0_DAT_1432566d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140935fb0_DAT_1432566d0 {
     unsigned long long rowX;           // 00  src: GUESS (low)
@@ -81,21 +63,6 @@ static_assert(sizeof(Struct_140935fb0_DAT_1432566d0) == 0x40, "Struct_140935fb0_
 }
 
 namespace {
-// Struct_140eeeed0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140eeeed0_this {
-    unsigned char _pad_0[0x110];
-    float unk110;  // 110
-    unsigned char _pad_114[0xC];
-    float unk120;  // 120
-    unsigned char _pad_124[0xC];
-    float unk130;  // 130
-    unsigned char _pad_134[0xC];
-    float unk140;  // 140
-};
-static_assert(sizeof(Struct_140eeeed0_this) == 0x144, "Struct_140eeeed0_this layout");
-}
-
-namespace {
 // Struct_140ef0050_outB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ef0050_outB {
     int x;                          // 00  src: GUESS (medium)
@@ -104,23 +71,8 @@ struct Struct_140ef0050_outB {
 static_assert(sizeof(Struct_140ef0050_outB) == 0x8, "Struct_140ef0050_outB layout");
 }
 
-namespace {
-// Struct_140224660_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140224660_tlsSlot {
-    Struct_140224660_unk00* threadData;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140224660_tlsSlot) == 0x8, "Struct_140224660_tlsSlot layout");
-}
-
 extern "C" void sub_140ef76f0(void*, long long);
 extern "C" void NiPlane_ctor_f7430(void*);  // 140ef7430
-extern "C" void crt_Init_thread_header(void*);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void*);  // 1415a7cac
-extern "C" unsigned _tls_index;
-extern "C" float DAT_1421a41e0[];
-extern "C" int DAT_1421a4240;
-extern "C" int DAT_1421a4244;
-extern "C" int DAT_1421a4250;
 extern "C" long long DAT_1421a4258;
 extern "C" int DAT_142079ea0;
 extern "C" int DAT_143275610;
@@ -179,24 +131,6 @@ extern "C" long long sub_140506700(char* list, void** a2);
 struct MemoryManager;
 // sub_140eefae0: copy a 0x19-byte settings block (a2) into this+0x150..+0x168; the float at
 // +0x160 is a2+0x10 clamped below by a2+0x14 / this[+0x170] and then by this[+0x16c].
-namespace {
-// Struct_140eefae0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140eefae0_self {
-    unsigned char _pad_0[0x150];
-    int unk150;                         // 150
-    int unk154;                         // 154
-    int unk158;                         // 158
-    int unk15C;                         // 15C
-    float unk160;                       // 160
-    int unk164;                         // 164
-    unsigned char unk168;               // 168
-    unsigned char _pad_169[0x3];
-    float unk16C;                       // 16C
-    float unk170;                       // 170
-    unsigned char _pad_174[0x4];
-};
-static_assert(sizeof(Struct_140eefae0_self) == 0x178, "Struct_140eefae0_self layout");
-}
 using namespace ni_math;
 struct NiCamera;
 // 140eef9a0
@@ -231,23 +165,40 @@ static_assert(sizeof(Struct_140eef050_dst) == 0x188, "Struct_140eef050_dst layou
 extern "C" void NiAVObject_CopyMembers(NiAVObject* src, NiAVObject* dst, NiCloningProcess* ctx);
 extern "C" void sub_140eefc00_dummy_unused();
 
+// The six planes of the camera last asked about.
+namespace {
+struct FrustumPlanes {
+    float planes[6 * 4];
+    int activePlanes;
+    int basePlaneStates;
+    FrustumPlanes() {
+        char* plane = (char*)planes;
+        s64 planeCount = 6;
+        do {
+            NiPlane_ctor_f7430(plane);
+            plane += 0x10;
+            --planeCount;
+        } while (planeCount);
+        activePlanes = 0x3f;
+        basePlaneStates = 0x3f;
+    }
+};
+}
+
 // sub_140224660  name: NiCamera::BoundInFrustum  // src: COMMONLIB (CommonLibSSE-po3)
 char NiCamera::BoundInFrustum(long long cameraKey /* src: GUESS (low) */) {
     SKD_FN(140224660);
     if (cameraKey) {
         // per-thread TLS block; the init counter gates the one-time plane setup
-        Struct_140224660_tlsSlot* tlsSlot = (Struct_140224660_tlsSlot*)((char*)__readgsqword(0x58) + 8ull * _tls_index);  // src: GUESS (medium)
-        if (NiCamera_BoundInFrustum_guard > tlsSlot->threadData->initThreadEpoch)
-            goto do_init;
-    back:
+        static FrustumPlanes planes;
         // re-extract the frustum planes only when the cached key or generation changed
         if (g_NiCamera_BoundInFrustum_qword != cameraKey || g_NiCamera_BoundInFrustum_int != appTimer) {
-            sub_140ef76f0(NiCamera_BoundInFrustum_static_data, cameraKey);
+            sub_140ef76f0(planes.planes, cameraKey);
             g_NiCamera_BoundInFrustum_int = appTimer;
             g_NiCamera_BoundInFrustum_qword = cameraKey;
         }
         int planeIndex = 0;  // src: GUESS (high)
-        float* plane = NiCamera_BoundInFrustum_static_data;  // src: GUESS (high)
+        float* plane = planes.planes;  // src: GUESS (high)
         float negRadius = -this->unk0C;  // src: GUESS (low)
         float boundX = ((float*)this)[0];  // src: GUESS (medium)
         float boundY = ((float*)this)[1];  // src: GUESS (medium)
@@ -260,21 +211,6 @@ char NiCamera::BoundInFrustum(long long cameraKey /* src: GUESS (low) */) {
         }
     }
     return 0;
-do_init:
-    crt_Init_thread_header(&NiCamera_BoundInFrustum_guard);
-    if (NiCamera_BoundInFrustum_guard == -1) {
-        char* planeBase = (char*)NiCamera_BoundInFrustum_static_data;  // src: GUESS (high)
-        s64 planeCount = 6;  // src: GUESS (high)
-        do {
-            NiPlane_ctor_f7430(planeBase);
-            planeBase += 0x10;
-            --planeCount;
-        } while (planeCount);
-        g_NiCamera_BoundInFrustum_int_2 = 0x3f;
-        g_NiCamera_BoundInFrustum_int_3 = 0x3f;
-        crt_Init_thread_footer(&NiCamera_BoundInFrustum_guard);
-    }
-    goto back;
 }
 
 // sub_140935fb0  name: UIMessageQueue::CaptureSharedState  // src: GUESS (confidence: medium) (recursive spin-lock guards copy of obj+0x110 block and obj+0x174 into globals, sets a ready flag)

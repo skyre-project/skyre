@@ -1,8 +1,8 @@
 // MovementMessageMovementTypeChange: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementMessageMovementTypeChange.h
+#include "static_name_hash.h"
 #include "types/MovementMessageMovementTypeChange.h"
 #include <windows.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct MovementMessage;
@@ -14,23 +14,6 @@ extern "C" void MovementMessage_dtor(MovementMessage* a);  // 141236d50
 extern "C" long long sub_141237aa0(void* p, void* q);
 extern "C" long long sub_141237b70(void* p, void* a2);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_1407a73f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a73f0_threadData {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1407a73f0_threadData) == 0x2A10, "Struct_1407a73f0_threadData layout");
-}
-extern "C" int DAT_14324fe08;
-extern "C" int DAT_14324fe0c;
-extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_1419310d0[];
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-
 // sub_1407a7340  name: MovementMessageMovementTypeChange::MovementMessageMovementTypeChange  // src: GUESS (confidence: high) (sets vptr at offset 0, zeroes +8, constructs two subobjects at +0x10 and +0x50; constructor shape)
 // MovementMessageMovementTypeChange ctor: sets vptr, zeroes +8, constructs two subobjects at +0x10 and +0x50.
 MovementMessageMovementTypeChange* MovementMessageMovementTypeChange::Construct(void* firstArg /* src: GUESS (low) */, void* secondArg /* src: GUESS (low) */) {
@@ -87,16 +70,6 @@ MovementMessageMovementTypeChange* MovementMessageMovementTypeChange::DeletingDt
 // sub_1407a73f0  name: MovementMessageMovementTypeChange::GetType  // src: LE_MAP (?GetType@MovementMessageMovementTypeChange@@UBEIXZ, matched by vtable slot 0x1 of MovementMessageMovementTypeChange)
 int MovementMessageMovementTypeChange::GetType_1407a73f0() {
     SKD_FN(1407a73f0);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index global
-    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS array from TEB
-    Struct_1407a73f0_threadData* threadData = (Struct_1407a73f0_threadData*)tlsSlots[tlsIndex];  // src: GUESS (low) per-thread data block
-    // Fast path: generation counter in thread data is not newer than the guard.
-    if (MovementMessageMovementTypeChange_GetType_a73f0_guard <= threadData->initThreadEpoch)
-        return MovementMessageMovementTypeChange_GetType_a73f0_static_data;
-    crt_Init_thread_header(&MovementMessageMovementTypeChange_GetType_a73f0_guard);
-    if (MovementMessageMovementTypeChange_GetType_a73f0_guard != -1)
-        return MovementMessageMovementTypeChange_GetType_a73f0_static_data;
-    MovementMessageMovementTypeChange_GetType_a73f0_static_data = BSCRC32_GenerateCRC_e2240(&MovementMessageMovementTypeChange_GetType_a73f0_static_data, str_MovementMessageMovementTypeChange, 0);
-    crt_Init_thread_footer(&MovementMessageMovementTypeChange_GetType_a73f0_guard);
-    return MovementMessageMovementTypeChange_GetType_a73f0_static_data;
+    static const unsigned type = BSCRC32_HashInline("MovementMessageMovementTypeChange");
+    return type;
 }

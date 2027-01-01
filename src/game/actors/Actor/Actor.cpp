@@ -1,5 +1,6 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
+#include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/Crime.h"
 struct BipedAnim;
@@ -543,7 +544,6 @@ struct Struct_1406afd40_p {
 static_assert(sizeof(Struct_1406afd40_p) == 0x18, "Struct_1406afd40_p layout");
 }
 
-
 namespace {
 // Struct_1406b00b0_oldGraph: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b00b0_oldGraph {
@@ -1070,7 +1070,6 @@ struct Struct_1406713e0_fixedStrings {
 static_assert(sizeof(Struct_1406713e0_fixedStrings) == 0x3C8, "Struct_1406713e0_fixedStrings layout");
 }
 
-
 namespace {
 // Struct_140672b90_refBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140672b90_refBase {
@@ -1107,7 +1106,6 @@ struct Struct_1406747f0_ref {
 };
 static_assert(sizeof(Struct_1406747f0_ref) == 0x100, "Struct_1406747f0_ref layout");
 }
-
 
 namespace {
 // Struct_14067bac0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1166,7 +1164,6 @@ struct Struct_1406874c0_outDir {
 };
 static_assert(sizeof(Struct_1406874c0_outDir) == 0xC, "Struct_1406874c0_outDir layout");
 }
-
 
 namespace {
 // Struct_14068ba50_object: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1700,7 +1697,6 @@ struct Opaque_140697870_skinSelf;
 // Opaque_140698880_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140698880_mgr;
 
-
 // Opaque_14069bba0_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14069bba0_resolved;
 
@@ -1789,7 +1785,6 @@ struct Struct_1402e7ea0_list {
 static_assert(sizeof(Struct_1402e7ea0_list) == 0x10, "Struct_1402e7ea0_list layout");
 }
 
-
 namespace {
 // Struct_14066ff80_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14066ff80_item {
@@ -1799,7 +1794,6 @@ struct Struct_14066ff80_item {
 };
 static_assert(sizeof(Struct_14066ff80_item) == 0x20, "Struct_14066ff80_item layout");
 }
-
 
 namespace {
 // Struct_140687ac0_iface: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1867,7 +1861,6 @@ struct Struct_14068f2e0_mount {
 static_assert(sizeof(Struct_14068f2e0_mount) == 0x100, "Struct_14068f2e0_mount layout");
 }
 
-
 namespace {
 // Struct_140691590_refr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140691590_refr {
@@ -1907,7 +1900,6 @@ struct Struct_1406a6050_effTarget {
 static_assert(sizeof(Struct_1406a6050_effTarget) == 0xD0, "Struct_1406a6050_effTarget layout");
 }
 
-
 namespace {
 // Struct_1406b6600_scrapSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b6600_scrapSlot {
@@ -1937,7 +1929,6 @@ struct Struct_1406c4ef0_avInfo {
 };
 static_assert(sizeof(Struct_1406c4ef0_avInfo) == 0x68, "Struct_1406c4ef0_avInfo layout");
 }
-
 
 namespace {
 // Struct_1406c8e80_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1996,7 +1987,6 @@ struct Struct_1406d7560_spellArrBase {
 static_assert(sizeof(Struct_1406d7560_spellArrBase) == 0x8, "Struct_1406d7560_spellArrBase layout");
 }
 
-
 namespace {
 // Struct_1406d7b90_baseEff: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d7b90_baseEff {
@@ -2034,7 +2024,6 @@ struct Struct_14075ddc0_proc {
 static_assert(sizeof(Struct_14075ddc0_proc) == 0x220, "Struct_14075ddc0_proc layout");
 }
 
-
 // Opaque_14086afe0_params: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086afe0_params;
 
@@ -2052,7 +2041,6 @@ struct Struct_14066ff80_v10 {
 };
 static_assert(sizeof(Struct_14066ff80_v10) == 0x38, "Struct_14066ff80_v10 layout");
 }
-
 
 namespace {
 // Struct_1406768e0_outRot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -2239,7 +2227,6 @@ struct Struct_1406b3360_list {
 static_assert(sizeof(Struct_1406b3360_list) == 0x18, "Struct_1406b3360_list layout");
 }
 
-
 namespace {
 // Struct_1406b6300_defaults: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b6300_defaults {
@@ -2275,7 +2262,6 @@ struct Struct_1406c8a80_owner {
 static_assert(sizeof(Struct_1406c8a80_owner) == 0x1A0, "Struct_1406c8a80_owner layout");
 }
 
-
 namespace {
 // Struct_1406d5210_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406d5210_self {
@@ -2286,7 +2272,6 @@ struct Struct_1406d5210_self {
 };
 static_assert(sizeof(Struct_1406d5210_self) == 0x60, "Struct_1406d5210_self layout");
 }
-
 
 namespace {
 // Struct_1406d7b90_mi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -2330,7 +2315,6 @@ struct Struct_1406b0180_node {
 };
 static_assert(sizeof(Struct_1406b0180_node) == 0x18, "Struct_1406b0180_node layout");
 }
-
 
 namespace {
 // Struct_140671930_procData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -2395,6 +2379,7 @@ struct Struct_1407550d0_result {
 };
 static_assert(sizeof(Struct_1407550d0_result) == 0xB0, "Struct_1407550d0_result layout");
 }
+extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock) throw(...);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(long long* p) throw(...);  // 140ce3510
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self, unsigned idx);  // 1401573e0
@@ -2584,7 +2569,6 @@ typedef char** (*WarmthGetFn)(char* a);
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* self, unsigned* out);  // 1402f60c0
 extern "C" void ScriptEventSourceHolder_ctor(void* p);  // 1401acfc0
 extern "C" void BSTEventSource_Notify_d61c0(void* table, void* refSlot);  // 1405d61c0
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1418f9190[];
 namespace {
 struct Visitor {
@@ -2645,7 +2629,6 @@ extern "C" unsigned char sub_1407022c0(char* a);
 extern "C" void* sub_140702650(AIProcess* a);
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* self);  // 140722110
 extern "C" NiNode* AIProcess_GetDamageNode(AIProcess* self, int index);  // 140727420
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long bhkWorldObject_GetAVObject(void* t, int key);  // 141048140
 extern "C" bool bhkWorld_SetDisabled(NiNode* target, unsigned char value, unsigned char flag, char force);  // 14104d300
 extern "C" bool bhkRagdollPenetrationUtil_Initialize(long long self, BSFadeNode* apRoot, unsigned aiGroup);  // 14105e8f0
@@ -4720,14 +4703,10 @@ extern "C" char* Main_WorldRootCamera();  // 14065c480
 extern "C" char sub_1406b13d0(Actor* self);
 extern "C" void sub_1406b2320();
 extern "C" BSShaderProperty* AIProcess_GetLightingShaderProperty(void* p);  // 140726150
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" float DAT_1420b6bf8;
 extern "C" unsigned char DAT_1420b6c10;
 extern "C" uint16_t DAT_1420b6c28;
 extern "C" char* DAT_1431df410;
-extern "C" float DAT_1432432cc;
-extern "C" int DAT_1432432d0;
 extern "C" uint32_t DAT_1433363f4;
 namespace {
 __forceinline bool test_bit(uint32_t v, unsigned shift) {
@@ -5134,10 +5113,6 @@ extern "C" void sub_14023e450(char* a);
 extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* self, void* p2, unsigned int value);  // 140553580
 extern "C" void TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(void* disp, Actor* obj, unsigned arg, unsigned char fa, unsigned char fb);  // 140669050
 extern "C" unsigned long long ActorState_SetWeaponMagicDrawn(char* self, bool flag);  // 1406e13c0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void BSFixedString_Release_On_99d30();  // 141799d30
-extern "C" char* DAT_143243ea0;
-extern "C" int DAT_143243ea8;
 extern "C" void ScriptEventSourceHolder_SendEquipEvent(void*, void*, int, unsigned, int, bool);  // 1406c2af0
 extern "C" void MagicCaster_SelectSpell(void*);  // 1405cd2d0
 extern "C" void MagicCaster_PrepareCastingSounds(ActorMagicCaster*, MagicItem*);  // 1405cd900
@@ -5360,7 +5335,6 @@ extern "C" unsigned char CombatUtilities_IsActorUsingUnarmed(Actor* self);  // 1
 extern "C" float CombatUtilities_CalculateItemMaxRange(Actor* a1, TESBoundObject* a2, Opaque_14086afe0_params* a3);
 extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor* p1, Actor* p2);  // 1408669a0
 extern "C" unsigned int Actor_CalculateLOS_a2830(char* a, char* b, float c);  // 1406a2830
-
 
 extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
@@ -6899,7 +6873,6 @@ const uint8_t kPackageType15 = 0x15;
 const unsigned short kHelloSubtype = 0x4F;
 const unsigned short kTopicInfoBit6 = 0x40;         // TOPIC_INFO_DATA::flags
 const int kDialogueVoiceCategory = 136;             // index of the default object
-
 
 struct MovementControllerPointer {
     MovementControllerNPC* object;
@@ -13996,13 +13969,7 @@ bool Actor::GetGraphVariableImpl1(void* variableName /* src: GUESS (high) */, vo
 void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData* desc__p /* src: GUESS (low) */) {
     SKD_FN(1406b6300);
     BSAnimationUpdateData* desc = desc__p;
-    if (Actor_ModifyAnimationUpdateData_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Actor_ModifyAnimationUpdateData_guard);
-        if (Actor_ModifyAnimationUpdateData_guard == -1) {
-            Actor_ModifyAnimationUpdateData_static_float = fMaxFrameCounterDifferenceToConsiderVisible_Animation;
-            crt_Init_thread_footer(&Actor_ModifyAnimationUpdateData_guard);
-        }
-    }
+    static const float maxFrameCounterDifference = fMaxFrameCounterDifferenceToConsiderVisible_Animation;
 
     NiAVObject* node3D = this->Get3D2();  // src: GUESS (medium) (result of Get3D2 slot)
     bool hidden;  // src: GUESS (low)
@@ -14020,7 +13987,7 @@ void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData* desc__p /* src: GUE
             BSShaderProperty* shaderProp = AIProcess_GetLightingShaderProperty(p);  // src: GUESS (medium) (returned shader property)
             if (shaderProp) {
                 uint32_t diff = g_BSGraphics_Renderer_End_count - shaderProp->lastAccumulatedFrameCount;  // src: GUESS (medium) (frame age delta)
-                recentlyUpdated = Actor_ModifyAnimationUpdateData_static_float > (float)(int64_t)diff;
+                recentlyUpdated = maxFrameCounterDifference > (float)(int64_t)diff;
             }
         }
         desc->unk2C = recentlyUpdated;
@@ -16342,24 +16309,13 @@ unsigned long long Actor::SetWeaponMagicDrawn(bool flag /* src: GUESS (medium) *
     }
 
     // one-time lazy init of the "iMagicEquipped" setting string (static guard)
-    if (Actor_SetWeaponMagicDrawn_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&Actor_SetWeaponMagicDrawn_guard);
-        if (Actor_SetWeaponMagicDrawn_guard == -1) {
-            try {
-                BSFixedString_ctor_b0f90(&g_striMagicEquipped, "iMagicEquipped");
-                crt_atexit(BSFixedString_Release_On_99d30);
-            } catch (...) {
-                throw;
-            }
-            crt_Init_thread_footer(&Actor_SetWeaponMagicDrawn_guard);
-        }
-    }
+    static StaticFixedName magicEquippedName("iMagicEquipped");
 
     unsigned int slot1Value = 0;  // src: GUESS (low)
     if (!slot0Active && !slot1Active) {
         anyActive = 0;
     }
-    IAnimationGraphManagerHolder_SetGraphVariableInt((char*)self - 0x88, &g_striMagicEquipped, anyActive);
+    IAnimationGraphManagerHolder_SetGraphVariableInt((char*)self - 0x88, &magicEquippedName.data, anyActive);
 
     unsigned int slot0Value;  // src: GUESS (low)
     if (flag) {

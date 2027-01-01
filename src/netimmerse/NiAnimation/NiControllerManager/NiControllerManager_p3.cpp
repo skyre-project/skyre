@@ -119,6 +119,7 @@ struct Struct_140f51570_rtti {
 };
 static_assert(sizeof(Struct_140f51570_rtti) == 0x10, "Struct_140f51570_rtti layout");
 }
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" Struct_140f6a250* BSAnimNoteListener_ctor(Struct_140f6a250* p);
 extern "C" char DAT_141a51d70[];

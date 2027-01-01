@@ -22,6 +22,8 @@
 #include "array_element.h"
 #include "types/BGSPackageDataTargetSelector.h"
 #include "creator_managers.h"
+extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 namespace {
 // Struct_14044b5a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044b5a0_unk00 {

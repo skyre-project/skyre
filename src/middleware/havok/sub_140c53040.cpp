@@ -6,38 +6,16 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
-// Once-init guard for the scale copy (magic-static pattern); src: GUESS (confidence: high) (compared against the thread's init epoch, then passed to the _Init_thread calls)
-extern "C" int DAT_143272f70;
-// The scale, copied in on first use; src: GUESS (confidence: medium) (read by every pack)
-extern "C" float DAT_143272f6c;
 // The read-only value the scale is copied from; src: GUESS (confidence: medium)
 extern "C" const float DAT_141a162ec;
-// TLS index of this module; src: GUESS (confidence: high) (indexes the thread's TLS block array)
-extern "C" unsigned int DAT_14369a278;
 // Sign-clearing mask for fabs; src: GUESS (confidence: high) (ANDed with the vector)
 extern "C" unsigned int DAT_1417f3db0[4];
 
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer
-
 namespace {
 
-// The thread's init epoch, stored in its TLS block at +0x2A08; src: SHAPE (offset read by the once-init check)
-__forceinline int* ThreadInitEpoch() {
-    unsigned char* tlsBlock = (unsigned char*)((void**)__readgsqword(0x58))[g_tls_index];
-    return (int*)(tlsBlock + 0x2A08);
-}
-
-// Copies the scale in on the first call, under the once-init guard, and returns it.
 __forceinline float QuantizeScale() {
-    if (PackSmallestThreeQuaternion40_guard > *ThreadInitEpoch()) {
-        crt_Init_thread_header(&PackSmallestThreeQuaternion40_guard);
-        if (PackSmallestThreeQuaternion40_guard == -1) {
-            DAT_143272f6c = DAT_141a162ec;
-            crt_Init_thread_footer(&PackSmallestThreeQuaternion40_guard);
-        }
-    }
-    return DAT_143272f6c;
+    static const float scale = DAT_141a162ec;
+    return scale;
 }
 
 __forceinline float AbsOf(float x) {

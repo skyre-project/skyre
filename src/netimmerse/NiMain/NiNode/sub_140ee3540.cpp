@@ -2,27 +2,19 @@
 // sub_140ee3540 -- insert *pv at idx in the 16-bit-indexed ref-counted pointer array, shifting every entry
 // from idx upward by one slot (highest first, via sub_140ee3840 for the new top slot and an inline
 // SetAt for the rest, each guarded by a ref held on the moved entry). Returns idx, or -1 when *pv is null.
+#include "ni_object_array.h"
 #include "nif_stream_loader_model.h"
 #include "global_names.h"  // global names
 
 extern "C" {
 void NiTArray_NiPointer_NiTNewInterface_SetSize(void* arr, unsigned newCap);
 void NiTArray_NiPointer_NiTNewInterface_SetAt(void* arr, unsigned idx, Obj** pv);
-void ReleaseGlobalRefObject_b1d80(void);  // atexit target of the null sentinel
 int crt_atexit(void (*func)());  // atexit
 void crt_Init_thread_header(int* guard);  // _Init_thread_header
 void crt_Init_thread_footer(int* guard);  // _Init_thread_footer
-// retail's thread-safe static null sentinel (shared with sub_140ee3840): object DAT_14331c4d8, guard DAT_14331c4e0
-extern char DAT_14331c4d8[];
-extern int DAT_14331c4e0;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 }
 
 namespace {
-// null sentinel (retail: a function-local static of a smart-pointer type, always null), laid over DAT_14331c4d8
-struct NullHolder {
-    Obj* p;
-};
 struct Arr16 {
     void** vt;
     Obj** data;
@@ -45,25 +37,17 @@ extern "C" unsigned sub_140ee3540(Arr16* arr /* src: GUESS (medium) */, unsigned
                 if (i >= arr->cap) NiTArray_NiPointer_NiTNewInterface_SetSize(arr, i + arr->grow);
                 NiTArray_NiPointer_NiTNewInterface_SetAt(arr, i, &hold.p);
             } else {
-                if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-                    if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard == -1) {
-                        *(Obj**)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp = 0;
-                        crt_atexit(ReleaseGlobalRefObject_b1d80);
-                        crt_Init_thread_footer(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
-                    }
-                }
-                NullHolder& nullHolder = *reinterpret_cast<NullHolder*>(NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp);  // src: GUESS (medium) null sentinel
+                Obj* const empty = (Obj*)ni::EmptySlot();
                 char* base;  // src: GUESS (medium) data array base
                 if (i >= arr->size) {
                     arr->size = i + 1;
-                    if (moved != nullHolder.p) ++arr->count;
+                    if (moved != empty) ++arr->count;
                     base = (char*)arr->data;
                 } else {
                     base = (char*)arr->data;
-                    if (moved == nullHolder.p) {
-                        if (*(Obj**)(base + byteOff) != nullHolder.p) --arr->count;
-                    } else if (*(Obj**)(base + byteOff) == nullHolder.p) {
+                    if (moved == empty) {
+                        if (*(Obj**)(base + byteOff) != empty) --arr->count;
+                    } else if (*(Obj**)(base + byteOff) == empty) {
                         ++arr->count;
                     }
                 }

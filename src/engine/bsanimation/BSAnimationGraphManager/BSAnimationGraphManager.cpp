@@ -25,6 +25,7 @@
 #include "array_element.h"
 #include "creator_managers.h"
 
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 namespace {
 // Struct_140547a50_cur_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140547a50_cur_el {
