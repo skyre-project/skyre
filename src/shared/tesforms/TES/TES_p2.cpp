@@ -1,6 +1,7 @@
 // TES: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TES.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TES.cpp.
+#include "singletons.h"
 #include "types/MemoryManager.h"
 #include "types/BGSMoviePlayer.h"
 #include "types/TESDataHandler.h"
@@ -110,27 +111,15 @@ extern "C" unsigned long long sub_1409a1370(char* a, TESObjectCELL* b);
 extern "C" char DAT_141987528[];
 
 // sub_1401a1da0  name: TES::PurgeBufferedCells  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1401a1da0 -- lazily construct the function-local static object DAT_14219e5a0 (thread-safe
-// guard DAT_14219e5b4, atexit dtor), then run its begin/process/end sequence:
-// sub_140664d80(obj, &tok, 0, true), sub_1401b3290(&param), sub_1406649c0(obj),
-// sub_140664e00(obj, &tok) and finally tail-call the MemoryManager maintenance
-// sub_140cdd6d0(mm, 0).
 void TES::PurgeBufferedCells() {
     SKD_FN(1401a1da0);
-    if (PlayerCharacter_PositionPlayerExterior_guard > _Init_thread_epoch) {
-        _Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
-        if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
-            MemoryLevelManager_ctor(PlayerCharacter_PositionPlayerExterior_static_data);
-            atexit(dtor_14173e920);
-            _Init_thread_footer(&PlayerCharacter_PositionPlayerExterior_guard);
-        }
-    }
+    char* const memoryLevel = (char*)QInstance<MemoryLevelManager>();
     // token is an 8-byte scratch handle shared between begin and end calls
     char token[8];  // src: GUESS (low)
-    MemoryLevelManager_BeginMemoryFree(PlayerCharacter_PositionPlayerExterior_static_data, token, 0, true);
+    MemoryLevelManager_BeginMemoryFree(memoryLevel, token, 0, true);
     TESWorldSpace_UnloadCachedCells(&((void*)this));
-    MemoryLevelManager_FreeReleasedObjects(PlayerCharacter_PositionPlayerExterior_static_data);
-    MemoryLevelManager_EndMemoryFree(PlayerCharacter_PositionPlayerExterior_static_data, token);
+    MemoryLevelManager_FreeReleasedObjects(memoryLevel);
+    MemoryLevelManager_EndMemoryFree(memoryLevel, token);
     MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), 0);
 }
 

@@ -109,11 +109,8 @@ extern "C" int DAT_1432591b0;
 extern "C" void dtor_1417ad9f0();
 // 1409d55a0
 static __forceinline const clib::BSFixedString* NoneName() {
-    InitStaticOnce(&SkyrimScript_LogAliasError_guard, [] {
-        BSFixedString_ctor_b0f90(&g_strNone_3, "None");
-        crt_atexit(dtor_1417ad9f0);
-    });
-    return &g_strNone_3;
+    static StaticFixedName none("None");
+    return (const clib::BSFixedString*)&none;
 }
 extern "C" unsigned int BGSNumericIDIndex_func(void* p);  // 140632cc0
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90

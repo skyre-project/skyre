@@ -1,5 +1,6 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
+#include "singletons.h"
 #include "mem_context.h"
 struct BipedAnim;
 struct TESObjectREFR;
@@ -2298,21 +2299,11 @@ long long PlayerCharacter::ClearCellsIfTargetNotLoaded(TESObjectCELL* target /* 
                     (*(void (**)(void*, void*))(*(char**)ctrl + 0x1C0))(ctrl, compCopy);
             }
         }
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium)
-        int curCount = tlsBlock->initThreadEpoch;  // src: GUESS (low)
-        if (PlayerCharacter_PositionPlayerExterior_guard > curCount) {
-            crt_Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
-            if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
-                MemoryLevelManager_ctor((int*)PlayerCharacter_PositionPlayerExterior_static_data);
-                crt_atexit(EmptyFunction_3e920);
-                crt_Init_thread_footer(&PlayerCharacter_PositionPlayerExterior_guard);
-            }
-        }
-        MemoryLevelManager_BeginMemoryFree(PlayerCharacter_PositionPlayerExterior_static_data, scratch, 0, 1);
+        char* const memoryLevel = (char*)QInstance<MemoryLevelManager>();
+        MemoryLevelManager_BeginMemoryFree(memoryLevel, scratch, 0, 1);
         g_tes->ClearAllCells(0, 1);
-        ((char (*)(char*))MemoryLevelManager_FreeReleasedObjects)(PlayerCharacter_PositionPlayerExterior_static_data);
-        MemoryLevelManager_EndMemoryFree(PlayerCharacter_PositionPlayerExterior_static_data, scratch);
+        ((char (*)(char*))MemoryLevelManager_FreeReleasedObjects)(memoryLevel);
+        MemoryLevelManager_EndMemoryFree(memoryLevel, scratch);
         return 0;
     }
     return lookupResult;  // src: GUESS (low)

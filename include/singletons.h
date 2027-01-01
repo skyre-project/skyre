@@ -10,6 +10,7 @@ struct BGSStoryEventManager;
 struct BSFixedString;
 struct BSRandom;
 struct FixedStrings;
+struct MemoryLevelManager;
 struct ScriptEventSourceHolder;
 
 extern "C" {
@@ -18,6 +19,7 @@ void SKD_BY_ADDRESS(14031b830)(void* self) throw(...);
 void SKD_BY_ADDRESS(140224be0)(void* self) throw(...);
 void SKD_BY_ADDRESS(1401acfc0)(void* self) throw(...);
 void SKD_BY_ADDRESS(140532f90)(void* self) throw(...);
+void SKD_BY_ADDRESS(140664910)(void* self) throw(...);
 void SKD_BY_ADDRESS(140ce4430)(void* self);  // the destructors
 void SKD_BY_ADDRESS(14031b890)(void* self);
 void SKD_BY_ADDRESS(140153a00)(void* self);
@@ -45,6 +47,13 @@ template <> struct Storage<BGSDefaultObjectManager> { typedef Object<0xD38, SKD_
 template <> struct Storage<FixedStrings> { typedef Object<0x5F0, SKD_BY_ADDRESS(140224be0), SKD_BY_ADDRESS(140153a00)> Type; };
 template <> struct Storage<ScriptEventSourceHolder> { typedef Object<0x1340, SKD_BY_ADDRESS(1401acfc0), SKD_BY_ADDRESS(1401b2da0)> Type; };
 template <> struct Storage<BGSStoryEventManager> { typedef Object<0x68, SKD_BY_ADDRESS(140532f90), SKD_BY_ADDRESS(140533020)> Type; };
+
+struct MemoryLevel {
+    alignas(4) unsigned char bytes[0x14];
+    __forceinline MemoryLevel() { SKD_BY_ADDRESS(140664910)(this); }
+    __forceinline ~MemoryLevel() {}  // nothing to do, but registered for the end of the game like the others
+};
+template <> struct Storage<MemoryLevelManager> { typedef MemoryLevel Type; };
 
 template <void* (*kConstruct)(void*, const char*)> struct EmptyString {
     void* text;

@@ -4053,18 +4053,11 @@ __int64 SkyrimVM::ProcessEvent(const float* eventData /* src: GUESS (medium) */)
     if (cur != sentinel) {
         do {
             uint64_t handle = cur->key;  // src: GUESS (medium)
-            if (SkyrimVM_SleepStartEventFunctor_call_e7880_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&SkyrimVM_SleepStartEventFunctor_call_e7880_guard);
-                if (SkyrimVM_SleepStartEventFunctor_call_e7880_guard == -1) {
-                    BSFixedString_ctor_b0f90(&g_strOnSleepStart, "OnSleepStart");
-                    crt_atexit(BSFixedString_Release_On_adfc0);
-                    crt_Init_thread_footer(&SkyrimVM_SleepStartEventFunctor_call_e7880_guard);
-                }
-            }
+            static StaticFixedName onSleepStart("OnSleepStart");
             {
                 AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) scoped TLS allocation tag for the dispatch
                 BSScript__IVirtualMachine* vmImpl = (BSScript__IVirtualMachine*)((Struct_1409df260_vm*)functor.vm)->impl;  // src: GUESS (medium)
-                vmImpl->SendEvent(handle, &g_strOnSleepStart, &functor);
+                vmImpl->SendEvent(handle, &onSleepStart.data, &functor);
             }
             do {
                 ++cur;
