@@ -29,7 +29,8 @@ NativeFunction4* NativeFunction4::DeletingDtor_Actor(unsigned int flags /* src: 
 // sub_140a126f0  name: BSScript::NativeLatentFunction4<Actor,int,bool,BGSListForm*,bool,bool>::MarshallAndDispatch  // src: COMMONLIB (NativeFunctionBase vtable slot 0x16: bool MarshallAndDispatch(Variable&, VirtualMachine&, VMStackID, Variable&, const StackFrame&); class from RTTI, vtbl_141998ee8)
 bool NativeFunction4::MarshallAndDispatch(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame) {
     SKD_FN(140a126f0);
-    return script::MarshallAndDispatch<Actor, int, bool, script::Inline<BGSListForm*>, bool, bool>(this, arSelf, arVM, auiStackID, arRetVal, arStackFrame);
+    // Latent: the native itself answers with a bool, the int of the name is what the script gets in the end.
+    return script::MarshallAndDispatch<Actor, bool, bool, script::Inline<BGSListForm*>, bool, bool>(this, arSelf, arVM, auiStackID, arRetVal, arStackFrame);
 }
 
 // sub_140a1a540  name: BSScript::NativeFunction6<BGSMessage,void,BSFixedString const & __ptr64,float,float,int,BSFixedString const & __ptr64,int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction6<BGSMessage,void,BSFixedString const & __ptr64,float,float,int,BSFixedString const & __ptr64,int>::`scalar deleting destructor', tufill sim 0.74)
