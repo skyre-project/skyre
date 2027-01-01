@@ -460,7 +460,7 @@ void ConeProjectile::UpdateImpl(float dt /* src: COMMONLIB (high) */) {
                 float dx = pos[0] - this->data.location.x;  // src: GUESS (medium)
                 float dy = pos[1] - this->data.location.y;  // src: GUESS (medium)
                 float dz = pos[2] - this->data.location.z;  // src: GUESS (medium)
-                float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium)
+                float dist = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium)
                 if (dist > fProjectileReorientTracerMin)
                     distanceExceeded = true;
             }
@@ -743,7 +743,7 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
             float dx = px - this->origin.x;
             float dy = py - this->origin.y;
             float dz = pz - this->origin.z;
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
+            float len = sqrtf((dy * dy + dx * dx) + dz * dz);
             float nx, ny, nz;
             if (len > eps) {
                 float inv = one / len;
@@ -755,7 +755,7 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
                 ny = 0.0f;
                 nz = 0.0f;
             }
-            float len2 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((py * py + px * px) + pz * pz)));
+            float len2 = sqrtf((py * py + px * px) + pz * pz);
             if (len2 > eps) {
                 float inv = one / len2;
                 px *= inv;

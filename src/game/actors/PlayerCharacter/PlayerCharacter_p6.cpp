@@ -1,6 +1,7 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
+#include <math.h>
 #include "types/ProcessLists.h"
 #include "types/hkpShape.h"
 #include "types/hkpConstraintData.h"
@@ -237,7 +238,7 @@ static __forceinline void Body(char* self /* src: GUESS (high) */, char* ref /* 
     hkVector4_setTransformedPos_a71c0(&diff, xf, &local);
     diff = _mm_sub_ps(diff, mouse);
     __m128 sq = _mm_mul_ps(diff, diff);
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sq.m128_f32[2] + (sq.m128_f32[1] + sq.m128_f32[0]))));
+    float len = sqrtf(sq.m128_f32[2] + (sq.m128_f32[1] + sq.m128_f32[0]));
     const float K = 69.99125f;  // src: GUESS (medium) (havok unit scale, inverse of k)
     float L = len * K;
     if (*(int*)(self + 0xb04) != 2 && L > 96.0f) {

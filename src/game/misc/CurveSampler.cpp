@@ -1,5 +1,6 @@
 // CurveSampler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CurveSampler.h
+#include <math.h>
 #include "types/CurveSampler.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -30,7 +31,7 @@ struct CurveSampler_1415743c0 {
 };
 
 __forceinline float FastSqrt(float v) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v)));
+    return sqrtf(v);
 }
 }
 

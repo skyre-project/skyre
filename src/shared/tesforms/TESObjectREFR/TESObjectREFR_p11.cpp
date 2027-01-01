@@ -1924,7 +1924,7 @@ bool TESObjectREFR::CheckActorSegmentSweepCollision(float* segStart /* src: GUES
     delta.y = dy;
     delta.z = dz;
 
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));
+    float dist = sqrtf(dy * dy + dx * dx + dz * dz);
     float timeStep = dist / speed;
     if (timeStep >= kFloat_10) {
         timeStep = kFloat_10;

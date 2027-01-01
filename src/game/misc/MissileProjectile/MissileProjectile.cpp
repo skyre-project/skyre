@@ -456,7 +456,7 @@ void MissileProjectile::Process3D() {
         pos.x = 0.0f;
         pos.z = 0.0f;
         float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-        pos.y = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) + rad;
+        pos.y = sqrtf(distSq) + rad;
 
         self->Move(&pos.x);
         self->Sync3DWithReference(0, 1, nullptr);
@@ -616,7 +616,7 @@ void MissileProjectile::UpdateImpl(float dt) {
                     if (!((projectileFlags >> 0x18) & 1)) {
                         float nearDistance = cameraShot ? cameraShot->data.nearTargetDistance : 0.0f;
                         if (nearDistance > 0.0f) {
-                            float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
+                            float d = sqrtf((dy * dy + dx * dx) + dz * dz);
                             if (d < nearDistance) {
                                 projectileFlags |= 0x1000000;
                                 this->flags = projectileFlags;
@@ -629,20 +629,20 @@ void MissileProjectile::UpdateImpl(float dt) {
                     float rz = target->data.location.z, ry = target->data.location.y, rx = target->data.location.x;
                     float e2z = rz - az, e2y = ry - ay, e2x = rx - this->data.location.x;
                     float e1z = rz - aimPoint[2], e1y = ry - aimPoint[1], e1x = rx - aimPoint[0];
-                    float D1 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((e2x * e2x + e2y * e2y) + e2z * e2z)));
-                    float D2 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((e1x * e1x + e1y * e1y) + e1z * e1z)));
+                    float D1 = sqrtf((e2x * e2x + e2y * e2y) + e2z * e2z);
+                    float D2 = sqrtf((e1x * e1x + e1y * e1y) + e1z * e1z);
                     isReorientAllowed = 1;
                     if (D1 > D2) {
                         float lim = (cameraShot && (int)cameraShot->data.cameraAction == 2) ? 600.0f : 300.0f;
                         isReorientAllowed = 0;
-                        float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
+                        float d = sqrtf((dy * dy + dx * dx) + dz * dz);
                         if (d > lim) {
                             VATS_QuitVATSPlayback((char*)mgr, true, true, true);
                             isReorientAllowed = 0;
                         }
                     }
                 }
-                float dd = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
+                float dd = sqrtf((dy * dy + dx * dx) + dz * dz);
                 if (dd > fProjectileReorientTracerMin) isReorienting = isReorientAllowed;
             }
             Projectile_UpdatePitchForGravity(self, dt);

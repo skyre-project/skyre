@@ -1,5 +1,6 @@
 // name: Projectile::ProcessTargetPick  // src: LE_MAP (?ProcessTargetPick@Projectile@@SAPAVNiAVObject@@PAVbhkPickData@@PAV1@PAVBGSProjectile@@_NM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407fda30: processes raycast hits against actors/references and updates impact/sound state
+#include <math.h>
 #include "types/Struct_1408002d0.h"
 #include "placeholder_slots.h"
 #include "types/BGSMaterialType.h"
@@ -247,7 +248,7 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
 
                         if ((*(uint8_t*)&self->flags & 1) != 0) {
                             float lenSq = (vx * vx + vy * vy) + vz * vz;
-                            self->range = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+                            self->range = sqrtf(lenSq);
                             sub_140801650(self, vec, false);
                         }
 
@@ -365,7 +366,7 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
             float distY = ly - projY;
             float distZ = lz - projZ;
 
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distY * distY + distX * distX + distZ * distZ)));
+            float dist = sqrtf(distY * distY + distX * distX + distZ * distZ);
 
             char* soundObj = (char*)&r13_ptr->soundDescriptor;
             typedef bool (*CheckDistFn)(char*, float);

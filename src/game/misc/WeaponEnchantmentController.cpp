@@ -220,7 +220,7 @@ float WeaponEnchantmentController::GetParticleAttachExtent() {
     float dy = nodeFloats->worldBound.center.y - nodeFloats->world.translate.y;  // src: GUESS (high) axis delta
     float dz = nodeFloats->worldBound.center.x - nodeFloats->world.translate.x;  // src: GUESS (high) axis delta
     float distSq = dy * dy + dz * dz + dx * dx;  // src: GUESS (high) squared length
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) + radius;
+    return sqrtf(distSq) + radius;
 }
 
 // sub_1405dcf90  name: WeaponEnchantmentController::IsReadyForAttach  // src: COMMONLIB (vtable slot 0x1d: bool IsReadyForAttach() override)

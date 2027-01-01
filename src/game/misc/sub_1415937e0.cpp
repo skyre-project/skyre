@@ -3,15 +3,14 @@
 // ends, then the middle, and a triangle from the middle to each piece of the edge.
 #include "shape_mesh.h"
 #include "types/BSDiskConstructor.h"
+#include "round_down.h"
 
 namespace {
 
 constexpr float kTurnsPerRadian = 0.15915494f;
 
 __forceinline int Floor(float value) {
-    float whole = (float)(int)value;  // src: GUESS (high)
-    if (value - whole < 0.0f)
-        whole -= 1.0f;
+    float whole = RoundDown(value);  // src: GUESS (high)
     return (int)whole;
 }
 

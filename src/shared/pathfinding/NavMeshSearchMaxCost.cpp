@@ -1,5 +1,6 @@
 // NavMeshSearchMaxCost: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshSearchMaxCost.h
+#include <math.h>
 #include "types/NavMeshSearchMaxCost.h"
 #include <windows.h>
 #include "types/BSPathingLocation.h"
@@ -351,7 +352,7 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPat
     float dx = self->fromX - self->toX;
     float dy = self->fromY - self->toY;
     float dz = self->fromZ - self->toZ;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+    float dist = sqrtf(dx * dx + dy * dy + dz * dz);
 
     void* obj = (void*)startPoint->mesh;
     uint16_t handleHigh = (*(uint16_t (**)(void*))(*(uintptr_t*)obj + 0x8))(obj);  // src: GUESS (low)
@@ -410,7 +411,7 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
     float dx = cx - self->toX;
     float dy = cy - self->toY;
     float dz = cz - self->toZ;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium) distance from previous centroid
+    float dist = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium) distance from previous centroid
 
     void* fromMeshObject = self->fromMesh;
     uint32_t vret = (*(uint32_t (**)(void*))(*(char**)fromMeshObject + 8))(fromMeshObject);

@@ -1,5 +1,6 @@
 // name: CapsuleSphereSupportDifference  // src: GUESS (confidence: low) (computes Minkowski difference support point, capsule along dir minus sphere along -dir; no named cal)
 // sub_14056a310: Minkowski difference support point for capsule vs sphere along direction a4
+#include <math.h>
 #include <intrin.h>
 
 namespace {
@@ -10,7 +11,7 @@ struct Vec3 {
 };
 
 __forceinline float SqrtSS(float v) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v)));
+    return sqrtf(v);
 }
 
 __forceinline Vec3 Normalize(const Vec3& v) {

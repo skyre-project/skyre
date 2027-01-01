@@ -1,5 +1,6 @@
 // BSNavmeshSearchFilters: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmeshSearchFilters.h
+#include <math.h>
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
 #include "types/_nested.h"
@@ -179,7 +180,7 @@ struct AllocFunctor {
     ~AllocFunctor() { vt = BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 }
-static inline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float Sqrt(float x) { return sqrtf(x); }
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
 extern "C" unsigned char BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(char* self, unsigned short a2, unsigned long long* visitorRef, float* accum);  // 1411b8e30
 extern "C" float SumAvoidanceShapeWeights(char* shapeList, const float* point);  // 1411fe8a0

@@ -1,5 +1,6 @@
 // WaterPathPathingNodeGenerator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/WaterPathPathingNodeGenerator.h
+#include <math.h>
 #include "array_element.h"
 #include "types/Struct_141243470.h"
 #include "types/Struct_1412418c0.h"
@@ -229,7 +230,7 @@ bool WaterPathPathingNodeGenerator::GenerateNodesForSegment_141241f80(float* arE
     float dx = endPos[0] - arExitLocation[6];  // src: GUESS (high) (delta of position components)
     float dy = endPos[1] - arExitLocation[7];  // src: GUESS (high) (delta of position components)
     float dz = endPos[2] - arExitLocation[8];  // src: GUESS (high) (delta of position components)
-    float segLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));  // src: GUESS (high) (euclidean length)
+    float segLen = sqrtf((dy * dy + dx * dx) + dz * dz);  // src: GUESS (high) (euclidean length)
 
     union {
         u64 q;

@@ -17,7 +17,7 @@
 struct Opaque_14033d480_unused;
 
 namespace {
-__forceinline float fsqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float fsqrt(float x) { return sqrtf(x); }
 }
 
 extern "C" void* AIProcess_QPathingDesiredMovementSpeed(AIProcess* a);  // 140703030

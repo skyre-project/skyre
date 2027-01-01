@@ -1,5 +1,6 @@
 // name: LockedScatterLookup::FillTargetOffsets  // src: GUESS (confidence: medium) (locked hash lookup, then fills offset array from target positions)
 // sub_14085fa50: locked scatter-table lookup and target-offset array population
+#include <math.h>
 #include "types/_nested.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -193,7 +194,7 @@ extern "C" void sub_14085fa50(clib::BSTScatterTable* self /* src: GUESS (medium)
                         float dx = target->positionX;  // src: GUESS (low)
                         float x = dx + query->offsetX;  // src: GUESS (low)
                         float lenSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (low)
-                        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq))) * *(float*)p * kFloat_0p5_copy3;  // src: GUESS (low)
+                        float dist = sqrtf(lenSq) * *(float*)p * kFloat_0p5_copy3;  // src: GUESS (low)
 
                         Struct_14085fa50_arr_2* arr = (Struct_14085fa50_arr_2*)query->results;  // src: GUESS (medium)
                         unsigned idx;  // src: GUESS (medium)

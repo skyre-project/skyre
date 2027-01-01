@@ -1,5 +1,6 @@
 // name: NiHalfSpaceBV::NiHalfSpaceBV  // src: FO4_PDB (??0NiHalfSpaceBV@@QEAA@AEBVNiPoint3@@0@Z, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 12.3)
 // NiHalfSpaceBV ctor: sets vtable, center from a2, normalized plane from a3 (d = dot/len).
+#include <math.h>
 #include <intrin.h>
 #include "types/NiHalfSpaceBV.h"
 #include "global_names.h"  // global names
@@ -29,7 +30,7 @@ extern "C" NiHalfSpaceBV* sub_140f3bb80(NiHalfSpaceBV* self /* src: GUESS (high)
     float ny = normal[1];  // src: GUESS (high)
     float nz = normal[2];  // src: GUESS (high)
     float dot = (float)((float)(normal[0] * center[0]) + (float)(normal[1] * center[1])) + (float)(normal[2] * center[2]);  // src: GUESS (high)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((float)((float)(ny * ny) + (float)(nx * nx)) + (float)(nz * nz))));  // src: GUESS (high)
+    float len = sqrtf((float)((float)(ny * ny) + (float)(nx * nx)) + (float)(nz * nz));  // src: GUESS (high)
     float normX, normY, normZ;  // src: GUESS (medium)
     if (len <= kFloat_1em6_copy2) {
         len = 0.0f;

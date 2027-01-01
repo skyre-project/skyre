@@ -1,5 +1,6 @@
 // CombatBehaviorHover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorHover.h
+#include <math.h>
 #include "types/CombatBehaviorHover.h"
 #include "types/BSRandom.h"
 #include "types/Character.h"
@@ -269,7 +270,7 @@ long long CombatBehaviorHover::Enter() {
         CombatUtilities::CalculateAnticipatedLocation(actor, Flt(fCombatAnticipateTime), B);
         float dy = B[1] - A[1];
         float dx = B[0] - A[0];
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
+        float len = sqrtf(dx * dx + dy * dy);
         float vx, vy;
         if (len > 1e-6f) {
             float inv = 1.0f / len;

@@ -174,7 +174,7 @@ inline float seg_len(const char* base /* src: GUESS (medium) */, unsigned int k 
   float dx = b[0] - a[0];  // src: GUESS (medium)
   float dy = b[1] - a[1];  // src: GUESS (medium)
   float s = dx * dx + dy * dy;  // src: GUESS (medium)
-  return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
+  return sqrtf(s);
 }
 }
 struct PathPolylineData;
@@ -757,7 +757,7 @@ float BSPathingSolution::ComputeVirtualPathLength(int startIndex /* src: GUESS (
                 float dy = cur->y - prev->y;  // src: GUESS (medium)
                 float dx = cur->x - prev->x;  // src: GUESS (medium)
                 float distSq = dy * dy + dx * dx;  // src: GUESS (medium)
-                sum = sum + _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                sum = sum + sqrtf(distSq);
             }
             ++index;
         } while (index <= endIndex);
@@ -922,8 +922,8 @@ char BSPathingSolution::ComputeDistanceFromPathAndGoal(float* start /* src: GUES
     self->FindClosestPointOnPath((Opaque_1411da7e0_query_ctx*)FindClosestPointFunctor, start, 0.0f, &bestT, out);   // retail: xorps xmm3, xmm3
     float dz = out[2] - start[2];  // src: GUESS (medium)
     float distSqXY = (out[1] - start[1]) * (out[1] - start[1]) + (out[0] - start[0]) * (out[0] - start[0]);  // src: GUESS (medium)
-    out[3] = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dz * dz) + distSqXY)));
-    out[4] = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSqXY)));
+    out[3] = sqrtf((dz * dz) + distSqXY);
+    out[4] = sqrtf(distSqXY);
     float sampleA = ((BSPathingSolution*)self)->ComputeDistanceBetweenParameters(0.0f, bestT);  // src: GUESS (low)
     float tLimit = bestT;  // src: GUESS (low)
     out[5] = sampleA;

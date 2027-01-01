@@ -236,7 +236,7 @@ __forceinline float CalcDist3D(const float* a2, const float* a3) {
     float dy = a3[1] - a2[1];
     float dx = a3[0] - a2[0];
     float sum = (dx * dx + dy * dy) + dz * dz;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));
+    return sqrtf(sum);
 }
 
 __forceinline void InitScrapArray(ScrapArray* arr) {
@@ -469,7 +469,7 @@ float* BSPathing::ComputeInitialTangentForActor(float* outVec /* src: GUESS (med
     float crX = (dY * g_BSCubeMapCamera_SetFace_float_8) - (dZ * g_BSCubeMapCamera_SetFace_float_7);
 
     float lenSq = ((crX * crX) + (crY * crY)) + (crZ * crZ);
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+    float len = sqrtf(lenSq);
 
     float offX, offY, offZ;  // src: GUESS (medium) side-ray offset (cross-product unit * clearance)
     if (len > 0.000001f) {
@@ -960,7 +960,7 @@ bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS 
                     float dz = curZ - runZ;
                     float dy = curY - runY;
                     float dx = curX - runX;
-                    float seg = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dx * dx + dy * dy) + dz * dz)));
+                    float seg = sqrtf((dx * dx + dy * dy) + dz * dz);
                     *outDist = seg + *outDist;
                     ++distIndex;
                     runX = curX;

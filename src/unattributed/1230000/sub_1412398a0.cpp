@@ -171,7 +171,7 @@ extern "C" void sub_1412398a0(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
     float outX = endX - curX;  // src: GUESS (medium)
     float outY = endY - curY;  // src: GUESS (medium)
 
-    float len1 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(inX * inX + inY * inY)));  // src: GUESS (medium)
+    float len1 = sqrtf(inX * inX + inY * inY);  // src: GUESS (medium)
     if (len1 > 0.000001f) {
         float inv1 = 1.0f / len1;  // src: GUESS (medium)
         inX *= inv1;
@@ -181,7 +181,7 @@ extern "C" void sub_1412398a0(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
         inY = 0.0f;
     }
 
-    float len2 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(outY * outY + outX * outX)));  // src: GUESS (medium)
+    float len2 = sqrtf(outY * outY + outX * outX);  // src: GUESS (medium)
     if (len2 > 0.000001f) {
         float inv2 = 1.0f / len2;  // src: GUESS (medium)
         outX *= inv2;

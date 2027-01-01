@@ -1,6 +1,7 @@
 // name: Compass::AddTargetEntry  // src: GUESS (confidence: medium) (caps entry count at 0x30, writes position, heading, and fade values into per-target slots, returns w)
 // sub_14093c540: per-target radar/compass entry builder. Resolves the handle a4, computes
 // world-relative position/heading, writes the position triple to a3 and four fx values to a2.
+#include <math.h>
 #include "types/TESObjectREFR.h"
 #include "types/CompassMarkers.h"
 #include "types/NiRefObject.h"
@@ -68,7 +69,7 @@ extern "C" bool sub_14093c540(CompassMarkers* self /* src: GUESS (medium) */, ch
             float dx = pos[0] - g_pPlayer->data.location.x;  // src: GUESS (medium)
             float dy = pos[1] - g_pPlayer->data.location.y;  // src: GUESS (medium)
             float dz = pos[2] - g_pPlayer->data.location.z;  // src: GUESS (medium)
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dx * dx + dy * dy) + dz * dz)));
+            float dist = sqrtf((dx * dx + dy * dy) + dz * dz);
             if (dist >= fFloatQuestMarkerMaxDistance) {
                 outPos[3 * idx] = NiPoint3_ZERO[0];
                 outPos[3 * idx + 1] = NiPoint3_ZERO[1];

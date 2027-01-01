@@ -1,6 +1,7 @@
 // ConeProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ConeProjectile.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ConeProjectile.cpp.
+#include <math.h>
 #include "types/hkpShapeContainer.h"
 #include "types/ProjectileImpactRecord.h"
 #include "types/hkMemoryAllocator.h"
@@ -241,7 +242,7 @@ void ConeProjectile::CheckEnvironment(float delta /* src: GUESS (high) */) {
         const float dx = pos[0] - hitPos[0];  // src: GUESS (high)
         const float dy = pos[1] - hitPos[1];  // src: GUESS (high)
         const float dz = pos[2] - hitPos[2];  // src: GUESS (high)
-        const float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dx * dx + dy * dy) + dz * dz)));  // src: GUESS (high)
+        const float dist = sqrtf((dx * dx + dy * dy) + dz * dz);  // src: GUESS (high)
         if (!nearWater || !(dist > waterDist)) {
             float normal[3];  // src: GUESS (high)
             normal[0] = _mm_cvtss_f32(n);

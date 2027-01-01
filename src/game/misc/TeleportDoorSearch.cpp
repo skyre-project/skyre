@@ -627,7 +627,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         vx = this->startLocationLocation.x - dx;
                     }
 
-                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((vx * vx + vy * vy) + vz * vz)));
+                    float dist = sqrtf((vx * vx + vy * vy) + vz * vz);
                     float maxCost = this->maxDist;
                     if (maxCost != 0.0f && (ctx->unk00 + dist) > maxCost) {
                         continue;

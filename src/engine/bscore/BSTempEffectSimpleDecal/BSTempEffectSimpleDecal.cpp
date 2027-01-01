@@ -1453,7 +1453,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
                     __m128 colorBlue = _mm_load_ss(&this->color.blue);
                     float dot = ny * this->direction2.y + nx * this->direction2.x + nz * this->direction2.z;
                     float lenSq = ny * ny + nx * nx + nz * nz;
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+                    float len = sqrtf(lenSq);
                     float alpha = (dot / len - BSTempEffectSimpleDecal_fDecalEpsilon) * scale;
                     __m128 ca = _mm_max_ss(_mm_set_ss(alpha), zero);
 
@@ -1532,7 +1532,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
                     __m128 colorBlue = _mm_load_ss(&this->color.blue);
                     float dot = ny * this->direction2.y + nx * this->direction2.x + nz * this->direction2.z;
                     float lenSq = ny * ny + nx * nx + nz * nz;
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+                    float len = sqrtf(lenSq);
                     float alpha = (dot / len - BSTempEffectSimpleDecal_fDecalEpsilon) * scale;
                     __m128 ca = _mm_max_ss(_mm_set_ss(alpha), zero);
 

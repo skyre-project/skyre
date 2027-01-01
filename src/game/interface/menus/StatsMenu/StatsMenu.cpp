@@ -2106,7 +2106,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             float crossX = (crossVec.y * vector.x) - (crossVec.x * vector.y);
             float crossY = (crossVec.x * vector.z) - (crossVec.z * vector.x);
             float crossZ = (crossVec.z * vector.y) - (crossVec.y * vector.z);
-            float crossLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((crossZ * crossZ) + (crossY * crossY)) + (crossX * crossX))));
+            float crossLength = sqrtf(((crossZ * crossZ) + (crossY * crossY)) + (crossX * crossX));
             float copy, normCrossY;
             if (crossLength <= kFloat_1em6_copy2) {
                 normCrossY = moveX;
@@ -2138,7 +2138,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                 float cursorOffsetX = menuCursorState->cursorX;
                 cursorOffsetY = (cursorOffsetY * kFloat_0p5_copy3) - cursorTop;
                 cursorOffsetX = cursorOffsetX - (self->screenWidth * kFloat_0p5_copy3);
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cursorOffsetY * cursorOffsetY) + (cursorOffsetX * cursorOffsetX))));
+                float len = sqrtf((cursorOffsetY * cursorOffsetY) + (cursorOffsetX * cursorOffsetX));
                 if (len <= kFloat_1em6_copy2) {
                     cursorOffsetY = moveX;
                 } else {
@@ -2384,7 +2384,7 @@ struct View {
         UnitCross_6f9e0((float*)&menu->unk1D4, &side.x, &direction.x);
         const Vector cross = {side.z * direction.y - side.y * direction.z, side.x * direction.z - side.z * direction.x,
                               side.y * direction.x - side.x * direction.y};
-        const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z)));
+        const float length = sqrtf(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z);
         Vector up = {0.0f, 0.0f, 0.0f};
         if (length > 1e-6f) {
             const float scale = 1.0f / length;

@@ -490,7 +490,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS
         float dx = hoverActor->data.location.x - pos.x;
         float dy = hoverActor->data.location.y - pos.y;
         float dz = hoverActor->data.location.z - pos.z;
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+        float dist = sqrtf(dx * dx + dy * dy + dz * dz);
         float maxDist = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)hoverTarget)->GetRadius)(hoverTarget);  // class: GUESS (confidence: medium) (read, not recorded)
         if (dist <= maxDist)
             inRange = true;
@@ -619,7 +619,7 @@ void BGSProcedureHover::ProcessLow(Struct_140474b30* args /* src: GUESS (low) */
         float dy = actor->data.location.y - vPos.y;
         float dx = actor->data.location.x - vPos.x;
         float distSq = (dx * dx + dy * dy) + dz * dz;
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        float dist = sqrtf(distSq);
         float maxDist = (*(float (**)(char*))(*(void***)target + 10))(target);
         if (dist <= maxDist) {
             inRange = true;

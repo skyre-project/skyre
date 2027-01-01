@@ -97,7 +97,7 @@ struct Struct_1411fc8b0_out {
 static_assert(sizeof(Struct_1411fc8b0_out) == 0x18, "Struct_1411fc8b0_out layout");
 }
 namespace {
-inline float fsqrt_ss(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+inline float fsqrt_ss(float x) { return sqrtf(x); }
 }
 // Opaque_1411fcae0_probe: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411fcae0_probe;
@@ -169,7 +169,7 @@ float BSNavmeshMath::DistanceFromSegment(float* aPoint /* name src: FO4_PDB */, 
         }
     }
     float distSq = (float)((float)(diffY * diffY) + (float)(diffX * diffX)) + (float)(diffZ * diffZ);  // src: GUESS (medium)
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    return sqrtf(distSq);
 }
 
 // sub_1411f8920  name: BSNavmeshMath::GetTriangleSmallestAngle  // src: FO4_PDB (order: between 1411f8750 and 1411fcda0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 137, here 124)
@@ -217,7 +217,7 @@ float BSNavmeshMath::GetFullXYAngle(float* origin /* src: GUESS (medium) */, flo
     float dyB = pointB[1] - origin[1];  // src: GUESS (medium)
     float dot = dyB * dyA + dxB * dxA;  // src: GUESS (medium)
     float lenProduct = (dyB * dyB + dxB * dxB) * (dyA * dyA + dxA * dxA);  // src: GUESS (medium)
-    float sq = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenProduct)));  // src: GUESS (medium)
+    float sq = sqrtf(lenProduct);  // src: GUESS (medium)
     float q = dot / sq;  // src: GUESS (medium)
     q = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(q), _mm_set_ss(-1.0f)), _mm_set_ss(1.0f)));  // clamp cosine to [-1, 1] before acos
     float angle = acosf_a98fa(q) * 57.295776f;  // src: GUESS (medium)
@@ -817,7 +817,7 @@ void BSNavmeshMath::ComputeTriangleNormalAndXYArea(const float* vertA /* src: GU
     float nz = edgeCY * edgeBX - edgeCX * edgeBY;  // src: GUESS (medium)
 
     float lenSq = ny * ny + nx * nx + nz * nz;  // src: GUESS (high)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (high)
+    float len = sqrtf(lenSq);  // src: GUESS (high)
 
     float outX;  // src: GUESS (medium)
     float outY;  // src: GUESS (medium)
@@ -951,7 +951,7 @@ char BSNavmeshMath::CircleLineIntersection(float* circle /* src: GUESS (low) */,
             invA = 1.0f / k2p1;
             if (disc >= 0.001f) {
                 out->type = 4;
-                sq = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(disc)));
+                sq = sqrtf(disc);
                 rootA = sq * k;
                 rootB = (sq * k) + c;
                 rootC = (sq - ck) * invA;
@@ -1315,7 +1315,7 @@ int BSNavmeshMath::RaySphereIntersection(const float* arRayStart /* name src: FO
     if (disc <= 0.0f)
         return 0;
 
-    float s = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(disc)));  // src: GUESS (high)
+    float s = sqrtf(disc);  // src: GUESS (high)
     float inv_2a = 0.5f / a;  // src: GUESS (high)
     *arfRetTOI = (-b - s) * inv_2a;
     *arfRetTOE = (s - b) * inv_2a;
@@ -1342,7 +1342,7 @@ bool BSNavmeshMath::FindPointOnCircleAtGivenOffsetFromLine(float* posA /* src: G
     if (discriminant > 0.0f) {
         hitFlag = 2;
         // near root of the quadratic; sqrt via SSE to match the original codegen
-        float sqrtDisc = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(discriminant)));  // src: GUESS (medium)
+        float sqrtDisc = sqrtf(discriminant);  // src: GUESS (medium)
         hitT = ((-halfB) - sqrtDisc) * (0.5f / dirLenSq);
     }
     bool hit = (hitFlag == 2);  // src: GUESS (medium)

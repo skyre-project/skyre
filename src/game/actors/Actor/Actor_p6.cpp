@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include <math.h>
 #include "types/TESModel.h"
 #include "types/hkpLinkedCollidable.h"
 #include "types/hkpWorldObject.h"
@@ -572,7 +573,7 @@ char* Actor::ObjectHit() {
                     float dy = toPos[1] - fromPos[1];
                     dirX = toPos[0] - fromPos[0];
                     float lenSq = (dy * dy + dirX * dirX) + dz * dz;
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+                    float len = sqrtf(lenSq);
                     if (len > kFloat_1em6_copy2) {
                         float invLen = kFloat_1_copy10 / len;
                         dirX *= invLen;

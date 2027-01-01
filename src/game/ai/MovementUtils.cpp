@@ -26,7 +26,7 @@ extern "C" float DAT_1417ed6b0;
 extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_141b5be64;
 extern "C" float DAT_141814590;
-static __forceinline float fsqrt_(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static __forceinline float fsqrt_(float x) { return sqrtf(x); }
 extern "C" float DAT_141b5bdb0;
 extern "C" char DAT_1420ced70[];
 extern "C" float DAT_1420ced58;
@@ -70,10 +70,10 @@ inline float fabs_s(float x) {
     unsigned u = *(unsigned*)&x & 0x7FFFFFFFu;
     return *(float*)&u;
 }
-inline float sqrt_s(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+inline float sqrt_s(float x) { return sqrtf(x); }
 inline float min_s(float a, float b) { return _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(a), _mm_set_ss(b))); }
 }
-static __forceinline float SquareRoot(float value) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(value))); }
+static __forceinline float SquareRoot(float value) { return sqrtf(value); }
 // If one of the two is not a number, the result is the second one.
 static __forceinline float Smaller(float a, float b) { return a < b ? a : b; }
 static __forceinline float Larger(float a, float b) { return a > b ? a : b; }
@@ -175,7 +175,7 @@ float MovementUtils::ComputePitchFromVector(const float* v /* src: GUESS (high) 
     SKD_FN(14120e4c0);
     float xx = v[0] * v[0];  // src: GUESS (high)
     float yy = v[1] * v[1];  // src: GUESS (high)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(xx + yy)));  // src: GUESS (medium)
+    float len = sqrtf(xx + yy);  // src: GUESS (medium)
     return atan2f_a996c(v[2], len);
 }
 
@@ -270,7 +270,7 @@ float MovementUtils::ComputeCurrentSpeedForDirection(const float* vec /* src: GU
     float x = vec[0];  // src: GUESS (high)
     float y = vec[1];  // src: GUESS (high)
     float z = vec[2];  // src: GUESS (high)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x + z * z)));  // src: GUESS (medium)
+    float len = sqrtf(y * y + x * x + z * z);  // src: GUESS (medium)
 
     float nx, ny;  // src: GUESS (medium)
     if (len <= kFloat_1em6_copy2) {

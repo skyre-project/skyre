@@ -1,5 +1,6 @@
 // name: Papyrus_ObjectReference_ApplyHavokImpulse  // src: EXE (Papyrus native registration "ObjectReference"."ApplyHavokImpulse")
 // sub_140a44e70: apply a Havok impulse (normalized force vector) to a 3D object via a queued functor.
+#include <math.h>
 #include "types/MemoryManager.h"
 #include "types/SkyrimVM.h"
 #include "types/TESObjectREFR.h"
@@ -82,7 +83,7 @@ extern "C" char sub_140a44e70(volatile Struct_140a44e70_holder* holder /* src: G
         (*(void (**)(volatile int*, const char*, unsigned, int))(*(char**)holder + 0x10))((volatile int*)holder, str_CannotApplyAZeroLengthForceVectorToObject, eventId, 2);
         goto noop;
     }
-    magnitude = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(forceY * forceY + forceX * forceX + forceZ * forceZ)));
+    magnitude = sqrtf(forceY * forceY + forceX * forceX + forceZ * forceZ);
     if (magnitude <= kFloat_1em6_copy2) {
         dirX = 0.0f;
         dirY = 0.0f;

@@ -199,7 +199,7 @@ float CombatUtilities::GetDistanceBetweenFacingActors(TESObjectREFR* self, Actor
                     if ((xhi <= yhi && ylo <= xhi) || (xlo <= yhi && ylo <= xlo)) {  // z-range overlap
                         float dx = posAx - posBx;  // src: GUESS (medium)
                         float dy = posAy - posBy;  // src: GUESS (medium)
-                        distance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));
+                        distance = sqrtf(dy * dy + dx * dx);
                     }
                 }
             }

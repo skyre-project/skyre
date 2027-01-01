@@ -1127,7 +1127,7 @@ float* CombatNavmeshSearchT::AddStartNode_CombatPathingGoalPolicyFindTargetLocat
     float distSq = dy * dy;  // src: GUESS (medium) squared distance accumulator
     distSq = distSq + dx * dx;
     distSq = distSq + dz * dz;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium) euclidean distance to candidate
+    float dist = sqrtf(distSq);  // src: GUESS (medium) euclidean distance to candidate
     unsigned int key = ((unsigned int)typeId << 0x10) | (unsigned int)((CombatNavSearchSource*)arStartNode)->navNodeIndex;  // src: GUESS (low) key packs typeId high and a short from src [retyped member CombatNavSearchSource: GUESS (confidence: medium), read off the code]
     float* result = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)arStartNode, afCost, dist);  // src: GUESS (medium) search result
     if (!this->startAStarNode)  // cache the first search result
@@ -1150,7 +1150,7 @@ float* CombatNavmeshSearchT::AddNode(char* target /* src: GUESS (medium) */, Str
     float dz = ((Struct_14085d510_target*)target)->locationZ - search->goalPolicy.goal.location.z;  // src: GUESS (medium)
     float distSq = dx * dx + dy * dy;  // src: GUESS (medium)
     distSq = distSq + dz * dz;
-    float distance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float distance = sqrtf(distSq);  // src: GUESS (medium)
     unsigned lookupKey = ((unsigned)typeId << 16) | ((Struct_14085d510_target*)target)->triangleIndex;  // src: GUESS (medium)
     float* result = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, lookupKey, (CombatNavSearchSource*)target, basePrio + weighted, distance);  // src: GUESS (medium)
     if (result) {
@@ -1437,7 +1437,7 @@ float* CombatNavmeshSearchT::AddNode(float* target /* src: GUESS (medium) */, St
     float d = target[5] - search->goalPolicy.goal.location.y;  // src: GUESS (low)
     float s = (target[4] - *&search->goalPolicy.goal.location.x) * (target[4] - *&search->goalPolicy.goal.location.x) + d * d;  // src: GUESS (low)
     s = s + (target[6] - ((Struct_140888a90_a0*)self)->targetZ) * (target[6] - ((Struct_140888a90_a0*)self)->targetZ);
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));  // src: GUESS (low)
+    float dist = sqrtf(s);  // src: GUESS (low)
     unsigned int key = ((unsigned int)typeId << 16) | *((unsigned short*)target + 4);  // src: GUESS (low)
     CombatNavmeshSearchNode* result = (CombatNavmeshSearchNode*)CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)self, key, (CombatNavSearchSource*)target, basePrio + scaled, dist);  // src: GUESS (low) [retyped result -> CombatNavmeshSearchNode: GUESS (confidence: medium), read off the code]
     if (result) {
@@ -1476,7 +1476,7 @@ float* CombatNavmeshSearchT::AddStartNode_CombatPathingGoalPolicyStandard(Combat
     float dy = src->pos.y - search->goalPolicy.goal.location.y;  // src: GUESS (medium)
     float dz = src->pos.x - search->goalPolicy.goal.location.x;  // src: GUESS (medium)
     float distSq = dy * dy + dz * dz + dx * dx;  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
     unsigned key = ((unsigned)typeId << 0x10) | src->navNodeIndex;  // src: GUESS (medium)
     float* result = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, src, prio, dist);  // src: GUESS (medium)
     // Cache the first result only.
@@ -1881,7 +1881,7 @@ float* CombatNavmeshSearchT::AddStartNode(unsigned long long* arStartNode__p /* 
 
     float dist = 0.0f;  // src: GUESS (medium) distance outside the sphere, zero when inside
     if (distSq > radius * radius) {
-        dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) - radius;
+        dist = sqrtf(distSq) - radius;
     }
 
     float* insertedNode = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, combinedKey, arStartNode, afCost, dist);  // src: GUESS (medium) node returned by insert
@@ -1910,7 +1910,7 @@ char* CombatNavmeshSearchT::AddNode(char* target /* src: GUESS (medium) */, Stru
     float radius = search->goalPolicy.goalRadius;  // src: GUESS (medium)
     float overshoot = 0.0f;  // src: GUESS (medium)
     if (distSq > radius * radius)
-        overshoot = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) - radius;
+        overshoot = sqrtf(distSq) - radius;
     unsigned int key = ((unsigned int)targetKey << 16) | (unsigned int)((Struct_14085d510_target*)target)->triangleIndex;  // src: GUESS (medium)
     CombatNavmeshSearchNode* insertedNode = (CombatNavmeshSearchNode*)CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)target, priority, overshoot);  // src: GUESS (medium)
     if (insertedNode) {
@@ -2177,7 +2177,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindAttackL
                     float radius = search->goalPolicy.goalRadius;
                     float h = zero;
                     if (distSq > radius * radius) {
-                        h = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) - radius;
+                        h = sqrtf(distSq) - radius;
                     }
                     node->hVal = h;
                     node->fromNavmesh = elem->fromMesh;
@@ -2416,7 +2416,7 @@ float* CombatNavmeshSearchT::AddStartNode_CombatPathingGoalPolicyFlank(CombatNav
     float dy = pos->pos.y - search->goalPolicy.goal.location.y;  // src: GUESS (medium)
     float dx = pos->pos.x - search->goalPolicy.goal.location.x;  // src: GUESS (medium)
     float sum = (float)((float)(dy * dy) + (float)(dx * dx)) + (float)(dz * dz);  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));  // src: GUESS (medium)
+    float dist = sqrtf(sum);  // src: GUESS (medium)
     float* searchNode = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, pos, afCost, dist);  // src: GUESS (low)
     // cache only the first queued result
     if (!this->startAStarNode)
@@ -2445,7 +2445,7 @@ long long CombatNavmeshSearchT::AddNode(char* pos /* src: GUESS (low) */, Struct
     float dx = ((Struct_140895fe0_pos*)pos)->locationX - search->goalPolicy.goal.location.x;  // src: GUESS (low)
     float dy = ((Struct_140895fe0_pos*)pos)->locationY - search->goalPolicy.goal.location.y;  // src: GUESS (low)
     float s = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (low)
-    float sq = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));  // src: GUESS (low)
+    float sq = sqrtf(s);  // src: GUESS (low)
     // insert or update the node keyed by the packed grid position
     CombatNavmeshSearchNode* node = (CombatNavmeshSearchNode*)CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)pos, prio, sq);  // src: GUESS (medium) [retyped node -> CombatNavmeshSearchNode: GUESS (confidence: medium), read off the code]
     if (node) {
@@ -2812,7 +2812,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlank(char*
             float gy = ny - search->goalPolicy.goal.location.y;  // src: GUESS (medium)
             float gz = nz - search->goalPolicy.goal.location.z;  // src: GUESS (medium)
             float distSq = gx * gx + gy * gy + gz * gz;  // src: GUESS (medium)
-            node->hVal = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+            node->hVal = sqrtf(distSq);
 
             node->fromNavmesh = item->srcNavmesh;
             node->fromTriangle = item->srcTri;
@@ -3300,7 +3300,7 @@ void* CombatNavmeshSearchT::AddStartNode_CombatPathingGoalPolicyFindHideCover(Co
     float distSq = dY2 + (float)(dZ * dZ);  // src: GUESS (medium)
     // penalty applies only when the point lies inside the anchor radius
     if (distSq < (float)(radius * radius)) {
-        extraClamp = radius - _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        extraClamp = radius - sqrtf(distSq);
     }
     float* outPtr = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, packedKey, src, prio, extraClamp);  // src: GUESS (medium)
     // cache only the first result
@@ -3343,7 +3343,7 @@ float* CombatNavmeshSearchT::AddNode(Struct_1408a3220* pathPoint /* src: GUESS (
     float distSq = dy * dy + dx * dx + dz * dz;
     float radius = goal[9];  // src: GUESS (low)
     if (distSq < radius * radius) {
-        extra = radius - _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        extra = radius - sqrtf(distSq);
     }
 
     // sub_1404e9880 is CombatNavmeshSearchT::UpdateOrAddNode
@@ -3693,7 +3693,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindHideCov
                     float distSq = gx * gx + gy * gy + gz * gz;  // src: GUESS (medium)
                     float goalR = goalData[9];  // src: GUESS (medium)
                     if (distSq < goalR * goalR) {
-                        hVal = goalR - _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                        hVal = goalR - sqrtf(distSq);
                     }
                     node->hVal = hVal;
                     node->fromNavmesh = entry->srcMesh;
@@ -4014,7 +4014,7 @@ float* CombatNavmeshSearchT::AddStartNode_CombatPathingGoalPolicyReturnToCombatA
     float dy = arStartNode[5] - search->goalPolicy.goal.location.y;  // src: GUESS (medium)
     float dx = arStartNode[4] - search->goalPolicy.goal.location.x;  // src: GUESS (medium)
     float distSq = dy * dy + dx * dx + dz * dz;  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
     unsigned int prioKey = (unsigned int)*((unsigned short*)arStartNode + 4) | ((unsigned int)typeId << 16);  // src: GUESS (low)
     float* found = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, prioKey, (CombatNavSearchSource*)arStartNode, afCost, dist);  // src: GUESS (medium)
     // cache only the first result
@@ -4038,7 +4038,7 @@ long long CombatNavmeshSearchT::AddNode(Struct_1408bec50* target /* src: GUESS (
     float dz = target->unk18 - search->goalPolicy.goal.location.z;  // src: GUESS (medium)
     float sumSq = dy * dy + dx * dx;  // src: GUESS (medium)
     sumSq = sumSq + dz * dz;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq)));  // src: GUESS (medium)
+    float dist = sqrtf(sumSq);  // src: GUESS (medium)
     unsigned key = ((unsigned)typeId << 0x10) | (unsigned)target->unk08;  // src: GUESS (low)
     CombatNavmeshSearchNode* entry = (CombatNavmeshSearchNode*)CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)target, baseVal + scaledDist, dist);  // src: GUESS (low) [retyped entry -> CombatNavmeshSearchNode: GUESS (confidence: medium), read off the code]
     if (entry) {
@@ -4269,7 +4269,7 @@ void* CombatNavmeshSearchT::AddStartNode_CombatPathingGoalPolicySearchWander(flo
     float dy = arStartNode[5] - search->goalPolicy.wanderLocation.y;  // src: GUESS (medium)
     float dx = arStartNode[4] - search->goalPolicy.wanderLocation.x;  // src: GUESS (medium)
     float sqDist = dy * dy + dx * dx + dz * dz;  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sqDist)));  // src: GUESS (medium)
+    float dist = sqrtf(sqDist);  // src: GUESS (medium)
     unsigned key = ((unsigned)id << 16) | ((CombatNavSearchSource*)arStartNode)->navNodeIndex;  // src: GUESS (medium) [retyped member CombatNavSearchSource: GUESS (confidence: medium), read off the code]
     float* result = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)arStartNode, afCost, dist);  // src: GUESS (medium)
     // Cache the first result in this+0x128; later calls keep the existing value.
@@ -4294,7 +4294,7 @@ char* CombatNavmeshSearchT::AddNode(Struct_1408ca200* src /* src: GUESS (medium)
     float dz = src->unk18 - search->goalPolicy.wanderLocation.z;  // src: GUESS (medium)
     unsigned int key = ((unsigned int)srcType << 16) | src->unk08;  // src: GUESS (low)
     float sqDist = ((dy * dy) + (dx * dx)) + (dz * dz);  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sqDist)));  // src: GUESS (medium)
+    float dist = sqrtf(sqDist);  // src: GUESS (medium)
     CombatNavmeshSearchNode* hit = (CombatNavmeshSearchNode*)CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)src, prio, dist);  // src: GUESS (medium)
     if (hit) {
         // fill the result record only when the lookup succeeded
@@ -4413,7 +4413,7 @@ long long CombatNavmeshSearchT::AddStartNode(char** arStartNode /* name src: FO4
         float dy = ((Struct_14085d510_target*)arStartNode)->locationX - refX;  // src: GUESS (low)
         float dx = ((Struct_14085d510_target*)arStartNode)->locationY - search->goalPolicy.searchLocation.y;  // src: GUESS (low)
         float sum = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (low)
-        extra = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));
+        extra = sqrtf(sum);
     }
     long long result = (long long)CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)arStartNode, afCost, extra);  // src: GUESS (low)
     // cache the first result at +0x128
@@ -4444,7 +4444,7 @@ void* CombatNavmeshSearchT::AddNode(Struct_1408cae80* record /* src: GUESS (medi
         float dy = record->unk14 - search->goalPolicy.searchLocation.y;  // src: GUESS (low)
         float dx = record->unk10 - refX;  // src: GUESS (low)
         float s = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (low)
-        distSq = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
+        distSq = sqrtf(s);
     }
     CombatNavmeshSearchNode* ins = (CombatNavmeshSearchNode*)CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)record, prio, distSq);  // src: GUESS (low) [retyped member CombatNavmeshSearchNode: GUESS (confidence: medium), read off the code]
     if (ins) {
@@ -4735,7 +4735,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearch(char
                             float hz = ez - search->goalPolicy.searchLocation.z;
                             float hy = ey - search->goalPolicy.searchLocation.y;
                             float hx = ex - gx;
-                            hv = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((hx * hx + hy * hy) + hz * hz)));
+                            hv = sqrtf((hx * hx + hy * hy) + hz * hz);
                         }
                         node->hVal = hv;
                     }
@@ -5080,7 +5080,7 @@ float* CombatNavmeshSearchT::AddNode(float* pos /* src: GUESS (medium) */, Struc
     float dx = pos[4] - search->goalPolicy.goal.location.x;  // src: GUESS (medium)
     float dz = pos[6] - search->goalPolicy.goal.location.z;  // src: GUESS (medium)
     float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
     // Lookup key: type id in the high bits, 16-bit field from pos+8 in the low bits.
     unsigned key = ((unsigned)typeId << 16) | ((Struct_140896bd0_request*)pos)->triangleIndex;  // src: GUESS (medium)
     CombatNavmeshSearchNode* result = (CombatNavmeshSearchNode*)CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)pos, basePrio + scaledPrio, dist);  // src: GUESS (medium) [retyped result -> CombatNavmeshSearchNode: GUESS (confidence: medium), read off the code]
@@ -5106,7 +5106,7 @@ float* CombatNavmeshSearchT::AddStartNode_CombatPathingGoalPolicyLocation(float*
     float dy = target[5] - search->goalPolicy.goal.location.y;  // src: GUESS (medium)
     unsigned int key = (unsigned int)((CombatNavSearchSource*)target)->navNodeIndex | ((unsigned int)vcallIndex << 16);  // src: GUESS (high) [retyped member CombatNavSearchSource: GUESS (confidence: medium), read off the code]
     float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
     float* cached = CombatNavmeshSearchT_UpdateOrAddNode((AStarSearch*)this, key, (CombatNavSearchSource*)target, prio, dist);  // src: GUESS (medium)
     if (((void*)this->startAStarNode) == nullptr)  // keep first result cached
         *(float**)&this->startAStarNode = cached;

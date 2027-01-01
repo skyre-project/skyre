@@ -1,5 +1,6 @@
 // PathBuilderFlee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathBuilderFlee.h
+#include <math.h>
 #include "types/PathBuilderFlee.h"
 #include "types/_nested.h"
 #include "types/BSNavmesh.h"
@@ -358,7 +359,7 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
             float dy = endPos[1] - rayOut.y;
             float dx = endPos[0] - rayOut.x;
             float distSq = (dx * dx + dy * dy) + dz * dz;
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+            float dist = sqrtf(distSq);
             float dirY;
             float dirZ;
             if (dist <= kFloat_1em6_copy2) {
@@ -441,7 +442,7 @@ bool PathBuilderFlee::BuildFleePathNoNavMesh(void** req /* src: GUESS (low) */, 
         float dy = startPoint->y - tmp.y;  // src: GUESS (low)
         float vx = startPoint->x - tmp.x;  // src: GUESS (low)
         float lenSq = (vx * vx + dy * dy) + dz * dz;  // src: GUESS (medium)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+        float len = sqrtf(lenSq);  // src: GUESS (medium)
         if (len > (*&kFloat_1em6_copy2)) {
             float inv = (*&kFloat_1_copy10) / len;  // src: GUESS (low)
             dx = inv * vx;

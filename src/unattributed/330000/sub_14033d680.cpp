@@ -1,5 +1,6 @@
 // name: GetPathingCurrentSpeed_Condition  // src: EXE (script command table entry 14208c000 "GetPathingCurrentSpeed": its condition function)
 // GetPathingCurrentSpeed(ref, _, _, double* out): stores |velocity| to *out, logs via debug print, returns 1.
+#include <math.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/AIProcess.h"
 #include "types/Actor.h"
@@ -34,7 +35,7 @@ extern "C" char sub_14033d680(TESObjectREFR* self /* src: GUESS (high) */, Opaqu
                 float vz = velocity[2];  // src: GUESS (medium)
                 ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
                 float speedSq = (float)((float)(vx * vx) + (float)(vy * vy)) + (float)(vz * vz);  // src: GUESS (medium)
-                double speed = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(speedSq)));  // src: GUESS (medium)
+                double speed = sqrtf(speedSq);  // src: GUESS (medium)
                 *outSpeed = speed;
                 // per-thread debug flag gates the verbose log
                 if (tls->systemOutput) {

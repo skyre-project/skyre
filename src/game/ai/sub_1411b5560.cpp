@@ -3,6 +3,7 @@
 //   +0x24..+0x2c, optional "twist" terms +0x30..+0x3c) between parameters t0 and t1: the sum of the straight
 //   distances between n+1 points, point i at s = clamp(t0 + i * (t1 - t0) * (1/n), 0, 1) (the same evaluation as
 //   sub_1411b6510, which supplies the first point at the unclamped t0). Returns 0 for n == 0.
+#include <math.h>
 #include <intrin.h>
 #include <xmmintrin.h>
 
@@ -17,7 +18,7 @@ const float kOne = 1.0f;  // 0x141b5be28
 
 inline float fmax_(float a /* src: GUESS (low) */, float b /* src: GUESS (low) */) { return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b))); }
 inline float fmin_(float a /* src: GUESS (low) */, float b /* src: GUESS (low) */) { return _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(a), _mm_set_ss(b))); }
-inline float fsqrt_(float a /* src: GUESS (low) */) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(a))); }
+inline float fsqrt_(float a /* src: GUESS (low) */) { return sqrtf(a); }
 
 inline void point(const float* c /* src: GUESS (medium) */, float s /* src: GUESS (medium) */, float* p /* src: GUESS (medium) */) {
     float x = ((c[0] * s + c[3]) * s + c[6]) * s;  // src: GUESS (medium)

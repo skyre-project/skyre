@@ -1,6 +1,7 @@
 // BGSImpactManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSImpactManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSImpactManager.cpp.
+#include <math.h>
 #include "types/TES.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkCharacterController.h"
@@ -248,7 +249,7 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* ref, BGSImpactDataSet* im
         x = dir[0];
         z = dir[2];
     }
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x + z * z)));
+    float len = sqrtf(y * y + x * x + z * z);
     if (len > 1e-6f) {
         float inv = 1.0f / len;
         x *= inv;

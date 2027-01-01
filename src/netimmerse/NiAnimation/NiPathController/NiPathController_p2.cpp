@@ -399,7 +399,7 @@ float* NiPathController::GetPercentLoc(float t /* src: GUESS (medium) */, unsign
                     frac, base + seg * stride, base + hiIndex * stride, &o);
                 float* comps = (float*)&o;  // src: GUESS (low)
                 float lenSq = (comps[1] * comps[1] + comps[0] * comps[0]) + comps[2] * comps[2];  // src: GUESS (low)
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (low)
+                float len = sqrtf(lenSq);  // src: GUESS (low)
                 frac = frac - (residual / len);
             }
             loIndex = seg;
@@ -475,7 +475,7 @@ float NiPathController::PathSpeed(int indexA /* src: GUESS (low) */, int indexB 
     float x = *(float*)&out.q;  // src: GUESS (high)
     float y = ((float*)&out.q)[1];  // src: GUESS (high)
     float s = (y * y + x * x) + out.f * out.f;  // src: GUESS (high)
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
+    return sqrtf(s);
 }
 
 // sub_140f83250  name: NiPathController::GenPathInterp  // src: FO4_PDB (NiPathController::GenPathInterp, Diaphora partial match (Local affinity, ratio 0.767), agrees with candidate rank 1)

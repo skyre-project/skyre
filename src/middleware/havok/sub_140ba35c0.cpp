@@ -1,6 +1,7 @@
 // name: hkpSpringAction::applyAction  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of hkpAction; the LE vtable of the class has the same number of slots and this function there; 8 of 9 other sourced functions in this slot have the name; CommonLib: ApplyAction)
 // sub_140ba35c0: the spring between two rigid bodies: from the distance of the two attachment points and their relative
 // speed along the spring it computes a force and applies it with opposite signs to body B and body A at their points.
+#include <math.h>
 #include <cstddef>
 #include <xmmintrin.h>
 
@@ -86,7 +87,7 @@ extern "C" void sub_140ba35c0(Struct_140ba35c0_springAction* self /* src: GUESS 
     hkVector4_setTransformedPos_a71c0(&pointB, bodyB->transform, &self->positionBinB);
 
     __m128 offset = _mm_sub_ps(pointB, pointA);
-    float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(HorizontalSum3(_mm_mul_ps(offset, offset)))));
+    float length = sqrtf(HorizontalSum3(_mm_mul_ps(offset, offset)));
     if (!(length >= 0.001f))
         return;
 

@@ -251,7 +251,7 @@ void BGSDebris::SpawnDebris(TESObjectCELL* spawnSource /* src: GUESS (low) */, i
                 float y = dir.y;
                 float x = dir.x;
                 float len_sq = (y * y + x * x) + z * z;
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len_sq)));
+                float len = sqrtf(len_sq);
                 if (len > 1.0e-6f) {
                     float inv = 1.0f / len;
                     dir.x = x * inv;

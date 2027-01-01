@@ -968,7 +968,7 @@ bool TESPackage::IsTargetAtSecondLocation(Actor* targetHandle /* src: GUESS (low
                 float* pos = this->GetSecondLocationCoord((float*)posBuf, targetHandle);  // src: GUESS (medium)
                 float dy = pos[1] - ownerRef->data.location.y;  // src: GUESS (low)
                 float dx = pos[0] - ownerRef->data.location.x;  // src: GUESS (low)
-                float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));  // src: GUESS (low)
+                float dist = sqrtf(dx * dx + dy * dy);  // src: GUESS (low)
                 result = range >= (float)(int)dist;
             }
         }

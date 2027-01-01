@@ -1,5 +1,6 @@
 // name: CalcLowPathToPoint_Execute  // src: EXE (script command table entry 14208df90 "CalcLowPathToPoint": its execute function)
 // sub_140352100: pathfinding diagnostic console command handler (high-level + navmesh path verification)
+#include <math.h>
 #include "types/MemoryManager.h"
 #include "types/ConsoleLog.h"
 #include "types/TESObjectREFR.h"
@@ -420,7 +421,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
             }
 
             float distSq = (dx * dx + dy * dy) + dz * dz;
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+            float dist = sqrtf(distSq);
             ConsoleLog_PrintLine(g_pConsoleLog, "Travel %f units", (double)dist);
 
             TESObjectREFR* doorObj = (TESObjectREFR*)*(char**)(pathGuard.p.doors + offset * 8);
@@ -551,7 +552,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
     float fdy = sy - pathGuard.p.goalY;
     float fdz = sz - pathGuard.p.goalZ;
     float fDistSq = (fdx * fdx + fdy * fdy) + fdz * fdz;
-    float fDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(fDistSq)));
+    float fDist = sqrtf(fDistSq);
     ConsoleLog_PrintLine(g_pConsoleLog, "Travel %f units", (double)fDist);
 
     float totalDist = PathingRoute_GetLength(&pathGuard.p);

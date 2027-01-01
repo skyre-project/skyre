@@ -1,5 +1,6 @@
 // CombatBehaviorContextMelee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextMelee.h
+#include <math.h>
 #include "types/CombatBehaviorContextMelee.h"
 #include "types/CombatSearchLocation.h"
 #include "types/_nested.h"
@@ -1460,7 +1461,7 @@ void CombatBehaviorContextMelee::CalculateAnimationData() {
                                         if (found_entry->flag != 0) {
                                             radius = neg_one;
                                         } else {
-                                            radius = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((y * y + x * x) + z * z)));
+                                            radius = sqrtf((y * y + x * x) + z * z);
                                         }
                                         float cur_max = self->boundsRadius;  // src: GUESS (medium)
                                         self->boundsRadius = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(cur_max), _mm_set_ss(radius)));

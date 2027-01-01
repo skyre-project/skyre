@@ -651,8 +651,8 @@ char PlayerCharacter::UpdateSunGlare(float deltaTime /* src: GUESS (medium) */) 
         dir.y = 0.0f;
         dir.z = 0.0f;
         Sun_GetSunPositionData(skyNode, &dir);
-        dirLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(
-            (dir.y * dir.y + dir.x * dir.x) + dir.z * dir.z)));
+        dirLength = sqrtf(
+            (dir.y * dir.y + dir.x * dir.x) + dir.z * dir.z);
         if (dirLength <= kFloat_1em6_copy2) {
             dir.x = 0.0f;
             dir.y = 0.0f;
@@ -770,7 +770,7 @@ void* PlayerCharacter::UpdateDOFFocus() {
             float dx = targetPos[0x15] - self->data.location.x;  // src: GUESS (low)
             float dz = targetPos[0x17] - self->data.location.z;  // src: GUESS (low)
             float s = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (low)
-            dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
+            dist = sqrtf(s);
         }
     }
     if (targetSpeed != speed) {

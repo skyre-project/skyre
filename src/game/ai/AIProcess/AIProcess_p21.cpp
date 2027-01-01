@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include <math.h>
 #include "types/BSPathingRequest.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -462,7 +463,7 @@ label58:
             char* proc = (char*)this->middleHigh;
             float dy = *&((MiddleHighProcessData*)proc)->actorMountPosition.y - traveler->data.location.y;
             float dx = *&((MiddleHighProcessData*)proc)->actorMountPosition.x - traveler->data.location.x;
-            if (((char*)traveler) == Player() || !(_mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy))) > ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->settingValue) ||
+            if (((char*)traveler) == Player() || !(sqrtf(dx * dx + dy * dy) > ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->settingValue) ||
                 Actor_DidPathingFail((char*)traveler)) {
                 traveler->StopMoving(1.0f, 0, 0);
                 traveler->SetPosition((unsigned*)&this->middleHigh->actorMountPosition, true);

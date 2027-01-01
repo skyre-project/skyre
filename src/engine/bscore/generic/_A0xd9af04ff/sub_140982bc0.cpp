@@ -91,7 +91,7 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
     float dx = outX - self->origin.y;  // src: GUESS (low)
     float dy = outY - self->origin.z;  // src: GUESS (low)
     float lenSq = (dx * dx + dz * dz) + dy * dy;  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+    float dist = sqrtf(lenSq);  // src: GUESS (medium)
     float nx;  // src: GUESS (low)
     float ny;  // src: GUESS (low)
     float nz;  // src: GUESS (low)

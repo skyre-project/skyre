@@ -1,5 +1,6 @@
 // NiPSysRotationModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysRotationModifier.h
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiParticlesData.h"
@@ -230,7 +231,7 @@ void NiPSysRotationModifier::Initialize(void** buffers /* src: GUESS (low) */, u
             // random unit direction on a circle: cos from table, sin = sqrt(1 - cos^2)
             float cosVal = g_UpdateBranchAnimations_Impl_data[(int)((float)rand() * kFloat_0p007812738) & 0x1ff];  // src: GUESS (medium)
             float t = kFloat_1_copy10 - cosVal * cosVal;  // src: GUESS (medium)
-            float sinVal = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(t)));  // src: GUESS (medium)
+            float sinVal = sqrtf(t);  // src: GUESS (medium)
             int tableIdx = (int)((float)rand() * kFloat_0p01562548) & 0x1ff;  // src: GUESS (medium)
             float scaledCos = g_UpdateBranchAnimations_Impl_data[tableIdx] * sinVal;  // src: GUESS (medium)
             *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->x = sinVal * g_TESObjectLIGH_Update_data[tableIdx];

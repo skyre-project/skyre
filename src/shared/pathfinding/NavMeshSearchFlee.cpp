@@ -261,7 +261,7 @@ extern "C" bool BSNavmesh_GetMatchingEdge_dfdd0(char* self, unsigned short a, un
 extern "C" float SumAvoidanceShapeWeights(char* shapeList, const float* point);  // 1411fe8a0
 namespace {
 __forceinline float fast_sqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 __forceinline float fast_max(float a, float b) {
     return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b)));
@@ -466,7 +466,7 @@ __int64 NavMeshSearchFlee::SetNodeData(char* record /* src: GUESS (medium) */, c
     float dy = cy - sphere->avoidNodeCenter.y;  // src: GUESS (medium)
     float dz = cz - sphere->avoidNodeCenter.z;  // src: GUESS (medium)
     float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
     float clamped = radius - dist;  // src: GUESS (medium)
     // overlap depth, clamped at zero from below
     if (clamped <= radius)

@@ -69,6 +69,7 @@ struct BipedAnim;
 #include "types/Struct_14073b010.h"
 #include "types/TESDataHandler.h"
 #include "types/BSLight.h"
+#include "round_down.h"
 
 namespace {
 // Struct_140740690_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1741,7 +1742,7 @@ void PlayerCharacter::StartDialogueRotation() {
     float startPitch = Actor_GetAngleX((char*)this);  // src: GUESS (medium) (saved pitch before update)
 
     float distSq = (diff.y * diff.y + diff.x * diff.x) + (diff.z * diff.z);  // src: GUESS (high) (squared distance)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (high) (distance)
+    float dist = sqrtf(distSq);  // src: GUESS (high) (distance)
     float pitch = -asinf(diff.z / dist);  // src: GUESS (medium) (pitch toward target)
     float yaw = NiPoint3_GetZAngleFromVector(&diff.x);  // src: GUESS (medium) (yaw toward target)
 
@@ -2010,16 +2011,10 @@ TESObjectCELL* PlayerCharacter::GetWaterCell(float radius /* src: GUESS (high) *
         float posX = self->data.location.x;  // src: GUESS (medium)
         float posY = self->data.location.y;  // src: GUESS (medium)
 
-        float floorX = (float)(int)posX;  // src: GUESS (low)
-        if (posX - floorX < 0.0f) {
-            floorX -= 1.0f;
-        }
+        float floorX = RoundDown(posX);  // src: GUESS (low)
         int cellX = (int)floorX >> 12;  // src: GUESS (medium)
 
-        float floorY = (float)(int)posY;  // src: GUESS (low)
-        if (posY - floorY < 0.0f) {
-            floorY -= 1.0f;
-        }
+        float floorY = RoundDown(posY);  // src: GUESS (low)
         int cellY = (int)floorY >> 12;  // src: GUESS (medium)
 
         int dx = 0;  // src: GUESS (medium)

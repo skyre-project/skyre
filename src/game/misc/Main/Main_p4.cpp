@@ -1112,7 +1112,7 @@ long long Main::RenderShadowMap(char* self /* src: GUESS (medium) */, float** xf
     viewRowB[3] = _mm_cvtss_f32(_mm_shuffle_ps(rowRot, rowRot, 0xFF));
     float viewRowC = _mm_cvtss_f32(_mm_shuffle_ps(rowRot, rowRot, 0xAA));
 
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((rotY * rotY + rotX * rotX) + rowZ * rowZ)));  // src: GUESS (medium)
+    float len = sqrtf((rotY * rotY + rotX * rotX) + rowZ * rowZ);  // src: GUESS (medium)
     float dirX, dirY, dirZ;  // src: GUESS (medium)
     if (len <= 0.000001f) {
         dirX = 0.0f;

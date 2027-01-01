@@ -58,6 +58,7 @@
 #include "types/_enums.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "round_down.h"
 
 namespace {
 // Struct_VATS_target: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -1116,8 +1117,7 @@ void Actor::CheckCastWhenStrikesEnchantment(InventoryEntryData* handle /* src: G
         int slot = MagicUtilities_GetAssociatedResource(activeHandle, forceFlag ^ 1);  // src: GUESS (medium)
         if (slot != -1) {
             float rawValue = activeHandle->CalculateTotalGoldValue(this);  // src: GUESS (medium)
-            float floorValue = (float)(int)rawValue;  // src: GUESS (medium)
-            if (rawValue - floorValue < 0.0f) floorValue = floorValue - 1.0f;
+            float floorValue = RoundDown(rawValue);  // src: GUESS (medium)
             rawValue = static_cast<ActorValueOwner&>(*this).GetActorValue(slot);
             if (rawValue < floorValue) {
                 if ((char*)this == *(char**)TESObjectREFR_pPlayerRefr) PlayerCharacter_ShowInsufficientChargeMessage(g_pPlayer, forceFlag);

@@ -51,7 +51,8 @@ namespace {
 // Struct_14052e640_a1: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14052e640_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    float planeHeight;                  // 08  src: GUESS (medium) (what TESWaterSystem::AddWater calls it)
+    unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     void* unk18;                        // 18
 };
@@ -344,7 +345,7 @@ extern "C" TESWaterSystem* DAT_1421a05e8;
 extern "C" void* DAT_143203fe0;
 extern "C" unsigned char BGSWaterAudio_IsSoundNode(void* mgr, void* obj);  // 140524050
 extern "C" void BGSWaterAudio_RegisterWaterAudioEmitter(void* mgr, void* obj, void* v);  // 140523ac0
-extern "C" void TESWaterSystem_AddWater(void* mgr, BSGeometry* obj, void* a, int b, void* c, unsigned char d, unsigned char e);  // 14052afb0
+extern "C" void TESWaterSystem_AddWater(void* mgr, BSGeometry* obj, void* a, float planeHeight, void* c, unsigned char d, unsigned char e);  // 14052afb0
 extern "C" unsigned long long DoAddWater_call(BSFadeNode*, void** ctx);  // 14052e640
 extern "C" void BGSWaterAudio_UnRegisterWaterAudioEmitter(void* mgr, void* obj);  // 140523d60
 extern "C" unsigned int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(BSFadeNode*, void* visitContext);  // 14052e790
@@ -1034,7 +1035,7 @@ unsigned long long NiObject::VisitWaterNodes(void** ctx /* src: GUESS (medium) *
         BSShaderProperty* shader = geom->shaderProperty;  // src: GUESS (medium) (shader property of geometry)
         Opaque_14052e640_q* q = (Opaque_14052e640_q*)shader->GetRTTI();  // src: GUESS (low) (vt[2] result)
         if (q == (void*)g_SetShaderPropertyValueRecursive_data) {
-            TESWaterSystem_AddWater(TESWaterSystem_pInstance, geom, *ctx, (int)(unsigned long long)((Struct_14052e640_a1*)ctx)->unk08, ((Struct_14052e640_a1*)ctx)->unk10, (unsigned char)(unsigned long long)((Struct_14052e640_a1*)ctx)->unk18, *(((Struct_14052e640_ctx*)ctx)->unk19));
+            TESWaterSystem_AddWater(TESWaterSystem_pInstance, geom, *ctx, ((Struct_14052e640_a1*)ctx)->planeHeight, ((Struct_14052e640_a1*)ctx)->unk10, (unsigned char)(unsigned long long)((Struct_14052e640_a1*)ctx)->unk18, *(((Struct_14052e640_ctx*)ctx)->unk19));
         }
     }
     NiNode* node = self->AsNode();  // src: GUESS (medium) (child container node)

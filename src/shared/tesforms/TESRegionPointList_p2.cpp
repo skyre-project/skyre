@@ -801,7 +801,7 @@ float TESRegionPointList::GetScaleBasedOnLocation(float* point /* src: GUESS (me
             cur = next;
         } while (!done);
 
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(curDistSq)));
+        float dist = sqrtf(curDistSq);
         if (dist < radius) {
             result = dist / radius;
         }
@@ -902,7 +902,7 @@ float TESRegionPointList::CalcDistanceToPoint(float* point /* src: GUESS (medium
         node = next;
         best = minValue;
     } while (!done);
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(minValue)));
+    return sqrtf(minValue);
 }
 
 // sub_14025a430  name: TESRegionPointList::Find  // src: FO4_PDB (order: between 140259ae0 and 14025ab40; same size, bytes alike, no other candidate close; FO4 size 147, here 147)

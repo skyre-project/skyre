@@ -36,7 +36,7 @@ extern "C" void sub_140aa4ee0(__m128* outQuat /* src: GUESS (medium) */, __m128*
             th = 0.0f;
         }
         float sn = 1.0f - c * c;
-        float invs = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sn)));
+        float invs = 1.0f / sqrtf(sn);
         float w1 = crt_sinf(th - th * fraction) * invs;
         float w2 = (crt_sinf(th * fraction) * invs) * s1;
         blended = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(w1), fromQuat), _mm_mul_ps(_mm_set1_ps(w2), toVec));

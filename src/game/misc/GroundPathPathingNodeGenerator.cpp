@@ -1,5 +1,6 @@
 // GroundPathPathingNodeGenerator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GroundPathPathingNodeGenerator.h
+#include <math.h>
 #include "types/Struct_141243470.h"
 #include "types/Struct_141241da0.h"
 #include "types/BSPathingLocation.h"
@@ -174,7 +175,7 @@ bool GroundPathPathingNodeGenerator::GenerateNodesForSegment(float* startLoc /* 
     float dx = endPos[0] - startLoc[6];  // src: GUESS (medium) (segment delta x)
     float dy = endPos[1] - startLoc[7];  // src: GUESS (medium) (segment delta y)
     float dz = endPos[2] - startLoc[8];  // src: GUESS (medium) (segment delta z)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));  // src: GUESS (medium) (segment length)
+    float len = sqrtf((dy * dy + dx * dx) + dz * dz);  // src: GUESS (medium) (segment length)
 
     union {
         u64 q;

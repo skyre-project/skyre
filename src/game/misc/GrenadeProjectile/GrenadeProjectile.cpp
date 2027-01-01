@@ -1,5 +1,6 @@
 // GrenadeProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GrenadeProjectile.h
+#include <math.h>
 #include "types/NiRefObject.h"
 #include "types/BGSDecalGroup.h"
 #include "types/BGSSaveFormBuffer.h"
@@ -234,7 +235,7 @@ GrenadeProjectile* GrenadeProjectile::Construct_1407eb640(Struct_1407dfe20* laun
             float cz = dy * rx - dx * ry;  // src: GUESS (low) cross product component
             float cy = dx * rz - dz * rx;  // src: GUESS (low) cross product component
             float cx = dz * ry - dy * rz;  // src: GUESS (low) cross product component
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cx * cx + cy * cy) + cz * cz)));  // src: GUESS (medium)
+            float len = sqrtf((cx * cx + cy * cy) + cz * cz);  // src: GUESS (medium)
             if (len > *(float*)kFloat_1em6_copy2) {
                 float inv = one / len;  // src: GUESS (medium)
                 cz *= inv;

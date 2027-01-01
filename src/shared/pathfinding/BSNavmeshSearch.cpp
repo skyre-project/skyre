@@ -1,5 +1,6 @@
 // BSNavmeshSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmeshSearch.h
+#include <math.h>
 #include "types/BSTaskletManager.h"
 #include "types/BSTObjectArena.h"
 #include "ni_math.h"
@@ -33,7 +34,7 @@ extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* list, long long 
 extern "C" long long BSTaskletManager_QInstance();  // 140ec3870
 extern "C" bool CombatNavmeshSearchT_AdvanceSearch(char* self);  // 1404ea080
 extern "C" void CombatNavmeshSearchT_FlattenHitList(char* self, long long node, long long hitArray, Struct_1404f01e0* contactArray);  // 1404e8990
-static inline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float Sqrt(float x) { return sqrtf(x); }
 struct IAllocatorFunctor;
 extern "C" char DAT_1418de258[];
 extern "C" char DAT_1417e1408[];

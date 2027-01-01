@@ -557,7 +557,7 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
                         float ddy = py - o.m128_f32[1] * toGame;  // src: GUESS (medium)
                         float ddx = px - o.m128_f32[0] * toGame;  // src: GUESS (medium)
                         float ddz = pz - o.m128_f32[2] * toGame;  // src: GUESS (medium)
-                        float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((ddy * ddy + ddx * ddx) + ddz * ddz)));  // src: GUESS (medium)
+                        float d = sqrtf((ddy * ddy + ddx * ddx) + ddz * ddz);  // src: GUESS (medium)
                         if (!(d > 1e-06f))
                             continue;
                         float inv = 1.0f / d;  // src: GUESS (medium)

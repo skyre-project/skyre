@@ -1,5 +1,6 @@
 // VATS: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VATS.h
+#include <math.h>
 #include "default_objects.h"
 #include "types/VATS.h"
 #include "types/ActorEquipManager.h"
@@ -533,7 +534,7 @@ bool VATS::DoVATSRangedKillCamera(Actor* target /* src: GUESS (medium) */, Actor
     float dx /* src: GUESS (high) */ = target->data.location.x - actor->data.location.x;
     float dy /* src: GUESS (high) */ = target->data.location.y - actor->data.location.y;
     float dz /* src: GUESS (high) */ = target->data.location.z - actor->data.location.z;
-    float dist /* src: GUESS (high) */ = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dx * dx + dy * dy) + dz * dz)));
+    float dist /* src: GUESS (high) */ = sqrtf((dx * dx + dy * dy) + dz * dz);
     if (dist >= fVATSRangedLongDistance_VATS) return true;
     if (actor->ShouldAttackKillActor(target)) return true;
     unsigned short refLevel /* src: GUESS (medium) */ = Actor_GetLevel(target);
@@ -734,7 +735,7 @@ float* VATS::GetTargetPercentagePos(float* outPos /* src: GUESS (high) */, float
             float dz = tz - oz;  // src: GUESS (medium)
 
             float lenSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+            float len = sqrtf(lenSq);  // src: GUESS (medium)
             if (len > 0.000001f) {
                 float invLen = 1.0f / len;  // src: GUESS (medium)
                 dx *= invLen;

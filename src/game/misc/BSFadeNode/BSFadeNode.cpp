@@ -700,7 +700,7 @@ float BSFadeNode::ComputeFadeAmount(const float* target /* src: GUESS (low) */, 
 
     float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
     float result = 1.0f;  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
     *outDist = dist;
 
     float scale = g_BSFadeNode_float_3;  // src: GUESS (low)

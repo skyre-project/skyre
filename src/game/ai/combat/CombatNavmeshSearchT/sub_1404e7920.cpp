@@ -331,7 +331,7 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         float dx = centroidX - centerPos[0];
         float dy = centroidY - centerPos[1];
         float dz = centroidZ - centerPos[2];
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+        float dist = sqrtf(dx * dx + dy * dy + dz * dz);
         float rem = upperBound - dist;
         if (rem <= upperBound) {
             upperBound = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(rem), _mm_setzero_ps()));

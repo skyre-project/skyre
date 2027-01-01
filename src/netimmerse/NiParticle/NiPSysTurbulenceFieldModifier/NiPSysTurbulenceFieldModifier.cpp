@@ -1,5 +1,6 @@
 // NiPSysTurbulenceFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysTurbulenceFieldModifier.h
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "mem_context.h"
@@ -284,7 +285,7 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: G
                             float dy = pos[1] - py;
                             float dz = pos[2] - pz;
                             float distSq = dy * dy + dx * dx + dz * dz;
-                            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                            float dist = sqrtf(distSq);
                             if (this->useMaxDistance == 0 || dist <= this->maxDistance) {
                                 float rx = RandUnit();
                                 float ry = RandUnit();

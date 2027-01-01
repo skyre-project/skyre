@@ -28,6 +28,7 @@
 #include <string.h>
 #include "types/ExtraDataList.h"
 #include "types/InventoryEntryData.h"
+#include "round_down.h"
 namespace {
 // Struct_g_TESDataHandler: the fields this code uses; src: SHAPE (17 accesses, used as TESDataHandler by the code it comes from or goes to, field names from there)
 struct Struct_g_TESDataHandler {
@@ -843,11 +844,9 @@ BGSAddonNode* TESDataHandler::GetAddonNode(unsigned int index) {
 // sub_1401bb4e0(mgr, gx, gy, zone, flag).
 TESObjectCELL* TESDataHandler::GetCellFromWorldCoord(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, TESWorldSpace* zone /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(1401bb480);
-    float fx = (float)(int)x;  // src: GUESS (medium) truncated x, adjusted below for negative values
-    if (x - fx < 0.0f) fx = fx - 1.0f;
+    float fx = RoundDown(x);  // src: GUESS (medium) truncated x, adjusted below for negative values
     int gx = (int)fx >> 12;  // src: GUESS (medium) grid column index
-    float fy = (float)(int)y;  // src: GUESS (medium) truncated y, adjusted below for negative values
-    if (y - fy < 0.0f) fy = fy - 1.0f;
+    float fy = RoundDown(y);  // src: GUESS (medium) truncated y, adjusted below for negative values
     int gy = (int)fy >> 12;  // src: GUESS (medium) grid row index
     return this->GetCellFromCellCoord(gx, gy, zone, flag);
 }

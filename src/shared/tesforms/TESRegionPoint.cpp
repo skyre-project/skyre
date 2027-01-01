@@ -1,5 +1,6 @@
 // TESRegionPoint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRegionPoint.h
+#include <math.h>
 #include "types/TESRegionPoint.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -42,7 +43,7 @@ float TESRegionPoint::GetDistance(const float* otherPoint /* src: GUESS (medium)
     float dx = selfPoint[0] - otherPoint[0];
     float dy = selfPoint[1] - otherPoint[1];
     float sumSquares = dy * dy + dx * dx;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSquares)));
+    return sqrtf(sumSquares);
 }
 
 // sub_1402595a0  name: TESRegionPoint::GetDistanceSquared  // src: FO4_PDB (TESRegionPoint::GetDistanceSquared, exact hash of the masked bytes, unique on both sides)
@@ -159,7 +160,7 @@ bool TESRegionPoint::PointLiesOnLine(const float* apVertex1 /* name src: FO4_PDB
     } else {
         if (!(s > toEndSq)) return false;
         // Right-angle case: t is the projection offset along AB, so d = toStartSq - t^2 is the squared perpendicular distance.
-        float t = 0.5f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(edgeSq))) * (s - toEndSq);  // src: GUESS (low)
+        float t = 0.5f / sqrtf(edgeSq) * (s - toEndSq);  // src: GUESS (low)
         d = toStartSq - t * t;
     }
     return !(d > radiusSq);

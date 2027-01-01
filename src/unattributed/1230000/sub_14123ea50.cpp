@@ -5,6 +5,7 @@
 // {a,b,c,d,flag} (two 2D directions); redundant cones are merged/dropped (pseudo-angle quadrants of the cross and
 // dot products), the survivors are sorted (sub_14123cd00), closed into a ring of gap records and the best gap
 // is turned into the output direction with a fast inverse square root. Returns whether a direction was found.
+#include <math.h>
 #include <emmintrin.h>
 #include "global_names.h"  // global names
 #include "types/BSNavmeshEdgeLocation.h"
@@ -99,7 +100,7 @@ struct Functor {
     void* arr;
 };
 
-__forceinline float sqrtss_(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float sqrtss_(float x) { return sqrtf(x); }
 
 __forceinline void InitArr(Arr* a, u32 n) {
     a->alloc = nullptr;

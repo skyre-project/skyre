@@ -982,7 +982,7 @@ namespace explosion_model {
 
 const unsigned short kActive = 1 << 3;  // src: COMMONLIB (NiTimeController::Flag)
 
-__forceinline float Length(const clib::NiPoint3& v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v.x * v.x + v.y * v.y + v.z * v.z))); }
+__forceinline float Length(const clib::NiPoint3& v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 
 __forceinline bool IsManager(NiTimeController* controller) {
     struct Rtti {
@@ -1278,7 +1278,7 @@ void Explosion::FindTargets() {
                                 float dy = collidable->world.translate.y - this->data.location.y;  // src: GUESS (high)
                                 float dx = collidable->world.translate.x - this->data.location.x;  // src: GUESS (high)
                                 float distSq = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (high)
-                                float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (high)
+                                float dist = sqrtf(distSq);  // src: GUESS (high)
                                 this->CheckLimbTarget(outList, collidable, dist);
                             }
                         }
@@ -1350,7 +1350,7 @@ __forceinline float DistanceTo(const Explosion* explosion, const TESObjectREFR* 
     const clib::NiPoint3& from = explosion->data.location;
     const clib::NiPoint3& to = reference->data.location;
     const float x = to.x - from.x, y = to.y - from.y, z = to.z - from.z;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((x * x + y * y) + z * z)));
+    return sqrtf((x * x + y * y) + z * z);
 }
 
 __forceinline Source* HitEvents() {
@@ -1695,7 +1695,7 @@ void Explosion::ApplyImpactDecals() {
                                     if (Main_iSceneIsComplex != 0) {
                                         playEffect = false;
                                     } else {
-                                        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cx * cx + cy * cy) + cz * cz)));
+                                        float dist = sqrtf((cx * cx + cy * cy) + cz * cz);
                                         if (dist > fGunParticleCameraDistance) {
                                             playEffect = false;
                                         } else {
@@ -1962,7 +1962,7 @@ void Explosion::PushRigidBody(bhkRefObject* rigidBody /* src: GUESS (high) */) {
     float dx = px * scale - this->data.location.x;
 
     float distSq = dx * dx + dy * dy + dz * dz;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    float dist = sqrtf(distSq);
 
     float dirY;
     float dirZ;

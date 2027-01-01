@@ -1,5 +1,6 @@
 // name: BSPathBuilder::FindExitPoint  // src: LE_MAP (?FindExitPoint@BSPathBuilder@@AAE_NPAVBSVirtualPathingNode@@0AAVBSPathingLocation@@@Z, matched by unique string "Searching through the list of Portals from navme...")
 // Reconstruct sub_141208bf0: finds a valid navmesh portal or closest edge triangle and populates out location
+#include <math.h>
 #include "types/PathingRequest.h"
 #include "types/IPathBuilderTracker.h"
 #include "types/BSNavmesh.h"
@@ -131,7 +132,7 @@ extern "C" char sub_141208bf0(BSPathBuilder* pathState /* src: GUESS (low) */, B
         float dy = goalPos[1] - p[2];
         float dx = goalPos[0] - p[1];
         float distSq = dy * dy + dx * dx + dz * dz;
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        float dist = sqrtf(distSq);
 
         unsigned short usTriIndex /* name src: FO4_PDB */ = 0xFFFF;
         unsigned int iedge /* name src: FO4_PDB */ = 0xFFFFFFFF;

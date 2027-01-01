@@ -562,7 +562,7 @@ __forceinline char* CallGetNodeData(char* p) {
 }
 
 __forceinline float FastSqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 
 struct RefObj_1404d9fd0 {

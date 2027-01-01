@@ -699,7 +699,7 @@ float Actor::GetVATSAreaFree(float unusedArg /* src: GUESS (low) */, float headi
     __m128 dir = sincosf_a8050(baseHeading + headingOffset);  // src: GUESS (medium)
     float dirX = dir.m128_f32[0];  // src: GUESS (medium)
     float dirY = _mm_shuffle_ps(dir, dir, 1).m128_f32[0];  // src: GUESS (medium)
-    float dirLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dirX * dirX + dirY * dirY)));  // src: GUESS (medium)
+    float dirLen = sqrtf(dirX * dirX + dirY * dirY);  // src: GUESS (medium)
     float unitX, unitY;  // src: GUESS (medium)
     if (dirLen > 0.000001f) {
         float invLen = 1.0f / dirLen;  // src: GUESS (medium)

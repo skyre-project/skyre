@@ -122,7 +122,7 @@ struct Tri {
     unsigned int d;
 };
 }
-extern "C" float sub_14120f5a0(double a, void* buf);
+extern "C" float sub_14120f5a0(float a, void* buf);
 namespace {
 struct Buf {
     unsigned long long q[5];
@@ -145,7 +145,7 @@ struct Frame {
     int v8;
 };
 }
-extern "C" double sub_14120f660(double x, void* buf);
+extern "C" float sub_14120f660(float x, void* buf);
 namespace {
 struct Blk {
     unsigned long long q[5];
@@ -552,20 +552,20 @@ void IMovementState::GetTransform(void* out__p) {
 
 // sub_1411d6a50  name: IMovementState::NormalizeSpeed  // src: LE_MAP (?NormalizeSpeed@IMovementState@@QBEMM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1411d6a50: zero 44-byte local via loop, call vtbl+0x40 predicate; if true forward speed and buf to sub_14120f5a0 else return 0.0
-float IMovementState::NormalizeSpeed(double speed /* src: GUESS (low) */) {
+float IMovementState::NormalizeSpeed(float speed /* src: GUESS (low) */) {
     SKD_FN(1411d6a50);
     Buf buf;  // src: GUESS (medium) zeroed scratch passed to predicate and callee
     volatile unsigned long long* cursor = buf.q;  // src: GUESS (medium) write cursor over buf.q
-    unsigned long remaining = 5;  // src: GUESS (high) loop counter for 5 qwords
+    u64 remaining = 5;  // src: GUESS (high) loop counter for 5 qwords
     do {
         *cursor++ = 0;
         remaining--;
     } while (remaining);
     buf.v = 0;
     // vtbl slot 0x40 is a predicate on this; its result gates the forward call
-    if (!this->DoGetCurrentMaxSpeeds(&buf))
-        return 0.0f;
-    return sub_14120f5a0(speed, &buf);
+    if (this->DoGetCurrentMaxSpeeds(&buf))
+        return sub_14120f5a0(speed, &buf);
+    return 0.0f;
 }
 
 // sub_1411d6c10  name: IMovementState::NormalizeAcceleration  // src: LE_MAP (?NormalizeAcceleration@IMovementState@@QBEMM@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 6.6 above the next one)
@@ -617,18 +617,17 @@ float IMovementState::NormalizeAngleAcceleration(float scale /* src: GUESS (low)
 // sub_1411d6b30  name: IMovementState::NormalizeRotationSpeed  // src: LE_MAP (?NormalizeRotationSpeed@IMovementState@@QBEMM@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 6.6 above the next one)
 // Zero a 0x4c-byte local record, call vfunc [0x40] on a1; if it returns true tail-forward a2 to sub_14120f660(buf), else return 0.0.
 // static
-float IMovementState::NormalizeRotationSpeed(Actor* obj /* src: GUESS (low) */, double value /* src: GUESS (low) */) {
+float IMovementState::NormalizeRotationSpeed(IMovementState* obj /* src: GUESS (low) */, float value /* src: GUESS (low) */) {
     SKD_FN(1411d6b30);
     Blk rec;  // src: GUESS (medium) zeroed local record passed to vfunc
-    unsigned long long* cursor = rec.q;  // src: GUESS (medium) zeroing write pointer
-    unsigned remaining = 5;  // src: GUESS (medium) qword count
+    volatile unsigned long long* cursor = rec.q;  // src: GUESS (medium) zeroing write pointer
+    u64 remaining = 5;  // src: GUESS (medium) qword count
     do {
         *cursor++ = 0;
-        _ReadWriteBarrier();  // keep the zeroing loop from being folded
-        --remaining;
+        remaining--;
     } while (remaining);
     rec.t = 0;
-    if (!obj->LoadEdit((TESFile*)rec.q))
-        return 0.0f;
-    return sub_14120f660(value, rec.q);
+    if (obj->DoGetCurrentMaxSpeeds(&rec))
+        return sub_14120f660(value, rec.q);
+    return 0.0f;
 }

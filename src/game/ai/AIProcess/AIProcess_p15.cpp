@@ -2414,7 +2414,7 @@ __forceinline float Distance(const clib::NiPoint3& a, const clib::NiPoint3& b) {
     const float x = a.x - b.x;
     const float y = a.y - b.y;
     const float z = a.z - b.z;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));
+    return sqrtf(x * x + y * y + z * z);
 }
 
 // Both actors are there: their packages go on. True if the package of the receiver was only made for this, and ends.

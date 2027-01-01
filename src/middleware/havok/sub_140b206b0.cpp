@@ -362,7 +362,7 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
                         res = SafeACos(lhs);
                         break;
                     case 0x09:
-                        res = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lhs)));
+                        res = sqrtf(lhs);
                         break;
                     case 0x0A:
                         res = fabsf(lhs);
@@ -386,7 +386,7 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
                         break;
                     }
                     case 0x0D:
-                        res = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lhs)));
+                        res = 1.0f / sqrtf(lhs);
                         break;
                     case 0x21:
                         res = lhs * 0.017453292f;

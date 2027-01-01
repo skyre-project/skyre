@@ -405,11 +405,11 @@ bool CombatCoverUtilities::CheckLedgeCover(CombatCoverEdge* edge /* src: LE_MAP 
         if (BSNavmeshMath_LineToLineSegment2DIntersection(&edge->vertices[0], &edge->vertices[1], probe, pivot, &hit)) {
             float spanX = hitPos[0] - pivot[0];  // src: GUESS (medium) x delta to pivot
             float spanY = hitPos[1] - pivot[1];  // src: GUESS (medium) y delta to pivot
-            float spanLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(spanX * spanX + spanY * spanY)));  // src: GUESS (medium) planar distance to pivot
+            float spanLength = sqrtf(spanX * spanX + spanY * spanY);  // src: GUESS (medium) planar distance to pivot
             float dz = hitPos[2] - probe[2];  // src: GUESS (medium) z delta to probe
             float reachX = hitPos[0] - probe[0];  // src: GUESS (medium) x delta to probe
             float reachY = hitPos[1] - probe[1];  // src: GUESS (medium) y delta to probe
-            float reachLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(reachX * reachX + reachY * reachY)));  // src: GUESS (medium) planar distance to probe
+            float reachLength = sqrtf(reachX * reachX + reachY * reachY);  // src: GUESS (medium) planar distance to probe
             result = (spanLength * dz) / reachLength;
         }
     }

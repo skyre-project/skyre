@@ -31,7 +31,7 @@ extern "C" long long sub_140bcb640(BShkbAnimationGraph* self, __m128* source /* 
     float qy = _mm_shuffle_ps(oldRotation, oldRotation, 0x55).m128_f32[0];
     float qz = _mm_shuffle_ps(oldRotation, oldRotation, 0xAA).m128_f32[0];
     float qx = oldRotation.m128_f32[0];
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((qw * qw + qx * qx) + qy * qy) + qz * qz)));
+    float len = sqrtf(((qw * qw + qx * qx) + qy * qy) + qz * qz);
     float inv = 1.0f / len;
     float quat[4];
     quat[0] = inv * qw;

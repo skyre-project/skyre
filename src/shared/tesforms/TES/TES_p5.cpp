@@ -25,6 +25,7 @@
 #include "types/Sky.h"
 #include "types/bhkWorld.h"
 #include "types/Struct_TES_exteriorBuffer_el.h"
+#include "round_down.h"
 
 struct BGSSaveLoadGame;
 struct PlayerCharacter;
@@ -216,12 +217,10 @@ void TES::LeaveInterior(float* pos) {
         if ((*(unsigned*)&((BGSSaveLoadGame*)pSaveLoadGame)->globalFlags >> 1 & 1) == 0) {
             if (*(int*)&self->saveGridX == 0x7fffffff) {
                 float posX = pos[0];  // src: GUESS (medium) (pos[0])
-                float floorTmp = (float)(int)posX;  // src: GUESS (low)
-                if (posX - floorTmp < 0.0f) floorTmp = floorTmp - 1.0f;
+                float floorTmp = RoundDown(posX);  // src: GUESS (low)
                 float posY = pos[1];  // src: GUESS (medium) (pos[1])
                 unsigned gridX = (unsigned)(int)floorTmp;  // src: GUESS (medium)
-                floorTmp = (float)(int)posY;
-                if (posY - floorTmp < 0.0f) floorTmp = floorTmp - 1.0f;
+                floorTmp = RoundDown(posY);
                 unsigned gridY = (unsigned)(int)floorTmp;  // src: GUESS (medium)
                 if ((int)gridX % 0x1000 == 0 && posX < (float)(int)gridX) gridX = gridX - 1;
                 if ((int)gridY % 0x1000 == 0 && posY < (float)(int)gridY) gridY = gridY - 1;

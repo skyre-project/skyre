@@ -5,6 +5,7 @@
 // length, and a reference to the geometry. Runs under the spin lock {DAT_143211b60 owner, DAT_143211b64 count}.
 // Retail quirks kept: an entry is appended (and left empty) when the shape does not qualify; the pin append does not
 // check for a failed reserve.
+#include <math.h>
 #include "types/NiRefObject.h"
 #include "types/NiNode.h"
 #include "types/ScrapHeap.h"
@@ -353,7 +354,7 @@ extern "C" void sub_140601320(Struct_140601320_self* self /* src: GUESS (high) *
                         float dz = va->pos[2] - vb->pos[2];
                         float dy = va->pos[1] - vb->pos[1];
                         float dx = va->pos[0] - vb->pos[0];
-                        edge.length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+                        edge.length = sqrtf(dx * dx + dy * dy + dz * dz);
                         unsigned at = Append(&e->edges, 0xc);
                         if (at != 0xFFFFFFFF)
                             ((Edge*)e->edges.data)[at] = edge;

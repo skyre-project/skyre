@@ -1,6 +1,7 @@
 // TESObjectLAND: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectLAND.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESObjectLAND.cpp.
+#include <math.h>
 #include "mem_context.h"
 #include "types/TESObjectLAND.h"
 #include "types/BSGraphicsBufferPairRecord.h"
@@ -192,7 +193,7 @@ inline unsigned short floatToHalf(float f) {
 }
 
 inline float fsqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 
 }

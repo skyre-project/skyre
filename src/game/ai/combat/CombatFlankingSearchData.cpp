@@ -1,5 +1,6 @@
 // CombatFlankingSearchData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatFlankingSearchData.h
+#include <math.h>
 #include "static_name_hash.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatFlankingSearchData.h"
@@ -76,7 +77,7 @@ void CombatFlankingSearchData::Setup(int* srcInts /* src: GUESS (low) */, float*
     float dx = self->startLocation.x - x;  // src: GUESS (low)
     float* dir = (float*)&self->startDirection;  // src: GUESS (medium) normalized direction output
     float len2 = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (medium)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len2)));  // src: GUESS (medium) length
+    float len = sqrtf(len2);  // src: GUESS (medium) length
     float nz, ny, nx;  // src: GUESS (medium) normalized components
     if (len <= 1e-6f) {
         len = 0.0f;

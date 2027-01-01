@@ -1,6 +1,7 @@
 // TES: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TES.h
 // Part 8: methods whose helper headers / declarations cannot share a translation unit with TES.cpp.
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/ShadowSceneNode.h"
@@ -414,7 +415,7 @@ bool TES::TestSegmentAboveTerrain(float* a /* src: GUESS (medium) */, float* b /
     float startX = a[0];  // src: GUESS (low)
     float dx = b[0] - startX;  // src: GUESS (low)
     float dz = b[2] - a[2];  // src: GUESS (low)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));  // src: GUESS (medium) segment length
+    float len = sqrtf(dy * dy + dx * dx + dz * dz);  // src: GUESS (medium) segment length
     float nz;  // src: GUESS (low) per-step z component
     if (len <= 1e-06f) {
         len = 0.0f;

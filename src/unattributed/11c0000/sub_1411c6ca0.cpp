@@ -1,5 +1,6 @@
 // name: PathingSpline::BuildNodeArray  // src: GUESS (confidence: low) (builds 0x38-stride output array, normalizes tangents at 0x38 offsets, stores squared segment lengths)
 // sub_1411c6ca0: builds path/spline node array and computes normalized tangents and squared segment lengths
+#include <math.h>
 #include "types/BSPathingLocation.h"
 #include "types/Struct_1411c74c0.h"
 #include <intrin.h>
@@ -57,7 +58,7 @@ struct TempNode {
 };
 
 __forceinline float fast_sqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 }
 

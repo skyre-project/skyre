@@ -166,7 +166,7 @@ int BSMultiBoundSphere::ContainsBound(BSMultiBound* otherBound__p /* src: GUESS 
             float dy = this->center.y - shape[7];  // src: GUESS (medium)
             float dz = this->center.z - shape[8];  // src: GUESS (medium)
             float distSq = dy * dy + dx * dx + dz * dz;  // src: GUESS (medium)
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+            float dist = sqrtf(distSq);  // src: GUESS (medium)
             if ((dist + shape[9]) - this->radius <= 0.0f)
                 return 2;
         }
@@ -262,7 +262,7 @@ unsigned int BSMultiBoundSphere::CheckBound_140fe54f0(const float* otherBound /*
     float otherRadius = otherBound[3];
 
     float distSq = dy * dy + dx * dx + dz * dz;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    float dist = sqrtf(distSq);
 
     if (dist - (ownRadius - otherRadius) <= 0.0f)
         return 2;

@@ -180,7 +180,7 @@ struct Struct_14080e450_self {
 };
 static_assert(sizeof(Struct_14080e450_self) == 0x88, "Struct_14080e450_self layout");
 }
-extern "C" double AnimationSystemUtils_GetAnimationEndTime(void* p);  // 140548290
+extern "C" float AnimationSystemUtils_GetAnimationEndTime(void* p);  // 140548290
 namespace {
 // Struct_1408b9880_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b9880_unk158 {
@@ -371,7 +371,7 @@ bool CombatAnimation::LoadClipData() {
 
 // sub_14080e450  name: CombatAnimation::GetLength  // src: LE_MAP (?GetLength@CombatAnimation@@QAEMXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14080e450: lazily caches a state flag at +0x80; returns 0.0 if 2, else tail-calls sub_140548290(this+0x60).
-double CombatAnimation::GetLength() {
+float CombatAnimation::GetLength() {
     SKD_FN(14080e450);
     Struct_14080e450_self* self /* src: GUESS (medium) */ = (Struct_14080e450_self*)this;
     int state = self->state;  // src: GUESS (medium) cached state flag, 0 = not yet computed
@@ -381,7 +381,7 @@ double CombatAnimation::GetLength() {
     }
     if (state != 2)
         return AnimationSystemUtils_GetAnimationEndTime(&self->clipData);
-    return 0.0;
+    return 0.0f;
 }
 
 // sub_1408b9880  name: CombatAnimation::ExecuteFromScript  // src: GUESS (confidence: medium) (script-context argument read, calls ConstructAndExecuteactor,target,2, sets actor flag 0x20000000, a)

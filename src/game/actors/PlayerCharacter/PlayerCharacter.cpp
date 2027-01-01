@@ -122,6 +122,7 @@ struct TESObjectREFR;
 #include "static_fixed_name.h"
 #include "free_global_block.h"
 #include "second_base.h"
+#include "round_down.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -2405,17 +2406,11 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
         } else if (type == 0x47) {
             // Worldspace: convert position to grid cell coordinates (4096 units per cell, floor rounding).
             float x = pos[0];
-            float ix = (float)(int)x;
-            if (x - ix < 0.0f) {
-                ix -= 1.0f;
-            }
+            float ix = RoundDown(x);
             int cellX = (int)ix >> 12;
 
             float y = this->lastKnownGoodPosition.y;
-            float iy = (float)(int)y;
-            if (y - iy < 0.0f) {
-                iy -= 1.0f;
-            }
+            float iy = RoundDown(y);
             int cellY = (int)iy >> 12;
 
             resolvedCell = g_pTESDataHandler->GetCellFromCellCoord((int16_t)cellX, (int16_t)cellY, (TESWorldSpace*)curSpace, 0);
@@ -5156,7 +5151,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
             float gx = ((TESObjectREFR*)vatsTarget)->data.location.x - this->data.location.x;
             float gy = ((TESObjectREFR*)vatsTarget)->data.location.y - this->data.location.y;
             float gz = ((TESObjectREFR*)vatsTarget)->data.location.z - this->data.location.z;
-            vatsDistance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(gx * gx + gy * gy + gz * gz)));
+            vatsDistance = sqrtf(gx * gx + gy * gy + gz * gz);
         }
     }
     if (vatsTargetStrength != vatsStrength) {

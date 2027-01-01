@@ -1,5 +1,6 @@
 // VelocityObstacle__Utilities: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VelocityObstacle__Utilities.h
+#include <math.h>
 #include "types/VelocityObstacle__Utilities.h"
 #include <windows.h>
 #include "types/_nested.h"
@@ -218,7 +219,7 @@ float* VelocityObstacle__Utilities::OffsetEdgeList(void* path__p, float offset, 
     nextDir.y = dy;
     nextDir.z = dz;
 
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));
+    float len = sqrtf(dy * dy + dx * dx);
     nextDir.len = len;
     bool isShort = !(len > 0.1f);
     nextDir.isShort = isShort;
@@ -256,7 +257,7 @@ float* VelocityObstacle__Utilities::OffsetEdgeList(void* path__p, float offset, 
             nextDir.y = dy;
             nextDir.z = dz;
 
-            len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));
+            len = sqrtf(dy * dy + dx * dx);
             nextDir.len = len;
             isShort = !(len > 0.1f);
             nextDir.isShort = isShort;

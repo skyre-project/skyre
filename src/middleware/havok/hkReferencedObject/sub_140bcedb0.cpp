@@ -1,6 +1,7 @@
 // name: BShkbAnimationGraph::UpdateAndGenerate  // src: GUESS (confidence: low) (updates the behaviour graph, swaps the pose buffers and runs the pose callbacks)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bcedb0: updates animation/pose state, swaps buffers, and dispatches pose callbacks
+#include <math.h>
 #include "mem_context.h"
 #include "types/bhkSerializable.h"
 #include "types/hkbNode.h"
@@ -196,7 +197,7 @@ __forceinline float min_ss(float a, float b) {
 }
 
 __forceinline float sqrt_ss(float a) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(a)));
+    return sqrtf(a);
 }
 
 }  // namespace

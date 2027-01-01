@@ -85,7 +85,7 @@ struct Struct_140835d50_table {
 };
 }
 extern "C" bool CombatController_IsFleeing(char* a);  // 140561300
-extern "C" double CombatUtilities_CalculateItemMaxRange(Actor* self, TESBoundObject* a, Opaque_14086afe0_params* b);
+extern "C" float CombatUtilities_CalculateItemMaxRange(Actor* self, TESBoundObject* a, Opaque_14086afe0_params* b);
 extern "C" bool CombatMagicCaster_CheckCost(char* a1, char** a2);  // 140833660
 namespace {
 struct HRef {
@@ -290,8 +290,8 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&src2.h, &ref2.p);
                 if (CombatMagicCaster_CheckCost((char*)self, (char**)owner) && ((bool (*)(char* a1, char* a2, char** a3))CombatMagicCaster_CheckTargetValid_33780)((char*)self, (char*)handle, (char**)owner)) {
                     TESBoundObject* magicVal = handle->GetCurrentWeapon(0);  // src: GUESS (low)
-                    double value = CombatUtilities_CalculateItemMaxRange(handle, magicVal, 0);  // src: GUESS (low)
-                    result = (fCombatMagicDisarmDistance + (float)value) > ((Struct_140835d50_item*)self->item)->targetDistance;
+                    float weaponRange = CombatUtilities_CalculateItemMaxRange(handle, magicVal, 0);  // src: GUESS (low)
+                    result = (fCombatMagicDisarmDistance + weaponRange) > ((Struct_140835d50_item*)self->item)->targetDistance;
                 }
             }
         }

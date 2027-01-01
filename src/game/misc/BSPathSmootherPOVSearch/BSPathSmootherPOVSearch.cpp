@@ -989,7 +989,7 @@ __forceinline void DoSide(char* req /* src: GUESS (medium) */, int hOff /* src: 
         float cx = dy * g_BSCubeMapCamera_SetFace_float_6 - dx * g_BSCubeMapCamera_SetFace_float_7;  // src: GUESS (low)
         float cy = dx * g_BSCubeMapCamera_SetFace_float_8 - dz * g_BSCubeMapCamera_SetFace_float_6;  // src: GUESS (low)
         float cz = dz * g_BSCubeMapCamera_SetFace_float_7 - dy * g_BSCubeMapCamera_SetFace_float_8;  // src: GUESS (low)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cz * cz + cy * cy) + cx * cx)));  // src: GUESS (medium)
+        float len = sqrtf((cz * cz + cy * cy) + cx * cx);  // src: GUESS (medium)
         float nx, ny, nz;  // src: GUESS (medium)
         if (len <= 0.000001f) {
             nz = 0.0f;
@@ -1129,7 +1129,7 @@ extern "C" char BSNavmeshMath_CircleSegmentIntersection(float* a1, float* a2, in
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
 namespace {
 
-__forceinline float sqrtss_(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float sqrtss_(float x) { return sqrtf(x); }
 
 struct Rec5 {  // 0x14-byte tangent record handed to sub_14123f8c0
     float q0, q1, q2, q3;
@@ -1238,7 +1238,7 @@ struct Struct_141239d30_v8 {
 };
 static_assert(sizeof(Struct_141239d30_v8) == 0x18, "Struct_141239d30_v8 layout");
 }
-static __forceinline float sqrtss__141239d30(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static __forceinline float sqrtss__141239d30(float x) { return sqrtf(x); }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void operator_delete_sized(void* p, u64 size);  // 1415a743c
@@ -1927,7 +1927,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
                                 float dy = ((Struct_14123b930_a3*)object)->positionY - goalRecord[2];
                                 float dx = ((Struct_14123b930_a3*)object)->positionX - goalRecord[1];
                                 float distSq = dx * dx + dy * dy + dz * dz;
-                                savedNoEdges->estimatedCost = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) * scale10;
+                                savedNoEdges->estimatedCost = sqrtf(distSq) * scale10;
                             } else if (pathResult != 1) {
                                 noEdgesFound = true;
                                 *(uint8_t*)&noEdges = 1;

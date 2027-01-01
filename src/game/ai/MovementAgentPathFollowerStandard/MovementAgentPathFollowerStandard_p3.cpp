@@ -423,7 +423,7 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() {
         startParameter = this->lastParameter;
     }
 
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(pathPoint.x * pathPoint.x + pathPoint.y * pathPoint.y + pathPoint.z * pathPoint.z)));
+    float len = sqrtf(pathPoint.x * pathPoint.x + pathPoint.y * pathPoint.y + pathPoint.z * pathPoint.z);
     float threshold = BSPathingSolution_FindMinimumTurnRadius(this->path, startParameter, len);  // src: GUESS (low)
 
     IMovementState* radiusSource = (IMovementState*)*(void**)&this->movementState;
@@ -520,9 +520,9 @@ float MovementAgentPathFollowerStandard::ComputeDistanceToCurrentGoal(float scal
         // include the vertical term only when the height gap exceeds the threshold at refPoint[0x22]
         if (fabsf(dz) >= refPoint[0x22]) {
             float distSqY = dz * dz + distSq;  // src: GUESS (medium)
-            result = result + _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSqY)));
+            result = result + sqrtf(distSqY);
         } else {
-            result = result + _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+            result = result + sqrtf(distSq);
         }
         return result;
     }
@@ -595,7 +595,7 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() {
 // sub_1411d1bb0  name: MovementAgentPathFollowerStandard::GetCurrentNormalizedSpeedAtGoal  // src: FO4_PDB (?GetCurrentNormalizedSpeedAtGoal@MovementAgentPathFollowerStandard@@AEBAMXZ, matched within its source file (tools: small pool), confidence: medium: score 16.8, gap 13.5)
 // sub_1411d1bb0: state-gated tail call into sub_1411d6ac0 (returns 0.0 otherwise)
 // body: MUDCRAB (skyrim/ai/movement/MovementAgentPathFollowerStandard_11d1bb0.cpp)
-double MovementAgentPathFollowerStandard::GetPathEndThreshold() {
+float MovementAgentPathFollowerStandard::GetPathEndThreshold() {
     SKD_FN(1411d1bb0);
     int state = this->state;  // src: GUESS (medium) compared against 1..8 and 0xD
     if ((unsigned)(state - 1) <= 7 || state == 0xD) {
@@ -609,12 +609,12 @@ double MovementAgentPathFollowerStandard::GetPathEndThreshold() {
                 (!pathData->isIncomplete &&
                  pathData->lastLoadedVirtualNodeIndex == pathData->virtualNodeCount - 1 &&
                  !BSPathingNode_IsTeleportDoorNode(node))) {
-                return ((double (*)(void* a, float b))IMovementState_DenormalizeSpeed)((void*)this->movementState,
+                return ((float (*)(void* a, float b))IMovementState_DenormalizeSpeed)((void*)this->movementState,
                                                                                        ((PathingRequest*)this->request)->goal.normalizeSpeedAtGoal);
             }
         }
     }
-    return 0.0;
+    return 0.0f;
 }
 
 namespace {

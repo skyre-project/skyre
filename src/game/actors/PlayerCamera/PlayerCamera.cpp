@@ -1275,7 +1275,7 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                     float d2z = cameraZ - cameraPos[2];
                     float d2y = cameraY - cameraPos[1];
                     float d2x = cameraX - cur_x;
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist1_sq)));
+                    float len = sqrtf(dist1_sq);
                     if (len > kFloat_1em6_copy2) {
                         float inv = kFloat_1_copy10 / len;
                         firstDeltaX *= inv;

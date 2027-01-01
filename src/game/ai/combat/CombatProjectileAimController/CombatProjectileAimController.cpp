@@ -816,7 +816,7 @@ __forceinline int PartToAimAt(const Actor* shooter, const TESObjectREFR* target)
     return isCombatTarget ? (*(const State**)&shooter->combatController->state)->aimLocation : kHead;
 }
 
-__forceinline float SquareRoot(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float SquareRoot(float x) { return sqrtf(x); }
 
 __forceinline float GravityOf(const BGSProjectile* projectile) {
     const unsigned short kGrenade = 1 << 1;  // src: COMMONLIB (BGSProjectileData::Type)
@@ -1005,7 +1005,7 @@ bool CombatProjectileAimController::CalculateReleaseOffset(float* outVec /* src:
 
         float limit = Actor_GetCachedScaledBoundExtent((char*)ref);  // src: GUESS (medium) (clamp radius)
         if (distSq >= (limit * limit)) {
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium) (perp distance)
+            float dist = sqrtf(distSq);  // src: GUESS (medium) (perp distance)
             dx = ((perpX / dist) * limit) + projX;
             dy = projY + ((perpY / dist) * limit);
 

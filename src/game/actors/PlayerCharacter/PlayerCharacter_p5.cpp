@@ -2317,7 +2317,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
 
         if (iter != 0) {
             float lenSq = (dirY * dirY) + (dirX * dirX);
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+            float len = sqrtf(lenSq);
             float normX, normY;
             if (len <= 0.000001f) {
                 normX = 0.0f;
@@ -2405,7 +2405,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
             dropPoint[0] = origin.x + offX;
             dropPoint[1] = origin.y + offY;
             dropPoint[2] = offZ;
-            float horizDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((offY * offY) + (offX * offX))));
+            float horizDist = sqrtf((offY * offY) + (offX * offX));
             canTestPhantom = ((horizDist - sphereRad) - charRadius) > 0.0f;
         } else {
             float fullDist = halfRadius + distBase;
@@ -4699,7 +4699,7 @@ __forceinline bool LooksIntoSun(Sky* sky) {
     const float kAlmostZero = kFloat_1em6_copy2;
     clib::NiPoint3 toSun = {0.0f, 0.0f, 0.0f};
     Sun_GetSunPositionData(sun, &toSun);
-    const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((toSun.y * toSun.y + toSun.x * toSun.x) + toSun.z * toSun.z)));
+    const float length = sqrtf((toSun.y * toSun.y + toSun.x * toSun.x) + toSun.z * toSun.z);
     const float scale = length > kAlmostZero ? 1.0f / length : 0.0f;
     toSun.x *= scale;
     toSun.y *= scale;

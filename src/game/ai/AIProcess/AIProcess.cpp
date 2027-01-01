@@ -563,7 +563,7 @@ extern "C" void bhkUtilFunctions_SetLayer(NiAVObject*, int);  // 141053280
 extern "C" void NiAVObject_Update(long long, void*);  // 140ee0930
 extern "C" void TESHavokUtilities_AddExplosionImpulse(long long, void*, float, int);  // 1404048e0
 extern "C" void TaskQueueInterface_QueueActorKnockExplosion(long long, long long*, float, float, float, float);  // 1406682b0
-namespace { __forceinline float sq(float x){ return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); } }
+namespace { __forceinline float sq(float x){ return sqrtf(x); } }
 extern "C" bool TESForm_TestFormFlags_bf6b0(char* a);  // 1402bf6b0
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" void TESFaction_SetPCAnEnemy(TESFaction* s, char on);  // 1403b4b40

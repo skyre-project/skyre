@@ -4,9 +4,10 @@
 // renormalised to a radial unit vector u, and the farther (along a3) of the two end points
 //   P0 = origin + u * r0,  P1 = origin + axis + u * r1
 // is written to a1[0..2]. Returns a1.
+#include <math.h>
 #include <xmmintrin.h>
 
-static __forceinline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static __forceinline float Sqrt(float x) { return sqrtf(x); }
 
 extern "C" unsigned* sub_140569300(unsigned* outPoint /* src: GUESS (medium) */, float* capsule /* src: GUESS (medium) */, float* dir /* src: GUESS (medium) */) {
     float axisX = capsule[4], axisY = capsule[5], axisZ = capsule[6];  // src: GUESS (medium)

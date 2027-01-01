@@ -487,7 +487,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
         float mdz = midProc->lastSeenPosition.z - targetPos.z;
         float mdy = midProc->lastSeenPosition.y - targetPos.y;
         float mdx = midProc->lastSeenPosition.x - targetPos.x;
-        float midDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(mdx * mdx + mdy * mdy + mdz * mdz)));
+        float midDist = sqrtf(mdx * mdx + mdy * mdy + mdz * mdz);
 
         if (gTargetActor.p) {
             if (hasFlag400 || ((((Actor*)gTargetActor.p)->boolBits >> 18) & 1) != 0) {
@@ -778,7 +778,7 @@ AFTER_PATHING: {
             doSecond = false;
         }
     }
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    float dist = sqrtf(distSq);
     if (doFirst) {
         float val1 = subject->GetRunSpeed();
         if (curTargetActor) {

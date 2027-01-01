@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::ProcessDamageImpactsVisitor::operator()  // src: FO4_PDB (??RProcessDamageImpactsVisitor@?A0x91d23368@@QEAA?AW4ForEachResult@BSContainer@@PEAVbhkNPCollisionObject@@PEAUDamageImpactData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_1406bb800: processes a collision hit event on a target TESObjectREFR (actor hit or HitData damage).
+#include <math.h>
 #include "types/Projectile.h"
 #include "types/bhkNiCollisionObject.h"
 #include "types/Actor.h"
@@ -136,7 +137,7 @@ extern "C" int sub_1406bb800(Struct_1406bb800_hitData* sourceRef /* src: GUESS (
                 float y = hitFloats[9];  // src: GUESS (low)
                 float z = hitFloats[10];  // src: GUESS (low)
                 float lenSq = (x * x + y * y) + z * z;  // src: GUESS (low)
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (low)
+                float len = sqrtf(lenSq);  // src: GUESS (low)
                 Struct_1406bb800_hitActorBase* hitActorBase = (Struct_1406bb800_hitActorBase*)((Struct_1406bb800_unk00*)hitData->source)->collidableObject;  // src: GUESS (low)
                 float mass = hitActorBase ? bhkRigidBody_GetInverseMass((char*)&hitActorBase->motion) : 0.0f;  // src: GUESS (low)
                 float mag = TESHavokUtilities_GetDamageForImpact(mass, len);  // src: GUESS (medium)

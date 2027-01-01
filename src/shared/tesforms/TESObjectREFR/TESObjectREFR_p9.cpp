@@ -87,6 +87,7 @@
 #include "types/BGSProjectile.h"
 #include "types/BSAudioManager.h"
 #include "singletons.h"
+#include "round_down.h"
 
 namespace {
 // Struct_1402e1810_actorRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -466,10 +467,7 @@ extern "C" __declspec(thread) char tls_saveLoad;
 namespace {
 
 __forceinline float FloorToFloat(float x) {
-    float t = (float)(int)x;
-    if ((x - t) < 0.0f) {
-        t -= 1.0f;
-    }
+    float t = RoundDown(x);
     return t;
 }
 

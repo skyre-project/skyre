@@ -10136,7 +10136,7 @@ bool Actor::ApplyCurrent(float dt, void* velocity__p) {
         float sumZ = curVel.z + outVel.z;  // src: GUESS (low)
 
         float sumMagSq = (sumX * sumX + sumY * sumY) + sumZ * sumZ;  // src: GUESS (low)
-        float sumMag = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumMagSq)));  // src: GUESS (low)
+        float sumMag = sqrtf(sumMagSq);  // src: GUESS (low)
 
         if (sumMag > 0.0f) {
             float maxVel = IMovementState_GetMaxSpeed(&static_cast<ActorState&>(*this));  // src: GUESS (medium)
@@ -15834,7 +15834,7 @@ void Actor::QueueNearbyReference(char* ref /* src: GUESS (medium) */) {
     float dy = pos->y - centerY;  // src: GUESS (low)
     float dz = pos->z - centerZ;  // src: GUESS (low)
     float distSq = dy * dy + dx * dx + dz * dz;  // src: GUESS (low)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (low)
+    float dist = sqrtf(distSq);  // src: GUESS (low)
 
     // only act when the ref lies within the bounds radius
     if (radius <= dist)
@@ -16230,7 +16230,7 @@ __forceinline float Distance(const TESObjectREFR* a, const TESObjectREFR* b) {
     const float z = a->data.location.z - b->data.location.z;
     const float y = a->data.location.y - b->data.location.y;
     const float x = a->data.location.x - b->data.location.x;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));
+    return sqrtf(x * x + y * y + z * z);
 }
 
 __forceinline float RangeOf(const BGSProjectile* projectile) {

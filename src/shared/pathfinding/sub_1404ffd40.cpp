@@ -4,6 +4,7 @@
 // candidates are rotated into world space by the reference's z angle (+0x50); dragons (form type 0x3e with flag
 // bits 0x1c0000 == 0xc0000) use form type 0x59 instead of 0x56. Returns true when a candidate was accepted (its
 // reference is stored at builder +0x108).
+#include <math.h>
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
@@ -223,7 +224,7 @@ extern "C" bool sub_1404ffd40(Struct_1404ffd40_path* self, Struct_1404ffd40_path
         float x = cs * e->offsetX + sn * e->offsetY;  // src: GUESS (medium)
         bool ok;  // src: GUESS (medium)
         if (i < pts.size - 1) {
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x + z * z)));  // src: GUESS (medium)
+            float len = sqrtf(y * y + x * x + z * z);  // src: GUESS (medium)
             float nx, ny, nz;  // src: GUESS (medium)
             if (len > 1e-6f) {
                 float inv = 1.0f / len;  // src: GUESS (medium)

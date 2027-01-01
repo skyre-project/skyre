@@ -405,7 +405,7 @@ void PathBuilderFlight::CollectActionInfo(int defaultIndex /* src: GUESS (low) *
         float idleDuration = e.val0;
         if (idleDuration > 0.0f) {
             float distanceSq = e.y * e.y + e.x * e.x;
-            e.val1 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distanceSq))) / idleDuration;
+            e.val1 = sqrtf(distanceSq) / idleDuration;
         }
 
         unsigned int idx;
@@ -749,7 +749,7 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, BSP
     float dx = last[0] - prev[0];
     float dy = last[1] - prev[1];
     float dz = last[2] - prev[2];
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dx * dx + dy * dy) + dz * dz)));
+    float len = sqrtf((dx * dx + dy * dy) + dz * dz);
     float dirX, dirY, dirZ;  // src: GUESS (medium)
     if (len > kFloat_1em6_copy2) {
         float invLen = kFloat_1_copy10 / len;  // src: GUESS (medium)

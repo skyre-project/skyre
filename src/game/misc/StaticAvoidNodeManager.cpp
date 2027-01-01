@@ -372,7 +372,7 @@ found:
             float dy = e->y - py;
             float dz = e->z - pz;
             float distSquared = (dy * dy + dx * dx) + dz * dz;
-            float newR = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSquared))) + radius;
+            float newR = sqrtf(distSquared) + radius;
             if (newR > e->r)
                 e->r = newR;
             return;

@@ -1,5 +1,6 @@
 // name: BSGraphics::GetDistanceFalloffParams  // src: GUESS (confidence: low) (computes clamped distance falloff, packs it with camera farPlane into a vector, returns camera)
 // sub_141546c90: builds a 4-float vector from distance falloff and a flag at *(qword_1433D3D28), stores to *a2, returns that pointer
+#include <math.h>
 #include "types/NiCamera.h"
 #include "types/UI.h"
 #include <windows.h>
@@ -24,7 +25,7 @@ extern "C" NiCamera* sub_141546c90(__int64 unusedArg /* src: GUESS (low) */, __m
     float dy = g_BSGraphics_State_UpdateCameraState_float - g_BSGraphics_UpdateCameraState_float;  // src: GUESS (medium)
     float dz = g_BSGraphics_State_UpdateCameraState_float_3 - g_BSGraphics_UpdateCameraState_float_3;  // src: GUESS (medium)
     float sumSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq)));  // src: GUESS (medium)
+    float dist = sqrtf(sumSq);  // src: GUESS (medium)
     float falloffRaw = kFloat_1_copy10 - dist * kFloat_0p025;  // src: GUESS (medium)
     float falloff = (falloffRaw > 0.0f) ? falloffRaw : 0.0f;  // src: GUESS (medium)
     if (!((UI*)UI_pInstance)->numPausesGame)

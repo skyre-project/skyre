@@ -184,7 +184,7 @@ void CombatBehaviorDiveBomb::Enter() {
     float dy = targetActor->data.location.y - pos.y;
     float dx = targetActor->data.location.x - pos.x;
 
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+    float len = sqrtf(dx * dx + dy * dy + dz * dz);
     float ny, nz;
     if (len > kFloat_1em6_copy2) {
         float inv = kFloat_1_copy10 / len;

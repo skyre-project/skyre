@@ -1,5 +1,6 @@
 // MovementPlannerAgentHorseControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPlannerAgentHorseControls.h
+#include <math.h>
 #include "static_fixed_name.h"
 #include "types/MovementPlannerAgent.h"
 #include "types/MovementPlannerAgentHorseControls.h"
@@ -98,7 +99,7 @@ void MovementPlannerAgentHorseControls::UpdateSmallDelta(void* a2, float* output
         dir.x = dx;
         dir.z = 0.0f;
 
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));
+        float len = sqrtf(dy * dy + dx * dx);
         float norm;
         if (len > 0.000001f) {
             if (len >= 0.1f) {

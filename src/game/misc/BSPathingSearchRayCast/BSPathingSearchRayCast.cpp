@@ -340,7 +340,7 @@ bool BSPathingSearchRayCast::RayCastRecurse(const float* startPt /* src: GUESS (
     dy -= curY;
 
     float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
 
     if (dist > kFloat_1em6_copy2) {
         float invDist = kFloat_1_copy10 / dist;  // src: GUESS (medium)

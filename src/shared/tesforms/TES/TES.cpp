@@ -39,6 +39,7 @@
 #include "global_names.h"  // global names
 #include "types/BSSystemUtility.h"
 #include "second_base.h"
+#include "round_down.h"
 
 namespace {
 // Struct_1401a9df0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -606,14 +607,8 @@ TESObjectCELL* TES::GetCellForPoint(float* pos) {
     SKD_FN(1401a3c60);
     TESObjectCELL* cell = this->interiorCell;  // src: GUESS (low)
     if (cell == 0) {
-        float x = pos[0];
-        float fx = (float)(int)x;
-        if (x - fx < 0.0f) fx = fx - 1.0f;
-        int cx = (int)fx >> 12;
-        float y = pos[1];
-        float fy = (float)(int)y;
-        if (y - fy < 0.0f) fy = fy - 1.0f;
-        int cy = (int)fy >> 12;
+        int cx, cy;
+        WorldToCell(pos, cx, cy);
         cell = this->GetGridCellCell(cx, cy);  // src: GUESS (low)
         // only cell types 6..7 (cellState byte) are usable here
         if (cell == 0 || cell->cellState < 6 || cell->cellState > 7) cell = 0;

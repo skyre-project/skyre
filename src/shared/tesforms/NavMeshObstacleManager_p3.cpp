@@ -894,7 +894,7 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
         float cx = uy * vz - vy * uz;  // src: GUESS (medium) (cross product components)
         float cy = uz * vx - ux * vz;  // src: GUESS (medium) (cross product components)
         float cz = ux * vy - uy * vx;  // src: GUESS (medium) (cross product components)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cy * cy + cx * cx) + cz * cz)));  // src: GUESS (medium) (cross length)
+        float len = sqrtf((cy * cy + cx * cx) + cz * cz);  // src: GUESS (medium) (cross length)
         if (len > 0.000001f) {
             float inv = 1.0f / len;  // src: GUESS (medium) (1/len)
             nx = inv * cx;

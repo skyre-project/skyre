@@ -23,7 +23,7 @@ struct CombatThreatMap {
     SKD_METHOD void AddThreat_140864710(TESObjectREFR* ctx /* src: GUESS (low) */, Struct_140864710* obj, float g /* src: GUESS (low) */); // sub_140864710
     SKD_METHOD void* GetThreat(unsigned int key);       // sub_140864770
     SKD_METHOD float FindAnticipatedThreats(TESObjectREFR* target /* src: GUESS (medium) */, float deltaTime /* src: GUESS (low) */, void* results__p); // sub_140864840
-    SKD_METHOD double FindThreats(Actor* targetCtx /* src: GUESS (low) passed to sub_140566b20 */, float* outVec /* src: GUESS (low) output vector pointer */, float range /* src: GUESS (low) forwarded to sub_140864b70 */, void* refHolder__p); // sub_140864a40
+    SKD_METHOD float FindThreats(Actor* targetCtx /* src: GUESS (low) passed to sub_140566b20 */, float* outVec /* src: GUESS (low) output vector pointer */, float range /* src: GUESS (low) forwarded to sub_140864b70 */, void* refHolder__p); // sub_140864a40
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (low) */); // sub_140864f00
     SKD_METHOD void AddThreat_140864fc0(int* key /* src: GUESS (medium) */, float base_time /* src: GUESS (low) */, float extra /* src: GUESS (low) */, float weight /* src: GUESS (medium) */); // sub_140864fc0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */, void* a3__p, void* a4__p); // sub_140864dd0

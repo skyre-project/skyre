@@ -718,7 +718,7 @@ bool Explosion::CheckInit3D() {
         float dy = targetY - pos[1];
         float dx = targetX - pos[0];
         float dz = targetZ - pos[2];
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+        float dist = sqrtf(dx * dx + dy * dy + dz * dz);
         float falloff = Explosion_CalcRadialFalloff(this->radius, dist);  // src: GUESS (low)
         float fOne = kFloat_1_copy10;
 

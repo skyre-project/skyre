@@ -2,6 +2,7 @@
 // sub_1407e7c00: Explosion line-of-sight test from the blast point (pushed out along the stored normal) to the
 // target's 3D position: false when a hit lies in between and the owner is not flagged. Draft au02, fixed against the asm
 // (packed ray cast record, pointer return of sub_140675310, allocator vtable).
+#include <math.h>
 #include "types/hkMemoryAllocator.h"
 #include "types/TESObjectCELL.h"
 #include "types/bhkCharacterController.h"
@@ -280,7 +281,7 @@ extern "C" unsigned int sub_1407e7c00(Explosion* explosion /* src: GUESS (medium
 
         if ((double)explosion->negativeVelocity.z < thresh_dir) {
             float dist_sq = (diff_x * diff_x + diff_y * diff_y) + diff_z * diff_z;
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist_sq)));
+            float dist = sqrtf(dist_sq);
             if (dist < fExplosionLOSBuffer) {
                 ++i;
                 offset += 0x60;

@@ -177,7 +177,7 @@ extern "C" void sub_14097e8b0(StatsMenu* menu /* src: GUESS (medium) */, const S
 
             StatsMenu_UpdateDescriptionCard(menu);
 
-            float len1 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+            float len1 = sqrtf(dx * dx + dy * dy + dz * dz);
             if (len1 > 0.000001f) {
                 float inv1 = 1.0f / len1;
                 dx *= inv1;
@@ -196,7 +196,7 @@ extern "C" void sub_14097e8b0(StatsMenu* menu /* src: GUESS (medium) */, const S
             float ry = dx * uz - dz * ux;
             float rx = dz * uy - dy * uz;
 
-            float len2 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(rx * rx + ry * ry + rz * rz)));
+            float len2 = sqrtf(rx * rx + ry * ry + rz * rz);
             if (len2 > 0.000001f) {
                 float inv2 = 1.0f / len2;
                 rz *= inv2;
@@ -212,7 +212,7 @@ extern "C" void sub_14097e8b0(StatsMenu* menu /* src: GUESS (medium) */, const S
             float vym = dz * rx - dx * rz;
             float vx = dy * rz - dz * ry;
 
-            float len3 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(vx * vx + vym * vym + vz * vz)));
+            float len3 = sqrtf(vx * vx + vym * vym + vz * vz);
             float vxn, vzn;
             if (len3 > 0.000001f) {
                 float inv3 = 1.0f / len3;

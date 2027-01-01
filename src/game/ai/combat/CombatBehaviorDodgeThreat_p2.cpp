@@ -113,7 +113,7 @@ extern "C" void Actor_GetCurrentPathingRequest(void* self, void* b);
 extern "C" unsigned char Actor_IsPathing(void* self);
 extern "C" void* CombatAimController_ctor_09ee0(void* self, void* a2, int a3);
 extern "C" void CombatAimController_SetAim(void* self, void* a2);
-extern "C" double CombatThreatMap_FindThreats(char* self, char* a2, float* a3, float a4, char* a5);
+extern "C" float CombatThreatMap_FindThreats(char* self, char* a2, float* a3, float a4, char* a5);
 extern "C" float CombatThreatMap_CheckLocationForThreats(char* self, char* queryActor, void* shapeFilter, float queryRadius, RefArray* hitList);
 extern "C" void CombatBehaviorThread_Ascend(char* a);
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);
@@ -272,8 +272,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
             float* actorPos = (float*)(actor + 0x54);
             float distThreshold = (((uint64_t*)((CombatBehaviorDodgeThreat*)this))[1] != 0) ? fCombatDodgeMovingReactionTime : fCombatDodgeReactionTime;
             char* pathMgr = ((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->threatMap;
-            double dScore = CombatThreatMap_FindThreats(pathMgr, actor, actorPos, distThreshold, (char*)&arr2);
-            float baseScore = *(float*)&dScore;
+            float baseScore = CombatThreatMap_FindThreats(pathMgr, actor, actorPos, distThreshold, (char*)&arr2);
 
             if (baseScore < maxScore) {
                 unsigned int targetHandle = *(unsigned int*)(((uint64_t*)((CombatBehaviorDodgeThreat*)this))[3] + 0x14);
@@ -285,7 +284,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                     float* tData = (float*)((uint64_t*)((CombatBehaviorDodgeThreat*)this))[3];
                     float dirX = tData[0x58 / 4];
                     float dirY = tData[0x5C / 4];
-                    float dirLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dirY * dirY + dirX * dirX)));
+                    float dirLen = sqrtf(dirY * dirY + dirX * dirX);
                     float normX, normY;
                     if (dirLen > kFloat_1em6_copy2) {
                         float invLen = kFloat_1_copy10 / dirLen;
@@ -307,7 +306,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                     float ratio = distSq / dot;
                     float diffSq = ratio * ratio - distSq;
                     float clampedDiffSq = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(diffSq), _mm_setzero_ps()));
-                    float lateralDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(clampedDiffSq)));
+                    float lateralDist = sqrtf(clampedDiffSq);
 
                     float scale = g_BSCubeMapCamera_SetFace_float_8;
                     float cross = (dy * scale * normX) - (dx * scale * normY);
@@ -361,7 +360,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                             delta.x = curCand[0] - actorPos[0];
                             delta.y = curCand[1] - actorPos[1];
                             delta.z = curCand[2] - actorPos[2];
-                            float moveLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(delta.y * delta.y + delta.x * delta.x + delta.z * delta.z)));
+                            float moveLen = sqrtf(delta.y * delta.y + delta.x * delta.x + delta.z * delta.z);
                             float speed = CombatPath_CalculateSpeed_d9bb0(actor, 3, (side ^ 1) + 2);
                             float moveTime = moveLen / speed;
 
@@ -387,8 +386,8 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                             float cost = CombatThreatMap_CheckLocationForThreats(((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->threatMap, actor, &pcd, moveTime, (RefArray*)&arr3);
                             if (cost < bestCost && cost <= fCombatDodgeAcceptableThreatScoreMult * maxScore) {
                                 if (moveTime < fCombatDodgeAnticipateThreatTime) {
-                                    double extra = CombatThreatMap_FindThreats(((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->threatMap, actor, curCand, fCombatDodgeAnticipateThreatTime, (char*)&arr3);
-                                    cost += *(float*)&extra;
+                                    float extra = CombatThreatMap_FindThreats(((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->threatMap, actor, curCand, fCombatDodgeAnticipateThreatTime, (char*)&arr3);
+                                    cost += extra;
                                 }
                                 if (cost < bestCost && cost <= fCombatDodgeAcceptableThreatScoreMult * maxScore) {
                                     bestCost = cost;

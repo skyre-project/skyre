@@ -17,13 +17,12 @@ struct ArrData {
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_141139890(Struct_141139890_a1* self /* src: GUESS (medium) */, void* hit /* src: GUESS (medium) */) {
+extern "C" float sub_141139890(Struct_141139890_a1* self /* src: GUESS (medium) */, void* hit /* src: GUESS (medium) */) {
     ArrData* unk08 = (ArrData*)self->hits;
     if (unk08->count == (int)(unk08->cap & 0x3FFFFFFFu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk08, 8);
-    void* result = unk08->data;
-    int idx = unk08->count;
-    unk08->data[idx] = hit;
-    unk08->count = idx + 1;
-    return result;
+    int* count = &unk08->count;
+    unk08->data[*count] = hit;
+    ++*count;
+    return 1.0f;  // the query goes on with its full range
 }

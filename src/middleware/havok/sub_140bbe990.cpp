@@ -1,4 +1,5 @@
 // name: BSDirectAtModifierUtils::computePitch  // src: GUESS (confidence: medium) (the difference of two elevation angles (atan2 of height and horizontal length), limited; modifyInternal calls it)
+#include <math.h>
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -32,7 +33,7 @@ extern "C" float DAT_141814590;
 extern "C" float sub_140bbe990(Struct_140bbe990_a1* referenceVec /* src: GUESS (medium) */, Struct_140bbe990_a2* targetDir /* src: GUESS (medium) */) {
     float x = targetDir->x;
     float y = targetDir->y;
-    float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y)));
+    float r = sqrtf(x * x + y * y);
     float v = hkMath_Atan2Approximation(targetDir->z, r);
     v = v - hkMath_Atan2Approximation(referenceVec->z, r);
     if (v < kFloat_Neg3p141593) {

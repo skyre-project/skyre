@@ -263,7 +263,7 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         float cx = (W0 * c0 + W3 * camAxisCy) + W6 * camAxisCz;
         float cy = (W1 * c0 + W4 * camAxisCy) + W7 * camAxisCz;
         float cz = (W2 * c0 + W5 * camAxisCy) + W8 * camAxisCz;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(cy * cy + by * by)));
+        float len = sqrtf(cy * cy + by * by);
         if (len > 1e-6f) {
             float inv = 1.0f / len;
             float p = by * inv;
@@ -294,7 +294,7 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         float is = 1.0f / this->world.scale;
         float sideProjA = ((dy * W[3] + dx * W[0]) + dz * W[6]) * is;
         float sideProjB = ((dy * W[5] + dx * W[2]) + dz * W[8]) * is;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sideProjB * sideProjB + sideProjA * sideProjA)));
+        float len = sqrtf(sideProjB * sideProjB + sideProjA * sideProjA);
         if (len < 1e-12f || len != len)
             goto done;
         float inv = 1.0f / len;
@@ -362,7 +362,7 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         float is = 1.0f / this->world.scale;
         float sideProjA = ((dy * W[3] + dx * W[0]) + dz * W[6]) * is;
         float sideProjB = ((dy * W[4] + dx * W[1]) + dz * W[7]) * is;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sideProjB * sideProjB + sideProjA * sideProjA)));
+        float len = sqrtf(sideProjB * sideProjB + sideProjA * sideProjA);
         if (len < 1e-12f || len != len)
             goto done;
         float inv = 1.0f / len;

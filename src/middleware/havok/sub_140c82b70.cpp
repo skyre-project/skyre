@@ -1,5 +1,6 @@
 // name: hkpSphereCapsuleAgent::processCollision  // src: HAVOK_SDK (vtable slot 0x6 of hkpSphereCapsuleAgent, declared by hkpCollisionAgent: void processCollision(hkpCdBody* a, hkpCdBody* b, hkpProcessCollisionInput* input, hkpProcessCollisionOutput* result))
 // sub_140c82b70: hkpSphereCapsuleAgent slot 6 (process collision, timer "TtSphereCapsule"): sphere vs capsule axis closest point, one contact (asm-checked).
+#include <math.h>
 #include "types/hkpSphereCapsuleAgent.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpProcessCollisionOutput.h"
@@ -121,7 +122,7 @@ extern "C" void sub_140c82b70(
         float dist;
         if (distSq > 0.0f) {
             outEntry[1] = diff;
-            dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+            dist = sqrtf(distSq);
         } else {
             dist = 0.0f;
             __m128 seg = _mm_sub_ps(verts[1], verts[0]);

@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "round_down.h"
 
 namespace {
 // Struct_1402d28e0_CheckFilter_ctx: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -153,13 +154,9 @@ extern "C" int sub_1402d28e0(Struct_1402d28e0_ctx* ctx /* src: GUESS (medium) */
                                 cx = cellCoords[0];
                                 cy = cellCoords[1];
                             }
-                            float fx = (float)(int)x;  // src: GUESS (low)
-                            if (x - fx < 0.0f)
-                                fx -= 1.0f;
+                            float fx = RoundDown(x);  // src: GUESS (low)
                             if (((int)fx >> 12) == cx) {
-                                float fy = (float)(int)y;  // src: GUESS (low)
-                                if (y - fy < 0.0f)
-                                    fy -= 1.0f;
+                                float fy = RoundDown(y);  // src: GUESS (low)
                                 if (((int)fy >> 12) == cy)
                                     match = true;
                             }

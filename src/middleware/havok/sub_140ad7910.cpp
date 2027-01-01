@@ -1,5 +1,6 @@
 // name: hkbCharacter::getNearbyCharacters  // src: LE_MAP (?getNearbyCharacters@hkbCharacter@@UAEXMAAV?$hkArray@PAVhkbCharacter@@UhkContainerHeapAllocator@@@@@Z, matched by vtable slot 0x4 of hkbCharacter)
 // locals: src: GUESS (confidence: medium) (named from their use)
+#include <math.h>
 #include "types/hkbCharacter.h"
 #include <intrin.h>
 #include <windows.h>
@@ -38,7 +39,7 @@ extern "C" __int64 sub_140ad7910(hkbCharacter* self, float maxDistance, ArrData*
         float sumXY = _mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0x55)) + _mm_cvtss_f32(squared);
         __m128 sumLane = _mm_shuffle_ps(squared, squared, 0xAA);
         sumLane = _mm_set_ss(_mm_cvtss_f32(sumLane) + sumXY);
-        float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(_mm_cvtss_f32(_mm_shuffle_ps(sumLane, sumLane, 0)))));
+        float d = sqrtf(_mm_cvtss_f32(_mm_shuffle_ps(sumLane, sumLane, 0)));
         if (d <= maxDistance) {
             if (characters->size == (int)(characters->cap & 0x3FFFFFFF))
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, characters, 8);

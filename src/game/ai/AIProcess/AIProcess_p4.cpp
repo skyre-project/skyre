@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include <math.h>
 #include "types/TESBoundObject.h"
 #include "types/MiddleHighProcessData.h"
 #include "types/AIProcess.h"
@@ -565,7 +566,7 @@ __forceinline void FollowActor(AIProcess* process, Actor* actor, TESPackage* pac
     const float z = last.z - now.z;
     const float y = last.y - now.y;
     const float x = last.x - now.x;
-    const float moved = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));
+    const float moved = sqrtf(x * x + y * y + z * z);
     if (!(moved > fAIMoveDistanceToRecalcFollowPath) && !(distanceSquared > radius * radius && Actor_IsPathingComplete(actor)))
         return;
     TESObjectCELL* cell = leader->parentCell;

@@ -18,6 +18,7 @@
 #include "types/TESFile.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "round_down.h"
 
 // Opaque_1401bab60_form: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401bab60_form;
@@ -157,14 +158,10 @@ extern "C" void* DAT_1431df288;
 extern "C" char str_141b58020[];
 namespace {
 __forceinline long long* LookupCell(TESDataHandler* self /* src: GUESS (medium) */, float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, char* world /* src: GUESS (medium) */) {
-    float ix = (float)(int)x;  // src: GUESS (low)
-    if (x - ix < 0.0f)
-        ix -= 1.0f;
+    float ix = RoundDown(x);  // src: GUESS (low)
     int cx = (int)ix >> 12;  // src: GUESS (medium) cell x index (4096-unit cells)
 
-    float iy = (float)(int)y;  // src: GUESS (low)
-    if (y - iy < 0.0f)
-        iy -= 1.0f;
+    float iy = RoundDown(y);  // src: GUESS (low)
     int cy = (int)iy >> 12;  // src: GUESS (medium) cell y index (4096-unit cells)
 
     if (!world)
@@ -383,14 +380,10 @@ bool TESDataHandler::PlaceReferenceInCell(TESObjectREFR* ref /* src: GUESS (medi
     if (!world)
         world = (TESWorldSpace*)TES_GetWorldSpace(g_tes);
 
-    float ix = (float)(int)x;  // src: GUESS (low)
-    if (x - ix < 0.0f)
-        ix -= 1.0f;
+    float ix = RoundDown(x);  // src: GUESS (low)
     int cx = (int)ix >> 12;  // src: GUESS (medium) cell x index
 
-    float iy = (float)(int)y;  // src: GUESS (low)
-    if (y - iy < 0.0f)
-        iy -= 1.0f;
+    float iy = RoundDown(y);  // src: GUESS (low)
     int cy = (int)iy >> 12;  // src: GUESS (medium) cell y index
 
     TESObjectCELL* cell = nullptr;  // src: GUESS (medium)

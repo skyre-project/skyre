@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::CheckMapperForWarnings  // src: LE_MAP (?CheckMapperForWarnings@?A0x466e8b8c@@YA_NABVhkaSkeletonMapper@@ABVhkaRagdollInstance@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 8.2)
 // sub_14107b650: per-bone-pair alignment check; logs misaligned pairs and returns whether any failed.
+#include <math.h>
 #include "types/hkaRagdollInstance.h"
 #include "types/hkaSkeleton.h"
 #include "types/hkaSkeletonMapper.h"
@@ -127,7 +128,7 @@ extern "C" unsigned char sub_14107b650(hkaSkeletonMapper* self /* src: GUESS (me
                     __m128 sumVec = _mm_shuffle_ps(prodSq, prodSq, 0xAA);  // src: GUESS (medium)
                     sumVec = _mm_set_ss(_mm_cvtss_f32(sumVec) + partial);
                     float sumSq = _mm_cvtss_f32(_mm_shuffle_ps(sumVec, sumVec, 0));  // src: GUESS (medium)
-                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq)));  // src: GUESS (medium)
+                    float dist = sqrtf(sumSq);  // src: GUESS (medium)
                     if (dist > 0.0099999998f) {
                         {
                             StrBuf msgBuilder;  // src: GUESS (medium)

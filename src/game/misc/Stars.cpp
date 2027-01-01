@@ -226,7 +226,7 @@ __forceinline void Turn(NiNode* stars, const Sky* sky) {
     const float k2Pi = 6.2831855f;
     const float angle = fmodf(days, fStarsRotateDays) * k2Pi / fStarsRotateDays;
     float x = fStarsRotateXAxis, y = fStarsRotateYAxis, z = fStarsRotateZAxis;
-    const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));
+    const float length = sqrtf(x * x + y * y + z * z);
     const float part = length > 1e-6f ? 1.0f / length : 0.0f;
     if (stars) NiMatrix3_FromAxisAngle((char*)&stars->local, angle, x * part, y * part, z * part);
 }

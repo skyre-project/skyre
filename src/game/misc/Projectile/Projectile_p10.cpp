@@ -422,7 +422,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* hitRef /* src: GUESS (medi
     float div = (float)(unsigned int)((lodFlags >> 2) + 1);
     maxDist = maxDist / div;
 
-    if (Main_iSceneIsComplex != 0 || _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz))) > maxDist) {
+    if (Main_iSceneIsComplex != 0 || sqrtf(dx * dx + dy * dy + dz * dz) > maxDist) {
         lodFlags |= 3;
     }
 

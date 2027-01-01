@@ -1,6 +1,7 @@
 // CombatNavmeshSearchT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatNavmeshSearchT.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with CombatNavmeshSearchT.cpp.
+#include <math.h>
 #include "types/CombatNavmeshSearchInstances.h"
 #include "types/BSNavmesh.h"
 #include "types/CombatNavmeshSearchParams.h"
@@ -591,7 +592,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
                     float gx = nx - search->goalPolicy.goal.location.x;  // src: GUESS (low)
                     float gy = ny - search->goalPolicy.goal.location.y;  // src: GUESS (low)
                     float gz = nz - search->goalPolicy.goal.location.z;  // src: GUESS (low)
-                    node->heuristic = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(gx * gx + gy * gy + gz * gz)));
+                    node->heuristic = sqrtf(gx * gx + gy * gy + gz * gz);
 
                     node->fromNavmesh = cand->edgeInfo.mesh;
                     node->fromTriangle = cand->edgeInfo.tri;
@@ -840,7 +841,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
                     float gx = nx - search->goalPolicy.wanderLocation.x;
                     float gy = ny - search->goalPolicy.wanderLocation.y;
                     float gz = nz - search->goalPolicy.wanderLocation.z;
-                    node->heuristic = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(gx * gx + gy * gy + gz * gz)));
+                    node->heuristic = sqrtf(gx * gx + gy * gy + gz * gz);
 
                     node->fromNavmesh = candidate->edgeInfo.mesh;
                     node->fromTriangle = candidate->edgeInfo.tri;

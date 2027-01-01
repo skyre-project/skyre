@@ -1673,7 +1673,7 @@ struct RefPtr_1407309b0 {
 };
 
 __forceinline float fast_sqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 
 }
@@ -2639,7 +2639,7 @@ void AIProcess::ProcessClearMountPosition_High(Actor* actor /* src: GUESS (high)
                 float vy = scaledY * kFloat_2p328306em10;
 
                 float lenSq = ((scaledY * scaledY) + (scaledX * scaledX)) * kFloat_5p421011em20;
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+                float len = sqrtf(lenSq);
                 if (len > kFloat_1em6_copy2) {
                     float inv = kFloat_1_copy10 / len;
                     vy *= inv;
@@ -3223,7 +3223,7 @@ void AIProcess::ProcessWander_High(Actor* actor /* src: GUESS (medium) */, float
             float dx = curPos.x - targetPos.x;
             float dy = curPos.y - targetPos.y;
             float dz = curPos.z - targetPos.z;
-            float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+            float d = sqrtf(dx * dx + dy * dy + dz * dz);
             if (d > radius) {
                 PathRequestTemp req3;
                 {

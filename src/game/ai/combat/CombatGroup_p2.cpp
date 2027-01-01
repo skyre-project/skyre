@@ -1,6 +1,7 @@
 // CombatGroup: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatGroup.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatGroup.cpp.
+#include <math.h>
 #include "array_element.h"
 #include "types/CombatGroup.h"
 #include "types/NiRefObject.h"
@@ -3424,7 +3425,7 @@ void CombatGroup::ComputeSearchArea() {
             }
         }
 
-        float rad = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(maxDistSq))) + fCombatSearchRadiusBufferDistance;  // src: GUESS (medium) bounding radius
+        float rad = sqrtf(maxDistSq) + fCombatSearchRadiusBufferDistance;  // src: GUESS (medium) bounding radius
         self->searchRadius = rad;
 
         TESForm* hObj = (TESForm *)self->searchCenterSpace;  // src: GUESS (medium) object for the best handle
@@ -3449,7 +3450,7 @@ void CombatGroup::ComputeSearchArea() {
 
         float offsetSq = (sumX * sumX + sumY * sumY) + sumZ * sumZ;  // src: GUESS (medium) squared offset length
         if (offsetSq > maxRad * maxRad) {
-            float offsetLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(offsetSq)));  // src: GUESS (medium) offset length
+            float offsetLen = sqrtf(offsetSq);  // src: GUESS (medium) offset length
             if (offsetLen > kFloat_1em6_copy2) {
                 float scale = one / offsetLen;  // src: GUESS (medium) normalisation factor
                 sumX *= scale;

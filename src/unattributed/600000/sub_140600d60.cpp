@@ -1,5 +1,6 @@
 // name: VerletCloth_Simulate  // src: GUESS (confidence: medium) (Verlet integration, constraint relaxation, pin resets over substeps, then calls VerletCloth_WriteBac)
 // sub_140600d60: Verlet constraint physics solver step
+#include <math.h>
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -214,7 +215,7 @@ extern "C" void sub_140600d60(SimManager* sim /* src: GUESS (medium) */, float i
                                             float dx = firstX - parts[secondIndex + 0];
 
                                             float distSq = (dy * dy + dx * dx) + dz * dz;
-                                            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                                            float dist = sqrtf(distSq);
                                             float diff = (dist - *(float*)&cData[cOff + 2]) / dist;
 
                                             float cz = diff * (dz * half);

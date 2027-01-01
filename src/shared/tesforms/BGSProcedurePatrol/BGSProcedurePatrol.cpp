@@ -1290,7 +1290,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** context /* src: GUESS (lo
                     float dx = target->data.location.x - actor->data.location.x;
                     float dy = target->data.location.y - actor->data.location.y;
                     float dz = target->data.location.z - actor->data.location.z;
-                    dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));
+                    dist = sqrtf(dy * dy + dx * dx + dz * dz);
                 }
                 if (dist == FLT_MAX) {
                     result = 0.0f;

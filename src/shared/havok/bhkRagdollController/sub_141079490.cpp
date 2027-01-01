@@ -1,5 +1,6 @@
 // name: bhkRagdollController::UpdateTargetTracking  // src: GUESS (confidence: medium) (Gates on target distance and a timer, copies target position into self, then dispatches pose updates)
 // sub_141079490: distance/timer-gated update with TLS bump-allocation and callee dispatch (size 640).
+#include <math.h>
 #include "types/hkMemoryRouter.h"
 #include "types/NiAVObject.h"
 #include "types/bhkRagdollController.h"
@@ -42,7 +43,7 @@ extern "C" long long sub_141079490(bhkRagdollController* self /* src: GUESS (med
     float dy = self->lastRootPosition.y - target->world.translate.y;  // src: GUESS (medium)
     float dz = self->lastRootPosition.z - target->world.translate.z;  // src: GUESS (medium)
     float sum = dx * dx + dy * dy + dz * dz;  // src: GUESS (high)
-    float distance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));  // src: GUESS (medium)
+    float distance = sqrtf(sum);  // src: GUESS (medium)
     // GetPerfCounterTicks elapsed since last update
     long long result = BSPrecisionTimer_GetTimer() - self->lastPoseMatchTime;  // src: GUESS (medium)
     if (result > self->poseMatchInterval || (self->unk395 && distance > self->maxRootDistance) || self->pendingPoseIndex != -1) {

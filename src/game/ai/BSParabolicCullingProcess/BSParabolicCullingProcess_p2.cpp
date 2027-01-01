@@ -1,6 +1,7 @@
 // BSParabolicCullingProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSParabolicCullingProcess.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSParabolicCullingProcess.cpp.
+#include <math.h>
 #include "types/NiCamera.h"
 #include <intrin.h>
 #include "types/BSParabolicCullingProcess.h"
@@ -95,7 +96,7 @@ int BSParabolicCullingProcess::ClassifySphere(const float* sphere /* src: GUESS 
     float dz = z - this->lightPosition.z;  // src: GUESS (medium)
 
     float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
 
     // sphere test against light: outside light radius means no contribution
     if ((dist - sphere[3]) - this->lightRadius < 0.0f) {

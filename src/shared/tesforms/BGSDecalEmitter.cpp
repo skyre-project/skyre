@@ -1,5 +1,6 @@
 // BGSDecalEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDecalEmitter.h
+#include <math.h>
 #include "types/DECAL_CREATION_DATA.h"
 #include "types/hkpShape.h"
 #include "types/hkpCollidable.h"
@@ -157,7 +158,7 @@ void BGSDecalEmitter::Update() {
     float dx = ref->directionX;  // src: GUESS (medium) (source direction x)
     float dy = ref->directionY;  // src: GUESS (medium) (source direction y)
     float dz = ref->directionZ;  // src: GUESS (medium) (source direction z)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));  // src: GUESS (medium) (direction length)
+    float len = sqrtf((dy * dy + dx * dx) + dz * dz);  // src: GUESS (medium) (direction length)
     if (len > 1e-06f) {
         float inv = 1.0f / len;  // src: GUESS (medium) (inverse length)
         dz = dz * inv;

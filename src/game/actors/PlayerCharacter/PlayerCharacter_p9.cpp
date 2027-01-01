@@ -89,6 +89,7 @@ struct BipedAnim;
 #include "types/ItemChange.h"
 #include "types/DoorTeleportData.h"
 #include "array_element.h"
+#include "round_down.h"
 
 namespace {
 // Struct_140743c10_slot: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -2576,7 +2577,7 @@ void PlayerCharacter::PlayImpactBasedHitShader(float* refB /* src: GUESS (low) *
             float dx = refB[0x15] - this->data.location.x;  // src: GUESS (medium)
             float dz = refB[0x17] - this->data.location.z;  // src: GUESS (medium)
             float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-            float dist = GamePlayFormulas_CalcImpactShaderAmount(_mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))));  // src: GUESS (medium)
+            float dist = GamePlayFormulas_CalcImpactShaderAmount(sqrtf(distSq));  // src: GUESS (medium)
             if (dist > 0.0f && (int)((VATS*)VATS_pInstance)->mode == 0) {
                 long long cachedForm;  // src: GUESS (medium) lazily cached TESForm handle
                 if (TESImageSpaceModifier_bAllowGetHit) {
@@ -3107,14 +3108,10 @@ void PlayerCharacter::PositionPlayerExterior(float* inPos /* src: GUESS (low) */
     float* pos = inPos;
     TES::CancelMasterFileLoads();
 
-    float fx = (float)(int)pos[0];
-    if (pos[0] - fx < 0.0f)
-        fx -= 1.0f;
+    float fx = RoundDown(pos[0]);
     int cellX = (int)fx >> 12;
 
-    float fy = (float)(int)pos[1];
-    if (pos[1] - fy < 0.0f)
-        fy -= 1.0f;
+    float fy = RoundDown(pos[1]);
     int cellY = (int)fy >> 12;
 
     unsigned int key = ((unsigned int)cellX << 16) | (unsigned short)cellY;

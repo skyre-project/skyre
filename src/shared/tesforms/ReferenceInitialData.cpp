@@ -4,6 +4,7 @@
 #include "types/TESWorldSpace.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESForm.h"
+#include "round_down.h"
 struct TESForm;
 struct TESObjectCELL;
 struct TESWorldSpace;
@@ -34,19 +35,9 @@ unsigned char ReferenceInitialData::GetLocationCellAndWorld(void* arpCell__p, vo
     TESForm* lookupResult = TESForm_GetFormByNumericID(ref->locationID);  // lookup keyed by the first dword of ref (src: GUESS (low))
     unsigned char found = GetLocationCellOrWorld(lookupResult, arpCell, arpWorld);  // src: GUESS (low)
     if (arpWorld->flaggedObj) {
-        float posX = ref->locationX;  // src: GUESS (medium)
-        int truncX = posX;  // src: GUESS (low)
-        float floorX = truncX;  // src: GUESS (low)
-        if (posX - floorX < 0.0f)  // floor for negative coords
-            floorX = floorX - 1.0f;
-        int hi = (int)floorX >> 12;  // 4096-unit grid cell (src: GUESS (low))
-        float posY = ref->locationY;  // src: GUESS (medium)
-        int truncY = posY;  // src: GUESS (low)
-        float floorY = truncY;  // src: GUESS (low)
-        if (posY - floorY < 0.0f)
-            floorY = floorY - 1.0f;
-        int lo = (int)floorY >> 12;  // src: GUESS (low)
-        arpCell->flaggedObj = TESForm_LookupFormByID((TESWorldSpace*)arpWorld->flaggedObj, hi, lo);
+        int cellX, cellY;  // src: GUESS (medium) the cell of the position
+        WorldToCell(&ref->locationX, cellX, cellY);
+        arpCell->flaggedObj = TESForm_LookupFormByID((TESWorldSpace*)arpWorld->flaggedObj, cellX, cellY);
     }
     TESForm* obj = (TESForm*)arpCell->flaggedObj;  // src: GUESS (medium)
     if (obj && ((obj->formFlags >> 13) & 1)) {

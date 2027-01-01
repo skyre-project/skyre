@@ -1,5 +1,6 @@
 // TESObjectLIGH: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectLIGH.h
+#include <math.h>
 #include "default_objects.h"
 #include "types/NiLight.h"
 #include "types/BGSSaveFormBuffer.h"
@@ -952,7 +953,7 @@ char TESObjectLIGH::GetLightDistance(NiAVObject* node /* src: FO4_PDB */ /* src:
         float dz = rLightPoint[2] - obj->worldBound.center.z;  // src: GUESS (low) offset delta
         float dy = rLightPoint[1] - obj->worldBound.center.y;  // src: GUESS (low) offset delta
         float dx = *rLightPoint - obj->worldBound.center.x;  // src: GUESS (low) offset delta
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)))  // src: GUESS (low)
+        float dist = sqrtf((dy * dy + dx * dx) + dz * dz)  // src: GUESS (low)
                      - obj->worldBound.radius;  // src: GUESS (medium) distance minus bounding radius
         if (dist <= *rfRadius) {
             int remaining = obj->children.freeIdx;  // src: GUESS (medium) child count
@@ -971,7 +972,7 @@ char TESObjectLIGH::GetLightDistance(NiAVObject* node /* src: FO4_PDB */ /* src:
             float dy = rLightPoint[1] - leaf->worldBound.center.y;  // src: GUESS (low) offset delta
             float dx = *rLightPoint - leaf->worldBound.center.x;  // src: GUESS (low) offset delta
             float dz = rLightPoint[2] - leaf->worldBound.center.z;  // src: GUESS (low) offset delta
-            float leafDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)))  // src: GUESS (low)
+            float leafDist = sqrtf((dy * dy + dx * dx) + dz * dz)  // src: GUESS (low)
                              - leaf->worldBound.radius;  // src: GUESS (medium) distance minus bounding radius
             if (leafDist < *rfRadius) {
                 *rfRadius = leafDist;

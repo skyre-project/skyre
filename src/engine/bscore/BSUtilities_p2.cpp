@@ -27,7 +27,7 @@ struct Struct_140fddc20_out {
 static_assert(sizeof(Struct_140fddc20_out) == 0x28, "Struct_140fddc20_out layout");
 }
 namespace {
-__forceinline float sq(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float sq(float x) { return sqrtf(x); }
 __forceinline float ab(float x) { return _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(x), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff)))); }
 }
 // Opaque_140fde260_registered: an object the code only passes on; src: SHAPE (class not known)

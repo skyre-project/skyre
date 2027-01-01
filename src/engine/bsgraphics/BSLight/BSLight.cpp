@@ -1,5 +1,6 @@
 // BSLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLight.h
+#include <math.h>
 #include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/NiNode.h"
@@ -552,7 +553,7 @@ bool BSLight::BoundWithinLightRadius(float* point /* src: GUESS (medium) */, lon
   x = x + offset[0];
   z = z + offset[2];
   float tw = t * point[3];  // src: GUESS (medium) -- scaled w term subtracted from distance
-  float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x + z * z))); // src: GUESS (medium) -- distance to point
+  float dist = sqrtf(y * y + x * x + z * z); // src: GUESS (medium) -- distance to point
   return !(dist - tw >= obj->radius.x);
 }
 
@@ -810,7 +811,7 @@ float BSLight::ComputeLuminance(const float* point /* src: GUESS (medium) */) {
     float dy = (y + base[1]) - point[1];
     float dz = (z + base[2]) - point[2];
     float distSq = dx * dx + dy * dy + dz * dz;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    float dist = sqrtf(distSq);
     float lum = (dist - point[3]) / lightObj->radius.x;
     this->luminance = lum;
     return lum;

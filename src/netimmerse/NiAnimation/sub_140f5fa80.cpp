@@ -1,5 +1,6 @@
 // name: NiQuatTransform::operator*  // src: LE_MAP (??DNiQuatTransform@@QBE?AV0@ABV0@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Fills a 0x20-byte record at a2 from a1 and a3 with -FLT_MAX sentinel checks; normalizes the 4-vector via sub_140ef96e0.
+#include <math.h>
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -72,7 +73,7 @@ extern "C" char* sub_140f5fa80(Struct_140f5fa80_inRec* inRec /* src: GUESS (medi
         NiQuaternion_multiply_f96e0(&inRec->rotate, &axis, bounds + 3);
         float* axisF = (float*)&axis;  // src: GUESS (medium)
         float lenSq = axisF[1] * axisF[1] + axisF[0] * axisF[0] + axisF[2] * axisF[2] + axisF[3] * axisF[3];  // src: GUESS (medium)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+        float len = sqrtf(lenSq);  // src: GUESS (medium)
         float invLen = kFloat_1_copy10 / len;  // src: GUESS (medium)
         *(__m128*)((Struct_140f5fa80_outRec_2*)outRec)->rotation = _mm_set_ps(axisF[3] * invLen, axisF[2] * invLen, axisF[1] * invLen, axisF[0] * invLen);
     }

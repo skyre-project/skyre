@@ -391,7 +391,7 @@ char FootIKUtils::ApplyFootIKErrorFeedback() {
                 float dx = newX - posX;  // src: GUESS (low)
                 float distSq = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (low)
                 if (distSq > kFloat_1024) {
-                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (low)
+                    float dist = sqrtf(distSq);  // src: GUESS (low)
                     float ny, nz;  // src: GUESS (low)
                     if (dist > kFloat_1em6_copy2) {
                         float inv = one / dist;

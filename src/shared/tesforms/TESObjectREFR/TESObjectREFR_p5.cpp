@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include <math.h>
 #include "rw_lock_guard.h"
 #include "singletons.h"
 #include "mem_context.h"
@@ -2112,7 +2113,7 @@ void* TESObjectREFR::GetDeltaForAngle(void* outVec__p, float offset /* src: GUES
     __m128 sincosVec = sincosf_a8050(angle);  // src: GUESS (medium)
     float x = _mm_cvtss_f32(sincosVec);  // src: GUESS (medium)
     float y = _mm_cvtss_f32(_mm_shuffle_ps(sincosVec, sincosVec, 1));  // src: GUESS (medium)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y)));  // src: GUESS (medium)
+    float len = sqrtf(x * x + y * y);  // src: GUESS (medium)
     float normX, normY;  // src: GUESS (medium)
     if (len <= 0.000001f) {
         // Degenerate vector: emit zero direction instead of dividing by ~0.

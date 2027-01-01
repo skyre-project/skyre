@@ -1,5 +1,6 @@
 // hkpSimpleConstraintContactMgr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpSimpleConstraintContactMgr.h
+#include <math.h>
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpSimpleConstraintContactMgr__Factory.h"
 #include <windows.h>
@@ -124,12 +125,12 @@ long long hkpSimpleConstraintContactMgr::setContactPointProperties(char* collida
     hkpEntity* entity = this->constraint.entities[1];
     hkpEntity* otherEntity = this->constraint.entities[0];
     char* copy = propsOut;
-    float combinedFriction = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(entity->material.friction * otherEntity->material.friction)));
+    float combinedFriction = sqrtf(entity->material.friction * otherEntity->material.friction);
     QuantizeFloatToByte((char*)&((Struct_140b7e370_copy_h*)copy)->friction[0], (int*)&combinedFriction);
     float restitutionProduct = entity->material.restitution * otherEntity->material.restitution;
     Struct_140b7e370_v13* topCollidable = (Struct_140b7e370_v13*)collidableA;
     copy[0x12] = 0;
-    copy[0x11] = (char)(int)(_mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(restitutionProduct))) * 128.0f);
+    copy[0x11] = (char)(int)(sqrtf(restitutionProduct) * 128.0f);
     for (Struct_140b7e370_i* i = (Struct_140b7e370_i*)((Struct_140b7e370_a2*)collidableA)->parent; i; i = (Struct_140b7e370_i*)i->parent)
         topCollidable = (Struct_140b7e370_v13*)i;
     hkpSimpleContactConstraintAtom* atom = this->contactConstraintData.atom;

@@ -2,6 +2,7 @@
 // sub_140c53490: expands a 3-byte packed unit quaternion into four floats. The three 7-bit values fill the three slots other than the
 // dropped (largest) component, which is rebuilt from the unit length with the packed sign bit.
 
+#include <math.h>
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -42,7 +43,7 @@ extern "C" long long sub_140c53490(const unsigned char* packed /* src: GUESS (hi
     // The dropped component is 1 minus the squares of the others (its own slot is still zero); its sign is the packed sign bit.
     const float one = kFloat_1_copy10;
     const float sumSq = one - quat[0] * quat[0] - quat[1] * quat[1] - quat[2] * quat[2] - quat[3] * quat[3];
-    const float largest = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq)));
+    const float largest = sqrtf(sumSq);
     quat[dropped] = largest;
     if (packed[2] & 0x80)
         quat[dropped] = -largest;

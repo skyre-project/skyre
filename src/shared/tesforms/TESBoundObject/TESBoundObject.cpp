@@ -1,5 +1,6 @@
 // TESBoundObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESBoundObject.h
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/TESFurniture.h"
@@ -489,7 +490,7 @@ float TESBoundObject::GetBoundRadius() {
     int dy = (int16_t)(bound[1] - bound[4]);
     int dx = (int16_t)(bound[0] - bound[3]);
     int sum = dx * dx + dy * dy + dz * dz;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum))) * 0.5f;
+    return sqrtf(sum) * 0.5f;
 }
 
 // sub_140277b10  name: TESBoundObject::LoadObjectBound  // src: COMMONLIB (vtable slot 0x26: void LoadObjectBound(TESFile* a_mod) override)
@@ -1169,5 +1170,5 @@ float TESBoundObject::ComputeHalfDistance2D() {
     int dy = static_cast<int16_t>(this->boundData.boundMin.y - this->boundData.boundMax.y);
     int dx = static_cast<int16_t>(this->boundData.boundMin.x - this->boundData.boundMax.x);
     float distSq = dx * dx + dy * dy;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) * 0.5f;
+    return sqrtf(distSq) * 0.5f;
 }

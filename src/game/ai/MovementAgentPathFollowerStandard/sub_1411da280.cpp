@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::FindClosestXYPointFunctor  // src: FO4_PDB (order: between 1411da000 and 1411dae00; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 315, here 320)
 // sub_1411da280: build a +/-180*axis box around the point a1, run sub_1411fb880 over it (out point lands in p[]),
 // store the distance from p[] to a4 into *a5 and return 1.
+#include <math.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" void BSNavmeshMath_ClosestPointBetweenSegments(long long a2, long long a3, float* boxMin, float* boxMax, long long a6, float* a4, char* flag, float* outPt);  // 1411fb880
@@ -30,6 +31,6 @@ extern "C" unsigned int sub_1411da280(float* origin /* src: GUESS (high) */, lon
     float dy = target[1] - point[1];  // src: GUESS (low)
     float dx = target[0] - point[0];  // src: GUESS (low)
     float distSq = (dy * dy + dx * dx) + dz * dz;  // squared distance, sqrt'd below (src: GUESS (medium))
-    *outDistance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    *outDistance = sqrtf(distSq);
     return (unsigned int)(unsigned char)(1);
 }

@@ -46,7 +46,7 @@ extern "C" void sub_141244480(Struct_141244480_targetData* targetData /* src: GU
         diff.z = dz;
 
         float distSq = dy * dy + dx * dx + dz * dz;  // src: GUESS (high) squared length
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (high) offset length
+        float dist = sqrtf(distSq);  // src: GUESS (high) offset length
         // Skip near-zero offsets where the direction is undefined.
         if (dist >= 0.1f) {
             outAngles->z = NiPoint3_GetZAngleFromVector(&diff.x);  // heading, GetHeadingAngle

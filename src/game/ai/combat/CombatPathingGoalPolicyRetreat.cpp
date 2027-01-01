@@ -1,5 +1,6 @@
 // CombatPathingGoalPolicyRetreat: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingGoalPolicyRetreat.h
+#include <math.h>
 #include "static_name_hash.h"
 #include "types/CombatPathingGoalPolicyRetreat.h"
 #include <windows.h>
@@ -48,7 +49,7 @@ float CombatPathingGoalPolicyRetreat::GetHeuristic(const float* candidate /* src
     float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
     float r = sphere[3];  // src: GUESS (medium)
     if (distSq < r * r)
-        return r - _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        return r - sqrtf(distSq);
     return 0.0f;
 }
 

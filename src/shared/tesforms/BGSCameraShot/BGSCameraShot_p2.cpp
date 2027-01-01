@@ -1,6 +1,7 @@
 // BGSCameraShot: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSCameraShot.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSCameraShot.cpp.
+#include <math.h>
 #include "ref_release.h"
 #include "types/VATS.h"
 #include "types/NiCamera.h"
@@ -549,7 +550,7 @@ __forceinline void SetCameraAngles(char* camera, float x, float y, float z) { su
 __forceinline const clib::NiPoint3& Origin() { return *(const clib::NiPoint3*)NiPoint3_ZERO; }
 __forceinline bool IsOrigin(const clib::NiPoint3& place) { return place.x == Origin().x && place.y == Origin().y && place.z == Origin().z; }
 
-__forceinline float Length(const clib::NiPoint3& v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v.y * v.y + v.x * v.x + v.z * v.z))); }
+__forceinline float Length(const clib::NiPoint3& v) { return sqrtf(v.y * v.y + v.x * v.x + v.z * v.z); }
 __forceinline float Distance(const clib::NiPoint3& a, const clib::NiPoint3& b) { return Length({a.x - b.x, a.y - b.y, a.z - b.z}); }
 
 // The place is given as seen from the target, or from the attacker.

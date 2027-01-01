@@ -1,5 +1,6 @@
 // NavMeshSearchClosePoint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshSearchClosePoint.h
+#include <math.h>
 #include "ni_math.h"
 #include "nav_mesh_search.h"
 #include "polymorphic_object.h"
@@ -478,7 +479,7 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
         }
         float dy = navData->centerY - ((Struct_1404e84b0_apNode*)apNode)->y;
         float dx = navData->centerX - ((Struct_1404e84b0_apNode*)apNode)->x;
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
+        float dist = sqrtf(dx * dx + dy * dy);
         if (dist >= this->minDistance) {
             unsigned long long h = BSNavmesh_QNavmeshInfo(((Struct_1404e84b0_apNode*)apNode)->navmesh);
             ScopedRec rec41((const float*)&((Struct_1404e84b0_apNode*)apNode)->x, h);

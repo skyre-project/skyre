@@ -1,5 +1,6 @@
 // BSTreeNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTreeNode.h
+#include <math.h>
 #include "types/NiCloningProcess.h"
 struct NiAVObject;
 #include "skd_ints.h"
@@ -200,7 +201,7 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
             coeffRow[2] = ((K1 * M[7]) + (K0 * M[6])) + (K2 * M[8]);
             float px = particleSlot[-3];
             float py = particleSlot[-2];
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((px * px) + (py * py))));
+            float len = sqrtf((px * px) + (py * py));
             float nx, ny;
             if (len > 0.000001f) {
                 float inv = 1.0f / len;

@@ -552,7 +552,7 @@ NiOBBNode* NiOBBNode::Construct_140f3e700(void* root__p, uint16_t numTris, const
         float cz = edgeOneX * edgeTwoY - edgeOneY * edgeTwoX;
 
         float lenSq = cx * cx + cy * cy + cz * cz;
-        areas[i] = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq))) * 0.5f;
+        areas[i] = sqrtf(lenSq) * 0.5f;
 
         centroids[i].x = verts[indexA].x;
         centroids[i].y = verts[indexA].y;

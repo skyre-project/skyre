@@ -1,5 +1,6 @@
 // NiPSysGravityModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysGravityModifier.h
+#include <math.h>
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiParticleSystem.h"
@@ -49,7 +50,7 @@ extern "C" float NiPoint3_Normalize_c2d40(float* v);  // 1406c2d40
 extern "C" void NiPoint3_Unitize(float* v);  // 1402b6540
 extern "C" float crt_expf(float x);  // 1415a9972
 namespace {
-__forceinline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float Sqrt(float x) { return sqrtf(x); }
 // max(t, 0) as MAXSS(t, 0): NaN yields 0
 __forceinline float Pos(float t) { return t > 0.0f ? t : 0.0f; }
 // one turbulence term: ((float)rand() * (1/16384) - 1) * range

@@ -384,7 +384,7 @@ void NiPSysPlanarCollider::UpdatePlane() {
         float cz = (v50_f * v60_f) - (v5c_f * v54_f);
 
         float lenSq = (cy * cy) + (cx * cx) + (cz * cz);
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+        float len = sqrtf(lenSq);
 
         NiPoint3 norm;
         if (len > 0.000001f) {
@@ -452,7 +452,7 @@ void NiPSysPlanarCollider::UpdatePlane() {
             float rz = (ny * rot[7]) + (nx * rot[6]) + (nz * rot[8]);
 
             float rLenSq = (ry * ry) + (rx * rx) + (rz * rz);
-            float rLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(rLenSq)));
+            float rLen = sqrtf(rLenSq);
             if (rLen > 0.000001f) {
                 float invRLen = 1.0f / rLen;
                 norm.x = rx * invRLen;

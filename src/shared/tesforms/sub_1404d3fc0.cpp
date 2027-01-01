@@ -13,6 +13,7 @@
 #include "bs_read_write_lock.h"
 #include "hash_map.h"
 #include "global_names.h"  // global names
+#include "round_down.h"
 
 namespace {
 // Struct_1404d3fc0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -44,9 +45,7 @@ struct AllocFunctor {
     void* arr;
 };
 __forceinline int floorI(float v) {
-    float t = (float)(int)v;
-    if (v - t < 0.0f)
-        t = t - 1.0f;
+    float t = RoundDown(v);
     return t;
 }
 }

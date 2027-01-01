@@ -5,6 +5,7 @@
 // (sub_1411cb160); the last candidate is taken without the line test. Mode (sub_1406af250 of the actor, default
 // 3) <= 1 also builds the intermediate spline points (sub_140500470) into the path's 0x48-byte point array.
 // Returns true when a candidate was accepted.
+#include <math.h>
 #include "types/BSPathingLocation.h"
 #include "types/BSPathingSolution.h"
 #include <intrin.h>
@@ -246,7 +247,7 @@ inline void RefRelease(char* ref) {
     long old = _InterlockedExchangeAdd((volatile long*)(h + 8), -1);
     if (((old - 1) & 0x3ff) == 0) ((ReleaseFn)(*(void***)h)[1])(h);
 }
-inline float Sqrt(float v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v))); }
+inline float Sqrt(float v) { return sqrtf(v); }
 inline float Abs(float v) { return _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(v), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff)))); }
 
 // push a LocInfo copy into the path's heap array of 0x48-byte points (path + 0x90)

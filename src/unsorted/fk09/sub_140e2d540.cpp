@@ -214,11 +214,11 @@ extern "C" void sub_140e2d540(GFxFontGlyphPacker* cache /* src: GUESS (medium) *
                     void* shape = (*(void* (**)(void*, unsigned int, uint64_t))(*(char**)fontProvider + 0x30))(
                         fontProvider, node->glyphIndex, 0);
                     if (shape) {
-                        float scale1 = (1024.0f / (float)pSelf->config.NominalSize) * 0.0625f;
+                        float scale1 = (1536.0f / (float)pSelf->config.NominalSize) * 0.5f;
                         (*(void (**)(void*, char*, float))(*(char**)shape + 0x30))(shape, (char*)&pSelf->shape, scale1);
                         char* rast = (char*)&pSelf->rasterizer;
                         sub_140e857b0(rast);
-                        float scale2 = (float)pSelf->config.NominalSize / 1024.0f;
+                        float scale2 = (float)pSelf->config.NominalSize / 1536.0f;
                         GRasterizer_AddShape(rast, &pSelf->shape, scale2, 0xFFFFFFFF);
                         if (GRasterizer_SortCells(rast)) {
                             int dy = pSelf->rasterizer.MaxY - cache->rasterizer.MinY;

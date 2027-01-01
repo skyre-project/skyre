@@ -666,7 +666,7 @@ extern "C" float DAT_1420b6fe0;
 extern "C" float DAT_1420b6ff8;
 namespace {
 __forceinline float fast_sqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 
 __forceinline float wrap_angle(float a) {
@@ -1863,7 +1863,7 @@ char AIProcess::ProcessActivateOneHour(Actor* actor /* src: GUESS (medium) */) {
         float dy = pos[1] - actor->data.location.y;
         float dz = pos[2] - actor->data.location.z;
         float distSq = dx * dx + dy * dy + dz * dz;
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        float dist = sqrtf(distSq);
         if (!(dist > kFloat_128)) {
             isReached = true;
         }

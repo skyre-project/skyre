@@ -1,5 +1,6 @@
 // name: BSTestObjects::CreateBox  // src: FO4_PDB (BSTestObjects::CreateBox, Diaphora partial match (Same rare MD Index, ratio 0.740), agrees with candidate rank 1)
 // sub_140ff1f60: constructs an 8-vertex / 12-triangle prism tri-shape between two 3D points and attaches its shader property
+#include <math.h>
 #include "types/NiAVObject.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
@@ -80,7 +81,7 @@ extern "C" NiAVObject* /* src: FO4_PDB */ sub_140ff1f60(
     float rightZ = arRightCorner->z;  // src: GUESS (medium)
     float leftZ = arLeftCorner->z;  // src: GUESS (medium)
 
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));  // src: GUESS (medium)
+    float len = sqrtf(dy * dy + dx * dx);  // src: GUESS (medium)
     if (len > 0.000001f) {
         float inv = 1.0f / len;  // src: GUESS (medium)
         dx *= inv;

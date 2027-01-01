@@ -20,7 +20,7 @@
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" double MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(void* self);  // 1411d1bb0
+extern "C" float MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(void* self);  // 1411d1bb0
 extern "C" long long MovementAgentPathFollowerStandard_SetNextActionParameter(char* self);  // 1411d2230
 extern "C" void MovementAgentPathFollowerStandard_FlushStoredIdle(void* self);  // 1411d2350
 extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);  // 1411d6ac0
@@ -225,7 +225,6 @@ extern "C" void sub_1411cdb20(char* self /* at the third base class of the agent
         const float speed = ((float (*)(void*))(*(const IMovementParameters_vtbl**)parameters)->GetMaxSpeed)(parameters);  // class: GUESS (confidence: medium) (read, not recorded)
         agent->nextActionSpeed = IMovementState_DenormalizeSpeed((void**)agent->movementState, speed);
     } else {
-        const double speed = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(agent);
-        agent->nextActionSpeed = *(const float*)&speed;  // it is a float in the lower half
+        agent->nextActionSpeed = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(agent);
     }
 }

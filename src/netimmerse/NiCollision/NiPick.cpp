@@ -281,7 +281,7 @@ unsigned char NiPick::PickNodeRecursive(float* point /* src: GUESS (medium) */, 
     float dx = ((Struct_140fcd210_node*)node)->centerX - point[0];
     float dz = ((Struct_140fcd210_node*)node)->centerZ - point[2];
     float dy = ((Struct_140fcd210_node*)node)->centerY - point[1];
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz))); // src: GUESS (medium)
+    float dist = sqrtf(dy * dy + dx * dx + dz * dz); // src: GUESS (medium)
     if (!(dist >= radius + slack)) {
       // vtable slot 0x18 returns the child array; a null result means leaf
       NiNode* children = ((NiObject*)node)->AsNode(); // src: GUESS (medium); class: RECORDED (receiver seen in the original game)

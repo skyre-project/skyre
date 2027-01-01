@@ -1,5 +1,6 @@
 // CombatBehaviorCheckUnreachableTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorCheckUnreachableTarget.h
+#include <math.h>
 #include "types/CombatBehaviorCheckUnreachableTarget.h"
 #include "types/CombatBlackboard.h"
 #include "types/CombatSearchLocation.h"
@@ -276,7 +277,7 @@ found_val:
 
                         CombatBlackboard* tbl2 = ((CombatController*)(((Struct_1408bbb40_unk158_c*)(((Struct_1408bbb40_unk6A0*)tls->currentThread)->behaviorContext))->combatController))->blackboard;
                         if (distSq > threshSq) {
-                            float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                            float d = sqrtf(distSq);
                             BSTHashMap_InsertOrUpdate_64360((char*)tbl2, (unsigned long long)TargetUnreachableDistanceKey, (unsigned int*)&d);
                         } else {
                             unsigned int zero = 0;

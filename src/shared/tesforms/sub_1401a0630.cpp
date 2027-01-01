@@ -11,6 +11,7 @@
 #include "lock_free_queue_pop_push.h"
 #include "types/TESWorldSpace.h"
 #include "global_names.h"  // global names
+#include "round_down.h"
 
 namespace {
 // Struct_1401a0630_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -121,10 +122,8 @@ extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8
     if (F(int, 0xb0) != 0x7fffffff && F(int, 0xb4) != 0x7fffffff) {
         Opaque_1401a0630_w* w = (Opaque_1401a0630_w*)(F(char*, 0x148));  // src: GUESS (medium)
         if (w != 0 && (FLD<u8>(w, 0xa0) & 0x40) != 0) return 1;
-        float fx = (float)(int)pos[0];  // src: GUESS (medium)
-        if (pos[0] - fx < 0.0f) fx = fx - 1.0f;
-        float fy = (float)(int)pos[1];  // src: GUESS (medium)
-        if (pos[1] - fy < 0.0f) fy = fy - 1.0f;
+        float fx = RoundDown(pos[0]);  // src: GUESS (medium)
+        float fy = RoundDown(pos[1]);  // src: GUESS (medium)
         float ext = 4096.0f;  // src: GUESS (medium)
         unsigned dx = ((int)fx + F(int, 0xb0) * -0x1000) - 0x800;  // src: GUESS (medium)
         if (uGridsToLoad_General == 3) ext = 3072.0f;

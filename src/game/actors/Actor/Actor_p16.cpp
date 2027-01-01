@@ -1424,7 +1424,7 @@ __forceinline float SpeedOf(const BGSProjectile* projectile, Actor* shooter) {
     return type == kBeam || type == kFlamethrower ? FLT_MAX : speed;  // is there at once
 }
 
-__forceinline float SquareRoot(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float SquareRoot(float x) { return sqrtf(x); }
 __forceinline float ArcSine(float x) {  // NiASin
     if (x <= -1.0f)
         return kFloat_Neg1p570796;  // -pi / 2

@@ -1,5 +1,6 @@
 // BSTempEffectDebris: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTempEffectDebris.h
+#include <math.h>
 #include "types/BSFadeNode.h"
 #include "types/BSTempEffectDebrisNode.h"
 #include "types/BSTempEffect.h"
@@ -127,7 +128,7 @@ long long BSTempEffectDebris::Construct_1404aa290(TESObjectCELL* parent /* src: 
     this->forceDelete = 0;
     float x = direction[0];  // src: GUESS (medium)
     float y = direction[1];  // src: GUESS (medium)
-    float s = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x)));  // src: GUESS (low) horizontal length
+    float s = sqrtf(y * y + x * x);  // src: GUESS (low) horizontal length
     float t = atan2f_a996c(direction[2], s);  // src: GUESS (low) pitch angle
     float h = atan2f_a996c(x, y);  // src: GUESS (low) yaw angle
     NiMatrix3_FromEulerAnglesZYX(orientation, h, 0.0f, -t);

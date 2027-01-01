@@ -8,6 +8,7 @@
 // stop when within 2 steps of the destination after the planned turns, retry with a wider turn (up to 10
 // times, speed x0.75) when the path points away from the destination for 3 steps, else fall back to one
 // straight step. Ends with sub_140501d90 (descent smoothing).
+#include <math.h>
 #include "types/ActorState.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -121,7 +122,7 @@ struct Functor {
 
 const float kNegMax = -3.402823466e+38F;
 
-inline float Sqrt(float v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v))); }
+inline float Sqrt(float v) { return sqrtf(v); }
 inline float Abs(float v) { return _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(v), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff)))); }
 inline float Max(float a, float b) { return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b))); }
 

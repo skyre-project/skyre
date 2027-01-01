@@ -355,7 +355,7 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
                 dst.tag = g_InitCollisionPairDispatchTable_index_4;
                 MakeSegment_PointAndDelta((char*)&dst.f[0], (char*)&self->threatLocation.x, (char*)&scaledVel);
                 dst.f[7] = radiusBase;
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((vx * vx + vy * vy) + vz * vz)));
+                float len = sqrtf((vx * vx + vy * vy) + vz * vz);
                 float s = crt_sinf(angle);
                 dst.f[8] = len * s + radiusBase;
                 if (out) {

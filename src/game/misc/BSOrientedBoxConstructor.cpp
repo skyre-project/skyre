@@ -1,5 +1,6 @@
 // BSOrientedBoxConstructor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSOrientedBoxConstructor.h
+#include <math.h>
 #include "types/Struct_141590170.h"
 #include "types/BSOrientedBoxConstructor.h"
 #include <stdint.h>
@@ -79,7 +80,7 @@ unsigned int BSOrientedBoxConstructor::CreateTriangleData(Struct_141590170* vtxB
     float rightY = this->rightVertex.y;  // src: GUESS (medium)
     float dy = this->rightVertex.x - this->leftVertex.x;  // src: GUESS (medium)
     float dx = this->leftVertex.y - rightY;  // src: GUESS (medium)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));  // src: GUESS (medium)
+    float len = sqrtf(dy * dy + dx * dx);  // src: GUESS (medium)
     float nx, ny;  // src: GUESS (medium)
     if (len > 0.000001f) {
         float inv = 1.0f / len;  // src: GUESS (medium)
@@ -188,7 +189,7 @@ unsigned int BSOrientedBoxConstructor::CreateWireData_141590530(void* a2__p, voi
     (void)a3;
     float dx = this->leftVertex.y - this->rightVertex.y;
     float dy = this->rightVertex.x - this->leftVertex.x;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
+    float len = sqrtf(dx * dx + dy * dy);
 
     float nx;
     float ny;

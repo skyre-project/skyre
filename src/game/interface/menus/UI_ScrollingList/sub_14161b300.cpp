@@ -18,8 +18,8 @@ extern "C" void sub_14161b300(UI_ScrollingList* self, float y) {
         top = y + kUnfocusedShift;
         self->originY = top;
         bottom = self->bottom - self->top + top;
-        top = top - kUnfocusedRaise;
-        bottom = bottom - kUnfocusedRaise;
+        top = (float)(top - kUnfocusedRaise);
+        bottom = (float)(bottom - kUnfocusedRaise);
     } else {
         bottom = self->bottom - self->top + top;
     }

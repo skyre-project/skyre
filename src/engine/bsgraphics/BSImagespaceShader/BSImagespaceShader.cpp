@@ -1031,7 +1031,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         float dirY = ((NiAVObject*)unk48)->world.rotate.entry[1][0];
         float dirZ = ((NiAVObject*)unk48)->world.rotate.entry[2][0];
         float sq = (dirY * dirY + dirX * dirX) + (dirZ * dirZ);
-        float dirLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sq)));
+        float dirLength = sqrtf(sq);
         float tmp[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         if (dirLength > 1e-6f) {
             float inv = 1.0f / dirLength;

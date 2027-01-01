@@ -1,5 +1,6 @@
 // DirectX: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DirectX.h
+#include <math.h>
 #include "types/DirectX.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -3606,9 +3607,9 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
         float(*p)[4] = px;
         for (long long n = count; n; n--, p++) {
             float w = (*p)[3];
-            float x = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((*p)[0]))) * 254.0f;
-            float y = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((*p)[1]))) * 254.0f;
-            float z = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((*p)[2]))) * 254.0f;
+            float x = sqrtf((*p)[0]) * 254.0f;
+            float y = sqrtf((*p)[1]) * 254.0f;
+            float z = sqrtf((*p)[2]) * 254.0f;
             float rx = Lerp(kFloat_0_copy4, x);
             float ry = Lerp(kFloat_0_copy4, y);
             float rz = Lerp(kFloat_0_copy4, z);

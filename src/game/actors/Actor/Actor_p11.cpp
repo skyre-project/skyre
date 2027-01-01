@@ -1142,7 +1142,7 @@ __forceinline bool Blocks(const hkpWorldRayCastOutput& hit, TESObjectREFR* targe
             const float dy = goal.y - point.y;
             const float dx = goal.x - point.x;
             const float dz = goal.z - point.z;
-            if (fraction * _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz))) > kFarBehindActor)
+            if (fraction * sqrtf(dy * dy + dx * dx + dz * dz) > kFarBehindActor)
                 blocks = false;
         }
     }
@@ -2333,7 +2333,7 @@ void Actor::UpdateDismemberedLimbVel() {
                 float dz = match->world.translate.z - rootNode->worldBound.center.z;  // src: GUESS (medium)
                 float dy = match->world.translate.y - rootNode->worldBound.center.y;  // src: GUESS (medium)
                 float dx = match->world.translate.x - rootNode->worldBound.center.x;  // src: GUESS (medium)
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium)
+                float len = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium)
                 float nx, ny, nz;  // src: GUESS (medium)
                 if (len > 0.000001f) {
                     float inv = 1.0f / len;  // src: GUESS (medium)
@@ -2985,7 +2985,7 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* target /* src: GUESS (high) */,
     const __m128 sineCosine = sincosf_a8050(this->GetHeading(false) + angle);
     float x = _mm_cvtss_f32(sineCosine);  // src: GUESS (high)
     float y = _mm_cvtss_f32(_mm_shuffle_ps(sineCosine, sineCosine, 1));  // src: GUESS (high)
-    const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y)));  // src: GUESS (high)
+    const float length = sqrtf(x * x + y * y);  // src: GUESS (high)
     if (length > kTiny) {
         const float inverse = 1.0f / length;
         x *= inverse;

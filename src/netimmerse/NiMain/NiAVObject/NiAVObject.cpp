@@ -1904,7 +1904,7 @@ struct LightPointer {
     __forceinline volatile long* RefCount() const { return (volatile long*)((Struct_1401900a0_RefCount_p*)p)->unk08; }
 };
 
-__forceinline float Length(const clib::NiPoint3& v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((v.x * v.x + v.y * v.y) + v.z * v.z))); }
+__forceinline float Length(const clib::NiPoint3& v) { return sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z); }
 __forceinline clib::NiPoint3 Unit(const clib::NiPoint3& v, float length) {
     if (!(length > 0.000001f))
         return {0.0f, 0.0f, 0.0f};

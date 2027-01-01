@@ -184,7 +184,7 @@ float BGSWorldLocation::GetDistance(void* b__p) {
     float dy = b->y - a->y;
     float dz = b->z - a->z;
     float distSq = dy * dy + dx * dx + dz * dz;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    return sqrtf(distSq);
 }
 
 // sub_1402a0fa0  name: BGSWorldLocation::GetModifiedDistanceSquared  // src: FO4_PDB (BGSWorldLocation::GetModifiedDistanceSquared, Diaphora partial match (Local affinity, ratio 0.957), agrees with candidate rank 1)

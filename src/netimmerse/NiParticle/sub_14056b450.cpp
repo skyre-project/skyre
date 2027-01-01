@@ -1,5 +1,6 @@
 // name: NiParticle_ComputeNormalizedRayPoint  // src: GUESS (confidence: low) (normalizes dir zero-safely, negates it for a helper call on origin, and combines xform with the norm)
 // Normalizes dir (zero-safe), calls sub_140569300 (CapsuleSupportPoint) on -dir, and writes the xform-combined point to out.
+#include <math.h>
 #include <intrin.h>
 #include <xmmintrin.h>
 
@@ -9,7 +10,7 @@ extern "C" float* sub_14056b450(float* out /* src: GUESS (medium) */, float* xfo
     float dirX = dir[0];  // src: GUESS (medium)
     float dirY = dir[1];  // src: GUESS (medium)
     float dirZ = dir[2];  // src: GUESS (medium)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((float)((float)(dirY * dirY) + (float)(dirX * dirX)) + (float)(dirZ * dirZ))));  // src: GUESS (medium)
+    float len = sqrtf((float)((float)(dirY * dirY) + (float)(dirX * dirX)) + (float)(dirZ * dirZ));  // src: GUESS (medium)
     float nx, ny, nz;  // src: GUESS (medium)
     // Zero-length direction is replaced by a zero vector.
     if (len > 0.000001f) {

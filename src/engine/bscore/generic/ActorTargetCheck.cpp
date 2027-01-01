@@ -1,5 +1,6 @@
 // ActorTargetCheck: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorTargetCheck.h
+#include <math.h>
 #include "types/MagicCaster.h"
 #include "types/TESObjectREFR.h"
 #include "types/ActorTargetCheck.h"
@@ -54,7 +55,7 @@ char ActorTargetCheck::IsValid_14064cac0(TESObjectREFR* target /* src: GUESS (me
         float originZ = pos.z;
 
         float len_sq = dy * dy + dx * dx + dz * dz;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len_sq)));
+        float len = sqrtf(len_sq);
         if (len > kFloat_1em6_copy2) {
             float inv = kFloat_1_copy10 / len;
             dx *= inv;

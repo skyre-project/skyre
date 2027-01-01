@@ -1,5 +1,6 @@
 // BSPathingGoal: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathingGoal.h
+#include <math.h>
 #include "types/BSPathingGoal.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -127,7 +128,7 @@ void BSPathingGoal::ComputeTargetAngle(float* origin /* src: GUESS (medium) */, 
             float dySq = delta[1] * delta[1];  // src: GUESS (low)
             float dxy2 = dySq + dxSq;  // src: GUESS (low)
             float dz_val = delta[2];  // src: GUESS (medium)
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dxy2 + dz_val * dz_val)));  // src: GUESS (medium)
+            float dist = sqrtf(dxy2 + dz_val * dz_val);  // src: GUESS (medium)
             float sinPitch = dz_val / dist;  // src: GUESS (medium)
             float pitch;  // src: GUESS (medium)
             // Clamp sinPitch to the table limits before taking the helper value

@@ -591,8 +591,7 @@ uint32_t BSXAudio2DataSrc::SamplesToMilliseconds(uint32_t value /* src: GUESS (l
 uint32_t BSXAudio2DataSrc::MillisecondsToSamples(uint32_t sampleRate /* src: GUESS (medium) */) {
     SKD_FN(140cdc280);
     const Struct_140cdc280_a1* source = (const Struct_140cdc280_a1*)this;
-    uint32_t v = (const uint32_t)source->sampleRate;
-    return (uint32_t)(uint64_t)((float)(uint64_t)v * 0.001f * (float)(uint64_t)sampleRate);
+    return (uint32_t)((float)source->sampleRate * 0.001f * (float)sampleRate);
 }
 
 // sub_140cdc3d0  name: BSXAudio2DataSrc::TestReadFromStream  // src: LE_MAP (?TestReadFromStream@BSXAudio2DataSrc@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -714,7 +714,7 @@ __forceinline float FadeDecal(BSLightingShaderProperty* property, const BSGeomet
         const float z = geometry->worldBound.center.z - accumulator->eyePosition.z;
         const float y = geometry->worldBound.center.y - accumulator->eyePosition.y;
         const float x = geometry->worldBound.center.x - accumulator->eyePosition.x;
-        const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));
+        const float length = sqrtf(x * x + y * y + z * z);
         const float relative = maxss(minss((length - geometry->worldBound.radius) * kFloat_3p333333em5, 1.0f), 0.0f);
         decalFade = 1.0f;
         isVisible = BSShaderProperty_ProcessFadingLODFeature_e8420(relative, g_BSLightingShaderProperty_float_5, g_BSLightingShaderProperty_float_6, &decalFade);

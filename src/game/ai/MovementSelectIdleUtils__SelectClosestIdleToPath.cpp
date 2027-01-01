@@ -132,7 +132,7 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
                     unsigned int maxBits2 = 0x7F7FFFFF;
                     float outDist = *(float*)&maxBits2;
 
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((localX * localX + localY * localY) + localZ * localZ)));
+                    float len = sqrtf((localX * localX + localY * localY) + localZ * localZ);
                     MovementUtils_ComputeSpeedForSlowDownDistance(this->deceleration, this->unk24 - len, this->unk28, &outVal1, &outDist);
 
                     float factor = 1.0f - fTweeningMaxPercentSpeedDelta_Pathfinding;

@@ -83,10 +83,10 @@ struct IMovementState : public IMovementInterface {
     SKD_METHOD bool CanStrafe();                        // sub_1411d69f0
     SKD_METHOD float DenormalizeSpeed(float scale /* src: GUESS (medium) */); // sub_1411d6ac0
     SKD_METHOD void GetTransform(void* out__p);         // sub_1411d66f0
-    SKD_METHOD float NormalizeSpeed(double speed /* src: GUESS (low) */); // sub_1411d6a50
+    SKD_METHOD float NormalizeSpeed(float speed /* src: GUESS (low) */); // sub_1411d6a50
     SKD_METHOD float NormalizeAcceleration(float scale /* src: GUESS (low) passed through to the float helper */); // sub_1411d6c10
     SKD_METHOD float NormalizeAngleAcceleration(float scale /* src: GUESS (low) */); // sub_1411d6dd0
-    static SKD_METHOD float NormalizeRotationSpeed(Actor* obj /* src: GUESS (low) */, double value /* src: GUESS (low) */); // sub_1411d6b30
+    static SKD_METHOD float NormalizeRotationSpeed(IMovementState* obj /* src: GUESS (low) */, float value /* src: GUESS (low) */); // sub_1411d6b30
 };
 
 static_assert(sizeof(IMovementState) == 0x8, "IMovementState layout");

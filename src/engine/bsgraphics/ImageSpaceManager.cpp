@@ -1,5 +1,6 @@
 // ImageSpaceManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceManager.h
+#include <math.h>
 #include "mem_context.h"
 #include "types/ImageSpaceBaseData.h"
 #include "types/BSImagespaceShader.h"
@@ -1763,7 +1764,7 @@ void ImageSpaceManager::GetDepthOfFieldParamsFromPoint(const float* pos /* src: 
     float dy = pos[1] - base->world.translate.y;  // src: GUESS (medium)
     float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
     // Scalar sqrt via SSE intrinsics; both outputs get the same value.
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
     outDist[0] = dist;
     outDist[1] = dist;
 }

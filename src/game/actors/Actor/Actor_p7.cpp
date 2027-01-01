@@ -4151,9 +4151,9 @@ bool Actor::IsEscorterBehind() {
                 (*(unsigned char*)(((char*)pkg->GetLocationCell(this, 0, 0)) + 0x40) & 1) == 0 ||
                 ((PlayerCharacter*)g_pPlayer)->parentCell == pkg->GetLocationCell(this, 0, 0)) {
                 float d1Sq = firstDeltaX * firstDeltaX + firstDeltaY * firstDeltaY + firstDeltaZ * firstDeltaZ;
-                float firstDistance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d1Sq)));
+                float firstDistance = sqrtf(d1Sq);
                 float d2Sq = secondDeltaX * secondDeltaX + secondDeltaY * secondDeltaY + secondDeltaZ * secondDeltaZ;
-                float secondDistance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d2Sq)));
+                float secondDistance = sqrtf(d2Sq);
                 if (firstDistance > secondDistance) {
                     result = true;
                 }
@@ -4669,7 +4669,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
     if (Main_iSceneIsComplex != 0) {
         if (((Struct_14069e1e0_DAT_143254a78*)pCombatManager)->combatCount <= iMaxHiPerfCombatCount_Combat || this == TESObjectREFR_pPlayerRefr || !ref1 ||
             ref1 == TESObjectREFR_pPlayerRefr) {
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+            float dist = sqrtf(dx * dx + dy * dy + dz * dz);
             if (dist > maxDist) {
                 float pt[3] = {hitX, hitY, hitZ};
                 if (PointInFrustum(pt, Main_WorldRootCamera(), kFloat_32)) {
@@ -4727,7 +4727,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
     float nz = ((float)rz * kRnd - kFloat_0p3) + (hitData->unk14 + hitData->unk14);
     float ny = ((float)ry * kRnd - kFloat_0p3) + (hitData->unk10 + hitData->unk10);
     float nx = ((float)rx * kRnd - kFloat_0p3) + (hitData->unk0C + hitData->unk0C);
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(ny * ny + nx * nx + nz * nz)));
+    float len = sqrtf(ny * ny + nx * nx + nz * nz);
     float one = kFloat_1_copy10;
     if (len > kFloat_1em6_copy2) {
         float inv = one / len;
@@ -5424,7 +5424,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
         }
 
         float av5C = static_cast<ActorValueOwner&>(*target).GetActorValue(0x5C);
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        float dist = sqrtf(distSq);
         int awarenessValue = static_cast<ActorValueOwner&>(*this).GetActorValue(0x54);
 
         resultVal = ::AiFormulas_GetActorDetectedTarget(this, target, sneakSkill, a2Skill, soundLevel, bHasLOS, bInFront, dist, finalLight, awarenessValue, isBlind, moveWeight, bAefa0, b3ccaa0, av5C, b742a0, isState1C000, vfunc718, field11C, isInterior, diffTarget, idx, outScratch0, outScratch1, outScratch2);
@@ -5478,7 +5478,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
                 int factor = isInterior ? iDetectEventLightLevelExterior : iDetectEventLightLevelInterior;
                 AIProcess* soundProcess = this->currentProcess;
                 unsigned char bEa000 = soundProcess ? AIProcess_TestByte136Flag8((char*)soundProcess) : 0;
-                float sDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sDistSq)));
+                float sDist = sqrtf(sDistSq);
                 idx = 0;
 
                 if (sub_14041d230(this, target, sneakSkill, losClear, sDist, 0, factor, isState1C000, bEa000, vfunc718, soundEvt->soundId, inCone, isInterior) > 0) {

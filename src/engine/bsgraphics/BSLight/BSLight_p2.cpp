@@ -1,6 +1,7 @@
 // BSLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLight.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSLight.cpp.
+#include <math.h>
 #include "types/NiCamera.h"
 #include "types/NiRefObject.h"
 #include "types/BSShaderProperty.h"
@@ -285,7 +286,7 @@ float BSLight::CalculateLuminance(float* worldPos /* src: GUESS (medium) */, cha
         float dy = worldPos[1] - light->world.translate.y;  // src: GUESS (low)
         float dz = worldPos[2] - light->world.translate.z;  // src: GUESS (low)
         float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (low)
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (low)
+        float dist = sqrtf(distSq);  // src: GUESS (low)
         dist = dist * (1.0f / radiusX);
         dist = dist > 0.0f ? dist : 0.0f;
         dist = dist < 1.0f ? dist : 1.0f;

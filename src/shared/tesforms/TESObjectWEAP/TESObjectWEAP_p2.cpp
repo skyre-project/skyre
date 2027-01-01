@@ -736,7 +736,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
                 aim.z = p[2];
                 Pt d = {aim.x - origin.x, aim.y - origin.y, aim.z - origin.z};  // src: GUESS (medium)
                 rotZ = NiPoint3_GetUnclampedZAngleFromVector(&d);
-                float s = d.z / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d.y * d.y + d.x * d.x + d.z * d.z)));  // src: GUESS (low)
+                float s = d.z / sqrtf(d.y * d.y + d.x * d.x + d.z * d.z);  // src: GUESS (low)
                 float a;  // src: GUESS (low)
                 if (s <= -1.0f)
                     a = -1.5707964f;

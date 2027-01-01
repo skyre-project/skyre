@@ -1,5 +1,6 @@
 // BGSProcedureActivateExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureActivateExecState.h
+#include <math.h>
 #include "mem_context.h"
 #include "types/AutoRegisterCreator.h"
 #include "types/BSHandleRefObject.h"
@@ -839,7 +840,7 @@ L_8ab:
             float dz = here[2] - t->positionZ;
             float dy = here[1] - t->positionY;
             float dx = here[0] - t->positionX;
-            dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+            dist = sqrtf(dx * dx + dy * dy + dz * dz);
         }
         if (!fE8) {
             float lim = speed * gf(kFloat_0p75);

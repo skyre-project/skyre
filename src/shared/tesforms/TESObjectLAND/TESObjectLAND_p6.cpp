@@ -1,5 +1,6 @@
 // TESObjectLAND: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectLAND.h
+#include <math.h>
 #include "mem_context.h"
 #include "types/ScrapHeap.h"
 #include "types/TESFile.h"
@@ -102,7 +103,7 @@ extern "C" void NiPoint3_Unitize(float* v);  // 1402b6540
 extern "C" float fmodf(float x, float y);
 namespace {
 inline float fsqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 }
 extern "C" char DAT_1420ceed0[];

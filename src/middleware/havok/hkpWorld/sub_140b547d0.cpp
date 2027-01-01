@@ -1,5 +1,6 @@
 // name: hkpWorld::getCinfo  // src: HAVOK_SDK (called from a matched function 0.704, 6 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpWorld::getCinfo(hkpWorldCinfo &)const)
 // sub_140b547d0: copies object state and smart pointers from a1 to a2
+#include <math.h>
 #include "types/hkpWorld.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -232,7 +233,7 @@ extern "C" void sub_140b547d0(hkpWorld* world /* src: GUESS (medium) */, Struct_
     off->damping = *(uint32_t*)&world->dynamicsStepInfo.solverInfo.damping;
     off->numSteps = *(uint32_t*)&world->dynamicsStepInfo.solverInfo.numSteps;
     off->numMicroSteps = *(uint32_t*)&world->dynamicsStepInfo.solverInfo.numMicroSteps;
-    off->maxConstraintViolation = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(world->dynamicsStepInfo.solverInfo.maxConstraintViolationSqrd)));
+    off->maxConstraintViolation = sqrtf(world->dynamicsStepInfo.solverInfo.maxConstraintViolationSqrd);
     off->forceCoherentOrdering = *(uint8_t*)&world->dynamicsStepInfo.solverInfo.forceCoherentConstraintOrderingInSolver;
     off->firstDeactivationFlag = world->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
     off->secondDeactivationFlag = world->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];

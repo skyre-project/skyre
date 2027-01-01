@@ -1,5 +1,6 @@
 // ShadowSceneNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ShadowSceneNode.h
+#include <math.h>
 #include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "ref_release.h"
@@ -1109,7 +1110,7 @@ void ShadowSceneNode::UpdateShadowLights() {
                     Vec3 maxPt = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
 
                     float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+                    float dist = sqrtf(distSq);  // src: GUESS (medium)
 
                     float minX, minY, maxX, maxY;  // src: GUESS (medium)
                     if (dist < radius + ((NiCamera*)cam)->viewFrustum.fNear) {

@@ -296,7 +296,7 @@ float* NiPathInterpolator::CalcRefFrame(unsigned int keyIdx1 /* src: GUESS (medi
                 float cx = T[2] * k[1] - T[1] * k[2];
                 float cy = T[0] * k[2] - T[2] * k[0];
                 float cz = T[1] * k[0] - T[0] * k[1];
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cx * cx + cy * cy) + cz * cz)));
+                float len = sqrtf((cx * cx + cy * cy) + cz * cz);
                 float nx = 0.0f, ny = 0.0f, nz = 0.0f;
                 if (len > 0.000001f) {
                     float inv = 1.0f / len;
@@ -514,7 +514,7 @@ float NiPathInterpolator::PathSpeed(int firstKey /* src: GUESS (low) */, int sec
         base + (unsigned int)stride * secondKey,
         slope);
     float s = (slope[1] * slope[1] + slope[0] * slope[0]) + slope[2] * slope[2];
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
+    return sqrtf(s);
 }
 
 // sub_140f66f50  name: NiPathInterpolator::ReadUInt32FromStream  // src: GUESS (confidence: medium) (reads 4 bytes via stream fn ptr at +0x10 into outValue, accumulates byte count at +8)

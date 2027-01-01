@@ -8,6 +8,7 @@
 //   collapses. On a hit *a6 (outT) / a7 (point, 3 floats) are filled and 1 is returned; with no crossing the end
 //   point of the segment (a5: parameter 1.0, point = offsets + vector at +0x30; else parameter 0, +0x24) is
 //   returned and the result is 0. When a8 >= a4 the point at a3 is returned directly (result 1).
+#include <math.h>
 #include <xmmintrin.h>
 
 extern "C" void PathCurve_EvaluateSegmentPoint(char* self, float t, float* out);  // 1411b6510
@@ -23,7 +24,7 @@ const float kTolMin = 9.999999747378752e-05f;  // 0x141abb85c
 
 inline float fmax_(float a, float b) { return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b))); }
 inline float fmin_(float a, float b) { return _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(a), _mm_set_ss(b))); }
-inline float fsqrt_(float a) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(a))); }
+inline float fsqrt_(float a) { return sqrtf(a); }
 
 // Squared distance of (x,y,z) to the capsule record `a2`.
 inline float dist2(const float* a2, float x, float y, float z) {

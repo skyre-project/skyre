@@ -1,5 +1,6 @@
 // NiPSysBoundUpdateModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysBoundUpdateModifier.h
+#include <math.h>
 #include "mem_context.h"
 #include "engine_views.h"
 #include "types/NiBound.h"
@@ -251,7 +252,7 @@ unsigned int NiPSysBoundUpdateModifier::Update(float time /* src: GUESS (medium)
             e[2] = (maxz + minz) * 0.5f;
             {
                 float dy = maxy - miny, dx = maxx - minx, dz = maxz - minz;  // src: GUESS (medium)
-                float s = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((dy * dy) + (dx * dx)) + (dz * dz))));  // src: GUESS (medium)
+                float s = sqrtf(((dy * dy) + (dx * dx)) + (dz * dz));  // src: GUESS (medium)
                 float* sliceSphere = (float*)&((Struct_NiPSysBoundUpdateModifier_skipBounds_el*)this->skipBounds)[(unsigned long long)this->updateCount];  // src: GUESS (medium)
                 sliceSphere[3] = s * 0.5f;
             }

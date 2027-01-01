@@ -263,7 +263,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 namespace {
-inline float fsqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+inline float fsqrt(float x) { return sqrtf(x); }
 inline float fmin_(float a, float b) { return (a <= b) ? a : b; }
 inline float fmax_(float a, float b) { return (a <= b) ? b : a; }
 }

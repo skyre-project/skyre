@@ -853,12 +853,14 @@ float TESRegionObject::ConvertNormalToAngle(const float* normalVec /* src: GUESS
     float z = normalVec[2];
     float y = normalVec[1];
     float sum = (y * y + x * x) + z * z;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));
+    float len = sqrtf(sum);
     if (len > 0.000001f) {
-        return acosf_a98fa((z / len) / len);
+        z /= len;
+    } else {
+        z = 0.0f;
+        len = 0.0f;
     }
-    float zero = _mm_cvtss_f32(_mm_setzero_ps());
-    return acosf_a98fa(zero / zero);
+    return acosf_a98fa(z / len);  // divides by the length again, and zero by zero for a normal without one, as the game does
 }
 
 // sub_140258700  name: TESRegionObject::GetObjectA  // src: GUESS (confidence: medium) (by vtable slot: slot 0x2 of TESRegionObjectBase; 1 of 1 other sourced functions in this slot have the name)

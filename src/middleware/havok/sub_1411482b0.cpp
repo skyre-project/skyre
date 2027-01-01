@@ -1,6 +1,7 @@
 // name: hkgpMesh::computeOffsetPoint  // src: FO4_PDB (order: between 141147d10 and 141148560; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 970, here 681)
 // sub_1411482b0: moves `point` along `direction` in Newton-like steps until its distance to the mesh is at least 0.99 * offset,
 // stores the final distance in point.w and says whether the point ended between 0.99 * offset and 4 * offset (and not inside).
+#include <math.h>
 #include <cstddef>
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -88,7 +89,7 @@ extern "C" bool sub_1411482b0(const Opaque_1411482b0_mesh* mesh /* src: GUESS (h
         normal = _mm_mul_ps(normal, SplatX(invLen));
 
         const float sign = static_cast<float>(hit.inside ? -1 : 1);
-        const float signedDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) * sign;
+        const float signedDist = sqrtf(distSq) * sign;
         const __m128 along = Splat(Dot3(dir, normal));
         const __m128 remaining = _mm_sub_ps(offsetV, Splat(signedDist));
         const __m128 step = SplatX(_mm_div_ps(SplatX(remaining), along));
@@ -102,7 +103,7 @@ extern "C" bool sub_1411482b0(const Opaque_1411482b0_mesh* mesh /* src: GUESS (h
         *point = _mm_add_ps(_mm_mul_ps(dir, step), *point);
     }
 
-    const float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(hit.distanceSq)));
+    const float dist = sqrtf(hit.distanceSq);
     point->m128_f32[3] = dist;
     if (inside || !(dist >= minDist) || dist >= maxDist)
         return false;

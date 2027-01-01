@@ -1,5 +1,6 @@
 // NiBlendTransformInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendTransformInterpolator.h
+#include <math.h>
 #include "mem_context.h"
 #include "record_of.h"
 #include "types/NiCloningProcess.h"
@@ -122,7 +123,7 @@ bool NiBlendTransformInterpolator::Update1(float time /* src: GUESS (medium) */,
                 if (*(float*)&((Struct_140f67d10_out*)out)->rotationX != negMax) {
                     NiQuaternion q = *(NiQuaternion*)((Struct_140f67d10_out*)out)->rotation;  // src: GUESS (medium)
                     float lenSq = q.w * q.w + q.x * q.x + q.y * q.y + q.z * q.z;  // src: GUESS (medium)
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+                    float len = sqrtf(lenSq);  // src: GUESS (medium)
                     float inv = 1.0f / len;  // src: GUESS (medium)
                     q.w *= inv;
                     q.x *= inv;

@@ -1,6 +1,7 @@
 // BSLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLight.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BSLight.cpp.
+#include <math.h>
 #include "types/BSMultiBoundShape.h"
 #include "types/BSMultiBound.h"
 #include "types/BSMultiBoundNode.h"
@@ -19,7 +20,7 @@
 #include "types/ShadowSceneNode.h"
 
 struct ShadowSceneNode;
-static __forceinline float sq(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static __forceinline float sq(float x) { return sqrtf(x); }
 namespace {
 // Struct_1415776b0_childRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415776b0_childRef {

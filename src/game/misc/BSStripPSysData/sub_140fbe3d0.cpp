@@ -15,7 +15,7 @@ extern "C" void NiMatrix3_MakeRotation(float* mat, float angle, const float* axi
 extern "C" void NiPoint3_Unitize(float* v);  // 1402b6540: normalise vec3 in place
 
 namespace {
-inline float Sqrt(float v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v))); }
+inline float Sqrt(float v) { return sqrtf(v); }
 
 // angle between unit vectors from their dot product: 0 for >= 1, pi for <= -1
 inline float AngleOf(float dot) {

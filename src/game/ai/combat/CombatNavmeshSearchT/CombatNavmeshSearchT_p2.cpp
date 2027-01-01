@@ -1,6 +1,7 @@
 // CombatNavmeshSearchT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatNavmeshSearchT.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatNavmeshSearchT.cpp.
+#include <math.h>
 #include "types/CombatNavmeshSearchInstances.h"
 #include "types/BSNavmesh.h"
 #include "types/NavSearchNodePage.h"
@@ -796,7 +797,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
                     float gy = ey - search->goalPolicy.goal.location.y;
                     float gz = ez - search->goalPolicy.goal.location.z;
                     float distSq = gx * gx + gy * gy + gz * gz;
-                    node->heuristic = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                    node->heuristic = sqrtf(distSq);
 
                     node->fromNavmesh = entry->srcMesh;
                     node->fromTriangle = entry->srcTri;
@@ -1049,7 +1050,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
                     float gy = ey - search->goalPolicy.goal.location.y;
                     float gz = ez - search->goalPolicy.goal.location.z;
                     float distSq = gx * gx + gy * gy + gz * gz;
-                    node->heuristic = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                    node->heuristic = sqrtf(distSq);
 
                     node->fromNavmesh = entry->srcMesh;
                     node->fromTriangle = entry->srcTri;
@@ -1525,7 +1526,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
                     float gy = ey - search->goalPolicy.goal.location.y;
                     float gz = ez - search->goalPolicy.goal.location.z;
                     float distSq = gx * gx + gy * gy + gz * gz;
-                    node->heuristic = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                    node->heuristic = sqrtf(distSq);
 
                     node->fromNavmesh = entry->srcMesh;
                     node->fromTriangle = entry->srcTri;

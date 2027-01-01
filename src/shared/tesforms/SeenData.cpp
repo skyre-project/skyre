@@ -1,5 +1,6 @@
 // SeenData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SeenData.h
+#include <math.h>
 #include "types/SeenData.h"
 #include "skd_ints.h"
 #include <windows.h>
@@ -41,7 +42,7 @@ bool SeenData::UpdateSeenData(float* aCoord /* name src: FO4_PDB */, float* aSee
                 float dy = (cellY + aSeenStart[1]) - aCoord[1];  // src: GUESS (low)
                 float dz = (cellZ + aSeenStart[2]) - aCoord[2];  // src: GUESS (low)
                 float dx = (cellX + aSeenStart[0]) - aCoord[0];  // src: GUESS (low)
-                float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));  // src: GUESS (low)
+                float dist = sqrtf((dy * dy + dx * dx) + dz * dz);  // src: GUESS (low)
                 if (dist >= fSeenDataUpdateRadius)
                     goto LABEL_10;
                 ((unsigned int*)this->seenBits)[wordIndex] = bitMask | wordValue;

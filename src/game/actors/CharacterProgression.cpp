@@ -13,6 +13,7 @@
 #include "types/BSAudioManager.h"
 #include "skd_ints.h"
 #include "singletons.h"
+#include "round_down.h"
 
 namespace {
 // Struct_14078e940_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -68,10 +69,7 @@ struct InitGuard {
 };
 
 __forceinline float fast_floor(float x) {
-    float i = (float)(int)x;
-    if (x - i < 0.0f) {
-        i -= 1.0f;
-    }
+    float i = RoundDown(x);
     return i;
 }
 }

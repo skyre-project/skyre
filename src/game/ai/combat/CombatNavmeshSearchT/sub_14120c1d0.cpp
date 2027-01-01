@@ -1,5 +1,6 @@
 // name: CombatNavmeshSearchT::RaycastNavmesh  // src: GUESS (confidence: medium) (walks triangles via edge portals, filters entries, accumulates distance, ends at hit or target)
 // sub_14120c1d0: navmesh raycast / step traversal across triangle edges and portals
+#include <math.h>
 #include "types/CombatNavmeshSearchT.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -215,7 +216,7 @@ extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* c
                 float dx = hitPos.x - filter->refPos.x;
                 float dy = hitPos.y - filter->refPos.y;
                 float dz = hitPos.z - filter->refPos.z;
-                float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));
+                float dist = sqrtf(dy * dy + dx * dx + dz * dz);
                 float weight = oldState ? filter->mult : 1.0f;
                 filter->state = newState;
                 filter->accumDist = weight * dist + filter->accumDist;

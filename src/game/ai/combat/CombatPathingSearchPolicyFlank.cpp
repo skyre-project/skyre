@@ -283,7 +283,7 @@ __forceinline float fsel_min(float a, float b) {
 }
 
 __forceinline float fsqrt_inline(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 
 __forceinline float fabs_inline(float x, __m128 mask) {
@@ -1125,7 +1125,7 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
         float dz = pathData->startZ - goalZ;
 
         float lenSq = (dy * dy + dx * dx) + dz * dz;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+        float len = sqrtf(lenSq);
 
         if (len > kFloat_1em6_copy2) {
             float inv = kFloat_1_copy10 / len;

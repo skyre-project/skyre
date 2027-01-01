@@ -1,6 +1,7 @@
 // name: hkpRigidBody::updateCachedShapeInfo  // src: HAVOK_SDK (declared in hkpRigidBody.h; the shape's extent and the radius round the centre of mass)
 // sub_140b4d4a0 -- query a pair of corner vectors from obj (vtbl[7](obj, &tbl, 0, out2)), store their difference to `out`, and set
 // self->+0x210 = sqrt(max(|hi-c|^2, |lo-c|^2)) with c at self+0x1f0.
+#include <math.h>
 #include "types/hkpShape.h"
 #include "types/hkpEntity.h"
 #include <xmmintrin.h>
@@ -29,5 +30,5 @@ extern "C" void sub_140b4d4a0(hkpEntity* self, hkpShape* obj, float* out) {
     float f1 = _mm_cvtss_f32(_mm_shuffle_ps(hi, hi, 0xaa)) + (_mm_cvtss_f32(_mm_shuffle_ps(hi, hi, 0x55)) + _mm_cvtss_f32(hi));
     float f2 = _mm_cvtss_f32(_mm_shuffle_ps(lo, lo, 0xaa)) + (_mm_cvtss_f32(_mm_shuffle_ps(lo, lo, 0x55)) + _mm_cvtss_f32(lo));
     if (f2 <= f1) f2 = f1;
-    self->motion.motionState.objectRadius = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(f2)));
+    self->motion.motionState.objectRadius = sqrtf(f2);
 }

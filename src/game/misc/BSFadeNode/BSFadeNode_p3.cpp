@@ -260,7 +260,7 @@ char BSFadeNode::CheckFadeRadius(float* camera /* src: GUESS (low) (shape only: 
             float threshold = camScale / fadeMult;  // src: GUESS (low)
             float fadeEnd = g_BSFadeNode_float_3 * this->farDistSqr;  // src: GUESS (low)
             float fadeStart = g_BSFadeNode_float_3 * this->fadeNodeMinNearDistance;  // src: GUESS (low)
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium)
+            float dist = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium)
             float scaledDist = (dist > 0.0f ? dist : 0.0f) * threshold;  // src: GUESS (low)
             if (scaledDist > fadeEnd || (scaledDist > fadeStart && (1.0f - (scaledDist - fadeStart) / (fadeEnd - fadeStart)) < BSFadeNode_fFadeOutAlphaThreshold)) {
                 return 0;

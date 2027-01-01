@@ -63,6 +63,7 @@
 #include "types/Struct_1401d3420.h"
 #include "types/LOADED_CELL_DATA.h"
 #include "array_element.h"
+#include "round_down.h"
 
 namespace {
 // Struct_p_a0_28: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1364,25 +1365,17 @@ bool TESObjectCELL::LineSegmentIntersectsCell(float* aStartPt /* name src: FO4_P
     }
 
     // Endpoint A: floor to tile index and compare against the cell
-    tile_a_x = (float)(int)*aStartPt;
-    if ((float)(*aStartPt - tile_a_x) < 0.0f)
-        tile_a_x = tile_a_x - 1.0f;
+    tile_a_x = RoundDown(*aStartPt);
     if (((int)tile_a_x >> 0xC) == cell_x) {
-        tile_a_y = (float)(int)aStartPt[1];
-        if ((float)(aStartPt[1] - tile_a_y) < 0.0f)
-            tile_a_y = tile_a_y - 1.0f;
+        tile_a_y = RoundDown(aStartPt[1]);
         if (((int)tile_a_y >> 0xC) == cell_y)
             return true;
     }
 
     // Endpoint B: same test
-    tile_b_x = (float)(int)*aEndPt;
-    if ((float)(*aEndPt - tile_b_x) < 0.0f)
-        tile_b_x = tile_b_x - 1.0f;
+    tile_b_x = RoundDown(*aEndPt);
     if (((int)tile_b_x >> 0xC) == cell_x) {
-        tile_b_y = (float)(int)aEndPt[1];
-        if ((float)(aEndPt[1] - tile_b_y) < 0.0f)
-            tile_b_y = tile_b_y - 1.0f;
+        tile_b_y = RoundDown(aEndPt[1]);
         if (((int)tile_b_y >> 0xC) == cell_y)
             return true;
     }
@@ -1442,7 +1435,7 @@ float TESObjectCELL::GetDistanceFromPoint(float* point /* src: GUESS (high) */) 
         if (y < miny) {
             dy = y - miny;
             dx = x - minx;
-            return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));
+            return sqrtf(dy * dy + dx * dx);
         }
         return minx - x;
     }
@@ -1454,7 +1447,7 @@ float TESObjectCELL::GetDistanceFromPoint(float* point /* src: GUESS (high) */) 
         if (y < miny) {
             dy = y - miny;
             dx = x - maxx;
-            return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));
+            return sqrtf(dy * dy + dx * dx);
         }
         return minx - x;
     }
@@ -1463,7 +1456,7 @@ float TESObjectCELL::GetDistanceFromPoint(float* point /* src: GUESS (high) */) 
     return 0.0f;
 corner_hi:
     dy = y - maxy;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));
+    return sqrtf(dy * dy + dx * dx);
 }
 
 // sub_1402c4a60  name: TESObjectCELL::IsDefault  // src: FO4_PDB (order: between 1402c45b0 and 1402c4b80; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 272, here 268)
@@ -1869,14 +1862,10 @@ unsigned int TESObjectCELL::GetSeenValue(float* pos /* src: GUESS (high) */) {
     if (!ws)
         return count;
 
-    float fx = (float)(int)pos[0];
-    if (pos[0] - fx < 0.0f)
-        fx -= 1.0f;
+    float fx = RoundDown(pos[0]);
     int cx = (int)fx >> 12;
 
-    float fy = (float)(int)pos[1];
-    if (pos[1] - fy < 0.0f)
-        fy -= 1.0f;
+    float fy = RoundDown(pos[1]);
     int cy = (int)fy >> 12;
 
     unsigned int qx = 0;
@@ -2435,15 +2424,11 @@ unsigned int TESObjectCELL::AssignPersistentRefsToCellsInWorld(char**** ctx /* s
                 char*** ctxRef = *ctx;  // src: GUESS (low) indirection into the context
                 if (refObj) {
                     float posX = refObj->posX;  // src: GUESS (medium) world position X
-                    float floorX = (float)(int)posX;  // src: GUESS (medium) truncated X
-                    if (posX - floorX < 0.0f)
-                        floorX -= 1.0f;  // floor for negative values
+                    float floorX = RoundDown(posX);  // src: GUESS (medium) truncated X
                     int cellX = (int)floorX >> 12;  // src: GUESS (medium) grid cell X
 
                     float posY = refObj->posY;  // src: GUESS (medium) world position Y
-                    float floorY = (float)(int)posY;  // src: GUESS (medium) truncated Y
-                    if (posY - floorY < 0.0f)
-                        floorY -= 1.0f;  // floor for negative values
+                    float floorY = RoundDown(posY);  // src: GUESS (medium) truncated Y
                     unsigned short cellY = (int)floorY >> 12;  // src: GUESS (medium) grid cell Y
 
                     TESObjectCELL* handle = ((TESObjectCELL * (*)(TESWorldSpace * self, int hi, unsigned short lo)) TESForm_LookupFormByID)((TESWorldSpace*)**ctxRef, cellX, cellY);  // src: GUESS (low) grid lookup result

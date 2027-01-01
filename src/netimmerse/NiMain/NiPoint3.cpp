@@ -1,5 +1,6 @@
 // NiPoint3: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPoint3.h
+#include <math.h>
 #include "types/NiPoint3.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
@@ -17,7 +18,7 @@ extern "C" long long crt_NiMalloc(long long size);
 namespace {
 __forceinline unsigned SqrtMant(unsigned bits) {
     float f = *(float*)&bits;
-    float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(f)));
+    float r = sqrtf(f);
     return *(unsigned*)&r & 0x7fffff;
 }
 }

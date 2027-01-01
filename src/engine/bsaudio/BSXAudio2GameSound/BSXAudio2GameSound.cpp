@@ -724,7 +724,7 @@ struct Point {
 };
 __forceinline Point operator-(const Point& a, const Point& b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
 __forceinline float Dot(const Point& a, const Point& b) { return a.y * b.y + a.x * b.x + a.z * b.z; }
-__forceinline float Length(const Point& v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(Dot(v, v)))); }
+__forceinline float Length(const Point& v) { return sqrtf(Dot(v, v)); }
 
 __forceinline Point NearestOnBeam(const Point& start, const Point& end, const Point& listener) {
     const Point beam = end - start;
@@ -914,7 +914,7 @@ long long BSXAudio2GameSound::SetEmitterPositionImpl(float* position /* src: GUE
     float dz = position[2] - point[2];
     float dx = position[0] - point[0];
     float sum = dy * dy + dx * dx + dz * dz;
-    this->listenerDistance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));
+    this->listenerDistance = sqrtf(sum);
     unsigned flagBits = this->flags;  // src: GUESS (medium)
     long long shiftedFlags = flagBits >> 20;  // src: GUESS (low)
     if ((flagBits & 0x100000) == 0) {

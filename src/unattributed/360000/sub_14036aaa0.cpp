@@ -1,4 +1,5 @@
 // name: Sqrt_Execute  // src: EXE (script command table entry 142089350 "Sqrt": its execute function)
+#include <math.h>
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -16,6 +17,6 @@ extern "C" char sub_14036aaa0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
     char parsed = Script_ParseParameters(self, (char*)data, off, unk3, unk4, script, ctx, components);  // src: GUESS (low)
     if (!parsed)
         return parsed;  // src: GUESS (low)
-    *outLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(components[0])));
+    *outLength = sqrtf(components[0]);
     return 1;
 }

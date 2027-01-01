@@ -1,6 +1,7 @@
 // MovementAgentPathFollowerFlight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAgentPathFollowerFlight.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MovementAgentPathFollowerFlight.cpp.
+#include <math.h>
 #include "types/IMovementState.h"
 #include "types/BSPathingRequest.h"
 #include "polymorphic_object.h"
@@ -181,7 +182,7 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
                     float dy = prev[1] - cy;  // src: GUESS (medium)
                     float dx = prev[0] - cx;  // src: GUESS (medium)
                     float distSq = (dx * dx + dy * dy) + (dz * dz);  // src: GUESS (medium)
-                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+                    float dist = sqrtf(distSq);  // src: GUESS (medium)
                     self->approximateSolutionDistance = dist + self->approximateSolutionDistance;
 
                     bool match;  // src: GUESS (medium)

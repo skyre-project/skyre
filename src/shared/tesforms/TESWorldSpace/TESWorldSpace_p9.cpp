@@ -17,6 +17,7 @@
 #include "hash_map.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "round_down.h"
 struct ShadowSceneNode;
 
 // Opaque_1403130e0_dummy: an object the code only passes on; src: SHAPE (class not known)
@@ -240,14 +241,10 @@ bool TESWorldSpace::GetMaxHeightAtPoint(float* center /* src: GUESS (medium) */,
         do {
             if (curX <= maxX) {
                 do {
-                    float fx = (float)(int)curX;  // src: GUESS (low)
-                    if (curX - fx < 0.0f)
-                        fx -= 1.0f;
+                    float fx = RoundDown(curX);  // src: GUESS (low)
                     int cellX = (int)fx >> 12;  // src: GUESS (medium)
 
-                    float fy = (float)(int)curY;  // src: GUESS (low)
-                    if (curY - fy < 0.0f)
-                        fy -= 1.0f;
+                    float fy = RoundDown(curY);  // src: GUESS (low)
                     int cellY = (int)fy >> 12;  // src: GUESS (medium)
 
                     TESObjectCELL* cell = (TESObjectCELL*)this->LookupFormByID(cellX, cellY);  // src: GUESS (medium)

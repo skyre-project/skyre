@@ -1,5 +1,6 @@
 // MovementHandlerAgentAngleGain: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentAngleGain.h
+#include <math.h>
 #include "types/Struct_14122b6a0.h"
 #include "types/NiPoint3.h"
 #include "types/IMovementState.h"
@@ -145,7 +146,7 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
     float x = r[1];  // src: GUESS (medium)
     float y = r[2];  // src: GUESS (medium)
     float z = r[3];  // src: GUESS (medium)
-    float inv = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + w * w + y * y + z * z)));  // src: GUESS (medium)
+    float inv = 1.0f / sqrtf(x * x + w * w + y * y + z * z);  // src: GUESS (medium)
     x *= inv;
     y *= inv;
     w *= inv;

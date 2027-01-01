@@ -1,5 +1,6 @@
 // FlameProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FlameProjectile.h
+#include <math.h>
 #include "types/FixedStrings.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
@@ -512,7 +513,7 @@ char FlameProjectile::RunTargetPick() {
             float vy = ray[1] * invScale;
             float vz = ray[2] * invScale;
             float lenSq = vy * vy + vx * vx + vz * vz;
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq))) * out->hitFraction;
+            float dist = sqrtf(lenSq) * out->hitFraction;
             minDist = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(dist), _mm_set_ss(minDist)));
         }
     }

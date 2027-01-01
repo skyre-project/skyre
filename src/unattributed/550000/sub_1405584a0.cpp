@@ -1,5 +1,6 @@
 // name: ShakeCamera  // src: COMMONLIB (CommonLibSSE-po3)
 // Refcount-guarded distance/strength update of two global floats; releases ref and may call vtable+8 on last ref.
+#include <math.h>
 #include "types/NiRefObject.h"
 #include "types/BSSceneGraph.h"
 #include <intrin.h>
@@ -53,7 +54,7 @@ extern "C" unsigned long long sub_1405584a0(float intensity /* src: GUESS (low) 
                 float dy = target->worldY - origin[1];  // src: GUESS (low) y offset to origin
                 float dx = target->worldX - origin[0];  // src: GUESS (low) x offset to origin
                 float distSq = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (medium) squared distance
-                float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium) distance
+                float dist = sqrtf(distSq);  // src: GUESS (medium) distance
                 float scaledNear = fCameraShakeDistFadeStart * intensity;  // src: GUESS (low) near-range scale
                 float minDist = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(scaledNear), _mm_set_ss(fCameraShakeDistMin)));  // src: GUESS (low) clamped near radius
                 float falloffRange = fCameraShakeDistFadeDelta * intensity;  // src: GUESS (low) falloff width

@@ -398,7 +398,7 @@ float BSPathingSolution::ComputeDetailedPathLength() {
             float dy = F_(float, vertices, i * 0x48 + 4) - F_(float, vertices, (i - 1) * 0x48 + 4);
             float dz = F_(float, vertices, i * 0x48 + 8) - F_(float, vertices, (i - 1) * 0x48 + 8);
             float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium) (squared segment length)
-            length += _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+            length += sqrtf(distSq);
         }
     }
     return length;  // src: GUESS (low)

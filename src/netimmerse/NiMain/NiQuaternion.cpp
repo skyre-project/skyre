@@ -13,7 +13,7 @@
 #include <emmintrin.h>
 #include "global_names.h"  // global names
 extern "C" const int DAT_1420cf028[3];
-static __forceinline float sqrtf_(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static __forceinline float sqrtf_(float x) { return sqrtf(x); }
 extern "C" __m128 sincosf_a8050(float s);
 extern "C" float DAT_141b5be14;
 // sub_140ef8d30: NiQuaternion_140ef8d30 conjugate (w, -x, -y, -z)
@@ -128,7 +128,7 @@ void NiQuaternion::Slerp(float t /* src: GUESS (medium) */, float* qFrom /* src:
     dst[2] = z;
     float w = (float)((float)(qTo[3] - qFrom[3]) * weight) + qFrom[3];  // src: GUESS (medium)
     float lenSq = (float)((float)((float)(x * x) + (float)(y * y)) + (float)(z * z)) + (float)(w * w);  // src: GUESS (medium)
-    float invLen = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+    float invLen = 1.0f / sqrtf(lenSq);  // src: GUESS (medium)
     __m128 shifted = _mm_shuffle_ps(*out, *out, 0x93);  // src: GUESS (low)
     shifted = _mm_move_ss(shifted, _mm_set_ss(w));
     *out = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(invLen), _mm_set_ss(invLen), 0),
@@ -206,7 +206,7 @@ void NiQuaternion::Squad(float t /* src: GUESS (medium) */, float* startTangent 
 void NiQuaternion::ToAngleAxis(float* angle /* name src: FO4_PDB */, float* axis /* name src: FO4_PDB */) {
     SKD_FN(140ef9020);
     float* quat /* src: GUESS (high) */ = (float*)this;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((quat[1] * quat[1] + quat[2] * quat[2]) + quat[3] * quat[3])));  // src: GUESS (medium)
+    float len = sqrtf((quat[1] * quat[1] + quat[2] * quat[2]) + quat[3] * quat[3]);  // src: GUESS (medium)
     if (len >= 0.001f) {
         float w = quat[0];  // src: GUESS (medium)
         float acosW;  // src: GUESS (medium)
@@ -319,7 +319,7 @@ char* NiQuaternion::Exp(char* q /* src: GUESS (high) */, const float* v /* src: 
     float z = v[3];  // src: GUESS (high)
     float y = v[2];  // src: GUESS (high)
     float x = v[1];  // src: GUESS (high)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));  // src: GUESS (high)
+    float len = sqrtf(x * x + y * y + z * z);  // src: GUESS (high)
     __m128 sincos = sincosf_a8050(len);  // src: GUESS (medium)
     float s = _mm_cvtss_f32(sincos);  // src: GUESS (medium)
     float c = _mm_cvtss_f32(_mm_shuffle_ps(sincos, sincos, 1));  // src: GUESS (medium)

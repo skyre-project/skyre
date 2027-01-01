@@ -1,6 +1,7 @@
 // ShadowSceneNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ShadowSceneNode.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ShadowSceneNode.cpp.
+#include <math.h>
 #include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
@@ -340,7 +341,7 @@ extern "C" char DAT_14331c460[];
 extern "C" char DAT_1433d4110[];
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
-inline float Sqrt(float v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v))); }
+inline float Sqrt(float v) { return sqrtf(v); }
 inline float Max(float a, float b) { return a > b ? a : b; }
 inline float Min(float a, float b) { return a < b ? a : b; }
 }

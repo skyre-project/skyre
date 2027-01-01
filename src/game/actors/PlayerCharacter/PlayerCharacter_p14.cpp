@@ -208,7 +208,7 @@ void PlayerCharacter::UpdateMagnetism(float delta /* src: GUESS (medium) */, voi
                         float dy = this->data.location.y - target->data.location.y;
                         float dx = this->data.location.x - target->data.location.x;
                         float distSq = (dx * dx + dy * dy) + dz * dz;
-                        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                        float dist = sqrtf(distSq);
                         float falloff = 1.0f - (dist / fMagnetismStrafeMaxDistance_Combat);
                         if (falloff > 0.0f)
                             headingAdjust = (((angleFactor - strafeFactor) * strafeMult) * delta) * falloff;

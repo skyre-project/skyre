@@ -1,5 +1,6 @@
 // BSDistantTreeShader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDistantTreeShader.h
+#include <math.h>
 #include "d3d11_slots.h"
 #include "bs_shader_program.h"
 #include "types/NiDirectionalLight.h"
@@ -142,7 +143,7 @@ __forceinline void SetFog(const renderstate::VertexShader& shader, const BSFogPr
 __forceinline void SetSunlight(const renderstate::VertexShader& vertexShader, const renderstate::PixelShader& pixelShader, const NiDirectionalLight& sun) {
     const float kAlmostZero = 0.000001f;
     const clib::NiPoint3 direction = sun.worldDir;
-    const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((direction.y * direction.y + direction.x * direction.x) + direction.z * direction.z)));
+    const float length = sqrtf((direction.y * direction.y + direction.x * direction.x) + direction.z * direction.z);
     clib::NiPoint3 unit = {0.0f, 0.0f, 0.0f};
     if (!(length <= kAlmostZero)) {
         const float scale = 1.0f / length;

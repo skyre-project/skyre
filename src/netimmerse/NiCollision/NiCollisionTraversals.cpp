@@ -1,5 +1,6 @@
 // NiCollisionTraversals: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiCollisionTraversals.h
+#include <math.h>
 #include "types/NiCollisionTraversals.h"
 #include "polymorphic_object.h"
 #include "types/NiAVObject.h"
@@ -158,7 +159,7 @@ extern "C" char DAT_14331dc90;
 extern "C" void* DAT_14331d7c0;
 namespace {
 __forceinline bool bit(unsigned v, int n) { return (unsigned char)(v >> n) & 1; }
-__forceinline float rsqrt_(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float rsqrt_(float x) { return sqrtf(x); }
 }
 using nicollide::Side;
 extern "C" int NiCollisionTraversals_TestCollisions_20ec0(float time, Side* first, Side* second, bool* hit);  // 140f20ec0
@@ -966,7 +967,7 @@ char NiCollisionTraversals::FindIntersectionsTriBasedGeom(float* origin /* src: 
             float* out = (float*)NiPick_Results_AddNew(ctx, obj);  // src: GUESS (low)
             float distSq = (dx * dx) + (dy * dy);  // src: GUESS (medium)
             distSq = distSq + (dz * dz);
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+            float dist = sqrtf(distSq);  // src: GUESS (medium)
             out[8] = dist;
             if (ctx->intersectType == 1) {
                 float px = (dist * dir[0]) + origin[0];  // src: GUESS (low)

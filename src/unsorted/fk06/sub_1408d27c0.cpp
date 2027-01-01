@@ -1,5 +1,6 @@
 // name: CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>::GetNodeConnections  // src: LE_MAP (?GetNodeConnections@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindCover@@VCombatPathingSearchPolicyStandard@@@@MAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AAV?$BSTSmallArray@PAV?$AStarNode@UBSFastNavmeshT..., matched by vtable slot 0x1 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindCover@@VCombatPathingSearchPolicyStandard@@)
 // sub_1408d27c0: navmesh pathfinding triangle neighbor expansion and A* node insertion
+#include <math.h>
 #include "types/NiAVObject.h"
 #include "types/BSNavmesh.h"
 #include "types/NavSearchNodePage.h"
@@ -490,11 +491,11 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
                     float distSq = gdx * gdx + gdy * gdy + gdz * gdz;
                     float minR = goal[9];
                     if (distSq < minR * minR) {
-                        hCost = minR - _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                        hCost = minR - sqrtf(distSq);
                     } else {
                         float maxR = goal[10];
                         if (distSq > maxR * maxR) {
-                            hCost = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) - maxR;
+                            hCost = sqrtf(distSq) - maxR;
                         }
                     }
                     node->hCost = hCost;

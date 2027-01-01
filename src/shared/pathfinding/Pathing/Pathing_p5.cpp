@@ -839,7 +839,7 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
                                                 float orthoX = (ey * nz) - (ez * ny);
 
                                                 float lenSq = (orthoX * orthoX) + (orthoY * orthoY);
-                                                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+                                                float len = sqrtf(lenSq);
                                                 if (!(len > kFloat_1em6_copy2)) {
                                                     orthoX = 0.0f;
                                                     orthoY = 0.0f;

@@ -169,7 +169,7 @@ bool CombatTargetMapUtilities::ReserveCurrentLocation(TESObjectREFR* self, TESOb
     d[0] = actor->data.location.x - target->data.location.x;
     d[1] = actor->data.location.y - target->data.location.y;
     d[2] = actor->data.location.z - target->data.location.z;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d[0] * d[0] + d[1] * d[1] + d[2] * d[2])));  // src: GUESS (medium)
+    float dist = sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);  // src: GUESS (medium)
     float radiusMult = fCombatTargetLocationRadiusSizeMult;  // src: GUESS (low)
     float boundRadius = ((Actor*)actor)->GetBoundRadius();  // Actor::GetBoundRadius
     float radiusWidth = boundRadius * 2.0f * radiusMult;  // src: GUESS (low)

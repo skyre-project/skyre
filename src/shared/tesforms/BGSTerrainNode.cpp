@@ -774,7 +774,7 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
         float dy = (y + half) - y;  // src: GUESS (low)
         float dx = (x + half) - x;  // src: GUESS (low)
         float distSq = dx * dx + dy * dy;  // src: GUESS (low)
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (low)
+        float dist = sqrtf(distSq);  // src: GUESS (low)
         float distScaled = g_BGSTerrainNode_float_3 * dist;  // src: GUESS (low)
         float thresh = BGSTerrainNode_GetRangeSq((Struct_140517800*)this, aViewPosition);  // src: GUESS (low)
         needsUpdate = (distScaled * distScaled) > thresh;

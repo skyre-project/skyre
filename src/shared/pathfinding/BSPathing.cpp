@@ -912,7 +912,7 @@ struct TempPoint {
 };
 
 __forceinline float Sqrt32(float v) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v)));
+    return sqrtf(v);
 }
 
 }
@@ -1418,7 +1418,7 @@ bool BSPathing::CheckLineOfSightRadius(float* ptA /* src: GUESS (medium) */, flo
         float cx = (dy * g_BSCubeMapCamera_SetFace_float_8) - (dz * g_BSCubeMapCamera_SetFace_float_7);  // src: GUESS (low)
 
         float lenSq = (cx * cx) + (cy * cy) + (cz * cz);  // src: GUESS (medium)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+        float len = sqrtf(lenSq);  // src: GUESS (medium)
 
         if (len > kFloat_1em6_copy2) {
             float invLen = kFloat_1_copy10 / len;  // src: GUESS (medium)
@@ -2582,7 +2582,7 @@ bool BSPathing::BuildStraightPath(float* startPos /* src: GUESS (medium) */, flo
         float dx = endPos.x - startX;
 
         float lenSq = (dx * dx + dy * dy) + dz * dz;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+        float len = sqrtf(lenSq);
 
         Vec3 dir;
         if (len > kFloat_1em6_copy2) {
@@ -2662,7 +2662,7 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t
     float vz = out2.z - out1.z;
 
     float len_sq = (vy * vy + vx * vx) + vz * vz;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len_sq)));
+    float len = sqrtf(len_sq);
 
     float dx, dy, dz;
     if (len > 0.000001f) {

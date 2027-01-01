@@ -1,5 +1,6 @@
 // NiPSysDragFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysDragFieldModifier.h
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
@@ -327,7 +328,7 @@ bool NiPSysDragFieldModifier::Update(float fTime, NiPSysData* pData__p2, void* p
                     float dy = positions[i].y - cy;
                     float dz = positions[i].z - cz;
                     float distSq = dy * dy + dx * dx + dz * dz;
-                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                    float dist = sqrtf(distSq);
                     if (!self->useMaxDistance || dist <= self->maxDistance) {
                         float dirFactor = 1.0f;
                         if (self->useDirection) {

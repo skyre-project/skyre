@@ -1,10 +1,11 @@
 // NiCamera: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiCamera.h
+#include <math.h>
 #include "types/NiCamera.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct ShadowSceneNode;
-static inline float sqrt_ss(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float sqrt_ss(float x) { return sqrtf(x); }
 extern "C" bool ShadowSceneNode_ComputeAverageLightPos(ShadowSceneNode* world, void* pos, void* dir, void* out);  // 141511070
 extern "C" unsigned int sub_1415550b0(void* a);
 extern "C" ShadowSceneNode* DAT_1420d68b0;

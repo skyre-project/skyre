@@ -448,7 +448,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
             }
 
             float rad = AiFormulas_GetFollowRadiusFudgeForMultipleFollowers(actor, (char*)ta);
-            float sd = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist)));  // xmm12, rbp-0x70
+            float sd = sqrtf(dist);  // xmm12, rbp-0x70
             float inner = rad + this->followRadiusMin;  // xmm9
             float outer = rad + this->followRadiusMax;  // xmm14, rbp+0x78
             float near7 = (sd - inner) * 0.5f;  // xmm7

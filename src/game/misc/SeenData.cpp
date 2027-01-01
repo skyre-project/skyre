@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "round_down.h"
 
 struct BGSSaveGameBuffer;
 
@@ -24,10 +25,7 @@ extern "C" char DAT_141b5be28[];
 extern "C" char DAT_143242648[];
 namespace {
 __forceinline float FastFloor(float x) {
-    float i = (float)(int)x;
-    if (x - i < 0.0f) {
-        i -= 1.0f;
-    }
+    float i = RoundDown(x);
     return i;
 }
 }

@@ -4,6 +4,7 @@
 // from the target's forward) and horizontal distance from the builder start. The entry is the sample with the
 // smallest heading change (start near the orbit) or the nearest sample beyond 3 steps (start far away); the
 // orbit runs in the turn's direction. Always returns true.
+#include <math.h>
 #include "types/BSPathingLocation.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
@@ -214,7 +215,7 @@ struct alignas(8) LocInfo {
 
 const float kNegMax = -3.402823466e+38F;
 
-inline float Sqrt(float v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v))); }
+inline float Sqrt(float v) { return sqrtf(v); }
 inline float Abs(float v) { return _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(v), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff)))); }
 
 template <class T>

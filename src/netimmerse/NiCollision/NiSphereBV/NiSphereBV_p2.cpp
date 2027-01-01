@@ -1,6 +1,7 @@
 // NiSphereBV: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSphereBV.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiSphereBV.cpp.
+#include <math.h>
 #include "types/NiSphereBV.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -10,7 +11,7 @@ extern "C" const float DAT_141829400;
 extern "C" const float DAT_141829404;
 extern "C" const float DAT_141b5be14;
 extern "C" float DAT_1420ced48[3];
-static inline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float Sqrt(float x) { return sqrtf(x); }
 
 // sub_140f3c5d0  name: NiSphereBV::SphereSphereFindIntersect  // src: FO4_PDB (order: between 140f3c440 and 140f3d240; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 1412, here 1450)
 // locals: src: GUESS (confidence: medium) (named from their use)

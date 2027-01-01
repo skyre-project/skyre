@@ -826,7 +826,7 @@ char* UI3DSceneManager::UpdateShadowLights(float* cam /* src: GUESS (medium) */)
                 *(uint32_t*)&maxPt.z = 0;
 
                 float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-                float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+                float dist = sqrtf(distSq);  // src: GUESS (medium)
 
                 float minX;  // src: GUESS (medium)
                 float minY;  // src: GUESS (medium)

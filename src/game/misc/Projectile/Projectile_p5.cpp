@@ -1019,7 +1019,7 @@ void Projectile::Move(const float* from /* src: GUESS (high) */, const float* to
     float dz = to[2] - from[2];  // src: GUESS (medium) -- segment delta
     float dy = to[1] - from[1];  // src: GUESS (medium) -- segment delta
     float dx = to[0] - from[0];  // src: GUESS (medium) -- segment delta
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium) -- travel distance
+    float len = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium) -- travel distance
     if (len > 1e-06f) {
         float invLen = 1.0f / len;  // src: GUESS (medium) -- normalizes the travel direction
         this->velocity.x = dx * invLen;
@@ -1376,7 +1376,7 @@ void Projectile::AimAtPoint(float* tgt /* src: GUESS (medium) target position xy
     float dx = tgt[0] - self->data.location.x;  // src: GUESS (medium) offset to target
     float dy = tgt[1] - self->data.location.y;  // src: GUESS (medium) offset to target
     float dz = tgt[2] - self->data.location.z;  // src: GUESS (medium) offset to target
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));  // src: GUESS (medium) offset length
+    float len = sqrtf(dy * dy + dx * dx + dz * dz);  // src: GUESS (medium) offset length
     float n[3];  // src: GUESS (high) normalised direction
     if (len > 0.000001f) {
         float inv = 1.0f / len;  // src: GUESS (high) reciprocal of length

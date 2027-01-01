@@ -161,6 +161,7 @@ struct TESObjectREFR;
 #include "array_add_item.h"
 #include "global_names.h"  // global names
 #include "second_base.h"
+#include "round_down.h"
 
 namespace {
 // Struct_RefRelease_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -6391,9 +6392,7 @@ __forceinline bool IsLoaded(TESObjectCELL* cell, bool isAttachedOnly) {
 }
 
 __forceinline int CellCoordinate(float position) {
-    float whole = (float)(int)position;
-    if (position - whole < 0.0f)
-        whole -= 1.0f;
+    float whole = RoundDown(position);
     return (int)whole >> 12;  // a cell is 4096 units wide
 }
 

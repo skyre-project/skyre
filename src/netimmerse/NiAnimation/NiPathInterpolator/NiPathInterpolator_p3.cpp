@@ -1,6 +1,7 @@
 // NiPathInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPathInterpolator.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NiPathInterpolator.cpp.
+#include <math.h>
 #include "types/NiPosData.h"
 #include "types/NiPathInterpolator.h"
 #include <intrin.h>
@@ -35,7 +36,7 @@ float NiPathInterpolator::PathLength(int startIndex /* src: GUESS (low) */, int 
         delta[2] = 0.0f;
         g_NiPathInterpolator_GetPercentLoc_pSampleFn[keyFormat](t, basePtr + (uint32_t)(stride * startIndex), basePtr + (uint32_t)(stride * endIndex), delta);
         float lenSq = (delta[1] * delta[1] + delta[0] * delta[0]) + delta[2] * delta[2];  // src: GUESS (medium)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium) sample length
+        float len = sqrtf(lenSq);  // src: GUESS (medium) sample length
         acc += len * g_NiPathInterpolator_PathLength_data_2[i];
     }
     return acc * span;

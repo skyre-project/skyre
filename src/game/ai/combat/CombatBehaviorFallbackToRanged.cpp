@@ -1,5 +1,6 @@
 // CombatBehaviorFallbackToRanged: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFallbackToRanged.h
+#include <math.h>
 #include "types/CombatBehaviorFallbackToRanged.h"
 #include "types/Struct_140882580.h"
 #include "types/TESObjectREFR.h"
@@ -212,7 +213,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
             float dx = subject->data.location.x - target->data.location.x;
 
             float lenSq = (dx * dx + dy * dy) + dz * dz;
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+            float len = sqrtf(lenSq);
 
             float nx, ny, nz;
             if (len > kFloat_1em6_copy2) {

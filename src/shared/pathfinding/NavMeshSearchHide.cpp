@@ -1,5 +1,6 @@
 // NavMeshSearchHide: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshSearchHide.h
+#include <math.h>
 #include "types/BSNavmesh.h"
 #include "types/PathingRequestHide.h"
 #include "types/CombatNavmeshSearchCandidate.h"
@@ -236,7 +237,7 @@ bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
     pos[1] = y;
 
     float dist2 = dy * dy + dx * dx;  // src: GUESS (medium) squared 2D distance
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist2)));  // src: GUESS (medium) 2D distance to reference point
+    float dist = sqrtf(dist2);  // src: GUESS (medium) 2D distance to reference point
     if (dist < ctx->minHideDistance)
         return false;
 
@@ -331,7 +332,7 @@ bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathRes
     float dy = cy - hidePt[1];  // src: GUESS (medium) offset to hide point
     float dz = cz - hidePt[2];  // src: GUESS (medium) offset to hide point
     float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium) squared distance
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium) distance
+    float dist = sqrtf(distSq);  // src: GUESS (medium) distance
     float rem = weight - dist;  // src: GUESS (medium) remaining weight
     if (rem <= weight) {
         weight = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(rem), _mm_set_ss(zero)));

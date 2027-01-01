@@ -1,6 +1,7 @@
 // name: hkpSphereSphereAgent::staticGetClosestPoints  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.286; declared static void hkpSphereSphereAgent::staticGetClosestPoints(hkpCdBody const &,hkpCdBody const &,hkpCollisionInput const &,hkpCdPointCollector &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c817c0: TtSphereSphere TLS-timed sphere-sphere contact; emits contact via a4->vfunc[1].
+#include <math.h>
 #include "types/hkpCdPointCollector.h"
 #include "types/hkpCollisionInput.h"
 #include <windows.h>
@@ -90,7 +91,7 @@ extern "C" QW* sub_140c817c0(QW* bodyA, QW* bodyB, hkpCollisionInput* input, hkp
             __m128 k = *(__m128*)hkTransformIdentity;
             normal = _mm_shuffle_ps(k, _mm_unpackhi_ps(k, undefinedVector), 0xC4);
         } else {
-            float rs = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distanceSquared)));
+            float rs = sqrtf(distanceSquared);
             float inv = 1.0f / rs;
             distance = distanceSquared * inv;
             __m128 inverseVector = _mm_set_ss(inv);

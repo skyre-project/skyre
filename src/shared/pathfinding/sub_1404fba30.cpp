@@ -203,7 +203,7 @@ struct PathingLocation : clib::BSPathingLocation {
 };
 
 __forceinline float SquareRoot(float value) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(value)));
+    return sqrtf(value);
 }
 
 __forceinline float Length(const NiPoint3& v) {

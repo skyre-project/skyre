@@ -1,6 +1,7 @@
 // NiPSysBoundUpdateModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysBoundUpdateModifier.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NiPSysBoundUpdateModifier.cpp.
+#include <math.h>
 #include "types/NiBound.h"
 #include "types/BSStripPSysData.h"
 #include "types/ParticleBoundUpdateContext.h"
@@ -132,7 +133,7 @@ unsigned int NiPSysBoundUpdateModifier::UpdateStripBounds(float unusedA2 /* src:
             sliceSphere[1] = (maxy + miny) * 0.5f;
             {
                 float dy = maxy - miny, dx = maxx - minx, dz = maxz - minz;
-                float s = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((dy * dy) + (dx * dx)) + (dz * dz))));
+                float s = sqrtf(((dy * dy) + (dx * dx)) + (dz * dz));
                 float* sliceSphere2 = (float*)&((Struct_NiPSysBoundUpdateModifier_skipBounds_el*)this->skipBounds)[(unsigned long long)this->updateCount];  // src: GUESS (low)
                 sliceSphere2[3] = s * 0.5f;
             }

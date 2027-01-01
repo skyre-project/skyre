@@ -1,5 +1,6 @@
 // CombatTargetLocationSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetLocationSearch.h
+#include <math.h>
 #include "static_name_hash.h"
 #include "types/TESObjectREFR.h"
 #include "types/CombatPathingRequest.h"
@@ -1158,7 +1159,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         float dz = rg.col.z - pos[2];
                         float distSq = dx * dx + dy * dy + dz * dz;
                         if (distSq > minRadius * minRadius) {
-                            dist_step = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) - this->actorSize;
+                            dist_step = sqrtf(distSq) - this->actorSize;
                             cur_v42 = CombatTargetLocationSearch_CalculateActorWidth(this->actorSize, dist_step);
                             if (candEntry[1] < cur_v42) {
                                 dist_step = 0.0f;
@@ -1316,7 +1317,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         float abs_ang_diff = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(ang_diff), kMask_AllA));
                         if (abs_ang_diff < scale * ((Struct_140859230_elem_base*)((char*)elem_base + off))->angleSpan * half) {
                             float len_sq = delta[1] * delta[1] + delta[0] * delta[0] + delta[2] * delta[2];
-                            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len_sq)));
+                            float len = sqrtf(len_sq);
                             float nx, ny, nz;
                             if (len > kFloat_1em6_copy2) {
                                 float inv = kFloat_1_copy10 / len;

@@ -385,7 +385,7 @@ void MapCameraStates__World::ComputeLookAtQuaternion(float* out_quat /* src: GUE
     float dy = self->currentPosition.y - *((float*)&target.xy + 1);  // src: GUESS (medium)
     float pitch = kFloat_1p570796;  // src: GUESS (medium)
 
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));  // src: GUESS (medium)
+    float dist = sqrtf(dy * dy + dx * dx + dz * dz);  // src: GUESS (medium)
     float yaw;  // src: GUESS (medium)
 
     if (dist > kFloat_1em6_copy2) {
@@ -484,7 +484,7 @@ void MapCameraStates__World::Update_140997a50() {
         float moveLen = 0.0f;
 
         if (moveX != NiPoint3_ZERO || moveY != g_HighProcessData_ctor_float || g_HighProcessData_ctor_float_2 != 0.0f) {
-            moveLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((moveY * moveY) + (moveX * moveX))));
+            moveLen = sqrtf((moveY * moveY) + (moveX * moveX));
             if (moveLen > 0.000001f) {
                 float invLen = 1.0f / moveLen;
                 moveX *= invLen;

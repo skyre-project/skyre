@@ -1773,7 +1773,7 @@ void MapMenu::UpdateEdgePan(float scale /* src: GUESS (low) */) {
 
     if (dx != g_PlayerCamera_SetCameraRoot_float || dy != g_MapMenu_UpdateEdgePan_float) {
         // Normalise the cursor offset direction.
-        float invLen = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));  // src: GUESS (medium)
+        float invLen = 1.0f / sqrtf(dy * dy + dx * dx);  // src: GUESS (medium)
         float ny = dy * invLen;  // src: GUESS (medium)
         float nx = dx * invLen;  // src: GUESS (medium)
         float vy = ny * factorY;  // src: GUESS (medium)

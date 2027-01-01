@@ -1,5 +1,6 @@
 // name: ResolveCapsuleCollisions  // src: GUESS (confidence: medium) (projects each vertex onto capsule axis, clamps to segment, pushes penetrating vertices out to radius)
 // sub_140602740: projects vertices (stride 0x18) out of capsules (stride 0x38)
+#include <math.h>
 #include <stdint.h>
 #include <intrin.h>
 
@@ -69,7 +70,7 @@ extern "C" void sub_140602740(CapsuleArray* capsules, VertexArray* vertices) {
                 // push vertices inside the capsule radius out to its surface
                 float distSq = ox * ox + oy * oy + oz * oz;
                 if (distSq < rSq) {
-                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                    float dist = sqrtf(distSq);
                     if (dist > 0.000001f) {
                         float invDist = 1.0f / dist;
                         ox *= invDist;

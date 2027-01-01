@@ -1056,7 +1056,7 @@ void PlayerControls::UpdateAimOffset() {
     float offsetX = this->data.moveInputVec.x;  // src: GUESS (medium)
     float offsetY = this->data.moveInputVec.y;  // src: GUESS (medium)
     float limit = Actor_GetCurrentMovementSpeed_Process((char*)g_pPlayer);  // src: GUESS (low)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(offsetY * offsetY + offsetX * offsetX)));  // src: GUESS (medium)
+    float dist = sqrtf(offsetY * offsetY + offsetX * offsetX);  // src: GUESS (medium)
     dist = dist > 0.0f ? dist : 0.0f;
     dist = dist < kFloat_1_copy10 ? dist : kFloat_1_copy10;
     float scaledDist = PlayerControls_GetLerpGraphValue(this, 0, dist);  // src: GUESS (low)

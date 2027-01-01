@@ -1,5 +1,6 @@
 // TransitionState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TransitionState.h
+#include <math.h>
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/TESCamera.h"
@@ -257,7 +258,7 @@ void TransitionState::Update_1405591d0(void* outRef__p) {
         float dx = this->endTranslation.x - startX;  // src: GUESS (medium)
 
         float lenSq = (dx * dx) + (dy * dy) + (dz * dz);  // src: GUESS (low)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+        float len = sqrtf(lenSq);  // src: GUESS (medium)
         if (len > 0.000001f) {
             float invLen = 1.0f / len;  // src: GUESS (low)
             dx *= invLen;

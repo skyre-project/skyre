@@ -1,5 +1,6 @@
 // CombatBehaviorMaintainOptimalRange: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorMaintainOptimalRange.h
+#include <math.h>
 #include "types/CombatBehaviorMaintainOptimalRange.h"
 #include "types/CombatPathT.h"
 #include "types/Actor.h"
@@ -174,7 +175,7 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     float dx = srcRef->data.location.x - tgtRef->tgtX;
 
     float distSq = (dx * dx + dy * dy) + dz * dz;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
 
     float nx, ny, nz;  // src: GUESS (medium)
     if (dist > kFloat_1em6_copy2) {

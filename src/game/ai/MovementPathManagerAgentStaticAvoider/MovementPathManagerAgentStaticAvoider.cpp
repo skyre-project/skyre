@@ -439,7 +439,7 @@ static_assert(offsetof(StaticAvoider, avoidNodes) == 0x70 && offsetof(StaticAvoi
 // The point one radius further on the way from `from` to `to`
 __forceinline Vec3 Ahead(const Vec3& from, const Vec3& to, float radius) {
     float x = to.x - from.x, y = to.y - from.y, z = to.z - from.z;
-    const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x + z * z)));
+    const float length = sqrtf(y * y + x * x + z * z);
     if (length > 0.000001f) {
         const float scale = 1.0f / length;
         x *= scale;

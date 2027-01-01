@@ -1,6 +1,7 @@
 // name: hkpSphereSphereAgent::getClosestPoints  // src: HAVOK_SDK (vtable slot 0x4 of hkpSphereSphereAgent, declared by hkpCollisionAgent: void getClosestPoints(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c81610: TtSphereSphere profiling bracket + sphere-sphere contact emit via vtable
+#include <math.h>
 #include "types/hkpCollisionInput.h"
 #include <windows.h>
 #include <intrin.h>
@@ -110,7 +111,7 @@ extern "C" void* sub_140c81610(void* self, void** bodyA, void** bodyB, hkpCollis
             __m128 k = *(const __m128*)hkTransformIdentity;
             normal = _mm_shuffle_ps(k, _mm_unpackhi_ps(k, k), 0xC4);
         } else {
-            float s = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distanceSquared)));
+            float s = sqrtf(distanceSquared);
             float inv = *(float*)kFloat_1_copy10 / s;
             distance = distanceSquared * inv;
             normal = _mm_mul_ps(_mm_set1_ps(inv), centerDifference);

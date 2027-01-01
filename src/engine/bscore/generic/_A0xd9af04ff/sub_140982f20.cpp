@@ -73,7 +73,7 @@ extern "C" bool NiCamera_WorldPtToScreenPt(void*, const NiPoint3*, void*, void*,
 extern "C" float DAT_141829404;
 
 namespace {
-__forceinline float csqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float csqrt(float x) { return sqrtf(x); }
 }
 
 extern "C" __int64 sub_140982f20(_A0xd9af04ff__StatsStarSelectorPC* self /* src: GUESS (medium) */, Struct_140982f20_refSlot* refSlot /* src: GUESS (medium) */) {

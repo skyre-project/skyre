@@ -1,4 +1,5 @@
 // name: `anonymous namespace'::FindDPVGRecurseFunctor::operator()  // src: LE_MAP (??RFindDPVGRecurseFunctor@?A0x51017b72@@QAE?AW4BSVisitControl@BSVisit@@PAVNiNode@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 4.7)
+#include <math.h>
 #include "types/NiExtraData.h"
 #include <string.h>
 // Parses "prefix<N>" record, lazily builds per-index entry table of normalized vectors.
@@ -89,7 +90,7 @@ extern "C" int sub_141001490(BSDecalPlacementVectorExtraData* self /* src: GUESS
                     float x = *(float*)((char*)vecTable + 4 * vectorOffset + 0x64);  // src: GUESS (medium)
                     float y = *(float*)((char*)vecTable + 4 * vectorOffset + 0x68);  // src: GUESS (medium)
                     float z = *(float*)((char*)vecTable + 4 * vectorOffset + 0x6c);  // src: GUESS (medium)
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));  // src: GUESS (medium) vector length
+                    float len = sqrtf(x * x + y * y + z * z);  // src: GUESS (medium) vector length
                     if (len <= kFloat_1em6_copy2) {
                         *(unsigned long long*)((char*)vecTable + 4 * vectorOffset + 0x64) = 0;
                         *(unsigned int*)((char*)vecTable + 4 * vectorOffset + 0x6c) = 0;

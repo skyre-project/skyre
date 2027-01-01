@@ -3,6 +3,7 @@
 // lin/ang, +0x40/+0x50 integration velocities) back into each motion, integrates position/orientation,
 // re-derives angular velocity for motion type 6, clamps velocities, samples deactivation; returns the min
 // deactivation counter. fk01 draft reviewed against the retail asm (ntD3), jump table at 0x140b8698c.
+#include <math.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -261,7 +262,7 @@ extern "C" uint32_t sub_140b860f0(
             float maxAngSq = maxAngStep * maxAngStep;
             float x2 = maxAngSq;
             if (dqLenSq > maxAngSq) {
-                float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dqLenSq)));
+                float r = sqrtf(dqLenSq);
                 dqLenSq = maxAngSq;
                 __m128 sc = _mm_set_ss(maxAngStep / r);
                 localDq = _mm_mul_ps(dq, _mm_shuffle_ps(sc, sc, 0));
@@ -301,7 +302,7 @@ extern "C" uint32_t sub_140b860f0(
             __m128 rsq = _mm_rsqrt_ss(normSq);
             __m128 zeroMask = _mm_cmpeq_ss(normSq, _mm_setzero_ps());
 
-            ((Struct_140b860f0_rbx*)rbx)->deltaAngle = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dqLenSq))) * F32(kFloat_3p141593);
+            ((Struct_140b860f0_rbx*)rbx)->deltaAngle = sqrtf(dqLenSq) * F32(kFloat_3p141593);
 
             __m128 half = _mm_mul_ss(_mm_load_ss((const float*)kFloat_0p5_copy3), rsq);
             __m128 threeMinus = _mm_sub_ss(_mm_load_ss((const float*)kFloat_3_copy2), _mm_mul_ss(_mm_mul_ss(normSq, rsq), rsq));

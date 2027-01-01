@@ -3,6 +3,7 @@
 // camera basis in basis (3x3 matrix rows + position at basis[9..11]) and the frustum extents in ext
 // (+0x0/+4/+8/+0xc = side/top ratios, +0x10/+0x14 = near/far, +0x18 = orthographic flag).
 // Perspective planes pass through the camera position; orthographic ones through the offset points.
+#include <math.h>
 #include <xmmintrin.h>
 #include "types/NiFrustum.h"
 struct NiPoint3;
@@ -17,7 +18,7 @@ struct V3 {
 inline float rsqrt1(float s /* src: GUESS (high) */) {
     // 1.0 / sqrt(s * s + 1.0)
     float t = s * s + 1.0f;  // src: GUESS (high)
-    return 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(t)));
+    return 1.0f / sqrtf(t);
 }
 
 inline void put(float* dst /* src: GUESS (high) */, const float* r /* src: GUESS (high) */) {

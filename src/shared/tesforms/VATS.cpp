@@ -792,7 +792,7 @@ __forceinline float dist(const float* a, const float* b) {
     float s = dx * dx;
     s = s + dy * dy;
     s = s + dz * dz;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
+    return sqrtf(s);
 }
 }
 struct ShadowSceneNode;

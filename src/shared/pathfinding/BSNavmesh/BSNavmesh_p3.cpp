@@ -528,7 +528,7 @@ bool BSNavmesh::FindRandomPointAroundRadius(float* origin /* src: GUESS (medium)
     while (!found) {
         unsigned rnd = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);  // src: GUESS (medium) (random draw)
         float offsetX = (float)rnd * (radius * kFloat_4p656613em10) - radius;  // src: GUESS (medium) (x on circle)
-        float offsetY = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(radius * radius - offsetX * offsetX)));  // src: GUESS (medium) (y on circle)
+        float offsetY = sqrtf(radius * radius - offsetX * offsetX);  // src: GUESS (medium) (y on circle)
         unsigned rnd2 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);  // src: GUESS (medium) (random sign draw)
         if (!((float)rnd2 * kFloat_2p328306em10 > kFloat_0p5_copy3))
             offsetY = negs(offsetY, kMask_AllS_copy3);
@@ -571,7 +571,7 @@ bool BSNavmesh::FindRandomPointWithinRadius(float* center /* src: GUESS (medium)
         unsigned rand1 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xffffffffu);  // src: GUESS (medium) (random roll for X)
         float offsetX = (float)(long long)rand1 * (radius * kFloat_4p656613em10) - radius;  // src: GUESS (medium)
         float remainSq = radiusSq - offsetX * offsetX;  // src: GUESS (medium)
-        float ringY = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(remainSq)));  // src: GUESS (medium) (Y extent on the ring)
+        float ringY = sqrtf(remainSq);  // src: GUESS (medium) (Y extent on the ring)
         unsigned rand2 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xffffffffu);  // src: GUESS (medium) (random roll for Y sign)
         pos[0] = offsetX;
         candidate[0] = offsetX + center[0];

@@ -465,7 +465,7 @@ extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
 
                     float dy = pt[1] - sy;
                     float dx = pt[0] - sx;
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
+                    float len = sqrtf(dx * dx + dy * dy);
                     float nx = 0.0f;
                     float ny = 0.0f;
                     if (len > kFloat_1em6_copy2) {

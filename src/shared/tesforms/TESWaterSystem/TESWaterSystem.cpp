@@ -1948,7 +1948,7 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
         float dy = dirPtr[0x70 / 4];
         float dz = dirPtr[0x74 / 4];
         float lenSq = (dy * dy + dx * dx) + dz * dz;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+        float len = sqrtf(lenSq);
         float nx, ny, nz;
         if (len > kFloat_1em6_copy2) {
             float invLen = one / len;

@@ -1,5 +1,6 @@
 // BSRotAccumTransfInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSRotAccumTransfInterpolator.h
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/Struct_140f8c360.h"
@@ -187,7 +188,7 @@ unsigned int BSRotAccumTransfInterpolator::Update1(float value /* src: GUESS (lo
             float fourthComponent = _mm_cvtss_f32(_mm_shuffle_ps(relativeRotation, relativeRotation, 0xFF));
             float v20_0 = _mm_cvtss_f32(relativeRotation);
             float lenSq = ((secondComponent * secondComponent) + (v20_0 * v20_0)) + (thirdComponent * thirdComponent) + (fourthComponent * fourthComponent);
-            float invLength = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+            float invLength = 1.0f / sqrtf(lenSq);
             relativeRotation = _mm_move_ss(relativeRotation, _mm_set_ss(v20_0 * invLength));
             __m128 reorderedVec = _mm_shuffle_ps(relativeRotation, relativeRotation, 0xE1);
             reorderedVec = _mm_move_ss(reorderedVec, _mm_set_ss(secondComponent * invLength));

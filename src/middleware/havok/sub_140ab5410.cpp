@@ -1,5 +1,6 @@
 // name: hkSimpleLocalFrame::getNearbyFrames  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of hkLocalFrame; the LE vtable has it there; CommonLib has this name or the slot's order otherwise; CommonLib: GetName)
 // sub_140ab5410: squared-distance/radius test on a bounding node, then vtable dispatch over child array.
+#include <math.h>
 #include "types/hkLocalFrameCollector.h"
 #include "types/hkSimpleLocalFrame.h"
 #include <intrin.h>
@@ -36,7 +37,7 @@ extern "C" __int64 sub_140ab5410(hkSimpleLocalFrame* self, __m128* target /* nam
     float s = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55)) + _mm_cvtss_f32(p);
     __m128 q = _mm_shuffle_ps(p, p, 0xAA);
     float t = _mm_cvtss_f32(q) + s;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(t)));
+    float len = sqrtf(t);
     __int64 result;
     if (!(len > maxDistance)) {
         result = ((__int64 (*)(void*, void*, float))(*(hkLocalFrameCollector_vtbl**)obj)->addFrame)(obj, self, len);

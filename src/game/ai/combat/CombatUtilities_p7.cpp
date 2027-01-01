@@ -80,7 +80,7 @@ struct Vec3 {
 };
 
 __forceinline float fast_sqrt(float v) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v)));
+    return sqrtf(v);
 }
 }
 extern "C" float Projectile_GetSpeed(void*);  // 1407fbfa0
@@ -250,7 +250,7 @@ extern "C" float acosf_a98fa(float);  // 1415a98fa
 extern "C" float DAT_141b5be30;
 extern "C" float DAT_141b5be64;
 namespace {
-__forceinline float SqrtSs(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float SqrtSs(float x) { return sqrtf(x); }
 }
 // 140867050
 namespace {
@@ -336,7 +336,7 @@ float* CombatUtilities::GetCapsuleSupportPoint(float* out /* src: GUESS (high) *
     float x = dir[0];  // src: GUESS (medium)
     float y = dir[1];  // src: GUESS (medium)
     float z = dir[2];  // src: GUESS (medium)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((y * y + x * x) + z * z)));  // src: GUESS (medium)
+    float len = sqrtf((y * y + x * x) + z * z);  // src: GUESS (medium)
     float nx, ny, nz;  // src: GUESS (medium)
     if (len > 1e-6f) {
         float inv = 1.0f / len;  // src: GUESS (high)
@@ -450,7 +450,7 @@ float* CombatUtilities::GetAngleToProjectedPoint(float* out /* src: GUESS (high)
     float dz = to[2] - from[2];  // src: GUESS (medium) vertical delta
     float dx = to[0] - from[0];  // src: GUESS (medium) x delta
     float dy = to[1] - from[1];  // src: GUESS (medium) y delta
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));  // src: GUESS (medium) distance
+    float len = sqrtf(dy * dy + dx * dx + dz * dz);  // src: GUESS (medium) distance
     float dir[3];  // src: GUESS (medium) normalized direction
     if (len > 1e-06f) {
         float inv = 1.0f / len;  // src: GUESS (medium) reciprocal length
@@ -603,7 +603,7 @@ float CombatUtilities::FindAngleOfProjectile_1408677c0(TESObjectREFR* self, floa
     float x = v[0];  // src: GUESS (high)
     float z = v[2];  // src: GUESS (high)
     v[2] = 0.0f;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y)));  // src: GUESS (high)
+    float len = sqrtf(x * x + y * y);  // src: GUESS (high)
     if (s == 0.0f) s = Projectile_GetSpeed(self);
     Obj* o = (Obj*)self->data.objectReference;  // src: GUESS (medium)
     float f;  // src: GUESS (medium)
@@ -697,7 +697,7 @@ bool CombatUtilities::CheckStraightPathFast(TESForm* form /* src: GUESS (high) *
 
     float dy = targetPos[1] - startPos[1];  // src: GUESS (low)
     float dx = targetPos[0] - startPos[0];  // src: GUESS (low)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));  // src: GUESS (low)
+    float dist = sqrtf(dx * dx + dy * dy);  // src: GUESS (low)
 
     float dirY;  // src: GUESS (low)
     float dirX;  // src: GUESS (low)
@@ -740,7 +740,7 @@ bool CombatUtilities::CheckStraightPathFast(TESForm* form /* src: GUESS (high) *
             float dSq = CombatNavmeshSearchT_SquaredDistance2D((char*)&path, adjPos, (float*)&closestPath);  // src: GUESS (low)
             if (dSq >= maxDistSq) {
                 if (dSq < kFloat_Max) {
-                    float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dSq))) - radius;  // src: GUESS (low)
+                    float d = sqrtf(dSq) - radius;  // src: GUESS (low)
                     float nz = startPos[2];  // src: GUESS (low)
                     float ny = d * dirY + startPos[1];  // src: GUESS (low)
                     float nx = d * dirX + startPos[0];  // src: GUESS (low)

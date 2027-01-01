@@ -649,7 +649,7 @@ struct V3 {
 };
 
 __forceinline float sqrtss(float v) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v)));
+    return sqrtf(v);
 }
 
 // Unit vector from the signed-byte normal at vertex `idx` of quadrant `q` (table at base + 0x3ad4).

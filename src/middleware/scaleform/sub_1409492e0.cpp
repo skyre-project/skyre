@@ -8,6 +8,7 @@
 #include "types/MemoryManager.h"
 #include "free_global_block.h"
 #include "global_names.h"  // global names
+#include "round_down.h"
 
 namespace {
 // Struct_1409492e0_DAT_1420aefb8: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -260,20 +261,14 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
                         const char* unitStr;
                         if (d >= 3600.0f) {
                             d = d * 0.00027777778f;
-                            float fl = (float)(int)d;
-                            if (d - fl < 0.0f)
-                                fl = fl - 1.0f;
+                            float fl = RoundDown(d);
                             unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayHour_Setting)->stringValue : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayHours_Setting)->stringValue;
                         } else if (d >= 60.0f) {
                             d = d * 0.016666668f;
-                            float fl = (float)(int)d;
-                            if (d - fl < 0.0f)
-                                fl = fl - 1.0f;
+                            float fl = RoundDown(d);
                             unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayMin_Setting)->stringValue : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayMins_Setting)->stringValue;
                         } else {
-                            float fl = (float)(int)d;
-                            if (d - fl < 0.0f)
-                                fl = fl - 1.0f;
+                            float fl = RoundDown(d);
                             unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplaySec_Setting)->stringValue : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplaySecs_Setting)->stringValue;
                         }
                         crt_sprintf_s_18990(source, 0x800, " %s%.0f%s %s", g_strFontFaceEverywhereMediumFontSize20Color, (double)d, g_strFont, unitStr);

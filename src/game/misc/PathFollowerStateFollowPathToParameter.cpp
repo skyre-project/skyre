@@ -119,7 +119,7 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
     float lo = X[0];  // src: GUESS (low)
     float distSq = (hi * hi) + (lo * lo);  // src: GUESS (medium)
     pathResult->unk00 = 0x3F800000;
-    pathResult->unk04 = -atan2f_a996c(X[2], _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))));
+    pathResult->unk04 = -atan2f_a996c(X[2], sqrtf(distSq));
     pathResult->unk08 = 0;
     pathResult->unk0C = atan2f_a996c(lo, hi);
     pathResult->unk10 = nodeValue;
@@ -266,7 +266,7 @@ bool PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(Movemen
         L12:
             float normY = dir[1];  // src: GUESS (medium) normalise y
             float normX = *dir;  // src: GUESS (medium) normalise x
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(normX * normX + normY * normY + dirZ * dirZ)));  // src: GUESS (medium) vector length
+            float len = sqrtf(normX * normX + normY * normY + dirZ * dirZ);  // src: GUESS (medium) vector length
             if (len <= 0.000001f) {
                 *(unsigned long long*)dir = 0;
                 dir[2] = 0.0f;

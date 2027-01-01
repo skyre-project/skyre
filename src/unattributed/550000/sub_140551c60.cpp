@@ -52,7 +52,7 @@ extern "C" char* sub_140551c60(Struct_140551c60_rotOut* rotOut /* src: GUESS (me
     float qz = xform->quaternionZ;  // src: GUESS (low) quaternion z at +0x18
     float one = kFloat_1_copy10;  // src: GUESS (medium) constant 1.0f
     float lenSq = (float)((float)((float)(qw * qw) + (float)(qx * qx)) + (float)(qy * qy)) + (float)(qz * qz);  // src: GUESS (medium) squared length
-    float invLen = one / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium) 1/|q|
+    float invLen = one / sqrtf(lenSq);  // src: GUESS (medium) 1/|q|
     float nx = invLen * qx;  // src: GUESS (low) normalized x
     float nw = invLen * qw;  // src: GUESS (low) normalized w
     float ny = invLen * qy;  // src: GUESS (low) normalized y

@@ -1,5 +1,6 @@
 // NiParticles: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiParticles.h
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "ni_stream_binary.h"
@@ -353,7 +354,7 @@ float NiParticles::ComputeParticleDistanceFadeSettings(float* pointA /* src: GUE
     float dz = pointA[2] - pointB[2];  // src: GUESS (medium)
     float outerLimit = thresholds->farFadeBegin;  // src: GUESS (medium) u16 at +0x160
     float innerLimit = thresholds->farFadeEnd;  // src: GUESS (medium) u16 at +0x162
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));  // src: GUESS (medium)
+    float dist = sqrtf(dy * dy + dx * dx + dz * dz);  // src: GUESS (medium)
     float one = *(const float*)kFloat_1_copy10;  // src: GUESS (high) constant 1.0f from DAT_141b5be28
     if (dist >= outerLimit && innerLimit > 0.0f)
         return 0.0f;

@@ -2485,7 +2485,7 @@ char Projectile::RunTargetPick() {
     float dirX = mat[1];
     float dirZ = mat[7];
     float lenSq = dirY * dirY + dirX * dirX + dirZ * dirZ;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+    float len = sqrtf(lenSq);
     if (len > kFloat_1em6_copy2) {
         float invLen = kFloat_1_copy10 / len;
         dirY *= invLen;
@@ -2787,7 +2787,7 @@ void Projectile::ApplyDecals(float* hitPoint /* src: GUESS (medium) */, float* h
     float ny = hitNormal[1];
     float nz = hitNormal[2];
     float lenSq = (ny * ny + nx * nx) + nz * nz;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+    float len = sqrtf(lenSq);
 
     float normDir[3];
     float one = kFloat_1_copy10;

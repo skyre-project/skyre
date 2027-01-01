@@ -2088,7 +2088,7 @@ void TESObjectREFR::SetDirectionVector(float* vec /* src: GUESS (medium) */, boo
     float y = vec[1];  // src: GUESS (medium)
     static_cast<Projectile*>(this)->velocity.y = y;
     float z = vec[2];  // src: GUESS (medium)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));  // src: GUESS (medium)
+    float len = sqrtf(x * x + y * y + z * z);  // src: GUESS (medium)
     if (accumulate) {
         // Accumulate mode: normalise (zeroing near-zero vectors) and add the length to +0x1c8.
         if (len > 1e-06f) {

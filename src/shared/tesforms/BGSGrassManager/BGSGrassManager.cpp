@@ -439,7 +439,7 @@ extern "C" float DAT_1417ff7e0;
 extern "C" char DAT_1417eab80[];
 // {0,0,0,1}
 namespace {
-__forceinline float fsqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float fsqrt(float x) { return sqrtf(x); }
 __forceinline void put(char* a1, unsigned& idx, float v) {
     unsigned short s = ConvertFloatToHalfFloat(v);
     (*(unsigned short**)&((BGSGrassManager*)a1)->instanceBuffer)[idx] = s;

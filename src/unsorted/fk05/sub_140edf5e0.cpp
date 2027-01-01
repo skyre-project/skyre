@@ -1,5 +1,6 @@
 // name: ComputeSymmetricEigen3x3  // src: GUESS (confidence: medium) (Householder reduction of a symmetric 3x3 matrix, then a tridiagonal eigensolve via sub_140edfda0; ou)
 // sub_140edf5e0: 3x3 symmetric matrix Householder reduction to tridiagonal form + eigensolve
+#include <math.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -33,7 +34,7 @@ extern "C" void sub_140edf5e0(const Mat3* matrix /* src: GUESS (low) */, float* 
 
     if (abs_f02 >= 1e-8f) {
         reflect = true;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(xy * xy + xz * xz)));
+        float len = sqrtf(xy * xy + xz * xz);
         subdiag[0] = len;
         float invLen = 1.0f / len;
         xy *= invLen;

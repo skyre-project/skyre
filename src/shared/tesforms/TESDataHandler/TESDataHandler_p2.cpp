@@ -53,6 +53,7 @@
 #include "types/ConditionEvalContext.h"
 #include "types/NiRefObject.h"
 #include "types/Main.h"
+#include "round_down.h"
 
 extern "C" void BSCRC32_CRC_8Bytes(void* hash, unsigned long long value);  // 140ce25f0
 
@@ -2210,11 +2211,9 @@ char TESDataHandler::UpdateReferenceTile(TESObjectCELL* form /* src: GUESS (medi
     TESWorldSpace* owner = 0;  // src: GUESS (low)
     if (!(((char*)form)[0x40] & 1)) owner = form->worldSpace;
     // Floor toward negative infinity, then shift by 12 to get 4096-unit tile indices.
-    float flooredX = (float)(int)posX;  // src: GUESS (medium)
-    if (posX - flooredX < 0.0f) flooredX = flooredX - 1.0f;
+    float flooredX = RoundDown(posX);  // src: GUESS (medium)
     int tileX = (int)flooredX >> 12;  // src: GUESS (medium)
-    float flooredY = (float)(int)posY;  // src: GUESS (medium)
-    if (posY - flooredY < 0.0f) flooredY = flooredY - 1.0f;
+    float flooredY = RoundDown(posY);  // src: GUESS (medium)
     int tileY = (int)flooredY >> 12;  // src: GUESS (medium)
     if (owner) {
         TESObjectCELL* tile = (TESObjectCELL*)owner->LookupFormByID(tileX, tileY);  // src: GUESS (low) [retyped tile -> TESObjectCELL: GUESS (confidence: medium), read off the code]

@@ -439,7 +439,7 @@ struct OutArray {
 };
 
 }
-static inline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float Sqrt(float x) { return sqrtf(x); }
 extern "C" char DAT_1420d42d0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_1420d40c0;

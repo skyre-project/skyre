@@ -683,7 +683,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */) {
         float dx = posX - targetRef->data.location.x;  // src: GUESS (low)
 
         float distSq = (dx * dx) + (dy * dy) + (dz * dz);  // src: GUESS (low)
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+        float dist = sqrtf(distSq);  // src: GUESS (medium)
         float one = kFloat_1_copy10;  // src: GUESS (low)
 
         float dirX, dirY, dirZ;  // src: GUESS (low)

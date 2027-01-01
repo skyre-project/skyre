@@ -11,6 +11,7 @@
 #include "types/CombatTargetLocation.h"
 #include "global_names.h"  // global names
 #include "types/Struct_14085bcc0.h"
+#include "round_down.h"
 struct IAllocatorFunctor;
 struct ScrapArray;
 extern "C" void CombatTargetReservationUtilities_ClearReservation(char* self, unsigned int idx);  // 14085f090
@@ -392,10 +393,7 @@ bool CombatTargetReservation::FindTargetReservations(unsigned int* targetIdPtr /
                 int startIdx = minTrunc;  // src: GUESS (medium)
 
                 float maxScaled = (entry->maxAngle * countF) * 0.15915494f;  // src: GUESS (medium)
-                float maxTrunc = (float)(int)maxScaled;  // src: GUESS (medium)
-                if (maxScaled - maxTrunc < 0.0f) {
-                    maxTrunc -= 1.0f;
-                }
+                float maxTrunc = RoundDown(maxScaled);  // src: GUESS (medium)
                 int endIdx = maxTrunc;  // src: GUESS (medium)
 
                 int curIdx = startIdx - (int)sectorCount;  // src: GUESS (medium)

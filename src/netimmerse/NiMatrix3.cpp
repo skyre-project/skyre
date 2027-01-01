@@ -39,7 +39,7 @@ extern "C" float acosf_a98fa(float x);
 // 1415a98fa: likely acos
 namespace {
 __forceinline float fsqrt_ss(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 }
 extern "C" float asinf_a9900(float);

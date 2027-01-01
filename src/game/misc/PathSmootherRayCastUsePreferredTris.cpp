@@ -1,5 +1,6 @@
 // PathSmootherRayCastUsePreferredTris: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathSmootherRayCastUsePreferredTris.h
+#include <math.h>
 #include "types/BSNavmesh.h"
 #include "types/BSNavmeshTriangle.h"
 #include "types/NavmeshPathPoint.h"
@@ -92,7 +93,7 @@ unsigned int PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(cha
             float dy = dst->pos.y - probe.y;
             float dz = dst->pos.z - probe.z;
             float s = (dy * dy + dx * dx) + dz * dz;
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));  // src: GUESS (medium)
+            float dist = sqrtf(s);  // src: GUESS (medium)
             float offsetDist;  // src: GUESS (low)
             if (probe.slotFlag)
                 offsetDist = probe.scale * dist;

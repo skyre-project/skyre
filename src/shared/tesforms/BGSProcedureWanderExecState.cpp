@@ -1,5 +1,6 @@
 // BGSProcedureWanderExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureWanderExecState.h
+#include <math.h>
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ActorValueOwner.h"
@@ -138,7 +139,7 @@ inline float F(unsigned u) {
     c.u = u;
     return c.f;
 }
-inline float Sqrt(float v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v))); }
+inline float Sqrt(float v) { return sqrtf(v); }
 inline float Max(float a, float b) { return a > b ? a : b; }
 // atomic release of an intrusive ref (count at +8); on the last release calls vtable slot 0 (deleting dtor) with 1.
 inline char Release(char* o) {

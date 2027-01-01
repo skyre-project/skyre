@@ -25,6 +25,7 @@
 #include "types/BSHandleRefObject.h"
 #include "types/Explosion.h"
 #include "types/BGSProjectile.h"
+#include "round_down.h"
 
 namespace {
 // Struct_1406210b0_ref_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -408,15 +409,11 @@ unsigned int BGSSaveLoadInitialData::LoadInitialData(BGSLoadGameBuffer* self, ch
 
     if (pworld) {
         float px = data.pos[0];
-        float ix = (float)(int)px;
-        if (px - ix < 0.0f)
-            ix -= 1.0f;
+        float ix = RoundDown(px);
         int gx = (int)ix >> 12;
 
         float py = data.pos[1];
-        float iy = (float)(int)py;
-        if (py - iy < 0.0f)
-            iy -= 1.0f;
+        float iy = RoundDown(py);
         int gy = (int)iy >> 12;
 
         cell = (TESForm*)TESForm_LookupFormByID((char*)pworld, gx, gy);

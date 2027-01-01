@@ -1134,7 +1134,7 @@ int bhkCharacterController::Move(char* sd) {
                                 __m128 v = _mm_loadu_ps((float*)vel);  // src: GUESS (medium) (velocity vector)
                                 __m128 sq = _mm_mul_ps(v, v);  // src: GUESS (medium) (squared components)
                                 float l = dot3(sq);  // src: GUESS (medium) (squared length)
-                                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(l)));  // src: GUESS (medium) (length)
+                                float len = sqrtf(l);  // src: GUESS (medium) (length)
                                 if (len > 0.0f) {
                                     __m128 n = _mm_mul_ps(v, _mm_set1_ps(1.0f / len));  // src: GUESS (medium) (unit velocity)
                                     if (onGround && ((flagsCopy >> 9) & 1) && !((*(float*)&((bhkCharacterController*)self)->maxSlope) > ((float*)self->supportNorm)[2])) {

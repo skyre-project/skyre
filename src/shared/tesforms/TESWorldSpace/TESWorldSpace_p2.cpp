@@ -1,6 +1,7 @@
 // TESWorldSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWorldSpace.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESWorldSpace.cpp.
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/TESObjectCELL.h"
@@ -32,6 +33,7 @@
 #include "types/IProcedureTreeExecState.h"
 #include "free_global_block.h"
 #include "types/BGSLightingTemplate.h"
+#include "round_down.h"
 
 namespace {
 // Struct_14030efb0_m2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -153,9 +155,7 @@ __forceinline R VC(void* o /* src: GUESS (medium) */, A... a) {  // vtable call 
 }
 // floor(t) >> 12 as the engine computes it: truncate, then step down for negative fractions
 __forceinline int Cell(float t /* src: GUESS (medium) */) {
-    float f /* src: GUESS (low) */ = (float)(int)t;
-    if (t - f < 0.0f) f = f - 1.0f;
-    return (int)f >> 12;
+    return WorldToCell(t);
 }
 struct Node {
     Node* next;
@@ -269,9 +269,7 @@ extern "C" void TESFile_GetChunkData(TESFile* a, void* b);  // 1401cdf30
 namespace {
 
 __forceinline int FloorCellCoord(float v) {
-    float i = (float)(int)v;
-    if (v - i < 0.0f)
-        i -= 1.0f;
+    float i = RoundDown(v);
     return (int)i >> 12;
 }
 
@@ -634,7 +632,7 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
         unsigned handle /* src: GUESS (medium) */;
         ref->GetHandle(&handle);
         float* extents /* src: GUESS (medium) */ = ref->GetMultiBoundHalfExtent();
-        float radius /* src: GUESS (medium) */ = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((extents[1] * extents[1]) + (extents[0] * extents[0])) + (extents[2] * extents[2]))));
+        float radius /* src: GUESS (medium) */ = sqrtf(((extents[1] * extents[1]) + (extents[0] * extents[0])) + (extents[2] * extents[2]));
         float px /* src: GUESS (medium) */ = ref->data.location.x;
         float py /* src: GUESS (medium) */ = ref->data.location.y;
         int minx /* src: GUESS (medium) */ = Cell(px - radius);

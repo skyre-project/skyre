@@ -18,7 +18,7 @@ extern "C" float sub_14120ff80(float maxT /* src: GUESS (low) */, float target /
             float disc = t * t - (bSigned + bSigned) * accel;  // src: GUESS (low)
             if (disc >= 0.0f) {
                 rootT = t;
-                firstRoot = (t - _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(disc)))) / bSigned;
+                firstRoot = (t - sqrtf(disc)) / bSigned;
                 rootT = t - bSigned * firstRoot;
             }
         }

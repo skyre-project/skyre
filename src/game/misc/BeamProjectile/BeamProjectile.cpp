@@ -420,7 +420,7 @@ long long BeamProjectile::AddImpact(TESObjectREFR* ref /* src: GUESS (medium) */
         float dy = targetLoc[1] - this->data.location.y;  // src: GUESS (medium)
         float dz = targetLoc[2] - this->data.location.z;  // src: GUESS (medium)
         float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-        this->range = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        this->range = sqrtf(distSq);
         this->CheckExplosion(0.0f);
         return added;  // src: GUESS (low)
     }

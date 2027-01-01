@@ -1,5 +1,6 @@
 // FloatingQuestMarker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FloatingQuestMarker.h
+#include <math.h>
 #include "types/CompassMarkers.h"
 #include "types/PlayerCharacter.h"
 #include "types/Struct_14093a090.h"
@@ -207,7 +208,7 @@ void FloatingQuestMarker::Update() {
         float dz = pos.z - cam->data.location.z;  // src: GUESS (medium) offset to camera
         float dy = pos.y - cam->data.location.y;  // src: GUESS (medium) offset to camera
         float dx = pos.x - cam->data.location.x;  // src: GUESS (medium) offset to camera
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium) distance to camera
+        float dist = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium) distance to camera
 
         float screenY = (this->screenBottom - this->screenTop) * (kFloat_1_copy10 - outXY[1]) + this->screenTop;  // src: GUESS (medium) screen Y
         float screenX = (this->screenRight - this->screenLeft) * outXY[0] + this->screenLeft;  // src: GUESS (medium) screen X

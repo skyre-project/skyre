@@ -901,10 +901,10 @@ extern "C" unsigned int BSPathingSolution_FindPointOnPathImpl_dae00(void* self, 
 extern "C" char BSPathingSolution_FindTangentAndAccelerationOnPath(char* self, float progress, float* a3, float* a4);  // 1411d8ef0
 extern "C" float MovementUtils_ComputeSpeedToReachMaxSpeedOnCurveAtDistance(float p1, float p2, float p3, float p4, float p5, float p6, float* p7, float* p8);  // 1412100d0
 namespace {
-inline float fsqrt_(float a) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(a))); }
+inline float fsqrt_(float a) { return sqrtf(a); }
 }
 namespace {
-inline float fsqrt__1411dc040(float a) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(a))); }
+inline float fsqrt__1411dc040(float a) { return sqrtf(a); }
 
 // d1 = first derivative (x,y,z at v36), d2 = second derivative (v38): keep the smaller radius in *minR.
 inline void radius_sample(float* minR, const float* v36, const float* v38) {
@@ -1482,7 +1482,7 @@ unsigned int MovementAgentPathFollowerStandard::GetDistanceToCurrentGoal(float* 
                         (float)((lastSeg[1] - target[0x17]) * (lastSeg[1] - target[0x17]));  // src: GUESS (low)
             if (fabsf(dz) >= target[0x22])
                 dsq = dsq + (float)(dz * dz);
-            float sq = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dsq)));  // src: GUESS (medium)
+            float sq = sqrtf(dsq);  // src: GUESS (medium)
             dist = baseDist + sq;
         }
         *outDistance = dist;

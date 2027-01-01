@@ -35,6 +35,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/BSGeometry.h"
 #include "types/TESForm.h"
+#include "round_down.h"
 
 namespace {
 // Struct_1401a9080_slotPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -357,16 +358,8 @@ bool TES::IsCoordInLoadedArea(float* pos /* src: GUESS (medium) */) {
     SKD_FN(1401a2050);
     if (this->interiorCell)
         return true;
-    float fx = pos[0];
-    float tx = (float)(int)fx;
-    if (!((fx - tx) >= 0.0f))
-        tx = tx - 1.0f;
-    int cx = (int)tx >> 12;  // src: GUESS (medium) cell x index
-    float fy = pos[1];
-    float ty = (float)(int)fy;
-    if (!((fy - ty) >= 0.0f))
-        ty = ty - 1.0f;
-    int cy = (int)ty >> 12;  // src: GUESS (medium) cell y index
+    int cx, cy;  // src: GUESS (medium) the cell of the position
+    WorldToCell(pos, cx, cy);
     int span = uGridsToLoad_General;  // src: GUESS (medium) cells per side of the square
     int half = (unsigned)span >> 1;  // src: GUESS (medium) half-extent in cells
     int firstCellX = this->currentGridX - half;  // src: GUESS (medium) left edge of the square
@@ -1257,12 +1250,10 @@ void TES::SaveWorld(const char* apFileName /* name src: FO4_PDB */) {
 NiAVObject* TES::GetLandGeometry(float* acoord /* name src: FO4_PDB */) {
     SKD_FN(1401a5760);
     float posX = acoord[0];  // src: GUESS (medium)
-    float floored = (float)(int)posX;  // src: GUESS (medium)
-    if (posX - floored < 0.0f) floored = floored - 1.0f;
+    float floored = RoundDown(posX);  // src: GUESS (medium)
     unsigned unitsX = (unsigned)(int)floored;  // src: GUESS (medium)
     float posY = acoord[1];  // src: GUESS (medium)
-    floored = (float)(int)posY;
-    if (posY - floored < 0.0f) floored = floored - 1.0f;
+    floored = RoundDown(posY);
     unsigned unitsY = (unsigned)(int)floored;  // src: GUESS (medium)
     // A position exactly on a 4096-unit boundary belongs to the previous cell.
     if (((int)unitsX % 0x1000) == 0 && posX < (float)(int)unitsX) unitsX = unitsX - 1;

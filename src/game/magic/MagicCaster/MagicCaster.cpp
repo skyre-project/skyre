@@ -1636,7 +1636,7 @@ void MagicCaster::ApplyKnockbackImpulse(void* obj__p, float* pt, Effect* effect 
     float dy = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0x55)) * 69.99125f - pt[1];
     float dx = _mm_cvtss_f32(pos) * 69.99125f - pt[0];
     float dz = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0xaa)) * 69.99125f - pt[2];
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));
+    float len = sqrtf(dy * dy + dx * dx + dz * dz);
     if (len > 1e-06f) {
         float inv = 1.0f / len;
         dz = dz * inv;

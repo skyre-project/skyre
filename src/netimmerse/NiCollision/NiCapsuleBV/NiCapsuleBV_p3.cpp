@@ -1,6 +1,7 @@
 // NiCapsuleBV: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiCapsuleBV.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NiCapsuleBV.cpp.
+#include <math.h>
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "types/NiCapsuleBV.h"
@@ -19,7 +20,7 @@ extern "C" const float DAT_141b5bdb0;
 extern "C" const float DAT_141b5bdc4;
 extern "C" const float DAT_141b5be28;
 extern "C" float DAT_14331c458[3];
-static inline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float Sqrt(float x) { return sqrtf(x); }
 
 // sub_140f38db0  name: NiCapsuleBV::CapsuleTriTestIntersect  // src: FO4_PDB (NiCapsuleBV::CapsuleTriTestIntersect, grow rv6 G3)
 // locals: src: GUESS (confidence: medium) (named from their use)

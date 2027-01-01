@@ -3061,7 +3061,7 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
     }
 
     float distSq = (dx * dx + dy * dy) + dz * dz;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    float dist = sqrtf(distSq);
     Vec3 dir;
     if (dist > kFloat_1em6_copy2) {
         float invDist = kFloat_1_copy10 / dist;
@@ -3100,7 +3100,7 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
         Struct_140777c00_projBase* projBase = (Struct_140777c00_projBase*)(projectile ? (char*)projectile->data.objectReference : nullptr);
         if (hasTarget && projectile && ((projBase->projectileFlags & 0x20000) != 0 || projBase->gravity > 0.0f)) {
             if (projectile->formType == FormType::kProjectileGrenade) {
-                float minRange = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist * CombatUtilities_fWorldGravity)));
+                float minRange = sqrtf(dist * CombatUtilities_fWorldGravity);
                 float maxRange = projectile->GetSpeed() * kFloat_1p25;
                 float hitFactor = 0.0f;  // src: GUESS (medium)
                 for (int iter = 1; iter < 2; ++iter) {

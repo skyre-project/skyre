@@ -1,5 +1,6 @@
 // NavMeshSearchLOS: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshSearchLOS.h
+#include <math.h>
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
 #include "types/PathingRequestLOS.h"
@@ -498,7 +499,7 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
     if (object->hasGoalNode) {
         float dy = centreY - object->goalY;
         float dx = centreX - object->goalX;
-        unk04 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
+        unk04 = sqrtf(dx * dx + dy * dy);
     }
 
     void* obj168 = object->startNavmesh;

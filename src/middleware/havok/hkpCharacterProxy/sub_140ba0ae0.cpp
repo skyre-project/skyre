@@ -1,5 +1,6 @@
 // name: hkpCharacterProxy::moveToLinearCastHitPosition  // src: HAVOK_SDK (declared in hkpCharacterProxy.h; the fraction of the path up to the hit less the keep distance, and the position there)
 // sub_140ba0ae0: blend factor from a3->w minus a penetration term; lerp a5 toward a4; returns factor * a2[2].x
+#include <math.h>
 #include "types/ahkpCharacterProxy.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -13,7 +14,7 @@ extern "C" __m128 sub_140ba0ae0(ahkpCharacterProxy* self, const __m128* simplexO
     __m128 sq = _mm_mul_ps(*simplexOut, *simplexOut);
     float s = _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0x55)) + _mm_cvtss_f32(sq);
     s = _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0xAA)) + s;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
+    float len = sqrtf(s);
     __m128 dv = _mm_mul_ps(point[1], *simplexOut);
     float d = _mm_cvtss_f32(_mm_shuffle_ps(dv, dv, 0x55)) + _mm_cvtss_f32(dv);
     d = _mm_cvtss_f32(_mm_shuffle_ps(dv, dv, 0xAA)) + d;

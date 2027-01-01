@@ -1,5 +1,6 @@
 // name: GetMinkowskiSupportDifference  // src: GUESS (confidence: medium) (shape support point minus sphere support point along normalized -dir; GJK-style, called from the GJK)
 // Computes the support point difference along direction dir between shape a2 and sphere a3.
+#include <math.h>
 #include <intrin.h>
 
 extern "C" float* CombatUtilities_GetCapsuleSupportPoint(float* out /* src: GUESS (medium) */, float* shape /* src: GUESS (medium) */, float* dir /* src: GUESS (medium) */);  // 1405691d0
@@ -13,7 +14,7 @@ extern "C" float* sub_14056aa80(float* out /* src: GUESS (medium) */, float* sha
     float nz = -dir[2];  // src: GUESS (high)
 
     float lenSq = (ny * ny + nx * nx) + nz * nz;  // src: GUESS (high)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (high)
+    float len = sqrtf(lenSq);  // src: GUESS (high)
 
     if (len > 0.000001f) {
         float invLen = 1.0f / len;  // src: GUESS (high)

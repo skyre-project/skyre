@@ -1,5 +1,6 @@
 // CombatPathingSearchPolicyStandard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingSearchPolicyStandard.h
+#include <math.h>
 #include "types/CombatPathingSearchPolicyStandard.h"
 #include "types/BSNavmesh.h"
 #include <intrin.h>
@@ -166,7 +167,7 @@ static inline float flt_max() {
     unsigned b = 0x7F7FFFFF;
     return *(float*)&b;
 }
-static inline float sqrt_ss(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float sqrt_ss(float x) { return sqrtf(x); }
 }
 namespace {
 // Struct_1408e4420_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

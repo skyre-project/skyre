@@ -152,7 +152,7 @@ bool DirectionHandler::ProcessThumbstick_140960fc0(void* ev__p) {
             *(uint64_t*)&self->startTick = 0;
             self->nextRepeatDelay = initDelay;
         } else {
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y)));
+            float len = sqrtf(x * x + y * y);
             if (len > 0.000001f) {
                 float invLen = 1.0f / len;
                 x *= invLen;

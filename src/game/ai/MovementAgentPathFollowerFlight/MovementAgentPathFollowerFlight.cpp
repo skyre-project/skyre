@@ -643,7 +643,7 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(float* scale /* src: GUESS (
         float accumNow = this->stateCurveDistanceTraveled;  // src: GUESS (medium)
         ((void (*)(const void* self, float t, void* out))KeyframeTrack_GetDeltaAtTime)(&this->curve, accumNow, &dir);
         float lenSq = (dir.y * dir.y + dir.x * dir.x) + dir.z * dir.z;  // src: GUESS (high)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (high)
+        float len = sqrtf(lenSq);  // src: GUESS (high)
         if (len <= 0.000001f) {
             dir.x = 0.0f;
             dir.y = 0.0f;
@@ -659,7 +659,7 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(float* scale /* src: GUESS (
     float dy = dir.y;  // src: GUESS (medium)
     float dx = dir.x;  // src: GUESS (medium)
     *(unsigned*)out = 0x3F800000u;
-    out->pitch = -atan2f_a996c(dir.z, _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx))));
+    out->pitch = -atan2f_a996c(dir.z, sqrtf(dy * dy + dx * dx));
     ((unsigned*)out)[2] = 0u;
     out->yaw = atan2f_a996c(dx, dy);
     out->aux = aux;
@@ -739,7 +739,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
         dx = wpX - curX;
 
         float lenSq = (dy * dy + dx * dx) + dz * dz;
-        segLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+        segLen = sqrtf(lenSq);
 
         if (segLen > eps) {
             float inv = one / segLen;

@@ -1,5 +1,6 @@
 // BSFaceGenNiNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenNiNode.h
+#include <math.h>
 #include "array_element.h"
 #include "types/NiSkinInstance.h"
 #include "types/NiSkinData.h"
@@ -442,7 +443,7 @@ void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool forceRefresh /* src: GUESS
                             bool bit6 = (((unsigned char)flags >> 6) & 1) != 0;
 
                             float distSq = dy * dy + dx * dx + dz * dz;
-                            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                            float dist = sqrtf(distSq);
 
                             if (dist <= (fTalkingDistance_LOD + 10.0f) || bit6 || mgr->numPausesGame > 0) {
                                 inRange1 = true;

@@ -307,7 +307,7 @@ struct Struct_140864a40_refHolder {
 static_assert(sizeof(Struct_140864a40_refHolder) == 0x20, "Struct_140864a40_refHolder layout");
 }
 extern "C" unsigned int CombatMathUtilities_CreateCapsule(Actor* a, void* b, void* c);  // 140566b20
-extern "C" double CombatThreatMap_CheckLocationForThreats(CombatThreatMap* a, TESObjectREFR* b, void* c, float d, void* e);  // 140864b70
+extern "C" float CombatThreatMap_CheckLocationForThreats(CombatThreatMap* a, TESObjectREFR* b, void* c, float d, void* e);  // 140864b70
 struct BGSLoadGameBuffer;
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream /* src: GUESS (low) */);  // 140855090
 extern "C" char BSTHashMap_Insert_65990(void*, void*, void*, void*);  // 140865990
@@ -619,7 +619,7 @@ float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUES
 }
 
 // sub_140864a40  name: CombatThreatMap::FindThreats  // src: LE_MAP (?FindThreats@CombatThreatMap@@QBEMPAVActor@@AAVShape@CombatMathUtilities@@MAAV?$BSScrapArray@V?$NiPointer@VCombatThreat@@@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 3.4 above the next one)
-double CombatThreatMap::FindThreats(Actor* targetCtx /* src: GUESS (low) passed to sub_140566b20 */, float* outVec /* src: GUESS (low) output vector pointer */, float range /* src: GUESS (low) forwarded to sub_140864b70 */, void* refHolder__p) {
+float CombatThreatMap::FindThreats(Actor* targetCtx /* src: GUESS (low) passed to sub_140566b20 */, float* outVec /* src: GUESS (low) output vector pointer */, float range /* src: GUESS (low) forwarded to sub_140864b70 */, void* refHolder__p) {
     SKD_FN(140864a40);
     CombatThreatMap* self = this;
     Struct_140864a40_refHolder* refHolder /* src: GUESS (medium) holder of a refcounted array */ = (Struct_140864a40_refHolder*)refHolder__p;
@@ -641,7 +641,7 @@ double CombatThreatMap::FindThreats(Actor* targetCtx /* src: GUESS (low) passed 
         refHolder->refCount = 0;
     }
     if (self->threatMap.capacity == self->threatMap.free)
-        return 0.0;
+        return 0.0f;
     char params[0x24];  // src: GUESS (medium) parameter block passed to both callees
     ((Struct_140864a40_params*)params)->shapeType = (*(unsigned int*)&g_InitCollisionPairDispatchTable_index_2);
     ((Struct_140864a40_params*)params)->startX = NiPoint3_ZERO;

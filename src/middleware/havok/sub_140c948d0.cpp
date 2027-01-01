@@ -1,5 +1,6 @@
 // name: hkCollideCapsuleUtilClostestPointCapsVsCaps  // src: LE_MAP (_hkCollideCapsuleUtilClostestPointCapsVsCaps, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140c948d0: capsule-capsule contact / distance query
+#include <math.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -35,7 +36,7 @@ extern "C" __int64 sub_140c948d0(__m128* startA /* src: GUESS (medium) */, float
     }
 
     __m128 zero = _mm_setzero_ps();
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    float dist = sqrtf(distSq);
 
     if (!res) {
         __m128 cross = _mm_sub_ps(

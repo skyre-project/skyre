@@ -1,6 +1,7 @@
 // name: NiQuatTransform::HierApply  // src: LE_MAP (?HierApply@NiQuatTransform@@QBE?AV1@ABV1@@Z, grow rv6 G1)
 // NiTransform composition: out = parent(a1) * child(a3) with -FLT_MAX marking invalid components.
 // Layout (floats): [0..2] translate, [3..6] rotation quaternion, [7] scale. out = a2.
+#include <math.h>
 #include <string.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -55,7 +56,7 @@ extern "C" float* sub_140f5fe60(float* parent /* src: GUESS (medium) */, float* 
         float quat[4];  // src: GUESS (medium)
         NiQuaternion_multiply_f96e0(parent + 3, quat, child + 3);
         float sum = ((quat[0] * quat[0] + quat[1] * quat[1]) + quat[2] * quat[2]) + quat[3] * quat[3];  // src: GUESS (low)
-        float inv = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));  // src: GUESS (low)
+        float inv = 1.0f / sqrtf(sum);  // src: GUESS (low)
         out[3] = quat[0] * inv;
         out[4] = quat[1] * inv;
         out[5] = quat[2] * inv;

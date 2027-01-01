@@ -1,6 +1,7 @@
 // BSShadowDirectionalLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShadowDirectionalLight.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSShadowDirectionalLight.cpp.
+#include <math.h>
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/BSGeometryListCullingProcess.h"
@@ -249,7 +250,7 @@ __forceinline float r_floor(float x) {
     }
     return x;
 }
-__forceinline float r_sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float r_sqrt(float x) { return sqrtf(x); }
 
 
 // NiPointer<T> assignment (refcount at +8, DeleteThis = vtable slot 1).

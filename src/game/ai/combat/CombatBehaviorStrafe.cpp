@@ -1,5 +1,6 @@
 // CombatBehaviorStrafe: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorStrafe.h
+#include <math.h>
 #include "types/CombatBehaviorStrafe.h"
 #include "types/CombatPath.h"
 #include "types/CombatPathT.h"
@@ -219,7 +220,7 @@ void CombatBehaviorStrafe::Enter() {
         float dz = actor->data.location.z - targetPos[2];
         float dy = actor->data.location.y - targetPos[1];
         float dx = actor->data.location.x - targetPos[0];
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+        float len = sqrtf(dx * dx + dy * dy + dz * dz);
         float nx, ny, nz;
         if (len > kFloat_1em6_copy2) {
             float inv = kFloat_1_copy10 / len;

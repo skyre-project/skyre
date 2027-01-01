@@ -1,6 +1,7 @@
 // name: CalculateMaxCurvature  // src: GUESS (confidence: low) (samples cubic segments, computes cross/tangent magnitude ratio per point, returns running max)
 // Max curvature over (n-1) cubic segments (0x40-byte records at a1+0x3c-0x3c.., coefficients
 // p[-8..0]) sampled at DAT_1420cf304+1 points with step DAT_14331ed20; returns the running max (xmm0).
+#include <math.h>
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -52,7 +53,7 @@ extern "C" float sub_140f8ed20(Struct_140f8ed20_curve* curve /* src: GUESS (low)
                     float crossZ = ay * vx - ax * vy;  // src: GUESS (low) cross product component
                     float num = (crossY * crossY + crossX * crossX) + crossZ * crossZ;  // src: GUESS (medium) squared cross magnitude
                     float den = (vy * vy + vx * vx) + vz * vz;  // src: GUESS (medium) squared tangent magnitude
-                    float s = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(num)));  // src: GUESS (medium) cross magnitude
+                    float s = sqrtf(num);  // src: GUESS (medium) cross magnitude
                     float r = s * (*(float*)kFloat_1_copy10 / den);  // src: GUESS (medium) curvature sample
                     maxv = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(r), _mm_set_ss(maxv)));
                 } while (i <= lim);

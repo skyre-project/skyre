@@ -1,5 +1,6 @@
 // MovementStateTweener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementStateTweener.h
+#include <math.h>
 #include "static_fixed_name.h"
 #include "types/MovementControllerAI.h"
 #include "types/IMovementQueryTweener.h"
@@ -269,7 +270,7 @@ float MovementStateTweener::GetTweenDistance() {
         float dy = (mat[3] * dirX + mat[4] * dirY + mat[5] * dirZ) * scale - offset.y;  // src: GUESS (low)
         float dz = (mat[6] * dirX + mat[7] * dirY + mat[8] * dirZ) * scale - offset.z;  // src: GUESS (low)
         float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-        return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        return sqrtf(distSq);
     } else {
         // Fallback: forward the owner's virtual float result.
         return owner->DoGetMovementSpeed();

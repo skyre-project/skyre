@@ -205,7 +205,7 @@ void CombatBehaviorFlee::Enter() {
     if (distSq > (baseRadius * baseRadius) * kFloat_4) {
         CombatBehaviorThread_Ascend(tls_currentThread);
     } else {
-        float totalDist = baseRadius + _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        float totalDist = baseRadius + sqrtf(distSq);
         float x = ((Struct_1408a08c0_ptr*)ref2.ptr)->posX;
         float y = ((Struct_1408a08c0_ptr*)ref2.ptr)->posY;
         float z = ((Struct_1408a08c0_ptr*)ref2.ptr)->posZ;

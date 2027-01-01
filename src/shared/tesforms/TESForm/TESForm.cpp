@@ -881,6 +881,7 @@ extern "C" char DAT_1420db9f8[];
 #include "types/_nested.h"
 #include "types/TESFileArray.h"
 #include "global_names.h"  // global names
+#include "round_down.h"
 struct IOManager;
 struct PlayerCharacter;
 struct ProcessLists;
@@ -1971,14 +1972,8 @@ long long TESForm::GetWaterHeight(float* pos /* src: GUESS (medium) */, Opaque_1
     unsigned char result = 0;  // src: GUESS (medium)
     {
         LockGuard_14030ded0 guard(CellMapLock);  // src: GUESS (low)
-        float posX = pos[0];  // src: GUESS (medium)
-        float flooredX = (float)(int)posX;  // src: GUESS (medium)
-        if (posX - flooredX < 0.0f) flooredX = flooredX - 1.0f;  // floor for negatives
-        int cellX = (int)flooredX >> 12;  // src: GUESS (medium)
-        float posY = pos[1];  // src: GUESS (medium)
-        float flooredY = (float)(int)posY;  // src: GUESS (medium)
-        if (posY - flooredY < 0.0f) flooredY = flooredY - 1.0f;  // floor for negatives
-        int cellY = (int)flooredY >> 12;  // src: GUESS (medium)
+        int cellX, cellY;  // src: GUESS (medium) the cell of the position
+        WorldToCell(pos, cellX, cellY);
         if (cellX <= 0x7FFF && cellY <= 0x7FFF && cellX >= (int)0xFFFF8000 && cellY >= (int)0xFFFF8000) {
             TESObjectCELL* cell = (TESObjectCELL*)(TESForm_LookupFormByID((char*)this, cellX, cellY));  // src: GUESS (medium)
             if (cell)

@@ -1,6 +1,7 @@
 // TESWorldSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWorldSpace.h
 #include "mem_context.h"
+#include "round_down.h"
 #include "record_of.h"
 #include "engine_slots.h"
 #include "types/BaseFormComponent.h"
@@ -368,9 +369,7 @@ struct FloatPair {
 }
 namespace {
 __forceinline int floorShift(float v /* src: GUESS (medium) (bound value to floor) */) {
-    float f = (float)(int)v;  // src: GUESS (low) (truncated float, floor helper temp)
-    if ((v - f) < 0.0f)
-        f = f - 1.0f;
+    float f = RoundDown(v);  // src: GUESS (low) (truncated float, floor helper temp)
     return (int)f >> 12;
 }
 }
@@ -851,8 +850,7 @@ struct Vec2 {
 }
 namespace {
 __forceinline float flo_(float f) {
-    float v = (float)(int)f;
-    if (f - v < 0.0f) v = v - 1.0f;
+    float v = RoundDown(f);
     return v;
 }
 }
@@ -977,9 +975,7 @@ static_assert(sizeof(Struct_140311c40_listNode) == 0x18, "Struct_140311c40_listN
 namespace {
 
 __forceinline short FloorShift12(float x) {
-    float i = (float)(int)x;
-    if (x - i < 0.0f)
-        i = i - 1.0f;
+    float i = RoundDown(x);
     return (int)i >> 12;
 }
 
@@ -1875,12 +1871,9 @@ void TESWorldSpace::AssignPersistentRefsToCell(TESObjectCELL* cell /* src: GUESS
 // sub_140310ff0 -- cell lookup by world position (floor(x/4096), floor(y/4096)) in a hash table at +0x128, falling back to the +0x220/+0x228 chain
 long long TESWorldSpace::GetLocationForWorldCoord(float* pos /* src: GUESS (high) */) {
     SKD_FN(140310ff0);
-    // truncate toward zero, then correct to floor for negative coordinates
-    float floorX = (float)(int)pos[0];  // src: GUESS (medium)
-    if (pos[0] - floorX < 0.0f) floorX = floorX - 1.0f;
-    float floorY = (float)(int)pos[1];  // src: GUESS (medium)
-    if (pos[1] - floorY < 0.0f) floorY = floorY - 1.0f;
-    unsigned cellKey = (((int)floorY >> 0xC) & 0xFFFF) | (((int)floorX >> 0xC) << 0x10);  // src: GUESS (medium)
+    int cellX, cellY;  // src: GUESS (medium) the cell of the position
+    WorldToCell(pos, cellX, cellY);
+    unsigned cellKey = (cellX << 16) | (unsigned short)cellY;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, cellKey);
     long long entryTable = (long long)this->locationMap.entries;  // src: GUESS (medium)
@@ -2478,15 +2471,9 @@ bool TESWorldSpace::GetHideMapMarkers() {
 // static
 unsigned TESWorldSpace::GetKeyForWorldCoord(float* pos) {
     SKD_FN(14030e860);
-    float floorX = (float)(int)pos[0];  // src: GUESS (medium) truncated x, corrected to floor below
-    if ((pos[0] - floorX) < 0.0f)
-        floorX = floorX - 1.0f;
-    float posY = pos[1];  // src: GUESS (medium) world y
-    int cellX = (int)floorX >> 12;  // src: GUESS (medium) grid cell x index
-    float floorY = (float)(int)posY;  // src: GUESS (medium) truncated y, corrected to floor below
-    if ((posY - floorY) < 0.0f)
-        floorY = floorY - 1.0f;
-    return ((unsigned)cellX << 16) | (unsigned short)((int)floorY >> 12);
+    int cellX, cellY;  // src: GUESS (medium) the cell of the position
+    WorldToCell(pos, cellX, cellY);
+    return ((unsigned)cellX << 16) | (unsigned short)cellY;
 }
 
 // sub_14030e8d0  name: TESWorldSpace::GetCellFromWorldCoord  // src: FO4_PDB (order: between 14030e860 and 14030f620; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 137, here 129)
@@ -2494,15 +2481,8 @@ unsigned TESWorldSpace::GetKeyForWorldCoord(float* pos) {
 // int16 forward to the (worldspace, x, y) cell fetch sub_1401b4b50, else 0.
 TESObjectCELL* TESWorldSpace::GetCellFromWorldCoord(float* pos /* src: GUESS (medium) */) {
     SKD_FN(14030e8d0);
-    float fx = (float)(int)pos[0];  // truncated x, corrected to floor below
-    if ((pos[0] - fx) < 0.0f)
-        fx = fx - 1.0f;
-    float y = pos[1];  // src: GUESS (high)
-    int cx = (int)fx >> 12;  // cell x index (4096 units per cell)
-    float fy = (float)(int)y;  // truncated y, corrected to floor below
-    if ((y - fy) < 0.0f)
-        fy = fy - 1.0f;
-    int cy = (int)fy >> 12;  // cell y index (4096 units per cell)
+    int cx, cy;  // the cell of the position
+    WorldToCell(pos, cx, cy);
     if (cx <= 0x7FFF && cy <= 0x7FFF && cx >= -0x8000 && cy >= -0x8000)
         return (TESObjectCELL*)TESForm_LookupFormByID(this, cx, cy);
     return nullptr;
