@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct Script__CompiledBufferHolder {
-    __declspec(noinline) void Destruct_140611120();               // sub_140611120
+    __declspec(noinline) void Destruct_140611120() noexcept;               // sub_140611120
 };

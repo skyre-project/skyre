@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct BSScript__ByteCode__PackedInstructionStream {
-    __declspec(noinline) void Destruct_1414a3150();               // sub_1414a3150
+    __declspec(noinline) void Destruct_1414a3150() noexcept;      // sub_1414a3150
     SKD_METHOD long long Adopt(void* srcBytes__p);      // sub_1414a3170
     SKD_METHOD void RemoveInstructions();               // sub_1414a39c0
     SKD_METHOD unsigned int BSScript_ByteCode_PackedInstructionStream_CountBytecodeInstructions(); // sub_1414a31d0

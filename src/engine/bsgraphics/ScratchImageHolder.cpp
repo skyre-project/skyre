@@ -2,11 +2,11 @@
 // Layout: types/ScratchImageHolder.h
 #include "types/ScratchImageHolder.h"
 #include "types/MemoryManager.h"
-extern "C" void DirectX_ScratchImage_Release(MemoryManager* p);
+extern "C" void DirectX_ScratchImage_Release(MemoryManager* p) throw(...);
 
 // sub_141014980  name: ScratchImageHolder::~ScratchImageHolder  // src: GUESS (confidence: medium) (calls ScratchImage::Release)
 // sub_141014980: forwards its single pointer argument to sub_141021860 (EH-frame thunk).
-void ScratchImageHolder::Destruct_141014980() {
+void ScratchImageHolder::Destruct_141014980() noexcept {
     SKD_FN(141014980);
     MemoryManager* object /* src: GUESS (low) */ = (MemoryManager*)this;
     DirectX_ScratchImage_Release(object);

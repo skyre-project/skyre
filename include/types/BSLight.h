@@ -103,7 +103,7 @@ struct BSLight : public NiRefObject {
     SKD_METHOD void AddAffectedGeometry();              // sub_141577100
     SKD_METHOD void Destruct_1415786f0();               // sub_1415786f0
     __declspec(noinline) long long Destruct_1415787b0();          // sub_1415787b0
-    __declspec(noinline) long long ClearNodeList();               // sub_141578820
+    __declspec(noinline) long long ClearNodeList() noexcept;               // sub_141578820
 };
 
 static_assert(sizeof(BSLight) == 0x140, "BSLight layout");

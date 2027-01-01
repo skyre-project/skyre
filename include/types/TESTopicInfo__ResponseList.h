@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct TESTopicInfo__ResponseList {
-    __declspec(noinline) void Destruct_1405ecf00();               // sub_1405ecf00
+    __declspec(noinline) void Destruct_1405ecf00() noexcept;               // sub_1405ecf00
 };

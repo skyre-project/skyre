@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct RefCountedHolder {
-    __declspec(noinline) void Destruct_1403eb5c0();               // sub_1403eb5c0
+    __declspec(noinline) void Destruct_1403eb5c0() noexcept;               // sub_1403eb5c0
 };

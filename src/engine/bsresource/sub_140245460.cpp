@@ -9,8 +9,8 @@ struct Struct_140245460_slot {
 static_assert(sizeof(Struct_140245460_slot) == 0x8, "Struct_140245460_slot layout");
 }
 
-extern "C" void BSResource_DAP_Deallocate(void* x);  // 140ecf9a0
+extern "C" void BSResource_DAP_Deallocate(void* x) throw(...);  // 140ecf9a0
 
-extern "C" void sub_140245460(Struct_140245460_slot* slot /* src: GUESS (low) */) throw(...) {
+extern "C" void sub_140245460(Struct_140245460_slot* slot /* src: GUESS (low) */) noexcept {
     BSResource_DAP_Deallocate(slot->allocation);
 }
