@@ -1,6 +1,7 @@
 // MissileProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MissileProjectile.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MissileProjectile.cpp.
+#include "default_objects.h"
 #include "mem_context.h"
 #include "types/NiNode.h"
 #include "types/Struct_1407f3080.h"
@@ -230,8 +231,6 @@ extern "C" char DAT_1417ed6c0[];
 extern "C" char DAT_1420a4aa8[];
 extern "C" char DAT_1420a4ac0[];
 extern "C" char DAT_1420a63e0[];
-extern "C" char DAT_14219da80[];
-extern "C" char DAT_14219de5c[];
 extern "C" char DAT_1431a5720[];
 extern "C" char DAT_1431df300[];
 extern "C" char DAT_143223e18[];
@@ -655,9 +654,9 @@ void MissileProjectile::ProcessStick() {
             TESAmmo* ammoRecord = this->ammoSource;  // src: GUESS (low)
             if (ammoRecord && ((~(ammoRecord->data_110.flags >> 1)) & 1) != 0) {
                 BGSKeywordForm* form = &static_cast<BGSKeywordForm&>(*ammoRecord);  // src: GUESS (low)
-                QInstance<BGSDefaultObjectManager>();
+                BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
                 BGSKeyword* kw = nullptr;  // src: GUESS (low)
-                if (*(char*)g_MissileProjectile_ProcessStick_flag != 0) kw = (BGSKeyword*)*(void**)g_MissileProjectile_ProcessStick_ptr;
+                if (defaults->objectInit[DefaultObject::kKeywordWeaponTypeBoundArrow] != 0) kw = (BGSKeyword*)defaults->objects[DefaultObject::kKeywordWeaponTypeBoundArrow];
                 if (!form->HasKeyword(kw)) {
                     float chance = (float)(unsigned long long)*(unsigned int*)iArrowInventoryChance;  // src: GUESS (medium)
                     unsigned int shooterHandle = this->shooter;  // src: GUESS (medium)

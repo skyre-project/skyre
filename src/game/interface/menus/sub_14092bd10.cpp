@@ -1,5 +1,6 @@
 // name: DialogueMenu::PlayIndexedSound  // src: GUESS (confidence: low) (indexes a singleton table, lazily inits it, then calls two helpers with a key and flags; the caller )
 // sub_14092bd10: looks up entry in singleton table DAT_14219d180 and invokes sub_140cd48e0 / sub_140cd4a70
+#include "singletons.h"
 #include "types/TESForm.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -58,19 +59,7 @@ struct InitGuard {
 
 extern "C" void sub_14092bd10(int index /* src: GUESS (medium) */, unsigned short* keyPtr /* src: GUESS (low) */, unsigned short* flagsPtr /* src: GUESS (low) */) {
     int64_t slot = index;  // src: GUESS (medium)
-    TESForm* table = (TESForm*)g_BGSDefaultObjectManager;  // src: GUESS (medium) singleton table
-    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-        // one-time init guarded by the singleton's init flag
-        InitGuard guard(&Papyrus_ObjectReference_Say_guard);
-        if (Papyrus_ObjectReference_Say_guard == -1) {
-            BGSDefaultObjectManager_ctor(table);
-            crt_atexit(dtor_14173c080);
-            guard.g = nullptr;
-            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-        } else {
-            guard.g = nullptr;
-        }
-    }
+    TESForm* table = (TESForm*)QInstance<BGSDefaultObjectManager>();  // src: GUESS (medium) singleton table
     if (((Struct_14092bd10_table*)((char*)table + slot))->isInitialized != 0) {
         Struct_14092bd10_entry* entry = (Struct_14092bd10_entry*)((char**)((Struct_14092bd10_table_h*)table)->objects)[slot];  // src: GUESS (medium)
         if (entry) {

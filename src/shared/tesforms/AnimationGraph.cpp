@@ -1,5 +1,7 @@
 // AnimationGraph: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AnimationGraph.h
+#include "types/FixedStrings.h"
+#include "default_objects.h"
 #include "types/AnimationGraph.h"
 #include "types/TESObjectREFR.h"
 #include "types/IAnimationGraphManagerHolder.h"
@@ -11,9 +13,6 @@
 #include "singletons.h"
 struct BGSDefaultObjectManager;
 struct IAnimationGraphManagerHolder;
-extern "C" char DAT_14219e2e8[];
-extern "C" char DAT_14219dd80;
-extern "C" unsigned long long DAT_14219d3a0;
 extern "C" bool IAnimationGraphManagerHolder_SetGraphVariable(IAnimationGraphManagerHolder* obj, void* key, float v);
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void*);
 extern "C" char* FixedStrings_ctor(void*);
@@ -30,13 +29,13 @@ char AnimationGraph::ProcessEvent(BGSActionData* event /* src: GUESS (medium) */
     if (event->source) {
         if (event->animObjIdle) {
             unsigned long long owner = (unsigned long long)event->action;  // src: GUESS (medium) event owner
-            QInstance<BGSDefaultObjectManager>();
+            BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
             u64 curOwner = 0;  // src: GUESS (medium) cached current-owner global
-            if (g_AnimationGraph_ProcessEvent_flag) curOwner = g_AnimationGraph_ProcessEvent_qword;
+            if (defaults->objectInit[DefaultObject::kActionIdle]) curOwner = (unsigned long long)defaults->objects[DefaultObject::kActionIdle];
             if (owner == curOwner) {
                 float flagValue = event->animObjIdle->GetRandomByteInRange();  // src: GUESS (medium) 0/1 flag
-                QInstance<FixedStrings>();
-                IAnimationGraphManagerHolder_SetGraphVariable((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*(TESObjectREFR*)event->source), g_strfIdleTimer, flagValue);
+                FixedStrings* const strings = QInstance<FixedStrings>();
+                IAnimationGraphManagerHolder_SetGraphVariable((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*(TESObjectREFR*)event->source), (char*)&strings->fIdleTimer, flagValue);
             }
         }
         IAnimationGraphManagerHolder* sink = (IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*(TESObjectREFR*)event->source);  // src: GUESS (medium) target sub-object at +0x38

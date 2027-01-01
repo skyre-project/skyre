@@ -1,6 +1,7 @@
 // TES: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TES.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with TES.cpp.
+#include "types/ScriptEventSourceHolder.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BSPortalGraph.h"
@@ -89,8 +90,6 @@ extern "C" void AIProcess_InitActorAnimPose(u64, void*);  // 1406e7fc0
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
 extern "C" extern char vtbl_1417efb40[];
 extern "C" extern char vtbl_1417e1408[];
-extern "C" extern char DAT_14219fa90[];
-extern "C" extern char DAT_14219f460[];
 extern "C" extern char* DAT_14219e7e8;
 extern "C" extern unsigned DAT_14219e7f8;
 extern "C" extern int DAT_142077750, DAT_142077768;
@@ -111,9 +110,6 @@ struct HandleRef {
         }
     }
 };
-static __forceinline void ensureStatics() {
-    QInstance<ScriptEventSourceHolder>();
-}
 // Opaque_1401a97b0_grp2: an object the code only passes on; src: SHAPE (class not known)
 // Opaque_1401a97b0_r: an object the code only passes on; src: SHAPE (class not known)
 // Opaque_1401a97b0_rooms: an object the code only passes on; src: SHAPE (class not known)
@@ -304,14 +300,14 @@ void TES::FinishLoadGame() {
                 (long long)r->Get3D2() != 0) {
                 if (TESObjectREFR_TracksLoadEvents(r) != 0) {
                     unsigned id = *(unsigned*)((char*)r + 0x14);  // src: GUESS (medium) reference id
-                    ensureStatics();
+                    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
                     struct {
                         unsigned id;
                         char flag;
                     } rec;  // src: GUESS (medium) record for the first table
                     rec.flag = 1;
                     rec.id = id;
-                    BSTEventSource_SendEvent_b50a0(g_TES_FinishLoadGame_data_2, &rec);
+                    BSTEventSource_SendEvent_b50a0((char*)&static_cast<BSTEventSourceT<TESObjectLoadedEvent>&>(*events), &rec);
                 }
                 i64 parent = *(i64*)((char*)r + 0x60);  // src: GUESS (medium) parent cell to de-duplicate
                 int hit = -1;  // src: GUESS (medium) index of parent in aS, or -1
@@ -350,9 +346,9 @@ void TES::FinishLoadGame() {
     if (aCount != 0) {
         unsigned k = 0;  // src: GUESS (high) flush index
         do {
-            ensureStatics();
+            ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
             i64 item = aS.data[k];  // src: GUESS (medium) parent cell being flushed
-            BSTEventSource_SendEvent_b4e50(g_TES_FinishLoadGame_data, &item);
+            BSTEventSource_SendEvent_b4e50((char*)&static_cast<BSTEventSourceT<TESCellFullyLoadedEvent>&>(*events), &item);
             ++k;
         } while (k < aCount);
     }

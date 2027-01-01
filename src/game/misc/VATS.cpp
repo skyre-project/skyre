@@ -1,5 +1,6 @@
 // VATS: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VATS.h
+#include "default_objects.h"
 #include "types/VATS.h"
 #include "types/ActorEquipManager.h"
 #include "types/Struct_1405574f0.h"
@@ -195,8 +196,6 @@ extern "C" float DAT_1420b9640;
 extern "C" float DAT_1420b9658;
 extern "C" float DAT_1420b9670;
 extern "C" float DAT_1420b9688;
-extern "C" char DAT_14219dd62;
-extern "C" unsigned __int64 DAT_14219d2b0;
 namespace {
 struct Lk {
     void* p;
@@ -579,9 +578,9 @@ bool VATS::DoVATSRangedKillCamera(Actor* target /* src: GUESS (medium) */, Actor
     if (raceData) {
         if ((unsigned)((int)raceData->data.raceSize - 2) <= 1) return true;
     }
-    QInstance<BGSDefaultObjectManager>();
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
     u64 flagsMask /* src: GUESS (low) */ = 0;
-    if (g_VATS_DoVATSRangedKillCamera_flag) flagsMask = g_VATS_DoVATSRangedKillCamera_qword;
+    if (defaults->objectInit[DefaultObject::kLocRefTypeBoss]) flagsMask = (unsigned __int64)defaults->objects[DefaultObject::kLocRefTypeBoss];
     if (TESObjectREFR_GetLocationRefType(actor) == flagsMask) return true;
     int actionKind /* src: GUESS (low) */ = 0;
     if (options) actionKind = (signed char)options->weaponData.animationType;

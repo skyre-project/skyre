@@ -1,5 +1,6 @@
 // UIBlurManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UIBlurManager.h
+#include "default_objects.h"
 #include "types/UIBlurManager.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -11,8 +12,6 @@ struct BSTEventSink;
 // Opaque_14098c9c0_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14098c9c0_value;
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
-extern "C" void* DAT_14219d6f0;
-extern "C" char DAT_14219ddea;
 extern "C" char DAT_1419844a0[];
 extern "C" char DAT_1418fd688[];
 extern "C" UIBlurManager* DAT_143230018;
@@ -24,10 +23,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 BSEventNotifyControl UIBlurManager::ProcessEvent() {
     SKD_FN(14098c9c0);
     UIBlurManager* const self_ = this;
-    QInstance<BGSDefaultObjectManager>();
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
     Opaque_14098c9c0_value* value = nullptr;  // src: GUESS (medium) (stored to this + 0x10)
-    if (g_UIBlurManager_ProcessEvent_flag != 0) {
-        value = (Opaque_14098c9c0_value*)g_UIBlurManager_ProcessEvent_ptr;
+    if (defaults->objectInit[DefaultObject::kImageSpaceModifierforinventorymenu] != 0) {
+        value = (Opaque_14098c9c0_value*)defaults->objects[DefaultObject::kImageSpaceModifierforinventorymenu];
     }
     *(void**)&self_->blurEffect = value;
     return BSEventNotifyControl::kContinue;

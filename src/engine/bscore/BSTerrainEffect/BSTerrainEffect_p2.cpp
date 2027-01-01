@@ -1,6 +1,7 @@
 // BSTerrainEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTerrainEffect.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSTerrainEffect.cpp.
+#include "singletons.h"
 #include "types/BSTempEffect.h"
 #include "types/BGSSaveGameBuffer.h"
 #include <intrin.h>
@@ -82,15 +83,7 @@ void BSTerrainEffect::SaveGame(BGSSaveGameBuffer* buf) {
     if (obj) {
         name = (char**)&obj->name;
     } else {
-        name = &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
-        if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
-            if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-                crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-            }
-        }
+        name = (char**)QEmptyString<BSFixedString>();
     }
     BGSSaveGameBuffer_SaveString(buf, *name, 0);
 

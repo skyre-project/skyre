@@ -1,6 +1,7 @@
 // ActorMagicCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorMagicCaster.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ActorMagicCaster.cpp.
+#include "types/ScriptEventSourceHolder.h"
 #include "types/NiRefObject.h"
 #include "types/ActorValueOwner.h"
 #include "types/MemoryManager.h"
@@ -251,7 +252,6 @@ extern "C" void BSTEventSource_Notify_c2d10(void* src, void* evt);  // 1405c2d10
 extern "C" char MagicUtilities_UsesResourceOnRelease(void* a1, int a2);  // 1405d5420
 extern "C" void Actor_RemoveCastScroll(TESObjectREFR* self, long long a2, int a3);  // 1406d5950
 extern "C" void** sub_1406d9270(char* a);
-extern "C" char DAT_1421a0068[];
 namespace {
 struct RefGuard {
     char* p;
@@ -581,11 +581,11 @@ void ActorMagicCaster::SpellCast(bool abSuccess /* name src: FO4_PDB */, uint32_
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &handleRef.p);
 
     int spellFormId = spellItem->formID;  // src: GUESS (medium)
-    QInstance<ScriptEventSourceHolder>();
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
 
     {
         EventData ev(handleRef.p, spellFormId);
-        BSTEventSource_Notify_c2d10(g_ActorMagicCaster_SpellCast_data, &ev);
+        BSTEventSource_Notify_c2d10((char*)&static_cast<BSTEventSourceT<TESSpellCastEvent>&>(*events), &ev);
     }
 }
 

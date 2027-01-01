@@ -1,5 +1,6 @@
 // FootIKUtils__FootIKUtilFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FootIKUtils__FootIKUtilFunctor.h
+#include "types/FixedStrings.h"
 #include "types/FootIKUtils__FootIKUtilFunctor.h"
 #include "types/hkbCharacterSetup.h"
 #include "types/hkbCharacterData.h"
@@ -33,7 +34,6 @@ extern "C" float DAT_141b5be0c;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5bee8;
 extern "C" float DAT_141b5bf54;
-extern "C" unsigned long long DAT_14219e450;
 extern "C" unsigned long long DAT_1432528f0;
 extern "C" unsigned long long DAT_1432528f8;
 extern "C" unsigned long long DAT_143252900;
@@ -65,8 +65,8 @@ __int64 FootIKUtils__FootIKUtilFunctor::sub_1407dda40(BShkbAnimationGraph* graph
                 float speed = 0.0f;  // src: GUESS (medium)
                 char enable;  // src: GUESS (low)
                 if (!skipBlend) {
-                    QInstance<FixedStrings>();
-                    BShkbAnimationGraph_GetGraphVariableFloat(graph, &g_strSpeedSampled, reinterpret_cast<unsigned*>(&speed));
+                    FixedStrings* const strings = QInstance<FixedStrings>();
+                    BShkbAnimationGraph_GetGraphVariableFloat(graph, (unsigned long long*)&strings->speedSampled, reinterpret_cast<unsigned*>(&speed));
                     float blendValue = kFloat_0p35;  // src: GUESS (low)
                     float curValue = speed;  // src: GUESS (low)
                     if (curValue >= kFloat_200) {

@@ -1,6 +1,7 @@
 // CombatInventory: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatInventory.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with CombatInventory.cpp.
+#include "default_objects.h"
 #include "types/CombatInventory.h"
 #include "types/CombatInventoryItem.h"
 #include "types/TESBoundObject.h"
@@ -97,8 +98,6 @@ struct TESForm;
 // Opaque_140827cd0_r: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140827cd0_r;
 extern "C" int DAT_14369a278_dummy;
-extern "C" char DAT_14219dd57;
-extern "C" long long DAT_14219d258;
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" bool CombatInventory_CheckSlot(void* a, const BGSEquipSlot* b);  // 140825220
 extern "C" CombatInventoryItemMagicT* CombatInventory_CreateMagicInventoryItem(void* a, unsigned int k, TESForm* b, MagicItem* c);  // 140828180
@@ -201,10 +200,10 @@ char CombatInventory::CombatUtil_CanTargetWithClearLOS(MagicItem* other /* src: 
     SKD_FN(140827e20);
     CombatInventory* self /* src: GUESS (low) */ = this;
     // Per-thread guard check; the first-time init runs the setup chain once.
-    QInstance<BGSDefaultObjectManager>();
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
     long long flag /* src: GUESS (low) */ = 0;
-    if (g_CombatInventory_AddItem_26ba0_flag)
-        flag = g_CombatInventory_AddItem_26ba0_ptr;
+    if (defaults->objectInit[DefaultObject::kPotionEquip])
+        flag = (long long)defaults->objects[DefaultObject::kPotionEquip];
     // Gate: bail out unless the first predicate passes.
     if (!CombatInventory_CheckSlot(self, (const BGSEquipSlot*)flag))
         return 0;

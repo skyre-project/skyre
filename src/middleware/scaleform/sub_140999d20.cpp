@@ -1,5 +1,6 @@
 // name: MapMarker::SetMarkerDescription  // src: LE_MAP (?SetMarkerDescription@MapMarker@@SAXAAVGFxValue@@ABV?$BSTArray@VMapMarker@@VBSTArrayHeapAllocator@@@@IPAVGFxMovieView@@@Z, matched by unique string "SetDescription")
 // sub_140999d20: fills the map marker description ("SetDescription") for the marker under the cursor
+#include "default_objects.h"
 #include "types/NiRefObject.h"
 #include "types/BGSLocation.h"
 #include "types/TESObjectREFR.h"
@@ -55,8 +56,6 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 
 extern "C" int* DAT_1420ad3a0;
-extern "C" void* DAT_14219d848;
-extern "C" unsigned char DAT_14219de15;
 
 namespace {
 
@@ -214,10 +213,10 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* descriptionHost /* src: GUESS
         if (entry->type18 == 0 && refPtr) {
             BGSLocation* obj = ((TESObjectREFR*)refPtr)->GetCurrentLocation();
             if (obj) {
-                QInstance<BGSDefaultObjectManager>();
-                if (DAT_14219de15 && DAT_14219d848) {
+                BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+                if (defaults->objectInit[DefaultObject::kKeywordClearableLocation] && (void*)defaults->objects[DefaultObject::kKeywordClearableLocation]) {
                     char* subObj = (char*)((Struct_140999d20_obj*)obj)->keywordForm;
-                    if ((*(unsigned char (**)(char*, void*))(*(uint64_t*)subObj + 0x20))(subObj, DAT_14219d848)) {
+                    if ((*(unsigned char (**)(char*, void*))(*(uint64_t*)subObj + 0x20))(subObj, (void*)defaults->objects[DefaultObject::kKeywordClearableLocation])) {
                         if ((unsigned char)obj->everCleared != 0) {
                             GFxTempVal tmp(sCleared);
                             MapMarker_AddDescriptionItem((char*)&descArray, nullptr, &tmp, movieView);

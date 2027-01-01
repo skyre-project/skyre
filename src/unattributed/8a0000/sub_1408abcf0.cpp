@@ -1,5 +1,6 @@
 // name: CombatBehaviorThread::FindRandomValidTarget  // src: GUESS (confidence: low) (shuffles candidate array, distance-checks each, fills out-handle, falls back to Ascend and CombatPat)
 // sub_1408abcf0: selects and initializes a random valid target from the scrap array
+#include "types/FixedStrings.h"
 #include "types/Actor.h"
 #include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
@@ -103,7 +104,6 @@ struct BSRandom;
 extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 
-extern "C" char DAT_14219e1d8[];
 #include "types/BGSLoadedReferenceCollection.h"
 #include "singletons.h"
 extern "C" char* DAT_1431a5730;
@@ -233,9 +233,9 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
                         CombatBehaviorPerchAttack_CheckTargetAngle(result, (float*)scrapData[idx], (float*)ref2Ptr) &&
                         Actor_ReserveFurniture((long long)ref1Ptr, (long long)scrapData[idx])) {
                         TESObjectREFR* cur = (TESObjectREFR*)scrapData[idx];  // src: GUESS (medium) accepted candidate
-                        QInstance<FixedStrings>();
+                        FixedStrings* const strings = QInstance<FixedStrings>();
                         Obj* obj = (Obj*)cur->Get3D2();  // src: GUESS (low) candidate object
-                        unsigned long long node = BSUtilities_GetObjectByName(obj, g_strasAnimation, true);  // src: GUESS (low) lookup result
+                        unsigned long long node = BSUtilities_GetObjectByName(obj, (char*)&strings->perchFireNode, true);  // src: GUESS (low) lookup result
                         if (node && Actor_HasLineOfSight(nullptr, ref2Ptr, (float*)(node + 0xa0), &ref2Ptr->data.location.x, 0xffffffff)) {
                             volatile long* res = (volatile long*)CombatPathUtilities_CreateLandingPath_ed8d0(ref1Ptr, scrapData[idx], 0, 3);  // src: GUESS (low) ref-counted result
                             BSTSmartPointer_CombatPath_Set((volatile long**)result, res);

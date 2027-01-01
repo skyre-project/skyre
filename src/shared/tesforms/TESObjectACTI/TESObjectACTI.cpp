@@ -1,5 +1,6 @@
 // TESObjectACTI: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectACTI.h
+#include "types/FixedStrings.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
@@ -230,7 +231,6 @@ extern "C" void FixedStrings_ctor(void* g);  // 140224be0
 extern "C" void BGSAudio_PlayOneShot_598c0(char* self, int zero, float* pos, char* cell);  // 1405598c0
 extern "C" void BGSOpenCloseForm_HandleActivate(long long* a, TESObjectREFR* b);  // 1401d9590
 extern "C" ProcessLists* DAT_14219e570;
-extern "C" char DAT_14219df98[];
 namespace {
 struct RefrPtr {
     char* p;
@@ -482,8 +482,8 @@ bool TESObjectACTI::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorR
     BGSSoundDescriptorForm* activateSound = this->soundActivate;
     if (activateSound) {
         if (targetNode) {
-            QInstance<FixedStrings>();
-            soundNode = (BSFadeNode*)targetNode->GetObjectByName(g_TESObjectACTI_Activate_data);
+            FixedStrings* const strings = QInstance<FixedStrings>();
+            soundNode = (BSFadeNode*)targetNode->GetObjectByName((char*)&strings->attachSound);
             activateSound = this->soundActivate;
         }
         char* positionSource = (char*)&soundNode->world.translate.x;

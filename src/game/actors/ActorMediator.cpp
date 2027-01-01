@@ -43,7 +43,7 @@ extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);
 namespace {
 struct Tmp {
     void* v;
-    __forceinline Tmp() { ((void** (*)(void** dst, void* const* src))BSFixedString_ctor_b1040)(&v, (void* const*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString); }
+    __forceinline Tmp() { ((void** (*)(void** dst, void* const* src))BSFixedString_ctor_b1040)(&v, (void* const*)QEmptyString<BSFixedString>()); }
     __forceinline ~Tmp() { ((void (*)(clib::BSFixedString* str))BSFixedString_Release)((clib::BSFixedString*)this); }
 };
 }
@@ -142,7 +142,6 @@ unsigned long long ActorMediator::DoAction(TESActionData* ref /* src: GUESS (med
         BSFixedString_assign_b11e0(&ref->animEvent, firstEventName);
         BSFixedString_Release(firstEventName);
         char secondEventName[8];  // src: GUESS (low)
-        QEmptyString<BSFixedString>();
         BSFixedString_ctor_b1040(secondEventName, emptyString);
         BSFixedString_assign_b11e0(&ref->targetAnimEvent, secondEventName);
         BSFixedString_Release(secondEventName);
@@ -189,7 +188,6 @@ long long ActorMediator::DoActionRunEvent(BGSActionData* self /* src: GUESS (hig
         Tmp t;  // src: GUESS (medium)
         ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)&self->animEvent, (char**)&t.v);
     }
-    QEmptyString<BSFixedString>();
     {
         Tmp t;  // src: GUESS (medium)
         ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)&self->targetAnimEvent, (char**)&t.v);

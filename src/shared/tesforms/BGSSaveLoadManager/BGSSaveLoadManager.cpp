@@ -1,5 +1,6 @@
 // BGSSaveLoadManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadManager.h
+#include "types/ScriptEventSourceHolder.h"
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSRandom.h"
@@ -426,7 +427,6 @@ extern "C" long long DAT_1420d68b0;
 extern "C" char* DAT_14219e570;
 extern "C" long long DAT_14219e5d0;
 extern "C" long long DAT_14219e5e8;
-extern "C" char DAT_14219f8d8[];
 extern "C" void* DAT_1421a05a8;
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 extern "C" TES* DAT_1432303b8;
@@ -1659,9 +1659,9 @@ long long BGSSaveLoadManager::EndLoadGame() {
     SkyrimVM_EndSaveLoad(GameVM_pInstance);
     LoadGameCleanUp();
 
-    QInstance<ScriptEventSourceHolder>();
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
 
-    BSTEventSource_Notify_2f530(g_BGSSaveLoadManager_EndLoadGame_data, &updateFlag);
+    BSTEventSource_Notify_2f530((char*)&static_cast<BSTEventSourceT<TESLoadGameEvent>&>(*events), &updateFlag);
 
     BGSStoryTeller* storyTeller = BGSStoryTeller_pInstance;
     uint32_t questIndex = 0;  // src: GUESS (high) (loop index over infoClearQuests)

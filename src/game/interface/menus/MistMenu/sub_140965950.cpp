@@ -1,4 +1,5 @@
 // name: MistMenu::Reset  // src: GUESS (confidence: low) (guarded one-time init, then resets flag and int fields of a global singleton block; atexit registrat)
+#include "types/FixedStrings.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -19,13 +20,12 @@ static_assert(sizeof(Struct_140965950_DAT_143258430) == 0x138, "Struct_140965950
 }
 // One-time guarded init of the global state block at DAT_143258430 (per-thread TLS check, then field resets).
 extern "C" char* DAT_143258430;
-extern "C" char DAT_14219e388[];
 extern "C" char* FixedStrings_ctor(void*);  // 140224be0
 
 extern "C" void sub_140965950() throw(...) {
     if (MistMenu_pMenu) {
-        QInstance<FixedStrings>();
-        ((IAnimationGraphManagerHolder*)&((Struct_140965950_DAT_143258430*)MistMenu_pMenu)->animationHolder[0])->NotifyAnimationGraph(g_strStopEffect);
+        FixedStrings* const strings = QInstance<FixedStrings>();
+        ((IAnimationGraphManagerHolder*)&((Struct_140965950_DAT_143258430*)MistMenu_pMenu)->animationHolder[0])->NotifyAnimationGraph((char*)&strings->stopEffect);
         ((Struct_140965950_DAT_143258430*)MistMenu_pMenu)->isEffectStopped = 1;
         ((Struct_140965950_DAT_143258430*)MistMenu_pMenu)->fadeOutTimer = 0;
         ((Struct_140965950_DAT_143258430*)MistMenu_pMenu)->logoFadeTimer = 0;

@@ -1,6 +1,7 @@
 // BleedoutCameraState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BleedoutCameraState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BleedoutCameraState.cpp.
+#include "types/FixedStrings.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
@@ -74,7 +75,6 @@ extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void NiQuaternion_FromEulerAnglesXYZ(float* q, float a, float b, float c);  // 140ef9110
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" char DAT_14219df48[];
 extern "C" float DAT_141b5bf00;
 extern "C" float DAT_1420ced98[9];
 extern "C" float DAT_14331c458;
@@ -118,9 +118,9 @@ void BleedoutCameraState::Update() {
     if (this->show3rdPersonModel) {
         PlayerCharacter_Show1stPerson((char*)g_pPlayer, 0);
         PlayerCharacter* playerObj = g_pPlayer;  // src: GUESS (low)
-        QInstance<FixedStrings>();
+        FixedStrings* const strings = QInstance<FixedStrings>();
         NiAVObject* rootObj = playerObj->Get3D1(0);  // src: GUESS (low)
-        NiNode* newBone = BSUtilities_GetObjectByName((Obj*)rootObj, g_BleedoutCameraState_Update_data, true);  // src: GUESS (medium)
+        NiNode* newBone = BSUtilities_GetObjectByName((Obj*)rootObj, (char*)&strings->npcPelvis_Pelv, true);  // src: GUESS (medium)
         NiAVObject* oldBone = this->animatedBone;  // src: GUESS (medium)
         if (((char*)oldBone) != (char*)newBone) {
             if (newBone) {

@@ -1,5 +1,6 @@
 // BGSSceneActionTimer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSceneActionTimer.h
+#include "types/ScriptEventSourceHolder.h"
 #include "types/TESQuest.h"
 #include "polymorphic_object.h"
 #include "types/_A0x77e528f2__SceneActionResultsCallBack.h"
@@ -23,7 +24,6 @@ struct Struct_p_p_16 {
 }
 
 extern "C" bool BGSSceneAction_Load(BGSSceneAction* self, TESFile* mod);  // 1403aad70
-extern "C" char DAT_14219feb0[];
 extern "C" char DAT_1418598e0[];
 struct Table;
 #include <stdint.h>
@@ -146,10 +146,7 @@ void BGSSceneActionTimer::EndAction(BGSScene* scene /* src: GUESS (medium) */) {
     idxVal = (int)this->index & 0x3FFFFFFF;
     formIdB = scene->formID;
 
-    // one-time init guard for a per-thread cached counter
-    {
-        QInstance<ScriptEventSourceHolder>();
-    }
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
 
     {
         ResArg arg(((char*)resultRec));  // src: GUESS (medium)
@@ -157,7 +154,7 @@ void BGSSceneActionTimer::EndAction(BGSScene* scene /* src: GUESS (medium) */) {
         arg.f[1] = idxVal;
         arg.f[2] = questVal;
         arg.f[3] = actorIdVal;
-        BSTEventSource_Notify_ad4e0(g_BGSSceneActionTimer_EndAction_data, &arg);
+        BSTEventSource_Notify_ad4e0((char*)&static_cast<BSTEventSourceT<TESSceneActionEvent>&>(*events), &arg);
     }
 
     this->scriptEndRun = 1;

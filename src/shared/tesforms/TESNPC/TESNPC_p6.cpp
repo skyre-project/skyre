@@ -1,6 +1,7 @@
 // TESNPC: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESNPC.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with TESNPC.cpp.
+#include "types/ScriptEventSourceHolder.h"
 #include "types/TESActorBaseData.h"
 #include "types/MemoryManager.h"
 #include "types/TESRace.h"
@@ -26,7 +27,6 @@ struct CreatureSounds;
 }
 extern "C" {
 extern char* DAT_14219ded8;
-extern char DAT_14219fe00[];
 extern char* DAT_1431e0458;
 
 Table* ScriptEventSourceHolder_ctor(Table* self) throw(...);
@@ -316,8 +316,8 @@ void TESNPC::CopyFromTemplateForms(TESForm* templateForm /* src: GUESS (medium) 
         return;
 
     const unsigned formId = npc.formID;
-    QInstance<ScriptEventSourceHolder>();
-    BSTEventSource_Notify_ccba0(g_TESNPC_CopyFromTemplateForms_data, &formId);  // a TESResolveNPCTemplatesEvent
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
+    BSTEventSource_Notify_ccba0((char*)&static_cast<BSTEventSourceT<TESResolveNPCTemplatesEvent>&>(*events), &formId);  // a TESResolveNPCTemplatesEvent
 
     TESNPC* source = nullptr;
     if (!sub_1401dcb80(base))

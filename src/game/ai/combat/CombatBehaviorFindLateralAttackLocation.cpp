@@ -1,5 +1,6 @@
 // CombatBehaviorFindLateralAttackLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFindLateralAttackLocation.h
+#include "singletons.h"
 #include "types/CombatBehaviorFindLateralAttackLocation.h"
 #include <intrin.h>
 #include "combat_fighters.h"
@@ -33,11 +34,7 @@ struct NodeData {
 __forceinline Point3 DirectionOf(const Point3& v, float length) { return length > 1e-6f ? v * (1.0f / length) : Point3{0.0f, 0.0f, 0.0f}; }
 
 __forceinline unsigned RandomNumber() {
-    InitStaticOnce(&ImageSpaceEffectTemporalAA_Render_guard, [] {
-        MersenneTwister_ctor(g_MersenneTwister);
-        crt_atexit(AtExit_SharedRandomGenerator);
-    });
-    return BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFF);
+    return BSRandom_UnsignedInt((char*)QInstance<BSRandom>(), 0xFFFFFFFF);
 }
 
 // Goes to the first free place on the line from the fighter to `end` that is in reach of the enemy.

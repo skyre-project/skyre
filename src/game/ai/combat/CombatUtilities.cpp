@@ -247,7 +247,6 @@ struct RefGuard_140867ca0 {
 }
 extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
-extern "C" char DAT_14219e138[];
 extern "C" float DAT_1420a5cf0;
 extern "C" float DAT_1420a5d08;
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
@@ -388,9 +387,9 @@ bool CombatUtilities::IsTargetWithinStrikeAngle(Actor* self, TESObjectREFR* refC
         float playerOffset = 0.0f;  // src: GUESS (medium)
         int playerIdx = 0;  // src: GUESS (medium)
         PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (medium)
-        QInstance<FixedStrings>();
+        FixedStrings* const strings = QInstance<FixedStrings>();
         Obj_140867ca0* playerObj = ((Obj_140867ca0 * (*)(char*, void*))(*(const PlayerCharacter_vtbl**)(playerRef))->Get3D1)((char*)playerRef, nullptr);  // src: GUESS (medium)
-        NiNode* ownerKey = (NiNode*)BSUtilities_GetObjectByName((NiAVObject*)playerObj, g_NonActorMagicCaster_GetMagicNode_data, true);  // src: GUESS (medium)
+        NiNode* ownerKey = (NiNode*)BSUtilities_GetObjectByName((NiAVObject*)playerObj, (char*)&strings->projectileNode, true);  // src: GUESS (medium)
         unsigned epsilonBits = 0x00800000;  // src: GUESS (medium)
         float epsilon = *(float*)&epsilonBits;  // src: GUESS (medium)
         (g_pPlayer)->ApplyAutoAimActor(nullptr, ownerKey, &playerOffset, (float*)&playerIdx, nullptr, epsilon, epsilon);

@@ -848,7 +848,7 @@ extern "C" void* DAT_1431e0b30;
 namespace {
 struct Hold {
     char b[8];
-    Hold() { BSFixedString_ctor_b1040((void**)b, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString); }
+    Hold() { BSFixedString_ctor_b1040((void**)b, (void* const*)QEmptyString<::BSFixedString>()); }
     ~Hold() { BSFixedString_Release(b); }
 };
 }
@@ -2090,7 +2090,6 @@ void TESObjectREFR::SetHandNodesMagnitude(NiAVObject* node /* src: GUESS (medium
 __int64 TESObjectREFR::SendAnimationEvent(int* id /* src: GUESS (medium) */, char* eventData /* src: GUESS (low) */, int formId /* src: GUESS (low) */, int key /* src: GUESS (low) */, void* fn /* src: GUESS (low) */, void* ctx0 /* src: GUESS (low) */, Opaque_1407d9f90_ctx1* ctx1 /* src: GUESS (low) */, bool limited /* src: GUESS (low) */) {
     SKD_FN(1407d9f90);
     __int64 result = 0;  // src: GUESS (high)
-    QEmptyString<::BSFixedString>();
     Hold hold;  // src: GUESS (medium)
     if (g_AnimationSetDataSingleton_ctor_ptr && g_pAnimationFileManagerSingleton &&
         (Actor_PerformDefaultAction(this, id, hold.b) || ((Struct_1407d9f90_eventData*)eventData)->count != 0)) {

@@ -200,8 +200,6 @@ struct TagScope_14053aa50 {
 };
 }
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
-extern "C" char DAT_14219fc48[];
-extern "C" char DAT_14219fd50[];
 extern "C" char* DAT_1431df408;
 extern "C" void TESQuest_RunShutDownStage(TESForm* self);  // 1403d0bb0
 extern "C" void TESQuest_ProcessPendingStages(void* p);  // 1403d0b20
@@ -842,16 +840,12 @@ __forceinline bool IsWaitingOnStage(BGSStoryTeller* teller, unsigned int questID
     return entry && entry->value && entry->value->size;
 }
 
-__forceinline void EnsureEventSources() {  // ScriptEventSourceHolder::GetSingleton
-    QInstance<ScriptEventSourceHolder>();
-}
-
 // Lets a quest run whose aliases are there and whose first stages are done. False: not yet.
 __forceinline bool Start(BGSStoryTeller* teller, Quests& running, TESQuest* quest, bool& isChanged) {
     if (!(quest->data.flags & kStageWait) && !quest->promoteTask) {
         unsigned int initEvent = quest->formID;  // TESQuestInitEvent
-        EnsureEventSources();
-        BSTEventSource_SendEvent_3d760(g_BGSStoryTeller_UpdateRunningQuests_data, &initEvent);
+        ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
+        BSTEventSource_SendEvent_3d760((char*)&static_cast<BSTEventSourceT<TESQuestInitEvent>&>(*events), &initEvent);
         quest->data.flags |= kStageWait;
         TESQuest_ProcessPendingStages(quest);
     }
@@ -866,8 +860,8 @@ __forceinline bool Start(BGSStoryTeller* teller, Quests& running, TESQuest* ques
         bool isStarted;
         bool hasFailed;
     } event = {quest->formID, true, false};  // TESQuestStartStopEvent
-    EnsureEventSources();
-    BSTEventSource_Notify_dfc60(g_TESQuest_Disable_data, &event);
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
+    BSTEventSource_Notify_dfc60((char*)&static_cast<BSTEventSourceT<TESQuestStartStopEvent>&>(*events), &event);
     return true;
 }
 

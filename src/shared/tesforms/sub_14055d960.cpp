@@ -1,5 +1,6 @@
 // name: Actor::UpdateMovementActionValue  // src: GUESS (confidence: low) (sets flag 0x100 on actor, refreshes float at +0x98 from a BGSActionData query when near zero)
 // sub_14055d960: updates actor action float at +0x98 via BGSActionData query if near zero
+#include "types/FixedStrings.h"
 #include "types/Struct_14055e200.h"
 #include "types/Struct_14055d960.h"
 #include "types/CombatThreadContext.h"
@@ -54,7 +55,6 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 extern "C" char vtbl_1418058c0[];
-extern "C" char DAT_14219e378[];
 
 extern "C" __declspec(thread) char* tls_currentThread;
 
@@ -183,8 +183,8 @@ extern "C" void sub_14055d960(Struct_14055d960* objPtr /* src: GUESS (medium) */
     BGSActionData actionData(refPtr, 6);  // src: GUESS (medium)
     float val = 0.0f;  // src: GUESS (medium)
     if (CombatAnimation_Check((char*)&actionData)) {
-        QInstance<FixedStrings>();
-        if (sub_14080e1d0(&actionData, g_Actor_UpdateMovementActionValue_data, &val)) {
+        FixedStrings* const strings = QInstance<FixedStrings>();
+        if (sub_14080e1d0(&actionData, (char*)&strings->arrowRelease, &val)) {
             ((Struct_14055d960_unk00*)objPtr->aimController)->actionValue = val;
         }
     }

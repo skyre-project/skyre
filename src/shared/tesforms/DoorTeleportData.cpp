@@ -1,5 +1,6 @@
 // DoorTeleportData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DoorTeleportData.h
+#include "singletons.h"
 #include "types/DoorTeleportData.h"
 #include "types/TESForm.h"
 #include "mem_tag_field_vcall.h"
@@ -352,15 +353,5 @@ void* DoorTeleportData::GetTeleportCellMapName() {
     RefGuard_140191910 refGuard((char*)foundRef);  // src: GUESS (medium)
     if (foundRef)
         return foundRef->GetMapNameForLocation();
-    // Miss path: fall back to the static default object, constructed once under a guard.
-    void* defaultObj = g_BGSLocalizedString;  // src: GUESS (medium)
-    if (TESNPC_InitializeData_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&TESNPC_InitializeData_guard);
-        if (TESNPC_InitializeData_guard == -1) {
-            BGSLocalizedString_ctor_0d060(g_BGSLocalizedString, str_Empty_19);
-            crt_atexit(BSFixedString_Release_On_3dc30);
-            crt_Init_thread_footer(&TESNPC_InitializeData_guard);
-        }
-    }
-    return defaultObj;  // src: GUESS (low)
+    return QEmptyString<BGSLocalizedString>();
 }

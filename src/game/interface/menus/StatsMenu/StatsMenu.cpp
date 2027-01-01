@@ -1,5 +1,6 @@
 // StatsMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/StatsMenu.h
+#include "types/FixedStrings.h"
 #include "slot_call.h"
 #include "polymorphic_object.h"
 #include "types/LegendarySkillResetConfirmCallback.h"
@@ -1148,7 +1149,6 @@ extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov
 extern "C" void* vtbl_14196f5d8;
 extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420779f0;
-extern "C" const char* DAT_14219e350;
 namespace {
 
 struct GFxValue {
@@ -2358,8 +2358,8 @@ void StatsMenu::InitSkills() {
 
         FxResponseArgs1 resp;
         const char* defStr = sLanguage_General;  // src: GUESS (low)
-        QInstance<FixedStrings>();
-        bool hasDefault = BSFixedString_NotEqual(&g_StatsMenu_InitSkills_data, defStr);  // src: GUESS (low)
+        FixedStrings* const strings = QInstance<FixedStrings>();
+        bool hasDefault = BSFixedString_NotEqual((const char**)&strings->russian, defStr);  // src: GUESS (low)
         resp.Add(GFxValue(hasDefault));
         FxValue_AssignAndInvokeCall(this->uiMovie, "UpdateSkillList", (Provider*)&resp, 0);
 

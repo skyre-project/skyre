@@ -1,5 +1,6 @@
 // NonActorMagicCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NonActorMagicCaster.h
+#include "types/FixedStrings.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/NiAVObject.h"
@@ -82,7 +83,6 @@ extern "C" char DAT_1420df628[];
 struct Obj;
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void FixedStrings_ctor(void* p);  // 140224be0
-extern "C" char DAT_14219e138[];
 extern "C" void* NonActorMagicCaster_RemoveTargetRef(void* manager /* src: GUESS (low) */, void* target /* src: GUESS (low) */);  // 1405d9370
 extern "C" void MagicCaster_dtor_ca050(void*);  // 1405ca050
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -254,9 +254,9 @@ long long NonActorMagicCaster::GetMagicNode_1405d91e0() {
         return 0;
     if (!holder->Get3D2())
         return 0;
-    QInstance<FixedStrings>();
+    FixedStrings* const strings = QInstance<FixedStrings>();
     NiAVObject* lookupObj = ((TESObjectREFR*)self->casterObject)->Get3D2();  // src: GUESS (low)
-    NiNode* magicNode = BSUtilities_GetObjectByName((Obj*)lookupObj, g_NonActorMagicCaster_GetMagicNode_data, true);  // src: GUESS (medium)
+    NiNode* magicNode = BSUtilities_GetObjectByName((Obj*)lookupObj, (char*)&strings->projectileNode, true);  // src: GUESS (medium)
     if (magicNode)
         return (long long)magicNode->AsNode();
     return 0;

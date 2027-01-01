@@ -1,5 +1,6 @@
 // ShaderReferenceEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ShaderReferenceEffect.h
+#include "default_objects.h"
 #include "mem_context.h"
 #include "engine_slots.h"
 #include "slot_call.h"
@@ -670,8 +671,6 @@ extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_1418fb580[];
 extern "C" char vtbl_1418fb590[];
 extern "C" char vtbl_1418fb5d0[];
-extern "C" void* DAT_14219d6a0;
-extern "C" unsigned char DAT_14219dde0;
 extern "C" volatile long DAT_14331c620;
 namespace {
 
@@ -1996,9 +1995,9 @@ BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProp
                 if (!shaderObj) {
                     goto label_35;
                 }
-                QInstance<BGSDefaultObjectManager>();
-                if (g_ShaderReferenceEffect_CreateEmitter_flag && g_ShaderReferenceEffect_CreateEmitter_ptr &&
-                    (*(bool (**)(char*, void*))((uintptr_t)shaderObj->keywordForm + 0x20))((char*)&shaderObj->keywordForm, g_ShaderReferenceEffect_CreateEmitter_ptr)) {
+                BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+                if (defaults->objectInit[DefaultObject::kKeywordUseGeometryEmitter] && (void*)defaults->objects[DefaultObject::kKeywordUseGeometryEmitter] &&
+                    (*(bool (**)(char*, void*))((uintptr_t)shaderObj->keywordForm + 0x20))((char*)&shaderObj->keywordForm, (void*)defaults->objects[DefaultObject::kKeywordUseGeometryEmitter])) {
                 label_30:
                     emitter = (Struct_1405e1440_emitter*)new GeometryEmitterMM();
                 } else {

@@ -1,5 +1,6 @@
 // BookMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BookMenu.h
+#include "types/ScriptEventSourceHolder.h"
 #include "mem_context.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/GFxMovieView.h"
@@ -139,7 +140,6 @@ extern "C" void* vtbl_14196f398[];
 extern "C" void* vtbl_14196f548[];
 extern "C" float DAT_141b5be28;
 extern "C" const char* DAT_1420ba7b8[];
-extern "C" char DAT_14219f3b0[];
 extern "C" void* DAT_143255c38;
 extern "C" char* DAT_143255c68;
 extern "C" int DAT_14333617c;
@@ -517,7 +517,7 @@ void* BookMenu::InitBook() {
         }
     }
 
-    QInstance<ScriptEventSourceHolder>();
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
 
     {
         unsigned int savedUniqueId = uniqueId;
@@ -531,7 +531,7 @@ void* BookMenu::InitBook() {
         hd.ptr = (char*)bookReference;
         hd.v65 = savedUniqueId;
         hd.v64 = savedShortId;
-        BSTEventSource_Notify_08df0(g_BookMenu_InitBook_data, &hd);
+        BSTEventSource_Notify_08df0((char*)&static_cast<BSTEventSourceT<TESBookReadEvent>&>(*events), &hd);
         if (hd.ptr) {
             NiRefObject* hdRefBase = (NiRefObject*)(hd.ptr + 0x20);  // src: GUESS (medium)
             if (((_InterlockedExchangeAdd((volatile long*)&hdRefBase->_refCount, -1) - 1) & 0x3FF) == 0) {

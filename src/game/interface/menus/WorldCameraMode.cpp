@@ -1,5 +1,6 @@
 // WorldCameraMode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/WorldCameraMode.h
+#include "default_objects.h"
 #include "types/WorldCameraMode.h"
 #include "types/NiBillboardNode.h"
 #include "types/MapCameraStates__Transition.h"
@@ -52,8 +53,6 @@ extern "C" char DAT_1432303b8[];
 extern "C" char DAT_1421a36f0[];
 extern "C" char DAT_143258d28[];
 extern "C" char DAT_143258d30[];
-extern "C" char DAT_14219ddf9[];
-extern "C" char DAT_14219d768[];
 extern "C" TESWaterSystem* DAT_1421a05e8;
 extern "C" char DAT_1431df470[];
 extern "C" char DAT_1420d6920[];
@@ -173,9 +172,9 @@ __int64 WorldCameraMode::DoCameraMoveTransition(MapCameraStates__Transition* ctx
         Sky_StoreCloudTextures(sky);
         sky->PerformWeatherStateOp(0);
         Sky_SetMode(sky, 3);
-        QInstance<BGSDefaultObjectManager>();
-        if (*(unsigned char*)g_Clouds_CollectTexturePaths_flag && *(long long*)g_Clouds_CollectTexturePaths_ptr) {
-            sky->ForceWeather((TESWeather*)*(long long*)g_Clouds_CollectTexturePaths_ptr, true);
+        BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+        if (defaults->objectInit[DefaultObject::kWorldMapWeather] && defaults->objects[DefaultObject::kWorldMapWeather]) {
+            sky->ForceWeather((TESWeather*)defaults->objects[DefaultObject::kWorldMapWeather], true);
         }
         TESWaterReflections* obj = TESWaterSystem_FindWaterReflectionCubeMap(TESWaterSystem_pInstance, 0);  // src: GUESS (low)
         if (obj)

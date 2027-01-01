@@ -1,5 +1,6 @@
 // TESSoulGem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESSoulGem.h
+#include "default_objects.h"
 #include "types/TESObjectMISC.h"
 #include "types/TESSoulGem.h"
 #include <windows.h>
@@ -25,8 +26,6 @@ extern "C" char DAT_14181b650[];
 extern "C" char DAT_14181b678[];
 extern "C" void TESForm_ClearData();  // 1401e36b0
 extern "C" void** TESObjectMISC_dtor_86830(TESObjectMISC* self);  // 140286830
-extern "C" char DAT_14219de03;
-extern "C" long long DAT_14219d7b8;
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -101,8 +100,8 @@ void** TESSoulGem::Destruct() {
 long long TESSoulGem::GetDefaultKeyword_14028ee70() {
     SKD_FN(14028ee70);
     // Per-thread block selected by TLS slot; epoch counter lives at +0x2A08
-    QInstance<BGSDefaultObjectManager>();
-    return g_TESSoulGem_GetDefaultKeyword_flag ? g_TESSoulGem_GetDefaultKeyword_qword : 0;
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+    return defaults->objectInit[DefaultObject::kKeywordTypeSoulGem] ? (long long)defaults->objects[DefaultObject::kKeywordTypeSoulGem] : 0;
 }
 
 // sub_14028efd0  name: TESSoulGem::LoadImpl  // src: COMMONLIB (vtable slot 0x54: void LoadImpl(TESFile* a_mod, std::uint32_t a_chunkID) override)

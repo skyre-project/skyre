@@ -1,5 +1,6 @@
 // TESKey: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESKey.h
+#include "default_objects.h"
 #include "types/TESObjectMISC.h"
 #include "types/TESKey.h"
 #include <windows.h>
@@ -23,8 +24,6 @@ extern "C" char DAT_141812800[];
 extern "C" char DAT_141812828[];
 extern "C" void TESForm_ClearData();  // 1401e36b0
 extern "C" void* TESObjectMISC_dtor_86830(TESObjectMISC* self);  // 140286830
-extern "C" char DAT_14219de01;
-extern "C" long long DAT_14219d7a8;
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -75,8 +74,8 @@ void* TESKey::Destruct() {
 // sub_140270e20: TLS-gated one-time init of a static object (ctor + atexit dtor), returns cached qword.
 long long TESKey::GetDefaultKeyword_140270e20() {
     SKD_FN(140270e20);
-    QInstance<BGSDefaultObjectManager>();
-    return g_TESKey_GetDefaultKeyword_flag ? g_TESKey_GetDefaultKeyword_qword : 0;
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+    return defaults->objectInit[DefaultObject::kKeywordTypeKey] ? (long long)defaults->objects[DefaultObject::kKeywordTypeKey] : 0;
 }
 
 // sub_140270f50  name: TESKey::~TESKey  // src: COMMONLIB (vtable slot 0x0: ~TESKey() override)

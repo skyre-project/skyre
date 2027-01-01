@@ -1,5 +1,6 @@
 // TriggerEntry: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TriggerEntry.h
+#include "default_objects.h"
 #include "ref_release.h"
 #include "havok_b_world_lock.h"
 #include "types/hkpCollidable.h"
@@ -42,8 +43,6 @@ extern "C" __int64 Actor_HandleMustStopTrigger(__int64 self);  // 1406d70b0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void* vtbl_141867f78[];
-extern "C" __int64 DAT_14219d6a8;
-extern "C" char DAT_14219dde1;
 extern "C" __int64 DAT_1431df300;
 namespace trigger_update {
 
@@ -192,8 +191,8 @@ __forceinline bool AddAllInside(TriggerEntry* entry, hkpPhantom* phantom, Refere
 
 // The object that BGSDefaultObjectManager holds under this number
 __forceinline BGSKeyword* TriggerKeyword() {
-    QInstance<BGSDefaultObjectManager>();
-    return g_TriggerEntry_Update_flag ? (BGSKeyword*)g_TriggerEntry_Update_pBGSKeyword : nullptr;
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+    return defaults->objectInit[DefaultObject::kKeywordMustStop] ? (BGSKeyword*)defaults->objects[DefaultObject::kKeywordMustStop] : nullptr;
 }
 
 __forceinline void TellEnter(ReferencePointer& trigger, TESObjectREFR* visitor) {

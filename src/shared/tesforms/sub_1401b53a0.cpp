@@ -1,5 +1,6 @@
 // name: BSRandom_GetRandomInt  // src: GUESS (confidence: low) (static-guarded one-time init then forwards a state pointer and bound `n` to a generator-like callee)
 // sub_1401b53a0: TLS-gated one-time init (header/footer + atexit dtor) then tail-call sub_140ce44e0(&unk, a1)
+#include "singletons.h"
 #include <windows.h>
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -16,15 +17,5 @@ extern "C" int DAT_14219f1dc;
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" unsigned sub_1401b53a0(unsigned n /* src: GUESS (medium) */) throw(...) {
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread block indexed by DAT_14369a278)
-    // Fast path: this thread's init slot is already past the global guard.
-    if (ImageSpaceEffectTemporalAA_Render_guard <= tlsBlock->initThreadEpoch)
-        return BSRandom_UnsignedInt(g_MersenneTwister, n);
-    crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-    if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-        MersenneTwister_ctor(g_MersenneTwister);
-        crt_atexit(dtor_14173f640);
-        crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-    }
-    return BSRandom_UnsignedInt(g_MersenneTwister, n);
+    return BSRandom_UnsignedInt((char*)QInstance<BSRandom>(), n);
 }

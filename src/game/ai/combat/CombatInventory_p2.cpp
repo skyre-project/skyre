@@ -1,6 +1,7 @@
 // CombatInventory: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatInventory.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatInventory.cpp.
+#include "default_objects.h"
 #include "types/CombatInventory.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -212,8 +213,6 @@ static_assert(sizeof(Struct_140826ba0_Pairs_weapon) == 0x19E, "Struct_140826ba0_
 }
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e32a0[];
-extern "C" char DAT_14219dd57;
-extern "C" void* DAT_14219d258;
 extern "C" void* BGSEquipType_GetEquipSlotForForm(char* form);  // 1401d7470
 extern "C" void* CombatInventory_CreateMagicInventoryItem(char* self, int kind, char* form, MagicItem* data);  // 140828180
 extern "C" bool CombatInventory_AddItem_269a0(char* self, void* item, void* slot);  // 1408269a0
@@ -729,8 +728,8 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
         }
         return true;
     case 0x2e: {
-        QInstance<BGSDefaultObjectManager>();
-        BGSEquipSlot* slot = (BGSEquipSlot*)(g_CombatInventory_AddItem_26ba0_flag ? g_CombatInventory_AddItem_26ba0_ptr : 0);
+        BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+        BGSEquipSlot* slot = (BGSEquipSlot*)(defaults->objectInit[DefaultObject::kPotionEquip] ? (void*)defaults->objects[DefaultObject::kPotionEquip] : 0);
         if (!CombatInventory_CheckSlot(this, slot))
             return added;
         return CombatInventory_AddItem_269a0((char*)this, CombatInventory_CreateMagicInventoryItem((char*)this, 7, form, (MagicItem*)form), slot);

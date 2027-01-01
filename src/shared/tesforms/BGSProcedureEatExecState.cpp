@@ -1,5 +1,6 @@
 // BGSProcedureEatExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureEatExecState.h
+#include "default_objects.h"
 #include "mem_context.h"
 #include "types/BGSProcedureEatExecState.h"
 #include "types/AIProcess.h"
@@ -54,8 +55,6 @@ extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
 extern "C" char* DAT_143230778;
 extern "C" void* DAT_1431a42f8;
-extern "C" unsigned char DAT_14219dd52;
-extern "C" char* DAT_14219d230;
 namespace {
 struct OwnerGuard {
     Owner* p;
@@ -210,12 +209,12 @@ void BGSProcedureEatExecState::ProcessHigh(char** ctxPtr /* src: GUESS (low) */)
     } else {
         TESForm* pkgItem = (TESForm*)self_->targetFoodObject;  // src: GUESS (medium) [retyped pkgItem -> TESForm: GUESS (confidence: medium), read off the code]
         if (!pkgItem) {
-            QInstance<BGSDefaultObjectManager>();
-            if (!g_BGSProcedureEatExecState_ProcessHigh_flag) {
+            BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+            if (!defaults->objectInit[DefaultObject::kEatPackageDefaultFood]) {
                 BGSProcessContext_SetNodeFailed((char*)ctxPtr);
                 return;
             }
-            pkgItem = (TESForm*)g_BGSProcedureEatExecState_ProcessHigh_pTESForm;
+            pkgItem = (TESForm*)defaults->objects[DefaultObject::kEatPackageDefaultFood];
             if (!pkgItem) {
                 BGSProcessContext_SetNodeFailed((char*)ctxPtr);
                 return;

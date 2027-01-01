@@ -1,5 +1,6 @@
 // name: MagicCaster::HandleCastEvent  // src: GUESS (confidence: low) (phase-2 gate, form-type-4 check, calls ProcessQuickRelease, queues entries or appends to a BSTArray)
 // sub_14038db70: processes type-4 form/item with ref-counted queue entry or array append
+#include "types/ScriptEventSourceHolder.h"
 #include "types/BGSEntryPointFunctionData.h"
 #include "types/MagicCaster.h"
 #include "types/NiRefObject.h"
@@ -73,7 +74,6 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned int DAT_14209a1f8;
-extern "C" char DAT_14219fbf0[];
 extern "C" PlayerCharacter* DAT_143230778;
 
 namespace {
@@ -161,11 +161,11 @@ extern "C" void sub_14038db70(RefObj* ownerRef /* src: GUESS (low) */, int phase
             RefPtr refB(objB);  // src: GUESS (medium)
             int val = info->formID;  // src: GUESS (medium)
 
-            QInstance<ScriptEventSourceHolder>();
+            ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
 
             {
                 QueueEntry entry(refB, refA, val, id);  // src: GUESS (medium)
-                BSTEventSource_Notify_8ef00(g_MagicCaster_HandleCastEvent_data, &entry);
+                BSTEventSource_Notify_8ef00((char*)&static_cast<BSTEventSourceT<TESPerkEntryRunEvent>&>(*events), &entry);
             }
         }
 

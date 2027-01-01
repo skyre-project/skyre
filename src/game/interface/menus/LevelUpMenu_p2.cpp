@@ -1,6 +1,7 @@
 // LevelUpMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LevelUpMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with LevelUpMenu.cpp.
+#include "default_objects.h"
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ConfirmLevelUpAttributeCallback.h"
@@ -244,8 +245,6 @@ struct BSMusicManager;
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" char DAT_1419788b0[];
-extern "C" char DAT_14219dd4c;
-extern "C" char* DAT_14219d200;
 extern "C" BSMusicManager* DAT_1431a57a0;
 extern "C" void* DAT_143204b30;
 extern "C" char DAT_141b58020[];
@@ -292,10 +291,10 @@ IMenu* LevelUpMenu::Construct_14094af20() {
         *(char**)menu = LevelUpMenu_vftable;
         ((char*)menu)[0x30] = 0;
         BSScaleformManager_pInstance->LoadMovie(menu, &menu->uiMovie, "LevelUpMenu", 2, 0.0f);
-        QInstance<BGSDefaultObjectManager>();
+        BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
         Struct_14094af20_mgrRoot* mgrRoot = 0;  // src: GUESS (low) (global-gated base pointer)
-        if (g_LevelUpMenu_ctor_flag)
-            mgrRoot = (Struct_14094af20_mgrRoot*)g_LevelUpMenu_ctor_ptr;
+        if (defaults->objectInit[DefaultObject::kLevelUpMusic])
+            mgrRoot = (Struct_14094af20_mgrRoot*)defaults->objects[DefaultObject::kLevelUpMusic];
         char* focusTarget = (char*)&mgrRoot->musicType;  // src: GUESS (low) (sub-object of mgrRoot)
         if (!mgrRoot)
             focusTarget = 0;

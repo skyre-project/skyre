@@ -1407,7 +1407,6 @@ extern "C" float DAT_141820e34;
 extern "C" float DAT_1420a3a18;
 extern "C" float DAT_1420a3a30;
 extern "C" float DAT_1420a3a48;
-extern "C" char DAT_14219f510[];
 extern "C" unsigned int _tls_index;
 namespace {
 __forceinline void ReleaseRef20(char* p) {
@@ -3148,7 +3147,7 @@ void CombatGroup::UpdateSearch() {
                             unsigned int* h3_ptr = ((TESObjectREFR*)memberRef)->GetHandle(&h3_tmp);
                             Struct_14081d020_ref3* ref3 = nullptr;
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h3_ptr, (char**)&ref3);
-                            QInstance<ScriptEventSourceHolder>();
+                            ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
                             int combatState = Actor_GetCombatState(ref1);
                             EventData evt;
                             evt.ref1 = (char*)ref3;
@@ -3162,7 +3161,7 @@ void CombatGroup::UpdateSearch() {
                                 evt.ref2 = (char*)ref2;
                             }
                             evt.val = combatState;
-                            BSTEventSource_Notify_64b70((Source*)g_CombatGroup_UpdateSearch_pSource, &evt);
+                            BSTEventSource_Notify_64b70((Source*)&static_cast<BSTEventSourceT<TESCombatEvent>&>(*events), &evt);
                             ReleaseRef20(evt.ref2);
                             ReleaseRef20(evt.ref1);
                             ReleaseRef20((char*)ref3);

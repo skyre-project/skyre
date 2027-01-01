@@ -1,4 +1,5 @@
 // name: FormList::NotifyFormRefsOfOwner  // src: GUESS (confidence: low) (resolves each stored form ID, gets its ref and smart handle, pushes owner, handle pairs to a global )
+#include "types/ScriptEventSourceHolder.h"
 #include "types/MemoryManager.h"
 #include "ref_release.h"
 #include "types/TESObjectREFR.h"
@@ -33,7 +34,6 @@ extern "C" void* ScriptEventSourceHolder_ctor(void* p);  // 1401acfc0
 struct MemoryManager;
 struct TESForm;
 extern "C" unsigned long _tls_index;
-extern "C" char DAT_1421a02d0[];
 
 namespace {
 struct Word {
@@ -92,9 +92,9 @@ extern "C" void sub_140407460(int* self, Opaque_140407460_source* source /* src:
                             Opaque_140407460_smartOut* smartOut = (Opaque_140407460_smartOut*)refObj->GetHandle((unsigned*)tmpBuf);  // src: GUESS (low)
                             Handle handle1;  // src: GUESS (medium)
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(smartOut, &handle1);
-                            QInstance<ScriptEventSourceHolder>();
+                            ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
                             Pair pr(ownerHandle, handle1);  // src: GUESS (medium)
-                            BSTEventSource_Notify_096c0(g_FormList_NotifyFormRefsOfOwner_data, &pr);
+                            BSTEventSource_Notify_096c0((char*)&static_cast<BSTEventSourceT<TESTriggerLeaveEvent>&>(*events), &pr);
                         }
                     }
                     ++idIt;

@@ -1,5 +1,6 @@
 // TESObjectMISC: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectMISC.h
+#include "default_objects.h"
 #include "mem_context.h"
 #include "tes_sub_record.h"
 #include "types/TESTexture.h"
@@ -67,8 +68,6 @@ extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, c
 extern "C" void BGSKeywordForm_InitComponent();  // 1401d89d0
 extern "C" void TESModelTextureSwap_InitItem(char* self, char* owningFile);  // 1401ed110
 extern "C" void BGSPickupPutdownSounds_InitComponent(char* self, char* form);  // 1401db770
-extern "C" char DAT_14219de02;
-extern "C" long long DAT_14219d7b0;
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" long long TESValueForm_SaveGame(void* self, long long a2);  // 1401f3660
@@ -216,9 +215,9 @@ long long TESObjectMISC::GetDefaultKeyword_140286e20() {
     SKD_FN(140286e20);
     // TLS slot index for this module's thread-local block
     // Epoch check: re-run the one-time init when this thread's epoch is stale
-    QInstance<BGSDefaultObjectManager>();
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
     // Cached keyword pointer, valid only once the init flag byte is set
-    return g_TESObjectMISC_GetDefaultKeyword_flag ? g_TESObjectMISC_GetDefaultKeyword_qword : 0;
+    return defaults->objectInit[DefaultObject::kKeywordTypeMisc] ? (long long)defaults->objects[DefaultObject::kKeywordTypeMisc] : 0;
 }
 
 // sub_140286eb0  name: TESObjectMISC::SaveGame  // src: COMMONLIB (vtable slot 0xe: void SaveGame(BGSSaveFormBuffer* a_buf) override)

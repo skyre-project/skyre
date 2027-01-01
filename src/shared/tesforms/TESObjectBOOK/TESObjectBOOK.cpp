@@ -1,5 +1,6 @@
 // TESObjectBOOK: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectBOOK.h
+#include "default_objects.h"
 #include "mem_context.h"
 #include "types/Actor.h"
 #include "types/BSTEventSource.h"
@@ -138,8 +139,6 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df6e0[];
 extern "C" char DAT_1420dba18[];
-extern "C" unsigned char DAT_14219ddff;
-extern "C" long long DAT_14219d798;
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void BookMenu_OpenBookMenu(void* out, void* p, void* obj, void* a1, void* v21, void* v24, float f, bool b);  // 140907290
@@ -406,10 +405,10 @@ long long TESObjectBOOK::GetDefaultKeyword_14027fe20() {
     SKD_FN(14027fe20);
     try {
         unsigned int tlsSlotOffset = 0x2a08;  // src: GUESS (low) offset of the guard's thread-local counter
-        QInstance<BGSDefaultObjectManager>();
+        BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
         s64 cachedKeyword = 0;  // src: GUESS (medium) BGSKeyword* from DAT_14219d798, kept as integer
-        if (g_TESObjectBOOK_GetDefaultKeyword_flag)
-            cachedKeyword = g_TESObjectBOOK_GetDefaultKeyword_qword;
+        if (defaults->objectInit[DefaultObject::kKeywordTypeBook])
+            cachedKeyword = (long long)defaults->objects[DefaultObject::kKeywordTypeBook];
         return cachedKeyword;  // src: GUESS (low)
     } catch (...) {
         throw;

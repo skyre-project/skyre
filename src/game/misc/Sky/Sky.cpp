@@ -1,5 +1,6 @@
 // Sky: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Sky.h
+#include "default_objects.h"
 #include "mem_context.h"
 #include "types/Calendar.h"
 #include "mem_context.h"
@@ -649,8 +650,6 @@ extern "C" float DAT_1431e0d98;
 extern "C" float DAT_1431e0d9c;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" char DAT_14219ddf9;
-extern "C" void* DAT_14219d768;
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -2310,11 +2309,11 @@ void Sky::PreloadWorldMapSkyTextures() {
     if ((int)self->storedWorldMapCloudTextures.size != 0)
         return;
 
-    QInstance<BGSDefaultObjectManager>();
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
 
     Opaque_140418880_initialRef* initialRef = 0;  // src: GUESS (medium) (default ref seeded into +0x48/+0x58 when flag byte is set)
-    if (g_Clouds_CollectTexturePaths_flag)
-        initialRef = (Opaque_140418880_initialRef*)g_Clouds_CollectTexturePaths_ptr;
+    if (defaults->objectInit[DefaultObject::kWorldMapWeather])
+        initialRef = (Opaque_140418880_initialRef*)defaults->objects[DefaultObject::kWorldMapWeather];
 
     self->PerformWeatherStateOp(0);
     Sky_SetMode(self, 3);

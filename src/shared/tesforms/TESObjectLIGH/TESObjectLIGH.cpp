@@ -1,5 +1,6 @@
 // TESObjectLIGH: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectLIGH.h
+#include "default_objects.h"
 #include "types/NiLight.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/NiTimeController.h"
@@ -300,8 +301,6 @@ struct Node;
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" __int64 TESValueForm_SaveGame(__int64 self, __int64 a2);  // 1401f3660
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
-extern "C" char DAT_14219dd53;
-extern "C" long long DAT_14219d238;
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 namespace {
 // Struct_140273a80_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -878,10 +877,10 @@ void TESObjectLIGH::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO
 long long TESObjectLIGH::GetEquipSlot_140275290() {
     SKD_FN(140275290);
     s64 result;
-    QInstance<BGSDefaultObjectManager>();
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
     result = 0;
-    if (g_TESObjectLIGH_GetEquipSlot_flag)
-        return g_TESObjectLIGH_GetEquipSlot_qword;
+    if (defaults->objectInit[DefaultObject::kLeftHandEquip])
+        return (long long)defaults->objects[DefaultObject::kLeftHandEquip];
     return result;
 }
 

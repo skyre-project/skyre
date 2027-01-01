@@ -1,5 +1,6 @@
 // name: Papyrus_ObjectReference_Say  // src: EXE (Papyrus native registration "ObjectReference"."Say")
 // sub_140a485f0: Papyrus ObjectReference.Say / topic info dialogue dispatch
+#include "default_objects.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/DialogueItem.h"
 #include "types/Actor.h"
@@ -73,8 +74,6 @@ extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
 extern "C" void SkyrimScript_LogFormError(TESForm* item, void* a2, BSScript__Internal__VirtualMachine* obj, int a4, unsigned a5);  // 1409cf6e0
 extern "C" void operator_delete_sized(void* p, size_t sz) noexcept;  // 1415a743c
 
-extern "C" char DAT_14219ddd4;
-extern "C" void* DAT_14219d640;
 extern "C" char* DAT_143230778;
 
 namespace {
@@ -106,10 +105,10 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
     if (topicInfo) {
         Opaque_140a485f0_dialogueData* dialogueData;  // src: GUESS (low)
         if (useOverride) {
-            QInstance<BGSDefaultObjectManager>();
+            BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
             dialogueData = nullptr;
-            if (g_Papyrus_ObjectReference_Say_flag)
-                dialogueData = (Opaque_140a485f0_dialogueData*)g_Papyrus_ObjectReference_Say_ptr;
+            if (defaults->objectInit[DefaultObject::kDialogueOutputModel2D])
+                dialogueData = (Opaque_140a485f0_dialogueData*)defaults->objects[DefaultObject::kDialogueOutputModel2D];
         } else {
             dialogueData = nullptr;
         }

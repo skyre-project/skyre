@@ -1,5 +1,6 @@
 // BGSAttackData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAttackData.h
+#include "types/FixedStrings.h"
 #include <intrin.h>
 #include "types/BGSAttackData.h"
 #include "global_names.h"  // global names
@@ -59,7 +60,6 @@ extern "C" bool BoundAnimationData_GetBoundAnimationEvent(long long self, void* 
 extern "C" void BoundAnimationData_GetTranslationAtTime(long long self, float val, void* out);  // 14053ff70
 extern "C" void* GetNiPoint3_ZERO();  // 14053fff0
 extern "C" char* DAT_1431e09f0;
-extern "C" char DAT_14219e278[];
 namespace {
 struct Pair16 {
     long long first;
@@ -132,9 +132,9 @@ bool BGSAttackData::GetAttackClipData(void* name /* src: GUESS (low) */, long lo
         return false;
 
     // one-time guarded init of a static singleton
-    QInstance<FixedStrings>();
+    FixedStrings* const strings = QInstance<FixedStrings>();
 
-    if (!BoundAnimationData_GetBoundAnimationEvent(lookup.first, g_BGSAttackData_GetAttackClipData_data, scale))
+    if (!BoundAnimationData_GetBoundAnimationEvent(lookup.first, (char*)&strings->hitFrame, scale))
         return false;
 
     Struct_140449f20_container* container = (Struct_140449f20_container*)lookup.second;  // src: GUESS (medium) (object holding the entry array)

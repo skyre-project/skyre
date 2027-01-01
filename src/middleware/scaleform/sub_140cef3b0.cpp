@@ -1,6 +1,7 @@
 // name: ControlMap::MapEvents  // src: GUESS (confidence: medium) (gives the keys and buttons of a list of events the names of their user events)
 // Gives every event of the list the name of what it stands for: "Jump", "Accept" and so on. The contexts on the stack (a menu, the game)
 // are asked one after the other, the newest first, until one of them knows the key.
+#include "singletons.h"
 #include "crt_static_once.h"
 #include "types/ButtonEvent.h"
 #include "types/InputEvent.h"
@@ -201,10 +202,6 @@ extern "C" void sub_140cef3b0(Controls* self, InputEvent* events) {
     for (InputEvent* event = events; event; event = event->next) {
         if (UserEventOf(event)->data != ControlMap_MapEvents_strSkip.data)
             continue;
-        InitStaticOnce(&PathFollowerStatePlayIdle_LoadGame_guard, [] {
-            BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-            crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
-        });
-        SetUserEvent(event, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+        SetUserEvent(event, (decltype(&ControlMap_MapEvents_strSkip))QEmptyString<BSFixedString>());
     }
 }

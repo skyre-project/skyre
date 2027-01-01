@@ -1,5 +1,7 @@
 // GarbageCollector: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GarbageCollector.h
+#include "singletons.h"
+#include "types/ScriptEventSourceHolder.h"
 #include "mem_context.h"
 #include "types/_enums.h"
 #include "tls_block.h"
@@ -74,7 +76,6 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" void* DAT_14219e5e8;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" char DAT_14219f250[];
-extern "C" char DAT_14219f720[];
 extern "C" int DAT_1421a0590;
 extern "C" unsigned DAT_1421a426c;
 extern "C" unsigned DAT_1421a4270;
@@ -160,11 +161,8 @@ __forceinline void InvalidateHandle(const unsigned* handle) {
 }
 
 __forceinline void TellScripts(unsigned formID) {
-    InitStaticOnce(&BookMenu_InitBook_guard, [] {
-        ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
-        crt_atexit(AtExit_EventSourceHolder);
-    });
-    BSTEventSource_Notify_fae10(g_GarbageCollector_Add_4dab0_data, &formID);  // a TESFormDeleteEvent
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
+    BSTEventSource_Notify_fae10((char*)&static_cast<BSTEventSourceT<TESFormDeleteEvent>&>(*events), &formID);  // a TESFormDeleteEvent
 }
 
 // Something may still use the reference: the collector deletes it when that is over. Not when a saved game is about to be loaded: all goes then.

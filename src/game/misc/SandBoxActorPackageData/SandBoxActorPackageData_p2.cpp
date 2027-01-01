@@ -1,6 +1,7 @@
 // SandBoxActorPackageData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SandBoxActorPackageData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SandBoxActorPackageData.cpp.
+#include "singletons.h"
 #include <stdint.h>
 #include "types/SandBoxActorPackageData.h"
 #include "types/Calendar.h"
@@ -951,11 +952,7 @@ void SandBoxActorPackageData::PickProcedure(Actor* actor /* src: GUESS (high) */
         const unsigned int now = (*(unsigned int*)&appTimer);  // src: GUESS (high)
         const int maxDelay = (int)(fMaxSandboxRescanSeconds * kMillisecondsPerSecond);  // src: GUESS (high)
         const int minDelay = (int)(fMinSandboxRescanSeconds * kMillisecondsPerSecond);  // src: GUESS (high)
-        InitStaticOnce(&ImageSpaceEffectTemporalAA_Render_guard, [] {
-            MersenneTwister_ctor(g_MersenneTwister);
-            crt_atexit(AtExit_SharedRandomGenerator);
-        });
-        data->nextRescanTime = BSRandom_UnsignedInt(g_MersenneTwister, maxDelay - minDelay) + minDelay + now;
+        data->nextRescanTime = BSRandom_UnsignedInt((char*)QInstance<BSRandom>(), maxDelay - minDelay) + minDelay + now;
     }
 
     int weights[kActivityCount];  // src: GUESS (high)

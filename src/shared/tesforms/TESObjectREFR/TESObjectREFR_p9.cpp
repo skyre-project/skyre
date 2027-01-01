@@ -188,7 +188,6 @@ struct Struct_1401d4fe0_refNode {
 static_assert(sizeof(Struct_1401d4fe0_refNode) == 0x128, "Struct_1401d4fe0_refNode layout");
 }
 extern "C" unsigned long _tls_index;
-extern "C" char* DAT_14219dfb8;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" void FixedStrings_ctor(void*);  // 140224be0
@@ -958,8 +957,8 @@ void TESObjectREFR::CollectMatchingNodes(BSFadeNode* node /* src: GUESS (medium)
     Struct_1401d4fe0_refNode* refNode = (Struct_1401d4fe0_refNode*)(char*)node->AsNode();  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (!refNode) return;
     if (refNode->name) {
-        QInstance<FixedStrings>();
-        if (refNode->name == g_BGSDestructibleObjectForm_FindModelSwapNodes_ptr) {
+        FixedStrings* const strings = QInstance<FixedStrings>();
+        if (refNode->name == (char*)strings->modelSwapNode.data) {
             Functor fn(outArray);
             unsigned insertIdx = BSTArrayBase_AddUninitialized(&outArray->count, &fn, outArray->capacity, 8);  // src: GUESS (low)
             if (insertIdx != 0xffffffffu) ((char**)(*(char**)outArray))[insertIdx] = (char*)refNode;

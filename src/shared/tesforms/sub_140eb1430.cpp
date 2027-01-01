@@ -5,6 +5,7 @@
 // DAT_141a41960, looks the entry up in the pool table (sub_140eb2af0) under its
 // bucket lock, bumps its saturating 15-bit refcount, or creates a new entry
 // (sub_140eb27d0/sub_140eb28a0). Releases the previous value (sub_140eb2360).
+#include "singletons.h"
 #include "types/BucketTable.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -104,19 +105,9 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
         goto LAB_18b8;
     }
     if ((char)str->firstChar == '\0') {
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);
-        if (tls->initThreadEpoch < PathFollowerStatePlayIdle_LoadGame_guard &&
-            (_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard), PathFollowerStatePlayIdle_LoadGame_guard == -1)) {
-            PathFollowerStatePlayIdle_LoadGame_static_BSFixedString = 0;
-            poolBlock = 0;
-            BucketTable_FindOrInsertString(&poolBlock, &str_Empty_19, 0, 0);
-            PathFollowerStatePlayIdle_LoadGame_static_BSFixedString = poolBlock + 0x18;
-            atexit(AtExitDestroy_BSFixedStringCS_Static);
-            _Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
-        }
-        long long pool = PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
-        entry = (Struct_140eb1430_entry*)(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString + -0x18);
-        crcCS = *(unsigned*)&((Struct_140eb1430_PathFollowerStatePlayIdle_LoadGame_static_BSFixedString*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString)[-1].refCount;
+        long long pool = *(long long*)QEmptyString<BSFixedString>();
+        entry = (Struct_140eb1430_entry*)(pool - 0x18);
+        crcCS = *(unsigned*)&((Struct_140eb1430_pool*)pool)[-1].refCount;
         do {
             if (0x7ffe < (crcCS & 0x7fff))
                 goto LAB_18a1;

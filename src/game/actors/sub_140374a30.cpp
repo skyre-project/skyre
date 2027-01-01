@@ -1,5 +1,6 @@
 // name: PlayExplosion_Execute  // src: EXE (script command table entry 142090100 "PlayExplosion": its execute function)
 // Walks a per-object linked list, runs TLS-guarded lazy init, and dispatches vtable hooks on matched entries.
+#include "types/FixedStrings.h"
 #include "types/NiAVObject.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiControllerSequence.h"
@@ -93,7 +94,6 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void FixedStrings_ctor(void* p);  // 140224be0
 
 extern "C" char DAT_14331dd58[];
-extern "C" char DAT_14219df90[];
 extern "C" const char* DAT_14209a6c0;
 extern "C" float DAT_141b5be28;
 
@@ -134,11 +134,10 @@ extern "C" char sub_140374a30(SCRIPT_PARAMETER* arg1 /* src: GUESS (low) */, SCR
             if (!list) goto done;
         }
     found: {
-        // lazy init guarded by a TLS-indexed block
-        QInstance<FixedStrings>();
-    }
+        FixedStrings* const strings = QInstance<FixedStrings>();
         match = 0;
-        BSFixedString_ctor_b1040((void**)key, (void* const*)g_PlayExplosion_Execute_data);
+        BSFixedString_ctor_b1040((void**)key, (void* const*)&strings->specialIdle_AreaEffect);
+    }
         BSCRC32_CRC_8Bytes(&hash, key[0]);
         buckets = (char*)list->buckets;
         if (buckets) {

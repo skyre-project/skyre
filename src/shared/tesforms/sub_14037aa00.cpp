@@ -1,5 +1,6 @@
 // name: EnableStoryManagerLogging_Execute  // src: EXE (script command table entry 142092720 "EnableStoryManagerLogging": its execute function)
 // Console command handler that toggles script event logging globally or for a specific event type.
+#include "singletons.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/BGSStoryEventManager.h"
 #include "types/SCRIPT_PARAMETER.h"
@@ -44,29 +45,6 @@ extern "C" unsigned char DAT_1420b3b10;
 extern "C" unsigned int DAT_1420b3b28;
 extern "C" void* DAT_1431dfb70;
 
-namespace {
-struct InitGuard {
-    int* g;
-    __forceinline InitGuard(int* p) : g(p) { crt_Init_thread_header(p); }
-    __forceinline ~InitGuard() {
-        if (g) crt_Init_thread_footer(g);
-    }
-};
-
-__forceinline char* get_singleton_1431dfd00() {
-    if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
-        InitGuard guard(&Papyrus_Actor_SetRelationshipRank_guard);
-        if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
-            BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);
-            crt_atexit(AtExit_BGSStoryEventManager);
-            crt_Init_thread_footer(&Papyrus_Actor_SetRelationshipRank_guard);
-            guard.g = nullptr;
-        }
-    }
-    return g_BGSStoryEventManager;
-}
-}
-
 extern "C" char sub_14037aa00(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* extra3 /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* unusedArg /* src: GUESS (low) */, unsigned* auiOffset /* name src: FO4_PDB */) {
     // Parse the event-name argument; an empty result means "all events".
     char peventNameA[512] /* name src: FO4_PDB */;  // name was: eventName (GUESS medium)
@@ -76,13 +54,13 @@ extern "C" char sub_14037aa00(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     if (peventNameA[0]) {
         unsigned int i = 0;  // src: GUESS (medium)
         do {
-            Struct_14037aa00_table* table = (Struct_14037aa00_table*)get_singleton_1431dfd00();  // src: GUESS (medium)
+            Struct_14037aa00_table* table = (Struct_14037aa00_table*)QInstance<BGSStoryEventManager>();  // src: GUESS (medium)
             if (i >= table->eventCount) {
                 if (eventIndex == 0xFFFFFFFF)
                     return 0;
                 break;
             }
-            Opaque_14037aa00_table2* table2 = (Opaque_14037aa00_table2*)get_singleton_1431dfd00();  // src: GUESS (medium)
+            Opaque_14037aa00_table2* table2 = (Opaque_14037aa00_table2*)QInstance<BGSStoryEventManager>();  // src: GUESS (medium)
             char* entry = BGSStoryEventManager_GetEventData((BGSStoryEventManager*)table2, (char*)(uintptr_t)i);  // src: GUESS (medium)
             size_t nameLen = strlen(peventNameA);  // src: GUESS (medium)
             const char* name = sub_140532f30(entry);  // src: GUESS (medium)

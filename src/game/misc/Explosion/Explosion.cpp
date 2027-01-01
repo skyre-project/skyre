@@ -1,5 +1,6 @@
 // Explosion: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Explosion.h
+#include "types/ScriptEventSourceHolder.h"
 #include "mem_context.h"
 struct NiAVObject;
 #include "mem_context.h"
@@ -649,7 +650,6 @@ extern "C" void HitData_ctor_ef7d0(char* self);  // 1407ef7d0
 extern "C" void HitData_ctor_ef9e0(char* self);  // 1407ef9e0
 extern "C" void HitData_InitializeExplosionData(char* self, TESObjectREFR* a2, char* a3, char* a4, float value);  // 1407f0240
 extern "C" float DAT_1420a9c50;
-extern "C" char DAT_14219f828[];
 extern "C" unsigned DAT_143230774;
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
@@ -1405,8 +1405,8 @@ __forceinline float DistanceTo(const Explosion* explosion, const TESObjectREFR* 
 }
 
 __forceinline Source* HitEvents() {
-    QInstance<ScriptEventSourceHolder>();
-    return (Source*)g_Explosion_ProcessTargets_pSource;
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
+    return (Source*)&static_cast<BSTEventSourceT<TESHitEvent>&>(*events);
 }
 
 // The spell comes from the explosion's caster if it has one, or else from the actor who has caused it. A hostile one does not hit its own caster.

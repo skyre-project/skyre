@@ -1,6 +1,7 @@
 // BGSDestructibleObjectForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDestructibleObjectForm.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSDestructibleObjectForm.cpp.
+#include "singletons.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/_nested.h"
 #include "ref_release.h"
@@ -206,7 +207,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" TES* DAT_1432303b8;
 extern "C" char* DAT_143254a78;
-extern "C" char DAT_14219f618[];
 extern "C" float DAT_1420a45f8;
 extern "C" float DAT_1420a4610;
 extern "C" float DAT_1420a4fb8;
@@ -768,7 +768,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                 unsigned tmp;
                 SP sp;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ref->GetHandle(&tmp), &sp.p);
-                ScriptEventSourceHolder::GetSingleton();
+                ScriptEventSourceHolder* const events = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();
                 struct Entry {
                     char* p;
                     unsigned a;
@@ -779,7 +779,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                     _InterlockedIncrement((volatile long*)&((Struct_1401d36e0_p*)e.p)->refCount[0]);
                 e.a = stA;
                 e.b = stB;
-                BSTEventSource_Notify_d6b10(g_BGSDestructibleObjectForm_DamageObject_data, &e);
+                BSTEventSource_Notify_d6b10((char*)&static_cast<BSTEventSourceT<TESDestructionStageChangedEvent>&>(*events), &e);
                 SP tmpSp;
                 tmpSp.p = e.p;
                 tmpSp.release();

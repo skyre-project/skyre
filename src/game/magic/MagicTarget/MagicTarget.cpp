@@ -1,5 +1,7 @@
 // MagicTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicTarget.h
+#include "default_objects.h"
+#include "types/ScriptEventSourceHolder.h"
 #include "types/NiRefObject.h"
 #include "types/MagicCaster.h"
 #include "types/MagicTarget__ForEachActiveEffectVisitor.h"
@@ -233,7 +235,6 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* 
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" bool MagicTarget_CheckAddEffect(void* self, void** data);  // 1405d30d0
 extern "C" void BSTEventSource_Notify_d4e30(void* self, void* rec);  // 1405d4e30
-extern "C" char DAT_14219f988[];
 namespace {
 
 struct RefPtr {
@@ -298,8 +299,6 @@ extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srctype, voi
 extern "C" float DAT_141b5be28;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dc138[];
-extern "C" void* DAT_14219d270;
-extern "C" unsigned char DAT_14219dd5a;
 extern "C" PlayerCharacter* DAT_143230778;
 namespace {
 struct Obj_1405d2750;
@@ -738,11 +737,11 @@ bool MagicTarget::AddTarget(void** arData /* name src: FO4_PDB */) {
         int v10 = innerData ? innerData->formID : 0;  // src: GUESS (low)
 
         // Lazily initialise the shared singleton guarded by DAT_1421a0590.
-        QInstance<ScriptEventSourceHolder>();
+        ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
 
         {
             EventPair pair(ref1, ref2, v10);  // src: GUESS (medium)
-            BSTEventSource_Notify_d4e30(g_MagicTarget_AddTarget_data, &pair);
+            BSTEventSource_Notify_d4e30((char*)&static_cast<BSTEventSourceT<TESMagicEffectApplyEvent>&>(*events), &pair);
         }
     }
 
@@ -841,8 +840,8 @@ void MagicTarget::UpdateTarget(float delta) {
                             }
 
                             if (!found && magicItem->unk140 != nullptr) {
-                                QInstance<BGSDefaultObjectManager>();
-                                Opaque_1405d2080_form* form = (Opaque_1405d2080_form*)(g_MagicTarget_UpdateTarget_flag ? g_MagicTarget_UpdateTarget_ptr : nullptr);  // src: GUESS (low) (form for image space modifier)
+                                BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+                                Opaque_1405d2080_form* form = (Opaque_1405d2080_form*)(defaults->objectInit[DefaultObject::kDrugWearsOffImageSpace] ? (void*)defaults->objects[DefaultObject::kDrugWearsOffImageSpace] : nullptr);  // src: GUESS (low) (form for image space modifier)
                                 TESImageSpaceModifier* ism = (TESImageSpaceModifier*)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dc138, 0);  // src: GUESS (medium) (image space modifier, TESImageSpaceModifier::TriggerIfNotActive)
                                 if (ism) {
                                     ImageSpaceModifierInstanceForm::TriggerIfNotActive(ism, fadeTime, nullptr);

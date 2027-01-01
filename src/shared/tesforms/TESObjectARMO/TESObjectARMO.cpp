@@ -1,5 +1,6 @@
 // TESObjectARMO: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectARMO.h
+#include "default_objects.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSEquipType.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -219,8 +220,6 @@ inline char* e29b_blk(TESObjectARMO* p1) {
     return r;
 }
 }
-extern "C" char DAT_14219ddfe;
-extern "C" void* DAT_14219d790;
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" long long TESValueForm_SaveGame(long long self, long long a2);  // 1401f3660
@@ -595,11 +594,11 @@ void TESObjectARMO::InitItemImpl() {
 // sub_14027ed60: thread-safe magic-static guard; returns qword_14219D790 when byte_14219DDFE is set, else 0
 void* TESObjectARMO::GetDefaultKeyword_14027ed60() {
     SKD_FN(14027ed60);
-    QInstance<BGSDefaultObjectManager>();
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
     // Stays null unless the guarded initialiser has set the flag.
     Opaque_14027ed60_keyword* keyword = 0;  // src: GUESS (medium)
-    if (g_TESObjectARMO_GetDefaultKeyword_flag)
-        return g_TESObjectARMO_GetDefaultKeyword_ptr;
+    if (defaults->objectInit[DefaultObject::kKeywordTypeArmor])
+        return (void*)defaults->objects[DefaultObject::kKeywordTypeArmor];
     return keyword;  // src: GUESS (low)
 }
 

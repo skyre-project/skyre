@@ -1,6 +1,7 @@
 // TESObjectWEAP: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectWEAP.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectWEAP.cpp.
+#include "types/ScriptEventSourceHolder.h"
 #include "mem_context.h"
 #include "types/BGSProjectile.h"
 #include "types/PlayerCharacter.h"
@@ -480,7 +481,6 @@ extern unsigned DAT_14219e55c;  // invalid handle
 extern float DAT_1420a74f0;
 extern unsigned DAT_1421a4280[];  // projectile handle table {flags, pad, ptr}
 extern float DAT_1431a571c, DAT_1420a5510, DAT_1420a5528;
-extern char DAT_1421a00c0[];
 extern char DAT_1417f63b0[];  // Projectile::LaunchData::vftable
 extern float DAT_14331c458[3];  // NiPoint3::ZERO
 }
@@ -907,9 +907,9 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
             int ammoId = ammo->formID;  // src: GUESS (medium)
             unsigned char b = ((Struct_14028c450_DAT_143230778*)g_pPlayer)->unkBED;  // src: GUESS (low)
             int weapId = this->formID;  // src: GUESS (medium)
-            QInstance<ScriptEventSourceHolder>();
+            ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
             FireEvent ev = {weapId, ammoId, maxSpeed, (unsigned char)((b >> 1) & 1)};  // src: GUESS (medium)
-            BSTEventSource_Notify_8e820(g_TESObjectWEAP_Fire_data, &ev);
+            BSTEventSource_Notify_8e820((char*)&static_cast<BSTEventSourceT<TESPlayerBowShotEvent>&>(*events), &ev);
         }
     }
     struct {

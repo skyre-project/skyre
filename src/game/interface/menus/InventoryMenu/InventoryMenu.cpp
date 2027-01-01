@@ -1,5 +1,6 @@
 // InventoryMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryMenu.h
+#include "default_objects.h"
 #include "mem_context.h"
 #include "types/GFxMovieView.h"
 #include "types/GFxValue.h"
@@ -501,8 +502,6 @@ extern "C" char* SoulGemsUsed_QEventSource();  // 140946b30
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 extern "C" float DAT_141b5bdd0;
-extern "C" char DAT_14219de19;
-extern "C" void* DAT_14219d868;
 namespace {
 
 struct ScrapArray_140944590 {
@@ -1441,9 +1440,9 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                 }
 
                 Struct_140944590_v25* gemObject = (Struct_140944590_v25*)soulGem->object;
-                QInstance<BGSDefaultObjectManager>();
+                BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
 
-                Opaque_140944590_v26* reusableKeyword = (Opaque_140944590_v26*)(g_InventoryMenu_ItemCardListCallback_flag ? g_InventoryMenu_ItemCardListCallback_ptr : nullptr);
+                Opaque_140944590_v26* reusableKeyword = (Opaque_140944590_v26*)(defaults->objectInit[DefaultObject::kKeywordReusableSoulGem] ? (void*)defaults->objects[DefaultObject::kKeywordReusableSoulGem] : nullptr);
                 char* sub_obj = (char*)&gemObject->keywordForm;
                 bool has_kw = (*(bool (**)(char*, void*))(*(char**)sub_obj + 0x20))(sub_obj, reusableKeyword);
                 InventoryEntryData* inventoryEntryData = (InventoryEntryData*)soulGem->extraLists;

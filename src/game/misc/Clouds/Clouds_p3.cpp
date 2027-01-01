@@ -1,6 +1,7 @@
 // Clouds: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Clouds.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Clouds.cpp.
+#include "default_objects.h"
 #include "types/Struct_14040e8b0.h"
 #include <intrin.h>
 #include "types/Clouds.h"
@@ -145,8 +146,6 @@ inline void assignTex(Struct_14040cc30_assignTex_dstBlock* dstBlock, char* tex) 
 }
 }
 typedef unsigned long long u64;
-extern "C" char DAT_14219ddf9;
-extern "C" void* DAT_14219d768;
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
@@ -293,11 +292,10 @@ void Clouds::CollectTexturePaths(Sky* sky /* src: GUESS (high) */, Struct_14040d
     Struct_14040d030_state* state = (Struct_14040d030_state*)sky->currentWeather;  // src: GUESS (medium) current weather record
     if (state)
         goto LABEL_5;
-    {
-        QInstance<BGSDefaultObjectManager>();
-    }
-    if (g_Clouds_CollectTexturePaths_flag) {
-        state = (Struct_14040d030_state*)g_Clouds_CollectTexturePaths_ptr;
+    BGSDefaultObjectManager* defaults;
+    defaults = QInstance<BGSDefaultObjectManager>();
+    if (defaults->objectInit[DefaultObject::kWorldMapWeather]) {
+        state = (Struct_14040d030_state*)defaults->objects[DefaultObject::kWorldMapWeather];
         if (state) {
         LABEL_5:
             unsigned layerIdx = 0;  // src: GUESS (medium) loop counter

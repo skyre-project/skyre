@@ -1,5 +1,6 @@
 // FlameProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FlameProjectile.h
+#include "types/FixedStrings.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1407dfe20.h"
@@ -166,7 +167,6 @@ extern "C" const float DAT_1417fde5c;
 extern "C" const float DAT_14183f3c4;
 extern "C" const float DAT_14193fa40;
 extern "C" void** DAT_1420bce00;
-extern "C" char DAT_14219e4d0[];
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
 namespace {
 
@@ -518,8 +518,8 @@ char FlameProjectile::RunTargetPick() {
     }
 
     if (maxRange > 0.0f) {
-        QInstance<FixedStrings>();
-        IAnimationGraphManagerHolder_SetGraphVariable(&static_cast<IAnimationGraphManagerHolder&>(*this), g_strfFlameProjectileLength, minDist / maxRange);
+        FixedStrings* const strings = QInstance<FixedStrings>();
+        IAnimationGraphManagerHolder_SetGraphVariable(&static_cast<IAnimationGraphManagerHolder&>(*this), (char*)&strings->fFlameProjectileLength, minDist / maxRange);
     }
 
     return hitAny;

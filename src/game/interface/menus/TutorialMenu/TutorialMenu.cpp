@@ -1,5 +1,6 @@
 // TutorialMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TutorialMenu.h
+#include "singletons.h"
 #include "mem_context.h"
 #include "types/IMenu.h"
 #include "types/TutorialMenu.h"
@@ -170,15 +171,7 @@ void TutorialMenu::OpenTutorialMenu(int formType /* src: GUESS (medium) */) {
 done_search:
     int res = hit ? found : -1;  // src: GUESS (medium)
     if (res == -1 && bShowTutorials_Interface != 0) {
-        TESForm* base = (TESForm*)g_BGSDefaultObjectManager;  // src: GUESS (medium)
-        if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor((void**)base);
-                crt_atexit(dtor_14173c080);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        }
+        TESForm* base = (TESForm*)QInstance<BGSDefaultObjectManager>();  // src: GUESS (medium)
         if (((char*)base)[idx + 0xbc0] != 0) {
             BGSMessage* handler = (BGSMessage*)((char**)((Struct_140987240_base_h*)base)->objects)[idx];  // src: GUESS (low)
             if (handler && (char)handler->formType == 0x69) {

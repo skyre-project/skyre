@@ -1,6 +1,7 @@
 // TESQuest: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESQuest.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESQuest.cpp.
+#include "types/ScriptEventSourceHolder.h"
 #include "mem_context.h"
 struct TESObjectREFR;
 #include "scatter_table_erase.h"
@@ -680,7 +681,6 @@ extern "C" void ScriptEventSourceHolder_ctor(void* tbl);  // 1401acfc0
 extern "C" void BSTEventSource_Notify_dfc60(void* self, void* arg);  // 1403dfc60
 extern "C" void BGSQuestInstanceText_dtor(void* p);  // 140398e80
 extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
-extern "C" char DAT_14219fd50[];
 namespace {
 struct Evt {
     int v;
@@ -2195,11 +2195,11 @@ short TESQuest::Disable() {
     }
     this->ClearAliases();
     int formId = this->formID;  // src: GUESS (low)
-    QInstance<ScriptEventSourceHolder>();
+    ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
     Evt evt;  // src: GUESS (medium) (notification payload)
     evt.v = formId;
     evt.s = 0;
-    BSTEventSource_Notify_dfc60(g_TESQuest_Disable_data, &evt);
+    BSTEventSource_Notify_dfc60((char*)&static_cast<BSTEventSourceT<TESQuestStartStopEvent>&>(*events), &evt);
     unsigned short flags = this->data.flags;
     if (!(flags & 0x2000)) {
         unsigned idx = 0;  // src: GUESS (medium) (loop index over instance records)

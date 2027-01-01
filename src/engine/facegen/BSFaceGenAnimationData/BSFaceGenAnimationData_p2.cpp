@@ -1,6 +1,7 @@
 // BSFaceGenAnimationData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenAnimationData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFaceGenAnimationData.cpp.
+#include "types/FixedStrings.h"
 #include "types/BSFaceGenKeyframe.h"
 #include "polymorphic_object.h"
 #include "types/BSFaceGenAnimationData.h"
@@ -179,7 +180,6 @@ extern "C" float DAT_14182d624;
 extern "C" float DAT_1418bde00;
 extern "C" float DAT_1418bddf4;
 extern "C" float DAT_1418bddfc;
-extern "C" const char* DAT_14219e158;
 namespace {
 __forceinline float clamp_max(float a, float b) {
     return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b)));
@@ -853,8 +853,8 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
     Struct_140425fe0_node* node = (Struct_140425fe0_node*)startNode;  // src: GUESS (medium)
     if (startNode) {
         do {
-            QInstance<FixedStrings>();
-            if (!_stricmp((const char*)node->name, g_strakDependent))
+            FixedStrings* const strings = QInstance<FixedStrings>();
+            if (!_stricmp((const char*)node->name, (char*)strings->npcCOM.data))
                 break;
             node = node->parent;
         } while (node);

@@ -1,6 +1,7 @@
 // MagicUtilities: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicUtilities.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MagicUtilities.cpp.
+#include "types/ScriptEventSourceHolder.h"
 #include "types/MagicUtilities.h"
 #include "module_tls.h"
 #include "ref_release.h"
@@ -27,7 +28,6 @@
 struct Opaque_1405d56c0_smartObj;
 extern "C" void ScriptEventSourceHolder_ctor(void* p);  // 1401acfc0
 extern "C" void BSTEventSource_Notify_d61c0(void* table, void* refSlot);  // 1405d61c0
-extern "C" char DAT_1421a0430[];
 namespace {
 struct Ref {
     char* p;
@@ -59,14 +59,14 @@ void MagicUtilities::SendSwitchRaceComplete(Actor* self) {
         Ref ptrRef;  // src: GUESS (medium) (intrusive-ref holder filled by GetSmartPointer)
         // BSPointerHandleManagerInterface::GetSmartPointer
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(smartObj, &ptrRef.p);
-        QInstance<ScriptEventSourceHolder>();
+        ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
         {
             Ref tableRef;  // src: GUESS (medium) (second ref copy handed to the table call)
             tableRef.p = ptrRef.p;
             if (tableRef.p)
                 _InterlockedIncrement((volatile long*)(tableRef.p + 0x28));
             tableRef.p = ptrRef.p;
-            BSTEventSource_Notify_d61c0(g_MagicUtilities_SendSwitchRaceComplete_data, &tableRef.p);
+            BSTEventSource_Notify_d61c0((char*)&static_cast<BSTEventSourceT<TESSwitchRaceCompleteEvent>&>(*events), &tableRef.p);
         }
         self->raceSwitchFlags &= 0xFE;  // clear the flag bit0
     }

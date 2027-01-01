@@ -1,5 +1,6 @@
 // CombatBehaviorAcquireItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAcquireItem.h
+#include "types/FixedStrings.h"
 #include "types/CombatBehaviorAcquireItem.h"
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatPath.h"
@@ -151,7 +152,6 @@ extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void* vtbl_1418058c0[];
 extern "C" float DAT_141b5bdd0;
 extern "C" float DAT_1420a4150;
-extern "C" char DAT_14219e508[];
 extern "C" float DAT_14324430c;
 extern "C" unsigned int _tls_index;
 namespace {
@@ -467,8 +467,8 @@ void CombatBehaviorAcquireItem::Update() {
                 {
                     TESActionDataLocal actionData(((char*)actor), (char*)weaponRefPtr, 9);
                     if (CombatAnimation_Check((char*)&actionData)) {
-                        QInstance<FixedStrings>();
-                        float pickUpRaw = sub_14080e3d0((char*)&actionData, g_strPickUp);  // src: GUESS (medium)
+                        FixedStrings* const strings = QInstance<FixedStrings>();
+                        float pickUpRaw = sub_14080e3d0((char*)&actionData, (char*)&strings->pickup);  // src: GUESS (medium)
                         float pickUpLength = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(pickUpRaw), _mm_set_ss(kFloat_0p01_copy3)));  // src: GUESS (medium)
                         thread->pickupTimer.startTime = AITimer_fTimer;
                         thread->pickupTimer.targetTime = pickUpLength;

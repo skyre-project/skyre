@@ -426,7 +426,6 @@ struct CountActorValueEffects : ForEachActiveEffectVisitor {
     }
 };
 }
-extern "C" char DAT_14219df60[];
 extern "C" void* FixedStrings_ctor(char* a);  // 140224be0
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -1179,10 +1178,10 @@ NiNode* Actor::GetNamedNodeOr3D() {
     // vf+0x380 virtual call returns the reference's 3D root
     NiAVObject* root = (this->Get3D2());  // src: GUESS (medium)
     // one-time init of the static BSFixedString holder (guarded)
-    QInstance<FixedStrings>();
+    FixedStrings* const strings = QInstance<FixedStrings>();
     // stack BSFixedString temp for the lookup key
     char* fixedStr[1];  // src: GUESS (medium) stack BSFixedString temp
-    char** nameKey = BSFixedString_ctor_b0f90(fixedStr, *(const char**)g_Actor_GetNamedNodeOr3D_ptr);  // src: GUESS (medium)
+    char** nameKey = BSFixedString_ctor_b0f90(fixedStr, *(const char**)&strings->npcSpine2);  // src: GUESS (medium)
     // lookup under the 3D root; fallback flag set so a miss is handled here
     NiNode* node = BSUtilities_GetObjectByName(root, nameKey, true);  // src: GUESS (medium)
     BSFixedString_Release(fixedStr);

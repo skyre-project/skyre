@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 10: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "types/FixedStrings.h"
 #include "mem_context.h"
 #include "types/PackageTarget.h"
 #include "types/_enums.h"
@@ -821,7 +822,6 @@ struct Struct_1406d25c0_r {
 };
 static_assert(sizeof(Struct_1406d25c0_r) == 0x4, "Struct_1406d25c0_r layout");
 }
-extern "C" char DAT_14219e158[];
 extern "C" char DAT_1420b6e80[];
 extern "C" char* DAT_1421a3e00;
 extern "C" char* DAT_143242650;
@@ -2284,8 +2284,8 @@ void Actor::FixupPositionAfter3DLoad() {
     if (this->currentProcess) aiProcess = ((bhkCharacterController * (*)(AIProcess * a1)) AIProcess_GetCharController)(this->currentProcess);
     long long linkedRefHandle = 0;  // src: GUESS (low)
     if (lookupRec && aiProcess) {
-        QInstance<FixedStrings>();
-        NiAVObject* posRec = ((NiNode * (*)(NiAVObject * obj, void* key, bool fallback)) BSUtilities_GetObjectByName)(lookupRec, g_strakDependent, true);  // src: GUESS (low)
+        FixedStrings* const strings = QInstance<FixedStrings>();
+        NiAVObject* posRec = ((NiNode * (*)(NiAVObject * obj, void* key, bool fallback)) BSUtilities_GetObjectByName)(lookupRec, (char*)&strings->npcCOM, true);  // src: GUESS (low)
         float posX = posRec->world.translate.x;  // src: GUESS (medium)
         float posY = posRec->world.translate.y;  // src: GUESS (medium)
         float posZ = this->data.location.z;  // src: GUESS (medium)

@@ -1,5 +1,6 @@
 // BGSImpactManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSImpactManager.h
+#include "singletons.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectCELL.h"
@@ -403,11 +404,7 @@ __forceinline void CollectFootstepSets(const BipedAnim* biped, FootstepSets* set
     }
     if (sets->size)
         return;
-    InitStaticOnce(&Papyrus_ObjectReference_Say_guard, [] {
-        BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-        crt_atexit(dtor_14173c080);
-    });
-    BGSDefaultObjectManager* defaults = reinterpret_cast<BGSDefaultObjectManager*>(g_BGSDefaultObjectManager);
+    BGSDefaultObjectManager* defaults = QInstance<BGSDefaultObjectManager>();
     if (!defaults->objectInit[kDefaultFootstepSet])
         return;
     if (void* set = defaults->objects[kDefaultFootstepSet]) {

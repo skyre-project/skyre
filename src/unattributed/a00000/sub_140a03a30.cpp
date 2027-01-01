@@ -1,5 +1,6 @@
 // name: Papyrus_Actor_StartSneaking  // src: EXE (Papyrus native registration "Actor"."StartSneaking")
 // Reconstructs sub_140a03a30 (rva 0xa03a30)
+#include "default_objects.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/Actor.h"
 #include <stdint.h>
@@ -24,8 +25,6 @@ struct Obj {
 
 extern "C" long long DAT_1431df300;
 extern "C" long long DAT_1431a5698;
-extern "C" char DAT_14219dd7b;
-extern "C" long long DAT_14219d378;
 extern "C" void* vtbl_1418058c0;
 extern "C" void* vtbl_1418058f8;
 
@@ -69,10 +68,10 @@ extern "C" long long sub_140a03a30(BSScript__Internal__VirtualMachine* self /* s
         return PlayerControls_DoAction((PlayerControls*)PlayerControls_pInstance, 0x3B, 2u);
     }
     // Deferred one-time init guarded by DAT_14219deb8 (-1 means done)
-    QInstance<BGSDefaultObjectManager>();
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
     s64 actionTarget = 0;  // src: GUESS (low)
-    if (g_Papyrus_Actor_StartSneaking_flag != 0) {
-        actionTarget = g_Papyrus_Actor_StartSneaking_qword;
+    if (defaults->objectInit[DefaultObject::kActionSneak] != 0) {
+        actionTarget = (long long)defaults->objects[DefaultObject::kActionSneak];
     }
     TESActionData data(2, (long long)refHandle, actionTarget);  // src: GUESS (medium)
     TESActionData_Process((char*)&data);

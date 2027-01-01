@@ -1,5 +1,6 @@
 // SummonPlacementEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SummonPlacementEffect.h
+#include "types/FixedStrings.h"
 #include "types/ActiveEffectReferenceEffectController.h"
 #include "polymorphic_object.h"
 #include "types/NiNode.h"
@@ -146,7 +147,6 @@ extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_GetSoundHandleByName(char* self, unsigned* out, void* a, unsigned b);  // 140ccb290
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" void FixedStrings_ctor(void* p);  // 140224be0
-extern "C" long long DAT_14219e380;
 namespace {
 struct Buf {
     int v;
@@ -378,8 +378,8 @@ BSEventNotifyControl SummonPlacementEffect::ProcessEvent(const BSAnimationGraphE
     void* controller = *(void**)((char*)sink - 0x30);  // src: GUESS (high)
     if (controller)
         ((void (*)(void*, const BSAnimationGraphEvent*))(*(ReferenceEffectController_vtbl**)controller)->HandleEvent)(controller, event_);
-    QInstance<FixedStrings>();
-    if (*((long long*)event) == g_strEndAnim) {
+    FixedStrings* const strings = QInstance<FixedStrings>();
+    if (*((long long*)event) == (long long)strings->endAnim.data) {
         *(void**)((char*)sink - 0x30) = 0;
         ((char*)sink)[0x38] = 1;  // owner+0x98: animationComplete
     }

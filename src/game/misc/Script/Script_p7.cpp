@@ -704,11 +704,8 @@ extern "C" Struct_140374dc0_defaultObjects DAT_14219d180;
 // BGSDefaultObjectManager::GetSingleton()'s static variable
 namespace {
 __forceinline TESForm* DefaultObject(int index) {
-    InitStaticOnce(&Papyrus_ObjectReference_Say_guard, [] {
-        BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-        crt_atexit(DestroyDefaultObjectManagerAtExit);
-    });
-    return g_BGSDefaultObjectManager.objectInit[index] ? g_BGSDefaultObjectManager.objects[index] : nullptr;
+    Struct_140374dc0_defaultObjects* defaults = (Struct_140374dc0_defaultObjects*)QInstance<BGSDefaultObjectManager>();
+    return defaults->objectInit[index] ? defaults->objects[index] : nullptr;
 }
 
 __forceinline void PlaceUser(TESForm* npc, TESObjectREFR* furniture, double* result) {

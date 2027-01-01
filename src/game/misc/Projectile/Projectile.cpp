@@ -1,5 +1,6 @@
 // Projectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Projectile.h
+#include "singletons.h"
 #include "mem_context.h"
 struct TESObjectREFR;
 #include "types/hkMemoryAllocator.h"
@@ -3465,12 +3466,9 @@ static_assert(sizeof(ExplosionStart) == 0x78, "what Explosion_SpawnExplosion tak
 __forceinline void Blink(Projectile* mine, float deltaTime) {
     mine->minesBlinkSlow -= deltaTime;  // the time until the next change
     if (mine->minesBlinkSlow > 0.0f) return;
-    InitStaticOnce(&StatsMenu_InitSkills_guard, [] {
-        FixedStrings_ctor(g_FixedStrings);
-        crt_atexit(AtExit_FixedStrings);
-    });
+    const FixedStrings* const strings = QInstance<FixedStrings>();
     NiAVObject* const model = mine->Get3D2();
-    const NiAVObject* const light = (NiAVObject*)BSUtilities_GetObjectByName(model, &((FixedStrings*)g_FixedStrings)->lightOn, true);
+    const NiAVObject* const light = (NiAVObject*)BSUtilities_GetObjectByName(model, (void*)&strings->lightOn, true);
     if (light) {
         const bool isOff = light->flags & 1;
         TESObjectREFR_SetLightNodesOn(mine, mine->Get3D2(), isOff);

@@ -1,5 +1,6 @@
 // FirstPersonState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FirstPersonState.h
+#include "default_objects.h"
 #include "types/ButtonEvent.h"
 #include "types/Struct_1407b5140.h"
 #include "types/ExtraDataList.h"
@@ -129,8 +130,6 @@ extern "C" float DAT_1420ba068;
 extern "C" float DAT_1420ba050;
 extern "C" float DAT_143275608;
 extern "C" float DAT_1420ba080;
-extern "C" unsigned char DAT_14219dd41;
-extern "C" TESGlobal* DAT_14219d1a8;  // class: TESGlobal (te: heap scan)
 extern "C" float DAT_1420ba110;
 extern "C" float DAT_1417ff7d0;
 extern "C" float DAT_14196c2f4;
@@ -315,9 +314,9 @@ void FirstPersonState::Update() {
             }
         }
         float sittingLimit = fFirstPersonSittingAngleLimit_Camera;
-        QInstance<BGSDefaultObjectManager>();
-        if (g_FirstPersonState_flag && g_pTESGlobal && g_pTESGlobal->value > 0.0f)
-            sittingLimit = g_pTESGlobal->value;
+        BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+        if (defaults->objectInit[DefaultObject::kSittingAngleLimit] && (TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit] && ((TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit])->value > 0.0f)
+            sittingLimit = ((TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit])->value;
         float negativeLimit = -sittingLimit;
         float sittingCopy = this->sittingRotation;
         if (sittingCopy <= sittingLimit) {
@@ -841,9 +840,9 @@ void FirstPersonState::UpdateSittingRotation() {
             }
         }
         float limit = fFirstPersonSittingAngleLimit_Camera;  // src: GUESS (medium) clamp bound, may be overridden below
-        QInstance<BGSDefaultObjectManager>();
-        if ((*(char*)&g_FirstPersonState_flag) && g_pTESGlobal && g_pTESGlobal->value > 0.0f)
-            limit = g_pTESGlobal->value;
+        BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+        if ((defaults->objectInit[DefaultObject::kSittingAngleLimit]) && (TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit] && ((TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit])->value > 0.0f)
+            limit = ((TESGlobal*)defaults->objects[DefaultObject::kSittingAngleLimit])->value;
         float negLimit = -limit;  // src: GUESS (medium) symmetric lower bound
         float current = obj->sittingRotation;  // src: GUESS (medium) value after decay
         if (current <= limit) {

@@ -1,5 +1,6 @@
 // BGSPlayerMusicChanger: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPlayerMusicChanger.h
+#include "default_objects.h"
 #include "types/BGSActorCellEvent.h"
 #include "types/NiRefObject.h"
 #include "types/BGSPlayerMusicChanger.h"
@@ -62,8 +63,6 @@ extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" char DAT_14219dd4a;
-extern "C" char* DAT_14219d1f0;
 namespace {
 struct RefGuard_140737470 {
     char* p;  // src: GUESS (medium) (handle result, released in dtor)
@@ -184,9 +183,9 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(unsigned* handle /* src
     char* cur = *(char**)(((char*)this) + 0x60);  // src: GUESS (medium) (current ref)
     char* resolved = guard.p;  // src: GUESS (medium) (resolved ref)
     if (cur && cur == resolved) {
-        QInstance<BGSDefaultObjectManager>();
-        if (g_BGSPlayerMusicChanger_ProcessEvent_37470_flag != 0) {
-            BGSMusicType* g = (BGSMusicType*)g_BGSPlayerMusicChanger_ProcessEvent_37470_pBGSMusicType;  // src: GUESS (low) (global event holder)
+        BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+        if (defaults->objectInit[DefaultObject::kDeathMusic] != 0) {
+            BGSMusicType* g = (BGSMusicType*)defaults->objects[DefaultObject::kDeathMusic];  // src: GUESS (low) (global event holder)
             if (g && (*(char*)&g->flags & 1) != 0) {
                 EventArg arg;  // src: GUESS (medium) (event argument pair)
                 arg.ptr = (char*)&static_cast<BSIMusicType&>(*g);
