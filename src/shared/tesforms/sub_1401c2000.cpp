@@ -48,8 +48,7 @@ extern "C" bool sub_1401c2000(s64 ctx /* src: GUESS (low) */, TESFile* form /* s
             unsigned int id = g->unk40;  // src: GUESS (low)
             TESForm_AddCompileIndex((TESForm*)&id, form);
             unsigned int key = id;  // src: GUESS (medium)
-            uint64_t value;
-            const bool found = hash_map::TableOf<uint32_t, uint64_t>(g_LoadInStartsEnabledQuestsForFile_data).GetAt(key, value);  // src: GUESS (high)
+            const bool found = hash_map::TableOf<uint32_t, hash_map::Nothing>(g_LoadInStartsEnabledQuestsForFile_data).Contains(key);  // src: GUESS (high)
             return found;
         }
         if (condType != 9)

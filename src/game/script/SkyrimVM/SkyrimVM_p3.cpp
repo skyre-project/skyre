@@ -1596,8 +1596,7 @@ void SkyrimVM::RegisterStatsEvent(long long handle /* src: GUESS (medium) */) {
     SKD_FN(1409da3a0);
     // Guard the table under the lock at +0x7A0 for the whole lookup and insert
     SpinLockGuard_1409da3a0 guard((unsigned*)&this->registeredStatsEventsLock);  // src: GUESS (medium)
-    uint64_t value;
-    if (hash_map::TableOf<hash_map::StringKey, uint64_t>(this->registeredStatsEvents).Find(*(const hash_map::StringKey*)&handle, value)) {
+    if (hash_map::TableOf<hash_map::StringKey, hash_map::Nothing>(this->registeredStatsEvents).Contains(*(const hash_map::StringKey*)&handle)) {
         return;
     }
 {

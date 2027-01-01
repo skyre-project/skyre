@@ -690,8 +690,7 @@ bool TESDataHandler::TESDataHandler_ConstructObjectList(TESFile* pFile /* name s
             hdr = p->unk40;
             TESForm_AddCompileIndex(&hdr, pFile);
             unsigned int key = hdr;
-            uint64_t value;
-            if (!hash_map::TableOf<uint32_t, uint64_t>(g_LoadInStartsEnabledQuestsForFile_data).Find(key, value))
+            if (!hash_map::TableOf<uint32_t, hash_map::Nothing>(g_LoadInStartsEnabledQuestsForFile_data).Contains(key))
                 goto LABEL_12;
         } else if (pFile->GetTESForm() == 0x56) {
             int val = pFile->currentform.formID;

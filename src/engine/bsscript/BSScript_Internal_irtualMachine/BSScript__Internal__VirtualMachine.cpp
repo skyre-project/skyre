@@ -2192,9 +2192,9 @@ unsigned int BSScript__Internal__VirtualMachine::RebindObjectHandle(int key /* s
         BSRecursiveLock_Lock((unsigned*)lock, 0);
         Opaque_1414b0e40_mgr* mgr = (Opaque_1414b0e40_mgr*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
         BSFixedString_ctor_b1040((void**)&hnd, (void* const*)mgr);
-        hash_map::Bytes<8> value;
-        if (hash_map::TableOf<uint32_t, hash_map::Bytes<8>>(this->typeIDToObjectType).Find((unsigned long long)(unsigned)key, value)) {
-            BSFixedString_assign_b11e0((char**)&hnd, (char**)&value);
+        char* value;
+        if (hash_map::TableOf<uint32_t, char*>(this->typeIDToObjectType).Find((unsigned long long)(unsigned)key, value)) {
+            BSFixedString_assign_b11e0((char**)&hnd, &value);
             BSScript_Internal_VirtualMachine_GetObjectTypeImpl(this, (void**)&hnd, slot);
         }
         result = *slot != nullptr;
@@ -2240,9 +2240,9 @@ unsigned int BSScript__Internal__VirtualMachine::RebindTypeInfoRef(int key /* sr
     void* strings = InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
     char* fixedName;  // src: GUESS (medium)
     BSFixedString_ctor_b1040((void**)&fixedName, (void* const*)strings);  // retail +0x70 mov rdx,rax: the getter returns BSFixedString* (was &v8: counted on the dword 0x10 below the global)
-    hash_map::Bytes<8> value;
-    if (hash_map::TableOf<uint32_t, hash_map::Bytes<8>>(this->typeIDToObjectType).Find(key, value)) {
-        BSFixedString_assign_b11e0(&fixedName, (char**)&value);
+    char* value;
+    if (hash_map::TableOf<uint32_t, char*>(this->typeIDToObjectType).Find(key, value)) {
+        BSFixedString_assign_b11e0(&fixedName, &value);
         if (!BSTHashMap_GetAt_ca0d0(&this->objectTypeMap, (void**)&fixedName, outRef) || !*outRef ||
             ((((volatile char*)*outRef)[0x20]) & 3) != 3) {
             volatile long* prev = *outRef;  // src: GUESS (low)

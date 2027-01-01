@@ -691,8 +691,7 @@ int SkyrimScript__ObjectBindPolicy::RegisterBoundHandle(long long handleId /* sr
             Guard g;
             BSAutoLock_BSSpinLock_ctor((void**)&g, (volatile unsigned long*)&this->lock);
             if (!this->boundHandleTrackingStopped) {
-                uint64_t value;
-                const bool found = hash_map::TableOf<uint64_t, uint64_t>(this->boundHandles).Find(handleId, value);
+                const bool found = hash_map::TableOf<uint64_t, hash_map::Nothing>(this->boundHandles).Contains(handleId);
                 if (!found) {
                     AutoMemContext tag(MC_VM_BINDING);
                     BSTScatterTable_Insert_4f8c0((unsigned long long)&this->boundHandles.pad08, &argId);

@@ -460,9 +460,9 @@ char TESObjectACTI::GetActivateText(TESObjectREFR* activator, void* dst /* src: 
     FixedStr str;  // src: GUESS (medium)
     unsigned int formID = this->formID;
     bool flag = false;  // src: GUESS (low)
-    hash_map::Bytes<8> value;
-    if (hash_map::TableOf<uint32_t, hash_map::Bytes<8>>(g_TESObjectACTI_LoadActivatorData_data).Find(formID, value)) {
-        BSFixedString_assign_b11e0(&str.data, (char**)&value);
+    char* value;
+    if (hash_map::TableOf<uint32_t, char*>(g_TESObjectACTI_LoadActivatorData_data).Find(formID, value)) {
+        BSFixedString_assign_b11e0(&str.data, &value);
         flag = true;
     }
     unsigned int handleTmp;  // src: GUESS (low)
