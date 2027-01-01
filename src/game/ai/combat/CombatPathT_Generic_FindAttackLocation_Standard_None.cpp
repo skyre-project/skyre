@@ -21,15 +21,6 @@ struct BSPathingRequest;
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140890610_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140890610_holder {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140890610_holder) == 0x10, "Struct_140890610_holder layout");
-}
-
-namespace {
 // Struct_140890ac0_subPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140890ac0_subPtr {
     unsigned char _pad_0[0x8];
@@ -165,16 +156,16 @@ extern "C" void sub_140891df0(void* self);
 long long CombatPathT_Generic_FindAttackLocation_Standard_None::SaveGame_140890610(BGSSaveGameBuffer* saveBuf /* src: GUESS (high) */) {
     SKD_FN(140890610);
     void* subObj[4];  // src: GUESS (medium) (stack sub-object filled by sub_1407ac290)
-    Struct_140890610_holder* holder;  // src: GUESS (medium) (refcounted pointer taken from this+0x38)
+    CombatPathingRequest* holder;  // src: GUESS (medium) (refcounted pointer taken from this+0x38)
     ((CombatPath*)this)->CombatPath::SaveGame(saveBuf);
     PathingStreamSaveGame_ctor((char*)subObj, (char*)saveBuf);
-    holder = (Struct_140890610_holder*)this->request;
+    holder = this->request;
     if (holder)
-        _InterlockedIncrement((volatile long*)holder->refCount);
+        _InterlockedIncrement((volatile long*)&holder->_refCount);
     // Virtual slot 0x60 on the sub-object; it receives the holder pointer.
     (*(void (**)(void*, void**))((char*)subObj[0] + 0x60))(subObj, (void**)&holder);
     // Drop our reference; the last owner releases through the vtable.
-    if (holder && _InterlockedExchangeAdd((volatile long*)holder->refCount, -1) == 1)
+    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->_refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     PathingStreamSaveGame_dtor(subObj);
     CombatObject_Save(saveBuf, *(VObj**)&this->unk40);
@@ -198,7 +189,7 @@ long long CombatPathT_Generic_FindAttackLocation_Standard_None::LoadGame_1408906
         if (newHandle != oldHandle) {
             if (newHandle)
                 _InterlockedIncrement((long*)(newHandle + 8));
-            this->request = newHandle;
+            this->request = (CombatPathingRequest*)newHandle;
             if (oldHandle && _InterlockedExchangeAdd((long*)(oldHandle + 8), -1) == 1)
                 ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
         }
@@ -300,7 +291,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
     // take a reference for the slot, then release the previous occupant
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!prevRequest)
         return request;  // src: GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)(prevRequest + 8), -1) == 1)
@@ -328,7 +319,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
         *(void**)subPtr = src->unk118;
         Opaque_140890ac0_subReq* subReq = (Opaque_140890ac0_subReq*)src->unk118;  // src: GUESS (low)
         if (subReq)
-            _InterlockedIncrement((volatile long*)((Struct_140890610_holder*)subReq)->refCount);
+            _InterlockedIncrement((volatile long*)&((CombatPathingRequest*)subReq)->_refCount);
         *(void**)subPtr = subReq;
         subPtr->unk08 = src->unk120;
         subPtr->unk0C = src->unk124;
@@ -345,7 +336,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
         return this->request;
     if (copy)
         _InterlockedIncrement((volatile long*)&copy->refCount);
-    this->request = copy;
+    this->request = (CombatPathingRequest*)copy;
     if (!oldRequest)
         return copy;  // src: GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)(oldRequest + 8), -1) == 1)

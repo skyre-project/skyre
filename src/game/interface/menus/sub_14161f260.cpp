@@ -2,6 +2,8 @@
 // Updates UI_image3 layout floats from a sub-object's text-measure result; dispatches to vtable slot 8 unless the object is a UI_image3.
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/UI_Button3.h"
+#include "types/UI_element.h"
 struct UI_Button3;
 
 namespace {
@@ -52,33 +54,6 @@ struct Struct_14161f260_self {
 static_assert(sizeof(Struct_14161f260_self) == 0x78, "Struct_14161f260_self layout");
 }
 
-namespace {
-// Struct_14161f260_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14161f260_target {
-    unsigned char _pad_0[0xC];
-    float left;  // 0C  src: GUESS (low) (field of UI_Button3)
-    unsigned char _pad_10[0x4];
-    float right;  // 14  src: GUESS (low) (field of UI_Button3)
-    unsigned char _pad_18[0x58];
-    void* rectOwner;  // 70  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14161f260_target) == 0x78, "Struct_14161f260_target layout");
-}
-
-namespace {
-// Struct_14161f260_rectOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14161f260_rectOwner {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x4];
-    float left;                        // 0C  src: GUESS (medium)
-    unsigned int top;                 // 10  src: GUESS (medium)
-    float right;                        // 14  src: GUESS (medium)
-    unsigned int bottom;                 // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_14161f260_rectOwner) == 0x20, "Struct_14161f260_rectOwner layout");
-}
-
 struct TC;
 
 extern "C" float* MeasureTextExtent(void* self /* src: GUESS (high) */, void* out /* src: GUESS (medium) */, const void* text /* src: GUESS (medium) */, float width /* src: GUESS (medium) */, const void* style /* src: GUESS (low) */);  // 141182970
@@ -117,20 +92,20 @@ extern "C" void** sub_14161f260(Struct_14161f260_self* self, const char* text /*
         measured = measuredOut;
     }
     self->measured = measured;
-    Struct_14161f260_target* target = (Struct_14161f260_target*)self->button;  // src: GUESS (medium) layout target
-    Struct_14161f260_rectOwner* rectOwner = (Struct_14161f260_rectOwner*)target->rectOwner;  // src: GUESS (medium) object receiving the rect
+    UI_Button3* target = (UI_Button3*)self->button;  // src: GUESS (medium) layout target
+    UI_element* rectOwner = (UI_element*)target->image3;  // src: GUESS (medium) object receiving the rect
     float left = ((target->right - target->left) - measured) - *(float*)kFloat_95;  // src: GUESS (medium) left edge
     float rect[4];  // src: GUESS (medium) layout rect
     rect[0] = left;
     rect[1] = *(float*)kFloat_5_copy2;
     rect[2] = left + *(float*)kFloat_70;
     rect[3] = *(float*)kFloat_75;
-    Struct_14161f260_vtblPtr* vtblPtr = (Struct_14161f260_vtblPtr*)rectOwner->unk00;  // src: GUESS (medium) vtable pointer
+    Struct_14161f260_vtblPtr* vtblPtr = (Struct_14161f260_vtblPtr*)(*(void **)rectOwner);  // src: GUESS (medium) vtable pointer
     if ((void**)vtblPtr != (void**)UI_image3_vftable)
         return (*(void** (**)(void*, void*))vtblPtr->unk40)(rectOwner, rect);
     rectOwner->left = left;
     rectOwner->right = left + *(float*)kFloat_70;
-    rectOwner->top = 0x40a00000u;
-    rectOwner->bottom = 0x42960000u;
+    rectOwner->top = 5.0f;
+    rectOwner->bottom = 75.0f;
     return (void**)vtblPtr;  // src: GUESS (low)
 }

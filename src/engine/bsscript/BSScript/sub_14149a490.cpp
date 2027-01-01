@@ -1,5 +1,6 @@
 // name: BSScript::SumActiveEntrySizes  // src: GUESS (confidence: low) (takes BSAutoLock at +0x60, walks 0x18-byte entries at +0x90 skipping null +0x10 slots, sums +4 sizes)
 #include <windows.h>
+#include "types/_nested.h"
 #include <intrin.h>
 
 namespace {
@@ -11,15 +12,6 @@ struct Struct_14149a490_cur {
     void* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14149a490_cur) == 0x18, "Struct_14149a490_cur layout");
-}
-
-namespace {
-// Struct_14149a490_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14149a490_owner {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14149a490_owner) == 0x8, "Struct_14149a490_owner layout");
 }
 
 namespace {
@@ -40,7 +32,7 @@ extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199
 // Sums the size field of entries whose slot at +0x10 is non-null, under a spin lock.
 extern "C" unsigned int sub_14149a490(Struct_14149a490_self* obj /* src: GUESS (medium) */) {
     Struct_14149a490_self* self = obj;
-    Struct_14149a490_owner* guard;  // src: GUESS (high) BSAutoLock guard
+    clib::BSSpinLock* guard;  // src: GUESS (high) BSAutoLock guard
     BSAutoLock_BSSpinLock_ctor(&guard, &self->lock);
     char* entries = (char*)self->entries;  // src: GUESS (medium) array base
     unsigned int total = 0;  // src: GUESS (medium) accumulated size
@@ -69,7 +61,7 @@ extern "C" unsigned int sub_14149a490(Struct_14149a490_self* obj /* src: GUESS (
             ++cur;
         while ((char*)cur < end && !cur->next);
     }
-    Struct_14149a490_owner* owner = guard;  // src: GUESS (medium) lock owner record
+    clib::BSSpinLock* owner = guard;  // src: GUESS (medium) lock owner record
     if (owner) {
         _mm_lfence();
         if (*(volatile long*)&owner->owningThread == (long)GetCurrentThreadId()) {

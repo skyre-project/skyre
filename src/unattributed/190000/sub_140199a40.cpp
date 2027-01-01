@@ -18,15 +18,6 @@ struct Struct_140199a40_unk08 {
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140199a40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140199a40_self {
-    unsigned char _pad_0[0x4];
-    unsigned char capacityAndFree[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140199a40_self) == 0x8, "Struct_140199a40_self layout");
-}
-
-namespace {
 struct Struct_140199a40_value;
 }
 
@@ -45,7 +36,7 @@ extern "C" void sub_140199a40(clib::BSTScatterTableBody* self, void* visitor /* 
     (void)ignoredKey;
     char* entries = (char*)self->entries;  // src: GUESS (medium)
     if (entries == nullptr) {
-        *(unsigned long long*)((Struct_140199a40_self*)self)->capacityAndFree = 0;
+        *(unsigned long long*)&self->capacity = 0;
         self->good = 0;
         return;
     }

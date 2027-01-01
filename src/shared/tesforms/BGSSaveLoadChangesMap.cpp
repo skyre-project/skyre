@@ -29,14 +29,6 @@ struct Struct_140613140_entries {
 };
 static_assert(sizeof(Struct_140613140_entries) == 0x20, "Struct_140613140_entries layout");
 }
-namespace {
-// Struct_140613140_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140613140_self {
-    unsigned char _pad_0[0x30];
-    unsigned char rwLock[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveLoadChangesMap)
-};
-static_assert(sizeof(Struct_140613140_self) == 0x38, "Struct_140613140_self layout");
-}
 // Opaque_140613140_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140613140_ptr;
 namespace {
@@ -192,14 +184,6 @@ struct LockGuard_140613400 {
 };
 }
 namespace {
-// Struct_1406134a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406134a0_self {
-    unsigned char _pad_0[0x30];
-    unsigned int rwLock;  // 30  src: GUESS (low) (field of BGSSaveLoadChangesMap)
-};
-static_assert(sizeof(Struct_1406134a0_self) == 0x34, "Struct_1406134a0_self layout");
-}
-namespace {
 // Struct_1406134a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406134a0_entry {
     unsigned int key;  // 00  src: GUESS (medium)
@@ -272,7 +256,7 @@ void* BGSSaveLoadChangesMap::Construct_140613000() {
 void BGSSaveLoadChangesMap::RemoveAllChanges() {
     SKD_FN(140613140);
     clib::BSTScatterTable* self /* src: GUESS (medium) */ = (clib::BSTScatterTable*)this;
-    LockGuard g((char*)((Struct_140613140_self*)self)->rwLock);
+    LockGuard g((char*)&((BGSSaveLoadChangesMap*)self)->rwLock);
     Struct_140613140_entries* entries = (Struct_140613140_entries*)*(char**)&self->entries;  // src: GUESS (medium)
     if (entries) {
         int count = self->capacity;  // src: GUESS (medium)
@@ -439,8 +423,8 @@ bool BGSSaveLoadChangesMap::CheckChangeFlags(unsigned key /* src: GUESS (medium)
 unsigned long long* BGSSaveLoadChangesMap::GetChangeBuffer(unsigned long long* outValue /* src: GUESS (medium) */, unsigned key /* src: GUESS (high) */) {
     SKD_FN(1406134a0);
     clib::BSTScatterTable* self = (clib::BSTScatterTable*)this;
-    LockRel g{(char*)&((Struct_1406134a0_self*)self)->rwLock};
-    BSReadWriteLock_LockForRead(&((Struct_1406134a0_self*)self)->rwLock);
+    LockRel g{(char*)&((BGSSaveLoadChangesMap*)self)->rwLock};
+    BSReadWriteLock_LockForRead(&((BGSSaveLoadChangesMap*)self)->rwLock);
     unsigned bucketHash;  // src: GUESS (medium) hash of key, selects the start bucket
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&bucketHash, key);
     char* table = (char*)self->entries;  // src: GUESS (medium) bucket array

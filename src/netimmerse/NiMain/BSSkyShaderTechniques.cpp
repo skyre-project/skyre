@@ -55,20 +55,6 @@ struct Struct_14055abc0_src {
 };
 static_assert(sizeof(Struct_14055abc0_src) == 0x130, "Struct_14055abc0_src layout");
 }
-namespace {
-// Struct_14055abc0_g: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14055abc0_g {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x60];
-    unsigned int unk68;                 // 68
-    float translateX;                        // 6C  src: GUESS (medium)
-    float translateY;                        // 70  src: GUESS (medium)
-    float translateZ;                        // 74  src: GUESS (medium)
-    unsigned int scale;                 // 78  src: GUESS (medium)
-    unsigned char _pad_7C[0x4];
-};
-static_assert(sizeof(Struct_14055abc0_g) == 0x80, "Struct_14055abc0_g layout");
-}
 extern "C" char* DAT_1420b3d78;
 extern "C" float DAT_1420b3da8;
 extern "C" float DAT_1420b3dc0;
@@ -193,10 +179,10 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
         Alloc1A0* cloudGeom = new Alloc1A0(spGeomSrc.p);  // src: GUESS (medium)
         ((NiPtr<Alloc1A0>*)&auiIndex->cloudShape)->reset(cloudGeom);
 
-        Struct_14055abc0_g* g = (Struct_14055abc0_g*)*(char**)&auiIndex->cloudShape;  // src: GUESS (low)
-        g->translateX = NiPoint3_ZERO;
-        g->translateY = g_HighProcessData_ctor_float;
-        g->translateZ = g_HighProcessData_ctor_float_2;
+        BSMultiStreamInstanceTriShape* g = auiIndex->cloudShape;  // src: GUESS (low)
+        g->local.translate.x = NiPoint3_ZERO;
+        g->local.translate.y = g_HighProcessData_ctor_float;
+        g->local.translate.z = g_HighProcessData_ctor_float_2;
 
         BSMultiStreamInstanceTriShape* cloudTriA = auiIndex->cloudShape;  // src: GUESS (low)
         _mm_storeu_ps((float*)&cloudTriA->local, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));

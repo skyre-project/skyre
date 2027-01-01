@@ -3,7 +3,10 @@
 #include "singletons.h"
 #include "mem_context.h"
 struct TESObjectREFR;
+#include "types/CombatManager.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/NiPointLight.h"
+#include "types/BSResourceEntry.h"
 #include "types/hkpShape.h"
 #include "types/bhkNiCollisionObject.h"
 #include "types/hkpBroadPhase.h"
@@ -178,24 +181,6 @@ static_assert(sizeof(Struct_1407f8850_Projectile_1407f8a50_ex) == 0x19, "Struct_
 }
 
 namespace {
-// Struct_1407f8e30_form_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f8e30_form_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f8e30_form_2) == 0x30, "Struct_1407f8e30_form_2 layout");
-}
-
-namespace {
-// Struct_1407fbb70_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407fbb70_refObj_2 {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407fbb70_refObj_2) == 0x28, "Struct_1407fbb70_refObj_2 layout");
-}
-
-namespace {
 // Struct_1407fcab0_objectRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fcab0_objectRef {
     unsigned char _pad_0[0x110];
@@ -246,35 +231,6 @@ static_assert(sizeof(Struct_1407f8850_this) == 0x1D8, "Struct_1407f8850_this lay
 }
 
 namespace {
-// Struct_1407f8e30_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f8e30_ref {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407f8e30_ref) == 0x100, "Struct_1407f8e30_ref layout");
-}
-
-namespace {
-// Struct_1407f8e30_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f8e30_DAT_143254a78 {
-    unsigned char _pad_0[0x28];
-    void* threatMap;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f8e30_DAT_143254a78) == 0x30, "Struct_1407f8e30_DAT_143254a78 layout");
-}
-
-namespace {
-// Struct_1407f8e30_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f8e30_form {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // +1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x5];
-    char* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f8e30_form) == 0x28, "Struct_1407f8e30_form layout");
-}
-
-namespace {
 // Struct_1407fa510_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fa510_objectReference {
     unsigned char _pad_0[0xB0];
@@ -295,17 +251,6 @@ struct Struct_1407fa510_ap3D {
     unsigned int z;                 // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fa510_ap3D) == 0x78, "Struct_1407fa510_ap3D layout");
-}
-
-namespace {
-// Struct_1407fa5d0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407fa5d0_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
-    unsigned char _pad_24[0x74];
-    char* target;  // 98  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_1407fa5d0_DAT_1431a5720) == 0xA0, "Struct_1407fa5d0_DAT_1431a5720 layout");
 }
 
 namespace {
@@ -487,31 +432,12 @@ static_assert(sizeof(Struct_1408030b0_DAT_143254a78) == 0x30, "Struct_1408030b0_
 }
 
 namespace {
-// Struct_1407f8e30_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f8e30_mgr {
-    unsigned char _pad_0[0x48];
-    char* firstProjectile;                        // 48  src: GUESS (low) (field of VATS)
-    char* lastProjectile;                        // 50  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_1407f8e30_mgr) == 0x58, "Struct_1407f8e30_mgr layout");
-}
-
-namespace {
 // Struct_1407f9fc0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f9fc0_result {
     unsigned char _pad_0[0x28];
     unsigned char flags;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f9fc0_result) == 0x29, "Struct_1407f9fc0_result layout");
-}
-
-namespace {
-// Struct_1407fa5d0_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407fa5d0_controller {
-    unsigned char _pad_0[0x134];
-    float fade;  // 134  src: GUESS (low) (field of NiPointLight)
-};
-static_assert(sizeof(Struct_1407fa5d0_controller) == 0x138, "Struct_1407fa5d0_controller layout");
 }
 
 namespace {
@@ -545,14 +471,6 @@ struct Struct_1408009c0_v12 {
 static_assert(sizeof(Struct_1408009c0_v12) == 0x34, "Struct_1408009c0_v12 layout");
 }
 
-namespace {
-// Struct_1408030b0_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408030b0_v22 {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of BSLight)
-};
-static_assert(sizeof(Struct_1408030b0_v22) == 0xC, "Struct_1408030b0_v22 layout");
-}
 struct TESDataHandler;
 
 namespace {
@@ -637,35 +555,8 @@ struct Struct_1408009c0_v15 {
 static_assert(sizeof(Struct_1408009c0_v15) == 0x2F0, "Struct_1408009c0_v15 layout");
 }
 
-namespace {
-// Struct_1408030b0_attachRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408030b0_attachRef {
-    unsigned char _pad_0[0xC];
-    unsigned int stateFlags;  // 0C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408030b0_attachRef) == 0x10, "Struct_1408030b0_attachRef layout");
-}
-
 // Opaque_1407f6f80_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407f6f80_child;
-
-namespace {
-// Struct_1407fa910_impactNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407fa910_impactNode {
-    void* unk00;                        // 00
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407fa910_impactNode) == 0x10, "Struct_1407fa910_impactNode layout");
-}
-
-namespace {
-// Struct_1407fb000_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407fb000_listNode {
-    unsigned long long impact;           // 00  src: GUESS (medium)
-    Struct_1407fb000_listNode* next;   // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407fb000_listNode) == 0x10, "Struct_1407fb000_listNode layout");
-}
 
 namespace {
 // Struct_1408030b0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1826,43 +1717,43 @@ void Projectile::Destruct_1407f8e30() {
         BSSoundHandle_Stop((int*)&this->sndHandle);
         BSSoundHandle_NonForwardingRelease((int*)&this->sndHandle);
 
-        Struct_1407f8e30_mgr* mgr = (Struct_1407f8e30_mgr*)VATS_pInstance;  // src: GUESS (medium)
+        VATS* mgr = (VATS*)VATS_pInstance;  // src: GUESS (medium)
         if (mgr) {
-            if (mgr->firstProjectile == (char*)this) {
+            if ((char *)mgr->firstProjectile == (char*)this) {
                 VATS_SetFirstProjectile((char*)mgr, 0);
-                mgr = (Struct_1407f8e30_mgr*)VATS_pInstance;
+                mgr = (VATS*)VATS_pInstance;
             }
-            if (mgr->lastProjectile == (char*)this)
+            if ((char *)mgr->lastProjectile == (char*)this)
                 VATS_SetLastProjectile((char*)mgr, 0);
         }
 
         int id = this->desiredTarget;  // src: GUESS (medium)
         long long found = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&id, (char**)&found);
-        Struct_1407f8e30_form* form = (Struct_1407f8e30_form*)found;  // src: GUESS (medium)
+        TESObjectREFR* form = (TESObjectREFR*)found;  // src: GUESS (medium)
         if (((this->flags >> 10) & 1) && form) {
-            Struct_1407f8e30_ref* ref = (Struct_1407f8e30_ref*)(form->formType == 0x3E ? (char*)form : 0);  // src: GUESS (low)
+            Actor* ref = (Actor*)(form->formType == 0x3E ? (char*)form : 0);  // src: GUESS (low)
             if (ref) {
-                char* extra = ref->currentProcess;  // src: GUESS (low)
+                char* extra = (char *)ref->currentProcess;  // src: GUESS (low)
                 if (extra)
                     AIProcess_SetPlantedExplosive(extra, 0);
             }
             char tmp[16];  // src: GUESS (low)
-            ((TESObjectREFR*)form)->RemoveItem((unsigned int*)tmp, (TESForm*)(*(long long*)&this->data.objectReference), 1, 0, 0, 0, 0, 0);
+            form->RemoveItem((unsigned int*)tmp, (TESForm*)(*(long long*)&this->data.objectReference), 1, 0, 0, 0, 0, 0);
         }
         if (this->light) {
             g_pMainShadowSceneNode->RemoveLight((NiPointLight*)this->light);
             DetachRef((char*)&this->light);
-            form = (Struct_1407f8e30_form*)found;
+            form = (TESObjectREFR*)found;
         }
         this->ClearImpacts();
         if (!TESDataHandler_GetClearingData(g_pTESDataHandler))
-            CombatThreatMap_RemoveThreat(((Struct_1407f8e30_DAT_143254a78*)pCombatManager)->threatMap, this);
+            CombatThreatMap_RemoveThreat(((CombatManager*)pCombatManager)->threatMap, this);
         operator_delete_sized(this->aimTargetHandle, 4);
         this->aimTargetHandle = 0;
         if (this->pickCache) {
             DetachRef((char*)&this->pickCache);
-            form = (Struct_1407f8e30_form*)found;
+            form = (TESObjectREFR*)found;
         }
         ActorCause* h = this->actorCause;  // src: GUESS (medium)
         if (h) {
@@ -1870,8 +1761,8 @@ void Projectile::Destruct_1407f8e30() {
             h->DecRefCount();
         }
         this->TESObjectREFR::Predestroy();
-        if (form && (_InterlockedDecrement((volatile long*)((Struct_1407f8e30_form_2*)form)->refCount) & 0x3FF) == 0)
-            ((NiRefObject*)&form->handleRefObject)->DeleteThis();
+        if (form && (_InterlockedDecrement((volatile long*)&form->_refCount) & 0x3FF) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*form))->DeleteThis();
     }
     ReleaseRef((char*)this->clonePoolKey);
     NiPointer_Release_9adc0(&this->muzzleFlashDBHandle);
@@ -2042,7 +1933,7 @@ void Projectile::Update(float dt) {
             } else {
                 RefGuard ref;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
-                if (ref.p == ((Struct_1407fa5d0_DAT_1431a5720*)VATS_pInstance)->target) {
+                if (ref.p == (char *)((VATS*)VATS_pInstance)->target) {
                     dt *= VATS_GetTargetUpdateMult(VATS_pInstance);
                 }
             }
@@ -2087,7 +1978,7 @@ void Projectile::Update(float dt) {
         char* node = (char*)this->Get3D2();
         mgr->UpdateObjectLighting((NiAVObject*)node, 0);
 
-        Struct_1407fa5d0_controller* controller = (Struct_1407fa5d0_controller*)this->light;
+        NiPointLight* controller = (NiPointLight*)this->light;
         if (controller && ((this->flags >> 5) & 1)) {
             __m128 v = _mm_set_ss(this->alpha);
             v = _mm_min_ss(v, _mm_set_ss(kFloat_1_copy10));
@@ -2095,7 +1986,7 @@ void Projectile::Update(float dt) {
             controller->fade = _mm_cvtss_f32(v);
         }
 
-        if (this->shooter == hPlayer && ((Struct_1407fa5d0_DAT_1431a5720*)VATS_pInstance)->mode == 4) {
+        if (this->shooter == hPlayer && ((VATS*)VATS_pInstance)->mode == 4) {
             int* mode = VATS_GetFirstQueuedCommand(VATS_pInstance);
             if (mode) {
                 Struct_1407fa5d0_data* data = (Struct_1407fa5d0_data*)this->data.objectReference;
@@ -2224,14 +2115,14 @@ unsigned int Projectile::ProcessImpacts() {
     SKD_FN(1407fa910);
     const unsigned kProcessedImpacts = 1 << 22;  // src: COMMONLIB (Projectile::Flags)
     if (this->flags & kProcessedImpacts) return false;
-    const clib::BSSimpleList<void*>* node = (const clib::BSSimpleList<void*>*)&this->impacts;
+    const clib::BSSimpleList<void*>* node = &this->impacts;
     if (!node->next && !node->item) return false;
     bool isAnyProcessed = false;
     while (node && (node->next || node->item)) {
         Projectile__ImpactData* const impact = *(Projectile__ImpactData* const*)&node->item;
-        node = (const clib::BSSimpleList<void*>*)node->next;
+        node = node->next;
         refhandle::ReferencePointer target;
-        BSPointerHandleManagerInterface_GetSmartPointer(&impact->collidee, (TESObjectREFR**)&target.object);
+        BSPointerHandleManagerInterface_GetSmartPointer(&impact->collidee, &target.object);
         const bool doesSomething = this->weaponDamage > 0.0f || this->spell;
         const bool hasModelChanged = target.object && doesSomething && ApplyHit(this, impact, target.object);
         if (!target.object || !(target.object->formFlags & kDeleted)) ShowHit(this, impact, target.object, hasModelChanged);
@@ -2292,12 +2183,12 @@ void Projectile::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) */) {
     if (hasExplosion)
         ItemChange_SaveGame((char*)this->inventoryEntryData, (char*)buf);
     unsigned activeCount = 0;  // src: GUESS (medium)
-    Struct_1407fb000_listNode* listNode = (Struct_1407fb000_listNode*)&this->impacts;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* listNode = &this->impacts;  // src: GUESS (medium)
     unsigned listMark = buf->StartVariableSizedValue();  // src: GUESS (low)
     if (listNode) {
         do {
-            if (listNode->impact) {
-                Projectile_ImpactData_SaveGame((char*)listNode->impact, (char*)buf);
+            if (listNode->item) {
+                Projectile_ImpactData_SaveGame((char*)listNode->item, (char*)buf);
                 ++activeCount;
             }
             listNode = listNode->next;
@@ -2340,13 +2231,13 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium)
     SKD_FN(1407fbb70);
     BGSLoadFormBuffer* buf = buf__p;
     this->TESObjectREFR::FinishLoadGame(buf);
-    Struct_1407fa910_impactNode* listNode = (Struct_1407fa910_impactNode*)&this->impacts;  // src: GUESS (medium) list head at +0xA0
+    clib::BSSimpleList<void *>* listNode = &this->impacts;  // src: GUESS (medium) list head at +0xA0
     if (listNode) {
         do {
-            Struct_1407fbb70_entry* entry = (Struct_1407fbb70_entry*)listNode->unk00;  // src: GUESS (medium) list payload
+            Struct_1407fbb70_entry* entry = (Struct_1407fbb70_entry*)listNode->item;  // src: GUESS (medium) list payload
             if (entry && entry->entryType && entry->entryIndex != -1) {
                 TESObjectREFR* resolved = 0;  // src: GUESS (low)
-                BSPointerHandleManagerInterface_GetSmartPointer(&entry->refHandle, (TESObjectREFR**)(&resolved));
+                BSPointerHandleManagerInterface_GetSmartPointer(&entry->refHandle, &resolved);
                 TESObjectREFR* refObj = resolved;  // src: GUESS (low) resolved reference object
                 if (refObj) {
                     NiNode* refBase = (NiNode*)refObj->Get3D2();  // src: GUESS (low)
@@ -2371,9 +2262,9 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium)
                     }
                 }
                 if (refObj && ((_InterlockedExchangeAdd(&*(long*)&refObj->_refCount, -1) - 1) & 0x3ff) == 0)
-                    ((BSHandleRefObject*)&(((Struct_1407fbb70_refObj_2*)refObj)->handleRefObject))->DeleteThis();
+                    ((BSHandleRefObject*)&(static_cast<BSHandleRefObject&>(*(refObj))))->DeleteThis();
             }
-            listNode = (Struct_1407fa910_impactNode*)listNode->next;
+            listNode = listNode->next;
         } while (listNode);
     }
     if (!this->Get3D2())
@@ -2783,7 +2674,7 @@ char Projectile::RunTargetPick() {
     rayInfo.unkB0 = nullptr;
     rayInfo.unkA8 = nullptr;
 
-    void* worldSingleton = ((TESObjectCELL*)*(char**)&((PlayerCharacter*)g_pPlayer)->parentCell)->GetbhkWorld();
+    void* worldSingleton = ((PlayerCharacter*)g_pPlayer)->parentCell->GetbhkWorld();
     bool hit = ((bool (*)(void*, bhkRayCastInfo*))(*(const bhkWorld_vtbl**)worldSingleton)->PickObject)(worldSingleton, &rayInfo);
 
     float waterFrac = kFloat_Max;
@@ -2870,7 +2761,7 @@ void Projectile::ApplyDecals(float* hitPoint /* src: GUESS (medium) */, float* h
         if (weapon) {
             dataSet = weapon->impactDataSet;
         } else {
-            EffectSetting* effectSource = (EffectSetting*)*(void**)&this->avEffect;
+            EffectSetting* effectSource = this->avEffect;
             if (effectSource) {
                 bool flag = ((this->flags >> 28) & 1) != 0;
                 dataSet = EffectSetting_GetImpactDataSet(effectSource, flag);
@@ -2926,7 +2817,7 @@ void Projectile::ApplyDecals(float* hitPoint /* src: GUESS (medium) */, float* h
     bhkCollisionFilter_SetLayerCollision(bhkCollisionFilter_pInstance, 0x2B, 0x20, 0);
     bhkCollisionFilter_SetLayerCollision(bhkCollisionFilter_pInstance, 0x2B, 0x21, 0);
 
-    TESObjectCELL* colObj = (TESObjectCELL*)*(char**)&this->parentCell;
+    TESObjectCELL* colObj = this->parentCell;
     if (!colObj) {
         return;
     }
@@ -3168,7 +3059,7 @@ void SetToTarget(Projectile__ImpactData* impact, Projectile* projectile) {
     impact->collidee = projectile->desiredTarget;
     impact->colObj = nullptr;
     refhandle::ReferencePointer target;
-    BSPointerHandleManagerInterface_GetSmartPointer(&projectile->desiredTarget, (TESObjectREFR**)&target.object);
+    BSPointerHandleManagerInterface_GetSmartPointer(&projectile->desiredTarget, &target.object);
     impact->location = target.object ? target.object->data.location : *(const clib::NiPoint3*)&NiPoint3_ZERO;
     const clib::NiPoint3& velocity = projectile->velocity;
     impact->normal = {-velocity.x, -velocity.y, -velocity.z};
@@ -3241,7 +3132,7 @@ __forceinline void EndKillcamIfMissed(Projectile* projectile, const TESObjectREF
 
 // The newest one goes first; the list's first item is in the projectile itself.
 __forceinline void AddToImpacts(Projectile* projectile, Projectile__ImpactData* impact) {
-    clib::BSSimpleList<void*>* const first = (clib::BSSimpleList<void*>*)&projectile->impacts;
+    clib::BSSimpleList<void*>* const first = &projectile->impacts;
     if (first->item) {
         clib::BSSimpleList<void*>* node = (clib::BSSimpleList<void*>*)Allocate(sizeof(clib::BSSimpleList<void*>));
         if (node) {
@@ -3295,7 +3186,7 @@ BGSMaterialType* MaterialOf(const hkpCollidable* collidable, unsigned shapeKey, 
     if (layer == kGround)
         if (BGSMaterialType* const land = BGSMaterialType::GetMaterialType(g_tes->GetLandMaterialType(location))) return land;
     const void* const havokShape = *(void* const*)collidable;
-    bhkShape* const shape = havokShape ? (bhkShape*)((hkpShape*)havokShape)->userData : nullptr;  // hkpShape::userData
+    bhkShape* const shape = havokShape ? ((hkpShape*)havokShape)->userData : nullptr;  // hkpShape::userData
     if (!shape) return nullptr;
     return BGSMaterialType::GetMaterialType(shapeKey == 0xFFFFFFFF ? shape->materialID : bhkShape_func((void***)shape, shapeKey));
 }
@@ -3346,7 +3237,7 @@ char Projectile::HandleHits(char* collector /* src: GUESS (high) */) {
         if (filter >> 16 == ownGroup) continue;  // the one who has shot it
         const int layer = filter & 0x7F;
         bool isSpellCast = false;
-        if (this->HandleSpellCollision(touched, &location, &normal, layer, material ? (unsigned)material->materialID : 0, &isSpellCast)) {
+        if (this->HandleSpellCollision(touched, &location, &normal, layer, material ? material->materialID : 0, &isSpellCast)) {
             i = hits.size;  // dealt with completely
             break;
         }
@@ -3536,7 +3427,7 @@ char* Projectile::CheckExplosion(float deltaTime /* src: GUESS (high) */) {
     TESObjectREFR* target = nullptr;
     if (impact) {
         refhandle::ReferencePointer touched;
-        BSPointerHandleManagerInterface_GetSmartPointer(&impact->collidee, (TESObjectREFR**)&touched.object);
+        BSPointerHandleManagerInterface_GetSmartPointer(&impact->collidee, &touched.object);
         target = AsActor(touched.object);
     }
     ExplosionStart start;
@@ -3593,13 +3484,13 @@ bool Projectile::Check3DLoaded() {
     Struct_1407fa910_objectReference* baseForm = (Struct_1407fa910_objectReference*)self->data.objectReference;
     if (((baseForm->unk80 >> 3) & 1) != 0) {
         if ((unsigned int)BSFixedString_length((char* const*)((Struct_1407fcab0_objectRef*)baseForm)->unk110) != 0) {
-            Struct_1408030b0_attachRef* attachRef = (Struct_1408030b0_attachRef*)self->muzzleFlashDBHandle.entry;  // src: GUESS (low)
+            BSResourceEntry* attachRef = (BSResourceEntry*)self->muzzleFlashDBHandle.entry;  // src: GUESS (low)
             if (attachRef) {
                 if (self->clonePoolKey != nullptr || !attachRef ||
-                    (((attachRef->stateFlags & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) != 0) {
+                    (((attachRef->refCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) != 0) {
                     return false;
                 }
-                NiObject* clonedNode = NiObject_Clone_dc850((void**)((Struct_1407f8e30_DAT_143254a78*)self->muzzleFlashDBHandle.entry)->threatMap);  // src: GUESS (medium)
+                NiObject* clonedNode = NiObject_Clone_dc850((void**)((BSResourceEntry*)self->muzzleFlashDBHandle.entry)->loadedObject);  // src: GUESS (medium)
                 NiObject* prevClone = self->clonePoolKey;  // src: GUESS (medium)
                 if (prevClone != clonedNode) {
                     if (clonedNode) {
@@ -3678,7 +3569,7 @@ bool Projectile::Check3DLoaded() {
         if (lightData) {
             if (((self->formFlags >> 5) & 1) == 0) {
                 NiAVObject* parentNode = this->Get3D2();
-                Struct_1408030b0_v22* dynamicLight = (Struct_1408030b0_v22*)TESObjectLIGH_GenDynamic((long long*)lightData, (long long*)self, (long long*)parentNode, 1, 0, 0);
+                BSLight* dynamicLight = (BSLight*)TESObjectLIGH_GenDynamic((long long*)lightData, (long long*)self, (long long*)parentNode, 1, 0, 0);
                 BSLight* previousLight = self->light;
                 if ((long long*)previousLight != (long long*)dynamicLight) {
                     if (dynamicLight) {

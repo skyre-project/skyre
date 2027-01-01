@@ -8,13 +8,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_VATS_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_VATS_target {
-    unsigned char _pad_0[0x38];
-    void* unk38;  // 38
-};
-}
 struct IAnimationGraphManagerHolder;
 
 // Opaque_1406f6240_d: an object the code only passes on; src: SHAPE (class not known)
@@ -52,7 +45,7 @@ extern "C" void sub_1406f6240(AIProcess* t, Struct_1402474c0* a, Actor* c, Opaqu
                 else
                     s = 0.0f;
                 FS fs((char*)raceData->phonemeTargets.data + byteOffset);
-                IAnimationGraphManagerHolder_SetGraphVariable((IAnimationGraphManagerHolder*)&(((Struct_VATS_target*)c)->unk38), fs.b, s);
+                IAnimationGraphManagerHolder_SetGraphVariable((IAnimationGraphManagerHolder*)&(static_cast<IAnimationGraphManagerHolder&>(*(c))), fs.b, s);
             } while (count != 0);
         }
     }

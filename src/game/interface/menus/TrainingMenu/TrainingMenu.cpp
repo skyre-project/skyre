@@ -2,6 +2,7 @@
 // Layout: types/TrainingMenu.h
 #include "mem_context.h"
 #include "types/TESClass.h"
+#include "types/BSUIMessageData.h"
 #include "types/ActorValueOwner.h"
 #include "types/MenuOpenCloseEvent.h"
 #include "types/UIMessage.h"
@@ -32,15 +33,6 @@ struct Struct_140985740_payload {
     unsigned char trainer[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140985740_payload) == 0x18, "Struct_140985740_payload layout");
-}
-
-namespace {
-// Struct_140985740_dataPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140985740_dataPtr {
-    unsigned char _pad_0[0x18];
-    char* userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140985740_dataPtr) == 0x20, "Struct_140985740_dataPtr layout");
 }
 
 namespace {
@@ -272,9 +264,9 @@ __int64 TrainingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             this->IMenu::ProcessMessage(msg);
             return result;
         }
-        Struct_140985740_dataPtr* dataPtr = (Struct_140985740_dataPtr*)*(char**)&msg->data;  // src: GUESS (medium) (message payload)
+        BSUIMessageData* dataPtr = (BSUIMessageData*)*(char**)&msg->data;  // src: GUESS (medium) (message payload)
         if (dataPtr) {
-            char* target = dataPtr->userEvent;  // src: GUESS (low) (compared against menu objects)
+            char* target = dataPtr->fixedStr.data;  // src: GUESS (low) (compared against menu objects)
             if (target == g_pUserEvents->cancel.data) {
                 g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->trainingMenu, 3, 0);
             } else if (target == g_pUserEvents->accept.data) {

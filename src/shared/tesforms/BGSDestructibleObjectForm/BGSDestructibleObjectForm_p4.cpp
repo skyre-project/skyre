@@ -6,6 +6,8 @@ struct NiAVObject;
 struct BipedAnim;
 #include "mem_context.h"
 #include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSExplosion.h"
+#include "types/DestructibleObjectStage.h"
 #include "types/BGSPreloadable.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
@@ -102,15 +104,6 @@ struct Struct_1401d5820_i_b {
 }
 
 namespace {
-// Struct_1401d5820_i_c: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1401d5820_i_c {
-    unsigned char _pad_0[0x8];
-    char* explosion;                        // 08  src: GUESS (medium)
-    char* debris;                        // 10  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1401d5820_sourceFiles_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401d5820_sourceFiles_array {
     unsigned char _pad_0[0x8];
@@ -124,16 +117,6 @@ namespace {
 struct Struct_1401d4880_typeChain {
     unsigned char _pad_0[0x8];
     char* next;  // 08  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1401d4880_childNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d4880_childNode {
-    unsigned char _pad_0[0x118];
-    void* childArray;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
 };
 }
 extern "C" char DAT_14332e190[];
@@ -194,20 +177,6 @@ extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr); 
 extern "C" void* Destructible_QDestructibleObjects(void);  // 1401d6d50
 extern "C" bool NiTMapBase_RemoveAt(long long* self, int* key);  // 1401d6fb0
 extern "C" int DAT_14219e55c;
-namespace {
-// Struct_1401d5820_sub10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d5820_sub10 {
-    unsigned char _pad_0[0x20];
-    unsigned char preloadable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1401d5820_sub8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d5820_sub8 {
-    unsigned char _pad_0[0x80];
-    unsigned char preloadable[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
 // Opaque_1401d5820_ap: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d5820_ap;
 namespace {
@@ -368,13 +337,13 @@ int BGSDestructibleObjectForm::SpawnDebrisAtDebrisNodes(BSRangeNode* obj /* src:
         }
     }
 next:
-    Struct_1401d4880_childNode* childNode = (Struct_1401d4880_childNode*)(char*)obj->AsNode();  // src: GUESS (medium)
-    if (childNode && childNode->childCount) {
+    NiNode* childNode = obj->AsNode();  // src: GUESS (medium)
+    if (childNode && childNode->children.freeIdx) {
         // recurse over each child; child count is the u16 at +0x122
         do {
-            hits += BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(self, (BSRangeNode*)(((char**)childNode->childArray)[childIdx]), sink, flag, ref, param);
+            hits += BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(self, (BSRangeNode*)(((char**)childNode->children.data)[childIdx]), sink, flag, ref, param);
             childIdx = (unsigned)(childIdx + 1);
-        } while ((unsigned)childIdx < childNode->childCount);
+        } while ((unsigned)childIdx < childNode->children.freeIdx);
     }
     return hits;
 }
@@ -550,15 +519,15 @@ void BGSDestructibleObjectForm::QueueFiles(TESBoundObject* ctx /* src: GUESS (lo
                 TESModelDB_TESQueuedHandles_AddRequest(held, ((Struct_1401d5820_i_b*)((((Struct_1401d5820_sourceFiles_array*)self_->sourceFiles.array)->stages)[i]))->replacementModel, &p);
             }
             hdr = (Struct_1401d5820_hdr*)*(char**)&self_->sourceFiles.array;
-            Struct_1401d5820_sub8* sub8 = (Struct_1401d5820_sub8*)((Struct_1401d5820_i_c*)(((char**)hdr->stages)[i]))->explosion;  // src: GUESS (medium) (sub-record at +8)
+            BGSExplosion* sub8 = (BGSExplosion*)((DestructibleObjectStage*)(((char**)hdr->stages)[i]))->explosion;  // src: GUESS (medium) (sub-record at +8)
             if (sub8) {
-                char* c = (char*)&sub8->preloadable;  // src: GUESS (low) (embedded interface at +0x80)
+                char* c = (char*)&static_cast<BGSPreloadable&>(*sub8);  // src: GUESS (low) (embedded interface at +0x80)
                 ((void (*)(char*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)c)->QueueModelsImpl)(c, &B, prio, arg);
                 hdr = (Struct_1401d5820_hdr*)*(char**)&self_->sourceFiles.array;
             }
-            Struct_1401d5820_sub10* sub10 = (Struct_1401d5820_sub10*)((Struct_1401d5820_i_c*)(((char**)hdr->stages)[i]))->debris;  // src: GUESS (medium) (sub-record at +0x10)
+            BGSDebris* sub10 = (BGSDebris*)((DestructibleObjectStage*)(((char**)hdr->stages)[i]))->debris;  // src: GUESS (medium) (sub-record at +0x10)
             if (sub10) {
-                char* c = (char*)&sub10->preloadable;  // src: GUESS (low) (embedded interface at +0x20)
+                char* c = (char*)&static_cast<BGSPreloadable&>(*sub10);  // src: GUESS (low) (embedded interface at +0x20)
                 ((void (*)(char*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)c)->QueueModelsImpl)(c, &B, prio, arg);
                 hdr = (Struct_1401d5820_hdr*)*(char**)&self_->sourceFiles.array;
             }

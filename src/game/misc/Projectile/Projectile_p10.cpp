@@ -90,14 +90,6 @@ struct Struct_140801a50_mgr {
 };
 static_assert(sizeof(Struct_140801a50_mgr) == 0x5E0, "Struct_140801a50_mgr layout");
 }
-namespace {
-// Struct_140801a50_r1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140801a50_r1 {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140801a50_r1) == 0x100, "Struct_140801a50_r1 layout");
-}
 struct BGSImpactManager;
 namespace {
 struct Mat3 {
@@ -187,14 +179,6 @@ extern "C" float DAT_14331c460;
 struct Actor;
 struct Projectile;
 struct TESForm;
-namespace {
-// Struct_140802230_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140802230_p {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140802230_p) == 0x1B, "Struct_140802230_p layout");
-}
 extern "C" bool Actor_IsKnockedDown(void* a);  // 140687a20
 extern "C" bool sub_1406c8a60(Actor* a);
 extern "C" void AIProcess_UpdateMuzzleFlash(TESForm* ref, Projectile* self);  // 1407f6360
@@ -249,17 +233,6 @@ struct Struct_140803940_holder {
     void* data;  // 28  // src: FO4_PDB (confidence: medium) (BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>::Data)
 };
 static_assert(sizeof(Struct_140803940_holder) == 0x30, "Struct_140803940_holder layout");
-}
-namespace {
-// Struct_140803940_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140803940_self {
-    unsigned char _pad_0[0x40];
-    void* baseObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x138];
-    void* muzzleFlashDBHandle;          // 180  // src: FO4_PDB (confidence: high) (Projectile::hMuzzleFlashDBHandle)
-    void* muzzleFlashArt;               // 188  // src: FO4_PDB (confidence: high) (Projectile::spMuzzleFlashArt)
-};
-static_assert(sizeof(Struct_140803940_self) == 0x190, "Struct_140803940_self layout");
 }
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 extern "C" NiObject* NiObject_Clone_dc850(NiObject* self);  // 140edc850
@@ -411,7 +384,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* hitRef /* src: GUESS (medi
             unsigned h = hPtr ? *hPtr : BSUntypedPointerHandle_16_10_hNull;
             RefGuard ref1;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &ref1.p);
-            Struct_140801a50_r1* causeRef = (Struct_140801a50_r1*)ref1.p;
+            Actor* causeRef = (Actor*)ref1.p;
             if (causeRef) {
                 savedF8 = (Self*)causeRef->currentProcess;
                 if (savedF8) {
@@ -423,7 +396,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* hitRef /* src: GUESS (medi
     }
 
     if (hitRef) {
-        TESObjectREFR* actor = ((char)hitRef->formType == 0x3E) ? (TESObjectREFR*)hitRef : nullptr;  // src: GUESS (confidence: low) (read off the code: actor -> TESObjectREFR)
+        TESObjectREFR* actor = ((char)hitRef->formType == 0x3E) ? hitRef : nullptr;  // src: GUESS (confidence: low) (read off the code: actor -> TESObjectREFR)
         if (actor && !this->spell) {
             return;
         }
@@ -623,7 +596,7 @@ void Projectile::SpawnMuzzleFlash() {
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&shooterHandle, &shooterRef.p);
         if (shooterRef.p) {
             Actor* actor = 0;  // src: GUESS (low) -- only set for form type 0x3e
-            if (((Struct_140802230_p*)shooterRef.p)->formType == 0x3e) actor = (Actor*)shooterRef.p;
+            if (((TESObjectREFR*)shooterRef.p)->formType == 0x3e) actor = (Actor*)shooterRef.p;
             char skipQuery = ((char (*)(void*, int))(*(const TESObjectREFR_vtbl**)shooterRef.p)->IsDead)(shooterRef.p, 0);  // src: GUESS (medium) -- vtbl+0x4c8 "skip" query; class: GUESS (confidence: medium) (read, not recorded)
             if (skipQuery == 0 && (actor == 0 || (Actor_IsKnockedDown(actor) == 0 && sub_1406c8a60(actor) == 0)))
                 AIProcess_UpdateMuzzleFlash((TESForm*)shooterRef.p, this);
@@ -693,24 +666,24 @@ bool Projectile::GetProjectileArtReady() {
 // sub_140803940  name: Projectile::GetMuzzleFlashReady  // src: FO4_PDB (Projectile::GetMuzzleFlashReady, Diaphora partial match (Same rare MD Index, ratio 0.862), agrees with candidate rank 1)
 char Projectile::GetMuzzleFlashReady() {
     SKD_FN(140803940);
-    Struct_140803940_self* self /* src: GUESS (medium) */ = (Struct_140803940_self*)this;
-    Struct_140803940_subobj* subobj = (Struct_140803940_subobj*)self->baseObject;  // src: GUESS (medium)
+    Projectile* self /* src: GUESS (medium) */ = this;
+    Struct_140803940_subobj* subobj = (Struct_140803940_subobj*)self->data.objectReference;  // src: GUESS (medium)
     // flag bit 3 at +0x80 must be set before the cloning path is considered
     if ((subobj->flags & 8) == 0)
         return 1;
     if (!BSFixedString_length(&subobj->muzzleFlashModel))
         return 1;
-    Struct_140803940_holder* holder = (Struct_140803940_holder*)self->muzzleFlashDBHandle;  // src: GUESS (medium)
+    Struct_140803940_holder* holder = (Struct_140803940_holder*)self->muzzleFlashDBHandle.entry;  // src: GUESS (medium)
     if (!holder)
         return 1;
-    if (!self->muzzleFlashArt && ((((holder->loadStateFlags) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
+    if (!self->clonePoolKey && ((((holder->loadStateFlags) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
         // clone the object referenced by holder and swap it into the slot at self[0x31]
         NiObject* newRef = NiObject_Clone_dc850((NiObject*)holder->data);  // src: GUESS (medium)
-        NiRefObject* oldRef = (NiRefObject*)self->muzzleFlashArt;  // src: GUESS (medium)
+        NiRefObject* oldRef = (NiRefObject*)self->clonePoolKey;  // src: GUESS (medium)
         if ((void*)oldRef != (void*)newRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)(&newRef->_refCount));
-            self->muzzleFlashArt = newRef;
+            self->clonePoolKey = newRef;
             if (oldRef) {
                 // last reference released: vtable slot 1 is DeleteThis
                 if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)

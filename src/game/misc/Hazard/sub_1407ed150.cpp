@@ -2,30 +2,13 @@
 // sub_1407ed150: TLS-tagged scan of a 4-byte table plus recursive-lock release
 #include "mem_context.h"
 #include "types/HazardHandleArray.h"
+#include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct HazardHandleArray;
 struct TESObjectREFR;
-
-namespace {
-// Struct_1407ed150_table: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ed150_table {
-    unsigned char _pad_0[0x4];
-    unsigned char lock[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ed150_table) == 0x8, "Struct_1407ed150_table layout");
-}
-
-namespace {
-// Struct_1407ed150_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407ed150_rec {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ed150_rec) == 0x8, "Struct_1407ed150_rec layout");
-}
 
 extern "C" void HandleArray_ReleaseAndRemove(HazardHandleArray* self, unsigned int idx);  // 1407ed620
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
@@ -51,7 +34,7 @@ extern "C" unsigned int sub_1407ed150(HazardHandleArray* table /* src: GUESS (lo
     TagScope scope(tagSlot, 0x5E);
     unsigned int oldTag = scope.old;  // src: GUESS (medium)
     unsigned refKey;  // src: GUESS (low)
-    Struct_1407ed150_rec* guardPtr;  // src: GUESS (low)
+    clib::BSSpinLock* guardPtr;  // src: GUESS (low)
     if (ref) {
         unsigned matchIdx = 0xFFFFFFFF;  // src: GUESS (medium)
         unsigned count = table->size;  // src: GUESS (medium)
@@ -76,9 +59,9 @@ extern "C" unsigned int sub_1407ed150(HazardHandleArray* table /* src: GUESS (lo
                 ++idx;
             } while (idx < count);
         }
-        BSAutoLock_BSSpinLock_ctor(&guardPtr, ((Struct_1407ed150_table*)table)->lock);
+        BSAutoLock_BSSpinLock_ctor(&guardPtr, &table->unk04);
         if (matchIdx < table->size) HandleArray_ReleaseAndRemove(table, matchIdx);
-        Struct_1407ed150_rec* rec = guardPtr;  // src: GUESS (medium)
+        clib::BSSpinLock* rec = guardPtr;  // src: GUESS (medium)
         // release the recursive spin lock if this thread owns it
         if (rec) {
             _mm_lfence();

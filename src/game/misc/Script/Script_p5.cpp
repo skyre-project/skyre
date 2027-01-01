@@ -2,6 +2,7 @@
 // Layout: types/Script.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Script.cpp.
 #include "types/Script.h"
+#include "types/BGSListForm.h"
 struct BipedAnim;
 #include "types/NiRefObject.h"
 #include "types/PlayerCharacter.h"
@@ -79,22 +80,6 @@ struct BipedAnim;
 #include "array_element.h"
 
 namespace {
-// Struct_1403370f0_caster_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403370f0_caster_h {
-    unsigned char _pad_0[0x1C8];
-    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1403371d0_validSelf_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403371d0_validSelf_h {
-    unsigned char _pad_0[0x1C8];
-    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140337300_ref_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140337300_ref_h {
     unsigned char _pad_0[0x1C8];
@@ -164,13 +149,6 @@ struct Opaque_140330980_actorValue;
 // Opaque_140330980_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140330980_unusedArg;
 extern "C" char DAT_141836e58[];
-namespace {
-// Struct_140330ad0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140330ad0_actor {
-    unsigned char _pad_0[0xB8];
-    char* actorValueOwner;  // B8  src: GUESS (medium)
-};
-}
 namespace {
 // Struct_140330ad0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140330ad0_tlsData {
@@ -273,13 +251,6 @@ struct Opaque_140335820_arg3;
 extern "C" float Actor_GetWalkSpeed_924f0(void* self);  // 1406924f0
 extern "C" char DAT_141836ef0[];
 namespace {
-// Struct_140331ee0_furnRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140331ee0_furnRef {
-    unsigned char _pad_0[0xF8];
-    char* proc;  // F8  src: GUESS (low)
-};
-}
-namespace {
 // Struct_1403358a0_pkg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403358a0_pkg {
     unsigned char _pad_0[0xD8];
@@ -290,13 +261,6 @@ struct Struct_1403358a0_pkg {
 extern "C" float DAT_141837920[];
 extern "C" float DAT_141837930[];
 extern "C" int* DAT_1420b7dc0[];
-namespace {
-// Struct_140335d70_baseRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140335d70_baseRef {
-    unsigned char _pad_0[0xF8];
-    void* linkedRef;  // F8  src: GUESS (low)
-};
-}
 namespace {
 // Struct_140335d70_linkedFormData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140335d70_linkedFormData {
@@ -317,29 +281,12 @@ struct Struct_140335d70_baseForm {
     int warningLevel;  // E4  src: GUESS (medium)
 };
 }
-namespace {
-// Struct_140336600_container: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140336600_container {
-    unsigned char _pad_0[0x20];
-    char* forms;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    unsigned int formCount;  // 30  src: GUESS (medium)
-    unsigned char _pad_34[0x4];
-};
-}
 // Opaque_140336600_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140336600_ctx;
 struct LNode;
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" BaseExtraList* InventoryChanges_WearingObject(LNode** list, TESBoundObject* key, unsigned char flagA, unsigned char flagB);  // 140234260
 extern "C" char DAT_1418370e8[];
-namespace {
-// Struct_1403367a0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403367a0_actor {
-    unsigned char _pad_0[0xC0];
-    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
 // Opaque_1403367a0_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403367a0_unused2;
 // Opaque_1403367a0_unused3: an object the code only passes on; src: SHAPE (class not known)
@@ -378,13 +325,6 @@ struct Opaque_1403374d0_unusedArg2;
 struct Opaque_1403374d0_unusedArg3;
 extern "C" unsigned char Actor_IsGhost(char* self);  // 1406756b0
 extern "C" char DAT_141837d40[];
-namespace {
-// Struct_1403379c0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403379c0_actor {
-    unsigned char _pad_0[0xC0];
-    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
 extern "C" double DAT_141829418;
 extern "C" const char* TESForm_GetFullName(void* form);  // 1401e8460
 extern "C" bool Actor_IsOnHorse(char* self);  // 140285a30
@@ -675,14 +615,14 @@ char Script::GetActorValuePercentConditionFunction(TESForm* self_140330980, void
 char Script::GetBaseActorValueConditionFunction(TESForm* self_140330ad0, unsigned int actorValue /* src: GUESS (medium) */, long long a3, double* outValue /* src: GUESS (medium) */) {
     SKD_FN(140330ad0);
     TESObjectREFR* self /* src: GUESS (medium) */ = (TESObjectREFR*)self_140330ad0;
-    Struct_140330ad0_actor* actor = 0;  // src: GUESS (medium)
+    Actor* actor = 0;  // src: GUESS (medium)
     if (!self)
         return 1;
     if (self->formType == 0x3E)
-        actor = (Struct_140330ad0_actor*)self;
+        actor = (Actor*)self;
     if (!actor)
         return 1;
-    float baseValue = ((ActorValueOwner*)&actor->actorValueOwner)->GetBaseActorValue(actorValue);  // src: GUESS (medium)
+    float baseValue = ((ActorValueOwner*)&static_cast<ActorValueOwner&>(*actor))->GetBaseActorValue(actorValue);  // src: GUESS (medium)
     Struct_140330ad0_tlsData* tlsData = (Struct_140330ad0_tlsData*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
     double result = baseValue;  // src: GUESS (medium)
     *outValue = result;
@@ -1180,13 +1120,13 @@ bool Script::GetCurrentAIProcedureConditionFunction(TESForm* self, void* a2, voi
     (void)a3;
     *outValue = 0.0;
     if (self) {
-        Struct_140331ee0_furnRef* actor = (Struct_140331ee0_furnRef*)((self->formType == 0x3E) ? ((char*)self) : nullptr);  // src: GUESS (medium)
-        if (actor && actor->proc) {
+        Actor* actor = (Actor*)((self->formType == 0x3E) ? ((char*)self) : nullptr);  // src: GUESS (medium)
+        if (actor && actor->currentProcess) {
             typedef char* (*GetPkgFn)(char*);
             GetPkgFn getPkg = (GetPkgFn)&Actor_GetCurrentPackage_a15c0;
             if (getPkg((char*)actor)) {
                 Struct_1403358a0_pkg* pkg = (Struct_1403358a0_pkg*)getPkg((char*)actor);  // src: GUESS (medium)
-                AIProcess* proc = (AIProcess*)actor->proc;  // src: GUESS (medium)
+                AIProcess* proc = (AIProcess*)actor->currentProcess;  // src: GUESS (medium)
                 int idx1 = pkg->procedureType;  // src: GUESS (low)
                 int idx2 = proc->GetProcedureIndexRunning();  // src: GUESS (low)
                 // Map the (table[idx1][idx2]) procedure code to the condition's return value
@@ -1271,9 +1211,9 @@ char Script::GetTrespassWarningLevelConditionFunction(TESForm* self, void* unuse
     // default value -1.0
     *(unsigned long long*)outValue = 0xBFF0000000000000ULL;
     if (self) {
-        Struct_140335d70_baseRef* baseRef = 0;  // src: GUESS (medium)
+        Actor* baseRef = 0;  // src: GUESS (medium)
         if (self->formType == 0x3e)
-            baseRef = (Struct_140335d70_baseRef*)self;
+            baseRef = (Actor*)self;
         if (baseRef) {
             Struct_140335d70_baseForm* baseForm = (Struct_140335d70_baseForm*)Actor_GetCurrentPackage_a15c0((char*)baseRef);  // src: GUESS (medium)
             if (baseForm) {
@@ -1287,7 +1227,7 @@ char Script::GetTrespassWarningLevelConditionFunction(TESForm* self, void* unuse
                     goto done;
                 }
                 {
-                    AIProcess* linkedRef = (AIProcess*)baseRef->linkedRef;  // src: GUESS (medium)
+                    AIProcess* linkedRef = (AIProcess*)baseRef->currentProcess;  // src: GUESS (medium)
                     if (linkedRef) {
                         Struct_140335d70_linkedFormData* linkedFormData = (Struct_140335d70_linkedFormData*)linkedRef->GetInstanceDataThatIsRunning();  // src: GUESS (medium)
                         if (linkedFormData) {
@@ -1324,21 +1264,21 @@ char Script::GetEquippedConditionFunction(TESForm* self_140336600, TESForm* cont
                 InventoryChanges* equipList = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)target);  // src: GUESS (medium)
                 if (equipList) {
                     if (container->formType == 0x5b) {
-                        unsigned int count = ((Struct_140336600_container*)container)->formCount;  // src: GUESS (medium)
+                        unsigned int count = ((BGSListForm*)container)->forms.size;  // src: GUESS (medium)
                         double found = 0.0;  // src: GUESS (medium)
-                        void** it = count ? (void**)((Struct_140336600_container*)container)->forms : 0;  // src: GUESS (medium)
+                        void** it = count ? (void**)((BGSListForm*)container)->forms.data : 0;  // src: GUESS (medium)
                         for (;;) {
-                            void** end = count ? &((void**)(((Struct_140336600_container*)container)->forms))[count] : 0;  // src: GUESS (medium)
+                            void** end = count ? &((void**)(((BGSListForm*)container)->forms.data))[count] : 0;  // src: GUESS (medium)
                             if (it == end)
                                 break;
                             TESBoundObject* item = (TESBoundObject*)*it;  // src: GUESS (medium)
                             if (((TESForm*)item)->IsBoundObject() &&
                                 InventoryChanges_WearingObject((LNode**)equipList, item, 0, 0)) {
-                                count = ((Struct_140336600_container*)container)->formCount;
+                                count = ((BGSListForm*)container)->forms.size;
                                 found = 1.0;
-                                it = count ? &((void**)(((Struct_140336600_container*)container)->forms))[count] : 0;
+                                it = count ? &((void**)(((BGSListForm*)container)->forms.data))[count] : 0;
                             } else {
-                                count = ((Struct_140336600_container*)container)->formCount;
+                                count = ((BGSListForm*)container)->forms.size;
                                 ++it;
                             }
                         }
@@ -1365,12 +1305,12 @@ char Script::IsSwimmingConditionFunction(TESForm* self_1403367a0, void* unused2_
     Opaque_1403367a0_unused3* unused3 /* src: GUESS (low) */ = (Opaque_1403367a0_unused3*)unused3__p;
     TESObjectREFR* self = (TESObjectREFR*)self_1403367a0;
     // +0xC0 is not a member of TESObjectREFR in the header, so the sub-object stays a char* offset
-    Struct_1403367a0_actor* actor = 0;  // src: GUESS (medium)
+    Actor* actor = 0;  // src: GUESS (medium)
     *((unsigned long long*)outSwimFactor) = 0;
     if (self) {
         if (self->formType == FormType::kActorCharacter)
-            actor = (Struct_1403367a0_actor*)self;
-        if (actor && ActorState_DoGetMoveModeBits((char*)&actor->actorState, (char*)0x400))
+            actor = (Actor*)self;
+        if (actor && ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*actor), (char*)0x400))
             *((unsigned long long*)outSwimFactor) = 0x3ff0000000000000ULL;
     }
     // TLS debug flag gates the "Is Swimming" log line
@@ -1466,7 +1406,7 @@ char Script::GetCurrentCastingTypeConditionFunction(TESForm* self_1403370f0, uns
         Struct_1403370f0_magicCaster* magicCaster = (Struct_1403370f0_magicCaster*)((void* (*)(void*, unsigned int))(*(const TESObjectREFR_vtbl**)caster)->GetMagicCaster)(caster, castSource);  // src: GUESS (medium)
         castingType = magicCaster->castingType;
         if (!castingType)
-            castingType = ((void**)((Struct_1403370f0_caster_h*)caster)->selectedSpells)[(long long)(int)castSource];
+            castingType = ((void**)((Actor*)caster)->selectedSpells)[(long long)(int)castSource];
     }
     if (castSource > 3 || !castingType)
         return 0;
@@ -1494,7 +1434,7 @@ char Script::GetCurrentDeliveryTypeConditionFunction(TESForm* self_1403371d0, un
         return 0;
     if (!validSelf)
         return 0;
-    MagicItem* slotObj = ((MagicItem**)((Struct_1403371d0_validSelf_h*)validSelf)->selectedSpells)[(long long)(int)index];  // src: GUESS (medium)
+    MagicItem* slotObj = ((MagicItem**)((Actor*)validSelf)->selectedSpells)[(long long)(int)index];  // src: GUESS (medium)
     if (!slotObj)
         return 0;
     float value = (float)(int)slotObj->GetDelivery();  // src: GUESS (medium)
@@ -1556,13 +1496,13 @@ bool Script::IsSneakingConditionFunction(TESForm* self, void* unusedA /* src: GU
     TESObjectREFR* refr /* src: GUESS (medium) */ = (TESObjectREFR*)self;
     (void)unusedA;
     (void)unusedB;
-    Struct_1403379c0_actor* actor = nullptr;  // src: GUESS (medium)
+    Actor* actor = nullptr;  // src: GUESS (medium)
     *outScore = 0.0;
     if (refr && refr->formType == FormType::kActorCharacter)
-        actor = (Struct_1403379c0_actor*)refr;
+        actor = (Actor*)refr;
 
     // Byte-offset flag checks at +0xC0 on the actor's state block.
-    if (ActorState_DoGetMoveModeBits((char*)&actor->actorState, (char*)0x200) && !ActorState_DoGetMoveModeBits((char*)&actor->actorState, (char*)0x400) && !Actor_IsOnHorse((char*)actor)) {
+    if (ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*actor), (char*)0x200) && !ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*actor), (char*)0x400) && !Actor_IsOnHorse((char*)actor)) {
         *outScore = 1.0;
     }
 

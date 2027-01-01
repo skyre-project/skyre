@@ -1,6 +1,7 @@
 // Crime: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Crime.h
 #include "types/Crime.h"
+#include "types/Actor.h"
 #include "types/Struct_1407b6cb0.h"
 #include <windows.h>
 #include <stdint.h>
@@ -75,14 +76,6 @@ struct Lk {
 };
 }
 namespace {
-// Struct_1407b73d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b73d0_self {
-    unsigned char _pad_0[0x6C];
-    unsigned char lock[0x4];  // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b73d0_self) == 0x70, "Struct_1407b73d0_self layout");
-}
-namespace {
 // Struct_1407b73d0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b73d0_refObj {
     unsigned char _pad_0[0x70];
@@ -122,14 +115,6 @@ struct AIProcess;
 struct BGSStoryEventManager;
 struct TESForm;
 struct TESObjectREFR;
-namespace {
-// Struct_1407b7550_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b7550_actor {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407b7550_actor) == 0x100, "Struct_1407b7550_actor layout");
-}
 extern "C" float DAT_1420a07a8;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned DAT_1420b3acc;
@@ -375,7 +360,7 @@ unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record i
 // for *key; returns whether it was found.
 bool Crime::DoesActorKnowaboutCrime(int* key /* src: GUESS (high) */) {
     SKD_FN(1407b7180);
-    Crime* self = (Crime*)this;
+    Crime* self = this;
     LockG lockGuard(((char*)&self->witnessLock));  // src: GUESS (medium) -- RAII read lock held for the scan
     bool found = false;  // src: GUESS (high)
     unsigned count = self->witnessCount;  // src: GUESS (high) -- element count
@@ -394,7 +379,7 @@ bool Crime::DoesActorKnowaboutCrime(int* key /* src: GUESS (high) */) {
 // (heap allocator) unless an equal value is already present; bumps the element count at +0 on insert.
 void Crime::AddtoActorKnowList(unsigned* value /* src: GUESS (medium) */) {
     SKD_FN(1407b7210);
-    Crime* self = (Crime*)this;
+    Crime* self = this;
     Lk lockGuard(((unsigned char*)&self->witnessLock));  // src: GUESS (medium)
     Struct_1407b7210_list* list = (Struct_1407b7210_list*)&self->witnessHandles;  // src: GUESS (medium)
     int matchIndex = -1;  // src: GUESS (medium)
@@ -433,7 +418,7 @@ void Crime::AddtoActorKnowList(unsigned* value /* src: GUESS (medium) */) {
 void Crime::ClearActorKnowList() {
     SKD_FN(1407b73d0);
     Struct_1407b6e80* self = (Struct_1407b6e80*)this;
-    Lock scopedLock((char*)((Struct_1407b73d0_self*)self)->lock);  // src: GUESS (medium) guard for the handle list
+    Lock scopedLock((char*)&((Crime*)self)->witnessLock);  // src: GUESS (medium) guard for the handle list
     unsigned index = 0;  // src: GUESS (high) loop counter over handle array
     if (self->unk38 != 0) {
         do {
@@ -519,11 +504,11 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
         bool ok = true;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
         while (ok) {
-            Struct_1407b7550_actor* actor = 0;  // src: GUESS (medium)
+            Actor* actor = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((unsigned int*)record->actorHandles.data)[i], &actor);
             if (!actor || !((TESObjectREFR*)actor)->IsDead(true))
                 ok = false;
-            else if (char* proc = actor->currentProcess)  // src: GUESS (medium) (actor's current process)
+            else if (char* proc = (char *)actor->currentProcess)  // src: GUESS (medium) (actor's current process)
                 if (AIProcess_GetCrimeReaction((AIProcess*)proc) == (char*)record)
                     ok = false;
             ReleaseRef((TESObjectREFR*)actor);
@@ -543,15 +528,15 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
 // sub_1407b7830: serializes a combat/detection entry into BGSSaveGameBuffer
 void Crime::SaveGame(BGSSaveGameBuffer* buf) {
     SKD_FN(1407b7830);
-    Crime* self = (Crime*)this;
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->refCount), 4);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->crimeType), 4);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->reported), 1);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->numberStolen), 4);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->crimeNumber), 4);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->guardResponded), 1);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->crimeStamp), 4);
-    AITimeStamp_SaveGame(&((Crime*)self)->crimeTimeStamp, buf);
+    Crime* self = this;
+    SaveData(buf, ((unsigned char*)&self->refCount), 4);
+    SaveData(buf, ((unsigned char*)&self->crimeType), 4);
+    SaveData(buf, ((unsigned char*)&self->reported), 1);
+    SaveData(buf, ((unsigned char*)&self->numberStolen), 4);
+    SaveData(buf, ((unsigned char*)&self->crimeNumber), 4);
+    SaveData(buf, ((unsigned char*)&self->guardResponded), 1);
+    SaveData(buf, ((unsigned char*)&self->crimeStamp), 4);
+    AITimeStamp_SaveGame(&self->crimeTimeStamp, buf);
 
     {
         unsigned h = self->crimeTargetHandle;
@@ -569,8 +554,8 @@ void Crime::SaveGame(BGSSaveGameBuffer* buf) {
     SaveForm(buf, (*(unsigned long long*)&self->ownership));
 
     {
-        LockGuard lg((unsigned*)&((Crime*)self)->witnessLock);
-        HandleArr* arr = (HandleArr*)&((Crime*)self)->witnessHandles;
+        LockGuard lg((unsigned*)&self->witnessLock);
+        HandleArr* arr = (HandleArr*)&self->witnessHandles;
         unsigned count = GetArrSize(arr);
         buf->SaveVariableSizedValue(count, nullptr, nullptr);
         for (unsigned i = 0; i < count; ++i) {
@@ -581,10 +566,10 @@ void Crime::SaveGame(BGSSaveGameBuffer* buf) {
         }
     }
 
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->crimeGoldAdded), 4);
+    SaveData(buf, ((unsigned char*)&self->crimeGoldAdded), 4);
     SaveForm(buf, self->crimeFaction);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->cannotRemove), 1);
-    SaveData(buf, ((unsigned char*)&((Crime*)self)->numberComments), 2);
+    SaveData(buf, ((unsigned char*)&self->cannotRemove), 1);
+    SaveData(buf, ((unsigned char*)&self->numberComments), 2);
 }
 
 // sub_1407b7ad0  name: Crime::LoadGame  // src: FO4_PDB (order: between 1407b6e80 and 1407b7e30; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 585, here 763)
@@ -656,7 +641,7 @@ void Crime::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (high) */) {
 // sub_1407b7de0  name: Crime::CalculateValueofStolenItem  // src: LE_MAP (?CalculateValueofStolenItem@Crime@@QBEIXZ, matched within its source file (tools: small pool), confidence: medium: score 12.5, gap 10.4)
 int Crime::CalculateValueofStolenItem() {
     SKD_FN(1407b7de0);
-    Crime* self = (Crime*)this;
+    Crime* self = this;
     TESObjectWEAP* target = (TESObjectWEAP*)self->objectStolen;  // src: GUESS (low) (pointer at self+0x18, sub-object)
     if (target != 0) {
         // Byte at target+0x1A holds a '+' marker that short-circuits to the global.
@@ -670,6 +655,6 @@ int Crime::CalculateValueofStolenItem() {
 // sub_1407b7810: returns true if *(uint32_t*)(self + 4) is 3 or 4
 bool Crime::IsCrimeViolent_b7810() {
     SKD_FN(1407b7810);
-    const Crime* self = (const Crime*)this;
+    const Crime* self = this;
     return (unsigned int)((const uint32_t)self->crimeType - 3) <= 1;
 }

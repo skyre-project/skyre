@@ -1,6 +1,7 @@
 // hkpCachingShapePhantomRay: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpCachingShapePhantomRay.h
 #include "types/hkpCachingShapePhantomRay.h"
+#include "types/hkpCollisionFilter.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
@@ -93,30 +94,9 @@ struct Struct_1410969c0_elem {
 };
 static_assert(sizeof(Struct_1410969c0_elem) == 0x18, "Struct_1410969c0_elem layout");
 }
-namespace {
-// Struct_1410969c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410969c0_self {
-    Struct_1410969c0_unk00* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    Struct_1410969c0_t1* world;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x188];
-    void* collisionDetails;                       // 1A0  src: GUESS (medium)
-    int collisionDetailCount;                         // 1A8  src: GUESS (medium)
-    unsigned char _pad_1AC[0x4];
-};
-static_assert(sizeof(Struct_1410969c0_self) == 0x1B0, "Struct_1410969c0_self layout");
-}
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a88f78[];
 extern "C" char DAT_141a7cd38[];
-namespace {
-// Struct_141096bd0_fixedBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141096bd0_fixedBody {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141096bd0_fixedBody) == 0x28, "Struct_141096bd0_fixedBody layout");
-}
 namespace {
 // Struct_141096bd0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141096bd0_cur {
@@ -251,7 +231,7 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
             phantomInfo = (long long)&subobject->collidable;
     }
 
-    (*(void (**)(void*))((Struct_1410969c0_unk00*)this->unk00)->unk58)(((Struct_1410969c0_self*)this));
+    (*(void (**)(void*))((Struct_1410969c0_unk00*)this->unk00)->unk58)(this);
 
     int lastIndex = this->collisionDetailCount - 1;  // src: GUESS (low)
     s64 loopIndex = lastIndex;  // src: GUESS (low)
@@ -334,9 +314,9 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
     const void* userCollidable = nullptr;  // src: GUESS (low)
     if ((const uint8_t)input->useCollidable != 0) {
         hkpWorld* world = ((hkpCachingShapePhantom*)this)->world;  // src: GUESS (medium)
-        Struct_141096bd0_fixedBody* fixedBody = (Struct_141096bd0_fixedBody*)*(char**)&world->collisionFilter;  // src: GUESS (low)
+        hkpCollisionFilter* fixedBody = world->collisionFilter;  // src: GUESS (low)
         if (fixedBody != nullptr) {
-            userCollidable = &fixedBody->collidable;
+            userCollidable = &static_cast<hkpRayShapeCollectionFilter&>(*fixedBody);
         }
     }
     localInput.collidable = userCollidable;

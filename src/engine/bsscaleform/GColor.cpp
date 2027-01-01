@@ -7,16 +7,6 @@
 #include "global_names.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 // Computes min/max/range of three packed bytes, stores max to *value, a ratio to *saturation, and a signed-divided hue-like value to *hue.
-namespace {
-// Struct_140e75590_rgb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e75590_rgb {
-    unsigned char red;                // 00  src: GUESS (low)
-    unsigned char green;                // 01  src: GUESS (low)
-    unsigned char blue;                // 02  src: GUESS (low)
-    unsigned char _pad_3[0x5];
-};
-static_assert(sizeof(Struct_140e75590_rgb) == 0x8, "Struct_140e75590_rgb layout");
-}
 extern "C" float DAT_141b5be28;
 extern "C" double DAT_141977c40;
 extern "C" float DAT_141b5bf6c;
@@ -25,10 +15,10 @@ extern "C" float DAT_141b5bf6c;
 // Computes min/max/range of three packed bytes, stores max to *value, a ratio to *saturation, and a signed-divided hue-like value to *hue.
 long long GColor::GetHSV(unsigned int* hue /* src: GUESS (medium) */, unsigned int* saturation /* src: GUESS (medium) */, unsigned int* value /* src: GUESS (medium) */) {
     SKD_FN(140e75590);
-    Struct_140e75590_rgb* rgb /* src: GUESS (medium) */ = (Struct_140e75590_rgb*)this;
-    unsigned int blue = rgb->blue;  // src: GUESS (medium)
+    GColor* rgb /* src: GUESS (medium) */ = this;
+    unsigned int blue = rgb->red;  // src: GUESS (medium)
     unsigned int green = rgb->green;  // src: GUESS (medium)
-    unsigned int red = rgb->red;  // src: GUESS (medium)
+    unsigned int red = rgb->blue;  // src: GUESS (medium)
     unsigned int maxChannel = blue;  // src: GUESS (medium)
     if (green > blue)
         maxChannel = green;
@@ -86,7 +76,7 @@ long long GColor::GetHSV(unsigned int* hue /* src: GUESS (medium) */, unsigned i
 // Decodes packed time/angle pair (a2,a3,a4) into three result bytes at a1[0..2].
 long long GColor::SetHSV(int angle /* src: GUESS (medium) */, int weight /* src: GUESS (low) */, int scale /* src: GUESS (low) */) {
     SKD_FN(140e75b30);
-    GColor* out /* src: GUESS (medium) */ = (GColor*)this;
+    GColor* out /* src: GUESS (medium) */ = this;
     int wrapped_angle;  // src: GUESS (medium)
     int segment;  // src: GUESS (medium)
     int minute;  // src: GUESS (medium)
@@ -174,7 +164,7 @@ L19:
 // Float HSV to 8-bit BGR color conversion.
 void GColor::SetHSV_140e75c80(float h, float s, float v) {
     SKD_FN(140e75c80);
-    GColor* bgr = (GColor*)this;
+    GColor* bgr = this;
     float hueSector = 0.0f;  // src: GUESS (medium) hue scaled to a 0..6 sector range
     float r, g, b;
     if (s == 0.0f) {

@@ -9,16 +9,6 @@ struct AIProcess;
 struct Actor;
 
 namespace {
-// Struct_1407556a0_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407556a0_entryRef {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407556a0_entryRef) == 0x30, "Struct_1407556a0_entryRef layout");
-}
-
-namespace {
 // Struct_1407556a0_handleList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407556a0_handleList {
     unsigned char _pad_0[0x10];
@@ -60,7 +50,7 @@ extern "C" int sub_1407556a0() {
                 char** entries = (char**)handleList->entries;  // src: GUESS (medium) entry array
                 Actor* entry = 0;  // src: GUESS (medium) object resolved from handle [retyped entry -> Actor: GUESS (confidence: medium), read off the code]
                 result = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&entries[index], &entry);  // src: GUESS (low)
-                Struct_1407556a0_entryRef* entryRef = (Struct_1407556a0_entryRef*)entry;  // src: GUESS (medium) keeps refcount target after callbacks
+                Actor* entryRef = entry;  // src: GUESS (medium) keeps refcount target after callbacks
                 if (entry) {
                     AIProcess* target = (AIProcess*)entry->currentProcess;  // src: GUESS (low) callback target
                     if (target) {
@@ -76,9 +66,9 @@ extern "C" int sub_1407556a0() {
                     }
                 }
                 if (entryRef) {
-                    long refCount = _InterlockedDecrement((volatile long*)&entryRef->refCount);  // src: GUESS (medium) refcount release
+                    long refCount = _InterlockedDecrement((volatile long*)&entryRef->_refCount);  // src: GUESS (medium) refcount release
                     if ((refCount & 0x3FF) == 0)
-                        ((NiRefObject*)&entryRef->handleRefObject)->DeleteThis();
+                        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*entryRef))->DeleteThis();
                 }
                 ++index;
             } while (index < handleList->count);

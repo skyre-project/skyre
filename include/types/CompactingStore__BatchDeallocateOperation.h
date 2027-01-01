@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct CompactingStore__Store;
 struct CompactingStore__BatchDeallocateOperation {
     SKD_METHOD void* BatchDeallocateOperation();        // sub_140ce7260
     SKD_METHOD void Destruct_140ce72b0() noexcept;      // sub_140ce72b0
@@ -21,7 +22,7 @@ struct CompactingStore__BatchDeallocateOperation {
     uint64_t handleArenaCurrHeadPos;         // 30  // src: FO4_PDB (confidence: high) BatchDeallocateOperation::HandleArena.pCurrHeadPos (same run of constructor fields, same order after the list head and tail)
     uint32_t handleArenaSize;                // 38  // src: FO4_PDB (confidence: high) BatchDeallocateOperation::HandleArena.Size (32-bit count cleared at the end of the arena run, just before the store pointer)
     unsigned char _pad_3C[0x4];
-    uint64_t store;                          // 40  // src: FO4_PDB (confidence: high) (CompactingStore::BatchDeallocateOperation::pStore)
+    CompactingStore__Store* store;           // 40  // src: FO4_PDB (confidence: high) (CompactingStore::BatchDeallocateOperation::pStore)  // type src: FO4_PDB
     uint64_t track;                          // 48  // src: FO4_PDB (confidence: high) BatchDeallocateOperation::pTrack (cleared between the store pointer and the tracking flag in both constructors)
     uint8_t unk50;                           // 50
 };

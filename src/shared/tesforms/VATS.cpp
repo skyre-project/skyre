@@ -1,6 +1,7 @@
 // VATS: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VATS.h
 #include "types/MemoryManager.h"
+#include "types/NiAVObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/VATS.h"
 #include <math.h>
@@ -118,14 +119,6 @@ struct Struct_140806db0_newRef {
     int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140806db0_newRef) == 0x2C, "Struct_140806db0_newRef layout");
-}
-namespace {
-// Struct_140806db0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140806db0_oldRef {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefBase[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140806db0_oldRef) == 0x28, "Struct_140806db0_oldRef layout");
 }
 namespace {
 // Struct_140806db0_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -803,18 +796,6 @@ __forceinline float dist(const float* a, const float* b) {
 }
 }
 struct ShadowSceneNode;
-// Opaque_140808ca0_body: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140808ca0_body;
-namespace {
-// Struct_140808ca0_bodyOrigin: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140808ca0_bodyOrigin {
-    unsigned char _pad_0[0xE4];
-    float positionX;                        // E4  src: GUESS (medium)
-    float positionY;                        // E8  src: GUESS (medium)
-    float positionZ;                        // EC  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140808ca0_bodyOrigin) == 0xF0, "Struct_140808ca0_bodyOrigin layout");
-}
 extern "C" __m128 sincosf_a8050(float);  // 1415a8050
 extern "C" float DAT_1420b9550;
 extern "C" float DAT_1420b9568;
@@ -827,18 +808,6 @@ extern "C" float DAT_1420b9538;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" float Actor_GetHeight(Actor*);  // 140685a30
 extern "C" float ShadowSceneNode_GetViewLuminanceAtPoint(void*, float*, int*, int*, int*, float*, void*);  // 14150fae0
-namespace {
-// Struct_1408091c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408091c0_obj {
-    unsigned char _pad_0[0x64];
-    unsigned int unk64;  // 64
-    unsigned char _pad_68[0x10];
-    float duration;  // 78  src: GUESS (low)
-    unsigned char _pad_7C[0x4];
-};
-static_assert(sizeof(Struct_1408091c0_obj) == 0x80, "Struct_1408091c0_obj layout");
-}
-
 // sub_1408066d0  name: VATS::InitPlayerDeath  // src: FO4_PDB (?InitPlayerDeath@VATS@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 15.3, gap 3.4)
 // Conditionally refreshes a cached float global, allocates and links a 0xB8-byte record into a BSTArray at self+8, then tail-calls sub_140805d50(self, 4).
 long long VATS::InitPlayerDeath() {
@@ -956,7 +925,7 @@ long long VATS::RemoveAttachedEntriesForRef(TESObjectREFR* ref /* src: GUESS (me
         unsigned int handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) handle to refresh the cached ref
         Struct_140806db0_newRef* newRef = 0;  // src: GUESS (medium) result of the smart-pointer lookup
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&newRef);
-        Struct_140806db0_oldRef* oldRef = (Struct_140806db0_oldRef*)*(char**)&this->target;  // src: GUESS (medium) previous cached ref
+        Actor* oldRef = this->target;  // src: GUESS (medium) previous cached ref
         Struct_140806db0_curRef* curRef = (Struct_140806db0_curRef*)newRef;  // src: GUESS (medium) ref to store back into +0x98
         if ((char*)oldRef != (char*)curRef) {
             if (newRef) {
@@ -965,7 +934,7 @@ long long VATS::RemoveAttachedEntriesForRef(TESObjectREFR* ref /* src: GUESS (me
             }
             *(char**)&this->target = (char*)curRef;
             if (oldRef) {
-                NiRefObject* oldRefCtl = (NiRefObject*)&oldRef->handleRefBase;  // src: GUESS (medium) control block of old ref
+                NiRefObject* oldRefCtl = (NiRefObject*)&static_cast<BSHandleRefObject&>(*oldRef);  // src: GUESS (medium) control block of old ref
                 if ((_InterlockedDecrement((volatile long*)&oldRefCtl->_refCount) & 0x3ff) == 0)
                     oldRefCtl->DeleteThis();
                 curRef = (Struct_140806db0_curRef*)newRef;
@@ -1041,7 +1010,7 @@ float* VATS::GetTargetPos(float* out /* src: GUESS (medium) */) {
     VATS* self /* src: GUESS (high) */ = (VATS*)this;
     char buf[16];  // src: GUESS (medium) scratch passed to sub_140319f60
     float defaultX = NiPoint3_ZERO;  // src: GUESS (medium) default x component
-    BGSCameraShot* owner = (BGSCameraShot*)self->cameraShot;  // src: GUESS (medium) pointer at +0x30
+    BGSCameraShot* owner = self->cameraShot;  // src: GUESS (medium) pointer at +0x30
     out[0] = NiPoint3_ZERO;
     out[1] = g_HighProcessData_ctor_float;
     out[2] = g_HighProcessData_ctor_float_2;
@@ -1051,7 +1020,7 @@ float* VATS::GetTargetPos(float* out /* src: GUESS (medium) */) {
         x = vec->unk00;
         int yBits = *(int*)&vec->unk04;  // src: GUESS (low) y component bits
         int zBits = *(int*)&vec->unk08;  // src: GUESS (low) z component bits
-        *(float*)out = x;
+        *out = x;
         *(int*)&((clib::NiPoint3*)out)->z = zBits;
         *(int*)&((clib::NiPoint3*)out)->y = yBits;
     }
@@ -1169,7 +1138,7 @@ void VATS::UpdateCurrentCameraAction(int* event /* src: GUESS (medium) */) {
     if ((unsigned)*entry > 2u) goto high;
 
     if (eVATSCameraAction) goto done;
-    if ((unsigned)((((Actor*)this->attacker)->actorState1.lifeState >> 0x1c) - 1) > 1) goto L13;
+    if ((unsigned)((this->attacker->actorState1.lifeState >> 0x1c) - 1) > 1) goto L13;
     if (!target) goto done;
     if (((Actor*)target)->IsDead(false)) goto L13;  // class: GUESS (confidence: medium) (read, not recorded)
     state = eVATSCameraAction;
@@ -1249,9 +1218,9 @@ done:;
 void VATS::UpdateVATSLight(Actor* ref) {
     SKD_FN(140808ca0);
     if ((ref->formType) != 0x3e) return;
-    Opaque_140808ca0_body* body = (Opaque_140808ca0_body*)(char*)ref->Get3D2();
+    NiAVObject* body = ref->Get3D2();
     if (body == 0 || this->VATSLight == nullptr || ref->currentProcess == nullptr) return;
-    Struct_140808ca0_bodyOrigin* bodyOrigin = (Struct_140808ca0_bodyOrigin*)(char*)ref->Get3D2();  // src: GUESS (low)
+    NiAVObject* bodyOrigin = ref->Get3D2();  // src: GUESS (low)
     Actor* target = this->attacker;  // src: GUESS (medium)
     float dirX = target->data.location.x - ref->data.location.x;  // src: GUESS (medium)
     float dirY = target->data.location.y - ref->data.location.y;  // src: GUESS (medium)
@@ -1274,9 +1243,9 @@ void VATS::UpdateVATSLight(Actor* ref) {
     float paramK2 = fVatsLightColorB_VATS;  // src: GUESS (low)
     float paramK3 = fVatsLightColorG_VATS;  // src: GUESS (low)
     float paramK4 = fVatsLightColorR_VATS;  // src: GUESS (low)
-    float targetX = (cosA * dirX - sinA * dirY) * offsetScale + bodyOrigin->positionX;  // src: GUESS (medium)
-    float targetY = (cosA * dirY + sinA * dirX) * offsetScale + bodyOrigin->positionY;  // src: GUESS (medium)
-    float targetZ = offsetScale * dirZ + bodyOrigin->positionZ + fVATSLightElevation_VATS;  // src: GUESS (medium)
+    float targetX = (cosA * dirX - sinA * dirY) * offsetScale + bodyOrigin->worldBound.center.x;  // src: GUESS (medium)
+    float targetY = (cosA * dirY + sinA * dirX) * offsetScale + bodyOrigin->worldBound.center.y;  // src: GUESS (medium)
+    float targetZ = offsetScale * dirZ + bodyOrigin->worldBound.center.z + fVATSLightElevation_VATS;  // src: GUESS (medium)
     int hitIdx0 = 0;  // src: GUESS (low)
     int hitIdx1 = 0;  // src: GUESS (low)
     int hitIdx2 = 0;  // src: GUESS (low)
@@ -1286,18 +1255,18 @@ void VATS::UpdateVATSLight(Actor* ref) {
     rayFrom[1] = ref->data.location.y;
     rayFrom[2] = bodyHeight + ref->data.location.z;
     PointCopy rayTo = target->data.location;  // src: GUESS (high)
-    float clearance = ShadowSceneNode_GetViewLuminanceAtPoint(g_pMainShadowSceneNode, rayFrom, &hitIdx2, &hitIdx1, &hitIdx0, &rayTo.x, *(void**)&((BSLight*)(*(char**)&this->VATSLight))->light);  // src: GUESS (medium)
+    float clearance = ShadowSceneNode_GetViewLuminanceAtPoint(g_pMainShadowSceneNode, rayFrom, &hitIdx2, &hitIdx1, &hitIdx0, &rayTo.x, *(void**)&this->VATSLight->light);  // src: GUESS (medium)
     float factor = 1.0f - (clearance * 100.0f - fVATSLightLevelMin_VATS) / (fVATSLightLevelMax_VATS - fVATSLightLevelMin_VATS);  // src: GUESS (medium)
     if (factor <= 0.0f) factor = 0.0f;
     if (1.0f <= factor) factor = 1.0f;
     float scaledParam0 = paramK2 * factor;  // src: GUESS (low)
     float scaledParam1 = paramK3 * factor;  // src: GUESS (low)
     float scaledParam2 = paramK4 * factor;  // src: GUESS (low)
-    Struct_140808ca0_bodyOrigin* bodyOrigin2 = (Struct_140808ca0_bodyOrigin*)(char*)ref->Get3D2();  // src: GUESS (low)
-    float errX = targetY - bodyOrigin2->positionY;  // src: GUESS (low)
-    float errY = targetX - bodyOrigin2->positionX;  // src: GUESS (low)
-    float errZ = targetZ - bodyOrigin2->positionZ;  // src: GUESS (low)
-    NiLight* agentRec = (NiLight*)(*(char**)&((BSLight*)(*(char**)&this->VATSLight))->light);  // src: GUESS (medium)
+    NiAVObject* bodyOrigin2 = ref->Get3D2();  // src: GUESS (low)
+    float errX = targetY - bodyOrigin2->worldBound.center.y;  // src: GUESS (low)
+    float errY = targetX - bodyOrigin2->worldBound.center.x;  // src: GUESS (low)
+    float errZ = targetZ - bodyOrigin2->worldBound.center.z;  // src: GUESS (low)
+    NiLight* agentRec = (NiLight*)(*(char**)&this->VATSLight->light);  // src: GUESS (medium)
     agentRec->world.translate.x = targetX;
     agentRec->world.translate.y = targetY;
     agentRec->world.translate.z = targetZ;
@@ -1305,11 +1274,11 @@ void VATS::UpdateVATSLight(Actor* ref) {
     agentRec->radius.x = targetDist + targetDist;
     agentRec->radius.y = 0.0f;
     *(int*)&agentRec->radius.z = 0;
-    agentRec = (NiLight*)(*(char**)&((BSLight*)(*(char**)&this->VATSLight))->light);
+    agentRec = (NiLight*)(*(char**)&this->VATSLight->light);
     agentRec->diffuse.red = scaledParam2;
     agentRec->diffuse.green = scaledParam1;
     agentRec->diffuse.blue = scaledParam0;
-    agentRec = (NiLight*)(*(char**)&((BSLight*)(*(char**)&this->VATSLight))->light);
+    agentRec = (NiLight*)(*(char**)&this->VATSLight->light);
     agentRec->flags &= 0xfffffffe;
 }
 
@@ -1321,8 +1290,8 @@ struct CameraShotQueueNode_1408091c0 {
 };
 
 // the shot starts in first person when bit 3 of its flags word is set
-bool StartsInFirstPerson_1408091c0(Struct_1408091c0_obj* shot) {
-    return (shot->unk64 >> 3) & 1;
+bool StartsInFirstPerson_1408091c0(BGSCameraShot* shot) {
+    return (shot->data.flags >> 3) & 1;
 }
 }
 
@@ -1342,9 +1311,9 @@ char VATS::UseNextCamera() {
             }
             cameraShot = following->item;
             // keep the running maximum of the per-entry float
-            if (cameraShot && ((Struct_1408091c0_obj*)cameraShot)->duration > cameraTime)
-                cameraTime = ((Struct_1408091c0_obj*)cameraShot)->duration;
-            if (cameraShot && StartsInFirstPerson_1408091c0((Struct_1408091c0_obj*)cameraShot))
+            if (cameraShot && cameraShot->data.minTime > cameraTime)
+                cameraTime = cameraShot->data.minTime;
+            if (cameraShot && StartsInFirstPerson_1408091c0(cameraShot))
                 PlayerCamera_pInstance->ForceFirstPerson();
             return 1;
         }

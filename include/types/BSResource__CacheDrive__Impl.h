@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct BSResource__CacheDrive__Task;
 struct BSResource__CacheDrive__Impl;
 
 struct BSResource__CacheDrive__Impl_vtbl {
@@ -39,7 +40,7 @@ struct BSResource__CacheDrive__Impl {
     unsigned char _pad_54[0x4];
     void* owner;                              // 58  // src: FO4_PDB +0x58 (old: unk58)
     void* exitSema;                           // 60  // src: FO4_PDB (confidence: high) Impl::ExitSema (sits between owner and task in a run of members that all agree)
-    void* task;                               // 68  // src: FO4_PDB +0x68 (old: unk68)
+    BSResource__CacheDrive__Task* task;       // 68  // src: FO4_PDB +0x68 (old: unk68)  // type src: FO4_PDB
     uint32_t state;                           // 70  std::uint32_t  // src: FO4_PDB +0x70 (old: unk70)
     uint32_t initialTargetPriority;           // 74  std::uint32_t  // src: FO4_PDB +0x74 (old: unk74)
     uint32_t currentPriority;                 // 78  std::uint32_t  // src: FO4_PDB +0x78 (old: unk78)

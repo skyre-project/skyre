@@ -23,40 +23,7 @@ struct Struct_141620590_content {
 };
 static_assert(sizeof(Struct_141620590_content) == 0x170, "Struct_141620590_content layout");
 
-// Struct_141620590_row: LoadOrderEntry with the members this function sets; src: SHAPE (unk<offset>)
 // field names: those of LoadOrderEntry at the same offsets
-struct Struct_141620590_row {
-    const void* vtbl;  // 00
-    unsigned char _pad_8[0x4];
-    float left;                        // 0C  left  src: GUESS (low) (field of LoadOrderEntry_CC)
-    float top;                        // 10  top  src: GUESS (low) (field of LoadOrderEntry_CC)
-    float right;                        // 14  right  src: GUESS (low) (field of LoadOrderEntry_CC)
-    float bottom;                        // 18  bottom  src: GUESS (low) (field of LoadOrderEntry_CC)
-    unsigned char _pad_1C[0x34];
-    int kind;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-    UI_Text3* title;                    // 58  the title  src: GUESS (medium)
-    UI_Text3* sizeText;                    // 60  the size  src: GUESS (medium)
-    unsigned char _pad_68[0x8];
-    UI_Text3* descriptionText;                    // 70  the description  src: GUESS (medium)
-    UI_image* icon;                    // 78  the icon  src: GUESS (low)
-    unsigned char _pad_80[0x8];
-    void* statusIcon;                        // 88  src: GUESS (medium)
-    UI_image* highlight;                    // 90  the highlight frame  src: GUESS (low)
-    bool isHighlighted;                         // 98  src: GUESS (low)
-    unsigned char _pad_99[0x7];
-    Struct_141620590_content* content;    // A0  src: GUESS (medium)
-    bool hasBuiltinIcon;                         // A8  src: GUESS (low)
-    unsigned char _pad_A9[0x7];
-    void* highlightTexture;                        // B0  src: GUESS (medium)
-    void* unkB8;                        // B8
-    void* unkC0;                        // C0
-    void* unkC8;                        // C8
-    void* unkD0;                        // D0
-    bool unkD8;                         // D8
-    unsigned char _pad_D9[0x7];
-};
-static_assert(sizeof(Struct_141620590_row) == 0xE0, "Struct_141620590_row layout");
 
 // The menu's pictures; src: GUESS (confidence: medium)
 enum { kPicture_Icon = 1,
@@ -98,32 +65,32 @@ void LoadOrderEntry_CC::MoveCenterTo(float x /* src: GUESS (high) */, float y /*
 // creation of size 0, the title, the size text and the description, a highlight frame and the icon.
 void* LoadOrderEntry_CC::Construct_141620590(void* box /* src: GUESS (high) */) {
     SKD_FN(141620590);
-    Struct_141620590_row* row /* src: GUESS (high) */ = (Struct_141620590_row*)this;
+    LoadOrderEntry_CC* row /* src: GUESS (high) */ = this;
     const float rect[4] = {0.0f, 0.0f, 1.0f, 1.0f};
     UI_element_ctor_e7a50((UI_element*)row, (UI_element*)box, 0, rect);
     row->highlightTexture = nullptr;
-    row->unkB8 = nullptr;
-    row->unkC0 = nullptr;
-    row->unkC8 = nullptr;
-    row->unkD0 = nullptr;
-    row->kind = kKind_3;
+    row->unkB8 = (uint64_t)nullptr;
+    row->unkC0 = (uint64_t)nullptr;
+    row->unkC8 = (uint64_t)nullptr;
+    row->unkD0 = (uint64_t)nullptr;
+    row->hitKind = kKind_3;
     row->statusIcon = nullptr;
     row->isHighlighted = false;
     row->unkD8 = false;
     row->content = nullptr;
-    row->hasBuiltinIcon = false;
-    row->vtbl = vtbl_141b5b908;
+    row->ownsContent = false;
+    (*(const void **)row) = vtbl_141b5b908;
     LoadOrderEntry_MakeTexts(row);
 
     void* room = game::Allocate(sizeof(Struct_141620590_content));
-    row->content = room ? MarketplaceContent_ctor_bdf90(room) : nullptr;
-    row->content->byteSize = 0;
-    row->content->isInstalled = true;
+    row->content = (Struct_1415fff20 *)(room ? MarketplaceContent_ctor_bdf90(room) : nullptr);
+    ((Struct_141620590_content *)row->content)->byteSize = 0;
+    ((Struct_141620590_content *)row->content)->isInstalled = true;
     row->isHighlighted = false;
 
     msvc::String sizeText;
     InitEmpty(&sizeText);
-    const unsigned int bytes = (unsigned int)row->content->byteSize;
+    const unsigned int bytes = (unsigned int)((Struct_141620590_content *)row->content)->byteSize;
     const float size = (float)bytes;
     MemoryStats_FormatSize(&sizeText, size * (1.0f / 1024.0f), size * (1.0f / 1048576.0f), size * (1.0f / 1073741824.0f),
                            (double)bytes * (1.0 / 1099511627776.0), bytes);
@@ -131,7 +98,7 @@ void* LoadOrderEntry_CC::Construct_141620590(void* box /* src: GUESS (high) */) 
     row->top = 0.0f;
     row->right = 1855.0f;
     row->bottom = 260.0f;
-    UIComponent_SetLabelText(row->title, (const char*)StringInternMap_GetOrInsert("CREATION CLUB CONTENT"));
+    UIComponent_SetLabelText(row->titleText, (const char*)StringInternMap_GetOrInsert("CREATION CLUB CONTENT"));
     UI_Text_SetText(row->sizeText, &sizeText);
 
     msvc::String description;
@@ -145,24 +112,24 @@ void* LoadOrderEntry_CC::Construct_141620590(void* box /* src: GUESS (high) */) 
     ui::ShowPlain(row->descriptionText);
 
     UI_image* highlight = ui::NewImage((UI_element*)row);
-    row->highlight = highlight;
+    row->highlightImage = highlight;
     ui::SetPicture(highlight, ui::FindPicture(kPicture_Highlight));
-    row->highlight->isFrame = 1;  // drawn in nine parts
-    row->highlight->leftBorderInPicture = 0.3f;
-    row->highlight->topBorderInPicture = 0.3f;
-    row->highlight->rightBorderInPicture = 0.3f;
-    row->highlight->bottomBorderInPicture = 0.3f;
-    row->highlight->leftBorder = 20.0f;
-    row->highlight->topBorder = 20.0f;
-    row->highlight->rightBorder = 20.0f;
-    row->highlight->bottomBorder = 20.0f;
-    ui::SetRect(row->highlight, 0.0f, 0.0f, 1855.0f, 260.0f);
+    row->highlightImage->isFrame = 1;  // drawn in nine parts
+    row->highlightImage->leftBorderInPicture = 0.3f;
+    row->highlightImage->topBorderInPicture = 0.3f;
+    row->highlightImage->rightBorderInPicture = 0.3f;
+    row->highlightImage->bottomBorderInPicture = 0.3f;
+    row->highlightImage->leftBorder = 20.0f;
+    row->highlightImage->topBorder = 20.0f;
+    row->highlightImage->rightBorder = 20.0f;
+    row->highlightImage->bottomBorder = 20.0f;
+    ui::SetRect(row->highlightImage, 0.0f, 0.0f, 1855.0f, 260.0f);
 
     UI_image* icon = ui::NewImage((UI_element*)row);
-    row->icon = icon;
+    row->previewImage = icon;
     ui::SetPicture(icon, ui::FindPicture(kPicture_Icon));
-    ui::SetRect(row->icon, 5.0f, 0.0f, 629.0f, 260.0f);
-    row->icon->alpha = 0.5f;
+    ui::SetRect(row->previewImage, 5.0f, 0.0f, 629.0f, 260.0f);
+    row->previewImage->alpha = 0.5f;
 
     description.Tidy();
     sizeText.Tidy();

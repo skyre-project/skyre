@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSWin32TaskletData.h"
 
+struct BSActorPathingMessageQueue;
 struct BSWin32TaskletData;
 struct PathingTaskData;
 
@@ -37,13 +38,13 @@ struct PathingTaskData : public BSWin32TaskletData {
 
     uint32_t _refCount;                       // 28  std::uint32_t  // src: COMMONLIB +0x28 (old: unk28)
     unsigned char _pad_2C[0x4];
-    void* request;                            // 30  // src: FO4_PDB (confidence: high) PathingTaskData::spRequest (request passed to the path build in Process)
+    BSPathingRequest* request;                // 30  // src: FO4_PDB (confidence: high) PathingTaskData::spRequest (request passed to the path build in Process)  // type src: FO4_PDB
     void* solution;                           // 38  // src: FO4_PDB (confidence: high) PathingTaskData::spSolution (solution created and filled in Process)
     void* unk40;                              // 40
     uint64_t rayCastLock;                     // 48  std::uint64_t  // src: FO4_PDB (confidence: high) PathingTaskData::RayCastLock (old: unk48)
     clib::BSTArray<void> rayCastRequests;     // 50  BSTArray<void>  // src: FO4_PDB (confidence: high) PathingTaskData::RayCastRequests (queried locations searched by the ray cast path getters)
     clib::BSTArray<void> rayCastPaths;        // 68  BSTArray<void>  // src: FO4_PDB (confidence: high) PathingTaskData::RayCastPaths (result entries added in step with the requests)
-    void* messageQueue;                       // 80  // src: FO4_PDB (confidence: high) PathingTaskData::spMessageQueue (queue the result message is pushed to)
+    BSActorPathingMessageQueue* messageQueue;  // 80  // src: FO4_PDB (confidence: high) PathingTaskData::spMessageQueue (queue the result message is pushed to)  // type src: FO4_PDB
     uint8_t waitingForRayCasts;               // 88  std::uint8_t  // src: FO4_PDB (confidence: high) PathingTaskData::bWaitingForRayCasts (set when a ray cast is queued by the path getters)
     uint8_t waitingForHavokPath;              // 89  std::uint8_t  // src: FO4_PDB (confidence: medium) PathingTaskData::bWaitingForHavokPath (second waiting flag tested with the ray cast flag in Process)
     unsigned char _pad_8A[0x6];

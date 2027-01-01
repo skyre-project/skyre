@@ -2,6 +2,7 @@
 // Layout: types/BGSDecalManager.h
 #include "mem_context.h"
 #include "types/BGSDecalManager.h"
+#include "types/TESBoundObject.h"
 #include "engine_views.h"
 #include "ref_handle.h"
 #include "polymorphic_object.h"
@@ -41,16 +42,6 @@
 #include "types/MemoryManager.h"
 #include "types/BGSLoadGameBuffer.h"
 
-namespace {
-// Struct_1401ff9d0_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1401ff9d0_p {
-    unsigned char _pad_0[0x30];
-    void** parent;  // 30  src: GUESS (low) (field of BGSDecalNode)
-    unsigned char _pad_38[0x100];
-    int decalCount;  // 138  src: GUESS (medium)
-};
-}
-
 // Opaque_1401ff090_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401ff090_entry;
 struct IAllocatorFunctor;
@@ -64,16 +55,6 @@ struct AllocFunctorLocal {
 }
 // Opaque_1401ff700_pt: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401ff700_pt;
-namespace {
-// Struct_1401ff700_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ff700_node {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x138];
-    char isSkinned;  // 140  src: GUESS (low) (field of BGSDecalNode)
-    unsigned char _pad_141[0x7];
-};
-static_assert(sizeof(Struct_1401ff700_node) == 0x148, "Struct_1401ff700_node layout");
-}
 extern "C" char DAT_1421a3e10[];
 struct BGSDecalNode;
 typedef void (*VFv)(void*);
@@ -204,16 +185,6 @@ struct Struct_1401ffdf0_entry {
 };
 static_assert(sizeof(Struct_1401ffdf0_entry) == 0x58, "Struct_1401ffdf0_entry layout");
 }
-namespace {
-// Struct_1401ffdf0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ffdf0_slot {
-    void* entryArray;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401ffdf0_slot) == 0x18, "Struct_1401ffdf0_slot layout");
-}
 extern "C" char DAT_143331f40[];
 extern "C" void BSGraphics_Renderer_Lock(void* renderer /* src: GUESS (medium) */);  // 141009cf0
 extern "C" void BSGraphics_Renderer_Unlock(void* renderer /* src: GUESS (medium) */);  // 141009d10
@@ -340,14 +311,6 @@ struct SmartPtr {
 };
 }
 
-namespace {
-// Struct_140200340_data_objectReference: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140200340_data_objectReference {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140200340_data_objectReference) == 0x1B, "Struct_140200340_data_objectReference layout");
-}
 extern "C" void BGSDecalManager_RemoveAllDecals(void* self, bool keepLive);  // 1401ff9d0
 extern "C" void DecalCaster_DestroyInstances();  // 14105e2c0
 extern "C" long long sub_1402021e0(void* p);
@@ -533,7 +496,7 @@ bool BGSDecalManager::IsValidDecalImpact(TESObjectREFR* self) {
     SKD_FN(140200340);
     bool isWater = self->IsWater();  // src: GUESS (high) (vslot 0x2a is IsWater)
     if (isWater == 0) {
-        char ownerFormType = ((Struct_140200340_data_objectReference*)self->data.objectReference)->formType;  // src: GUESS (medium) (byte 0x1a of owner form is formType)
+        char ownerFormType = self->data.objectReference->formType;  // src: GUESS (medium) (byte 0x1a of owner form is formType)
         if (ownerFormType == 0x2b || ownerFormType == 0x32) return false;
     }
     return isWater == 0;  // src: GUESS (low)
@@ -575,7 +538,7 @@ BGSDecalNode* BGSDecalManager::FindBGSDecalNode(NiNode* parentNode /* src: GUESS
         do {
             // Stop once a match has been found on an earlier iteration.
             if (prevFound != 0) return (BGSDecalNode*)prevFound;
-            Struct_1401ff700_node* node = (Struct_1401ff700_node*)((void***)*(void**)&parentNode->children.data)[idx];  // src: GUESS (high) child at current index
+            BGSDecalNode* node = (BGSDecalNode*)((void***)*(void**)&parentNode->children.data)[idx];  // src: GUESS (high) child at current index
             found = prevFound;
             if (node != 0) {
                 Opaque_1401ff700_pt* pt = (Opaque_1401ff700_pt*)((NiObject*)node)->GetRTTI();  // src: GUESS (medium) RTTI pointer from vtbl[2]; class: RECORDED (receiver seen in the original game)
@@ -638,10 +601,10 @@ void BGSDecalManager::RemoveAllDecals(bool keepLive /* src: GUESS (medium) */) {
             BGSDecalNode* n /* src: GUESS (medium) */ = (BGSDecalNode*)*it.p;
             if (!n) goto next;
             if (n->parent) {
-                BGSDecalNode_RemoveTempDecals((BGSDecalNode*)n, 0);
-                if (((Struct_1401ff9d0_p*)(*it.p))->decalCount != 0) goto next;
+                BGSDecalNode_RemoveTempDecals(n, 0);
+                if (((BGSDecalNode*)(*it.p))->decals.size != 0) goto next;
                 g_pMainShadowSceneNode->RemoveObject((NiNode*)*it.p, true, true);
-                void** r /* src: GUESS (medium) */ = ((Struct_1401ff9d0_p*)(*it.p))->parent;
+                void** r /* src: GUESS (medium) */ = (void **)((BGSDecalNode*)(*it.p))->parent;
                 ((NiNode*)r)->DetachChild2((NiAVObject*)(*it.p));  // retail rdx = the child (DetachChild)
             }
             unsigned idx /* src: GUESS (medium) */ = it.p - pend.data;
@@ -751,8 +714,8 @@ void BGSDecalManager::FlushPendingSimpleDecals() {
                 ++self->validSimpleDecalCount;
         }
     }
-    Struct_1401ffdf0_slot* slot = (Struct_1401ffdf0_slot*)&self->pendingSimpleDecals;  // src: GUESS (medium) // address of the entry array pointer
-    void** entryArray = (void**)slot->entryArray;  // src: GUESS (medium)
+    clib::BSTArray<void>* slot = &self->pendingSimpleDecals;  // src: GUESS (medium) // address of the entry array pointer
+    void** entryArray = (void**)slot->data;  // src: GUESS (medium)
     if (entryArray) {
         unsigned int count = self->pendingSimpleDecals.size;  // src: GUESS (medium)
         if (count) {
@@ -768,7 +731,7 @@ void BGSDecalManager::FlushPendingSimpleDecals() {
             } while (remaining);
         }
         ((void (*)(void* holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)(slot);
-        slot->unk10 = 0;
+        slot->size = 0;
     }
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
 }

@@ -42,15 +42,6 @@ struct LockGuard {
 };
 }
 namespace {
-// Struct_141212790_arr: growable pointer array header (data, size at +8, grow state at +0x10); src: SHAPE (docs/naming.md)
-struct Struct_141212790_arr {
-    void** entries;                       // 00  src: GUESS (medium)
-    unsigned capacity;                     // 08  src: GUESS (medium)
-    unsigned _pad_0C;
-    unsigned size;  // 10  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_141212860_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141212860_obj {
     long refCount;  // 00  src: GUESS (medium)
@@ -73,13 +64,13 @@ char MovementNavmeshBoundsManager::AddOperation(void* item__p) {
     Struct_141212790_item* item /* src: GUESS (medium) */ = (Struct_141212790_item*)item__p;
     LockGuard guard;  // RAII release of the lock taken below  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor(&guard.p, &this->lock);
-    Struct_141212790_arr* arr = (Struct_141212790_arr*)&this->buildObstacleQueries;  // src: GUESS (medium) array header base
+    clib::BSTArray<void>* arr = &this->buildObstacleQueries;  // src: GUESS (medium) array header base
     FunctorObj functor;  // allocator functor over arr (src: GUESS (low))
     functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.arr = arr;
     unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &functor, arr->capacity, 8);  // src: GUESS (medium) slot index, 0xFFFFFFFF = failed
     if (idx != 0xFFFFFFFFu) {
-        void** data = arr->entries;  // src: GUESS (medium) element storage
+        void** data = (void **)arr->data;  // src: GUESS (medium) element storage
         data[idx] = item->ptr;
         if (item->ptr)
             _InterlockedIncrement((volatile long*)item->ptr);  // AddRef

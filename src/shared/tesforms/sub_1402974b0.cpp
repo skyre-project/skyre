@@ -1,25 +1,10 @@
 // name: RefMatchDispatch  // src: GUESS (confidence: low) (type/name key check, then gated vfunc call on held ref)
 #include "types/NiRefObject.h"
+#include "types/TESBoundObject.h"
+#include "types/InventoryEntryData.h"
 #include <intrin.h>
 // Matches ref against key's type/name key, runs the gated vfunc dispatch on a held ref, releases it.
 #include <windows.h>
-
-namespace {
-// Struct_1402974b0_ref_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402974b0_ref::unk00; class not known)
-struct Struct_1402974b0_ref_unk00 {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_1402974b0_ref_unk00) == 0x1B, "Struct_1402974b0_ref_unk00 layout");
-}
-
-namespace {
-// Struct_1402974b0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402974b0_ref {
-    Struct_1402974b0_ref_unk00* object;  // 00  src: GUESS (low) (field of InventoryEntryData)
-};
-static_assert(sizeof(Struct_1402974b0_ref) == 0x8, "Struct_1402974b0_ref layout");
-}
 
 namespace {
 // Struct_1402974b0_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -54,12 +39,12 @@ struct RefHold {
 };
 }
 
-extern "C" bool sub_1402974b0(Struct_1402974b0_ref* ref /* src: GUESS (medium) */, Struct_1402974b0_key* key /* src: GUESS (medium) */) {
+extern "C" bool sub_1402974b0(InventoryEntryData* ref /* src: GUESS (medium) */, Struct_1402974b0_key* key /* src: GUESS (medium) */) {
     char* keyRef = (char*)key->keyRef;  // src: GUESS (medium) (cached ref in key record)
     if (keyRef) {
         if ((char*)ref->object != keyRef)
             return 0;
-    } else if ((unsigned)ref->object->unk1A != key->formType) {
+    } else if ((unsigned)ref->object->formType != key->formType) {
         return 0;
     }
     if (!InventoryEntryData_GetCountDelta(ref))

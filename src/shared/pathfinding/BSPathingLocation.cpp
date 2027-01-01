@@ -127,14 +127,6 @@ static_assert(sizeof(Struct_1411b6900_self) == 0x30, "Struct_1411b6900_self layo
 struct FindTriangleForLocationFilterCheckDeltaZ;
 struct BSPathingLocation;
 namespace {
-// Struct_1411b6950_oldHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b6950_oldHandle {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411b6950_oldHandle) == 0xC, "Struct_1411b6950_oldHandle layout");
-}
-namespace {
 // Struct_1411b6950_context: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6950_context {
     unsigned char _pad_0[0x10];
@@ -359,18 +351,13 @@ extern "C" int crt_sprintf_s_18990(char* buffer, size_t size, const char* format
 // 140118990: sprintf_s
 namespace {
 
-// Struct_1411b7d90_navmeshInfo: the start of a BSNavmeshInfo; src: COMMONLIB (BSNavmeshInfo::navMeshID)
-struct Struct_1411b7d90_navmeshInfo {
-    unsigned int navMeshID;  // 00
-};
-static_assert(sizeof(Struct_1411b7d90_navmeshInfo) == 4, "BSNavmeshInfo start");
 
 constexpr size_t kNameSize = 0x104;
 constexpr unsigned int kMaxListed = 20;
 constexpr unsigned short kNoTriangle = 0xFFFF;
 
 __forceinline void PrintId(char (&name)[kNameSize], const BSNavmeshInfo* navmesh) {
-    crt_sprintf_s_18990(name, kNameSize, "%08x", ((const Struct_1411b7d90_navmeshInfo*)navmesh)->navMeshID);
+    crt_sprintf_s_18990(name, kNameSize, "%08x", navmesh->navMeshID);
 }
 
 }
@@ -613,13 +600,13 @@ unsigned* BSPathingLocation::Construct_1411b6950(unsigned* point /* src: GUESS (
                 (*(long long*)&record->navMesh) = context->navMeshInfo;
                 (*(long long*)&record->navMeshes) = 0;
                 long long* newHandle = (long long*)context->pathingCell;  // src: GUESS (medium) new refcounted handle
-                Struct_1411b6950_oldHandle* oldHandle = (Struct_1411b6950_oldHandle*)*(long long**)&(*(long long*)&record->pathingCell);  // src: GUESS (medium) previously held handle
+                BSPathingCell* oldHandle = (BSPathingCell*)*(long long**)&(*(long long*)&record->pathingCell);  // src: GUESS (medium) previously held handle
                 if (newHandle != (long long*)oldHandle) {
                     if (newHandle != 0)
                         _InterlockedExchangeAdd((long*)&((BSPathingCell*)newHandle)->_refCount, 1);
                     *(long long**)&(*(long long*)&record->pathingCell) = newHandle;
                     if (oldHandle != 0) {
-                        int refBefore = _InterlockedExchangeAdd((long*)&oldHandle->refCount, -1);  // src: GUESS (medium) release old handle
+                        int refBefore = _InterlockedExchangeAdd((long*)&oldHandle->_refCount, -1);  // src: GUESS (medium) release old handle
                         if (refBefore == 1)
                             ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
                     }
@@ -765,7 +752,7 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
                             }
                         } else {
                             // close enough: take it immediately
-                            loc->navMesh = itemAt(loc, i);
+                            loc->navMesh = (BSNavmeshInfo*)itemAt(loc, i);
                             loc->navMeshes = 0;
                             *id = triId;
                             *flags |= 1;
@@ -779,7 +766,7 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
             if (result)
                 return result;
             if (bestIdx != 0xFFFFFFFFu) {
-                loc->navMesh = itemAt(loc, bestIdx);
+                loc->navMesh = (BSNavmeshInfo*)itemAt(loc, bestIdx);
                 loc->navMeshes = 0;
                 *id = bestId;
                 *flags = (*flags & 0xFE) | 1;
@@ -811,7 +798,7 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
             BSNavmeshBounds_ctor(bounds);
             if (BSNavmeshInfo_GetBounds(item, bounds) && BSNavmeshBounds_IsPointInBounds(bounds, loc)) {
                 Struct_1411b8000* containing = (Struct_1411b8000*)itemAt(loc, i);  // src: GUESS (medium)
-                loc->navMesh = containing;
+                loc->navMesh = (BSNavmeshInfo*)containing;
                 loc->navMeshes = 0;
                 BSNavmesh* containingRef = 0;  // src: GUESS (medium)
                 if (((bool (*)(char* self, char** out))BSNavmeshInfo_GetNavMesh)((char*)containing, (char**)&containingRef))
@@ -858,13 +845,13 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
         // nothing within range: use the locked candidate if any
         if (lockedIdx == 0xFFFFFFFFu)
             return result;
-        loc->navMesh = ((char**)holder->data)[lockedIdx];
+        loc->navMesh = (BSNavmeshInfo*)((char**)holder->data)[lockedIdx];
         loc->navMeshes = 0;
         unsigned char s = (unsigned char)BSPathingLocation_AreAllMeshesReachable(loc) | (*flags & 0xFE);  // src: GUESS (medium)
         *flags = s;
         return s & 1;
     }
-    loc->navMesh = ((char**)holder->data)[nearestIdx];
+    loc->navMesh = (BSNavmeshInfo*)((char**)holder->data)[nearestIdx];
     loc->navMeshes = 0;
     *id = 0xFFFF;
     *flags = (*flags & 0xFE) | 1;
@@ -1054,7 +1041,7 @@ char BSPathingLocation::ResolveNavMeshInfoOnly() {
 
     char result;  // src: GUESS (medium)
     if (count == 1) {
-        self->navMesh = arr.alloc.data[0];
+        self->navMesh = (BSNavmeshInfo*)arr.alloc.data[0];
         self->navMeshes = nullptr;
         self->flags = (self->flags & 0xFE) | 1;
         result = 1;
@@ -1075,7 +1062,7 @@ bool BSPathingLocation::QValid() {
     bool result = true;  // src: GUESS (medium)
     // Flag bit 0x2 at +0x2A short-circuits; otherwise the child decides.
     if ((self->flags & 2) == 0) {
-        BSPathingCell* /* src: FO4_PDB */ child = (BSPathingCell*)self->pathingCell;  // src: GUESS (medium)
+        BSPathingCell* /* src: FO4_PDB */ child = self->pathingCell;  // src: GUESS (medium)
         if (!child || !child->QValid())
             return false;
     }
@@ -1179,10 +1166,10 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
     BSTPathingFactoryManager_Read(aStream, &this->pathingCell);
 
     // Drop the ref at +0x20 if the handle is no longer valid (vslot 0x38 check).
-    refPtr = (BSPathingCell*)this->pathingCell;
+    refPtr = this->pathingCell;
     if (refPtr) {
         if (!refPtr->QValid()) {
-            oldRef = (BSPathingCell*)this->pathingCell;
+            oldRef = this->pathingCell;
             if (oldRef) {
                 this->pathingCell = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
@@ -1199,7 +1186,7 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
     } else {
         newObj = 0;
     }
-    this->navMesh = newObj;
+    this->navMesh = (BSNavmeshInfo*)newObj;
 
     aStream->DoRead_6(&this->triangle);
     aStream->DoRead_8(&this->flags);
@@ -1217,7 +1204,7 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
     this->navMeshes = (clib::BSTArray<void>*)resolved;
     if (resolved && resolved->count == 1) {
         status = resolved->navMeshes;
-        this->navMesh = *(void**)status;
+        this->navMesh = (BSNavmeshInfo*)*(void**)status;
     LABEL_14:
         this->navMeshes = 0;
         return status;  // src: GUESS (low)
@@ -1237,7 +1224,7 @@ void BSPathingLocation::Write(PathingStreamSaveGame* aStream /* name src: FO4_PD
     if (this->pathingCell) {
         unsigned value = (*(unsigned (**)(void*))(*(char**)this->pathingCell + 0x8))(this->pathingCell);  // src: GUESS (low)
         aStream->DoWrite_4(value);
-        ((BSPathingCell*)this->pathingCell)->Write(aStream);
+        this->pathingCell->Write(aStream);
     } else {
         aStream->DoWrite_4(0);
     }

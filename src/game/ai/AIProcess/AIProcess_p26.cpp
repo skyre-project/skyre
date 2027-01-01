@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 #include "types/Struct_14072a2c0.h"
+#include "types/BGSListForm.h"
 #include "types/BSHandleRefObject.h"
 #include "types/HighProcessData.h"
 #include "types/AIProcess.h"
@@ -18,15 +19,6 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14072a6a0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14072a6a0_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14072a6a0_form) == 0x1B, "Struct_14072a6a0_form layout");
-}
 
 namespace {
 // Struct_14072a6a0_acquireObject: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -65,14 +57,6 @@ static_assert(sizeof(Struct_14072a2c0_entry) == 0x20, "Struct_14072a2c0_entry la
 }
 extern "C" long long ReturnObjectArrayToPool(char* self, char flag);  // 1406bd610
 extern "C" void sub_140703bf0(AIProcess* self);
-namespace {
-// Struct_14072a6a0_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14072a6a0_listHead {
-    void* nextNode;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14072a6a0_listHead) == 0x10, "Struct_14072a6a0_listHead layout");
-}
 struct ScrapArray {
     void* data;
     void* allocator;
@@ -249,12 +233,12 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
     }
 
     bool emptyPass = false;  // src: GUESS (medium) set once the list-empty branch ran
-    Struct_14072a6a0_listHead* listHead = (Struct_14072a6a0_listHead*)&this->objects;  // src: GUESS (medium) head slot of the acquire list
+    clib::BSSimpleList<ObjectstoAcquire *>* listHead = &this->objects;  // src: GUESS (medium) head slot of the acquire list
     AIPackageListNode* listNode = (AIPackageListNode*)this->objects.next;  // src: GUESS (medium) current list node
 
     for (;;) {
         TESPackage* packRef;  // src: GUESS (medium) package-owning reference
-        bool empty = (listNode == nullptr && listHead->nextNode == nullptr);
+        bool empty = (listNode == nullptr && (*(void **)&listHead->item) == nullptr);
         if (empty) {
             emptyPass = true;
             TESObjectCELL* targetCell = curTarget->parentCell;  // src: GUESS (medium) parent cell of target
@@ -270,7 +254,7 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
 
             if (critType == 1) {
                 char* form = PackageTarget_GetTargObject(criteria);  // src: GUESS (medium) criteria form
-                unsigned char formType = ((Struct_14072a6a0_form*)form)->formType;
+                unsigned char formType = ((BGSListForm*)form)->formType;
                 if (formType == 0x5B) {
                     char* cur = (char*)this->targetFormList;  // src: GUESS (low) cached search cursor
                     short idx;  // src: GUESS (low) cursor index
@@ -402,32 +386,32 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
 
         for (;;) {
             listNode = (AIPackageListNode*)this->objects.next;
-            if (!listNode && !listHead->nextNode)
+            if (!listNode && !(*(void **)&listHead->item))
                 break;
 
-            char* nextNode = (char*)listHead->nextNode;  // src: GUESS (medium) next acquire candidate
+            char* nextNode = (char*)(*(void **)&listHead->item);  // src: GUESS (medium) next acquire candidate
             *(char**)&this->acquireObject = nextNode;
             if (nextNode) {
                 AIPackageListNode* listNext = (AIPackageListNode*)this->objects.next;  // src: GUESS (low)
-                Struct_14072a6a0_listHead* cursor = listHead;  // src: GUESS (low)
-                Struct_14072a6a0_listHead* prevCursor = listHead;  // src: GUESS (low)
-                while ((char*)cursor->nextNode != nextNode) {
+                clib::BSSimpleList<ObjectstoAcquire *>* cursor = listHead;  // src: GUESS (low)
+                clib::BSSimpleList<ObjectstoAcquire *>* prevCursor = listHead;  // src: GUESS (low)
+                while ((char*)(*(void **)&cursor->item) != nextNode) {
                     prevCursor = cursor;
-                    cursor = (Struct_14072a6a0_listHead*)cursor->next;
+                    cursor = (clib::BSSimpleList<ObjectstoAcquire *>*)(*(void **)&cursor->next);
                     if (!cursor)
                         goto label_93;
                 }
                 if (cursor != listHead) {
-                    prevCursor->next = cursor->next;
-                    cursor->next = nullptr;
+                    (*(void **)&prevCursor->next) = (*(void **)&cursor->next);
+                    (*(void **)&cursor->next) = nullptr;
                     BSSimpleList_delete_35990((long long*)cursor, 1);  // src: GUESS (low)
                 } else if (listNext) {
                     *(char**)&this->objects.next = (char*)listNext->next;
-                    listHead->nextNode = listNext->item;
+                    (*(void **)&listHead->item) = listNext->item;
                     listNext->next = nullptr;
                     BSSimpleList_delete_35990((long long*)listNext, 1);  // src: GUESS (low)
                 } else {
-                    listHead->nextNode = nullptr;
+                    (*(void **)&listHead->item) = nullptr;
                 }
             }
         label_93:
@@ -435,7 +419,7 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)this->acquireObject, &refOut);
             char* ref = refOut;  // src: GUESS (medium) candidate reference
             if (ref && ((Struct_14072a6a0_acquireObject*)this->acquireObject)->acquireType == 3) {
-                char* nonActorRef = (((Struct_14072a6a0_form*)ref)->formType == 0x3E) ? ref : nullptr;
+                char* nonActorRef = (((BGSListForm*)ref)->formType == 0x3E) ? ref : nullptr;
                 if (!nonActorRef) {
                     TESForm* npc = (TESForm*)TESObjectREFR_GetOwner(ref);  // src: GUESS (medium) owner form
                     if (npc && npc->formType == FormType::kNPC) {

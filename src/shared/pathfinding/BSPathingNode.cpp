@@ -61,23 +61,7 @@ extern "C" void* BSPathingLocation_ctor_b65c0(void* p);
 extern "C" unsigned char sub_1411b6ab0_dummy_unused_guard(void);
 extern "C" MovementMessageActivateDoor* MovementMessageActivateDoor_ctor(MovementMessageActivateDoor* p, void* q);
 struct MovementMessageActivateDoor;
-namespace {
-// Struct_1412040c0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412040c0_newPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412040c0_newPtr) == 0xC, "Struct_1412040c0_newPtr layout");
-}
 extern "C" void BSPathingLocation_SetLocation(void* out, void* src);
-namespace {
-// Struct_1412041b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412041b0_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412041b0_obj) == 0xC, "Struct_1412041b0_obj layout");
-}
 namespace {
 // Struct_1412041b0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412041b0_prev {
@@ -180,7 +164,7 @@ void BSPathingNode::SetActionAtNode(MovementMessage** action /* src: GUESS (medi
 bool BSPathingNode::IsTeleportDoorNode() {
     SKD_FN(141204080);
     BSPathingNode* self /* src: GUESS (medium) */ = this;
-    MovementMessage* target = (MovementMessage*)self->actionAtNode;  // src: GUESS (medium)
+    MovementMessage* target = self->actionAtNode;  // src: GUESS (medium)
     if (!target)
         return false;
     int targetType = ((int (*)(void*))(*(MovementMessage_vtbl**)target)->GetType)(target);  // src: GUESS (low)
@@ -197,14 +181,14 @@ long long BSPathingNode::SetTeleportDoor(Struct_1412040c0* src /* src: GUESS (me
         // vtbl slot 0x50 / 8 = 10 on the source object; a true result means the slot needs copying
         if ((*(unsigned char (**)(void*, void*))(*(char**)src->ptr + 0x50))(src->ptr, temp))
             BSPathingLocation_SetLocation(this, temp);
-        Struct_1412040c0_newPtr* newPtr = (Struct_1412040c0_newPtr*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) freshly allocated refcounted object
+        MovementMessageActivateDoor* newPtr = (MovementMessageActivateDoor*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) freshly allocated refcounted object
         if (newPtr)
-            newPtr = (Struct_1412040c0_newPtr*)MovementMessageActivateDoor_ctor((MovementMessageActivateDoor*)newPtr, src);
+            newPtr = MovementMessageActivateDoor_ctor(newPtr, src);
         MovementMessageActivateDoor* oldPtr = (MovementMessageActivateDoor*)this->actionAtNode;  // src: GUESS (high) previous value of the slot being replaced
         if ((char*)newPtr != (char*)oldPtr) {
             if (newPtr)
-                _InterlockedIncrement((volatile long*)&newPtr->refCount);
-            this->actionAtNode = (MovementMessage*)(MovementMessageActivateDoor*)newPtr;
+                _InterlockedIncrement((volatile long*)&newPtr->_refCount);
+            this->actionAtNode = (MovementMessage*)newPtr;
             // Release the old reference; destroy it when the count drops to zero.
             if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
                 ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
@@ -218,12 +202,12 @@ char BSPathingNode::GetActionAtNode(void* slot__p) {
     SKD_FN(1412041b0);
     BSPathingNode* self = this;
     Struct_1412041b0_slot* slot /* src: GUESS (high) */ = (Struct_1412041b0_slot*)slot__p;
-    Struct_1412041b0_obj* obj = (Struct_1412041b0_obj*)self->actionAtNode;  // src: GUESS (medium) refcounted object held at +0x30
+    MovementMessage* obj = self->actionAtNode;  // src: GUESS (medium) refcounted object held at +0x30
     if (obj) {
         Struct_1412041b0_prev* prev = (Struct_1412041b0_prev*)slot->ptr;  // src: GUESS (medium) previously stored object
         if ((char*)obj != (char*)prev) {
             // refcount lives at +8 of the object
-            _InterlockedIncrement((volatile long*)&obj->refCount);
+            _InterlockedIncrement((volatile long*)&obj->_refCount);
             slot->ptr = obj;
             if (prev) {
                 // drop the old reference; free via vtable slot 0 when it hits zero

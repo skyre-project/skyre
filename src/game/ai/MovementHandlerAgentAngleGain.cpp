@@ -1,6 +1,7 @@
 // MovementHandlerAgentAngleGain: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentAngleGain.h
 #include "types/Struct_14122b6a0.h"
+#include "types/NiPoint3.h"
 #include "types/IMovementState.h"
 #include "types/MovementHandlerAgent.h"
 #include "types/MovementHandlerAgentAngleGain.h"
@@ -26,16 +27,6 @@ struct Struct_14122b6a0_out {
     float angularVelocityZ;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122b6a0_out) == 0x1C, "Struct_14122b6a0_out layout");
-}
-
-namespace {
-// Struct_14122b6a0_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14122b6a0_DAT_14331c458 {
-    float x;                        // 00  src: GUESS (low) (field of NiPoint3)
-    float y;                        // 04  src: GUESS (low) (field of NiPoint3)
-    float z;                        // 08  src: GUESS (low) (field of NiPoint3)
-};
-static_assert(sizeof(Struct_14122b6a0_DAT_14331c458) == 0xC, "Struct_14122b6a0_DAT_14331c458 layout");
 }
 
 namespace {
@@ -113,9 +104,9 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
     Struct_14122b6a0_in* in = (Struct_14122b6a0_in*)io->input;  // src: GUESS (high)
     if (in->deltaTime == 0.0f) {
         Struct_14122b6a0_out* out = (Struct_14122b6a0_out*)io->output;  // src: GUESS (high)
-        out->angularVelocityX = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->x;
-        out->angularVelocityY = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->y;
-        out->angularVelocityZ = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->z;
+        out->angularVelocityX = ((NiPoint3*)NiPoint3_ZERO)->x;
+        out->angularVelocityY = ((NiPoint3*)NiPoint3_ZERO)->y;
+        out->angularVelocityZ = ((NiPoint3*)NiPoint3_ZERO)->z;
         return;
     }
     const WholeObject<MovementHandlerAgentAngleGain, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18

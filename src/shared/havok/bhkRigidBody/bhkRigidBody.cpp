@@ -70,43 +70,6 @@ static_assert(sizeof(Struct_140524c10_owner_2) == 0x238, "Struct_140524c10_owner
 }
 
 namespace {
-// Struct_141056a60_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141056a60_refObj_2 {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141056a60_refObj_2) == 0x158, "Struct_141056a60_refObj_2 layout");
-}
-
-namespace {
-// Struct_1410568d0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410568d0_ref {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x130];         // 20  src: SHAPE (embedded object: address only)
-    unsigned char motion[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410568d0_ref) == 0x158, "Struct_1410568d0_ref layout");
-}
-
-namespace {
-// Struct_141058280_dstParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141058280_dstParent {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141058280_dstParent) == 0x28, "Struct_141058280_dstParent layout");
-}
-
-namespace {
-// Struct_141058280_srcParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141058280_srcParent {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141058280_srcParent) == 0x28, "Struct_141058280_srcParent layout");
-}
-
-namespace {
 // Struct_141058b40_referenced: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141058b40_referenced {
     unsigned char _pad_0[0x170];
@@ -119,33 +82,6 @@ struct Struct_141058b40_referenced {
     float translation;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058b40_referenced) == 0x1A4, "Struct_141058b40_referenced layout");
-}
-
-namespace {
-// Struct_141058f10_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141058f10_refObj {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141058f10_refObj) == 0x158, "Struct_141058f10_refObj layout");
-}
-
-namespace {
-// Struct_141058fb0_referencedObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141058fb0_referencedObject {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141058fb0_referencedObject) == 0x158, "Struct_141058fb0_referencedObject layout");
-}
-
-namespace {
-// Struct_14105c530_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14105c530_subobj {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14105c530_subobj) == 0x18, "Struct_14105c530_subobj layout");
 }
 
 namespace {
@@ -167,18 +103,6 @@ static_assert(sizeof(Struct_1410568d0_this) == 0x24, "Struct_1410568d0_this layo
 }
 
 namespace {
-// Struct_141056a60_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141056a60_refObj {
-    unsigned char _pad_0[0x20];
-    char* shape;  // 20  src: GUESS (low)
-    unsigned char _pad_28[0x138];
-    unsigned char state;  // 160  src: GUESS (low)
-    unsigned char _pad_161[0x7];
-};
-static_assert(sizeof(Struct_141056a60_refObj) == 0x168, "Struct_141056a60_refObj layout");
-}
-
-namespace {
 // Struct_141058280_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141058280_state {
     unsigned char _pad_0[0x68];
@@ -194,18 +118,6 @@ struct Struct_141058280_dstNode {
     unsigned short flags;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058280_dstNode) == 0x22, "Struct_141058280_dstNode layout");
-}
-
-namespace {
-// Struct_1410583d0_body: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410583d0_body {
-    unsigned char _pad_0[0x10];
-    long long world;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x148];
-    unsigned char state;  // 160  src: GUESS (low)
-    unsigned char _pad_161[0x7];
-};
-static_assert(sizeof(Struct_1410583d0_body) == 0x168, "Struct_1410583d0_body layout");
 }
 
 namespace {
@@ -676,7 +588,7 @@ void bhkRigidBody::LoadBinary_1410568d0(NiStream* stream) {
         if (refObj)
             target = (hkpMotion*)hkpRigidBody_getStoredDynamicMotion(refObj);  // src: GUESS (low)
         if (!target) {
-            Struct_1410568d0_ref* ref = (Struct_1410568d0_ref*)this->referencedObject;  // src: GUESS (low)
+            hkpEntity* ref = (hkpEntity*)this->referencedObject;  // src: GUESS (low)
             if (ref)
                 target = (hkpMotion*)&ref->motion;
         }
@@ -720,16 +632,16 @@ void bhkRigidBody::LinkObject_141056a60(NiStream* stream) {
     }
     // Pre-0x53 stream versions only: rescale the referenced object's shape.
     if (stream->header.version < 0x53u) {
-        Struct_141056a60_refObj* refObj = (Struct_141056a60_refObj*)this->referencedObject;  // src: GUESS (medium)
+        hkpRigidBody* refObj = (hkpRigidBody*)this->referencedObject;  // src: GUESS (medium)
         if (refObj) {
-            unsigned char state = refObj->state;  // src: GUESS (low)
+            unsigned char state = refObj->motion.type;  // src: GUESS (low)
             if (state && (state <= 3 || state == 6)) {
-                Struct_141056a60_shape* shape = (Struct_141056a60_shape*)refObj->shape;  // src: GUESS (low)
+                Struct_141056a60_shape* shape = (Struct_141056a60_shape*)refObj->collidable.shape;  // src: GUESS (low)
                 if (shape && shape->shapeType == 9) {
                     char* sub = (char*)&shape->shapeContainer;  // src: GUESS (low)
                     int count = ((hkpShapeContainer*)sub)->getNumChildShapes();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                     if (count > 0) {
-                        float scale = bhkRigidBody_GetInverseMass((hkpMotion*)((Struct_141056a60_refObj_2*)refObj)->motion);  // src: GUESS (low)
+                        float scale = bhkRigidBody_GetInverseMass((hkpMotion*)&((hkpEntity*)refObj)->motion);  // src: GUESS (low)
                         int total = ((hkpShapeContainer*)sub)->getNumChildShapes();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                         scale = scale / (float)total;
                         ((long long (*)(char*, float))hkpRigidBody_setMass)((char*)refObj, scale);
@@ -1030,14 +942,14 @@ void bhkRigidBody::CloneNodeHierarchy(char* dstNode /* src: GUESS (medium) */, c
     ((Struct_141058280_dstNode*)dstNode)->flags =
         (((Struct_141058280_dstNode*)dstNode)->flags | *(unsigned short*)&this->world) & 0xFC07;
     unsigned srcFlags = 0;  // src: GUESS (medium)
-    Struct_141058280_srcParent* srcParent = (Struct_141058280_srcParent*)this->referencedObject;  // src: GUESS (medium)
+    hkpWorldObject* srcParent = (hkpWorldObject*)this->referencedObject;  // src: GUESS (medium)
     hkpCollidable* srcParentData = (hkpCollidable*)&srcParent->collidable;  // src: GUESS (low)
     if (!srcParent) srcParentData = 0;
     if (srcParent && srcParentData)
         srcFlags = srcParentData->broadPhaseHandle.collisionFilterInfo;
     if (((srcFlags >> 13) & 1) || ((Struct_141058280_state*)state)->scale != zeroF) {
         unsigned dstFlags = 0;  // src: GUESS (medium)
-        Struct_141058280_dstParent* dstParent = (Struct_141058280_dstParent*)*(char**)&((bhkRefObject*)dstNode)->referencedObject;  // src: GUESS (medium)
+        hkpWorldObject* dstParent = (hkpWorldObject*)*(char**)&((bhkRefObject*)dstNode)->referencedObject;  // src: GUESS (medium)
         hkpCollidable* dstParentData = (hkpCollidable*)&dstParent->collidable;  // src: GUESS (low)
         if (!dstParent) dstParentData = 0;
         if (dstParent && dstParentData)
@@ -1099,9 +1011,9 @@ unsigned int bhkRigidBody::MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (
         moved = this->MoveToWorld_141047d00(world);
         bool attach = moved != 0;  // src: GUESS (medium)
         if (!attach) {
-            Struct_1410583d0_body* body = (Struct_1410583d0_body*)this->referencedObject;  // src: GUESS (medium)
+            hkpRigidBody* body = (hkpRigidBody*)this->referencedObject;  // src: GUESS (medium)
             if (body && body->world != 0) {
-                unsigned char state = body->state;  // src: GUESS (medium)
+                unsigned char state = body->motion.type;  // src: GUESS (medium)
                 if ((unsigned char)(state - 1) <= 2 || state == 6)
                     attach = true;
             }
@@ -1242,7 +1154,7 @@ char* bhkRigidBody::GetTransform(char* outTransform /* src: GUESS (high) */) {
 // sub_141058f10: child-object dispatch with +0x430 begin/end hooks and scope-guarded release
 void bhkRigidBody::SetLinearImpulse(char* impulse /* src: GUESS (low) */) {
     SKD_FN(141058f10);
-    Struct_141058f10_refObj* refObj = (Struct_141058f10_refObj*)this->referencedObject;  // src: GUESS (medium)
+    hkpEntity* refObj = (hkpEntity*)this->referencedObject;  // src: GUESS (medium)
     if (refObj) {
         ahkpWorld* world = this->GetWorld2();  // src: GUESS (medium)
         RelGuard g(world);  // src: GUESS (low)
@@ -1261,7 +1173,7 @@ void bhkRigidBody::SetLinearImpulse(char* impulse /* src: GUESS (low) */) {
 // sub_141058fb0: calls self->vfunc[0x140] -> guarded fce0/fd00 on +0x430 around sub_140b4aff0 and (self+0x150)->vfunc[0xA8].
 void bhkRigidBody::SetAngularImpulse(long long angularImpulse /* src: GUESS (low) */) {
     SKD_FN(141058fb0);
-    Struct_141058fb0_referencedObject* referencedObject = (Struct_141058fb0_referencedObject*)this->referencedObject;
+    hkpEntity* referencedObject = (hkpEntity*)this->referencedObject;
     if (referencedObject) {
         ahkpWorld* world = this->GetWorld2();  // src: GUESS (medium)
         Guard g((char*)world);
@@ -1447,9 +1359,9 @@ bhkRigidBody* bhkRigidBody::Construct_14105c530() {
     *(char**)this = bhkEntity_vftable;
     g_TESObjectREFR_BuildAcousticSpaceRigidBody_count++;
     *(char**)this = bhkRigidBody_vftable;
-    Struct_14105c530_subobj* subobj = (Struct_14105c530_subobj*)&this->constraints;  // src: GUESS (medium)
+    clib::BSTArray<void *>* subobj = &this->constraints;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)subobj);
-    BSTArrayBase_ctor((char*)&subobj->unk10);
+    BSTArrayBase_ctor((char*)&subobj->size);
     bhkRigidBody_iCount++;
     return this;
 }

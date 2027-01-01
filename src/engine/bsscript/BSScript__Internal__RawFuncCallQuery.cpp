@@ -14,15 +14,6 @@ struct Struct_1414c65a0_entries_el {
 }
 
 namespace {
-// Struct_1414c65a0_members: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c65a0_members {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c65a0_members) == 0x18, "Struct_1414c65a0_members layout");
-}
-
-namespace {
 // Struct_1414c65a0_inArray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c65a0_inArray {
     unsigned char _pad_0[0x8];
@@ -82,14 +73,14 @@ BSScript__Internal__RawFuncCallQuery* BSScript__Internal__RawFuncCallQuery::RawF
     *(unsigned*)&this->self = 0;
     this->selfPayload = 0;
     BSScript_Variable_Assign((unsigned long long*)&this->self, srcData);  // src: GUESS (low)
-    Struct_1414c65a0_members* members = (Struct_1414c65a0_members*)&this->args;  // src: GUESS (medium) (sub-object base)
+    clib::BSTArray<void>* members = &this->args;  // src: GUESS (medium) (sub-object base)
     BSTArrayHeapAllocator_ctor((char*)members);
-    BSTArrayBase_ctor((char*)&members->count);
+    BSTArrayBase_ctor((char*)&members->size);
 
     void** pairArr[2];  // src: GUESS (medium) (two-entry argument pair)
     pairArr[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     pairArr[1] = (void**)members;
-    BSTArrayBase_InitialReserve(&members->count, pairArr, ((Struct_1414c65a0_inArray*)inArray)->count, 0x10u);
+    BSTArrayBase_InitialReserve(&members->size, pairArr, ((Struct_1414c65a0_inArray*)inArray)->count, 0x10u);
     pairArr[0] = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
 
     unsigned count = ((Struct_1414c65a0_inArray*)inArray)->count;  // src: GUESS (medium) (element count)
@@ -100,7 +91,7 @@ BSScript__Internal__RawFuncCallQuery* BSScript__Internal__RawFuncCallQuery::RawF
             void* pairArg[2];  // src: GUESS (medium) (allocator argument pair)
             pairArg[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             pairArg[1] = members;
-            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&members->count, (IAllocatorFunctor*)pairArg,  // src: GUESS (low)
+            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&members->size, (IAllocatorFunctor*)pairArg,  // src: GUESS (low)
                                                          this->args.capacity, 0x10u);  // src: GUESS (low)
             pairArg[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (idx != 0xFFFFFFFFu) {

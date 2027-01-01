@@ -1,17 +1,15 @@
 // name: CombatAnimation::ExecuteOnCurrentTarget  // src: GUESS (confidence: low) (resolves a target from TLS context direct pointer or handle, then calls ConstructAndExecute with 4)
 // sub_14087ff30: resolves actor/ref from TLS +0x6A0 and calls sub_14080e4c0 with 4
 #include "types/NiRefObject.h"
+#include "types/CombatController.h"
 #include <stdint.h>
 #include <intrin.h>
 
 namespace {
-struct Struct_14087ff30_subObj;
-}
-namespace {
 // Struct_14087ff30_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087ff30_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_14087ff30_subObj* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_14087ff30_unk158) == 0x28, "Struct_14087ff30_unk158 layout");
 }
@@ -36,19 +34,6 @@ struct Struct_14087ff30_tlsCtx {
     Struct_14087ff30_unk158* behaviorController;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14087ff30_tlsCtx) == 0x160, "Struct_14087ff30_tlsCtx layout");
-}
-
-namespace {
-// Struct_14087ff30_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14087ff30_subObj {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14087ff30_subObj) == 0xD8, "Struct_14087ff30_subObj layout");
 }
 
 extern "C" unsigned int _tls_index;
@@ -82,7 +67,7 @@ struct RefPair {
 extern "C" void sub_14087ff30() {
     Struct_14087ff30_tlsBase* tlsBase = (Struct_14087ff30_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) per-thread data block
     Struct_14087ff30_tlsCtx* tlsCtx = tlsBase->currentThread;  // src: GUESS (low) context stored at TLS +0x6A0
-    Struct_14087ff30_subObj* subObj = (tlsCtx->behaviorController)->unk20;  // src: GUESS (low) nested object at ctx+0x158 -> +0x20
+    CombatController* subObj = (tlsCtx->behaviorController)->unk20;  // src: GUESS (low) nested object at ctx+0x158 -> +0x20
 
     char* target;  // src: GUESS (medium) pointer passed to sub_14080e4c0
     unsigned int handle;  // src: GUESS (medium) form handle, zero means no handle

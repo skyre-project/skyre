@@ -5,6 +5,9 @@
 // global heap (DAT_143275ae0, alloc vtbl+0x50 / free +0x60) and converts it into the image rows (+0x20 data, +0x1c pitch)
 // for formats 3 (colour-mapped), 4 (15-bit) and 5 (ARGB); then notifies sub_140df8400(a1, &id, image) and releases.
 #include "types/GImage.h"
+#include "types/GFxZlibSupportBase.h"
+#include "types/GFxStream.h"
+#include "types/GFxLoadStates.h"
 #include "public_slots.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxLoadProcess.h"
@@ -51,31 +54,6 @@ struct Struct_140e0bbb0_Stream_a1 {
 static_assert(sizeof(Struct_140e0bbb0_Stream_a1) == 0x3F0, "Struct_140e0bbb0_Stream_a1 layout");
 }
 
-namespace {
-// Struct_140e0bbb0_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e0bbb0_stream {
-    unsigned char _pad_0[0x29];
-    char unusedBits;  // 29  src: GUESS (low)
-    unsigned char _pad_2A[0x22];
-    unsigned int readPos;                 // 4C  src: GUESS (low)
-    int dataSize;                          // 50  src: GUESS (medium)
-    unsigned char _pad_54[0xC];
-    char* buffer;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e0bbb0_stream) == 0x68, "Struct_140e0bbb0_stream layout");
-}
-
-// Opaque_140e0bbb0_zlibState: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e0bbb0_zlibState;
-
-namespace {
-// Struct_140e0bbb0_zlibOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e0bbb0_zlibOwner {
-    unsigned char _pad_0[0x50];
-    void* zlibState;  // 50  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e0bbb0_zlibOwner) == 0x58, "Struct_140e0bbb0_zlibOwner layout");
-}
 extern "C" void* DAT_143275ae0;
 
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
@@ -115,27 +93,27 @@ __forceinline void Read(char* zs, char* a1, char* buf, unsigned size, int fmt, i
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140e0bbb0(GFxLoadProcess* loader /* src: GUESS (medium) */, unsigned* tagInfo /* src: GUESS (medium) */) {
     unsigned short tagId = GFxLoadProcess_ReadU16((char*)loader);  // src: GUESS (medium)
-    Struct_140e0bbb0_stream* stream = (Struct_140e0bbb0_stream*)loader->pAltStream;  // src: GUESS (medium)
+    GFxStream* stream = (GFxStream*)loader->pAltStream;  // src: GUESS (medium)
     if (!stream)
-        stream = (Struct_140e0bbb0_stream*)loader->ProcessInfo.Stream;
-    unsigned readPos = stream->readPos;  // src: GUESS (medium)
-    int avail = stream->dataSize - (int)readPos;  // src: GUESS (medium)
-    stream->unusedBits = 0;
+        stream = (GFxStream*)loader->ProcessInfo.Stream;
+    unsigned readPos = stream->Pos;  // src: GUESS (medium)
+    int avail = stream->DataSize - (int)readPos;  // src: GUESS (medium)
+    stream->UnusedBits = 0;
     if (avail < 1) {
         GFxStream_PopulateBuffer1((char*)stream);
-        readPos = stream->readPos;
+        readPos = stream->Pos;
     }
-    int format = *(unsigned char*)(readPos + stream->buffer);  // src: GUESS (medium)
-    stream->readPos = readPos + 1;
+    int format = *(unsigned char*)(readPos + (char *)stream->pBuffer);  // src: GUESS (medium)
+    stream->Pos = readPos + 1;
     long long width = (unsigned short)GFxLoadProcess_ReadU16((char*)loader);  // src: GUESS (medium)
     int height = (unsigned short)GFxLoadProcess_ReadU16((char*)loader);  // src: GUESS (medium)
     unsigned savedId = tagId;  // src: GUESS (medium)
     GFxLogBase_LogParse_2b8b0(&loader->unk20, "  DefBitsLossless2: tagInfo.TagType = %d, id = %d, fmt = %d, w = %d, h = %d\n",
                               *tagInfo, (unsigned)tagId, format, (int)width, height);
-    Struct_140e0bbb0_zlibOwner* zlibOwner = (Struct_140e0bbb0_zlibOwner*)loader->pLoadStates;  // src: GUESS (medium)
+    GFxLoadStates* zlibOwner = loader->pLoadStates;  // src: GUESS (medium)
     GFxRasterImage* image = nullptr;  // src: GUESS (medium)
     void* heap;  // src: GUESS (medium)
-    Opaque_140e0bbb0_zlibState* zlibState = (Opaque_140e0bbb0_zlibState*)zlibOwner->zlibState;  // src: GUESS (medium)
+    GFxZlibSupportBase* zlibState = zlibOwner->pZlibSupport;  // src: GUESS (medium)
     if (!zlibState) {
         GFxLogBase_GFxLoadProcess_LogError((long long)&loader->unk20, "Error: GFxZlibState is not set - can't load zipped image data\n");
         goto LABEL_67;

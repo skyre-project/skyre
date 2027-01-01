@@ -2,6 +2,7 @@
 // Layout: types/BGSRefAlias.h
 #include "mem_context.h"
 #include "mem_context.h"
+#include "types/TESContainer.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -53,15 +54,6 @@ static_assert(sizeof(Struct_14039ef00_FindValue_e) == 0x18, "Struct_14039ef00_Fi
 }
 
 namespace {
-// Struct_1403a0490_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a0490_obj_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char handleRefCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a0490_obj_2) == 0x30, "Struct_1403a0490_obj_2 layout");
-}
-
-namespace {
 // Struct_1403a13d0_v73_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a13d0_v73_2 {
     unsigned char _pad_0[0x70];
@@ -86,17 +78,6 @@ struct Struct_1403a0490_DAT_1431e0298 {
     char* itemExtra;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a0490_DAT_1431e0298) == 0x18, "Struct_1403a0490_DAT_1431e0298 layout");
-}
-
-namespace {
-// Struct_1403a0490_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a0490_obj {
-    unsigned char _pad_0[0x8];
-    char* containerObjects;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x10];
-    char* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a0490_obj) == 0x28, "Struct_1403a0490_obj layout");
 }
 
 namespace {
@@ -744,7 +725,7 @@ __forceinline void AppendIdToList(char* tbl, char* a1, unsigned id, ListInsertFn
     unsigned idx;
     {
         AllocFn f(list);
-        idx = BSTArrayBase_AddUninitialized((unsigned*)&((clib::BSTArray<void>*)list)->size, &f, ((clib::BSTArray<void>*)list)->capacity, 8);
+        idx = BSTArrayBase_AddUninitialized(&((clib::BSTArray<void>*)list)->size, &f, ((clib::BSTArray<void>*)list)->capacity, 8);
     }
     (*(unsigned long long**)list)[idx] = id;
 }
@@ -1055,7 +1036,7 @@ bool BGSRefAlias::Load(TESFile* mod) {
                 } else if (subTag == 0x54434F43u) {
                     unsigned cnt = ReadU32((char*)mod);
                     if (cnt) {
-                        Struct_1403a0490_obj* obj = (Struct_1403a0490_obj*)refList;
+                        TESContainer* obj = (TESContainer*)refList;
                         if (!obj->containerObjects) {
                             unsigned long long sz = 8ULL * cnt;
                             void* p = MemoryManager::Instance().Allocate(sz, 0, false);
@@ -1120,44 +1101,44 @@ bool BGSRefAlias::Load(TESFile* mod) {
             unsigned formIdRaw = ReadU32((char*)mod);
             TESForm_AddCompileIndex(&formIdRaw, mod);
             TESForm* form = TESForm_GetFormByNumericID(formIdRaw);
-            Struct_1403a0490_obj* obj = (Struct_1403a0490_obj*)(form ? (char*)form->AsReference2() : 0);
+            TESObjectREFR* obj = (TESObjectREFR*)(form ? (char*)form->AsReference2() : 0);
             if (obj) {
-                _InterlockedIncrement((volatile long*)((Struct_1403a0490_obj_2*)obj)->handleRefCount);
+                _InterlockedIncrement((volatile long*)&obj->_refCount);
                 unsigned short t = type;
                 unsigned out;
                 unsigned* r = TESObjectREFR_GetHandle_f60c0((char*)obj, &out);
                 unsigned* dst = (t == 1) ? (unsigned*)&this->fillData : 0;
                 *dst = *r;
             }
-            if (obj && ((unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1403a0490_obj_2*)obj)->handleRefCount, -1) - 1 & 0x3FF) == 0)
-                ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
+            if (obj && ((unsigned)_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1 & 0x3FF) == 0)
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis();
             break;
         }
         case 0x54524C41u: {  // ALRT
             unsigned v = ReadU32((char*)mod);
-            char* p = (type != 2) ? (char*)8 : (char*)&((BGSRefAlias*)this)->fillData[8];
+            char* p = (type != 2) ? (char*)8 : (char*)&this->fillData[8];
             *(unsigned long long*)p = v;
             break;
         }
         case 0x544E4C41u:  // ALNT
-            TESFile_ReadUInt32_46260(mod, (type != 7) ? (char*)4 : (char*)&((BGSRefAlias*)this)->fillData[4]);
+            TESFile_ReadUInt32_46260(mod, (type != 7) ? (char*)4 : (char*)&this->fillData[4]);
             break;
         case 0x414E4C41u:  // ALNA
             type = 7;
             TESFile_ReadUInt32_46260(mod, &this->fillData);
             break;
         case 0x41434C41u:  // ALCA
-            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)8 : (char*)&((BGSRefAlias*)this)->fillData[8]);
+            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)8 : (char*)&this->fillData[8]);
             break;
         case 0x41454C41u:  // ALEA
-            TESFile_ReadUInt32_46260(mod, (type != 5) ? (char*)8 : (char*)&((BGSRefAlias*)this)->fillData[8]);
+            TESFile_ReadUInt32_46260(mod, (type != 5) ? (char*)8 : (char*)&this->fillData[8]);
             break;
         case 0x41464C41u:  // ALFA
             type = 2;
             TESFile_ReadUInt32_46260(mod, &this->fillData);
             break;
         case 0x4C434C41u:  // ALCL
-            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)0xC : (char*)&((BGSRefAlias*)this)->fillData[12]);
+            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)0xC : (char*)&this->fillData[12]);
             break;
         case 0x4E444C41u: {  // NDLA
             unsigned v = ReadU32((char*)mod);
@@ -1181,7 +1162,7 @@ bool BGSRefAlias::Load(TESFile* mod) {
         }
         case 0x44464C41u: {  // ALFD
             char* dstp = (char*)&this->fillData;
-            char* outp = (type != 3) ? (char*)4 : (char*)&((BGSRefAlias*)this)->fillData[4];
+            char* outp = (type != 3) ? (char*)4 : (char*)&this->fillData[4];
             TESFile_ReadUInt32_46260(mod, outp);
             if (this->GetSpecificRefFormID() == 0xFFFFFFFFu) {
                 Struct_1403a0490_d* d = (Struct_1403a0490_d*)((type != 3) ? 0 : dstp);
@@ -1321,7 +1302,7 @@ unsigned long long BGSRefAlias::Find() {
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
     Struct_1406db560_node* table = (Struct_1406db560_node*)g_BGSRefAlias_ptr_2;  // 24-byte nodes
     if (table) {
-        Struct_1406db560_node* node = &table[hash & ((unsigned int)g_BGSRefAlias_int_2 - 1)];
+        Struct_1406db560_node* node = &table[hash & (g_BGSRefAlias_int_2 - 1)];
         if (node->next) {
             bool found = false;
             do {
@@ -1392,7 +1373,7 @@ long long BGSRefAlias::RemoveFromRef(int* refHandle /* src: GUESS (medium) */) {
     L21:
         BSCRC32_CRC_8Bytes(&hashC, (unsigned long long)self);
         if (g_BGSRefAlias_ptr_6) {
-            Struct_1403a0210_node* node = &((Struct_1403a0210_node*)(*(void**)&g_BGSRefAlias_ptr_6))[(hashC & ((*(unsigned int*)&g_BGSRefAlias_int_6) - 1))];  // src: GUESS (medium)
+            Struct_1403a0210_node* node = &((Struct_1403a0210_node*)(*(void**)&g_BGSRefAlias_ptr_6))[(hashC & ((*&g_BGSRefAlias_int_6) - 1))];  // src: GUESS (medium)
             if (node->next) {
                 while (*(long long*)node != (long long)self) {
                     node = (Struct_1403a0210_node*)*(char**)&node->next;

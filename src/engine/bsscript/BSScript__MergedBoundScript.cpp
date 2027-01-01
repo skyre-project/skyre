@@ -1,6 +1,7 @@
 // BSScript__MergedBoundScript: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__MergedBoundScript.h
 #include "types/BSScript__MergedBoundScript.h"
+#include "types/BSScript__BoundScript.h"
 #include <stdint.h>
 #include "types/Struct_1409bd620.h"
 #include <stddef.h>
@@ -26,22 +27,6 @@ struct Pair {
 }
 // sub_141498f90: sum of (flags >> 3) of the two entries pointed to by a1[0] and a1[1] (a null entry counts 0).
 namespace {
-// Struct_141498f90_entries_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141498f90_entries::unk00; class not known)
-struct Struct_141498f90_entries_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-};
-static_assert(sizeof(Struct_141498f90_entries_unk00) == 0x14, "Struct_141498f90_entries_unk00 layout");
-}
-namespace {
-// Struct_141498f90_entries_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141498f90_entries::unk08; class not known)
-struct Struct_141498f90_entries_unk08 {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-};
-static_assert(sizeof(Struct_141498f90_entries_unk08) == 0x14, "Struct_141498f90_entries_unk08 layout");
-}
-namespace {
 // Struct_141498c90_el: the fields this code uses; src: SHAPE (class not known)
 struct Struct_141498c90_el {
     unsigned char _pad_0[0x18];
@@ -61,15 +46,6 @@ struct Struct_141498c90_n {
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_141498c90_n) == 0x70, "Struct_141498c90_n layout");
-}
-namespace {
-// Struct_141498c90_arr0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141498c90_arr0 {
-    unsigned char _pad_0[0x10];
-    unsigned int countAndFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141498c90_arr0) == 0x18, "Struct_141498c90_arr0 layout");
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f00
@@ -163,8 +139,8 @@ int BSScript__MergedBoundScript::GetDiffType() {
 // body: MUDCRAB (leaves/ValueChecks.cpp)
 unsigned BSScript__MergedBoundScript::GetMaxPropertyCount() {
     SKD_FN(141498f90);
-    unsigned first = this->primaryScript ? ((Struct_141498f90_entries_unk00*)this->primaryScript)->unk10 >> 3 : 0;  // src: GUESS (medium)
-    unsigned second = this->fallbackScript ? ((Struct_141498f90_entries_unk08*)this->fallbackScript)->unk10 >> 3 : 0;  // src: GUESS (medium)
+    unsigned first = this->primaryScript ? ((BSScript__BoundScript*)this->primaryScript)->propertyCount >> 3 : 0;  // src: GUESS (medium)
+    unsigned second = this->fallbackScript ? ((BSScript__BoundScript*)this->fallbackScript)->propertyCount >> 3 : 0;  // src: GUESS (medium)
     return first + second;
 }
 
@@ -176,10 +152,10 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
     void* treePtr = &tree;
     int splitFlag;
 
-    Struct_141498c90_arr0* arr0 = (Struct_141498c90_arr0*)this->primaryScript;
+    BSScript__BoundScript* arr0 = (BSScript__BoundScript*)this->primaryScript;
     if (arr0) {
         uint32_t i = 0;
-        if ((arr0->countAndFlags & 0xFFFFFFF8u) != 0) {
+        if ((arr0->propertyCount & 0xFFFFFFF8u) != 0) {
             do {
                 clib::BSFixedString* elem = (clib::BSFixedString*)&((Struct_141498c90_el*)arr0)[i].propertyName;  // src: GUESS (confidence: medium) (read off the code: elem -> clib::BSFixedString)
                 if (!tree.root) {
@@ -219,15 +195,15 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                     tree.count += ctx.added;
                 }
                 ++i;
-                arr0 = (Struct_141498c90_arr0*)this->primaryScript;
-            } while (i < (arr0->countAndFlags >> 3));
+                arr0 = (BSScript__BoundScript*)this->primaryScript;
+            } while (i < (arr0->propertyCount >> 3));
         }
     }
 
-    Struct_141498c90_arr0* arr1 = (Struct_141498c90_arr0*)this->fallbackScript;
+    BSScript__BoundScript* arr1 = (BSScript__BoundScript*)this->fallbackScript;
     if (arr1) {
         uint32_t i = 0;
-        if ((arr1->countAndFlags & 0xFFFFFFF8u) != 0) {
+        if ((arr1->propertyCount & 0xFFFFFFF8u) != 0) {
             do {
                 clib::BSFixedString* elem = (clib::BSFixedString*)&((Struct_141498c90_el*)arr1)[i].propertyName;
                 if (!tree.root) {
@@ -267,8 +243,8 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                     tree.count += ctx.added;
                 }
                 ++i;
-                arr1 = (Struct_141498c90_arr0*)this->fallbackScript;
-            } while (i < (arr1->countAndFlags >> 3));
+                arr1 = (BSScript__BoundScript*)this->fallbackScript;
+            } while (i < (arr1->propertyCount >> 3));
         }
     }
 

@@ -23,14 +23,6 @@ extern "C" char NiInterpController_ResetTimeExtrema(void* self);  // 140f5f840
 extern "C" long long NiTimeController_ProcessClone(NiTimeController* ctlr /* src: GUESS (medium) */, long long cloning /* src: GUESS (medium) */);  // 140ef8900
 extern "C" char DAT_141a53ba8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140f62de0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f62de0_ret {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f62de0_ret) == 0x10, "Struct_140f62de0_ret layout");
-}
 extern "C" long long NiInterpController_CopyMembers(void*, void*, void*);  // 140f5f7e0
 extern "C" uint16_t DAT_141a5318c;
 namespace {
@@ -161,7 +153,7 @@ long long NiSingleInterpController::CopyMembers_140f62de0(NiSingleInterpControll
         volatile long* oldPtr = *(volatile long**)&dst->interpolator;  // src: GUESS (medium)
         if ((long long)oldPtr != ret) {
             if (ret)
-                _InterlockedIncrement((volatile long*)((Struct_140f62de0_ret*)ret)->refCount);
+                _InterlockedIncrement((volatile long*)&((NiObject*)ret)->_refCount);
             *(long long*)&dst->interpolator = ret;
             if (oldPtr) {
                 // Release the previous refcounted object; destroy it when the count drops to zero.

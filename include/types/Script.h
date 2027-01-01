@@ -120,7 +120,7 @@ struct Script : public TESForm {
     clib::SCRIPT_HEADER header;               // 20  SCRIPT_HEADER
     uint32_t pad34;                           // 34  std::uint32_t
     char* text;                               // 38
-    void* data;                               // 40  SCRIPT_FUNCTION::ScriptData*
+    SCRIPT_FUNCTION__ScriptData* data;        // 40  SCRIPT_FUNCTION::ScriptData*  // type src: COMMONLIB
     float profilerTimer;                      // 48
     float questScriptDelay;                   // 4C
     float questScriptGetSecondsBuffer;        // 50

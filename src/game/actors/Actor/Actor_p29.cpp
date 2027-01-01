@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 #include "types/BGSSoundOutput.h"
+#include "types/BGSSoundDescriptorForm.h"
 #include "types/DialogueResponse.h"
 #include "types/TESTopicInfo.h"
 #include "types/BSResource__ID.h"
@@ -35,14 +36,6 @@ struct Struct_14068ddc0_descPtr {
 static_assert(sizeof(Struct_14068ddc0_descPtr) == 0x29, "Struct_14068ddc0_descPtr layout");
 }
 
-namespace {
-// Struct_14068ddc0_voiceFile: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14068ddc0_voiceFile {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14068ddc0_voiceFile) == 0x18, "Struct_14068ddc0_voiceFile layout");
-}
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" BGSSoundOutput* BSTHashMap_Find_f2930(TESTopicInfo* key);  // 1403f2930
 extern "C" void DialogueItem_FirstResponse(DialogueItem* p);  // 1405ec750
@@ -103,9 +96,9 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
     char dst[0x108];  // src: GUESS (medium)
     const char* saved_path;  // src: GUESS (medium)
 
-    Struct_14068ddc0_voiceFile* voiceFile = (Struct_14068ddc0_voiceFile*)voiceInfo->voiceSound;  // src: GUESS (low)
+    BGSSoundDescriptorForm* voiceFile = voiceInfo->voiceSound;  // src: GUESS (low)
     if (voiceFile && ((this->boolBits >> 7) & 1) != 0) {
-        unsigned int formId = voiceFile->formId;  // src: GUESS (low)
+        unsigned int formId = voiceFile->formID;  // src: GUESS (low)
         sh.id = 0xFFFFFFFF;
         sh.flag = 0;
         sh.extra = 0;

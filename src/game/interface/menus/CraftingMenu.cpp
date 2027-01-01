@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSVirtualKeyboardDevice.h"
+#include "types/BSUIMessageData.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieView.h"
 #include "types/NiRefObject.h"
@@ -63,15 +64,6 @@ static_assert(sizeof(Struct_1409161c0_v8) == 0x20, "Struct_1409161c0_v8 layout")
 }
 
 namespace {
-// Struct_1409161c0_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409161c0_v9 {
-    unsigned char _pad_0[0x18];
-    long long userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409161c0_v9) == 0x20, "Struct_1409161c0_v9 layout");
-}
-
-namespace {
 // Struct_1409161c0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409161c0_unk20 {
     unsigned char _pad_0[0x8];
@@ -92,16 +84,6 @@ struct Struct_1409161c0_subMenu {
 static_assert(sizeof(Struct_1409161c0_subMenu) == 0x1A8, "Struct_1409161c0_subMenu layout");
 }
 
-namespace {
-// Struct_1409161c0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409161c0_refObj {
-    unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char data[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1409161c0_refObj) == 0x48, "Struct_1409161c0_refObj layout");
-}
 // Opaque_140916890_arg0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140916890_arg0;
 
@@ -325,16 +307,16 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                     result = this->IMenu::ProcessMessage(msg);
                 }
             } else {
-                Struct_1409161c0_v9* eventData = (Struct_1409161c0_v9*)*(char**)&msg->data;
+                BSUIMessageData* eventData = (BSUIMessageData*)*(char**)&msg->data;
                 if (eventData) {
                     IMenu* o = this->subMenu;
-                    if (eventData->userEvent == ((long long)g_pUserEvents->cancel.data)) {
-                        if (!((CraftingSubMenus__CraftingSubMenu*)o)->ProcessUserEvent(&eventData->userEvent)) {
+                    if ((long long)eventData->fixedStr.data == ((long long)g_pUserEvents->cancel.data)) {
+                        if (!((CraftingSubMenus__CraftingSubMenu*)o)->ProcessUserEvent((long long*)&eventData->fixedStr)) {
                             g_CraftingMenu_ProcessMessage_flag = 1;
                             CraftingMenu_QuitMenu(this->subMenu);
                         }
                     } else if (o) {
-                        ((CraftingSubMenus__CraftingSubMenu*)o)->ProcessUserEvent(&eventData->userEvent);
+                        ((CraftingSubMenus__CraftingSubMenu*)o)->ProcessUserEvent((long long*)&eventData->fixedStr);
                     }
                 }
             }
@@ -349,15 +331,15 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 Opaque_1409161c0_v13* occupiedFurniture = (Opaque_1409161c0_v13*)AIProcess_GetOccupiedFurniture(process, (unsigned*)&furnitureHandle);
                 furnitureRef = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)occupiedFurniture, (char**)&furnitureRef);
-                Struct_1409161c0_refObj* refObj = (Struct_1409161c0_refObj*)furnitureRef;  // src: GUESS (medium)
+                TESObjectREFR* refObj = (TESObjectREFR*)furnitureRef;  // src: GUESS (medium)
                 if (refObj) {
                     if (TESObjectREFR_IsFurniture_ffa40((char*)refObj)) {
                         char** handlerSlot = (char**)&refObj->data;  // src: GUESS (medium)
                         Struct_1409161c0_handler* handler = (Struct_1409161c0_handler*)*handlerSlot;  // src: GUESS (medium)
                         if (handler) {
                             if (handler->benchType) {
-                                _InterlockedIncrement((volatile long*)&refObj->refCount);
-                                refObj = (Struct_1409161c0_refObj*)furnitureRef;
+                                _InterlockedIncrement((volatile long*)&refObj->_refCount);
+                                refObj = (TESObjectREFR*)furnitureRef;
                                 heldRef = furnitureRef;
                                 savedRef = furnitureRef;
                                 if (this->uiMovie) {
@@ -479,8 +461,8 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                     }
                 }
                 if (refObj) {
-                    if ((_InterlockedDecrement((volatile long*)&refObj->refCount) & 0x3ff) == 0)
-                        ((NiRefObject*)&refObj->unk20)->DeleteThis();
+                    if ((_InterlockedDecrement((volatile long*)&refObj->_refCount) & 0x3ff) == 0)
+                        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis();
                     heldRef = savedRef;
                 }
             }

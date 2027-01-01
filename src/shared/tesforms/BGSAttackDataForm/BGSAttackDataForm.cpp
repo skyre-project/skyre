@@ -14,14 +14,6 @@
 #include <stdint.h>
 
 namespace {
-// Struct_1401d1ac0_newPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401d1ac0_newPtr {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1401d1ba0_unk90: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401d1ba0_unk90 {
     unsigned char _pad_0[0x8];
@@ -120,12 +112,12 @@ __int64 BGSAttackDataForm::CopyComponent_1401d1ac0(BaseFormComponent* rhs) {
     BGSAttackDataForm* castForm = (BGSAttackDataForm*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, BGSAttackDataForm_TypeDescriptor, 0);  // src: GUESS (medium) RTTI-cast result
     newPtr = (__int64)castForm;
     if (castForm) {
-        newPtr = (long long)((*(TESFileArray**)&castForm->attackDataMap));
+        newPtr = (long long)castForm->attackDataMap;
         oldMap = this->attackDataMap;
         if (newPtr) {
             if ((volatile long*)oldMap == (volatile long*)newPtr)
                 return newPtr;  // src: GUESS (low)
-            _InterlockedIncrement((volatile long*)&((Struct_1401d1ac0_newPtr*)newPtr)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((BGSAttackDataMap*)newPtr)->_refCount);
             *(__int64*)&this->attackDataMap = newPtr;
         } else {
             if (!oldMap)

@@ -3,6 +3,7 @@
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with InventoryChanges.cpp.
 #include "mem_context.h"
 #include "types/InventoryChanges.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESContainer.h"
@@ -26,14 +27,6 @@ struct Struct_14023d080_cEntry {
     void* boundObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023d080_cEntry) == 0x10, "Struct_14023d080_cEntry layout");
-}
-namespace {
-// Struct_14023d080_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14023d080_curNode {
-    long long foundEntry;                    // 00  src: GUESS (low)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14023d080_curNode) == 0x10, "Struct_14023d080_curNode layout");
 }
 struct BaseExtraList;
 namespace {
@@ -246,21 +239,21 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
         }
 
         Opaque_14023d080_boundObj* targetForm = (Opaque_14023d080_boundObj*)cEntry->boundObject;
-        Struct_14023d080_curNode* node = (Struct_14023d080_curNode*)srcChanges->entryList;
+        clib::BSSimpleList<InventoryEntryData *>* node = srcChanges->entryList;
         bool searching = true;
         InvEntry* foundEntry = nullptr;
 
         if (node) {
             while (searching) {
-                if (node->foundEntry && *(void**)node->foundEntry == targetForm)
+                if (node->item && *(void**)node->item == targetForm)
                     searching = false;
                 else
-                    node = (Struct_14023d080_curNode*)node->next;
+                    node = node->next;
                 if (!node)
                     break;
             }
             if (node)
-                foundEntry = (InvEntry*)node->foundEntry;
+                foundEntry = (InvEntry*)node->item;
         }
 
         if (foundEntry) {
@@ -427,8 +420,8 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
         }
     }
 
-    for (Struct_14023d080_curNode* curNode = (Struct_14023d080_curNode*)srcChanges->entryList; curNode; curNode = (Struct_14023d080_curNode*)curNode->next) {
-        if (!curNode->foundEntry)
+    for (clib::BSSimpleList<InventoryEntryData *>* curNode = srcChanges->entryList; curNode; curNode = curNode->next) {
+        if (!curNode->item)
             break;
 
         InvEntry* newEntry = new InvEntry();
@@ -436,7 +429,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
             newEntry->list = new ListNode();
         }
 
-        InvEntry* srcEntry = (InvEntry*)curNode->foundEntry;
+        InvEntry* srcEntry = (InvEntry*)curNode->item;
         if (!srcEntry || srcEntry->countDelta <= 0) {
             destroy_entry(newEntry);
             continue;

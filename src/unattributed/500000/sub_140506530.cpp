@@ -1,6 +1,7 @@
 // name: UpdateShaderFlagsForHandleArray  // src: GUESS (confidence: low) (Walks a locked handle array, calls BSShaderProperty::SetFlags0x37 on each entry's shader node; exact)
 // Iterates active entries in a handle array and updates flag 0x37 on each entry's sub-objects.
 #include "types/BSResourceEntry.h"
+#include "types/NiNode.h"
 #include "types/NiObject.h"
 #include "types/BSShaderProperty.h"
 #include <intrin.h>
@@ -38,15 +39,6 @@ static_assert(sizeof(Struct_140506530_globals) == 0x22C, "Struct_140506530_globa
 
 namespace {
 struct Struct_140506530_flagPtr;
-}
-
-namespace {
-// Struct_140506530_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140506530_child {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140506530_child) == 0x120, "Struct_140506530_child layout");
 }
 
 namespace {
@@ -186,8 +178,8 @@ extern "C" void sub_140506530(Struct_140506530_self* self /* src: GUESS (medium)
                             target = nullptr;
                         } else {
                             NiObject* obj = ((NiObject**)cellInfo->children)[idx];  // src: GUESS (low)
-                            Struct_140506530_child* child = (Struct_140506530_child*)obj->AsNode();  // src: GUESS (low)
-                            NiObject* inner = (NiObject*)*(char**)child->children;  // src: GUESS (low)
+                            NiNode* child = obj->AsNode();  // src: GUESS (low)
+                            NiObject* inner = (NiObject*)*(char**)child->children.data;  // src: GUESS (low)
                             target = (NiObject*)inner->AsSubIndexTriShape();
                         }
                         Struct_140506530_node* node = (Struct_140506530_node*)target->AsSubIndexTriShape();  // src: GUESS (low)

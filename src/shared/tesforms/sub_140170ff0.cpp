@@ -14,15 +14,6 @@ extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long
 
 // ExtraDataList in sub_140170ff0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140170ff0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140170ff0_src {
-    unsigned char _pad_0[0x10];
-    unsigned char factionChanges[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraFactionChanges)
-    long long crimeFaction;                    // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140170ff0_src) == 0x30, "Struct_140170ff0_src layout");
-}
 extern "C" void ExtraFactionChanges_AddFactionChanges(char* self, char* src);  // 140185eb0
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
@@ -39,7 +30,7 @@ struct LockScope {
 };
 }  // namespace
 
-extern "C" void sub_140170ff0(ExtraDataList* self /* src: GUESS (high) */, Struct_140170ff0_src* src /* src: GUESS (high) */) {
+extern "C" void sub_140170ff0(ExtraDataList* self /* src: GUESS (high) */, ExtraFactionChanges* src /* src: GUESS (high) */) {
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) allocation tag applied while this function runs
     LockScope lock((char*)&self->_lock);  // src: GUESS (medium) guards the list at +0x18
     ExtraFactionChanges* extra = (ExtraFactionChanges*)BaseExtraList_GetExtraByType((long long)self, 0x5B);  // src: GUESS (medium)
@@ -52,6 +43,6 @@ extern "C" void sub_140170ff0(ExtraDataList* self /* src: GUESS (high) */, Struc
     } else {
         // existing entry: refresh its payload and the 8-byte field at +0x28
         ExtraFactionChanges_AddFactionChanges((char*)extra, (char*)&src->factionChanges);
-        *(long long*)&extra->crimeFaction = src->crimeFaction;
+        *(long long*)&extra->crimeFaction = (long long)src->crimeFaction;
     }
 }

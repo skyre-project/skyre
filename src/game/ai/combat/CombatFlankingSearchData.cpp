@@ -12,29 +12,6 @@ struct NiRefObject;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int elementSize, int a5);  // 140639f00
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_140899990_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatFlankingSearchData by the code it comes from or goes to, field names from there)
-struct Struct_140899990_self {
-    unsigned char _pad_0[0x10];
-    float startX;                        // 10  src: GUESS (medium)
-    float startY;                        // 14  src: GUESS (medium)
-    float startZ;                        // 18  src: GUESS (medium)
-    float targetX;                        // 1C  src: GUESS (medium)
-    float targetY;                        // 20  src: GUESS (medium)
-    float targetZ;                        // 24  src: GUESS (medium)
-    unsigned char startDirection[0x4];  // 28  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatFlankingSearchData::StartDirection)
-    float startDirectionY;                        // 2C  src: GUESS (medium)
-    float startDirectionZ;                        // 30  src: GUESS (medium)
-    unsigned char _pad_34[0xC];
-    float startAngle;                        // 40
-    float goalAngle;                    // 44  // src: FO4_PDB (confidence: medium) (CombatFlankingSearchData::fGoalAngle)
-    int currentAngle;                   // 48  // src: FO4_PDB (confidence: medium) (CombatFlankingSearchData::fCurrentAngle)
-    float startDistance;                        // 4C
-    float flankDistance;                        // 50
-    float range;                        // 54
-};
-static_assert(sizeof(Struct_140899990_self) == 0x58, "Struct_140899990_self layout");
-}
 extern "C" float NiPoint3_GetZAngleFromVector(void* v);
 extern "C" float MapRangeClamped(float a, float b, float c, float d, float e);
 extern "C" float DAT_1420a2230;
@@ -84,19 +61,19 @@ CombatFlankingSearchData* CombatFlankingSearchData::DeletingDtor(unsigned int fl
 // sub_140899990: store two points + direction/length into object, clamp, and update fields via callees.
 void CombatFlankingSearchData::Setup(int* srcInts /* src: GUESS (low) */, float* srcFloats /* src: GUESS (low) */) {
     SKD_FN(140899990);
-    Struct_140899990_self* self /* src: GUESS (medium) */ = (Struct_140899990_self*)this;
-    *(int*)&self->startX = srcInts[0];
-    *(int*)&self->startY = srcInts[1];
-    *(int*)&self->startZ = srcInts[2];
+    CombatFlankingSearchData* self /* src: GUESS (medium) */ = this;
+    *(int*)&self->startLocation.x = srcInts[0];
+    *(int*)&self->startLocation.y = srcInts[1];
+    *(int*)&self->startLocation.z = srcInts[2];
     float x = srcFloats[0];  // src: GUESS (low)
-    self->targetX = x;
+    self->goalLocation.x = x;
     float y = srcFloats[1];  // src: GUESS (low)
-    self->targetY = y;
+    self->goalLocation.y = y;
     float z = srcFloats[2];  // src: GUESS (low)
-    self->targetZ = z;
-    float dy = self->startY - y;  // src: GUESS (low)
-    float dz = self->startZ - z;  // src: GUESS (low)
-    float dx = self->startX - x;  // src: GUESS (low)
+    self->goalLocation.z = z;
+    float dy = self->startLocation.y - y;  // src: GUESS (low)
+    float dz = self->startLocation.z - z;  // src: GUESS (low)
+    float dx = self->startLocation.x - x;  // src: GUESS (low)
     float* dir = (float*)&self->startDirection;  // src: GUESS (medium) normalized direction output
     float len2 = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (medium)
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len2)));  // src: GUESS (medium) length
@@ -113,15 +90,15 @@ void CombatFlankingSearchData::Setup(int* srcInts /* src: GUESS (low) */, float*
         nx = dx * inv;
     }
     *dir = nx;
-    self->startDirectionY = nz;
-    self->startDirectionZ = ny;
+    self->startDirection.y = nz;
+    self->startDirection.z = ny;
     self->startDistance = len;
     // GetHeadingAngle(dir) (known name); result stored at +0x40
     float helperRet = NiPoint3_GetZAngleFromVector(dir);  // src: GUESS (low)
     self->startAngle = helperRet;
     float curLen = self->startDistance;  // src: GUESS (medium)
     self->goalAngle = fCombatFlankingGoalAngleNear;
-    self->currentAngle = 0;
+    self->currentAngle = 0.0f;
     if (curLen > fCombatFlankingNearDistance + self->range) {
         float old = self->flankDistance;  // src: GUESS (low)
         // clamp the stored value to the current length

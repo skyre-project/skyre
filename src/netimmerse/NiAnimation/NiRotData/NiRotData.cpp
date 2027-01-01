@@ -51,7 +51,7 @@ void NiRotData::SaveBinary_140f866e0(char* kStream /* name src: FO4_PDB */) {
     NiStreamSaveBinary(*ctx, this->numKeys);
     if (this->numKeys) {
         NiStreamSaveBinary(*ctx, this->type);
-        ((void (*)(char*, void*, unsigned int))g_NiRotData_SaveBinary_data[this->type])((char*)ctx, this->pkKeys, this->numKeys);
+        ((void (*)(char*, void*, unsigned int))g_NiRotData_SaveBinary_data[this->type])((char*)ctx, (void *)this->pkKeys, this->numKeys);
     }
 }
 

@@ -48,16 +48,6 @@ struct Struct_140ff2db0_ctx {
 static_assert(sizeof(Struct_140ff2db0_ctx) == 0x3019C, "Struct_140ff2db0_ctx layout");
 }
 
-namespace {
-// Struct_140ff2f50_sibling: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff2f50_sibling {
-    unsigned char _pad_0[0xE4];
-    unsigned char worldBound[0xC];           // E4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-    int boundRadius;                          // F0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ff2f50_sibling) == 0xF4, "Struct_140ff2f50_sibling layout");
-}
-
 #include <stdint.h>
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
@@ -310,9 +300,9 @@ long long BSMultiBoundNode::UpdateWorldBound_140ff2f50() {
             s64 byteOffset = 8LL * nextIndex;  // src: GUESS (medium)
             unsigned int remaining = childCount - nextIndex;  // src: GUESS (medium)
             do {
-                Struct_140ff2f50_sibling* sibling = (Struct_140ff2f50_sibling*)*(char**)((char*)this->children.data + byteOffset);  // src: GUESS (medium)
+                NiAVObject* sibling = (NiAVObject*)*(char**)((char*)this->children.data + byteOffset);  // src: GUESS (medium)
                 if (sibling) {
-                    if (sibling->boundRadius)
+                    if ((*(int*)&sibling->worldBound.radius))
                         NiBound_Merge(&this->worldBound, &sibling->worldBound);
                 }
                 byteOffset += 8;

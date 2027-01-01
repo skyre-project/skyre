@@ -1,6 +1,8 @@
 // name: `anonymous namespace'::CheckMapperForWarnings  // src: LE_MAP (?CheckMapperForWarnings@?A0x466e8b8c@@YA_NABVhkaSkeletonMapper@@ABVhkaRagdollInstance@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 8.2)
 // sub_14107b650: per-bone-pair alignment check; logs misaligned pairs and returns whether any failed.
 #include "types/hkaRagdollInstance.h"
+#include "types/hkaSkeleton.h"
+#include "types/hkaSkeletonMapper.h"
 #include "types/HavokError.h"
 #include <intrin.h>
 #include "types/hkOstream.h"
@@ -62,37 +64,6 @@ struct Struct_14107b650_iter {
 static_assert(sizeof(Struct_14107b650_iter) == 0x10, "Struct_14107b650_iter layout");
 }
 
-namespace {
-// Struct_14107b650_self_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14107b650_self::unk10; class not known)
-struct Struct_14107b650_self_unk10 {
-    unsigned char _pad_0[0x28];
-    char* unk28;  // 28
-};
-static_assert(sizeof(Struct_14107b650_self_unk10) == 0x30, "Struct_14107b650_self_unk10 layout");
-}
-
-namespace {
-// Struct_14107b650_self_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14107b650_self::unk18; class not known)
-struct Struct_14107b650_self_unk18 {
-    unsigned char _pad_0[0x28];
-    char* unk28;  // 28
-};
-static_assert(sizeof(Struct_14107b650_self_unk18) == 0x30, "Struct_14107b650_self_unk18 layout");
-}
-
-namespace {
-// Struct_14107b650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14107b650_self {
-    unsigned char _pad_0[0x10];
-    Struct_14107b650_self_unk10* skeletonA;  // 10  src: GUESS (low)
-    Struct_14107b650_self_unk18* skeletonB;  // 18  src: GUESS (low)
-    void* mappings;                         // 20  src: GUESS (medium)
-    int mappingCount;                           // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_14107b650_self) == 0x30, "Struct_14107b650_self layout");
-}
-
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(hkOstream* self, const char*);
@@ -109,18 +80,18 @@ struct StrBuf {
 typedef void* (*StrAppendFn)(char*, const char*);
 }
 
-extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS (medium) */, hkaRagdollInstance* other /* src: GUESS (low) */, unsigned char failFlag /* src: GUESS (low) */) {
+extern "C" unsigned char sub_14107b650(hkaSkeletonMapper* self /* src: GUESS (medium) */, hkaRagdollInstance* other /* src: GUESS (low) */, unsigned char failFlag /* src: GUESS (low) */) {
     unsigned char anyFailed = 0;  // src: GUESS (medium)
     int i = 0;  // src: GUESS (high)
     failFlag = 0;
-    if (self->mappingCount > 0) {
+    if (self->mapping.simpleMappings.size > 0) {
         s64 recOffset = 0;  // src: GUESS (high)
         do {
-            char* base = (char*)self->mappings;  // src: GUESS (medium)
+            char* base = (char*)self->mapping.simpleMappings.data;  // src: GUESS (medium)
             Struct_14107b650_rec* rec = (Struct_14107b650_rec*)(base + recOffset);  // src: GUESS (medium)
-            Opaque_14107b650_boneA* boneA = (Opaque_14107b650_boneA*)(self->skeletonA->unk28 + 0x10 * (long long)rec->boneIndexA);  // src: GUESS (medium)
+            Opaque_14107b650_boneA* boneA = (Opaque_14107b650_boneA*)((char *)self->mapping.skeletonA->bones.data + 0x10 * (long long)rec->boneIndexA);  // src: GUESS (medium)
             int idxB = rec->idxB;  // src: GUESS (medium)
-            Struct_14107b650_boneB* boneB = (Struct_14107b650_boneB*)(self->skeletonB->unk28 + 0x10 * (long long)idxB);  // src: GUESS (medium)
+            Struct_14107b650_boneB* boneB = (Struct_14107b650_boneB*)((char *)self->mapping.skeletonB->bones.data + 0x10 * (long long)idxB);  // src: GUESS (medium)
             long long mapped = other->boneToRigidBodyMap.items[(long long)idxB];  // src: GUESS (low)
             void* matched = 0;  // src: GUESS (medium)
             char* candidate = 0;  // src: GUESS (medium)
@@ -183,7 +154,7 @@ extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS
             }
             ++i;
             recOffset += 0x40;
-        } while (i < self->mappingCount);
+        } while (i < self->mapping.simpleMappings.size);
     }
     return anyFailed;  // src: GUESS (low)
 }

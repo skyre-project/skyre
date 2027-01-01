@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/PlayerCharacter.h"
+#include "types/Actor.h"
 #include "types/AIProcess.h"
 #include "polymorphic_object.h"
 #include "types/BGSEquipType.h"
@@ -37,14 +38,6 @@
 #include "global_names.h"  // global names
 #include "types/TESValueForm.h"
 #include "second_base.h"
-
-namespace {
-// Struct_14028c330_refForm: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14028c330_refForm {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-}
 
 namespace {
 // Struct_14028b110_scopeArt: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1356,7 +1349,7 @@ void TESObjectWEAP::GetLinkedRefPosition(void* outTriple__p, TESObjectREFR* refO
     if (refObj != 0) {
         // form type 0x3E marks a reference; only then is the linked record read
         if ((char)refObj->formType == 0x3e) refForm = (long long*)refObj;
-        if (refForm != 0) linkedRec = (AIProcess*)((Struct_14028c330_refForm*)refForm)->currentProcess;
+        if (refForm != 0) linkedRec = (AIProcess*)((Actor*)refForm)->currentProcess;
     }
     NiNode* lookupRec;  // src: GUESS (medium)
     TESObjectREFR* key;  // src: GUESS (low)

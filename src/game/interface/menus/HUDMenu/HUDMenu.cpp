@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/HUDObject.h"
+#include "types/UI.h"
+#include "types/PlayerCharacter.h"
 #include "types/MemoryManager.h"
 #include "types/UIMessageQueue.h"
 #include "types/GMemoryHeap.h"
@@ -39,24 +41,6 @@ struct Struct_140932540_HandleGuard_o {
     unsigned char unk08[0x8];  // 08
 };
 static_assert(sizeof(Struct_140932540_HandleGuard_o) == 0x10, "Struct_140932540_HandleGuard_o layout");
-}
-
-namespace {
-// Struct_140932540_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140932540_DAT_143230778 {
-    unsigned char _pad_0[0x9C0];
-    void* skills;  // 9C0  src: GUESS (low) (field of PlayerCharacter)
-};
-static_assert(sizeof(Struct_140932540_DAT_143230778) == 0x9C8, "Struct_140932540_DAT_143230778 layout");
-}
-
-namespace {
-// Struct_140934a50_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140934a50_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_140934a50_DAT_14219e5c0) == 0x164, "Struct_140934a50_DAT_14219e5c0 layout");
 }
 
 namespace {
@@ -357,7 +341,7 @@ HUDMenu* HUDMenu::Construct() {
 
         unsigned int out1 = 0;  // src: GUESS (low)
         float out2 = 0.0f;  // src: GUESS (low)
-        CharacterProgression_GetLevelInfo((unsigned int**)((Struct_140932540_DAT_143230778*)g_pPlayer)->skills, &out1, &out2);
+        CharacterProgression_GetLevelInfo((unsigned int**)((PlayerCharacter*)g_pPlayer)->skills, &out1, &out2);
         *(unsigned int*)&item7->levelPoints = out1;
 
         StealthMeter* item8 = (StealthMeter*)AllocMem(0x98);  // src: GUESS (low)
@@ -479,7 +463,7 @@ long long HUDMenu::AdvanceMovie_140934a50(float interval /* src: COMMONLIB (vtab
         if ((valueType & 0x40) != 0)
             GFxValue_ObjectInterface_ObjectRelease((void*)gfxObject, (char*)&gfxObject, (int*)(*(long long*)&currentTimeD));
     }
-    if (!((Struct_140934a50_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
+    if (!((UI*)UI_pInstance)->numPausesGame) {
         Struct_140934a50_p* p;  // src: GUESS (low)
         int valA, valB, valC, valD;  // src: GUESS (low)
         p = (Struct_140934a50_p*)BGSDefaultObjectManager_GetDefaultObject(0x148);

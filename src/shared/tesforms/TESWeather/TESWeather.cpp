@@ -2,6 +2,7 @@
 // Layout: types/TESWeather.h
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/BaseFormComponent.h"
 #include "types/TESForm.h"
 #include "types/TESWeather.h"
@@ -51,24 +52,6 @@ static_assert(sizeof(Struct_140307dc0_this) == 0x464, "Struct_140307dc0_this lay
 }
 
 namespace {
-// Struct_1403081f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403081f0_this {
-    unsigned char _pad_0[0x260];
-    unsigned char cloudColors[0x8];  // 260  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403081f0_this) == 0x268, "Struct_1403081f0_this layout");
-}
-
-namespace {
-// Struct_140308250_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140308250_this {
-    unsigned char _pad_0[0x460];
-    unsigned char cloudAlphas[0x8];  // 460  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140308250_this) == 0x468, "Struct_140308250_this layout");
-}
-
-namespace {
 // Struct_140309230_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140309230_this {
     unsigned char _pad_0[0x248];
@@ -105,14 +88,6 @@ struct Opaque_140309f90_ctx;
 // Opaque_140309420_pendingNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140309420_pendingNode;
 
-namespace {
-// Struct_140308290_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140308290_listHead {
-    void* sound;                        // 00  src: GUESS (medium)
-    Struct_140308290_listHead* next;   // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140308290_listHead) == 0x10, "Struct_140308290_listHead layout");
-}
 extern "C" TESModel* TESModel_ctor(void* self);  // 1401ea8e0
 extern "C" void* LightingColors_Init(char* a);  // 140203e90
 extern "C" void* TESTexture1024_ctor(void* self);  // 140309b20
@@ -394,7 +369,7 @@ unsigned TESWeather::GetCloudColor(int idx /* src: GUESS (medium) */, int slot /
         int clampedIdx = 0;  // src: GUESS (medium)
         // out-of-range idx falls back to layer 0
         if (idx < count) clampedIdx = idx;
-        return ((unsigned*)(((Struct_1403081f0_this*)this)->cloudColors))[((long long)slot + 4LL * clampedIdx)];
+        return ((unsigned*)(&this->cloudLayerSpeedX[32]))[((long long)slot + 4LL * clampedIdx)];
     }
     return defaultColor;  // src: GUESS (low)
 }
@@ -408,7 +383,7 @@ float TESWeather::GetCloudAlpha(int layerIndex /* src: GUESS (medium) */, int sl
     int i = 0;  // src: GUESS (medium) clamped layer index
     if (layerIndex < count) i = layerIndex;
     // float table at +0x460 is not a header member; offset kept as-is
-    return ((float*)(((Struct_140308250_this*)this)->cloudAlphas))[((long long)slot + 4LL * i)];
+    return ((float*)(&this->cloudLayerSpeedX[544]))[((long long)slot + 4LL * i)];
 }
 
 // sub_140308290  name: TESWeather::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
@@ -429,7 +404,7 @@ bool TESWeather::Load(TESFile* mod) {
         while (1) {
             if (subrecordType <= 0x4D414E41) {
                 if (subrecordType == 0x4D414E41) {  // ANAM
-                    TESTexture_LoadTextureChunk(((unsigned char*)&((TESWeather*)this)->cloudTextures[32]), (char*)mod);
+                    TESTexture_LoadTextureChunk(((unsigned char*)&this->cloudTextures[32]), (char*)mod);
                     textureSlotMask |= 4;
                 } else if (subrecordType <= 0x434C4144) {
                     switch (subrecordType) {
@@ -540,11 +515,11 @@ bool TESWeather::Load(TESFile* mod) {
                 } else {
                     switch (subrecordType) {
                     case 0x4D414E42:  // NAMB
-                        TESTexture_LoadTextureChunk(((unsigned char*)&((TESWeather*)this)->cloudTextures[48]), (char*)mod);
+                        TESTexture_LoadTextureChunk(((unsigned char*)&this->cloudTextures[48]), (char*)mod);
                         textureSlotMask |= 8;
                         break;
                     case 0x4D414E43:  // NAMC
-                        TESTexture_LoadTextureChunk(((unsigned char*)&((TESWeather*)this)->cloudTextures[16]), (char*)mod);
+                        TESTexture_LoadTextureChunk(((unsigned char*)&this->cloudTextures[16]), (char*)mod);
                         textureSlotMask |= 2;
                         break;
                     case 0x4D414E44:  // NAMD
@@ -552,7 +527,7 @@ bool TESWeather::Load(TESFile* mod) {
                         textureSlotMask |= 1;
                         break;
                     case 0x4D414E45:  // NAME
-                        TESTexture_LoadTextureChunk(((unsigned char*)&((TESWeather*)this)->cloudTextures[64]), (char*)mod);
+                        TESTexture_LoadTextureChunk(((unsigned char*)&this->cloudTextures[64]), (char*)mod);
                         textureSlotMask |= 0x10;
                         break;
                     case 0x4D414E46: {  // NAMF
@@ -592,10 +567,10 @@ bool TESWeather::Load(TESFile* mod) {
                     }
                     case 0x4D414E4A:  // NAMJ
                         if (*(char*)&mod->isBigEndian)
-                            SwapDwords((char*)&((TESWeather*)this)->cloudLayerSpeedX[544], 0x80);
-                        mod->ReadData(((unsigned char*)&((TESWeather*)this)->cloudLayerSpeedX[544]), 0x200);
+                            SwapDwords((char*)&this->cloudLayerSpeedX[544], 0x80);
+                        mod->ReadData(((unsigned char*)&this->cloudLayerSpeedX[544]), 0x200);
                         if (*(char*)&mod->isBigEndian)
-                            SwapDwords((char*)&((TESWeather*)this)->cloudLayerSpeedX[544], 0x80);
+                            SwapDwords((char*)&this->cloudLayerSpeedX[544], 0x80);
                         break;
                     case 0x4D414E4C:  // NAML
                         mod->ReadData(&this->numCloudLayers, 4);
@@ -633,10 +608,10 @@ bool TESWeather::Load(TESFile* mod) {
                         break;
                     case 0x4D414E50:  // NAMP
                         if (*(char*)&mod->isBigEndian)
-                            SwapDwords((char*)&((TESWeather*)this)->cloudLayerSpeedX[32], 0x80);
-                        mod->ReadData(((unsigned char*)&((TESWeather*)this)->cloudLayerSpeedX[32]), 0x200);
+                            SwapDwords((char*)&this->cloudLayerSpeedX[32], 0x80);
+                        mod->ReadData(((unsigned char*)&this->cloudLayerSpeedX[32]), 0x200);
                         if (*(char*)&mod->isBigEndian)
-                            SwapDwords((char*)&((TESWeather*)this)->cloudLayerSpeedX[32], 0x80);
+                            SwapDwords((char*)&this->cloudLayerSpeedX[32], 0x80);
                         break;
                     case 0x4D414E51:  // NAMQ
                         mod->ReadData(this->cloudLayerSpeedX, 0x20);
@@ -657,20 +632,20 @@ bool TESWeather::Load(TESFile* mod) {
                         }
                         ((TESForm*)newEntry)->AddCompileIndex(mod);
                         if (newEntry) {
-                            Struct_140308290_listHead* listHead = (Struct_140308290_listHead*)&this->sounds;  // src: GUESS (medium) head of intrusive list
-                            for (void** i = (void**)listHead->next; i; i = (void**)i[1])
-                                listHead = (Struct_140308290_listHead*)i;
-                            if (listHead->sound) {
-                                Struct_140308290_listHead* node = (Struct_140308290_listHead*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list link
+                            clib::BV_TESWeather_sounds* listHead = &this->sounds;  // src: GUESS (medium) head of intrusive list
+                            for (void** i = (void**)listHead->unk08; i; i = (void**)i[1])
+                                listHead = (clib::BV_TESWeather_sounds*)i;
+                            if (listHead->unk00) {
+                                clib::BV_TESWeather_sounds* node = (clib::BV_TESWeather_sounds*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list link
                                 if (node) {
-                                    node->sound = newEntry;
-                                    node->next = 0;
-                                    listHead->next = node;
+                                    node->unk00 = (uint64_t)newEntry;
+                                    node->unk08 = 0;
+                                    listHead->unk08 = (void *)node;
                                 } else {
-                                    listHead->next = 0;
+                                    listHead->unk08 = 0;
                                 }
                             } else {
-                                listHead->sound = newEntry;
+                                listHead->unk00 = (uint64_t)newEntry;
                             }
                         }
                         break;
@@ -937,14 +912,14 @@ long long TESWeather::InitializeData_140309230() {
 void TESWeather::ClearData() {
     SKD_FN(140309420);
     TESForm_ClearData();
-    Struct_140308290_listHead* soundList = (Struct_140308290_listHead*)&this->sounds;  // src: GUESS (medium) sounds[] list head at 0x7A8
+    clib::BV_TESWeather_sounds* soundList = &this->sounds;  // src: GUESS (medium) sounds[] list head at 0x7A8
     if (soundList) {
-        Struct_140308290_listHead* node = soundList;  // src: GUESS (medium) walks the sound node chain
+        clib::BV_TESWeather_sounds* node = soundList;  // src: GUESS (medium) walks the sound node chain
         do {
-            if (!node->sound)
+            if (!node->unk00)
                 break;
-            operator_delete_sized(node->sound, 8);
-            node = node->next;
+            operator_delete_sized((void *)node->unk00, 8);
+            node = (clib::BV_TESWeather_sounds *)node->unk08;
         } while (node);
     }
     Struct_140309420_pending* pending = (Struct_140309420_pending*)this->sounds.unk08;  // src: GUESS (medium) pending node pool head
@@ -958,7 +933,7 @@ void TESWeather::ClearData() {
             operator_delete_sized(pendingNode, 16);
         }
     }
-    soundList->sound = 0;
+    soundList->unk00 = 0;
     if (this->skyStatics.data) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->skyStatics);
         this->skyStatics.size = 0;

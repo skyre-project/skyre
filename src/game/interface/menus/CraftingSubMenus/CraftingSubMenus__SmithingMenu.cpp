@@ -42,15 +42,6 @@ static_assert(sizeof(Struct_14091b680_subObj) == 0x18, "Struct_14091b680_subObj 
 }
 
 namespace {
-// Struct_14091b680_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14091b680_self_2 {
-    unsigned char _pad_0[0x124];
-    unsigned char unk124[0x4];  // 124  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14091b680_self_2) == 0x128, "Struct_14091b680_self_2 layout");
-}
-
-namespace {
 // Struct_14091b680_retained: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091b680_retained {
     unsigned char _pad_0[0x28];
@@ -313,14 +304,6 @@ struct Entry {
 
 }
 namespace {
-// Struct_140925f70_self: the part of an object this function uses; src: SHAPE (a view, used as CraftingSubMenus::SmithingMenu by the code it comes from or goes to, field names from there)
-struct Struct_140925f70_self {
-    unsigned char _pad_0[0x100];
-    unsigned char recipes[0x8];  // 100  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140925f70_self) == 0x108, "Struct_140925f70_self layout");
-}
-namespace {
 // Struct_140925f70_h: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140925f70_h {
     unsigned char _pad_0[0x8];
@@ -382,14 +365,6 @@ struct Arr {
     unsigned size;
 };
 
-}
-namespace {
-// Struct_1409217e0_a1: the part of an object this function uses; src: SHAPE (a view, used as CraftingSubMenus::SmithingMenu by the code it comes from or goes to, field names from there)
-struct Struct_1409217e0_a1 {
-    unsigned char _pad_0[0x100];
-    unsigned char recipes[0x8];  // 100  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409217e0_a1) == 0x108, "Struct_1409217e0_a1 layout");
 }
 namespace {
 // Struct_1409217e0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -528,7 +503,7 @@ CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::SmithingMenu(lon
     BSTArrayHeapAllocator_ctor((char*)subObj);
     BSTArrayBase_ctor((char*)&subObj->count);
 
-    *(uint64_t*)((Struct_14091b680_self_2*)self)->unk124 = 0;
+    *(uint64_t*)&((CraftingSubMenus__SmithingMenu*)self)->recipesByItemFormID.capacity = 0;
     this->recipesByItemFormID.good = 0;
     this->recipesByItemFormID.sentinel = g_CraftingSubMenus_SmithingMenu_ctor_data;
     this->recipesByItemFormID.entries = nullptr;
@@ -826,7 +801,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
 void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (medium) */) {
     SKD_FN(140925f70);
     CraftingSubMenus__SmithingMenu* self = this;
-    Arr* arr = (Arr*)((Struct_140925f70_self*)self)->recipes;  // src: GUESS (medium) (entry array at +0x100)
+    Arr* arr = (Arr*)&self->recipes;  // src: GUESS (medium) (entry array at +0x100)
     unsigned cur = (*(uint32_t*)&self->selectedIndex);  // src: GUESS (medium) (currently selected index)
     if (cur < arr->size)
         arr->data[(size_t)cur * 0x30 + 0x2a] = 0;  // clear the flag on the previously selected entry
@@ -871,7 +846,7 @@ void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (m
 void CraftingSubMenus__SmithingMenu::RefreshItemList() {
     SKD_FN(1409217e0);
     CraftingSubMenus__SmithingMenu* menu = this;
-    Struct_1409217e0* arr = (Struct_1409217e0*)((Struct_1409217e0_a1*)menu)->recipes;
+    Struct_1409217e0* arr = (Struct_1409217e0*)&menu->recipes;
     char** data = (char**)arr->entries;
     if (data) {
         unsigned int count = arr->entryCount;

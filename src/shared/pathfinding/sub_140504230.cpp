@@ -1,6 +1,8 @@
 // name: PathBuilderSafeStraightLine::BuildPathToSafeStraightLine  // src: LE_MAP (?BuildPathToSafeStraightLine@PathBuilderSafeStraightLine@@YA_NABV?$BSTSmartPointer@VPathingRequestSafeStraightLine@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140504230: pathfinding navmesh triangle query and path setup
 #include "types/Struct_141204a20.h"
+#include "types/_nested.h"
+#include "types/BSNavmesh.h"
 #include "polymorphic_object.h"
 #include "types/Pathing.h"
 #include "types/NavMeshSearchSLPoint.h"
@@ -18,31 +20,11 @@ static_assert(sizeof(Struct_140504230_data_el) == 0x20, "Struct_140504230_data_e
 }
 
 namespace {
-// Struct_140504230_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140504230_unk28_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_140504230_unk28_el) == 0x10, "Struct_140504230_unk28_el layout");
-}
-
-namespace {
 // Struct_140504230_outPath: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140504230_outPath {
     void* solution;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140504230_outPath) == 0x8, "Struct_140504230_outPath layout");
-}
-
-namespace {
-// Struct_140504230_mesh: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmesh, field names from there)
-struct Struct_140504230_mesh {
-    unsigned char _pad_0[0x10];
-    void* vertices;  // 10
-    unsigned char _pad_18[0x10];
-    Struct_140504230_unk28_el* triangles;  // 28
-};
-static_assert(sizeof(Struct_140504230_mesh) == 0x30, "Struct_140504230_mesh layout");
 }
 
 struct ScrapArray {
@@ -150,7 +132,7 @@ struct PathFinderGuard {
 };
 
 struct HitEntry {
-    Struct_140504230_mesh* mesh;
+    BSNavmesh* mesh;
     unsigned short idx;
     unsigned short padA[11];
 };
@@ -201,10 +183,10 @@ extern "C" unsigned char sub_140504230(float** query /* src: GUESS (medium) */, 
 
                     if (NavMeshSearchSLPoint_BuildPathToSafeStraightLine((char*)pf.data, (long long)&loc1, (long long)&loc2, (long long)&arr3.arr, (long long)&arr4.arr)) {
                         HitEntry* hit = (HitEntry*)(arr3.arr.data)[(unsigned int)(arr3.arr.size - 1)].unk00;
-                        Struct_140504230_mesh* mesh = hit->mesh;
-                        unsigned short* triPtr = (unsigned short*)(mesh->triangles)[hit->idx].unk00;
+                        BSNavmesh* mesh = hit->mesh;
+                        unsigned short* triPtr = (unsigned short*)(((clib::BSNavmeshTriangle *)mesh->triangles.data))[hit->idx].vertices;
 
-                        float* verts0 = (float*)mesh->vertices;
+                        float* verts0 = (float*)mesh->vertices.data;
                         size_t offsetA = 3ULL * triPtr[0];
                         float center[3];
                         float x = verts0[offsetA];
@@ -214,7 +196,7 @@ extern "C" unsigned char sub_140504230(float** query /* src: GUESS (medium) */, 
                         float z = verts0[offsetA + 2];
                         center[2] = z;
 
-                        float* verts1 = (float*)mesh->vertices;
+                        float* verts1 = (float*)mesh->vertices.data;
                         size_t offsetB = 3ULL * triPtr[1];
                         x += verts1[offsetB];
                         center[0] = x;
@@ -223,7 +205,7 @@ extern "C" unsigned char sub_140504230(float** query /* src: GUESS (medium) */, 
                         z += verts1[offsetB + 2];
                         center[2] = z;
 
-                        float* verts2 = (float*)mesh->vertices;
+                        float* verts2 = (float*)mesh->vertices.data;
                         size_t offsetC = 3ULL * triPtr[2];
                         x += verts2[offsetC];
                         center[0] = x;

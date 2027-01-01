@@ -40,15 +40,6 @@ struct Struct_1403f7a90_entry {
 static_assert(sizeof(Struct_1403f7a90_entry) == 0x58, "Struct_1403f7a90_entry layout");
 }
 
-namespace {
-// Struct_1403f7090_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403f7090_node {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    void* next;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403f7090_node) == 0x18, "Struct_1403f7090_node layout");
-}
 extern "C" char DAT_141863f08[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 #include <stdint.h>
@@ -218,14 +209,6 @@ static_assert(sizeof(Struct_1403f71f0_node) == 0x18, "Struct_1403f71f0_node layo
 extern "C" void BGSZoneTargetListener_RemoveTargetFromZone_f7720(TESTrapListener* self, void* node, int* val);
 // ZoneTargetListEntry in sub_1403f76c0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
-// Struct_1403f7670_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f7670_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403f7670_unk00) == 0x10, "Struct_1403f7670_unk00 layout");
-}
-namespace {
 // Struct_1403f7670_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f7670_node {
     unsigned char _pad_0[0x10];
@@ -272,11 +255,11 @@ void** BGSZoneTargetListener::Destruct() {
     SKD_FN(1403f7090);
     void** result = (void**)BGSZoneTargetListener_vftable;  // src: GUESS (low) (returned value, last dtor result)
     (*(void**)this) = BGSZoneTargetListener_vftable;
-    Struct_1403f7090_node* node = (Struct_1403f7090_node*)this->zones;  // src: GUESS (medium) (head of node list at +8)
+    ZoneTargetListEntry* node = this->zones;  // src: GUESS (medium) (head of node list at +8)
     if (node) {
-        Struct_1403f7090_node* next;  // src: GUESS (medium) (next node at +0x10)
+        ZoneTargetListEntry* next;  // src: GUESS (medium) (next node at +0x10)
         do {
-            next = (Struct_1403f7090_node*)node->next;
+            next = node->next;
             result = (void**)(void*)((PolymorphicObject*)node)->DeletingDtor(1);
             node = next;
         } while (next);
@@ -290,10 +273,10 @@ void** BGSZoneTargetListener::Destruct() {
 BGSZoneTargetListener* BGSZoneTargetListener::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403f7890);
     (*(void**)this) = BGSZoneTargetListener_vftable;
-    Struct_1403f7090_node* node = (Struct_1403f7090_node*)this->zones;  // src: GUESS (medium) (head of the owned node list)
+    ZoneTargetListEntry* node = this->zones;  // src: GUESS (medium) (head of the owned node list)
     if (node) {
         do {
-            Struct_1403f7090_node* next = (Struct_1403f7090_node*)node->next;  // src: GUESS (medium) (list link at +0x10)
+            ZoneTargetListEntry* next = node->next;  // src: GUESS (medium) (list link at +0x10)
             ((PolymorphicObject*)node)->DeletingDtor(1);
             node = next;
         } while (node);
@@ -548,7 +531,7 @@ void BGSZoneTargetListener::RemoveZoneEntry(ZoneTargetListEntry* node /* src: GU
                 p = (ZoneTargetListEntry*)n;
                 if (!n) goto done;
             }
-            p->next = ((ZoneTargetListEntry*)p->next)->next;
+            p->next = p->next->next;
         }
     }
 done:
@@ -571,7 +554,7 @@ void* BGSZoneTargetListener::AddZone(int* key /* src: GUESS (medium) */, s64 id 
     L5:
         // Not found: create a new node via the object's vtable slot 1, then push it onto the list head.
         key_value = *key;
-        node = (Struct_1403f7670_node*)(*(void* (**)(void*, int*))(*(Struct_1403f7670_unk00**)this)->unk08)(this, &key_value);
+        node = (Struct_1403f7670_node*)(*(void* (**)(void*, int*))&(*(BGSZoneTargetListener**)this)->zones)(this, &key_value);
         node->next = this->zones;
         this->zones = (ZoneTargetListEntry*)node;
     }

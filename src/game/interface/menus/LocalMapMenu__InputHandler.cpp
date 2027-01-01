@@ -1,6 +1,7 @@
 // LocalMapMenu__InputHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LocalMapMenu__InputHandler.h
 #include "types/Struct_140994bd0.h"
+#include "types/MenuCursorState.h"
 #include "types/InputEvent.h"
 #include "types/ButtonEvent.h"
 #include "types/LocalMapMenu__InputHandler.h"
@@ -18,16 +19,6 @@ struct Struct_1409948a0_localMapMenu {
     char isDragging;  // 303FD  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409948a0_localMapMenu) == 0x303FE, "Struct_1409948a0_localMapMenu layout");
-}
-
-namespace {
-// Struct_140994a30_DAT_143210e38: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140994a30_DAT_143210e38 {
-    unsigned char _pad_0[0x4];
-    float cursorX;                        // 04  src: GUESS (medium)
-    float cursorY;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140994a30_DAT_143210e38) == 0xC, "Struct_140994a30_DAT_143210e38 layout");
 }
 
 namespace {
@@ -131,10 +122,10 @@ char LocalMapMenu__InputHandler::ProcessInputEvent(ButtonEvent* event__p /* src:
             UserEvents* moveModeEvents = g_pUserEvents;  // src: GUESS (medium) global UI singleton
             if (*(void**)(event->QUserEvent()) == (void*)moveModeEvents->localMapMoveMode.data) {
                 Struct_140994a30_localMap* localMap = (Struct_140994a30_localMap*)this->localMapMenu;  // src: GUESS (low)
-                float mouseX = ((Struct_140994a30_DAT_143210e38*)g_pMenuCursor)->cursorX;  // src: GUESS (medium) cursor X
+                float mouseX = ((MenuCursorState*)g_pMenuCursor)->cursorX;  // src: GUESS (medium) cursor X
                 // Cursor inside the map rectangle: update the map flag from the event's scroll values.
                 if (mouseX >= localMap->minX && mouseX <= localMap->maxX) {
-                    float mouseY = ((Struct_140994a30_DAT_143210e38*)g_pMenuCursor)->cursorY;  // src: GUESS (medium) cursor Y
+                    float mouseY = ((MenuCursorState*)g_pMenuCursor)->cursorY;  // src: GUESS (medium) cursor Y
                     if (mouseY >= localMap->minY && mouseY <= localMap->maxY) {
                         if (event->value == 0.0f || event->heldDownSecs < 0.0f) {
                             *(char*)&localMap->isDragging = 0;

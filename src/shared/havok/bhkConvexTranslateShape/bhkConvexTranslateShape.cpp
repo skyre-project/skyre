@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/hkReferencedObject.h"
+#include "types/hkpShape.h"
+#include "types/hkpConvexTranslateShape.h"
 #include "types/Struct_141090af0.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
@@ -23,33 +25,6 @@
 #include "types/bhkShape.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
-
-namespace {
-// Struct_1410ada00_refObj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410ada00_refObj2 {
-    unsigned char _pad_0[0x40];
-    unsigned char translation[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410ada00_refObj2) == 0x48, "Struct_1410ada00_refObj2 layout");
-}
-
-namespace {
-// Struct_1410ad740_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410ad740_refObj {
-    unsigned char _pad_0[0x30];
-    char* refInner;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410ad740_refObj) == 0x38, "Struct_1410ad740_refObj layout");
-}
-
-namespace {
-// Struct_1410ada00_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410ada00_refObj {
-    unsigned char _pad_0[0x30];
-    unsigned long long childShape;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410ada00_refObj) == 0x38, "Struct_1410ada00_refObj layout");
-}
 
 namespace {
 // Struct_1410adbe0_shapeInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -78,15 +53,6 @@ struct Struct_1410add10_unk00 {
     unsigned char unk1A8[0x8];          // 1A8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1410add10_unk00) == 0x1B0, "Struct_1410add10_unk00 layout");
-}
-
-namespace {
-// Struct_1410adf30_refInner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410adf30_refInner {
-    unsigned char _pad_0[0x10];
-    char* refInnerChild;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410adf30_refInner) == 0x18, "Struct_1410adf30_refInner layout");
 }
 
 namespace {
@@ -135,24 +101,6 @@ struct Struct_1410ad6e0_target {
     void* dataPtr;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ad6e0_target) == 0x10, "Struct_1410ad6e0_target layout");
-}
-
-namespace {
-// Struct_1410ad740_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410ad740_subObj {
-    unsigned char _pad_0[0x10];
-    void* dataPtr;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410ad740_subObj) == 0x18, "Struct_1410ad740_subObj layout");
-}
-
-namespace {
-// Struct_1410adbe0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410adbe0_inner {
-    unsigned char _pad_0[0x10];
-    Struct_1410adbe0_leaf* leaf;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410adbe0_inner) == 0x18, "Struct_1410adbe0_inner layout");
 }
 
 namespace {
@@ -306,9 +254,9 @@ long long bhkConvexTranslateShape::ReleaseReferencedShape(NiStream* arg /* src: 
     // Each hop is null-checked; the inner object's vslot 0xD0 is invoked if the chain resolves.
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
     if (refObj) {
-        Struct_1410ad740_subObj* subObj = (Struct_1410ad740_subObj*)((Struct_1410ad740_refObj*)refObj)->refInner;  // src: GUESS (low)
+        hkpShape* subObj = ((hkpConvexTranslateShape*)refObj)->childShape.childShape;  // src: GUESS (low)
         if (subObj) {
-            char* inner = (char*)subObj->dataPtr;  // src: GUESS (low)
+            char* inner = (char*)subObj->userData;  // src: GUESS (low)
             if (inner)
                 (*(void (**)(char*))(*(char**)inner + 0xD0))(inner);
         }
@@ -323,9 +271,9 @@ void bhkConvexTranslateShape::SaveBinary_1410ad790(NiStream* stream /* src: GUES
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
     NiObject* dataPtr = 0;  // src: GUESS (low)
     if (refObj) {
-        Struct_1410ad740_subObj* child = (Struct_1410ad740_subObj*)((Struct_1410ad740_refObj*)refObj)->refInner;  // src: GUESS (low)
+        hkpShape* child = ((hkpConvexTranslateShape*)refObj)->childShape.childShape;  // src: GUESS (low)
         if (child)
-            dataPtr = (NiObject*)child->dataPtr;
+            dataPtr = (NiObject*)child->userData;
     }
     stream->SaveLinkID(dataPtr);
     char scratch;  // src: GUESS (medium)
@@ -402,9 +350,9 @@ long long bhkConvexTranslateShape::GetOrCreateTranslateRecord(bool* isNull /* sr
             u64 refFieldValue = 0;  // src: GUESS (low)
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
             if (refObj)
-                refFieldValue = ((Struct_1410ada00_refObj*)refObj)->childShape;
+                refFieldValue = (unsigned long long)((hkpConvexTranslateShape*)refObj)->childShape.childShape;
             record->refFieldValue = refFieldValue;
-            Struct_1410ada00_refObj2* refObj2 = (Struct_1410ada00_refObj2*)this->referencedObject;  // src: GUESS (low)
+            hkpConvexTranslateShape* refObj2 = (hkpConvexTranslateShape*)this->referencedObject;  // src: GUESS (low)
             const char* src = refObj2 ? (char*)&refObj2->translation : kVec4_Zero_copy2;  // src: GUESS (low)
             _mm_storeu_ps(&record->translation, _mm_loadu_ps((const float*)src));
         }
@@ -443,9 +391,9 @@ void bhkConvexTranslateShape::InitFromShapeInfo(char* shapeInfo /* src: GUESS (l
 
     hkReferencedObject* referenced = this->referencedObject;  // src: GUESS (medium)
     if (referenced) {
-        Struct_1410adbe0_inner* inner = (Struct_1410adbe0_inner*)((Struct_1410ad740_refObj*)referenced)->refInner;  // src: GUESS (low)
+        hkpShape* inner = ((hkpConvexTranslateShape*)referenced)->childShape.childShape;  // src: GUESS (low)
         if (inner) {
-            Struct_1410adbe0_leaf* leaf = inner->leaf;  // src: GUESS (low)
+            Struct_1410adbe0_leaf* leaf = (Struct_1410adbe0_leaf *)inner->userData;  // src: GUESS (low)
             if (leaf) {
                 this->materialID = leaf->materialID;
             }
@@ -474,8 +422,8 @@ long long bhkConvexTranslateShape::GetCollisionBounds(bhkShape* targetShape /* s
     return bhkShape_CopyMembers(this, targetShape, transform);
 L7: {
     // relink node->+8 to the child's +0x10 pointer after the child's virtual call
-    Struct_1410ad740_subObj* relinked = (Struct_1410ad740_subObj*)(*(void* (**)(void*, void*))(child->vtbl)->unkB8)(child, transform);  // src: GUESS (low)
-    nodeAlias->dataPtr = relinked->dataPtr;
+    hkpShape* relinked = (hkpShape*)(*(void* (**)(void*, void*))(child->vtbl)->unkB8)(child, transform);  // src: GUESS (low)
+    nodeAlias->dataPtr = relinked->userData;
 }
     return bhkShape_CopyMembers(this, targetShape, transform);
 }
@@ -489,7 +437,7 @@ char bhkConvexTranslateShape::TestPoint(float* point /* src: GUESS (low) */) {
         hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
         if (refObj) {
             // +0x30 of the referenced object holds the next link in the chain
-            Struct_141090af0* holder = (Struct_141090af0*)((Struct_1410ad740_refObj*)refObj)->refInner;  // src: GUESS (low)
+            Struct_141090af0* holder = (Struct_141090af0*)((hkpConvexTranslateShape*)refObj)->childShape.childShape;  // src: GUESS (low)
             if (holder) {
                 char* target = (char*)holder->wrapper;  // src: GUESS (low)
                 if (target)
@@ -504,22 +452,22 @@ char bhkConvexTranslateShape::TestPoint(float* point /* src: GUESS (low) */) {
 void bhkConvexTranslateShape::UpdateChildRefCount(char acquire /* src: GUESS (high) */) {
     SKD_FN(1410adf30);
     if (acquire) {
-        Struct_1410ad740_refObj* ref = (Struct_1410ad740_refObj*)this->referencedObject;  // src: GUESS (medium) referenced object
+        hkpConvexTranslateShape* ref = (hkpConvexTranslateShape*)this->referencedObject;  // src: GUESS (medium) referenced object
         if (ref) {
-            Struct_1410adf30_refInner* refInner = (Struct_1410adf30_refInner*)ref->refInner;  // src: GUESS (medium) nested object at +0x30
+            hkpShape* refInner = ref->childShape.childShape;  // src: GUESS (medium) nested object at +0x30
             if (refInner) {
-                char* refInnerChild = refInner->refInnerChild;  // src: GUESS (medium) child object at +0x10
+                char* refInnerChild = (char *)refInner->userData;  // src: GUESS (medium) child object at +0x10
                 if (refInnerChild)
                     _InterlockedIncrement((volatile long*)(refInnerChild + 8));
             }
         }
     } else {
         AutoMemContext tg(MC_HAVOK_SHAPE);
-        Struct_1410ad740_refObj* ref = (Struct_1410ad740_refObj*)this->referencedObject;  // src: GUESS (medium) referenced object
+        hkpConvexTranslateShape* ref = (hkpConvexTranslateShape*)this->referencedObject;  // src: GUESS (medium) referenced object
         if (ref) {
-            Struct_1410adf30_refInner* refInner = (Struct_1410adf30_refInner*)ref->refInner;  // src: GUESS (medium) nested object at +0x30
+            hkpShape* refInner = ref->childShape.childShape;  // src: GUESS (medium) nested object at +0x30
             if (refInner) {
-                char* refInnerChild = refInner->refInnerChild;  // src: GUESS (medium) child object at +0x10
+                char* refInnerChild = (char *)refInner->userData;  // src: GUESS (medium) child object at +0x10
                 if (refInnerChild) {
                     if (_InterlockedExchangeAdd((volatile long*)(refInnerChild + 8), -1) == 1)
                         ((NiRefObject*)refInnerChild)->DeleteThis();

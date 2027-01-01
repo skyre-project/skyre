@@ -1,20 +1,12 @@
 // AnimationSystemUtils__QueuedReferenceAnimationTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AnimationSystemUtils__QueuedReferenceAnimationTask.h
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
 #include "types/IAnimationGraphManagerLoadingTask.h"
 #include "types/AnimationSystemUtils__QueuedReferenceAnimationTask.h"
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140546cb0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140546cb0_owner {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140546cb0_owner) == 0x28, "Struct_140546cb0_owner layout");
-}
 
 namespace {
 // Struct_1405465a0_held: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -34,22 +26,12 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils_QueuedReferenceAnimationTask_delete_46cb0(void* self, unsigned char a2);
 struct IAnimationGraphManagerLoadingTask;
 namespace {
-// Struct_14019b650_member: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14019b650_member {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14019b650_member) == 0x28, "Struct_14019b650_member layout");
-}
-namespace {
 // Struct_14019b650_refBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019b650_refBlock {
     unsigned char _pad_0[0x8];
     int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019b650_refBlock) == 0xC, "Struct_14019b650_refBlock layout");
-}
-namespace {
 }
 extern "C" long long IAnimationGraphManagerLoadingTask_dtor(IAnimationGraphManagerLoadingTask* self);
 
@@ -59,11 +41,11 @@ AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__Queued
     this->Construct_140554c40((char*)initArg, initFlags);
     *(void**)this = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_BSResource_IEntryDB_PostFlushNotify;
-    this->refrAnimToLoad = *objRef;
+    this->refrAnimToLoad = (TESObjectREFR*)*objRef;
     Opaque_1405465a0_held* held = (Opaque_1405465a0_held*)*objRef;  // src: GUESS (high)
     if (held)
         _InterlockedIncrement((volatile long*)((Struct_1405465a0_held*)held)->refCount);  // AddRef on the held object
-    this->refrAnimToLoad = held;
+    this->refrAnimToLoad = (TESObjectREFR*)held;
     IAnimationGraphManagerHolder_ClearAnimationGraphManager((char*)*objRef + 0x38);
     return this;
 }
@@ -76,11 +58,11 @@ AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__Queued
     this->Construct_140554d30((char*)initArg, initB, initC);
     (*(void**)this) = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_BSResource_IEntryDB_PostFlushNotify;
-    this->refrAnimToLoad = *srcRefPtr;
+    this->refrAnimToLoad = (TESObjectREFR*)*srcRefPtr;
     Opaque_1405465a0_held* srcRef = (Opaque_1405465a0_held*)*srcRefPtr;  // src: GUESS (medium) copy of the ref taken for the refcount bump
     if (srcRef)
         _InterlockedIncrement((volatile long*)((Struct_1405465a0_held*)srcRef)->refCount);
-    this->refrAnimToLoad = srcRef;
+    this->refrAnimToLoad = (TESObjectREFR*)srcRef;
     IAnimationGraphManagerHolder_ClearAnimationGraphManager((char*)*srcRefPtr + 0x38);
     return this;
 }
@@ -89,9 +71,9 @@ AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__Queued
 // sub_140546cb0: release refcounted member at +0x2d0, call sub_140554780(this), optionally sub_1415a743c(this,0x2d8); returns this.
 AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__QueuedReferenceAnimationTask::Destruct_140546cb0(unsigned char flags /* src: GUESS (low) */) {
     SKD_FN(140546cb0);
-    Struct_140546cb0_owner* owner = (Struct_140546cb0_owner*)this->refrAnimToLoad;  // src: GUESS (low) member at +0x2d0 holding the refcounted block
+    TESObjectREFR* owner = this->refrAnimToLoad;  // src: GUESS (low) member at +0x2d0 holding the refcounted block
     if (owner) {
-        NiRefObject* refCounted = (NiRefObject*)&owner->handleRefObject;  // src: GUESS (medium) refcount lives at +0x28 of this sub-object
+        NiRefObject* refCounted = (NiRefObject*)&static_cast<BSHandleRefObject&>(*owner);  // src: GUESS (medium) refcount lives at +0x28 of this sub-object
         if (((_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) - 1) & 0x3ff) == 0)
             refCounted->DeleteThis();
     }
@@ -114,9 +96,9 @@ AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__Queued
 long long AnimationSystemUtils__QueuedReferenceAnimationTask::Destruct_14019b650() noexcept {
     SKD_FN(14019b650);
     AnimationSystemUtils__QueuedReferenceAnimationTask* self /* src: GUESS (medium) */ = this;
-    Struct_14019b650_member* member = (Struct_14019b650_member*)self->refrAnimToLoad;  // src: GUESS (medium)
+    TESObjectREFR* member = self->refrAnimToLoad;  // src: GUESS (medium)
     if (member) {
-        Struct_14019b650_refBlock* refBlock = (Struct_14019b650_refBlock*)&member->handleRefObject;  // src: GUESS (medium)
+        Struct_14019b650_refBlock* refBlock = (Struct_14019b650_refBlock*)&static_cast<BSHandleRefObject&>(*member);  // src: GUESS (medium)
         long prevCount = _InterlockedExchangeAdd((volatile long*)&refBlock->refCount, -1);  // src: GUESS (medium)
         // Free the block when the decremented count reaches a 0x400 group boundary.
         if (((unsigned)(prevCount - 1) & 0x3FF) == 0)

@@ -59,14 +59,6 @@ struct Struct_140810470_slotEntry {
 static_assert(sizeof(Struct_140810470_slotEntry) == 0xC, "Struct_140810470_slotEntry layout");
 }
 namespace {
-// Struct_140810470_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140810470_self {
-    unsigned char _pad_0[0x40];
-    unsigned char flags[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBlackboard)
-};
-static_assert(sizeof(Struct_140810470_self) == 0x48, "Struct_140810470_self layout");
-}
-namespace {
 // Struct_140810470_nameStrRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140810470_nameStrRef {
     void* name;  // 00  src: GUESS (medium)
@@ -147,7 +139,7 @@ void CombatBlackboard::Destruct_140810320() {
 // sub_140810470: iterate slot table at a1+0x28 (stride 0x18), emit per-entry strings, then append 4-byte tail.
 void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
     SKD_FN(140810470);
-    CombatBlackboard* self /* src: GUESS (medium) */ = (CombatBlackboard*)this;
+    CombatBlackboard* self /* src: GUESS (medium) */ = this;
     // header count minus a second count at 0x10, written as a varint
     saveBuf->SaveVariableSizedValue(self->mapCapacity - self->mapFree, ctx, extra);
     unsigned long long slotTableBase = (unsigned long long)self->mapEntries;  // src: GUESS (medium)
@@ -186,7 +178,7 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium
         while ((unsigned long long)slotEntry < slotTableEnd && !((long long*)slotEntry)[2]);
     }
     // 4-byte tail from the object at +0x40
-    saveBuf->SaveDataEndian(((Struct_140810470_self*)self)->flags, 4);
+    saveBuf->SaveDataEndian(self->flags, 4);
 }
 
 // sub_140810590  name: CombatBlackboard::LoadGame  // src: LE_MAP (?LoadGame@CombatBlackboard@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

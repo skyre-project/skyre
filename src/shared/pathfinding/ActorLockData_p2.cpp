@@ -21,21 +21,6 @@ struct ActorLockEntry1402682f0 {
 };
 }
 struct MemoryManager;
-namespace {
-// Struct_1402682f0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402682f0_src {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long otherKeysA;                    // 18  src: GUESS (low) (field of ActorLockData)
-    char otherKeyCount;                         // 20  src: GUESS (low) (field of ActorLockData)
-    char unk21;                         // 21
-    char unk22;                         // 22
-    char unk23;                         // 23
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1402682f0_src) == 0x28, "Struct_1402682f0_src layout");
-}
 extern "C" void crt_memcpy_s_0c240(void*, unsigned long long, const void*, unsigned long long) throw(...);
 namespace {
 // scope of the copy: it owns no data and has nothing to do when it ends; it lives across the calls below, which may throw
@@ -51,11 +36,11 @@ struct ActorLockCopyScope1402682f0 {
 long long* ActorLockData::sub_1402682f0(void* src__p) {
     SKD_FN(1402682f0);
     ActorLockCopyScope1402682f0 scope;
-    Struct_1402682f0_src* src /* src: GUESS (medium) */ = (Struct_1402682f0_src*)src__p;
+    ActorLockData* src /* src: GUESS (medium) */ = (ActorLockData*)src__p;
     this->unk00 = src->unk00;
     this->unk08 = src->unk08;
     this->unk10 = src->unk10;
-    if ((char)this->otherKeyCount != src->otherKeyCount) {
+    if ((char)this->otherKeyCount != (*(char*)&src->otherKeyCount)) {
         // the old list goes back to the memory manager; a new list is taken for this object's own count
         delete[] (ActorLockEntry1402682f0*)this->otherKeysA;
         if (this->otherKeyCount) {
@@ -66,7 +51,7 @@ long long* ActorLockData::sub_1402682f0(void* src__p) {
     }
     if (this->otherKeyCount != 0) {
         unsigned long long copyBytes = (unsigned long long)this->otherKeyCount << 2;  // src: GUESS (medium) (count * 4 bytes)
-        crt_memcpy_s_0c240((void*)(ActorLockEntry1402682f0*)this->otherKeysA, copyBytes, (void*)src->otherKeysA, copyBytes);
+        crt_memcpy_s_0c240((void*)(ActorLockEntry1402682f0*)this->otherKeysA, copyBytes, (void*)(*(long long*)&src->otherKeysA), copyBytes);
     }
     this->unk21 = src->unk21;
     this->unk22 = src->unk22;

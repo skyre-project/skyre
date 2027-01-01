@@ -2,6 +2,8 @@
 // Layout: types/SkyrimScript__HandlePolicy.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
+#include "types/TESTopic.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "polymorphic_object.h"
@@ -28,15 +30,6 @@ struct Struct_1409b9760_obj_2 {
     unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b9760_obj_2) == 0x78, "Struct_1409b9760_obj_2 layout");
-}
-
-namespace {
-// Struct_1409b9610_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b9610_base {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1409b9610_base) == 0x78, "Struct_1409b9610_base layout");
 }
 
 namespace {
@@ -70,44 +63,6 @@ struct Struct_1409b9970_effTarget {
     unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b9970_effTarget) == 0xA8, "Struct_1409b9970_effTarget layout");
-}
-
-namespace {
-// Struct_1409b9ff0_quest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409b9ff0_quest {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESForm)
-};
-static_assert(sizeof(Struct_1409b9ff0_quest) == 0x18, "Struct_1409b9ff0_quest layout");
-}
-
-namespace {
-// Struct_1409b9900_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b9900_record {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1409b9900_record) == 0x18, "Struct_1409b9900_record layout");
-}
-
-namespace {
-// Struct_1409b9b00_guardOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b9b00_guardOwner {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b9b00_guardOwner) == 0x8, "Struct_1409b9b00_guardOwner layout");
-}
-
-namespace {
-// Struct_1409b9ff0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b9ff0_v11 {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESTopic)
-    unsigned char _pad_14[0x2C];
-    void* ownerQuest;  // 40  src: GUESS (low) (field of TESTopic)
-};
-static_assert(sizeof(Struct_1409b9ff0_v11) == 0x48, "Struct_1409b9ff0_v11 layout");
 }
 
 namespace {
@@ -385,7 +340,7 @@ unsigned __int64 SkyrimScript__HandlePolicy::CreateObjectHandle(unsigned int typ
         if (form == nullptr)
             goto done;
         // Virtual slot 0x2B resolves the object's base pointer; its +0x70 holds the handle data.
-        Struct_1409b9610_base* base = (Struct_1409b9610_base*)form->AsReference1();  // src: GUESS (low)
+        TESObjectREFR* base = form->AsReference1();  // src: GUESS (low)
         if (base) {
             unsigned short handleHi = 0;  // src: GUESS (medium)
             unsigned int handleLo = 0;  // src: GUESS (medium)
@@ -470,7 +425,7 @@ long long SkyrimScript__HandlePolicy::ResolveHandle(unsigned long long handle /*
     SKD_FN(1409b9900);
     long long fallback = this->EmptyHandle();  // src: GUESS (medium) default when no record
     if ((handle >> 48) & 1) {
-        Struct_1409b9900_record* record = (Struct_1409b9900_record*)SkyrimScript_GetInventoryObjectRefr(handle >> 32, handle);  // src: GUESS (medium) record lookup result
+        TESObjectREFR* record = (TESObjectREFR*)SkyrimScript_GetInventoryObjectRefr(handle >> 32, handle);  // src: GUESS (medium) record lookup result
         if (record)
             return record->formID | 0xFFFF00000000ULL;
         return fallback;  // src: GUESS (low)
@@ -541,7 +496,7 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
     Struct_1409b9b00_entry2* entry2;  // src: GUESS (medium) bucket entry in pendingPersistChanges
     int newCount;  // src: GUESS (medium) foundCount + 1
     bool doneA, doneB;  // src: GUESS (low) bucket walk terminators
-    Struct_1409b9b00_guardOwner* guardOwner;  // src: GUESS (medium) lock owner read from guard
+    clib::BSSpinLock* guardOwner;  // src: GUESS (medium) lock owner read from guard
 
     handleKey = handle;
     guard[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
@@ -587,7 +542,7 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
     LABEL_16:
         newCount = foundCount + 1;
         sub_1409bafd0((char*)SCATTER_BODY(&this->handleRefCounts), &handleKey, &newCount, &outA);
-        guardOwner = (Struct_1409b9b00_guardOwner*)guard[0];
+        guardOwner = (clib::BSSpinLock*)guard[0];
         if (guardOwner) {
             _mm_lfence();
             if (guardOwner->owningThread == GetCurrentThreadId()) {
@@ -751,10 +706,10 @@ void SkyrimScript__HandlePolicy::HandleToDebugString(unsigned long long handle /
                 TESForm* form = (TESForm*)this->GetObjectForHandle(0, handle);
                 if (form) {
                     if (form->formType == 0x4C) {
-                        Struct_1409b9ff0_v11* topicRecord = (Struct_1409b9ff0_v11*)(*(void**)&static_cast<TESTopicInfo*>(form)->parentTopic);
-                        Struct_1409b9ff0_quest* quest = (Struct_1409b9ff0_quest*)((topicRecord && ((topicRecord->formFlags >> 3) & 1)) ? topicRecord->ownerQuest : nullptr);
+                        TESTopic* topicRecord = static_cast<TESTopicInfo*>(form)->parentTopic;
+                        TESForm* quest = (TESForm*)((topicRecord && ((topicRecord->formFlags >> 3) & 1)) ? ((void *)topicRecord->ownerQuest) : nullptr);
                         if (quest) {
-                            const char* name = ((TESForm*)quest)->GetFormEditorID();
+                            const char* name = quest->GetFormEditorID();
                             strncpy_s(nameBuf, 0x50u, name, 0x4Fu);
                             nameBuf[0x4F] = 0;
                             crt_sprintf_s_18990(Destination, 0x104u, "topic info %08X on quest %s (%08X)", form->formID, nameBuf, quest->formID);

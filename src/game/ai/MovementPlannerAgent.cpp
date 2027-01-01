@@ -8,14 +8,6 @@
 #include "global_names.h"  // global names
 struct MovementAgent;
 
-namespace {
-// Struct_1412266a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412266a0_self {
-    unsigned char _pad_0[0x18];
-    unsigned char plannerAgent[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412266a0_self) == 0x20, "Struct_1412266a0_self layout");
-}
 extern "C" char DAT_141ac72d0[];
 extern "C" char DAT_141ac7340[];
 extern "C" void IPipelineStageInterface_dtor(void* a);  // 141215fc0
@@ -47,7 +39,7 @@ void MovementPlannerAgent::Destruct() {
 void* MovementPlannerAgent::GetPipelineStageInterface(void** iface /* src: GUESS (medium) */) {
     SKD_FN(1412266a0);
     MovementAgentActorState* self /* src: GUESS (medium) */ = (MovementAgentActorState*)this;
-    return (*iface == IMovementPlannerAgent_StageString) ? (self ? ((char*)((Struct_1412266a0_self*)self)->plannerAgent) : nullptr) : nullptr;
+    return (*iface == IMovementPlannerAgent_StageString) ? (self ? ((char*)&self->__vftable_IMovementPlannerAgent_) : nullptr) : nullptr;
 }
 
 // sub_141226cb0  name: MovementPlannerAgent::`scalar deleting destructor'  // src: EXE (RTTI: vtable slot 0 of MovementPlannerAgent; destroys the object and frees it when bit 0 of the flags is set)

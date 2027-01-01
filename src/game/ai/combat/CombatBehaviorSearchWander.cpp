@@ -1,6 +1,7 @@
 // CombatBehaviorSearchWander: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSearchWander.h
 #include "types/CombatBehaviorSearchWander.h"
+#include "types/CombatThreadContext.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/CombatPath.h"
@@ -49,18 +50,6 @@ struct Struct_1408c7430_obj2 {
     unsigned char _pad_BC[0x4];
 };
 static_assert(sizeof(Struct_1408c7430_obj2) == 0xC0, "Struct_1408c7430_obj2 layout");
-}
-namespace {
-// Struct_1408c7430_ctrl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408c7430_ctrl {
-    unsigned char _pad_0[0x28];
-    unsigned int actorHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    int useActorPointers;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* actorPointer;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c7430_ctrl) == 0xD8, "Struct_1408c7430_ctrl layout");
 }
 extern "C" unsigned int _tls_index;
 extern "C" char vtbl_141964b18[];
@@ -190,14 +179,6 @@ struct Struct_1408c7860_oldRef {
 static_assert(sizeof(Struct_1408c7860_oldRef) == 0xC, "Struct_1408c7860_oldRef layout");
 }
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
-namespace {
-// Struct_1408c77b0_obj_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408c77b0_obj::unk00; class not known)
-struct Struct_1408c77b0_obj_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_1408c77b0_obj_unk00) == 0x18, "Struct_1408c77b0_obj_unk00 layout");
-}
 extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) */);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* thread /* src: GUESS (medium) */, void* flag /* src: GUESS (low) */);  // 1408732d0
 extern "C" void CombatPath_Update(void* nodeObj /* src: GUESS (medium) */);  // 1408d8da0
@@ -209,10 +190,10 @@ void CombatBehaviorSearchWander::Enter() {
     SKD_FN(1408c7430);
     s64* lock /* src: GUESS (medium) */ = (s64*)this;
     Struct_1408c7430_tls* tls = (Struct_1408c7430_tls*)get_tls_6a0();  // src: GUESS (medium)
-    Struct_1408c7430_ctrl* ctrl = (Struct_1408c7430_ctrl*)((Struct_1408c7430_unk158*)tls->controller)->context;  // src: GUESS (medium)
+    CombatThreadContext* ctrl = (CombatThreadContext*)((Struct_1408c7430_unk158*)tls->controller)->context;  // src: GUESS (medium)
     HandleLookup hl;
     if (ctrl->useActorPointers != 0) {
-        hl.p = (char*)ctrl->actorPointer;
+        hl.p = (char*)ctrl->actor;
         hl.h = 0;
     } else {
         hl.h = ctrl->actorHandle;
@@ -292,8 +273,8 @@ void* CombatBehaviorSearchWander::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
 // sub_1408c77b0: dispatch on object type (+0x14); TLS slot +0x6A0 handler call
 __int64 CombatBehaviorSearchWander::Update() {
     SKD_FN(1408c77b0);
-    CombatPath_Update((Struct_1408c77b0_obj_unk00*)this->path);
-    int objType = ((Struct_1408c77b0_obj_unk00*)this->path)->unk14;  // src: GUESS (medium) (type field at +0x14)
+    CombatPath_Update((CombatPath*)this->path);
+    int objType = ((CombatPath*)this->path)->state;  // src: GUESS (medium) (type field at +0x14)
     if (objType == 5) {
         char* thread = *(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6A0);  // src: GUESS (medium) (TLS slot +0x6A0)
         CombatBehaviorThread_SetStatus(thread, (char*)(unsigned char)1);

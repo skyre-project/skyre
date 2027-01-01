@@ -2,15 +2,6 @@
 // sub_140135860: teardown of object at +0xE0/+0xF0/+0x98 buffers; optionally frees this (a2&1).
 #include "types/UI_homePage.h"
 
-namespace {
-// Struct_140135860_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140135860_p {
-    unsigned char _pad_0[0xE0];
-    unsigned char scrollingLists[0x10];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UI_homePage)
-    unsigned char listCount[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140135860_p) == 0xF8, "Struct_140135860_p layout");
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -20,13 +11,13 @@ extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_para
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140135860(UI_homePage* uiHomePage, char flags /* src: GUESS (low) */) {
-    UI_homePage* const self_ = (UI_homePage*)((long long)uiHomePage);
-    Struct_140135860_p* p = (Struct_140135860_p*)((long long)uiHomePage);
+    UI_homePage* const self_ = uiHomePage;
+    UI_homePage* p = uiHomePage;
     if (*(long long*)&self_->scrollingLists.data) {
         BSTArrayHeapAllocator_Deallocate((void**)&p->scrollingLists);
         *(int*)&self_->scrollingLists.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0((char*)&p->listCount);
+    BSTArrayBase_dtor_e0ca0((char*)&p->scrollingLists.size);
     BSTArrayHeapAllocator_dtor((char*)&p->scrollingLists);
     unsigned long long storageBuffer = *(unsigned long long*)&self_->emptyListsBegin;
     if (storageBuffer) {

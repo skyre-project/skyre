@@ -205,14 +205,6 @@ static_assert(sizeof(Struct_1410646d0_block) == 0x50, "Struct_1410646d0_block la
 extern "C" char DAT_1419ba670[];
 // Conditionally dispatches vtable calls on the object at this+0x270 when its flag byte (+0x38) differs from a2.
 namespace {
-// Struct_141064c30_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141064c30_unk00 {
-    unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141064c30_unk00) == 0x80, "Struct_141064c30_unk00 layout");
-}
-namespace {
 // Struct_141064c30_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141064c30_unk00_2 {
     unsigned char _pad_0[0x148];
@@ -397,7 +389,7 @@ void bhkCharacterController::Jump(float jumpHeightRaw /* src: GUESS (medium) */)
 // Adjusts the 0x280-linked record's vector blocks by a2 and stores a2 at +0x20.
 void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS (low) */) {
     SKD_FN(1410646d0);
-    bhkCharacterController* self /* src: GUESS (medium) */ = (bhkCharacterController*)this;
+    bhkCharacterController* self /* src: GUESS (medium) */ = this;
     bhkShape* linked = (bhkShape*)(*(void**)&self->shapes);  // src: GUESS (medium)
     if (!linked) return;
     Struct_1410646d0_block* block = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
@@ -433,11 +425,11 @@ void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS 
 // Conditionally dispatches vtable calls on the object at this+0x270 when its flag byte (+0x38) differs from a2.
 void bhkCharacterController::SyncSubobjectActiveState(bool flag /* src: GUESS (medium) */) {
     SKD_FN(141064c30);
-    bhkCharacterController* self /* src: GUESS (medium) */ = (bhkCharacterController*)this;
+    bhkCharacterController* self /* src: GUESS (medium) */ = this;
     Struct_141064c30_obj* obj = (Struct_141064c30_obj*)self->collisionBox;  // src: GUESS (medium)
     if (obj && obj->isActive != flag) {
         if (flag) {
-            long long value = (*(long long (**)(void*))((*(Struct_141064c30_unk00**)self))->unk78)(self);  // src: GUESS (low)
+            long long value = (*(long long (**)(void*))&((*(bhkCharacterController**)self))->forwardVec[8])(self);  // src: GUESS (low)
             (*(void (**)(void*, long long))(obj->vtbl)->unk148)(obj, value);
         } else {
             (*(void (**)(void*))(obj->vtbl)->unk150)(obj);

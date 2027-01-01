@@ -1,6 +1,7 @@
 // CombatBehaviorAcquireResource: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAcquireResource.h
 #include "types/CombatBehaviorAcquireResource.h"
+#include "types/CombatBehaviorResource.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -47,15 +48,6 @@ extern "C" CombatBehaviorResource* CombatBehaviorController_GetResource(void* rc
 extern "C" void CombatBehaviorThread_dtor(void* self);  // 140872c20
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct CombatBehaviorThread;
-namespace {
-// Struct_140872020_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140872020_ctx {
-    unsigned char _pad_0[0x150];
-    unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
-    unsigned char _pad_154[0x4];
-};
-static_assert(sizeof(Struct_140872020_ctx) == 0x158, "Struct_140872020_ctx layout");
-}
 extern "C" unsigned int _tls_index;
 extern "C" bool CombatBehaviorResource_AcquireResource(void* target /* src: GUESS (medium) */, CombatBehaviorThread* ctx /* src: GUESS (medium) */, unsigned int param /* src: GUESS (medium) */, bool mode /* src: GUESS (medium) */);  // 1408717c0
 extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) */);  // 140872fa0
@@ -143,14 +135,6 @@ struct Ref {
     ~Ref() { BSFixedString_Release(&v); }
 };
 }
-namespace {
-// Struct_140872390_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140872390_unk00 {
-    unsigned char _pad_0[0x18];
-    char* unk18;  // 18
-};
-static_assert(sizeof(Struct_140872390_unk00) == 0x20, "Struct_140872390_unk00 layout");
-}
 extern "C" __int64 CombatBehaviorThread_Save(BGSSaveGameBuffer* buf, void* p) throw(...);  // 1408732f0
 // the original saves through a three-argument and a five-argument callee (their addresses are not known here);
 // both write through the buffer's own save methods. Every call in SaveGame passes flags 0 and size = count = 4.
@@ -209,14 +193,14 @@ void CombatBehaviorAcquireResource::Enter() {
     clib::BSTArray<void>* request /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     char** ctxSlot = (char**)&tlsBlock->currentThread;  // src: GUESS (medium)
-    Struct_140872020_ctx* ctx = (Struct_140872020_ctx*)*ctxSlot;  // src: GUESS (medium)
+    CombatBehaviorThread* ctx = (CombatBehaviorThread*)*ctxSlot;  // src: GUESS (medium)
     // request: +0 target, +8 param, +0xc flags (bit0 = mode, bits0-1 = fallback)
-    if (!CombatBehaviorResource_AcquireResource(request->data, (CombatBehaviorThread*)ctx, request->capacity, *(unsigned char*)&request->pad0C & 1)) {
+    if (!CombatBehaviorResource_AcquireResource(request->data, ctx, request->capacity, *(unsigned char*)&request->pad0C & 1)) {
         if ((*(unsigned char*)&request->pad0C & 3) == 0) {
             // no fallback requested: mark the context as pending
-            ctx->flags |= 1u;
+            (*(unsigned int*)&ctx->flags) |= 1u;
         } else {
-            Struct_140872020_ctx* ctxRetry = (Struct_140872020_ctx*)*ctxSlot;  // src: GUESS (low)
+            CombatBehaviorThread* ctxRetry = (CombatBehaviorThread*)*ctxSlot;  // src: GUESS (low)
             CombatBehaviorThread_SetStatus(ctxRetry, (char*)1);
             CombatBehaviorThread_Ascend(ctxRetry);
         }
@@ -323,7 +307,7 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadGameBuffer* loadBuf /* src: 
 // body: MUDCRAB (unmapped/support/FreeFunction_872390.cpp)
 __int64 CombatBehaviorAcquireResource::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(140872390);
-    SaveString3_140872390(buf, ((Struct_140872390_unk00*)this->resource)->unk18, 0);
+    SaveString3_140872390(buf, ((CombatBehaviorResource*)this->resource)->resourceID.data, 0);
     SaveDataEndian5_140872390(buf, &this->priority, 4, 4, 0);
     SaveDataEndian5_140872390(buf, &this->flags, 4, 4, 0);
     unsigned int negativeFlag = (unsigned int)this->flags >> 0x1f;  // src: GUESS (medium)

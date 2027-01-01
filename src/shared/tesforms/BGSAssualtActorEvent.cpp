@@ -10,17 +10,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_14052fd80_outIds: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14052fd80_outIds {
-    unsigned int victimHandle;          // 00  // src: FO4_PDB (confidence: medium) (BGSAssualtActorEvent::hVictim)
-    unsigned int attackerHandle;                 // 04  src: GUESS (medium)
-    long long location;  // +08  src: GUESS (medium)
-    unsigned char isCrime;  // 10  src: GUESS (medium)
-    unsigned char _pad_11[0x3];
-};
-static_assert(sizeof(Struct_14052fd80_outIds) == 0x18, "Struct_14052fd80_outIds layout");
-}
 extern "C" unsigned DAT_14219e55c;
 extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);
 struct BGSStoryEventManager;
@@ -71,7 +60,7 @@ struct Functor {
 // sub_14052fd80 -- build a pair of 32-bit ids from two objects (cached global id if the +0x28 flag bits are clear, else helper-computed), plus a qword and a byte flag.
 long long* BGSAssualtActorEvent::Construct_14052fd80(TESObjectREFR* refA /* src: GUESS (medium) */, TESObjectREFR* refB /* src: GUESS (medium) */, BGSLocation* value /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(14052fd80);
-    Struct_14052fd80_outIds* outIds /* src: GUESS (medium) */ = (Struct_14052fd80_outIds*)this;  // src: GUESS (confidence: low) (read off the code: value -> BGSLocation)
+    BGSAssualtActorEvent* outIds /* src: GUESS (medium) */ = this;  // src: GUESS (confidence: low) (read off the code: value -> BGSLocation)
     *(long long*)outIds = 0;
     unsigned id;  // src: GUESS (medium)
     // refs with no 0x3ff refcount bits set use the cached global id; others go through the helper
@@ -86,7 +75,7 @@ long long* BGSAssualtActorEvent::Construct_14052fd80(TESObjectREFR* refA /* src:
         CreateRefHandle(&id, refB);
     outIds->attackerHandle = id;
     outIds->isCrime = flag;
-    outIds->location = (long long)value;
+    outIds->location = (BGSLocation *)(long long)value;
     return (long long*)outIds;  // src: GUESS (low)
 }
 

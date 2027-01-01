@@ -7,15 +7,6 @@
 #include <stdint.h>
 
 namespace {
-// Struct_1414a1f00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414a1f00_self {
-    unsigned char _pad_0[0x98];
-    char* parentStack;  // 98  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414a1f00_self) == 0xA0, "Struct_1414a1f00_self layout");
-}
-
-namespace {
 struct Variant;
 }
 using ::Variant;
@@ -51,7 +42,7 @@ extern "C" void sub_1414a1f00(BSScript__Stack* self /* src: GUESS (high) */) thr
             }
         }
 
-        sub_1414a1f00((BSScript__Stack*)(((Struct_1414a1f00_self*)self)->parentStack));
+        sub_1414a1f00((BSScript__Stack*)(self->nextStack));
 
         RefObj* ownerA = (RefObj*)self->callback;  // src: GUESS (low) refcounted member at 0x90
         if (ownerA && _InterlockedExchangeAdd(&ownerA->refCount, -1) == 1) {

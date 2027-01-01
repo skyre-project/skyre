@@ -22,15 +22,6 @@ struct BSPathingRequest;
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1408ebdb0_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ebdb0_chain {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ebdb0_chain) == 0xC, "Struct_1408ebdb0_chain layout");
-}
-
-namespace {
 // Struct_1408ebce0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ebce0_parent {
     unsigned char _pad_0[0x118];
@@ -83,7 +74,7 @@ unsigned int CombatPathT_Landing_Location::SubmitPathRequest() {
     BSPathingRequest* refCopy = ref;  // src: GUESS (medium)
     if (ref)
         _InterlockedIncrement((volatile long*)&ref->_refCount);
-    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&refCopy);  // src: GUESS (medium)
+    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, &refCopy);  // src: GUESS (medium)
     BSPathingRequest* held = refCopy;  // src: GUESS (medium)
     // drop the extra reference taken for the call; free on last release
     if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
@@ -95,33 +86,33 @@ unsigned int CombatPathT_Landing_Location::SubmitPathRequest() {
 // sub_1408ebdb0  name: CombatPathT<CombatPathRequestLanding,CombatPathDestinationLocation>::CreateRequest  // src: LE_MAP (?CreateRequest@?$CombatPathT@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@@@MAEPAVCombatPathingRequest@@XZ, matched by vtable slot 0xb of ?$CombatPathT@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@)
 CombatPathingRequestAdapter* CombatPathT_Landing_Location::RebuildPathingRequest() {
     SKD_FN(1408ebdb0);
-    Struct_1408ebdb0_chain* chain;  // src: GUESS (medium)
+    CombatPathingRequestAdapter* chain;  // src: GUESS (medium)
     char* head;  // src: GUESS (medium)
     PathingRequestFlyLand* part;  // src: GUESS (medium)
     char* oldChain;  // src: GUESS (medium)
     // lazy one-time init of the allocator before the first allocation
-    chain = (Struct_1408ebdb0_chain*)MemoryManager::Instance().Allocate(0x120, 0, 0);  // src: GUESS (low)
+    chain = (CombatPathingRequestAdapter*)MemoryManager::Instance().Allocate(0x120, 0, 0);  // src: GUESS (low)
     head = (char*)chain;
     if (chain) {
         part = (PathingRequestFlyLand*)MemoryManager::Instance().Allocate(0x148, 0, 0);
         if (part)
             part = part->Construct_1404f6d00();
-        chain = (Struct_1408ebdb0_chain*)((CombatPathingRequestAdapter*)head)->Construct(part);  // src: GUESS (low)
+        chain = ((CombatPathingRequestAdapter*)head)->Construct(part);  // src: GUESS (low)
     }
     oldChain = (char*)this->request;
     if ((char*)chain == oldChain)
         return (CombatPathingRequestAdapter*)this->request;
     // take a reference on the new chain (refcount at +8) before publishing it
     if (chain)
-        _InterlockedIncrement((volatile long*)&chain->refCount);
-    this->request = chain;
+        _InterlockedIncrement((volatile long*)&chain->_refCount);
+    this->request = (CombatPathingRequest*)chain;
     // drop the reference on the old chain; destroy it when the count hits zero
     if (oldChain) {
         if (_InterlockedExchangeAdd((volatile long*)(oldChain + 8), -1) == 1)
             ((PolymorphicObject*)oldChain)->DeletingDtor(1);
         return (CombatPathingRequestAdapter*)this->request;
     }
-    return (CombatPathingRequestAdapter*)(chain);  // src: GUESS (low)
+    return chain;  // src: GUESS (low)
 }
 // sub_1408ebec0  name: CombatPathT<CombatPathRequestLanding,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@)
 // CombatPathT<CombatPathRequestLanding,CombatPathDestinationLocation> scalar deleting dtor (size 0x70)

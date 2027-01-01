@@ -14,6 +14,7 @@
 #include "skd.h"
 #include "types/_A0x207ffa87__AudioLoadTask.h"
 
+struct BSGameSound;
 struct QueuedFile;
 struct AudioLoadToCacheTask;
 
@@ -41,7 +42,7 @@ struct AudioLoadToCacheTask : public _A0x207ffa87__AudioLoadTask {
 
     // flat union member was: const AudioLoadToCacheTask_vtbl* vtbl;        // classhdr: vtable access
 
-    void* xAudio2GameSound;                   // 38  // src: GUESS (confidence: medium) +0x38 (old: unk38)
+    BSGameSound* xAudio2GameSound;            // 38  // src: GUESS (confidence: medium) +0x38 (old: unk38)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD AudioLoadToCacheTask* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140cd2ac0

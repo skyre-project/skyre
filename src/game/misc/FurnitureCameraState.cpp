@@ -1,6 +1,7 @@
 // FurnitureCameraState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FurnitureCameraState.h
 #include "types/BSHandleRefObject.h"
+#include "types/NiAVObject.h"
 #include "types/Actor.h"
 #include "types/FurnitureCameraState.h"
 #include <intrin.h>
@@ -113,17 +114,6 @@ struct Struct_1408f6a70_h {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408f6a70_h) == 0x10, "Struct_1408f6a70_h layout");
-}
-namespace {
-// Struct_1408f6a70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408f6a70_node {
-    unsigned char _pad_0[0xA0];
-    unsigned int worldX;                 // A0  src: GUESS (low)
-    unsigned int worldY;                 // A4  src: GUESS (low)
-    unsigned int worldZ;                 // A8  src: GUESS (low)
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_1408f6a70_node) == 0xB0, "Struct_1408f6a70_node layout");
 }
 extern "C" float Actor_GetEyeLevel(Actor* self);
 extern "C" bool PlayerCamera_ApplyCameraCaster(void* camera /* src: GUESS (medium) */, NiPoint3* out, bool apply);
@@ -274,10 +264,10 @@ void FurnitureCameraState::GetTranslation_1408f6a70(float* out /* src: GUESS (me
     SKD_FN(1408f6a70);
     Actor* actor = nullptr;  // src: GUESS (medium) (followed actor, filled by sub_1408fb240)
     if (((bool (*)(void* self, void* out))PlayerCamera_GetCameraTarget)(this->camera, &actor)) {
-        Struct_1408f6a70_node* node = (Struct_1408f6a70_node*)(char*)actor->Get3D1(false);  // src: GUESS (low) (actor world node)
-        ((unsigned*)out)[0] = node->worldX;
-        *(unsigned*)&((NiPoint3*)out)->y = node->worldY;
-        *(unsigned*)&((NiPoint3*)out)->z = node->worldZ;
+        NiAVObject* node = actor->Get3D1(false);  // src: GUESS (low) (actor world node)
+        ((unsigned*)out)[0] = (*(unsigned int*)&node->world.translate.x);
+        *(unsigned*)&((NiPoint3*)out)->y = (*(unsigned int*)&node->world.translate.y);
+        *(unsigned*)&((NiPoint3*)out)->z = (*(unsigned int*)&node->world.translate.z);
         out[2] = Actor_GetEyeLevel(actor) + out[2];
         float ang = actor->GetHeading(false);  // src: GUESS (low) (actor heading)
         __m128 sc = sincosf_a8050(ang);  // src: GUESS (low) (sin/cos pair)

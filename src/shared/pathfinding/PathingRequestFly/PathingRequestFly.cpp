@@ -1,6 +1,7 @@
 // PathingRequestFly: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathingRequestFly.h
 #include "types/BSPathingStreamWrite.h"
+#include "types/TESIdleForm.h"
 #include "types/BSPathingStreamRead.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
@@ -11,15 +12,6 @@
 #include <intrin.h>
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1404f5440_idle: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404f5440_idle {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404f5440_idle) == 0x18, "Struct_1404f5440_idle layout");
-}
 
 // Opaque_1404f5440_unk108Ref: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404f5440_unk108Ref;
@@ -121,7 +113,7 @@ long long PathingRequestFly::Write(char* visitor /* src: GUESS (medium) */) {
     Opaque_1404f5440_unk108Ref* unk108Ref = (Opaque_1404f5440_unk108Ref*)this->idle;  // src: GUESS (medium)
     (*(void (**)(void*, unsigned int))(*(char**)visitor + 0x50))(visitor, (unsigned char)(unk108Ref != 0));
     if (unk108Ref)
-        (*(void (**)(void*, unsigned))(*(char**)visitor + 0x58))(visitor, ((Struct_1404f5440_idle*)this->idle)->formID);
+        (*(void (**)(void*, unsigned))(*(char**)visitor + 0x58))(visitor, this->idle->formID);
     // retail: movss xmm1,[rbp+0x110] (the float argument of vslot 8)
     ((BSPathingStreamWrite*)visitor)->DoWrite_1(this->idleTargetSpeed);
     (*(void (**)(void*, unsigned int))(*(char**)visitor + 0x50))(visitor, (unsigned char)this->keepsGroundClearance);

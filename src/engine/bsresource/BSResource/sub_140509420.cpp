@@ -25,17 +25,6 @@ struct Struct_140509420_slot {
 static_assert(sizeof(Struct_140509420_slot) == 0x14, "Struct_140509420_slot layout");
 }
 
-namespace {
-// Struct_140509420_held: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140509420_held {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140509420_held) == 0x18, "Struct_140509420_held layout");
-}
-
 extern "C" unsigned int BSResource_ResolveEntryRef(void* a1, void* a2, const void* a3, void* a4, void* a5);  // 140508cc0
 extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* slot, void* newv, void* expected);  // 140151e20
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -82,7 +71,7 @@ extern "C" unsigned int sub_140509420(Struct_140507d00* self /* src: GUESS (medi
                 ((void (*)(void*, long long))(*(const PolymorphicObject_vtbl**)slotRef)->DeletingDtor)(slotRef, 1);
         }
     }
-    Struct_140509420_held* held = (Struct_140509420_held*)handle;
+    BSResource__Stream* held = handle;
     if (held) {
         Slot5 buf;  // src: GUESS (low) scratch for the optional key lookup
         buf.v[0] = 0;
@@ -91,14 +80,14 @@ extern "C" unsigned int sub_140509420(Struct_140507d00* self /* src: GUESS (medi
         BSResource_LoadDistantObjectBlock(self, (long long*)&handle, (const char*)key, out, holder, *(unsigned char*)&mode);
         result = 0;
     }
-    held = (Struct_140509420_held*)handle;
+    held = handle;
     if (held) {
-        long cur = held->refCount;  // src: GUESS (low)
+        long cur = held->flags;  // src: GUESS (low)
         long before, after;
         do {
             before = cur;
             after = cur - 0x1000;
-            cur = _InterlockedCompareExchange((volatile long*)&held->refCount, cur - 0x1000, cur);
+            cur = _InterlockedCompareExchange((volatile long*)&held->flags, cur - 0x1000, cur);
         } while (cur != before);
         // last reference released: drop the object
         if ((after & 0xFFFFF000) == 0)

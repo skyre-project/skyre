@@ -239,14 +239,6 @@ struct Struct_14048e600_baseForm_2 {
 static_assert(sizeof(Struct_14048e600_baseForm_2) == 0x60, "Struct_14048e600_baseForm_2 layout");
 }
 namespace {
-// Struct_14048e600_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048e600_self {
-    unsigned char _pad_0[0xC];
-    unsigned int targetHandle;  // 0C  src: GUESS (low) (field of BGSProcedureUseIdleMarkerExecState)
-};
-static_assert(sizeof(Struct_14048e600_self) == 0x10, "Struct_14048e600_self layout");
-}
-namespace {
 // Struct_14048e600_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048e600_baseForm {
     unsigned char _pad_0[0x60];
@@ -651,7 +643,7 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(char*** actorHandle /* s
     AIProcess* self = (AIProcess*)this;
     char* out = nullptr;
     RefGuard_14048e600 ref;
-    BSPointerHandleManagerInterface_GetSmartPointer(&((Struct_14048e600_self*)self)->targetHandle, &out);
+    BSPointerHandleManagerInterface_GetSmartPointer(&((BGSProcedureUseIdleMarkerExecState*)self)->targetHandle, &out);
     Actor* actor = (Actor*)(**actorHandle);  // src: GUESS (high)
     AIProcess* process = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (low)
     TESObjectREFR* furnitureRef = (TESObjectREFR*)out;  // src: GUESS (medium)

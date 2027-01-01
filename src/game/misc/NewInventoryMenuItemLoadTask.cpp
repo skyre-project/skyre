@@ -1,6 +1,7 @@
 // NewInventoryMenuItemLoadTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NewInventoryMenuItemLoadTask.h
 #include "types/TESModel.h"
+#include "types/TESObjectSTAT.h"
 #include "types/NewInventoryMenuItemLoadTask.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -16,17 +17,6 @@ struct Struct_14093f990_p {
     unsigned int unk0C;  // 0C
 };
 static_assert(sizeof(Struct_14093f990_p) == 0x10, "Struct_14093f990_p layout");
-}
-
-namespace {
-// Struct_14093f990_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14093f990_item {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESBoundObject)
-    unsigned char _pad_1B[0x15];
-    unsigned char model[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14093f990_item) == 0x38, "Struct_14093f990_item layout");
 }
 
 namespace {
@@ -105,9 +95,6 @@ struct Arg4 {
     uint32_t pad;
 };
 }
-namespace {
-}
-
 // sub_14093f810  name: NewInventoryMenuItemLoadTask::`scalar deleting destructor'  // src: LE_MAP (??_GNewInventoryMenuItemLoadTask@@UAEPAXI@Z, matched by vtable slot 0x0 of NewInventoryMenuItemLoadTask)
 // sub_14093f810: calls three init/cleanup helpers on a1 (+0x58, +0x38, a1), then conditionally calls sub_1415a743c(a1, 0x90) when bit 0 of a2 is set; returns a1.
 NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
@@ -129,9 +116,9 @@ void NewInventoryMenuItemLoadTask::DoRequestHandles() {
     Out12 out;  // src: GUESS (medium)
     ModelLoader_BoundObjectInfo_ctor(&out, this->boundObject, (TESObjectREFR*)this->unk88);
     TESModel* str_slot = (TESModel*)out.ptr;  // src: GUESS (low)
-    Struct_14093f990_item* item = (Struct_14093f990_item*)this->boundObject;  // src: GUESS (medium)
+    TESObjectSTAT* item = (TESObjectSTAT*)this->boundObject;  // src: GUESS (medium)
     if (item->formType == 0x22) {
-        str_slot = (TESModel*)(item ? (char*)&item->model : nullptr);
+        str_slot = (TESModel*)(item ? (char*)&static_cast<TESModelTextureSwap&>(*item) : nullptr);
     }
 
     SmartPtr sp;  // src: GUESS (medium)

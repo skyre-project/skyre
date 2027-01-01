@@ -203,13 +203,6 @@ __forceinline char TlsDbgFlag() {
 }
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e00
 extern "C" unsigned BGSListForm_GetItemIndex(char* self, char* e);  // 140320140
-namespace {
-// Struct_140333790_refTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140333790_refTarget {
-    unsigned char _pad_0[0x158];
-    char* race;  // 158  src: GUESS (medium)
-};
-}
 extern "C" char DAT_1418373d8[];
 extern "C" double DAT_141b5be38;
 extern "C" int TESActorBase_GetSex(void* a);  // 1403afeb0
@@ -531,7 +524,7 @@ char Script::GetIsRaceConditionFunction(TESObjectREFR* self, TESRace* form /* sr
     if (form && form->formType == 0x0e)
         argForm = form;
     double outValue = 0.0;  // src: GUESS (low)
-    if (refTarget && argForm && ((Struct_140333790_refTarget*)refTarget)->race == (char*)argForm) {
+    if (refTarget && argForm && (char *)((TESNPC*)refTarget)->race == (char*)argForm) {
         outValue = kDouble_1;
         *outFlag = 0x3FF0000000000000LL;
     }

@@ -60,9 +60,9 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 namespace {
 
-struct NiPoint3 {
+struct OBBPoint3 {
     float x, y, z;
-    __forceinline NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
+    __forceinline OBBPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
 
     static __forceinline void* operator new[](size_t size) {
         return MemoryManager::Instance().Allocate(size, 0, false);
@@ -491,8 +491,8 @@ NiOBBNode* NiOBBNode::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
 NiOBBNode* NiOBBNode::Construct_140f3e700(void* root__p, uint16_t numTris, const uint16_t* tris, const clib::NiPoint3* verts__p, const clib::NiPoint3* worldVerts__p, int binSize) {
     SKD_FN(140f3e700);
     Opaque_140f3e700_root* root = (Opaque_140f3e700_root*)root__p;
-    const NiPoint3* verts = (const NiPoint3*)verts__p;
-    const NiPoint3* worldVerts = (const NiPoint3*)worldVerts__p;
+    const OBBPoint3* verts = (const OBBPoint3*)verts__p;
+    const OBBPoint3* worldVerts = (const OBBPoint3*)worldVerts__p;
     *(void**)this = vtbl_141a513e0;
     this->box.unk00 = (*(float*)&NiPoint3_ZERO);
     this->box.unk04 = g_HighProcessData_ctor_float;
@@ -531,7 +531,7 @@ NiOBBNode* NiOBBNode::Construct_140f3e700(void* root__p, uint16_t numTris, const
     size_t count = numTris;
     long long byteCount = count * 4;
     float* areas = (float*)crt_NiMalloc(byteCount);
-    NiPoint3* centroids = new NiPoint3[count];
+    OBBPoint3* centroids = new OBBPoint3[count];
 
     uint16_t idx = 0;
     for (uint16_t i = 0; i < numTris; ++i) {

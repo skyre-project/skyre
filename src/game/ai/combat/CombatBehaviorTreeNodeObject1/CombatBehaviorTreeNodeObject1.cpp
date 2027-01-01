@@ -2,6 +2,8 @@
 // Layout: types/CombatBehaviorTreeNodeObject1.h
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/_nested.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorFlee.h"
 #include "stored_function.h"
 #include "types/CombatChildThreadSlot.h"
 #include "types/CombatBehaviorTreeNode.h"
@@ -49,15 +51,6 @@ struct Struct_1408cf200_ctx {
     unsigned char currentNodeRef[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408cf200_ctx) == 0x130, "Struct_1408cf200_ctx layout");
-}
-
-namespace {
-// Struct_1408cf2e0_blockData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408cf2e0_blockData {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408cf2e0_blockData) == 0x130, "Struct_1408cf2e0_blockData layout");
 }
 
 namespace {
@@ -226,16 +219,6 @@ struct Struct_1408791b0_entry {
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_1408791b0_entry) == 0x10, "Struct_1408791b0_entry layout");
-}
-
-namespace {
-// Struct_1408a7220_dest: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408a7220_dest {
-    long long unk00;                    // 00
-    int avoidNodeCost;                          // 08  src: GUESS (low) (field of CombatBehaviorFlee)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408a7220_dest) == 0x10, "Struct_1408a7220_dest layout");
 }
 
 namespace {
@@ -500,9 +483,9 @@ long long CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorFlee(void** apThrea
     } local;
     ByteBuffer_ReserveAdvance(apThread, (clib::CombatBehaviorStack__ObjectPtr*)&local, 0x10);
     int field28 = *(int*)((char*)this + 0x28);  // this: GUESS (low)
-    Struct_1408a7220_dest* dest = (Struct_1408a7220_dest*)((char*)*apThread + local.off);  // this: GUESS (medium)
-    dest->unk00 = 0;
-    dest->avoidNodeCost = field28;
+    CombatBehaviorFlee* dest = (CombatBehaviorFlee*)((char*)*apThread + local.off);  // this: GUESS (medium)
+    dest->path = 0;
+    (*(int*)&dest->avoidNodeCost) = field28;
     return CombatBehaviorFlee_Enter((long long*)((char*)*apThread + ((Struct_140879080_src*)apThread)->stackPos));
 }
 
@@ -774,7 +757,7 @@ __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchWander(char* ha
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (low)
     // per-thread block is indexed by the TLS slot stored in DAT_14369a278
     Struct_140879080_tls* threadBlock = (Struct_140879080_tls*)((char**)tlsBase)[(uint64_t)g_tls_index];  // src: GUESS (medium)
-    Struct_1408cf2e0_blockData* blockData = (Struct_1408cf2e0_blockData*)threadBlock->currentThread;  // src: GUESS (medium)
+    CombatBehaviorThread* blockData = (CombatBehaviorThread*)threadBlock->currentThread;  // src: GUESS (medium)
     pair = _mm_loadu_si128((const __m128i*)&blockData->currentContextPtr);
     Struct_1408cf2e0_record* record;  // src: GUESS (medium)
     if (((uint64_t*)&pair)[0]) {

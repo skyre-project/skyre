@@ -15,6 +15,8 @@
 // Then sub_1404bddc0(self); bad -> sub_1411e1040(self+0x28) (rebuild). The 0x200-byte name buffer filled by vfunc +0xb0
 // of the parent cell is not used further (as in retail).
 #include "types/BSNavmeshInfoMap.h"
+#include "types/BSPathingDoor.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/BSNavmesh.h"
@@ -47,30 +49,12 @@ static_assert(sizeof(Struct_1404bc570_ref) == 0x28, "Struct_1404bc570_ref layout
 }
 
 namespace {
-// Struct_1404bc570_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404bc570_slot {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404bc570_slot) == 0xC, "Struct_1404bc570_slot layout");
-}
-
-namespace {
 // Struct_1404bc570_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404bc570_data_el {
     unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_1404bc570_data_el) == 0xC, "Struct_1404bc570_data_el layout");
-}
-
-namespace {
-// Struct_1404bc570_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404bc570_data_el_2 {
-    Struct_1404bc570_slot* door;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_1404bc570_data_el_2) == 0x10, "Struct_1404bc570_data_el_2 layout");
 }
 
 namespace {
@@ -100,15 +84,6 @@ struct Struct_1404bc570_f {
 static_assert(sizeof(Struct_1404bc570_f) == 0x138, "Struct_1404bc570_f layout");
 }
 
-namespace {
-// Struct_1404bc570_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404bc570_other {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSNavmesh)
-    unsigned int triangleCount;                 // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404bc570_other) == 0x3C, "Struct_1404bc570_other layout");
-}
 struct Pathing;
 
 // Opaque_1404bc570_errors: an object the code only passes on; src: SHAPE (class not known)
@@ -291,13 +266,13 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
                 Err((char*)self, (char*)errors, t, 0xffff, 1, 2);
                 continue;
             }
-            Struct_1404bc570_other* other = 0;  // NiPointer<BSNavmesh>
+            BSNavmesh* other = 0;  // NiPointer<BSNavmesh>
             BSNavmeshInfo* nm = (BSNavmeshInfo*)LookupForm(rec->navmeshId);
             if (!nm || !BSNavmeshInfo_GetNavMesh((char*)nm, (char**)&other)) {
                 BSNavmesh_DeleteExtraEdgeInfo(bs, *ep);
                 bad = true;
                 Err((char*)self, (char*)errors, t, 0xffff, 1, 2);
-            } else if (rec->triangleIndex >= other->triangleCount) {
+            } else if (rec->triangleIndex >= other->triangles.size) {
                 BSNavmesh_DeleteExtraEdgeInfo(bs, *ep);
                 bad = true;
                 Err((char*)self, (char*)errors, t, 0xffff, 1, 2);
@@ -438,7 +413,7 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
     }
     // door references
     for (unsigned short d = 0; d < self->doorPortals.size;) {
-        PathingDoor* door = (PathingDoor*)((Struct_1404bc570_data_el_2*)self->doorPortals.data)[(unsigned long long)d].door;
+        PathingDoor* door = (PathingDoor*)((clib::BSNavmeshTriangleDoorPortal*)self->doorPortals.data)[(unsigned long long)d].door;
         if (door)
             _InterlockedIncrement((volatile long*)&door->_refCount);
         unsigned htmp;
@@ -450,8 +425,8 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
             unsigned idx = d;
             unsigned left = self->doorPortals.size - idx - 1;
             unsigned n = (left < 1) ? left : 1;
-            Struct_1404bc570_slot* slot = ((Struct_1404bc570_data_el_2*)self->doorPortals.data)[(unsigned long long)idx].door;
-            if (slot && _InterlockedExchangeAdd((volatile long*)&slot->refCount, -1) == 1)
+            BSPathingDoor* slot = ((clib::BSNavmeshTriangleDoorPortal*)self->doorPortals.data)[(unsigned long long)idx].door;
+            if (slot && _InterlockedExchangeAdd((volatile long*)&slot->_refCount, -1) == 1)
                 ((PolymorphicObject*)((char*)slot))->DeletingDtor(1);
             BSTArrayBase_MoveItems(&self->doorPortals.size, (char*)self->doorPortals.data, idx, self->doorPortals.size - n, n, 0x10);
             --self->doorPortals.size;

@@ -10,15 +10,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-namespace {
-// Struct_140533f40_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140533f40_self_2 {
-    unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140533f40_self_2) == 0x28, "Struct_140533f40_self_2 layout");
-}
-
 extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" char* DAT_1421a3700;
@@ -44,12 +35,12 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // vtables as vtbl_).
 BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
     SKD_FN(140533f40);
-    BGSStoryManager* self /* src: GUESS (high) */ = (BGSStoryManager*)this;
+    BGSStoryManager* self /* src: GUESS (high) */ = this;
     char* base = (char*)&self->unk08;  // src: GUESS (medium)
     BGSStoryEventManager_pInstance = base ? base - 8 : 0;
     (*(void**)self) = vtbl_1418e7558;
     this->root = 0;
-    *(unsigned long long*)((Struct_140533f40_self_2*)self)->unk24 = 0;
+    *(unsigned long long*)&self->eventBranchMap.capacity = 0;
     this->eventBranchMap.good = 0;
     *(void**)&this->eventBranchMap.sentinel = g_BGSStoryEventManager_ctor_33f40_data_3;
     this->eventBranchMap.entries = 0;
@@ -84,7 +75,7 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
         finder = 0;
     }
     this->visitor = finder;
-    return (BGSStoryManager*)self;  // src: GUESS (low)
+    return self;  // src: GUESS (low)
 }
 
 // sub_140535200  name: BGSStoryManager::`scalar deleting destructor'  // src: LE_MAP (??_GBGSStoryManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSStoryManager)

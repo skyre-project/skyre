@@ -1,6 +1,7 @@
 // MagicMenuAddActiveEffectVisitor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicMenuAddActiveEffectVisitor.h
 #include "types/MagicItem.h"
+#include "types/TESFullName.h"
 #include "types/Effect.h"
 #include "types/ActiveEffect.h"
 #include "types/MemoryManager.h"
@@ -16,15 +17,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140955c50_spell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140955c50_spell {
-    unsigned char _pad_0[0x30];
-    unsigned char fullName[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140955c50_spell) == 0x38, "Struct_140955c50_spell layout");
-}
-
-namespace {
 // Struct_140955c50_magicItem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140955c50_magicItem {
     unsigned char _pad_0[0xB0];
@@ -33,14 +25,6 @@ struct Struct_140955c50_magicItem {
 static_assert(sizeof(Struct_140955c50_magicItem) == 0xB8, "Struct_140955c50_magicItem layout");
 }
 
-namespace {
-// Struct_140955c50_savedVal2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140955c50_savedVal2 {
-    unsigned char _pad_0[0x58];
-    void* source;  // 58  src: GUESS (low) (field of ActiveEffect)
-};
-static_assert(sizeof(Struct_140955c50_savedVal2) == 0x60, "Struct_140955c50_savedVal2 layout");
-}
 namespace {
 struct BSStr {
     char* data;
@@ -207,7 +191,7 @@ not_found:
     foundVal1 = dummyOut;
 
 after_lookup:
-    Struct_140955c50_savedVal2* savedVal2 = (Struct_140955c50_savedVal2*)foundVal2;
+    ActiveEffect* savedVal2 = (ActiveEffect*)foundVal2;
     *(uint8_t*)&entryKey = 0;
     if (!found) {
         foundVal1 = cardEntry;
@@ -228,7 +212,7 @@ after_lookup:
         cardVal.Clear();
         secondKey = "cardName";
     } else {
-        void* obj = ((Struct_140955c50_spell*)effectRef->spell)->fullName;
+        void* obj = &static_cast<TESFullName&>(*(effectRef->spell));
         const char* effectName = (*(const char* (**)(void*))(*(uint64_t*)obj + 0x28))(obj);
         cardVal.SetString(effectName);
         SetMember((char*)cardEntry, "cardName", &cardVal);
@@ -273,7 +257,7 @@ after_lookup:
         SetMember((char*)foundVal1, "strEffects", &tmpVal);
     } else if (!*(uint8_t*)&entryKey &&
                ((char*)effectSetting) != (char*)foundVal1->baseForm &&
-               savedVal2->source == (void*)effectRef->source) {
+               (void *)savedVal2->source == (void*)effectRef->source) {
         BSStr* dstStr;
         const char* srcPtr;
         if (BSString_GetLength_49ae0(&foundVal1->effectDesc.data)) {
@@ -300,7 +284,7 @@ after_lookup:
     }
 
     if (effectItem) {
-        EffectSetting* itemData = (EffectSetting*)*(char**)&effectItem->baseEffect;
+        EffectSetting* itemData = effectItem->baseEffect;
         float baseDur = (itemData->data.flags & 0x600) != 0 ? 0.0f : itemData->data.taperDuration;
         int dur = EffectItem_GetDuration(effectItem);
         if ((float)dur + baseDur > 0.0f) {
@@ -315,7 +299,7 @@ after_lookup:
     cardVal.SetBool(isNeg);
     SetMember((char*)foundVal1, "negativeEffect", &cardVal);
 
-    if (!*(uint8_t*)&dummyOut || savedVal2->source == (void*)effectRef->source) {
+    if (!*(uint8_t*)&dummyOut || (void *)savedVal2->source == (void*)effectRef->source) {
         entryKey = (char*)effectRef->spell;
         Pair newPair;
         newPair.first = foundVal1;

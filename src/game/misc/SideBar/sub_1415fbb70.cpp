@@ -11,16 +11,16 @@ extern "C" char vtbl_141b59b80[];
 extern "C" char DAT_141b58fa0[];
 
 namespace {
-struct ArrowScroller {  // src: GUESS (medium) (scroller object with visibility flag and vtable)
+struct ScrollerView {  // src: GUESS (medium) (scroller object with visibility flag and vtable)
     void** vftable;
     bool visible;
 };
 
-__forceinline void SetScrollerVisible(ArrowScroller* s, bool vis) {
+__forceinline void SetScrollerVisible(ScrollerView* s, bool vis) {
     if ((char*)s->vftable == vtbl_141b59b80) {
         s->visible = vis;
     } else {
-        ((void(__fastcall*)(ArrowScroller*, bool))s->vftable[5])(s, vis);
+        ((void(__fastcall*)(ScrollerView*, bool))s->vftable[5])(s, vis);
     }
 }
 }  // namespace
@@ -29,10 +29,10 @@ extern "C" void sub_1415fbb70(SideBar* self /* src: GUESS (high) */) {
     float target /* src: GUESS (medium) */ = self->itemSpacing + self->scrollTo;
     if (target > 0.0f) {
         target = 0.0f;
-        SetScrollerVisible((ArrowScroller*)self->upArrow, false);
+        SetScrollerVisible((ScrollerView*)self->upArrow, false);
     } else {
-        SetScrollerVisible((ArrowScroller*)self->downArrow, true);
-        SetScrollerVisible((ArrowScroller*)self->upArrow, true);
+        SetScrollerVisible((ScrollerView*)self->downArrow, true);
+        SetScrollerVisible((ScrollerView*)self->upArrow, true);
         SendMarketplaceEvent_c1cc0(3, str_UIMenuFocus_copy2, nullptr, nullptr);
     }
 

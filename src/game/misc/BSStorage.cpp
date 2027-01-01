@@ -1,17 +1,9 @@
 // BSStorage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSStorage.h
 #include "types/BSStorage.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSMemStorage.h"
 #include "skd_ints.h"
-
-namespace {
-// Struct_140ec1680_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ec1680_helper {
-    unsigned char _pad_0[0x8];
-    unsigned char scrapBuffer[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ec1680_helper) == 0x10, "Struct_140ec1680_helper layout");
-}
 
 namespace {
 // Struct_140ec16c0_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -66,9 +58,9 @@ void BSStorage::Destruct() {
     SKD_FN(140ec1680);
     BSMemStorage* self = (BSMemStorage*)this;
     *((void**)self) = vtbl_1417fa160;
-    Struct_140ec1680_helper* helper = (Struct_140ec1680_helper*)self->streamBuffer;  // src: GUESS (medium) (owned 0x18-byte helper at +0x10)
+    BSStorageDefs__StreamBuffer* helper = self->streamBuffer;  // src: GUESS (medium) (owned 0x18-byte helper at +0x10)
     if (helper) {
-        MemoryManager_AutoScrapBuffer_dtor(&helper->scrapBuffer);
+        MemoryManager_AutoScrapBuffer_dtor(&helper->buffer);
         operator_delete_sized(helper, 0x18);
     }
 }

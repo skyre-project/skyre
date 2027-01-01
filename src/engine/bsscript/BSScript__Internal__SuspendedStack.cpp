@@ -1,6 +1,7 @@
 // BSScript__Internal__SuspendedStack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__SuspendedStack.h
 #include "types/BSScript__Internal__SuspendedStack.h"
+#include "types/BSScript__Internal__IFuncCallQuery.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimScript__Store.h"
 #include <windows.h>
@@ -8,17 +9,6 @@
 #include <stdint.h>
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__Stack.h"
-namespace {
-// Struct_1414af7a0_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414af7a0_rc {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414af7a0_rc) == 0x10, "Struct_1414af7a0_rc layout");
-}
-namespace {
-}
 extern "C" __int64 BSScript_Internal_IFuncCallQuery_ReadQuery(void* a, void* b, BSScript__IVirtualMachine* c, bool* d, void* e);
 namespace {
 // Object1414c7a60: the object at +8 of the pair; vtable at 00, count at 08; src: SHAPE (class not known)
@@ -82,10 +72,10 @@ __int64 BSScript__Internal__SuspendedStack::ReadStack(SkyrimScript__Store* reade
     }
 
     // drop the reference held in holder[1]; free when the last count goes away
-    Struct_1414af7a0_rc* rc = (Struct_1414af7a0_rc*)holder->funcCallQuery;  // src: GUESS (medium)
+    BSScript__Internal__IFuncCallQuery* rc = (BSScript__Internal__IFuncCallQuery*)holder->funcCallQuery;  // src: GUESS (medium)
     if (rc) {
         holder->funcCallQuery = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
             ((PolymorphicObject*)rc)->DeletingDtor(1);
     }
     return ret;  // src: GUESS (low)

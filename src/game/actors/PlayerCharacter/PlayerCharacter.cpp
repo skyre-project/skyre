@@ -5,6 +5,8 @@
 struct BipedAnim;
 struct TESObjectREFR;
 #include "types/PackageTarget.h"
+#include "types/hkpUnaryAction.h"
+#include "types/BGSQuestObjective.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/ArmorRatingVisitor.h"
 #include "types/MovementControllerAI.h"
@@ -180,42 +182,10 @@ struct Struct_ViewCaster_pInstance {
 }
 
 namespace {
-// Struct_140754110_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140754110_i {
-    unsigned char _pad_0[0x10];
-    long long referencedObject;  // 10  src: GUESS (low) (field of bhkAction)
-};
-}
-
-namespace {
 // Struct_140754110_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140754110_p {
     unsigned char _pad_0[0x28];
     unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140754bb0_Get3D1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140754bb0_Get3D1 {
-    unsigned char _pad_0[0xF4];
-    unsigned char flags;  // F4  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140754de0_true: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140754de0_true {
-    unsigned char _pad_0[0xF4];
-    unsigned char flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-}
-
-namespace {
-// Struct_140754de0_false: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140754de0_false {
-    unsigned char _pad_0[0xF4];
-    unsigned char flags;  // F4  src: GUESS (low) (field of NiAVObject)
 };
 }
 
@@ -236,22 +206,6 @@ struct Struct_1407600f0_p_b {
 }
 
 namespace {
-// Struct_140776fc0_Get3D2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140776fc0_Get3D2 {
-    unsigned char _pad_0[0xF4];
-    unsigned int nodeFlags;  // F4  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140776fc0_GetCurrentWeapon: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140776fc0_GetCurrentWeapon {
-    unsigned char _pad_0[0x19D];
-    signed char weaponType;  // 19D  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1402e8630_PutOnGround_controller: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402e8630_PutOnGround_controller {
     unsigned char _pad_0[0x240];
@@ -267,15 +221,6 @@ struct Struct_14073f670_singletonHelper {
     unsigned char unkF20[0x8];  // F20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14073f670_singletonHelper) == 0xF28, "Struct_14073f670_singletonHelper layout");
-}
-
-namespace {
-// Struct_140746a10_sceneCamera: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140746a10_sceneCamera {
-    unsigned char _pad_0[0xA0];
-    float position;  // A0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140746a10_sceneCamera) == 0xA4, "Struct_140746a10_sceneCamera layout");
 }
 
 namespace {
@@ -334,15 +279,6 @@ static_assert(sizeof(Struct_140742410_this) == 0x7E0, "Struct_140742410_this lay
 }
 
 namespace {
-// Struct_1407482b0_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407482b0_cell {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1407482b0_cell) == 0x41, "Struct_1407482b0_cell layout");
-}
-
-namespace {
 // Struct_1407482b0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407482b0_ptr {
     unsigned char _pad_0[0x5C];
@@ -352,31 +288,12 @@ static_assert(sizeof(Struct_1407482b0_ptr) == 0x60, "Struct_1407482b0_ptr layout
 }
 
 namespace {
-// Struct_1407482b0_pos: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407482b0_pos {
-    unsigned char _pad_0[0x4];
-    unsigned int y;                 // 04  src: GUESS (medium)
-    unsigned int z;                 // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407482b0_pos) == 0xC, "Struct_1407482b0_pos layout");
-}
-
-namespace {
 // Struct_140749990_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140749990_vtbl {
     unsigned char _pad_0[0x528];
     unsigned char unk528[0x8];  // 528  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140749990_vtbl) == 0x530, "Struct_140749990_vtbl layout");
-}
-
-namespace {
-// Struct_14074a8a0_objective: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14074a8a0_objective {
-    unsigned char _pad_0[0x8];
-    void* ownerQuest;  // 08  src: GUESS (low) (field of BGSQuestObjective)
-};
-static_assert(sizeof(Struct_14074a8a0_objective) == 0x10, "Struct_14074a8a0_objective layout");
 }
 
 namespace {
@@ -479,17 +396,6 @@ static_assert(sizeof(Struct_140776fc0_ray) == 0xC8, "Struct_140776fc0_ray layout
 }
 
 namespace {
-// Struct_140776fc0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140776fc0_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
-    unsigned char _pad_24[0x74];
-    void* target;  // 98  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_140776fc0_DAT_1431a5720) == 0xA0, "Struct_140776fc0_DAT_1431a5720 layout");
-}
-
-namespace {
 // BaseVtables: the vtable pointers of the base classes of PlayerCharacter up to Character
 struct BaseVtables {
     void* vtbl;  // 00
@@ -534,15 +440,6 @@ static_assert(sizeof(Struct_140754110_lastOwner) == 0x438, "Struct_140754110_las
 }
 
 // hkpEntity in sub_140754110: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_140754bb0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140754bb0_v14 {
-    unsigned char _pad_0[0x48];
-    long long lightRef;  // 48  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140754bb0_v14) == 0x50, "Struct_140754bb0_v14 layout");
-}
 
 // Opaque_14075a390_uiData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14075a390_uiData;
@@ -605,15 +502,6 @@ static_assert(sizeof(Struct_1407450b0_subObj) == 0x38, "Struct_1407450b0_subObj 
 }
 
 namespace {
-// Struct_140754110_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140754110_v12 {
-    unsigned char _pad_0[0x30];
-    hkpEntity* entity;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140754110_v12) == 0x38, "Struct_140754110_v12 layout");
-}
-
-namespace {
 // Struct_1407559f0_manager_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1407559f0_manager::unk00; class not known)
 struct Struct_1407559f0_manager_unk00 {
     unsigned char _pad_0[0x128];
@@ -672,18 +560,6 @@ static_assert(sizeof(Struct_140751870_hkObj) == 0x18, "Struct_140751870_hkObj la
 }
 
 namespace {
-// Struct_14075bff0_ret: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14075bff0_ret {
-    unsigned char _pad_0[0xA0];
-    float worldX;                        // A0  src: GUESS (medium)
-    float worldY;                        // A4  src: GUESS (medium)
-    float worldZ;                        // A8  src: GUESS (medium)
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_14075bff0_ret) == 0xB0, "Struct_14075bff0_ret layout");
-}
-
-namespace {
 // Struct_140759aa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140759aa0_node {
     unsigned long long faction;           // 00  src: GUESS (medium)
@@ -694,18 +570,6 @@ struct Struct_140759aa0_node {
 static_assert(sizeof(Struct_140759aa0_node) == 0x20, "Struct_140759aa0_node layout");
 }
 
-namespace {
-// Struct_140776fc0_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140776fc0_v22 {
-    unsigned char _pad_0[0xE4];
-    float boundX;                        // E4  src: GUESS (medium)
-    float boundY;                        // E8  src: GUESS (medium)
-    float boundZ;                        // EC  src: GUESS (medium)
-    float boundRadius;                        // F0  src: GUESS (medium)
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_140776fc0_v22) == 0xF8, "Struct_140776fc0_v22 layout");
-}
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void InventoryChanges_GetObjectCount(InventoryChanges* a, TESForm* b);  // 1402395c0
 extern "C" {
@@ -1550,7 +1414,7 @@ struct Mat3 {
     float m[9];
 };
 inline void storeMat(char* node, const Mat3& m) {
-    float* d = (float*)&((NiAVObject*)node)->local.rotate.entry[0][0];
+    float* d = &((NiAVObject*)node)->local.rotate.entry[0][0];
     for (int i = 0; i < 9; ++i)
         d[i] = m.m[i];
 }
@@ -2322,10 +2186,10 @@ void PlayerCharacter::UpdateFreeCamera(float frameDelta /* src: GUESS (low) */, 
         TESWorldSpace* worldObj = this->GetWorldSpace();  // src: GUESS (low)
         if (TESWorldSpace_GetTerrainManager(worldObj)) {
             int updateMode = 1;  // src: GUESS (low) (passed by pointer to the update call)
-            Struct_140746a10_sceneCamera* sceneCamera = (Struct_140746a10_sceneCamera*)*(char**)&Main_spWorldRoot->camera;  // src: GUESS (low)
+            NiCamera* sceneCamera = Main_spWorldRoot->camera;  // src: GUESS (low)
             TESWorldSpace* worldObjRetry = this->GetWorldSpace();  // src: GUESS (low)
             BGSTerrainManager* worldProcess = TESWorldSpace_GetTerrainManager(worldObjRetry);  // src: GUESS (low)
-            worldProcess->Update(&sceneCamera->position, (unsigned int*)&updateMode);
+            worldProcess->Update(&sceneCamera->world.translate.x, (unsigned int*)&updateMode);
         }
     }
 }
@@ -2503,11 +2367,11 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
     }
 
     if (defer) {
-        Struct_1407482b0_cell* cell = nullptr;  // src: GUESS (medium) TESObjectCELL when space is a cell
+        TESObjectCELL* cell = nullptr;  // src: GUESS (medium) TESObjectCELL when space is a cell
         char* world = nullptr;  // src: GUESS (medium) TESWorldSpace when space is a worldspace
         uint8_t formType = space->formType;
         if (formType == 0x3C) {
-            cell = (Struct_1407482b0_cell*)space;
+            cell = (TESObjectCELL*)space;
         } else if (formType == 0x47) {
             world = (char*)space;
         }
@@ -2525,7 +2389,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
         if (world) {
             targetWorld = world;
         } else if (cell) {
-            if ((cell->cellFlags & 1) != 0) {
+            if (((*(unsigned char*)&cell->cellFlags) & 1) != 0) {
                 targetCell = (char*)cell;
             }
         }
@@ -2596,8 +2460,8 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
 
     NiAVObject* node0 = ((TESObjectREFR*)target.ptr)->Get3D1(0);  // src: GUESS (medium) 3D node of target
     *(unsigned int*)&node0->local.translate.x = *(uint32_t*)pos;
-    *(unsigned int*)&node0->local.translate.y = ((Struct_1407482b0_pos*)pos)->y;
-    *(unsigned int*)&node0->local.translate.z = ((Struct_1407482b0_pos*)pos)->z;
+    *(unsigned int*)&node0->local.translate.y = (*(unsigned int*)&((clib::NiPoint3*)pos)->y);
+    *(unsigned int*)&node0->local.translate.z = (*(unsigned int*)&((clib::NiPoint3*)pos)->z);
     bhkNiCollisionObject_ResetSim(node0, 1);
 
     UpdateArg upd;
@@ -2606,8 +2470,8 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
     if (target.ptr == (char*)this) {
         BSFadeNode* node1 = (BSFadeNode*)this->Get3D1(1);  // src: GUESS (medium) 3D node of self
         *(uint32_t*)&node1->local.translate.x = *(uint32_t*)pos;
-        *(uint32_t*)&node1->local.translate.y = ((Struct_1407482b0_pos*)pos)->y;
-        *(uint32_t*)&node1->local.translate.z = ((Struct_1407482b0_pos*)pos)->z;
+        *(uint32_t*)&node1->local.translate.y = (*(unsigned int*)&((clib::NiPoint3*)pos)->y);
+        *(uint32_t*)&node1->local.translate.z = (*(unsigned int*)&((clib::NiPoint3*)pos)->z);
         bhkNiCollisionObject_ResetSim(node1, 1);
         NiAVObject_Update(node1, (NiUpdateData*)&upd.val);
     }
@@ -2885,7 +2749,7 @@ void PlayerCharacter::UpdateInstancedQuestObjective(char* objective /* src: GUES
     }
 
     if (objective) {
-        TESQuest* quest = (TESQuest*)((Struct_14074a8a0_objective*)objective)->ownerQuest;
+        TESQuest* quest = (TESQuest*)((BGSQuestObjective*)objective)->ownerQuest;
         if (quest)
             quest->SetEnabled(true);
     }
@@ -2913,7 +2777,7 @@ void PlayerCharacter::UpdateInstancedQuestObjective(char* objective /* src: GUES
         }
     }
 
-    unsigned long long key = (unsigned long long)((Struct_14074a8a0_objective*)objective)->ownerQuest;
+    unsigned long long key = (unsigned long long)((BGSQuestObjective*)objective)->ownerQuest;
     unsigned int hash;
     BSCRC32_CRC_8Bytes(&hash, key);
 
@@ -3137,7 +3001,7 @@ void PlayerCharacter::PickUpObject_14074c560(TESObjectREFR* object /* src: COMMO
     ProcessLists_GetActorTargetinganObject((char*)ProcessLists_pInstance, object->formID, (char*)this, (char*)&actors);
     TellThoseWhoWantIt(this, object, actors);
     TESFile* const file = (TESFile*)TESForm_GetFile(object, -1);
-    TESForm* const owner = (TESForm*)object->GetOwner();
+    TESForm* const owner = object->GetOwner();
     if (owner && !object->IsAnOwner((long long*)this, 1, 0))
         Steal(this, object, base, count, file, owner);
     else
@@ -3229,7 +3093,7 @@ char PlayerCharacter::ActivatePickRef() {
         handleId = *handleRef;
     }
     refOut = 0;
-    result = BSPointerHandleManagerInterface_GetSmartPointer(&handleId, (TESObjectREFR**)&refOut);
+    result = BSPointerHandleManagerInterface_GetSmartPointer(&handleId, &refOut);
     refBase = refOut;
     if (refBase && usedPickPath) {
         refBase->SetOwner((TESForm*)Actor_GetActorBase((char*)g_pPlayer));
@@ -3338,7 +3202,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
                 long long* actionSlots = Elems(this, springArray);
                 ((bhkAction*)actionSlots[i])->RemoveFromCurrentWorld();  // class: GUESS (confidence: medium) (read, not recorded)
                 long long* entrySlots = Elems(this, springArray);
-                Struct_140754110_v12* entryOwner = (Struct_140754110_v12*)((Struct_140754110_i*)entrySlots[i])->referencedObject;
+                hkpUnaryAction* entryOwner = (hkpUnaryAction*)((bhkAction*)entrySlots[i])->referencedObject;
                 hkpEntity* entity;
                 if (entryOwner)
                     entity = entryOwner->entity;
@@ -3440,7 +3304,7 @@ void PlayerCharacter::PlayMagicFailureSound(unsigned kind /* src: GUESS (medium)
 void PlayerCharacter::EnableTorchLight() {
     SKD_FN(140754bb0);
     if (!(long long)this->firstPersonLight && !(long long)this->thirdPersonLight) return;
-    unsigned char isFirstPerson = ((Struct_140754bb0_Get3D1*)(this->Get3D1(0)))->flags & 1;
+    unsigned char isFirstPerson = (*(unsigned char*)&this->Get3D1(0)->flags) & 1;
     long long lightRef = 0;
     for (int i = 0; i < 2; ++i) {
         RefA ra;
@@ -3469,8 +3333,8 @@ void PlayerCharacter::EnableTorchLight() {
             if (torchObject.p) sub_141510070((long long)g_pMainShadowSceneNode, ((Struct_140754bb0_p*)torchObject.p)->lightNode, true, 0);
         }
     }
-    Struct_140754bb0_v14* lightObject = (Struct_140754bb0_v14*)(isFirstPerson ? *(long long*)&this->firstPersonLight : *(long long*)&this->thirdPersonLight);
-    if (lightObject) lightRef = lightObject->lightRef;
+    BSLight* lightObject = (BSLight*)(isFirstPerson ? *(long long*)&this->firstPersonLight : *(long long*)&this->thirdPersonLight);
+    if (lightObject) lightRef = (long long)lightObject->light;
     TESObjectREFR_SetLight(this, lightRef);
 }
 
@@ -3526,11 +3390,11 @@ void PlayerCharacter::UpdateRefLight_140754de0() {
                         if (other) {
                             if (this->thirdPersonLight) {
                                 if (list->light == (void*)other->light &&
-                                    (((Struct_140754de0_true*)(this->Get3D1(true)))->flags & 1)) {
+                                    ((*(unsigned char*)&this->Get3D1(true)->flags) & 1)) {
                                     listOwner = this->thirdPersonLight;
                                 } else {
-                                    if (list->light != (void*)((BSLight*)this->thirdPersonLight)->light ||
-                                        !(((Struct_140754de0_false*)(this->Get3D1(false)))->flags & 1)) {
+                                    if (list->light != (void*)this->thirdPersonLight->light ||
+                                        !((*(unsigned char*)&this->Get3D1(false)->flags) & 1)) {
                                         goto LABEL_24;
                                     }
                                     listOwner = this->firstPersonLight;
@@ -3681,7 +3545,7 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
         isFallback = 1;
     }
     TESObjectREFR* target = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer(&crosshairHandle, (TESObjectREFR**)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer(&crosshairHandle, &target);
 
     if (!target || Actor_IsOnHorse(this) || !PlayerControls_IsActivateDisabled(PlayerControls_pInstance) || (g_pPlayer)->grabType == 1) {
         int zeroArg = 0;  // src: GUESS (low)
@@ -4332,13 +4196,13 @@ int PlayerCharacter::ForEachPerk(char* visitor /* src: GUESS (high) */) {
 // sub_14075bff0: if vfunc388(g_obj) is false and this->vfunc378(true) matches 3 float constants, a2.xyz += a1[0x15..0x17].
 void* PlayerCharacter::AdjustLocationForFirstPerson(float* origin /* src: GUESS (high) */) {
     SKD_FN(14075bff0);
-    Struct_14075bff0_ret* ret = (Struct_14075bff0_ret*)(uintptr_t)(unsigned char)((TESObjectREFR*)g_pPlayer)->Is3rdPersonVisible();  // src: GUESS (low)
+    NiAVObject* ret = (NiAVObject*)(uintptr_t)(unsigned char)((TESObjectREFR*)g_pPlayer)->Is3rdPersonVisible();  // src: GUESS (low)
     if (!(unsigned char)(void*)ret) {
         // vtbl slot 0x378 = Get3D1(this, true)
-        ret = (Struct_14075bff0_ret*)this->Get3D1(true);
+        ret = this->Get3D1(true);
         if (ret) {
             // only offset origin when the node's float triple at 0xa0..0xa8 matches the expected constants
-            if (NiPoint3_ZERO == ret->worldX && g_HighProcessData_ctor_float == ret->worldY && g_HighProcessData_ctor_float_2 == ret->worldZ) {
+            if (NiPoint3_ZERO == ret->world.translate.x && g_HighProcessData_ctor_float == ret->world.translate.y && g_HighProcessData_ctor_float_2 == ret->world.translate.z) {
                 origin[0] = this->data.location.x + origin[0];
                 origin[1] = this->data.location.y + origin[1];
                 origin[2] = this->data.location.z + origin[2];
@@ -4468,7 +4332,7 @@ char PlayerCharacter::DoSetSitSleepState(unsigned int sitSleepState /* src: GUES
         // Bitmask of states {0, 3, 7} that trigger the follow-up call.
         long sitSleepMask = 0x89;  // src: GUESS (medium)
         if (_bittest(&sitSleepMask, sitSleepState))
-            PlayerCharacter_ShowStealthMeter((Actor*)self, 0.0f);
+            PlayerCharacter_ShowStealthMeter(self, 0.0f);
     }
     return 1;
 }
@@ -4504,8 +4368,8 @@ long long PlayerCharacter::ProcessEvent(int* flagsPtr /* src: GUESS (medium) */)
         // Sneak-off control action is sent only when the actor state says so
         if (ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*self), (char*)0x200))
             PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x3b, 2);
-        Actor_SetSneaking((Actor*)self, 0);
-        Actor_ResetAIProcessFlags((Actor*)self);
+        Actor_SetSneaking(self, 0);
+        Actor_ResetAIProcessFlags(self);
         flags = *flagsPtr;
     }
     if (!(flags & 0x40) && (self->actorState2.weaponState & 0xe0) >= 0x60)
@@ -4603,8 +4467,8 @@ __forceinline void UpdateModel(NiAVObject* model) {
 }
 __forceinline void UpdateModels(PlayerCharacter* self, float* place) {
     self->UpdateActor3DPosition();
-    NiAVObject* const body = (NiAVObject*)self->Get3D1(false);
-    NiAVObject* const arms = (NiAVObject*)self->Get3D1(true);
+    NiAVObject* const body = self->Get3D1(false);
+    NiAVObject* const arms = self->Get3D1(true);
     UpdateModel(body);
     UpdateModel(arms);
     self->Update_14067a7e0(0.0f);
@@ -4616,8 +4480,8 @@ __forceinline void UpdateModels(PlayerCharacter* self, float* place) {
 }
 __forceinline void AddLights(const PlayerCharacter* player) {
     ShadowSceneNode* const scene = g_pMainShadowSceneNode;
-    if (player->firstPersonLight) scene->AddLight((BSLight*)player->firstPersonLight);
-    if (player->thirdPersonLight) scene->AddLight((BSLight*)player->thirdPersonLight);
+    if (player->firstPersonLight) scene->AddLight(player->firstPersonLight);
+    if (player->thirdPersonLight) scene->AddLight(player->thirdPersonLight);
     ((PlayerCharacter*)player)->ReAddCasterLights(scene);
 }
 
@@ -4815,7 +4679,7 @@ void PlayerCharacter::UpdateActor3DPosition_140760b50() {
     typedef char* (*GetNode)(char*, char);
     typedef float (*GetAngle)(char*, char);
     Struct_140760b50_vt* vt = (Struct_140760b50_vt*)*(char**)this;
-    NiAVObject* firstNode = (NiAVObject*)(char*)this->Get3D1(true);  // src: GUESS (medium)
+    NiAVObject* firstNode = this->Get3D1(true);  // src: GUESS (medium)
     float ang = this->GetHeading(false);
     __m128 sc = sincosf_a8050(ang);
     float sinYaw = _mm_cvtss_f32(sc);  // src: GUESS (medium)
@@ -4839,7 +4703,7 @@ void PlayerCharacter::UpdateActor3DPosition_140760b50() {
         storeMat((char*)firstNode, rotMat);
     }
 
-    NiAVObject* secondNode = (NiAVObject*)(char*)this->Get3D1(false);  // src: GUESS (medium)
+    NiAVObject* secondNode = this->Get3D1(false);  // src: GUESS (medium)
     if (secondNode) {
         secondNode->local.translate.x = this->data.location.x;
         secondNode->local.translate.y = this->data.location.y;
@@ -4914,7 +4778,7 @@ long long PlayerCharacter::SetWeaponMagicDrawn(unsigned char flag /* src: GUESS 
     PlayerCamera* camera = ((PlayerCamera*)PlayerCamera_pInstance);  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
     // Sheathed flag is only updated when the player is the camera target or the check below passes.
-    if (*Actor_GetActorHandle((char*)self, &targetHandle) == camera->cameraTarget || Actor_IsOnHorse((Actor*)self))
+    if (*Actor_GetActorHandle((char*)self, &targetHandle) == camera->cameraTarget || Actor_IsOnHorse(self))
         *(unsigned char*)&((PlayerCamera*)PlayerCamera_pInstance)->isWeapSheathed = flag ^ 1;
     *(uint32_t*)&self->drawSheatheSafetyTimer = 0xFF7FFFFF;
     return Actor_SetWeaponMagicDrawn((char*)this, flag);
@@ -5150,7 +5014,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     float pickRange = (maxRange > 0.0f) ? maxRange : fAutoAimMaxDistance;  // src: GUESS (medium)
     float rayLen = pickRange;  // src: GUESS (low)
     float bestDistSq = pickRange * pickRange;  // src: GUESS (medium)
-    NiCamera* camera = (NiCamera*)(*(char**)&Main_spWorldRoot->camera);  // src: GUESS (medium)
+    NiCamera* camera = Main_spWorldRoot->camera;  // src: GUESS (medium)
     float cone = wideRange ? 18.0f : fAutoAimScreenPercentage;  // src: GUESS (low)
     float coneLo = cone * -0.0049999999f;  // src: GUESS (low)
     float coneHi = cone * 0.0049999999f;  // src: GUESS (low)
@@ -5166,7 +5030,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
                 typedef unsigned char (*V4c8)(char*, int);
                 if (!cand->IsDead(false)) {
                     if (!Actor_GetCurrentProcessType(cand) && (char*)cand->Get3D2() &&
-                        (maxRange == 0.0f || (((Struct_140776fc0_Get3D2*)(cand->Get3D2()))->nodeFlags & 0x100000) == 0) &&
+                        (maxRange == 0.0f || (cand->Get3D2()->flags & 0x100000) == 0) &&
                         !cand->IsMountedBy(g_pPlayer)) {
                         float dx = cand->data.location.x - this->data.location.x;
                         float dy = cand->data.location.y - this->data.location.y;
@@ -5178,11 +5042,11 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
                             float vecC[4] = {0, 0, 0, 0};
                             float vecD[4] = {0, 0, 0, 0};
                             float bounds[4];
-                            Struct_140776fc0_v22* candidateNode = (Struct_140776fc0_v22*)(char*)cand->Get3D2();
-                            bounds[0] = candidateNode->boundX;
-                            bounds[1] = candidateNode->boundY;
-                            bounds[2] = candidateNode->boundZ;
-                            bounds[3] = candidateNode->boundRadius;
+                            NiAVObject* candidateNode = cand->Get3D2();
+                            bounds[0] = candidateNode->worldBound.center.x;
+                            bounds[1] = candidateNode->worldBound.center.y;
+                            bounds[2] = candidateNode->worldBound.center.z;
+                            bounds[3] = candidateNode->worldBound.radius;
                             camera->ScreenSpaceBoundBound(bounds, vecC, vecD, 0.0000099999997f);
                             unsigned char boundBuffer[16];
                             typedef float* (*V3a0)(char*, unsigned char*);
@@ -5339,7 +5203,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
         this->bulletAutoAim.z = g_HighProcessData_ctor_float_2;
     }
     if (hitRef && ((char*)hitRef) == (char*)bestRef && self->GetCurrentWeapon(0) &&
-        (unsigned)(((Struct_140776fc0_GetCurrentWeapon*)(self->GetCurrentWeapon(0)))->weaponType + 1) > 7)
+        (unsigned)((*(signed char*)&self->GetCurrentWeapon(0)->weaponData.animationType) + 1) > 7)
         *(unsigned char*)&self->playerFlags.escaping |= 4;
     else
         *(unsigned char*)&this->playerFlags.escaping &= 0xfb;
@@ -5400,8 +5264,8 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     }
     float vatsTargetStrength = 0.0f;
     float vatsStrength = vatsEffect->strength;
-    if (((Struct_140776fc0_DAT_1431a5720*)VATS_pInstance)->mode - 2 <= 1) {
-        float* vatsTarget = (float*)((Struct_140776fc0_DAT_1431a5720*)VATS_pInstance)->target;
+    if (((VATS*)VATS_pInstance)->mode - 2 <= 1) {
+        float* vatsTarget = (float*)((VATS*)VATS_pInstance)->target;
         if (vatsTarget) {
             vatsTargetStrength = fVATSDOFStrengthCap;
             float gx = ((TESObjectREFR*)vatsTarget)->data.location.x - this->data.location.x;

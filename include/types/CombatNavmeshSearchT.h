@@ -11,6 +11,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct CombatPathingRequest;
 struct CombatNavmeshSearchT;
 
 struct Struct_14085d510;  // classhdr: method type
@@ -94,7 +95,7 @@ struct CombatNavmeshSearchT {
     uint8_t isRunningInTasklet_158;           // 158  std::uint8_t  // src: FO4_PDB +0x158 (old: unk158)
     unsigned char _pad_159[0x7];
     uint64_t builder;                         // 160  std::uint64_t  // src: FO4_PDB +0x160 (old: unk160)
-    uint64_t request;                         // 168  std::uint64_t  // src: FO4_PDB +0x168 (old: unk168)
+    CombatPathingRequest* request;            // 168  // src: FO4_PDB +0x168 (old: unk168)  // type src: EXE (the code stores or reads this class here)
     unsigned char nodeArray[0x8];                     // 170  BSScrapArray<void>  // src: FO4_PDB +0x170 (old: unk170)
     void* nodeArrayData;                      // 178  // src: FO4_PDB +0x178 (old: unk178)
     unsigned char _pad_180[0x8];

@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SpectatorPackage.cpp.
 #include "mem_context.h"
 #include "types/TESForm.h"
+#include "types/NiAVObject.h"
 #include "types/NiNode.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/TESObjectREFR.h"
@@ -108,26 +109,6 @@ static_assert(sizeof(Struct_1407c0c70_watched) == 0x108, "Struct_1407c0c70_watch
 }
 
 namespace {
-// Struct_1407c0c70_spectator: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407c0c70_spectator {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0xD4];
-    int boolBits;  // E8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407c0c70_spectator) == 0xEC, "Struct_1407c0c70_spectator layout");
-}
-
-namespace {
-// Struct_1407c1430_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407c1430_obj {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1407c1430_obj) == 0x1B, "Struct_1407c1430_obj layout");
-}
-
-namespace {
 // Struct_1407c23f0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c23f0_rec {
     unsigned char _pad_0[0x1C];
@@ -142,15 +123,6 @@ struct Struct_1407c23f0_rec {
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_1407c23f0_rec) == 0x38, "Struct_1407c23f0_rec layout");
-}
-
-namespace {
-// Struct_1407c2c20_entryRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407c2c20_entryRef {
-    unsigned char _pad_0[0x30];
-    char* parent;  // 30  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1407c2c20_entryRef) == 0x38, "Struct_1407c2c20_entryRef layout");
 }
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
@@ -412,7 +384,7 @@ void SpectatorPackage::Update(Actor* runner /* src: GUESS (medium) */) {
             }
             // Dead, disabled, deleted or otherwise invalid spectator: reset its handle.
             if (spectator && (((TESObjectREFR*)spectator)->IsDead(false) ||
-                              ((((Struct_1407c0c70_spectator*)spectator)->formFlags >> 5) & 1) || ((Struct_1407c0c70_spectator*)spectator)->boolBits < 0 || Actor_IsKnockedDown(spectator))) {
+                              ((((Actor*)spectator)->formFlags >> 5) & 1) || ((int)((Actor*)spectator)->boolBits) < 0 || Actor_IsKnockedDown(spectator))) {
                 entry->targetHandle = BSUntypedPointerHandle_16_10_hNull;
                 changed = true;
                 ReleaseRef(spectator);
@@ -495,7 +467,7 @@ void SpectatorPackage::LookAtCombatants(Actor* other /* src: GUESS (medium) */, 
     if (flag != 0 && this->threatInfoList.size != 0) {
         unsigned handle = ((Struct_SpectatorPackage_threatInfoList*)(*(long long*)&this->threatInfoList))->unk04;  // src: GUESS (medium)
         LookB lookup(&handle);  // src: GUESS (medium)
-        Struct_1407c1430_obj* obj = (Struct_1407c1430_obj*)lookup.p;  // src: GUESS (medium)
+        TESObjectREFR* obj = (TESObjectREFR*)lookup.p;  // src: GUESS (medium)
         if (obj != 0) {
             char* match = 0;  // src: GUESS (medium)
             // only objects of form type 0x3e are used as the look target
@@ -819,7 +791,7 @@ void SpectatorPackage::ClearEntries(unsigned idx /* src: GUESS (medium) */, unsi
         NiRefObject* entryRef = (NiRefObject*)*entrySlot;  // src: GUESS (medium)
         if (entryRef != 0) {
             // the entry's owner is notified before its ref is dropped
-            NiNode* owner = (NiNode*)((Struct_1407c2c20_entryRef*)entryRef)->parent;  // src: GUESS (medium)
+            NiNode* owner = (NiNode*)((NiAVObject*)entryRef)->parent;  // src: GUESS (medium)
             if (owner != 0) {
                 owner->DetachChild2((NiAVObject*)entryRef);
                 entryRef = (NiRefObject*)*entrySlot;

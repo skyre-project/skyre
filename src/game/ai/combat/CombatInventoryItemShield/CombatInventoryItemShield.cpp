@@ -42,27 +42,6 @@ struct Struct_14082dcd0_obj {
 static_assert(sizeof(Struct_14082dcd0_obj) == 0xC0, "Struct_14082dcd0_obj layout");
 }
 
-namespace {
-// Struct_14082dcd0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14082dcd0_base {
-    unsigned char _pad_0[0x200];
-    unsigned short armorRating;  // 200  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14082dcd0_base) == 0x202, "Struct_14082dcd0_base layout");
-}
-
-namespace {
-// Struct_14082dcd0_controller: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14082dcd0_controller {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;  // 28  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_2C[0x9C];
-    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;  // D0  src: GUESS (low) (field of CombatController)
-};
-static_assert(sizeof(Struct_14082dcd0_controller) == 0xD8, "Struct_14082dcd0_controller layout");
-}
 extern "C" char DAT_141947728[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 namespace {
@@ -97,13 +76,6 @@ struct RefRelease {
 }
 extern "C" void CombatInventoryItem_dtor_2cd30(CII* self /* src: GUESS (low) */);  // 14082cd30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_14082ddd0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082ddd0_target {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
 namespace {
 struct Pair {
     unsigned idx;
@@ -148,8 +120,8 @@ CombatInventoryItemShield* CombatInventoryItemShield::Construct(TESObjectARMO* o
 // sub_14082dcd0  name: CombatInventoryItemShield::CalculateScore  // src: LE_MAP (?CalculateScore@CombatInventoryItemShield@@UBEMPAVCombatController@@@Z, matched by vtable slot 0xc of CombatInventoryItemShield)
 float CombatInventoryItemShield::CalculateScore(void* apCombatController /* name src: FO4_PDB */) {
     SKD_FN(14082dcd0);
-    Struct_14082dcd0_controller* controller = (Struct_14082dcd0_controller*)apCombatController;
-    Struct_14082dcd0_base* base = (Struct_14082dcd0_base*)this->item;  // src: GUESS (medium) item form whose u16 at +0x200 scales the result
+    CombatController* controller = (CombatController*)apCombatController;
+    TESObjectARMO* base = (TESObjectARMO*)this->item;  // src: GUESS (medium) item form whose u16 at +0x200 scales the result
     Handle h;  // src: GUESS (medium) handle read from the controller (id or direct pointer)
     if (controller->cacheCount) {
         h.ptr = (char*)controller->cachedAttacker;
@@ -169,7 +141,7 @@ float CombatInventoryItemShield::CalculateScore(void* apCombatController /* name
     } else {
         obj = (Struct_14082dcd0_obj*)h.ptr;
     }
-    float scale = (float)base->armorRating * 0.01f;  // src: GUESS (medium) u16 field scaled by 1%
+    float scale = (float)(*(unsigned short*)&base->armorRating) * 0.01f;  // src: GUESS (medium) u16 field scaled by 1%
     ActorValueOwner* o = (ActorValueOwner*)&obj->actorValueOwner;  // src: GUESS (medium) embedded sub-object holding the getter vtable
     float r = o->GetActorValue(9);  // src: GUESS (low) raw getter result
     return r * scale * 0.01f;
@@ -283,10 +255,10 @@ CombatInventoryItemShield* CombatInventoryItemShield::DeletingDtor(unsigned int 
 float CombatInventoryItemShield::CalculateScore(CombatController* self, TESObjectARMO* controller /* src: GUESS (medium) */) {
     SKD_FN(14082ddd0);
     char* tempRef = 0;  // src: GUESS (medium) holds the resolved handle ref to release
-    Struct_14082ddd0_target* target;  // src: GUESS (medium) object whose vfunc is queried
+    Actor* target;  // src: GUESS (medium) object whose vfunc is queried
     unsigned handleIdx;  // src: GUESS (medium) handle index, 0 when no handle
     if ((self->cacheCount)) {
-        target = (Struct_14082ddd0_target*)*(char**)&(*(uint64_t*)&self->cachedAttacker);
+        target = (Actor*)*(char**)&(*(uint64_t*)&self->cachedAttacker);
         handleIdx = 0;
     } else {
         handleIdx = (self->attackerHandle);
@@ -299,11 +271,11 @@ float CombatInventoryItemShield::CalculateScore(CombatController* self, TESObjec
     if (handleIdx) {
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handlePair.idx, &resolved);
         tempRef = resolved;
-        target = (Struct_14082ddd0_target*)resolved;
+        target = (Actor*)resolved;
     }
     RelGuard tempRelease = {tempRef};  // src: GUESS (medium) scope guard releasing the temp ref
     float scale = (float)*(unsigned short*)&controller->armorRating * 0.01f;  // src: GUESS (medium) scale percent from controller
-    ActorValueOwner* subObj = (ActorValueOwner*)&target->actorValueOwner;  // src: GUESS (medium) sub-object at +0xB8
+    ActorValueOwner* subObj = (ActorValueOwner*)&static_cast<ActorValueOwner&>(*target);  // src: GUESS (medium) sub-object at +0xB8
     float rawValue = subObj->GetActorValue(9);  // src: GUESS (medium) vfunc +8 result
     return (rawValue * scale) * 0.01f;
 }

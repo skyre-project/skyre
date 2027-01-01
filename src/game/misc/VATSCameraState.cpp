@@ -1,6 +1,7 @@
 // VATSCameraState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VATSCameraState.h
 #include "types/NiRefObject.h"
+#include "types/NiNode.h"
 #include "types/VATSCameraState.h"
 #include "types/PlayerCamera.h"
 #include <stdint.h>
@@ -9,15 +10,6 @@
 #include "types/TESCamera.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1408ffac0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ffac0_p {
-    unsigned char _pad_0[0x48];
-    unsigned char local[0x24];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
-    unsigned char translation[0x4];           // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ffac0_p) == 0x70, "Struct_1408ffac0_p layout");
-}
 extern "C" char vtbl_14196ea58[];
 extern "C" float DAT_1420ccc28;
 extern "C" float DAT_1420ccc2c;
@@ -135,11 +127,11 @@ void VATSCameraState::Update() {
         mat.entry[1][2] = yzProduct - wxProduct;
         mat.entry[2][2] = 1.0f - (yyProduct + xxProduct);
 
-        *(NiMatrix3*)((Struct_1408ffac0_p*)guard.p)->local = mat;
+        *(NiMatrix3*)&((NiNode*)guard.p)->local = mat;
 
         PlayerCamera_ApplyCameraCaster((char*)this->camera, &pos, 0);
 
-        NiPoint3* dstPos = (NiPoint3*)((Struct_1408ffac0_p*)guard.p)->translation;  // src: GUESS (medium) (destination position inside node)
+        NiPoint3* dstPos = (NiPoint3*)&((NiNode*)guard.p)->local.translate;  // src: GUESS (medium) (destination position inside node)
         dstPos->x = pos.x;
         dstPos->y = pos.y;
         dstPos->z = pos.z;

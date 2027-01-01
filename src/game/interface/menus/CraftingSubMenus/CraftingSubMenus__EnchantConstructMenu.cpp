@@ -49,35 +49,6 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" float DAT_1420a9380;  // the setting fDisenchantSkillUse
 
 namespace {
-// Struct_140926150_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140926150_target {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
-};
-static_assert(sizeof(Struct_140926150_target) == 0x20, "Struct_140926150_target layout");
-}
-
-namespace {
-// Struct_14091d550_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14091d550_self {
-    unsigned char _pad_0[0x1B8];
-    unsigned char effectItems[0x8];  // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14091d550_self) == 0x1C0, "Struct_14091d550_self layout");
-}
-
-namespace {
-// Struct_140923350_msgBox: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140923350_msgBox {
-    unsigned char _pad_0[0x38];
-    unsigned int warningType;  // 38  src: GUESS (low) (field of MessageBoxData)
-    unsigned char _pad_3C[0xC];
-    unsigned int menuDepth;  // 48  src: GUESS (low) (field of MessageBoxData)
-};
-static_assert(sizeof(Struct_140923350_msgBox) == 0x4C, "Struct_140923350_msgBox layout");
-}
-
-namespace {
 // Struct_14091d550_held170: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091d550_held170 {
     char* unk00;                        // 00
@@ -467,17 +438,6 @@ static_assert(sizeof(Struct_140926d40_entry) == 0x28, "Struct_140926d40_entry la
 namespace {
 // Struct_140926d40_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CraftingSubMenus::EnchantConstructMenu at the same offsets
-struct Struct_140926d40_owner {
-    unsigned char _pad_0[0x118];
-    void* listEntries;  // 118
-    unsigned char _pad_120[0xE0];
-    unsigned int sliderEnchantmentIndex;                // 200
-    int sliderMaxMagnitude;                         // 204
-    unsigned char _pad_208[0x15];
-    char sliderShown;  // 21D
-    unsigned char _pad_21E[0x2];
-};
-static_assert(sizeof(Struct_140926d40_owner) == 0x220, "Struct_140926d40_owner layout");
 }
 extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(void* p);  // 1409272d0
 
@@ -493,7 +453,7 @@ void* CraftingSubMenus__EnchantConstructMenu::Destruct_14091d550(char flags /* s
     CraftingSubMenus_EnchantConstructMenu_SetItemPreview(menu, 0);  // src: GUESS (low)
     *(void**)&self->createEffectFunctor = CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_vftable;
     CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(&self->createEffectFunctor);
-    BSTArray_EffectItem_BSTArrayHeapAllocator_dtor(((Struct_14091d550_self*)self)->effectItems);
+    BSTArray_EffectItem_BSTArrayHeapAllocator_dtor(self->effects);
     *(void**)&self->createEffectFunctor = MagicItemTraversalFunctor_vftable;
     ReleaseRefCountedArray_1ba70(&self->selected.effects);
     {
@@ -568,12 +528,12 @@ bool CraftingSubMenus__EnchantConstructMenu::ProcessUserEvent(void* userEvent__p
     // Exit-confirm message: fires once, guarded by flag at 0x21c.
     if (eventId == (void*)uiStrings->cancel.data && !this->exiting &&
         (this->selected.item || this->selected.soulGem || this->selected.effects.size)) {
-        Struct_140923350_msgBox* msgBox = (Struct_140923350_msgBox*)new MsgBox();  // src: GUESS (medium)
-        BSString_Set_0d710((BSStr*)&((MessageBoxData*)msgBox)->bodyText, sQuitEnchanting, 0);
-        BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sYes);
-        BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sNo);
+        MessageBoxData* msgBox = (MessageBoxData*)new MsgBox();  // src: GUESS (medium)
+        BSString_Set_0d710((BSStr*)&msgBox->bodyText, sQuitEnchanting, 0);
+        BSTArray_AppendStringSlot(&(*(long long*)&msgBox->buttonText.data), sYes);
+        BSTArray_AppendStringSlot(&(*(long long*)&msgBox->buttonText.data), sNo);
         ExitCallback* exitCb = new ExitCallback((char*)this);  // src: GUESS (medium)
-        BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&((MessageBoxData*)msgBox)->callback), exitCb);
+        BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&msgBox->callback), exitCb);
         msgBox->warningType = 0x19;
         msgBox->menuDepth = 4;
         MessageBoxMenu_QueueMessage((long long)msgBox);
@@ -584,12 +544,12 @@ bool CraftingSubMenus__EnchantConstructMenu::ProcessUserEvent(void* userEvent__p
     // Craft event: confirm dialog if all ingredients are set, else play sound/message.
     if (eventId == (void*)uiStrings->xButton.data && this->currentCategory) {
         if (this->selected.item && this->selected.soulGem && this->selected.effects.size) {
-            Struct_140923350_msgBox* msgBox = (Struct_140923350_msgBox*)new MsgBox();  // src: GUESS (medium)
-            BSString_Set_0d710((BSStr*)&((MessageBoxData*)msgBox)->bodyText, sEnchantItem, 0);
-            BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sYes);
-            BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sNo);
+            MessageBoxData* msgBox = (MessageBoxData*)new MsgBox();  // src: GUESS (medium)
+            BSString_Set_0d710((BSStr*)&msgBox->bodyText, sEnchantItem, 0);
+            BSTArray_AppendStringSlot(&(*(long long*)&msgBox->buttonText.data), sYes);
+            BSTArray_AppendStringSlot(&(*(long long*)&msgBox->buttonText.data), sNo);
             CraftCallback* craftCb = new CraftCallback((char*)this);  // src: GUESS (medium)
-            BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&((MessageBoxData*)msgBox)->callback), craftCb);
+            BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&msgBox->callback), craftCb);
             msgBox->warningType = 0x19;
             msgBox->menuDepth = 4;
             MessageBoxMenu_QueueMessage((long long)msgBox);
@@ -682,19 +642,19 @@ long long CraftingSubMenus__EnchantConstructMenu::PopulateChargeSliderData(Struc
 void CraftingSubMenus__EnchantConstructMenu::RenameItem_Impl(char* node__p /* src: GUESS (medium) */, void** owner /* src: GUESS (low) */, void* hookParam /* src: GUESS (low) */) {
     InventoryEntryData* node = (InventoryEntryData*)node__p;
     SKD_FN(140926150);
-    Struct_140926150_target* target /* src: GUESS (low) */;
+    ExtraDataList* target /* src: GUESS (low) */;
     ExtraTextDisplayData* textData /* src: GUESS (medium) */;
     (void)((char*)this);
     if (!node)
         return;
-    target = (Struct_140926150_target*)owner;
+    target = (ExtraDataList*)owner;
     if (!owner) {
         // No owner given: find the first record on the node chain, or create one and attach it.
         void*** chain /* src: GUESS (medium) */ = (void***)node->extraLists;
-        if (!chain || (target = (Struct_140926150_target*)*chain) == 0) {
+        if (!chain || (target = (ExtraDataList*)*chain) == 0) {
             Opaque_140926150_mem* mem /* src: GUESS (medium) */ = (Opaque_140926150_mem*)MemoryManager::Instance().Allocate(0x20, 0, 0);
             if (mem)
-                target = (Struct_140926150_target*)ExtraDataList_ctor((char*)mem);
+                target = (ExtraDataList*)ExtraDataList_ctor((char*)mem);
             else
                 target = 0;
             ItemChange_AddExtraDataHead((char*)node, (void**)target, 1);
@@ -1033,7 +993,7 @@ __int64 CraftingSubMenus__EnchantConstructMenu::RenameItem(const char* newName /
 // sub_1409221c0: conditional string-assign on a1->0x28 object, then cleanup calls on a1->0x18.
 void CraftingSubMenus__EnchantConstructMenu::EndItemRename() {
     SKD_FN(1409221c0);
-    CraftingSubMenus__EnchantConstructMenu* enchantMenu /* src: GUESS (medium) */ = (CraftingSubMenus__EnchantConstructMenu*)this;
+    CraftingSubMenus__EnchantConstructMenu* enchantMenu /* src: GUESS (medium) */ = this;
     CraftingSubMenus__EnchantConstructMenu* self = enchantMenu;  // src: GUESS (high)
     unsigned count = (unsigned int)self->bottomBar;  // src: GUESS (medium)
     if (count) {
@@ -1089,13 +1049,13 @@ void CraftingSubMenus__EnchantConstructMenu::SetSelectedItem() {
 long long CraftingSubMenus__EnchantConstructMenu::SliderClose() {
     SKD_FN(140926d40);
     FxDelegateArgs* self /* src: GUESS (high) */ = (FxDelegateArgs*)this;
-    Struct_140926d40_owner* owner = (Struct_140926d40_owner*)*(char**)&self->_handler;  // src: GUESS (medium) owner pointer stored at +0x18
+    CraftingSubMenus__EnchantConstructMenu* owner = (CraftingSubMenus__EnchantConstructMenu*)*(char**)&self->_handler;  // src: GUESS (medium) owner pointer stored at +0x18
     if (self->_numArgs > 0) {
         if (!*(char*)((char*)self->_args + 0x10)) {
-            Struct_140926d40_entry* entry = (Struct_140926d40_entry*)((char**)owner->listEntries)[owner->sliderEnchantmentIndex];  // src: GUESS (low) entry from owner's table indexed by +0x200
+            Struct_140926d40_entry* entry = (Struct_140926d40_entry*)((char**)owner->listEntries.data)[((unsigned int)owner->sliderEnchantmentIndex)];  // src: GUESS (low) entry from owner's table indexed by +0x200
             if (entry->filterFlag == 0x10) {
                 // push owner's current value into the entry before refreshing
-                entry->sliderMaxMagnitude = owner->sliderMaxMagnitude;
+                entry->sliderMaxMagnitude = (*(int*)&owner->sliderMaxMagnitude);
                 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(owner);
             }
         }

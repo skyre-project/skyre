@@ -2,6 +2,7 @@
 // Layout: types/BSTreeManager.h
 #include "mem_context.h"
 #include "types/BSTreeManager.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include "bs_spin_lock.h"
 #include "bst_array_push.h"
@@ -40,13 +41,6 @@
 #include "types/hkpEntity.h"
 #include "types/hkpMotion.h"
 
-namespace {
-// Struct_14043f640_cam: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14043f640_cam {
-    unsigned char _pad_0[0xA0];
-    unsigned char position[0x8];  // A0  src: GUESS (medium)
-};
-}
 namespace {
 struct Struct_14043e630_effect;
 }
@@ -182,14 +176,6 @@ struct Struct_14043ef40_entry {
 static_assert(sizeof(Struct_14043ef40_entry) == 0x100, "Struct_14043ef40_entry layout");
 }
 namespace {
-// Struct_14043ef40_lockBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14043ef40_lockBase {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned char lockCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14043ef40_lockBase) == 0x8, "Struct_14043ef40_lockBase layout");
-}
-namespace {
 struct Struct_14043ef40_owner;
 }
 namespace {
@@ -199,14 +185,6 @@ struct Struct_14043ef40_ext {
     Struct_14043ef40_owner* sharedOwner;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043ef40_ext) == 0x48, "Struct_14043ef40_ext layout");
-}
-namespace {
-// Struct_14043ef40_lockRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14043ef40_lockRec {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14043ef40_lockRec) == 0x8, "Struct_14043ef40_lockRec layout");
 }
 namespace {
 // Struct_14043ef40_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -313,28 +291,12 @@ struct FunctorGuard {
 };
 }
 namespace {
-// Struct_14043f640_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14043f640_node_2 {
-    unsigned char _pad_0[0xA0];
-    float position;  // A0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14043f640_node_2) == 0xA4, "Struct_14043f640_node_2 layout");
-}
-namespace {
 // Struct_14043f640_p40_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043f640_p40_2 {
     unsigned char _pad_0[0x88];
     unsigned char branchParams[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043f640_p40_2) == 0x90, "Struct_14043f640_p40_2 layout");
-}
-namespace {
-// Struct_14043f640_pF8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14043f640_pF8 {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14043f640_pF8) == 0x48, "Struct_14043f640_pF8 layout");
 }
 namespace {
 // Struct_14043f640_cfg: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -440,14 +402,6 @@ struct Struct_14043eb50_bone {
     float unkB4;                        // B4
 };
 static_assert(sizeof(Struct_14043eb50_bone) == 0xB8, "Struct_14043eb50_bone layout");
-}
-namespace {
-// Struct_14043eb50_lockOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14043eb50_lockOwner {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14043eb50_lockOwner) == 0x8, "Struct_14043eb50_lockOwner layout");
 }
 namespace {
 // Struct_14043eb50_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -584,7 +538,7 @@ void BSTreeManager::AddSkinnedTree(void* treeNode__p) {
     TreeManager* const manager = (TreeManager*)this;
     BSTreeNode* const tree = (BSTreeNode*)treeNode;
     if (!manager->isOn || !tree) return;
-    TESObjectREFR* const reference = *(TESObjectREFR**)&tree->userData;
+    TESObjectREFR* const reference = tree->userData;
     TESObjectTREE* const form = reference ? (TESObjectTREE*)reference->data.objectReference : nullptr;
     const int kUnk4 = 4;
     BSFadeNode_SetLODMultType((char*)tree, kUnk4);
@@ -658,7 +612,7 @@ unsigned long BSTreeManager::RemoveAllTrees() {
             --idx;
         } while (idx >= 0);
     }
-    Struct_14043ef40_lockRec* lockRec = (Struct_14043ef40_lockRec*)lockRecord;  // src: GUESS (medium)
+    clib::BSSpinLock* lockRec = (clib::BSSpinLock*)lockRecord;  // src: GUESS (medium)
     if (lockRec) {
         _mm_lfence();
         if (lockRec->owningThread == GetCurrentThreadId()) {
@@ -673,11 +627,11 @@ unsigned long BSTreeManager::RemoveAllTrees() {
     }
     DWORD tid = GetCurrentThreadId();
     _mm_lfence();
-    Struct_14043ef40_lockBase* lockBase;  // src: GUESS (medium)
+    clib::BSSpinLock* lockBase;  // src: GUESS (medium)
     if (self->lockOwningThread == tid) {
         // Recursive acquire: owner thread already holds the lock.
         _InterlockedIncrement(&self->lockCount);
-        lockBase = (Struct_14043ef40_lockBase*)&self->lockOwningThread;
+        lockBase = (clib::BSSpinLock*)&self->lockOwningThread;
     } else {
         unsigned int spins = 0;  // src: GUESS (medium)
         if (_InterlockedCompareExchange(&self->lockCount, 1, 0)) {
@@ -695,7 +649,7 @@ unsigned long BSTreeManager::RemoveAllTrees() {
             }
             _mm_lfence();
         }
-        lockBase = (Struct_14043ef40_lockBase*)&self->lockOwningThread;
+        lockBase = (clib::BSSpinLock*)&self->lockOwningThread;
         self->lockOwningThread = tid;
         _mm_sfence();
     }
@@ -711,7 +665,7 @@ unsigned long BSTreeManager::RemoveAllTrees() {
                 ++holders;
                 --remaining;
             } while (remaining);
-            lockBase = (Struct_14043ef40_lockBase*)&self->lockOwningThread;
+            lockBase = (clib::BSSpinLock*)&self->lockOwningThread;
         }
         BSTArrayHeapAllocator_Deallocate((void**)&self->leafAnimNodes);
         self->leafAnimNodeCount = 0;
@@ -908,7 +862,7 @@ void BSTreeManager::UpdateTreeAnimations(float dt /* src: GUESS (medium) */) {
     {
         SpinLockGuard guard1((volatile unsigned long*)&((Struct_14043e460*)this)->lockOwningThread);
         Struct_14043f640_cfg* cfg /* src: GUESS (medium) */ = (Struct_14043f640_cfg*)BSTSingletonSDMBase_QInstancePtr_pinstanceS;
-        __m128 camPos /* src: GUESS (medium) */ = _mm_loadu_ps((const float*)&((Struct_14043f640_cam*)culler.cam)->position[0]);
+        __m128 camPos /* src: GUESS (medium) */ = _mm_loadu_ps((const float*)&((unsigned char*)&((NiCamera*)culler.cam)->world.translate)[0]);
         unsigned int i /* src: GUESS (high) */ = 0;
         if (((Struct_14043e460*)this)->leafAnimNodeCount > 0) {
             do {
@@ -917,11 +871,11 @@ void BSTreeManager::UpdateTreeAnimations(float dt /* src: GUESS (medium) */) {
                 char** arr /* src: GUESS (medium) */ = (char**)((Struct_14043e460*)this)->leafAnimNodes;
                 BSTreeNode* node /* src: GUESS (medium) */ = (BSTreeNode*)arr[i];
                 if (node) {
-                    Struct_14043f640_pF8* pF8 /* src: GUESS (low) */ = (Struct_14043f640_pF8*)node->userData;
-                    Struct_14043f640_p40* treeInfo /* src: GUESS (low) */ = (Struct_14043f640_p40*)(pF8 ? pF8->baseObject : 0);
+                    TESObjectREFR* pF8 /* src: GUESS (low) */ = node->userData;
+                    Struct_14043f640_p40* treeInfo /* src: GUESS (low) */ = (Struct_14043f640_p40*)(pF8 ? ((char *)pF8->data.objectReference) : 0);
                     if (treeInfo && ((node->flags >> 26) & 1) != 0) {
                         node->runningTime = dt + node->runningTime;
-                        __m128 d /* src: GUESS (low) */ = _mm_sub_ps(_mm_loadu_ps(&((Struct_14043f640_node_2*)node)->position), camPos);
+                        __m128 d /* src: GUESS (low) */ = _mm_sub_ps(_mm_loadu_ps(&node->world.translate.x), camPos);
                         __m128 distSquared /* src: GUESS (low) */ = _mm_mul_ps(d, d);
                         __m128 swappedPairs /* src: GUESS (low) */ = _mm_shuffle_ps(distSquared, distSquared, 0x99);
                         __m128 sum1 /* src: GUESS (low) */ = _mm_add_ss(distSquared, swappedPairs);
@@ -951,8 +905,8 @@ void BSTreeManager::UpdateTreeAnimations(float dt /* src: GUESS (medium) */) {
                 char** arr /* src: GUESS (medium) */ = (char**)((Struct_14043e460*)this)->visibleTrees;
                 BSTreeNode* node /* src: GUESS (medium) */ = (BSTreeNode*)arr[j];
                 if (node) {
-                    Struct_14043f640_pF8* pF8 /* src: GUESS (low) */ = (Struct_14043f640_pF8*)node->userData;
-                    Struct_14043f640_p40* treeInfo /* src: GUESS (low) */ = (Struct_14043f640_p40*)(pF8 ? pF8->baseObject : 0);
+                    TESObjectREFR* pF8 /* src: GUESS (low) */ = node->userData;
+                    Struct_14043f640_p40* treeInfo /* src: GUESS (low) */ = (Struct_14043f640_p40*)(pF8 ? ((char *)pF8->data.objectReference) : 0);
                     if (treeInfo) {
                         Struct_14043f640_pB8* pB8 /* src: GUESS (low) */ = (Struct_14043f640_pB8*)treeInfo->branchData;
                         if (pB8) {
@@ -1004,7 +958,7 @@ void BSTreeManager::AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */) {
             ((void (*)(void* a, void* b))BSFadeNode_SetLODMultType)(target, (char*)4);
             target->leafAmplitudeRefr = bone->data.leafAmplitude;
             target->leafFrequency = bone->data.leafFrequency;
-            Struct_14043eb50_lockOwner* guard;  // src: GUESS (medium)
+            clib::BSSpinLock* guard;  // src: GUESS (medium)
             ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->objectLock);
             Struct_14043eb50_list* list = (Struct_14043eb50_list*)this->trees;  // src: GUESS (low)
             Struct_14043eb50_fn functorArgs;  // src: GUESS (low)
@@ -1015,7 +969,7 @@ void BSTreeManager::AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */) {
                 ((void**)list->entries)[index] = target;
                 _InterlockedIncrement(&target->_refCount);
             }
-            Struct_14043eb50_lockOwner* lockOwner = guard;  // src: GUESS (medium)
+            clib::BSSpinLock* lockOwner = guard;  // src: GUESS (medium)
             if (lockOwner) {
                 _mm_lfence();
                 if (lockOwner->owningThread == GetCurrentThreadId()) {

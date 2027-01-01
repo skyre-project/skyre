@@ -125,15 +125,6 @@ static_assert(sizeof(Struct_140ccfb00_soundRef) == 0x10, "Struct_140ccfb00_sound
 }
 
 namespace {
-// Struct_140ccfb00_subTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ccfb00_subTable {
-    unsigned char _pad_0[0x20];
-    unsigned long long entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccfb00_subTable) == 0x28, "Struct_140ccfb00_subTable layout");
-}
-
-namespace {
 // Struct_140ccfb00_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccfb00_old {
     long unk00;  // 00
@@ -377,17 +368,6 @@ struct Hold {
     }
 };
 }
-namespace {
-// Struct_140cccb80_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cccb80_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x44];
-    unsigned int soundID;  // 4C  src: GUESS (low) (field of BSGameSound)
-    unsigned char _pad_50[0xC];
-    unsigned int flags;  // 5C  src: GUESS (low) (field of BSGameSound)
-};
-static_assert(sizeof(Struct_140cccb80_obj) == 0x60, "Struct_140cccb80_obj layout");
-}
 extern "C" BSXAudio2Audio* DAT_143273938;
 extern "C" void BSTHashMap_EraseIterator_d4250(void* tbl, void* out, void* in);  // 140cd4250
 extern "C" unsigned long QueueNiRefObjectForDeferredRelease(long long* slotRef);  // 140eec430
@@ -482,17 +462,6 @@ struct Struct_140ccd660_freeMsg {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ccd660_freeMsg) == 0x18, "Struct_140ccd660_freeMsg layout");
-}
-namespace {
-// Struct_140ccd660_initStr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ccd660_initStr {
-    unsigned char _pad_0[0x38];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
-    long long unk48;                    // 48
-    long long unk50;                    // 50
-};
-static_assert(sizeof(Struct_140ccd660_initStr) == 0x58, "Struct_140ccd660_initStr layout");
 }
 extern "C" void* InputEvent_QUserEvent_7eed0();  // 14017eed0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -1263,7 +1232,7 @@ unsigned long long BSAudioManager::UpdateMovingSounds() {
                 bool empty = e->next == nullptr;
                 while (!empty) {
                     if (e->soundId == key) {
-                        Struct_140cccb80_obj* obj = (Struct_140cccb80_obj*)e->sound;
+                        BSGameSound* obj = (BSGameSound*)e->sound;
                         if (!obj) break;
                         if (!held.p) {
                             ((void (*)(void* self, unsigned a, unsigned b, unsigned c, unsigned d))BSAudioManager_FadeTo)(this, obj->soundID, 0xFA0, 0x3E8, 0x1A);
@@ -1271,7 +1240,7 @@ unsigned long long BSAudioManager::UpdateMovingSounds() {
                             goto advance;
                         }
                         if (obj->flags & 0x20020)
-                            ((BSGameSound*)obj)->SetEmitterPositionImpl(held.p + 0xA0);
+                            obj->SetEmitterPositionImpl(held.p + 0xA0);
                         if (flag) goto erase;
                         goto advance;
                     }
@@ -1473,13 +1442,13 @@ BSAudioManager* BSAudioManager::Construct() {
     *(long long*)&this->audioCacheSize = 0;
     this->ownerThread = 0;
     *(long long*)&this->audioThreadSleepTime = 1;
-    Struct_140ccd660_initStr* initStr = (Struct_140ccd660_initStr*)&this->initSettings;  // src: GUESS (medium) (BSFixedString at +0x108)
+    clib::BSAudioInit* initStr = &this->initSettings;  // src: GUESS (medium) (BSFixedString at +0x108)
     StrGuard guard = {(char*)initStr};  // src: GUESS (low)
     BSFixedString_ctor_b1040(initStr, InputEvent_QUserEvent_7eed0());
-    initStr->unk38 = 0;
-    initStr->unk40 = 0;
-    initStr->unk48 = 0;
-    initStr->unk50 = 0;
+    initStr->missingAssetSoundFile.data = 0;
+    initStr->audioCallbacks.numericIDCallback = 0;
+    initStr->audioCallbacks.nameIDCallback = 0;
+    initStr->audioCallbacks.unk50 = 0;
     *(long long*)&this->maxCacheSize = 0;
     *(long long*)&this->maxSizeForCachedSound = 0;
     *(int*)&this->masterVolume = 0;
@@ -1626,14 +1595,14 @@ __int64 BSAudioManager::HandleUnRegisterMovingSound(unsigned long long key /* sr
     volatile long* held;  // src: GUESS (low)
     volatile long* cur;  // src: GUESS (low)
     volatile Struct_140ccfb00_old* old;  // src: GUESS (low)
-    Struct_140ccfb00_subTable* subTable;  // src: GUESS (medium)  this + 0x90 sub-object
+    clib::BSTScatterTableBody* subTable;  // src: GUESS (medium)  this + 0x90 sub-object
 
     refSlot[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
     soundRef = 0;
-    subTable = (Struct_140ccfb00_subTable*)SCATTER_BODY(&this->movingSounds);
+    subTable = SCATTER_BODY(&this->movingSounds);
     BSCRC32_CRC_4Bytes(&lookupIdx, key);
     refSlot[0] = &soundRef;
-    result = BSTHashMap_RemoveAndGet_d10d0(subTable, subTable->entries, lookupIdx, &keyLow, refSlot);
+    result = BSTHashMap_RemoveAndGet_d10d0(subTable, (unsigned long long)subTable->entries, lookupIdx, &keyLow, refSlot);
     if (!(char)result) {
         cur = soundRef;
         goto L12;

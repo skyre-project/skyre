@@ -13,19 +13,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14015eb00_other_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14015eb00_other_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_30[0x40];
-    unsigned char extraList[0x8];  // 70  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_78[0x10];
-    unsigned char extraLock[0x8];  // 88  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14015eb00_other_2) == 0x90, "Struct_14015eb00_other_2 layout");
-}
-
-namespace {
 // Struct_14015eb00_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14015eb00_obj {
     unsigned char _pad_0[0x70];
@@ -140,19 +127,19 @@ extern "C" void sub_14015eb00(ExtraList* list, TESObjectREFR* ref) {
                 {
                     AutoMemContext tag(MC_GAME_EXTRADATA);
                     char* other = (char*)link;
-                    WLock lk((char*)&((Struct_14015eb00_other_2*)other)->extraLock[0]);
+                    WLock lk((char*)&((unsigned char*)&((TESObjectREFR*)other)->extraList._lock)[0]);
                     Struct_14015eb00_arr* arr;
-                    if (id != 0 && (arr = (Struct_14015eb00_arr*)BaseExtraList_GetExtraByType((char*)&((Struct_14015eb00_other_2*)other)->extraList[0], 0x37)) != 0) {
+                    if (id != 0 && (arr = (Struct_14015eb00_arr*)BaseExtraList_GetExtraByType((char*)&((unsigned char*)&((TESObjectREFR*)other)->extraList)[0], 0x37)) != 0) {
                         BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(arr->childHandles, &id, 0, 0);
                         if (FLD<long long>(arr, 0x18) == 0 && FLD<int>(arr, 0x10) == 0)
-                            ExtraDataList_RemoveExtra((char*)&((Struct_14015eb00_other_2*)other)->extraList[0], arr, 1);
+                            ExtraDataList_RemoveExtra((char*)&((unsigned char*)&((TESObjectREFR*)other)->extraList)[0], arr, 1);
                     }
                 }
             }
             n = n->next;
             if (link != 0) {
                 Struct_14015eb00_other* other = (Struct_14015eb00_other*)link;
-                int old = _InterlockedExchangeAdd((volatile long*)((Struct_14015eb00_other_2*)other)->refCount, -1);
+                int old = _InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)other)->_refCount, -1);
                 if (((old - 1u) & 0x3ff) == 0)
                     ((NiRefObject*)&other->handleRefObject)->DeleteThis();
             }

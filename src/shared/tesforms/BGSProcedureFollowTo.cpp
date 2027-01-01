@@ -1,6 +1,8 @@
 // BGSProcedureFollowTo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFollowTo.h
 #include "types/ProcedureFactory.h"
+#include "types/AIProcess.h"
+#include "types/Actor.h"
 #include "types/BGSProcessContext.h"
 #include "types/BGSPackageDataList.h"
 #include "types/NiRefObject.h"
@@ -58,15 +60,6 @@ static_assert(sizeof(Struct_14046f670_entry) == 0x10, "Struct_14046f670_entry la
 }
 
 namespace {
-// Struct_14046f1f0_ctx0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14046f1f0_ctx0 {
-    unsigned char _pad_0[0xF8];
-    char* subContext;  // F8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14046f1f0_ctx0) == 0x100, "Struct_14046f1f0_ctx0 layout");
-}
-
-namespace {
 // Struct_14046f500_lookup: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046f500_lookup {
     unsigned char _pad_0[0x8];
@@ -79,9 +72,6 @@ static_assert(sizeof(Struct_14046f500_lookup) == 0x14, "Struct_14046f500_lookup 
 
 // Opaque_14046f130_manager: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14046f130_manager;
-
-// Opaque_14046f1f0_subCtx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14046f1f0_subCtx;
 
 namespace {
 // Struct_14046f170_returnedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -262,7 +252,7 @@ void BGSProcedureFollowTo::InitExecState(long long** args /* src: GUESS (low) */
     SKD_FN(14046f1f0);
     Struct_14046f1f0_outData* outData = (Struct_14046f1f0_outData*)args[1];  // src: GUESS (medium) output block, written at +0x8..+0x40
     BGSProcessParams* ctx = (BGSProcessParams*)args[0];  // src: GUESS (medium) context record
-    Struct_14046f1f0_ctx0* ctx0 = (Struct_14046f1f0_ctx0*)ctx->processingActor;  // src: GUESS (low) first context word, used as pair[0]
+    Actor* ctx0 = ctx->processingActor;  // src: GUESS (low) first context word, used as pair[0]
     char* paramList = (char*)&this->parameters;  // src: GUESS (medium) parameter slot list inside this
 
     char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(paramList, 0, (BGSPackageDataList*)ctx->packageData);  // src: GUESS (medium) slot lookup result
@@ -316,7 +306,7 @@ void BGSProcedureFollowTo::InitExecState(long long** args /* src: GUESS (low) */
 
     unsigned int resolvedHandle = handle;  // src: GUESS (medium) handle that was resolved
     outData->resolvedHandle = resolvedHandle;
-    Opaque_14046f1f0_subCtx* subCtx = (Opaque_14046f1f0_subCtx*)ctx0->subContext;  // src: GUESS (low) sub-context pointer
+    AIProcess* subCtx = ctx0->currentProcess;  // src: GUESS (low) sub-context pointer
     if (subCtx) {
         unsigned int hCopy = resolvedHandle;  // src: GUESS (low) by-address copy of the handle
         AIProcess_SetFollowTarget((char*)subCtx, (char*)&hCopy);

@@ -2,6 +2,7 @@
 // Layout: types/BSLight.h
 #include "mem_context.h"
 #include "types/NiObject.h"
+#include "types/NiNode.h"
 #include "types/_nested.h"
 #include "types/NiCamera.h"
 #include "types/NiRefObject.h"
@@ -62,24 +63,6 @@ static_assert(sizeof(Struct_141575d20_flagBlock) == 0x21, "Struct_141575d20_flag
 }
 
 namespace {
-// Struct_141575af0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141575af0_self {
-    unsigned char _pad_0[0x18];
-    void* head;                        // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141575af0_self) == 0x20, "Struct_141575af0_self layout");
-}
-
-namespace {
-// Struct_141576390_geometry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141576390_geometry {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;                 // F4  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_141576390_geometry) == 0xF8, "Struct_141576390_geometry layout");
-}
-
-namespace {
 // Struct_141576490_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141576490_node {
     unsigned char _pad_0[0xE4];
@@ -129,16 +112,6 @@ struct Struct_141575d20_linkedObj {
     Struct_141575d20_linkedObj_unk128* unk128; // 128
 };
 static_assert(sizeof(Struct_141575d20_linkedObj) == 0x130, "Struct_141575d20_linkedObj layout");
-}
-
-namespace {
-// Struct_141576390_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141576390_parent {
-    unsigned char _pad_0[0xF0];
-    int unkF0;                          // F0
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_141576390_parent) == 0xF8, "Struct_141576390_parent layout");
 }
 
 namespace {
@@ -311,14 +284,6 @@ struct Opaque_141578590_child;
 namespace {
 // Struct_141578590_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSLight at the same offsets
-struct Struct_141578590_list {
-    unsigned char _pad_0[0x18];
-    void* geomList;                        // 18
-    void* wrapper;                        // 20  src: GUESS (low)
-    int geomCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_141578590_list) == 0x30, "Struct_141578590_list layout");
 }
 namespace {
 // Struct_141578590_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -342,7 +307,7 @@ struct Struct_141578590_wrapper {
 };
 static_assert(sizeof(Struct_141578590_wrapper) == 0x18, "Struct_141578590_wrapper layout");
 }
-extern "C" void* BSLight_UpdateGeometryForShadowLight_Recurse(Struct_141578590_list* list, Struct_141578590_node* node);
+extern "C" void* BSLight_UpdateGeometryForShadowLight_Recurse(BSLight* list, Struct_141578590_node* node);
 namespace {
 struct Node {
     Node* next;
@@ -374,7 +339,7 @@ void BSLight::Destruct() noexcept {
     char* self /* src: GUESS (high) */ = (char*)this;
     BSLight* const self_ = (BSLight*)self;  // src: GUESS (medium) typed view of self
     *(void**)self = BSLight_vftable;  // vtable reset to the BSLight base before teardown
-    void** listNode = (void**)((Struct_141575af0_self*)self)->head;  // src: GUESS (medium) owner list head at +0x18
+    void** listNode = (void**)((BSLight*)self)->geomList.unk00;  // src: GUESS (medium) owner list head at +0x18
     while (listNode) {
         void** entryPtr = listNode + 2;  // src: GUESS (medium) pointer slot inside list node
         listNode = (void**)*listNode;
@@ -504,16 +469,16 @@ void BSLight::RemoveLightFromRoomAndPortals(BSPortalGraphEntry* portalEntry /* s
 void BSLight::AddObject(long long* geometry /* src: GUESS (low) */, BSParabolicCullingProcess* culling /* src: GUESS (medium) */, char forceAccum /* src: GUESS (low) */) {
     SKD_FN(141576390);
   if (this->IsShadowLight() == 0) {
-    Struct_141576390_parent* parent = 0;  // src: GUESS (low)
-    if (geometry != 0) parent = (Struct_141576390_parent*)(long long)((NiObject*)geometry)->AsNode();  // class: GUESS (confidence: low) (read, not recorded)
-    if (forceAccum == 0 || ((((Struct_141576390_geometry*)geometry)->flags >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
-        ((((Struct_141576390_geometry*)geometry)->flags >> 0xb) & 1) != 0) {
-      if (parent == 0 || (*((char*)&((NiAVObject*)geometry)->flags) & 1) != 0 || parent->unkF0 == 0) {
+    NiNode* parent = 0;  // src: GUESS (low)
+    if (geometry != 0) parent = ((NiObject*)geometry)->AsNode();  // class: GUESS (confidence: low) (read, not recorded)
+    if (forceAccum == 0 || ((((NiAVObject*)geometry)->flags >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
+        ((((NiAVObject*)geometry)->flags >> 0xb) & 1) != 0) {
+      if (parent == 0 || (*((char*)&((NiAVObject*)geometry)->flags) & 1) != 0 || (*(int*)&parent->worldBound.radius) == 0) {
         if (geometry != 0) {
           long long tri = (long long)((NiObject*)geometry)->AsGeometry();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
           if (tri != 0 &&
-              (forceAccum == 0 || ((((Struct_141576390_geometry*)geometry)->flags >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
-               ((((Struct_141576390_geometry*)geometry)->flags >> 0xb) & 1) != 0))
+              (forceAccum == 0 || ((((NiAVObject*)geometry)->flags >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
+               ((((NiAVObject*)geometry)->flags >> 0xb) & 1) != 0))
             BSLight_AddGeometry(this, (BSGeometry*)geometry);
         }
       } else {
@@ -771,7 +736,7 @@ void BSLight::RemoveFromPortalGraph() {
 // sub_141578590  name: BSLight::UpdateGeometryForShadowLight_Recurse  // src: FO4_PDB (?UpdateGeometryForShadowLight_Recurse@BSLight@@IEAAXPEAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 7.7)
 void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
     SKD_FN(141578590);
-    Struct_141578590_list* list /* src: GUESS (medium) */ = (Struct_141578590_list*)this;
+    BSLight* list /* src: GUESS (medium) */ = this;
     Struct_141578590_node* node /* src: GUESS (medium) */ = (Struct_141578590_node*)node__p;
   void* result;  // src: GUESS (low)
   if ((*(void* (**)(void*))(node->vtbl)->unk38)(node)) {
@@ -797,14 +762,14 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
       }
     }
     wrapper->next = 0;
-    wrapper->wrapper = list->wrapper;
-    result = list->wrapper;
+    wrapper->wrapper = list->geomList.unk08;
+    result = list->geomList.unk08;
     if (result)
       *(void**)result = wrapper;
     else
-      list->geomList = wrapper;
-    list->wrapper = wrapper;
-    ++list->geomCount;
+      list->geomList.unk00 = wrapper;
+    list->geomList.unk08 = wrapper;
+    ++list->geomList.unk10;
     // Release the temporary reference taken above; destroy the node on last release.
     if (_InterlockedExchangeAdd(&node->refCount, -1) == 1)
       result = ((void * (*)(void *))(*(const NiRefObject_vtbl**)node)->DeleteThis)(node);

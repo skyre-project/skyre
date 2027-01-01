@@ -124,14 +124,6 @@ struct FixedStr {
 };
 }
 namespace {
-// Struct_141084eb0_nonEmpty_e: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141084eb0_nonEmpty_e {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_141084eb0_nonEmpty_e) == 0xC, "Struct_141084eb0_nonEmpty_e layout");
-}
-namespace {
 // Struct_141084eb0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141084eb0_slot {
     long long ref;                    // 00  src: GUESS (low)
@@ -148,7 +140,7 @@ struct Rel_141084eb0 {
             ((void(__fastcall*)(volatile long*))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 };
-__forceinline bool nonEmpty(Struct_141084eb0_nonEmpty_e* e) { return *(const __int64*)e != 0 || e->unk08 != 0; }
+__forceinline bool nonEmpty(clib::BSTArray<void>* e) { return *(const __int64*)e != 0 || e->capacity != 0; }
 }
 namespace {
 // Struct_141084fb0_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -309,17 +301,17 @@ unsigned int NiTLargeObjectArray::SetAt(unsigned int index /* src: GUESS (medium
     Struct_141084eb0_slot* slot;  // src: GUESS (medium)
     if (index >= this->_freeIdx) {
         this->_freeIdx = index + 1;
-        if (nonEmpty((Struct_141084eb0_nonEmpty_e*)(__int64*)src))
+        if (nonEmpty(src))
             ++*(int*)&this->_size;
         slot = &((Struct_141084eb0_slot*)this->_data)[index];
     } else {
-        bool srcNonEmpty = nonEmpty((Struct_141084eb0_nonEmpty_e*)(__int64*)src);  // src: GUESS (medium)
+        bool srcNonEmpty = nonEmpty(src);  // src: GUESS (medium)
         slot = &((Struct_141084eb0_slot*)this->_data)[index];
         if (!srcNonEmpty) {
-            if (nonEmpty((Struct_141084eb0_nonEmpty_e*)(__int64*)slot))
+            if (nonEmpty((clib::BSTArray<void>*)(__int64*)slot))
                 --*(int*)&this->_size;
         } else {
-            if (!nonEmpty((Struct_141084eb0_nonEmpty_e*)(__int64*)slot))
+            if (!nonEmpty((clib::BSTArray<void>*)(__int64*)slot))
                 ++*(int*)&this->_size;
         }
     }

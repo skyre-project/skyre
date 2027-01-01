@@ -2,6 +2,7 @@
 // Layout: types/BSMultiStreamInstanceTriShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSMultiStreamInstanceTriShape.cpp.
 #include "types/BSTriShape.h"
+#include "types/BSIStream.h"
 #include "types/BSShaderResourceManager.h"
 #include "types/BSMultiStreamInstanceTriShape.h"
 #include "types/NiCloningProcess.h"
@@ -18,15 +19,6 @@
 #include "types/BSMultiStreamInstanceTriShape__InstanceGroup.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
-
-namespace {
-// Struct_140fe2ff0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fe2ff0_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned char resourceStream[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSIStream)
-};
-static_assert(sizeof(Struct_140fe2ff0_a2) == 0x10, "Struct_140fe2ff0_a2 layout");
-}
 
 // Opaque_140fe2ff0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fe2ff0_a2;
@@ -234,7 +226,7 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(Opaque_140fe2ff0_a2* stream /* 
     f.lo = 0;
     f.hi = 0;
     f.v15 = 0;
-    BSIOStreamTraits_Read((char*)((Struct_140fe2ff0_a2*)stream)->resourceStream, &f.lo, 0x24);
+    BSIOStreamTraits_Read((char*)&((BSIStream*)stream)->resourceStream, &f.lo, 0x24);
     BSMultiBoundAABB* mem = (BSMultiBoundAABB*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     BSMultiBoundAABB* inst;  // src: GUESS (medium)
     if (mem) {

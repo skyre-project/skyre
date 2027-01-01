@@ -24,7 +24,7 @@ long long NiBSplineInterpolator::SetData(volatile long* newFirst /* src: GUESS (
     if (oldSecond != newSecond) {
         if (newSecond)
             _InterlockedIncrement(newSecond + 2);
-        this->basisData = (void*)newSecond;
+        this->basisData = (NiBSplineBasisData*)(void*)newSecond;
         if (oldSecond) {
             if (_InterlockedExchangeAdd(oldSecond + 2, 0xFFFFFFFF) == 1)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)oldSecond)->DeleteThis)(oldSecond);

@@ -1,6 +1,7 @@
 // GASExecutionContext: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GASExecutionContext.h
 #include "types/GASEnvironment.h"
+#include "types/GFxASCharacter.h"
 #include "types/GFxSprite.h"
 #include "types/GASExecutionContext.h"
 #include "types/Struct_140d1e1b0.h"
@@ -36,28 +37,6 @@ struct Struct_140d2f210_target {
 };
 static_assert(sizeof(Struct_140d2f210_target) == 0x118, "Struct_140d2f210_target layout");
 }
-namespace {
-// Struct_140d2f210_env2_unkE8: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d2f210_env2::unkE8; class not known)
-struct Struct_140d2f210_env2_unkE8 {
-    unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d2f210_env2_unkE8) == 0xA0, "Struct_140d2f210_env2_unkE8 layout");
-}
-namespace {
-// Struct_140d2f210_env2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d2f210_env2 {
-    unsigned char _pad_0[0x10];
-    void* Stack;                        // 10  src: GUESS (low) (field of GASEnvironment)
-    unsigned long long Stack_pPageStart;           // 18  src: GUESS (low) (field of GASEnvironment)
-    unsigned char _pad_20[0xC8];
-    Struct_140d2f210_env2_unkE8* Target;  // E8  src: GUESS (low) (field of GASEnvironment)
-    unsigned char _pad_F0[0x96];
-    unsigned char targetFlags;  // 186  src: GUESS (low)
-    unsigned char _pad_187[0x1];
-};
-static_assert(sizeof(Struct_140d2f210_env2) == 0x188, "Struct_140d2f210_env2 layout");
-}
 extern "C" void GASPagedStack_GASValue_32_PopPage(GASPagedStack_GASValue_32* p);
 extern "C" void GASValue_dtor(void* a);
 extern "C" GFxSprite* GASObjectInterface_ToSprite_14810(void* self);
@@ -69,10 +48,10 @@ extern "C" unsigned int GFxSprite_GetLoadingFrame(GFxSprite* self);
 void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* actionBuffer /* src: GUESS (medium) */, int opcode /* src: GUESS (medium) */) {
     SKD_FN(140d2f210);
     uint32_t frame = 0;
-    Struct_140d2f210_env2* env = (Struct_140d2f210_env2*)this->environment;
+    GASEnvironment* env = (GASEnvironment*)this->environment;
     GFxSprite* target;
-    if ((env->targetFlags & 2) == 0)
-        target = GASObjectInterface_ToSprite_14810(&env->Target->unk98);
+    if ((env->environmentFlags & 2) == 0)
+        target = GASObjectInterface_ToSprite_14810(&env->Target->objectInterface);
     else
         target = nullptr;
 
@@ -88,7 +67,7 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* actionBuffer /* s
         ok = GASActionBuffer_ResolveFrameNumber(actionBuffer, e, (GASValue*)(*(void**)&e->Stack), nullptr, &frame);
         uint8_t* code = (uint8_t*)this->actionData;
         int64_t off = this->unk28;
-        Struct_140d2f210_env2* env2 = (Struct_140d2f210_env2*)this->environment;
+        GASEnvironment* env2 = (GASEnvironment*)this->environment;
         skipCount = code[off + 3];
         GASValue_dtor(env2->Stack);
         *(char**)&env2->Stack -= 0x20;

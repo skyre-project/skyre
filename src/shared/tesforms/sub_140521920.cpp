@@ -5,15 +5,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140521920_DAT_1433d3e60: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140521920_DAT_1433d3e60 {
-    unsigned char _pad_0[0x48];
-    long long rendererTexture;  // 48  src: GUESS (low) (field of NiSourceTexture)
-};
-static_assert(sizeof(Struct_140521920_DAT_1433d3e60) == 0x50, "Struct_140521920_DAT_1433d3e60 layout");
-}
-
 // Opaque_140521920_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140521920_buffer;
 
@@ -68,6 +59,6 @@ extern "C" void sub_140521920(Opaque_140521920_owner* owner /* src: GUESS (low) 
             }
         }
         BSFixedString_Release(nameBuf);
-        ((Struct_140521920_DAT_1433d3e60*)g_pRefObj_9)->rendererTexture = handle;
+        g_pRefObj_9->rendererTexture = (void *)handle;
     }
 }

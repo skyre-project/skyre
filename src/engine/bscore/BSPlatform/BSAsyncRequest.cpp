@@ -7,24 +7,6 @@
 #include <stdint.h>
 
 namespace {
-// Struct_141338ee0_block_2: the part of an object this function uses; src: SHAPE (a view, used as BSAsyncRequest by the code it comes from or goes to, field names from there)
-struct Struct_141338ee0_block_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char operationProxy[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141338ee0_block_2) == 0x10, "Struct_141338ee0_block_2 layout");
-}
-
-namespace {
-// Struct_141282840_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141282840_this {
-    unsigned char _pad_0[0x48];
-    unsigned char callback[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141282840_this) == 0x50, "Struct_141282840_this layout");
-}
-
-namespace {
 // Struct_141338ee0_block: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141338ee0_block {
     unsigned char _pad_0[0x38];
@@ -394,7 +376,7 @@ long long BSAsyncRequest::ReleaseOwnedHandler() {
     SKD_FN(141283610);
     long long status = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (low)
     // the owned block is addressed after the base teardown returns
-    Struct_141283610_fields& fields = *(Struct_141283610_fields*)&((Struct_141282840_this*)this)->callback;  // src: GUESS (low)
+    Struct_141283610_fields& fields = *(Struct_141283610_fields*)&this->callback;  // src: GUESS (low)
     void* handler = fields.callbackImpl;  // src: GUESS (medium)
     if (handler) {
         // virtual slot 0x20 of handler; the flag is whether handler is not the embedded field block
@@ -777,7 +759,7 @@ void BSAsyncRequest::ReleaseOwnedHandler_141338ea0() {
 void BSAsyncRequest::Shutdown_141338ee0() {
     SKD_FN(141338ee0);
     Struct_141338ee0_block* block = (Struct_141338ee0_block*)this;  // src: GUESS (low)
-    bnet_AsyncOperationProxy_Cancel(((Struct_141338ee0_block_2*)block)->operationProxy);
+    bnet_AsyncOperationProxy_Cancel(((BSAsyncRequest*)block)->operationProxy);
     ++block;
     void* obj = block->callbackImpl;  // src: GUESS (medium)
     if (obj) {

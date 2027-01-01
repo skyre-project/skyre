@@ -41,20 +41,6 @@ static_assert(sizeof(Struct_140904500_this) == 0x30, "Struct_140904500_this layo
 }
 
 namespace {
-// Struct_14093fd40_lookedUp: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14093fd40_lookedUp {
-    unsigned char _pad_0[0xF8];
-    unsigned long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
-    unsigned char _pad_100[0xC8];
-    char* leftHandItem;                       // 1C8  src: GUESS (low)
-    char* rightHandItem;                       // 1D0  src: GUESS (low)
-    unsigned char _pad_1D8[0x10];
-    char* selectedPower;  // 1E8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14093fd40_lookedUp) == 0x1F0, "Struct_14093fd40_lookedUp layout");
-}
-
-namespace {
 // Struct_14093fef0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093fef0_form {
     unsigned char _pad_0[0x40];
@@ -237,9 +223,9 @@ unsigned int StandardItemData::GetEquipState() {
     char* lookup = 0;  // src: GUESS (medium) out-param of the handle lookup
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->owner, &lookup);
     RefRel handleRef = {lookup};  // src: GUESS (low)
-    Struct_14093fd40_lookedUp* lookedUp = (Struct_14093fd40_lookedUp*)lookup;  // src: GUESS (medium) object the handle resolved to
+    Actor* lookedUp = (Actor*)lookup;  // src: GUESS (medium) object the handle resolved to
     if (lookedUp) {
-        char* target = (((Actor*)lookedUp)->formType == 0x3e) ? (char*)lookedUp : 0;  // src: GUESS (medium) only proceeds for type 0x3e
+        char* target = (lookedUp->formType == 0x3e) ? (char*)lookedUp : 0;  // src: GUESS (medium) only proceeds for type 0x3e
         if (target) {
             InventoryEntryData* holder = this->objDesc;  // src: GUESS (medium) pointer stored at +8
             TESBoundObject* form = (TESBoundObject*)(*(char**)holder);  // src: GUESS (medium) form whose type byte is switched on
@@ -248,15 +234,15 @@ unsigned int StandardItemData::GetEquipState() {
             if (lookedUp->currentProcess) {
                 switch ((unsigned char)form->formType) {
                 case 0x16: {
-                    char* slot = lookedUp->rightHandItem;  // src: GUESS (low) second candidate slot
-                    if (lookedUp->leftHandItem == (char*)form) {
+                    char* slot = (char *)lookedUp->selectedSpells[1];  // src: GUESS (low) second candidate slot
+                    if ((char *)lookedUp->selectedSpells[0] == (char*)form) {
                         result = (slot == (char*)form) ? 4 : 2;
                     } else {
                         if (slot == (char*)form) {
                             result = 3;
                             break;
                         }
-                        result = (lookedUp->selectedPower == (char*)form) ? 1 : 0;
+                        result = ((char *)lookedUp->selectedPower == (char*)form) ? 1 : 0;
                     }
                     break;
                 }

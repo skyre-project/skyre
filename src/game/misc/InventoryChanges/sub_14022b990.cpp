@@ -7,6 +7,8 @@
 //   actor (0x3e) and flag +0x19 is clear. Runs under TLS alloc-tag 0x62.
 #include "mem_context.h"
 #include "types/TESObjectWEAP.h"
+#include "types/_nested.h"
+#include "types/Actor.h"
 #include "types/InventoryEntryData.h"
 #include "types/TESBoundObject.h"
 #include "types/MemoryManager.h"
@@ -18,36 +20,11 @@
 #include "types/InventoryChanges.h"
 
 namespace {
-// Struct_14022b990_second: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
-struct Struct_14022b990_second {
-    unsigned char _pad_0[0x8];
-    void* next;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14022b990_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14022b990_actor {
-    unsigned char _pad_0[0x200];
-    unsigned int equippedWeight;  // 200  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14022b990_actor) == 0x204, "Struct_14022b990_actor layout");
-}
-
-namespace {
 struct Struct_14022b990_i;
 }
 
 // Opaque_14022b990_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14022b990_a4;
-
-namespace {
-// Struct_14022b990_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14022b990_e {
-    void* object;  // 00  src: GUESS (low) (field of InventoryEntryData)
-};
-static_assert(sizeof(Struct_14022b990_e) == 0x8, "Struct_14022b990_e layout");
-}
 
 namespace {
 // Struct_14022b990_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -154,7 +131,7 @@ __forceinline void pushFront(void** head, void* item) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TESObjectREFR* ref /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, Opaque_14022b990_a4* a4, char keepFlag /* src: GUESS (low) */) {
     AutoMemContext tag(MC_GAME_INVENTORY);
-    Struct_14022b990_actor* actor = 0;  // src: GUESS (medium) -- owner when it is an actor (0x3e)
+    Actor* actor = 0;  // src: GUESS (medium) -- owner when it is an actor (0x3e)
     int oldCount = 0;  // src: GUESS (medium) -- entry count before this add
     self->changed = true;
     TESObjectREFR* owner = self->owner;
@@ -175,7 +152,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
         char go = 1;
         if (n) {
             while (go) {
-                Struct_14022b990_e* e = (Struct_14022b990_e*)n[0];
+                InventoryEntryData* e = (InventoryEntryData*)n[0];
                 if (e && *(void**)e->object == want)
                     go = 0;
                 else
@@ -312,9 +289,9 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                                     *(void**)&((InventoryEntryData*)cur)->extraLists = 0;
                                     ExtraDataList_dtor_c6f30(cur, 1);
                                 } else if (second) {
-                                    *(void**)&((InventoryEntryData*)head)->extraLists = ((Struct_14022b990_second*)second)->next;
+                                    *(void**)&((InventoryEntryData*)head)->extraLists = ((clib::BSSimpleList<ExtraDataList *>*)second)->next;
                                     head[0] = second[0];
-                                    ((Struct_14022b990_second*)second)->next = 0;
+                                    ((clib::BSSimpleList<ExtraDataList *>*)second)->next = 0;
                                     ExtraDataList_dtor_c6f30(second, 1);
                                 } else {
                                     head[0] = 0;
@@ -396,9 +373,9 @@ L101: {
             if (found) {
                 if (cur == head) {
                     if (second) {
-                        *(void**)&((InventoryEntryData*)head)->extraLists = ((Struct_14022b990_second*)second)->next;
+                        *(void**)&((InventoryEntryData*)head)->extraLists = ((clib::BSSimpleList<ExtraDataList *>*)second)->next;
                         head[0] = second[0];
-                        ((Struct_14022b990_second*)second)->next = 0;
+                        ((clib::BSSimpleList<ExtraDataList *>*)second)->next = 0;
                         InventoryChanges_EntryList_dtor(second, 1);
                     } else {
                         head[0] = 0;
@@ -433,8 +410,8 @@ L170:
     {
         TESObjectREFR* o = self->owner;
         if (o) {
-            if ((char)o->formType == 0x3e) actor = (Struct_14022b990_actor*)o;
-            if (actor) actor->equippedWeight = 0xbf800000;
+            if ((char)o->formType == 0x3e) actor = (Actor*)o;
+            if (actor) actor->equippedWeight = -1.0f;
         }
     }
     if (!self->isInitializingLeveledItems) {

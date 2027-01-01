@@ -13,15 +13,6 @@ struct Struct_140fca770_unk60_el {
 };
 }
 namespace {
-// Struct_140fca770_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fca770_self_2 {
-    unsigned char _pad_0[0x68];
-    unsigned char heads[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char tails[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fca770_self_2) == 0x78, "Struct_140fca770_self_2 layout");
-}
-namespace {
 // Struct_140fca770_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fca770_cur {
     unsigned char _pad_0[0x18];
@@ -37,8 +28,6 @@ struct Struct_140fca770_node {
     unsigned long long request;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fca770_node) == 0x18, "Struct_140fca770_node layout");
-}
-namespace {
 }
 namespace {
 // Struct_140fca770_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -92,7 +81,7 @@ __int64 BSTaskPool::Destruct_140fca770() {
 
         uint64_t bucketOff = (uint64_t)ringIdx * 3;  // src: GUESS (medium) 3 qwords per bucket
         Struct_140fca770_node* node = nullptr;  // src: GUESS (medium) popped task item
-        char** head = &((char**)(((Struct_140fca770_self_2*)self)->heads))[bucketOff];  // src: GUESS (medium) list head
+        char** head = &((char**)(&self->unk60[8]))[bucketOff];  // src: GUESS (medium) list head
         volatile long* lock = (volatile long*)&((Struct_140fca770_unk60_el*)(&self->unk60))[bucketOff];  // src: GUESS (medium) spin lock
 
         for (;;) {
@@ -108,7 +97,7 @@ __int64 BSTaskPool::Destruct_140fca770() {
                 cur->next = nullptr;
                 popped = true;
                 if (*head == nullptr) {
-                    ((char***)(((Struct_140fca770_self_2*)self)->tails))[bucketOff] = head;
+                    ((char***)(&self->unk60[16]))[bucketOff] = head;
                 }
             } else {
                 popped = false;

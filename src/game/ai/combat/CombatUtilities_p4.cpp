@@ -2,6 +2,7 @@
 // Layout: types/CombatUtilities.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with CombatUtilities.cpp.
 #include "types/CombatUtilities.h"
+#include "types/NiPoint3.h"
 #include "ref_handle.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
@@ -20,13 +21,6 @@
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-namespace {
-// Struct_1408669a0_lhsRes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408669a0_lhsRes {
-    unsigned char _pad_0[0x4];
-    float y;  // 04  src: GUESS (low) (field of NiPoint3)
-};
-}
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -89,14 +83,14 @@ float CombatUtilities::GetAttackerTargetExtents(TESObjectREFR* self_1408669a0, A
         sum = Actor_GetCachedScaledBoundExtent(self);  // src: GUESS (low)
     } else {
         // vtable slot 0x74 (byte offset +0x3A0), unnamed in Actor_vtbl
-        Struct_1408669a0_lhsRes* lhsRes = (Struct_1408669a0_lhsRes*)self->GetBoundMax((void*)scratch);  // src: GUESS (low)
+        NiPoint3* lhsRes = (NiPoint3*)self->GetBoundMax((void*)scratch);  // src: GUESS (low)
         sum = self->GetScale() * lhsRes->y;  // src: GUESS (low)
     }
     if (rhs != 0) {
         Actor* rhsTyped = (Actor*)((rhs->formType == '>') ? ((char*)rhs) : 0);  // src: GUESS (low)
         float rhsVal;  // src: GUESS (medium)
         if (rhsTyped == 0) {
-            Struct_1408669a0_lhsRes* rhsRes = (Struct_1408669a0_lhsRes*)rhs->GetBoundMax((void*)scratch);  // src: GUESS (low)
+            NiPoint3* rhsRes = (NiPoint3*)rhs->GetBoundMax((void*)scratch);  // src: GUESS (low)
             rhsVal = rhs->GetScale() * rhsRes->y;  // src: GUESS (low)
         } else {
             rhsVal = Actor_GetCachedScaledBoundExtent(rhs);

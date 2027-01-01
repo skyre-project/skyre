@@ -1,6 +1,8 @@
 // CombatController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatController.h
 #include "types/BSHandleRefObject.h"
+#include "types/_nested.h"
+#include "types/TESRace.h"
 #include "types/CombatBehaviorController.h"
 #include "types/CombatState.h"
 #include "types/CombatArea.h"
@@ -80,14 +82,6 @@ namespace {
 struct Struct_1405610f0_resolvedA {
     unsigned char _pad_0[0x28];
     unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140563850_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140563850_self {
-    unsigned char _pad_0[0x20];
-    void* behaviorController;  // 20  src: GUESS (low) (field of CombatController)
 };
 }
 
@@ -455,16 +449,6 @@ static_assert(sizeof(Struct_140562620_recursiveLock) == 0x8, "Struct_140562620_r
 }
 extern "C" void CombatController_UpdateCurrentCombatStyle(CombatController* self) throw(...);  // 140561a40
 namespace {
-// Struct_140562800_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140562800_array {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140562800_array) == 0x18, "Struct_140562800_array layout");
-}
-namespace {
 // Struct_140562800_lockRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140562800_lockRecord {
     unsigned int ownerThread;                 // 00  src: GUESS (medium)
@@ -502,37 +486,6 @@ __forceinline void RemoveFast(clib::BSTArray<CombatAimController*>& array, const
         return;
     }
 }
-}
-namespace {
-// Struct_140562ad0_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140562ad0_parent {
-    unsigned char _pad_0[0x2C];
-    unsigned int targetHandle;  // 2C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140562ad0_parent) == 0x30, "Struct_140562ad0_parent layout");
-}
-namespace {
-// Struct_140562ad0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140562ad0_entry {
-    unsigned char _pad_0[0x10];
-    void* caster;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x10];
-    void* combatController;                        // 28  src: GUESS (low) (field of CombatAimController)
-    unsigned int targetHandle;                 // 30  src: GUESS (low) (field of CombatAimController)
-    unsigned char _pad_34[0x8];
-    unsigned int ownerID;  // 3C  src: GUESS (low) (field of CombatAimController)
-};
-static_assert(sizeof(Struct_140562ad0_entry) == 0x40, "Struct_140562ad0_entry layout");
-}
-namespace {
-// Struct_140563320_table_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140563320_table_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char keyMap[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int storageCapacity;                 // 38  src: GUESS (medium)
-    unsigned int storageSize;                 // 3C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140563320_table_2) == 0x40, "Struct_140563320_table_2 layout");
 }
 namespace {
 // Struct_140563320_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -609,16 +562,6 @@ struct RefRelease {
 };
 }
 namespace {
-// Struct_140563980_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140563980_entry {
-    unsigned char _pad_0[0x3C];
-    unsigned int ownerID;                 // 3C  src: GUESS (low) (field of CombatAimController)
-    float lastUpdateTime;                        // 40  src: GUESS (medium)
-    float updateInterval;                        // 44  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140563980_entry) == 0x48, "Struct_140563980_entry layout");
-}
-namespace {
 // Struct_140563980_guardCopy: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140563980_guardCopy {
     unsigned int ownerThread;                 // 00  src: GUESS (medium)
@@ -641,14 +584,6 @@ struct Struct_140563b50_curTarget {
     float updateTime;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140563b50_curTarget) == 0x44, "Struct_140563b50_curTarget layout");
-}
-namespace {
-// Struct_140563b50_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140563b50_subObj {
-    unsigned char _pad_0[0x154];
-    float aimAngleTolerance;  // 154  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140563b50_subObj) == 0x158, "Struct_140563b50_subObj layout");
 }
 struct Actor;
 extern "C" void Actor_SetLookAtTarget_a6b20(void* self, void* p, float a, float b, float e);  // 1406a6b20
@@ -711,38 +646,6 @@ __forceinline bool test_not_bit(unsigned int v, int b) {
     return ((~(unsigned char)(v >> b)) & 1) != 0;
 }
 
-}
-namespace {
-// Struct_14055fee0_newB8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14055fee0_newB8 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14055fee0_newB8) == 0xC, "Struct_14055fee0_newB8 layout");
-}
-namespace {
-// Struct_14055fee0_a2Sub18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14055fee0_a2Sub18 {
-    unsigned char _pad_0[0x24];
-    unsigned int packageFlags;  // 24  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14055fee0_a2Sub18) == 0x28, "Struct_14055fee0_a2Sub18 layout");
-}
-namespace {
-// Struct_14055fee0_resolvedPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14055fee0_resolvedPtr {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14055fee0_resolvedPtr) == 0x100, "Struct_14055fee0_resolvedPtr layout");
-}
-namespace {
-// Struct_14055fee0_sub18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14055fee0_sub18 {
-    unsigned char _pad_0[0x24];
-    unsigned int packageFlags;  // 24  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14055fee0_sub18) == 0x28, "Struct_14055fee0_sub18 layout");
 }
 // Opaque_14055fee0_p2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14055fee0_p2;
@@ -1077,14 +980,6 @@ static_assert(offsetof(ControllerObj, arrA0) == 0xa0 && offsetof(ControllerObj, 
 
 }
 struct CombatBehaviorNode;
-namespace {
-// Struct_140560bf0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140560bf0_self {
-    unsigned char _pad_0[0xD8];
-    char* cachedTarget;  // D8  src: GUESS (low) (field of CombatController)
-};
-static_assert(sizeof(Struct_140560bf0_self) == 0xE0, "Struct_140560bf0_self layout");
-}
 extern "C" void TaskQueueInterface_QueueActorSetPosition(void* a, Actor* obj, void* v, float f, unsigned char c);  // 140668bd0
 extern "C" unsigned int Actor_GetProcessLevel_af250(char* obj);  // 1406af250
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
@@ -1274,18 +1169,6 @@ struct Opaque_140563a50_guard;
 namespace {
 // Struct_140563a50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatController at the same offsets
-struct Struct_140563a50_self {
-    unsigned char _pad_0[0x50];
-    void* aimControllers;  // 50
-    unsigned char _pad_58[0x8];
-    unsigned int aimControllerCount;  // 60  src: GUESS (medium)
-    unsigned char _pad_64[0x4];
-    unsigned long aimControllerLock;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-    void* previousAimController;                        // 70
-    void* areas;                        // 78
-};
-static_assert(sizeof(Struct_140563a50_self) == 0x80, "Struct_140563a50_self layout");
 }
 
 // sub_140563180  name: CombatController::CheckMovement  // src: LE_MAP (?CheckMovement@CombatController@@QBE_NABVBGSWorldLocation@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1690,7 +1573,7 @@ void CombatController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
     stream->LoadFormID_140442b40(&this->attackerHandle);
     Actor* nameStr = BGSLoadFormData_GetActor((char*)&static_cast<BGSLoadFormBuffer*>(stream)->formID);  // src: GUESS (low)
     unsigned int outPair[2];  // src: GUESS (low) scratch output for sub_140687400
-    this->attackerHandle = *((Actor*)nameStr)->GetActorHandle(outPair);
+    this->attackerHandle = *nameStr->GetActorHandle(outPair);
     stream->LoadFormID_140442b40(&this->targetHandle);
     this->previousTargetHandle = this->targetHandle;
     formId = 0;
@@ -1802,11 +1685,11 @@ void CombatController::FinishLoadGame(BGSLoadFormBuffer* visitor /* src: GUESS (
 unsigned CombatController::AddAimController(CombatAimController* apAimController /* name src: FO4_PDB */) {
     SKD_FN(140562800);
     LockHold lockHold((volatile unsigned long*)&this->aimControllerLock);  // src: GUESS (medium)
-    Struct_140562800_array* array = (Struct_140562800_array*)&this->aimControllers;  // src: GUESS (medium) (BSTArray block at +0x50)
+    clib::BSTArray<CombatAimController *>* array = &this->aimControllers;  // src: GUESS (medium) (BSTArray block at +0x50)
     AllocFn allocator;  // src: GUESS (medium) (allocator functor for ReserveSlot)
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.arr = (char*)array;
-    unsigned slotIndex = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity, 8);  // src: GUESS (medium)
+    unsigned slotIndex = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, 8);  // src: GUESS (medium)
     if (slotIndex != 0xFFFFFFFFu)
         ((void**)(*(char**)array))[(unsigned long long)slotIndex] = apAimController;
     Struct_140562800_lockRecord* lockRecord = (Struct_140562800_lockRecord*)lockHold.g;  // src: GUESS (low) (recursive lock record)
@@ -1855,12 +1738,12 @@ unsigned* CombatController::GetAimTarget(unsigned* out /* src: GUESS (medium) */
     if (entryCount != 0) {
         char** entries = (char**)this->aimControllers.data;  // src: GUESS (medium)
         do {
-            Struct_140562ad0_entry* entry = (Struct_140562ad0_entry*)entries[index];  // src: GUESS (medium)
-            if ((~(entry->ownerID >> 1) & 1) != 0 && entry->caster == key) {
+            CombatAimController* entry = (CombatAimController*)entries[index];  // src: GUESS (medium)
+            if ((~(((unsigned int)entry->ownerID) >> 1) & 1) != 0 && entry->unk10 == key) {
                 unsigned id = entry->targetHandle;  // src: GUESS (medium)
                 if (id == 0) {
                     // no own id: fall back to the parent entry's id, else the default
-                    Struct_140562ad0_parent* parent = (Struct_140562ad0_parent*)entry->combatController;  // src: GUESS (medium)
+                    CombatController* parent = entry->combatController;  // src: GUESS (medium)
                     id = parent ? parent->targetHandle : defaultId;
                 }
                 *out = id;
@@ -1931,25 +1814,25 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
         }
         {
             // Key not found: grow the slot array if needed, then insert the new key.
-            unsigned newCount = (((Struct_140563320_table_2*)table)->storageSize) + 4;  // src: GUESS (medium)
-            if (newCount > (((Struct_140563320_table_2*)table)->storageCapacity)) {
+            unsigned newCount = (table->stackSize) + 4;  // src: GUESS (medium)
+            if (newCount > (table->stackBufferSize)) {
                 Opaque_140563320_newData* oldData = (Opaque_140563320_newData*)table->stackBuffer;  // src: GUESS (medium)
                 unsigned newCapacity = 0x10;  // src: GUESS (medium)
                 if (2 * newCount > 0x10) newCapacity = 2 * newCount;
-                (((Struct_140563320_table_2*)table)->storageCapacity) = newCapacity;
+                (table->stackBufferSize) = newCapacity;
                 Opaque_140563320_newData* newData = (Opaque_140563320_newData*)MemoryManager::Instance().Allocate(newCapacity, 0, 0);  // src: GUESS (medium)
                 table->stackBuffer = newData;
                 if (oldData) {
-                    crt_memcpy_s_0c240(newData, (((Struct_140563320_table_2*)table)->storageCapacity), oldData, (((Struct_140563320_table_2*)table)->storageSize));
+                    crt_memcpy_s_0c240(newData, (table->stackBufferSize), oldData, (table->stackSize));
                     MemoryManager::Instance().Deallocate(oldData, 0);
                 }
             }
-            slotOffset = (((Struct_140563320_table_2*)table)->storageSize);
-            (((Struct_140563320_table_2*)table)->storageSize) = newCount;
+            slotOffset = (table->stackSize);
+            (table->stackSize) = newCount;
             unsigned keyIndex = slotOffset;  // src: GUESS (low)
             Opaque_140563320_keyPtr* keyPtr = (Opaque_140563320_keyPtr*)TargetUnreachableDistanceKey;  // src: GUESS (low)
             char keyOut;  // src: GUESS (low)
-            BSTHashMap_Insert_644c0((char*)&(*(unsigned char(*)[4])((Struct_140563320_table_2*)table)->keyMap), (void**)&keyPtr, &keyIndex, &keyOut);
+            BSTHashMap_Insert_644c0((char*)&(*(unsigned char(*)[4])table->map), (void**)&keyPtr, &keyIndex, &keyOut);
         }
     LABEL_24:
         *(float*)((char*)table->stackBuffer + slotOffset) = slotValue;
@@ -2024,13 +1907,13 @@ unsigned int CombatController::UpdateAimControllers() {
     Struct_140563980_guardCopy* guard;  // src: GUESS (medium)
     unsigned int i;  // src: GUESS (high)
     unsigned int result;  // src: GUESS (medium)
-    Struct_140563980_entry* entry;  // src: GUESS (medium)
+    CombatAimController* entry;  // src: GUESS (medium)
     Struct_140563980_guardCopy* guardCopy;  // src: GUESS (medium)
 
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->aimControllerLock);
     for (i = 0; i < this->aimControllers.size; ++i) {
-        entry = (Struct_140563980_entry*)((char**)this->aimControllers.data)[i];
-        if ((AITimer_fTimer - entry->lastUpdateTime) > entry->updateInterval && (entry->ownerID & 2) == 0) {
+        entry = (CombatAimController*)((char**)this->aimControllers.data)[i];
+        if ((AITimer_fTimer - entry->updateTimer.startTime) > entry->updateTimer.targetTime && (entry->ownerID & 2) == 0) {
             (*(void (**)(void*))(*(char**)entry + 0x40))(entry);
         }
     }
@@ -2118,8 +2001,8 @@ void CombatController::UpdateAimLocation() {
             if (!curEntry || (curFlags = curEntry->ownerID, test_bit(curFlags, 4))) {
                 Actor_ClearLookAtTarget(target);
             } else {
-                Struct_140563b50_subObj* subObj = (Struct_140563b50_subObj*)target->race;  // src: GUESS (medium)
-                float threshold = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(subObj->aimAngleTolerance), _mm_set_ss(fCombatAngleTolerance))) * kFloat_0p01745329;  // src: GUESS (low)
+                TESRace* subObj = target->race;  // src: GUESS (medium)
+                float threshold = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(subObj->data.aimAngleTolerance), _mm_set_ss(fCombatAngleTolerance))) * kFloat_0p01745329;  // src: GUESS (low)
                 if (test_bit(curFlags, 7)) {
                     float altValue = Actor_GetMaximumAimHeadingAngle((char*)target);  // src: GUESS (low)
                     if (threshold <= altValue) {
@@ -2181,7 +2064,7 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
         BSPointerHandleManager_GetHandle(tmpH, actor);
         hVal = tmpH[0];
     } else {
-        hVal = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
+        hVal = (*&BSUntypedPointerHandle_16_10_hNull);
     }
 
     this->attackerHandle = hVal;
@@ -2199,10 +2082,10 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
         ((void (*)(char* self))CombatController_UpdateCurrentCombatStyle)((char*)this);
 
         if (*(uint8_t*)&this->inactive != 0) {
-            Struct_14055fee0_resolvedPtr* resolvedPtr;
+            Actor* resolvedPtr;
             unsigned int handle;
             if (this->cacheCount != 0) {
-                resolvedPtr = (Struct_14055fee0_resolvedPtr*)*(void**)&this->cachedAttacker;
+                resolvedPtr = this->cachedAttacker;
                 handle = 0;
             } else {
                 handle = this->attackerHandle;
@@ -2217,31 +2100,31 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
             guard.p = nullptr;
             if (handle) {
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp.handle, &guard.p);
-                resolvedPtr = (Struct_14055fee0_resolvedPtr*)guard.p;
+                resolvedPtr = (Actor*)guard.p;
             }
             guard.p2 = (char*)resolvedPtr;
 
             AIProcess* subF8 = (AIProcess*)resolvedPtr->currentProcess;
-            Struct_14055fee0_sub18* sub18 = (Struct_14055fee0_sub18*)((subF8->currentPackage.package != nullptr) ? (char*)&subF8->currentPackage : nullptr);
-            if (!sub18 || ((~(sub18->packageFlags >> 27)) & 1) != 0) {
+            clib::ActorPackage* sub18 = (clib::ActorPackage*)((subF8->currentPackage.package != nullptr) ? (char*)&subF8->currentPackage : nullptr);
+            if (!sub18 || ((~(sub18->modifiedPackageFlag >> 27)) & 1) != 0) {
                 CombatController_SetInactive((char*)this, 0);
             }
         }
 
         AIProcess* a2F8 = actor->currentProcess;
-        Struct_14055fee0_a2Sub18* a2Sub18 = (Struct_14055fee0_a2Sub18*)((a2F8->currentPackage.package != nullptr) ? (char*)&a2F8->currentPackage : nullptr);
-        if (a2Sub18 && ((~(a2Sub18->packageFlags >> 27)) & 1) == 0) {
+        clib::ActorPackage* a2Sub18 = (clib::ActorPackage*)((a2F8->currentPackage.package != nullptr) ? (char*)&a2F8->currentPackage : nullptr);
+        if (a2Sub18 && ((~(a2Sub18->modifiedPackageFlag >> 27)) & 1) == 0) {
             if (CombatGroup_GetMaxTargetDetectionLevel((char*)*(void**)&this->combatGroup) <= 0) {
                 CombatController_SetInactive((char*)this, 1);
             }
         }
 
         CombatTargetSelectorStandard* selectorBlock = (CombatTargetSelectorStandard*)(Obj30::operator new(0x30));
-        Struct_14055fee0_newB8* newB8 = (Struct_14055fee0_newB8*)(selectorBlock ? (char*)selectorBlock->Construct(this, 1) : nullptr);
+        CombatTargetSelectorStandard* newB8 = (CombatTargetSelectorStandard*)(selectorBlock ? (char*)selectorBlock->Construct(this, 1) : nullptr);
         NiRefObject* oldB8 = (NiRefObject*)*(void**)&this->previousTargetSelector;
         if (((char*)oldB8) != (char*)newB8) {
             if (newB8) {
-                _InterlockedIncrement((volatile long*)&newB8->refCount);
+                _InterlockedIncrement((volatile long*)&newB8->_refCount);
             }
             *(void**)&this->previousTargetSelector = newB8;
             if (oldB8 && _InterlockedExchangeAdd(&oldB8->_refCount, -1) == 1) {
@@ -2315,7 +2198,7 @@ void CombatController::ChangeProcessLevel(unsigned int gateA /* src: GUESS (low)
     char* refB;  // src: GUESS (medium)
     unsigned int handleB;  // src: GUESS (medium)
     if (self->actorState1.lifeState) {
-        refB = ((Struct_140560bf0_self*)self)->cachedTarget;
+        refB = (char *)((CombatController*)self)->cachedTarget;
         handleB = 0;
     } else {
         handleB = *(uint32_t*)&self->unk0C;
@@ -2552,7 +2435,7 @@ void CombatController::StartBehaviorController() {
             Str fixedStr(str_LowCombat);  // src: GUESS (low)
             entry = (CombatBehaviorTree*)BSTHashMap_Find_745d0(CombatBehaviorTreeManager_func(), &fixedStr);  // src: GUESS (low)
         }
-        if (entry) CombatBehaviorController_Start((((Struct_140563850_self*)self)->behaviorController), entry->root);
+        if (entry) CombatBehaviorController_Start((((CombatController*)self)->behaviorController), entry->root);
         if (holder) {  // only a reference that came from the handle is given back
             if (((_InterlockedExchangeAdd(&holderRef->_refCount, -1) - 1) & 0x3ff) == 0) {
                 BSHandleRefObject* subObj = &static_cast<BSHandleRefObject&>(*holderRef);  // src: GUESS (low) (embedded object at +0x20) [retyped subObj -> BSHandleRefObject: GUESS (confidence: low), read off the code]
@@ -2566,7 +2449,7 @@ void CombatController::StartBehaviorController() {
 // sub_140563a50: scans a1's entry array under a lock, stores best entries at +0x70/+0x78, releases the lock.
 char CombatController::UpdateActiveAimController() {
     SKD_FN(140563a50);
-    Struct_140563a50_self* self /* src: GUESS (medium) */ = (Struct_140563a50_self*)this;
+    CombatController* self /* src: GUESS (medium) */ = this;
     Opaque_140563a50_guard* guard = 0;  // src: GUESS (medium)
     long cur = 0;
     unsigned int* bestFirst = 0;  // src: GUESS (low)
@@ -2575,10 +2458,10 @@ char CombatController::UpdateActiveAimController() {
     unsigned int bestSecondScore = 0;  // src: GUESS (low)
     unsigned int index;  // src: GUESS (medium)
 
-    BSAutoLock_BSSpinLock_ctor((void**)&guard, &self->aimControllerLock);
+    BSAutoLock_BSSpinLock_ctor((void**)&guard, (unsigned long*)&self->aimControllerLock.owningThread);
 
-    for (index = 0; index < self->aimControllerCount; ++index) {
-        void** entries = (void**)self->aimControllers;  // src: GUESS (low)
+    for (index = 0; index < self->aimControllers.size; ++index) {
+        void** entries = (void**)self->aimControllers.data;  // src: GUESS (low)
         unsigned int* entry = (unsigned int*)entries[index];  // src: GUESS (low)
         unsigned int entryFlags = entry[0xF];  // src: GUESS (low)
         if ((entryFlags & 2) == 0 && (entryFlags & 1) != 0) {
@@ -2595,8 +2478,8 @@ char CombatController::UpdateActiveAimController() {
         }
     }
 
-    self->previousAimController = bestFirst;
-    self->areas = bestSecond;
+    self->previousAimController = (CombatAimController *)bestFirst;
+    self->areas.data = bestSecond;
 
     if (guard) {
         unsigned int* lk = (unsigned int*)guard;  // src: GUESS (medium)

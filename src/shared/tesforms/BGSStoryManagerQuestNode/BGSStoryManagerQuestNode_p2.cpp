@@ -13,14 +13,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140538d70_v7: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140538d70_v7 {
-    unsigned char _pad_0[0x20];
-    int lastVisitorID;  // 20  src: GUESS (low) (field of TESQuest)
-};
-}
-
-namespace {
 // Struct_140538e50_quest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140538e50_quest {
     unsigned char _pad_0[0xDD];
@@ -85,7 +77,7 @@ unsigned int BGSStoryManagerQuestNode::ResetRunStateForAllChildren(int resetStam
                 float r = questNode->GetPerQuestHoursUntilReset((TESQuest*)*(void**)((char*)questNode->quests.data + questOffset));
                 if (r == 0.0f) {
                     ++cnt;
-                    ((Struct_140538d70_v7*)(*(char**)((char*)questNode->quests.data + questOffset)))->lastVisitorID = resetStamp - 1;
+                    ((TESQuest*)(*(char**)((char*)questNode->quests.data + questOffset)))->lastVisitorID = resetStamp - 1;
                     *(unsigned int*)((char*)questNode->childrenLastRun.data + timeOffset) = 0;
                     questNode->AddChange(0x80000000u);
                 }

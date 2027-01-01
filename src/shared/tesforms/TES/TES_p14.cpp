@@ -35,22 +35,6 @@
 #include "types/NiRefObject.h"
 #include "singletons.h"
 
-namespace {
-// Struct_1401ab970_worldSpaceNow: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401ab970_worldSpaceNow {
-    unsigned char _pad_0[0x36];
-    signed char hasLOD;  // 36  src: GUESS (low) (field of BGSTerrainManager)
-};
-}
-
-namespace {
-// Struct_1401ab800_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401ab800_item {
-    unsigned char _pad_0[0x250];
-    unsigned char largeRefData[0x8];  // 250  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESWorldSpace)
-};
-static_assert(sizeof(Struct_1401ab800_item) == 0x258, "Struct_1401ab800_item layout");
-}
 struct BGSSaveLoadGame;
 struct ProcessLists;
 
@@ -884,7 +868,7 @@ unsigned long long TES::FreeExteriorBuffer(unsigned char flag /* src: GUESS (med
     SKD_FN(1401ab800);
     u64 released = 0;  // src: GUESS (high) -- counts released entries, returned
     if (flag == 0 && this->worldSpace != nullptr) {
-        BGSLargeRefData_DemoteAllLargeRefs(((Struct_1401ab800_item*)this->worldSpace)->largeRefData);
+        BGSLargeRefData_DemoteAllLargeRefs(&this->worldSpace->largeRefData);
     }
     unsigned long long lim = (*(unsigned int*)&g_TES_index);  // src: GUESS (medium) -- slot count
     u64 i = 0;  // src: GUESS (high) -- loop index
@@ -938,7 +922,7 @@ void TES::HideUnneededLandPasses() {
     SKD_FN(1401ab970);
     TESWorldSpace* worldSpaceNow = this->worldSpace;  // src: GUESS (low)
     if (!worldSpaceNow) return;
-    if (!((Struct_1401ab970_worldSpaceNow*)(TESWorldSpace_GetTerrainManager(worldSpaceNow)))->hasLOD) return;
+    if (!TESWorldSpace_GetTerrainManager(worldSpaceNow)->hasLOD) return;
     if (uGridsToLoad_General != 5) return;
     GridCellArray* cur = this->gridCells;  // src: GUESS (medium)
     unsigned int row = 0;  // src: GUESS (medium)
@@ -1062,7 +1046,7 @@ void* TES::GetThreadLocalSingleton(void* context__p, TESWorldSpace* cached /* sr
     Opaque_1401a71c0_context* context /* src: GUESS (low) */ = (Opaque_1401a71c0_context*)context__p;
     if (cached)
         return TESWorldSpace_GetMapNameForLocation(cached, context);  // retail tail jmp: rdx = context untouched
-    cached = (TESWorldSpace*)self->worldSpace;
+    cached = self->worldSpace;
     if (cached)
         return TESWorldSpace_GetMapNameForLocation(cached, context);  // retail tail jmp: rdx = context untouched
     // gs:[0x58] is the TLS array; index by the per-module TLS slot to reach this thread's block

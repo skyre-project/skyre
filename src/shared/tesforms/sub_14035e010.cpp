@@ -10,14 +10,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14035e010_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14035e010_obj {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14035e010_obj) == 0x100, "Struct_14035e010_obj layout");
-}
 struct PlayerCharacter;
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
@@ -30,10 +22,10 @@ extern "C" char sub_14035e010(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     int flagNotSet = 0;  // out-param; zero means add 2.0 below (src: GUESS (low))
     char ok = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, (unsigned*)auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, &clampedValue, &flagNotSet);  // src: GUESS (low)
     if (ok) {
-        Struct_14035e010_obj* obj = (Struct_14035e010_obj*)apRefObject;  // src: GUESS (medium)
+        Actor* obj = (Actor*)apRefObject;  // src: GUESS (medium)
         char* validObj = 0;  // set only if the type byte matches (src: GUESS (low))
         if (!obj)
-            obj = (Struct_14035e010_obj*)g_pPlayer;  // fallback target when none was passed
+            obj = (Actor*)g_pPlayer;  // fallback target when none was passed
         if (((char*)obj)[0x1a] == 0x3e)
             validObj = (char*)obj;
         if (validObj && obj->currentProcess) {
@@ -42,7 +34,7 @@ extern "C" char sub_14035e010(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             if (!flagNotSet)
                 clampedValue = clamped + 2.0f;  // flagged value is offset by 2.0 (src: GUESS (low))
             AIProcess_SetAlphaMult(obj->currentProcess, clampedValue);  // src: GUESS (low)
-            ((Actor*)obj)->UpdateAlpha();
+            obj->UpdateAlpha();
         }
         return 1;
     }

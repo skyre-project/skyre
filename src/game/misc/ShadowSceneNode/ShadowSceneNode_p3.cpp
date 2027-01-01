@@ -96,15 +96,6 @@ static_assert(sizeof(Struct_14150f580_allocNiLight) == 0x128, "Struct_14150f580_
 }
 
 namespace {
-// Struct_14150f710_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14150f710_rec {
-    unsigned char _pad_0[0x48];
-    char* light;  // 48  src: GUESS (low) (field of BSLight)
-};
-static_assert(sizeof(Struct_14150f710_rec) == 0x50, "Struct_14150f710_rec layout");
-}
-
-namespace {
 // Struct_1415120a0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415120a0_node {
     unsigned char _pad_0[0x118];
@@ -233,14 +224,6 @@ struct SpinLockGuard {
     }
 };
 }
-namespace {
-// Struct_14150e680_guardSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14150e680_guardSlot {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14150e680_guardSlot) == 0x8, "Struct_14150e680_guardSlot layout");
-}
 struct BSLight;
 extern "C" NiLight* NiDirectionalLight_Ctor(NiDirectionalLight* self);  // 140f04570
 extern "C" char DAT_14331d6f0[];
@@ -262,14 +245,6 @@ static_assert(sizeof(Struct_1415121a0_list) == 0x18, "Struct_1415121a0_list layo
 }
 struct NiAVObject;
 struct NiUpdateData;
-namespace {
-// Struct_14150cd30_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14150cd30_target_2 {
-    unsigned char _pad_0[0x128];
-    unsigned char radius[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiPointLight)
-};
-static_assert(sizeof(Struct_14150cd30_target_2) == 0x130, "Struct_14150cd30_target_2 layout");
-}
 namespace {
 // Struct_14150cd30_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14150cd30_target {
@@ -356,25 +331,6 @@ struct Struct_141511070_lightRef {
     char* lightObj;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141511070_lightRef) == 0x50, "Struct_141511070_lightRef layout");
-}
-namespace {
-// Struct_141511070_lightObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141511070_lightObj {
-    unsigned char _pad_0[0xA0];
-    float x;                        // A0  src: GUESS (medium)
-    float y;                        // A4  src: GUESS (medium)
-    float z;                        // A8  src: GUESS (medium)
-    unsigned char _pad_AC[0x48];
-    unsigned char flags;  // F4  src: GUESS (low) (field of NiLight)
-    unsigned char _pad_F5[0x27];
-    float red;                       // 11C  src: GUESS (low)
-    float green;                       // 120  src: GUESS (low)
-    float blue;                       // 124  src: GUESS (low)
-    float radius;                       // 128  src: GUESS (medium)
-    unsigned char _pad_12C[0x8];
-    float fade;  // 134  src: GUESS (low) (field of NiLight)
-};
-static_assert(sizeof(Struct_141511070_lightObj) == 0x138, "Struct_141511070_lightObj layout");
 }
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -640,10 +596,10 @@ void ShadowSceneNode::AddLightToQueue(BSLight* item /* src: GUESS (medium) */) {
     SKD_FN(14150e680);
     if (!item)
         return;
-    Struct_14150e680_guardSlot* guard = 0;  // src: GUESS (medium) BSAutoLock guard storage
+    clib::BSSpinLock* guard = 0;  // src: GUESS (medium) BSAutoLock guard storage
     BSAutoLock_BSSpinLock_ctor(&guard, &this->lightQueueLock);
     BSTArray_PushRefPtr((long long*)&this->lightQueueUpdate, item);
-    Struct_14150e680_guardSlot* guardSlot = guard;  // src: GUESS (medium) per-thread lock record: owner thread id at +0, recursion count at +4
+    clib::BSSpinLock* guardSlot = guard;  // src: GUESS (medium) per-thread lock record: owner thread id at +0, recursion count at +4
     if (guardSlot) {
         _mm_lfence();
         if (*(volatile long*)&guardSlot->owningThread == (long)GetCurrentThreadId()) {
@@ -774,9 +730,9 @@ BSLight* ShadowSceneNode::FindLightRecord(NiPointLight* niLight /* src: GUESS (m
             char** end = count ? (char**)this->activeLights.data + count : nullptr;  // src: GUESS (medium)
             if (cur == end)
                 break;
-            Struct_14150f710_rec* rec = (Struct_14150f710_rec*)*cur;  // src: GUESS (medium)
-            if (rec && rec->light == (char*)niLight)
-                return (BSLight*)rec;  // src: GUESS (low)
+            BSLight* rec = (BSLight*)*cur;  // src: GUESS (medium)
+            if (rec && (char *)rec->light == (char*)niLight)
+                return rec;  // src: GUESS (low)
             ++cur;
         }
     }
@@ -787,9 +743,9 @@ BSLight* ShadowSceneNode::FindLightRecord(NiPointLight* niLight /* src: GUESS (m
             char** end = count ? (char**)this->activeShadowLights.data + count : nullptr;  // src: GUESS (medium)
             if (cur == end)
                 break;
-            Struct_14150f710_rec* rec = (Struct_14150f710_rec*)*cur;  // src: GUESS (medium)
-            if (rec && rec->light == (char*)niLight)
-                return (BSLight*)rec;  // src: GUESS (low)
+            BSLight* rec = (BSLight*)*cur;  // src: GUESS (medium)
+            if (rec && (char *)rec->light == (char*)niLight)
+                return rec;  // src: GUESS (low)
             ++cur;
         }
     }
@@ -909,7 +865,7 @@ float ShadowSceneNode::GetLuminanceAtPoint(__int64 ctx /* src: GUESS (low) */, i
         shadowBit *= 2;
         ++shadowCur;
     }
-    sunLightData = (NiLight*)*(__int64*)&this->sunLight->light;
+    sunLightData = this->sunLight->light;
     *outAvg = (sunLightData->ambient.green + sunLightData->ambient.red + sunLightData->ambient.blue) * 0.33333334f;
     *outTotal = (sunLightData->diffuse.red + sunLightData->diffuse.green + sunLightData->diffuse.blue) * sunLightData->fade * 0.33333334f;
     return lightSum;  // the sun's part is in outAvg and outTotal
@@ -1127,7 +1083,7 @@ unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(void* node__p, float 
                         if (target) {
                             __m128 v = _mm_unpacklo_ps(_mm_set_ss(val), _mm_setzero_ps());
                             uint32_t zero = 0;  // src: GUESS (low)
-                            _mm_storel_pi((__m64*)((Struct_14150cd30_target_2*)target)->radius, v);
+                            _mm_storel_pi((__m64*)&((NiPointLight*)target)->radius, v);
                             target->unk130 = zero;
                         }
                         ++matchCount;
@@ -1327,11 +1283,11 @@ bool ShadowSceneNode::ComputeAverageLightPos(float* samplePos /* src: GUESS (med
             do {
                 if (lightCount >= 100)
                     break;
-                Struct_141511070_lightObj* lightObj = (Struct_141511070_lightObj*)lightRef->lightObj;  // src: GUESS (medium)
-                if ((lightObj->flags & 1) == 0) {
-                    float dx = lightObj->x - samplePos[0];  // src: GUESS (medium)
-                    float dy = lightObj->y - samplePos[1];  // src: GUESS (medium)
-                    float dz = lightObj->z - samplePos[2];  // src: GUESS (medium)
+                NiLight* lightObj = (NiLight*)lightRef->lightObj;  // src: GUESS (medium)
+                if (((*(unsigned char*)&lightObj->flags) & 1) == 0) {
+                    float dx = lightObj->world.translate.x - samplePos[0];  // src: GUESS (medium)
+                    float dy = lightObj->world.translate.y - samplePos[1];  // src: GUESS (medium)
+                    float dz = lightObj->world.translate.z - samplePos[2];  // src: GUESS (medium)
                     float dist = Sqrt((dy * dy + dx * dx) + dz * dz);
                     float nx, ny, nz;
                     if (dist <= 0.000001f) {
@@ -1344,9 +1300,9 @@ bool ShadowSceneNode::ComputeAverageLightPos(float* samplePos /* src: GUESS (med
                         nz = dz * (1.0f / dist);
                     }
                     unsigned i = lightCount++;
-                    float w = (Min(Max(1.0f - (dist - amb) / lightObj->radius, 0.0f), 1.0f) *
+                    float w = (Min(Max(1.0f - (dist - amb) / lightObj->radius.x, 0.0f), 1.0f) *
                                Max((ny * surfaceNormal[1] + nx * surfaceNormal[0]) + nz * surfaceNormal[2], 0.0f)) *
-                              ((((lightObj->green + lightObj->red) + lightObj->blue) * lightObj->fade));
+                              ((((lightObj->diffuse.green + lightObj->diffuse.red) + lightObj->diffuse.blue) * lightObj->fade));
                     w = w * 0.33333334f;
                     weights[i] = w;
                     weights2[i] = w;

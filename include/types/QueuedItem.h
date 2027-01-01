@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct TESBoundObject;
 struct Actor;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -17,7 +18,7 @@ struct QueuedItem {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    void* baseForm;                           // 08  src: GUESS (low)
+    TESBoundObject* baseForm;                 // 08  src: GUESS (low)  // type src: COMMONLIB
     unsigned long long extraList;             // 10  src: GUESS (low)
     void* count;                              // 18  src: GUESS (low)
     void* equipSlot;                          // 20  src: GUESS (medium)

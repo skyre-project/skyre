@@ -7,15 +7,6 @@
 struct BGSKeyword;
 struct BGSLocation;
 
-namespace {
-// Struct_140a178e0_loc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a178e0_loc {
-    unsigned char _pad_0[0x48];
-    char* parentLoc;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a178e0_loc) == 0x50, "Struct_140a178e0_loc layout");
-}
-
 extern "C" BGSLocation* BGSLocation_FindLocationWithKeyword(BGSLocation* head, const BGSKeyword* apKeyword);  // 140299bd0
 extern "C" bool BSTScatterTable_Insert_18370(void* a1, const void* a2, const void* a3, void* a4);  // 140a18370
 extern "C" long long BSScript_ClearEntries(void* a1);  // 140a18520
@@ -57,7 +48,7 @@ extern "C" unsigned int sub_140a178e0(BSScript__Internal__VirtualMachine* self /
         BGSLocation* cur = refLoc->parentLoc;  // src: GUESS (medium) (chain cursor over refLoc)
         if (cur) {
             do {
-                Struct_140a178e0_loc* loc = (Struct_140a178e0_loc*)BGSLocation_FindLocationWithKeyword(cur, ctx);  // src: GUESS (medium) (resolved location of chain node)
+                BGSLocation* loc = BGSLocation_FindLocationWithKeyword(cur, ctx);  // src: GUESS (medium) (resolved location of chain node)
                 char* key = (char*)loc;  // src: GUESS (medium) (hash-set key for this location)
                 if (!loc)
                     break;
@@ -65,14 +56,14 @@ extern "C" unsigned int sub_140a178e0(BSScript__Internal__VirtualMachine* self /
                 *(uint8_t*)&hash = 0;
                 char dummy[8];  // src: GUESS (low) (scratch output of the insert call)
                 BSTScatterTable_Insert_18370(&table, &key, &hash, dummy);
-                cur = (BGSLocation*)loc->parentLoc;
+                cur = loc->parentLoc;
             } while (cur);
         }
         if (table.capacity != table.freeCount) {
             for (char* i = (char*)candidateLoc->parentLoc; i;) {  // src: GUESS (medium) (chain cursor over candidateLoc)
                 if (result)
                     break;
-                Struct_140a178e0_loc* loc = (Struct_140a178e0_loc*)BGSLocation_FindLocationWithKeyword((BGSLocation*)i, ctx);  // src: GUESS (medium) (resolved location of candidate node)
+                BGSLocation* loc = BGSLocation_FindLocationWithKeyword((BGSLocation*)i, ctx);  // src: GUESS (medium) (resolved location of candidate node)
                 if (!loc)
                     break;
                 unsigned int hash;  // src: GUESS (medium) (hash of candidate location)
@@ -91,7 +82,7 @@ extern "C" unsigned int sub_140a178e0(BSScript__Internal__VirtualMachine* self /
                         }
                     }
                 }
-                i = loc->parentLoc;
+                i = (char *)loc->parentLoc;
             }
         }
     } else {

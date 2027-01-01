@@ -30,34 +30,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1405c08e0_actorBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405c08e0_actorBase_h {
-    unsigned char _pad_0[0x1C8];
-    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (low) (field of Actor)
-};
-}
-
-namespace {
-// Struct_1405c0cd0_ownerActor_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405c0cd0_ownerActor_h {
-    unsigned char _pad_0[0x1C8];
-    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (low) (field of Actor)
-};
-}
-
-namespace {
 // Struct_1405c0760_DAT_1420b485c_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1405c0760_DAT_1420b485c_el {
     unsigned int actionIndex;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
-};
-}
-
-namespace {
-// Struct_1405c08e0_GetAVEffect: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405c08e0_GetAVEffect {
-    unsigned char _pad_0[0x88];
-    char* light;  // 88  src: GUESS (medium)
 };
 }
 
@@ -68,15 +44,6 @@ struct Struct_1405c08e0_newLight {
     int unk08;  // 08
 };
 static_assert(sizeof(Struct_1405c08e0_newLight) == 0xC, "Struct_1405c08e0_newLight layout");
-}
-
-namespace {
-// Struct_1405c0cd0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405c0cd0_actor {
-    unsigned char _pad_0[0xB8];
-    unsigned char casterActor[0x8];  // B8  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: high) (ActorMagicCaster::pCasterActor)
-};
-static_assert(sizeof(Struct_1405c0cd0_actor) == 0xC0, "Struct_1405c0cd0_actor layout");
 }
 
 namespace {
@@ -243,8 +210,8 @@ void ActorMagicCaster::Activate() {
         if (Actor_GetCurrentProcessType(casterActor) == 0) {
             int slotIndex = this->castingSource;  // src: GUESS (low)
             Actor* actorBase = this->GetCasterAsActor();  // src: GUESS (low)
-            MagicItem* slotItem = (MagicItem*)(((void**)((Struct_1405c08e0_actorBase_h*)actorBase)->selectedSpells)[(long long)slotIndex]);  // src: GUESS (low)
-            if (slotItem) lightSource = (TESObjectLIGH*)((Struct_1405c08e0_GetAVEffect*)(slotItem->MagicItem::GetAVEffect()))->light;
+            MagicItem* slotItem = (MagicItem*)(((void**)actorBase->selectedSpells)[(long long)slotIndex]);  // src: GUESS (low)
+            if (slotItem) lightSource = (TESObjectLIGH*)((EffectSetting*)(slotItem->MagicItem::GetAVEffect()))->data.light;
             if (lightSource) {
                 NiNode* magicNode = this->GetMagicNode();  // src: GUESS (medium)
                 Actor* caster = this->GetCasterAsActor();  // src: GUESS (medium)
@@ -275,7 +242,7 @@ void ActorMagicCaster::AttachEnchantmentVisuals() {
     if (this->weaponEnchantmentController == nullptr) {
         long long slotIndex = *(int*)&this->castingSource;  // src: GUESS (medium)
         char* ownerActor = (char*)this->actor;  // src: GUESS (medium)
-        MagicItem* slotObj = (MagicItem*)((char**)((Struct_1405c0cd0_ownerActor_h*)ownerActor)->selectedSpells)[slotIndex];  // src: GUESS (medium)
+        MagicItem* slotObj = (MagicItem*)((char**)((Actor*)ownerActor)->selectedSpells)[slotIndex];  // src: GUESS (medium)
         if (slotObj) {
             if (slotObj->GetSpellType() == 6) {
                 if (slotObj->GetCastingType()) {
@@ -284,7 +251,7 @@ void ActorMagicCaster::AttachEnchantmentVisuals() {
                     if (assocIndex == 0xFFFFFFFFu) {
                         doAttach = true;
                     } else {
-                        ActorValueOwner* valueTable = (ActorValueOwner*)((Struct_1405c0cd0_actor*)this->actor)->casterActor;  // src: GUESS (low)
+                        ActorValueOwner* valueTable = &static_cast<ActorValueOwner&>(*(this->actor));  // src: GUESS (low)
                         float value = valueTable->GetActorValue(assocIndex);  // src: GUESS (low)
                         doAttach = !(value < slotObj->CalculateTotalGoldValue(this->actor));
                     }

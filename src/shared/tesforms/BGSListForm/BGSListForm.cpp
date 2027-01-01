@@ -3,6 +3,7 @@
 // its address tag and SKD_FN marker (docs/code-layout.md). Layout: types/BGSListForm.h (CommonLib).
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/BGSSaveFormBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/Struct_140320210.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -13,24 +14,6 @@
 #include "form_create_load_mem_field.h"  // AutoMemContext, ScrapBuf, the form-load helpers
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14031fbc0_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14031fbc0_array {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14031fbc0_array) == 0x18, "Struct_14031fbc0_array layout");
-}
-
-namespace {
-// Struct_140320770_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140320770_buf {
-    unsigned char _pad_0[0x1B];
-    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
-};
-static_assert(sizeof(Struct_140320770_buf) == 0x20, "Struct_140320770_buf layout");
-}
 
 namespace {
 // Struct_140320860_temp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -81,9 +64,9 @@ BGSListForm* BGSListForm::Construct() {
     SKD_FN(14031fbc0);
     this->TESForm::Construct();  // TESForm::TESForm
     *(void**)this = BGSListForm_vftable;
-    Struct_14031fbc0_array* array = (Struct_14031fbc0_array*)&forms;  // src: GUESS (high)
+    clib::BSTArray<TESForm *>* array = &forms;  // src: GUESS (high)
     BSTArrayHeapAllocator_ctor((char*)array);
-    BSTArrayBase_ctor((char*)&array->unk10);  // forms.size
+    BSTArrayBase_ctor((char*)&array->size);  // forms.size
     TESForm_InitializeData(this);
     // retail's store order (formType, count, pointer) only survives with the stores written through the byte
     // pointer, as the pre-class code had them; typed member stores get rescheduled (same values, other order)
@@ -390,7 +373,7 @@ void BGSListForm::AddScriptAddedForm(TESForm* form) {
 void BGSListForm::SaveGame(BGSSaveFormBuffer* buf) {
     SKD_FN(140320770);
     this->TESForm::SaveGame(buf);
-    if (*(int*)((Struct_140320770_buf*)buf)->headerChangeFlags < 0) {
+    if (*(int*)&buf->headerChangeFlags < 0) {
         BGSSaveGameBuffer_SaveDataEndian(buf, &scriptAddedFormCount, 4, 4, 0);
         unsigned int** temp = (unsigned int**)scriptAddedTempForms;
         int staticAdded = scriptAddedFormCount;

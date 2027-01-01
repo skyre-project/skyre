@@ -1,27 +1,13 @@
 // TESRace__FaceRelatedData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRace__FaceRelatedData.h
 #include "types/TESRace__FaceRelatedData.h"
+#include "types/BGSHeadPart.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "types/TESRace.h"
 #include "types/TESFile.h"
 #include "types/TESForm.h"
 
-namespace {
-// Struct_1403ea280_prevIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403ea280_prevIdx {
-    unsigned char _pad_0[0x6C];
-    int type;  // 6C  src: GUESS (low) (field of BGSHeadPart)
-};
-}
-
-namespace {
-// Struct_1403ea280_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403ea280_idx {
-    unsigned char _pad_0[0x6C];
-    int type;  // 6C  src: GUESS (low) (field of BGSHeadPart)
-};
-}
 struct TESTexture;
 extern "C" void* TESTexture_dtor_f2a20(TESTexture* self);  // 1401f2a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
@@ -104,16 +90,6 @@ struct Owner {
 
 }
 namespace {
-}
-namespace {
-// Struct_1403e9a90_curPart: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e9a90_curPart {
-    unsigned char _pad_0[0x6C];
-    unsigned int type;  // 6C  src: GUESS (low) (field of BGSHeadPart)
-};
-static_assert(sizeof(Struct_1403e9a90_curPart) == 0x70, "Struct_1403e9a90_curPart layout");
-}
-namespace {
 // Struct_1403e9a90_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e9a90_p {
     unsigned char _pad_0[0x68];
@@ -178,14 +154,6 @@ __forceinline TESForm* ResolveForm(unsigned int* idSlot, char* form, void* dstTy
 // Opaque_1403ea280_base: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403ea280_base;
 namespace {
-// Struct_1403ea280_curElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403ea280_curElem {
-    unsigned char _pad_0[0x6C];
-    int type;  // 6C  src: GUESS (low) (field of BGSHeadPart)
-};
-static_assert(sizeof(Struct_1403ea280_curElem) == 0x70, "Struct_1403ea280_curElem layout");
-}
-namespace {
 // Struct_1403ea280_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ea280_elem {
     unsigned char _pad_0[0x68];
@@ -193,8 +161,6 @@ struct Struct_1403ea280_elem {
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_1403ea280_elem) == 0x70, "Struct_1403ea280_elem layout");
-}
-namespace {
 }
 // 140ce0980
 namespace {
@@ -259,14 +225,14 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                 --i;
                 --nextIdx;
             } else {
-                Struct_1403e9a90_curPart* curPart = (Struct_1403e9a90_curPart*)*(char**)(curArr->data + offset);
+                BGSHeadPart* curPart = (BGSHeadPart*)*(char**)(curArr->data + offset);
                 bool uniqueType = true;
                 if (BGSHeadPart_GetMustHeadPartBeUnique(curPart->type)) {
                     unsigned int j = 0;
                     while (j < i) {
                         Array* a = (Array*)self->headParts;
-                        Struct_1403e9a90_curPart* otherPart = (Struct_1403e9a90_curPart*)((char**)a->data)[(size_t)j];
-                        Struct_1403e9a90_curPart* thisPart = (Struct_1403e9a90_curPart*)*(char**)(a->data + offset);
+                        BGSHeadPart* otherPart = (BGSHeadPart*)((char**)a->data)[(size_t)j];
+                        BGSHeadPart* thisPart = (BGSHeadPart*)*(char**)(a->data + offset);
                         bool diff = false;
                         if (otherPart->type != thisPart->type) {
                             diff = uniqueType;
@@ -457,8 +423,8 @@ void TESRace__FaceRelatedData::ValidateData(void* /*unused*/, int mode /* src: G
         return;
 
     while (true) {
-        Struct_1403ea280_curElem* curElem = (Struct_1403ea280_curElem*)entries->data[idx];  // src: GUESS (medium)
-        if (((bool (*)(int a1))BGSHeadPart_GetMustHeadPartBeUnique)(curElem->type)) {
+        BGSHeadPart* curElem = (BGSHeadPart*)entries->data[idx];  // src: GUESS (medium)
+        if (((bool (*)(int a1))BGSHeadPart_GetMustHeadPartBeUnique)((int)curElem->type)) {
             uint32_t prevIdx = 0;  // src: GUESS (medium)
             if (!keepElem)
                 goto remove_elem;
@@ -467,7 +433,7 @@ void TESRace__FaceRelatedData::ValidateData(void* /*unused*/, int mode /* src: G
                 PtrArray* list = (PtrArray*)self->headParts;  // src: GUESS (medium)
                 char** listData = list->data;  // src: GUESS (medium)
                 bool diff = false;  // src: GUESS (medium)
-                if (((Struct_1403ea280_prevIdx*)listData[prevIdx])->type != ((Struct_1403ea280_idx*)listData[idx])->type)
+                if (((BGSHeadPart*)listData[prevIdx])->type != ((BGSHeadPart*)listData[idx])->type)
                     diff = keepElem;
                 ++prevIdx;
                 keepElem = diff;

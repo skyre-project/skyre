@@ -78,23 +78,7 @@ static_assert(sizeof(Struct_140819190_entry) == 0xA8, "Struct_140819190_entry la
 extern "C" void CombatManager_NotifyCombatGroupRemovedMember(void*, void*, Actor*);  // 140852bb0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 extern "C" void UnTintScenegraph(void*);  // 140223c60
-namespace {
-// Struct_14081ec40_arr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14081ec40_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14081ec40_arr) == 0xC, "Struct_14081ec40_arr layout");
-}
 struct NiPoint3;
-namespace {
-// Struct_14081ec40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14081ec40_self {
-    unsigned char _pad_0[0x160];
-    unsigned char lock[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatGroup)
-};
-static_assert(sizeof(Struct_14081ec40_self) == 0x168, "Struct_14081ec40_self layout");
-}
 extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
@@ -221,17 +205,17 @@ __forceinline void RcRelease(char* p) {
 unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (medium) */) {
     SKD_FN(140818f00);
     if (newObj == 0) return 0;
-    if (CombatGroup_FindRecordByKey(((CombatGroup*)this), (Actor*)newObj) != 0) return 1;
+    if (CombatGroup_FindRecordByKey(this, (Actor*)newObj) != 0) return 1;
 
-    unsigned* lock = (unsigned*)((CombatGroup*)this) + 0x58;  // src: GUESS (medium) -- lock at +0x160
+    unsigned* lock = (unsigned*)(this) + 0x58;  // src: GUESS (medium) -- lock at +0x160
     BSReadWriteLock_LockForRead(lock);
-    unsigned entryCount = ((CombatGroup*)this)->targetArray.size;  // src: GUESS (medium) -- record count
+    unsigned entryCount = this->targetArray.size;  // src: GUESS (medium) -- record count
     if (entryCount != 0) {
         long long recordOff = 0;  // src: GUESS (medium) -- byte offset, stride 0xa8
         unsigned index = 0;  // src: GUESS (high)
         do {
             unsigned scanId[2];  // src: GUESS (medium) -- record id key
-            scanId[0] = *(unsigned*)(recordOff + (long long)((CombatGroup*)this)->targetArray.data);
+            scanId[0] = *(unsigned*)(recordOff + (long long)this->targetArray.data);
             Actor* scanObj = 0;  // src: GUESS (medium) -- resolved record [retyped scanObj -> Actor: GUESS (confidence: low), read off the code]
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(scanId, &scanObj);
             long long scanRef = (long long)scanObj;  // src: GUESS (medium)
@@ -247,7 +231,7 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
     }
     BSReadWriteLock_UnlockForRead(lock);
 
-    if (CombatGroup_IsTarget_18c50(((CombatGroup*)this), (Character*)newObj) != 0) return 0;
+    if (CombatGroup_IsTarget_18c50(this, (Character*)newObj) != 0) return 0;
 
     BSReadWriteLock_LockForWrite(lock);
     unsigned handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) -- default handle
@@ -259,15 +243,15 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
     struct {
         void* vt;
         unsigned* arr;
-    } functor = {vtbl_1417e16e8, (unsigned int*)&((CombatGroup*)this)->memberArray.data};  // src: GUESS (medium) -- array allocator functor
-    unsigned newIndex = BSTArrayBase_AddUninitialized(&((CombatGroup*)this)->memberArray.size, &functor, ((unsigned*)(this))[10], 0xc);  // src: GUESS (medium) -- appended slot
-    long long entries = (long long)((CombatGroup*)this)->memberArray.data;  // src: GUESS (medium) -- record array base
+    } functor = {vtbl_1417e16e8, (unsigned int*)&this->memberArray.data};  // src: GUESS (medium) -- array allocator functor
+    unsigned newIndex = BSTArrayBase_AddUninitialized(&this->memberArray.size, &functor, ((unsigned*)(this))[10], 0xc);  // src: GUESS (medium) -- appended slot
+    long long entries = (long long)this->memberArray.data;  // src: GUESS (medium) -- record array base
     unsigned long long slot = newIndex;  // src: GUESS (medium)
     *(unsigned*)&((Struct_140818d00_unk20_el*)entries)[slot].unk00 = handle;
     *(unsigned*)&((Struct_140818d00_unk20_el*)entries)[slot].unk04 = 0xbf800000;  // -1.0f
     *(unsigned*)&((Struct_140818d00_unk20_el*)entries)[slot].unk08 = 0xbf800000;  // -1.0f
 
-    CombatManager_NotifyCombatGroupAddedMember((*(char**)pCombatManager), ((CombatGroup*)this), (Actor*)newObj);
+    CombatManager_NotifyCombatGroupAddedMember((*(char**)pCombatManager), this, (Actor*)newObj);
     if (bDebugCombatGroups_Combat != 0) {
         long long node = (long long)newObj->Get3D2();  // src: GUESS (medium)
         if (node != 0) {
@@ -282,7 +266,7 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
             TintScenegraph(node2, &tint);
         }
     }
-    CombatGroup_AddDetectionListenerForMember(((CombatGroup*)this), (Actor*)newObj);
+    CombatGroup_AddDetectionListenerForMember(this, (Actor*)newObj);
     BSReadWriteLock_UnlockForWrite(lock);
     return 1;
 }
@@ -349,7 +333,7 @@ void CombatGroup::AddSearchLocation(void* pos__p, float dur /* src: GUESS (mediu
     SKD_FN(14081ec40);
     CombatGroup* self = this;
     Entry* pos /* src: GUESS (medium) */ = (Entry*)pos__p;
-    Lock lock(((Struct_14081ec40_self*)self)->lock);  // src: GUESS (medium)  guard for the entry array
+    Lock lock((unsigned char*)&self->lock);  // src: GUESS (medium)  guard for the entry array
     float scale[3];  // src: GUESS (high)  per-axis distance weights {1,1,0.25}
     scale[0] = 1.0f;
     scale[1] = 1.0f;
@@ -372,7 +356,7 @@ void CombatGroup::AddSearchLocation(void* pos__p, float dur /* src: GUESS (mediu
     u32 idx;  // src: GUESS (medium)  index of the appended slot
     {
         Functor f(vtbl_1417e16e8, arr);  // src: GUESS (medium)
-        idx = BSTArrayBase_AddUninitialized(arr + 2, &f, ((Struct_14081ec40_arr*)arr)->capacity, 0x20);
+        idx = BSTArrayBase_AddUninitialized(arr + 2, &f, ((clib::BSTArray<void>*)arr)->capacity, 0x20);
     }
     Entry* n = *arr + idx;  // src: GUESS (medium)  new entry
     n->x = ex;

@@ -78,15 +78,6 @@ static_assert(sizeof(Struct_1408fa5d0_sB8) == 0x60, "Struct_1408fa5d0_sB8 layout
 }
 
 namespace {
-// Struct_1408fa5d0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408fa5d0_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_1408fa5d0_DAT_1431a5720) == 0x24, "Struct_1408fa5d0_DAT_1431a5720 layout");
-}
-
-namespace {
 // Struct_1408fa5d0_v47: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408fa5d0_v47 {
     unsigned char _pad_0[0xF8];
@@ -620,18 +611,6 @@ struct TESCameraState;
 namespace {
 // Struct_1408f9450_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of PlayerCamera at the same offsets
-struct Struct_1408f9450_self {
-    unsigned char _pad_0[0x28];
-    void* currentState;  // 28  src: GUESS (low) (field of PlayerCamera)
-    unsigned char _pad_30[0xC];
-    unsigned int cameraTarget;                 // 3C
-    unsigned tempReturnStates;                     // 40
-    unsigned char _pad_44[0x94];
-    void* ironSightsState;  // D8  src: GUESS (medium)
-    unsigned char _pad_E0[0x10];
-    void* unkF0;  // F0
-};
-static_assert(sizeof(Struct_1408f9450_self) == 0xF8, "Struct_1408f9450_self layout");
 }
 namespace {
 // Struct_1408f9fd0_v13: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1265,7 +1244,7 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                         HitData hit;
                         hit.field_30 = 0;
                         float rad;
-                        if ((char*)this->currentState == (char*)this->cameraStates[11] || ((Struct_1408fa5d0_DAT_1431a5720*)VATS_pInstance)->mode != 0)
+                        if ((char*)this->currentState == (char*)this->cameraStates[11] || ((VATS*)VATS_pInstance)->mode != 0)
                             rad = fCameraCasterBleedOutSize_Camera;
                         else
                             rad = fCameraCasterSize_Camera;
@@ -1517,17 +1496,17 @@ void PlayerCamera::Clear1stPersonCamera3D() {
 // Updates or appends an entry in the sub-container at +0x40 when the tag at +0x3C matches DAT_143230774.
 void PlayerCamera::StartIronSightsMode() {
     SKD_FN(1408f9450);
-    Struct_1408f9450_self* self = (Struct_1408f9450_self*)this;
+    PlayerCamera* self = this;
     if (self->cameraTarget == (*(unsigned int*)&hPlayer)) {
         char* cur = (char*)self->currentState;  // src: GUESS (medium) current entry at +0x28
-        TESCameraState* target = (TESCameraState*)self->ironSightsState;  // src: GUESS (medium) target entry at +0xD8
+        TESCameraState* target = (TESCameraState*)self->cameraStates[4];  // src: GUESS (medium) target entry at +0xD8
         if (cur != (char*)target) {
-            unsigned* arr = &self->tempReturnStates;  // src: GUESS (medium) sub-container at +0x40
-            if (cur == (char*)self->unkF0) {
+            unsigned* arr = (unsigned int*)&self->tempReturnStates.unk00;  // src: GUESS (medium) sub-container at +0x40
+            if (cur == (char*)self->cameraStates[7]) {
                 // current entry equals the +0xF0 value: append/update via PushBack path
                 ((unsigned int (*)(void* arr /* src: GUESS (low) */, void* item /* src: GUESS (low) */))BSTArray_Add_fc200)(arr, target);
             } else {
-                ((unsigned int (*)(void* self /* src: GUESS (low) */, void* pp /* src: GUESS (low) */))PlayerCamera_AddCameraStateRef)(arr, &self->currentState);
+                ((unsigned int (*)(void* self /* src: GUESS (low) */, void* pp /* src: GUESS (low) */))PlayerCamera_AddCameraStateRef)(arr, (void **)&self->currentState);
                 ((void (*)(TESCamera* self /* src: GUESS (low) */, TESCameraState* p /* src: GUESS (low) */))TESCamera_SetState)((TESCamera*)self, target);
             }
         }

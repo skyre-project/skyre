@@ -1,20 +1,13 @@
 // BGSListForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSListForm.h
 #include "types/TESPackage.h"
+#include "types/TESQuest.h"
 #include "types/TESFile.h"
 #include "types/TESForm.h"
 #include "types/BGSListForm.h"
 struct TESFile;
 struct TESForm;
 
-namespace {
-// Struct_1401daec0_entryId: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401daec0_entryId {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401daec0_entryId) == 0x18, "Struct_1401daec0_entryId layout");
-}
 extern "C" TESFile* TESForm_GetFile(TESForm*, int);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(TESForm*, TESFile*);  // 1401e6d00
 
@@ -31,7 +24,7 @@ bool BGSListForm::AllEntriesMatchForm(TESForm* form /* src: GUESS (high) */) {
         if (cursor == end) return true;
         TESForm* entry = (TESForm*)*cursor;  // src: GUESS (medium)
         if (entry == 0 || (char)entry->formType != 'O') return false;
-        Struct_1401daec0_entryId* entryId = (Struct_1401daec0_entryId*)*(char**)&((TESPackage*)entry)->ownerQuest;  // src: GUESS (low)
+        TESQuest* entryId = ((TESPackage*)entry)->ownerQuest;  // src: GUESS (low)
         if (entryId != 0) {
             // flag bit 3 selects the raw form-id path; otherwise resolve through the compile index
             if (((entry->formFlags) >> 3 & 1) == 0) {

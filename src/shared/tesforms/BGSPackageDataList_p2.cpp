@@ -11,13 +11,6 @@
 #include "creator_managers.h"
 
 namespace {
-// Struct_14044ba30_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14044ba30_self {
-    unsigned char _pad_0[0x10];
-    unsigned short entryCount;  // 10  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_14044ba30_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044ba30_src {
     long long dataList;                    // 00  src: GUESS (medium)
@@ -55,7 +48,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);
 // sub_14044ba30 -- clone a (ptr[], flags[]) array pair: allocate both arrays, for each source entry map its key (vcall 0x58 -> *key) through a static hash map of factories (lazily constructed, thread-safe-static guard DAT_1431e9188), create the clone via factory vcall 8, init it with vcall 0x18, and copy the flag bytes.
 void BGSPackageDataList::Copy(void* src__p) {
     SKD_FN(14044ba30);
-    BGSPackageDataList* self /* src: GUESS (medium) */ = (BGSPackageDataList*)this;
+    BGSPackageDataList* self /* src: GUESS (medium) */ = this;
     Struct_14044ba30_src* src /* src: GUESS (medium) */ = (Struct_14044ba30_src*)src__p;
     BGSPackageDataList_DeleteData(self);
     unsigned short entryCount = src->entryCount;  // src: GUESS (medium)
@@ -104,6 +97,6 @@ void BGSPackageDataList::Copy(void* src__p) {
             flagIdx++;
         } while (remaining != 0);
     }
-    ((Struct_14044ba30_self*)((long long*)self))->entryCount = entryCount;
+    self->dataSize = entryCount;
     self->nextUID = src->nextUID;
 }

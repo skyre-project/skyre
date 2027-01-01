@@ -4,15 +4,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-namespace {
-// Struct_141051150_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141051150_dst {
-    unsigned char _pad_0[0x40];
-    unsigned char worldAabbMax[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141051150_dst) == 0x48, "Struct_141051150_dst layout");
-}
-
 // Opaque_141051150_newRef58: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141051150_newRef58;
 
@@ -109,7 +100,7 @@ extern "C" hkpWorldCinfo* sub_141051150(hkpWorldCinfo* dst /* src: GUESS (medium
     dst->broadPhaseBorderBehaviour = (const uint8_t)src->broadPhaseBorderBehaviour;
     *(unsigned char*)&dst->mtPostponeAndSortBroadPhaseBorderCallbacks = src->postponeBorderCallbacks;
     *(__m128i*)&dst->broadPhaseWorldAabb = _mm_loadu_si128((const __m128i*)&src->worldAabbMin[0]);
-    *(__m128i*)((Struct_141051150_dst*)dst)->worldAabbMax = _mm_loadu_si128((const __m128i*)&src->worldAabbMax[0]);
+    *(__m128i*)&dst->broadPhaseWorldAabb.max = _mm_loadu_si128((const __m128i*)&src->worldAabbMax[0]);
     *(unsigned char*)&dst->useKdTree = src->useKdTree;
     *(unsigned char*)&dst->useMultipleTree = src->useMultipleTree;
     dst->treeUpdateType = (const uint8_t)src->treeUpdateType;

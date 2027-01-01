@@ -32,14 +32,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1407ae910_cursor: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407ae910_cursor {
-    unsigned char _pad_0[0x11];
-    signed char triggerReleaseEvent;  // 11  src: GUESS (low) (field of HeldStateHandler)
-};
-}
-
-namespace {
 // Struct_1407ae910_Find_item: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407ae910_Find_item {
     unsigned char _pad_0[0x10];
@@ -59,16 +51,6 @@ struct Struct_1407afd10_item {
 static_assert(sizeof(Struct_1407afd10_item) == 0x18, "Struct_1407afd10_item layout");
 }
 
-namespace {
-// Struct_1407ae910_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ae910_entry {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x9];
-    char triggerReleaseEvent;  // 11  src: GUESS (low) (field of HeldStateHandler)
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_1407ae910_entry) == 0x18, "Struct_1407ae910_entry layout");
-}
 extern "C" char vtbl_141935110[];
 extern "C" UserEvents* DAT_1432048d0;
 extern "C" void BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
@@ -127,16 +109,6 @@ namespace {
 typedef void (*Ser5)(char*, const void*, unsigned, int, int);
 }
 struct Struct_141169d20;
-namespace {
-// Struct_1407af9b0_handler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407af9b0_handler {
-    unsigned char _pad_0[0x10];
-    unsigned char heldStateActive;                // 10  src: GUESS (low) (field of HeldStateHandler)
-    unsigned char triggerReleaseEvent;                // 11  src: GUESS (low) (field of HeldStateHandler)
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_1407af9b0_handler) == 0x18, "Struct_1407af9b0_handler layout");
-}
 extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
 extern "C" MagicCaster* Actor_GetMagicCasterAt(Actor* self, int idx);  // 1406d4d20
@@ -422,10 +394,10 @@ void PlayerControls::ForceReleaseHeldStateHandlers() {
         char** end = 0;  // src: GUESS (medium) one past the last handler
         if (this->heldStateHandlers.size != 0) end = ((char**)this->heldStateHandlers.data) + this->heldStateHandlers.size;
         if (cursor == end) break;
-        Struct_1407ae910_entry* entry = (Struct_1407ae910_entry*)*cursor;  // src: GUESS (medium) current handler
+        HeldStateHandler* entry = (HeldStateHandler*)*cursor;  // src: GUESS (medium) current handler
         if (entry->triggerReleaseEvent != 0) {
             ((void (*)(void*, int))(*(const HeldStateHandler_vtbl**)entry)->SetHeldStateActive_8)(entry, 0);  // class: RECORDED (memory, call not seen)
-            ((Struct_1407ae910_cursor*)(*cursor))->triggerReleaseEvent = 0;
+            ((HeldStateHandler*)(*cursor))->triggerReleaseEvent = 0;
             ((void (*)(void*, void*, void*))(*(const HeldStateHandler_vtbl**)(*cursor))->SetHeldStateActive)(*cursor, &ev, &this->data);  // class: RECORDED (memory, call not seen)
         }
         ++cursor;
@@ -539,7 +511,7 @@ long long PlayerControls::LoadGame(BGSLoadGameBuffer* reader /* src: GUESS (high
             long long end = count ? (long long)this->heldStateHandlers.data + 8LL * count : 0LL;  // src: GUESS (medium) one past last element
             if (ret == end)
                 break;
-            Struct_1407af9b0_handler* handler = (Struct_1407af9b0_handler*)*(char**)ret;  // src: GUESS (medium) current held-state record
+            HeldStateHandler* handler = (HeldStateHandler*)*(char**)ret;  // src: GUESS (medium) current held-state record
             if (handler->heldStateActive)
                 handler->triggerReleaseEvent = 1;
             ret += 8;

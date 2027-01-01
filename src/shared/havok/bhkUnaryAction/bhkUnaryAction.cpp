@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/HavokError.h"
+#include "types/hkpUnaryAction.h"
 #include "types/hkReferencedObject.h"
 #include "types/Struct_141090af0.h"
 #include "types/bhkUnaryAction.h"
@@ -15,24 +16,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include <windows.h>
-
-namespace {
-// Struct_141090af0_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141090af0_referencedObject {
-    unsigned char _pad_0[0x30];
-    char* entity;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141090af0_referencedObject) == 0x38, "Struct_141090af0_referencedObject layout");
-}
-
-namespace {
-// Struct_141090b50_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141090b50_referencedObject {
-    unsigned char _pad_0[0x30];
-    unsigned long long entity;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141090b50_referencedObject) == 0x38, "Struct_141090b50_referencedObject layout");
-}
 
 namespace {
 // Struct_141090df0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -73,17 +56,6 @@ struct Struct_141090b50_otherReferencedObject {
     unsigned long long otherValue;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141090b50_otherReferencedObject) == 0x38, "Struct_141090b50_otherReferencedObject layout");
-}
-
-namespace {
-// Struct_141090df0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141090df0_owner {
-    unsigned char _pad_0[0x18];
-    void* rigidBody;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x10];
-    void* entity;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141090df0_owner) == 0x38, "Struct_141090df0_owner layout");
 }
 
 namespace {
@@ -189,7 +161,7 @@ void bhkUnaryAction::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     Struct_141090af0* inner = 0;  // src: GUESS (low)
     NiObject* linkTarget = 0;  // src: GUESS (medium)
     if (referencedObject)
-        inner = (Struct_141090af0*)((Struct_141090af0_referencedObject*)referencedObject)->entity;
+        inner = (Struct_141090af0*)((hkpUnaryAction*)referencedObject)->entity;
     else
         inner = 0;
     if (inner)
@@ -208,7 +180,7 @@ bool bhkUnaryAction::IsEqual(NiObject* object) {
         hkReferencedObject* referencedObject = this->referencedObject;
         unsigned long long selfValue = 0;  // src: GUESS (medium)
         if (referencedObject)
-            selfValue = ((Struct_141090b50_referencedObject*)referencedObject)->entity;
+            selfValue = (unsigned long long)((hkpUnaryAction*)referencedObject)->entity;
         unsigned long long otherValue = 0;  // src: GUESS (medium)
         // object is the same bhkUnaryAction layout; +0x10 is its referencedObject.
         Struct_141090b50_otherReferencedObject* otherReferencedObject = (Struct_141090b50_otherReferencedObject*)((bhkUnaryAction*)object)->referencedObject;  // src: GUESS (medium)
@@ -241,11 +213,11 @@ unsigned int bhkUnaryAction::MoveToWorld_141090df0(bhkWorld* world /* src: GUESS
                 this->RemoveFromCurrentWorld();
                 {
                     AutoMemContext tag(MC_HAVOK_ACTION);
-                    Struct_141090df0_owner* owner = (Struct_141090df0_owner*)this->referencedObject;  // src: GUESS (low)
+                    hkpUnaryAction* owner = (hkpUnaryAction*)this->referencedObject;  // src: GUESS (low)
                     if (owner)
-                        owner = (Struct_141090df0_owner*)owner->entity;
+                        owner = (hkpUnaryAction*)owner->entity;
                     if (owner) {
-                        Struct_141090df0_rigidBody* rigidBody = (Struct_141090df0_rigidBody*)owner->rigidBody;  // src: GUESS (low)
+                        Struct_141090df0_rigidBody* rigidBody = (Struct_141090df0_rigidBody*)owner->island;  // src: GUESS (low)
                         if (rigidBody) {
                             if (!(*(unsigned int (**)(void*))(rigidBody->vtbl)->unk138)(rigidBody) && !world->addBatchDepth) {
                                 (*(void (**)(void*, void*))(rigidBody->vtbl)->unk148)(rigidBody, world);

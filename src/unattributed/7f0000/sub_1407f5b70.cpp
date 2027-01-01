@@ -1,6 +1,7 @@
 // name: ReferenceEffect::UpdateAttachedLight  // src: GUESS (confidence: low) (calls GenDynamic on owner node, swaps ref at +0x20, starts controller animations, then updates the n)
 // Conditional ref-swap on a1[4] plus two float-parameter calls on a1[2]; early-out if a1[2] is null.
 #include "types/NiNode.h"
+#include "types/NiLight.h"
 #include "types/TESObjectLIGH.h"
 #include "types/ReferenceEffectLightAttachment.h"
 #include "types/TESObjectREFR.h"
@@ -13,15 +14,6 @@ struct NiLight;
 struct NiUpdateData;
 struct TESObjectLIGH;
 struct TESObjectREFR;
-
-namespace {
-// Struct_1407f5b70_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f5b70_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f5b70_newRef) == 0xC, "Struct_1407f5b70_newRef layout");
-}
 
 namespace {
 // Struct_1407f5b70_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -54,11 +46,11 @@ extern "C" void sub_1407f5b70(ReferenceEffectLightAttachment* self /* src: GUESS
                 TESObjectLIGH* ownerNode = (TESObjectLIGH*)owner->ownerNode;  // src: GUESS (low)
                 if (ownerNode) {
                     // Build the light on the owner node, then swap it into the slot at +0x20 with refcounting.
-                    Struct_1407f5b70_newRef* newRef = (Struct_1407f5b70_newRef*)TESObjectLIGH_GenDynamic((TESObjectLIGH*)ownerNode, 0, target, 1, 0, 0);  // src: GUESS (medium)
+                    NiLight* newRef = TESObjectLIGH_GenDynamic((TESObjectLIGH*)ownerNode, 0, target, 1, 0, 0);  // src: GUESS (medium)
                     NiRefObject* oldRef = (NiRefObject*)self->pointLight;  // src: GUESS (medium)
                     if ((long long*)oldRef != (long long*)newRef) {
                         if (newRef)
-                            _InterlockedIncrement((volatile long*)&newRef->refCount);
+                            _InterlockedIncrement((volatile long*)&newRef->_refCount);
                         self->pointLight = newRef;
                         if (oldRef) {
                             if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)

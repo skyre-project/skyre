@@ -7,13 +7,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140edcbc0_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140edcbc0_this {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-}
 // Opaque_140edc920_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140edc920_cloning;
 extern "C" char vtbl_1417fffb8[];
@@ -35,7 +28,7 @@ NiAVObject* NiObject::Clone_140edc920(void* kCloning__p) {
 // sub_140edcbc0 -- NiObject base constructor: refcount (+8) = 0, NiRefObject vtable, bump the global NiObject
 NiObject* NiObject::Construct_140edcbc0() {
     SKD_FN(140edcbc0);
-    ((Struct_140edcbc0_this*)((void**)this))->unk08 = 0;
+    this->_refCount = 0;
     *((void**)this) = vtbl_1417fffb8;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *((void**)this) = vtbl_141a45d48;

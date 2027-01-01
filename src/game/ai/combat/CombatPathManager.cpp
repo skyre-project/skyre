@@ -16,14 +16,6 @@ struct BSPathingRequest;
 #include "static_path_manager.h"
 #include "global_names.h"  // global names
 // sub_1408dc950: stores singleton, calls sub_140ce3230(this+4), initializes fields at +0x1c/+0x24/+0x28/+0x38, returns this.
-namespace {
-// Struct_1408dc950_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408dc950_self_2 {
-    unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408dc950_self_2) == 0x20, "Struct_1408dc950_self_2 layout");
-}
 extern "C" void* DAT_143254a80;
 extern "C" char DAT_1420b9fb8[];
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
@@ -247,7 +239,7 @@ char* CombatPathManager::Construct_1408dc950() {
     CombatPathManager* self /* src: GUESS (medium) */ = this;
     CombatPathManager_pInstance = self;
     BSReadWriteLock_ctor(&self->lock);  // src: GUESS (low)
-    *(long long*)((Struct_1408dc950_self_2*)self)->unk1C = 0;
+    *(long long*)&self->pathMap.capacity = 0;
     self->pathMap.good = 0;
     self->pathMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_15;
     self->pathMap.entries = 0;

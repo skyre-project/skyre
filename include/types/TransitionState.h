@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/TESCameraState.h"
 
+struct TESCameraState;
 struct TESCamera;
 struct TransitionState;
 
@@ -52,7 +53,7 @@ struct TransitionState : public TESCameraState {
     float duration;                           // 5C  // src: FO4_PDB (confidence: high) TransitionState::fDuration (divisor of the elapsed time, zero means done at once)
     clib::NiPoint3 translation;               // 60  NiPoint3  // src: FO4_PDB (confidence: high) TransitionState::Translation (stores start plus step written each update)
     float progress;                           // 6C  // src: FO4_PDB (confidence: high) TransitionState::fProgress (elapsed over duration, clamped, used for the slerp)
-    void* targetState;                        // 70  // src: FO4_PDB (confidence: high) TransitionState::spTargetState (reference-counted state after the rotations and translations, handed on at the end)
+    TESCameraState* targetState;              // 70  // src: FO4_PDB (confidence: high) TransitionState::spTargetState (reference-counted state after the rotations and translations, handed on at the end)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int UpdateTargetFromCameraRef();         // sub_140559570

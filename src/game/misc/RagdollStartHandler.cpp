@@ -2,6 +2,7 @@
 // Layout: types/RagdollStartHandler.h
 #include "polymorphic_object.h"
 #include "types/IAnimationGraphManagerHolder.h"
+#include "types/_nested.h"
 #include "types/bhkCharRigidBodyController.h"
 #include "types/Actor.h"
 #include "types/RagdollStartHandler.h"
@@ -25,15 +26,6 @@ struct Struct_1407ce940_refHolder {
 };
 }
 struct Actor;
-
-namespace {
-// Struct_1407ce940_lockRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ce940_lockRecord {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ce940_lockRecord) == 0x8, "Struct_1407ce940_lockRecord layout");
-}
 
 namespace {
 // Struct_1407ce940_threadState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -102,7 +94,7 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
             keepVisiting = RagdollSystemUtils_EaseInRagdollConstraints_operator(&fb, (char*)ARRAY_ELEMENT(Struct_1407ce940_a1_el, entries, entryIndex));
             entryIndex++;
         }
-        Struct_1407ce940_lockRecord* lockRecord = (Struct_1407ce940_lockRecord*)guard[0];  // src: GUESS (medium) thread-owned lock record
+        clib::BSSpinLock* lockRecord = (clib::BSSpinLock*)guard[0];  // src: GUESS (medium) thread-owned lock record
         if (lockRecord) {
             _mm_lfence();
             if (lockRecord->owningThread == GetCurrentThreadId()) {

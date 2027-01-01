@@ -61,15 +61,6 @@ static_assert(sizeof(Struct_140299ca0_loc) == 0x14, "Struct_140299ca0_loc layout
 }
 
 namespace {
-// Struct_14029abb0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14029abb0_data {
-    unsigned char _pad_0[0x8];
-    unsigned char formID[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14029abb0_data) == 0x10, "Struct_14029abb0_data layout");
-}
-
-namespace {
 struct Struct_140299ca0_node;
 }
 
@@ -480,13 +471,13 @@ void BGSLocation::AddSpecialRef(TESObjectREFR* refr /* src: GUESS (medium) */) {
                 if (done)
                     break;
                 unsigned long long off = (unsigned long long)i * 0x18;  // src: GUESS (medium) byte offset of entry i
-                if (*(unsigned*)(off + (char*)((Struct_14029abb0_data*)this->specialRefs.data)->formID) == refr->formID) {
+                if (*(unsigned*)(off + (char*)&((clib::SpecialRefData*)this->specialRefs.data)->refData) == refr->formID) {
                     if ((refr->formFlags & 0x20) || !TESObjectREFR_GetLocationRefType(refr)) {
                         BSTArrayBase_RemoveRange_9ded0(&this->specialRefs, i, 1);
                     } else {
                         char* data = (char*)this->specialRefs.data;  // src: GUESS (high) entry array base
                         *(void**)(off + data) = TESObjectREFR_GetLocationRefType(refr);
-                        BGSLocation_FillUnloadedRefDataForRef(refr, (char*)((Struct_14029abb0_data*)this->specialRefs.data)->formID + off);
+                        BGSLocation_FillUnloadedRefDataForRef(refr, (char*)&((clib::SpecialRefData*)this->specialRefs.data)->refData + off);
                     }
                     done = true;
                 }

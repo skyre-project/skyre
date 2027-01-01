@@ -115,15 +115,6 @@ extern "C" float TESHavokUtilities_GetDamageForImpact(float c, float f);  // 140
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 extern "C" float DAT_1417f6ba8;
-namespace {
-// Struct_1403fbb80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403fbb80_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned char damageImpacts[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FOCollisionListener)
-    unsigned char arrayBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
 extern "C" char* BSTArrayBase_ctor(void* obj /* src: GUESS (medium) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* obj /* src: GUESS (medium) */);  // 140ce0cb0
 extern "C" char DAT_141866530[];
@@ -311,16 +302,16 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
 bhkBackfaceContactListener* FOCollisionListener::Construct() {
     SKD_FN(1403fbb80);
     bhkBackfaceContactListener* self_1403fbb80 = (bhkBackfaceContactListener*)this;
-    Struct_1403fbb80_self* self /* src: GUESS (high) */ = (Struct_1403fbb80_self*)self_1403fbb80;
-    self->vtbl = bhkBackfaceContactListener_vftable;
+    FOCollisionListener* self /* src: GUESS (high) */ = (FOCollisionListener*)self_1403fbb80;
+    (*(void **)self) = bhkBackfaceContactListener_vftable;
     // Sentinel -8 (invalid address) publishes a null global instead of self.
     if ((char*)self == (char*)-8)
         g_pFOCollisionListener = 0;
     else
         g_pFOCollisionListener = self;
-    self->vtbl = FOCollisionListener_vftable;
+    (*(void **)self) = FOCollisionListener_vftable;
     BSTArrayHeapAllocator_ctor(&self->damageImpacts);  // src: GUESS (low)
-    BSTArrayBase_ctor(&self->arrayBase);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->damageImpacts.size);  // src: GUESS (low)
     return (bhkBackfaceContactListener*)self;  // src: GUESS (low)
 }
 

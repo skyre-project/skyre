@@ -1,6 +1,7 @@
 // name: SyncEntryFlagsByName  // src: GUESS (confidence: low) (scans list at +0x68 by name via _stricmp, copies flag byte, notifies owner at +0x58, optional tail c)
 // sub_1415f8750: find matching entry by name in a1->0x68 list, copy flags, notify, optional tail call sub_1415f7c00.
 #include "types/Struct_1415f8750.h"
+#include "types/UI_bottomBar.h"
 #include "types/LoadOrderBox.h"
 #include "types/LoadOrder.h"
 #include <string.h>
@@ -37,15 +38,6 @@ struct Struct_1415f8750_unk00 {
     void* unk30;  // 30
 };
 static_assert(sizeof(Struct_1415f8750_unk00) == 0x38, "Struct_1415f8750_unk00 layout");
-}
-
-namespace {
-// Struct_1415f8750_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415f8750_unk58 {
-    unsigned char _pad_0[0x70];
-    void* owner;  // 70  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415f8750_unk58) == 0x78, "Struct_1415f8750_unk58 layout");
 }
 
 // Opaque_1415f8750_internedNote: an object the code only passes on; src: SHAPE (class not known)
@@ -118,7 +110,7 @@ extern "C" void sub_1415f8750(LoadOrder* self /* src: GUESS (medium) */, Struct_
                 noteName = str_Unlike;
             Opaque_1415f8750_internedNote* internedNote /* src: GUESS (medium) */ = (Opaque_1415f8750_internedNote*)StringInternMap_GetOrInsert(noteName);
             UI_bottomBar_SetButtonText(self->bottomBar, 1, (const char*)internedNote);
-            void* owner /* src: GUESS (medium) */ = ((Struct_1415f8750_unk58*)self->bottomBar)->owner;
+            void* owner /* src: GUESS (medium) */ = ((UI_bottomBar*)self->bottomBar)->rootElement;
             (*(void (**)(void*))(*(char**)owner + 0xB0))(owner);
         }
     }

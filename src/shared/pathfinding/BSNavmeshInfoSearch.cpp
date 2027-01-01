@@ -1,6 +1,7 @@
 // BSNavmeshInfoSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmeshInfoSearch.h
 #include "types/BSTObjectArena.h"
+#include "types/NavMeshSearchNode.h"
 #include "types/AStarSearch.h"
 #include "types/BSPathingDoor.h"
 #include "ni_math.h"
@@ -19,14 +20,6 @@
 #include "field_vcall_array_lock_bit_helpers.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411c9c90_x118: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411c9c90_x118 {
-    unsigned char _pad_0[0x4];
-    float heuristic;  // 04  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1411c9c90_bucket: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -587,7 +580,7 @@ bool BSNavmeshInfoSearch::BuildPathStep() {
             *next_link = link;
             node->prevLink = slot;
             *slot = node;
-            if (dur < ((Struct_1411c9c90_x118*)(*(char**)&this->bestNodeSoFar))->heuristic) *(char**)&this->bestNodeSoFar = (char*)node;
+            if (dur < ((NavMeshSearchNode*)(*(char**)&this->bestNodeSoFar))->heuristicCost) *(char**)&this->bestNodeSoFar = (char*)node;
             ++cand_i;
         } while (cand_i < this->connectionCount);
     }

@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatInventory.cpp.
 #include "default_objects.h"
 #include "types/CombatInventory.h"
+#include "types/TESRace.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/CombatInventoryItem.h"
@@ -43,18 +44,6 @@ struct Struct_140824480_entries_el {
     float equipTime;                        // 08  src: GUESS (medium)
 };
 }
-namespace {
-// Struct_140824480_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140824480_obj {
-    unsigned char _pad_0[0x28];
-    unsigned int handleBits;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x9C];
-    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    void* list;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140824480_obj) == 0xD8, "Struct_140824480_obj layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" bool sub_1406cbd70(Actor* p);
 extern "C" float CombatInventoryItem_GetMinEquipTime(void* p);  // 14082ce60
@@ -85,18 +74,6 @@ struct Struct_140824bb0_actorRef {
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140824bb0_actorRef) == 0x30, "Struct_140824bb0_actorRef layout");
-}
-namespace {
-// Struct_140824bb0_controller: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140824bb0_controller {
-    unsigned char _pad_0[0x28];
-    unsigned int actorHandle;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x9C];
-    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    void* actor;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140824bb0_controller) == 0xD8, "Struct_140824bb0_controller layout");
 }
 extern "C" float DAT_1420a3478;
 extern "C" float DAT_1420a3490;
@@ -190,13 +167,6 @@ struct Struct_ActorRef_held {
 };
 }
 namespace {
-// Struct_140826ba0_unk1F8: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140826ba0_unk1F8 {
-    unsigned char _pad_0[0x108];
-    unsigned int raceFlags;  // 108  src: GUESS (low)
-};
-}
-namespace {
 // Struct_140826ba0_form_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140826ba0_form_el {
     void* spell;                        // 00  src: GUESS (medium)
@@ -221,27 +191,6 @@ extern "C" bool CombatMagicItemSkillChecker_CheckValid(void* functor);  // 14083
 extern "C" bool CombatInventory_AddArmor(CombatInventory* self, char* form);  // 1408279c0
 extern "C" bool CombatInventory_AddMeleeWeapon(CombatInventory* self, char* form);  // 140827600
 extern "C" float CombatInventoryItemTorch_CalculateScore_2e420(char* controller, char* form);  // 14082e420
-namespace {
-// Struct_140826ba0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140826ba0_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
-    unsigned char _pad_1B[0x75];
-    void* enchantment;  // 90  src: GUESS (medium)
-    unsigned char _pad_98[0x105];
-    unsigned char animationType;  // 19D  src: GUESS (medium)
-    unsigned char _pad_19E[0x2];
-};
-static_assert(sizeof(Struct_140826ba0_form) == 0x1A0, "Struct_140826ba0_form layout");
-}
-namespace {
-// Struct_140826ba0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140826ba0_actor {
-    unsigned char _pad_0[0x1F8];
-    char* race;  // 1F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140826ba0_actor) == 0x200, "Struct_140826ba0_actor layout");
-}
 extern "C" float CombatUtilities_CalculateItemMaxRange(char* actor, char* form, void* a3);  // 14086afe0
 extern "C" bool Actor_CanUseWeapon(char* actor, char* form, bool ignore);  // 14068ac70
 extern "C" void* BGSEquipSlot_GetRightHandSlot(void);  // 14038fa40
@@ -357,15 +306,15 @@ struct HandlePair {
 bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInventoryItem* filter /* src: GUESS (medium) */) {
     SKD_FN(140824480);
     CombatInventory* holder /* src: GUESS (medium) */ = this;
-    Struct_140824480_obj* obj = (Struct_140824480_obj*)(*(void**)holder);
+    CombatController* obj = (CombatController*)(*(void**)holder);
     unsigned index = 0;  // src: GUESS (medium) loop index over entries
     unsigned handleBits;  // src: GUESS (low) handle bits for BSPointerHandle::get
     Actor* list;  // src: GUESS (low) entry container pointer
     if (obj->cacheCount) {
-        list = (Actor*)obj->list;
+        list = obj->cachedAttacker;
         handleBits = 0;
     } else {
-        handleBits = obj->handleBits;
+        handleBits = obj->attackerHandle;
         list = 0;
     }
     Actor* resolved = 0;  // src: GUESS (low) out value of handle lookup
@@ -495,14 +444,14 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(int listKind /
         }
     }
 
-    Struct_140824bb0_controller* controller = (Struct_140824bb0_controller*)selector[0];  // src: GUESS (medium)
+    CombatController* controller = (CombatController*)selector[0];  // src: GUESS (medium)
     unsigned actorHandle;  // src: GUESS (medium)
     char* actor;  // src: GUESS (medium)
     if (controller->cacheCount) {
-        actor = (char*)controller->actor;
+        actor = (char*)controller->cachedAttacker;
         actorHandle = 0;
     } else {
-        actorHandle = controller->actorHandle;
+        actorHandle = controller->attackerHandle;
         actor = 0;
     }
     Struct_140824bb0_actorRef* actorRef = 0;  // src: GUESS (medium)
@@ -659,7 +608,7 @@ unsigned CombatInventory::GetSlot(BGSEquipSlot* node /* src: GUESS (high) */) {
 bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
     SKD_FN(140826ba0);
     bool added = false;
-    switch (((Struct_140826ba0_form*)form)->formType) {
+    switch (((TESForm*)form)->formType) {
     case 0x16: {
         int cast = ((MagicItem*)form)->GetSpellType();
         if (cast != 0 && cast != 5)
@@ -709,7 +658,7 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
             ActorRef who((char*)this->combatController);
             if (Actor_CanUseWeapon(who.actor, form, true) && ((TESObjectWEAP*)form)->formEnchanting) {
                 void* slot = BGSEquipType_GetEquipSlotForForm(form);
-                if (((((Struct_140826ba0_unk1F8*)(((Struct_140826ba0_actor*)who.actor)->race))->raceFlags >> 0x1e) & 1) && slot == BGSEquipSlot_GetRightHandSlot())
+                if (((((Actor*)who.actor)->race->data.flags >> 0x1e) & 1) && slot == BGSEquipSlot_GetRightHandSlot())
                     slot = BGSEquipSlot_GetEitherHandSlot();
                 if (CombatInventory_CheckSlot(this, slot))
                     added = CombatInventory_AddItem_269a0((char*)this, CombatInventory_CreateMagicInventoryItem((char*)this, 6, form, (MagicItem*)((*(void**)&((TESObjectWEAP*)form)->formEnchanting))), slot);

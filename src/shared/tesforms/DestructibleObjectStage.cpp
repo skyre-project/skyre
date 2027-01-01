@@ -11,14 +11,6 @@
 #include "new_object.h"
 struct MemoryManager;
 struct TESModelTextureSwap;
-namespace {
-// Struct_1401d2570_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d2570_held {
-    unsigned char _pad_0[0x8];
-    unsigned char modelPath[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401d2570_held) == 0x10, "Struct_1401d2570_held layout");
-}
 extern "C" long long BSFixedString_length(void* self);
 
 MADE_BY(BGSModelMaterialSwap, 0x38, 1401ecce0);
@@ -74,8 +66,8 @@ void DestructibleObjectStage::Copy(void* apCopy__p) {
 void DestructibleObjectStage::CheckReplacementModel() {
     SKD_FN(1401d2570);
     DestructibleObjectStage* self /* src: GUESS (high) */ = this;
-    Struct_1401d2570_held* held = (Struct_1401d2570_held*)self->replacementModel;  // src: GUESS (medium) object stored at +0x20
-    if (held && !BSFixedString_length(&held->modelPath)) {
+    TESModelTextureSwap* held = (TESModelTextureSwap*)self->replacementModel;  // src: GUESS (medium) object stored at +0x20
+    if (held && !BSFixedString_length(&held->model)) {
         char* reloaded = (char*)self->replacementModel;  // src: GUESS (medium) re-read of the same slot
         if (reloaded)
             ((PolymorphicObject*)reloaded)->DeletingDtor(1);  // vfunc[0], flag 1 = destroy

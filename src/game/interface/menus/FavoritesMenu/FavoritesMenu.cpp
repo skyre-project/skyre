@@ -1,6 +1,7 @@
 // FavoritesMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FavoritesMenu.h
 #include "types/MenuControls.h"
+#include "types/BSUIMessageData.h"
 #include "types/UserEvents.h"
 #include "types/TESRace.h"
 #include "types/UIMessage.h"
@@ -45,15 +46,6 @@ struct Struct_14092cb20_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
     unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_14092c8f0_info: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14092c8f0_info {
-    unsigned char _pad_0[0x18];
-    void* userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14092c8f0_info) == 0x20, "Struct_14092c8f0_info layout");
 }
 
 namespace {
@@ -418,17 +410,17 @@ int FavoritesMenu::ProcessMessage_14092c8f0(UIMessage* message /* src: GUESS (me
         break;
     case 7:
         if (!this->isRefreshPending) {
-            Struct_14092c8f0_info* info = (Struct_14092c8f0_info*)*(char**)&message->data;  // src: GUESS (low)
+            BSUIMessageData* info = (BSUIMessageData*)*(char**)&message->data;  // src: GUESS (low)
             if (info) {
                 UserEvents* globals = g_pUserEvents;  // src: GUESS (low)
                 if (this->isVampire) {
-                    Opaque_14092c8f0_form* formA = (Opaque_14092c8f0_form*)info->userEvent;  // src: GUESS (low)
+                    Opaque_14092c8f0_form* formA = (Opaque_14092c8f0_form*)info->fixedStr.data;  // src: GUESS (low)
                     if (formA == (void*)globals->leftAttack.data || formA == (void*)globals->rightAttack.data) {
                         FavoritesMenu_UseSelectedItem((char*)this, nullptr);
                         return 0;
                     }
                 }
-                Opaque_14092c8f0_form* form = (Opaque_14092c8f0_form*)info->userEvent;  // src: GUESS (low)
+                Opaque_14092c8f0_form* form = (Opaque_14092c8f0_form*)info->fixedStr.data;  // src: GUESS (low)
                 if (form == (void*)globals->leftAttack.data) {
                     Opaque_14092c8f0_formRes* formRes = (Opaque_14092c8f0_formRes*)BGSEquipSlot_GetLeftHandSlot();  // src: GUESS (low)
                     FavoritesMenu_UseSelectedItem((char*)this, formRes);

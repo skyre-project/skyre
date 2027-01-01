@@ -2,6 +2,7 @@
 // Layout: types/ExtraDataList.h
 // Part 15: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "types/ExtraDataList.h"
+#include "types/TESObjectREFR.h"
 #include "types/BSExtraData.h"
 #include "types/ExtraReferenceHandle.h"
 #include "types/BaseExtraList.h"
@@ -24,15 +25,6 @@ struct Struct_140172810_extraData_presence {
 };
 }
 namespace {
-// Struct_140162e90_refObj_v: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140162e90_refObj_v {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x5C];
-    unsigned char extraList[0x8];  // 70  src: GUESS (low) (field of TESObjectREFR)
-};
-}
-namespace {
 // Struct_140162e90_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140162e90_refObj {
     unsigned char _pad_0[0x10];
@@ -52,16 +44,6 @@ struct Lk {
         if (lk) BSReadWriteLock_UnlockForRead(lk);
     }
 };
-}
-namespace {
-// Struct_140172d30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140172d30_obj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // +10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x5C];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140172d30_obj) == 0x78, "Struct_140172d30_obj layout");
 }
 namespace {
 // Struct_140172d30_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -95,10 +77,10 @@ ExtraTextDisplayData* ExtraDataList::GetTextData() {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleId, &smartPtrObj);
     RefGuard guard;  // src: GUESS (low) (ref-count guard for smartPtrObj)
     guard.p = smartPtrObj;
-    Struct_140162e90_refObj_v* refObj = (Struct_140162e90_refObj_v*)smartPtrObj;  // src: GUESS (medium) (ref-counted object)
+    TESObjectREFR* refObj = (TESObjectREFR*)smartPtrObj;  // src: GUESS (medium) (ref-counted object)
     BSExtraData* record;  // src: GUESS (medium) (record 0x99 result)
     if (refObj && Bit_(refObj->formFlags, 5)) {
-        record = (BSExtraData*)BaseExtraList_GetExtraByType(refObj->extraList, 0x99);
+        record = (BSExtraData*)BaseExtraList_GetExtraByType(&refObj->extraList, 0x99);
         if (!record) record = self->GetExtraByType(0x99);
     } else {
         record = self->GetExtraByType(0x99);
@@ -174,7 +156,7 @@ bool ExtraDataList::HasQuestObjectAlias() {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&id, &handleObj);
     RefGuard guard;  // src: GUESS (medium)
     guard.p = handleObj;
-    Struct_140172d30_obj* obj = (Struct_140172d30_obj*)handleObj;  // src: GUESS (medium)
+    TESObjectREFR* obj = (TESObjectREFR*)handleObj;  // src: GUESS (medium)
     BaseExtraList* base = (BaseExtraList*)this;  // src: GUESS (medium) [retyped base -> BaseExtraList: GUESS (confidence: medium), read off the code]
     // bit 5 of the handle object's flags redirects the lookup to its +0x70 list
     if (obj && Bit_(obj->formFlags, 5)) base = (BaseExtraList*)&obj->extraList;

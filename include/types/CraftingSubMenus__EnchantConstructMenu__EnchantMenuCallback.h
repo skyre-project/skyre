@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/IMessageBoxCallback.h"
 
+struct CraftingSubMenus__EnchantConstructMenu;
 struct CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback;
 
 struct CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback_vtbl {
@@ -27,7 +28,7 @@ struct CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback : public IMes
 
     // flat union member was: const CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback_vtbl* vtbl; // classhdr: vtable access
 
-    void* subMenu;                            // 10  EnchantConstructMenu*
+    CraftingSubMenus__EnchantConstructMenu* subMenu; // 10  EnchantConstructMenu*  // type src: COMMONLIB
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback* Destruct_14091d710(unsigned int flags /* src: GUESS (high) */); // sub_14091d710

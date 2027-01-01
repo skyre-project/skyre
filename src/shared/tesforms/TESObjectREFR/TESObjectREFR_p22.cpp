@@ -2,6 +2,7 @@
 // Layout: types/TESObjectREFR.h
 // Part 22: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
 #include "types/TESBoundObject.h"
+#include "types/NiCollisionObject.h"
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
 #include "types/TESForm.h"
@@ -91,15 +92,6 @@ struct Struct_1402e57b0_listNode {
 static_assert(sizeof(Struct_1402e57b0_listNode) == 0x10, "Struct_1402e57b0_listNode layout");
 }
 namespace {
-// Struct_1402e57b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402e57b0_node {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x38];
-    void* collisionObject;  // 40  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1402e57b0_node) == 0x48, "Struct_1402e57b0_node layout");
-}
-namespace {
 // Struct_1402e57b0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e57b0_container {
     unsigned char _pad_0[0x118];
@@ -110,18 +102,9 @@ struct Struct_1402e57b0_container {
 };
 static_assert(sizeof(Struct_1402e57b0_container) == 0x128, "Struct_1402e57b0_container layout");
 }
-namespace {
-// Struct_1402e57b0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402e57b0_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    void* havokEntity;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402e57b0_obj) == 0x18, "Struct_1402e57b0_obj layout");
-}
 extern "C" char DAT_143337888[];
 extern "C" char* hkpEntity_isActive(void* tagValue /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 140b4b240
-extern "C" bool TESObjectREFR_IsHavokStillActive(Struct_1402e57b0_node* node);
+extern "C" bool TESObjectREFR_IsHavokStillActive(NiAVObject* node);
 struct BGSAddonNode;
 struct NiAVObject;
 namespace {
@@ -147,15 +130,6 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" BSParticleSystemManager* DAT_14332e308;
 extern "C" char DAT_143327880[];
 extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(NiNode* self);  // 1402e5e10
-namespace {
-// Struct_1402e5f10_apNode: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402e5f10_apNode {
-    unsigned char _pad_0[0x12C];
-    unsigned int value;  // 12C  src: GUESS (low) (field of BSValueNode)
-};
-static_assert(sizeof(Struct_1402e5f10_apNode) == 0x130, "Struct_1402e5f10_apNode layout");
-}
-
 namespace {
 // Struct_1402e5f10_typeNode: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402e5f10_typeNode {
@@ -363,22 +337,6 @@ extern "C" char DAT_14332e3b0[];
 extern "C" float DAT_1431df358, DAT_1431df35c, DAT_1431df360;
 extern "C" float DAT_14331c458, DAT_14331c45c, DAT_14331c460;
 namespace {
-// Struct_1402f0380_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402f0380_self_2 {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1402f0380_self_2) == 0x78, "Struct_1402f0380_self_2 layout");
-}
-namespace {
-// Struct_1402f0380_primBox: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402f0380_primBox {
-    unsigned char _pad_0[0x8];
-    unsigned int primitiveType;  // 08  src: GUESS (low) (field of BGSPrimitiveBox)
-};
-static_assert(sizeof(Struct_1402f0380_primBox) == 0xC, "Struct_1402f0380_primBox layout");
-}
-namespace {
 // Struct_1402f0380_xform: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f0380_xform {
     unsigned char _pad_0[0x8];
@@ -473,14 +431,6 @@ __forceinline void RelRef(void** obj) {
 }
 }
 struct ExtraDataList;
-namespace {
-// Struct_1402ffc80_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402ffc80_self_2 {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1402ffc80_self_2) == 0x78, "Struct_1402ffc80_self_2 layout");
-}
 extern "C" char DAT_1420dba80[];
 extern "C" char DAT_1420dff60[];
 extern "C" void ExtraDataList_SetHealth(ExtraDataList* self, float h);  // 140160630
@@ -494,14 +444,6 @@ struct Struct_1402ffe90_owner {
     unsigned int unkE4;  // E4
 };
 static_assert(sizeof(Struct_1402ffe90_owner) == 0xE8, "Struct_1402ffe90_owner layout");
-}
-namespace {
-// Struct_1402ffe90_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402ffe90_target {
-    unsigned char _pad_0[0x24];
-    float stateValue;  // 24  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402ffe90_target) == 0x28, "Struct_1402ffe90_target layout");
 }
 extern "C" void ExtraDataList_SetRadius(void* list, float value);  // 14016c1f0
 extern "C" int DAT_1420a8588;
@@ -711,13 +653,13 @@ bool TESObjectREFR::IsRefInWorldspace(TESWorldSpace* apRef /* name src: FO4_PDB 
 // static
 bool TESObjectREFR::IsHavokStillActive(void* node__p) {
     SKD_FN(1402e57b0);
-    Struct_1402e57b0_node* node /* src: GUESS (medium) */ = (Struct_1402e57b0_node*)node__p;
+    NiAVObject* node /* src: GUESS (medium) */ = (NiAVObject*)node__p;
     if (!node)
         return false;
 
-    Struct_1402e57b0_obj* obj = (Struct_1402e57b0_obj*)node->collisionObject;  // src: GUESS (medium)
+    NiCollisionObject* obj = node->collisionObject;  // src: GUESS (medium)
     if (obj) {
-        Struct_1402e57b0_listNode* listNode = (Struct_1402e57b0_listNode*)((void* (*)(void*))((void**)obj->unk00)[2])(obj);  // src: GUESS (medium)
+        Struct_1402e57b0_listNode* listNode = (Struct_1402e57b0_listNode*)((void* (*)(void*))((void**)(*(void **)obj))[2])(obj);  // src: GUESS (medium)
         bool found = false;  // src: GUESS (medium)
         while (listNode) {
             if (listNode == (void*)bhkEntity_ms_RTTI) {
@@ -726,21 +668,21 @@ bool TESObjectREFR::IsHavokStillActive(void* node__p) {
             }
             listNode = listNode->next;
         }
-        if (found && obj->havokEntity) {
+        if (found && obj->sceneObject) {
             u64 tmp = 0;  // src: GUESS (low)
-            char* tagName = hkpEntity_isActive(obj->havokEntity, &tmp);  // src: GUESS (low)
+            char* tagName = hkpEntity_isActive(obj->sceneObject, &tmp);  // src: GUESS (low)
             if (*tagName != 0)
                 return true;
         }
     }
 
     // Child container returned by vtbl[3]; its +0x118 array holds the children.
-    Struct_1402e57b0_container* container = (Struct_1402e57b0_container*)((char* (*)(void*))((void**)node->unk00)[3])(node);  // src: GUESS (medium)
+    Struct_1402e57b0_container* container = (Struct_1402e57b0_container*)((char* (*)(void*))((void**)(*(void **)node))[3])(node);  // src: GUESS (medium)
     if (container) {
         unsigned short cnt = container->count;  // src: GUESS (medium)
         for (unsigned int i = 0; i < cnt; i++) {  // src: GUESS (medium)
             Opaque_1402e57b0_child* child = (Opaque_1402e57b0_child*)((char**)container->children)[(size_t)i];  // src: GUESS (medium)
-            if (TESObjectREFR_IsHavokStillActive((Struct_1402e57b0_node*)child))
+            if (TESObjectREFR_IsHavokStillActive((NiAVObject*)child))
                 return true;
         }
     }
@@ -799,7 +741,7 @@ unsigned char TESObjectREFR::RemoveMasterParticleAddonNodes(NiNode* apNode /* na
     Struct_1402e5f10_typeNode* typeNode = (Struct_1402e5f10_typeNode*)((char* (*)(void*))(*(const NiObject_vtbl**)apNode)->GetRTTI)(apNode);  // src: GUESS (medium) -- walks type chain
     while (typeNode) {
         if ((char*)typeNode == BSValueNode_ms_RTTI) {
-            BGSAddonNode* record = TESDataHandler_GetAddonNode(g_pTESDataHandler, ((Struct_1402e5f10_apNode*)apNode)->value);  // src: GUESS (medium)
+            BGSAddonNode* record = TESDataHandler_GetAddonNode(g_pTESDataHandler, ((BSValueNode*)apNode)->value);  // src: GUESS (medium)
             if (record && (record->data.flags & 1)) {
                 apNode->flags |= 1;
                 flagged = 1;
@@ -970,9 +912,9 @@ float* TESObjectREFR::GetBoundMax_1402ef0c0(float* out /* src: GUESS (high) */, 
 unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
     SKD_FN(1402f0380);
     TESObjectREFR* self /* src: GUESS (high) */ = this;
-    Struct_1402f0380_primBox* primBox = (Struct_1402f0380_primBox*)ExtraDataList_GetPrimitive(((Struct_1402f0380_self_2*)self)->extraList);  // src: GUESS (medium)
-    if (primBox && ExtraDataList_GetMultiBoundData(((Struct_1402f0380_self_2*)self)->extraList) && primBox->primitiveType != 2) {
-        ExtraDataList_SetMultiBound(((Struct_1402f0380_self_2*)self)->extraList, nullptr);
+    BGSPrimitiveBox* primBox = ExtraDataList_GetPrimitive(&self->extraList);  // src: GUESS (medium)
+    if (primBox && ExtraDataList_GetMultiBoundData(&self->extraList) && primBox->primitiveType != 2) {
+        ExtraDataList_SetMultiBound(&self->extraList, nullptr);
         Struct_1402f0380_xform* xform = (Struct_1402f0380_xform*)(*(void* (**)(void*, void*))(*(char**)primBox + 0x20))(primBox, &self->data.angle.x);  // src: GUESS (low)
         (*(void (**)(void*, void*))(*(char**)xform + 0x168))(xform, &(*(unsigned int*)&self->data.location.x));
         if ((*(unsigned int (**)(void*))(*(char**)xform + 0x128))(xform) == 2) {
@@ -996,7 +938,7 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
             (*(Vec4*)&xform->rotationSecond) = mat1;
             xform->rotationLast = mat2;
         }
-        BSMultiBound* cachedBound = (BSMultiBound*)ExtraDataList_GetMultiBoundData(((Struct_1402f0380_self_2*)self)->extraList);  // src: GUESS (medium)
+        BSMultiBound* cachedBound = (BSMultiBound*)ExtraDataList_GetMultiBoundData(&self->extraList);  // src: GUESS (medium)
         BSMultiBound* boundObj = cachedBound;  // src: GUESS (medium)
         BSMultiBound* boundRef = cachedBound;  // src: GUESS (medium)
         if (cachedBound) {
@@ -1014,7 +956,7 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
                 boundObj = newBound;
                 boundRef = newBound;
             }
-            ExtraDataList_SetMultiBound(((Struct_1402f0380_self_2*)self)->extraList, (long long*)boundObj);
+            ExtraDataList_SetMultiBound(&self->extraList, (long long*)boundObj);
         }
         BSMultiBoundShape* oldXform = boundObj->data;  // src: GUESS (medium)
         if (((char*)oldXform) != (char*)xform) {
@@ -1028,7 +970,7 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
             boundRef->DeleteThis();
     }
     // cached tail record fetched from +0x70; kept raw for the null check
-    Struct_1402f0380_tail* tailRaw = (Struct_1402f0380_tail*)ExtraDataList_GetOcclusionShape(((Struct_1402f0380_self_2*)self)->extraList);  // src: GUESS (medium)
+    Struct_1402f0380_tail* tailRaw = (Struct_1402f0380_tail*)ExtraDataList_GetOcclusionShape(&self->extraList);  // src: GUESS (medium)
     Struct_1402f0380_tail* tail = tailRaw;  // src: GUESS (medium)
     unsigned long long retVal = (unsigned long long)tailRaw;  // src: GUESS (medium)
     if (tailRaw) {
@@ -1209,12 +1151,12 @@ L4e3:
 // sub_1402ffc80: dynamic-cast to TESHealthForm, then update/compare health value via sub-object at +0x70
 void TESObjectREFR::SetHealth(float newValue /* src: GUESS (medium) */) {
     SKD_FN(1402ffc80);
-    TESObjectREFR* self /* src: GUESS (high) */ = (TESObjectREFR*)this;
+    TESObjectREFR* self /* src: GUESS (high) */ = this;
     // RTDynamicCast of owner (+0x40) to TESHealthForm; known name: RTDynamicCast
     void* healthForm = RTDynamicCast_a97da((*(void**)&self->data), 0, TESBoundObject_TypeDescriptor, TESHealthForm_TypeDescriptor, 0);  // src: GUESS (high)
     if (healthForm) {
         // Sub-object at +0x70 holds the extra-data list; known name: BaseExtraList::GetExtraByType
-        BaseExtraList* subObj = (BaseExtraList*)((Struct_1402ffc80_self_2*)self)->extraList;  // src: GUESS (medium)
+        BaseExtraList* subObj = (BaseExtraList*)&self->extraList;  // src: GUESS (medium)
         float* existing = (float*)subObj->GetExtraByType(0x25);  // src: GUESS (medium)
         unsigned currentValue = (*(unsigned (**)(void*))(*(char**)healthForm + 0x20))(healthForm);  // src: GUESS (medium)
         if (existing) {
@@ -1234,7 +1176,7 @@ void TESObjectREFR::SetHealth(float newValue /* src: GUESS (medium) */) {
 // sub_1402ffe90: compute float from object state (a2 vs int field at +0xe4), call sub_14016c1f0(this+0x70, v), store v to *(this+0x68)+0x24
 __int64 TESObjectREFR::SetRadius(float value /* src: GUESS (medium) */) {
     SKD_FN(1402ffe90);
-    TESObjectREFR* self /* src: GUESS (high) */ = (TESObjectREFR*)this;
+    TESObjectREFR* self /* src: GUESS (high) */ = this;
     float stateValue = 0.0f;  // src: GUESS (medium)
     unsigned int flags = self->formFlags >> 13;  // src: GUESS (medium)
     if ((unsigned char)flags & 1)
@@ -1263,9 +1205,9 @@ __int64 TESObjectREFR::SetRadius(float value /* src: GUESS (medium) */) {
             stateValue = 0.0f;
     }
     ExtraDataList_SetRadius(&self->extraList, stateValue);
-    Struct_1402ffe90_target* target = (Struct_1402ffe90_target*)self->loadedData;  // src: GUESS (medium)
+    LOADED_REF_DATA* target = self->loadedData;  // src: GUESS (medium)
     if (target)
-        target->stateValue = stateValue;
+        target->cachedRadius = stateValue;
     return (__int64)target;  // src: GUESS (low)
 }
 
@@ -1274,7 +1216,7 @@ __int64 TESObjectREFR::SetRadius(float value /* src: GUESS (medium) */) {
 // Known callee name: BaseExtraList::GetExtraByType (comment only).
 float TESObjectREFR::GetTimeLeft() {
     SKD_FN(140300330);
-    TESObjectREFR* self /* src: GUESS (low) */ = (TESObjectREFR*)this;
+    TESObjectREFR* self /* src: GUESS (low) */ = this;
     Struct_140300330_form* form = (Struct_140300330_form*)(*(char**)&self->data);  // src: GUESS (low) object at +0x40, type byte at +0x1a
     if (form->formType != 0x1f)
         form = 0;
@@ -1345,7 +1287,7 @@ void* TESObjectREFR::GetMultiBoundData() {
 // sub_140301e10: gated lookup via sub_14017ebe0, conditional int snapshot pushed to list at self+0x70, then refcount release of the handle.
 int TESObjectREFR::SetSpawnContainer(int* containerHandle /* src: GUESS (medium) */) {
     SKD_FN(140301e10);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     char* rec = (*(char**)&self->data);
     if (!TESContainer_ContainerCanHoldType(rec[0x1a]))
         return 0;

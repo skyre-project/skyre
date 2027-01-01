@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/hkpBoxShape.h"
 #include "types/bhkBoxShape.h"
 #include "types/bhkRefObject.h"
 #include <intrin.h>
@@ -18,15 +19,6 @@
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
-
-namespace {
-// Struct_1410893f0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410893f0_refObj {
-    unsigned char _pad_0[0x30];
-    float halfExtents;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410893f0_refObj) == 0x34, "Struct_1410893f0_refObj layout");
-}
 
 namespace {
 // Struct_141089390_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -194,9 +186,9 @@ bhkSerializable* bhkBoxShape::GetOrCreateSerializable(bool* isNull /* src: GUESS
         this->serializable = reinterpret_cast<bhkSerializable*>(d);
         if (this->referencedObject) {
             bhkConvexShape_GetCinfo(this, (float*)d);
-            Struct_1410893f0_refObj* refObj = (Struct_1410893f0_refObj*)this->referencedObject;  // src: GUESS (medium) (ref object base)
+            hkpBoxShape* refObj = (hkpBoxShape*)this->referencedObject;  // src: GUESS (medium) (ref object base)
             // fall back to the static default when there is no ref object
-            const float* src = refObj ? (const float*)&refObj->halfExtents : kVec4_Zero_copy2;  // src: GUESS (medium) (float source)
+            const float* src = refObj ? (const float*)&refObj->halfExtents.x : kVec4_Zero_copy2;  // src: GUESS (medium) (float source)
             d->f10 = src[0];
             d->f14 = src[1];
             *(float*)&d->f18 = src[2];

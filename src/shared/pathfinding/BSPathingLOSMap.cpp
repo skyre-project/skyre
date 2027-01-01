@@ -61,14 +61,6 @@ extern "C" void BSTArray_dtor_ebbf0(void* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" long long BSTHashMap_dtor_93b10(void* self);
 namespace {
-// Struct_141202cb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141202cb0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char offsetTable[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202cb0_self) == 0x10, "Struct_141202cb0_self layout");
-}
-namespace {
 // Struct_141202cb0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141202cb0_arr {
     void* entries;                        // 00  src: GUESS (medium)
@@ -308,7 +300,7 @@ bool BSPathingLOSMap::Setup(void* list__p) {
         int id = obj->QNavmeshID();  // src: GUESS (medium) object id
         char inserted;  // src: GUESS (low) out flag for table insert
         // BSTScatterTable<int,int>::InsertOrAssign: record id -> current offset
-        BSTScatterTable_int_int_InsertOrAssign(((Struct_141202cb0_self*)self)->offsetTable, &id, total, &inserted);
+        BSTScatterTable_int_int_InsertOrAssign(&self->unk08, &id, total, &inserted);
         *total += ((Struct_141202cb0_i*)(((char**)list->navmeshes)[i]))->triangleCount;
         Struct_141202cb0_slot* slot = (Struct_141202cb0_slot*)((char**)list->navmeshes + i);  // src: GUESS (medium) element slot
         Struct_141202cb0_arr* arr = (Struct_141202cb0_arr*)&self->navmeshes;  // src: GUESS (medium) counted reference array

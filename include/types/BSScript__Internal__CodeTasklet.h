@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BSScript__Internal__IFuncCallQuery.h"
 
+struct BSScript__StackFrame;
+struct BSScript__Stack;
 struct BSScript__Internal__VirtualMachine;
 struct SkyrimScript__Logger;
 struct BSScript__Internal__CodeTasklet;
@@ -32,12 +34,12 @@ struct BSScript__Internal__CodeTasklet : public BSScript__Internal__IFuncCallQue
 
     // flat union member was: const BSScript__Internal__CodeTasklet_vtbl* vtbl; // classhdr: vtable access
 
-    void* stack;                              // 10  Stack*
+    BSScript__Stack* stack;                   // 10  Stack*  // type src: FO4_PDB
     BSScript__Internal__VirtualMachine* vm;   // 18  VirtualMachine*  (run time: BSScript::Internal::VirtualMachine)
     SkyrimScript__Logger* errorLogger;        // 20  ErrorLogger*  (run time: SkyrimScript::Logger)
     uint32_t resumeReason;                    // 28  REX::TEnumSet<ResumeReason, std::uint32_t>
     uint32_t pad2C;                           // 2C  std::uint32_t
-    void* topFrame;                           // 30  StackFrame*
+    BSScript__StackFrame* topFrame;           // 30  StackFrame*  // type src: FO4_PDB
     uint32_t frameMemoryPage;                 // 38  std::uint32_t
     int8_t jumpBitCount;                      // 3C  std::int8_t
     int8_t localVarBitCount;                  // 3D  std::int8_t

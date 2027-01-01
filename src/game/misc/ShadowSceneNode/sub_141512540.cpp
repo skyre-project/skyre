@@ -43,15 +43,6 @@ struct Struct_Release_a0_3 {
 }
 
 namespace {
-// Struct_141512540_w_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141512540_w_2 {
-    unsigned char _pad_0[0x7C];
-    unsigned char worldRotation[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141512540_w_2) == 0x80, "Struct_141512540_w_2 layout");
-}
-
-namespace {
 // Struct_141512540_w: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141512540_w {
     unsigned char _pad_0[0x9C];
@@ -61,23 +52,6 @@ struct Struct_141512540_w {
     unsigned int positionZ;                 // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141512540_w) == 0xAC, "Struct_141512540_w layout");
-}
-
-namespace {
-// Struct_141512540_set: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141512540_set {
-    unsigned char _pad_0[0x10];
-    char* shadows;                        // 10  src: GUESS (low)
-    void* rooms;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned int roomCount;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-    char* sharedGraph;  // 30  src: GUESS (low)
-    unsigned char _pad_38[0xF8];
-    unsigned char hasUnboundNodes;  // 130  src: GUESS (low)
-    unsigned char _pad_131[0x7];
-};
-static_assert(sizeof(Struct_141512540_set) == 0x138, "Struct_141512540_set layout");
 }
 
 namespace {
@@ -221,7 +195,7 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
         *(unsigned int*)&cam->world.translate.x = w->positionX;
         *(unsigned int*)&cam->world.translate.y = w->positionY;
         *(unsigned int*)&cam->world.translate.z = w->positionZ;
-        sub_141586c90(list, (char*)cam, ((NiLight*)geom->light)->radius.x, 1);
+        sub_141586c90(list, (char*)cam, geom->light->radius.x, 1);
         *(char**)&list->portalGraphEntry = set;
         geom->cullingProcess = list;
     } else {
@@ -231,7 +205,7 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
         *(unsigned int*)&cam->world.translate.y = w->positionY;
         *(unsigned int*)&cam->world.translate.z = w->positionZ;
         if (((void* (*)(void*))(*(const BSCullingProcess_vtbl**)(list))->GetRTTI)(list) == BSParabolicCullingProcess_ms_RTTI)
-            sub_141586c90(list, (char*)cam, ((NiLight*)geom->light)->radius.x, 0);
+            sub_141586c90(list, (char*)cam, geom->light->radius.x, 0);
         else
             list->camera = cam;
     }
@@ -249,18 +223,18 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
         *(unsigned int*)&cam->world.translate.z = w->positionZ;
         w = (Struct_141512540_w*)*(char**)&geom->light;
         for (int i = 0; i < 0x20; i += 4)
-            *(unsigned*)((char*)&cam->world.rotate.entry[0][0] + i) = *(unsigned*)((char*)((Struct_141512540_w_2*)w)->worldRotation + i);
+            *(unsigned*)((char*)&cam->world.rotate.entry[0][0] + i) = *(unsigned*)((char*)&((NiLight*)w)->world + i);
         *(unsigned int*)&cam->world.rotate.entry[2][2] = w->rotationLast;
         list->portalGraphEntry->ResetRoomAccumList();
         list->portalGraphEntry->ClearVisibility();
 
         if (sorted) {
-            Struct_141512540_set* set = (Struct_141512540_set*)list->portalGraphEntry;
-            char* cur = set->sharedGraph;
+            BSPortalGraphEntry* set = list->portalGraphEntry;
+            char* cur = (char *)set->multiBoundRoomRoot;
             char* keep = cur;
             if (cur) {
                 _InterlockedIncrement((volatile long*)&((NiRefObject*)cur)->_refCount);
-                set = (Struct_141512540_set*)list->portalGraphEntry;
+                set = list->portalGraphEntry;
             }
             if (!BSPortalGraph_IsCompatibleEntry(((char*)g_pMainShadowSceneNode->portalGraph), (char*)set)) {
                 if (cur) {
@@ -336,12 +310,12 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
         if (geom->portalSharedNodes.data)
             geom->portalSharedNodes.size = 0;
 
-        Struct_141512540_set* set = (Struct_141512540_set*)list->portalGraphEntry;
-        char** it = set->roomCount ? (char**)set->rooms : nullptr;
+        BSPortalGraphEntry* set = list->portalGraphEntry;
+        char** it = set->multiBoundRoomAccumList.size ? (char**)set->multiBoundRoomAccumList.data : nullptr;
         for (;;) {
-            set = (Struct_141512540_set*)list->portalGraphEntry;
-            const unsigned n = set->roomCount;
-            char** end = n ? (char**)set->rooms + n : nullptr;
+            set = list->portalGraphEntry;
+            const unsigned n = set->multiBoundRoomAccumList.size;
+            char** end = n ? (char**)set->multiBoundRoomAccumList.data + n : nullptr;
             if (it == end)
                 break;
             BSMultiBoundRoom* light = (BSMultiBoundRoom*)(*it++);
@@ -351,7 +325,7 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
                 if (!outLights)
                     BSLight_AddObject(geom, light, list, primary);
             } else {
-                if (!((BSPortalGraphEntry*)set)->GetVisibilityFromMap(light))
+                if (!set->GetVisibilityFromMap(light))
                     continue;
                 if (!outLights)
                     BSLight_AddObjectCullVis(geom, light, (char*)list, primary);
@@ -387,9 +361,9 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
             }
         }
 
-        set = (Struct_141512540_set*)list->portalGraphEntry;
-        if (set->hasUnboundNodes) {
-            BSPortalGraph* shadows = (BSPortalGraph*)set->shadows;
+        set = list->portalGraphEntry;
+        if (set->visibleUnboundSpace) {
+            BSPortalGraph* shadows = (BSPortalGraph*)set->portalGraph;
             if (shadows && shadows->unboundNodes.size) {
                 long long off = 0;
                 for (unsigned long long n = shadows->unboundNodes.size; n; --n, off += 8)

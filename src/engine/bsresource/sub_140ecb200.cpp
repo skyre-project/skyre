@@ -26,15 +26,6 @@ static_assert(sizeof(Struct_140ecb200_blockList_el) == 0x10, "Struct_140ecb200_b
 }
 
 namespace {
-// Struct_140ecb200_blockList_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ecb200_blockList_2 {
-    unsigned char _pad_0[0x80];
-    unsigned char slotIndices[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ecb200_blockList_2) == 0x88, "Struct_140ecb200_blockList_2 layout");
-}
-
-namespace {
 // Struct_140ecb200_lowerBlock_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecb200_lowerBlock_2 {
     unsigned char _pad_0[0x258];
@@ -95,7 +86,7 @@ extern "C" unsigned long long sub_140ecb200(BTreeBlockNode* owner /* src: GUESS 
     int slotCount = blockList->entryIndex;  // src: GUESS (medium)
     if (slotCount != owner->flags) return ((unsigned long long)((unsigned int)slotCount >> 8)) << 8;
     unsigned int topIndex = (unsigned int)slotCount - 1;  // src: GUESS (medium)
-    unsigned int insertPos = ((unsigned int*)(((Struct_140ecb200_blockList_2*)blockList)->slotIndices))[(unsigned long long)topIndex];  // src: GUESS (low)
+    unsigned int insertPos = ((unsigned int*)(&blockList->unk80))[(unsigned long long)topIndex];  // src: GUESS (low)
     unsigned long long insertIdx = insertPos;  // src: GUESS (low)
     Struct_140ecb200_topBlock* topBlock = (Struct_140ecb200_topBlock*)((Struct_140ecb200_blockList_el*)blockList)[(unsigned long long)topIndex].block;  // src: GUESS (medium)
     if (swapMode != 0) {
@@ -137,7 +128,7 @@ extern "C" unsigned long long sub_140ecb200(BTreeBlockNode* owner /* src: GUESS 
             }
         } else {
             unsigned int lowerIndex = topIndex - 1;  // src: GUESS (low)
-            int lowerCount = ((int*)(((Struct_140ecb200_blockList_2*)blockList)->slotIndices))[(unsigned long long)lowerIndex];  // src: GUESS (low)
+            int lowerCount = ((int*)(&blockList->unk80))[(unsigned long long)lowerIndex];  // src: GUESS (low)
             Struct_140ecb200_lowerBlock* lowerBlock = (Struct_140ecb200_lowerBlock*)((Struct_140ecb200_blockList_el*)blockList)[(unsigned long long)lowerIndex].block;  // src: GUESS (low)
             unsigned long long prevValue = 0;  // src: GUESS (low)
             unsigned long long nextValue = 0;  // src: GUESS (low)

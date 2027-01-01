@@ -28,15 +28,6 @@ struct Struct_140f466d0_shape {
 static_assert(sizeof(Struct_140f466d0_shape) == 0x40, "Struct_140f466d0_shape layout");
 }
 
-namespace {
-// Struct_140f466d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f466d0_this {
-    unsigned char _pad_0[0x70];
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-};
-static_assert(sizeof(Struct_140f466d0_this) == 0x78, "Struct_140f466d0_this layout");
-}
 extern "C" char DAT_141a51580[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -86,8 +77,8 @@ NiCapsuleTriIntersector* NiCapsuleTriIntersector::Construct(char* shape /* src: 
     this->tri.unk1C = this->tri.unk1C - origin[1];
     this->tri.unk20 = savedZ2 - origin[2];
     float shapeExtent /* src: GUESS (low) */ = ((Struct_140f466d0_shape*)shape)->radius;
-    ((Struct_140f466d0_this*)this)->unk70 = 0x7F7FFFFFu;  // FLT_MAX sentinel
-    ((Struct_140f466d0_this*)this)->unk74 = 0x7F7FFFFFu;  // FLT_MAX sentinel
+    this->parameter0 = 340282346638528859811704183484516925440.0f;  // FLT_MAX sentinel
+    this->parameter1 = 340282346638528859811704183484516925440.0f;  // FLT_MAX sentinel
     this->invRadiusSqr = kFloat_1_copy10 / (shapeExtent * shapeExtent);
     return this;
 }

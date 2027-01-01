@@ -1,31 +1,16 @@
 // name: `anonymous namespace'::GetAnimationSaveDetails  // src: FO4_PDB (`anonymous namespace'::GetAnimationSaveDetails, grow rv6 G1)
 // Flag-computing lookup: checks callees, then scans a 0x50-table with _stricmp against two global names, setting *outNameMismatch on mismatch.
 #include "types/TESBoundObject.h"
+#include "types/NiAVObject.h"
 #include "types/BSDismemberSkinInstance.h"
 #include "types/TESObjectREFR.h"
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1402fe440_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402fe440_a0 {
-    unsigned char _pad_0[0x38];
-    void* animGraphHolder;  // 38  src: GUESS (medium)
-};
-}
 struct BSDismemberSkinInstance;
 struct IAnimationGraphManagerHolder;
 struct TESObjectREFR;
-
-namespace {
-// Struct_1402fe440_found: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402fe440_found {
-    unsigned char _pad_0[0x18];
-    char* controllers;  // 18  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1402fe440_found) == 0x20, "Struct_1402fe440_found layout");
-}
 
 namespace {
 // Struct_1402fe440_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -68,7 +53,7 @@ extern "C" char sub_1402fe440(TESObjectREFR* arRefr /* name src: FO4_PDB */, cha
     unsigned i;  // src: GUESS (medium)
     Struct_1402fe440_skinInst* skinInst;  // src: GUESS (low)
     unsigned count;  // src: GUESS (medium)
-    *arbHasGraph = IAnimationGraphManagerHolder_HasAnimationGraphManager((IAnimationGraphManagerHolder*)&(((Struct_1402fe440_a0*)arRefr)->animGraphHolder));
+    *arbHasGraph = IAnimationGraphManagerHolder_HasAnimationGraphManager((IAnimationGraphManagerHolder*)&(static_cast<IAnimationGraphManagerHolder&>(*(arRefr))));
     TESBoundObject* baseForm = arRefr->data.objectReference;  // src: GUESS (low)
     char matchesType = ((char)baseForm->formType == 0x28);  // src: GUESS (low)
     *arbIsUsedFurniture = matchesType;
@@ -86,7 +71,7 @@ extern "C" char sub_1402fe440(TESObjectREFR* arRefr /* name src: FO4_PDB */, cha
     found = (uintptr_t)arRefr->Get3D2();
     i = 0;
     if (found) {
-        found = (uintptr_t)NiDynamicCast(NiControllerManager_ms_RTTI, ((Struct_1402fe440_found*)found)->controllers);
+        found = (uintptr_t)NiDynamicCast(NiControllerManager_ms_RTTI, ((NiAVObject*)found)->controllers);
         skinInst = (Struct_1402fe440_skinInst*)found;
         if (found && (skinInst->managerFlags & 8)) {
             count = skinInst->count;

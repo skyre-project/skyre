@@ -3,6 +3,7 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with TES.cpp.
 #include "mem_context.h"
 #include "types/ProcessLists.h"
+#include "types/QueuedFile.h"
 #include "types/TESWorldSpace.h"
 #include "types/Struct_1401bbc80.h"
 #include "types/GridCellArray.h"
@@ -44,15 +45,6 @@ struct Struct_1401a9080_slotPtr {
 }
 
 namespace {
-// Struct_1401a3f40_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401a3f40_item {
-    unsigned char _pad_0[0x160];
-    unsigned long long lightingTemplate;  // 160  src: GUESS (low) (field of TESWorldSpace)
-};
-static_assert(sizeof(Struct_1401a3f40_item) == 0x168, "Struct_1401a3f40_item layout");
-}
-
-namespace {
 // Struct_1401a4cc0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a4cc0_node {
     unsigned char _pad_0[0xF4];
@@ -86,14 +78,6 @@ struct Struct_1401a4cc0_child {
 static_assert(sizeof(Struct_1401a4cc0_child) == 0xF8, "Struct_1401a4cc0_child layout");
 }
 
-namespace {
-// Struct_1401a49f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a49f0_node {
-    unsigned char _pad_0[0x8];
-    Struct_1401a49f0_node* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a49f0_node) == 0x10, "Struct_1401a49f0_node layout");
-}
 struct ProcessLists;
 
 namespace {
@@ -109,16 +93,6 @@ extern "C" void TESDataHandler_UnloadCell_bbc80(undefined8 param_1, longlong par
 extern "C" unsigned int DAT_142077768;
 extern "C" undefined8 DAT_14219ded8;
 extern "C" int DAT_142079eb0;
-namespace {
-// Struct_1401a2100_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401a2100_ref {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0xE7];
-    long long refCell;  // 128  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401a2100_ref) == 0x130, "Struct_1401a2100_ref layout");
-}
 extern "C" void TESObjectCELL_GetDataXandY(void* a, int* x, int* y);  // 1402bc660
 extern "C" unsigned int DAT_142077750;
 typedef unsigned int u32;
@@ -202,15 +176,6 @@ extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* obj);  // 1
 extern "C" void* TESObjectCELL_UpdateManagedNodeTransforms(TESObjectCELL* self);  // 1402ba5d0
 extern "C" void* GridCellArray_UpdateManagedNodeTransforms(GridCellArray* self);  // 140227810
 extern "C" float TESObjectLAND_GetFadeAmount(TESObjectLAND* self);  // 1402ad340
-namespace {
-// Struct_1401a45c0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a45c0_target {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0x7];
-};
-static_assert(sizeof(Struct_1401a45c0_target) == 0x48, "Struct_1401a45c0_target layout");
-}
 extern "C" void** DAT_1421a0598;
 extern "C" void bhkWorld_SaveSnapshot(void* obj, const char* path);  // 14104dea0
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
@@ -221,23 +186,6 @@ struct RefObj {
     void (**vtbl)(RefObj*, unsigned int);
     volatile long refCount;
 };
-}
-namespace {
-// Struct_1401a8a30_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a8a30_refA {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1401a8a30_refA) == 0x10, "Struct_1401a8a30_refA layout");
-}
-namespace {
-// Struct_1401a8ca0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a8ca0_p {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a8ca0_p) == 0xC, "Struct_1401a8ca0_p layout");
 }
 namespace {
 struct RefObj_1401a8ce0 {
@@ -372,7 +320,7 @@ void TES::RemoveBufferedExteriorCellsByOwner(void* target /* src: GUESS (high) *
         if (entry) {
             TESWorldSpace* owner = nullptr;  // src: GUESS (medium) owner pointer of entry
             if (((char)*(uint8_t*)&entry->cellFlags & 1) == 0)
-                owner = (TESWorldSpace*)entry->worldSpace;
+                owner = entry->worldSpace;
             if (owner == target) {
                 unsigned int slot = 0;  // src: GUESS (medium) index of matched entry
                 if (count) {
@@ -430,13 +378,13 @@ bool TES::IsCoordInLoadedArea(float* pos /* src: GUESS (medium) */) {
 // sub_1401a2100 -- is ref inside the cell-grid window (center +0xb0/+0xb4, optional outer +0xb8/+0xbc)
 bool TES::IsCellInLoadedArea(void* ref__p, char outer /* src: GUESS (medium) */) {
     SKD_FN(1401a2100);
-    Struct_1401a2100_ref* ref /* src: GUESS (medium) */ = (Struct_1401a2100_ref*)ref__p;
+    TESObjectCELL* ref /* src: GUESS (medium) */ = (TESObjectCELL*)ref__p;
     if (ref != 0) {
         // An interior cell is current: only that exact ref matches.
         if (this->interiorCell != 0) return (char*)ref == (char*)this->interiorCell;
         long long refCell;  // src: GUESS (low) (ref+0x128 pointer, zeroed when flag bit 0x40 set)
-        if ((ref->cellFlags & 1) == 0)
-            refCell = ref->refCell;
+        if (((*(unsigned char*)&ref->cellFlags) & 1) == 0)
+            refCell = (long long)ref->worldSpace;
         else
             refCell = 0;  // src: GUESS (low)
         if ((long long)this->worldSpace == refCell) {
@@ -550,7 +498,7 @@ void TES::SetWorldSpace(TESWorldSpace* cell /* src: GUESS (medium) */, char rese
             if (newSkyCell) {
                 newSkyCell->LoadAllTempData();
                 newSkyCell->ChangeWorldSpace(cell);
-                newSkyCell->AttachToWorld((NiNode*)*(long long*)&this->objRoot);
+                newSkyCell->AttachToWorld(this->objRoot);
             }
         }
         this->worldSpace = cell;
@@ -743,7 +691,7 @@ void TES::SetAtmosphere(TESObjectCELL* cell /* src: GUESS (medium) */) {
         worldValue = 0;
         if (loadMode == 3 && this->worldSpace != nullptr) {
             flagSet = TESWorldSpace_GetNoSky(this->worldSpace);
-            worldValue = ((Struct_1401a3f40_item*)this->worldSpace)->lightingTemplate;
+            worldValue = (unsigned long long)this->worldSpace->lightingTemplate;
             if (worldValue != 0) {
                 loadMode = 2 - (flagSet != 0 ? 1 : 0);
             }
@@ -888,7 +836,7 @@ long long TES::RemoveAllGrass() {
 // sub_1401a49f0: walk the {item*, next*} list at self+0x150; return the u16 at item+8 of the node whose item[0] == key, else 0.
 unsigned int TES::GetDeadCount(TESNPC* key /* src: GUESS (medium) */) {
     SKD_FN(1401a49f0);
-    Struct_1401a49f0_node* node = (Struct_1401a49f0_node*)&this->deadCount;  // src: GUESS (medium) (list head inside deadCount, raw offset)
+    clib::BSSimpleList<void *>* node = &this->deadCount;  // src: GUESS (medium) (list head inside deadCount, raw offset)
     if (node) {
         do {
             Struct_1401a49f0_item* item = (Struct_1401a49f0_item*)*(char**)node;  // src: GUESS (medium) (list entry payload)
@@ -1259,9 +1207,9 @@ bool TES::IsCellLandPartiallyLoaded(int hi /* src: GUESS (low) */, unsigned shor
 // coords again and forward to sub_1401aabb0.
 void TES::LoadGridCellIfInBounds(void* target__p) {
     SKD_FN(1401a45c0);
-    Struct_1401a45c0_target* target /* src: GUESS (low) */ = (Struct_1401a45c0_target*)target__p;
+    TESObjectCELL* target /* src: GUESS (low) */ = (TESObjectCELL*)target__p;
     // Skip targets whose flag bit 0 is set.
-    if ((target->cellFlags & 1) != 0) {
+    if (((*(unsigned char*)&target->cellFlags) & 1) != 0) {
         return;
     }
     int gridX = 0;  // src: GUESS (medium)
@@ -1452,7 +1400,7 @@ void TES::UnloadAddonNodes() {
 // sub_1401a8a30  name: TES::UnloadDefaultModels  // src: FO4_PDB (order: between 1401a8650 and 1401aabb0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 98, here 111)
 void TES::UnloadDefaultModels() {
     SKD_FN(1401a8a30);
-    Struct_1401a8a30_refA* refA = (Struct_1401a8a30_refA*)this->preloadedDefaultModels;  // src: GUESS (medium) refcounted object at +0x178
+    QueuedFile* refA = this->preloadedDefaultModels;  // src: GUESS (medium) refcounted object at +0x178
     if (refA) {
         this->preloadedDefaultModels = 0;
         if (_InterlockedExchangeAdd((volatile long*)&refA->refCount, -1) == 1)
@@ -1470,7 +1418,7 @@ void TES::UnloadDefaultModels() {
 // Clears and releases the refcounted object pointer at +0x170.
 void TES::UnPreloadForms() {
     SKD_FN(1401a8ca0);
-    Struct_1401a8ca0_p* p = (Struct_1401a8ca0_p*)this->preloadedForms;
+    QueuedFile* p = this->preloadedForms;
     if (p) {
         this->preloadedForms = 0;
         if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1)

@@ -2,6 +2,7 @@
 // sub_14086d1b0 -- try to resolve a probe record built from src against ctxObj; on success (or after
 // the fallback sub_1411e3a50) wrap the result in a temporary and store it to the out param out.
 #include "types/Struct_14086d1b0.h"
+#include "types/BSNavmeshEdgeLocation.h"
 #include "types/NiPoint3.h"
 #include "tag_ref28_spin_release.h"
 
@@ -11,21 +12,6 @@ struct Struct_14086d1b0_unk10 {
     unsigned char _pad_0[0x28];
     long long navmesh;  // 28  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_14086d1b0_probe: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_14086d1b0_probe {
-    long long navmesh;                    // 00  src: GUESS (medium)
-    unsigned short triangleIndex;               // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-    unsigned int edgeIndex;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    int locationX;                          // 18  src: GUESS (low)
-    int locationY;                          // 1C  src: GUESS (low)
-    int locationZ;                          // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14086d1b0_probe) == 0x28, "Struct_14086d1b0_probe layout");
 }
 
 struct BSNavmesh;
@@ -70,12 +56,12 @@ extern "C" bool sub_14086d1b0(Struct_14086d1b0* src /* src: GUESS (low) */, NiPo
                               Opaque_1408693f0_arg3* out /* src: GUESS (high) */, Opaque_14086d1b0_aux* aux /* src: GUESS (low) */) {
     if (BSPathingLocation_ResolveNavMeshInfo_b70b0(src) && BSPathingLocation_HasNavMeshData(src)) {
         char probe[0x28];  // src: GUESS (medium)
-        ((Struct_14086d1b0_probe*)probe)->navmesh = ((Struct_14086d1b0_unk10*)src->unk10)->navmesh;
-        ((Struct_14086d1b0_probe*)probe)->triangleIndex = src->unk28;
-        ((Struct_14086d1b0_probe*)probe)->edgeIndex = 0xFFFFFFFFu;
-        ((Struct_14086d1b0_probe*)probe)->locationX = src->unk00;
-        ((Struct_14086d1b0_probe*)probe)->locationY = src->unk04;
-        ((Struct_14086d1b0_probe*)probe)->locationZ = src->unk08;
+        ((BSNavmeshEdgeLocation*)probe)->navMesh = (void *)((Struct_14086d1b0_unk10*)src->unk10)->navmesh;
+        ((BSNavmeshEdgeLocation*)probe)->triangle = src->unk28;
+        ((BSNavmeshEdgeLocation*)probe)->edgeIndex = 0xFFFFFFFFu;
+        (*(int*)&((BSNavmeshEdgeLocation*)probe)->location.x) = src->unk00;
+        (*(int*)&((BSNavmeshEdgeLocation*)probe)->location.y) = src->unk04;
+        (*(int*)&((BSNavmeshEdgeLocation*)probe)->location.z) = src->unk08;
         // 0x28 navmesh hit {mesh; u16 poly @8; u32 edge @0x10; point @0x18}: the callee writes all of it (retail: the point
         // passed to sub_1411e3a50 / sub_1411b6900 is this record's +0x18)
         struct {

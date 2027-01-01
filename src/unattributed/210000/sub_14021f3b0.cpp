@@ -89,15 +89,6 @@ static_assert(sizeof(Struct_14021f3b0_unk00) == 0x2778, "Struct_14021f3b0_unk00 
 }
 
 namespace {
-// Struct_14021f3b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14021f3b0_p {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14021f3b0_p) == 0x1B, "Struct_14021f3b0_p layout");
-}
-
-namespace {
 // Struct_14021f3b0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021f3b0_rtti {
     unsigned char _pad_0[0x8];
@@ -240,7 +231,7 @@ extern "C" void sub_14021f3b0(NiNode* self /* src: GUESS (low) */, BSFadeNode* n
                 equipSlot = ((Struct_14021f3b0_unk00*)slotTable->biped)->ownerHandle;
                 HandlePtr handleA;  // src: GUESS (low)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&equipSlot, &handleA.p);  // src: GUESS (low)
-                if (handleA.p && ((Struct_14021f3b0_p*)handleA.p)->formType == 0x3E) {
+                if (handleA.p && ((TESObjectREFR*)handleA.p)->formType == 0x3E) {
                     equipRef = (Struct_14021f3b0_equipRef*)handleA.p;
                 }
             }

@@ -2,6 +2,9 @@
 // Layout: types/RaceSexMenu.h
 #include "mem_context.h"
 #include "types/MenuControls.h"
+#include "types/FxDelegateHandler.h"
+#include "types/BSUIMessageData.h"
+#include "types/BSLightingShaderMaterialFacegen.h"
 #include "types/GFxMovieView.h"
 #include "types/GMemoryHeap.h"
 #include "polymorphic_object.h"
@@ -60,16 +63,6 @@
 #include "array_element.h"
 #include "free_global_block.h"
 #include "second_base.h"
-
-namespace {
-// Struct_140968010_msgData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140968010_msgData {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* evStr;                        // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140968010_msgData) == 0x20, "Struct_140968010_msgData layout");
-}
 
 namespace {
 // Struct_140968830_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -487,23 +480,6 @@ struct Struct_1409694c0_actor_el {
 };
 static_assert(sizeof(Struct_1409694c0_actor_el) == 0x18, "Struct_1409694c0_actor_el layout");
 }
-namespace {
-// Struct_1409694c0_actor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409694c0_actor {
-    unsigned char _pad_0[0x10];
-    void* uiMovie;  // 10  src: GUESS (low) (field of RaceSexMenu)
-    unsigned char _pad_18[0x170];
-    unsigned int selIndex;  // 188  src: GUESS (low)
-    unsigned char _pad_18C[0xC];
-    unsigned int sex;  // 198  src: GUESS (low) (field of RaceSexMenu)
-    unsigned char _pad_19C[0x4];
-    unsigned char isClosing;  // 1A0  src: GUESS (low) (field of RaceSexMenu)
-    unsigned char _pad_1A1[0x2];
-    unsigned char raceChangePending;  // 1A3  src: GUESS (low) (field of RaceSexMenu)
-    unsigned char _pad_1A4[0x4];
-};
-static_assert(sizeof(Struct_1409694c0_actor) == 0x1A8, "Struct_1409694c0_actor layout");
-}
 struct ScrapArray {
     void* data;
     void* unk8;
@@ -701,7 +677,7 @@ struct RaceMenuCategory {
 static_assert(sizeof(RaceMenuCategory) == 0x28, "RaceMenuCategory layout");
 
 __forceinline RaceMenuCategory* CurrentCategory(RaceSexMenu* menu) {
-    return *(RaceMenuCategory**)&menu->racesBySex[menu->sex] + (unsigned int)menu->raceIndex;
+    return *(RaceMenuCategory**)&menu->racesBySex[menu->sex] + menu->raceIndex;
 }
 
 // The two numbers the menu movie passes, as GFxValues; src: GUESS (high)
@@ -746,7 +722,7 @@ struct RaceMenuCategory_140969ea0 {
 static_assert(sizeof(RaceMenuCategory_140969ea0) == 0x28, "RaceMenuCategory layout");
 
 __forceinline RaceMenuCategory_140969ea0* CurrentCategory_140969ea0(RaceSexMenu* menu) {
-    return *(RaceMenuCategory_140969ea0**)&menu->racesBySex[menu->sex] + (unsigned int)menu->raceIndex;
+    return *(RaceMenuCategory_140969ea0**)&menu->racesBySex[menu->sex] + menu->raceIndex;
 }
 
 // The two numbers the menu movie passes, as GFxValues; src: GUESS (high)
@@ -933,22 +909,6 @@ struct Struct_14096be70_entry {
     int headPartType;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14096be70_entry) == 0x70, "Struct_14096be70_entry layout");
-}
-namespace {
-// Struct_14096be70_slotTex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14096be70_slotTex {
-    unsigned char _pad_0[0x48];
-    unsigned long long rendererTexture;  // 48  src: GUESS (low) (field of NiSourceTexture)
-};
-static_assert(sizeof(Struct_14096be70_slotTex) == 0x50, "Struct_14096be70_slotTex layout");
-}
-namespace {
-// Struct_14096be70_faceRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14096be70_faceRec {
-    unsigned char _pad_0[0xA0];
-    void* tintTexture;  // A0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14096be70_faceRec) == 0xA8, "Struct_14096be70_faceRec layout");
 }
 struct ScrapArray_14096be70 {
     void* a;
@@ -1150,17 +1110,6 @@ struct Struct_140969af0_src {
 static_assert(sizeof(Struct_140969af0_src) == 0x30, "Struct_140969af0_src layout");
 }
 extern "C" void RaceSexMenu_SetSliderValue_6cf10(RaceSexMenu* self, float v, unsigned int idx);  // 14096cf10
-namespace {
-// Struct_140969b80_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140969b80_owner {
-    unsigned char _pad_0[0x188];
-    unsigned int raceIndex;  // 188  src: GUESS (low) (field of RaceSexMenu)
-    unsigned char _pad_18C[0xC];
-    unsigned int sex;  // 198  src: GUESS (low) (field of RaceSexMenu)
-    unsigned char _pad_19C[0x4];
-};
-static_assert(sizeof(Struct_140969b80_owner) == 0x1A0, "Struct_140969b80_owner layout");
-}
 extern "C" void RaceSexMenu_SetSliderValue_6c470(void* self, float v, unsigned int idx);  // 14096c470
 namespace {
 // Struct_140969c10_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1199,16 +1148,6 @@ struct Struct_140969c10_menu_a_e140 {
 static_assert(sizeof(Struct_140969c10_menu_a_e140) == 0x18, "Struct_140969c10_menu_a_e140 layout");
 }
 struct BGSHeadPart;
-namespace {
-// Struct_140969ca0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140969ca0_owner {
-    unsigned char _pad_0[0x188];
-    unsigned int raceIndex;  // 188  src: GUESS (low) (field of RaceSexMenu)
-    unsigned char _pad_18C[0xC];
-    unsigned int sex;  // 198  src: GUESS (low) (field of RaceSexMenu)
-};
-static_assert(sizeof(Struct_140969ca0_owner) == 0x19C, "Struct_140969ca0_owner layout");
-}
 struct PlayerCharacter;
 namespace {
 // Struct_140969ca0_slotEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1264,22 +1203,6 @@ struct Struct_14096a120_owner_a_e140 {
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14096a120_owner_a_e140) == 0x18, "Struct_14096a120_owner_a_e140 layout");
-// Struct_14096a120_owner_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_14096a120_owner_a {
-    unsigned char _pad_0[0x140];
-    Struct_14096a120_owner_a_e140 racesBySex[1];  // 140  src: GUESS (low) (field of RaceSexMenu)
-};
-}
-namespace {
-// Struct_14096a320_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14096a320_child {
-    unsigned char _pad_0[0x188];
-    unsigned int raceIndex;  // 188  src: GUESS (low) (field of RaceSexMenu)
-    unsigned char _pad_18C[0xC];
-    unsigned int sex;  // 198  src: GUESS (low) (field of RaceSexMenu)
-    unsigned char _pad_19C[0x4];
-};
-static_assert(sizeof(Struct_14096a320_child) == 0x1A0, "Struct_14096a320_child layout");
 }
 namespace {
 // Struct_14096a320_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1303,7 +1226,6 @@ struct Struct_14096a390_info {
 static_assert(sizeof(Struct_14096a390_info) == 0x30, "Struct_14096a390_info layout");
 }
 struct MemoryManager;
-struct Opaque_14096a420_target;
 namespace {
 struct BSStr_14096a420 {
     char* data;
@@ -1442,16 +1364,6 @@ struct Struct_14096c230_resultPtr_el {
 };
 static_assert(sizeof(Struct_14096c230_resultPtr_el) == 0x28, "Struct_14096c230_resultPtr_el layout");
 }
-namespace {
-// Struct_14096c230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14096c230_self {
-    unsigned char _pad_0[0x188];
-    unsigned int raceIndex;  // 188  src: GUESS (low) (field of RaceSexMenu)
-    unsigned char _pad_18C[0xC];
-    unsigned int sex;  // 198  src: GUESS (low) (field of RaceSexMenu)
-};
-static_assert(sizeof(Struct_14096c230_self) == 0x19C, "Struct_14096c230_self layout");
-}
 extern "C" void sub_1403c5eb0(TESNPC* a, int b);
 namespace {
 // Struct_14096c230_self_a_e40: an element of the array at 40, the fields this code uses; src: SHAPE (class not known)
@@ -1468,13 +1380,6 @@ struct Struct_14096c230_self_a_e140 {
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14096c230_self_a_e140) == 0x18, "Struct_14096c230_self_a_e140 layout");
-// Struct_14096c230_self_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_14096c230_self_a {
-    unsigned char _pad_0[0x40];
-    Struct_14096c230_self_a_e40 headPartsByType[1];  // 40  src: GUESS (low) (field of RaceSexMenu)
-    unsigned char _pad_58[0xE8];
-    Struct_14096c230_self_a_e140 racesBySex[1];  // 140  src: GUESS (low) (field of RaceSexMenu)
-};
 }
 
 // sub_140968010  name: RaceSexMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
@@ -1499,10 +1404,10 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
             char* gfxView = (char*)self_->uiMovie;
             if (!gfxView)
                 return res;
-            Struct_140968010_msgData* msgData = (Struct_140968010_msgData*)*(char**)&msg->data;
+            BSUIMessageData* msgData = (BSUIMessageData*)*(char**)&msg->data;
             if (!msgData)
                 return res;
-            int* keyEvent = (int*)msgData->unk10;
+            int* keyEvent = (int*)msgData->str;
             if (res == 2 || *keyEvent == 3) {
                 ((void (*)(char*, int*))(*(const GFxMovieView_vtbl**)gfxView)->HandleEvent)(gfxView, keyEvent);
             }
@@ -1514,10 +1419,10 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
             return res;
         }
 
-        Struct_140968010_msgData* msgData = (Struct_140968010_msgData*)*(char**)&msg->data;
+        BSUIMessageData* msgData = (BSUIMessageData*)*(char**)&msg->data;
         if (!msgData)
             return res;
-        void* evStr = msgData->evStr;
+        void* evStr = msgData->fixedStr.data;
         void* cancelStr = g_pUserEvents->xButton.data;
         if (evStr == cancelStr && ControlMap_pInstance->byTextEntryCount <= 0) {
             if (g_RaceSexMenu_flag_2) {
@@ -1581,9 +1486,9 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
         return 0;
     }
 
-    Struct_140968010_msgData* msgData = (Struct_140968010_msgData*)*(char**)&msg->data;
+    BSUIMessageData* msgData = (BSUIMessageData*)*(char**)&msg->data;
     if (msgData) {
-        const char** pStr = (const char**)msgData->unk10;
+        const char** pStr = (const char**)msgData->str;
         const char* strVal;
         bool flag;
         if (pStr) {
@@ -1599,7 +1504,7 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
             flag = false;
         }
 
-        bool isMatch = (msgData->evStr == g_strVirtualKeyboardCancelled_2);
+        bool isMatch = ((void *)msgData->fixedStr.data == g_strVirtualKeyboardCancelled_2);
         if (isMatch || flag) {
             if (isMatch) {
                 ((char*)this)[0x1A0] = 0;
@@ -1771,7 +1676,7 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
         }
 
         PlayerCharacter* ref = g_pPlayer;  // src: GUESS (medium) (global holder ref, parent cell read)
-        TESObjectCELL* parentCell = (TESObjectCELL*)(*(long long*)&ref->parentCell);
+        TESObjectCELL* parentCell = ref->parentCell;
         if (parentCell) {
             parentCell->TestObjectAgainstMultibounds(ref, 1, 0);
         }
@@ -2049,7 +1954,7 @@ RaceSexMenu* RaceSexMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium)
 // static
 void RaceSexMenu::ChangeRace(FxDelegateArgs* self /* src: GUESS (medium) */) {
     SKD_FN(1409694c0);
-    Struct_1409694c0_actor* actor = (Struct_1409694c0_actor*)*(char**)&self->_handler;  // src: GUESS (low) (owner pointer at menu+0x18)
+    RaceSexMenu* actor = (RaceSexMenu*)*(char**)&self->_handler;  // src: GUESS (low) (owner pointer at menu+0x18)
     if (actor && self->_numArgs == 2 && !actor->isClosing) {
         AppResourceCaching_Pause();
         int idx_in = (int)(long long)*(double*)((char*)self->_args + 0x10);
@@ -2067,7 +1972,7 @@ void RaceSexMenu::ChangeRace(FxDelegateArgs* self /* src: GUESS (medium) */) {
         char* raceList2 = *(char**)((char*)actor + 0x18ULL * actor->sex + 0x140);  // src: GUESS (low) (same list, reloaded)
         g_pPlayer->SwitchRace((TESRace*)*(char**)(raceList2 + 0x28 * selIndex), 0);
 
-        actor->selIndex = selIndex;
+        actor->raceIndex = selIndex;
 
         ScrapArrayScope sa;
         TESNPC* movieA = (TESNPC*)((TESActorBase * (*)(Actor * a)) Actor_GetActorBase)(g_pPlayer);  // src: GUESS (low) (movie handle)
@@ -2181,7 +2086,7 @@ void RaceSexMenu::ChangeWeight(FxDelegateArgs* self /* src: GUESS (medium) */) {
             *(float*)(p8_2 + offset + 0x130) = newVal;
 
             ImageSpaceManager* imageSpace = ImageSpaceManager_pInstance;
-            TemporalAAPass* taaShader = (TemporalAAPass*)imageSpace->BSImagespaceShaderISTemporalAA;  // src: GUESS (confidence: medium)
+            TemporalAAPass* taaShader = imageSpace->BSImagespaceShaderISTemporalAA;  // src: GUESS (confidence: medium)
             if (taaShader && taaShader->isEnabled != 0) {
                 taaShader->clearFlags = 8;
             }
@@ -2255,7 +2160,7 @@ void RaceSexMenu::ChangeTintingMask(FxDelegateArgs* self /* src: GUESS (medium) 
         Struct_14096a1e0_picker* picker = (Struct_14096a1e0_picker*)*(char**)&self->_args;  // src: GUESS (low)
         uint32_t pageIdx = owner->sex;  // src: COMMONLIB (RaceSexMenu +0x198)
         s64 yIdx = picker->yIndex;  // src: GUESS (low)
-        uint32_t groupIdx = *(uint32_t*)&owner->raceIndex;  // src: GUESS (low)
+        uint32_t groupIdx = owner->raceIndex;  // src: GUESS (low)
         s64 xIdx = picker->xIndex;  // src: GUESS (low)
 
         // Page array holds per-page group tables; each entry is 0x138 bytes
@@ -2277,7 +2182,7 @@ void RaceSexMenu::ChangeTintingMask(FxDelegateArgs* self /* src: GUESS (medium) 
             }
             RaceSexMenu_OnTintingDataChanged(owner);
             pageIdx = owner->sex;
-            groupIdx = *(uint32_t*)&owner->raceIndex;
+            groupIdx = owner->raceIndex;
         }
         // Mark the entry dirty so the menu redraws it
         Struct_14096a1e0_group* pageArr2 = (Struct_14096a1e0_group*)owner->racesBySex[pageIdx].data;  // src: GUESS (low)
@@ -2296,7 +2201,7 @@ long long RaceSexMenu::ChangeHeadPreset_14096ae30(char flag /* src: GUESS (mediu
         if (optionList) {
             Struct_14096ae30_sliderArray* sliderArray = (Struct_14096ae30_sliderArray*)optionList->sliderArray;  // src: GUESS (medium)
             if (sliderArray && index < sliderArray->presetCount) {
-                unsigned int activeIdx = *(unsigned int*)&this->raceIndex;  // src: GUESS (low)
+                unsigned int activeIdx = this->raceIndex;  // src: GUESS (low)
                 char* entryBase = *(char**)(((char*)this) + 0x18ULL * this->sex + 0x140);  // src: GUESS (low)
                 char* sliderEntry = *(char**)(entryBase + 0x28ULL * activeIdx + 8);  // src: GUESS (low)
                 float value = (float)(long long)index;  // src: GUESS (medium)
@@ -2308,7 +2213,7 @@ long long RaceSexMenu::ChangeHeadPreset_14096ae30(char flag /* src: GUESS (mediu
             }
         }
         char* entry = *(char**)(((char*)this) + 0x18ULL * this->sex + 0x140);  // src: GUESS (low)
-        *(char*)(entry + 0x28ULL * *(unsigned int*)&this->raceIndex + 0x21) = 0;
+        *(char*)(entry + 0x28ULL * *&this->raceIndex + 0x21) = 0;
         return (long long)entry;
     }
     this->SetUpOptionSliders(0, false);
@@ -2323,7 +2228,7 @@ bool RaceSexMenu::ProcessButton_14096b480(void* buttonEvent__p) {
     const Struct_14096b480_a2* buttonEvent /* src: GUESS (medium) */ = (const Struct_14096b480_a2*)buttonEvent__p;
     float x = buttonEvent->buttonValue;
     if (x != 0.0f && buttonEvent->heldSeconds == 0.0f) {
-        if (*(const float*)&((Struct_14096b480_DAT_143210e38*)(*(char**)&g_pMenuCursor))->cursorX / *(const float*)&self->unk194 > kFloat_0p45) {
+        if (*&((Struct_14096b480_DAT_143210e38*)(*(char**)&g_pMenuCursor))->cursorX / *(const float*)&self->unk194 > kFloat_0p45) {
             *(bool*)&self->unk1A5 = true;
             return false;
         }
@@ -2394,8 +2299,8 @@ long long RaceSexMenu::OnTintingDataChanged() {
                 BSShaderProperty* tintSrc = baseRec->shaderProperty;  // src: GUESS (low)
                 if (tintSrc) {
                     if (tintSrc->GetRTTI() == BSLightingShaderProperty_ms_RTTI) {
-                        Struct_14096be70_faceRec* faceRec = (Struct_14096be70_faceRec*)*(char**)((char*)((Struct_14096be70_match_2*)match)->unk78 - 0x78 + 0x78);  // src: GUESS (low)
-                        faceRec = (Struct_14096be70_faceRec*)tintSrc->material;
+                        BSLightingShaderMaterialFacegen* faceRec = (BSLightingShaderMaterialFacegen*)*(char**)((char*)((Struct_14096be70_match_2*)match)->unk78 - 0x78 + 0x78);  // src: GUESS (low)
+                        faceRec = (BSLightingShaderMaterialFacegen*)tintSrc->material;
                         Struct_14043c530* tintSlot = (Struct_14043c530*)GetActiveTintingTextureArray(&g_pPlayer->tintMasks);  // src: GUESS (medium)
                         if (BSFaceGenUtils_GenerateFaceTintTexture(tintSlot, 0)) {
                             char* texName;  // src: GUESS (medium) BSFixedString built from literal (its own slot in retail, rsp+0x70)
@@ -2410,8 +2315,8 @@ long long RaceSexMenu::OnTintingDataChanged() {
                                     oldTex->DeleteThis();
                             }
                             BSFixedString_Release((clib::BSFixedString*)&texName);
-                            Struct_14096be70_slotTex* slotTex = (Struct_14096be70_slotTex*)faceRec->tintTexture;  // src: GUESS (medium)
-                            slotTex->rendererTexture = (unsigned long long)sub_14100dd60(BSGraphics_gRenderer, 0xf);
+                            NiSourceTexture* slotTex = faceRec->tintTexture;  // src: GUESS (medium)
+                            slotTex->rendererTexture = (void *)(unsigned long long)sub_14100dd60(BSGraphics_gRenderer, 0xf);
                         }
                     }
                 }
@@ -2627,7 +2532,7 @@ void RaceSexMenu::ChangeFaceDetails() {
 __int64 RaceSexMenu::ChangeMorph() {
     SKD_FN(140969b80);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
-    Struct_140969b80_owner* owner = (Struct_140969b80_owner*)*(char**)&self->_handler;  // src: GUESS (medium)
+    RaceSexMenu* owner = (RaceSexMenu*)*(char**)&self->_handler;  // src: GUESS (medium)
     // forward the value only when the index is in range and the mode equals 2
     if (owner && self->_numArgs == 2 &&
         (unsigned int)(long long)*(double*)((char*)self->_args + 0x28) <
@@ -2649,13 +2554,13 @@ long long RaceSexMenu::ChangeDoubleMorph() {
     long long entryBase;  // src: GUESS (low)
     if (menu && self->_numArgs == 2) {
         unsigned tableIdx = menu->sex;  // src: GUESS (low)
-        unsigned entryIdx = menu->raceIndex;  // src: GUESS (low)
+        unsigned entryIdx = (*(uint64_t*)&menu->raceIndex);  // src: GUESS (low)
         Struct_140969c10_req* req = (Struct_140969c10_req*)*(char**)&self->_args;  // src: GUESS (low)
         unsigned idx = (unsigned)(long long)req->index;  // src: GUESS (medium)
-        if (idx < *(unsigned*)&ARRAY_ELEMENT(Struct_140969c10_unk00_el, (*(char**)&ARRAY_ELEMENT(Struct_140969c10_menu_a_e140, ((RaceSexMenu*)menu)->racesBySex, tableIdx)->sliderGroups), entryIdx)->optionCount) {
+        if (idx < *&ARRAY_ELEMENT(Struct_140969c10_unk00_el, (*(char**)&ARRAY_ELEMENT(Struct_140969c10_menu_a_e140, ((RaceSexMenu*)menu)->racesBySex, tableIdx)->sliderGroups), entryIdx)->optionCount) {
             RaceSexMenu_SetOptionSliderValue(menu, req->sliderValue, idx);
             tableIdx = menu->sex;
-            entryIdx = menu->raceIndex;
+            entryIdx = (*(uint64_t*)&menu->raceIndex);
         }
         entryBase = *(long long*)&ARRAY_ELEMENT(Struct_140969c10_menu_a_e140, ((RaceSexMenu*)menu)->racesBySex, tableIdx)->sliderGroups;
         ARRAY_ELEMENT(Struct_140969c10_entryBase_el, entryBase, entryIdx)->isDirty = 1;
@@ -2668,7 +2573,7 @@ long long RaceSexMenu::ChangeDoubleMorph() {
 void RaceSexMenu::ChangeHeadPart() {
     SKD_FN(140969ca0);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
-    Struct_140969ca0_owner* owner = (Struct_140969ca0_owner*)*(char**)&self->_handler;  // src: GUESS (medium)
+    RaceSexMenu* owner = (RaceSexMenu*)*(char**)&self->_handler;  // src: GUESS (medium)
     if (owner && self->_numArgs > 1u) {
         Struct_140969ca0_slotEntry* slotEntry = (Struct_140969ca0_slotEntry*)*(char**)&self->_args;  // src: GUESS (low)
         unsigned int index = slotEntry->index;  // src: GUESS (low)
@@ -2695,18 +2600,18 @@ void RaceSexMenu::ChangeHairColorPreset() {
     if (owner && self->_numArgs == 2) {
         Struct_14096a120_eventArgs* eventArgs = (Struct_14096a120_eventArgs*)*(char**)&self->_args;  // src: GUESS (medium)
         uint32_t outerIdx = owner->sex;  // src: GUESS (low)
-        uint32_t innerIdx = owner->raceIndex;  // src: GUESS (low)
+        uint32_t innerIdx = (*(uint64_t*)&owner->raceIndex);  // src: GUESS (low)
         uint32_t subIndex = (uint32_t)(int64_t)eventArgs->subIndex;  // src: GUESS (low)
         uint32_t index = (uint32_t)(int64_t)eventArgs->index;  // src: GUESS (low)
-        char* sliderGroups = *(char**)&((Struct_14096a120_owner_a*)owner)->racesBySex[outerIdx].unk00;  // src: GUESS (low)
+        char* sliderGroups = *(char**)&((Struct_14096a120_owner_a_e140*)owner->racesBySex)[outerIdx].unk00;  // src: GUESS (low)
         char* entry = ((Struct_14096a120_sliderGroups_el*)sliderGroups)[innerIdx].sliders;  // src: GUESS (low)
         // Only invoke the update when the stored float differs from the incoming value
         if ((float)(uint64_t)index != ((Struct_14096a120_entry_el*)entry)[subIndex].sliderValue) {
             sub_14096ca90(owner, index, subIndex);
             outerIdx = owner->sex;
-            innerIdx = owner->raceIndex;
+            innerIdx = (*(uint64_t*)&owner->raceIndex);
         }
-        char* sliderGroupsRefresh = *(char**)&((Struct_14096a120_owner_a*)owner)->racesBySex[outerIdx].unk00;  // src: GUESS (low)
+        char* sliderGroupsRefresh = *(char**)&((Struct_14096a120_owner_a_e140*)owner->racesBySex)[outerIdx].unk00;  // src: GUESS (low)
         // Mark the entry dirty so the menu redraws it
         ((Struct_14096a120_sliderGroupsRefresh_el*)sliderGroupsRefresh)[innerIdx].isDirty = 1;
     }
@@ -2718,13 +2623,13 @@ void RaceSexMenu::ChangeMask() {
     SKD_FN(14096a320);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
     FxDelegateArgs* base = self;  // src: GUESS (low) byte view of the object
-    Struct_14096a320_child* child = (Struct_14096a320_child*)base->_handler;  // src: GUESS (medium) offset 0x18 is the child pointer
+    RaceSexMenu* child = (RaceSexMenu*)base->_handler;  // src: GUESS (medium) offset 0x18 is the child pointer
     if (child) {
         if (base->_numArgs == 2) {
             Struct_14096a320_data* data = (Struct_14096a320_data*)base->_args;  // src: GUESS (low)
             float x = data->presetValue;  // src: GUESS (medium)
             int y = (int)(long long)data->sliderIndex;  // src: GUESS (medium)
-            RaceSexMenu_SetSliderValue((RaceSexMenu*)child, x, y);  // RaceSexMenu::ChangePreset on the child
+            RaceSexMenu_SetSliderValue(child, x, y);  // RaceSexMenu::ChangePreset on the child
             RaceSexMenu_OnTintingDataChanged(child);  // RaceSexMenu::RefreshPlayerFaceTintTexture on the child
             unsigned long long idx198 = child->sex;  // src: GUESS (low)
             char* table = *(char**)((char*)child + idx198 * 3 * 8 + 0x140);  // src: GUESS (low)
@@ -2745,8 +2650,8 @@ void RaceSexMenu::ChangeMaskColor() {
         obj->SetEntryValue((long long)info->color, (long long)info->maskIndex);
         ((long long (*)(void* self /* src: GUESS (medium) */))RaceSexMenu_OnTintingDataChanged)(obj);
         unsigned long long index1 = obj->sex;  // src: GUESS (low)
-        char* record = ((char**)((RaceSexMenu*)obj)->racesBySex)[(index1 * 3)];  // src: GUESS (low)
-        unsigned long long index2 = (*(unsigned*)&obj->raceIndex);  // src: GUESS (low)
+        char* record = ((char**)obj->racesBySex)[(index1 * 3)];  // src: GUESS (low)
+        unsigned long long index2 = (obj->raceIndex);  // src: GUESS (low)
         record[(index2 * 5) * 8 + 0x21] = 1;
     }
 }
@@ -2756,7 +2661,7 @@ void RaceSexMenu::ChangeMaskColor() {
 void RaceSexMenu::ConfirmDone() {
     SKD_FN(14096a420);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
-    Opaque_14096a420_target* target = (Opaque_14096a420_target*)(*(void**)&self->_handler);  // src: GUESS (medium) (object handed to callback)
+    FxDelegateHandler* target = self->_handler;  // src: GUESS (medium) (object handed to callback)
     if (!target)
         return;
     if ((unsigned char)((char*)ControlMap_pInstance)[0x128] > 0)
@@ -2783,17 +2688,17 @@ void RaceSexMenu::ConfirmDone() {
 // sub_14096c230: resolve per-entry pointer/index record in a1 table, update float slot, store result pointers.
 long long RaceSexMenu::ApplyHeadPartSelection(unsigned int index /* src: GUESS (medium) */, unsigned int entryIndex /* src: GUESS (medium) */, u64* outValue /* src: GUESS (low) */, s64* outPtr /* src: GUESS (low) */) {
     SKD_FN(14096c230);
-    Struct_14096c230_self* self /* src: GUESS (medium) */ = (Struct_14096c230_self*)this;
+    RaceSexMenu* self /* src: GUESS (medium) */ = this;
     size_t entryOffset = (size_t)entryIndex * 0x138;  // src: GUESS (medium)
-    char* entries = ((Struct_14096c230_unk00_el*)(*(char**)&((Struct_14096c230_self_a*)self)->racesBySex[self->sex].unk00))[self->raceIndex].sliders;  // src: GUESS (low)
+    char* entries = ((Struct_14096c230_unk00_el*)(*(char**)&((Struct_14096c230_self_a_e140*)self->racesBySex)[self->sex].unk00))[self->raceIndex].sliders;  // src: GUESS (low)
     unsigned int slotIndex = ((Struct_14096c230_entries*)((char*)entries + entryOffset))->partType;  // src: GUESS (medium)
-    if (index < ((Struct_14096c230_self_a*)self)->headPartsByType[slotIndex].unk10) {
+    if (index < ((Struct_14096c230_self_a_e40*)self->headPartsByType)[slotIndex].unk10) {
         unsigned bits = 0x7F7FFFFF;  // src: GUESS (high) // float max, used as "no value" sentinel
         float maxFloat = *(float*)&bits;  // src: GUESS (high)
         float rawIndex = ((Struct_14096c230_entries*)((char*)entries + entryOffset))->unk130;  // src: GUESS (medium)
         if (rawIndex != maxFloat)
-            *outValue = ((unsigned long long*)(*(char**)&((Struct_14096c230_self_a*)self)->headPartsByType[slotIndex].unk00))[(unsigned int)rawIndex];
-        long long entryPtr = ((long long*)(*(char**)&((Struct_14096c230_self_a*)self)->headPartsByType[slotIndex].unk00))[index];  // src: GUESS (medium)
+            *outValue = ((unsigned long long*)(*(char**)&((Struct_14096c230_self_a_e40*)self->headPartsByType)[slotIndex].unk00))[(unsigned int)rawIndex];
+        long long entryPtr = ((long long*)(*(char**)&((Struct_14096c230_self_a_e40*)self->headPartsByType)[slotIndex].unk00))[index];  // src: GUESS (medium)
         *outPtr = entryPtr;
         TESNPC* helper = (TESNPC*)((TESActorBase * (*)(Actor * a)) Actor_GetActorBase)((Actor*)g_pPlayer);  // src: GUESS (low)
         if (entryPtr)
@@ -2801,7 +2706,7 @@ long long RaceSexMenu::ApplyHeadPartSelection(unsigned int index /* src: GUESS (
         else
             sub_1403c5eb0(helper, slotIndex);  // TESNPC::RebuildNodeListExcludingMatch
     }
-    long long resultPtr = *(long long*)&((Struct_14096c230_self_a*)self)->racesBySex[self->sex].unk00;  // src: GUESS (low)
+    long long resultPtr = *(long long*)&((Struct_14096c230_self_a_e140*)self->racesBySex)[self->sex].unk00;  // src: GUESS (low)
     ((Struct_14096c230_unk08*)((char*)(((Struct_14096c230_resultPtr_el*)resultPtr)[self->raceIndex].sliders) + entryOffset))->unk130 = (float)(int)index;
     return resultPtr;  // src: GUESS (low)
 }

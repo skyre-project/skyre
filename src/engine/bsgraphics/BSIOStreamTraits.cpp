@@ -9,28 +9,6 @@
 #include "skd_ints.h"
 #include "types/_nested.h"
 namespace {
-// Struct_140fe45a0_held: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fe45a0_held {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned char flags;  // 10  src: GUESS (medium)
-    unsigned char _pad_11[0x7];
-};
-static_assert(sizeof(Struct_140fe45a0_held) == 0x18, "Struct_140fe45a0_held layout");
-}
-namespace {
-}
-namespace {
-}
-namespace {
-// Struct_140fe4660_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fe4660_self {
-    unsigned char _pad_0[0x8];
-    unsigned char valid[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSIOStreamTraits)
-};
-static_assert(sizeof(Struct_140fe4660_self) == 0x10, "Struct_140fe4660_self layout");
-}
-namespace {
 // Struct_140fe4660_wrapped: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe4660_wrapped {
     void* unk00;  // 00
@@ -39,14 +17,6 @@ static_assert(sizeof(Struct_140fe4660_wrapped) == 0x8, "Struct_140fe4660_wrapped
 }
 // Opaque_140fe4660_p3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fe4660_p3;
-namespace {
-// Struct_140fe4d30_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fe4d30_holder {
-    unsigned char _pad_0[0x10];
-    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fe4d30_holder) == 0x18, "Struct_140fe4d30_holder layout");
-}
 namespace {
 // Struct_140fe4d30_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe4d30_object {
@@ -64,8 +34,8 @@ unsigned int BSIOStreamTraits::Read(void* name /* src: GUESS (low) */, unsigned 
     SKD_FN(140fe45a0);
     BSIOStreamTraits* self /* src: GUESS (medium) */ = this;
     void* handle = 0;  // src: GUESS (medium) (returned as the result)
-    Struct_140fe45a0_held* held = (Struct_140fe45a0_held*)self->stream;  // src: GUESS (medium) (object whose vtable does the lookup)
-    if (held != 0 && (held->flags & 1) == 0) {
+    BSResource__Stream* held = self->stream;  // src: GUESS (medium) (object whose vtable does the lookup)
+    if (held != 0 && ((*(unsigned char*)&held->flags) & 1) == 0) {
         int result = ((int (*)(void*, void*, unsigned long long, void**))(*(const BSResource__Stream_vtbl**)held)->DoRead)(held, name, id, &handle);  // src: GUESS (low) (vtable slot 6 returns 0 on success)
         if (result == 0 && handle != 0) {
             self->valid = 1;
@@ -108,11 +78,11 @@ unsigned long long BSIOStreamTraits::Seek(int idx /* src: GUESS (low) index forw
         int hr = ((int (*)(void*, long long, void*, void*))(*(const BSResource__Stream_vtbl**)wrapped)->DoSeek)(wrapped, idx, seekInfo, &outValue);  // src: GUESS (medium) status code from vfn 0x40
         result = (unsigned long long)outValue;
         if (hr == 0) {
-            *((unsigned char*)((Struct_140fe4660_self*)self)->valid) = 1;  // flag at +8 marks success
+            *((unsigned char*)&((BSIOStreamTraits*)self)->valid) = 1;  // flag at +8 marks success
             return (unsigned)(unsigned long long)outValue;
         }
     }
-    *((unsigned char*)((Struct_140fe4660_self*)self)->valid) = 0;
+    *((unsigned char*)&((BSIOStreamTraits*)self)->valid) = 0;
     return result;
 }
 
@@ -125,7 +95,7 @@ long long BSIOStreamTraits::Destruct_140fe4d30() {
     int oldValue;  // src: GUESS (medium)
     int newValue;  // src: GUESS (medium)
     // Lock the holder's embedded lock (at +0x10) before touching the count.
-    BSFixedString_Release(((Struct_140fe4d30_holder*)holder)->name);
+    BSFixedString_Release(&((BSIOStreamTraits*)holder)->unk10);
     object = (Struct_140fe4d30_object*)*holder;
     observed = 0;
     if (object) {

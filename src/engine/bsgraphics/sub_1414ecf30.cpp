@@ -2,6 +2,7 @@
 // sub_1414ecf30 -- recursive scene walk: for the first object whose slot +0x38 reports a payload with a matching
 // type (slot +0x10 == 0x1433d49d8), copy a 12-byte value into its record; stops early once a child returns 1.
 #include "global_names.h"  // global names
+#include "types/BSLightingShaderProperty.h"
 
 namespace {
 // Struct_1414ecf30_pv: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,17 +33,6 @@ struct Struct_1414ecf30_childNode {
 static_assert(sizeof(Struct_1414ecf30_childNode) == 0x128, "Struct_1414ecf30_childNode layout");
 }
 
-namespace {
-// Struct_1414ecf30_payload: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414ecf30_payload {
-    long long unk00;  // 00
-    unsigned char _pad_8[0x30];
-    unsigned int flags;  // 38  src: GUESS (low) (field of BSLightingShaderProperty)
-    unsigned char _pad_3C[0xB4];
-    long long emissiveColor;  // F0  src: GUESS (low) (field of BSLightingShaderProperty)
-};
-static_assert(sizeof(Struct_1414ecf30_payload) == 0xF8, "Struct_1414ecf30_payload layout");
-}
 extern "C" char DAT_1433d49d8[];
 #define VCALL(o, off) ((*(void* (**)(void*))(*(long long*)(o) + (off)))(o))
 namespace {
@@ -55,8 +45,8 @@ extern "C" unsigned long long sub_1414ecf30(long long* o /* src: GUESS (medium) 
     if (o != 0) {
         Struct_1414ecf30_payloadNode* payloadNode = (Struct_1414ecf30_payloadNode*)VCALL(o, 0x38);  // src: GUESS (medium) node returned by slot +0x38
         if (payloadNode != 0) {
-            Struct_1414ecf30_payload* payload = (Struct_1414ecf30_payload*)payloadNode->shaderProperty;  // src: GUESS (medium) payload object at +0x128
-            if (payload != 0 && (payload->flags & 0x20000000) != 0 && VCALL(payload, 0x10) == (void*)BSLightingShaderProperty_ms_RTTI) {
+            BSLightingShaderProperty* payload = (BSLightingShaderProperty*)payloadNode->shaderProperty;  // src: GUESS (medium) payload object at +0x128
+            if (payload != 0 && ((*(unsigned int*)&payload->flags) & 0x20000000) != 0 && VCALL(payload, 0x10) == (void*)BSLightingShaderProperty_ms_RTTI) {
                 V3* value = (V3*)pv->unk00;  // src: GUESS (low) value to copy
                 V3* record = (V3*)payload->emissiveColor;  // src: GUESS (low) destination record
                 *record = *value;

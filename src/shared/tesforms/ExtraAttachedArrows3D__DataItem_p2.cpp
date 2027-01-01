@@ -112,7 +112,7 @@ void ExtraAttachedArrows3D__DataItem::FinishLoadGame(NiNode* manager /* src: GUE
     if (oldRef != newRef) {
         if (newRef != 0)
             _InterlockedExchangeAdd((long*)(newRef + 1), 1);
-        self->arrow3D = newRef;
+        self->arrow3D = (NiAVObject*)newRef;
         if (oldRef != 0) {
             long prevCount = _InterlockedExchangeAdd((long*)(oldRef + 1), -1);  // src: GUESS (high) (refcount decrement)
             if ((int)prevCount == 1)

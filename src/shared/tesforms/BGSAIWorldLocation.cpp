@@ -1,19 +1,11 @@
 // BGSAIWorldLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAIWorldLocation.h
 #include "types/TESWorldSpace.h"
+#include "types/TESObjectCELL.h"
 #include "types/BGSAIWorldLocation.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "types/TESObjectREFR.h"
-
-namespace {
-// Struct_140447a40_first: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140447a40_first {
-    unsigned char _pad_0[0x40];
-    signed char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_140447a40_first) == 0x41, "Struct_140447a40_first layout");
-}
 
 struct TESObjectREFR;
 struct TESWorldSpace;
@@ -26,13 +18,13 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 bool BGSAIWorldLocation::IsInSameSpaceAs(void** apThatRef /* name src: FO4_PDB */) {
     SKD_FN(140447a40);
     // vf8 result is accepted only if its flag byte at 0x40 has bit 0 set
-    Struct_140447a40_first* first = (Struct_140447a40_first*)((void* (*)(void*))(*(const BGSAIWorldLocation_vtbl**)(this))->GetParentCell)(this);  // src: GUESS (medium)
+    TESObjectCELL* first = (TESObjectCELL*)((void* (*)(void*))(*(const BGSAIWorldLocation_vtbl**)(this))->GetParentCell)(this);  // src: GUESS (medium)
     if (first) {
-        if (!(first->cellFlags & 1)) first = 0;
+        if (!((*(signed char*)&first->cellFlags) & 1)) first = 0;
     }
-    Struct_140447a40_first* second = (Struct_140447a40_first*)*(void**)&((TESObjectREFR*)apThatRef)->parentCell;  // src: GUESS (medium)
+    TESObjectCELL* second = ((TESObjectREFR*)apThatRef)->parentCell;  // src: GUESS (medium)
     if (second) {
-        if (second->cellFlags & 1) return (char*)second == (char*)first;
+        if ((*(signed char*)&second->cellFlags) & 1) return (char*)second == (char*)first;
         second = 0;
     }
     if (!first) {

@@ -46,14 +46,6 @@ extern "C" void* BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" FixedStrings* FixedStrings_GetSingleton();  // 1401544f0
 extern "C" void sub_1406ffeb0(AIProcess*, int, unsigned short);
 namespace {
-// Struct_14067ea40_baseRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14067ea40_baseRef {
-    unsigned char _pad_0[0x230];
-    void* crimeFaction;  // 230  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14067ea40_baseRef) == 0x238, "Struct_14067ea40_baseRef layout");
-}
-namespace {
 // Struct_14067ea40_extraData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14067ea40_extraData {
     unsigned char _pad_0[0x28];
@@ -259,18 +251,6 @@ struct Ref {
     }
 };
 }
-namespace {
-// Struct_14068c020_process: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14068c020_process {
-    unsigned char _pad_0[0x10];
-    float unk10;  // 10
-    unsigned char _pad_14[0x18];
-    unsigned int unk2C;  // 2C
-    unsigned char _pad_30[0x20];
-    void* cached;  // 50  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14068c020_process) == 0x58, "Struct_14068c020_process layout");
-}
 extern "C" float Actor_CalculateCachedDPS(Actor* self);  // 1406cc570
 extern "C" void AIProcess_ClearActionHeadtrackTarget(char* a, bool b);  // 1406fe7a0
 extern "C" void sub_140755980(void* a);
@@ -287,14 +267,6 @@ extern "C" bool sub_1403a7630(BGSScene* self, TESObjectREFR* unused, unsigned bi
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" void* DAT_1420af860;
-namespace {
-// Struct_14069d340_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14069d340_self_2 {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14069d340_self_2) == 0x78, "Struct_14069d340_self_2 layout");
-}
 namespace {
 // Struct_14069d340_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069d340_unk00 {
@@ -342,7 +314,7 @@ TESFaction* Actor::GetCrimeTrackingFaction() {
         Struct_14067ea40_extraData* extraData = (Struct_14067ea40_extraData*)ExtraDataList_GetFactionChangesExtra(&self->extraList);  // src: GUESS (low) extra-data record from extraList
         if (!extraData || ((faction = (TESFaction*)extraData->faction) == 0 && extraData->hasOverride == 0)) {
             // no usable entry: fall back to the base reference's owner faction
-            Struct_14067ea40_baseRef* baseRef = (Struct_14067ea40_baseRef*)self->data.objectReference;  // src: GUESS (medium) base reference
+            TESNPC* baseRef = (TESNPC*)self->data.objectReference;  // src: GUESS (medium) base reference
             if (baseRef) return (TESFaction*)(baseRef->crimeFaction);
         }
     }
@@ -828,9 +800,9 @@ struct CachedDPSView {
 // body: MUDCRAB (skyrim_shared/actors/Character_68c020.cpp)
 float Actor::GetCachedDPS() {
     SKD_FN(14068c020);
-    Struct_14068c020_process* process = (Struct_14068c020_process*)this->currentProcess;  // src: GUESS (medium)
+    AIProcess* process = this->currentProcess;  // src: GUESS (medium)
     if (process) {
-        CachedDPSView* cached = (CachedDPSView*)process->cached;
+        CachedDPSView* cached = (CachedDPSView*)process->cachedValues;
         if (cached && !cached->IsDPSStale()) return cached->dps;
     }
     return Actor_CalculateCachedDPS(this);
@@ -931,7 +903,7 @@ long long Actor::RemoveEnemyFlagFromAllFactions() {
     SKD_FN(14069d340);
     Actor* self /* src: GUESS (medium) */ = this;
     // Walk the pending list at +0x70 and notify each entry's object.
-    clib::BSSimpleList<void*>* node = ExtraDataList_GetPlayerCrimeList(((Struct_14069d340_self_2*)self)->extraList);  // src: GUESS (medium) list head at +0x70
+    clib::BSSimpleList<void*>* node = ExtraDataList_GetPlayerCrimeList(&self->extraList);  // src: GUESS (medium) list head at +0x70
     while (node) {
         if (!node->item) break;
         TESFaction* obj = (TESFaction*)((Struct_14069d340_unk00*)node->item)->faction;  // src: GUESS (medium) node payload object

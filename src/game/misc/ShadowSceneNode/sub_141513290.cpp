@@ -3,6 +3,7 @@
 // sub_141513290: updates scene/portal visibility and cell attachments for an object
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/NiNode.h"
 #include "ref_release.h"
 #include "types/BSPortalSharedNode.h"
 #include "types/BSMultiBoundNode.h"
@@ -41,18 +42,6 @@ struct Struct_141513290_data {
 };
 static_assert(sizeof(Struct_141513290_data) == 0x38, "Struct_141513290_data layout");
 }
-
-// Opaque_141513290_v105: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141513290_v105;
-
-// Opaque_141513290_v111: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141513290_v111;
-
-// Opaque_141513290_v113: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141513290_v113;
-
-// Opaque_141513290_v97: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141513290_v97;
 
 namespace {
 // Struct_141513290_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -397,7 +386,7 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
                 if (self_->children.freeIdx > 6u) {
                     char* unk30 = ((Struct_141513290_data*)self_->children.data)->portalRootNode;
                     if (unk30) {
-                        Opaque_141513290_v97* sceneRoot = (Opaque_141513290_v97*)(long long*)((NiObject*)unk30)->AsNode();
+                        NiNode* sceneRoot = ((NiObject*)unk30)->AsNode();
                         if (sceneRoot)
                             BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), (long long*)sceneRoot, parabolicCullingProcess, updateFlag);
                     }
@@ -431,16 +420,16 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
             }
             if (scene == (char*)g_pMainShadowSceneNode) {
                 char* unk18;
-                Opaque_141513290_v111* rootNode;
+                NiNode* rootNode;
                 if (self_->children.freeIdx > 3u && (unk18 = ((Struct_141513290_data*)self_->children.data)->sceneRootNode) != nullptr)
-                    rootNode = (Opaque_141513290_v111*)(long long*)((NiObject*)unk18)->AsNode();
+                    rootNode = ((NiObject*)unk18)->AsNode();
                 else
                     rootNode = nullptr;
                 BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), (long long*)rootNode, nullptr, updateFlag);
                 if (self_->children.freeIdx > 6u) {
                     char* unk30 = ((Struct_141513290_data*)self_->children.data)->portalRootNode;
                     if (unk30) {
-                        Opaque_141513290_v113* portalRoot = (Opaque_141513290_v113*)(long long*)((NiObject*)unk30)->AsNode();
+                        NiNode* portalRoot = ((NiObject*)unk30)->AsNode();
                         if (portalRoot)
                             BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), (long long*)portalRoot, nullptr, updateFlag);
                     }
@@ -449,7 +438,7 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
                 for (unsigned index = 0; index < self_->children.freeIdx; ++index) {
                     char* childEntry = ((char**)self_->children.data)[index];
                     if (childEntry) {
-                        Opaque_141513290_v105* childNode = (Opaque_141513290_v105*)(long long*)((NiObject*)childEntry)->AsNode();
+                        NiNode* childNode = ((NiObject*)childEntry)->AsNode();
                         if (childNode)
                             BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), (long long*)childNode, nullptr, updateFlag);
                     }

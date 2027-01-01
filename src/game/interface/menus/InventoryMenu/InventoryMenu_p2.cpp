@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with InventoryMenu.cpp.
 #include "mem_context.h"
 #include "types/GFxMovieView.h"
+#include "types/BSUIMessageData.h"
 #include "types/ExtraDataList.h"
 #include "types/TESBoundObject.h"
 #include "types/UserEvents.h"
@@ -23,24 +24,6 @@
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
-
-namespace {
-// Struct_140942b80_v35_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140942b80_v35_2 {
-    unsigned char _pad_0[0x18];
-    unsigned char eventArgument[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140942b80_v35_2) == 0x20, "Struct_140942b80_v35_2 layout");
-}
-
-namespace {
-// Struct_140942b80_v18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140942b80_v18 {
-    unsigned char _pad_0[0x18];
-    void* userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140942b80_v18) == 0x20, "Struct_140942b80_v18 layout");
-}
 
 namespace {
 // Struct_140942b80_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -360,10 +343,10 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
     case 7: {  // retail jump table 0x1409437d0: entry 7 -> +0x3a3 (6 = Scaleform event -> default)
         if (this->isClosing)
             break;
-        Struct_140942b80_v18* eventInfo = (Struct_140942b80_v18*)*(char**)&msg->data;
+        BSUIMessageData* eventInfo = (BSUIMessageData*)*(char**)&msg->data;
         if (!eventInfo)
             break;
-        Opaque_140942b80_v19* eventId = (Opaque_140942b80_v19*)eventInfo->userEvent;
+        Opaque_140942b80_v19* eventId = (Opaque_140942b80_v19*)eventInfo->fixedStr.data;
         UserEvents* uis = g_pUserEvents;
         Inventory3DManager* cam = g_pInventory3DManager;
         if (eventId == (void*)uis->itemZoom.data ||
@@ -374,7 +357,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             }
             uis = g_pUserEvents;
         }
-        Opaque_140942b80_v19* eventKey = (Opaque_140942b80_v19*)eventInfo->userEvent;
+        Opaque_140942b80_v19* eventKey = (Opaque_140942b80_v19*)eventInfo->fixedStr.data;
         if (eventKey == (void*)uis->leftEquip.data) {
             uint64_t bits;
             double d = kDouble_1;
@@ -538,7 +521,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         unsigned char isHandled = 1;
         if (userEventIndex != kDouble_Neg1) {
             isHandled = ItemMenu_InvokeSelectCategory(&this->root, userEventIndex - kDouble_10);
-            Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->eventArgument, isHandled);
+            Menu_SendUserEvent(&((BSUIMessageData*)uiMessageInfo)->fixedStr, isHandled);
             break;
         }
         Opaque_140942b80_v38* eventName = (Opaque_140942b80_v38*)uiMessageInfo->eventName;
@@ -551,7 +534,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             kev.e = 0;
             void* m = this->uiMovie;
             ((void (*)(void*, KeyEventStruct*))(*(const GFxMovieView_vtbl**)m)->HandleEvent)(m, &kev);
-            Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->eventArgument, isHandled);
+            Menu_SendUserEvent(&((BSUIMessageData*)uiMessageInfo)->fixedStr, isHandled);
             break;
         }
         if (eventName == g_strSortABC_4) {
@@ -564,7 +547,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             this->sortMode = ((int)this->sortMode != 6) + 5;
             this->RefreshItemList();
         }
-        Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->eventArgument, isHandled);
+        Menu_SendUserEvent(&((BSUIMessageData*)uiMessageInfo)->fixedStr, isHandled);
         break;
     }
     default: {

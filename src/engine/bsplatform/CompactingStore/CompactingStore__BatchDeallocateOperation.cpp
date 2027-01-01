@@ -1,18 +1,10 @@
 // CompactingStore__BatchDeallocateOperation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CompactingStore__BatchDeallocateOperation.h
 #include "types/CompactingStore__BatchDeallocateOperation.h"
+#include "types/CompactingStore__Store.h"
 #include <windows.h>
 #include "types/CompactingStore__BatchDeallocateOperation.h"
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);
-namespace {
-// Struct_140ce72b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ce72b0_owner {
-    unsigned char _pad_0[0x298];
-    unsigned int batchDeallocateTlsSlot;  // 298  // src: FO4_PDB (confidence: medium) (CompactingStore::Store::uiBatchDeallocateTlsSlot)
-    unsigned char _pad_29C[0x4];
-};
-static_assert(sizeof(Struct_140ce72b0_owner) == 0x2A0, "Struct_140ce72b0_owner layout");
-}
 extern "C" void sub_140ce7470(void* pool /* src: GUESS (low) */, unsigned char release /* src: GUESS (low) */);
 extern "C" void ScrapHeapAllocator_Dtor(void* self) throw(...);
 extern "C" void CompactingStore_Store_ProcessBatchDeallocate(void* owner /* src: GUESS (low) */, void* store /* src: GUESS (low) */);
@@ -56,7 +48,7 @@ void* CompactingStore__BatchDeallocateOperation::BatchDeallocateOperation() {
 namespace {
 // the owner's TLS slot is cleared when this scope ends, after the batch has been handed back
 struct OwnerTlsRelease_140ce72b0 {
-    Struct_140ce72b0_owner* owner;
+    CompactingStore__Store* owner;
     ~OwnerTlsRelease_140ce72b0() { TlsSetValue(owner->batchDeallocateTlsSlot, nullptr); }
 };
 // base-class part of the teardown, run second: reset the chunk pool
@@ -80,7 +72,7 @@ void CompactingStore__BatchDeallocateOperation::Destruct_140ce72b0() noexcept {
     // destroyed last: the scrap heap allocator; destroyed second: the chunk pool reset
     BatchScrapHeap_140ce72b0 scrapHeap{self};
     BatchChunksReset_140ce72b0 chunks{self};
-    Struct_140ce72b0_owner* owner = (Struct_140ce72b0_owner*)self->store;  // src: GUESS (medium)
+    CompactingStore__Store* owner = (CompactingStore__Store*)self->store;  // src: GUESS (medium)
     if (owner) {
         // the owner's TLS slot is cleared when this block ends, after the batch has been handed back
         OwnerTlsRelease_140ce72b0 release{owner};

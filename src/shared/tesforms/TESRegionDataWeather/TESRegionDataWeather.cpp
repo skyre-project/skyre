@@ -12,14 +12,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140253d20_apRegionData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140253d20_apRegionData {
-    unsigned char _pad_0[0x10];
-    unsigned char weatherTypes[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRegionDataWeather)
-};
-static_assert(sizeof(Struct_140253d20_apRegionData) == 0x18, "Struct_140253d20_apRegionData layout");
-}
 extern "C" void TESRegionData_ctor_4fe70(void*);  // 14024fe70
 extern "C" TESRegionDataWeather* TESWeatherList_ctor(TESRegionDataWeather* self);  // 14030a150
 extern "C" char DAT_141809ea0[];
@@ -152,7 +144,7 @@ void TESRegionDataWeather::BlendInto(TESRegionData* apRegionData /* name src: FO
             ((unsigned char*)&this->dataHeader)[0] = ((unsigned char*)&apRegionData->dataHeader)[0];
         LABEL_6:
             TESRegionData_SetPriority(this, (unsigned char)((unsigned char*)&apRegionData->dataHeader)[2]);
-            TESWeatherList_CopyComponent((TESRegionDataWeather*)&this->weatherTypes, (Struct_14030a1c0*)((Struct_140253d20_apRegionData*)apRegionData)->weatherTypes, false);
+            TESWeatherList_CopyComponent((TESRegionDataWeather*)&this->weatherTypes, (Struct_14030a1c0*)&((TESRegionDataWeather*)apRegionData)->weatherTypes, false);
             return;
         }
         if (!((unsigned char*)&apRegionData->dataHeader)[1]) {
@@ -165,9 +157,9 @@ void TESRegionDataWeather::BlendInto(TESRegionData* apRegionData /* name src: FO
             } else if (srcFlag) {
                 ((unsigned char*)&this->dataHeader)[0] = srcFlag;
                 TESRegionData_SetPriority(this, (unsigned char)((unsigned char*)&apRegionData->dataHeader)[2]);
-                TESWeatherList_CopyComponent((TESRegionDataWeather*)&this->weatherTypes, (Struct_14030a1c0*)((Struct_140253d20_apRegionData*)apRegionData)->weatherTypes, false);
+                TESWeatherList_CopyComponent((TESRegionDataWeather*)&this->weatherTypes, (Struct_14030a1c0*)&((TESRegionDataWeather*)apRegionData)->weatherTypes, false);
             } else {
-                TESWeatherList_CopyComponent((TESRegionDataWeather*)&this->weatherTypes, (Struct_14030a1c0*)((Struct_140253d20_apRegionData*)apRegionData)->weatherTypes, true);
+                TESWeatherList_CopyComponent((TESRegionDataWeather*)&this->weatherTypes, (Struct_14030a1c0*)&((TESRegionDataWeather*)apRegionData)->weatherTypes, true);
                 int srcLevel /* src: GUESS (low) */ = (unsigned char)((unsigned char*)&apRegionData->dataHeader)[2];
                 int selfLevel /* src: GUESS (low) */ = (unsigned char)((unsigned char*)&this->dataHeader)[2];
                 float blend /* src: GUESS (low) */ = srcLevel * (100 - selfLevel);

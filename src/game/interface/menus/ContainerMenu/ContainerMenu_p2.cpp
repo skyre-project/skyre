@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ContainerMenu.cpp.
 #include "mem_context.h"
 #include "types/GFxMovieView.h"
+#include "types/ActorValueOwner.h"
 #include "types/MagicCaster.h"
 #include "types/AlchemyItem.h"
 #include "types/TESObjectREFR.h"
@@ -81,41 +82,11 @@ struct Struct_14090ff70_v30 {
 static_assert(sizeof(Struct_14090ff70_v30) == 0x1B, "Struct_14090ff70_v30 layout");
 }
 
-namespace {
-// Struct_14090ff70_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14090ff70_v20 {
-    unsigned char _pad_0[0x18];
-    unsigned long long userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14090ff70_v20) == 0x20, "Struct_14090ff70_v20 layout");
-}
-
-namespace {
-// Struct_14090ff70_v4: the part of an object this function uses; src: SHAPE (a view, used as BSUIMessageData by the code it comes from or goes to, field names from there)
-struct Struct_14090ff70_v4 {
-    unsigned char _pad_0[0x10];
-    unsigned long long str;  // 10
-};
-static_assert(sizeof(Struct_14090ff70_v4) == 0x18, "Struct_14090ff70_v4 layout");
-}
-
 // Opaque_14090ff70_o: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14090ff70_o;
 
 // Opaque_14090ff70_v45: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14090ff70_v45;
-
-namespace {
-// Struct_14090ff70_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14090ff70_v11 {
-    void* items;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    int itemCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14090ff70_v11) == 0x18, "Struct_14090ff70_v11 layout");
-}
 
 namespace {
 // Struct_14090ff70_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -421,14 +392,6 @@ struct ContainerMenuObj : MenuMid {
 
 }
 namespace {
-// Struct_140911310_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140911310_actor {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140911310_actor) == 0xC0, "Struct_140911310_actor layout");
-}
-namespace {
 // Struct_140911310_itemCardCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140911310_itemCardCtx {
     unsigned char _pad_0[0x48];
@@ -538,14 +501,6 @@ struct ContainerMenuItemEntry;
 struct InventoryEntryData;
 struct ItemList;
 struct TESForm;
-namespace {
-// Struct_140911810_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140911810_unk00 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
-};
-static_assert(sizeof(Struct_140911810_unk00) == 0x1B, "Struct_140911810_unk00 layout");
-}
 struct PlayerCharacter;
 struct Owner;
 extern "C" void ContainerMenu_DoItemEquip(ContainerMenu* self, void* a, void* b);  // 1409136a0
@@ -678,14 +633,6 @@ struct RefGuard_1409126e0 {
 
 }
 struct Inventory3DManager;
-namespace {
-// Struct_1409112b0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409112b0_owner {
-    unsigned char _pad_0[0x48];
-    void* itemList;  // 48  src: GUESS (low) (field of ContainerMenu)
-};
-static_assert(sizeof(Struct_1409112b0_owner) == 0x50, "Struct_1409112b0_owner layout");
-}
 extern "C" void Inventory3DManager_LoadInventoryItem_3ddd0(Inventory3DManager* p, InventoryEntryData* x);  // 14093ddd0
 // Opaque_140912a80_pPlayer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140912a80_pPlayer;
@@ -1026,9 +973,9 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         break;
     }
     case 7: {
-        Struct_14090ff70_v20* eventInfo = (Struct_14090ff70_v20*)*(char**)&msg->data;
+        BSUIMessageData* eventInfo = (BSUIMessageData*)*(char**)&msg->data;
         if (eventInfo) {
-            uint64_t eventId = eventInfo->userEvent;
+            uint64_t eventId = (unsigned long long)eventInfo->fixedStr.data;
             Inventory3DManager* mgr = g_pInventory3DManager;
             UserEvents* idata = (UserEvents*)g_pUserEvents;
             if (eventId == (uint64_t)idata->itemZoom.data ||
@@ -1044,7 +991,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 }
                 idata = (UserEvents*)g_pUserEvents;
             }
-            uint64_t eventKey = eventInfo->userEvent;
+            uint64_t eventKey = (unsigned long long)eventInfo->fixedStr.data;
             if (eventKey == (uint64_t)idata->leftEquip.data) {
                 FxArgs1 args;
                 args.vtbl = vtbl_14196f5d8;
@@ -1124,10 +1071,10 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
             break;
         }
         u64 updatedForm = unk18;
-        Struct_14090ff70_v11* unk60 = (Struct_14090ff70_v11*)&this->updatedObjects;
+        clib::BSTArray<void *>* unk60 = &this->updatedObjects;
         if (!BSTArray_BinarySearch_U64(unk60, &updatedForm)) {
             uint32_t innerIndex = 0xFFFFFFFF;
-            int itemCount = unk60->itemCount;
+            int itemCount = unk60->size;
             if (!itemCount) {
                 innerIndex = 0;
                 goto insert_item;
@@ -1137,7 +1084,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
             if (high >= 0) {
                 while (innerIndex == 0xFFFFFFFF) {
                     int mid = low + ((high - low) >> 1);
-                    uint64_t elem = ((uint64_t*)unk60->items)[mid];
+                    uint64_t elem = ((uint64_t*)unk60->data)[mid];
                     if (unk18 > elem) {
                         low = mid + 1;
                     } else if (unk18 >= elem) {
@@ -1160,8 +1107,8 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 void* allocFunctor[2];
                 allocFunctor[0] = vtbl_1417e16e8;
                 allocFunctor[1] = unk60;
-                if (BSTArrayBase_InsertUninitialized((unsigned*)&unk60->itemCount, allocFunctor, (char*)unk60->items, unk60->capacity, innerIndex, 8)) {
-                    ((uint64_t*)unk60->items)[innerIndex] = unk18;
+                if (BSTArrayBase_InsertUninitialized((unsigned*)&unk60->size, allocFunctor, (char*)unk60->data, unk60->capacity, innerIndex, 8)) {
+                    ((uint64_t*)unk60->data)[innerIndex] = unk18;
                 }
             }
         }
@@ -1183,7 +1130,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         if (uiMessageInfo) {
             double userEventIndex = GetItemCategoryIndex(&uiMessageInfo->str);
             uint8_t isHandled = 1;
-            uint64_t eventName = ((Struct_14090ff70_v4*)uiMessageInfo)->str;
+            uint64_t eventName = (unsigned long long)uiMessageInfo->str;
             if (eventName == g_strAll) {
                 isHandled = ItemMenu_InvokeSelectCategory(&this->root, 0.0);
                 Menu_SendUserEvent(&uiMessageInfo->fixedStr, isHandled);
@@ -1329,13 +1276,13 @@ void ContainerMenu::RequestItemCardInfo(Struct_14117a8a0* menuCtx /* src: GUESS 
                 TESForm* target = (TESForm*)(targetGuard.p);
                 int itemValue = TESObjectREFR_GetStealValue(target, (void**)containerEntry, count, true);
                 if (target) {
-                    Struct_140911310_actor* actor = (Struct_140911310_actor*)((target->formType == FormType::kActorCharacter) ? ((char*)target) : nullptr);
+                    Actor* actor = (Actor*)((target->formType == FormType::kActorCharacter) ? ((char*)target) : nullptr);
                     if (actor) {
                         float weight = TESWeightForm_GetFormWeight((char*)containerEntry->boundObject);
                         __int64 form = (__int64)containerEntry->boundObject;
                         PlayerCharacter* player = (*(PlayerCharacter**)&g_pPlayer);
                         char isDetected = ((int)Actor_RequestDetectionLevel((char*)actor, player, 3) > 0);
-                        float targetSkill = (*(float(__fastcall**)(char*, int))(*(uintptr_t*)actor->actorValueOwner + 8))((char*)&actor->actorValueOwner, 0xD);
+                        float targetSkill = (*(float(__fastcall**)(char*, int))(*(uintptr_t*)&static_cast<ActorValueOwner&>(*actor) + 8))((char*)&static_cast<ActorValueOwner&>(*actor), 0xD);
                         float playerSkill = ActorValueOwner_GetClampedActorValue((char*)((__int64)player + 0xB8), 0xD);
                         int chance = AiFormulas_ComputePickpocketSuccess(playerSkill, targetSkill, itemValue, weight, player, (__int64)actor, isDetected, form);
                         if (chance > 100) {
@@ -1397,7 +1344,7 @@ L14:
         Struct_1409112b0* info = (Struct_1409112b0*)*(char**)&self->_args;  // src: GUESS (low)
         if ((unsigned char)(info->unk20 & 0x8f) != 3)
             goto L27;
-        if (((Struct_140911810_unk00*)target->unk00)->formType != 0x1b) {
+        if (((TESForm*)target->unk00)->formType != 0x1b) {
             if (!ContainerMenu_TransferItem(menu, target, info->unk28, true)) {
                 if (menu->pcControlsReady) {
                     if (ContainerMenu_eMode == 2)
@@ -1677,7 +1624,7 @@ void ContainerMenu::UpdateItem3D() {
     SKD_FN(1409112b0);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
     FxDelegateArgs* obj = self;  // src: GUESS (medium) byte-offset access, kept as char*
-    Struct_1409112b0_owner* owner = (Struct_1409112b0_owner*)obj->_handler;  // src: GUESS (low) object at +0x18
+    ContainerMenu* owner = (ContainerMenu*)obj->_handler;  // src: GUESS (low) object at +0x18
     if (!owner)
         return;
     Struct_1409112b0* flagHolder = (Struct_1409112b0*)obj->_args;  // src: GUESS (low) holds the flag at +0x10
@@ -1908,7 +1855,7 @@ void ContainerMenu::RefreshItemList() {
 // sub_140913020: resolve handle, type-dispatch calls on a1+0x48 owner, then refcount release of resolved object.
 long long ContainerMenu::AttemptPickpocket() {
     SKD_FN(140913020);
-    ContainerMenu* menu /* src: GUESS (low) */ = (ContainerMenu*)this;
+    ContainerMenu* menu /* src: GUESS (low) */ = this;
     Rec rec;  // src: GUESS (low)
     TESForm* resolved = 0;  // src: GUESS (medium)
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&ContainerMenu_hContainerRef, &resolved);

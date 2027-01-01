@@ -2,26 +2,10 @@
 // sub_1402284d0 -- like sub_140228290 but always scans: merge p2 into a matching list element (sum sizes,
 // unlink + free the duplicate when it has no tail); if no merge, insert p2 via sub_140240a90 on the list head.
 #include "types/InventoryExtraDataListNode.h"
+#include "types/InventoryEntryData.h"
 #include "types/MemoryManager.h"
 #include "types/BaseExtraList.h"
 
-namespace {
-// Struct_1402284d0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402284d0_cur {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402284d0_cur) == 0x10, "Struct_1402284d0_cur layout");
-}
-
-namespace {
-// Struct_1402284d0_p1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402284d0_p1 {
-    unsigned char _pad_0[0x8];
-    void* extraLists;  // 08  src: GUESS (low) (field of InventoryEntryData)
-};
-static_assert(sizeof(Struct_1402284d0_p1) == 0x10, "Struct_1402284d0_p1 layout");
-}
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -33,7 +17,7 @@ extern "C" void ExtraDataList_dtor_57470(void* o);  // 140157470
 extern "C" void operator_delete_sized(void* o, unsigned long long sz);  // 1415a743c
 extern "C" void BSSimpleList_AddTail(void* head, void* val, void*, void*);  // 140240a90
 
-extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low) */, BaseExtraList* incomingExtra /* src: GUESS (medium) */) {
+extern "C" void sub_1402284d0(InventoryEntryData* listHolder /* src: GUESS (low) */, BaseExtraList* incomingExtra /* src: GUESS (medium) */) {
     if (incomingExtra == nullptr) {
         return;
     }
@@ -47,7 +31,7 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
         } else {
             newNode->item = nullptr;
             newNode->next = nullptr;
-            listHolder->extraLists = newNode;
+            listHolder->extraLists = (clib::BSSimpleList<ExtraDataList *> *)newNode;
         }
     } else {
         do {
@@ -65,12 +49,12 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
                 if (item->data == nullptr) {
                     InventoryExtraDataListNode* head = (InventoryExtraDataListNode*)listHolder->extraLists;
                     InventoryExtraDataListNode* headNext = head->next;  // src: GUESS (low)
-                    Struct_1402284d0_cur* cur = (Struct_1402284d0_cur*)head;  // src: GUESS (low)
+                    InventoryExtraDataListNode* cur = head;  // src: GUESS (low)
                     BaseExtraList* prev = (BaseExtraList*)head;  // src: GUESS (low)
                     if (headNext == nullptr) {
                         void** scan = (void**)head;  // src: GUESS (low)
                         void** scanItem = (void**)head->item;  // src: GUESS (low)
-                        while (cur = (Struct_1402284d0_cur*)scan, scanItem != nullptr) {
+                        while (cur = (InventoryExtraDataListNode*)scan, scanItem != nullptr) {
                             if (cur->item == item) {
                                 break;
                             }
@@ -87,7 +71,7 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
                                 head->next = headNext->next;
                                 head->item = headNext->item;
                                 headNext->next = nullptr;
-                                cur = (Struct_1402284d0_cur*)headNext;
+                                cur = headNext;
                             } else {
                                 *(void**)&prev->data = cur->next;
                                 cur->next = nullptr;
@@ -97,14 +81,14 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
                     } else {
                         while (cur != nullptr && cur->item != item) {
                             prev = (BaseExtraList*)cur;
-                            cur = (Struct_1402284d0_cur*)cur->next;
+                            cur = cur->next;
                         }
                         if (cur != nullptr) {
                             if ((void**)cur == (void**)head) {
                                 head->next = headNext->next;
                                 head->item = headNext->item;
                                 headNext->next = nullptr;
-                                cur = (Struct_1402284d0_cur*)headNext;
+                                cur = headNext;
                             } else {
                                 *(void**)&prev->data = cur->next;
                                 cur->next = nullptr;

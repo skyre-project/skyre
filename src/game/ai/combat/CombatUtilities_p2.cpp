@@ -2,6 +2,7 @@
 // Layout: types/CombatUtilities.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatUtilities.cpp.
 #include "types/CombatUtilities.h"
+#include "types/ActorState.h"
 #include "types/hkpMotion.h"
 #include "types/IMovementQueryPathFollowing.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -111,13 +112,6 @@ struct Struct_140866600_actorBuf_d {
     float z;  // 08  src: GUESS (medium)
 };
 }
-namespace {
-// Struct_140866600_charA: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140866600_charA {
-    unsigned char _pad_0[0xC0];
-    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -189,7 +183,7 @@ float CombatUtilities::GetDistanceBetweenFacingActors(TESObjectREFR* self, Actor
             if (refB->formType == 0x3e) charB = refB;
             if (charA && charB) {
                 bool bothFlagged = false;  // src: GUESS (low)
-                if (ActorState_DoGetMoveModeBits(((Struct_140866600_charA*)charA)->actorState, 0x400) && ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*charB), 0x400)) bothFlagged = true;
+                if (ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*((Actor*)charA)), 0x400) && ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*charB), 0x400)) bothFlagged = true;
                 float posAx = charA->data.location.x;  // src: GUESS (low)
                 float posAy = charA->data.location.y;  // src: GUESS (low)
                 float posAz = charA->data.location.z;  // src: GUESS (low)

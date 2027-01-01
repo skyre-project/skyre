@@ -56,14 +56,6 @@ struct Struct_Handle_p {
 }
 
 namespace {
-// Struct_140238940_unk88: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140238940_unk88 {
-    unsigned char _pad_0[0x10];
-    int numContainerObjects;  // 10  src: GUESS (low) (field of TESContainer)
-};
-}
-
-namespace {
 // Struct_140238940_v22: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140238940_v22 {
     unsigned char _pad_0[0x8];
@@ -144,22 +136,6 @@ struct Struct_140238940_v54 {
 }
 
 namespace {
-// Struct_1402343b0_nextPtr: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1402343b0_nextPtr {
-    unsigned char _pad_0[0x8];
-    void* next;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1402343b0_listNode: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402343b0_listNode {
-    unsigned char _pad_0[0x8];
-    void** extraLists;  // 08  src: GUESS (low) (field of InventoryEntryData)
-};
-}
-
-namespace {
 // Struct_14022da70_newRec_n: the fields this code uses; src: SHAPE (19 accesses, class not known)
 struct Struct_14022da70_newRec_n {
     unsigned char _pad_0[0x8];
@@ -176,15 +152,6 @@ struct Struct_14022da70_result {
     unsigned int handleRefCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022da70_result) == 0x2C, "Struct_14022da70_result layout");
-}
-
-namespace {
-// Struct_14022da70_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14022da70_owner {
-    unsigned char _pad_0[0x200];
-    unsigned int equippedWeight;  // 200  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14022da70_owner) == 0x204, "Struct_14022da70_owner layout");
 }
 
 namespace {
@@ -552,7 +519,7 @@ struct ScrapArr {
     unsigned pad;
     unsigned size;
 };
-static inline ll ctxOf(ll* p1) { return *(ll*)&((InventoryChanges*)p1)->owner ? (long long)((TESObjectREFR*)*(ll*)&((InventoryChanges*)p1)->owner)->GetContainer() : 0; }
+static inline ll ctxOf(ll* p1) { return *(ll*)&((InventoryChanges*)p1)->owner ? (long long)((InventoryChanges*)p1)->owner->GetContainer() : 0; }
 static inline ll* newPair() {  // 0x10 node {0,0}
     ll* n = (ll*)MemoryManager_Allocate_0b9f0(0x10);
     if (n) {
@@ -675,23 +642,6 @@ struct Struct_1402343b0_record {
     int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402343b0_record) == 0x18, "Struct_1402343b0_record layout");
-}
-namespace {
-// Struct_1402343b0_match: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402343b0_match {
-    unsigned char _pad_0[0x10];
-    int countDelta;  // 10  src: GUESS (low) (field of InventoryEntryData)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1402343b0_match) == 0x18, "Struct_1402343b0_match layout");
-}
-namespace {
-// Struct_1402343b0_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402343b0_chain {
-    void* extraList;                        // 00  src: GUESS (medium)
-    Struct_1402343b0_chain* next;      // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402343b0_chain) == 0x10, "Struct_1402343b0_chain layout");
 }
 namespace {
 // Struct_1402343b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1596,7 +1546,7 @@ Remainder:
         entry->countDelta -= count;
     } else {
         InventoryEntryData* mem = (InventoryEntryData*)MemoryManager_Allocate_0b9f0(0x18);
-        entry = mem ? (InvEntry*)InventoryEntryData_ctor((InventoryEntryData*)mem, (TESForm*)item, -count) : nullptr;
+        entry = mem ? (InvEntry*)InventoryEntryData_ctor(mem, (TESForm*)item, -count) : nullptr;
         BSSimpleList_Append_40b70((ListNode*)changes->entryList, &entry, nullptr, nullptr);
     }
 
@@ -1632,7 +1582,7 @@ Finish:
     *(unsigned int*)&changes->totalWeight = kNegOne;
     if (char* owner = (char*)changes->owner) {
         if (FormType(owner) == kActorType)
-            ((Struct_14022da70_owner*)owner)->equippedWeight = kNegOne;
+            (*(unsigned int*)&((Actor*)owner)->equippedWeight) = kNegOne;
     }
 
 ReturnCreated:
@@ -1675,7 +1625,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
 
     int reserveCount = 0;
     if (chg->owner != nullptr) {
-        if (TESObjectREFR_GetContainer(chg->owner) != nullptr) reserveCount = ((Struct_140238940_unk88*)(TESObjectREFR_GetContainer(chg->owner)))->numContainerObjects;
+        if (TESObjectREFR_GetContainer(chg->owner) != nullptr) reserveCount = TESObjectREFR_GetContainer(chg->owner)->numContainerObjects;
     }
 
     ScrapArr arr;
@@ -2118,7 +2068,7 @@ bool InventoryChanges::HasObjectId(int id /* src: GUESS (medium) */) {
             if (record && record->formID == id) {
                 void** listNode = (void**)this->entryList;  // src: GUESS (medium) head of this list
                 char keepSearching = 1;  // src: GUESS (medium)
-                Struct_1402343b0_match* match;  // src: GUESS (medium)
+                InventoryEntryData* match;  // src: GUESS (medium)
                 if (!listNode) {
                     match = nullptr;
                 } else {
@@ -2126,10 +2076,10 @@ bool InventoryChanges::HasObjectId(int id /* src: GUESS (medium) */) {
                         if (listNode[0] && **(char***)listNode == (char*)record)
                             keepSearching = 0;
                         else
-                            listNode = (void**)((Struct_1402343b0_nextPtr*)listNode)->next;  // src: GUESS (low)
+                            listNode = (void**)((clib::BSSimpleList<InventoryEntryData *>*)listNode)->next;  // src: GUESS (low)
                         if (!listNode) break;
                     }
-                    match = (Struct_1402343b0_match*)(listNode ? (char*)listNode[0] : nullptr);
+                    match = (InventoryEntryData*)(listNode ? (char*)listNode[0] : nullptr);
                 }
                 if (entry->count < 0) return true;
                 weightSum += entry->count;
@@ -2142,13 +2092,13 @@ bool InventoryChanges::HasObjectId(int id /* src: GUESS (medium) */) {
     if (listNode) {
         do {
             void** nextPtr = listNode + 1;  // src: GUESS (medium)
-            if (!((Struct_1402343b0_nextPtr*)listNode)->next && !listNode[0]) break;
-            Struct_1402343b0_chain* chain = (Struct_1402343b0_chain*)((Struct_1402343b0_listNode*)listNode[0])->extraLists;  // src: GUESS (medium) secondary chain
+            if (!((clib::BSSimpleList<InventoryEntryData *>*)listNode)->next && !listNode[0]) break;
+            clib::BSSimpleList<ExtraDataList *>* chain = ((InventoryEntryData*)listNode[0])->extraLists;  // src: GUESS (medium) secondary chain
             if (chain) {
-                while (chain->extraList) {
+                while (chain->item) {
                     int dummy;  // src: GUESS (low) unused out parameter
                     Handle handle;  // src: GUESS (medium)
-                    void* resolved = ((unsigned int* (*)(void* p, void* out))ExtraDataList_GetContainerReferenceHandle)(chain->extraList, &dummy);  // src: GUESS (medium)
+                    void* resolved = ((unsigned int* (*)(void* p, void* out))ExtraDataList_GetContainerReferenceHandle)((void *)chain->item, &dummy);  // src: GUESS (medium)
                     ((bool (*)(void* a, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(resolved, &handle.p);
                     if (handle.p && ((Struct_1402343b0_p*)handle.p)->formID == id) return true;
                     chain = chain->next;
@@ -2175,7 +2125,7 @@ bool InventoryChanges::ContainerHasObjects(long long* targetItem /* src: GUESS (
         actor = actorRef;
     }
 
-    TESObjectREFR* extra = (TESObjectREFR*)*(void**)&this->owner;  // src: GUESS (medium)
+    TESObjectREFR* extra = this->owner;  // src: GUESS (medium)
     TESContainer* extraArr = (extra ? extra->GetContainer() : nullptr);  // src: GUESS (medium)
 
     unsigned int itemCount = extraArr->numContainerObjects;  // src: GUESS (medium)

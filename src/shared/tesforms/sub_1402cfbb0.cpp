@@ -34,18 +34,6 @@ struct TESForm;
 struct TESObjectREFR;
 
 namespace {
-// Struct_1402cfbb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402cfbb0_p {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x6];
-    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x1];
-};
-static_assert(sizeof(Struct_1402cfbb0_p) == 0x1C, "Struct_1402cfbb0_p layout");
-}
-
-namespace {
 // Struct_1402cfbb0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cfbb0_entry {
     unsigned char _pad_0[0x28];
@@ -141,11 +129,11 @@ extern "C" long long sub_1402cfbb0(Struct_1402cfbb0_container* container /* src:
                     goto LABEL_34;
                 }
                 entry = (Struct_1402cfbb0_entry*)hold.p;
-                if (!hold.p || (((Struct_1402cfbb0_p*)hold.p)->formFlags & 0x820) != 0)
+                if (!hold.p || (((TESObjectREFR*)hold.p)->formFlags & 0x820) != 0)
                     goto LABEL_35;
                 if (*(char*)ctxData->unk00) {
                     Actor* target = 0;  // src: GUESS (low) [retyped target -> Actor: GUESS (confidence: low), read off the code]
-                    if (((Struct_1402cfbb0_p*)hold.p)->formType == 0x3E)
+                    if (((TESObjectREFR*)hold.p)->formType == 0x3E)
                         target = (Actor*)hold.p;
                     if (target) {
                         if (Actor_OutsideSkyCellRange(target))

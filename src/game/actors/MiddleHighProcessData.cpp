@@ -590,7 +590,7 @@ MiddleHighProcessData* MiddleHighProcessData::Construct_140732de0() {
     ConstructSubGraphs(this->subGraphHandles);
     Construct(this->subGraphIdleManagerRootA);
 
-    Clear(this->lock, this->weaponAnimationCallback);
+    Clear(this->lock, (*(void **)&this->weaponAnimationCallback));
     this->requestedLeftHandEquipType = this->requestedRightHandEquipType = 0xFFFF;
     Clear(this->weaponChangeClearTime, this->idleChangeClearTime);
     this->headHeightOffset = -FLT_MAX;

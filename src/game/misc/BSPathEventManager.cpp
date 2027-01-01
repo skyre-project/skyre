@@ -8,15 +8,6 @@
 struct BSTEventSource;
 
 namespace {
-// Struct_141211670_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141211670_self_2 {
-    unsigned char _pad_0[0x74];
-    unsigned char unk74[0x4];           // 74  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141211670_self_2) == 0x78, "Struct_141211670_self_2 layout");
-}
-
-namespace {
 // Struct_141211670_members: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141211670_members {
     unsigned char _pad_0[0x18];
@@ -216,7 +207,7 @@ struct AllocFunctor {
 // vftables at +0 and +0x80. Returns this.
 BSPathEventManager* BSPathEventManager::Construct() {
     SKD_FN(141211670);
-    BSPathEventManager* self /* src: GUESS (high) */ = (BSPathEventManager*)this;
+    BSPathEventManager* self /* src: GUESS (high) */ = this;
   char* secBase = (char*)&self->unk08;  // src: GUESS (medium)
   if (secBase)
     BSPathEventManager_pInstance = secBase - 8;
@@ -242,12 +233,12 @@ BSPathEventManager* BSPathEventManager::Construct() {
   members->unk48 = 0;
   members->unk50 = 0;
   (*(void**)self) = BSPathEventManager_vftable;
-  *(unsigned long long*)((Struct_141211670_self_2*)self)->unk74 = 0;
+  *(unsigned long long*)&self->pathingCallbacks.capacity = 0;
   this->pathingCallbacks.good = 0;
   *(void**)&this->pathingCallbacks.sentinel = g_BSPathEventManager_ctor_data;
   this->pathingCallbacks.entries = 0;
   this->nextUniqueID = 0;
-  return (BSPathEventManager*)self;  // src: GUESS (low)
+  return self;  // src: GUESS (low)
 }
 
 // sub_141211fd0  name: BSPathEventManager::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSPathEventManager; the LE vtable of the class has the same number of slots and this function there)

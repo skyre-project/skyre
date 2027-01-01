@@ -1,6 +1,9 @@
 // name: CombatBehaviorThread::UpdateReturnToCombatAreaPath  // src: GUESS (confidence: medium) (refreshes target from TLS combat context, builds a return-to-area path, starts it, ascends if no pat)
 // sub_1408bc3c0: update return-to-combat-area path from TLS combat context
 #include "types/Actor.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatBehaviorThread.h"
 #include "placeholder_slots.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -8,67 +11,6 @@
 #include <stdint.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408bc3c0_unk158_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bc3c0_unk158_2 {
-    unsigned char _pad_0[0x20];
-    char* unk20;  // 20
-};
-static_assert(sizeof(Struct_1408bc3c0_unk158_2) == 0x28, "Struct_1408bc3c0_unk158_2 layout");
-}
-
-namespace {
-struct Struct_1408bc3c0_ctx20;
-}
-namespace {
-// Struct_1408bc3c0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bc3c0_unk158 {
-    unsigned char _pad_0[0x20];
-    Struct_1408bc3c0_ctx20* unk20;  // 20
-};
-static_assert(sizeof(Struct_1408bc3c0_unk158) == 0x28, "Struct_1408bc3c0_unk158 layout");
-}
-
-namespace {
-// Struct_1408bc3c0_c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bc3c0_c0 {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408bc3c0_c0) == 0x160, "Struct_1408bc3c0_c0 layout");
-}
-
-namespace {
-// Struct_1408bc3c0_ctx0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bc3c0_ctx0 {
-    unsigned char _pad_0[0x158];
-    Struct_1408bc3c0_unk158* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408bc3c0_ctx0) == 0x160, "Struct_1408bc3c0_ctx0 layout");
-}
-
-namespace {
-// Struct_1408bc3c0_ctx20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bc3c0_ctx20 {
-    unsigned char _pad_0[0x98];
-    void* combatArea;  // 98  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408bc3c0_ctx20) == 0xA0, "Struct_1408bc3c0_ctx20 layout");
-}
-
-namespace {
-// Struct_1408bc3c0_c20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408bc3c0_c20 {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* actor;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408bc3c0_c20) == 0xD8, "Struct_1408bc3c0_c20 layout");
-}
 
 namespace {
 
@@ -167,10 +109,10 @@ struct SelfObj {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1408bc3c0(SelfObj* self /* src: GUESS (high) */) {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408bc3c0_ctx0* ctx0 = (Struct_1408bc3c0_ctx0*)tls->currentThread;
-    Struct_1408bc3c0_ctx20* ctx20 = (ctx0->controller)->unk20;
+    CombatBehaviorThread* ctx0 = (CombatBehaviorThread*)tls->currentThread;
+    CombatController* ctx20 = ((ctx0->controller))->combatController;
 
-    RefObj8* newTarget = (RefObj8*)ctx20->combatArea;  // src: GUESS (medium)
+    RefObj8* newTarget = (RefObj8*)ctx20->targetSelectors.data;  // src: GUESS (medium)
     RefObj8* oldTarget = self->target;
     if (oldTarget != newTarget) {
         if (newTarget) {
@@ -184,12 +126,12 @@ extern "C" void sub_1408bc3c0(SelfObj* self /* src: GUESS (high) */) {
 
     RefObj8* curTarget = self->target;
     if (curTarget) {
-        Struct_1408bc3c0_c0* tlsBlock = (Struct_1408bc3c0_c0*)tls->currentThread;
-        Struct_1408bc3c0_c20* targetCtx = (Struct_1408bc3c0_c20*)((Struct_1408bc3c0_unk158_2*)tlsBlock->controller)->unk20;
+        CombatBehaviorThread* tlsBlock = (CombatBehaviorThread*)tls->currentThread;
+        CombatController* targetCtx = tlsBlock->controller->combatController;
         Actor* actor = nullptr;  // src: GUESS (medium) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
         unsigned int handle = 0;  // src: GUESS (medium)
         if (targetCtx->cacheCount != 0) {
-            actor = (Actor*)targetCtx->actor;
+            actor = (Actor*)targetCtx->cachedAttacker;
         } else {
             handle = targetCtx->attackerHandle;
         }

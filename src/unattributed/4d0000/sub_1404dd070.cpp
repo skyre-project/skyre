@@ -4,15 +4,6 @@
 #include "types/BSNavmeshInfo.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1404dd070_child: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404dd070_child {
-    unsigned char _pad_0[0x28];
-    long long unk28;  // 28
-};
-static_assert(sizeof(Struct_1404dd070_child) == 0x30, "Struct_1404dd070_child layout");
-}
-
 // Opaque_1404dd070_childList: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404dd070_childList;
 extern "C" bool sub_1404dd070(BSNavmeshInfo* record, void** ctx);
@@ -26,7 +17,7 @@ extern "C" bool sub_1404dd070(BSNavmeshInfo* record /* src: GUESS (medium) */, v
             Opaque_1404dd070_childList* childList = (Opaque_1404dd070_childList*)record->adjacentMeshes;  // src: GUESS (medium)
             unsigned int childIndex = childList ? ((unsigned int*)childList)[i] : 0u;  // src: GUESS (medium)
             BSNavmeshInfo* child = (BSNavmeshInfo*)((BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance)->GetNavmeshInfo(childIndex);  // src: GUESS (medium)
-            if (child && ((Struct_1404dd070_child*)child)->unk28) {
+            if (child && child->navMesh) {
                 // Recurse into the child; any failure aborts the whole walk.
                 if (!walkOk || !sub_1404dd070(child, ctx)) {
                     walkOk = 0;

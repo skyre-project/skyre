@@ -32,15 +32,6 @@ struct Struct_SmartPtr_a0_2 {
 }
 
 namespace {
-// Struct_140fef480_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fef480_subobj {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fef480_subobj) == 0x18, "Struct_140fef480_subobj layout");
-}
-
-namespace {
 // Struct_140fef790_refreshed: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fef790_refreshed {
     unsigned char _pad_0[0x8];
@@ -449,14 +440,6 @@ struct LockGuard_140ff03c0 {
 };
 }
 namespace {
-// Struct_140ff0530_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ff0530_obj_2 {
-    unsigned char _pad_0[0x192];
-    char isWorldspace;  // 192  src: GUESS (low) (field of NiParticleSystem)
-};
-static_assert(sizeof(Struct_140ff0530_obj_2) == 0x193, "Struct_140ff0530_obj_2 layout");
-}
-namespace {
 // Struct_140ff0530_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff0530_unk00 {
     unsigned char _pad_0[0x10];
@@ -606,9 +589,9 @@ BSParticleSystemManager* BSParticleSystemManager::Construct() {
     SKD_FN(140fef480);
     NiNode_Ctor((Node*)this, 0);
     *(void**)this = BSParticleSystemManager_vftable;
-    Struct_140fef480_subobj* subobj = (Struct_140fef480_subobj*)&this->addQueue;  // src: GUESS (medium) inline sub-object at +0x128, no header member
+    clib::BSTArray<void>* subobj = &this->addQueue;  // src: GUESS (medium) inline sub-object at +0x128, no header member
     BSTArrayHeapAllocator_ctor((char*)subobj);
-    BSTArrayBase_ctor((char*)&subobj->arraySize);
+    BSTArrayBase_ctor((char*)&subobj->size);
     void** alloc = (void**)MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (medium) 8-byte allocation stored at +0x140
     if (alloc)
         *alloc = 0;
@@ -1121,7 +1104,7 @@ char BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* target /* src: GUE
     Opaque_140ff0530_gate* gate = (Opaque_140ff0530_gate*)((void* (*)(void*))(*(const NiAVObject_vtbl**)obj)->AsParticlesGeom)(obj);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
     if (gate) {
         if (((void* (*)(void*))(*(const NiAVObject_vtbl**)obj)->GetRTTI)(obj) == (void*)NiParticleSystem_ms_RTTI) {  // class: GUESS (confidence: medium) (read, not recorded)
-            if ((((Struct_140ff0530_obj_2*)obj)->isWorldspace)) {
+            if ((((NiParticleSystem*)obj)->isWorldspace)) {
                 Struct_140ff0530_chain* chain = (Struct_140ff0530_chain*)obj->controllers;  // src: GUESS (low)
                 if (chain) {
                     while ((*(void* (**)(void*))(chain->vtbl)->unk10)(chain) != (void*)g_strBSPSysMultiTargetEmitterCtlr) {

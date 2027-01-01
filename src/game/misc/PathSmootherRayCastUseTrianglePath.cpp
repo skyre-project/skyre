@@ -1,6 +1,8 @@
 // PathSmootherRayCastUseTrianglePath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathSmootherRayCastUseTrianglePath.h
 #include "types/NavmeshPathPoint.h"
+#include "types/BSNavmesh.h"
+#include "types/_nested.h"
 #include "types/Struct_14120ac40.h"
 #include "types/MemoryManager.h"
 #include "types/PathSmootherRayCastUseTrianglePath.h"
@@ -32,15 +34,6 @@ struct Struct_14120ae00_query {
     unsigned short triangleIndex;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120ae00_query) == 0xA, "Struct_14120ae00_query layout");
-}
-
-namespace {
-// Struct_14120ae00_triangle: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14120ae00_triangle {
-    unsigned char _pad_0[0x28];
-    long long triangles;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14120ae00_triangle) == 0x30, "Struct_14120ae00_triangle layout");
 }
 
 // Opaque_14120ae00_queryAux: an object the code only passes on; src: SHAPE (class not known)
@@ -89,19 +82,6 @@ struct Struct_14120ac40_sourceObj {
 static_assert(sizeof(Struct_14120ac40_sourceObj) == 0x20, "Struct_14120ac40_sourceObj layout");
 }
 
-namespace {
-// Struct_14120ac40_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14120ac40_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (low)
-    unsigned int freeIndex;                 // 0C  src: GUESS (low)
-    void* sentinel;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* buckets;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14120ac40_table) == 0x28, "Struct_14120ac40_table layout");
-}
 extern "C" char vtbl_141ac3880[];
 extern "C" char DAT_1420d42d4[];
 #include <stdint.h>
@@ -142,7 +122,7 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     (*(void**)this) = vtbl_141ac3880;
     this->trianglePath = source;
     unsigned capacityNeeded = 2 * source->unk18;  // src: GUESS (medium) twice the source count
-    Struct_14120ac40_table* table = (Struct_14120ac40_table*)((char*)SCATTER_BODY(&this->triangleToPathTriangleIndexMap));  // src: GUESS (medium) hash table member
+    clib::BSTScatterTableBody* table = SCATTER_BODY(&this->triangleToPathTriangleIndexMap);  // src: GUESS (medium) hash table member
     void* tableSlot = table;  // src: GUESS (medium) table pointer passed by address
     unsigned entryIdx = 0;  // src: GUESS (medium) loop index over source entries
     unsigned bucketCount;  // src: GUESS (medium) power-of-two bucket count
@@ -155,8 +135,8 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
         bucketCount = 0;
     }
     table->capacity = bucketCount;
-    table->freeCount = bucketCount;
-    table->freeIndex = bucketCount;
+    table->free = bucketCount;
+    table->good = bucketCount;
     table->sentinel = g_PathSmootherRayCastUseTrianglePath_ctor_data;
     Struct_14120ac40_buckets* buckets;  // src: GUESS (medium) bucket array from the MemoryManager
     if (capacityNeeded) {
@@ -164,7 +144,7 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     } else {
         buckets = 0;
     }
-    table->buckets = buckets;
+    table->entries = buckets;
     if (capacityNeeded && buckets) {
         int remaining = table->capacity;  // src: GUESS (medium) buckets left to clear
         if (remaining) {
@@ -236,7 +216,7 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
         f.v31 = 0;
     unsigned char hit = CombatNavmeshSearchT_RaycastNavmesh_0c1d0(f.p17, t.v32, f.p25, segment);  // src: GUESS (medium)
     if (hit) {
-        if (((Struct_14120ae00_triangle*)segment->triangle)->triangles + ((long long)segment->triangleIndex << 4)) {
+        if ((long long)segment->navmesh->triangles.data + ((long long)segment->triangleIndex << 4)) {
             float dx = segment->pos.x - f.v26;
             float dy = segment->pos.y - f.v27;
             float dz = segment->pos.z - f.v28;

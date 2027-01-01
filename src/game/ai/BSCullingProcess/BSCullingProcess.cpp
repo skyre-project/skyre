@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSTObjectArena.h"
+#include "types/TESWorldSpace.h"
 #include "types/MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
@@ -48,14 +49,6 @@ struct Struct_140fee400_bucket {
     void* freeChunks;                        // 18  src: GUESS (medium)
     void* writeCursor;                        // 20  src: GUESS (medium)
     void* readCursor;                        // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14065e610_g_tes: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14065e610_g_tes {
-    unsigned char _pad_0[0xA0];
-    unsigned char flags;  // A0  src: GUESS (low) (field of TESWorldSpace)
 };
 }
 
@@ -410,24 +403,6 @@ struct Opaque_14065e610_v46;
 struct Opaque_14065e610_v7;
 // Opaque_14065e610_v9: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14065e610_v9;
-namespace {
-// Struct_14065e610_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14065e610_v25 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_14065e610_v25) == 0xF8, "Struct_14065e610_v25 layout");
-}
-namespace {
-// Struct_14065e610_v52: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14065e610_v52 {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14065e610_v52) == 0x18, "Struct_14065e610_v52 layout");
-}
 extern "C" void BSTArray_NiPointer_NiAVObject_Add(void* self, NiAVObject* p);  // 140222820
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" unsigned long long TESWaterSystem_GetWaterRoot(char* a);  // 14052c540
@@ -1025,7 +1000,7 @@ void BSCullingProcess::GatherRenderableRoots() {
     }
 
     unsigned char visibleUnbound = *(unsigned char*)&portalEntry->visibleUnboundSpace;  // src: GUESS (medium) unbound-space flag
-    bool hasRoomCull = TES_GetWorldSpace((char*)g_tes) && (((Struct_14065e610_g_tes*)(TES_GetWorldSpace((char*)g_tes)))->flags & 0x40) != 0;  // src: GUESS (low) room-cull gate
+    bool hasRoomCull = TES_GetWorldSpace((char*)g_tes) && (((TESWorldSpace*)(TES_GetWorldSpace((char*)g_tes)))->flags & 0x40) != 0;  // src: GUESS (low) room-cull gate
     Opaque_14065e610_slot3* slot3;  // src: GUESS (low) fourth child of world root
     if (Count((char*)worldRoot) > 3)
         slot3 = (Opaque_14065e610_slot3*)Child((char*)worldRoot, 3);
@@ -1060,7 +1035,7 @@ void BSCullingProcess::GatherRenderableRoots() {
         }
         NiNode* node = TESObjectCELL_Get3D(((char*)g_tes->interiorCell));
         if (node) {
-            Struct_14065e610_v25* interiorNode = (Struct_14065e610_v25*)AsNode((char*)node);
+            NiNode* interiorNode = (NiNode*)AsNode((char*)node);
             if (interiorNode) {
                 if (!Culled((char*)interiorNode)) {
                     interiorNode->flags |= 0x4000000u;
@@ -1097,7 +1072,7 @@ void BSCullingProcess::GatherRenderableRoots() {
             do {
                 NiAVObject* avObject = (NiAVObject*)Child((char*)savedSlot3Node, index);
                 if (avObject) {
-                    Struct_14065e610_v25* slotNode = (Struct_14065e610_v25*)AsNode((char*)avObject);
+                    NiNode* slotNode = (NiNode*)AsNode((char*)avObject);
                     if (slotNode) {
                         if (!Culled((char*)slotNode)) {
                             slotNode->flags |= 0x4000000u;
@@ -1162,16 +1137,16 @@ void BSCullingProcess::GatherRenderableRoots() {
     }
 
     if (*(char*)&entryAlias->enableAccumulation) {
-        Struct_14065e610_v52* multiBoundRoomAccumList = (Struct_14065e610_v52*)&entryAlias->multiBoundRoomAccumList;
+        clib::BSTArray<BSMultiBoundRoom *>* multiBoundRoomAccumList = &entryAlias->multiBoundRoomAccumList;
         if (!portalGraph)
             multiBoundRoomAccumList = 0;
         if (multiBoundRoomAccumList) {
             unsigned long long* unk00 = 0;
-            if (multiBoundRoomAccumList->count)
-                unk00 = (unsigned long long*)multiBoundRoomAccumList->entries;
+            if (multiBoundRoomAccumList->size)
+                unk00 = (unsigned long long*)multiBoundRoomAccumList->data;
             while (1) {
-                unsigned long long unk10 = multiBoundRoomAccumList->count;
-                unsigned long long* arrayEnd = unk10 ? (unsigned long long*)(&((unsigned long long*)multiBoundRoomAccumList->entries)[unk10]) : 0;
+                unsigned long long unk10 = multiBoundRoomAccumList->size;
+                unsigned long long* arrayEnd = unk10 ? (unsigned long long*)(&((unsigned long long*)multiBoundRoomAccumList->data)[unk10]) : 0;
                 if (unk00 == arrayEnd)
                     break;
                 Struct_14065e610_v56* object = (Struct_14065e610_v56*)*unk00;

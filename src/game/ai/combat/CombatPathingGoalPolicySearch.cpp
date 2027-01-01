@@ -20,21 +20,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1408c9bc0_unk38_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408c9bc0_unk38_2 {
-    unsigned char _pad_0[0x70];
-    unsigned char refCount[0x8];  // 70  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1408c9bc0_unk38: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408c9bc0_unk38 {
-    unsigned char _pad_0[0x70];
-    unsigned char refCount[0x8];  // 70  src: GUESS (medium)
-};
-}
-namespace {
 struct Struct_1408c98c0_owned;
 }
 namespace {
@@ -114,24 +99,6 @@ typedef void* (*Emit5Fn)(char*, const void*, unsigned, int, int);
 struct BGSLoadGameBuffer;
 extern "C" bool BSTArray12_Resize(void* p, unsigned int n);  // 1404f88d0
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned int, int);  // 140637e70
-namespace {
-// Struct_1408c9bc0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c9bc0_newRef {
-    unsigned char _pad_0[0x80];
-    int refCount;  // 80  src: GUESS (low) (field of BSPathingLOSGridMap)
-};
-static_assert(sizeof(Struct_1408c9bc0_newRef) == 0x84, "Struct_1408c9bc0_newRef layout");
-}
-namespace {
-// Struct_1408c9bc0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c9bc0_oldRef {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x78];
-    int refCount;  // 80  src: GUESS (low) (field of BSPathingLOSGridMap)
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_1408c9bc0_oldRef) == 0x88, "Struct_1408c9bc0_oldRef layout");
-}
 extern "C" char BSTArray_CopyTo_f8520(void*, void*);  // 1404f8520
 namespace {
 // Struct_1408ce7d0_sharedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -251,8 +218,8 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
     CombatPathingGoalPolicySearch* dst /* src: GUESS (medium) */ = this;
     const CombatPathingGoalPolicySearch* arPolicy /* name src: FO4_PDB */ = (const CombatPathingGoalPolicySearch*)arPolicy__p;
     dst->actorHandle = arPolicy->actorHandle;
-    Struct_1408c9bc0_newRef* newRef = (Struct_1408c9bc0_newRef*)arPolicy->losGridMap;  // src: GUESS (medium)
-    Struct_1408c9bc0_oldRef* oldRef = (Struct_1408c9bc0_oldRef*)dst->losGridMap;  // src: GUESS (medium)
+    BSPathingLOSGridMap* newRef = (BSPathingLOSGridMap*)arPolicy->losGridMap;  // src: GUESS (medium)
+    BSPathingLOSGridMap* oldRef = (BSPathingLOSGridMap*)dst->losGridMap;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         // refcount lives at +0x80 for this block
         if (newRef)
@@ -270,10 +237,10 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
     if ((char*)result != oldTail) {
         // refcount lives at +0x70 for this block
         if (result)
-            _InterlockedIncrement((volatile long*)&((Struct_1408c9bc0_unk38_2*)result)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((NavMeshSearchLOSContext*)result)->refCount)[0]);
         *(long long*)&dst->losMap = result;
         if (oldTail) {
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_1408c9bc0_unk38*)oldTail)->refCount[0], -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((NavMeshSearchLOSContext*)oldTail)->refCount)[0], -1) == 1) {
                 ((long long (*)(void*))BSPathingLOSMap_dtor)(oldTail);
                 return ((long long (*)(void*, int))operator_delete_sized)(oldTail, 0x78);
             }

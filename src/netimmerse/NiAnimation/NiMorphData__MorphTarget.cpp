@@ -12,14 +12,6 @@
 #include <stdint.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140f81930_morphEntry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f81930_morphEntry_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f81930_morphEntry_2) == 0x10, "Struct_140f81930_morphEntry_2 layout");
-}
 // Opaque_140f81930_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f81930_buffer;
 extern "C" void BSFixedString_Release(void* str);
@@ -46,7 +38,7 @@ long long NiMorphData__MorphTarget::Destruct_140f81930() {
     NiRefObject* refObj = (NiRefObject*)*(volatile long**)&morphEntry->legacyInterpolator;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         refObj->DeleteThis();
-    return ((long long (*)(void*))BSFixedString_Release)(((Struct_140f81930_morphEntry_2*)morphEntry)->name);
+    return ((long long (*)(void*))BSFixedString_Release)(morphEntry->name);
 }
 
 // sub_140f819c0  name: NiMorphData::MorphTarget::ReplaceTargetVerts  // src: FO4_PDB (order: between 140f81850 and 140f81fb0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 89, here 100)
@@ -57,7 +49,7 @@ void NiMorphData__MorphTarget::ReplaceTargetVerts(void* newValue__p) {
     Opaque_140f819c0_newValue* newValue /* src: GUESS (medium) */ = (Opaque_140f819c0_newValue*)newValue__p;
     Opaque_140f819c0_newValue* oldValue = (Opaque_140f819c0_newValue*)slot->targetVerts;  // src: GUESS (high)
     MemoryManager::Instance().Deallocate(oldValue, 0);
-    slot->targetVerts = newValue;
+    slot->targetVerts = (NiPoint3*)newValue;
 }
 
 // sub_140f81a50  name: NiMorphData::MorphTarget::LoadBinary  // src: FO4_PDB (order: between 140f819c0 and 140f81fb0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 170, here 233)

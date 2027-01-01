@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedurePatrolExecState.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSProcedurePatrolExecState.cpp.
 #include "types/BGSProcedureUseIdleMarkerExecState.h"
+#include "types/PathingRequest.h"
 #include "types/PatrolActorPackageData.h"
 #include <windows.h>
 #include <intrin.h>
@@ -9,15 +10,6 @@
 #include "global_names.h"  // global names
 struct BGSPackageDataPointerTemplate;
 
-namespace {
-// Struct_14047bd20_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047bd20_refCounted {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14047bd20_refCounted) == 0x10, "Struct_14047bd20_refCounted layout");
-}
 typedef unsigned long long u64;
 extern "C" char DAT_1418ced50[];
 extern "C" char DAT_1418c6910[];
@@ -60,9 +52,9 @@ void** BGSProcedurePatrolExecState::Destruct() {
         }
     }
     this->sitSleepExecState = 0;
-    Struct_14047bd20_refCounted* refCounted = (Struct_14047bd20_refCounted*)this->pathRequest;  // src: GUESS (medium) (refcounted object at unk48)
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1) {
-        void** vtbl = (void**)refCounted->unk00;  // src: GUESS (high) (vtable slot call)
+    PathingRequest* refCounted = this->pathRequest;  // src: GUESS (medium) (refcounted object at unk48)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1) {
+        void** vtbl = (void**)(*(void **)refCounted);  // src: GUESS (high) (vtable slot call)
         ((void (*)(void*, int))vtbl[0])(refCounted, 1);
     }
     BGSPackageDataPointerTemplate_dtor_54360((BGSPackageDataPointerTemplate*)&this->furnTarget);  // base dtor on embedded base at +0x28

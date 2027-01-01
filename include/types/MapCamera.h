@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/TESCamera.h"
 
+struct MapCameraStates__Transition;
 struct IMapCameraCallbacks;
 struct NiNode;
 struct TESCameraState;
@@ -43,7 +44,7 @@ struct MapCamera : public TESCamera {
     uint32_t unk64;                           // 64  std::uint32_t
     void* worldStates[2];                     // 68  BSTSmartPointer<MapCameraStates::World> [2]  // src: GUESS (confidence: high) (the two World camera states made in Init)
     void* exitState;                          // 78  // src: GUESS (confidence: high) (holds the ExitState made in Init)
-    void* transitionState;                    // 80  // src: GUESS (confidence: high) (holds the MapTransitionState made in Init, set as state to move the view)
+    MapCameraStates__Transition* transitionState; // 80  // src: GUESS (confidence: high) (holds the MapTransitionState made in Init, set as state to move the view)  // type src: COMMONLIB
     uint8_t wasPlayerHidden;                  // 88  std::uint8_t  // src: GUESS (confidence: medium) (hidden bit of the player 3D saved before hiding, restored when shown)
     uint8_t pad89;                            // 89  std::uint8_t
     uint16_t pad8A;                           // 8A  std::uint16_t

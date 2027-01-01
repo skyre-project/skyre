@@ -36,20 +36,6 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1402ad5c0_loaded: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402ad5c0_loaded {
-    unsigned char _pad_0[0x4888];
-    unsigned int minHeight;               // 4888  src: GUESS (medium)
-    unsigned int maxHeight;               // 488C  src: GUESS (medium)
-    unsigned char _pad_4890[0x128];
-    int cellX;                        // 49B8  src: GUESS (medium)
-    int cellY;                        // 49BC  src: GUESS (medium)
-    float baseHeight;                      // 49C0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402ad5c0_loaded) == 0x49C4, "Struct_1402ad5c0_loaded layout");
-}
-
-namespace {
 // Struct_1402ad5c0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ad5c0_e {
     unsigned char _pad_0[0x4];
@@ -237,13 +223,13 @@ bool TESObjectLAND::LoadVerticesIntoArrays() {
         if (!world) {
             return true;
         }
-        Struct_1402ad5c0_loaded* loaded = (Struct_1402ad5c0_loaded*)this->loadedData;  // src: GUESS (high) loadedData
+        LandTextureLayerData* loaded = this->loadedData;  // src: GUESS (high) loadedData
         int y;  // src: GUESS (medium) grid y
         if (loaded) {
             y = loaded->cellY;
         } else {
             y = TESObjectCELL_GetDataY((char*)cell);
-            loaded = (Struct_1402ad5c0_loaded*)this->loadedData;
+            loaded = this->loadedData;
         }
         int x;  // src: GUESS (medium) grid x
         if (loaded) {
@@ -337,9 +323,9 @@ bool TESObjectLAND::LoadVerticesIntoArrays() {
                     unsigned u = _byteswap_ulong(*(unsigned*)&hd.offset);  // src: GUESS (medium) byteswapped base
                     *(unsigned*)&hd.offset = u;
                 }
-                Struct_1402ad5c0_loaded* loaded = (Struct_1402ad5c0_loaded*)this->loadedData;  // src: GUESS (high) loadedData
-                loaded->minHeight = 0x7f7fffff;  // FLT_MAX
-                loaded->maxHeight = 0xff7fffff;  // -FLT_MAX
+                LandTextureLayerData* loaded = this->loadedData;  // src: GUESS (high) loadedData
+                loaded->minHeight = 340282346638528859811704183484516925440.0f;  // FLT_MAX
+                loaded->maxHeight = -340282346638528859811704183484516925440.0f;  // -FLT_MAX
                 float acc = hd.offset;  // src: GUESS (high) running height sum
                 for (int k = 0; k < 1089; ++k) {  // src: GUESS (high) delta index
                     acc = (float)hd.delta[k] + acc;
@@ -360,7 +346,7 @@ bool TESObjectLAND::LoadVerticesIntoArrays() {
                     }
                     dst += 0x484;
                 }
-                loaded = (Struct_1402ad5c0_loaded*)this->loadedData;
+                loaded = this->loadedData;
                 loaded->baseHeight = (*(float*)&loaded->maxHeight + *(float*)&loaded->minHeight) * 0.5f;
                 for (long long qd = 0x20; qd < 0x16b0 - 0x480; qd += 0x484) {  // src: GUESS (medium) quadrant block offset
                     for (long long i = 0; i < 0x121 * 4; i += 4) {  // src: GUESS (medium) byte offset within block

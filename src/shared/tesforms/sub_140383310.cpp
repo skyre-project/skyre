@@ -12,6 +12,7 @@
 // (+0xa6..+0xcc, initial-value index & 0x3f) is computed and never used in retail.
 #include <stdint.h>
 #include "skd_ints.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 
 namespace {
 // Struct_140383310_resultArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,15 +28,6 @@ static_assert(sizeof(Struct_140383310_resultArr) == 0x18, "Struct_140383310_resu
 namespace {
 // Struct_140383310_typeInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::ObjectTypeInfo at the same offsets
-struct Struct_140383310_typeInfo {
-    unsigned char _pad_0[0x10];
-    void* parentTypeInfo;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int linkedValid;  // 20
-    unsigned char _pad_24[0xC];
-    void* data;  // 30
-};
-static_assert(sizeof(Struct_140383310_typeInfo) == 0x38, "Struct_140383310_typeInfo layout");
 }
 
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int elemSize);  // 140ce0a20
@@ -50,14 +42,14 @@ struct Functor {
 };
 }  // namespace
 
-extern "C" unsigned sub_140383310(Struct_140383310_typeInfo* typeInfo /* src: GUESS (high) */, Struct_140383310_resultArr* resultArr /* src: GUESS (high) */,
+extern "C" unsigned sub_140383310(BSScript__ObjectTypeInfo* typeInfo /* src: GUESS (high) */, Struct_140383310_resultArr* resultArr /* src: GUESS (high) */,
                                   unsigned mode /* src: GUESS (high) */) {
     unsigned result = 1;  // src: GUESS (medium)
     unsigned typeWord = typeInfo->linkedValid;  // src: GUESS (medium)
     if ((typeWord & 3) != 3)
         return result;
     if (mode == 0) {
-        Struct_140383310_typeInfo* parent = (Struct_140383310_typeInfo*)typeInfo->parentTypeInfo;  // src: GUESS (high) [retyped parent -> Struct_140383310_typeInfo: GUESS (confidence: low), read off the code]
+        BSScript__ObjectTypeInfo* parent = (BSScript__ObjectTypeInfo*)typeInfo->parentTypeInfo;  // src: GUESS (high) [retyped parent -> Struct_140383310_typeInfo: GUESS (confidence: low), read off the code]
         if (parent) {
             result = sub_140383310(parent, resultArr, mode);
             typeWord = typeInfo->linkedValid;
@@ -90,7 +82,7 @@ extern "C" unsigned sub_140383310(Struct_140383310_typeInfo* typeInfo /* src: GU
     }
     (void)counter;
     if (mode == 2) {
-        Struct_140383310_typeInfo* parent = (Struct_140383310_typeInfo*)typeInfo->parentTypeInfo;
+        BSScript__ObjectTypeInfo* parent = (BSScript__ObjectTypeInfo*)typeInfo->parentTypeInfo;
         if (parent && result == 1)
             return sub_140383310(parent, resultArr, mode);
     }

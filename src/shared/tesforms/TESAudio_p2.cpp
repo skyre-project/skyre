@@ -2,6 +2,7 @@
 // Layout: types/TESAudio.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESAudio.cpp.
 #include "types/TESAudio.h"
+#include "types/BGSAcousticSpace.h"
 #include "types/TESBoundAnimObject.h"
 #include "types/TESSound.h"
 #include "types/TESFile.h"
@@ -22,13 +23,6 @@ namespace {
 struct Struct_1405e99c0_obj {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-}
-namespace {
-// Struct_1405e99c0_globalHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e99c0_globalHolder {
-    unsigned char _pad_0[0x40];
-    char* reverbType;  // 40  src: GUESS (low) (field of BGSAcousticSpace)
 };
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
@@ -54,7 +48,7 @@ extern "C" char* DAT_1431dfd80;
 void TESAudio::SetReverbOverride() {
     SKD_FN(1405e99c0);
     Struct_1405e99c0_obj* obj = 0;  // src: GUESS (low) 0x98-byte object, only its shape is known
-    Struct_1405e99c0_globalHolder* globalHolder = (Struct_1405e99c0_globalHolder*)pCurrentSpace;  // src: GUESS (low) global whose +0x40 holds the object
+    BGSAcousticSpace* globalHolder = (BGSAcousticSpace*)pCurrentSpace;  // src: GUESS (low) global whose +0x40 holds the object
     if (globalHolder)
         obj = (Struct_1405e99c0_obj*)globalHolder->reverbType;
     // Reuse the cached object; allocate one on first use.

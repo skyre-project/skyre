@@ -81,18 +81,6 @@ struct Struct_141172f90_importObj {
 static_assert(sizeof(Struct_141172f90_importObj) == 0xC, "Struct_141172f90_importObj layout");
 }
 
-namespace {
-// Struct_141172f90_s: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141172f90_s {
-    unsigned char _pad_0[0x8];
-    unsigned int totalSize;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char flags;  // 10  src: GUESS (medium)
-    unsigned char _pad_11[0x3];
-};
-static_assert(sizeof(Struct_141172f90_s) == 0x14, "Struct_141172f90_s layout");
-}
-
 // Opaque_141172f90_buf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141172f90_buf;
 
@@ -299,14 +287,6 @@ struct TblGuard {
 };
 }
 // sub_141172d00: BSScaleformImageLoader ctor (Scaleform state id 5, the loader's image creator).
-namespace {
-// Struct_141172d00_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141172d00_self_2 {
-    unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141172d00_self_2) == 0x28, "Struct_141172d00_self_2 layout");
-}
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a9af88[];
 extern "C" char DAT_1420d306c[];
@@ -380,7 +360,7 @@ bool BSScaleformImageLoader::AddTexture(char* importObj /* src: GUESS (high) */)
                     Opaque_141172f90_buf* buf = nullptr;
                     unsigned int size = 0;
 
-                    volatile long* lockWord = (volatile long*)&((Struct_141172f90_s*)s)->flags;
+                    volatile long* lockWord = (volatile long*)&s->flags;
                     _m_prefetchw(lockWord);
                     long v;
                     do {
@@ -389,18 +369,18 @@ bool BSScaleformImageLoader::AddTexture(char* importObj /* src: GUESS (high) */)
 
                     if (!((unsigned int (*)(RCObj*))(*(const BSResource__Stream_vtbl**)s)->DoOpen)((RCObj*)s)) {
                         s = (BSResource__Stream*)stream.p;
-                        size = ((Struct_141172f90_s*)s)->totalSize;
+                        size = s->totalSize;
                         ScrapHeap* sh = MemoryManager_GetThreadScrapHeap_dd7e0((MemoryManager*)MemoryManager_func_0b9b0(), nullptr);
                         buf = (Opaque_141172f90_buf*)ScrapHeap_Allocate(sh, size, 8);
                         uint64_t readOut = 0;
                         s = (BSResource__Stream*)stream.p;
-                        if ((((Struct_141172f90_s*)s)->flags & 1) == 0) {
+                        if (((*(unsigned char*)&s->flags) & 1) == 0) {
                             ((void (*)(RCObj*, unsigned long long*, unsigned int, unsigned long long*))(*(const BSResource__Stream_vtbl**)s)->DoRead)((RCObj*)s, (uint64_t*)buf, size, &readOut);
                         }
                     }
 
                     s = (BSResource__Stream*)stream.p;
-                    lockWord = (volatile long*)&((Struct_141172f90_s*)s)->flags;
+                    lockWord = (volatile long*)&s->flags;
                     _m_prefetchw(lockWord);
                     do {
                         v = *lockWord;
@@ -572,14 +552,14 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
 // sub_141172d00: BSScaleformImageLoader ctor (Scaleform state id 5, the loader's image creator).
 char* BSScaleformImageLoader::Construct_141172d00() {
     SKD_FN(141172d00);
-    BSScaleformImageLoader* self /* src: GUESS (high) */ = (BSScaleformImageLoader*)this;
+    BSScaleformImageLoader* self /* src: GUESS (high) */ = this;
     self->stateType = 5;
     // first vtable store is the base class vtable, overwritten below by the final one
     (*(void**)self) = vtbl_1418ef390;
     self->refCount = 1;
     (*(void**)self) = vtbl_141a9af88;
     self->textures.sentinel = g_BSScaleformImageLoader_ctor_data;
-    *(unsigned long long*)((Struct_141172d00_self_2*)self)->unk24 = 0;
+    *(unsigned long long*)&self->textures.capacity = 0;
     self->textures.good = 0;
     self->textures.entries = 0;
     return (char*)self;  // src: GUESS (low)

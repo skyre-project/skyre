@@ -198,14 +198,6 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BGSDebrisData_SetFileName(char* obj, const char* s);  // 14025ea10
 namespace {
-// Struct_14025fae0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14025fae0_head {
-    void* existing;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14025fae0_head) == 0x10, "Struct_14025fae0_head layout");
-}
-namespace {
 // Struct_14025f180_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14025f180_unk00 {
     unsigned char _pad_0[0x8];
@@ -213,15 +205,6 @@ struct Struct_14025f180_unk00 {
 };
 static_assert(sizeof(Struct_14025f180_unk00) == 0x10, "Struct_14025f180_unk00 layout");
 }
-namespace {
-// Struct_14025f180_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14025f180_node {
-    Struct_14025f180_unk00* debrisData;      // 00  src: GUESS (medium)
-    Struct_14025f180_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14025f180_node) == 0x10, "Struct_14025f180_node layout");
-}
-
 // sub_14025eb70  name: BGSDebris::~BGSDebris  // src: GUESS (confidence: high) (wrapper calls ~BGSDebris, which resets vtables and frees the debris list nodes)
 // sub_14025eb70: BGSDebris destructor
 void BGSDebris::Destruct_14025eb70() {
@@ -363,15 +346,15 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
     if (!len) return 0;
 
     char inserted = 0;  // src: GUESS (medium) set once the node is linked
-    Struct_14025fae0_head* prev = 0;  // src: GUESS (medium) previous list entry
-    Struct_14025fae0_head* head = (Struct_14025fae0_head*)&this->data;  // src: GUESS (medium) list root
-    Struct_14025fae0_head* cur = head;  // src: GUESS (medium) list cursor
+    clib::BSSimpleList<BGSDebrisData *>* prev = 0;  // src: GUESS (medium) previous list entry
+    clib::BSSimpleList<BGSDebrisData *>* head = &this->data;  // src: GUESS (medium) list root
+    clib::BSSimpleList<BGSDebrisData *>* cur = head;  // src: GUESS (medium) list cursor
     if (head) {
         for (;;) {
             if (inserted) return 1;
-            Struct_14025ea10* existing = (Struct_14025ea10*)cur->existing;  // src: GUESS (medium) current list entry
+            Struct_14025ea10* existing = (Struct_14025ea10*)(*(void **)&cur->item);  // src: GUESS (medium) current list entry
             if (!existing) {
-                cur->existing = node;
+                (*(void **)&cur->item) = node;
                 goto L39;
             }
             if (node->sortKey > existing->sortKey) goto L25;
@@ -393,14 +376,14 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
             L18:
                 if (cmp <= 0) goto L25;
             }
-            if (!cur->next) {
+            if (!(*(void **)&cur->next)) {
                 void** nn = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list node
                 if (nn) {
                     nn[0] = node;
                     ((Struct_14025fae0_nn*)nn)->next = 0;
-                    cur->next = nn;
+                    (*(void **)&cur->next) = nn;
                 } else {
-                    cur->next = 0;
+                    (*(void **)&cur->next) = 0;
                 }
                 goto L39;
             }
@@ -412,30 +395,30 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
                     nn[0] = node;
                     ((Struct_14025fae0_nn*)nn)->next = 0;
                 }
-                prev->next = nn;
+                (*(void **)&prev->next) = nn;
                 ((Struct_14025fae0_nn*)nn)->next = cur;
                 goto L39;
             }
-            if (head->existing) {
+            if ((*(void **)&head->item)) {
                 void** nn = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list node
                 if (nn) {
-                    nn[0] = head->existing;
+                    nn[0] = (*(void **)&head->item);
                     ((Struct_14025fae0_nn*)nn)->next = 0;
-                    ((Struct_14025fae0_nn*)nn)->next = head->next;
-                    head->next = nn;
-                    head->existing = node;
+                    ((Struct_14025fae0_nn*)nn)->next = (*(void **)&head->next);
+                    (*(void **)&head->next) = nn;
+                    (*(void **)&head->item) = node;
                     goto L39;
                 }
-                *(void* volatile*)8 = head->next;
-                head->next = 0;
+                *(void* volatile*)8 = (*(void **)&head->next);
+                (*(void **)&head->next) = 0;
             }
-            head->existing = node;
+            (*(void **)&head->item) = node;
             goto L39;
         L39:
             inserted = 1;
         L40:
             prev = cur;
-            cur = (Struct_14025fae0_head*)cur->next;
+            cur = (clib::BSSimpleList<BGSDebrisData *>*)(*(void **)&cur->next);
             if (!cur) return 1;
         }
     }
@@ -460,12 +443,12 @@ void BGSDebris::Destruct_14025fec0() {
 void BGSDebris::LoadDebrisModels() {
     SKD_FN(14025f180);
     // data is an intrusive list of BGSDebrisData*; walk it node by node
-    Struct_14025f180_node* node = (Struct_14025f180_node*)&this->data;  // src: GUESS (medium)
+    clib::BSSimpleList<BGSDebrisData *>* node = &this->data;  // src: GUESS (medium)
     if (node) {
         do {
-            if (node->debrisData) {
+            if ((*(Struct_14025f180_unk00 **)&node->item)) {
                 // path string stored at offset 8 of the item
-                char* modelPath = node->debrisData->unk08;  // src: GUESS (medium)
+                char* modelPath = (*(Struct_14025f180_unk00 **)&node->item)->unk08;  // src: GUESS (medium)
                 if (modelPath) {
                     size_t pathLen = -1;  // src: GUESS (medium)
                     do { ++pathLen; } while (modelPath[pathLen]);
@@ -486,7 +469,7 @@ void BGSDebris::LoadDebrisModels() {
                     }
                 }
             }
-            node = node->next;
+            node = (node->next);
         } while (node);
     }
 }

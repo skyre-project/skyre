@@ -75,19 +75,6 @@ struct InitFooter {
     ~InitFooter() { crt_Init_thread_footer(g); }
 };
 }
-namespace {
-// Struct_1407a2f40_self: a record only this function uses, as far as it is known; src: SHAPE (used as MovementHandlerAgentDirectControl by the code it comes from or goes to, field names from there)
-struct Struct_1407a2f40_self {
-    unsigned char _pad_0[0x2C];
-    float stateMovementSpeedMult;  // 2C
-    unsigned char _pad_30[0x10];
-    int unk40;  // 40
-    unsigned char _pad_44[0xC];
-    unsigned char lock[0x14];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementHandlerAgentDirectControl)
-    float targetMovementSpeedMult;                        // 64
-};
-static_assert(sizeof(Struct_1407a2f40_self) == 0x68, "Struct_1407a2f40_self layout");
-}
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
 extern "C" float crt_fmodf(float numerator, float denominator);
@@ -126,14 +113,6 @@ __forceinline float WrapAngleDelta(float d) {
     return d;
 }
 
-}
-namespace {
-// Struct_1407a3260_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407a3260_self {
-    unsigned char _pad_0[0x50];
-    unsigned char lock[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementHandlerAgentDirectControl)
-};
-static_assert(sizeof(Struct_1407a3260_self) == 0x58, "Struct_1407a3260_self layout");
 }
 extern "C" float DAT_141b5bdd0;
 namespace {
@@ -306,11 +285,11 @@ void* MovementHandlerAgentDirectControl::GetAgentType_1407a2b00() {
 // Sets float fields at +0x2c/+0x64, clears int at +0x40, and calls lock helpers on this+0x50.
 void MovementHandlerAgentDirectControl::SetMovementSpeed(float speed /* src: GUESS (high) */) {
     SKD_FN(1407a2f40);
-    Struct_1407a2f40_self* self = (Struct_1407a2f40_self*)this;
+    MovementHandlerAgentDirectControl* self = this;
     clib::BSReadWriteLock* p = (clib::BSReadWriteLock*)&self->lock;
     BSReadWriteLock_LockForWrite(p);
     self->stateMovementSpeedMult = speed;
-    self->targetMovementSpeedMult = speed;
+    (*(float*)&self->targetMovementSpeedMult) = speed;
     self->unk40 = 0;
     if (p)
         BSReadWriteLock_UnlockForWrite(p);
@@ -322,7 +301,7 @@ void MovementHandlerAgentDirectControl::SetMovementSpeed(float speed /* src: GUE
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
 void MovementHandlerAgentDirectControl::RampToMovementDirection(void* a2__p, float rampTime /* src: GUESS (medium) */) {
     SKD_FN(1407a3020);
-    MovementHandlerAgentDirectControl* handler = (MovementHandlerAgentDirectControl*)this;
+    MovementHandlerAgentDirectControl* handler = this;
     const Vec3* direction = (const Vec3*)a2__p;
     SpinLockGuard guard((char*)&handler->lock);
     if (!(rampTime >= 0.0099999998f)) {
@@ -347,7 +326,7 @@ void MovementHandlerAgentDirectControl::RampToMovementSpeed(float value /* src: 
     SKD_FN(1407a3260);
     float* self /* src: GUESS (medium) */ = (float*)this;
     // Lock sits at +0x50 and guards the field writes below.
-    char* lock = (char*)((Struct_1407a3260_self*)self)->lock;  // src: GUESS (medium)
+    char* lock = (char*)&((MovementHandlerAgentDirectControl*)self)->lock;  // src: GUESS (medium)
     UnlockGuard guard{lock};  // src: GUESS (high)
     BSReadWriteLock_LockForWrite(lock);
     if (rate >= kFloat_0p01_copy3) {
@@ -368,7 +347,7 @@ void MovementHandlerAgentDirectControl::RampToMovementSpeed(float value /* src: 
 // Set target 3D vector with lock guard
 void MovementHandlerAgentDirectControl::RampToRotationSpeed(const uint32_t* multiplier /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     SKD_FN(1407a3300);
-    MovementHandlerAgentDirectControl* object /* src: GUESS (low) */ = (MovementHandlerAgentDirectControl*)this;
+    MovementHandlerAgentDirectControl* object /* src: GUESS (low) */ = this;
     ReadWriteLockGuard outerGuard(((char*)&object->lock));
     if (value < 0.01f) {
         ReadWriteLockGuard innerGuard(((char*)&object->lock));

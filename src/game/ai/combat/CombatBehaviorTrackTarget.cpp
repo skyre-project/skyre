@@ -62,22 +62,6 @@ struct Struct_1408a6110_node {
 static_assert(sizeof(Struct_1408a6110_node) == 0x8, "Struct_1408a6110_node layout");
 }
 extern "C" char DAT_14195f5c8[];
-namespace {
-// Struct_1408bb0c0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bb0c0_oldObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408bb0c0_oldObj) == 0x10, "Struct_1408bb0c0_oldObj layout");
-}
-namespace {
-// Struct_1408bb0c0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bb0c0_ret {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408bb0c0_ret) == 0x10, "Struct_1408bb0c0_ret layout");
-}
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408baf60  name: CombatBehaviorTrackTarget::CombatBehaviorTrackTarget  // src: FO4_PDB (??0CombatBehaviorTrackTarget@@QEAA@M_N@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 9.5)
@@ -136,16 +120,16 @@ long long CombatBehaviorTrackTarget::LoadGame(BGSLoadGameBuffer* stream /* src: 
     SKD_FN(1408bb0c0);
     CombatBehaviorTrackTarget* slot /* src: GUESS (high) */ = (CombatBehaviorTrackTarget*)this;
     long long ret;  // src: GUESS (high) return value of the assign
-    Struct_1408bb0c0_oldObj* oldObj;  // src: GUESS (high) previous pointer held in *slot
+    CombatTrackTargetAimController* oldObj;  // src: GUESS (high) previous pointer held in *slot
     ret = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (low)
-    oldObj = (Struct_1408bb0c0_oldObj*)slot->aimController;
+    oldObj = slot->aimController;
     if ((char*)oldObj != (char*)ret) {
         // AddRef the new object before releasing the old one
         if (ret)
-            _InterlockedIncrement((volatile long*)((Struct_1408bb0c0_ret*)ret)->refCount);
-        slot->aimController = (void*)ret;
+            _InterlockedIncrement((volatile long*)&((CombatProjectileAimController*)ret)->_refCount);
+        slot->aimController = (CombatTrackTargetAimController*)(void*)ret;
         if (oldObj) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, 0xFFFFFFFF);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, 0xFFFFFFFF);
             // last reference dropped: call the object's vtable slot 1 (destructor-like)
             if ((int)ret == 1)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldObj)->DeleteThis)(oldObj);

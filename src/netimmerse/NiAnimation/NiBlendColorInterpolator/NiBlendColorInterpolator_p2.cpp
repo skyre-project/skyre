@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiKeyBasedInterpolator.h"
+#include "types/_nested.h"
 #include "types/NiStream.h"
 #include "types/BSStream.h"
 #include "types/NiBlendInterpolator.h"
@@ -20,16 +21,6 @@
 struct NiBlendInterpolator;
 struct NiStream;
 
-namespace {
-// Struct_140f732e0_DAT_1420cf2d0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f732e0_DAT_1420cf2d0 {
-    float red;                        // 00  src: GUESS (medium)
-    float green;                        // 04  src: GUESS (medium)
-    float blue;                        // 08  src: GUESS (medium)
-    float alpha;                        // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f732e0_DAT_1420cf2d0) == 0x10, "Struct_140f732e0_DAT_1420cf2d0 layout");
-}
 extern "C" void NiColorA_LoadBinary_f31c0(void* self, NiStream* stream);  // 140ef31c0
 extern "C" char DAT_1420cf2d0[];
 extern "C" char DAT_141a56638[];
@@ -58,7 +49,7 @@ void NiBlendColorInterpolator::LoadBinary(NiStream* context__p /* src: GUESS (lo
     // Read the color quad at +0x48.
     NiColorA_LoadBinary_f31c0(&this->colorValueR, context);
     // Flag the object when its color differs from the default color table entry.
-    if (((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->red != this->colorValueR || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->green != this->colorValueG || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->blue != this->colorValueB || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->alpha != this->colorValueA) {
+    if (((clib::NiColorA*)g_NiBlendColorInterpolator_float)->red != this->colorValueR || ((clib::NiColorA*)g_NiBlendColorInterpolator_float)->green != this->colorValueG || ((clib::NiColorA*)g_NiBlendColorInterpolator_float)->blue != this->colorValueB || ((clib::NiColorA*)g_NiBlendColorInterpolator_float)->alpha != this->colorValueA) {
         this->validValue = 1;
     }
     return;  // src: GUESS (low)

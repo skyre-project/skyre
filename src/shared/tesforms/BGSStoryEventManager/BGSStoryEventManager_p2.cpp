@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSStoryEventManager.cpp.
 #include "mem_context.h"
 #include "types/BGSStoryTeller.h"
+#include "types/_nested.h"
 #include "types/BGSStoryEventManager.h"
 #include "field_vcall_ref_extra_handle.h"
 #include <windows.h>
@@ -22,14 +23,6 @@ struct Struct_140533280_this_el {
     char* memberArray;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
-}
-
-namespace {
-// Struct_1405336e0_events_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405336e0_events_data_el {
-    unsigned char unk00[0x38];          // 00
-};
-static_assert(sizeof(Struct_1405336e0_events_data_el) == 0x38, "Struct_1405336e0_events_data_el layout");
 }
 
 namespace {
@@ -123,25 +116,6 @@ static_assert(sizeof(Struct_140533200_node) == 0x10, "Struct_140533200_node layo
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void* BGSStoryEventManager_BuildDisplayStringsForEvent(void*, char*, long long);  // 140533310
 extern "C" __declspec(dllimport) int strcat_s(char*, unsigned long long, const char*);
-namespace {
-// Struct_140533880_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140533880_unk00_el {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x30];
-};
-static_assert(sizeof(Struct_140533880_unk00_el) == 0x38, "Struct_140533880_unk00_el layout");
-}
-namespace {
-// Struct_140533880_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140533880_arr {
-    Struct_140533880_unk00_el* events;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned int count;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140533880_arr) == 0x18, "Struct_140533880_arr layout");
-}
 extern "C" char* BGSStoryEvent_ctor(char* a /* src: GUESS (low) */);  // 140532760
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr /* src: GUESS (low) */, unsigned want /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr /* src: GUESS (low) */, unsigned want /* src: GUESS (low) */, unsigned front /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned tail /* src: GUESS (low) */, unsigned elemSz /* src: GUESS (low) */);  // 140ce0d50
@@ -270,7 +244,7 @@ int BGSStoryEventManager::ProcessEvents() {
     if (this->events.size != 0) {
         BSRecursiveLock_Lock((unsigned*)&this->eventArrayLock, 0);
         for (unsigned i = 0; i < this->events.size; ++i)  // src: GUESS (high) (loop index over entries)
-            BGSStoryTeller_pInstance->AddStoryEvent((Struct_14053a2a0*)&((Struct_1405336e0_events_data_el*)this->events.data)[i]);
+            BGSStoryTeller_pInstance->AddStoryEvent((Struct_14053a2a0*)&((clib::BGSStoryEvent*)this->events.data)[i]);
         if (this->events.data) {
             BSTArrayHeapAllocator_Deallocate((void**)&this->events);
             this->events.size = 0;
@@ -382,15 +356,15 @@ void BGSStoryEventManager::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (med
   // Reads the header from buffer (LoadDataEndian per known names).
   buffer->LoadDataEndian(BGSStoryEvent_uiNextID, 4);
   unsigned count = buffer->ReadVarCount();  // src: GUESS (medium)
-  Struct_140533880_arr* arr = (Struct_140533880_arr*)&this->events;  // src: GUESS (medium) (array header at this+0x48)
+  clib::BSTArray<clib::BGSStoryEvent>* arr = &this->events;  // src: GUESS (medium) (array header at this+0x48)
   u64 offset = 0;  // src: GUESS (medium) (byte offset of element for fini pass)
   if (count) {
-    unsigned oldCount = arr->count;  // src: GUESS (medium)
+    unsigned oldCount = arr->size;  // src: GUESS (medium)
     if (count != oldCount) {
       unsigned capacity = arr->capacity;  // src: GUESS (medium)
       if (count <= capacity) {
         if (count >= oldCount) {
-          char* elem = (char*)(arr->events)[oldCount].unk00;  // src: GUESS (medium)
+          char* elem = (char*)&(((clib::BGSStoryEvent *)arr->data))[oldCount].id;  // src: GUESS (medium)
           u64 remaining = count - oldCount;  // src: GUESS (medium)
           if (count != oldCount) {
             do {
@@ -408,16 +382,16 @@ void BGSStoryEventManager::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (med
           grown = BSTArrayHeapAllocator_Allocate((void**)arr, count, 0x38);
         if (!grown)
           goto LABEL_14;
-        DestroyElementRange_33bf0((char*)arr, arr->count, count - arr->count);
+        DestroyElementRange_33bf0((char*)arr, arr->size, count - arr->size);
       }
     }
   }
-  arr->count = count;
+  arr->size = count;
 LABEL_14:
   if (count) {
     u64 remaining2 = count;  // src: GUESS (medium)
     do {
-      BGSStoryEvent_LoadGame(offset + (char*)arr->events, buffer);
+      BGSStoryEvent_LoadGame(offset + (char*)arr->data, buffer);
       offset += 0x38;
       --remaining2;
     } while (remaining2);

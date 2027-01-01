@@ -4,17 +4,6 @@
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 
-namespace {
-// Struct_140645480_listB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140645480_listB {
-    char* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140645480_listB) == 0x18, "Struct_140645480_listB layout");
-}
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
@@ -33,7 +22,7 @@ struct AllocFn {
 void BGSSkillPerkTreeNode::sub_140645480(BGSSkillPerkTreeNode* objB /* src: GUESS (low) */) {
     SKD_FN(140645480);
     clib::BSTArray<void>* listA = (clib::BSTArray<void>*)&this->parents;  // src: GUESS (medium) BSTArray of link pointers at +0x28
-    Struct_140645480_listB* listB = (Struct_140645480_listB*)&objB->children;  // src: GUESS (medium) BSTArray of link pointers at +0x10
+    clib::BSTArray<BGSSkillPerkTreeNode *>* listB = &objB->children;  // src: GUESS (medium) BSTArray of link pointers at +0x10
     for (;;) {
         unsigned n = listA->size;  // src: GUESS (medium) current element count of listA
         unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) found index, or -1 if absent
@@ -50,19 +39,19 @@ void BGSSkillPerkTreeNode::sub_140645480(BGSSkillPerkTreeNode* objB /* src: GUES
         if (idx != 0xFFFFFFFFu)
             ((long long*)(*(char**)&listA->data))[idx] = (long long)objB;
 
-        n = listB->entryCount;
+        n = listB->size;
         idx = 0xFFFFFFFFu;
         // Look for objA already present in listB.
         for (unsigned i = 0; i < n && idx == 0xFFFFFFFFu; ++i)
-            if (((long long*)listB->entries)[i] == (long long)this)
+            if (((long long*)listB->data)[i] == (long long)this)
                 idx = i;
         if (idx != 0xFFFFFFFFu)
             return;
         {
             AllocFn g(((char*)listB));  // src: GUESS (medium) allocator context bound to listB
-            idx = BSTArrayBase_AddUninitialized(&listB->entryCount, &g, listB->capacity, 8);
+            idx = BSTArrayBase_AddUninitialized(&listB->size, &g, listB->capacity, 8);
         }
         if (idx != 0xFFFFFFFFu)
-            ((long long*)listB->entries)[idx] = (long long)this;
+            ((long long*)listB->data)[idx] = (long long)this;
     }
 }

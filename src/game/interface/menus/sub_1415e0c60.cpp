@@ -4,6 +4,7 @@
 // (by-value std::string temp, callee-destroyed), recomputes layout extents and
 // refreshes the scrollbar position from the selected entry.
 #include "types/LoadOrder_SSB.h"
+#include "types/DescriptionBox.h"
 #include "types/LoadOrderBox.h"
 #include "types/OfflineLoadOrder.h"
 #include <string.h>
@@ -50,19 +51,6 @@ struct Struct_1415e0c60_scrollBar {
 static_assert(sizeof(Struct_1415e0c60_scrollBar) == 0xA0, "Struct_1415e0c60_scrollBar layout");
 }
 
-namespace {
-// Struct_1415e0c60_textFormat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415e0c60_textFormat {
-    unsigned char _pad_0[0xD0];
-    float opacity;                        // D0  src: GUESS (low)
-    float previousOpacity;                        // D4  src: GUESS (low)
-    unsigned int targetOpacity;                 // D8  src: GUESS (low)
-    unsigned char fadeMode[0x4];           // DC  src: GUESS (low)
-    unsigned char _pad_E0[0x4];
-    unsigned char unkE4[0x8];  // E4
-};
-static_assert(sizeof(Struct_1415e0c60_textFormat) == 0xEC, "Struct_1415e0c60_textFormat layout");
-}
 extern "C" {
 const char* StringInternMap_GetOrInsert(const char*);  // translate
 void std_string_assign_0d1b0(void*, const char*, unsigned long long);  // std::string::assign(p, n)
@@ -128,13 +116,13 @@ struct Scroll {
 
 extern "C" void sub_1415e0c60(OfflineLoadOrder* self) {
     self->focusedPart = 0;
-    Struct_1415e0c60_textFormat* textFormat = (Struct_1415e0c60_textFormat*)self->descriptionBox;  // src: GUESS (medium)
-    float savedValue = textFormat->opacity;  // src: GUESS (low)
-    textFormat->opacity = 0.6f;  // float bit pattern (0.6f) written to the format block
-    textFormat->previousOpacity = savedValue;
-    textFormat->targetOpacity = 0x3f19999a;  // same 0.6f pattern
-    *(unsigned long long*)&textFormat->fadeMode = 3;
-    (*(unsigned long long*)&textFormat->unkE4) = 0;
+    DescriptionBox* textFormat = self->descriptionBox;  // src: GUESS (medium)
+    float savedValue = textFormat->brightness;  // src: GUESS (low)
+    textFormat->brightness = 0.6f;  // float bit pattern (0.6f) written to the format block
+    textFormat->brightnessFrom = savedValue;
+    textFormat->brightnessTo = 0x3f19999a;  // same 0.6f pattern
+    *(unsigned long long*)&textFormat->brightnessCurve = 3;
+    (*(unsigned long long*)&textFormat->brightnessElapsed) = 0;
     Triple items = {};  // src: GUESS (medium)
     Triple* pItems = &items;  // src: GUESS (medium)
     DescriptionBox_SetContent(self->descriptionBox, Str(StringInternMap_GetOrInsert(str_NoContentFound)), &items, true, false);

@@ -14,15 +14,6 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 
-namespace {
-// Struct_140f76da0_pkObject: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f76da0_pkObject {
-    unsigned char _pad_0[0x20];
-    int controlPointCount;                          // 20  src: GUESS (low) (field of NiBSplineData)
-    int compactControlPointCount;                          // 24  src: GUESS (low) (field of NiBSplineData)
-};
-static_assert(sizeof(Struct_140f76da0_pkObject) == 0x28, "Struct_140f76da0_pkObject layout");
-}
 struct Opaque_140f76c90_pafPoints;
 struct Opaque_140f76c90_pasPoints;
 extern "C" void NiObject_LoadBinary();  // 140edc790
@@ -88,9 +79,9 @@ bool NiBSplineData::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     SKD_FN(140f76da0);
     if (!this->NiObject::IsEqual(pkObject))
         return false;
-    if (((Struct_140f76da0_pkObject*)pkObject)->controlPointCount != (int)this->controlPointCount)
+    if (((NiBSplineData*)pkObject)->controlPointCount != (int)this->controlPointCount)
         return false;
-    return ((Struct_140f76da0_pkObject*)pkObject)->compactControlPointCount == (int)this->compactControlPointCount;
+    return ((NiBSplineData*)pkObject)->compactControlPointCount == (int)this->compactControlPointCount;
 }
 
 // sub_140f76eb0  name: NiBSplineData::NiBSplineData  // src: FO4_PDB (NiBSplineData::NiBSplineData, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.931), agrees with candidate rank 1)

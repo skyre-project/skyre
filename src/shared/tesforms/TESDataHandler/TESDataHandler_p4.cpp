@@ -49,25 +49,6 @@ struct Struct_1401b6ea0_handler_el {
 static_assert(sizeof(Struct_1401b6ea0_handler_el) == 0x18, "Struct_1401b6ea0_handler_el layout");
 }
 namespace {
-// Struct_1401b6ea0_handler: a record only this function uses, as far as it is known; src: SHAPE (used as TESDataHandler by the code it comes from or goes to, field names from there)
-struct Struct_1401b6ea0_handler {
-    unsigned char _pad_0[0x6B8];
-    unsigned char addonForms[0x650];        // 6B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char interiorCells[0x8];          // D08  src: SHAPE (embedded object: address only)
-    long long unkD10;                   // D10
-    unsigned char _pad_D18[0x2];
-    short ringCount;                       // D1A  src: GUESS (low)
-    short usedCount;                       // D1C  src: GUESS (low)
-    unsigned char _pad_D1E[0xA];
-    long long addonNodes;  // D28  src: GUESS (medium)
-    unsigned char _pad_D30[0x2];
-    unsigned char addonSize[0x2];          // D32  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    short addonCount;                       // D34  src: GUESS (low)
-    unsigned char _pad_D36[0x2];
-};
-static_assert(sizeof(Struct_1401b6ea0_handler) == 0xD38, "Struct_1401b6ea0_handler layout");
-}
-namespace {
 // Struct_1401b6ea0_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b6ea0_info {
     unsigned char _pad_0[0x20];
@@ -470,7 +451,7 @@ extern "C" void TESObjectCELL_EnumReferencesCloseToPoint(void* owner, float* c1,
 // cell / array removals).
 void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
     SKD_FN(1401b6ea0);
-    Struct_1401b6ea0_handler* handler /* src: GUESS (medium) */ = (Struct_1401b6ea0_handler*)this;
+    TESDataHandler* handler /* src: GUESS (medium) */ = this;
     if (pKill == 0) return;
     AutoMemContext outer(MC_GAME_FORMS);  // src: GUESS (high) -- allocation tag scope for the whole removal
     TESForm* slot = pKill;  // src: GUESS (medium) -- slot pointer handed to the bucket remover
@@ -491,19 +472,19 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
                 if (cell->worldSpace != 0)
                     TESWorldSpace_ReleaseCell(cell->worldSpace, cell);
             } else {
-                ushort ringCount = handler->ringCount;  // src: GUESS (medium) -- ring entry count
+                ushort ringCount = (*(short*)&handler->interiorCells.freeIdx);  // src: GUESS (medium) -- ring entry count
                 ulonglong i = 0;  // src: GUESS (medium) -- ring scan index
                 if (ringCount != 0) {
                     do {
-                        long long cur = ((long long*)handler->unkD10)[i];  // src: GUESS (medium) -- ring entry
+                        long long cur = ((long long*)(*(long long*)&handler->interiorCells.data))[i];  // src: GUESS (medium) -- ring entry
                         if (cur == (long long)cell) {
                             if ((uint)i < (uint)ringCount) {
                                 if (cur != 0)
-                                    handler->usedCount = handler->usedCount - 1;
+                                    (*(short*)&handler->interiorCells.size) = (*(short*)&handler->interiorCells.size) - 1;
                             } else {
-                                handler->ringCount = (short)i + 1;
+                                (*(short*)&handler->interiorCells.freeIdx) = (short)i + 1;
                             }
-                            ((long long*)handler->unkD10)[i] = 0;
+                            ((long long*)(*(long long*)&handler->interiorCells.data))[i] = 0;
                             NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact(&handler->interiorCells);
                             break;
                         }
@@ -522,7 +503,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
         break;
     case 0x47: {
         AutoMemContext inner(MC_GAME_CELL);  // src: GUESS (high) -- array removal tag scope
-        BSTArrayBase_RemoveFirstMatch(&handler->addonForms, (void**)&slot);
+        BSTArrayBase_RemoveFirstMatch(&handler->formArrays[71].data, (void**)&slot);
         break;
     }
     case 0x4c: {
@@ -536,14 +517,14 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
         if (node != 0) {
             AutoMemContext inner(MC_GAME_FORMS);  // src: GUESS (high) -- addon slot tag scope
             uint slotIndex = node->slotIndex;  // src: GUESS (medium) -- index into the +0xd28 table
-            if (slotIndex < *(ushort*)&handler->addonSize) {
-                long long old = ((long long*)handler->addonNodes)[(ulonglong)slotIndex];  // src: GUESS (medium) -- previous slot value
-                ((long long*)handler->addonNodes)[(ulonglong)slotIndex] = 0;
+            if (slotIndex < *(ushort*)&handler->addonNodes.freeIdx) {
+                long long old = ((long long*)(*(long long*)&handler->addonNodes.data))[(ulonglong)slotIndex];  // src: GUESS (medium) -- previous slot value
+                ((long long*)(*(long long*)&handler->addonNodes.data))[(ulonglong)slotIndex] = 0;
                 if (old != 0)
-                    handler->addonCount = handler->addonCount - 1;
-                ushort last = *(ushort*)&handler->addonSize - 1;  // src: GUESS (medium) -- new table count
+                    (*(short*)&handler->addonNodes.size) = (*(short*)&handler->addonNodes.size) - 1;
+                ushort last = *(ushort*)&handler->addonNodes.freeIdx - 1;  // src: GUESS (medium) -- new table count
                 if (slotIndex == last)
-                    *(ushort*)&handler->addonSize = last;
+                    *(ushort*)&handler->addonNodes.freeIdx = last;
             }
         }
         goto generic;

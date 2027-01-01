@@ -231,14 +231,6 @@ struct RecLock {
         if (p) BSReadWriteLock_UnlockForRead(p);
     }
 };
-namespace {
-// Struct_14017f8b0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14017f8b0_cur {
-    long long unk00;                    // 00
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14017f8b0_cur) == 0x10, "Struct_14017f8b0_cur layout");
-}
 struct LockGuardNR {
     void* p;  // src: GUESS (low)
     explicit LockGuardNR(void* q /* src: GUESS (low) */) : p(q) { BSReadWriteLock_LockForWrite(q); }
@@ -392,14 +384,6 @@ extern "C" char DAT_1417e9a98[];
 extern "C" unsigned DAT_14331c458;
 extern "C" unsigned DAT_14331c45c;
 extern "C" unsigned DAT_14331c460;
-namespace {
-// Struct_14016a8a0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14016a8a0_holder {
-    unsigned char _pad_0[0x10];
-    void* bound;  // 10  src: GUESS (low) (field of ExtraMultiBound)
-};
-static_assert(sizeof(Struct_14016a8a0_holder) == 0x18, "Struct_14016a8a0_holder layout");
-}
 extern "C" char DAT_1417ea078[];
 // Opaque_14016abf0_raw: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14016abf0_raw;
@@ -500,13 +484,13 @@ void BaseExtraList::RemoveExtraByType(unsigned long long type /* src: GUESS (med
             unsigned saved = tls->memContext;  // src: GUESS (medium)
             tls->memContext = 0x61;
 
-            Struct_14017f8b0_cur* prev = 0;  // src: GUESS (medium)
-            Struct_14017f8b0_cur* cur = (Struct_14017f8b0_cur*)this->data;  // src: GUESS (high)
+            BSExtraData* prev = 0;  // src: GUESS (medium)
+            BSExtraData* cur = this->data;  // src: GUESS (high)
             while (cur != 0) {
                 unsigned t = ((unsigned int (*)(long long*))(*(const BSExtraData_vtbl**)cur)->GetType)((long long*)cur);  // src: GUESS (medium)
                 if (t == id) {
                     if (prev == 0)
-                        *(long long*)&this->data = cur->next;
+                        *(long long*)&this->data = (long long)cur->next;
                     else
                         prev->next = cur->next;
                     GlobalStateCounter = GlobalStateCounter + 1;
@@ -517,7 +501,7 @@ void BaseExtraList::RemoveExtraByType(unsigned long long type /* src: GUESS (med
                     break;
                 }
                 prev = cur;
-                cur = (Struct_14017f8b0_cur*)cur->next;
+                cur = cur->next;
             }
 
             if ((unsigned)bi < 0x17 && this->presence != nullptr) {
@@ -731,7 +715,7 @@ void BaseExtraList::SetMultiBound(BSMultiBound* multiBound /* src: GUESS (high) 
             assignRef((long long**)&extraMultiBound->bound, (long long*)multiBound);
             ExtraDataList_Add(this, extraMultiBound);
         } else {
-            assignRef((long long**)&((Struct_14016a8a0_holder*)holder)->bound, (long long*)multiBound);
+            assignRef((long long**)&((ExtraMultiBound*)holder)->bound, (long long*)multiBound);
         }
     }
 }

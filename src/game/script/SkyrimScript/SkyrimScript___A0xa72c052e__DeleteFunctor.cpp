@@ -10,25 +10,6 @@
 #include "types/SkyrimVM.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140a42ed0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a42ed0_newPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a42ed0_newPtr) == 0xC, "Struct_140a42ed0_newPtr layout");
-}
-
-namespace {
-// Struct_140a42ed0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a42ed0_oldPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a42ed0_oldPtr) == 0x10, "Struct_140a42ed0_oldPtr layout");
-}
-
 // Opaque_140a42da0_noneVariable: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a42da0_noneVariable;
 
@@ -100,13 +81,13 @@ bool SkyrimScript___A0xa72c052e__DeleteFunctor::Save(char* other /* src: GUESS (
 unsigned int SkyrimScript___A0xa72c052e__DeleteFunctor::TryBindAndSwapRef(void* other /* src: GUESS (medium) */) {
     SKD_FN(140a42ed0);
     bool ok = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)other) && SkyrimScript_LoadObjectReferenceHandle(other, &this->objectToDeleteHandle[0]);  // src: GUESS (medium)
-    Struct_140a42ed0_oldPtr* oldPtr = (Struct_140a42ed0_oldPtr*)this->vm;  // src: GUESS (medium) refcounted slot being replaced
-    Struct_140a42ed0_newPtr* newPtr = (Struct_140a42ed0_newPtr*)(*(char**)&GameVM_pInstance->impl);  // src: GUESS (medium) replacement from global
+    BSScript__IVirtualMachine* oldPtr = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) refcounted slot being replaced
+    BSScript__IVirtualMachine* newPtr = GameVM_pInstance->impl;  // src: GUESS (medium) replacement from global
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&newPtr->refCount);  // take a reference on the new object
+            _InterlockedIncrement((volatile long*)&newPtr->_refCount);  // take a reference on the new object
         this->vm = newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1)  // drop old reference, release at zero
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)  // drop old reference, release at zero
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     return (unsigned int)(bool)(ok);

@@ -2,6 +2,7 @@
 // Layout: types/SynchronizedMap.h
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "types/BSTask.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140fc3e90.h"
 #include "types/BSTaskManager.h"
@@ -25,29 +26,11 @@ struct Struct_SynchronizedMap_unk08_el {
 }
 
 namespace {
-// Struct_140fc4e70_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fc4e70_cur {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSTask)
-};
-static_assert(sizeof(Struct_140fc4e70_cur) == 0x10, "Struct_140fc4e70_cur layout");
-}
-
-namespace {
 // Struct_140fc4e70_next: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc4e70_next {
     unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fc4e70_next) == 0x8, "Struct_140fc4e70_next layout");
-}
-
-namespace {
-// Struct_140fc5710_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc5710_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (low) (field of BSTask)
-};
-static_assert(sizeof(Struct_140fc5710_obj) == 0xC, "Struct_140fc5710_obj layout");
 }
 
 namespace {
@@ -100,15 +83,6 @@ struct Struct_140fc4e70_ptr {
     void* task;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc4e70_ptr) == 0x10, "Struct_140fc4e70_ptr layout");
-}
-
-namespace {
-// Struct_140fc5f40_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fc5f40_v {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc5f40_v) == 0x8, "Struct_140fc5f40_v layout");
 }
 
 namespace {
@@ -337,7 +311,7 @@ unsigned int SynchronizedMap::Find(Opaque_140fc4e70_key* key /* src: GUESS (medi
         void* cur = ptr->task;  // src: GUESS (medium)
         if (old != cur) {
             if (cur)
-                _InterlockedIncrement((volatile long*)((Struct_140fc4e70_cur*)cur)->refCount);
+                _InterlockedIncrement((volatile long*)&((BSTask*)cur)->refCount);
             *out = cur;
             // release the previous holder; the last reference destroys it
             if (old && _InterlockedExchangeAdd((volatile long*)&old->nextHazard, -1) == 1)
@@ -366,7 +340,7 @@ unsigned int SynchronizedMap::Insert(unsigned int value /* src: GUESS (low) */, 
         SynchronizedMapEntry* target = SynchronizedMap_GetOrCreateThreadSlot(this);  // src: GUESS (medium)
         result = sub_140fc5870(target, value, refHolder);
     }
-    Struct_140fc5710_obj* obj = (Struct_140fc5710_obj*)*refHolder;  // src: GUESS (medium)
+    BSTask* obj = (BSTask*)*refHolder;  // src: GUESS (medium)
     if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     return (unsigned int)(unsigned char)(result);
@@ -410,9 +384,9 @@ unsigned int SynchronizedMap::Remove(unsigned long long key /* src: GUESS (low) 
 unsigned char SynchronizedMap::Lookup(int mode /* src: GUESS (low) */, __int64 keyBits /* src: GUESS (low) */, __int64 payload /* src: GUESS (low) */, unsigned char insertFlag /* src: GUESS (low) */) {
     SKD_FN(140fc5f40);
     struct Release {
-        Struct_140fc5f40_v* slot;  // src: GUESS (medium)
+        clib::BSSpinLock* slot;  // src: GUESS (medium)
         ~Release() {
-            Struct_140fc5f40_v* v = slot;  // src: GUESS (low)
+            clib::BSSpinLock* v = slot;  // src: GUESS (low)
             if (v) {
                 // Recursive lock: only the owning thread releases; count 1 means full unlock.
                 _mm_lfence();

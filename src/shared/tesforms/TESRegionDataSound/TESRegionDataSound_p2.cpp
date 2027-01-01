@@ -15,16 +15,6 @@ static_assert(sizeof(Struct_140253820_dataHeader) == 0x18, "Struct_140253820_dat
 
 // Opaque_140253160_elem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140253160_elem;
-namespace {
-// Struct_140253010_arrayHeader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140253010_arrayHeader {
-    long long soundCursor;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int allocCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140253010_arrayHeader) == 0x18, "Struct_140253010_arrayHeader layout");
-}
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSTArrayBase_MoveItems(void* cnt, void* arr, int idx, int idx1, int n, int esz);  // 140ce0980
@@ -34,25 +24,25 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 // sub_140253010  name: TESRegionDataSound::ClearSoundList  // src: FO4_PDB (?ClearSoundList@TESRegionDataSound@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 6.9)
 long long TESRegionDataSound::ClearSoundList() {
     SKD_FN(140253010);
-    Struct_140253010_arrayHeader* arrayHeader = (Struct_140253010_arrayHeader*)&this->sounds;  // BSTArray header at +0x18  // src: GUESS (high)
+    clib::BSTArray<void *>* arrayHeader = &this->sounds;  // BSTArray header at +0x18  // src: GUESS (high)
     long long soundCursor;  // src: GUESS (medium)
     long long soundsEnd;  // src: GUESS (medium)
     if (this->sounds.size)
-        soundCursor = arrayHeader->soundCursor;
+        soundCursor = (*(long long*)&arrayHeader->data);
     else
         soundCursor = 0;
     for (;;) {
-        unsigned allocCount = arrayHeader->allocCount;  // src: GUESS (medium)
-        soundsEnd = allocCount ? arrayHeader->soundCursor + 8LL * allocCount : 0LL;
+        unsigned allocCount = arrayHeader->size;  // src: GUESS (medium)
+        soundsEnd = allocCount ? (*(long long*)&arrayHeader->data) + 8LL * allocCount : 0LL;
         if (soundsEnd == soundCursor)
             break;
         // release each sound with flags 0x10
         operator_delete_sized(*(void**)soundCursor, 0x10);
         soundCursor += 8;
     }
-    if (arrayHeader->soundCursor) {
+    if ((*(long long*)&arrayHeader->data)) {
         BSTArrayHeapAllocator_Deallocate(arrayHeader);  // free the array buffer  // src: GUESS (low)
-        arrayHeader->allocCount = 0;
+        arrayHeader->size = 0;
     }
     return soundsEnd;  // src: GUESS (low)
 }

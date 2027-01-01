@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/SkyrimScript__ObjectBindPolicy.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
@@ -36,15 +37,6 @@ struct Struct_1409bc0c0_item {
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_1409bc0c0_item) == 0x18, "Struct_1409bc0c0_item layout");
-}
-
-namespace {
-// Struct_1409bc370_lockRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409bc370_lockRecord {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409bc370_lockRecord) == 0x8, "Struct_1409bc370_lockRecord layout");
 }
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
@@ -148,12 +140,12 @@ unsigned SkyrimScript__ObjectBindPolicy::ClearAllCallbacks() {
 // sub_1409bc370  name: SkyrimScript::ObjectBindPolicy::EndSaveLoad  // src: LE_MAP (?EndSaveLoad@ObjectBindPolicy@SkyrimScript@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 4.6 above the next one)
 unsigned long SkyrimScript__ObjectBindPolicy::sub_1409bc370() {
     SKD_FN(1409bc370);
-    Struct_1409bc370_lockRecord* lockRecord;  // src: GUESS (medium) recursive-lock record filled by BSAutoLock
+    clib::BSSpinLock* lockRecord;  // src: GUESS (medium) recursive-lock record filled by BSAutoLock
     DWORD result;  // src: GUESS (low) return value of sub_1409bc0c0, then thread id
     BSAutoLock_BSSpinLock_ctor((void**)&lockRecord, (volatile unsigned long*)&this->lock);
     this->isSaveLoading = 0;
     result = this->ClearAllCallbacks();
-    Struct_1409bc370_lockRecord* owner = lockRecord;  // src: GUESS (medium) owner record; +0 thread id, +4 recursion count
+    clib::BSSpinLock* owner = lockRecord;  // src: GUESS (medium) owner record; +0 thread id, +4 recursion count
     if (owner) {
         _mm_lfence();
         result = GetCurrentThreadId();
@@ -176,7 +168,7 @@ unsigned int SkyrimScript__ObjectBindPolicy::ResetBindings() {
     SKD_FN(1409bc510);
     Scope s;  // src: GUESS (low)
     Opaque_1409bc510_scriptsGuard* scriptsGuard;  // src: GUESS (low)
-    Struct_1409bc370_lockRecord* lockGuard;  // src: GUESS (low)
+    clib::BSSpinLock* lockGuard;  // src: GUESS (low)
     unsigned int returnValue;  // src: GUESS (low)
     // TLS thread-info tag word; saved and restored around the locking sequence.
     unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
@@ -189,7 +181,7 @@ unsigned int SkyrimScript__ObjectBindPolicy::ResetBindings() {
         BSTArrayHeapAllocator_Deallocate((void**)&this->unfilledAliasHandles);
         this->unfilledAliasHandles.size = 0;
     }
-    Struct_1409bc370_lockRecord* owner = lockGuard;  // src: GUESS (low)
+    clib::BSSpinLock* owner = lockGuard;  // src: GUESS (low)
     if (owner && (_mm_lfence(), returnValue = GetCurrentThreadId(), owner->owningThread == returnValue)) {
         if ((long)owner->lockCount == 1) {
             owner->owningThread = 0;

@@ -18,29 +18,8 @@ struct Struct_1408d5df0_a1 {
 static_assert(sizeof(Struct_1408d5df0_a1) == 0x105, "Struct_1408d5df0_a1 layout");
 }
 
-namespace {
-// Struct_1408d5df0_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d5df0_v16 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d5df0_v16) == 0x10, "Struct_1408d5df0_v16 layout");
-}
-
 // Opaque_1408d5df0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408d5df0_a2;
-
-namespace {
-// Struct_1408d5df0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408d5df0_v10 {
-    void* unk00;                        // 00
-    long refCount;                         // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xF8];
-    unsigned char unk104;  // 104
-    unsigned char _pad_105[0x3];
-};
-static_assert(sizeof(Struct_1408d5df0_v10) == 0x108, "Struct_1408d5df0_v10 layout");
-}
 
 extern "C" char DAT_14195b1b0[];
 struct CombatPathBuilderStandard;
@@ -57,8 +36,8 @@ extern "C" CombatPathBuilderT* sub_1408d5df0(PathingRequest* pathingRequest, Opa
     void* result;
     long long openHold = 0, curPathingRequest = 0;
     long long standardHold = 0, heldRequest = 0;
-    Struct_1408d5df0_v10* copy;
-    Struct_1408d5df0_v10* releasedRequest;
+    PathingRequest* copy;
+    PathingRequest* releasedRequest;
 
     if (((((Struct_1408d5df0_a1*)pathingRequest)->pathFlags) & 1) != 0) {
         result = MemoryManager::Instance().Allocate(0x1A0, 0, 0);
@@ -75,15 +54,15 @@ extern "C" CombatPathBuilderT* sub_1408d5df0(PathingRequest* pathingRequest, Opa
         }
         if ((cleanupFlags & 2) != 0) {
             cleanupFlags &= ~2;
-            copy = (Struct_1408d5df0_v10*)standardHold;
+            copy = (PathingRequest*)standardHold;
             if (standardHold) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d5df0_v16*)standardHold)->refCount, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&((PathingRequest*)standardHold)->_refCount, -1) == 1)
                     ((PolymorphicObject*)copy)->DeletingDtor(1);
             }
         }
         if ((cleanupFlags & 1) != 0 && heldRequest &&
-            _InterlockedExchangeAdd((volatile long*)((Struct_1408d5df0_v16*)heldRequest)->refCount, -1) == 1) {
-            releasedRequest = (Struct_1408d5df0_v10*)heldRequest;
+            _InterlockedExchangeAdd((volatile long*)&((PathingRequest*)heldRequest)->_refCount, -1) == 1) {
+            releasedRequest = (PathingRequest*)heldRequest;
             ((PolymorphicObject*)releasedRequest)->DeletingDtor(1);
         }
     } else {
@@ -101,15 +80,15 @@ extern "C" CombatPathBuilderT* sub_1408d5df0(PathingRequest* pathingRequest, Opa
         }
         if ((cleanupFlags & 8) != 0) {
             cleanupFlags &= ~8;
-            copy = (Struct_1408d5df0_v10*)openHold;
+            copy = (PathingRequest*)openHold;
             if (openHold) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d5df0_v16*)openHold)->refCount, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&((PathingRequest*)openHold)->_refCount, -1) == 1)
                     ((PolymorphicObject*)copy)->DeletingDtor(1);
             }
         }
         if ((cleanupFlags & 4) != 0 && curPathingRequest &&
-            _InterlockedExchangeAdd((volatile long*)((Struct_1408d5df0_v16*)curPathingRequest)->refCount, -1) == 1) {
-            releasedRequest = (Struct_1408d5df0_v10*)curPathingRequest;
+            _InterlockedExchangeAdd((volatile long*)&((PathingRequest*)curPathingRequest)->_refCount, -1) == 1) {
+            releasedRequest = (PathingRequest*)curPathingRequest;
             ((PolymorphicObject*)releasedRequest)->DeletingDtor(1);
         }
     }

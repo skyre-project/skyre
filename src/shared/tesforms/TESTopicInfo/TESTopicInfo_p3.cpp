@@ -40,15 +40,6 @@ struct Struct_1403f2930_g_TESTopicInfo_InitItemImpl_ptr_3_el {
 }
 
 namespace {
-// Struct_1403f42b0_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f42b0_entries_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f42b0_entries_2) == 0x10, "Struct_1403f42b0_entries_2 layout");
-}
-
-namespace {
 // Struct_1403f2630_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f2630_node {
     unsigned char _pad_0[0x40];
@@ -420,19 +411,8 @@ typedef void (*Fn2)(void*, void*);
 }
 extern "C" __int64 sub_1403f37e0(char* a1, CallbackFn a2, bool clearTable);
 extern "C" void EmptyFunction_f47f0(char*, char*);  // 1403f47f0
-namespace {
-struct Struct_1403f2f20_cursor;
-}
 // Opaque_1403f2f20_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403f2f20_value;
-namespace {
-// Struct_1403f2f20_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f2f20_cursor {
-    void* unk00;                        // 00
-    Struct_1403f2f20_cursor* next;     // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f2f20_cursor) == 0x10, "Struct_1403f2f20_cursor layout");
-}
 // TESTopicKeyEntry in sub_1403f2f20: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" char DAT_14209df40[];
 extern "C" void BSTScatterTable_Insert_f38c0(void* reg, void* a, void* b, void* c);  // 1403f38c0
@@ -466,14 +446,6 @@ static_assert(sizeof(Struct_1403f3710_node) == 0x48, "Struct_1403f3710_node layo
 }
 extern "C" char* DAT_1431e0a38;
 extern "C" void BSFixedString_Release_AtOffset_0x28(char* node /* src: GUESS (low) */);  // 1403ec910
-namespace {
-// Struct_1403f44a0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f44a0_sub {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_1403f44a0_sub) == 0x10, "Struct_1403f44a0_sub layout");
-}
 namespace {
 // Struct_1403f5850_bytes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f5850_bytes {
@@ -909,7 +881,7 @@ void TESTopicInfo::ClearEntryArray() {
                 --count;
                 // Entry is live when its pointer at +0x10 is set; release it first.
                 if (entries->next) {
-                    ((void (*)(void*, void*))EmptyFunction_f47d0)(entries, ((Struct_1403f42b0_entries_2*)entries)->entryValue);
+                    ((void (*)(void*, void*))EmptyFunction_f47d0)(entries, (unsigned char*)entries + 8);
                     entries->next = 0;
                 }
                 ++entries;
@@ -1240,7 +1212,7 @@ void TESTopicInfo::AddValueToKeyedList(void* value__p) {
     Opaque_1403f2f20_value* value /* src: GUESS (medium) */ = (Opaque_1403f2f20_value*)value__p;
     if (!value) return;
     // list head: [0] = value slot, [1] = next node
-    TESTopicKeyEntry* head = (TESTopicKeyEntry*)::sub_1403f4a40(this);  // src: GUESS (medium)
+    TESTopicKeyEntry* head = ::sub_1403f4a40(this);  // src: GUESS (medium)
     void* newHeadOut;  // src: GUESS (low)
     TESTopicInfo* registryKey;  // src: GUESS (low)
     TESTopicKeyEntry* registryHead;  // src: GUESS (low)
@@ -1255,13 +1227,13 @@ void TESTopicInfo::AddValueToKeyedList(void* value__p) {
         } else {
             head = 0;
         }
-        registryHead = (TESTopicKeyEntry*)head;
+        registryHead = head;
         registryKey = this;
         BSTScatterTable_Insert_f38c0(g_TESTopicInfo_Load_data, &registryKey, &registryHead, &newHeadOut);
     }
     // walk to the last node in the chain
-    Struct_1403f2f20_cursor* cursor;  // src: GUESS (high)
-    for (cursor = (Struct_1403f2f20_cursor*)head->next; cursor; cursor = cursor->next) head = (TESTopicKeyEntry*)cursor;
+    TESTopicKeyEntry* cursor;  // src: GUESS (high)
+    for (cursor = head->next; cursor; cursor = cursor->next) head = cursor;
     if (head->value) {
         // slot taken: allocate a new node and link it after the tail
         TESTopicKeyEntry* newNode = (TESTopicKeyEntry*)MemoryManager::Instance().Allocate(0x10ULL, 0u, false);  // src: GUESS (medium)
@@ -1353,11 +1325,11 @@ void TESTopicInfo::ReleaseOwnedRefs() {
     SKD_FN(1403f44a0);
     char* container = (char*)this->sourceFiles.array;  // src: GUESS (low)
     if (container) {
-        Struct_1403f44a0_sub* sub = (Struct_1403f44a0_sub*)(container + 0x20);  // src: GUESS (low)
+        NiRefObject* sub = (NiRefObject*)(container + 0x20);  // src: GUESS (low)
         long old = _InterlockedExchangeAdd((volatile long*)&sub->_refCount, -1);  // src: GUESS (medium)
         // Release the nested object when its refcount drops to a 0x400 boundary
         if (((old - 1) & 0x3ff) == 0)
-            ((NiRefObject*)sub)->DeleteThis();
+            sub->DeleteThis();
     }
     char* owner = *(char**)this;  // src: GUESS (low)
     if (owner) {

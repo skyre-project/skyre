@@ -63,14 +63,6 @@ struct StackTransform {
 }
 struct MemoryManager;
 struct NiBlendInterpolator;
-namespace {
-// Struct_140f6cf00_a1: a record only this function uses, as far as it is known; src: SHAPE (used as BSBlendTreadTransfInterpolator by the code it comes from or goes to, field names from there)
-struct Struct_140f6cf00_a1 {
-    unsigned char _pad_0[0x48];
-    unsigned int currLerp;  // 48
-};
-static_assert(sizeof(Struct_140f6cf00_a1) == 0x4C, "Struct_140f6cf00_a1 layout");
-}
 extern "C" void* vtbl_141a55b70[];
 extern "C" long long NiBlendInterpolator_CopyMembers(NiBlendInterpolator* self, NiBlendInterpolator* a2, void* a3);
 extern "C" NiBlendInterpolator* NiBlendInterpolator_ctor_5ccf0(NiBlendInterpolator* self);
@@ -260,11 +252,11 @@ BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::DeletingDtor_140
 // BSBlendTreadTransfInterpolator::CreateClone (0x140f6cf00)
 void* BSBlendTreadTransfInterpolator::CreateClone_140f6cf00(NiCloningProcess* cloningProcess) {
     SKD_FN(140f6cf00);
-    Struct_140f6cf00_a1* object /* src: GUESS (low) */ = (Struct_140f6cf00_a1*)this;
+    BSBlendTreadTransfInterpolator* object /* src: GUESS (low) */ = this;
     AutoMemContext tag(MC_GB_ANIMATION);
     BSBlendTreadTransfInterpolator_140f6cf00* clone = new BSBlendTreadTransfInterpolator_140f6cf00();
     NiBlendInterpolator_CopyMembers((NiBlendInterpolator*)object, (NiBlendInterpolator*)clone, cloningProcess);
-    clone->field48 = object->currLerp;
+    clone->field48 = (*(unsigned int*)&object->currLerp);
     return clone;
 }
 

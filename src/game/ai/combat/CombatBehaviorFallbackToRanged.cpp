@@ -84,14 +84,6 @@ struct Struct_140884660_unk158 {
 static_assert(sizeof(Struct_140884660_unk158) == 0x28, "Struct_140884660_unk158 layout");
 }
 namespace {
-// Struct_140884660_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140884660_p2 {
-    unsigned char _pad_0[0x54];
-    float position;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140884660_p2) == 0x58, "Struct_140884660_p2 layout");
-}
-namespace {
 // Struct_140884660_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140884660_ctx {
     unsigned char _pad_0[0x158];
@@ -322,10 +314,10 @@ void CombatBehaviorFallbackToRanged::Update() {
             if ((dx * dx + dy * dy + dz * dz) > (r * r)) {
                 CombatController* mgr2 = (CombatController*)*(char**)(((Struct_140884660_ctx*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
                 HandlePair_140884660 secondPair;  // src: GUESS (low)
-                Struct_140884660_p2* secondActor;  // src: GUESS (medium)
+                Actor* secondActor;  // src: GUESS (medium)
                 unsigned secondId;  // src: GUESS (medium)
                 if (mgr2->cacheCount) {
-                    secondActor = (Struct_140884660_p2*)mgr2->cachedTarget;
+                    secondActor = mgr2->cachedTarget;
                     secondId = 0;
                 } else {
                     secondId = mgr2->targetHandle;
@@ -338,14 +330,14 @@ void CombatBehaviorFallbackToRanged::Update() {
                 char* raw2;  // src: GUESS (low)
                 if (secondId) {
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.h, &secondGuard.p);
-                    secondActor = (Struct_140884660_p2*)secondGuard.p;
+                    secondActor = (Actor*)secondGuard.p;
                     raw2 = (char*)secondActor;
                 } else {
                     raw2 = (char*)secondActor;
                 }
                 (void)raw2;
 
-                float* pos2 = &secondActor->position;  // src: GUESS (medium) target position
+                float* pos2 = &secondActor->data.location.x;  // src: GUESS (medium) target position
                 // line-of-sight and vertex-angle checks; failing either resets the path via Ascend
                 if (CombatUtilities_IsActorMovingToward(firstCoords, pos2) ||
                     !CombatUtilities_CheckMovementAngle(firstCoords + 0x15, anchor.data, pos2, fCombatFallbackMaxAngle * kFloat_0p01745329)) {

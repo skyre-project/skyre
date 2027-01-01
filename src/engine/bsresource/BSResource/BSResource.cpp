@@ -281,14 +281,6 @@ extern "C" void BSResource_EntryQueue_Push_2ee60(void* waitList /* src: GUESS (m
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 struct BSResourceLoaderContext;
 namespace {
-// Struct_140508860_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140508860_self {
-    unsigned char _pad_0[0x438];
-    unsigned char nodePool[0x8];  // 438  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSResourceLoaderContext)
-};
-static_assert(sizeof(Struct_140508860_self) == 0x440, "Struct_140508860_self layout");
-}
-namespace {
 // Struct_140508860_workBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140508860_workBlock {
     unsigned char _pad_0[0x8];
@@ -857,7 +849,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
 // static
 unsigned BSResource::FinishJob(void* self__p, Struct_140508860* job /* src: GUESS (high) */) {
     SKD_FN(140508860);
-    Struct_140508860_self* self /* src: GUESS (medium) */ = (Struct_140508860_self*)self__p;
+    BSResourceLoaderContext* self /* src: GUESS (medium) */ = (BSResourceLoaderContext*)self__p;
     volatile long* stateWord = (volatile long*)&job->stateAndRefCount;  // src: GUESS (high)
     long state = *stateWord;  // src: GUESS (high)
     bool casMatched = false;  // src: GUESS (medium)
@@ -892,7 +884,7 @@ unsigned BSResource::FinishJob(void* self__p, Struct_140508860* job /* src: GUES
     unsigned phaseOk = 1;  // src: GUESS (medium)
     long long resultObj = 0;  // src: GUESS (high)
     if (phase == 0x10000000) {
-        phaseOk = BSResource_AcquireEntryReference((BSResourceLoaderContext*)self, job, (void*)workTag, ((BSResourceLoaderContext*)self)->buffer, &resultObj);  // src: GUESS (confidence: medium) (read off the code: self -> BSResourceLoaderContext)
+        phaseOk = BSResource_AcquireEntryReference(self, job, (void*)workTag, self->buffer, &resultObj);  // src: GUESS (confidence: medium) (read off the code: self -> BSResourceLoaderContext)
     } else {
         LRef lockRef((LObj*)job->stream);  // src: GUESS (medium)
         BSTSmartPointer_CompareExchange_51e20(&job->stream, &lockRef.p, &resultObj);

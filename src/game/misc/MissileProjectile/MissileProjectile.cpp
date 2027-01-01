@@ -1,6 +1,7 @@
 // MissileProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MissileProjectile.h
 #include "types/TESBoundObject.h"
+#include "types/BSImagespaceShader.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Struct_1407dfe20.h"
 #include "types/Actor.h"
@@ -156,16 +157,6 @@ static_assert(sizeof(Struct_1407f2310_v12) == 0x28, "Struct_1407f2310_v12 layout
 }
 
 namespace {
-// Struct_1407f2ab0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f2ab0_manager {
-    unsigned char _pad_0[0x48];
-    char* firstProjectile;                        // 48  src: GUESS (low) (field of VATS)
-    char* lastProjectile;                        // 50  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_1407f2ab0_manager) == 0x58, "Struct_1407f2ab0_manager layout");
-}
-
-namespace {
 // Struct_1407f4f90_impact: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f4f90_impact {
     unsigned char _pad_0[0x40];
@@ -196,9 +187,6 @@ struct Opaque_1407f2310_v14;
 
 // Opaque_1407f2310_v22: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407f2310_v22;
-
-// Opaque_1407f2310_v3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407f2310_v3;
 
 namespace {
 // Struct_1407f2080_namedNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -299,13 +287,6 @@ extern "C" char* Projectile_AddImpact(char* self, TESObjectREFR* touched, int* l
 extern "C" bool BGSProjectile_DecideIsTracer(char* self);  // 140266500
 extern "C" float DAT_141b5be28;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1407f2c00_worldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f2c00_worldObj {
-    unsigned char _pad_0[0x7C];
-    unsigned char world[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-};
-}
 namespace {
 // Struct_1407f2c00_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f2c00_DAT_1431a5720 {
@@ -452,7 +433,7 @@ void MissileProjectile::Process3D() {
             }
         }
         if (((Struct_1407f2150_node*)node)->childCount > 1) {
-            NiAVObject* secondChild = (NiAVObject*)((NiNode*)node)->children.data[1];  // src: GUESS (low)
+            NiAVObject* secondChild = ((NiNode*)node)->children.data[1];  // src: GUESS (low)
             if (secondChild) {
                 uint32_t flags = secondChild->flags;  // src: GUESS (medium)
                 if ((~(self->flags >> 4) & 1) != 0)
@@ -507,7 +488,7 @@ void MissileProjectile::UpdateImpl(float dt) {
     NiRefObject* node = (NiRefObject*)Node(self);  // src: GUESS (medium) -- node of the projectile
     if (bProjectileOnReflection_Display) {
         if (!((unsigned char (*)(char*))(*(const MissileProjectile_vtbl**)self)->Unk_C2)(self)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            Opaque_1407f2310_v3* reflectionList = (Opaque_1407f2310_v3*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing);
+            BSImagespaceShader* reflectionList = ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing;
             if (reflectionList) {
                 NiRefObject* ref = node;
                 if (node) _InterlockedIncrement((volatile long*)&node->_refCount);
@@ -691,7 +672,7 @@ unsigned int MissileProjectile::ProcessImpacts() {
     SKD_FN(1407f2ab0);
     unsigned char impactResult;  // src: GUESS (low)
     float threshold, travelDist;  // src: GUESS (low)
-    Struct_1407f2ab0_manager* manager;  // src: GUESS (low)
+    VATS* manager;  // src: GUESS (low)
     if ((*(unsigned char*)&this->flags & 1) != 0 && (this->flags & 0x400000) == 0 && (this->impacts.next || this->impacts.item) && (threshold = this->range, travelDist = fabsf(Projectile_GetSpeed((char*)this) * 0.0333f), 0.0f < this->alpha) && (float)(threshold - travelDist) >= this->distanceMoved) {
         impactResult = 1;
     } else {
@@ -699,12 +680,12 @@ unsigned int MissileProjectile::ProcessImpacts() {
         if (!impactResult)
             return (unsigned int)(unsigned char)(impactResult);
     }
-    manager = (Struct_1407f2ab0_manager*)VATS_pInstance;
-    if (manager->firstProjectile == (char*)this) {
+    manager = (VATS*)VATS_pInstance;
+    if ((char *)manager->firstProjectile == (char*)this) {
         VATS_SetFirstProjectile(VATS_pInstance, 0);
-        manager = (Struct_1407f2ab0_manager*)VATS_pInstance;
+        manager = (VATS*)VATS_pInstance;
     }
-    if (manager->lastProjectile == (char*)this)
+    if ((char *)manager->lastProjectile == (char*)this)
         VATS_SetLastProjectile((char*)manager, 0);
     switch (this->impactResult) {
     case 1:
@@ -946,7 +927,7 @@ bool MissileProjectile::ProcessBounce() {
             angVel.z = g_HighProcessData_ctor_float_2;
 
             get380 = ((void* (*)(char*))(*(const MissileProjectile_vtbl**)((Projectile*)this))->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
-            Struct_1407f2c00_worldObj* worldObj = (Struct_1407f2c00_worldObj*)get380((char*)((Projectile*)this));  // src: GUESS (medium)
+            NiAVObject* worldObj = (NiAVObject*)get380((char*)((Projectile*)this));  // src: GUESS (medium)
             float mat[9];
             NiMatrix3_Inverse(&worldObj->world, mat);
 

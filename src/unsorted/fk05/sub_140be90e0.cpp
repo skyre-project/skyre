@@ -5,15 +5,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140be90e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140be90e0_a1 {
-    unsigned char _pad_0[0x28];
-    unsigned char currentKey[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140be90e0_a1) == 0x30, "Struct_140be90e0_a1 layout");
-}
-
-namespace {
 // Struct_140be90e0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be90e0_v2 {
     unsigned char _pad_0[0xC];
@@ -55,7 +46,7 @@ struct Arr {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140be90e0(AnimationFileManagerSingleton* manager /* src: GUESS (low) */, Key* animKey /* src: GUESS (low) */) {
     Struct_140be90e0_v2* currentHandle = (Struct_140be90e0_v2*)(manager->currentAnimation).unk00;
-    if (currentHandle && ((Key*)((Struct_140be90e0_a1*)manager)->currentKey)->Equals(*animKey)) {
+    if (currentHandle && ((Key*)manager->currentAnimation.fileInfo)->Equals(*animKey)) {
         if (--((manager->currentAnimation).counter) == 0) {
             if (currentHandle) {
                 (manager->currentAnimation).unk00 = 0;

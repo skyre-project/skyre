@@ -24,15 +24,6 @@ struct Struct_1403c2ec0_nodeOut {
 }
 
 namespace {
-// Struct_1403c2ec0_rootNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c2ec0_rootNode_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c2ec0_rootNode_2) == 0x10, "Struct_1403c2ec0_rootNode_2 layout");
-}
-
-namespace {
 // Struct_1403c2ec0_rootNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c2ec0_rootNode {
     unsigned char _pad_0[0x118];
@@ -191,7 +182,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
 
             rootNode = (Struct_1403c2ec0_rootNode*)streamEntry->loadedObject;
             if (rootNode) {
-                _InterlockedIncrement((volatile long*)((Struct_1403c2ec0_rootNode_2*)rootNode)->refCount);
+                _InterlockedIncrement((volatile long*)&((NiAVObject*)rootNode)->_refCount);
             }
 
             uint16_t childCount = rootNode->childCount;
@@ -347,7 +338,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
         BSModelDB_ReleaseEntry((char*)streamEntry);
     }
 
-    if (rootNode && _InterlockedExchangeAdd((volatile long*)((Struct_1403c2ec0_rootNode_2*)rootNode)->refCount, -1) == 1) {
+    if (rootNode && _InterlockedExchangeAdd((volatile long*)&((NiAVObject*)rootNode)->_refCount, -1) == 1) {
         ((NiRefObject*)rootNode)->DeleteThis();
     }
     return result;

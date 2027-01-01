@@ -8,15 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1414dbc20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414dbc20_self {
-    unsigned char _pad_0[0x24];
-    unsigned char valid[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor)
-};
-static_assert(sizeof(Struct_1414dbc20_self) == 0x28, "Struct_1414dbc20_self layout");
-}
-
-namespace {
 // Struct_1414dbb70_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414dbb70_stream {
     void* unk00;  // 00
@@ -69,7 +60,7 @@ bool BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Step(void*
     SKD_FN(1414dbc20);
     BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor* stateMachine /* src: GUESS (medium) */ = (BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor*)this;
     BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor* const self_ = stateMachine;
-    Struct_1414dbc20_self* self = (Struct_1414dbc20_self*)stateMachine;
+    BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor* self = (BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor*)stateMachine;
     bool stillActive = *(char*)&self->valid && BSScript_ByteCode_Argument_WriteToStorage(context, self_->stringTable, self_->storage);  // src: GUESS (medium)
     *(char*)&self->valid = stillActive;
     if (stillActive) {

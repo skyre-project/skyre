@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/NiNode.h"
 #include "types/NiRefObject.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSBloodSplatterShaderProperty.h"
@@ -43,17 +44,6 @@ struct Struct_14152d9e0_obj {
     long long shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14152d9e0_obj) == 0x130, "Struct_14152d9e0_obj layout");
-}
-namespace {
-// Struct_14152d9e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14152d9e0_node {
-    unsigned char _pad_0[0x118];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14152d9e0_node) == 0x128, "Struct_14152d9e0_node layout");
 }
 namespace {
 // Struct_14152d9e0_payload: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -247,11 +237,11 @@ void BSBloodSplatterShaderProperty::SetFadeSourceRecurse(void* apObject__p, long
             }
         } else {
             // container: walk the child array at +0x118, count at +0x122
-            Struct_14152d9e0_node* node = (Struct_14152d9e0_node*)((NiObject*)apObject)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+            NiNode* node = ((NiObject*)apObject)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
             if (node != 0) {
-                unsigned short childCount = node->childCount;  // src: GUESS (medium)
+                unsigned short childCount = node->children.freeIdx;  // src: GUESS (medium)
                 for (unsigned short i = 0; i < childCount; ++i) {  // src: GUESS (high) (loop index over childCount)
-                    Opaque_14152d9e0_child* child = (Opaque_14152d9e0_child*)((long long**)node->children)[(unsigned long long)i];  // src: GUESS (medium)
+                    Opaque_14152d9e0_child* child = (Opaque_14152d9e0_child*)((long long**)node->children.data)[(unsigned long long)i];  // src: GUESS (medium)
                     if (child != 0) BSBloodSplatterShaderProperty_SetFadeSourceRecurse((Struct_14152d9e0_obj*)child, apfAlphaSource);
                 }
             }

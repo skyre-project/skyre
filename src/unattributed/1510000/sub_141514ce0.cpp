@@ -1,6 +1,7 @@
 // name: HighActorCuller::CullActorList  // src: GUESS (confidence: medium) (walks global high-actor list, per-actor visibility/state checks against cull process, called from Hi)
 // sub_141514ce0: walk global actor list at [DAT_1420d68b0+0x228+0x10], update per-entry state, return whether all passed.
 #include "types/BSPortalGraph.h"
+#include "types/BSOcclusionBox.h"
 #include "types/BSOcclusionPlane.h"
 #include "types/Struct_1401a9f10.h"
 #include "types/BSOcclusionShape.h"
@@ -23,16 +24,6 @@ struct Struct_141514ce0_entry {
     unsigned char shape[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141514ce0_entry) == 0x18, "Struct_141514ce0_entry layout");
-}
-
-namespace {
-// Struct_141514ce0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141514ce0_obj {
-    unsigned char _pad_0[0x54];
-    unsigned char frustumPlanes[0x70];          // 54  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char unkC4[0x4];           // C4  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141514ce0_obj) == 0xC8, "Struct_141514ce0_obj layout");
 }
 
 struct Pt {
@@ -91,7 +82,7 @@ extern "C" unsigned char sub_141514ce0(float* eye /* src: GUESS (medium) */, NiC
                         pass = BSOcclusionBox_UpdateFrustumPlanes(obj, cullProc->camera);
                     *(int*)&obj->cullResult = (pass ^ 1) + 1;
                 }
-                if (pass && vcall150((char*)boundData, (char*)((Struct_141514ce0_obj*)obj)->frustumPlanes) && vcall150((char*)boundData, (char*)((Struct_141514ce0_obj*)obj)->unkC4))
+                if (pass && vcall150((char*)boundData, (char*)((BSOcclusionBox*)obj)->frustumPlanes) && vcall150((char*)boundData, (char*)((BSOcclusionBox*)obj)->frustumPlanes[1].cullingPlanes))
                     allPassed = 0;
             }
         }

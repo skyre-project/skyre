@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Sky.cpp.
 #include "mem_context.h"
 #include "types/TESTexture.h"
+#include "types/TESImageSpace.h"
+#include "types/NiBillboardNode.h"
 #include "engine_slots.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
@@ -63,22 +65,6 @@ struct Struct_srcPtr_arr_h {
 }
 
 namespace {
-// Struct_1404158d0_prevWeather_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404158d0_prevWeather_h {
-    unsigned char _pad_0[0x7D8];
-    unsigned char imageSpaces[0x8];  // 7D8  src: GUESS (low) (field of TESWeather)
-};
-}
-
-namespace {
-// Struct_140415b80_lastWeather_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140415b80_lastWeather_h {
-    unsigned char _pad_0[0x8A8];
-    unsigned char volumetricLighting[0x8];  // 8A8  src: GUESS (low) (field of TESWeather)
-};
-}
-
-namespace {
 // Struct_140418f10_140418f10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140418f10_140418f10_el {
     unsigned int refHandle;                 // 00  src: GUESS (medium)
@@ -106,24 +92,6 @@ static_assert(sizeof(Struct_1404115b0_assign_tex_geom) == 0xA0, "Struct_1404115b
 }
 
 namespace {
-// Struct_1404115b0_moon_shadow_shadowMesh: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404115b0_moon_shadow_shadowMesh {
-    unsigned char _pad_0[0x128];
-    char* unk128;  // 128
-};
-static_assert(sizeof(Struct_1404115b0_moon_shadow_shadowMesh) == 0x130, "Struct_1404115b0_moon_shadow_shadowMesh layout");
-}
-
-namespace {
-// Struct_1404158d0_is: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404158d0_is {
-    unsigned char _pad_0[0x20];
-    unsigned char data[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESImageSpace)
-};
-static_assert(sizeof(Struct_1404158d0_is) == 0x28, "Struct_1404158d0_is layout");
-}
-
-namespace {
 // Struct_140415b80_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140415b80_p {
     unsigned char _pad_0[0x20];
@@ -139,33 +107,6 @@ struct Struct_140419020_data_el {
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140419020_data_el) == 0x8, "Struct_140419020_data_el layout");
-}
-
-namespace {
-// Struct_140414fe0_texGeom: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140414fe0_texGeom {
-    unsigned char _pad_0[0x128];
-    char* texTarget;  // 128  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140414fe0_texGeom) == 0x130, "Struct_140414fe0_texGeom layout");
-}
-
-namespace {
-// Struct_140414fe0_flagNode: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140414fe0_flagNode {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140414fe0_flagNode) == 0xF8, "Struct_140414fe0_flagNode layout");
-}
-
-namespace {
-// Struct_140415660_imageSpace: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140415660_imageSpace {
-    unsigned char _pad_0[0x20];
-    unsigned char data[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESImageSpace)
-};
-static_assert(sizeof(Struct_140415660_imageSpace) == 0x28, "Struct_140415660_imageSpace layout");
 }
 
 namespace {
@@ -237,14 +178,6 @@ struct ProcessLists;
 // Opaque_140415b80_d: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140415b80_d;
 
-namespace {
-// Struct_140419150_sceneRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140419150_sceneRoot {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140419150_sceneRoot) == 0xF8, "Struct_140419150_sceneRoot layout");
-}
 extern "C" float DAT_1431e0d94;
 extern "C" float DAT_1431e0da0;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -423,7 +356,7 @@ inline void load_entry_1404173f0(LocalStr_1404173f0& s /* src: GUESS (high) */, 
 // One moon-shadow geometry: load the shadow texture and install it (or the default one).
 inline void moon_shadow(char* objArg /* src: GUESS (high) */) {
     Moon* obj = (Moon*)objArg;
-    char* geom = ((Struct_1404115b0_moon_shadow_shadowMesh*)obj->shadowMesh)->unk128;  // src: GUESS (medium)
+    char* geom = (char *)obj->shadowMesh->shaderProperty;  // src: GUESS (medium)
     void* tex = 0;  // src: GUESS (medium)
     BSShaderManager_GetTexture("Textures\\Sky\\MoonShadow.dds", 1, &tex, 0);  // FIX badescape: doubled backslashes; the corrected string is in the retail exe
     assign_tex(geom, tex ? tex : g_pNiSourceTexture_9);
@@ -508,16 +441,6 @@ __forceinline void rel(char* o) {
         ((NiRefObject*)o)->DeleteThis();
 }
 }
-namespace {
-// Struct_1404187b0_storedArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404187b0_storedArray {
-    void* textures;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int textureCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1404187b0_storedArray) == 0x18, "Struct_1404187b0_storedArray layout");
-}
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 static __forceinline void release_ref_1404187b0(void* refObj /* src: GUESS (high) */) {
     volatile long* refCount = (volatile long*)&((NiRefObject*)refObj)->_refCount;  // src: GUESS (high)
@@ -567,16 +490,6 @@ struct RC {
 }
 extern "C" void BSSimpleList_SkySound_dtor(void* p);  // 1404195d0
 extern "C" void operator_delete_sized(void* p, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140418f10_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140418f10_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x1];  // 10 only its address is used: extent unknown  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140418f10_arr) == 0x18, "Struct_140418f10_arr layout");
-}
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
 extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20
 extern "C" char vtbl_1417e16e8[];
@@ -635,30 +548,12 @@ static_assert(sizeof(Struct_1404199a0_slot) == 0x8, "Struct_1404199a0_slot layou
 // Opaque_140410900_newCopy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140410900_newCopy;
 namespace {
-// Struct_1404199a0_rawArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404199a0_rawArray {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1404199a0_rawArray) == 0x18, "Struct_1404199a0_rawArray layout");
-}
-namespace {
 struct Guard {
     ~Guard() {}
 };
 }
 extern "C" void* DAT_1431e0db0;
 extern "C" unsigned int DAT_1431e0db8;
-namespace {
-// Struct_1404184a0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404184a0_held {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of ReferenceEffect)
-};
-static_assert(sizeof(Struct_1404184a0_held) == 0xC, "Struct_1404184a0_held layout");
-}
 extern "C" char* DAT_1431e0d80;
 extern "C" float DAT_14209e5a0;
 extern "C" float DAT_1431e0da4;
@@ -754,8 +649,8 @@ void Sky::HandleClimateChange() {
         LocalStr nameStr = {0, 0};  // src: GUESS (medium)
         NiSourceTexture* haveTexture = 0;  // src: GUESS (medium)
         {
-            Struct_140414fe0_texGeom* texGeom = (Struct_140414fe0_texGeom*)this->sun->sunBase;  // src: GUESS (low)
-            char* texTarget = texGeom->texTarget;  // src: GUESS (low)
+            BSTriShape* texGeom = this->sun->sunBase;  // src: GUESS (low)
+            char* texTarget = (char *)texGeom->shaderProperty;  // src: GUESS (low)
             char* entry = (char*)&this->currentClimate->skyObjects[0];  // src: GUESS (medium)
             NiSourceTexture* texture = 0;  // src: GUESS (medium) [retyped texture -> NiSourceTexture: GUESS (confidence: medium), read off the code]
             if (entry && BSFixedString_length((char* const*)(entry + 8))) {
@@ -765,15 +660,15 @@ void Sky::HandleClimateChange() {
                     BSSkyShaderProperty_SetTexture(texTarget, 0, texture);
                 release_ref(texture);
             }
-            Struct_140414fe0_flagNode* flagNode = (Struct_140414fe0_flagNode*)this->sun->sunBaseNode;  // src: GUESS (low)
+            NiBillboardNode* flagNode = this->sun->sunBaseNode;  // src: GUESS (low)
             if (haveTexture)
                 flagNode->flags |= 0x20;
             else
                 flagNode->flags &= ~0x20u;
         }
         {
-            Struct_140414fe0_texGeom* texGeom = (Struct_140414fe0_texGeom*)this->sun->sunGlare;  // src: GUESS (low)
-            char* texTarget = texGeom->texTarget;  // src: GUESS (low)
+            BSTriShape* texGeom = this->sun->sunGlare;  // src: GUESS (low)
+            char* texTarget = (char *)texGeom->shaderProperty;  // src: GUESS (low)
             char* entry = (char*)&this->currentClimate->skyObjects[1];  // src: GUESS (medium)
             NiSourceTexture* texture = 0;  // src: GUESS (medium)
             if (entry && BSFixedString_length((char* const*)(entry + 8))) {
@@ -784,7 +679,7 @@ void Sky::HandleClimateChange() {
                     BSSkyShaderProperty_SetTexture(texTarget, 0, texture);
                 release_ref(texture);
             }
-            Struct_140414fe0_flagNode* flagNode = (Struct_140414fe0_flagNode*)this->sun->sunGlareNode;  // src: GUESS (low)
+            NiBillboardNode* flagNode = this->sun->sunGlareNode;  // src: GUESS (low)
             if (haveTexture)
                 flagNode->flags |= 0x20;
             else
@@ -862,8 +757,8 @@ void Sky::UpdateHDRValues() {
     uint32_t mode = this->mode;
     if (mode - 1 <= 1) return;
     if (mode == 0) {
-        Struct_140415660_imageSpace* imageSpace = (Struct_140415660_imageSpace*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(0x167), 0, TESForm_TypeDescriptor, TESImageSpace_TypeDescriptor, 0);  // src: GUESS (medium)
-        if (imageSpace) *(Block*)TESWeather_kImageSpaceBaseData = *(Block*)imageSpace->data;
+        TESImageSpace* imageSpace = (TESImageSpace*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(0x167), 0, TESForm_TypeDescriptor, TESImageSpace_TypeDescriptor, 0);  // src: GUESS (medium)
+        if (imageSpace) *(Block*)TESWeather_kImageSpaceBaseData = *(Block*)&imageSpace->data;
         return;
     }
     int neighbourPhase = 0;  // src: GUESS (medium)
@@ -924,26 +819,26 @@ void Sky::BlendWeatherImageSpaces(unsigned idx1 /* src: GUESS (medium) (first im
     SKD_FN(1404158d0);
     memset(TESWeather_kImageSpaceBaseData, 0, 0x50);
 
-    Struct_1404158d0_is* is = (Struct_1404158d0_is*)WeatherImageSpaceInlined((char*)this->currentWeather, idx1);  // src: GUESS (high) (image space pointer from weather table)
+    TESImageSpace* is = (TESImageSpace*)WeatherImageSpaceInlined((char*)this->currentWeather, idx1);  // src: GUESS (high) (image space pointer from weather table)
     if (is)
         ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->data, timePct * this->currentWeatherPct);
 
     if (blendTime) {
-        is = (Struct_1404158d0_is*)WeatherImageSpaceInlined((char*)this->currentWeather, idx2);
+        is = (TESImageSpace*)WeatherImageSpaceInlined((char*)this->currentWeather, idx2);
         if (is)
             ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->data, (1.0f - timePct) * this->currentWeatherPct);
     }
 
     char* prevWeather = (char*)this->lastWeather;  // src: GUESS (medium) (previous weather record)
     if (prevWeather && 1.0f > this->currentWeatherPct) {
-        is = (Struct_1404158d0_is*)((char**)((Struct_1404158d0_prevWeather_h*)prevWeather)->imageSpaces)[(uintptr_t)idx1];
-        if (is || (is = (Struct_1404158d0_is*)DefaultImageSpace()) != nullptr || (is = (Struct_1404158d0_is*)DefaultImageSpace()) != nullptr)
+        is = (TESImageSpace*)((char**)((TESWeather*)prevWeather)->imageSpaces)[(uintptr_t)idx1];
+        if (is || (is = (TESImageSpace*)DefaultImageSpace()) != nullptr || (is = (TESImageSpace*)DefaultImageSpace()) != nullptr)
             ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->data, (1.0f - this->currentWeatherPct) * timePct);
 
         if (blendTime) {
-            is = (Struct_1404158d0_is*)((TESForm*)this->lastWeather)->GetImageSpace(idx2);
+            is = (TESImageSpace*)((TESForm*)this->lastWeather)->GetImageSpace(idx2);
             if (!is)
-                is = (Struct_1404158d0_is*)DefaultImageSpace();
+                is = (TESImageSpace*)DefaultImageSpace();
             if (is)
                 ImageSpaceBaseData_WeightedAdd(TESWeather_kImageSpaceBaseData, &is->data, (1.0f - timePct) * (1.0f - this->currentWeatherPct));
         }
@@ -981,7 +876,7 @@ void Sky::BlendVolumetricLighting(unsigned poseIdxA /* src: GUESS (low) */, unsi
         float s = this->currentWeatherPct;  // src: GUESS (low)
         AccumulateVolumetricLighting(accum, srcPtr((char*)arr2, poseIdxA, defaultSrc), (one - s) * weight);
         if (blendFlag) {
-            Struct_140415b80_p* p = (Struct_140415b80_p*)((char**)((Struct_140415b80_lastWeather_h*)this->lastWeather)->volumetricLighting)[(unsigned long long)poseIdxB];  // src: GUESS (low)
+            Struct_140415b80_p* p = (Struct_140415b80_p*)((char**)this->lastWeather->volumetricLighting)[(unsigned long long)poseIdxB];  // src: GUESS (low)
             char* e = p ? (char*)&p->lightingSettings : nullptr;  // src: GUESS (low)
             if (!e) e = defaultSrc;
             AccumulateVolumetricLighting(accum, e, (one - weight) * (one - s));
@@ -1218,22 +1113,6 @@ void Sky::SetDirectionalAmbientBlend(const float* weights /* src: GUESS (medium)
     BSShaderManager_SetDirectionalAmbientColors(&this->directionalAmbientColors, &this->ambientSpecularTint, w);
 }
 
-namespace {
-// Struct_140416a20_srcA_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_140416a20_srcA_a {
-    unsigned char _pad_0[0x698];
-    int colorData[1];  // 698  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140416a20_srcB_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_140416a20_srcB_a {
-    unsigned char _pad_0[0x698];
-    int colorData[1];  // 698  src: GUESS (medium)
-};
-}
-
 // sub_140416a20  name: Sky::FillColorBlendColors  // src: FO4_PDB (order: between 140416050 and 140416a90; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 105, here 104)
 // sub_140416a20 -- Sky: gather four colour-table floats (two per source) into `out`.
 //   For each non-null source (a3, then a4) reads the float at +0x698 + 4*(index + base) where
@@ -1244,11 +1123,11 @@ unsigned int Sky::FillColorBlendColors(int* colorOut /* src: GUESS (medium) */, 
     unsigned int ret = 0;  // src: GUESS (medium)
     if (srcA) {
         long long base = 4LL * baseIndex;  // src: GUESS (medium)
-        colorOut[0] = ((Struct_140416a20_srcA_a*)srcA)->colorData[(base + *idxA)];
-        colorOut[1] = ((Struct_140416a20_srcA_a*)srcA)->colorData[(base + *idxB)];
+        colorOut[0] = ((int*)&srcA->skyUpperSunriseColor)[(base + *idxA)];
+        colorOut[1] = ((int*)&srcA->skyUpperSunriseColor)[(base + *idxB)];
         if (srcB) {
-            colorOut[2] = ((Struct_140416a20_srcB_a*)srcB)->colorData[(base + *idxA)];
-            ret = colorOut[3] = ((Struct_140416a20_srcB_a*)srcB)->colorData[(base + *idxB)];
+            colorOut[2] = ((int*)&srcB->skyUpperSunriseColor)[(base + *idxA)];
+            ret = colorOut[3] = ((int*)&srcB->skyUpperSunriseColor)[(base + *idxB)];
         } else {
             // null second source: clear the upper two slots and bail out
             ((Struct_140416a20_colorOut*)colorOut)->lastColors = 0;
@@ -1716,10 +1595,10 @@ void Sky::ClearStoredCloudTextures() {
         }
     }
     // Same address as this->storedCloudTextures (+0x280); the second array's header is not modelled.
-    Struct_1404187b0_storedArray* storedArray = (Struct_1404187b0_storedArray*)&this->storedCloudTextures;  // src: GUESS (high)
-    void** cursor = (void**)storedArray->textures;  // src: GUESS (medium)
+    clib::BSTArray<NiTexture *>* storedArray = &this->storedCloudTextures;  // src: GUESS (high)
+    void** cursor = (void**)storedArray->data;  // src: GUESS (medium)
     if (cursor) {
-        unsigned remaining = storedArray->textureCount;  // src: GUESS (medium)
+        unsigned remaining = storedArray->size;  // src: GUESS (medium)
         if (remaining) {
             do {
                 void* entry = *cursor;  // src: GUESS (medium)
@@ -1729,7 +1608,7 @@ void Sky::ClearStoredCloudTextures() {
             } while (--remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)storedArray);
-        storedArray->textureCount = 0;
+        storedArray->size = 0;
     }
 }
 
@@ -1864,20 +1743,20 @@ void Sky::AddSkyStaticReference(unsigned* idp /* src: GUESS (medium) form id */)
     // Type byte at form->+0x40->+0x1a must be 0x22 for this list to accept the form.
     if (r.p && ((TESBoundObject*)(((TESObjectREFR*)r.p)->data.objectReference))->formType == 0x22) {
         unsigned id = *idp;  // src: GUESS (medium) id copied before array search
-        Struct_140418f10_arr* arr = (Struct_140418f10_arr*)&this->skyStaticRefData;  // src: GUESS (medium) skyStaticRefData array base
+        clib::BSTArray<void>* arr = &this->skyStaticRefData;  // src: GUESS (medium) skyStaticRefData array base
         unsigned idx;  // src: GUESS (medium) index returned by search, 0xffffffff if absent
         {
             Functor f(arr);  // src: GUESS (low) comparison functor for search
-            idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);
+            idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         }
         if (idx != 0xffffffff) {
-            char* d = (char*)arr->entries;  // src: GUESS (medium) array data buffer
+            char* d = (char*)arr->data;  // src: GUESS (medium) array data buffer
             *(unsigned*)&((Struct_140418f10_140418f10_el*)d)[(unsigned long long)idx].refHandle = id;
             ((Struct_140418f10_140418f10_el*)d)[(unsigned long long)idx].unk04 = 0;
         }
         unsigned fl = this->flags;  // src: GUESS (high) saved flags before clearing bit 22
         this->flags = fl & 0xffbfffff;
-        this->UpdateSkyStaticReference((int*)&((unsigned long long*)arr->entries)[(unsigned long long)idx]);
+        this->UpdateSkyStaticReference((int*)&((unsigned long long*)arr->data)[(unsigned long long)idx]);
         if ((fl >> 0x16) & 1)
             this->flags |= 0x400000;
         else
@@ -1996,7 +1875,7 @@ unsigned char Sky::UpdateSkyStaticReference(int* weatherState /* src: GUESS (low
             NiAVObject* node /* src: GUESS (low) */ = obj->Get3D2();
             BSShaderUtil_SetMaterialAlpha(node, blend, 0);
         }
-        Struct_140419150_sceneRoot* sceneRoot /* src: GUESS (low) */ = (Struct_140419150_sceneRoot*)obj->Get3D2();
+        NiAVObject* sceneRoot /* src: GUESS (low) */ = obj->Get3D2();
         if (blend >= 0.0099999998f)
             sceneRoot->flags &= ~1u;
         else
@@ -2024,10 +1903,10 @@ void Sky::Shutdown() {
                 tex->DeleteThis();
         }
     }
-    Struct_1404199a0_rawArray* rawArray = (Struct_1404199a0_rawArray*)&this->storedCloudTextures;  // src: GUESS (low) array header inside Sky
-    void** entry = (void**)rawArray->entries;  // src: GUESS (medium) array data pointer
+    clib::BSTArray<NiTexture *>* rawArray = &this->storedCloudTextures;  // src: GUESS (low) array header inside Sky
+    void** entry = (void**)rawArray->data;  // src: GUESS (medium) array data pointer
     if (entry) {
-        unsigned int cnt = rawArray->count;  // src: GUESS (medium) element count
+        unsigned int cnt = rawArray->size;  // src: GUESS (medium) element count
         if (cnt) {
             do {
                 NiRefObject* ref = (NiRefObject*)*entry;  // src: GUESS (medium) refcounted entry
@@ -2040,7 +1919,7 @@ void Sky::Shutdown() {
             } while (cnt);
         }
         ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(rawArray);
-        rawArray->count = 0;
+        rawArray->size = 0;
     }
 }
 
@@ -2054,13 +1933,13 @@ void Sky::RemoveReferenceEffect(char* obj /* src: GUESS (medium) (object whose h
     Sky* singleton = (Sky*)g_pSky;  // src: GUESS (medium) (global manager pointer)
     if (!singleton)
         return;
-    Struct_1404184a0_held* held = (Struct_1404184a0_held*)*(char**)&singleton->currentReferenceEffect;  // src: GUESS (medium) (NiPointer slot)
+    ReferenceEffect* held = singleton->currentReferenceEffect;  // src: GUESS (medium) (NiPointer slot)
     if ((char*)held == obj) {
         if (!held)
             return;
         singleton->currentReferenceEffect = nullptr;
     } else {
-        held = (Struct_1404184a0_held*)*(char**)&singleton->lastReferenceEffect;
+        held = singleton->lastReferenceEffect;
         if ((char*)held != obj)
             return;
         if (!held)

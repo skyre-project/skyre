@@ -14,15 +14,6 @@
 #include "types/_A0x64c0a5c9__MenuModeChangeListener.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14053d760_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14053d760_lock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14053d760_lock) == 0x8, "Struct_14053d760_lock layout");
-}
-
 // Opaque_140280990_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 
 // Opaque_14053d760_ctx: an object the code only passes on; src: SHAPE (class not known)
@@ -601,14 +592,6 @@ __forceinline void EraseOne_1409746c0(Arr_1409746c0* c /* src: GUESS (medium) */
     --c->size;
 }
 }
-namespace {
-// Struct_140cf2b60_lock: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cf2b60_lock {
-    unsigned char _pad_0[0x4];
-    unsigned int lockCount;  // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cf2b60_lock) == 0x8, "Struct_140cf2b60_lock layout");
-}
 // Opaque_140cf2b60_event: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cf2b60_event;
 extern "C" char vtbl_1417e16e8[];
@@ -677,7 +660,7 @@ static_assert(sizeof(Struct_14116d4a0_guardRec) == 0x8, "Struct_14116d4a0_guardR
 unsigned BSTEventSource::SendEvent_14053d760(Opaque_14053d760_ctx* ctx /* src: GUESS (low) */) {
     SKD_FN(14053d760);
     EhFrame guard{(char*)this};  // src: GUESS (low)
-    Struct_14053d760_lock* lock = (Struct_14053d760_lock*)&this->lock;  // src: GUESS (medium)  // recursive lock at +0x48
+    clib::BSSpinLock* lock = &this->lock;  // src: GUESS (medium)  // recursive lock at +0x48
     BSRecursiveLock_Lock((unsigned*)lock, 0);
     unsigned char prevFlag = *(unsigned char*)&this->notifying;  // src: GUESS (medium)  // re-entrancy flag
     *(unsigned char*)&this->notifying = 1;
@@ -778,9 +761,9 @@ unsigned BSTEventSource::SendEvent_14053d760(Opaque_14053d760_ctx* ctx /* src: G
     if (lock) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (lock->ownerThread == result) {  // lock owned by this thread: release or decrement recursion count
+        if (lock->owningThread == result) {  // lock owned by this thread: release or decrement recursion count
             if (lock->lockCount == 1) {
-                lock->ownerThread = 0;
+                lock->owningThread = 0;
                 _mm_mfence();
                 result = _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
             } else {
@@ -1061,7 +1044,7 @@ void BSTEventSource::RemoveEventSink(void* entry /* src: GUESS (medium) */) {
 unsigned long BSTEventSource::SendEvent_140cf2b60(void* event__p) {
     SKD_FN(140cf2b60);
     Opaque_140cf2b60_event* event /* src: GUESS (medium) */ = (Opaque_140cf2b60_event*)event__p;
-    volatile Struct_140cf2b60_lock* lock = (Struct_140cf2b60_lock*)&this->lock;  // src: GUESS (medium)
+    volatile clib::BSSpinLock* lock = &this->lock;  // src: GUESS (medium)
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high)
     _mm_lfence();
     if (*(DWORD*)lock == tid) {

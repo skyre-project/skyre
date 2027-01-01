@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor(); // slot 000 (no vtable struct)
@@ -17,7 +18,7 @@ struct SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor {
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
     uint8_t refHandle[8];                     // 10  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) ForceAddRemoveRagdollFunctor::hkRef (same place and type; reference whose ragdoll is handled)
-    void* vm;                                 // 18  // src: EXE +0x18 (old: unk18)
+    BSScript__IVirtualMachine* vm;            // 18  // src: EXE +0x18 (old: unk18)  // type src: EXE (the code stores or reads this class here)
     uint8_t add;                              // 20  std::uint8_t  // src: FO4_PDB (confidence: medium) ForceAddRemoveRagdollFunctor::bAdd (same place and type; chooses between adding and removing)
     unsigned char _pad_21[0x7];
 

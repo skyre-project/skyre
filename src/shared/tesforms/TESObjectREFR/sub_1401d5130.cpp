@@ -6,6 +6,7 @@
 // map's own hash (vtable slot 0x8); erase uses slots 0x10 (equal), 0x20 (destroy value), 0x30 (free node).
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
 #include "engine_slots.h"
 #include <intrin.h>
 #include <string.h>
@@ -88,18 +89,6 @@ struct Struct_1401d5130_handleMap {
     void* bucketArr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d5130_handleMap) == 0x18, "Struct_1401d5130_handleMap layout");
-}
-
-namespace {
-// Struct_1401d5130_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d5130_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0xC];
-    Struct_1401d5130_unk20* handleRefBase;      // 20  src: GUESS (medium)
-    long refCount;                         // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401d5130_ref) == 0x30, "Struct_1401d5130_ref layout");
 }
 
 extern "C" __declspec(thread) int _Init_thread_epoch;
@@ -187,7 +176,7 @@ extern "C" void sub_1401d5130() {
                 node = 0;
             }
         }
-        Struct_1401d5130_ref* ref = 0;  // src: GUESS (medium)
+        TESObjectREFR* ref = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&refHandle, (char**)&ref);
         if (ref && !(ref->formFlags & 0x820)) {
             TaskQueueInterface_QueueUpdateDestructibleObject(TaskQueueInterface_pInstance, ref, (float)(long long)(unsigned long long)amount * appTimer_2, 1, 0);
@@ -225,7 +214,7 @@ extern "C" void sub_1401d5130() {
             }
         }
         // release the reference taken by the handle lookup
-        if (ref && (_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
-            ((NiRefObject*)&ref->handleRefBase)->DeleteThis();
+        if (ref && (_InterlockedDecrement((long*)&ref->_refCount) & 0x3ff) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis();
     } while (node);
 }

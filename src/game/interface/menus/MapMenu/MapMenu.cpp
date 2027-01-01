@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSUIMessageData.h"
+#include "types/UI.h"
 #include "ref_release.h"
 #include "types/FxDelegateHandler__CallbackProcessor.h"
 #include "types/MenuControls.h"
@@ -71,15 +72,6 @@ static_assert(sizeof(Struct_14099d2d0_outObj) == 0x58, "Struct_14099d2d0_outObj 
 }
 
 namespace {
-// Struct_14099c180_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099c180_data_el {
-    unsigned char marker[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-};
-static_assert(sizeof(Struct_14099c180_data_el) == 0x38, "Struct_14099c180_data_el layout");
-}
-
-namespace {
 // Struct_14099ac90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099ac90_this {
     unsigned char _pad_0[0x30584];
@@ -120,15 +112,6 @@ static_assert(sizeof(Struct_14099ac90_s87) == 0x28, "Struct_14099ac90_s87 layout
 }
 
 namespace {
-// Struct_14099c180_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099c180_ref {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14099c180_ref) == 0x68, "Struct_14099c180_ref layout");
-}
-
-namespace {
 // Struct_14099c180_msgData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099c180_msgData {
     unsigned char _pad_0[0x10];
@@ -156,15 +139,6 @@ static_assert(sizeof(Struct_14099c180_DAT_1421a05f8) == 0x70, "Struct_14099c180_
 }
 
 namespace {
-// Struct_14099c180_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099c180_DAT_14219e5c0 {
-    unsigned char _pad_0[0x1C1];
-    unsigned char closingAllMenus;  // 1C1  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_14099c180_DAT_14219e5c0) == 0x1C2, "Struct_14099c180_DAT_14219e5c0 layout");
-}
-
-namespace {
 // Struct_14099c180_v59: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099c180_v59 {
     unsigned char _pad_0[0x10];
@@ -174,31 +148,12 @@ static_assert(sizeof(Struct_14099c180_v59) == 0x18, "Struct_14099c180_v59 layout
 }
 
 namespace {
-// Struct_14099c180_v35: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099c180_v35 {
-    unsigned char _pad_0[0x18];
-    void* eventId;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14099c180_v35) == 0x20, "Struct_14099c180_v35 layout");
-}
-
-namespace {
 // Struct_14099d820_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099d820_this {
     unsigned char _pad_0[0x30300];
     unsigned char localMapCamera[0x8];  // 30300  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099d820_this) == 0x30308, "Struct_14099d820_this layout");
-}
-
-namespace {
-// Struct_14099e7f0_DAT_143210e38: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099e7f0_DAT_143210e38 {
-    unsigned char _pad_0[0x4];
-    int cursorX;                          // 04  src: GUESS (medium)
-    int cursorY;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14099e7f0_DAT_143210e38) == 0xC, "Struct_14099e7f0_DAT_143210e38 layout");
 }
 
 namespace {
@@ -218,9 +173,6 @@ struct Opaque_1409a0360_menu;
 
 // Opaque_14099c180_cmd: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14099c180_cmd;
-
-// Opaque_14099c180_pRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14099c180_pRef;
 
 // Opaque_14099c180_v36: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14099c180_v36;
@@ -257,39 +209,7 @@ struct Struct_14099c180_v33 {
 static_assert(sizeof(Struct_14099c180_v33) == 0x28, "Struct_14099c180_v33 layout");
 }
 
-namespace {
-// Struct_14099f000_cacheObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14099f000_cacheObj {
-    unsigned char _pad_0[0x60];
-    long long parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14099f000_cacheObj) == 0x68, "Struct_14099f000_cacheObj layout");
-}
-
-namespace {
-// Struct_14099d2d0_arr2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14099d2d0_arr2 {
-    Struct_14099c180_v59* markerValues;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int markerValueCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14099d2d0_arr2) == 0x18, "Struct_14099d2d0_arr2 layout");
-}
-
 // MapMenuMarker in sub_14099d2d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_14099d2d0_arr1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14099d2d0_arr1 {
-    Struct_14099c180_data_el* markers;    // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int markerCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14099d2d0_arr1) == 0x18, "Struct_14099d2d0_arr1 layout");
-}
 
 namespace {
 // Struct_14099e7f0_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1241,18 +1161,18 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 return 0;
             }
             Struct_14099c180_msgData* msgData = (Struct_14099c180_msgData*)*(char**)&msg->data;
-            Struct_14099c180_ref* ref = nullptr;
+            TESObjectREFR* ref = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer(&msgData->refHandle, (char**)&ref);
-            Opaque_14099c180_pRef* pRef = (Opaque_14099c180_pRef*)ref;
+            TESObjectREFR* pRef = ref;
             if (ref) {
-                bool isValid = ((TESObjectREFR*)ref)->GetInterior();
-                TESObjectREFR* targetRef = (TESObjectREFR*)ref;
+                bool isValid = ref->GetInterior();
+                TESObjectREFR* targetRef = ref;
                 float pos[3];
                 float* targetPos;
-                if (isValid && ref->parentCell == (void*)g_pPlayer->parentCell) {
+                if (isValid && (void *)ref->parentCell == (void*)g_pPlayer->parentCell) {
                     if (this->localMapMenu.unk303FC) {
                         LocalMapMenu_FocusOnTarget((char*)&this->localMapMenu, (char**)&ref);
-                        pRef = (Opaque_14099c180_pRef*)ref;
+                        pRef = ref;
                         ReleaseRefObject((char*)pRef);
                         return 0;
                     }
@@ -1260,7 +1180,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 } else {
                     if (this->localMapMenu.unk303FC) {
                         this->SetRenderLocalMap(0);
-                        targetRef = (TESObjectREFR*)ref;
+                        targetRef = ref;
                     }
                     pos[0] = targetRef->data.location.x;
                     pos[1] = targetRef->data.location.y;
@@ -1272,7 +1192,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                     targetPos = pos;
                 }
                 MapCamera_TransitionToTarget((char*)&this->camera, (__int64)targetPos, fMapWorldTargetTransitionTime);
-                pRef = (Opaque_14099c180_pRef*)ref;
+                pRef = ref;
             }
             ReleaseRefObject((char*)pRef);
             return 0;
@@ -1311,7 +1231,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             }
             SendHUDMessage_PushHUDMode("WorldMapMode");
             this->SetVisible(0);
-            if (!((Struct_14099c180_DAT_14219e5c0*)UI_pInstance)->closingAllMenus) {
+            if (!((UI*)UI_pInstance)->closingAllMenus) {
                 float baseVol = fMapTransitionSpeed_MapMenu;
                 ShowFaderMenu(0, 1, baseVol * kFloat_0p7, 0, baseVol * kFloat_0p3);
             }
@@ -1407,7 +1327,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             g_tes->ShowCellNode(0, 1, 0);
             ((Struct_14099c180_unk08*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->reference))->flags &= ~1u;
             SendHUDMessage_PopHUDMode("WorldMapMode");
-            if (!((Struct_14099c180_DAT_14219e5c0*)UI_pInstance)->closingAllMenus) {
+            if (!((UI*)UI_pInstance)->closingAllMenus) {
                 ShowFaderMenu(0, 1, fMapTransitionSpeed_MapMenu * kFloat_0p75, 0, 0.0f);
             }
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->tweenMenu, 3, nullptr);
@@ -1430,9 +1350,9 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             return 0;
         }
         case 7: {
-            Struct_14099c180_v35* keyInfo = (Struct_14099c180_v35*)*(char**)&msg->data;
+            BSUIMessageData* keyInfo = (BSUIMessageData*)*(char**)&msg->data;
             if (keyInfo && !*(uint8_t*)&this->fastTravelConfirmed) {
-                Opaque_14099c180_v36* eventId = (Opaque_14099c180_v36*)keyInfo->eventId;
+                Opaque_14099c180_v36* eventId = (Opaque_14099c180_v36*)keyInfo->fixedStr.data;
                 UserEvents* userEvents = g_pUserEvents;
                 if (eventId == (void*)userEvents->cancel.data || eventId == (void*)userEvents->quickMap.data) {
                     this->ResetState();
@@ -1507,9 +1427,9 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                             if (nextIdx == startIdx) {
                                 break;
                             }
-                            Struct_14099c180_elem* elem = (Struct_14099c180_elem*)((Struct_14099c180_data_el*)this->mapMarkers.data)[(uintptr_t)nextIdx].marker;
+                            Struct_14099c180_elem* elem = (Struct_14099c180_elem*)&((clib::MapMenuMarker*)this->mapMarkers.data)[(uintptr_t)nextIdx].fullName;
                             if (TESQuest_GetActive((char*)elem->quest)) {
-                                Struct_14099c180_curElem* curElem = (Struct_14099c180_curElem*)((Struct_14099c180_data_el*)this->mapMarkers.data)[(uintptr_t)g_MapMenu_int_2].marker;
+                                Struct_14099c180_curElem* curElem = (Struct_14099c180_curElem*)&((clib::MapMenuMarker*)this->mapMarkers.data)[(uintptr_t)g_MapMenu_int_2].fullName;
                                 unsigned h = curElem->handleBits;
                                 char* ref = nullptr;
                                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &ref);
@@ -1638,10 +1558,10 @@ void MapMenu::Accept(FxDelegateHandler__CallbackProcessor* processor /* src: GUE
 // sub_14099d2d0: refreshes world map marker array and populates Scaleform WorldMap.MarkerData
 void MapMenu::RefreshMapMarkers() {
     SKD_FN(14099d2d0);
-    Struct_14099d2d0_arr1* arr1 = (Struct_14099d2d0_arr1*)&this->mapMarkers;
-    char* data1 = (char*)arr1->markers;
+    clib::BSTArray<clib::MapMenuMarker>* arr1 = &this->mapMarkers;
+    char* data1 = (char*)arr1->data;
     if (data1) {
-        unsigned count1 = arr1->markerCount;
+        unsigned count1 = arr1->size;
         if (count1) {
             uint64_t rem = count1;
             do {
@@ -1657,13 +1577,13 @@ void MapMenu::RefreshMapMarkers() {
             } while (rem);
         }
         BSTArrayHeapAllocator_Deallocate((void**)arr1);
-        arr1->markerCount = 0;
+        arr1->size = 0;
     }
 
-    Struct_14099d2d0_arr2* arr2 = (Struct_14099d2d0_arr2*)&this->markerData;
-    Struct_14099c180_v59* data2 = arr2->markerValues;
+    clib::BSTArray<clib::GFxValue>* arr2 = &this->markerData;
+    Struct_14099c180_v59* data2 = (Struct_14099c180_v59 *)arr2->data;
     if (data2) {
-        unsigned count2 = arr2->markerValueCount;
+        unsigned count2 = arr2->size;
         if (count2) {
             uint64_t rem = count2;
             do {
@@ -1676,7 +1596,7 @@ void MapMenu::RefreshMapMarkers() {
             } while (rem);
         }
         BSTArrayHeapAllocator_Deallocate((void**)arr2);
-        arr2->markerValueCount = 0;
+        arr2->size = 0;
     }
 
     // reset cached map position and marker index to defaults
@@ -1707,10 +1627,10 @@ void MapMenu::RefreshMapMarkers() {
     unsigned idx;
     {
         FunctorScope fs(((char*)arr1));
-        idx = BSTArrayBase_AddUninitialized(&arr1->markerCount, &fs.f, arr1->capacity, 0x38);
+        idx = BSTArrayBase_AddUninitialized(&arr1->size, &fs.f, arr1->capacity, 0x38);
     }
     if (idx != 0xFFFFFFFF) {
-        Opaque_14099d2d0_elem* elem = (Opaque_14099d2d0_elem*)(arr1->markers)[(uint64_t)idx].marker;
+        Opaque_14099d2d0_elem* elem = (Opaque_14099d2d0_elem*)&(((clib::MapMenuMarker *)arr1->data))[(uint64_t)idx].fullName;
         unsigned tmp = intArg;
         MapMarker_ctor((char*)elem, &tmp, 2, 0, strArg);
     }
@@ -1747,8 +1667,8 @@ void MapMenu::RefreshMapMarkers() {
         unsigned total = this->mapMarkers.size;
         if (total) {
             do {
-                clib::MapMenuMarker* item = (clib::MapMenuMarker*)(arr1->markers)[(uint64_t)i].marker;
-                char* base = (char*)arr2->markerValues;
+                clib::MapMenuMarker* item = (clib::MapMenuMarker*)&(((clib::MapMenuMarker *)arr1->data))[(uint64_t)i].fullName;
+                char* base = (char*)arr2->data;
                 Struct_14020d100* displayName = (Struct_14020d100*)sub_14099a4d0((char*)item);
                 char* trimmedName = SkipIDTagPrefix((char**)displayName);
 
@@ -1761,7 +1681,7 @@ void MapMenu::RefreshMapMarkers() {
                 gfxValue->Type = 4;
                 (*(void**)&gfxValue->Value) = trimmedName;
 
-                char* base2 = (char*)arr2->markerValues;
+                char* base2 = (char*)arr2->data;
                 double dval = (double)(int)MapMenuMarker_GetFrame((char*)item);
                 GFxValue* levelSlot = (GFxValue*)(base2 + (uint64_t)(baseIdx + 1) * 0x18);
                 if ((levelSlot->Type >> 6) & 1) {
@@ -1779,7 +1699,7 @@ void MapMenu::RefreshMapMarkers() {
                     bval = false;
                 }
 
-                GFxValue* visibleSlot = &((GFxValue*)arr2->markerValues)[(uint64_t)(baseIdx + 2)];
+                GFxValue* visibleSlot = &((GFxValue*)arr2->data)[(uint64_t)(baseIdx + 2)];
                 if ((visibleSlot->Type >> 6) & 1) {
                     GFxValue_ObjectInterface_ObjectRelease(visibleSlot->pObjectInterface, (char*)visibleSlot, *(int**)&visibleSlot->Value);
                     visibleSlot->pObjectInterface = nullptr;
@@ -1793,7 +1713,7 @@ void MapMenu::RefreshMapMarkers() {
 
             if (total) {
                 void* view = this->uiMovie;
-                ((void (*)(void*, int, const char*, int, void*, unsigned int, unsigned int))(*(const GFxMovieView_vtbl**)view)->SetVariableArray)(view, 5, "WorldMap.MarkerData", 0, arr2->markerValues, this->markerData.size, 0);
+                ((void (*)(void*, int, const char*, int, void*, unsigned int, unsigned int))(*(const GFxMovieView_vtbl**)view)->SetVariableArray)(view, 5, "WorldMap.MarkerData", 0, (Struct_14099c180_v59 *)arr2->data, this->markerData.size, 0);
                 total = this->mapMarkers.size;
             }
         }
@@ -1925,8 +1845,8 @@ void MapMenu::PlaceMarker() {
                 alloc->refCount = 0;
                 alloc->vtbl = PlacePlayerMarkerCallbackFunctor_vftable;
                 alloc->menu = this;
-                alloc->cursorX = ((Struct_14099e7f0_DAT_143210e38*)g_pMenuCursor)->cursorX;
-                alloc->cursorY = ((Struct_14099e7f0_DAT_143210e38*)g_pMenuCursor)->cursorY;
+                alloc->cursorX = (*(int*)&((MenuCursorState*)g_pMenuCursor)->cursorX);
+                alloc->cursorY = (*(int*)&((MenuCursorState*)g_pMenuCursor)->cursorY);
                 refObj = alloc;
             } else {
                 refObj = 0;
@@ -1963,7 +1883,7 @@ void MapMenu::PlaceMarker() {
                 MemoryManager::Instance().Deallocate((void*)bstrData, 0);
             }
         } else {
-            this->PlacePlayerSetMarker(*(float*)&((Struct_14099e7f0_DAT_143210e38*)g_pMenuCursor)->cursorX, *(float*)&((Struct_14099e7f0_DAT_143210e38*)g_pMenuCursor)->cursorY);
+            this->PlacePlayerSetMarker(*(float*)&((MenuCursorState*)g_pMenuCursor)->cursorX, *(float*)&((MenuCursorState*)g_pMenuCursor)->cursorY);
         }
     }
 }
@@ -1990,10 +1910,10 @@ long long MapMenu::OnWorldStateEnter() {
     bool playerValid = TESObjectREFR_GetInterior(g_pPlayer);  // src: GUESS (medium)
     long long retval = playerValid;  // src: GUESS (low)
     if (playerValid) {
-        Struct_14099f000_cacheObj* cacheObj = nullptr;  // src: GUESS (medium)
+        TESObjectREFR* cacheObj = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&self->cameraRootRef, (char**)&cacheObj);
         retval = (long long)cacheObj;
-        if (cacheObj && cacheObj->parentCell == (long long)g_pPlayer->parentCell) {
+        if (cacheObj && (long long)cacheObj->parentCell == (long long)g_pPlayer->parentCell) {
             MapMenu_SetRenderLocalMap(self, 1);
             LocalMapMenu_FocusOnTarget(&self->localMapMenu, (char**)&cacheObj);
             retval = (long long)cacheObj;

@@ -4,14 +4,6 @@
 // s+0xaa4 (indexed by Len*4) and the repeat-code counters at s+0xae4/0xae8/0xaec.
 #include "types/deflate_state.h"
 
-namespace {
-// Struct_140a9d340_s: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a9d340_s {
-    unsigned char _pad_0[0xAA4];
-    unsigned char bitLengthFreqs[0x4];  // AA4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a9d340_s) == 0xAA8, "Struct_140a9d340_s layout");
-}
 extern "C" void sub_140a9d340(deflate_state* s /* src: GUESS (low) */, unsigned short* tree /* src: GUESS (medium) */, int max_code /* src: GUESS (medium) */) {
     unsigned short curlen = tree[1];  // src: GUESS (high) (initial Len of tree[0])
     int run_count = 0;  // src: GUESS (high) (length of current run)
@@ -29,14 +21,14 @@ extern "C" void sub_140a9d340(deflate_state* s /* src: GUESS (low) */, unsigned 
             unsigned int nxt = nextlen;  // src: GUESS (medium) (copy of next Len)
             if (max_count <= run_count || cur != nxt) {
                 if (run_count < min_count) {
-                    *(unsigned short*)((char*)((Struct_140a9d340_s*)s)->bitLengthFreqs + (unsigned long long)curlen * 4) += (unsigned short)run_count;
+                    *(unsigned short*)((char*)&s->distanceTree[244] + (unsigned long long)curlen * 4) += (unsigned short)run_count;
                 } else if (cur == 0) {
                     if (run_count < 0xB)
                         s->unkAE8 = (short)s->unkAE8 + 1;
                     else
                         s->unkAEC = (short)s->unkAEC + 1;
                 } else {
-                    if (cur != prevlen) *(unsigned short*)((char*)((Struct_140a9d340_s*)s)->bitLengthFreqs + (unsigned long long)curlen * 4) += 1;
+                    if (cur != prevlen) *(unsigned short*)((char*)&s->distanceTree[244] + (unsigned long long)curlen * 4) += 1;
                     s->unkAE4 = (short)s->unkAE4 + 1;
                 }
                 run_count = 0;

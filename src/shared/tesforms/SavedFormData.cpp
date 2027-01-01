@@ -1,6 +1,7 @@
 // SavedFormData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SavedFormData.h
 #include "types/SavedFormData.h"
+#include "types/TESTopic.h"
 #include "types/TESTopicInfo.h"
 #include <string.h>
 #include <stddef.h>
@@ -17,16 +18,6 @@ static_assert(sizeof(Struct_140633120_refBase) == 0x28, "Struct_140633120_refBas
 }
 // Opaque_140633120_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140633120_resolved;
-namespace {
-// Struct_140633120_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140633120_parent {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140633120_parent) == 0x48, "Struct_140633120_parent layout");
-}
-namespace {
-}
 extern "C" const char* TESForm_GetFullName(TESForm* form);
 extern "C" void* TESObjectREFR_GetBaseFullName(void* a);
 extern "C" void* crt_memset(void*, int, unsigned long long);
@@ -66,8 +57,8 @@ unsigned __int64 SavedFormData::GetFormName(char* buf /* src: GUESS (high) */, u
     if (!len) {
         char* refBase = (char*)self->form;  // src: GUESS (medium)
         if (((TESTopicInfo*)refBase)->formType == 0x4C) {
-            Struct_140633120_parent* parent = (Struct_140633120_parent*)(*(char**)&((TESTopicInfo*)refBase)->parentTopic);  // src: GUESS (low)
-            void* baseForm = parent->baseForm;  // src: GUESS (low)
+            TESTopic* parent = ((TESTopicInfo*)refBase)->parentTopic;  // src: GUESS (low)
+            void* baseForm = parent->ownerQuest;  // src: GUESS (low)
             const char* baseName = (*(const char* (**)(void*, ...))(*(char**)baseForm + 0x190))(baseForm);  // src: GUESS (low)
             result = (unsigned int)strcpy_s(buf, size, baseName);
         }

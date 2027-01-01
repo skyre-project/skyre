@@ -30,30 +30,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140318f20_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140318f20_v8 {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_140318f20_v8) == 0xC, "Struct_140318f20_v8 layout");
-}
-
-namespace {
 // Struct_1403189e0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403189e0_DAT_1431a5720 {
     unsigned char _pad_0[0x18];
     int unk18;  // 18
 };
 static_assert(sizeof(Struct_1403189e0_DAT_1431a5720) == 0x1C, "Struct_1403189e0_DAT_1431a5720 layout");
-}
-
-namespace {
-// Struct_140318f20_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140318f20_entry {
-    unsigned char _pad_0[0x28];
-    Struct_140318f20_v8* modelNode;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140318f20_entry) == 0x30, "Struct_140318f20_entry layout");
 }
 
 namespace {
@@ -166,23 +148,6 @@ extern "C" int DAT_1431df568;
 extern "C" int DAT_1431df56c;
 extern "C" int DAT_1431df580;
 extern "C" int DAT_1431df590;
-namespace {
-// Struct_1403196e0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403196e0_target {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x18];
-    void* parent;  // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x68];
-    int unkA0;                          // A0
-    int unkA4;                          // A4
-    int unkA8;                          // A8
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_1403196e0_target) == 0xB0, "Struct_1403196e0_target layout");
-}
 extern "C" int crt_sprintf_s_18990(char*, size_t, const char*, ...);  // 140118990
 extern "C" void* NiNode_Ctor(void*, int);  // 140ee1940
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
@@ -317,7 +282,7 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
     int& soundHandleStateOut = *reinterpret_cast<int*>(slf_v38 + 0x8);
     char* modelName;
     NiNode* cameraNodeNew;
-    Struct_140318f20_v8* cameraNodeSource;
+    NiNode* cameraNodeSource;
     NiNode* cameraNodeCurrent;
     NiObject* firstChildObject;
     Struct_140318f20_v11* cameraRttiCursor;
@@ -344,7 +309,7 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
         modelName = (char*)static_cast<TESModel&>(*this).GetModel();
         if (!BSModelDB_Demand_c8fe0(modelName, (long long)&this->cameraHandle, (long long)&modelLoadParams)) {
             cameraNodeNew = self_->cameraNode;
-            cameraNodeSource = ((Struct_140318f20_entry*)this->cameraHandle.entry)->modelNode;
+            cameraNodeSource = (NiNode *)((BSResourceEntry*)this->cameraHandle.entry)->loadedObject;
             if ((char*)cameraNodeNew != (char*)cameraNodeSource) {
                 if (cameraNodeSource) _InterlockedIncrement((volatile long*)&cameraNodeSource->_refCount);
                 *(char**)&self_->cameraNode = (char*)cameraNodeSource;
@@ -539,9 +504,9 @@ void BGSCameraShot::SetCameraTarget(NiNode* target__p) {
             dst->world.translate.z = target->world.translate.z;
         }
         // Walk up the parent chain until a node answers the virtual query.
-        Struct_1403196e0_target* cur = (Struct_1403196e0_target*)target;  // src: GUESS (medium)
+        NiNode* cur = target;  // src: GUESS (medium)
         while (!((NiObject*)cur)->AsFadeNode()) {  // class: GUESS (confidence: medium) (read, not recorded)
-            cur = (Struct_1403196e0_target*)cur->parent;
+            cur = cur->parent;
             if (!cur) {
                 prev = this->avObject;
                 if (prev == target) return;

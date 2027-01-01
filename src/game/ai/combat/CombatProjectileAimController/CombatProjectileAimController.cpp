@@ -47,28 +47,6 @@ struct Struct_14080b650_Obj_p {
 static_assert(sizeof(Struct_14080b650_Obj_p) == 0x10, "Struct_14080b650_Obj_p layout");
 }
 
-namespace {
-// Struct_14080b650_pA8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14080b650_pA8 {
-    unsigned char _pad_0[0x10];
-    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_14080b650_pA8) == 0x18, "Struct_14080b650_pA8 layout");
-}
-
-namespace {
-// Struct_14080c820_lookupId: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14080c820_lookupId {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;  // 28  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_2C[0x9C];
-    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    long long resolvedObj;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14080c820_lookupId) == 0xD8, "Struct_14080c820_lookupId layout");
-}
-
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" float BGSExplosion_GetOuterRadius(const BGSExplosion* self);  // 140261290
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -233,16 +211,16 @@ struct Obj {
         *(int*)&d->releaseTime = *(const int*)&s->releaseTime;
         *(int*)&d->rangeMaxRange = *(const int*)&s->rangeMaxRange;
         d->aimVariance = s->aimVariance;
-        d->fireNode = (void* const)s->fireNode;
+        d->fireNode = s->fireNode;
         Struct_14080b650_Obj_p* p = (Struct_14080b650_Obj_p*)*(void* const*)&((CombatProjectileAimController*)s)->fireNode;
         if (p)
             _InterlockedIncrement((volatile long*)p->unk08);
         *(void**)&((CombatProjectileAimController*)d)->fireNode = p;
-        *(float*)&((CombatProjectileAimController*)d)->blockedTimeStamp = *(const float*)&((CombatProjectileAimController*)s)->blockedTimeStamp;
+        *&((CombatProjectileAimController*)d)->blockedTimeStamp = *&((CombatProjectileAimController*)s)->blockedTimeStamp;
         *(int*)&d->releaseOffset.x = *(const int*)&s->releaseOffset.x;
         *(int*)&d->releaseOffset.y = *(const int*)&s->releaseOffset.y;
         *(int*)&d->releaseOffset.z = *(const int*)&s->releaseOffset.z;
-        *(float*)&((CombatProjectileAimController*)d)->releaseOffsetTime = *(const float*)&((CombatProjectileAimController*)s)->releaseOffsetTime;
+        *&((CombatProjectileAimController*)d)->releaseOffsetTime = *&((CombatProjectileAimController*)s)->releaseOffsetTime;
         BSFixedString_ctor_b1040((void**)&((CombatProjectileAimController*)d)->fireNodeName, (void* const*)((char*)&((CombatProjectileAimController*)s)->fireNodeName));
     }
 };
@@ -297,16 +275,6 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
 extern "C" char DAT_141944600[];
-namespace {
-// Struct_14080d1d0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14080d1d0_target {
-    unsigned char _pad_0[0xA0];
-    float x;                        // A0  src: GUESS (medium)
-    float y;                        // A4  src: GUESS (medium)
-    float z;                        // A8  src: GUESS (medium)
-    unsigned char _pad_AC[0x4];
-};
-}
 extern "C" float Actor_GetAimHeading(char* self);  // 1406add10
 extern "C" float Actor_GetAimLooking(char* self);  // 1406add70
 extern "C" float Actor_GetCachedScaledBoundExtent(char* self);  // 1406859f0
@@ -426,7 +394,7 @@ CombatProjectileAimController* CombatProjectileAimController::Construct(void* ct
     *(uint32_t*)&this->releaseTime = 0;
     this->rangeMaxRange = maxRange;
     this->aimVariance = 0;
-    this->fireNode = sharedRef;
+    this->fireNode = (NiAVObject*)sharedRef;
     if (sharedRef) {
         _InterlockedIncrement(&sharedRef->refCount);
     }
@@ -482,7 +450,7 @@ CombatProjectileAimController* CombatProjectileAimController::Construct(void* ct
     }
     this->ownerID = flags;
 
-    Struct_14080b650_pA8* pA8 = (Struct_14080b650_pA8*)this->fireNode;  // src: GUESS (medium)
+    NiAVObject* pA8 = this->fireNode;  // src: GUESS (medium)
     char** other = pA8 ? (char**)&pA8->name : (char**)InputEvent_QUserEvent_7eed0();
     BSFixedString_assign_b11e0((char**)&this->fireNodeName, other);
 
@@ -728,18 +696,18 @@ char CombatProjectileAimController::RefreshCachedTarget() {
         long long handleVal;  // src: GUESS (low)
     };
     // Key compared against the cached lookup slot at this+0xC8.
-    Struct_14080c820_lookupId* lookupId = (Struct_14080c820_lookupId*)*(void**)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
+    CombatController* lookupId = (CombatController*)*(void**)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
     if (*(long long*)&this->fireNodeName == (long long)lookupId)
         return (char)(long long)lookupId;
-    lookupId = (Struct_14080c820_lookupId*)*(long long*)&this->combatController;
+    lookupId = this->combatController;
     long long resolvedObj;  // src: GUESS (low)
     if (!lookupId) {
         resolvedObj = 0;
     } else if (!lookupId->cacheCount) {
-        lookupId = (Struct_14080c820_lookupId*)lookupId->attackerHandle;
+        lookupId = (CombatController*)lookupId->attackerHandle;
         resolvedObj = 0;
     } else {
-        resolvedObj = lookupId->resolvedObj;
+        resolvedObj = (long long)lookupId->cachedAttacker;
         lookupId = 0;
     }
     Arg arg;  // src: GUESS (low)
@@ -759,12 +727,12 @@ char CombatProjectileAimController::RefreshCachedTarget() {
             AddRefObj(refObj);
             // Lookup keyed by the this+0xC8 slot; result becomes the new cached object.
             NiRefObject* cachedObj = refObj->GetObjectByName(&this->fireNodeName);  // src: GUESS (medium)
-            lookupId = (Struct_14080c820_lookupId*)cachedObj;
+            lookupId = (CombatController*)cachedObj;
             NiRefObject* oldCached = (NiRefObject*)this->fireNode;  // src: GUESS (high)
             if (oldCached != cachedObj) {
                 if (cachedObj)
                     AddRefObj(cachedObj);
-                this->fireNode = cachedObj;
+                this->fireNode = (NiAVObject*)cachedObj;
                 if (oldCached)
                     ReleaseObj(oldCached);
             }
@@ -985,7 +953,7 @@ CombatProjectileAimController* CombatProjectileAimController::Destruct_14080d5e0
 bool CombatProjectileAimController::CalculateReleaseOffset(float* outVec /* src: GUESS (high) */) {
     SKD_FN(14080d1d0);
     CombatAimController* self = (CombatAimController*)this;
-    Struct_14080d1d0_target* target = (Struct_14080d1d0_target*)(*(char**)&static_cast<CombatProjectileAimController*>(self)->fireNode);  // src: GUESS (medium) (target reference)
+    NiAVObject* target = static_cast<CombatProjectileAimController*>(self)->fireNode;  // src: GUESS (medium) (target reference)
     if (!target) {
         return false;
     }
@@ -1013,14 +981,14 @@ bool CombatProjectileAimController::CalculateReleaseOffset(float* outVec /* src:
             guard.p = (char*)resolved;
             ref = resolved;
             entry.resolved = (char*)resolved;
-            target = (Struct_14080d1d0_target*)(*(char**)&static_cast<CombatProjectileAimController*>(self)->fireNode);
+            target = static_cast<CombatProjectileAimController*>(self)->fireNode;
         } else {
             entry.resolved = (char*)ref;
         }
 
-        float dz = target->z - ref->data.location.z;  // src: GUESS (medium) (offset z)
-        float dy = target->y - ref->data.location.y;  // src: GUESS (medium) (offset y)
-        float dx = target->x - ref->data.location.x;  // src: GUESS (medium) (offset x)
+        float dz = target->world.translate.z - ref->data.location.z;  // src: GUESS (medium) (offset z)
+        float dy = target->world.translate.y - ref->data.location.y;  // src: GUESS (medium) (offset y)
+        float dx = target->world.translate.x - ref->data.location.x;  // src: GUESS (medium) (offset x)
 
         float angleZ = Actor_GetAimHeading((char*)ref) + kFloat_1p570796;  // src: GUESS (medium) (yaw angle)
         __m128 scZ = sincosf_a8050(angleZ);  // src: GUESS (medium) (sin/cos pair of yaw)

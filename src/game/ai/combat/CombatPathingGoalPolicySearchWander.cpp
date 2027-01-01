@@ -2,6 +2,8 @@
 // Layout: types/CombatPathingGoalPolicySearchWander.h
 #include "static_name_hash.h"
 #include "types/CombatPathingGoalPolicySearchWander.h"
+#include "types/CombatNavmeshSearch.h"
+#include "types/Actor.h"
 #include "global_names.h"  // global names
 #include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
@@ -26,14 +28,6 @@ struct Struct_1408c9d50_entry {
     float locationZ;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c9d50_entry) == 0x20, "Struct_1408c9d50_entry layout");
-}
-namespace {
-// Struct_1408c9d50_self_unk28: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408c9d50_self::unk28; class not known)
-struct Struct_1408c9d50_self_unk28 {
-    unsigned char _pad_0[0x168];
-    void* unk168;  // 168
-};
-static_assert(sizeof(Struct_1408c9d50_self_unk28) == 0x170, "Struct_1408c9d50_self_unk28 layout");
 }
 namespace {
 // Struct_1408c9d50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -72,14 +66,6 @@ struct Struct_1408c9eb0_hostNode {
 static_assert(sizeof(Struct_1408c9eb0_hostNode) == 0xE8, "Struct_1408c9eb0_hostNode layout");
 }
 namespace {
-// Struct_1408c9eb0_smartPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c9eb0_smartPtr {
-    unsigned char _pad_0[0x160];
-    char* combatController;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c9eb0_smartPtr) == 0x168, "Struct_1408c9eb0_smartPtr layout");
-}
-namespace {
 // Struct_1408c9eb0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c9eb0_rec {
     unsigned char _pad_0[0x10];
@@ -111,38 +97,12 @@ extern "C" char* BSPathingLOSMap_ctor(void* obj, void* triple, float r);  // 141
 extern "C" long long BSPathingLOSMap_dtor(void* obj);  // 141202c70
 extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(void* obj, void* slot);  // 141200650
 extern "C" char DAT_141b5c730[];
-namespace {
-// Struct_1408ca110_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ca110_self {
-    unsigned char _pad_0[0x10];
-    unsigned char centerPosition[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408ca110_self) == 0x18, "Struct_1408ca110_self layout");
-}
-namespace {
-// Struct_1408ce940_dstRc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ce940_dstRc {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x78];
-    int refCount;  // 80  src: GUESS (medium)
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_1408ce940_dstRc) == 0x88, "Struct_1408ce940_dstRc layout");
-}
-namespace {
-// Struct_1408ce940_srcRc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ce940_srcRc {
-    unsigned char _pad_0[0x80];
-    int refCount;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ce940_srcRc) == 0x84, "Struct_1408ce940_srcRc layout");
-}
 // sub_1408c9d50  name: CombatPathingGoalPolicySearchWander::IsGoal  // src: LE_MAP (?IsGoal@CombatPathingGoalPolicySearchWander@@QAE?AW4RESULT@CombatPathingGoalPolicy@@ABUBSFastNavmeshTriLocation@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408c9d50: squared-distance gate, then hashed lookup of a keyed entry; returns 0/1/2.
 int CombatPathingGoalPolicySearchWander::IsGoal(void* entry__p) {
     SKD_FN(1408c9d50);
     Struct_1408c9d50_entry* entry /* src: GUESS (medium) */ = (Struct_1408c9d50_entry*)entry__p;
-    float* target = (float*)((Struct_1408c9d50_self_unk28*)this->search)->unk168;  // src: GUESS (medium)
+    float* target = (float*)((CombatNavmeshSearch*)this->search)->request;  // src: GUESS (medium)
     float dy = entry->locationY - target[5];
     float dx = entry->locationX - target[4];
     float dz = entry->locationZ - target[6];
@@ -186,7 +146,7 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(this, &handleOut);
         TESObjectREFR* smartPtr = handleOut;  // src: GUESS (medium)
         if (smartPtr) {
-            void** hostRec = (void**)((Struct_1408c9eb0_smartPtr*)smartPtr)->combatController;  // src: GUESS (low)
+            void** hostRec = (void**)((Actor*)smartPtr)->combatController;  // src: GUESS (low)
             if (hostRec) {
                 Struct_1408c9eb0_hostNode* hostNode = (Struct_1408c9eb0_hostNode*)*hostRec;  // src: GUESS (low)
                 if (hostNode)
@@ -243,7 +203,7 @@ void CombatPathingGoalPolicySearchWander::LoadGame(BGSLoadGameBuffer* loadBuffer
     CombatPathingGoalPolicySearchWander* self /* src: GUESS (low) */ = this;
     loadBuffer->LoadFormID_140442b40((unsigned int*)self);
     // 12 bytes = one 3-float vector field, read straight into self+0x10
-    return loadBuffer->LoadDataEndian(((Struct_1408ca110_self*)self)->centerPosition, 12u);
+    return loadBuffer->LoadDataEndian((unsigned char*)&self->wanderLocation, 12u);
 }
 
 // sub_1408ce880  name: CombatPathingGoalPolicySearchWander::~CombatPathingGoalPolicySearchWander  // src: FO4_PDB (??1CombatPathingGoalPolicySearchWander@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.4, gap 8.1)
@@ -275,8 +235,8 @@ char* CombatPathingGoalPolicySearchWander::sub_1408ce940(void* src__p) {
     CombatPathingGoalPolicySearchWander* src /* src: GUESS (high) */ = (CombatPathingGoalPolicySearchWander*)src__p;
     long neg = -1;  // src: GUESS (high) (decrement delta for _InterlockedExchangeAdd)
     dst->actorHandle = src->actorHandle;
-    Struct_1408ce940_srcRc* srcRc = (Struct_1408ce940_srcRc*)src->searchVolume;  // src: GUESS (medium)
-    Struct_1408ce940_dstRc* dstRc = (Struct_1408ce940_dstRc*)dst->searchVolume;  // src: GUESS (medium)
+    BSPathingLOSGridMap* srcRc = (BSPathingLOSGridMap*)src->searchVolume;  // src: GUESS (medium)
+    BSPathingLOSGridMap* dstRc = (BSPathingLOSGridMap*)dst->searchVolume;  // src: GUESS (medium)
     if ((char*)srcRc != (char*)dstRc) {
         if (srcRc)
             _InterlockedIncrement((volatile long*)&srcRc->refCount);

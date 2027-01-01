@@ -54,15 +54,6 @@ struct Struct_140451b00_entries {
 static_assert(sizeof(Struct_140451b00_entries) == 0x10, "Struct_140451b00_entries layout");
 }
 
-namespace {
-// Struct_140451950_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140451950_p {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140451950_p) == 0x18, "Struct_140451950_p layout");
-}
-
 // Opaque_140451950_dst: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140451950_dst;
 
@@ -166,14 +157,6 @@ extern "C" char DAT_1418c5588[];
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void sub_140453100(void*);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140451d60_objectListItem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140451d60_objectListItem {
-    unsigned char _pad_0[0x10];
-    unsigned char handle[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140451d60_objectListItem) == 0x18, "Struct_140451d60_objectListItem layout");
-}
 extern "C" unsigned int DAT_14219e55c;
 namespace {
 struct OutVal {
@@ -291,7 +274,7 @@ void BGSPackageDataObjectList::GetDescription(Opaque_140451950_dst* dst /* src: 
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)(it + 0x10), &ref.p);
         if (ref.p) {
             Str tmp;
-            unsigned formID = ((Struct_140451950_p*)ref.p)->formID;  // src: GUESS (medium) form ID of referenced object
+            unsigned formID = ((TESObjectREFR*)ref.p)->formID;  // src: GUESS (medium) form ID of referenced object
             const char* name = ((const char* (*)(char*))(*(void***)ref.p)[0x190 / 8])(ref.p);  // src: GUESS (medium) name via vfunc +0x190
             FormatString_27190(&tmp, "%c %s(%08X)", first ? 0x3a : 0x2c, name, formID);
             BSString_Append_497e0(dst, tmp.data ? tmp.data : str_Empty_19);
@@ -530,7 +513,7 @@ void* BGSPackageDataObjectList::GetObjectA(void* a2__p) {
     if ((unsigned int)this->unk30 == 0) {
         p = (const OutVal*)&BSUntypedPointerHandle_16_10_hNull;
     } else {
-        p = (const OutVal*)((Struct_140451d60_objectListItem*)this->array)->handle;
+        p = (const OutVal*)&this->array->ref;
     }
     *outHandle = *p;
     return outHandle;

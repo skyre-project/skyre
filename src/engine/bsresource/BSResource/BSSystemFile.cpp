@@ -43,15 +43,6 @@ extern "C" void BSSystemFile_Close(void* self) throw(...);  // 140ec0960
 struct BSResourceStreamCursor;
 extern "C" int BSSystemFile_DoSeek(BSResourceStreamCursor*, long long, unsigned int, void*);  // 140ec0670
 extern "C" int BSSystemFile_DoSetEndOfFile(BSResourceStreamCursor*);  // 140ec06e0
-namespace {
-// Struct_140ec0590_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ec0590_self {
-    int state;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned long long fileHandle;  // 08  // src: FO4_PDB (confidence: medium) (BSSystemFile::hFile)
-};
-static_assert(sizeof(Struct_140ec0590_self) == 0x10, "Struct_140ec0590_self layout");
-}
 struct Opaque_140ec0960_handle;
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 
@@ -61,7 +52,7 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 // result of the 5-arg helper at 0x140ec0410 into the low bits (keeps bits 31 and 29).
 unsigned* BSSystemFile::Construct_140ebfd70(const char* filePath /* src: GUESS (low) */, void* arg3__p, void* arg4__p, bool flag /* src: GUESS (medium) */, void* arg6__p) {
     SKD_FN(140ebfd70);
-    BSSystemFile* self = (BSSystemFile*)this;
+    BSSystemFile* self = this;
     Opaque_140ebfd70_arg3* accessKind /* src: GUESS (low) */ = (Opaque_140ebfd70_arg3*)arg3__p;
     Opaque_140ebfd70_arg4* openKind /* src: GUESS (low) */ = (Opaque_140ebfd70_arg4*)arg4__p;
     Opaque_140ebfd70_arg6* arg6 /* src: GUESS (low) */ = (Opaque_140ebfd70_arg6*)arg6__p;
@@ -143,7 +134,7 @@ unsigned BSSystemFile::DoFlush() {
 // (state >= 0); Win32 error mapped through sub_140ec4de0 on failure.
 int BSSystemFile::DoReadAsync(void* buf, unsigned size, size_t pos, void* req__p) {
     SKD_FN(140ec0790);
-    BSSystemFile* self = (BSSystemFile*)this;
+    BSSystemFile* self = this;
     Req* req = (Req*)req__p;
     if ((int)self->openFlags < 0) {
         req->ov.Offset = (DWORD)pos;
@@ -164,7 +155,7 @@ int BSSystemFile::DoReadAsync(void* buf, unsigned size, size_t pos, void* req__p
 // (state >= 0); Win32 error mapped through sub_140ec4de0 on failure.
 int BSSystemFile::DoWriteAsync(void* apvBuffer__p, unsigned auiBytes /* name src: FO4_PDB */, size_t auiPos /* name src: FO4_PDB */, void* arFunctor__p) {
     SKD_FN(140ec0840);
-    BSSystemFile* self /* src: GUESS (high) */ = (BSSystemFile*)this;
+    BSSystemFile* self /* src: GUESS (high) */ = this;
     const Opaque_140ec0840_buf* apvBuffer /* name src: FO4_PDB */ = (const Opaque_140ec0840_buf*)apvBuffer__p;
     Req* arFunctor /* name src: FO4_PDB */ = (Req*)arFunctor__p;
     if ((int)self->openFlags < 0) {
@@ -197,7 +188,7 @@ inline int QueryFileSize(HANDLE file, long long& size) {
 // body: MUDCRAB (unmapped/support/FreeFunction_ec08f0.cpp)
 int BSSystemFile::DoGetInfo(void* out__p) {
     SKD_FN(140ec08f0);
-    BSSystemFile* self = (BSSystemFile*)this;
+    BSSystemFile* self = this;
     Struct_140ec08f0_out* out = (Struct_140ec08f0_out*)out__p;
     if (GetFileTime((HANDLE)self->fileHandle, (LPFILETIME)&out->createTime, (LPFILETIME)out, (LPFILETIME)&out->lastWriteTime))
         return QueryFileSize((HANDLE)self->fileHandle, out->fileSize);
@@ -208,7 +199,7 @@ int BSSystemFile::DoGetInfo(void* out__p) {
 // sub_140ebfdc0 -- thunk forwarding to 0x140ec0960 inside a C++ EH scope (-2 frame + nop).
 void BSSystemFile::Destruct_140ebfdc0() noexcept {
     SKD_FN(140ebfdc0);
-    BSSystemFile* self = (BSSystemFile*)this;
+    BSSystemFile* self = this;
     BSSystemFile_Close(self);
 }
 
@@ -230,9 +221,9 @@ int BSSystemFile::DoTruncate(ptrdiff_t delta) {
 // through sub_140ec4de0 on failure.
 int BSSystemFile::DoRead(void* buf /* src: GUESS (medium) */, unsigned size /* src: GUESS (medium) */, Struct_140ec0590* out /* src: GUESS (medium) */) {
     SKD_FN(140ec0590);
-    Struct_140ec0590_self* self = (Struct_140ec0590_self*)this;
+    BSSystemFile* self = this;
     out->bytesRead = 0;
-    if (self->state >= 0) {  // state word at offset 0; negative means async
+    if (((int)self->openFlags) >= 0) {  // state word at offset 0; negative means async
         DWORD got = 0;  // src: GUESS (high)
         if (!ReadFile((HANDLE)self->fileHandle, buf, size, &got, nullptr)) return BSTranslateFileError(GetLastError());
         out->bytesRead = got;
@@ -273,7 +264,7 @@ int BSSystemFile::DoSetEndOfFile() {
 // sub_140ec0960 -- close the handle at +8 when valid (!= INVALID_HANDLE_VALUE) and reset it to -1.
 void BSSystemFile::Close() {
     SKD_FN(140ec0960);
-    BSSystemFile* self = (BSSystemFile*)this;
+    BSSystemFile* self = this;
     Opaque_140ec0960_handle* handle = (Opaque_140ec0960_handle*)(self->fileHandle);  // src: GUESS (medium)
     if (handle != (void*)-1) {
         CloseHandle(handle);

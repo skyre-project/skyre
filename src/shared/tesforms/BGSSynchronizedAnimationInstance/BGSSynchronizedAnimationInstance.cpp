@@ -47,24 +47,6 @@ struct Struct_14054e8c0_entry {
 static_assert(sizeof(Struct_14054e8c0_entry) == 0x18, "Struct_14054e8c0_entry layout");
 }
 
-namespace {
-// Struct_140551850_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140551850_obj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140551850_obj) == 0x1B, "Struct_140551850_obj layout");
-}
-
-namespace {
-// Struct_140551850_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140551850_actor {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140551850_actor) == 0x208, "Struct_140551850_actor layout");
-}
-
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 namespace {
@@ -542,11 +524,11 @@ BGSSynchronizedAnimationInstance* BGSSynchronizedAnimationInstance::DeletingDtor
             }
             RefGuard guard;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer(&arr[i], &guard.p);
-            Struct_140551850_obj* obj = (Struct_140551850_obj*)guard.p;  // src: GUESS (medium)
+            TESObjectREFR* obj = (TESObjectREFR*)guard.p;  // src: GUESS (medium)
             if (obj) {
-                Struct_140551850_actor* actor = nullptr;  // src: GUESS (medium)
+                Actor* actor = nullptr;  // src: GUESS (medium)
                 if (obj->formType == 0x3E) {
-                    actor = (Struct_140551850_actor*)obj;
+                    actor = (Actor*)obj;
                 }
                 if (actor) {
                     actor->boolFlags &= ~0x800000u;

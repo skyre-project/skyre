@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct PathIdleData;
 struct IPathFollowerState;
 struct MovementControllerNPC;
 struct MovementPathRecord;
@@ -111,7 +112,7 @@ struct MovementAgentPathFollowerStandard {
     unsigned char _pad_11C[0x4];
     PathingRequest* request;                  // 120  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerStandard::spRequest (old: pathingRequest)
     MovementPathRecord* path;                 // 128  (retail code: MovementPathRecord)  // src: FO4_PDB +0x128 (old: unk128)
-    void* storedIdle;                         // 130  // src: FO4_PDB +0x130 (old: unk130)
+    PathIdleData* storedIdle;                 // 130  // src: FO4_PDB +0x130 (old: unk130)  // type src: FO4_PDB
     void* pathDebugGeometry;                  // 138  // src: FO4_PDB +0x138 (old: unk138)
     void* currentStateDebugGeometry;          // 140  // src: FO4_PDB +0x140 (old: unk140)
     IPathFollowerState* currentState;         // 148  (run time: IPathFollowerState)  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerStandard::pCurrentState (set to the active state object when each state starts in both games)

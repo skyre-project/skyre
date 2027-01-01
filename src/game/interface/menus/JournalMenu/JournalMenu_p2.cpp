@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with JournalMenu.cpp.
 #include "mem_context.h"
 #include "types/UI3DSceneManager.h"
+#include "types/UI.h"
 #include "types/MenuControls.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieView.h"
@@ -57,14 +58,6 @@ extern "C" void UIBlurManager_DecrementBlurCount(void* a);  // 14098caa0
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 extern "C" void crt_global_delete(void*);  // 141177a80
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
-namespace {
-// Struct_1409abe30_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409abe30_DAT_14219e5c0 {
-    unsigned char _pad_0[0x170];
-    unsigned int numDontHideCursorWhenTopmost;  // 170  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_1409abe30_DAT_14219e5c0) == 0x174, "Struct_1409abe30_DAT_14219e5c0 layout");
-}
 namespace {
 // Struct_1409abe30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409abe30_self {
@@ -412,7 +405,7 @@ unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* message /* src: GU
                 resp.Add(tmp);
                 tmp.ReleaseRaw();
             }
-            bool tabsDisabled = JournalMenu_bTabsDisabled || ((Struct_1409abe30_DAT_14219e5c0*)UI_pInstance)->numDontHideCursorWhenTopmost > 0;  // src: GUESS (confidence: high)
+            bool tabsDisabled = JournalMenu_bTabsDisabled || ((UI*)UI_pInstance)->numDontHideCursorWhenTopmost > 0;  // src: GUESS (confidence: high)
             {
                 GFxValue tmp(GFxValue::Raw{}, tabsDisabled);
                 resp.Add(tmp);

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/NiParticleInfo.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysPositionModifier.h"
 #include <windows.h>
@@ -11,13 +12,6 @@
 #include <intrin.h>
 #include <string.h>
 #include <stddef.h>
-
-namespace {
-// Struct_NiPSysData_particleInfo_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_NiPSysData_particleInfo_el {
-    unsigned char unk00[0x20];  // 00
-};
-}
 
 namespace {
 // Struct_140fb74c0_position_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -94,7 +88,7 @@ char NiPSysPositionModifier::Update(float time /* src: GUESS (medium) */, NiPSys
     for (; vertexIndex < particleData->active;) {
         unsigned long long vertex = vertexIndex;  // src: GUESS (low)
         unsigned long long particleIdx = vertexIndex++;  // src: GUESS (low)
-        float* particle = (float*)&((Struct_NiPSysData_particleInfo_el*)particles)[particleIdx];  // src: GUESS (medium)
+        float* particle = (float*)&((NiParticleInfo*)particles)[particleIdx];  // src: GUESS (medium)
         u64 vec = 3 * vertex;  // src: GUESS (low)
         float elapsed = time - particle[5];  // src: GUESS (medium)
         float clampedTime = (elapsed > 0.0f) ? elapsed : 0.0f;  // src: GUESS (medium)

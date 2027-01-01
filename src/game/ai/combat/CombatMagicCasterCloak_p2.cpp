@@ -60,15 +60,6 @@ struct Ref {
     }
 };
 }
-namespace {
-// Struct_1408366c0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408366c0_p2 {
-    unsigned char _pad_0[0x1B0];
-    float effectiveDistanceMin;  // 1B0  src: GUESS (low) (field of CombatInventory)
-    unsigned char _pad_1B4[0x4];
-};
-static_assert(sizeof(Struct_1408366c0_p2) == 0x1B8, "Struct_1408366c0_p2 layout");
-}
 extern "C" float DAT_1420a2e60;
 extern "C" int DAT_1432546fc;
 extern "C" unsigned DAT_1432546f8;
@@ -89,7 +80,7 @@ bool CombatMagicCasterCloak::CheckStartCast(CombatController* ctx) {
         return false;
     float k = fBSUnitsPerFoot;
     float range = EffectItem_GetMagnitude(this->inventoryItem->effect) * k + fCombatMagicCloakDistanceMin;
-    float have = ((CombatInventory*)ctx->inventory)->effectiveDistanceMin;
+    float have = ctx->inventory->effectiveDistanceMin;
     if (!(have >= range))
         return true;
     float st = this->inventoryItem->tacticalDuration;
@@ -191,7 +182,7 @@ unsigned int CombatMagicCasterCloak::CheckStopCast_1408366c0(CombatController* c
     CombatInventoryItemMagic* magicItem = this->inventoryItem;
     float scale = fBSUnitsPerFoot;
     float val = EffectItem_GetMagnitude(magicItem->effect);
-    Struct_1408366c0_p2* combatInventory = (Struct_1408366c0_p2*)*(char**)&controller->inventory;
+    CombatInventory* combatInventory = controller->inventory;
     if (!((val * scale + fCombatMagicCloakDistanceMax) >= combatInventory->effectiveDistanceMin))
         result = true;
     return (unsigned int)(bool)(result);

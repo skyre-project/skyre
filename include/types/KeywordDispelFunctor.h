@@ -29,7 +29,7 @@ struct KeywordDispelFunctor : public MagicTarget__ForEachActiveEffectVisitor {
 
     // flat union member was: const KeywordDispelFunctor_vtbl* vtbl;        // classhdr: vtable access
 
-    void* thisEffect;                         // 08  // src: FO4_PDB +0x8 (old: unk08)
+    ActiveEffect* thisEffect;                 // 08  // src: FO4_PDB +0x8 (old: unk08)  // type src: FO4_PDB
     void* currentKeyword;                     // 10  // src: FO4_PDB +0x10 (old: unk10)
 
     // ---- class methods (classhdr.py) ----

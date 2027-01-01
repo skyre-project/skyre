@@ -1,6 +1,8 @@
 // CombatInventoryResourceManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatInventoryResourceManager.h
 #include "types/CombatInventoryResourceManager.h"
+#include "types/Actor.h"
+#include "types/CombatInventory.h"
 #include "types/ActorValueOwner.h"
 #include "types/Struct_140824bb0.h"
 #include "types/CombatInventoryItem.h"
@@ -20,19 +22,10 @@ struct Struct_140829f30_unk178_el_b {
 };
 }
 
-namespace {
-// Struct_140829f30_unk178_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140829f30_unk178_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned long long item;  // 10  src: GUESS (low) (field of CombatInventoryItem)
-};
-}
 // Opaque_140829da0_ptrA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140829da0_ptrA;
 // Opaque_140829da0_ptrB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140829da0_ptrB;
-namespace {
-}
 extern "C" char* BSTArrayBase_ctor(void* a);
 namespace {
 // Struct_140829f30_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -49,36 +42,6 @@ struct Struct_140829f30_unk178_el {
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140829f30_unk178_el) == 0x10, "Struct_140829f30_unk178_el layout");
-}
-namespace {
-// Struct_140829f30_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140829f30_owner {
-    unsigned char _pad_0[0x178];
-    char* equippedItems;  // 178  src: GUESS (medium)
-    unsigned char _pad_180[0x8];
-    unsigned int ownerCount;  // 188  src: GUESS (low)
-    unsigned char _pad_18C[0x4];
-};
-static_assert(sizeof(Struct_140829f30_owner) == 0x190, "Struct_140829f30_owner layout");
-}
-namespace {
-// Struct_140829f30_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140829f30_unk20 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140829f30_unk20) == 0xC0, "Struct_140829f30_unk20 layout");
-}
-namespace {
-// Struct_140829f30_owner2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140829f30_owner2 {
-    unsigned char _pad_0[0x178];
-    Struct_140829f30_unk178_el* equippedItems;  // 178  src: GUESS (medium)
-    unsigned char _pad_180[0x8];
-    unsigned int counterCount;  // 188  src: GUESS (low)
-    unsigned char _pad_18C[0x4];
-};
-static_assert(sizeof(Struct_140829f30_owner2) == 0x190, "Struct_140829f30_owner2 layout");
 }
 extern "C" unsigned CombatInventoryItemDataMap_GetCount_2bca0(char* self, unsigned long long key, unsigned long long idx);
 extern "C" float Actor_GetRestoreActorValueRate(char* self, unsigned key);
@@ -111,9 +74,9 @@ char* CombatInventoryResourceManager::Construct_140829da0(void* ptrA__p, void* p
     self->unk10 = 0;
     BSTArrayBase_ctor(&self->actorValueArraySize);  // src: GUESS (low)
     self->requiredMult = floatA;
-    self->owner = ptrA;
+    self->owner = (Actor*)ptrA;
     self->regenTime = floatB;
-    self->inventory = ptrB;
+    self->inventory = (CombatInventory*)ptrB;
     return (char*)self;  // src: GUESS (low)
 }
 
@@ -129,16 +92,16 @@ Struct_140824bb0* CombatInventoryResourceManager::GetActorValueEntry(CombatInven
     float amount;  // what the actor has of it
 
     if (key == 0x40 || key == 0x52) {
-        Struct_140829f30_owner* owner = (Struct_140829f30_owner*)this->inventory;  // src: GUESS (medium)
+        CombatInventory* owner = this->inventory;  // src: GUESS (medium)
         unsigned long long ownerMatch = 0xFFFFFFFFull;  // src: GUESS (medium)
         unsigned ownerScan = 0;  // src: GUESS (medium)
-        unsigned ownerCount = owner->ownerCount;  // src: GUESS (medium)
+        unsigned ownerCount = owner->equippedItemArray.size;  // src: GUESS (medium)
         if (!ownerCount)
             goto LABEL_16;
         while ((unsigned)ownerMatch == 0xFFFFFFFFu) {
             ownerMatch = ownerScan;
             unsigned long long idx = ownerScan++;
-            if (((Struct_140829f30_unk178_el_b*)owner->equippedItems)[idx].item != (char*)item)
+            if (((Struct_140829f30_unk178_el_b*)owner->equippedItemArray.data)[idx].item != (char*)item)
                 ownerMatch = 0xFFFFFFFFull;
             if (ownerScan >= ownerCount) {
                 if ((unsigned)ownerMatch == 0xFFFFFFFFu)
@@ -166,7 +129,7 @@ LABEL_14:
     if (foundSlot != 0xFFFFFFFFu)
         return &((Struct_140824bb0*)this->entries)[foundSlot];
     {
-        char* iface = (char*)((Struct_140829f30_unk20*)this->owner)->actorValueOwner;  // src: GUESS (medium)
+        char* iface = (char*)&static_cast<ActorValueOwner&>(*(this->owner));  // src: GUESS (medium)
         float rate = Actor_GetRestoreActorValueRate((char*)this->owner, key);  // src: GUESS (low)
         float weight = ((ActorValueOwner*)iface)->GetActorValue(key);  // src: GUESS (low)
         entryIdx = sub_14082a1c0((Struct_14082a1c0*)this, key, weight, rate);
@@ -177,9 +140,9 @@ LABEL_16: {
     amount = kFloat_Max;  // unlimited, unless an actor value stands for it
     char* owner = (char*)this->inventory;  // src: GUESS (low)
     if (CombatInventoryItemDataMap_GetCount_2bca0(owner + 0xE8, (unsigned long long)item->item, 0xFFFFFFFFull) == 1) {
-        Struct_140829f30_owner2* owner2 = (Struct_140829f30_owner2*)this->inventory;  // src: GUESS (medium)
+        CombatInventory* owner2 = this->inventory;  // src: GUESS (medium)
         unsigned counterMatch = 0xFFFFFFFFu;  // src: GUESS (medium)
-        unsigned counterCount = owner2->counterCount;  // src: GUESS (medium)
+        unsigned counterCount = owner2->equippedItemArray.size;  // src: GUESS (medium)
         if (counterCount) {
             while (1) {
                 unsigned prev = entryScan;  // src: GUESS (medium)
@@ -187,7 +150,7 @@ LABEL_16: {
                     break;
                 unsigned long long k = entryScan++;
                 counterMatch = prev;
-                if (((Struct_140829f30_unk178_unk00*)owner2->equippedItems[k].unk00)->item !=
+                if ((unsigned long long)((CombatInventoryItem*)((Struct_140829f30_unk178_el *)owner2->equippedItemArray.data)[k].unk00)->item !=
                     (unsigned long long)item->item)
                     counterMatch = 0xFFFFFFFFu;
                 if (entryScan >= counterCount) {
@@ -199,7 +162,7 @@ LABEL_16: {
             unsigned counterKey = 0x40;  // src: GUESS (medium)
             if (key == 0x40)
                 counterKey = 0x52;
-            char* iface = (char*)((Struct_140829f30_unk20*)this->owner)->actorValueOwner;
+            char* iface = (char*)&static_cast<ActorValueOwner&>(*(this->owner));
             amount = ((ActorValueOwner*)iface)->GetActorValue(counterKey);
         }
     }

@@ -115,15 +115,6 @@ __forceinline void ResolveRef(
 }
 }
 namespace {
-// Struct_14038aca0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14038aca0_child {
-    unsigned char _pad_0[0x20];
-    unsigned char preloadable[0x60];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char explosionPreloadable[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14038aca0_child) == 0x88, "Struct_14038aca0_child layout");
-}
-namespace {
 // Struct_14038aca0_request_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14038aca0_request_2 {
     unsigned char _pad_0[0x10];
@@ -176,20 +167,6 @@ static_assert(sizeof(Struct_14038aeb0_unk28) == 0x28, "Struct_14038aeb0_unk28 la
 namespace {
 // Struct_14038aeb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BGSBodyPart at the same offsets
-struct Struct_14038aeb0_self {
-    unsigned char _pad_0[0x28];
-    Struct_14038aeb0_unk28* explosionSpecialDebris;      // 28
-    unsigned char modelPath[0x58];          // 30
-    void* explosionGenericDebris;                        // 88
-    void* explosion;                        // 90
-    unsigned char _pad_98[0x10];
-    void* dismemberGenericDebris;                        // A8
-    void* dismemberExplosion;                        // B0
-    unsigned char _pad_B8[0x20];
-    void* dismemberImpactDataSet;                        // D8
-    void* explosionImpactDataSet;                        // E0
-};
-static_assert(sizeof(Struct_14038aeb0_self) == 0xE8, "Struct_14038aeb0_self layout");
 }
 extern "C" void BGSDebris_TestHavokLayer_5f180(BGSDebris* p);  // 14025f180
 extern "C" long long BGSExplosion_TestHavokLayer(void* p);  // 140261450
@@ -364,35 +341,35 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
         }
         TESModelDB_TESQueuedHandles_AddRequest(request->queuedHandles, &self->explosionSpecialDebris, initParams);
     }
-    Struct_14038aca0_child* child;  // src: GUESS (medium)
-    child = (Struct_14038aca0_child*)self->explosionGenericDebris;
+    BGSExplosion* child;  // src: GUESS (medium)
+    child = (BGSExplosion*)self->explosionGenericDebris;
     if (child) {
-        char* handler = (char*)&child->preloadable;  // src: GUESS (low)
+        char* handler = (char*)&child->boundData;  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
-    child = (Struct_14038aca0_child*)self->explosion;
+    child = self->explosion;
     if (child) {
-        char* handler = (char*)&child->explosionPreloadable;  // src: GUESS (low)
+        char* handler = (char*)&static_cast<BGSPreloadable&>(*child);  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
-    child = (Struct_14038aca0_child*)self->dismemberGenericDebris;
+    child = (BGSExplosion*)self->dismemberGenericDebris;
     if (child) {
-        char* handler = (char*)&child->preloadable;  // src: GUESS (low)
+        char* handler = (char*)&child->boundData;  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
-    child = (Struct_14038aca0_child*)self->dismemberExplosion;
+    child = self->dismemberExplosion;
     if (child) {
-        char* handler = (char*)&child->explosionPreloadable;  // src: GUESS (low)
+        char* handler = (char*)&static_cast<BGSPreloadable&>(*child);  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
-    child = (Struct_14038aca0_child*)self->dismemberImpactDataSet;
+    child = (BGSExplosion*)self->dismemberImpactDataSet;
     if (child) {
-        char* handler = (char*)&child->preloadable;  // src: GUESS (low)
+        char* handler = (char*)&child->boundData;  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
-    child = (Struct_14038aca0_child*)self->explosionImpactDataSet;
+    child = (BGSExplosion*)self->explosionImpactDataSet;
     if (child) {
-        char* handler = (char*)&child->preloadable;  // src: GUESS (low)
+        char* handler = (char*)&child->boundData;  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     return result;
@@ -402,27 +379,27 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
 // sub_14038aeb0: conditional vtable call on this+0x28, then release of member objects at +0x88..+0xE0 (last call is a tail jump).
 void BGSBodyPart::TestHavokLayer() {
     SKD_FN(14038aeb0);
-    Struct_14038aeb0_self* self = (Struct_14038aeb0_self*)this;
+    BGSBodyPart* self = this;
     if ((unsigned int)((long long (*)(void* self))BSFixedString_length)(&self->modelPath)) {
-        BGSDebris* subObj = (BGSDebris*)((*(void* (**)(void*))(self->explosionSpecialDebris)->unk20)(&self->explosionSpecialDebris));  // src: GUESS (medium) object returned by vtable slot 4 of this+0x28
+        BGSDebris* subObj = (BGSDebris*)((*(void* (**)(void*))(((Struct_14038aeb0_unk28 *)self->explosionSpecialDebris))->unk20)((Struct_14038aeb0_unk28 **)&self->explosionSpecialDebris));  // src: GUESS (medium) object returned by vtable slot 4 of this+0x28
         subObj->Load3D();
     }
-    BGSDebris* member88 = (BGSDebris*)self->explosionGenericDebris;  // src: GUESS (low) member at +0x88
+    BGSDebris* member88 = self->explosionGenericDebris;  // src: GUESS (low) member at +0x88
     if (member88)
         BGSDebris_TestHavokLayer_5f180(member88);
-    BGSExplosion* member90 = (BGSExplosion*)self->explosion;  // src: GUESS (low) member at +0x90
+    BGSExplosion* member90 = self->explosion;  // src: GUESS (low) member at +0x90
     if (member90)
         BGSExplosion_TestHavokLayer(member90);
-    BGSDebris* memberA8 = (BGSDebris*)self->dismemberGenericDebris;  // src: GUESS (low) member at +0xA8
+    BGSDebris* memberA8 = self->dismemberGenericDebris;  // src: GUESS (low) member at +0xA8
     if (memberA8)
         BGSDebris_TestHavokLayer_5f180(memberA8);
-    BGSExplosion* memberB0 = (BGSExplosion*)self->dismemberExplosion;  // src: GUESS (low) member at +0xB0
+    BGSExplosion* memberB0 = self->dismemberExplosion;  // src: GUESS (low) member at +0xB0
     if (memberB0)
         BGSExplosion_TestHavokLayer(memberB0);
-    BGSImpactDataSet* memberD8 = (BGSImpactDataSet*)self->dismemberImpactDataSet;  // src: GUESS (low) member at +0xD8
+    BGSImpactDataSet* memberD8 = self->dismemberImpactDataSet;  // src: GUESS (low) member at +0xD8
     if (memberD8)
         BGSImpactDataSet_TestHavokLayer(memberD8);
-    BGSImpactDataSet* memberE0 = (BGSImpactDataSet*)self->explosionImpactDataSet;  // src: GUESS (low) member at +0xE0
+    BGSImpactDataSet* memberE0 = self->explosionImpactDataSet;  // src: GUESS (low) member at +0xE0
     if (memberE0)
         BGSImpactDataSet_TestHavokLayer(memberE0);
 }

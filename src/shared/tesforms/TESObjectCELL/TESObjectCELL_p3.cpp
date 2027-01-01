@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
 #include "mem_context.h"
 #include "types/BGSSaveLoadGame.h"
+#include "types/_nested.h"
 #include "types/TESRegionObjectList.h"
 #include "types/NiNode.h"
 #include "types/LOADED_CELL_DATA.h"
@@ -120,23 +121,6 @@ struct Struct_1402c1f60_scan {
 static_assert(sizeof(Struct_1402c1f60_scan) == 0x20, "Struct_1402c1f60_scan layout");
 }
 
-namespace {
-// Struct_1402c1400_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c1400_lock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c1400_lock) == 0x8, "Struct_1402c1400_lock layout");
-}
-
-namespace {
-// Struct_1402c5890_recursiveLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c5890_recursiveLock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c5890_recursiveLock) == 0x8, "Struct_1402c5890_recursiveLock layout");
-}
 struct BGSSaveLoadGame;
 struct Opaque_1402bbc80_oldSubObject;
 
@@ -461,14 +445,6 @@ struct RefRel {
 // Opaque_1402d9a90_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402d9a90_resolved;
 extern "C" void BSTArray_int_PushBackUnique(void* tbl, void* v);  // 1402db830
-namespace {
-// Struct_1402da010_subObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402da010_subObject {
-    unsigned char _pad_0[0x100];
-    unsigned char waterRefs[0x8];  // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402da010_subObject) == 0x108, "Struct_1402da010_subObject layout");
-}
 extern "C" void BSSimpleList_delete_dc830(void* node, int flag);  // 1402dc830
 extern "C" unsigned DAT_14369a278;
 // module TLS index
@@ -643,7 +619,7 @@ void TESObjectCELL::CreateCellData() {
 void TESObjectCELL::ClearReference3D() {
     SKD_FN(1402c1400);
     AutoMemContext tag(MC_GAME_REF);
-    Struct_1402c1400_lock* lock = (Struct_1402c1400_lock*)&this->spinLock;  // src: GUESS (medium) recursive lock slot at +0x120
+    clib::BSSpinLock* lock = &this->spinLock;  // src: GUESS (medium) recursive lock slot at +0x120
     BSRecursiveLock_Lock((unsigned*)lock, 0);
     this->ClearPortalGraph();
 
@@ -731,9 +707,9 @@ void TESObjectCELL::ClearReference3D() {
     }
 
     _mm_lfence();
-    if (lock->ownerThread == GetCurrentThreadId()) {
+    if (lock->owningThread == GetCurrentThreadId()) {
         if (lock->lockCount == 1) {
-            lock->ownerThread = 0;
+            lock->owningThread = 0;
             _mm_mfence();
             _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
         } else {
@@ -870,7 +846,7 @@ unsigned TESObjectCELL::UnLoadAllTempData() {
         BGSLocation* location = this->GetLocation();  // src: GUESS (medium)
         if (location) location->UnloadLocation();
     }
-    Struct_1402c5890_recursiveLock* recursiveLock = (Struct_1402c5890_recursiveLock*)&this->spinLock;  // src: GUESS (medium)
+    clib::BSSpinLock* recursiveLock = &this->spinLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)recursiveLock, 0);
     bool wasTlsBitSet = (tls_threadSpecificFlags & 1) == 0;  // src: GUESS (medium)
     tls_threadSpecificFlags |= 1;
@@ -897,9 +873,9 @@ unsigned TESObjectCELL::UnLoadAllTempData() {
     else
         tls_threadSpecificFlags |= 1;
     _mm_lfence();
-    if (recursiveLock->ownerThread == GetCurrentThreadId()) {
+    if (recursiveLock->owningThread == GetCurrentThreadId()) {
         if (recursiveLock->lockCount == 1) {
-            recursiveLock->ownerThread = 0;
+            recursiveLock->owningThread = 0;
             _mm_mfence();
             _InterlockedCompareExchange((volatile long*)&recursiveLock->lockCount, 0, 1);
         } else {
@@ -1292,9 +1268,9 @@ void TESObjectCELL::AddSkyActorRef(TESObjectREFR* key) {
 void TESObjectCELL::RemoveWaterRef(int* key /* src: GUESS (high) */) {
     SKD_FN(1402da010);
     TagScope_1402da010 tagScope((unsigned*)&tls_memContext);  // src: GUESS (medium)
-    Struct_1402da010_subObject* subObject = (Struct_1402da010_subObject*)(*(BGSLightingTemplate**)&this->loadedData);  // src: GUESS (low)
+    LOADED_CELL_DATA* subObject = this->loadedData;  // src: GUESS (low)
     if (subObject) {
-        LNode* idListHead = (LNode*)&subObject->waterRefs;  // src: GUESS (medium)
+        LNode* idListHead = (LNode*)&subObject->unk100;  // src: GUESS (medium)
         int keyValue = *key;  // src: GUESS (medium)
         if (keyValue) {
             LNode* secondNode = idListHead->next;  // src: GUESS (high)

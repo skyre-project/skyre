@@ -39,33 +39,6 @@ struct Struct_140279690_a0 {
 };
 }
 
-namespace {
-// Struct_14027a320_xowner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14027a320_xowner {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14027a320_xowner) == 0x78, "Struct_14027a320_xowner layout");
-}
-
-namespace {
-// Struct_14027a5a0_apSaveGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14027a5a0_apSaveGameBuffer {
-    unsigned char _pad_0[0x1B];
-    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
-};
-static_assert(sizeof(Struct_14027a5a0_apSaveGameBuffer) == 0x20, "Struct_14027a5a0_apSaveGameBuffer layout");
-}
-
-namespace {
-// Struct_14027a5f0_apLoadGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14027a5f0_apLoadGameBuffer {
-    unsigned char _pad_0[0x40];
-    unsigned int changeFlags;  // 40  src: GUESS (low) (field of BGSLoadFormBuffer)
-};
-static_assert(sizeof(Struct_14027a5f0_apLoadGameBuffer) == 0x44, "Struct_14027a5f0_apLoadGameBuffer layout");
-}
-
 // Opaque_1403b9ec0_outStr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403b9ec0_outStr;
 
@@ -535,7 +508,7 @@ after_lookup:
         if (!res) {
             RefrPtr droppedRef;  // src: GUESS (low)
             RefrPtr firstDroppedRef;  // src: GUESS (low)
-            Struct_14027a320_xowner* xowner = (Struct_14027a320_xowner*)((ref.p[0x1A] == 0x3E) ? ref.p : nullptr);  // src: GUESS (medium)
+            TESObjectREFR* xowner = (TESObjectREFR*)((ref.p[0x1A] == 0x3E) ? ref.p : nullptr);  // src: GUESS (medium)
             if (xowner) {
                 BaseExtraList* xlist = (BaseExtraList*)&xowner->extraList;  // src: GUESS (medium)
                 xlist->GetDroppedItemRef(&droppedRef);
@@ -567,7 +540,7 @@ after_lookup:
 long long TESObjectACTI::SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(14027a5a0);
     ((TESForm*)this)->TESForm::SaveGame((BGSSaveFormBuffer*)apSaveGameBuffer);
-    unsigned bufFlags = *(unsigned*)((Struct_14027a5a0_apSaveGameBuffer*)apSaveGameBuffer)->headerChangeFlags;  // src: GUESS (medium) save-buffer flags at +0x1b
+    unsigned bufFlags = *(unsigned*)&((BGSSaveFormBuffer*)apSaveGameBuffer)->headerChangeFlags;  // src: GUESS (medium) save-buffer flags at +0x1b
     unsigned result = bufFlags >> 2;  // src: GUESS (low) flag bit 2 shifted down
     if ((bufFlags >> 2) & 1) {
         // +0x30 is the embedded TESFullName subobject; its first qword is used as a vtable pointer.
@@ -583,8 +556,8 @@ __int64 TESObjectACTI::LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */) 
     SKD_FN(14027a5f0);
     // base TESForm load first, then the flagged extra step
     ((TESForm*)this)->TESForm::LoadGame((BGSLoadFormBuffer*)apLoadGameBuffer);
-    __int64 result = ((Struct_14027a5f0_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags >> 2;  // src: GUESS (medium)
-    if ((((Struct_14027a5f0_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags & 4) != 0) {
+    __int64 result = ((BGSLoadFormBuffer*)apLoadGameBuffer)->changeFlags >> 2;  // src: GUESS (medium)
+    if ((((BGSLoadFormBuffer*)apLoadGameBuffer)->changeFlags & 4) != 0) {
         char tempBuf[272];  // src: GUESS (low)
         BGSLoadGameBuffer_LoadStringA_37b30(apLoadGameBuffer, tempBuf);
         AutoMemContext tag(MC_GAME_FORMS);

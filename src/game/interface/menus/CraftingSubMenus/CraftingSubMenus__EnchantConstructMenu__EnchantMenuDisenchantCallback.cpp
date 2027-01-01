@@ -10,14 +10,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 extern "C" void RefCountImpl_Release(void* p) throw(...);  // 140cf3250
 struct CraftingSubMenus__EnchantConstructMenu;
 namespace {
-// Struct_14091ce80_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14091ce80_v3 {
-    unsigned char _pad_0[0x118];
-    unsigned char listEntries[0x8];  // 118  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CraftingSubMenus__EnchantConstructMenu)
-};
-static_assert(sizeof(Struct_14091ce80_v3) == 0x120, "Struct_14091ce80_v3 layout");
-}
-namespace {
 // Struct_14091ce80_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14091ce80_v2 {
     unsigned char _pad_0[0x118];
@@ -70,7 +62,7 @@ void CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback::Run_
     if (idx < subMenu->listEntries.size) {
         char** arr = (char**)subMenu->listEntries.data;
         arr[idx][0x10] = 0;
-        Struct_14091ce80_v3* reloadedSubMenu = (Struct_14091ce80_v3*)this->subMenu;
-        CraftingSubMenus_EnchantConstructMenu_UpdateEntryList((CraftingSubMenus__EnchantConstructMenu*)reloadedSubMenu, &reloadedSubMenu->listEntries, 0);
+        CraftingSubMenus__EnchantConstructMenu* reloadedSubMenu = (CraftingSubMenus__EnchantConstructMenu*)this->subMenu;
+        CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(reloadedSubMenu, &reloadedSubMenu->listEntries, 0);
     }
 }

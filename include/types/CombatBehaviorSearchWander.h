@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct CombatPath;
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatBehaviorSearchWander {
     SKD_METHOD void Enter();                            // sub_1408c7430
@@ -13,6 +14,6 @@ struct CombatBehaviorSearchWander {
     SKD_METHOD __int64 Update();                        // sub_1408c77b0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* path;                               // 00  src: GUESS (medium)
+    CombatPath* path;                         // 00  src: GUESS (medium)  // type src: FO4_PDB
 };
 static_assert(offsetof(CombatBehaviorSearchWander, path) == 0x00, "CombatBehaviorSearchWander layout");

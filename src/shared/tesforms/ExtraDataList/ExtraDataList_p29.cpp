@@ -8,16 +8,6 @@
 #include "types/ExtraUniqueID.h"
 #include "types/BaseExtraList.h"
 struct BSExtraData;
-namespace {
-// Struct_140171690_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140171690_e {
-    unsigned char _pad_0[0x10];
-    long long ammo;                    // 10  src: GUESS (low) (field of ExtraAmmo)
-    int count;                          // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140171690_e) == 0x20, "Struct_140171690_e layout");
-}
 extern "C" void BaseExtraList_RemoveExtraByType(void*, unsigned long long);  // 14017f8b0
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void*, unsigned long long);  // 14017e840
 extern "C" char vtbl_1417ea398[];
@@ -34,7 +24,7 @@ void ExtraDataList::SetExtraAmmo(long long ptr /* src: GUESS (low) */, int cnt /
         // Null pointer or zero count: remove the existing extra instead of storing it.
         BaseExtraList_RemoveExtraByType(this, 0x6a);
     } else {
-        Struct_140171690_e* e = (Struct_140171690_e*)BaseExtraList_GetExtraByType(this, 0x6a);  // src: GUESS (medium) existing extra 0x6a
+        ExtraAmmo* e = (ExtraAmmo*)BaseExtraList_GetExtraByType(this, 0x6a);  // src: GUESS (medium) existing extra 0x6a
         if (e == 0) {
             ExtraAmmo* n = (ExtraAmmo*)MMAlloc(0x20);  // src: GUESS (medium) new extra node
             if (n) {

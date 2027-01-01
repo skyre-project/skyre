@@ -9,15 +9,6 @@ struct NiExtraData;
 struct NiObjectNET;
 
 namespace {
-// Struct_141001490_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141001490_arr {
-    unsigned char _pad_0[0x20];
-    unsigned short groupCount;  // 20  src: GUESS (low) (field of BSDecalPlacementVectorExtraData)
-};
-static_assert(sizeof(Struct_141001490_arr) == 0x22, "Struct_141001490_arr layout");
-}
-
-namespace {
 // Struct_141001490_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141001490_ent {
     unsigned char _pad_0[0x50];
@@ -75,7 +66,7 @@ extern "C" int sub_141001490(BSDecalPlacementVectorExtraData* self /* src: GUESS
         NiObjectNET_AddExtraData_eac90((NiObjectNET*)*(void**)self, &self->name, table);  // src: GUESS (low)
     }
     int idx = atoi((const char*)record->name + 7);  // src: GUESS (high) index after "prefix"
-    Struct_141001490_arr* arr = (Struct_141001490_arr*)*(char**)&self->_refCount;  // src: GUESS (medium) per-index table
+    BSDecalPlacementVectorExtraData* arr = (BSDecalPlacementVectorExtraData*)*(char**)&self->_refCount;  // src: GUESS (medium) per-index table
     if (arr->groupCount < 8 && idx < 8) {
         long long k = idx;  // src: GUESS (medium)
         if (!*(void**)((char*)arr + k * 8 + 0x28)) {

@@ -1,6 +1,7 @@
 // BSPathingSearchRayCast: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathingSearchRayCast.h
 #include "types/BSPathingRequest.h"
+#include "types/NiAVObject.h"
 #include "types/BSNavmesh.h"
 #include "ni_math.h"
 #include "polymorphic_object.h"
@@ -55,26 +56,6 @@ struct Struct_141240f30_data {
 };
 }
 
-namespace {
-// Struct_14123fdd0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14123fdd0_p {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14123fdd0_p) == 0x10, "Struct_14123fdd0_p layout");
-}
-
-namespace {
-// Struct_141241310_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141241310_refHolder {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141241310_refHolder) == 0x10, "Struct_141241310_refHolder layout");
-}
-
 // Opaque_14123fe30_mesh: an object the code only passes on; src: SHAPE (class not known)
 
 // Opaque_141240f30_elems__p: an object the code only passes on; src: SHAPE (class not known)
@@ -112,15 +93,6 @@ __forceinline float mn(float a, float b) { return _mm_cvtss_f32(_mm_min_ss(_mm_s
 __forceinline float mx(float a, float b) { return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b))); }
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1412410c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412410c0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-    char* parent;                        // 30  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1412410c0_obj) == 0x38, "Struct_1412410c0_obj layout");
-}
 extern "C" void* DAT_1433511e8;
 namespace {
 // Struct_141241130_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -129,15 +101,6 @@ struct Struct_141241130_prev {
     unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141241130_prev) == 0x10, "Struct_141241130_prev layout");
-}
-namespace {
-// Struct_141241130_oldSingleton: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141241130_oldSingleton {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-    char* parent;                        // 30  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_141241130_oldSingleton) == 0x38, "Struct_141241130_oldSingleton layout");
 }
 // sub_141241130: swap global singleton (release old, allocate+construct 0x128-byte object, store with refcount).
 struct Node;
@@ -183,8 +146,8 @@ BSPathingSearchRayCast* BSPathingSearchRayCast::Construct() {
 long long BSPathingSearchRayCast::Destruct() {
     SKD_FN(14123fdd0);
   *(char**)this = BSPathingSearchRayCast_vftable;
-  Struct_14123fdd0_p* p = (Struct_14123fdd0_p*)this->request;
-  if (p && _InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1)
+  BSPathingRequest* p = (BSPathingRequest*)this->request;
+  if (p && _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
     ((PolymorphicObject*)p)->DeletingDtor(1);
   BSPathingLocation_dtor_b6ab0(&this->goalLocation);
   return BSPathingLocation_dtor_b6ab0(&this->startLocation[0]);
@@ -498,8 +461,8 @@ __int64 BSPathingSearchRayCast::ComputeBounds(Opaque_141240f30_elems__p* elems__
 BSPathingSearchRayCast* BSPathingSearchRayCast::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(141241310);
     (*(void**)this) = BSPathingSearchRayCast_vftable;
-    Struct_141241310_refHolder* refHolder = (Struct_141241310_refHolder*)this->request;  // src: GUESS (medium) ref-counted object at +0x68
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
+    BSPathingRequest* refHolder = (BSPathingRequest*)this->request;  // src: GUESS (medium) ref-counted object at +0x68
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     BSPathingLocation_dtor_b6ab0(&this->goalLocation);
     BSPathingLocation_dtor_b6ab0(&this->startLocation[0]);
@@ -513,12 +476,12 @@ BSPathingSearchRayCast* BSPathingSearchRayCast::DeletingDtor(unsigned int freeMe
 __int64 BSPathingSearchRayCast::RemoveDebugGeometry() {
     SKD_FN(1412410c0);
   __int64 ret;  // src: GUESS (low) return value holder
-  Struct_1412410c0_obj* obj = (Struct_1412410c0_obj*)g_BSPathingSearchRayCast_pNiAVObject;  // src: GUESS (medium) global object being released
+  NiAVObject* obj = (NiAVObject*)g_BSPathingSearchRayCast_pNiAVObject;  // src: GUESS (medium) global object being released
   if (obj) {
-    char* child = obj->parent;  // src: GUESS (medium) child pointer at +0x30 (not in header)
+    char* child = (char *)obj->parent;  // src: GUESS (medium) child pointer at +0x30 (not in header)
     if (child) {
       ret = (*(__int64 (**)(void*, void*))(*(char**)child + 0x1c0))(child, obj);
-      obj = (Struct_1412410c0_obj*)g_BSPathingSearchRayCast_pNiAVObject;
+      obj = (NiAVObject*)g_BSPathingSearchRayCast_pNiAVObject;
     }
     if (obj) {
       g_BSPathingSearchRayCast_pNiAVObject = 0;
@@ -535,13 +498,13 @@ __int64 BSPathingSearchRayCast::RemoveDebugGeometry() {
 void* BSPathingSearchRayCast::CreateDebugGeometryRoot() {
     SKD_FN(141241130);
   NiNode* newObj = 0;  // src: GUESS (medium) constructed object returned to caller [retyped newObj -> NiNode: GUESS (confidence: medium), read off the code]
-  Struct_141241130_oldSingleton* oldSingleton = (Struct_141241130_oldSingleton*)g_BSPathingSearchRayCast_pNiAVObject;  // src: GUESS (medium) current global singleton
+  NiAVObject* oldSingleton = (NiAVObject*)g_BSPathingSearchRayCast_pNiAVObject;  // src: GUESS (medium) current global singleton
   if (oldSingleton) {
-    char* inner = oldSingleton->parent;  // src: GUESS (low) sub-object released before swap
+    char* inner = (char *)oldSingleton->parent;  // src: GUESS (low) sub-object released before swap
     if (inner) {
       // Vtable slot 0x1C0 detaches the old singleton from its sub-object before the swap.
       (*(void (**)(void*, void*))(*(char**)inner + 0x1c0))(inner, oldSingleton);
-      oldSingleton = (Struct_141241130_oldSingleton*)g_BSPathingSearchRayCast_pNiAVObject;
+      oldSingleton = (NiAVObject*)g_BSPathingSearchRayCast_pNiAVObject;
     }
     if (oldSingleton) {
       g_BSPathingSearchRayCast_pNiAVObject = 0;

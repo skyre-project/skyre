@@ -34,14 +34,6 @@ extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420dba80[];
 extern "C" unsigned DAT_14219e55c;
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_140876240_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140876240_self {
-    unsigned char _pad_0[0x18];
-    unsigned char secondaryItem[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140876240_self) == 0x20, "Struct_140876240_self layout");
-}
 struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 extern "C" void CombatBehaviorContextAcquireWeapon_SaveGame(CombatTargetSaveRecord* a, BGSSaveGameBuffer* b);  // 140875bf0
@@ -101,6 +93,6 @@ void CombatBehaviorContextAcquireObject::SaveGame(BGSSaveGameBuffer* stream /* s
     SKD_FN(140876240);
     CombatTargetSaveRecord* self /* src: GUESS (medium) */ = (CombatTargetSaveRecord*)this;
     CombatBehaviorContextAcquireWeapon_SaveGame(self, stream);
-    CombatBehaviorContextAcquireWeapon_SaveGame((CombatTargetSaveRecord*)((Struct_140876240_self*)self)->secondaryItem, stream);
+    CombatBehaviorContextAcquireWeapon_SaveGame((CombatTargetSaveRecord*)&self->unk18, stream);
     CombatObject_Save(stream, self->target);
 }

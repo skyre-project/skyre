@@ -28,15 +28,6 @@ struct Struct_141231110_a1_el {
 }
 
 namespace {
-// Struct_141230990_subobj160: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141230990_subobj160 {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141230990_subobj160) == 0x18, "Struct_141230990_subobj160 layout");
-}
-
-namespace {
 // Struct_141230990_subobj90_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141230990_subobj90_2 {
     unsigned char _pad_0[0x24];
@@ -247,9 +238,9 @@ MovementTweenerArbiter* MovementTweenerArbiter::Construct() {
     ZeroInit_0x78((char*)&this->movementCorrection[0]);
     this->myID = 0;
 
-    Struct_141230990_subobj160* subobj160 = (Struct_141230990_subobj160*)&this->agentsA;  // src: GUESS (medium) embedded sub-object at +0x160
+    clib::BSTArray<void>* subobj160 = &this->agentsA;  // src: GUESS (medium) embedded sub-object at +0x160
     BSTArrayHeapAllocator_ctor((char*)subobj160);
-    BSTArrayBase_ctor((char*)&subobj160->count);
+    BSTArrayBase_ctor((char*)&subobj160->size);
     this->registerInterface = nullptr;
 
     // one-time guarded init of the static slot, registered with atexit

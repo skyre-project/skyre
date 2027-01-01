@@ -2,6 +2,7 @@
 // Layout: types/Pathing.h
 #include "mem_context.h"
 #include "types/BSPathingLocation.h"
+#include "types/TESObjectREFR.h"
 #include "module_tls.h"
 #include "types/BSHandleRefObject.h"
 #include "polymorphic_object.h"
@@ -25,26 +26,6 @@
 #include "types/NavMeshInfoMap.h"
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
-
-namespace {
-// Struct_1404d7130_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404d7130_p {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1404d7130_p) == 0x18, "Struct_1404d7130_p layout");
-}
-
-namespace {
-// Struct_1404da7d0_location: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404da7d0_location {
-    unsigned char _pad_0[0x4];
-    float positionY;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    char* navMesh;  // 10  src: GUESS (low) (field of BSPathingLocation)
-};
-static_assert(sizeof(Struct_1404da7d0_location) == 0x18, "Struct_1404da7d0_location layout");
-}
 
 namespace {
 // Struct_1404da980_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -454,7 +435,7 @@ unsigned Pathing::GetSelectedDebugRef() {
     g.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&BSPointerHandle_Main_hDebugTextReference, &g.p);
     if (g.p && g.p != TESObjectREFR_pPlayerRefr)
-        formId = ((Struct_1404d7130_p*)g.p)->formID;
+        formId = ((TESObjectREFR*)g.p)->formID;
     return formId;  // src: GUESS (low)
 }
 
@@ -527,13 +508,13 @@ void Pathing::FindConnectedNavmeshesForLocation5(char* location /* src: GUESS (m
     float boxMax[3];  // src: GUESS (medium) (x+r, y+r, z ceiling)
     float boxMin[3];  // src: GUESS (medium) (x-r, y-r, z floor)
     boxMin[0] = *(float*)location - radius;
-    boxMin[1] = ((Struct_1404da7d0_location*)location)->positionY - radius;
+    boxMin[1] = ((BSPathingLocation*)location)->location.y - radius;
     boxMin[2] = kFloat_NegMax;
     boxMax[0] = *(float*)location + radius;
-    boxMax[1] = ((Struct_1404da7d0_location*)location)->positionY + radius;
+    boxMax[1] = ((BSPathingLocation*)location)->location.y + radius;
     boxMax[2] = kFloat_Max;
     if (((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(location))
-        CollectConnectedNavmeshesInBox(((Struct_1404da7d0_location*)location)->navMesh, boxMin, boxMax, &navMeshesCopy);
+        CollectConnectedNavmeshesInBox((char *)((BSPathingLocation*)location)->navMesh, boxMin, boxMax, &navMeshesCopy);
 }
 
 namespace {
@@ -554,14 +535,14 @@ void Pathing::FindConnectedNavmeshesForLocation3(char* location /* src: GUESS (m
     void* navMeshes = (void*)navMeshesOut;
     Vec3_1404da8f0 minCorner;
     minCorner.x = *(float*)location - radius;
-    minCorner.y = ((Struct_1404da7d0_location*)location)->positionY - radius;
+    minCorner.y = ((BSPathingLocation*)location)->location.y - radius;
     minCorner.z = kFloat_NegMax;
     Vec3_1404da8f0 maxCorner;
     maxCorner.x = *(float*)location + radius;
-    maxCorner.y = ((Struct_1404da7d0_location*)location)->positionY + radius;
+    maxCorner.y = ((BSPathingLocation*)location)->location.y + radius;
     maxCorner.z = kFloat_Max;
     if (((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(location))  // src: GUESS (medium)
-        ForEachConnectedNavmeshWithinRadiusRecursive(((Struct_1404da7d0_location*)location)->navMesh, &minCorner, &maxCorner, &navMeshes);
+        ForEachConnectedNavmeshWithinRadiusRecursive((char *)((BSPathingLocation*)location)->navMesh, &minCorner, &maxCorner, &navMeshes);
 }
 
 // sub_1404da980  name: Pathing::GetWaterHeight  // src: COMMONLIB (vtable slot 0x9: virtual float GetWaterHeight(const BSPathingLocation* a_location) const = 0)

@@ -1,6 +1,7 @@
 // SkyrimScript__Profiler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__Profiler.h
 #include "types/SkyrimScript__Profiler.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include <windows.h>
 #include <intrin.h>
@@ -15,15 +16,6 @@ struct Opaque_1409c42c0_lockGuard;
 
 // Opaque_1409c43f0_query: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409c43f0_query;
-
-namespace {
-// Struct_1409c4190_lockHandle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409c4190_lockHandle {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c4190_lockHandle) == 0x8, "Struct_1409c4190_lockHandle layout");
-}
 
 namespace {
 // Struct_1409c43f0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -198,7 +190,7 @@ void SkyrimScript__Profiler::PushProfileCall(int argA /* src: GUESS (low) */, in
     void* argCopy5;  // src: GUESS (low)
     void* argCopy6;  // src: GUESS (low)
     void* argCopy7[2];  // src: GUESS (low)
-    Struct_1409c4190_lockHandle* lockGuard;  // src: GUESS (medium) (BSAutoLock output)
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium) (BSAutoLock output)
     query.vt = SkyrimScript_RawProfileCallQuery_vftable;
     query.payload[1] = 0;
     query.payload[0] = 0;
@@ -209,7 +201,7 @@ void SkyrimScript__Profiler::PushProfileCall(int argA /* src: GUESS (low) */, in
     BSFixedString_ctor_b1040(argCopy7, (void* const*)functionName);
     BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&this->lock);
     this->DispatchEvent((long long)str_PUSH, argA, argB, (void***)&query);
-    Struct_1409c4190_lockHandle* lockHandle = lockGuard;  // src: GUESS (medium) (recursive thread lock record)
+    clib::BSSpinLock* lockHandle = lockGuard;  // src: GUESS (medium) (recursive thread lock record)
     if (lockHandle) {
         _mm_lfence();
         if (lockHandle->owningThread == GetCurrentThreadId()) {
@@ -283,11 +275,11 @@ long long SkyrimScript__Profiler::EndProfileCall(unsigned id /* src: GUESS (medi
     void* scriptNameCopy;
     void* objectNameCopy;
     unsigned char functionNameCopy[40];
-    Struct_1409c4190_lockHandle* guard;  // src: GUESS (medium) (lock guard handle from sub_140199fa0)
+    clib::BSSpinLock* guard;  // src: GUESS (medium) (lock guard handle from sub_140199fa0)
     unsigned idCopy;  // src: GUESS (low) (copy of id, its address is passed to Erase)
     unsigned hash;  // src: GUESS (low) (CRC32 of id, used as bucket index)
     unsigned long long payload;  // src: GUESS (medium) (entry payload freed on removal)
-    Struct_1409c4190_lockHandle* guardHandle;  // src: GUESS (medium) (copy of guard for release)
+    clib::BSSpinLock* guardHandle;  // src: GUESS (medium) (copy of guard for release)
 
     idCopy = id;
     query = (Opaque_1409c43f0_query*)SkyrimScript_RawProfileCallQuery_vftable;

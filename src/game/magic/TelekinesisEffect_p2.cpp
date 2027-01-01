@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TelekinesisEffect.cpp.
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpWorldObject.h"
 #include "types/bhkWorldObject.h"
 #include "types/bhkRefObject.h"
 #include "types/TelekinesisEffect.h"
@@ -52,16 +53,6 @@ struct Struct_1405e6450_bhkWorld {
     char* world;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e6450_bhkWorld) == 0x18, "Struct_1405e6450_bhkWorld layout");
-}
-
-namespace {
-// Struct_1405e6450_rootBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e6450_rootBody {
-    unsigned char _pad_0[0x18];
-    void* userData;                        // 18  src: GUESS (low)
-    unsigned char collidable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405e6450_rootBody) == 0x28, "Struct_1405e6450_rootBody layout");
 }
 
 namespace {
@@ -232,14 +223,6 @@ struct Struct_1405e5cb0_mgr {
     unsigned int unk8D8;  // 8D8
 };
 static_assert(sizeof(Struct_1405e5cb0_mgr) == 0x8DC, "Struct_1405e5cb0_mgr layout");
-}
-namespace {
-// Struct_1405e5cb0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e5cb0_p1 {
-    unsigned char _pad_0[0x60];
-    char* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1405e5cb0_p1) == 0x68, "Struct_1405e5cb0_p1 layout");
 }
 namespace {
 struct Struct_1405e5cb0_p10;
@@ -503,7 +486,7 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
                             break;
                         Struct_1405e6450_cdBody* cdBody = (Struct_1405e6450_cdBody*)*(char**)(collector.data + offset + 0x10);
                         if (cdBody->broadphaseType == 1) {
-                            Struct_1405e6450_rootBody* rootBody = (Struct_1405e6450_rootBody*)((char*)cdBody + cdBody->ownerOffset);
+                            hkpWorldObject* rootBody = (hkpWorldObject*)((char*)cdBody + cdBody->ownerOffset);
                             if (rootBody) {
                                 Opaque_1405e6450_userData* userData = (Opaque_1405e6450_userData*)rootBody->userData;
                                 TESObjectREFR* otherRef = TESHavokUtilities_FindCollidableRef((char*)&rootBody->collidable);  // src: GUESS (confidence: medium) (read off the code: member TESObjectREFR)
@@ -575,8 +558,8 @@ void TelekinesisEffect::Update(float deltaTime /* src: GUESS (medium) */) {
                     RefPtr_1405e5cb0 ref2;
                     BSPointerHandleManagerInterface_GetSmartPointer(&this->grabbedObject, &ref2.p);
 
-                    Struct_1405e5cb0_p1* grabbedRef = (Struct_1405e5cb0_p1*)ref1.p;
-                    TESObjectCELL* grabbedCell = (TESObjectCELL*)(grabbedRef ? grabbedRef->parentCell : nullptr);
+                    TESObjectREFR* grabbedRef = (TESObjectREFR*)ref1.p;
+                    TESObjectCELL* grabbedCell = (TESObjectCELL*)(grabbedRef ? ((char *)grabbedRef->parentCell) : nullptr);
                     TESObjectCELL* playerCell = (TESObjectCELL*)(*(char**)&g_pPlayer->parentCell);
                     bhkWorld* grabbedWorld = grabbedCell ? grabbedCell->GetbhkWorld() : nullptr;
                     bhkWorld* playerWorld = playerCell ? playerCell->GetbhkWorld() : nullptr;

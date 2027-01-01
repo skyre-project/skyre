@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/UI_page.h"
 
+struct ArrowScroller;
 struct MenuPageHost;
 struct UI_bottomBar;
 struct UI_element;
@@ -84,7 +85,7 @@ struct SideBar : public UI_page {
     uint64_t hiddenNamesBegin;                // D0  std::uint64_t  // src: GUESS (confidence: medium) (start of the string vector of entry names to hide)
     uint64_t hiddenNamesEnd;                  // D8  std::uint64_t  // src: GUESS (confidence: medium) (end of the string vector of entry names to hide)
     uint64_t unkE0;                           // E0  std::uint64_t
-    void* upArrow;                            // E8  // src: GUESS (confidence: medium) (arrow that moves to the previous entry)
+    ArrowScroller* upArrow;                   // E8  // src: GUESS (confidence: medium) (arrow that moves to the previous entry)  // type src: EXE (the code stores or reads this class here)
     UI_element* downArrow;                    // F0  (retail code: UI_element)  // src: GUESS (confidence: medium) (arrow that moves to the next entry)
 
     // ---- class methods (classhdr.py) ----

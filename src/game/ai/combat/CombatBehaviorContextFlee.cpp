@@ -1,6 +1,8 @@
 // CombatBehaviorContextFlee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextFlee.h
 #include "types/CombatBehaviorContextFlee.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/TESWorldSpace.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
@@ -36,13 +38,6 @@
 #include "types/BSPathingRequest.h"
 #include "global_names.h"  // global names
 struct Actor;
-namespace {
-// Struct_14089edc0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089edc0_currentThread {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
-};
-}
 extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle /* src: GUESS (high) */, void* out /* src: GUESS (high) */);  // 1402676c0
 extern "C" int Actor_GetCurrentProcessType(Actor* actor /* src: GUESS (high) */);  // 140675520
@@ -477,22 +472,13 @@ static_assert(sizeof(Struct_1408ede90_tlsBlock) == 0x2A10, "Struct_1408ede90_tls
 }
 struct CombatController;
 namespace {
-struct Struct_14089ef40_subsystem;
 struct Struct_14089ef40_threadData;
-}
-namespace {
-// Struct_14089ef40_subsystem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089ef40_subsystem {
-    unsigned char _pad_0[0x20];
-    long long combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
-};
-static_assert(sizeof(Struct_14089ef40_subsystem) == 0x28, "Struct_14089ef40_subsystem layout");
 }
 namespace {
 // Struct_14089ef40_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089ef40_threadData {
     unsigned char _pad_0[0x158];
-    Struct_14089ef40_subsystem* subsystem;  // 158  src: GUESS (low)
+    CombatBehaviorController* subsystem;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14089ef40_threadData) == 0x160, "Struct_14089ef40_threadData layout");
 }
@@ -512,7 +498,7 @@ extern "C" void* DAT_1432543f0;
 // static
 unsigned int CombatBehaviorContextFlee::CheckShouldFlee() {
     SKD_FN(14089edc0);
-    CombatThreadContext* controller = (CombatThreadContext*)*(char**)(((Struct_14089edc0_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
+    CombatThreadContext* controller = (CombatThreadContext*)*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
     Actor* attacker;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
     if (controller->useActorPointers) {
@@ -527,7 +513,7 @@ unsigned int CombatBehaviorContextFlee::CheckShouldFlee() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &attackerRef);
         attacker = attackerRef;
     }
-    controller = (CombatThreadContext*)*(char**)(((Struct_14089edc0_currentThread*)tls_currentThread)->controller + 0x20);
+    controller = (CombatThreadContext*)*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20);
     TESObjectREFR* target;  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
     if (controller->useActorPointers) {
@@ -643,7 +629,7 @@ char CombatBehaviorContextFlee::StartFlee() {
     SKD_FN(14089ef40);
     // the module's thread-local slot at 6A0 holds the per-thread data block
     Struct_14089ef40_threadData* threadData = (Struct_14089ef40_threadData*)tls_currentThread;  // src: GUESS (low) (per-thread data block)
-    Struct_14089ef40_subsystem* subsystem = threadData->subsystem;  // src: GUESS (low) (subsystem pointer inside thread data)
+    CombatBehaviorController* subsystem = threadData->subsystem;  // src: GUESS (low) (subsystem pointer inside thread data)
     CombatController* handle = (CombatController*)(subsystem->combatController);  // src: GUESS (low) (handle argument passed to sub_140816f90)
     CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, handle, 3, 0x1e, 1);
     return 1;

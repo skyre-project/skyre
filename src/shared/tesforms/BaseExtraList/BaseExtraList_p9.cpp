@@ -3,6 +3,8 @@
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with BaseExtraList.cpp.
 #include "mem_context.h"
 #include "types/BSExtraData.h"
+#include "types/ExtraHealthPerc.h"
+#include "types/ExtraRoomRefDataBlock.h"
 #include "types/BSHandleRefObject.h"
 #include "types/ExtraPortalRefData.h"
 #include "types/BaseExtraList.h"
@@ -131,14 +133,6 @@ struct Struct_14016b520_alloc {
 static_assert(sizeof(Struct_14016b520_alloc) == 0x21, "Struct_14016b520_alloc layout");
 }
 namespace {
-// Struct_14016b520_comp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14016b520_comp {
-    unsigned char _pad_0[0x10];
-    long long roomRefData;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14016b520_comp) == 0x18, "Struct_14016b520_comp layout");
-}
-namespace {
 // Struct_14016b520_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b520_holder {
     unsigned char _pad_0[0x18];
@@ -252,20 +246,6 @@ struct Struct_14016bb70_data {
 };
 static_assert(sizeof(Struct_14016bb70_data) == 0x30, "Struct_14016bb70_data layout");
 }
-namespace {
-// Struct_14016bbf0_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14016bbf0_payload {
-    unsigned char _pad_0[0x8];
-    unsigned long long next;  // 08  src: GUESS (low) (field of ExtraRoomRefDataBlock)
-    unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char isMasterRoom;                // 20  src: GUESS (low) (field of ExtraRoomRefDataBlock)
-    unsigned char _pad_21[0x7];
-    unsigned long long lightingTemplate;           // 28  src: GUESS (low) (field of ExtraRoomRefDataBlock)
-    unsigned long long imageSpace;           // 30  src: GUESS (low) (field of ExtraRoomRefDataBlock)
-};
-static_assert(sizeof(Struct_14016bbf0_payload) == 0x38, "Struct_14016bbf0_payload layout");
-}
 extern "C" void ExtraDataList_Add(void* self, void* node);  // 14017e0e0
 namespace {
 struct AutoLock {
@@ -351,14 +331,6 @@ struct LockGuard_140170660 {
         if (p) BSReadWriteLock_UnlockForWrite(p);
     }
 };
-}
-namespace {
-// Struct_140170c50_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140170c50_entry {
-    unsigned char _pad_0[0x10];
-    float unk10;  // 10
-};
-static_assert(sizeof(Struct_140170c50_entry) == 0x14, "Struct_140170c50_entry layout");
 }
 extern "C" float DAT_141b5be28;
 namespace {
@@ -490,8 +462,8 @@ void BaseExtraList::AddToValueSet(int* value /* src: GUESS (medium) */, long lon
     SKD_FN(14016b520);
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
 
-    Struct_14016b520_comp* comp = (Struct_14016b520_comp*)this->GetExtraByType(0x77);  // src: GUESS (medium)
-    if ((comp == 0 || comp->roomRefData == 0) && *value != 0) {
+    ExtraRoomRefData* comp = (ExtraRoomRefData*)this->GetExtraByType(0x77);  // src: GUESS (medium)
+    if ((comp == 0 || comp->data == 0) && *value != 0) {
         int* alloc = (int*)MMAlloc(0x38);  // src: GUESS (medium)
         int* created = 0;  // src: GUESS (medium)
         if (alloc != 0) {
@@ -511,8 +483,8 @@ void BaseExtraList::AddToValueSet(int* value /* src: GUESS (medium) */, long lon
         this->SetExtraRoomRefData((ExtraRoomRefDataBlock*)created);
     }
 
-    comp = (Struct_14016b520_comp*)BaseExtraList_GetExtraByType(this, 0x77);
-    Struct_14016b520_holder* holder = (Struct_14016b520_holder*)(comp ? (int*)comp->roomRefData : 0);  // src: GUESS (medium)
+    comp = (ExtraRoomRefData*)BaseExtraList_GetExtraByType(this, 0x77);
+    Struct_14016b520_holder* holder = (Struct_14016b520_holder*)(comp ? (int*)comp->data : 0);  // src: GUESS (medium)
     int* firstNode = (int*)holder + 4;  // inline first slot of the value set (src: GUESS (low))
     if (firstNode != 0) {
         // Duplicate check: walk the list, return if the value is already present.
@@ -554,7 +526,7 @@ void BaseExtraList::SetExtraDataValue(BGSLightingTemplate* value /* src: GUESS (
         ExtraRoomRefData* node = (ExtraRoomRefData*)this->GetExtraByType(0x77);  // src: GUESS (medium) type-0x77 extra node
         if (node == 0 || node->data == nullptr) {
             void* volatile spillSlot;  // src: GUESS (low) keeps the allocation live across the calls
-            Struct_14016bbf0_payload* payload = (Struct_14016bbf0_payload*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
+            ExtraRoomRefDataBlock* payload = (ExtraRoomRefDataBlock*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
             spillSlot = payload;
             unsigned int* attached = 0;  // src: GUESS (low)
             if (payload != 0) {
@@ -750,9 +722,9 @@ unsigned int* BaseExtraList::SetStartingPositionInternal(TESObjectREFR* newEntry
 // sub_140170c50: returns float field +0x10 of sub_14017e840(self,0x76), or DAT_141b5be28 if null.
 float BaseExtraList::GetExtraFloatOrDefault() {
     SKD_FN(140170c50);
-    Struct_140170c50_entry* entry = (Struct_140170c50_entry*)this->GetExtraByType(0x76);  // src: GUESS (low) (extra entry found for key 0x76)
+    ExtraHealthPerc* entry = (ExtraHealthPerc*)this->GetExtraByType(0x76);  // src: GUESS (low) (extra entry found for key 0x76)
     if (entry)
-        return entry->unk10;
+        return (*(float*)&entry->healthPerc);
     return kFloat_1_copy10;
 }
 

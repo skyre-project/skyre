@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureFind.h
 #include "ref_release.h"
 #include "types/BSHandleRefObject.h"
+#include "types/UI.h"
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include "types/IAIWorldLocation.h"
@@ -17,15 +18,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "singletons.h"
-
-namespace {
-// Struct_1404682f0_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404682f0_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_1404682f0_DAT_14219e5c0) == 0x164, "Struct_1404682f0_DAT_14219e5c0 layout");
-}
 
 namespace {
 // Struct_1404682f0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -103,7 +95,7 @@ long long BGSProcedureFind::InitActorLocation(Struct_1404682f0* argBlock /* src:
     Opaque_1404682f0_slot8* slot8 = (Opaque_1404682f0_slot8*)link->unk08;  // src: GUESS (low) (checked for null before the gated path)
     long long firstResult = ((long long (*)(void*, void**))(*(const BGSProcedureFind_vtbl**)this)->InitExecState)(this, (void**)argBlock);  // src: GUESS (medium) (result of the first vtable dispatch, returned on the fallthrough path)
     if (!slot8) {
-        if (((Struct_1404682f0_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
+        if (((UI*)UI_pInstance)->numPausesGame) {
             Struct_1404682f0_form* form = (Struct_1404682f0_form*)argBlock->unk00;  // src: GUESS (medium) (first entry of the argument block, flags read at +0x20)
             if (!*((char*)form->unk20)) {
                 link->isHandled = 1;  // marks the link as handled before the second dispatch

@@ -65,15 +65,6 @@ static_assert(sizeof(Struct_1406f26e0_DAT_1420a44d0) == 0xC, "Struct_1406f26e0_D
 }
 
 namespace {
-// Struct_140718750_pendingRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140718750_pendingRef {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140718750_pendingRef) == 0x208, "Struct_140718750_pendingRef layout");
-}
-
-namespace {
 // Struct_140732a80_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140732a80_curRef {
     unsigned char _pad_0[0x40];
@@ -222,15 +213,6 @@ struct RefRel_140732a80 {
         }
     }
 };
-}
-namespace {
-// Struct_1406ebf20_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406ebf20_refObj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1406ebf20_refObj) == 0x18, "Struct_1406ebf20_refObj layout");
 }
 extern "C" TESPackage* AIProcess_GetRunOncePackage(void*);  // 140721f50
 extern "C" int* PackageTarget_GetTargReference(void*, void*);  // 1404a6610
@@ -396,9 +378,9 @@ void AIProcess::ProcessPendingPackage(Actor* actor /* src: GUESS (medium) */) {
     RefRel releaseGuard;  // src: GUESS (medium)
     releaseGuard.p = pending;
     if (pending) {
-        Struct_140718750_pendingRef* pendingRef = 0;  // src: GUESS (low)
+        Actor* pendingRef = 0;  // src: GUESS (low)
         if (*(pending + 0x1A) == 0x3E)
-            pendingRef = (Struct_140718750_pendingRef*)pending;
+            pendingRef = (Actor*)pending;
         if (pendingRef) {
             if (pkgState && (char)pkgState->packData.packType == 0x17) {
                 if ((pendingRef->boolFlags >> 12) & 1) {
@@ -811,7 +793,7 @@ void AIProcess::ResetTarget(Actor* arg /* src: GUESS (low) */) {
             Ref20 h;  // src: GUESS (low) out-holder, .p receives the resolved object
             h.p = 0;
             ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer)(lookupId, &h.p);
-            Struct_1406ebf20_refObj* refObj = (Struct_1406ebf20_refObj*)h.p;  // src: GUESS (medium) resolved referenced object
+            TESObjectREFR* refObj = (TESObjectREFR*)h.p;  // src: GUESS (medium) resolved referenced object
             if (refObj && !((refObj->formFlags >> 5) & 1) && lookupId[0] != (int)this->target) {
                 if (this->middleHigh) {
                     int ownerId = lookupId[0];  // src: GUESS (low) copy passed by pointer to notify

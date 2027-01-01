@@ -362,7 +362,7 @@ void NiPSysBoundUpdateModifier::SetUpdateSkip(short newCount /* src: GUESS (high
     } else {
         elems = 0;
     }
-    self->skipBounds = elems;
+    self->skipBounds = (NiBound*)elems;
     for (long long idx = 0; idx < total; ++idx) {  // src: GUESS (medium) (loop index)
         V4* dst = (V4*)self->skipBounds;  // src: GUESS (medium) (reloaded element base)
         dst[idx].x = NiPoint3_ZERO;

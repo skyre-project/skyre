@@ -1,21 +1,13 @@
 // bhkRigidBody: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRigidBody.h
 #include "types/bhkRigidBody.h"
+#include "types/hkpEntity.h"
 #include "types/hkpWorld.h"
 #include "types/bhkRefObject.h"
 #include <xmmintrin.h>
 #include <math.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141059430_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141059430_rb {
-    unsigned char _pad_0[0x230];
-    unsigned char linearVelocity[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float angularVelocity;                       // 240  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141059430_rb) == 0x244, "Struct_141059430_rb layout");
-}
 extern "C" char DAT_1419ba520[];
 extern "C" char DAT_1418ea790[];
 extern "C" char DAT_1419ba670[];
@@ -157,14 +149,14 @@ void bhkRigidBody::ApplyKeyframe(void* targetPos /* src: GUESS (medium) */, void
     }
     lin = _mm_load_ps(linv);
     // current velocities of the rigid this; zero source when no this
-    Struct_141059430_rb* rb = (Struct_141059430_rb*)self_->referencedObject;
-    const __m128* curLin = rb ? (const __m128*)&rb->linearVelocity : (const __m128*)kVec4_Zero_copy2;
+    hkpEntity* rb = (hkpEntity*)self_->referencedObject;
+    const __m128* curLin = rb ? (const __m128*)&rb->motion.linearVelocity : (const __m128*)kVec4_Zero_copy2;
     __m128 t = _mm_set1_ps(blend);
     __m128 omt = _mm_sub_ps(kVec4_1_copy2, t);
     __declspec(align(16)) float outLin[4];
     __declspec(align(16)) float outAng[4];
     _mm_store_ps(outLin, _mm_add_ps(_mm_mul_ps(lin, t), _mm_mul_ps(omt, *curLin)));
-    const float* curAng = rb ? (const float*)&rb->angularVelocity : (const float*)kVec4_Zero_copy2;
+    const float* curAng = rb ? (const float*)&rb->motion.angularVelocity.x : (const float*)kVec4_Zero_copy2;
     _mm_store_ps(outAng, _mm_add_ps(_mm_mul_ps(_mm_loadu_ps(curAng), omt), _mm_mul_ps(ang, t)));
     this->SetLinearVelocity(outLin);
     this->SetAngularVelocity(outAng);

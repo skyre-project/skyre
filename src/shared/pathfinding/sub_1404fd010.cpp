@@ -172,17 +172,6 @@ struct Struct_1404fd010_v12 {
 static_assert(sizeof(Struct_1404fd010_v12) == 0x140, "Struct_1404fd010_v12 layout");
 }
 
-namespace {
-// Struct_1404fd010_v121: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v121 {
-    unsigned char _pad_0[0x18];
-    float baseZ;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x28];
-    float heightTolerance;  // 44  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v121) == 0x48, "Struct_1404fd010_v121 layout");
-}
-
 // BSPathingGoal in sub_1404fd010: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
@@ -452,7 +441,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
         unsigned int savedStartIndex = startIndex;
         Struct_1404fd010_v12* unk00 = (Struct_1404fd010_v12*)curObject->request;
         clib::BSPathingGoal* pathRecord = (clib::BSPathingGoal*)(unk148 ? (unk00->goals + 0x50ULL * startIndex) : (char*)&unk00->goal);
-        Struct_1404fd010_v121* copy = (Struct_1404fd010_v121*)pathRecord;
+        clib::BSPathingGoal* copy = pathRecord;
         float* unk10 = (float*)&pathRecord->location;
         float ptBase[3];
         ptBase[0] = unk10[0];
@@ -492,9 +481,9 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     (*(void(__fastcall**)(char*, int))(*(char**)unk00 + 0x0))((char*)unk00, 1);
                 resolvedZ = ptBase[2];
             }
-            pathRecord = (clib::BSPathingGoal*)copy;
-            float unk44 = copy->heightTolerance;
-            float baseZ = copy->baseZ;
+            pathRecord = copy;
+            float unk44 = copy->goalRadius;
+            float baseZ = copy->location.location.z;
             if (resolvedZ < (baseZ - unk44) || resolvedZ > (baseZ + unk44)) {
                 startIndex = savedStartIndex + 1;
                 startCount = startLimit;
@@ -708,11 +697,11 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                 pathSlot = pathOut;
             }
 
-            pathRecord = (clib::BSPathingGoal*)copy;
+            pathRecord = copy;
             bool ok = true;
             if (!isLastAction) {
                 Struct_1404fd010_v76* pathCurrent = (Struct_1404fd010_v76*)curObject->request;
-                float unk44 = copy->heightTolerance;
+                float unk44 = copy->goalRadius;
                 float unk60 = pathCurrent->goalZ;
                 if (unk60 < (heightDelta - unk44) || unk60 > (unk44 + heightDelta)) {
                     Struct_1404fd010_v80* candidatePath = (Struct_1404fd010_v80*)*pathSlot;
@@ -723,7 +712,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                             BSPathingNode_dtor(unk90);
                             unk90 += 0x48;
                         }
-                        pathRecord = (clib::BSPathingGoal*)copy;
+                        pathRecord = copy;
                         BSTArrayHeapAllocator_Deallocate((void**)&candidatePath->pathNodes);
                         candidatePath->pathNodeCount = 0;
                     }
@@ -830,7 +819,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     BSTArrayHeapAllocator_Deallocate((void**)&candidatePath->pathNodes);
                     candidatePath->pathNodeCount = 0;
                 }
-                pathRecord = (clib::BSPathingGoal*)copy;
+                pathRecord = copy;
                 candidatePath->unk88 = 0xFFFFFFFFFFFFFFFFULL;
                 pathSlot = pathOut;
                 actionIndex = savedAction + 1;

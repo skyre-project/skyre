@@ -48,15 +48,6 @@ static_assert(sizeof(Struct_1402d8900_map) == 0x20, "Struct_1402d8900_map layout
 }
 
 namespace {
-// Struct_1402b9a00_ForgetForms_worldSpace: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402b9a00_ForgetForms_worldSpace {
-    unsigned char _pad_0[0x250];
-    unsigned char unk250[0x8];  // 250
-};
-static_assert(sizeof(Struct_1402b9a00_ForgetForms_worldSpace) == 0x258, "Struct_1402b9a00_ForgetForms_worldSpace layout");
-}
-
-namespace {
 // Struct_1402c36c0_cand: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1402c36c0_cand {
     unsigned char _pad_0[0x54];
@@ -771,7 +762,7 @@ __forceinline void ForgetForms(TESObjectCELL* cell) {
     if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, cell->formID))
         BGSSaveLoadGame_RemoveChanges(pSaveLoadGame, cell);
     if (!IsInterior(cell) && cell->worldSpace)
-        BGSLargeRefData_HandleCellAttachDetach(((Struct_1402b9a00_ForgetForms_worldSpace*)cell->worldSpace)->unk250, cell, 0);
+        BGSLargeRefData_HandleCellAttachDetach(&cell->worldSpace->largeRefData, cell, 0);
 }
 
 __forceinline void RemoveFromPortals(TESObjectCELL* cell) {

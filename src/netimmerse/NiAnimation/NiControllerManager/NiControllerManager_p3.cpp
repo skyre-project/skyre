@@ -2,6 +2,7 @@
 // Layout: types/NiControllerManager.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NiControllerManager.cpp.
 #include "types/NiAVObject.h"
+#include "types/NiBlendAccumTransformInterpolator.h"
 #include "types/NiAVObjectPaletteEntry.h"
 #include "types/NiDefaultAVObjectPalette.h"
 #include "types/MemoryManager.h"
@@ -496,29 +497,6 @@ struct RefGuard {
         }
     }
 };
-}
-namespace {
-// Struct_140f517e0_targetRec_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f517e0_targetRec_2 {
-    unsigned char _pad_0[0x54];
-    float accumulatedTransformValueRotateW;  // 54  src: GUESS (low) (field of NiBlendAccumTransformInterpolator)
-};
-static_assert(sizeof(Struct_140f517e0_targetRec_2) == 0x58, "Struct_140f517e0_targetRec_2 layout");
-}
-namespace {
-// Struct_140f517e0_targetRec: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f517e0_targetRec {
-    unsigned char _pad_0[0x48];
-    float startValue;                        // 48  src: GUESS (low)
-    unsigned int translateY;                 // 4C  src: GUESS (low)
-    unsigned int translateZ;                 // 50  src: GUESS (low)
-    unsigned char _pad_54[0x10];
-    float weightValue;  // 64  src: GUESS (low)
-    unsigned char _pad_68[0x8];
-    char reset;  // 70  src: GUESS (low) (field of NiBlendAccumTransformInterpolator)
-    unsigned char _pad_71[0x3];
-};
-static_assert(sizeof(Struct_140f517e0_targetRec) == 0x74, "Struct_140f517e0_targetRec layout");
 }
 namespace {
 // Struct_140f517e0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1670,7 +1648,7 @@ void NiControllerManager::UpdateCumulativeInterpolator(void* record__p) {
     Struct_140f517e0_record* record /* src: GUESS (medium) */ = (Struct_140f517e0_record*)record__p;
     if (this->cumulative) {
         unsigned freeCount = this->sequenceArray.freeIdx;  // src: GUESS (medium)
-        Struct_140f517e0_targetRec* targetRec = 0;  // src: GUESS (medium)
+        NiBlendAccumTransformInterpolator* targetRec = 0;  // src: GUESS (medium)
         unsigned idx = 0;  // src: GUESS (medium)
         if (this->sequenceArray.freeIdx) {
             void** seqData = (void**)this->sequenceArray.data;  // src: GUESS (low)
@@ -1699,20 +1677,20 @@ void NiControllerManager::UpdateCumulativeInterpolator(void* record__p) {
                                 if (!rtti) break;
                             }
                         }
-                        if (ok) targetRec = (Struct_140f517e0_targetRec*)interp;
+                        if (ok) targetRec = (NiBlendAccumTransformInterpolator*)interp;
                         if (targetRec) {
                             // DAT_1417f4248 is the "unset" sentinel; sentinel fields in the record are not copied.
                             float startValue = record->startValue;  // src: GUESS (low)
                             if (startValue != kFloat_NegMax) {
-                                targetRec->startValue = startValue;
-                                targetRec->translateY = record->translateY;
-                                targetRec->translateZ = record->translateZ;
+                                targetRec->accumulatedTransformValueTranslate.x = startValue;
+                                (*(unsigned int*)&targetRec->accumulatedTransformValueTranslate.y) = record->translateY;
+                                (*(unsigned int*)&targetRec->accumulatedTransformValueTranslate.z) = record->translateZ;
                             }
                             if (record->rotationX != kFloat_NegMax)
-                                _mm_storeu_ps(&((Struct_140f517e0_targetRec_2*)targetRec)->accumulatedTransformValueRotateW, _mm_loadu_ps((float*)&record->rotation));
+                                _mm_storeu_ps(&targetRec->accumulatedTransformValueRotateW, _mm_loadu_ps((float*)&record->rotation));
                             float weightValue = record->weightValue;  // src: GUESS (low)
                             if (weightValue != kFloat_NegMax)
-                                targetRec->weightValue = weightValue;
+                                targetRec->accumulatedTransformValueScale = weightValue;
                             targetRec->reset = 1;
                         }
                     }

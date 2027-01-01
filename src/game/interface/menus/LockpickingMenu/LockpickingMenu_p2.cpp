@@ -59,15 +59,6 @@ static_assert(sizeof(Struct_14094fad0_DAT_1432580c8) == 0x8, "Struct_14094fad0_D
 }
 
 namespace {
-// Struct_140950280_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140950280_entry {
-    unsigned char _pad_0[0x28];
-    void* modelNode;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140950280_entry) == 0x30, "Struct_140950280_entry layout");
-}
-
-namespace {
 // Struct_14094dde0_pick: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14094dde0_pick {
     unsigned char _pad_0[0x48];
@@ -94,10 +85,6 @@ struct UIBlurManager;
 
 // Opaque_14094f380_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14094f380_arg;
-
-namespace {
-struct Struct_14094fd40_child;
-}
 
 // Opaque_14094dde0_model: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14094dde0_model;
@@ -127,35 +114,6 @@ struct Struct_14094dde0_lock {
 static_assert(sizeof(Struct_14094dde0_lock) == 0x78, "Struct_14094dde0_lock layout");
 }
 
-namespace {
-// Struct_14094e2d0_node48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14094e2d0_node48 {
-    unsigned char _pad_0[0x28];
-    void* data;  // 28  // src: FO4_PDB (confidence: medium) (BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>::Data)
-};
-static_assert(sizeof(Struct_14094e2d0_node48) == 0x30, "Struct_14094e2d0_node48 layout");
-}
-
-namespace {
-// Struct_14094e2d0_node50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14094e2d0_node50 {
-    unsigned char _pad_0[0x28];
-    Struct_14094fd40_child* modelNode;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14094e2d0_node50) == 0x30, "Struct_14094e2d0_node50 layout");
-}
-
-namespace {
-// Struct_14094fd40_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14094fd40_child {
-    unsigned char _pad_0[0x68];
-    float rotationLast;                        // 68  src: GUESS (medium)
-    float translateX;                        // 6C  src: GUESS (medium)
-    float translateY;                        // 70  src: GUESS (medium)
-    float translateZ;                        // 74  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14094fd40_child) == 0x78, "Struct_14094fd40_child layout");
-}
 extern "C" char DAT_141979a10[];
 extern "C" char DAT_141979a60[];
 extern "C" char DAT_141979aa8[];
@@ -659,12 +617,12 @@ void LockpickingMenu::CleanupMenu() {
         Rumble_ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
         SendHUDMessage_PopHUDMode(str_InventoryMode);
         BSSoundHandle_NonForwardingRelease((int*)&this->pickTensionSoundHandle);
-        Struct_14094e2d0_node50* node50 = (Struct_14094e2d0_node50*)*(char**)&this->pickModel.entry;  // src: GUESS (medium) (child node at +0x50)
+        BSResourceEntry* node50 = (BSResourceEntry*)*(char**)&this->pickModel.entry;  // src: GUESS (medium) (child node at +0x50)
         if (node50)
-            UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node50->modelNode);
-        Struct_14094e2d0_node48* node48 = (Struct_14094e2d0_node48*)*(char**)&this->lockModel.entry;  // src: GUESS (medium) (child node at +0x48)
+            UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node50->loadedObject);
+        BSResourceEntry* node48 = (BSResourceEntry*)*(char**)&this->lockModel.entry;  // src: GUESS (medium) (child node at +0x48)
         if (node48)
-            UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node48->data);
+            UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node48->loadedObject);
         g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*this));
         UI3DSceneManager_pInstance->PopLightScheme(7);
         UIBlurManager_DecrementBlurCount((char*)g_pUIBlurManager);
@@ -856,7 +814,7 @@ void LockpickingMenu::UpdateAnimations(Opaque_14094f380_arg* arg /* src: GUESS (
         }
     }
     if (this->currentLockSequence) {
-        Struct_14094e2d0_node48* owner = (Struct_14094e2d0_node48*)*(char**)&this->lockModel.entry;  // src: GUESS (medium)
+        BSResourceEntry* owner = (BSResourceEntry*)*(char**)&this->lockModel.entry;  // src: GUESS (medium)
         // (fix 2026-10-27 split-local: retail v15 @rsp+0x30 0x8 as ONE object {float v15; int v16})
         struct TimedArg {
             float time;
@@ -864,7 +822,7 @@ void LockpickingMenu::UpdateAnimations(Opaque_14094f380_arg* arg /* src: GUESS (
         } timedArg;  // src: GUESS (low)
         timedArg.time = this->lockKeyTime;
         timedArg.flag = 1;
-        NiAVObject_Update(owner->data, &timedArg);
+        NiAVObject_Update(owner->loadedObject, &timedArg);
         NiControllerSequence* slot2 = this->currentLockSequence;  // src: GUESS (medium)
         float curTime = this->lockKeyTime;  // src: GUESS (medium)
         if (curTime < slot2->endKeyTime) {
@@ -1028,10 +986,10 @@ long long LockpickingMenu::RotateLockpickModel(float angle /* src: GUESS (medium
     __m128 sincosTilt = sincosf_a8050((fLockMaxAngle_Interface - this->lockAngle) * kFloat_0p01745329);  // src: GUESS (medium)
     float tiltCos = _mm_cvtss_f32(sincosTilt) * fLockCenterOffset_Interface;  // src: GUESS (medium)
     float tiltSin = _mm_cvtss_f32(_mm_shuffle_ps(sincosTilt, sincosTilt, 1)) * fLockCenterOffset_Interface;  // src: GUESS (medium)
-    Struct_14094fd40_child* child = (Struct_14094fd40_child*)((BSResourceEntry*)this->pickModel.entry)->loadedObject;  // src: GUESS (medium)
-    child->translateY = this->lockRotCenter.y;
-    child->translateX = ((offsetX + deltaX) - ((deltaX * sinA) + (negCosA * deltaY))) - tiltSin;
-    child->translateZ = tiltCos + ((offsetY + deltaY) - ((deltaX * cosA) + (deltaY * sinA)));
+    NiAVObject* child = (NiAVObject*)((BSResourceEntry*)this->pickModel.entry)->loadedObject;  // src: GUESS (medium)
+    child->local.translate.y = this->lockRotCenter.y;
+    child->local.translate.x = ((offsetX + deltaX) - ((deltaX * sinA) + (negCosA * deltaY))) - tiltSin;
+    child->local.translate.z = tiltCos + ((offsetY + deltaY) - ((deltaX * cosA) + (deltaY * sinA)));
 
     float rotXx = this->pickRotation.entry[0][0];  // src: GUESS (low)
     float rotXy = this->pickRotation.entry[0][1];  // src: GUESS (low)
@@ -1127,7 +1085,7 @@ double LockpickingMenu::RotateLockModel(float scale /* src: GUESS (medium) */) {
         float hi = seq->endKeyTime;  // src: GUESS (low) upper bound of phase range
         float lerp = (hi - lo) * d + lo;  // src: GUESS (medium) phase lerped from scale
         NiControllerSequence_SetPhase(seq, lerp, false);
-        NiAVObject* obj = (NiAVObject*)*(void***)&((Struct_140950280_entry*)this->lockModel.entry)->modelNode;  // src: GUESS (low) scene object target
+        NiAVObject* obj = (NiAVObject*)*(void***)&((BSResourceEntry*)this->lockModel.entry)->loadedObject;  // src: GUESS (low) scene object target
         NiAVObject_Update(obj, &updateTime);
         return ret;  // src: GUESS (low)
     }

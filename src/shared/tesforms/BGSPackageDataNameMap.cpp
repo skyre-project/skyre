@@ -9,13 +9,6 @@
 #include "types/_nested.h"
 #include "types/TESFile.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_14049fcf0_dataList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14049fcf0_dataList {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-}
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -55,16 +48,6 @@ struct Struct_14044cc70_srcEntry {
 static_assert(sizeof(Struct_14044cc70_srcEntry) == 0x10, "Struct_14044cc70_srcEntry layout");
 }
 namespace {
-// Struct_14044cc70_dstArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044cc70_dstArray {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044cc70_dstArray) == 0x14, "Struct_14044cc70_dstArray layout");
-}
-namespace {
 // Struct_14044cc70_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044cc70_newEntry {
     unsigned char _pad_0[0x8];
@@ -90,16 +73,6 @@ struct AllocFrame {
 typedef unsigned long long u64;
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
 extern "C" unsigned int BSTArray_AllocateSlot_4d2e0(void* self, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 14044d2e0
-namespace {
-// Struct_14044cfe0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044cfe0_entries {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044cfe0_entries) == 0x18, "Struct_14044cfe0_entries layout");
-}
 namespace {
 // Struct_14044cfe0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044cfe0_entry {
@@ -160,9 +133,9 @@ TESCustomPackageData* BGSPackageDataNameMap::Construct() {
     TESCustomPackageData* self = (TESCustomPackageData*)this;
     // Zeroes only the low dword of the vtable slot, as in the original.
     *(int*)self = 0;
-    Struct_14049fcf0_dataList* dataList = (Struct_14049fcf0_dataList*)&self->data;  // src: GUESS (medium)
+    clib::BGSPackageDataList* dataList = &self->data;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(dataList);
-    BSTArrayBase_ctor(&dataList->unk10);
+    BSTArrayBase_ctor(&dataList->dataSize);
     return self;
 }
 
@@ -215,7 +188,7 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
     SKD_FN(14044cc70);
     BGSPackageDataNameMap* dst /* src: GUESS (medium) */ = this;
     BGSPackageDataNameMap* src /* src: GUESS (medium) */ = (BGSPackageDataNameMap*)src__p;
-    Struct_14044cc70_dstArray* dstArray = (Struct_14044cc70_dstArray*)&dst->nameMap;  // src: GUESS (medium) BSTArray header inside dst
+    clib::BSTArray<void>* dstArray = &dst->nameMap;  // src: GUESS (medium) BSTArray header inside dst
     char* dstEntry = (char*)dst->nameMap.data;  // src: GUESS (medium)
     Struct_14044cc70_srcEntry* srcEntry = 0;  // src: GUESS (medium)
     char* srcEnd;  // src: GUESS (medium)
@@ -231,7 +204,7 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
                 --remaining;
             } while (remaining);
         }
-        dstArray->count = 0;
+        dstArray->size = 0;
     }
 
     unsigned srcCount = src->nameMap.size;  // src: GUESS (medium)
@@ -245,12 +218,12 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
     AllocFrame frame;  // src: GUESS (low) allocator callback frame
     frame.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     frame.owner = (char*)dstArray;
-    result = BSTArrayBase_SetAllocSize(&dstArray->count, &frame, dstArray->capacity, srcCount, 0x10);
+    result = BSTArrayBase_SetAllocSize(&dstArray->size, &frame, dstArray->capacity, srcCount, 0x10);
 
     for (; (char*)srcEntry != srcEnd; ++srcEntry) {
         frame.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         frame.owner = (char*)dstArray;
-        result = BSTArrayBase_AddUninitialized(&dstArray->count, &frame, dstArray->capacity, 0x10);
+        result = BSTArrayBase_AddUninitialized(&dstArray->size, &frame, dstArray->capacity, 0x10);
         frame.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
         if ((unsigned)result != 0xFFFFFFFFu) {
             Struct_14044cc70_newEntry* newEntry = (Struct_14044cc70_newEntry*)(*(char**)dstArray + 0x10LL * (unsigned)result);  // src: GUESS (medium)
@@ -295,7 +268,7 @@ u64* BGSPackageDataNameMap::SetName(char key /* src: GUESS (medium) */, const ch
 __int64 BGSPackageDataNameMap::Load(TESFile* file /* src: GUESS (medium) */) {
     SKD_FN(14044cfe0);
     __int64 status;  // src: GUESS (medium) (holds first record signature, then return value)
-    Struct_14044cfe0_entries* entries;  // src: GUESS (low) (pointer to the table fields at this+8)
+    clib::BSTArray<void>* entries;  // src: GUESS (low) (pointer to the table fields at this+8)
     unsigned entryIndex;  // src: GUESS (medium) (index returned by the table allocator)
     Struct_14044cfe0_entry* entry;  // src: GUESS (medium) (16-byte table entry)
     unsigned nextChunkId;  // src: GUESS (medium) (next chunk tag read after the entry)
@@ -307,7 +280,7 @@ __int64 BGSPackageDataNameMap::Load(TESFile* file /* src: GUESS (medium) */) {
     allocArgs[2] = (void*)0xFFFFFFFFFFFFFFFEull;
     status = file->GetCurrentSubRecordType();  // src: GUESS (low)  // TESFile::GetCurrentSubRecordType
     if ((unsigned)status == 0x4D414E55) {
-        entries = (Struct_14044cfe0_entries*)&this->nameMap;
+        entries = &this->nameMap;
         do {
             recordName = 0;
             flags = 0x1FF;
@@ -328,7 +301,7 @@ __int64 BGSPackageDataNameMap::Load(TESFile* file /* src: GUESS (medium) */) {
             }
             allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocArgs[1] = entries;
-            entryIndex = BSTArrayBase_AddUninitialized(&entries->count, allocArgs, entries->capacity, 0x10);
+            entryIndex = BSTArrayBase_AddUninitialized(&entries->size, allocArgs, entries->capacity, 0x10);
             allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (entryIndex != 0xFFFFFFFFu) {
                 entry = &((Struct_14044cfe0_entry*)(*(char**)entries))[(unsigned long long)entryIndex];

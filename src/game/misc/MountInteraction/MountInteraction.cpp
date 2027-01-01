@@ -97,15 +97,6 @@ static_assert(sizeof(Struct_14073d300_holder) == 0x2C, "Struct_14073d300_holder 
 }
 
 namespace {
-// Struct_14073cad0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14073cad0_p {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14073cad0_p) == 0x208, "Struct_14073cad0_p layout");
-}
-
-namespace {
 // Struct_14073cd00_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14073cd00_target {
     unsigned char _pad_0[0x20];
@@ -205,16 +196,6 @@ struct Struct_14073d300_obj {
 static_assert(sizeof(Struct_14073d300_obj) == 0xD0, "Struct_14073d300_obj layout");
 }
 
-namespace {
-// Struct_14073cd00_listSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14073cd00_listSlot {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14073cd00_listSlot) == 0x18, "Struct_14073cd00_listSlot layout");
-}
 struct BSStringPool__Entry;
 struct ProcessLists;
 extern "C" void RefrInteraction_ctor_8c540(char* p);  // 14078c540
@@ -375,7 +356,7 @@ unsigned int MountInteraction::IsMountTargetValid() {
     RefGuard guard;  // src: GUESS (medium)
     bool res;  // src: GUESS (medium)
     if (this->GetTargetAsActor((void**)&guard.p)) {
-        unsigned int flags = ((Struct_14073cad0_p*)guard.p)->boolFlags;  // src: GUESS (medium)
+        unsigned int flags = ((Actor*)guard.p)->boolFlags;  // src: GUESS (medium)
         if (((unsigned char)(flags >> 1) & 1) == 0) {
             res = false;
         } else if ((*(bool (**)(char*, void*))(*(char**)guard.p + 0x4C8))(guard.p, nullptr)) {
@@ -452,7 +433,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
     char* varNameInt[1];  // src: GUESS (low)
     char* targetPtr = 0;  // src: GUESS (medium) (GetSmartPointer out of this->targetRefr)
     Struct_14073cd00_target* target;  // src: GUESS (medium)
-    Struct_14073cd00_listSlot* listSlot;  // src: GUESS (low)
+    clib::BSTArray<void>* listSlot;  // src: GUESS (low)
     char* cursor;  // src: GUESS (low)
     unsigned count;  // src: GUESS (low)
     s64 remaining;  // src: GUESS (low)
@@ -471,11 +452,11 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
         refA = 0;
         if ((*(bool (**)(void*, char**))(mountNode->graphHolder + 0x10))(&mountNode->graphHolder, (char**)&refB)) {
             if ((*(bool (**)(void*, char**))(target->graphHolder + 0x10))(&target->graphHolder, (char**)&refA)) {
-                listSlot = (Struct_14073cd00_listSlot*)&this->copyOnMountChannelA;
+                listSlot = &this->copyOnMountChannelA;
                 BSAnimationGraphManager_RemoveDependentManager(refB, &refA, &this->copyOnMountChannelA);
-                cursor = (char*)listSlot->entries;
-                if (listSlot->entries) {
-                    count = listSlot->count;
+                cursor = (char*)listSlot->data;
+                if (listSlot->data) {
+                    count = listSlot->size;
                     if (count) {
                         remaining = count;
                         do {
@@ -487,7 +468,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
                         } while (remaining);
                         target = (Struct_14073cd00_target*)targetPtr;
                     }
-                    listSlot->count = 0;
+                    listSlot->size = 0;
                 }
             }
         }

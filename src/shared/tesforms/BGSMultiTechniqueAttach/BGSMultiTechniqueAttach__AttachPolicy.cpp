@@ -43,17 +43,6 @@ struct Struct_1401f8320_list {
 static_assert(sizeof(Struct_1401f8320_list) == 0x18, "Struct_1401f8320_list layout");
 }
 
-namespace {
-// Struct_1401f8320_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f8320_ref {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1401f8320_ref) == 0x128, "Struct_1401f8320_ref layout");
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417fcb20[];
 extern "C" char DAT_1421a3d78[];
@@ -88,9 +77,9 @@ BGSMultiTechniqueAttach* BGSMultiTechniqueAttach__AttachPolicy::Destruct_1401f7c
 bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name src: FO4_PDB */, Struct_1401f8320* arData /* name src: FO4_PDB */) {
     SKD_FN(1401f8320);
     char* parent = (char*)arData->unk10;  // src: GUESS (medium)
-    Struct_1401f8320_ref* ref;  // src: GUESS (medium)
+    NiNode* ref;  // src: GUESS (medium)
     if (parent)
-        ref = (Struct_1401f8320_ref*)((NiObject*)parent)->AsNode();
+        ref = ((NiObject*)parent)->AsNode();
     else
         ref = 0;
     bool anyMatch = ref != 0;  // src: GUESS (low)
@@ -102,8 +91,8 @@ bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name
         anyMatch = match;
         unsigned i = 0;  // src: GUESS (low)
         if (match) {
-            while (i < ref->childCount) {
-                NiObjectNET* item = (NiObjectNET*)((char**)ref->children)[(unsigned long long)i];  // src: GUESS (low)
+            while (i < ref->children.freeIdx) {
+                NiObjectNET* item = (NiObjectNET*)((char**)ref->children.data)[(unsigned long long)i];  // src: GUESS (low)
                 if (item && !item->GetExtraData((long long*)g_strAttachT))
                     anyMatch = false;
                 ++i;

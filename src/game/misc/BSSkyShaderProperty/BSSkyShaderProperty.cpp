@@ -28,17 +28,6 @@
 MADE_BY(BSSkyShaderProperty, 0xC8, 141553390);
 
 namespace {
-// Struct_141552f50_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141552f50_clone {
-    unsigned char _pad_0[0xB8];
-    int fBlendValue;  // B8  src: GUESS (low) (field of BSSkyShaderProperty)
-    unsigned char _pad_BC[0x4];
-    int uiSkyObjectType;  // C0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141552f50_clone) == 0xC4, "Struct_141552f50_clone layout");
-}
-
-namespace {
 // Struct_141552f50_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141552f50_newRef {
     int unk00;  // 00
@@ -89,12 +78,12 @@ NiObject* BSSkyShaderProperty::CreateClone(NiCloningProcess* cloning__p /* src: 
     SKD_FN(141552f50);
     NiCloningProcess* cloning = cloning__p;
     BSSkyShaderProperty* allocated;  // src: GUESS (medium)
-    Struct_141552f50_clone* clone;  // src: GUESS (medium)
+    BSSkyShaderProperty* clone;  // src: GUESS (medium)
     char** slot;  // src: GUESS (low)
     int remaining;  // src: GUESS (medium)
     allocated = (BSSkyShaderProperty*)MemoryManager::Instance().Allocate(0xC8u, 0, 0);
     if (allocated)
-        clone = (Struct_141552f50_clone*)allocated->Construct_141553390();  // src: GUESS (low)
+        clone = allocated->Construct_141553390();  // src: GUESS (low)
     else
         clone = 0;
     this->CopyMembers((char*)clone, cloning);  // src: GUESS (low)
@@ -115,7 +104,7 @@ NiObject* BSSkyShaderProperty::CreateClone(NiCloningProcess* cloning__p /* src: 
         --remaining;
     } while (remaining);
     // tail dwords (0xB8, 0xC0) copied directly; no header member at 0xC0
-    clone->fBlendValue = *(int*)&this->fBlendValue;
+    (*(int*)&clone->fBlendValue) = *(int*)&this->fBlendValue;
     clone->uiSkyObjectType = this->uiSkyObjectType;
     return (NiObject*)(clone);  // src: GUESS (low)
 }

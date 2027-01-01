@@ -11,14 +11,6 @@ extern "C" char DAT_141a45868[];
 extern "C" void BSTArray_dtor_da790(void*);  // 140eda790
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
-// Struct_140ed8530_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ed8530_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ed8530_unk00) == 0x18, "Struct_140ed8530_unk00 layout");
-}
-namespace {
 // Struct_140ed8530_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed8530_entry {
     unsigned char _pad_0[0x20];
@@ -30,15 +22,6 @@ static_assert(sizeof(Struct_140ed8530_entry) == 0x30, "Struct_140ed8530_entry la
 namespace {
 // Struct_140ed8530_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSResource::CacheDrive::Task at the same offsets
-struct Struct_140ed8530_self {
-    Struct_140ed8530_unk00* _refCount;  // 00  src: GUESS (low) (field of BSResource__CacheDrive__Task)
-    unsigned char _pad_8[0x8];
-    void* ops;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int count;  // 20  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140ed8530_self) == 0x28, "Struct_140ed8530_self layout");
 }
 extern "C" void BSResource_CacheDrive_Task_SortOps(void* items, void* a2, unsigned int lo, unsigned int hi);  // 140ed9ff0
 // 140ed9ff0
@@ -78,16 +61,6 @@ struct Struct_140ed9300_unk00 {
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140ed9300_unk00) == 0x48, "Struct_140ed9300_unk00 layout");
-}
-namespace {
-// Struct_140ed9300_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ed9300_entries {
-    char* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ed9300_entries) == 0x18, "Struct_140ed9300_entries layout");
 }
 namespace {
 // Struct_140ed9300_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -276,12 +249,12 @@ BSResource__CacheDrive__Task* BSResource__CacheDrive__Task::Destruct_140edabc0(u
 // Sorts an entry array, queries and sums entry sizes, and invokes vfunc +0x10.
 __int64 BSResource__CacheDrive__Task::AccumulateTotals(u64* totalSize /* src: GUESS (medium) */) {
     SKD_FN(140ed8530);
-    Struct_140ed8530_self* self /* src: GUESS (high) */ = (Struct_140ed8530_self*)this;
+    BSResource__CacheDrive__Task* self /* src: GUESS (high) */ = this;
     char comp = 0;  // src: GUESS (low)
-    unsigned int count = self->count;  // src: GUESS (medium)
+    unsigned int count = self->ops.size;  // src: GUESS (medium)
     if (count > 1) {
-        BSResource_CacheDrive_Task_SortOps(&self->ops, &comp, 0, count - 1);
-        count = self->count;
+        BSResource_CacheDrive_Task_SortOps(&self->ops.data, &comp, 0, count - 1);
+        count = self->ops.size;
     }
 
     SizeInfo info;  // src: GUESS (medium)
@@ -289,12 +262,12 @@ __int64 BSResource__CacheDrive__Task::AccumulateTotals(u64* totalSize /* src: GU
     info.f8 = 0;
     info.size = 0;
 
-    char** it = count ? (char**)self->ops : nullptr;  // src: GUESS (medium)
+    char** it = count ? (char**)self->ops.data : nullptr;  // src: GUESS (medium)
     *totalSize = 0;
 
     for (;;) {
-        unsigned int curCount = self->count;  // src: GUESS (medium)
-        char** end = curCount ? ((char**)self->ops + curCount) : nullptr;  // src: GUESS (medium)
+        unsigned int curCount = self->ops.size;  // src: GUESS (medium)
+        char** end = curCount ? ((char**)self->ops.data + curCount) : nullptr;  // src: GUESS (medium)
         if (it == end)
             break;
 
@@ -314,7 +287,7 @@ __int64 BSResource__CacheDrive__Task::AccumulateTotals(u64* totalSize /* src: GU
         ++it;
     }
 
-    return (*(__int64 (**)(void*))(self->_refCount)->unk10)(self);
+    return (*(__int64 (**)(void*))&((*(BSResource__CacheDrive__Task **)self))->ops)(self);
 }
 
 // sub_140ed8610  name: BSResource::CacheDrive::Task::CleanFilesFromDrive  // src: FO4_PDB (BSResource::CacheDrive::Task::CleanFilesFromDrive, exact hash of the masked bytes, unique on both sides)
@@ -340,11 +313,11 @@ void BSResource__CacheDrive__Task::AddOp(void* entry__p, int index /* src: GUESS
     Struct_140ed9300_entry* entry /* src: GUESS (high) */ = (Struct_140ed9300_entry*)entry__p;
     ((Struct_140ed9300_unk00*)entry->ptr)->priority = index;
     BSResource_CacheDrive_VMessage(str_AddOpS, ((Struct_140ed9300_unk00*)entry->ptr)->name);
-    Struct_140ed9300_entries* entries = (Struct_140ed9300_entries*)&self->ops;  // src: GUESS (medium) BSTArray header at self+0x10
+    clib::BSTArray<void>* entries = &self->ops;  // src: GUESS (medium) BSTArray header at self+0x10
     AllocFunctor f(((char*)entries));
-    unsigned slotIndex = BSTArrayBase_AddUninitialized(&entries->count, &f, entries->capacity, 8u);  // src: GUESS (medium)
+    unsigned slotIndex = BSTArrayBase_AddUninitialized(&entries->size, &f, entries->capacity, 8u);  // src: GUESS (medium)
     if (slotIndex != 0xFFFFFFFFu) {
-        Struct_140ed9300_entry* slot = (Struct_140ed9300_entry*)((char**)(entries->entries) + slotIndex);  // src: GUESS (medium)
+        Struct_140ed9300_entry* slot = (Struct_140ed9300_entry*)((char**)(entries->data) + slotIndex);  // src: GUESS (medium)
         slot->ptr = entry->ptr;
         Struct_140ed9300_obj* obj = (Struct_140ed9300_obj*)entry->ptr;  // src: GUESS (medium) refcounted object
         if (obj)

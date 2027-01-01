@@ -34,48 +34,6 @@ struct Struct_release_ref_a0_7 {
 }
 
 namespace {
-// Struct_14082e890_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14082e890_base_2 {
-    unsigned char _pad_0[0x40];
-    float currentAV;  // 40  src: GUESS (low) (field of CombatInventoryItemMagic)
-};
-static_assert(sizeof(Struct_14082e890_base_2) == 0x44, "Struct_14082e890_base_2 layout");
-}
-
-namespace {
-// Struct_14082ec80_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082ec80_state {
-    unsigned char _pad_0[0x28];
-    unsigned long long currentSpell;  // 28  src: GUESS (low) (field of MagicCaster)
-};
-static_assert(sizeof(Struct_14082ec80_state) == 0x30, "Struct_14082ec80_state layout");
-}
-
-namespace {
-// Struct_14082ee90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082ee90_entry {
-    unsigned char _pad_0[0x58];
-    long long effects;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x8];
-    unsigned int effectCount;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_14082ee90_entry) == 0x70, "Struct_14082ee90_entry layout");
-}
-
-namespace {
-// Struct_14082e840_equipData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14082e840_equipData {
-    unsigned char _pad_0[0x20];
-    void* parentSlots;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x10];
-    unsigned char flags;  // 38  src: GUESS (low) (field of BGSEquipSlot)
-    unsigned char _pad_39[0x7];
-};
-static_assert(sizeof(Struct_14082e840_equipData) == 0x40, "Struct_14082e840_equipData layout");
-}
-
-namespace {
 // Struct_14082e890_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14082e890_base {
     unsigned char _pad_0[0x20];
@@ -190,9 +148,9 @@ long long CombatInventoryItemMagic::GetEquipType(BGSEquipSlot* auiSlotIndex /* n
     CombatInventoryItem* inst = self;  // src: GUESS (low)
     // Raw slot 0x48 (vtbl slot 009, GetType) is called here, not the 0xa slot named above; kept as-is.
     s64 equipType = inst->GetType();  // src: GUESS (medium)
-    Struct_14082e840_equipData* equipData = (Struct_14082e840_equipData*)inst->itemSlot.unk00;  // src: GUESS (low)
+    BGSEquipSlot* equipData = (BGSEquipSlot*)inst->itemSlot.unk00;  // src: GUESS (low)
     // Flag bit 0 at +0x38 gates the slot check; mismatch means this item cannot use the slot.
-    if ((equipData->flags & 1) != 0 && ((long long)auiSlotIndex) != *(long long*)equipData->parentSlots)
+    if (((*(unsigned char*)&equipData->flags) & 1) != 0 && ((long long)auiSlotIndex) != *(long long*)equipData->parentSlots.data)
         return 0;
     return equipType;  // src: GUESS (low)
 }
@@ -207,10 +165,10 @@ char CombatInventoryItemMagic::GetResource(CombatInventoryItemResource* outPair 
         float hi;
     };
     CombatInventoryItem* base = self;  // src: GUESS (low) raw view of the object
-    if (!(0.0f < (((Struct_14082e890_base_2*)base)->currentAV)))
+    if (!(0.0f < (((CombatInventoryItemMagic*)base)->currentAV)))
         return 0;
     unsigned int resourceId = MagicSystem_GetMagicCastingSource(base->itemSlot.unk00);  // src: GUESS (medium) id from field 0x20
-    float amount = (((Struct_14082e890_base_2*)base)->currentAV);  // src: GUESS (medium) positive count, checked above
+    float amount = (((CombatInventoryItemMagic*)base)->currentAV);  // src: GUESS (medium) positive count, checked above
     MagicItem* resource = self->GetMagic();  // src: GUESS (medium) vtable call result
     int pairLo = MagicUtilities_GetAssociatedResource(resource, resourceId);  // src: GUESS (medium) MagicUtilities::GetAssociatedResource result
     Pair pair;  // src: GUESS (medium) packed output pair
@@ -226,7 +184,7 @@ float CombatInventoryItemMagic::CalculateScore(CombatController* apCombatControl
     CombatInventoryItem* self /* src: GUESS (high) */ = this;
     float baseValue = self->GetMaxRange();  // src: GUESS (low)
     unsigned int flags = ((unsigned int (*)(void*))(*(CombatInventoryItem_vtbl**)(self))->GetType)(self);  // src: GUESS (low)
-    MagicItem* extra = (MagicItem*)(((CombatInventoryItemMagic*)self)->GetMagic());  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
+    MagicItem* extra = ((CombatInventoryItemMagic*)self)->GetMagic();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
     return CombatInventoryItemMagic_CalculateScore_2eaf0(apCombatController, extra, flags, baseValue);
 }
 
@@ -262,7 +220,7 @@ unsigned int CombatInventoryItemMagic::CheckBusy(CombatController* apCombatContr
 
     char* (*virtFn)(char*, unsigned int) = ((char* (*)(char*, unsigned int))(*(const TESObjectREFR_vtbl**)object)->GetMagicCaster);  // src: GUESS (medium) (virtual slot +0x2E0); class: GUESS (confidence: medium) (read, not recorded)
     unsigned int slot = ((long long (*)(long long a1))MagicSystem_GetMagicCastingSource)((long long)this->itemSlot.unk00);  // src: GUESS (low) (slot index)
-    Struct_14082ec80_state* state = (Struct_14082ec80_state*)virtFn(object, slot);  // src: GUESS (low) (state object)
+    MagicCaster* state = (MagicCaster*)virtFn(object, slot);  // src: GUESS (low) (state object)
 
     bool busy;  // src: GUESS (medium) (busy result)
     if (state->currentSpell != 0) {
@@ -309,9 +267,9 @@ long long CombatInventoryItemMagic::LoadGame_14082ee90(BGSLoadGameBuffer* buf /*
     buf->LoadDataEndian((char*)this + 0x40, 4u);
     uieffectIndex = 0;
     buf->LoadDataEndian(&uieffectIndex, 4u);
-    Struct_14082ee90_entry* entry = (Struct_14082ee90_entry*)this->GetMagic();  // src: GUESS (medium) -- virtual lookup returning owner list
-    if (entry && entry->effectCount > uieffectIndex) {
-        entry = (Struct_14082ee90_entry*)entry->effects;
+    MagicItem* entry = this->GetMagic();  // src: GUESS (medium) -- virtual lookup returning owner list
+    if (entry && entry->effects.size > uieffectIndex) {
+        entry = (MagicItem*)entry->effects.data;
         ((long long*)this)[9] = ((long long*)entry)[uieffectIndex];
     } else {
         ((long long*)this)[9] = 0;

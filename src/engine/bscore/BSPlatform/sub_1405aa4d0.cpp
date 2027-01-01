@@ -3,33 +3,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/MarketplaceContent.h"
 struct MarketplaceContent;
 struct MarketplaceContentRecord;
-
-namespace {
-// Struct_1405aa4d0_found_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405aa4d0_found_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405aa4d0_found_2) == 0x38, "Struct_1405aa4d0_found_2 layout");
-}
-
-namespace {
-// Struct_1405aa4d0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405aa4d0_found {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405aa4d0_found) == 0x48, "Struct_1405aa4d0_found layout");
-}
 
 namespace {
 // Struct_1405aa4d0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -157,24 +133,24 @@ extern "C" bool sub_1405aa4d0(SharedPtrArg* arg /* src: GUESS (medium) */) {
     const char* keyText = *reinterpret_cast<const char**>(arg->ptr + 0x28);  // src: GUESS (medium)
     Obj48 keyHolder(keyText ? keyText : def);  // src: GUESS (medium)
 
-    Struct_1405aa4d0_found* found = (Struct_1405aa4d0_found*)FindMarketplaceContent(keyHolder.buf);  // src: GUESS (medium) FindNamedEntry
+    MarketplaceContent* found = FindMarketplaceContent(keyHolder.buf);  // src: GUESS (medium) FindNamedEntry
     if (found) {
         Obj40 meta;  // src: GUESS (medium)
-        meta.d0 = *(unsigned int*)&found->unk08;
-        meta.d1 = *(unsigned int*)&found->unk0C;
+        meta.d0 = *(unsigned int*)&found->contentId;
+        meta.d1 = *(unsigned int*)&found->contentId[4];
         meta.s1.data = nullptr;
         meta.s1.len = 0;
-        const char* label = *reinterpret_cast<const char**>((char*)((Struct_1405aa4d0_found_2*)found)->unk10);  // src: GUESS (medium)
+        const char* label = *reinterpret_cast<const char**>((char*)&found->contentId[8]);  // src: GUESS (medium)
         BSString_Set_0d710(&meta.s1, label ? label : def, 0);  // BSString::Set
 
         meta.s2.data = nullptr;
         meta.s2.len = 0;
-        const char* detailText = *reinterpret_cast<const char**>((char*)((Struct_1405aa4d0_found_2*)found)->unk20);  // src: GUESS (medium)
+        const char* detailText = *reinterpret_cast<const char**>((char*)&found->contentIdText);  // src: GUESS (medium)
         BSString_Set_0d710(&meta.s2, detailText ? detailText : def, 0);  // BSString::Set
 
-        const char* tagText = *(const char**)&found->unk40;  // src: GUESS (medium)
+        const char* tagText = *(const char**)&found->catalogItemExternalId;  // src: GUESS (medium)
         const char* tagOrEmpty = tagText ? tagText : def;  // src: GUESS (medium)
-        const char* altText = *reinterpret_cast<const char**>((char*)((Struct_1405aa4d0_found_2*)found)->unk30);  // src: GUESS (medium)
+        const char* altText = *reinterpret_cast<const char**>((char*)&found->catalogExternalId);  // src: GUESS (medium)
         if (altText) {
             def = altText;
         }

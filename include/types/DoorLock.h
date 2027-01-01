@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct TESObjectCELL;
+struct TESGlobal;
 struct TESObjectREFR;  // classhdr: method type
 struct Struct_140268000;  // classhdr: method type
 struct Actor;  // classhdr: method type
@@ -27,10 +29,10 @@ struct DoorLock {
     unsigned char _pad_11[0x7];
     void* unk18;                             // 18
     void* doorCell;                          // 20  // src: FO4_PDB (confidence: medium) (DoorLock::pDoorCell)
-    void* teleportDoorCell;                  // 28  // src: FO4_PDB (confidence: high) DoorLock::pTeleportDoorCell (set from the teleport data's cell in SetFromDoorRef in both games)
+    TESObjectCELL* teleportDoorCell;         // 28  // src: FO4_PDB (confidence: high) DoorLock::pTeleportDoorCell (set from the teleport data's cell in SetFromDoorRef in both games)  // type src: FO4_PDB
     void* ownershipForm;                     // 30  // src: FO4_PDB (confidence: high) DoorLock::pOwnershipForm (set from the door's owner right before rank and global in both games)
     uint32_t ownershipRank;                  // 38  // src: FO4_PDB (confidence: medium) (DoorLock::iOwnershipRank)
     unsigned char _pad_3C[0x4];
-    void* ownershipGlobal;                   // 40  // src: FO4_PDB (confidence: medium) (DoorLock::pOwnershipGlobal)
+    TESGlobal* ownershipGlobal;              // 40  // src: FO4_PDB (confidence: medium) (DoorLock::pOwnershipGlobal)  // type src: FO4_PDB
 };
 static_assert(offsetof(DoorLock, ownershipGlobal) == 0x40, "DoorLock layout");

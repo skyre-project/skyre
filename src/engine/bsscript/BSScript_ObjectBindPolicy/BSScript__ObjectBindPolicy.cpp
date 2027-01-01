@@ -333,14 +333,6 @@ struct Struct_141488da0_sItem {
 static_assert(sizeof(Struct_141488da0_sItem) == 0x10, "Struct_141488da0_sItem layout");
 }
 namespace {
-// Struct_141488da0_lockPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141488da0_lockPtr {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141488da0_lockPtr) == 0x8, "Struct_141488da0_lockPtr layout");
-}
-namespace {
 struct ScrapArray {
     void* allocator;
     int** data;
@@ -1291,7 +1283,7 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
     }
 
     if (arrSize > 0) {
-        Struct_141488da0_lockPtr* lockPtr = nullptr;
+        clib::BSSpinLock* lockPtr = nullptr;
         ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&lockPtr, (volatile unsigned long*)&this->attachedScriptsLock);
 
         struct {

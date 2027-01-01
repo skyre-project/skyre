@@ -1,16 +1,8 @@
 // name: BSScript::Internal::VirtualMachine::TryGetObjectTypeName  // src: GUESS (confidence: low) (locks self+0x68, looks up self+0x38 by key, copies non-empty BSFixedString to out)
 #include <intrin.h>
+#include "types/_nested.h"
 // sub_1409b3420: lock-guarded lookup into a1+0x38, copies result to a3, releases a1+0x68 recursive lock
 #include <windows.h>
-
-namespace {
-// Struct_1409b3420_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b3420_lock {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b3420_lock) == 0x8, "Struct_1409b3420_lock layout");
-}
 
 namespace {
 // Struct_1409b3420_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,7 +38,7 @@ struct StrRef {
 
 extern "C" __int64 sub_1409b3420(Struct_1409b3420_self* self /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, __int64 out /* src: GUESS (medium) */) {
     int keyCopy = key;  // src: GUESS (medium)
-    Struct_1409b3420_lock* lock = (Struct_1409b3420_lock*)&self->lock;  // src: GUESS (high)
+    clib::BSSpinLock* lock = (clib::BSSpinLock*)&self->lock;  // src: GUESS (high)
     BSRecursiveLock_Lock(lock, 0);
     unsigned char found = 0;  // src: GUESS (medium)
     // ONE 0x18 out record {ref; BSFixedString; BSFixedString} (retail rsp0-0x40/-0x38/-0x30): sub_1409b7520 fills

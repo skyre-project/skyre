@@ -68,7 +68,7 @@ void NiBoolData::ReplaceAnim(void* buf /* src: GUESS (medium) */, int count /* s
     if (buf && count) {
         this->keySize = g_NiBoolData_data[typeIdx];
         this->numKeys = count;
-        this->pkKeys = buf;
+        this->pkKeys = (NiBoolKey*)buf;
         this->type = typeIdx;
     } else {
         this->keySize = 0;

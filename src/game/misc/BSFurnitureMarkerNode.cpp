@@ -66,14 +66,6 @@ struct Guard {
 struct NiCloningProcess;
 struct NiExtraData;
 namespace {
-// Struct_140ff0ec0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ff0ec0_self {
-    unsigned char _pad_0[0x18];
-    unsigned char markers[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ff0ec0_self) == 0x20, "Struct_140ff0ec0_self layout");
-}
-namespace {
 // Struct_140ff0ec0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff0ec0_arr {
     unsigned char _pad_0[0x8];
@@ -275,7 +267,7 @@ void BSFurnitureMarkerNode::CopyMembers(NiExtraData* self /* src: GUESS (medium)
     SKD_FN(140ff0ec0);
     NiExtraData_CopyMembers((NiExtraData*)this, self, cloningProcess);
     uint32_t count = this->markersSize;  // src: GUESS (medium)
-    Struct_140ff0ec0_arr* arr = (Struct_140ff0ec0_arr*)((Struct_140ff0ec0_self*)self)->markers;  // src: GUESS (high)
+    Struct_140ff0ec0_arr* arr = (Struct_140ff0ec0_arr*)&((BSFurnitureMarkerNode*)self)->markers;  // src: GUESS (high)
     uint32_t curCap = arr->capacity;  // src: GUESS (medium)
     uint32_t reqCap = arr->count + count;  // src: GUESS (medium)
     if (reqCap > curCap) {

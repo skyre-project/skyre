@@ -1,6 +1,8 @@
 // CombatBehaviorSearchInvestigateDoor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSearchInvestigateDoor.h
 #include "types/CombatBehaviorSearchInvestigateDoor.h"
+#include "types/CombatThreadContext.h"
+#include "types/TESRace.h"
 #include "types/CombatPath.h"
 #include "types/Actor.h"
 #include "types/TESWorldSpace.h"
@@ -35,15 +37,6 @@ static_assert(sizeof(Struct_1408c8280_unk6A0) == 0x160, "Struct_1408c8280_unk6A0
 }
 // Opaque_1408c8280_tlsObject: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408c8280_tlsObject;
-namespace {
-// Struct_1408c8280_subObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c8280_subObject {
-    unsigned char _pad_0[0x108];
-    unsigned int raceFlags;  // 108  src: GUESS (medium)
-    unsigned char _pad_10C[0x4];
-};
-static_assert(sizeof(Struct_1408c8280_subObject) == 0x110, "Struct_1408c8280_subObject layout");
-}
 namespace {
 // Struct_1408c8280_manager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c8280_manager {
@@ -239,18 +232,6 @@ struct Struct_1408c8860_tlsBlock {
 };
 static_assert(sizeof(Struct_1408c8860_tlsBlock) == 0x6A8, "Struct_1408c8860_tlsBlock layout");
 }
-namespace {
-// Struct_1408c8860_aiState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408c8860_aiState {
-    unsigned char _pad_0[0x28];
-    unsigned int refHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (low) (field of CombatThreadContext)
-    unsigned char _pad_CC[0x4];
-    void* handleObj;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408c8860_aiState) == 0xD8, "Struct_1408c8860_aiState layout");
-}
 extern "C" void Actor_FadeIn(void* a);  // 140691a10
 extern "C" unsigned DAT_14369a278;
 struct BGSSaveGameBuffer;
@@ -314,8 +295,8 @@ void CombatBehaviorSearchInvestigateDoor::Enter() {
     }
     refGuard.p2 = (char*)target;
 
-    Struct_1408c8280_subObject* subObject = (Struct_1408c8280_subObject*)target->race;  // src: GUESS (medium)
-    if (((subObject->raceFlags >> 20) & 1) == 0) {
+    TESRace* subObject = target->race;  // src: GUESS (medium)
+    if (((subObject->data.flags >> 20) & 1) == 0) {
         void* ctxObj = **(void***)&((Struct_1408c8280_unk158*)(((Struct_1408c8280_unk6A0*)tlsBase->currentThread)->behaviorController))->combatController;  // src: GUESS (low)
         int res = Actor_GetProcessLevel_af250((char*)target);  // src: GUESS (low)
         bool isZero = (res == 0);
@@ -452,7 +433,7 @@ void CombatBehaviorSearchInvestigateDoor::Exit() {
     if (self->fadeTimer.targetTime != 0.0f) {
         char** tlsArr = *(char***)((char*)NtCurrentTeb() + 0x58);  // src: GUESS (high) TLS slot array
         Struct_1408c8860_tlsBlock* tlsBlock = (Struct_1408c8860_tlsBlock*)tlsArr[g_tls_index];  // src: GUESS (medium) per-thread block
-        Struct_1408c8860_aiState* aiState = (Struct_1408c8860_aiState*)((Struct_1408c8860_unk158*)tlsBlock->currentThread->unk158)->threadContext;  // src: GUESS (medium) nested state object
+        CombatThreadContext* aiState = (CombatThreadContext*)((Struct_1408c8860_unk158*)tlsBlock->currentThread->unk158)->threadContext;  // src: GUESS (medium) nested state object
         char* handleObj;  // src: GUESS (medium) object the handle refers to
         struct {
             unsigned refHandle;
@@ -461,10 +442,10 @@ void CombatBehaviorSearchInvestigateDoor::Exit() {
         } handleKey;  // src: GUESS (low) handle key for lookup
         char* handleOut[2];  // src: GUESS (medium) out-params of handle lookup
         if (aiState->useActorPointers) {
-            handleObj = (char*)aiState->handleObj;
+            handleObj = (char*)aiState->actor;
             handleKey.refHandle = 0;
         } else {
-            handleKey.refHandle = aiState->refHandle;
+            handleKey.refHandle = aiState->actorHandle;
             handleObj = 0;
         }
         handleKey.ptrValue = (long long)handleObj;

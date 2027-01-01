@@ -1,6 +1,7 @@
 // BSShaderManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShaderManager.h
 #include "types/BSShaderManager.h"
+#include "types/TemporalAAPass.h"
 #include "types/NiObject.h"
 #include "types/BSFadeNode.h"
 #include "skd_ints.h"
@@ -32,13 +33,6 @@ struct Struct_14101d750_a0 {
 };
 }
 
-namespace {
-// Struct_14101e360_BSImagespaceShaderISTemporalAA: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14101e360_BSImagespaceShaderISTemporalAA {
-    unsigned char _pad_0[0x18];
-    signed char unk18;  // 18
-};
-}
 struct NiObject;
 extern "C" unsigned int sub_1414ed030(NiObject* self, void* valuePtr /* src: GUESS (medium) */);
 // Opaque_14101d750_self: an object the code only passes on; src: SHAPE (class not known)
@@ -580,7 +574,7 @@ void BSShaderManager::GenerateNormalizationCubeMap(void* self__p) {
 void BSShaderManager::SetFlatAmbientColor(void* self__p) {
     SKD_FN(14101e360);
     Struct_14101e360_self* self = (Struct_14101e360_self*)self__p;
-    if (*(char*)&((Struct_14101e360_BSImagespaceShaderISTemporalAA*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA)->unk18) {
+    if (*(char*)&((TemporalAAPass*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA)->isEnabled) {
         unsigned int jitterIndex = (self->jitterIndex + 1) & 7;  // src: GUESS (high) 8-entry wrap via & 7
         self->jitterIndex = jitterIndex;
         float jitterX = ((float*)(((Struct_14101e360_self_2*)self)->jitterOffsetsX))[jitterIndex];  // src: GUESS (medium) x table entry

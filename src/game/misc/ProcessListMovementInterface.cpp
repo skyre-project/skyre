@@ -1,6 +1,7 @@
 // ProcessListMovementInterface: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ProcessListMovementInterface.h
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
 #include "polymorphic_object.h"
 #include "types/ProcessLists.h"
 #include "types/TESForm.h"
@@ -10,15 +11,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140779e30_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140779e30_actor_2 {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140779e30_actor_2) == 0x2C, "Struct_140779e30_actor_2 layout");
-}
 
 namespace {
 // Struct_140779e30_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -153,7 +145,7 @@ void ProcessListMovementInterface::ForOneMovementController(unsigned int aID /* 
     TESForm* actor = TESForm_GetFormByNumericID(aID);  // src: GUESS (medium)
     if (actor && (char)actor->formType == 0x3E) {  // formType check
         ActorRefGuard formGuard{(char*)actor};  // src: GUESS (medium)
-        _InterlockedIncrement((volatile long*)&(((Struct_140779e30_actor_2*)actor)->refCount));
+        _InterlockedIncrement((volatile long*)&(((Actor*)actor)->_refCount));
         Struct_140779e30_ctrlSlot* ctrlSlot = (Struct_140779e30_ctrlSlot*)Actor_QMovementControllerNPC((char*)actor);  // src: GUESS (medium)
         Struct_140779e30_ctrl* ctrl = (Struct_140779e30_ctrl*)ctrlSlot->ctrl;  // src: GUESS (medium)
         ControllerGuard ctrlGuard{(char*)ctrl};  // src: GUESS (medium)

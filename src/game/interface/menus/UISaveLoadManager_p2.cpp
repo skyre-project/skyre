@@ -14,14 +14,6 @@
 #include "types/BGSSaveLoadManager.h"
 #include "global_names.h"  // global names
 #include "skd_ints.h"
-namespace {
-// Struct_14098f170_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14098f170_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14098f170_ref) == 0x10, "Struct_14098f170_ref layout");
-}
 struct BGSSaveLoadManager;
 // Opaque_14098f170_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14098f170_unusedArg;
@@ -104,7 +96,7 @@ char UISaveLoadManager::UISaveLoadManager_Menu_HandleUIResponse(BSUIMessageData*
             _InterlockedIncrement((volatile long*)&handle->_refCount);
         BGSSaveLoadManager_QueueRequest(pSaveLoadManager, &ref);
         released = ref;
-        if (!ref || _InterlockedExchangeAdd((volatile long*)((Struct_14098f170_ref*)ref)->refCount, -1) != 1) {
+        if (!ref || _InterlockedExchangeAdd((volatile long*)&((bgs__saveload__Request*)ref)->_refCount, -1) != 1) {
             handled = 1;
         } else {
             ((PolymorphicObject*)released)->DeletingDtor(1);

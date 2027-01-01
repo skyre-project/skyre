@@ -4,6 +4,7 @@
 #include "ni_object_array.h"
 #include "ni_pointer.h"
 #include "types/MemoryManager.h"
+#include "types/NiControllerSequence.h"
 #include "types/NiTObjectArray.h"
 #include <intrin.h>
 #include <windows.h>
@@ -25,14 +26,6 @@ namespace {
 // Struct_1403fb9e0_oldArray: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403fb9e0_oldArray {
     unsigned long long count;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140f53d80_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140f53d80_src {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: GUESS (low) (field of NiControllerSequence)
 };
 }
 
@@ -705,7 +698,7 @@ void NiTObjectArray::SetSize(unsigned int newCount /* src: GUESS (high) */) {
                 char* src = *(char**)((char*)oldArr + offset);  // src: GUESS (medium)
                 if (dst != src) {
                     if (src)
-                        _InterlockedIncrement((volatile long*)&((Struct_140f53d80_src*)src)->_refCount[0]);
+                        _InterlockedIncrement((volatile long*)&((unsigned char*)&((NiControllerSequence*)src)->_refCount)[0]);
                     newArr[i] = src;
                     if (dst)
                         RcRelease(dst);

@@ -262,18 +262,6 @@ __forceinline bool Pop(char* queue, ItemPtr* out) {
 }
 }
 namespace {
-// Struct_1411f5e60_self_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411f5e60_self_3 {
-    unsigned char _pad_0[0x10A4];
-    unsigned int mapCapacity;  // 10A4  src: GUESS (medium)
-    unsigned char _pad_10A8[0x8];
-    void* mapSentinel;  // 10B0  src: GUESS (medium)
-    unsigned char _pad_10B8[0x8];
-    void* mapEntries;  // 10C0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f5e60_self_3) == 0x10C8, "Struct_1411f5e60_self_3 layout");
-}
-namespace {
 // Struct_1411f5e60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f5e60_self {
     unsigned char _pad_0[0x10A4];
@@ -379,22 +367,6 @@ struct LockGuard_1411f6150 {
     }
 };
 }
-namespace {
-// Struct_1411f6230_lockState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f6230_lockState {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f6230_lockState) == 0x8, "Struct_1411f6230_lockState layout");
-}
-namespace {
-// Struct_1411f6330_recLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f6330_recLock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f6330_recLock) == 0x8, "Struct_1411f6330_recLock layout");
-}
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a30
 extern "C" unsigned char BSTaskletManager_CloseTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a80
 extern "C" void ClearDataMapFunctor_call(void* self, void* out, bool flag);  // 1411f7070
@@ -412,15 +384,6 @@ struct Entry {
     RefObj_1411f7210* val;  // src: GUESS (medium)
     Entry* next;  // src: GUESS (high) (bucket chain link)
 };
-}
-namespace {
-// Struct_1411f5ce0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411f5ce0_self {
-    unsigned char _pad_0[0x50];
-    unsigned char altSlot[0x820];         // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char mainSlot[0x8];          // 870  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1411f5ce0_self) == 0x878, "Struct_1411f5ce0_self layout");
 }
 // Opaque_1411f5ce0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411f5ce0_unused;
@@ -464,15 +427,6 @@ struct Node_1411f5d60 {
 };
 
 }
-namespace {
-// Struct_1411f6550_lockState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f6550_lockState {
-    unsigned char _pad_0[0x4];
-    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f6550_lockState) == 0x8, "Struct_1411f6550_lockState layout");
-}
-
 // sub_1411f56a0  name: PathManagerImpl::BuildPath  // src: LE_MAP (?BuildPath@PathManagerImpl@@QAE_NABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSActorPathingMessageQueue@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1411f56a0: Enqueues a tasklet in the scatter table, flushing first if key is already present.
 char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** taskArg /* src: GUESS (low) */) {
@@ -636,11 +590,11 @@ unsigned PathManagerImpl::GetRayCastPath(u64* keyPtr /* src: GUESS (medium) */, 
         uint64_t key = *keyPtr;  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key);
-        Node* table = (Node*)(((Struct_1411f5e60_self_3*)self)->mapEntries);  // src: GUESS (medium)
+        Node* table = (Node*)(self->requestToTaskletDataMap.entries);  // src: GUESS (medium)
         if (table) {
-            unsigned mask = (((Struct_1411f5e60_self_3*)self)->mapCapacity) - 1;  // src: GUESS (medium)
+            unsigned mask = (self->requestToTaskletDataMap.capacity) - 1;  // src: GUESS (medium)
             Node* node = &table[hash & mask];  // src: GUESS (medium)
-            Node* sentinel = (Node*)(((Struct_1411f5e60_self_3*)self)->mapSentinel);  // src: GUESS (medium)
+            Node* sentinel = (Node*)(self->requestToTaskletDataMap.sentinel);  // src: GUESS (medium)
             for (bool empty = (node->next == nullptr); !empty; empty = (node == sentinel)) {  // src: GUESS (low)
                 if (node->key == key) {
                     RefObj* found = node->val;  // src: GUESS (medium)
@@ -760,7 +714,7 @@ void PathManagerImpl::Pause() {
 // Recursive lock release at a1+0x40 with count at +0x48 and wait-state at +0x28; returns whether the count reached zero.
 bool PathManagerImpl::Resume() {
     SKD_FN(1411f6230);
-    Struct_1411f6230_lockState* lockState = (Struct_1411f6230_lockState*)&this->updateSpinLock;  // src: GUESS (medium) recursive lock block at +0x40
+    clib::BSSpinLock* lockState = &this->updateSpinLock;  // src: GUESS (medium) recursive lock block at +0x40
     BSRecursiveLock_Lock(&this->updateSpinLock, 0);
     int refCount = this->requestPauseCount;  // src: GUESS (medium) recursion count at +0x48
     bool wasLastRef = (refCount == 1);  // src: GUESS (medium)
@@ -792,9 +746,9 @@ bool PathManagerImpl::Resume() {
     }
     if (lockState) {
         _mm_lfence();
-        if ((DWORD)lockState->ownerThread == GetCurrentThreadId()) {  // owner thread id
+        if ((DWORD)lockState->owningThread == GetCurrentThreadId()) {  // owner thread id
             if (lockState->lockCount == 1) {
-                lockState->ownerThread = 0;
+                lockState->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lockState->lockCount, 0, 1);
             } else {
@@ -811,7 +765,7 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
     SKD_FN(1411f6330);
     PathManagerImpl* self /* src: GUESS (high) */ = this;
     char outBuf;  // src: GUESS (low) output of sub_1411f7070
-    Struct_1411f6330_recLock* recLock = (Struct_1411f6330_recLock*)&self->updateSpinLock;  // src: GUESS (medium) lock at +0x40
+    clib::BSSpinLock* recLock = &self->updateSpinLock;  // src: GUESS (medium) lock at +0x40
     char* recLockSaved = (char*)recLock;  // src: GUESS (low)
     BSRecursiveLock_Lock(&self->updateSpinLock, 0);
     BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();  // src: GUESS (low)
@@ -876,7 +830,7 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
                 _mm_sfence();
             }
         } while (self->currentTaskCount);
-        recLock = (Struct_1411f6330_recLock*)recLockSaved;
+        recLock = (clib::BSSpinLock*)recLockSaved;
     }
     self->state = 2;
     _mm_lfence();
@@ -888,7 +842,7 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
         } else {
             _InterlockedDecrement((volatile long*)&self->taskCountLockLockCount);
         }
-        recLock = (Struct_1411f6330_recLock*)recLockSaved;
+        recLock = (clib::BSSpinLock*)recLockSaved;
     }
     ((char*)self)[0x3c] = 0;
     BSWin32TaskletManager* mgr2 = BSTaskletManager_QInstance();  // src: GUESS (low)
@@ -896,9 +850,9 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
     if (recLock) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (recLock->ownerThread == result) {
+        if (recLock->owningThread == result) {
             if (recLock->lockCount == 1) {
-                recLock->ownerThread = 0;
+                recLock->owningThread = 0;
                 _mm_mfence();
                 result = _InterlockedCompareExchange((volatile long*)&recLock->lockCount, 0, 1);
             } else {
@@ -1016,10 +970,10 @@ char PathManagerImpl::ResetSubobjectSlot(void* unused__p, char useAltSlot /* src
     Opaque_1411f5ce0_unused* unused /* src: GUESS (low) */ = (Opaque_1411f5ce0_unused*)unused__p;
     char* sub;  // src: GUESS (medium) subobject at 0x50 or 0x870, chosen by flag
     if (useAltSlot) {
-        sub = (char*)((Struct_1411f5ce0_self*)self)->altSlot;
+        sub = (char*)&self->unk50;
         (*(void (**)(void*))(*(char**)sub + 8))(sub);
     } else {
-        sub = (char*)((Struct_1411f5ce0_self*)self)->mainSlot;
+        sub = (char*)&self->unk870;
         (*(void (**)(void*))(*(char**)sub + 8))(sub);
     }
     return 1;
@@ -1029,11 +983,11 @@ char PathManagerImpl::ResetSubobjectSlot(void* unused__p, char useAltSlot /* src
 // sub_1411f5d60: scatter-table lookup under lock, set flag +0x89 on found object
 bool PathManagerImpl::LookupAndMarkFlag89(u64* keyPtr /* src: GUESS (medium) */) {
     SKD_FN(1411f5d60);
-    PathManagerImpl* self /* src: GUESS (medium) */ = (PathManagerImpl*)this;
+    PathManagerImpl* self /* src: GUESS (medium) */ = this;
     SmartPtr_1411f5d60 ref;  // src: GUESS (medium)
     RefObj_1411f5d60* found = nullptr;  // src: GUESS (medium)
     {
-        LockGuard_1411f5d60 guard(&((PathManagerImpl*)self)->requestDataMapLock);
+        LockGuard_1411f5d60 guard(&self->requestDataMapLock);
         uint64_t key = *keyPtr;  // src: GUESS (high)
         unsigned hash;  // src: GUESS (medium)
         ((unsigned long long (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);  // CRC32 of the key
@@ -1064,7 +1018,7 @@ bool PathManagerImpl::LookupAndMarkFlag89(u64* keyPtr /* src: GUESS (medium) */)
 int PathManagerImpl::DetachFromOwner() {
     SKD_FN(1411f6550);
     // recursive lock: owner thread id at +0x40, recursion count at +0x44
-    Struct_1411f6550_lockState* lockState = (Struct_1411f6550_lockState*)&this->updateSpinLock;  // src: GUESS (medium) lock word pair at +0x40
+    clib::BSSpinLock* lockState = &this->updateSpinLock;  // src: GUESS (medium) lock word pair at +0x40
     BSRecursiveLock_Lock(lockState, 0);
     unsigned int result = 0;  // src: GUESS (medium) return value
     if ((int32_t)this->state == 0) {

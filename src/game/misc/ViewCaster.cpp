@@ -2,6 +2,10 @@
 // Layout: types/ViewCaster.h
 #include "mem_context.h"
 #include "types/ViewCaster.h"
+#include "types/bhkSimpleShapePhantom.h"
+#include "types/TESRace.h"
+#include "types/TESBoundObject.h"
+#include "types/Actor.h"
 #include "ref_release.h"
 #include "types/hkpShape.h"
 #include "types/NiRefObject.h"
@@ -44,14 +48,6 @@ struct Struct_DecRef_a0 {
 }
 
 namespace {
-// Struct_140409fd0_g_pPlayer: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140409fd0_g_pPlayer {
-    unsigned char _pad_0[0xAE4];
-    float telekinesisDistance;  // AE4  src: GUESS (low) (field of PlayerCharacter)
-};
-}
-
-namespace {
 // Struct_140409fd0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140409fd0_data_el {
     unsigned char linearHit[0x40];  // 00  src: GUESS (medium)
@@ -70,14 +66,6 @@ namespace {
 struct Struct_140409fd0_pd_b {
     unsigned char _pad_0[0xB8];
     void* rayCollector;  // B8  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_140409fd0_pl_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140409fd0_pl_2 {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x18];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char extraLock[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
@@ -108,13 +96,6 @@ struct Struct_140409fd0_raw {
 };
 }
 namespace {
-// Struct_140409fd0_pickCollider: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140409fd0_pickCollider {
-    unsigned char _pad_0[0x10];
-    char* phantom;  // 10  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_140409fd0_DAT_14209e490: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140409fd0_DAT_14209e490 {
     unsigned char _pad_0[0x8];
@@ -126,15 +107,6 @@ namespace {
 struct Struct_140409fd0_shape {
     unsigned char _pad_0[0x18];
     int shapeType;  // 18  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_140409fd0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140409fd0_cur {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x25];
-    char* baseForm;  // 40  src: GUESS (medium)
 };
 }
 namespace {
@@ -172,50 +144,6 @@ namespace {
 struct Struct_140409fd0_data {
     unsigned char _pad_0[0x50];
     char* collidable;  // 50  src: GUESS (medium)
-};
-}
-namespace {
-struct Struct_140409fd0_p;
-}
-namespace {
-// Struct_140409fd0_act: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140409fd0_act {
-    unsigned char _pad_0[0x1F8];
-    Struct_140409fd0_p* race;  // 1F8  src: GUESS (low) (field of Actor)
-};
-}
-namespace {
-// Struct_140409fd0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140409fd0_p {
-    unsigned char _pad_0[0x128];
-    int raceSize;  // 128  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_140409fd0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140409fd0_unk40 {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-}
-namespace {
-// Struct_140409fd0_pl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140409fd0_pl {
-    unsigned char _pad_0[0x60];
-    char* parentCell;  // 60  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_68[0x19C];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of PlayerCharacter)
-};
-}
-namespace {
-// Struct_140409fd0_best: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140409fd0_best {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0xD];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x14];
-    Struct_140409fd0_unk40* baseForm;  // 40  src: GUESS (medium)
 };
 }
 namespace {
@@ -486,16 +414,6 @@ struct Struct_14040b1e0_actor {
 static_assert(sizeof(Struct_14040b1e0_actor) == 0x100, "Struct_14040b1e0_actor layout");
 }
 namespace {
-// Struct_14040b1e0_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14040b1e0_baseForm {
-    unsigned char _pad_0[0x1A];
-    unsigned char formTypeByte;  // 1A  src: GUESS (low)
-    unsigned char _pad_1B[0xD1];
-    unsigned int unkEC;  // EC
-};
-static_assert(sizeof(Struct_14040b1e0_baseForm) == 0xF0, "Struct_14040b1e0_baseForm layout");
-}
-namespace {
 // Struct_14040b1e0_refExtra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040b1e0_refExtra {
     unsigned char _pad_0[0xE4];
@@ -552,7 +470,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
         if (PlayerCharacter_GetActorDoingPlayerCommand((PlayerCharacter*)*(char**)g_pPlayer)) {
             range = ((Struct_140409fd0_DAT_14209f5e8*)Setting_fFavorRequestPickDistance)->distance;
         } else {
-            float a = ((Struct_140409fd0_g_pPlayer*)(*(char**)g_pPlayer))->telekinesisDistance;
+            float a = ((PlayerCharacter*)(*(char**)g_pPlayer))->telekinesisDistance;
             float b = ((Struct_140409fd0_DAT_14209f5e8*)Setting_fActivatePickLength_Interface)->distance;
             range = a > b ? a : b;
         }
@@ -591,7 +509,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
             ahkpWorld* hkWorldRoot = world->GetWorld2();  // src: GUESS (low) (world accessor result)
             if (hkWorldRoot && hkWorldRoot->userData)
                 bhkWorld_LockForRead((char*)hkWorldRoot->userData);
-            char* phantomCollidable = ((Struct_140409fd0_pickCollider*)self->pickCollider)->phantom;  // src: GUESS (medium) (pick phantom hkp collidable)
+            char* phantomCollidable = (char *)self->pickCollider->referencedObject;  // src: GUESS (medium) (pick phantom hkp collidable)
             char* collidable = phantomCollidable ? phantomCollidable + 0x20 : 0;
             ahkpWorld* hkWorld = (ahkpWorld*)world->GetWorld1();  // src: GUESS (medium) (hkpWorld)
             hkpWorld_LinearCast(hkWorld, collidable, &lci, &linearHits, &linearHits);
@@ -676,7 +594,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                     shapeTest = 1;
                 }
                 unsigned char doShape = shapeTest;
-                if (((Struct_140409fd0_cur*)cur)->baseForm == *(char**)pCollisionMarker)
+                if ((char *)((TESObjectREFR*)cur)->data.objectReference == *(char**)pCollisionMarker)
                     doShape = 1;
                 if (body && doShape) {
                     if ((char*)body != lastBody) {
@@ -686,7 +604,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                             ShapeRayInput in;
                             in.filterInfo = 0;
                             in.collidable = 0;
-                            char* phantomCollidable = ((Struct_140409fd0_pickCollider*)self->pickCollider)->phantom;  // src: GUESS (medium) (pick phantom hkp collidable)
+                            char* phantomCollidable = (char *)self->pickCollider->referencedObject;  // src: GUESS (medium) (pick phantom hkp collidable)
                             Struct_140409fd0_filterSource* filterSource = (Struct_140409fd0_filterSource*)(phantomCollidable ? phantomCollidable + 0x20 : 0);  // src: GUESS (low) (collidable at +0x20)
                             unsigned filterInfoVal = 0;  // src: GUESS (medium) (collision filter info)
                             if (phantomCollidable && filterSource)
@@ -722,7 +640,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                     lastPickRef = cur;
                 }
 
-                Struct_140409fd0_actor* actor = (Struct_140409fd0_actor*)((((Struct_140409fd0_cur*)cur)->formType == 0x3e) ? cur : 0);
+                Struct_140409fd0_actor* actor = (Struct_140409fd0_actor*)((((TESObjectREFR*)cur)->formType == 0x3e) ? cur : 0);
                 if (actor && body) {
                     unsigned h;
                     if (actor->refCount & 0x3ff) {
@@ -797,7 +715,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                 pd.zeroB0 = _mm_setzero_ps();
                 pd.hit = 0;
                 {
-                    char* phantomCollidable = ((Struct_140409fd0_pickCollider*)self->pickCollider)->phantom;  // src: GUESS (medium) (pick phantom hkp collidable)
+                    char* phantomCollidable = (char *)self->pickCollider->referencedObject;  // src: GUESS (medium) (pick phantom hkp collidable)
                     Struct_140409fd0_filterSource* filterSource = (Struct_140409fd0_filterSource*)(phantomCollidable ? phantomCollidable + 0x20 : 0);  // src: GUESS (low) (collidable at +0x20)
                     unsigned filterInfoVal = 0;  // src: GUESS (medium) (collision filter info)
                     if (phantomCollidable && filterSource)
@@ -854,16 +772,16 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
         }
 
         bestShapeFrac = bestShapeFrac * range;
-        Struct_140409fd0_best* best = 0;
+        TESObjectREFR* best = 0;
         if (((Struct_140409fd0_raw*)pick.raw)->recordCount) {
             Struct_140409fd0_recs* recs = (Struct_140409fd0_recs*)*(char***)&((Struct_140409fd0_raw*)pick.raw)->records;
-            best = (Struct_140409fd0_best*)TESObjectREFR_FindReferenceFor3D(*(char**)recs->firstRecord);
+            best = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(*(char**)recs->firstRecord);
             float rd = recs->firstRecord->unk20;
             if (rd > bestShapeFrac)
-                best = (Struct_140409fd0_best*)bestShapeRef;
+                best = (TESObjectREFR*)bestShapeRef;
             bestDist = rd < bestShapeFrac ? rd : bestShapeFrac;
         } else if (bestShapeRef) {
-            best = (Struct_140409fd0_best*)bestShapeRef;
+            best = (TESObjectREFR*)bestShapeRef;
             bestDist = bestShapeFrac;
         }
         if (!ViewCaster_IsActivatable((char*)self, (char*)best))
@@ -878,7 +796,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                 take = true;
             if (take) {
                 bestDist = losDist;
-                best = (Struct_140409fd0_best*)losRef;
+                best = (TESObjectREFR*)losRef;
                 *(char**)&self->targetCollider = losOwner;
             }
         }
@@ -890,14 +808,14 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                                                                                                          : ((Struct_140409fd0_DAT_14209f5e8*)Setting_fActivatePickLength_Interface)->distance;
             bool close = false;
             if (bestDist > thr) {
-                Struct_140409fd0_act* act = (Struct_140409fd0_act*)((best->formType == 0x3e) ? (char*)best : 0);
+                Actor* act = (Actor*)((best->formType == 0x3e) ? (char*)best : 0);
                 if (act) {
-                    Struct_140409fd0_p* p = act->race;
-                    if (p && p->raceSize == 3 && !(bestDist > ((Struct_140409fd0_DAT_14209f5e8*)Setting_fLargeActivatePickLength_G_Interface)->distance))
+                    TESRace* p = act->race;
+                    if (p && p->data.raceSize == 3 && !(bestDist > ((Struct_140409fd0_DAT_14209f5e8*)Setting_fLargeActivatePickLength_G_Interface)->distance))
                         close = true;
-                } else if (!(bestDist > ((Struct_140409fd0_g_pPlayer*)(*(char**)g_pPlayer))->telekinesisDistance) && MagicUtilities_IsValidTelekinesisRef(best)) {
+                } else if (!(bestDist > ((PlayerCharacter*)(*(char**)g_pPlayer))->telekinesisDistance) && MagicUtilities_IsValidTelekinesisRef(best)) {
                     unsigned g;
-                    if (best->refCount & 0x3ff)
+                    if (best->_refCount & 0x3ff)
                         CreateRefHandle(&g, (long long)best);
                     else
                         g = InvalidHandle();
@@ -908,7 +826,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
             } else {
                 close = true;
             }
-            if (close && !(best->refCount & 0x3ff)) {
+            if (close && !(best->_refCount & 0x3ff)) {
                 handle = InvalidHandle();
                 haveHandle = true;
             }
@@ -922,7 +840,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
         if (MagicUtilities_IsValidTelekinesisRef(best))
             self->grabPickRef = self->target;
         if (best) {
-            unsigned char ft = best->baseForm->unk1A;
+            unsigned char ft = best->data.objectReference->formType;
             if ((unsigned char)(ft - 0x1c) > 1 && (unsigned char)(ft - 0x26) > 2)
                 *actorHandle = self->target;
         }
@@ -944,8 +862,8 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
             filter.vtbl = vtbl_141868420;
             filter.a = 0x7f7fffff;
             filter.b = 0x7f7fffff;
-            Struct_140409fd0_pl* pl = (Struct_140409fd0_pl*)*(char**)g_pPlayer;
-            TESObjectCELL* parent = (TESObjectCELL*)pl->parentCell;
+            PlayerCharacter* pl = (PlayerCharacter*)*(char**)g_pPlayer;
+            TESObjectCELL* parent = pl->parentCell;
             Pathing* mgr = Pathing_pInstance;
             TESWorldSpace* cell = ((TESObjectREFR*)*(char**)g_pPlayer)->GetWorldSpace();
             bool onNav = mgr->GetPathingCell(p, parent, cell, &navInfo) &&
@@ -967,11 +885,11 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
         (void)((char*)player);
     }
 
-    Struct_140409fd0_pl* pl = (Struct_140409fd0_pl*)*(char**)g_pPlayer;
+    PlayerCharacter* pl = (PlayerCharacter*)*(char**)g_pPlayer;
     if (!((pl->boolFlags >> 1) & 1)) {
-        char* lock = (char*)((Struct_140409fd0_pl_2*)pl)->extraLock;
+        char* lock = (char*)&pl->extraList._lock;
         BSReadWriteLock_LockForRead((unsigned*)lock);
-        bool has = BaseExtraList_HasExtra((char*)((Struct_140409fd0_pl_2*)pl)->extraList, 0xa9);
+        bool has = BaseExtraList_HasExtra((char*)&pl->extraList, 0xa9);
         if (lock)
             BSReadWriteLock_UnlockForRead(lock);
         if (has) {
@@ -1020,8 +938,8 @@ bool ViewCaster::IsActivatable(TESObjectREFR* ref /* src: GUESS (high) */) {
             }
         }
     }
-    Struct_14040b1e0_baseForm* baseForm = (Struct_14040b1e0_baseForm*)*(long long*)&ref->data.objectReference;  // src: GUESS (medium)
-    unsigned char formTypeByte = baseForm->formTypeByte;  // src: GUESS (medium)
+    TESBoundObject* baseForm = ref->data.objectReference;  // src: GUESS (medium)
+    unsigned char formTypeByte = baseForm->formType;  // src: GUESS (medium)
     if (formTypeByte == 0x1F)
         return (((TESObjectLIGH*)baseForm)->data_E0.flags & 2) != 0;
     return (unsigned char)(formTypeByte - 0x22) > 1u;

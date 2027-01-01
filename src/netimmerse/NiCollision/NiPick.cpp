@@ -1,6 +1,8 @@
 // NiPick: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPick.h
 #include "types/NiObject.h"
+#include "types/_nested.h"
+#include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -65,31 +67,6 @@ struct Struct_140f1f920_other {
 static_assert(sizeof(Struct_140f1f920_other) == 0x24, "Struct_140f1f920_other layout");
 }
 
-namespace {
-// Struct_140fcd210_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fcd210_children {
-    unsigned char _pad_0[0x118];
-    void* children;                       // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;              // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140fcd210_children) == 0x128, "Struct_140fcd210_children layout");
-}
-
-namespace {
-// Struct_140f1f810_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f1f810_array {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    void* buffer;                        // 08  src: GUESS (low)
-    unsigned short capacity;               // 10  src: GUESS (low)
-    unsigned char freeIndex[0x4];           // 12  src: GUESS (low)
-    unsigned short growBy;               // 16  src: GUESS (medium)
-    unsigned int resultsCount;                 // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140f1f810_array) == 0x20, "Struct_140f1f810_array layout");
-}
 extern "C" void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned n) throw(...);  // 14156aca0
 extern "C" char vtbl_141a50900[];
 extern "C" char vtbl_141a50920[];
@@ -307,16 +284,16 @@ unsigned char NiPick::PickNodeRecursive(float* point /* src: GUESS (medium) */, 
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz))); // src: GUESS (medium)
     if (!(dist >= radius + slack)) {
       // vtable slot 0x18 returns the child array; a null result means leaf
-      Struct_140fcd210_children* children = (Struct_140fcd210_children*)((NiObject*)node)->AsNode(); // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+      NiNode* children = ((NiObject*)node)->AsNode(); // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
       if (children == 0) {
         SetIntrusiveRefPtr(this, node);
         if (NiPick_PickObjects(this, point, pickOut, 1)) hit = 1;  // src: GUESS (low)
       } else {
-        unsigned short childCount = children->childCount; // src: GUESS (medium)
+        unsigned short childCount = children->children.freeIdx; // src: GUESS (medium)
         if ((unsigned long long)childCount != 0) {
           long long index = 0; // src: GUESS (high)
           do {
-            if (this->PickNodeRecursive(point, pickOut, slack, ((char**)children->children)[index])) hit = 1;  // src: GUESS (low)
+            if (this->PickNodeRecursive(point, pickOut, slack, ((char**)children->children.data)[index])) hit = 1;  // src: GUESS (low)
             index++;
           } while (index < (long long)(unsigned long long)childCount);
         }

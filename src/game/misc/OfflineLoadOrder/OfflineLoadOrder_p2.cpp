@@ -2,6 +2,7 @@
 // Layout: types/OfflineLoadOrder.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with OfflineLoadOrder.cpp.
 #include "types/Struct_1415df6a0.h"
+#include "types/UI_bottomBar.h"
 #include "polymorphic_object.h"
 #include "types/LoadOrderBox.h"
 #include "types/OfflineLoadOrder.h"
@@ -23,39 +24,12 @@ static_assert(sizeof(Struct_1415df5d0_modVtbl) == 0x38, "Struct_1415df5d0_modVtb
 }
 
 namespace {
-// Struct_1415df5d0_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415df5d0_unk58 {
-    unsigned char _pad_0[0x70];
-    char* unk70;  // 70
-};
-static_assert(sizeof(Struct_1415df5d0_unk58) == 0x78, "Struct_1415df5d0_unk58 layout");
-}
-
-namespace {
 // Struct_1415df6a0_unkA0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415df6a0_unkA0 {
     unsigned char _pad_0[0xE1];
     unsigned char isEnabled;  // E1  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415df6a0_unkA0) == 0xE2, "Struct_1415df6a0_unkA0 layout");
-}
-
-namespace {
-// Struct_1415df6a0_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415df6a0_handler {
-    unsigned char _pad_0[0x70];
-    char* unk70;  // 70
-};
-static_assert(sizeof(Struct_1415df6a0_handler) == 0x78, "Struct_1415df6a0_handler layout");
-}
-
-namespace {
-// Struct_1415e0160_menuObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415e0160_menuObj {
-    unsigned char _pad_0[0x70];
-    char* childObj;  // 70  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415e0160_menuObj) == 0x78, "Struct_1415e0160_menuObj layout");
 }
 
 // Opaque_1415e0160_a3: an object the code only passes on; src: SHAPE (class not known)
@@ -141,7 +115,7 @@ void OfflineLoadOrder::ToggleSelectedModEnabled() {
         msgKey = str_DisableMod;
     u64* msgStr = StringInternMap_GetOrInsert(msgKey);  // src: GUESS (medium)
     UI_bottomBar_SetButtonText((Struct_1415e56b0*)this->bottomBar, 3, (const char*)msgStr);
-    char* menu = ((Struct_1415df5d0_unk58*)this->bottomBar)->unk70;  // src: GUESS (low)
+    char* menu = (char *)((UI_bottomBar*)this->bottomBar)->rootElement;  // src: GUESS (low)
     (*(void (**)(void*))(*(char**)menu + 0xb0))(menu);
     ((void (*)(unsigned, void*))SendMarketplaceEvent_c1cc0)(3, str_UIMenuOK);
 }
@@ -167,8 +141,8 @@ unsigned long long OfflineLoadOrder::ToggleSelectedMod() {
             UI_bottomBar_HideButton((char*)this->bottomBar, nullptr);
             UI_bottomBar_HideButton((char*)this->bottomBar, (void*)3);
         }
-        Struct_1415df6a0_handler* handler = (Struct_1415df6a0_handler*)this->bottomBar;  // src: GUESS (low)
-        char* target = handler->unk70;  // src: GUESS (low)
+        UI_bottomBar* handler = (UI_bottomBar*)this->bottomBar;  // src: GUESS (low)
+        char* target = (char *)handler->rootElement;  // src: GUESS (low)
         return (*(unsigned long long (**)(void*))(*(char**)target + 0xb0))(target);
     }
     return (unsigned long long)entry;
@@ -219,8 +193,8 @@ void* OfflineLoadOrder::Init(MenuPageHost* owner /* src: GUESS (low) (stored at 
     UI_bottomBar_HideButton((char*)this->bottomBar, (void*)2);
     UI_bottomBar_HideButton((char*)this->bottomBar, nullptr);
     UI_bottomBar_HideButton((char*)this->bottomBar, (void*)3);
-    Struct_1415e0160_menuObj* menuObj = (Struct_1415e0160_menuObj*)this->bottomBar;  // src: GUESS (low) (object at +0x58)
-    char* childObj = menuObj->childObj;  // src: GUESS (low) (child at menuObj+0x70)
+    UI_bottomBar* menuObj = (UI_bottomBar*)this->bottomBar;  // src: GUESS (low) (object at +0x58)
+    char* childObj = (char *)menuObj->rootElement;  // src: GUESS (low) (child at menuObj+0x70)
     return (*(void* (**)(void*))(*(char**)childObj + 0xB0))(childObj);
 }
 

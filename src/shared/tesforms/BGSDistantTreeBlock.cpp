@@ -355,17 +355,6 @@ struct PtrGuard {
 extern "C" unsigned DAT_1431f4e18;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
 extern "C" unsigned int BGSDistantTreeBlock_AllocateStaticDataForTreeType(void* elem);
-// Opaque_14050bc80_node1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14050bc80_node1;
-namespace {
-// Struct_14050bc80_node2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14050bc80_node2 {
-    unsigned char _pad_0[0xF4];
-    unsigned char flags;  // F4  src: GUESS (medium)
-    unsigned char _pad_F5[0x3];
-};
-static_assert(sizeof(Struct_14050bc80_node2) == 0xF8, "Struct_14050bc80_node2 layout");
-}
 namespace {
 // Struct_14050bc80_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050bc80_subObj {
@@ -859,9 +848,9 @@ void BGSDistantTreeBlock::ReadTypes(void* stream__p) {
     AutoMemContext outerTag(MC_LOD_TREE);  // src: GUESS (medium) (saves and restores TLS alloc tag)
 
     if ((*(Elem**)&BSTArray_BGSDistantTreeBlock_TreeTypes)) {
-        if ((*(unsigned*)&g_BGSDistantTreeBlock_BSTArrayBase)) {
+        if ((*&g_BGSDistantTreeBlock_BSTArrayBase)) {
             RefObj_14050b8b0** p = &(*(Elem**)&BSTArray_BGSDistantTreeBlock_TreeTypes)[0].ptr;  // src: GUESS (medium) (walks element ptr fields)
-            uint64_t count = (*(unsigned*)&g_BGSDistantTreeBlock_BSTArrayBase);  // src: GUESS (medium) (old element count)
+            uint64_t count = (*&g_BGSDistantTreeBlock_BSTArrayBase);  // src: GUESS (medium) (old element count)
             do {
                 RefObj_14050b8b0* obj = *p;  // src: GUESS (medium) (element's ref to release)
                 if (obj && _InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
@@ -872,7 +861,7 @@ void BGSDistantTreeBlock::ReadTypes(void* stream__p) {
             } while (count);
         }
         ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&(*(Elem**)&BSTArray_BGSDistantTreeBlock_TreeTypes));
-        (*(unsigned*)&g_BGSDistantTreeBlock_BSTArrayBase) = 0;
+        (*&g_BGSDistantTreeBlock_BSTArrayBase) = 0;
     }
 
     unsigned count = 0;  // src: GUESS (high) (element count read from stream)
@@ -901,7 +890,7 @@ void BGSDistantTreeBlock::ReadTypes(void* stream__p) {
                 unsigned idx;  // src: GUESS (medium) (slot index returned by ReserveSlot)
                 {
                     IAllocatorFunctor alloc(&(*(Elem**)&BSTArray_BGSDistantTreeBlock_TreeTypes));  // src: GUESS (medium) (allocator over element array)
-                    idx = BSTArrayBase_AddUninitialized(&(*(unsigned*)&g_BGSDistantTreeBlock_BSTArrayBase), &alloc, g_AddRecordToGlobalArray_int, 0x28);
+                    idx = BSTArrayBase_AddUninitialized(&(*&g_BGSDistantTreeBlock_BSTArrayBase), &alloc, g_AddRecordToGlobalArray_int, 0x28);
                 }
                 if (idx != 0xFFFFFFFF) {
                     Elem* dst = &(*(Elem**)&BSTArray_BGSDistantTreeBlock_TreeTypes)[idx];  // src: GUESS (medium) (newly reserved element)
@@ -919,7 +908,7 @@ void BGSDistantTreeBlock::ReadTypes(void* stream__p) {
                     }
                     dst->ptr = ptr;
                 }
-                BGSDistantTreeBlock_AllocateStaticDataForTreeType(&(*(Elem**)&BSTArray_BGSDistantTreeBlock_TreeTypes)[(*(unsigned*)&g_BGSDistantTreeBlock_BSTArrayBase) - 1]);
+                BGSDistantTreeBlock_AllocateStaticDataForTreeType(&(*(Elem**)&BSTArray_BGSDistantTreeBlock_TreeTypes)[(*&g_BGSDistantTreeBlock_BSTArrayBase) - 1]);
             }
 
             ++i;
@@ -993,10 +982,10 @@ void BGSDistantTreeBlock::UpdateTreeVisibility() {
                 float alpha = kFloat_1_copy10;
 
                 if (ref) {
-                    Opaque_14050bc80_node1* node1 = (Opaque_14050bc80_node1*)(char*)ref->Get3D2();
+                    NiAVObject* node1 = ref->Get3D2();
                     if (node1) {
-                        Struct_14050bc80_node2* node2 = (Struct_14050bc80_node2*)(char*)ref->Get3D2();
-                        if ((node2->flags & 1) == 0) {
+                        NiAVObject* node2 = ref->Get3D2();
+                        if (((*(unsigned char*)&node2->flags) & 1) == 0) {
                             TESObjectCELL* data60 = ref->parentCell;
                             uint8_t state = data60->cellState;
                             if (bEnableStippleFade_Display != 0) {

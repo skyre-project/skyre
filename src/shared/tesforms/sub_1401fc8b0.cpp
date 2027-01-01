@@ -25,15 +25,6 @@ static_assert(sizeof(Struct_1401fc8b0_subArr) == 0x18, "Struct_1401fc8b0_subArr 
 }
 
 namespace {
-// Struct_1401fc8b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401fc8b0_self {
-    unsigned char _pad_0[0x4];
-    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401fc8b0_self) == 0x8, "Struct_1401fc8b0_self layout");
-}
-
-namespace {
 // Struct_1401fc8b0_nodeV: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401fc8b0_nodeV {
     unsigned char _pad_0[0x30];
@@ -108,7 +99,7 @@ __forceinline void MMFree(void* p) {
 extern "C" void sub_1401fc8b0(clib::BSTScatterTableBody* self, Opaque_1401fc8b0_unused* unused /* src: GUESS (low) */, bool freeMem /* src: GUESS (high) */, Opaque_1401fc8b0_extra* extra /* src: GUESS (low) */) {
     Struct_1401fc8b0_nodeArr* nodeArr = (Struct_1401fc8b0_nodeArr*)*(char**)&self->entries;  // src: GUESS (medium) (backing array of NodeV entries)
     if (!nodeArr) {
-        *(long long*)((Struct_1401fc8b0_self*)self)->capacity = 0;
+        *(long long*)&self->capacity = 0;
         *(int*)&self->good = 0;
         return;
     }

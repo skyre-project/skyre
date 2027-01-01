@@ -71,17 +71,6 @@ static_assert(sizeof(Struct_14104db10_arg2) == 0x14, "Struct_14104db10_arg2 layo
 }
 
 namespace {
-// Struct_14106ad70_object: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14106ad70_object {
-    unsigned char _pad_0[0x18];
-    unsigned short flags;  // 18  src: GUESS (low) (field of bhkNiCollisionObject)
-    unsigned char _pad_1A[0x6];
-    void* body;  // 20  src: GUESS (low) (field of bhkNiCollisionObject)
-};
-static_assert(sizeof(Struct_14106ad70_object) == 0x28, "Struct_14106ad70_object layout");
-}
-
-namespace {
 // Struct_14106afd0_flagSource: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14106afd0_flagSource {
     unsigned char _pad_0[0x4];
@@ -536,13 +525,13 @@ bool bhkNiCollisionObject::IsEqual(NiObject* object) {
     char baseEqual = this->NiCollisionObject::IsEqual(object);  // src: GUESS (medium) (base NiCollisionObject::IsEqual result)
     if (baseEqual) {
         bhkWorldObject* body = this->body;
-        bhkWorldObject* otherBody = (bhkWorldObject*)((Struct_14106ad70_object*)object)->body;  // src: GUESS (medium) (same type as this->body)
+        bhkWorldObject* otherBody = (bhkWorldObject*)((bhkNiCollisionObject*)object)->body;  // src: GUESS (medium) (same type as this->body)
         char bodyEqual;  // src: GUESS (medium) (result of body comparison)
         if (body)
             bodyEqual = body->IsEqual(otherBody);
         else
             bodyEqual = otherBody == 0;
-        return bodyEqual & (((Struct_14106ad70_object*)object)->flags == *(unsigned short*)&this->flags);
+        return bodyEqual & ((*(unsigned short*)&((bhkNiCollisionObject*)object)->flags) == *(unsigned short*)&this->flags);
     }
     return baseEqual;  // src: GUESS (low)
 }

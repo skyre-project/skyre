@@ -18,15 +18,6 @@
 #include "types/QueuedFile.h"
 
 namespace {
-// Struct_140198db0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140198db0_ref {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140198db0_ref) == 0x1B, "Struct_140198db0_ref layout");
-}
-
-namespace {
 // Struct_140198db0_qn: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140198db0_qn {
     unsigned char _pad_0[0x38];
@@ -112,7 +103,7 @@ void QueuedCharacter::FinishLoad() {
 
         if (dbHandle != 0) {
             unsigned char cullFlag = 0;  // src: GUESS (medium) (culling flags for scene bind)
-            Character* character = (Character*)((((Struct_140198db0_ref*)ref)->formType == '>') ? ref : 0);  // src: GUESS (medium) (character-type ref)
+            Character* character = (Character*)((((TESObjectREFR*)ref)->formType == '>') ? ref : 0);  // src: GUESS (medium) (character-type ref)
             if (character->parentCell != nullptr && ((character->parentCell->formFlags >> 0xd) & 1) != 0 &&
                 character->Get3D2() == nullptr) {
                 if (character->UpdateSkyCellSkin() != 0)

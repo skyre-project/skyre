@@ -10,6 +10,7 @@
 // detach) when the reference is persistent-located in that very cell.  Each reference is held
 // by a local smart pointer (refcount +0x28, 10-bit, handle object at +0x20).
 #include "types/NiObject.h"
+#include "types/BSFadeNode.h"
 #include "ref_release.h"
 #include "slot_call.h"
 #include "types/TESBoundObject.h"
@@ -49,17 +50,6 @@ static_assert(sizeof(Struct_1402911a0_base) == 0x1C, "Struct_1402911a0_base layo
 }
 struct TES;
 
-namespace {
-// Struct_1402911a0_ctrl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402911a0_ctrl {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of BSFadeNode)
-    unsigned char _pad_F8[0x38];
-    unsigned int currentFade;  // 130  src: GUESS (low) (field of BSFadeNode)
-    unsigned char _pad_134[0x4];
-};
-static_assert(sizeof(Struct_1402911a0_ctrl) == 0x138, "Struct_1402911a0_ctrl layout");
-}
 extern "C" unsigned DAT_14207b628;
 extern "C" unsigned DAT_142079eb0;
 extern "C" char DAT_1420b6130;
@@ -171,8 +161,8 @@ extern "C" void sub_1402911a0(HMap* map, TESObjectCELL* cell, bool attach) {
                         } else {
                             flags3d(r) &= ~1u;
                             if (CallSlot<void*>(&NiObject_vtbl::AsFadeNode, CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, r))) {  // class: GUESS (confidence: medium) (read, not recorded)
-                                Struct_1402911a0_ctrl* ctrl = (Struct_1402911a0_ctrl*)CallSlot<char*>(&NiObject_vtbl::AsFadeNode, CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, r));  // src: GUESS (low) 3D controller; class: GUESS (confidence: medium) (read, not recorded)
-                                ctrl->currentFade = 0;
+                                BSFadeNode* ctrl = (BSFadeNode*)CallSlot<char*>(&NiObject_vtbl::AsFadeNode, CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, r));  // src: GUESS (low) 3D controller; class: GUESS (confidence: medium) (read, not recorded)
+                                (*(unsigned int*)&ctrl->currentFade) = 0;
                                 ctrl->flags &= ~0x4000u;
                             }
                         }

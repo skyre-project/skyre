@@ -2,6 +2,7 @@
 // Layout: types/TESRace.h
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "types/BSLightingShaderProperty.h"
 #include "types/TESRace__FaceRelatedData.h"
 #include "types/BGSKeywordForm.h"
 #include "types/NiRefObject.h"
@@ -89,16 +90,6 @@ static_assert(sizeof(Struct_1401c50d0_copy40_d) == 0x8, "Struct_1401c50d0_copy40
 }
 
 namespace {
-// Struct_1403e5930_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e5930_slot {
-    unsigned char _pad_0[0x238];
-    unsigned char rootBehaviorGraphNames[0x10];         // 238  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRace)
-    unsigned char behaviorGraphProjectNames[0x8];          // 248  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRace)
-};
-static_assert(sizeof(Struct_1403e5930_slot) == 0x250, "Struct_1403e5930_slot layout");
-}
-
-namespace {
 // Struct_1403e6280_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e6280_out {
     unsigned char _pad_0[0x8];
@@ -117,15 +108,6 @@ struct Struct_1403e6280_rec {
     unsigned int turnSpeed;                 // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e6280_rec) == 0x54, "Struct_1403e6280_rec layout");
-}
-
-namespace {
-// Struct_1403e7bd0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403e7bd0_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403e7bd0_unk00) == 0x18, "Struct_1403e7bd0_unk00 layout");
 }
 
 namespace {
@@ -201,18 +183,6 @@ struct Struct_1403e7bd0_container {
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1403e7bd0_container) == 0x128, "Struct_1403e7bd0_container layout");
-}
-
-namespace {
-// Struct_1403e7bd0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403e7bd0_target {
-    Struct_1403e7bd0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    unsigned long long flags;  // 38  src: GUESS (low)
-    unsigned char _pad_40[0x38];
-    void* material;  // 78  src: GUESS (low) (field of BSLightingShaderProperty)
-};
-static_assert(sizeof(Struct_1403e7bd0_target) == 0x80, "Struct_1403e7bd0_target layout");
 }
 
 namespace {
@@ -580,14 +550,6 @@ struct Struct_1403e8380_recordArray {
 static_assert(sizeof(Struct_1403e8380_recordArray) == 0x18, "Struct_1403e8380_recordArray layout");
 }
 namespace {
-// Struct_1403e8380_recordTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e8380_recordTable {
-    unsigned char _pad_0[0x90];
-    void* tintingTemplate;  // 90  src: GUESS (low) (field of TESRace__FaceRelatedData)
-};
-static_assert(sizeof(Struct_1403e8380_recordTable) == 0x98, "Struct_1403e8380_recordTable layout");
-}
-namespace {
 // Struct_1403e89d0_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e89d0_mgr {
     unsigned char _pad_0[0x760];
@@ -912,14 +874,6 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 namespace {
-// Struct_1403e7d10_animData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e7d10_animData {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of BSFaceGenAnimationData)
-};
-static_assert(sizeof(Struct_1403e7d10_animData) == 0xC, "Struct_1403e7d10_animData layout");
-}
-namespace {
 // Struct_1403e7d10_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e7d10_unk00 {
     unsigned char _pad_0[0x160];
@@ -1087,17 +1041,6 @@ struct Struct_1403e9510_record {
     unsigned int tailDword;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e9510_record) == 0x2C, "Struct_1403e9510_record layout");
-}
-namespace {
-// Struct_1403e9510_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403e9510_self {
-    unsigned char _pad_0[0x448];
-    long long recordsBase;  // 448  src: GUESS (low)
-    unsigned char _pad_450[0x8];
-    unsigned int overrideCount;  // 458  src: GUESS (medium)
-    unsigned char _pad_45C[0x4];
-};
-static_assert(sizeof(Struct_1403e9510_self) == 0x460, "Struct_1403e9510_self layout");
 }
 #pragma optimize("t", on)
 namespace {
@@ -1602,7 +1545,7 @@ void TESRace::InitItemImpl() {
         SplitPathAtLastSeparator(res, modelDir.buf, modelPath.buf);
         SplitPathExtension(modelPath.ptr ? modelPath.ptr : str_Empty_19, &modelStem, &modelExt);
 
-        Struct_1403e5930_slot* slot = (Struct_1403e5930_slot*)&((Struct_1403e5930_this_el*)this)[(size_t)k];
+        TESRace* slot = (TESRace*)&((Struct_1403e5930_this_el*)this)[(size_t)k];
         {
             FixedStrTemp tmp1(modelStem.ptr ? modelStem.ptr : str_Empty_19);
             BSFixedString_MoveAssign((char*)&slot->behaviorGraphProjectNames, (char*)&tmp1);
@@ -1659,7 +1602,7 @@ bool TESRace::GetMovementTypeDataForMovementType(BGSMovementType* rec /* src: GU
                     unsigned* dstWord = (unsigned*)&dst->speeds;  // src: GUESS (low)
                     long long wordCount = 5;  // src: GUESS (low)
                     do {
-                        dstWord[-1] = *(unsigned*)&((Struct_1403e6280_dstWord*)((char*)dstWord + delta))[-1].runSpeed;
+                        dstWord[-1] = *&((Struct_1403e6280_dstWord*)((char*)dstWord + delta))[-1].runSpeed;
                         *dstWord = *(unsigned*)((char*)dstWord + delta);
                         dstWord += 2;
                         --wordCount;
@@ -1678,7 +1621,7 @@ bool TESRace::GetMovementTypeDataForMovementType(BGSMovementType* rec /* src: GU
             unsigned* dstWord = (unsigned*)&dst->speeds;  // src: GUESS (low)
             long long wordCount = 5;  // src: GUESS (low)
             do {
-                dstWord[-1] = *(unsigned*)&((Struct_1403e6280_dstWord*)((char*)dstWord + delta))[-1].runSpeed;
+                dstWord[-1] = *&((Struct_1403e6280_dstWord*)((char*)dstWord + delta))[-1].runSpeed;
                 *dstWord = *(unsigned*)((char*)dstWord + delta);
                 dstWord += 2;
                 --wordCount;
@@ -1826,9 +1769,9 @@ void TESRace::StripFacegenTextures(void* node /* src: GUESS (medium) */) {
         }
     } else if ((*(void* (**)(void*))(*(char**)node + 0x38))(node)) {
         // vfunc+0x38 is called twice in the original; both calls are kept as-is
-        Struct_1403e7bd0_target* target = (Struct_1403e7bd0_target*)*(char**)((char*)(*(void* (**)(void*))(*(char**)node + 0x38))(node) + 0x128);  // src: GUESS (low)
+        BSLightingShaderProperty* target = (BSLightingShaderProperty*)*(char**)((char*)(*(void* (**)(void*))(*(char**)node + 0x38))(node) + 0x128);  // src: GUESS (low)
         if (target) {
-            if ((*(void* (**)(void*))(target->vtbl)->unk10)(target) == BSLightingShaderProperty_ms_RTTI) {
+            if ((*(void* (**)(void*))&((*(BSLightingShaderProperty **)target))->name)(target) == BSLightingShaderProperty_ms_RTTI) {
                 unsigned long long flags = target->flags;  // src: GUESS (medium)
                 if ((flags & 0x200000) != 0 || (flags & 0x400) != 0) {
                     char* owner = (char*)target->material;  // src: GUESS (low)
@@ -1958,7 +1901,7 @@ unsigned short* TESRace::GetTintingTemplateEntryByID(unsigned short recordId /* 
     do {
         if (tableIndex >= 2)
             break;
-        Struct_1403e8380_recordTable* recordTable = (Struct_1403e8380_recordTable*)this->faceRelatedData[tableIndex];  // src: GUESS (medium) (table owner at this+0x4a8[i])
+        TESRace__FaceRelatedData* recordTable = (TESRace__FaceRelatedData*)this->faceRelatedData[tableIndex];  // src: GUESS (medium) (table owner at this+0x4a8[i])
         if (recordTable && recordTable->tintingTemplate) {
             unsigned recordIndex = 0;  // src: GUESS (high) (loop counter over the record array)
             while (!record) {
@@ -2089,7 +2032,7 @@ unsigned int TESRace::CreateHead(void* nodeOut__p, TESNPC* npc /* src: GUESS (lo
     AutoMemContext tagGuard(MC_FG_SYSTEM);
 
     BSFaceGenAnimationData* animDataMem = (BSFaceGenAnimationData*)MMAlloc(0x230);  // src: GUESS (low)
-    Struct_1403e7d10_animData* animData = (Struct_1403e7d10_animData*)(animDataMem ? animDataMem->Construct() : nullptr);  // src: GUESS (medium)
+    BSFaceGenAnimationData* animData = (BSFaceGenAnimationData*)(animDataMem ? animDataMem->Construct() : nullptr);  // src: GUESS (medium)
 
     BSFaceGenNiNode* nodeMem = (BSFaceGenNiNode*)MMAlloc(0x168);  // src: GUESS (low)
     BSFaceGenNiNode* node = (nodeMem ? nodeMem->Construct() : nullptr);  // src: GUESS (medium)
@@ -2252,15 +2195,15 @@ void TESRace::SetFaceDetailsTextureSet(int slotIndex /* src: GUESS (medium) */, 
 // Scan 0x38-byte records for qword key a2; on match copy 0x28 bytes + tail dword to a3, return 1.
 unsigned char TESRace::GetMovementTypeSpeedOverrides(__int64 key /* src: GUESS (medium) */, void* dst__p) {
     SKD_FN(1403e9510);
-    Struct_1403e9510_self* self /* src: GUESS (medium) */ = (Struct_1403e9510_self*)this;
+    TESRace* self /* src: GUESS (medium) */ = this;
     Struct_1403e9510_dst* dst /* src: GUESS (medium) */ = (Struct_1403e9510_dst*)dst__p;
     unsigned char matched = 0;  // src: GUESS (high)
     unsigned int index = 0;  // src: GUESS (high)
-    for (; index < self->overrideCount; ++index) {
+    for (; index < self->speedOverrides.numUnkHashes2; ++index) {
         if (matched)
             break;
         __int64 recordOffset = 0x38LL * index;  // src: GUESS (medium)
-        __int64 recordsBase = self->recordsBase;  // src: GUESS (medium)
+        __int64 recordsBase = (long long)self->speedOverrides.unkHashes;  // src: GUESS (medium)
         if (*(__int64*)(recordOffset + recordsBase) == key) {
             __int64 copyCount = 5;  // src: GUESS (medium)
             Struct_1403e9510_record* record = (Struct_1403e9510_record*)(recordOffset + recordsBase + 8);  // src: GUESS (medium)
@@ -2291,7 +2234,7 @@ bool TESRace::GetPlayable() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long TESRace::GetModelLength(int modelIndex /* src: GUESS (medium) */) {
     SKD_FN(1403e35f0);
-    TESRace* racePtr = (TESRace*)this;
+    TESRace* racePtr = this;
     s64 idx = modelIndex;
     Struct_1403e35f0_v3* modelSlot = (Struct_1403e35f0_v3*)((char*)racePtr + 8 * (idx * 5 + 0x13));
     if (!(unsigned)((long long (*)(void* self))BSFixedString_length)(&modelSlot->modelPath))
@@ -2374,6 +2317,6 @@ __int64 TESRace::RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, 
 // sub_1403e8300: checks if any of bits 1..6 in byte at +0x428 are set
 bool TESRace::QCanUseMeleeWeapons() {
     SKD_FN(1403e8300);
-    TESRace* racePtr = (TESRace*)this;
+    TESRace* racePtr = this;
     return (static_cast<uint8_t>(racePtr->validEquipTypes) & 0x7Eu) > 0;
 }

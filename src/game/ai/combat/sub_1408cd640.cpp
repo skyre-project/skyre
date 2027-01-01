@@ -21,18 +21,6 @@ static_assert(sizeof(Struct_1408cd640_owner) == 0x105, "Struct_1408cd640_owner l
 // Opaque_1408cd640_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408cd640_ctx;
 
-namespace {
-// Struct_1408cd640_heldRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408cd640_heldRef {
-    void* unk00;                        // 00
-    long unk08;                         // 08
-    unsigned char _pad_C[0xF8];
-    unsigned char unk104;  // 104
-    unsigned char _pad_105[0x3];
-};
-static_assert(sizeof(Struct_1408cd640_heldRef) == 0x108, "Struct_1408cd640_heldRef layout");
-}
-
 extern "C" char DAT_14195b1b0[];
 struct CombatPathBuilderStandard;
 extern "C" char DAT_141964610[];
@@ -49,8 +37,8 @@ extern "C" CombatPathBuilderT* sub_1408cd640(PathingRequest* owner /* src: GUESS
     PathingRequest* ownerRef1 = 0;  // src: GUESS (low) second owner ref taken
     PathingRequest* ownerRef2 = 0;  // src: GUESS (low) first owner ref taken (Open path)
     PathingRequest* ownerRef3 = 0;  // src: GUESS (low) second owner ref taken (Open path)
-    Struct_1408cd640_heldRef* heldRef;  // src: GUESS (medium) ref being released
-    Struct_1408cd640_heldRef* lastRef;  // src: GUESS (medium) ref being released
+    PathingRequest* heldRef;  // src: GUESS (medium) ref being released
+    PathingRequest* lastRef;  // src: GUESS (medium) ref being released
 
     // Flag bit 0x104&1 selects the Standard builder (0x1A0) over the Open builder (0xD8).
     if (((((Struct_1408cd640_owner*)owner)->flags) & 1) != 0) {
@@ -71,7 +59,7 @@ extern "C" CombatPathBuilderT* sub_1408cd640(PathingRequest* owner /* src: GUESS
         // Drop the refs taken above; the last release destroys the object via its vtable.
         if ((pendingReleases & 2) != 0) {
             pendingReleases &= ~2;
-            heldRef = (Struct_1408cd640_heldRef*)ownerRef1;
+            heldRef = ownerRef1;
             if (ownerRef1) {
                 if (_InterlockedExchangeAdd((volatile long*)&ownerRef1->_refCount, -1) == 1)
                     ((PolymorphicObject*)heldRef)->DeletingDtor(1);
@@ -79,7 +67,7 @@ extern "C" CombatPathBuilderT* sub_1408cd640(PathingRequest* owner /* src: GUESS
         }
         if ((pendingReleases & 1) != 0 && ownerRef0 &&
             _InterlockedExchangeAdd(&*(long*)&ownerRef0->_refCount, -1) == 1) {
-            lastRef = (Struct_1408cd640_heldRef*)ownerRef0;
+            lastRef = ownerRef0;
             ((PolymorphicObject*)lastRef)->DeletingDtor(1);
         }
     } else {
@@ -98,7 +86,7 @@ extern "C" CombatPathBuilderT* sub_1408cd640(PathingRequest* owner /* src: GUESS
         }
         if ((pendingReleases & 8) != 0) {
             pendingReleases &= ~8;
-            heldRef = (Struct_1408cd640_heldRef*)ownerRef3;
+            heldRef = ownerRef3;
             if (ownerRef3) {
                 if (_InterlockedExchangeAdd((volatile long*)&ownerRef3->_refCount, -1) == 1)
                     ((PolymorphicObject*)heldRef)->DeletingDtor(1);
@@ -106,7 +94,7 @@ extern "C" CombatPathBuilderT* sub_1408cd640(PathingRequest* owner /* src: GUESS
         }
         if ((pendingReleases & 4) != 0 && ownerRef2 &&
             _InterlockedExchangeAdd(&*(long*)&ownerRef2->_refCount, -1) == 1) {
-            lastRef = (Struct_1408cd640_heldRef*)ownerRef2;
+            lastRef = ownerRef2;
             ((PolymorphicObject*)lastRef)->DeletingDtor(1);
         }
     }

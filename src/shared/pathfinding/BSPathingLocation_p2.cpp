@@ -2,6 +2,7 @@
 // Layout: types/BSPathingLocation.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathingLocation.cpp.
 #include "types/BSPathingLocation.h"
+#include "types/BSPathingCell.h"
 #include "types/BSPathingCellManager.h"
 #include "types/Struct_1411b6bf0.h"
 #include "mem_tag_ref_rwlock_spin_guards.h"
@@ -67,14 +68,6 @@ struct Struct_1411b66b0_src {
 static_assert(sizeof(Struct_1411b66b0_src) == 0x20, "Struct_1411b66b0_src layout");
 }
 extern "C" void* BSNavmesh_QNavmeshInfo(BSNavmesh* p);
-namespace {
-// Struct_1411b6760_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b6760_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411b6760_newRef) == 0xC, "Struct_1411b6760_newRef layout");
-}
 namespace {
 // Struct_1411b6760_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6760_oldRef {
@@ -226,11 +219,11 @@ char* BSPathingLocation::ctor_b6760(Struct_1412418c0* arLoc /* name src: FO4_PDB
     dst->flags = 1;
     if (obj) {
         // Swap the refcounted pointer at dst+0x20 with obj+0x38, adjusting refcounts.
-        Struct_1411b6760_newRef* newRef = (Struct_1411b6760_newRef*)obj->cell;  // src: GUESS (medium)
+        BSPathingCell* newRef = (BSPathingCell*)obj->cell;  // src: GUESS (medium)
         Struct_1411b6760_oldRef* oldRef = (Struct_1411b6760_oldRef*)dst->ref;  // src: GUESS (medium)
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)&newRef->refCount);
+                _InterlockedIncrement((volatile long*)&newRef->_refCount);
             dst->ref = newRef;
             if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);

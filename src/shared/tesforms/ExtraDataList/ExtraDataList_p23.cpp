@@ -2,6 +2,7 @@
 // Layout: types/ExtraDataList.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "types/BSOcclusionShape.h"
+#include "types/ExtraOcclusionShape.h"
 #include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
 #include "types/BSExtraData.h"
@@ -39,14 +40,6 @@ struct Struct_14015d650_missingRefIDs {
     unsigned char _pad_0[0x20];
     unsigned int enableParentId;                 // 20  src: GUESS (medium)
     unsigned int attachRefId;                 // 24  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14015d650_14015d650: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14015d650_14015d650 {
-    unsigned char _pad_0[0x10];
-    void* occlusionShape;  // 10  src: GUESS (low)
 };
 }
 
@@ -115,9 +108,6 @@ struct Opaque_14017f3f0_arg;
 
 // Opaque_14015d650_a: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14015d650_a;
-
-// Opaque_14015d650_asRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14015d650_asRef;
 
 // Opaque_14015d650_v: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14015d650_v;
@@ -278,8 +268,8 @@ void ExtraDataList::InitItem(TESForm* ref) {
             if (ref != 0) {
                 char* x = (char*)ref->AsReference2();
                 if (x != 0) {
-                    Opaque_14015d650_asRef* asRef = 0;
-                    if (*(char*)&((Struct_VATS_target*)x)->unk1A == '>') asRef = (Opaque_14015d650_asRef*)x;
+                    TESObjectREFR* asRef = 0;
+                    if (*(char*)&((Struct_VATS_target*)x)->unk1A == '>') asRef = (TESObjectREFR*)x;
                     if (asRef != 0)
                         removeIt = TESObjectREFR_GetEditorDead(x) == 0;
                 }
@@ -608,7 +598,7 @@ void ExtraDataList::InitItem(TESForm* ref) {
                         BSPointerHandleManagerInterface_GetSmartPointer((char*)&((Struct_14015d650_unk10_el*)(*(char**)&n->unk10[0]))[(long long)i], (long long*)&link);
                         BSExtraData* y = (BSExtraData*)BaseExtraList_GetExtraByType(link->extraList, 0x6d);
                         Opaque_14015d650_v* v = 0;
-                        if (y != 0) v = (Opaque_14015d650_v*)*(void**)&((Struct_14015d650_14015d650*)y)->occlusionShape;
+                        if (y != 0) v = (Opaque_14015d650_v*)*(void**)&((ExtraOcclusionShape*)y)->shape;
                         FLD<void*>(o, k) = v;
                         if (link != 0)
                             DropRefObj((char*)link);

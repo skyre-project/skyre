@@ -33,24 +33,6 @@ struct Struct_140194d80_scanQueues_q {
 static_assert(sizeof(Struct_140194d80_scanQueues_q) == 0x14, "Struct_140194d80_scanQueues_q layout");
 }
 
-namespace {
-// Struct_140194e00_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140194e00_r {
-    unsigned char _pad_0[0xC];
-    int state;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140194e00_r) == 0x10, "Struct_140194e00_r layout");
-}
-
-namespace {
-// Struct_140194e00_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140194e00_res {
-    unsigned char _pad_0[0xC];
-    int taskState;                          // 0C  src: GUESS (low) (field of IOTask)
-    unsigned int priority;                 // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140194e00_res) == 0x14, "Struct_140194e00_res layout");
-}
 struct IOManager;
 extern "C" char DAT_1417ef510[];
 extern "C" unsigned int DAT_14369a278;
@@ -68,9 +50,9 @@ static __forceinline void recUnlock(unsigned long* p) {
     if (p != 0 && *p == GetCurrentThreadId()) {
         if (((clib::BSSpinLock*)p)->lockCount == 1) {
             *p = 0;
-            _InterlockedCompareExchange((long*)((unsigned*)p + 1), 0, 1);
+            _InterlockedCompareExchange((long*)(p + 1), 0, 1);
         } else {
-            _InterlockedExchangeAdd((long*)((unsigned*)p + 1), -1);
+            _InterlockedExchangeAdd((long*)(p + 1), -1);
         }
     }
 }
@@ -90,7 +72,7 @@ static __forceinline char scanQueues(long long* q, long long** pres) {
                 break;
             }
             ++i;
-        } while ((unsigned)i < (unsigned)((Struct_140194d80_scanQueues_q*)q)->unk10);
+        } while ((unsigned)i < ((Struct_140194d80_scanQueues_q*)q)->unk10);
     }
     return found;
 }
@@ -130,7 +112,7 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
         sub_140fc27d0((long long)this);
         _InterlockedExchangeAdd((long*)&this->runningCount, 1);
 
-        Struct_140194e00_res* res = 0;
+        IOTask* res = 0;
         long long* q = (long long*)this->taskQueue;
         bool wait = false;
         if ((int)((Struct_140194e00_a0_2*)q)->count == 0) {
@@ -143,12 +125,12 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
                 do {
                     if ((char)this->exit != 0) break;
                     WaitForSingleObject(this->semaphoreHandle, 0xffffffff);
-                    Struct_140194e00_r* r = (Struct_140194e00_r*)res;
+                    IOTask* r = res;
                     int st = res->taskState;
                     if (st != 6) {
                         bool took = (_InterlockedCompareExchange((long*)&res->taskState, 3, st) == st);
                         if (took) {
-                            char c = ((IOTask*)res)->Process();
+                            char c = res->Process();
                             if (c != 0) {
                                 _InterlockedExchangeAdd((long*)((long long*)r + 1), 1);
                                 long long* g = *(long long**)&pIOManager->postProcessQueue;
@@ -164,7 +146,7 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
                                 if ((int)prev == 1)
                                     ((PolymorphicObject*)res)->DeletingDtor(1);
                             }
-                            _InterlockedCompareExchange((long*)&r->state, 5, 3);
+                            _InterlockedCompareExchange((long*)&r->taskState, 5, 3);
                         }
                     }
                     q = (long long*)this->taskQueue;

@@ -140,7 +140,7 @@ struct NiBSplineInterpolator : public NiInterpolator {
     float startTime;                          // 18  // src: FNV_XBOX_PDB
     float endTime;                            // 1C  // src: FNV_XBOX_PDB
     void* splineData;                         // 20  // src: GUESS (confidence: high) (passed as the NiBSplineData to the value evaluation in Update)
-    void* basisData;                          // 28  // src: GUESS (confidence: high) (passed to GetValueDegree3, which builds the degree 3 basis from it)
+    NiBSplineBasisData* basisData;            // 28  // src: GUESS (confidence: high) (passed to GetValueDegree3, which builds the degree 3 basis from it)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char Update(NiStream* kStream /* name src: FO4_PDB */); // sub_140f97620

@@ -2,6 +2,7 @@
 // Layout: types/SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor.h
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
 #include "types/SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor.h"
 #include <windows.h>
 #include <intrin.h>
@@ -38,15 +39,6 @@ struct Struct_140a093c0_holder {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a093c0_holder) == 0x10, "Struct_140a093c0_holder layout");
-}
-
-namespace {
-// Struct_140a014e0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a014e0_record {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140a014e0_record) == 0x18, "Struct_140a014e0_record layout");
 }
 
 // Opaque_140a01410_src: an object the code only passes on; src: SHAPE (class not known)
@@ -117,7 +109,7 @@ char SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::MatchEventForHandle(SaveS
     char found = ((SkyrimScript__DelayFunctor*)this)->Save(query);  // src: GUESS (medium) first check result
     if (found) {
         unsigned key = 0;  // src: GUESS (medium) value read from record +0x14
-        Struct_140a014e0_record* record = 0;  // src: GUESS (high) out-param of BSPointerHandle::get
+        Actor* record = 0;  // src: GUESS (high) out-param of BSPointerHandle::get
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->actorToMoveHandle, (char**)&record);
         RecRef recGuard(((char*)record));  // src: GUESS (high) RAII refcount release
         if (record)

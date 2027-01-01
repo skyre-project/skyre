@@ -1,18 +1,12 @@
 // HUDMeter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HUDMeter.h
 #include "types/GFxMovieView.h"
+#include "types/_nested.h"
 #include "types/HUDMeter.h"
 #include "types/HUDObject.h"
 #include <string.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140937ba0_root: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140937ba0_root {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-};
-}
 extern "C" char DAT_1419767e8[];
 struct BSStringPool__Entry;
 extern "C" long RefCountImpl_AddRef(void*);  // 140cf31e0
@@ -48,7 +42,7 @@ HUDMeter* HUDMeter::Construct(void** sourceSlot /* src: GUESS (medium) */) {
     SKD_FN(140937ba0);
     this->view = 0;
     *(void**)&this->root = 0;
-    ((Struct_140937ba0_root*)(&this->root))->unk08 = 0;
+    (&this->root)->type = 0;
     (*(void**)this) = HUDMeter_vftable;
     *(void**)&this->setPctName = 0;
     *(void**)&this->setBlinkingName = 0;

@@ -9,17 +9,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14105e7b0_holder10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14105e7b0_holder10 {
-    void* buffer;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14105e7b0_holder10) == 0x18, "Struct_14105e7b0_holder10 layout");
-}
-
 // Opaque_141060190_refA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141060190_refA;
 
@@ -119,17 +108,17 @@ bhkRagdollPenetrationUtil* bhkRagdollPenetrationUtil::Construct() {
     SKD_FN(14105e7b0);
     this->_refCount = 0;
     *(char**)this = vtbl_141a7ebe8;
-    Struct_14105e7b0_holder10* holder10 = (Struct_14105e7b0_holder10*)&this->activeSystems;  // src: GUESS (medium) first holder, at +0x10
+    clib::BSTArray<void>* holder10 = &this->activeSystems;  // src: GUESS (medium) first holder, at +0x10
     BSTArrayHeapAllocator_ctor((char*)holder10);
-    BSTArrayBase_ctor((char*)&holder10->count);
+    BSTArrayBase_ctor((char*)&holder10->size);
     this->detectionTimerStartTime = 0;
     this->detectionTimerTargetTime = 0;
     this->initAttempts = 0;
     this->attemptToInitializeNextUpdate = 0;
     AutoMemContext tag(MC_HAVOK_CONTROLLER);
-    if (holder10->buffer) {
+    if (holder10->data) {
         BSTArrayHeapAllocator_Deallocate((void**)holder10);
-        holder10->count = 0;
+        holder10->size = 0;
     }
     this->detectionTimerTargetTime = 0;
     return this;  // src: GUESS (low)

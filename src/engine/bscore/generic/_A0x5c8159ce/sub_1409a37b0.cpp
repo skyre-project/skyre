@@ -7,17 +7,6 @@
 #include "skd.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1409a37b0_arrHdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409a37b0_arrHdr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409a37b0_arrHdr) == 0x18, "Struct_1409a37b0_arrHdr layout");
-}
-
 struct IAllocatorFunctor;
 
 extern "C" char DAT_1417e16e8[];
@@ -44,11 +33,11 @@ extern "C" BSEventNotifyControl sub_1409a37b0(FavoriteItemHandler* self /* src: 
             --*(int*)&self->recentItems.size;
         }
     }
-    Struct_1409a37b0_arrHdr* arrHdr = (Struct_1409a37b0_arrHdr*)&self->recentItems;  // src: GUESS (low)
+    clib::BSTArray<void>* arrHdr = &self->recentItems;  // src: GUESS (low)
     AllocFunctor allocFn;  // src: GUESS (low)
     allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFn.arr = (char*)arrHdr;
-    unsigned newIdx = BSTArrayBase_AddUninitialized(&arrHdr->count, &allocFn, arrHdr->capacity, 8);  // src: GUESS (low)
+    unsigned newIdx = BSTArrayBase_AddUninitialized(&arrHdr->size, &allocFn, arrHdr->capacity, 8);  // src: GUESS (low)
     if (newIdx != 0xFFFFFFFFu)
         *(long long*)(*(char**)arrHdr + 8 * (long long)newIdx) = (long long)item->shout;
     return BSEventNotifyControl::kContinue;

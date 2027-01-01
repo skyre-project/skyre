@@ -47,14 +47,6 @@ struct Holder {
     }
 };
 }
-namespace {
-// Struct_1411b81a0_fromPos: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411b81a0_fromPos {
-    unsigned char _pad_0[0x20];
-    unsigned char pathingCell[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411b81a0_fromPos) == 0x28, "Struct_1411b81a0_fromPos layout");
-}
 extern "C" void* DAT_1431eccb8;
 typedef long long (*sub_1411b81a0_fn)(void*, void*, void*, void*, void*, float);
 namespace {
@@ -170,7 +162,7 @@ __forceinline uint64_t Resolve(Struct_1411b84b0_Resolve_e* e /* src: GUESS (medi
 // owner validates, output the id and return true.
 char BSPathingLocation::GetNavMeshAndTriangle_1411b6f20(void* ctx__p, unsigned short* outId /* src: GUESS (high) */) {
     SKD_FN(1411b6f20);
-    BSPathingLocation* self = (BSPathingLocation*)this;
+    BSPathingLocation* self = this;
     Opaque_1411b6f20_ctx* ctx /* src: GUESS (low) */ = (Opaque_1411b6f20_ctx*)ctx__p;
     if (self->navMesh && self->triangle != 0xffff) {
         if (BSNavmeshInfo_GetNavMesh(self->navMesh, ctx)) {
@@ -210,7 +202,7 @@ long long BSPathingLocation::IsCloseTo(BSPathingLocation* aOtherLoc /* name src:
     SKD_FN(1411b81a0);
     BSPathingLocation* fromPos /* src: GUESS (medium) */ = this;
     BSPathingCellManager* obj = (BSPathingCellManager*)BSPathingCellManager_pInstance;  // src: GUESS (high) global agent object
-    return ((sub_1411b81a0_fn)(*(const BSPathingCellManager_vtbl**)obj)->IsCloseTo)(obj, fromPos, ((Struct_1411b81a0_fromPos*)fromPos)->pathingCell, aOtherLoc, ((Struct_1411b81a0_fromPos*)aOtherLoc)->pathingCell, afTolerance);  // class: RECORDED (receiver seen in the original game)
+    return ((sub_1411b81a0_fn)(*(const BSPathingCellManager_vtbl**)obj)->IsCloseTo)(obj, fromPos, (unsigned char*)&fromPos->pathingCell, aOtherLoc, (unsigned char*)&aOtherLoc->pathingCell, afTolerance);  // class: RECORDED (receiver seen in the original game)
 }
 
 // sub_1411b84b0  name: BSPathingLocation::AreAllMeshesReachable  // src: FO4_PDB (order: between 1411b83e0 and 1411b8c70; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 993, here 898)

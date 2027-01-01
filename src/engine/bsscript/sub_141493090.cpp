@@ -16,18 +16,6 @@ struct Struct_141493090_entryData_el {
 };
 }
 
-namespace {
-// Struct_141493090_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141493090_node {
-    unsigned char _pad_0[0x10];
-    void* next;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    unsigned int nextHeader;  // 20  src: GUESS (low)
-    unsigned char _pad_24[0xC];
-    void* unk30;  // 30
-};
-static_assert(sizeof(Struct_141493090_node) == 0x38, "Struct_141493090_node layout");
-}
 extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 
 extern "C" unsigned sub_141493090(BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */, const char** name /* src: GUESS (medium) */) {
@@ -64,13 +52,13 @@ extern "C" unsigned sub_141493090(BSScript__ObjectTypeInfo* node /* src: GUESS (
             }
             if (matchEntry) {
                 int entriesBefore = 0;  // src: GUESS (medium)
-                Struct_141493090_node* nextNode = (Struct_141493090_node*)(*(uint64_t*)&node->parentTypeInfo);  // src: GUESS (medium)
+                BSScript__ObjectTypeInfo* nextNode = (BSScript__ObjectTypeInfo*)(*(uint64_t*)&node->parentTypeInfo);  // src: GUESS (medium)
                 long long localIndex = ((char*)matchEntry - (char*)&((unsigned long long*)(*(uint64_t*)&node->data))[(node->linkedValid >> 2) & 0x3F]) >> 4;  // src: GUESS (medium)
                 while (nextNode) {
-                    unsigned nextHeader = nextNode->nextHeader;  // src: GUESS (medium)
+                    unsigned nextHeader = nextNode->linkedValid;  // src: GUESS (medium)
                     if ((nextHeader & 3) != 3)
                         break;
-                    nextNode = (Struct_141493090_node*)nextNode->next;
+                    nextNode = (BSScript__ObjectTypeInfo*)nextNode->parentTypeInfo;
                     entriesBefore += (nextHeader >> 8) & 0x3FF;
                 }
                 result = entriesBefore + localIndex;

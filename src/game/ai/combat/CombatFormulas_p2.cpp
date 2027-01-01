@@ -26,15 +26,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14041edd0_owner: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14041edd0_owner {
-    unsigned char _pad_0[0x158];
-    long long race;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14041edd0_owner) == 0x160, "Struct_14041edd0_owner layout");
-}
-
 extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void*, char*, TESAmmo*);  // 14041ec50
 extern "C" char* Actor_GetCombatStyle(void*);  // 1406c8000
 extern "C" int TESObjectWEAP_GetCombatWeaponType(TESObjectWEAP*);  // 14028c260
@@ -50,13 +41,13 @@ float CombatFormulas::CalcCombatWeaponDPS(TESObjectREFR* self_14041edd0, TESObje
     TESObjectREFR* self = self_14041edd0;
     if (actorState != 0 && ((*(unsigned char*)&actorState->weaponData.flags2 >> 6) & 1) != 0) return 0.0f;
     float magnitude;  // src: GUESS (medium)
-    Struct_14041edd0_owner* owner;  // src: GUESS (medium)
+    TESNPC* owner;  // src: GUESS (medium)
     if ((char)self->formType == '+') {
         magnitude = CombatFormulas_CalcWeaponDamagePerSecond((long long*)self + 0x1d, (char*)actorState, extraForm);  // src: GUESS (low)
-        owner = (Struct_14041edd0_owner*)(long long*)self;
+        owner = (TESNPC*)(long long*)self;
         if (dataBlock == 0) dataBlock = (TESCombatStyle*)(char*)((TESNPC*)self)->GetCombatStyle();  // class: GUESS (confidence: medium) (read, not recorded)
     } else {
-        owner = (Struct_14041edd0_owner*)(long long*)self->data.objectReference;
+        owner = (TESNPC*)(long long*)self->data.objectReference;
         magnitude = CombatFormulas_CalcWeaponDamagePerSecond((long long*)self + 0x17, (char*)actorState, extraForm);  // src: GUESS (low)
         if (dataBlock == 0) dataBlock = (TESCombatStyle*)Actor_GetCombatStyle(self);
     }

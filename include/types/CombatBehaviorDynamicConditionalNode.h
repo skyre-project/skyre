@@ -7,6 +7,7 @@
 #include "skd.h"
 #include "types/_nested.h"
 
+struct CombatBehaviorThread;
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatBehaviorTreeNodeObjectBase;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
@@ -21,7 +22,7 @@ struct CombatBehaviorDynamicConditionalNode {
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_140870e40
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* childThread;                       // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorDynamicConditionalNode::pChildThread)
+    CombatBehaviorThread* childThread;       // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorDynamicConditionalNode::pChildThread)  // type src: FO4_PDB
     clib::AITimer updateTimer;                // 08  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorDynamicConditionalNode::UpdateTimer (loaded as a timer and restarted in Update)
 };
 static_assert(offsetof(CombatBehaviorDynamicConditionalNode, updateTimer) == 0x08, "CombatBehaviorDynamicConditionalNode layout");

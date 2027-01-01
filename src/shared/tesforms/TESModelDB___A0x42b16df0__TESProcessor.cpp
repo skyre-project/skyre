@@ -1,6 +1,7 @@
 // TESModelDB___A0x42b16df0__TESProcessor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESModelDB___A0x42b16df0__TESProcessor.h
 #include "types/NiAVObjectPalette.h"
+#include "types/NiControllerManager.h"
 #include "types/NiObject.h"
 #include "types/TESModelDB___A0x42b16df0__TESProcessor.h"
 #include "types/NiAVObject.h"
@@ -23,15 +24,6 @@ struct NiAVObject;
 struct NiObjectNET;
 struct NiRefObject;
 struct NiUpdateData;
-
-namespace {
-// Struct_1401d18c0_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401d18c0_candidate {
-    unsigned char _pad_0[0xC0];
-    char* objectPalette;  // C0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401d18c0_candidate) == 0xC8, "Struct_1401d18c0_candidate layout");
-}
 
 namespace {
 // Struct_1401d18c0_chainHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -90,10 +82,10 @@ long long TESModelDB___A0x42b16df0__TESProcessor::Update3DNode(unsigned int* ctx
             L6:
                 inChain = 0;
             }
-            Struct_1401d18c0_candidate* candidate = 0;  // src: GUESS (medium)
-            if (inChain) candidate = (Struct_1401d18c0_candidate*)owner;
+            NiControllerManager* candidate = 0;  // src: GUESS (medium)
+            if (inChain) candidate = (NiControllerManager*)owner;
             if (candidate) {
-                char* subObj = candidate->objectPalette;  // src: GUESS (medium)
+                char* subObj = (char *)candidate->objectPalette;  // src: GUESS (medium)
                 if (subObj) {
                     Struct_1401d18c0_slotField* slotField = (Struct_1401d18c0_slotField*)&((NiObjectNET*)(*pNode))->name.data;  // src: GUESS (medium)
                     if (slotField->name)

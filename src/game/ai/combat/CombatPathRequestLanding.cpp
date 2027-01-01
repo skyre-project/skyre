@@ -1,6 +1,7 @@
 // CombatPathRequestLanding: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathRequestLanding.h
 #include "types/CombatPathRequestLanding.h"
+#include "types/CombatPathingRequest.h"
 #include "types/TESObjectREFR.h"
 #include "polymorphic_object.h"
 #include "types/CombatPathT.h"
@@ -24,14 +25,6 @@ static_assert(sizeof(Struct_1408db0f0_request_unk00) == 0x120, "Struct_1408db0f0
 namespace {
 // Struct_1408db0f0_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatPathRequestLanding at the same offsets
-struct Struct_1408db0f0_request {
-    Struct_1408db0f0_request_unk00* combatPath;  // 00  src: GUESS (medium)
-    unsigned int landingRefHandle;                     // 08
-    float heading;                            // 0C
-    unsigned int landingType;                     // 10
-    float searchRadius;                            // 14
-};
-static_assert(sizeof(Struct_1408db0f0_request) == 0x18, "Struct_1408db0f0_request layout");
 }
 namespace {
 // Struct_1408db0f0_object: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -49,19 +42,6 @@ struct Struct_1408db0f0_object {
     unsigned char _pad_141[0x7];
 };
 static_assert(sizeof(Struct_1408db0f0_object) == 0x148, "Struct_1408db0f0_object layout");
-}
-namespace {
-// Struct_1408db0f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408db0f0_owner {
-    unsigned char _pad_0[0x48];
-    float distance;  // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x8];
-    unsigned int unk54;  // 54
-    unsigned char _pad_58[0x2B];
-    unsigned char pathFlags;  // 83  src: GUESS (medium)
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_1408db0f0_owner) == 0x88, "Struct_1408db0f0_owner layout");
 }
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void* p, BGSLoadGameBuffer*);
 
@@ -93,14 +73,14 @@ char* CombatPathRequestLanding::Construct_1408db080(TESObjectREFR* ref /* src: G
 // +0x140 = (a->float14 != 0), +0x128 = a->dword8; owner word +0xBA |= 1. Leaf, from the retail asm.
 void CombatPathRequestLanding::SetupRequest(CombatPathT* source /* src: GUESS (low) */) {
     SKD_FN(1408db0f0);
-    Struct_1408db0f0_request* request /* src: GUESS (medium) */ = (Struct_1408db0f0_request*)this;
-    Struct_1408db0f0_owner* owner = (Struct_1408db0f0_owner*)request->combatPath;  // src: GUESS (high)
+    CombatPathRequestLanding* request /* src: GUESS (medium) */ = this;
+    CombatPathingRequest* owner = (CombatPathingRequest*)request->combatPath;  // src: GUESS (high)
     float distance = request->heading;  // src: GUESS (low)
-    owner->pathFlags &= 0xF7;
-    owner->pathFlags |= 4;
-    owner->distance = distance;
-    owner->unk54 = 0;
-    Struct_1408db0f0_object* object = (Struct_1408db0f0_object*)request->combatPath->unk118;  // src: GUESS (medium)
+    owner->goal.location.clientData &= 0xF7;
+    owner->goal.location.clientData |= 4;
+    owner->goal.targetPoint.x = distance;
+    owner->goal.targetAngleTolerance = 0.0f;
+    Struct_1408db0f0_object* object = (Struct_1408db0f0_object*)((Struct_1408db0f0_request_unk00 *)request->combatPath)->unk118;  // src: GUESS (medium)
     // temporary reference held while the object's path fields are written
     if (object)
         _InterlockedIncrement(&object->refCount);
@@ -109,7 +89,7 @@ void CombatPathRequestLanding::SetupRequest(CombatPathT* source /* src: GUESS (l
     object->searchRadius = *(uint32_t*)&request->searchRadius;
     object->hasSearchRadius = (0.0f != request->searchRadius) ? 1 : 0;
     object->landingRefHandle = request->landingRefHandle;
-    request->combatPath->unkBA |= 1;
+    ((Struct_1408db0f0_request_unk00 *)request->combatPath)->unkBA |= 1;
     if (_InterlockedExchangeAdd(&object->refCount, -1) == 1)
         ((PolymorphicObject*)object)->DeletingDtor(1);
 }
@@ -118,13 +98,13 @@ void CombatPathRequestLanding::SetupRequest(CombatPathT* source /* src: GUESS (l
 // sub_1408db240: calls sub_1408ddb60, conditionally sub_14017a940 (vtbl+8 >= 2), then three sub_140637e70 stores into a1[2..5].
 void CombatPathRequestLanding::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1408db240);
-    CombatPathRequestLanding* dst /* src: GUESS (medium) */ = (CombatPathRequestLanding*)this;
+    CombatPathRequestLanding* dst /* src: GUESS (medium) */ = this;
     // sub_1408ddb60 = CombatPathT::AssignGuardedRef
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(dst, apLoadGameBuffer);
     // version gate: newer save versions carry an extra block at dst+8
     // sub_14017a940 = LoadGame_ReadRefHandle
     if (apLoadGameBuffer->GetVersion() >= 2u)
-        apLoadGameBuffer->LoadFormID_14017a940((unsigned*)&dst->landingRefHandle);
+        apLoadGameBuffer->LoadFormID_14017a940(&dst->landingRefHandle);
     // sub_140637e70 = BGSLoadGameBuffer::LoadDataEndian
     apLoadGameBuffer->LoadDataEndian(((unsigned char*)&dst->heading), 4u);
     apLoadGameBuffer->LoadDataEndian(((unsigned char*)&dst->landingType), 4u);

@@ -2,6 +2,7 @@
 // Layout: types/BSFaceGenManager.h
 #include "mem_context.h"
 #include "types/BSLightingShaderMaterialFacegenTint.h"
+#include "types/TESRace.h"
 #include "types/BSTextureSet.h"
 #include "ref_release.h"
 #include "types/NiRefObject.h"
@@ -161,14 +162,6 @@ struct Opaque_1404327b0_queue;
 extern "C" char* DAT_1431e1180;
 extern "C" void BSFaceGenModelMap_RemoveAllUnusedModels(void*);  // 140436230
 extern "C" char sub_140434470(void*, void*);
-namespace {
-// Struct_140432820_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140432820_self {
-    unsigned char _pad_0[0x18];
-    unsigned char modelMap[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSFaceGenManager)
-};
-static_assert(sizeof(Struct_140432820_self) == 0x20, "Struct_140432820_self layout");
-}
 extern "C" void BSFaceGenDB_FlushReleases(unsigned char b);  // 1404290e0
 extern "C" void BSFaceGenModelMap_UnloadAllMeshData(void* p);  // 140436400
 struct BSDynamicTriShape;
@@ -210,14 +203,6 @@ struct Rec {
 }
 extern "C" char DAT_14331c458[];
 namespace {
-// Struct_140432ca0_headPart: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140432ca0_headPart {
-    unsigned char _pad_0[0xB8];
-    unsigned char morphModel[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140432ca0_headPart) == 0xC0, "Struct_140432ca0_headPart layout");
-}
-namespace {
 struct Struct_140432ca0_attachedCtrl;
 }
 namespace {
@@ -247,14 +232,6 @@ struct Struct_140432ca0_vtbl {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140432ca0_vtbl) == 0x10, "Struct_140432ca0_vtbl layout");
-}
-namespace {
-// Struct_140432ca0_raceForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140432ca0_raceForm {
-    unsigned char _pad_0[0x438];
-    char* altRace;  // 438  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140432ca0_raceForm) == 0x440, "Struct_140432ca0_raceForm layout");
 }
 namespace {
 // Struct_140432ca0_texOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -323,14 +300,6 @@ struct Struct_1404337a0_p {
     unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404337a0_p) == 0x10, "Struct_1404337a0_p layout");
-}
-namespace {
-// Struct_1404337a0_material: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404337a0_material {
-    unsigned char _pad_0[0x58];
-    void* normalTexture;  // 58  src: GUESS (low) (field of BSLightingShaderMaterialBase)
-};
-static_assert(sizeof(Struct_1404337a0_material) == 0x60, "Struct_1404337a0_material layout");
 }
 struct NiSourceTexture;
 extern "C" long long sub_140434d90(BSShaderProperty* self, void* p);
@@ -577,14 +546,6 @@ void BSFaceGenManager::GetFaceGenModel(void* key /* src: GUESS (medium) */, void
 }
 
 namespace {
-// Struct_140432630_FaceDataOf_race_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_140432630_FaceDataOf_race_a {
-    unsigned char _pad_0[0x4A8];
-    void* unk4A8[1];  // 4A8
-};
-}
-
-namespace {
 
 struct TexturePointer {  // NiPointer
     RefObj_140433120* object = nullptr;
@@ -609,7 +570,7 @@ struct RaceFaceData {
     unsigned char _pad_A8[0x10];
     BGSColorForm* hairColor;  // B8
 };
-__forceinline RaceFaceData* FaceDataOf(TESNPC* person) { return *(RaceFaceData**)&((Struct_140432630_FaceDataOf_race_a*)person->race)->unk4A8[TESActorBase_GetSex((char*)person)]; }
+__forceinline RaceFaceData* FaceDataOf(TESNPC* person) { return *(RaceFaceData**)&person->race->faceRelatedData[TESActorBase_GetSex((char*)person)]; }
 struct HeadData {  // HeadRelatedData
     BGSColorForm* hairColor;
     BGSTextureSet* textures;
@@ -804,7 +765,7 @@ void BSFaceGenManager::ClearModelCache() {
 void BSFaceGenManager::UnloadAllCachedModelMeshData() {
     SKD_FN(140432820);
     BSFaceGenManager* self = this;
-    BSFaceGenModelMap_UnloadAllMeshData(((Struct_140432820_self*)self)->modelMap);
+    BSFaceGenModelMap_UnloadAllMeshData(&self->modelMap);
     BSFaceGenDB_FlushReleases(1);
 }
 
@@ -860,17 +821,17 @@ void BSFaceGenManager::PrepareHeadPart(NiNode* parent /* src: GUESS (medium) */,
         if ((unsigned int)BSFixedString_length((char* const*)&headPart->model)) {
             void* modelComp = &static_cast<TESModelTextureSwap&>(*headPart);  // src: GUESS (low)
             if (((TESModelTextureSwap*)modelComp)->GetModel()) {
-                TESModel* effectComp = (TESModel*)((Struct_140432ca0_headPart*)headPart)->morphModel;  // src: GUESS (low)
+                TESModel* effectComp = (TESModel*)&headPart->morphs[40];  // src: GUESS (low)
                 void* srcData = (void*)effectComp->GetModel();  // src: GUESS (low)
                 void* keyData = (void*)((TESModelTextureSwap*)modelComp)->GetModel();  // src: GUESS (low)
                 ((void (*)(char* self, void* key, void* src, RefObj_140432ca0** out, bool load, bool flag))BSFaceGenManager_GetFaceGenModel)((char*)((BGSHeadPart*)this), keyData, srcData, &loaded.p, true, false);
                 if (loaded.p) {
                     TESModel* texSlot = (TESModel*)&headPart->morphs;  // src: GUESS (low)
                     if (bUseRaceMorph_FaceGen != 0 && texSlot != nullptr && (unsigned int)BSFixedString_length((char* const*)&texSlot->model)) {
-                        Struct_140432ca0_raceForm* raceForm = (Struct_140432ca0_raceForm*)*(char**)&npc->race;  // src: GUESS (low)
-                        char* altRace = raceForm->altRace;  // src: GUESS (low)
+                        TESRace* raceForm = npc->race;  // src: GUESS (low)
+                        char* altRace = (char *)raceForm->morphRace;  // src: GUESS (low)
                         if (altRace) {
-                            raceForm = (Struct_140432ca0_raceForm*)altRace;
+                            raceForm = (TESRace*)altRace;
                         }
                         const char* raceName = ((TESForm*)raceForm)->GetFormEditorID();  // src: GUESS (low)
                         char found;  // src: GUESS (low)
@@ -969,7 +930,7 @@ long long BSFaceGenManager::SetHeadPartNormalMap(BGSTextureSet* key /* src: GUES
                 void* oldHandle = ((BSLightingShaderMaterialBase*)material)->normalTexture;  // src: GUESS (medium) previous cached handle
                 if (oldHandle != h.p) {
                     _InterlockedIncrement((volatile long*)((Struct_1404337a0_p*)h.p)->refCount);
-                    ((Struct_1404337a0_material*)material)->normalTexture = h.p;
+                    ((BSLightingShaderMaterialBase*)material)->normalTexture = (NiSourceTexture *)h.p;
                     if (oldHandle) rel_ref(oldHandle);
                 }
                 result = *(unsigned int*)(&self->flags);
@@ -984,7 +945,7 @@ long long BSFaceGenManager::SetHeadPartNormalMap(BGSTextureSet* key /* src: GUES
             } else {
                 BSShaderMaterial* material = self->material;  // src: GUESS (medium) material owning the cached handle
                 result = (long long)material;
-                if (!((Struct_1404337a0_material*)material)->normalTexture)
+                if (!((BSLightingShaderMaterialBase*)material)->normalTexture)
                     result = sub_140434d90(self, g_pNiSourceTexture_12);
             }
         }

@@ -15,14 +15,6 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_140734400_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140734400_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESBoundObject)
-};
-static_assert(sizeof(Struct_140734400_form) == 0x1B, "Struct_140734400_form layout");
-}
-namespace {
 // Struct_140734400_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140734400_baseForm {
     unsigned char _pad_0[0x1A];
@@ -105,14 +97,6 @@ extern "C" Actor* BGSLoadFormData_GetActor(void* s);  // 140637520
 extern "C" char QueuedItem_QueueFiles(void* self, Actor* actor);  // 140734400
 struct BGSSaveGameBuffer;
 struct TESForm;
-namespace {
-// Struct_1407346c0_archiveOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407346c0_archiveOwner {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407346c0_archiveOwner) == 0x78, "Struct_1407346c0_archiveOwner layout");
-}
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
@@ -141,9 +125,9 @@ extern "C" void ObjectEquipParams_LoadGame(void* record, BGSLoadGameBuffer* buff
 // queues the model/animation handles for actor a2 (kinds 0x1a/0x1f/0x29/0x2a), then tears the temp collection down.
 char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(140734400);
-    Struct_140734400_form* form;  // src: GUESS (medium)
+    TESBoundObject* form;  // src: GUESS (medium)
     unsigned char formType;  // src: GUESS (high)
-    if (!actor || !(form = (Struct_140734400_form*)this->baseForm) || !this->unk40 || (formType = form->formType) > 0x2a ||
+    if (!actor || !(form = (TESBoundObject*)this->baseForm) || !this->unk40 || (formType = form->formType) > 0x2a ||
         !(0x60084000000ull & (1ull << formType)))
         return 0;
     int handleCount = Actor_ClampMovementModeForMount(g_pPlayer, 1);  // src: GUESS (low)
@@ -229,7 +213,7 @@ char QueuedItem::InitLoadGame(void* owner__p) {
 void QueuedItem::SaveGame(BGSSaveGameBuffer* archive /* src: GUESS (medium) */) {
     SKD_FN(1407346c0);
     QueuedItem* self /* src: GUESS (medium) */ = (QueuedItem*)this;
-    Struct_1407346c0_archiveOwner* archiveOwner = (Struct_1407346c0_archiveOwner*)archive->GetActor();  // src: GUESS (low)
+    Actor* archiveOwner = archive->GetActor();  // src: GUESS (low)
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)archive, (*(unsigned long long*)&self->baseForm), 0u);
     unsigned recordIndex = 0xFFFFFFFFu;  // src: GUESS (medium) default record value when lookup fails
     if (self->extraList != 0) {
@@ -253,7 +237,7 @@ void* QueuedItem::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) 
     int typeId = 0;  // src: GUESS (medium)
     loadBuffer->ReadTag3(&typeId);
     TESForm* typeObj = TESForm_GetFormByNumericID(typeId);  // src: GUESS (medium)
-    record->baseForm = RTDynamicCast_a97da(typeObj, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
+    record->baseForm = (TESBoundObject*)RTDynamicCast_a97da(typeObj, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
     int formId = -1;  // src: GUESS (medium)
     loadBuffer->LoadDataEndian(&formId, 4u);
     if (formId != -1) {

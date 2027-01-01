@@ -42,15 +42,6 @@ struct Struct_140a417f0_newPtr {
 static_assert(sizeof(Struct_140a417f0_newPtr) == 0xC, "Struct_140a417f0_newPtr layout");
 }
 
-namespace {
-// Struct_140a417f0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a417f0_oldPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a417f0_oldPtr) == 0x10, "Struct_140a417f0_oldPtr layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
@@ -112,7 +103,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__AddItemFunctor::AddItem(unsigned
         }
         SkyrimScript_AddRefItem(container, itemAlt, this->silent, this->stackID, this->vm);
     } else {
-        container->AddItem((TESObjectMISC*)item, (int)this->count, this->silent, this->stackID, this->vm);
+        container->AddItem((TESObjectMISC*)item, (int)this->count, this->silent, this->stackID, (void *)this->vm);
     }
     goto L11;
 L10: {
@@ -170,13 +161,13 @@ unsigned int SkyrimScript___A0xa72c052e__AddItemFunctor::Load(BSMemStorage* stre
         }
     }
     this->silent = flagByte != 0;
-    Struct_140a417f0_oldPtr* oldPtr = (Struct_140a417f0_oldPtr*)this->vm;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* oldPtr = this->vm;  // src: GUESS (medium)
     BSScript__IVirtualMachine* newPtr = GameVM_pInstance->impl;  // src: GUESS (medium) (VM debug interface, offset 0x210)
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)&*(int*)&newPtr->_refCount);
         this->vm = newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     return (unsigned int)(bool)(ok);
@@ -185,7 +176,7 @@ unsigned int SkyrimScript___A0xa72c052e__AddItemFunctor::Load(BSMemStorage* stre
 // sub_140a4fa30  name: SkyrimScript::`anonymous namespace'::AddItemFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
 SkyrimScript___A0xa72c052e__AddItemFunctor* SkyrimScript___A0xa72c052e__AddItemFunctor::Destruct_140a4fa30(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a4fa30);
-    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* refObj = this->vm;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)refObj)->__vecDelDtor)(refObj, 1);
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low)

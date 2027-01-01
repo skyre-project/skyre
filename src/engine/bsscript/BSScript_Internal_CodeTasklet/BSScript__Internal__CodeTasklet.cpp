@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/BSScriptBitStreamCursor.h"
 #include "types/Struct_1414ce5e0.h"
@@ -82,15 +83,6 @@ struct Struct_1414d5f10_p_el_b {
 }
 
 namespace {
-// Struct_1414ce660_topFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414ce660_topFrame {
-    unsigned char _pad_0[0x20];
-    unsigned int bitPosition;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414ce660_topFrame) == 0x24, "Struct_1414ce660_topFrame layout");
-}
-
-namespace {
 // Struct_1414ce660_stack: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ce660_stack {
     unsigned char _pad_0[0x70];
@@ -139,29 +131,6 @@ static_assert(sizeof(Struct_1414d5f10_p) == 0x14, "Struct_1414d5f10_p layout");
 }
 
 namespace {
-struct Struct_1414d6330_obj;
-}
-namespace {
-// Struct_1414d6330_stack: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414d6330_stack {
-    unsigned char _pad_0[0x60];
-    Struct_1414d6330_obj* top;  // 60  // src: FO4_PDB (confidence: high) (BSScript::Stack::pTop)
-};
-static_assert(sizeof(Struct_1414d6330_stack) == 0x68, "Struct_1414d6330_stack layout");
-}
-
-namespace {
-// Struct_1414ce660_v47: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414ce660_v47 {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414ce660_v47) == 0x18, "Struct_1414ce660_v47 layout");
-}
-
-namespace {
 // Struct_1414cf440_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414cf440_curRef {
     unsigned char _pad_0[0x10];
@@ -173,17 +142,6 @@ static_assert(sizeof(Struct_1414cf440_curRef) == 0x18, "Struct_1414cf440_curRef 
 namespace {
 struct Struct_1414d6330_refData;
 }
-namespace {
-// Struct_1414d6330_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414d6330_obj {
-    unsigned char _pad_0[0x10];
-    Struct_1414d6330_refData* refData;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x24];
-    unsigned char instructionsValid[0x4];  // 3C  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSScript::StackFrame::bInstructionsValid)
-};
-static_assert(sizeof(Struct_1414d6330_obj) == 0x40, "Struct_1414d6330_obj layout");
-}
-
 namespace {
 // Struct_1414d5f10_sa: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d5f10_sa {
@@ -809,14 +767,6 @@ struct Struct_1414d2c90_cursor {
 };
 static_assert(sizeof(Struct_1414d2c90_cursor) == 0x10, "Struct_1414d2c90_cursor layout");
 }
-namespace {
-// Struct_1414d2fa0_topFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414d2fa0_topFrame {
-    unsigned char _pad_0[0x20];
-    unsigned int bitPosition;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414d2fa0_topFrame) == 0x24, "Struct_1414d2fa0_topFrame layout");
-}
 struct OW_1414d2fa0;
 namespace {
 struct RefGuard {
@@ -849,7 +799,7 @@ BSScript__Internal__CodeTasklet* BSScript__Internal__CodeTasklet::CodeTasklet(vo
     Struct_1414ce5e0* owner = (Struct_1414ce5e0*)stack;  // src: GUESS (low)
     this->_refCount = 0;
     (*(void**)this) = BSScript_Internal_CodeTasklet_vftable;
-    this->stack = stack;
+    this->stack = (BSScript__Stack*)stack;
     this->vm = (BSScript__Internal__VirtualMachine*)vm;
     this->errorLogger = errorLogger;
     this->resumeReason = 2;
@@ -893,7 +843,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
         unsigned bitPosition = (unsigned)cursor.b + 8 * ((unsigned)cursor.p - dataStart);
         Struct_1414ce5e0* ctx10 = (Struct_1414ce5e0*)this->stack;
         if (ctx10->unk6C == 1) {
-            ((Struct_1414ce660_topFrame*)this->topFrame)->bitPosition = bitPosition;
+            this->topFrame->IP = bitPosition;
             sub_1414b9dc0((char*)this->vm, (char*)this->stack);
             return;
         }
@@ -1077,7 +1027,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
             case 0x1D: {
                 shouldContinue = true;
                 unsigned returnBitPosition = (unsigned)(bitInWord - 6) + 8 * ((unsigned)nextWord - dataStart);
-                ((Struct_1414ce660_topFrame*)this->topFrame)->bitPosition = returnBitPosition;
+                this->topFrame->IP = returnBitPosition;
                 int callResult;
                 {
                     SmartPtr smartPtr((char*)this);
@@ -1108,7 +1058,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 }
                 shouldContinue = false;
                 BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->returnValue, returnSource);
-                BSScript__Stack* stack = (BSScript__Stack*)(this->stack);
+                BSScript__Stack* stack = this->stack;
                 BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = this->vm;
                 if (stack->frames <= 1) {
                     BSScript_Internal_VirtualMachine_QueueReturn((char*)scriptInternalVirtualMachine, (char*)stack);
@@ -1144,7 +1094,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 char Buffer[1024];
                 char buffer[1104];
                 crt_sprintf_s_18990(Buffer, 0x400, "Unimplemented opcode %u - aborting function", opcode);
-                BSScript_FormatError_9ab10((BSScript__Stack*)(*(long long*)&this->stack), Buffer, 2, buffer, 0x400);
+                BSScript_FormatError_9ab10(this->stack, Buffer, 2, buffer, 0x400);
                 BSScript_ErrorLogger_PostError_99d90((char*)this->errorLogger, buffer, 2);
                 goto end_of_code;
             }
@@ -1154,7 +1104,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
             unsigned long long* none = (unsigned long long*)QNoneValue();
             shouldContinue = false;
             BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->returnValue, none);
-            BSScript__Stack* stack = (BSScript__Stack*)(this->stack);
+            BSScript__Stack* stack = this->stack;
             BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = this->vm;
             if (stack->frames <= 1) {
                 BSScript_Internal_VirtualMachine_QueueReturn((char*)scriptInternalVirtualMachine, (char*)stack);
@@ -1170,18 +1120,18 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
         }
     }
 
-    ((Struct_1414ce660_topFrame*)this->topFrame)->bitPosition = (unsigned)cursor.b + 8 * ((unsigned)cursor.p - *(unsigned*)&this->instructionDataStart);
+    this->topFrame->IP = (unsigned)cursor.b + 8 * ((unsigned)cursor.p - *(unsigned*)&this->instructionDataStart);
     this->resumeReason = 1;
     BSScript__Internal__VirtualMachine* vmInstance = this->vm;
     SpinLockGuard lockGuard((unsigned*)&vmInstance->funcQueueLock);
-    Struct_1414ce660_v47* vmTasks = (Struct_1414ce660_v47*)&vmInstance->vmTasks;
+    clib::BSTArray<void *>* vmTasks = &vmInstance->vmTasks;
     unsigned queueIndex;
     {
         IAllocatorFunctor_1414ce660 func(((char*)vmTasks));
-        queueIndex = BSTArrayBase_AddUninitialized((unsigned*)&vmTasks->count, &func, vmTasks->capacity, 8);
+        queueIndex = BSTArrayBase_AddUninitialized(&vmTasks->size, &func, vmTasks->capacity, 8);
     }
     if (queueIndex != 0xFFFFFFFF) {
-        ((char**)vmTasks->entries)[queueIndex] = (char*)this;
+        ((char**)vmTasks->data)[queueIndex] = (char*)this;
     }
 }
 
@@ -1380,7 +1330,7 @@ unsigned long long BSScript__Internal__CodeTasklet::ExecuteNextOpcode(unsigned l
     unsigned fnRel = *(unsigned*)bitStream - *(unsigned*)&this->instructionDataStart;  // src: GUESS (low) (function-relative index)
     unsigned fnOff = ((Struct_1414cfb10_bitStream*)bitStream)->bitOffset + fnRel * 8;  // src: GUESS (low) (byte offset of instruction)
     if (fnOff >= this->instructionDataBitCount) {
-        BSScript_FormatError_9ab10((BSScript__Stack*)(*(long long*)&this->stack), "Instruction pointer went beyond the end of the function after returning from a function call.", 2, serrorText, 0x400u);
+        BSScript_FormatError_9ab10(this->stack, "Instruction pointer went beyond the end of the function after returning from a function call.", 2, serrorText, 0x400u);
         BSScript_ErrorLogger_PostError_99d90((char*)this->errorLogger, serrorText, 2u);
         return 0;
     }
@@ -1414,7 +1364,7 @@ unsigned long long BSScript__Internal__CodeTasklet::ExecuteNextOpcode(unsigned l
         BSScript_ByteCode_Argument_SkipBitStream((__int64*)bitStream, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount);
     goto label9;
 invalid:
-    BSScript_FormatError_9ab10((BSScript__Stack*)(*(long long*)&this->stack), "Instruction pointer is invalid after returning from a function call.", 2, serrorText, 0x400u);
+    BSScript_FormatError_9ab10(this->stack, "Instruction pointer is invalid after returning from a function call.", 2, serrorText, 0x400u);
     BSScript_ErrorLogger_PostError_99d90((char*)this->errorLogger, serrorText, 2u);
     goto label14;
 label9:
@@ -1464,7 +1414,7 @@ void BSScript__Internal__CodeTasklet::OpCompareEq(long long* frame /* src: GUESS
             BSScript_Internal_CodeTasklet_SetVariable_d45c0(self, (int*)&dest, (unsigned long long*)&res, false, false, 0);
         } else if (lhs.type != 0 && rhs.type != 0) {
             char serrorText[1024] /* name src: FO4_PDB */;
-            BSScript_FormatError_9ab10((BSScript__Stack*)(*(long long*)&self->stack), "Cannot compare non-identical types", 2, serrorText, 0x400);
+            BSScript_FormatError_9ab10(self->stack, "Cannot compare non-identical types", 2, serrorText, 0x400);
             BSScript_ErrorLogger_PostError_99d90((char*)self->errorLogger, serrorText, 2);
         } else {
             bool eq = BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&lhs) && BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&rhs);
@@ -1525,7 +1475,7 @@ void BSScript__Internal__CodeTasklet::OpCompareLT(void* insn /* src: GUESS (high
             msg = "Cannot compare non-identical types";
         }
         char errBuf[1024];  // src: GUESS (medium)
-        BSScript_FormatError_9ab10((BSScript__Stack*)(*(long long*)&self->stack), msg, 2, errBuf, 0x400);
+        BSScript_FormatError_9ab10(self->stack, msg, 2, errBuf, 0x400);
         BSScript_ErrorLogger_PostError_99d90((char*)self->errorLogger, errBuf, 2);
     }
 }
@@ -1602,26 +1552,26 @@ int BSScript__Internal__CodeTasklet::CompareVariants(unsigned* lhs /* src: GUESS
     int r = 0;
     if (ra.p) {
         if (rb.p) {
-            if (*(unsigned*)&((Struct_1414d5f10_p*)ra.p)->count == *(unsigned*)&((Struct_1414d5f10_p*)rb.p)->count) {
+            if (*&((Struct_1414d5f10_p*)ra.p)->count == *&((Struct_1414d5f10_p*)rb.p)->count) {
                 OwnerLock la((unsigned*)(ra.p + 0x14));
                 OwnerLock lb((unsigned*)(rb.p + 0x14));
                 unsigned i = 0;
-                if (*(unsigned*)&((Struct_1414d5f10_p*)ra.p)->count) {
+                if (*&((Struct_1414d5f10_p*)ra.p)->count) {
                     do {
                         if (r)
                             break;
                         r = this->CompareVariants((unsigned*)&((Struct_1414d5f10_p_el*)ra.p)[(i + 2ULL)], (unsigned*)&((Struct_1414d5f10_p_el_b*)rb.p)[(i + 2ULL)]);
                         ++i;
-                    } while (i < *(unsigned*)&((Struct_1414d5f10_p*)ra.p)->count);
+                    } while (i < *&((Struct_1414d5f10_p*)ra.p)->count);
                 }
             } else {
                 r = -1;
             }
         } else {
-            r = -(*(unsigned*)&((Struct_1414d5f10_p*)ra.p)->count != 0);
+            r = -(*&((Struct_1414d5f10_p*)ra.p)->count != 0);
         }
     } else if (rb.p) {
-        r = -(*(unsigned*)&((Struct_1414d5f10_p*)rb.p)->count != 0);
+        r = -(*&((Struct_1414d5f10_p*)rb.p)->count != 0);
     }
     rb.Release();
     ra.Release();
@@ -1638,11 +1588,11 @@ void BSScript__Internal__CodeTasklet::InitFunctionState(void* out__p) {
     *(unsigned char*)&this->memberVarBitCount = 0;
     this->instructionDataBitCount = 0;
     this->frameMemoryPage = 0;
-    Struct_1414d6330_obj* obj = ((Struct_1414d6330_stack*)this->stack)->top;  // src: GUESS (medium)
+    BSScript__StackFrame* obj = this->stack->top;  // src: GUESS (medium)
     *(char**)&this->topFrame = (char*)obj;
     if (obj && *(char*)&obj->instructionsValid) {
         RefHold hold;  // src: GUESS (medium)
-        Struct_1414d6330_refData* refData = obj->refData;  // src: GUESS (medium)
+        Struct_1414d6330_refData* refData = (Struct_1414d6330_refData *)obj->owningFunction;  // src: GUESS (medium)
         if (refData) {
             hold.p = (char*)refData;
             _InterlockedIncrement((volatile long*)&refData->refCount);
@@ -1654,7 +1604,7 @@ void BSScript__Internal__CodeTasklet::InitFunctionState(void* out__p) {
                     *(unsigned char*)&this->localVarBitCount = refData->varBitCount;
                     *(unsigned char*)&this->memberVarBitCount = refData->memberVarBitCount;
                     this->instructionDataBitCount = refData->instructionDataBitCount;
-                    unsigned idx = *(unsigned*)&((Struct_1414ce660_topFrame*)this->topFrame)->bitPosition;  // src: GUESS (low)
+                    unsigned idx = this->topFrame->IP;  // src: GUESS (low)
                     OW_1414d6330 pair;  // src: GUESS (medium)
                     pair.lo = listPtr + 8 * (unsigned long long)(idx >> 6);
                     pair.hi = idx & 0x3F;
@@ -1684,7 +1634,7 @@ char BSScript__Internal__CodeTasklet::ReturnFromFunction(unsigned long long* arR
     SKD_FN(1414cfa90);
     // copy the return value into the impl's slot at +0x70 (Variant::operator=)
     ((void (*)(void* dst, void* src))BSScript_Variable_Assign)((char*)this->stack + 0x70, arReturnValue);
-    BSScript__Stack* impl = (BSScript__Stack*)*(char**)&this->stack;  // src: GUESS (low)
+    BSScript__Stack* impl = this->stack;  // src: GUESS (low)
     BSScript__Internal__VirtualMachine* target = (BSScript__Internal__VirtualMachine*)(*(char**)&this->vm);  // src: GUESS (low)
     // dispatch on the state word at impl+0x58; small values take the direct path
     if (impl->frames <= 1u) {
@@ -1722,7 +1672,7 @@ void BSScript__Internal__CodeTasklet::HandleIAdd(long long* akArgStream /* name 
             this->AssignVariable((int*)&opDst.type, (unsigned long long*)&res, false, false, 0);
         } else {
             char serrorText[0x400] /* name src: FO4_PDB */;  // name was: buf (GUESS medium)
-            ((void (*)(void* param_1, const char* param_2, int param_3, void* param_4, unsigned int param_5))BSScript_FormatError_9ab10)(this->stack, "Cannot do integer addition on non-integers", 2, serrorText, 0x400);
+            ((void (*)(void* param_1, const char* param_2, int param_3, void* param_4, unsigned int param_5))BSScript_FormatError_9ab10)((void *)this->stack, "Cannot do integer addition on non-integers", 2, serrorText, 0x400);
             ((void (*)(BSScript__ErrorLogger* self, void* a, unsigned int kind))BSScript_ErrorLogger_PostError_99d90)((BSScript__ErrorLogger*)this->errorLogger, serrorText, 2);
         }
     }
@@ -1766,7 +1716,7 @@ void BSScript__Internal__CodeTasklet::HandleIDivide(long long* cursor /* src: GU
                     this->AssignVariable((int*)&dest.kind, (unsigned long long*)&res, false, false, 0);
                 } else {
                     char buf[1024];
-                    ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(pSelf->stack, "Cannot divide by zero", 2, buf, 0x400u);
+                    ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)((void *)pSelf->stack, "Cannot divide by zero", 2, buf, 0x400u);
                     ((void (*)(BSScript__ErrorLogger* self, void* a, unsigned int kind))BSScript_ErrorLogger_PostError_99d90)((BSScript__ErrorLogger*)pSelf->errorLogger, buf, 2u);
                 }
                 return;
@@ -1774,7 +1724,7 @@ void BSScript__Internal__CodeTasklet::HandleIDivide(long long* cursor /* src: GU
         }
 
         char buf[1024];
-        ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(pSelf->stack, "Cannot do integer division on non-integers", 2, buf, 0x400u);
+        ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)((void *)pSelf->stack, "Cannot do integer division on non-integers", 2, buf, 0x400u);
         ((void (*)(BSScript__ErrorLogger* self, void* a, unsigned int kind))BSScript_ErrorLogger_PostError_99d90)((BSScript__ErrorLogger*)pSelf->errorLogger, buf, 2u);
     }
 }
@@ -1809,12 +1759,12 @@ void BSScript__Internal__CodeTasklet::HandleIMod(long long* cursor /* src: GUESS
                 this->AssignVariable((int*)&dest.type, (unsigned long long*)&res, false, false, 0);
             } else {
                 char buf[1024];
-                ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(selfBytes->stack, "Cannot divide by zero", 2, buf, 0x400);
+                ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)((void *)selfBytes->stack, "Cannot divide by zero", 2, buf, 0x400);
                 ((void (*)(BSScript__ErrorLogger* self, void* a, unsigned int kind))BSScript_ErrorLogger_PostError_99d90)((BSScript__ErrorLogger*)selfBytes->errorLogger, buf, 2);
             }
         } else {
             char buf[1024];
-            ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)(selfBytes->stack, "Cannot do integer division on non-integers", 2, buf, 0x400);
+            ((void (*)(void* a1, const char* cursor, int a3, void* a4, unsigned int BufferCount))BSScript_FormatError_9ab10)((void *)selfBytes->stack, "Cannot do integer division on non-integers", 2, buf, 0x400);
             ((void (*)(BSScript__ErrorLogger* self, void* a, unsigned int kind))BSScript_ErrorLogger_PostError_99d90)((BSScript__ErrorLogger*)selfBytes->errorLogger, buf, 2);
         }
     }
@@ -1877,14 +1827,14 @@ bool BSScript__Internal__CodeTasklet::HandleCall(int* akArgStream /* name src: F
     SKD_FN(1414d2fa0);
     // bit index = (key[2] - 6) + 8 * (key[0] - this->+0x48)
     unsigned bitKey = akArgStream[2] - 6 + 8 * (akArgStream[0] - *(int*)&this->instructionDataStart);  // src: GUESS (medium)
-    ((Struct_1414d2fa0_topFrame*)this->topFrame)->bitPosition = bitKey;
+    this->topFrame->IP = bitKey;
     int refResult;  // src: GUESS (medium)
     {
         // hold a reference to this for the duration of the dispatch call
         RefGuard guard;  // src: GUESS (medium)
         guard.p = this;
         _InterlockedIncrement((volatile long*)&this->_refCount);
-        refResult = this->vm->DispatchMethodCall_1414ba380((BSScript__Stack*)this->stack, (char**)&guard.p, true);
+        refResult = this->vm->DispatchMethodCall_1414ba380(this->stack, (char**)&guard.p, true);
     }
     if (refResult) {
         int dispatch = refResult - 1;  // src: GUESS (medium)
@@ -1893,7 +1843,7 @@ bool BSScript__Internal__CodeTasklet::HandleCall(int* akArgStream /* name src: F
                 return false;
         } else {
             Pair p;  // src: GUESS (medium)
-            p.lo = (long long)this->instructionDataStart + 8 * (long long)((unsigned)bitKey >> 6);
+            p.lo = (long long)this->instructionDataStart + 8 * (long long)(bitKey >> 6);
             p.hi = bitKey & 0x3F;
             *(Pair*)akArgStream = p;
             this->ExecuteNextOpcode((unsigned long long*)akArgStream);

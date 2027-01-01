@@ -561,14 +561,6 @@ static __forceinline void Restore(Functor* self, hkbContext* context, hkbBehavio
 namespace {
 struct Struct_140c40d00_target;
 }
-namespace {
-// Struct_140c40d00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c40d00_unk00 {
-    unsigned char _pad_0[0x58];
-    Struct_140c40d00_target* graph;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c40d00_unk00) == 0x60, "Struct_140c40d00_unk00 layout");
-}
 // Opaque_140c40d00_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c40d00_resolved;
 namespace {
@@ -938,7 +930,7 @@ struct StateSwitchGraph {
 // body: MUDCRAB (gamebryo/nianimation/BShkbUtils__SaveDataRestoreFunctor_c40d00.cpp)
 void BShkbUtils__SaveDataRestoreFunctor::SetMachineState(hkbContext* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     SKD_FN(140c40d00);
-    StateSwitchGraph* graph = (StateSwitchGraph*)((Struct_140c40d00_unk00*)state->character)->graph;
+    StateSwitchGraph* graph = (StateSwitchGraph*)state->character->behaviorGraph;
     hkbBehaviorGraph* behavior = (hkbBehaviorGraph*)*(char**)&(*(uint64_t*)&state->behavior);
     // the switch runs without a current behavior in the context
     *(char**)&(*(uint64_t*)&state->behavior) = 0;

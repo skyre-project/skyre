@@ -62,9 +62,6 @@ static_assert(sizeof(Struct_140329a30_unk30) == 0x58, "Struct_140329a30_unk30 la
 // Opaque_140329640_newCategory: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140329640_newCategory;
 
-// Opaque_1403299f0_p: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403299f0_p;
-
 namespace {
 // Struct_140329640_outData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140329640_outData {
@@ -435,7 +432,7 @@ bool BGSSoundCategory::CategoryPaused_1403299f0() {
     SKD_FN(1403299f0);
     const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
     if (!((*(unsigned char*)&self->stateFlags >> 1) & 1)) {
-        Opaque_1403299f0_p* p = (Opaque_1403299f0_p*)self->parentCategory;
+        BGSSoundCategory* p = self->parentCategory;
         if (!p)
             return false;
         BSISoundCategory* obj = (BSISoundCategory*)((Struct_1403299f0_p*)p)->soundCategory;  // src: GUESS (confidence: medium) (read off the code: obj -> BSISoundCategory)

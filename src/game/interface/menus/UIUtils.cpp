@@ -1,6 +1,7 @@
 // UIUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UIUtils.h
 #include "types/UIUtils.h"
+#include "types/BGSMusicType.h"
 #include "types/TESObjectREFR.h"
 #include "types/InterfaceStrings.h"
 #include "types/BSISoundOutputModel.h"
@@ -28,14 +29,6 @@ struct BSAudioManager;
 struct BSISoundDescriptor;
 struct BSISoundOutputModel;
 struct TESForm;
-namespace {
-// Struct_1409920a0_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409920a0_form {
-    unsigned char _pad_0[0x20];
-    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409920a0_form) == 0x28, "Struct_1409920a0_form layout");
-}
 namespace {
 // Struct_1409920a0_f: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409920a0_f {
@@ -134,10 +127,10 @@ void UIUtils::PlayMenuSound(const char* arg /* src: GUESS (low) */) {
         BSSoundHandle_Play(&rec);
         return;
     }
-    Struct_1409920a0_form* form = (Struct_1409920a0_form*)TESForm_GetFormByEditorID((const char*)arg);  // src: GUESS (medium) -- resolved form, byte-offset use kept
+    BGSMusicType* form = (BGSMusicType*)TESForm_GetFormByEditorID((const char*)arg);  // src: GUESS (medium) -- resolved form, byte-offset use kept
     if (form && ((TESForm*)form)->formType == 0x6d) {
         Rec2_1409920a0 musicEventRef;  // src: GUESS (medium) -- {form+0x20, 0} event payload
-        musicEventRef.form = (char*)&form->musicType;
+        musicEventRef.form = (char*)&static_cast<BSIMusicType&>(*form);
         musicEventRef.state = 0;
         g_pBSMusicManager->v1(&musicEventRef, 0);
     }

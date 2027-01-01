@@ -59,40 +59,6 @@ struct Struct_1414812c0_self_unk1240 {
 };
 static_assert(sizeof(Struct_1414812c0_self_unk1240) == 0x80, "Struct_1414812c0_self_unk1240 layout");
 }
-namespace {
-// Struct_1414812c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414812c0_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    void* unk18;  // 18
-    unsigned char _pad_20[0xC0];
-    unsigned char lock[0x8];           // E0  src: GUESS (medium)
-    unsigned char jobQueue[0x90];          // E8  src: GUESS (low)
-    void* unk178;                       // 178
-    void* unk180;                       // 180
-    unsigned char _pad_188[0x18];
-    unsigned char socketOperation[0x10];         // 1A0  src: GUESS (medium)
-    unsigned char functionTable[0x10];         // 1B0  src: GUESS (medium)
-    unsigned long long credHandleLow;          // 1C0  src: GUESS (low)
-    unsigned long long credHandleHigh;          // 1C8  src: GUESS (low)
-    void* credFunctions;                       // 1D0  src: GUESS (low)
-    unsigned long long contextHandleLow;          // 1D8  src: GUESS (low)
-    unsigned long long contextHandleHigh;          // 1E0  src: GUESS (low)
-    void* contextFunctions;                       // 1E8  src: GUESS (low)
-    unsigned char _pad_1F0[0x18];
-    unsigned char readBuffer[0x1030];            // 208  src: GUESS (low)
-    void* unk1238;                           // 1238
-    Struct_1414812c0_self_unk1240* channelSlot;  // 1240  src: GUESS (low)
-    unsigned char _pad_1248[0x8];
-    unsigned char unk1250;  // 1250
-    unsigned char _pad_1251[0x7];
-    unsigned long long unk1258;         // 1258
-    unsigned long long unk1260;         // 1260
-    unsigned short unk1268;             // 1268
-    unsigned char _pad_126A[0x6];
-};
-static_assert(sizeof(Struct_1414812c0_self) == 0x1270, "Struct_1414812c0_self layout");
-}
 extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
@@ -183,7 +149,7 @@ struct CallbackTemp {
 // Reconstructed sub_1414812c0: Secur32/SSPI channel handler constructor
 char* SSPIChannelHandler::Construct_1414812c0(void* a2__p, void* provider /* src: GUESS (low) */) {
     SKD_FN(1414812c0);
-    Struct_1414812c0_self* self = (Struct_1414812c0_self*)this;
+    SSPIChannelHandler* self = this;
     Struct_1414812c0_a2* options = (Struct_1414812c0_a2*)a2__p;
     bnet_TaskList_ctor((char*)self);
     self->vtbl = vtbl_141ae6418;
@@ -242,14 +208,14 @@ char* SSPIChannelHandler::Construct_1414812c0(void* a2__p, void* provider /* src
     buf_obj->unk1028 = 0;
 
     self->unk1238 = options->unk00;
-    (*(void (**)(void*, void*))(*(char**)provider + 0x18))(provider, &self->channelSlot);
+    (*(void (**)(void*, void*))(*(char**)provider + 0x18))(provider, (Struct_1414812c0_self_unk1240 **)&self->channelSlot);
 
     self->unk1250 = 0;
     self->unk1258 = 0;
     self->unk1260 = 0;
     self->unk1268 = 0;
 
-    self->channelSlot->unk78 = self->unk180;
+    ((Struct_1414812c0_self_unk1240 *)self->channelSlot)->unk78 = self->unk180;
 
     if (*dll_slot == nullptr) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) {

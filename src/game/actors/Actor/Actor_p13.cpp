@@ -4,6 +4,9 @@
 #include "engine_slots.h"
 struct BipedAnim;
 #include "types/PackageTarget.h"
+#include "types/_nested.h"
+#include "types/NiSkinData.h"
+#include "types/NiSkinInstance.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/SyncQueueObj.h"
 #include "types/IMovementQueryDeltas.h"
@@ -95,14 +98,6 @@ struct Struct_1406a7c90_node {
     void* movementOverrides;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a7c90_node) == 0x58, "Struct_1406a7c90_node layout");
-}
-namespace {
-// Struct_1406a7ce0_returnValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a7ce0_returnValue {
-    unsigned char _pad_0[0x2C];
-    unsigned int flags;  // 2C  src: GUESS (low) (field of CachedValues)
-};
-static_assert(sizeof(Struct_1406a7ce0_returnValue) == 0x30, "Struct_1406a7ce0_returnValue layout");
 }
 namespace {
 // Struct_1406a7d30_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -285,14 +280,6 @@ struct Struct_1406abaa0_defaultObjMgr {
 };
 static_assert(sizeof(Struct_1406abaa0_defaultObjMgr) == 0xC60, "Struct_1406abaa0_defaultObjMgr layout");
 }
-namespace {
-// Struct_1406abc00_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406abc00_result {
-    unsigned char _pad_0[0x78];
-    int scale;  // 78  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406abc00_result) == 0x7C, "Struct_1406abc00_result layout");
-}
 extern "C" void ActorStateManger_SetSitSleepState(Actor* self, unsigned int id);  // 1406e1bd0
 extern "C" long long TESObjectREFRSync_Add_04cf0(TESObjectREFR* self, int* p, __int64);  // 140304cf0
 extern "C" long long TESObjectREFRSync_Remove(TESObjectREFR* self);  // 140304fd0
@@ -464,14 +451,6 @@ extern "C" void nullsub_391(void* p);
 extern "C" char* qword_1431DF300_ptr;
 extern "C" char qword_1431DF300[];
 namespace {
-// Struct_1406af9d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406af9d0_entry {
-    unsigned char _pad_0[0x50];
-    unsigned char packSched[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESPackage)
-};
-static_assert(sizeof(Struct_1406af9d0_entry) == 0x58, "Struct_1406af9d0_entry layout");
-}
-namespace {
 // Struct_1406af9d0_refs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406af9d0_refs {
     unsigned char _pad_0[0x8];
@@ -493,17 +472,6 @@ struct Struct_1406af9d0_scrap {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406af9d0_scrap) == 0x20, "Struct_1406af9d0_scrap layout");
-}
-namespace {
-// Struct_1406af9d0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406af9d0_record {
-    unsigned char startMonth;                // 00  src: GUESS (medium)
-    unsigned char scheduleLimit;                // 01  src: GUESS (low)
-    unsigned char dayLimit;                // 02  src: GUESS (low)
-    unsigned char startHour;                // 03  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-};
-static_assert(sizeof(Struct_1406af9d0_record) == 0x8, "Struct_1406af9d0_record layout");
 }
 namespace {
 struct IAllocatorFunctor {
@@ -564,24 +532,6 @@ struct Struct_140697330_node {
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140697330_node) == 0x128, "Struct_140697330_node layout");
-}
-namespace {
-// Struct_140697330_target_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140697330_target::unk10; class not known)
-struct Struct_140697330_target_unk10 {
-    unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
-};
-static_assert(sizeof(Struct_140697330_target_unk10) == 0x5C, "Struct_140697330_target_unk10 layout");
-}
-namespace {
-// Struct_140697330_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140697330_target {
-    unsigned char _pad_0[0x10];
-    Struct_140697330_target_unk10* skinData;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x10];
-    void* bones;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140697330_target) == 0x30, "Struct_140697330_target layout");
 }
 extern "C" unsigned DAT_143242fa0;
 extern "C" void* DAT_1432427a0[];
@@ -755,12 +705,12 @@ void* Actor::SyncProcessMovementSpeed() {
     // vfunc slot 0x768 = Actor_vtbl slot 0xED (GetFastWalkSpeed), a typed call
     float updateValue = this->GetFastWalkSpeed();  // src: GUESS (low)
     AIProcess* node = this->currentProcess;  // src: GUESS (medium)
-    Struct_1406a7ce0_returnValue* returnValue = (Struct_1406a7ce0_returnValue*)node;  // src: GUESS (high)
+    CachedValues* returnValue = (CachedValues*)node;  // src: GUESS (high)
     if (node) {
         CachedValues* obj = node->cachedValues;  // src: GUESS (medium)
         if (obj) {
             obj->cachedFastWalkSpeed = updateValue;
-            returnValue = (Struct_1406a7ce0_returnValue*)node->cachedValues;
+            returnValue = node->cachedValues;
             returnValue->flags |= 0x400u;
         }
     }
@@ -1102,13 +1052,13 @@ long long Actor::SetCart(int* id /* src: GUESS (medium) */) {
     }
     ActorStateManger_SetSitSleepState(actor, 3);
     int idCopy = *id;  // src: GUESS (medium)
-    Struct_1406abc00_result* result = (Struct_1406abc00_result*)TESObjectREFRSync_Add_04cf0(self, &idCopy, 0);  // src: GUESS (medium)
+    NiAVObject* result = (NiAVObject*)TESObjectREFRSync_Add_04cf0(self, &idCopy, 0);  // src: GUESS (medium)
     // Skip the 3D fix-up when self is the sentinel object (*(char**)&DAT_143230778).
     if (((char*)self) != ((char*)g_pPlayer)) {
-        result = (Struct_1406abc00_result*)self->Get3D2();
+        result = self->Get3D2();
         // Scale 1.0f (0x3f800000) on the returned node.
         if (result)
-            result->scale = 0x3f800000;
+            result->local.scale = 1.0f;
     }
     return (long long)result;
 }
@@ -1791,16 +1741,16 @@ unsigned Actor::FindMissedPackages(void* refs__p, void* scrap__p, int* cursor /*
             char** it = (char**)refs->packages;  // src: GUESS (medium) array base at +8
             char** itEnd = it + refCount;  // src: GUESS (medium) one past last entry
             for (; it != itEnd; ++it) {
-                Struct_1406af9d0_entry* entry = (Struct_1406af9d0_entry*)*it;  // src: GUESS (medium) record pointer
-                if (!((((TESPackage*)entry)->packData.packFlags >> 2) & 1)) continue;
+                TESPackage* entry = (TESPackage*)*it;  // src: GUESS (medium) record pointer
+                if (!((entry->packData.packFlags >> 2) & 1)) continue;
                 if (!notFirstPass) ++flaggedCount;
-                Struct_1406af9d0_record* record = (Struct_1406af9d0_record*)&entry->packSched;  // src: GUESS (medium) limits block at +0x50
-                if (record->startMonth != 0xff && (signed char)record->startMonth > cursor[2]) continue;
-                unsigned char dayLimit = record->dayLimit;
+                clib::PackageSchedule* record = &entry->packSched;  // src: GUESS (medium) limits block at +0x50
+                if ((*(unsigned char*)&record->psData.month) != 0xff && (signed char)(*(unsigned char*)&record->psData.month) > cursor[2]) continue;
+                unsigned char dayLimit = (*(unsigned char*)&record->psData.date);
                 if (dayLimit != 0 && (signed char)dayLimit > cursor[1]) continue;
-                unsigned char scheduleLimit = record->scheduleLimit;
+                unsigned char scheduleLimit = (*(unsigned char*)&record->psData.dayOfWeek);
                 if (scheduleLimit != 0xff && (signed char)scheduleLimit > maxByte) continue;
-                if (record->startHour != 0xff) {
+                if ((*(unsigned char*)&record->psData.hour) != 0xff) {
                     if (PackageSchedule_GetPackageStartTime((char*)record) > (float)cursor[0]) continue;
                 }
                 unsigned scrapCount = scrap->count;  // src: GUESS (medium) scrap count at +0x18
@@ -1970,11 +1920,11 @@ char Actor::IsSkinnedToLimb_97330(void* obj__p, NiNode* ctxC /* src: GUESS (low)
             }
         } else {
             if (((void* (*)(void*))VSLOT(obj, 0x38))(obj) != 0) {
-                Struct_140697330_target* target = (Struct_140697330_target*)obj->skinInstance;  // src: GUESS (low)
+                NiSkinInstance* target = (NiSkinInstance*)obj->skinInstance;  // src: GUESS (low)
                 if (target) {
                     void** entry = (void**)target->bones;  // src: GUESS (low)
                     unsigned entryIdx = 0;  // src: GUESS (medium)
-                    unsigned entryCount = target->skinData->unk58;  // src: GUESS (low)
+                    unsigned entryCount = target->skinData->bones;  // src: GUESS (low)
                     if (entryCount != 0) {
                         // compare each entry against the global exclusion list
                         do {

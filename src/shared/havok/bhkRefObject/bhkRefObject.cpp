@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkShape.h"
+#include "types/hkpShapePhantom.h"
+#include "types/hkpEntity.h"
 #include "placeholder_slots.h"
 #include "types/bhkShapeCollection.h"
 #include "types/bhkSerializable.h"
@@ -62,24 +64,6 @@ struct Struct_141092320_unk08 {
 }
 
 namespace {
-// Struct_140404540_dataRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140404540_dataRef {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140404540_dataRef) == 0x28, "Struct_140404540_dataRef layout");
-}
-
-namespace {
-// Struct_140404540_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140404540_root {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140404540_root) == 0x28, "Struct_140404540_root layout");
-}
-
-namespace {
 // Struct_140404540_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140404540_unk00 {
     unsigned char _pad_0[0x1A0];
@@ -95,24 +79,6 @@ struct Struct_140404540_unk00_2 {
     unsigned char unk1B0[0x8];  // 1B0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140404540_unk00_2) == 0x1B8, "Struct_140404540_unk00_2 layout");
-}
-
-namespace {
-// Struct_14105ca20_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14105ca20_referenced {
-    unsigned char _pad_0[0x21B];
-    unsigned char maxAngularVelocity[0x5];  // 21B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105ca20_referenced) == 0x220, "Struct_14105ca20_referenced layout");
-}
-
-namespace {
-// Struct_14105ca70_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14105ca70_refObj {
-    unsigned char _pad_0[0x21A];
-    unsigned char maxLinearVelocity;  // 21A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105ca70_refObj) == 0x21B, "Struct_14105ca70_refObj layout");
 }
 
 namespace {
@@ -135,33 +101,6 @@ struct Struct_141092320_dst {
     unsigned long long entityB;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141092320_dst) == 0x28, "Struct_141092320_dst layout");
-}
-
-namespace {
-// Struct_140404540_rootInner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140404540_rootInner {
-    unsigned char _pad_0[0x2C];
-    unsigned int flags;  // 2C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140404540_rootInner) == 0x30, "Struct_140404540_rootInner layout");
-}
-
-namespace {
-// Struct_14105ca20_alt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14105ca20_alt {
-    unsigned char _pad_0[0xCB];
-    unsigned char maxAngularVelocity[0x5];  // CB  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105ca20_alt) == 0xD0, "Struct_14105ca20_alt layout");
-}
-
-namespace {
-// Struct_14105ca70_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14105ca70_resolved {
-    unsigned char _pad_0[0xCA];
-    unsigned char maxLinearVelocity;  // CA  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105ca70_resolved) == 0xCB, "Struct_14105ca70_resolved layout");
 }
 
 // Opaque_141069be0_srcRecs: an object the code only passes on; src: SHAPE (class not known)
@@ -351,20 +290,6 @@ struct Struct_1405266e0_subObj {
 };
 static_assert(sizeof(Struct_1405266e0_subObj) == 0x13C, "Struct_1405266e0_subObj layout");
 }
-namespace {
-// Struct_140805070_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140805070_child {
-    unsigned char _pad_0[0xF0];
-    float rotationColumnX;  // F0  src: GUESS (medium)
-    unsigned char _pad_F4[0xC];
-    float rotationColumnY;  // 100  src: GUESS (medium)
-    unsigned char _pad_104[0xC];
-    float rotationColumnZ;  // 110  src: GUESS (medium)
-    unsigned char _pad_114[0xC];
-    float translation;  // 120  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140805070_child) == 0x124, "Struct_140805070_child layout");
-}
 extern "C" int DAT_143337a68;
 extern "C" int DAT_143338b10;
 extern "C" int DAT_1433389b0;
@@ -394,7 +319,7 @@ struct TagGuard {
 // sub_140404540: average a set of looked-up float values, then scale by a type-dependent factor
 float bhkRefObject::GetBuoyancy() {
     SKD_FN(140404540);
-    Struct_140404540_dataRef* dataRef = (Struct_140404540_dataRef*)this->referencedObject;  // src: GUESS (low)
+    hkpWorldObject* dataRef = (hkpWorldObject*)this->referencedObject;  // src: GUESS (low)
     unsigned int flags = 0;  // src: GUESS (medium)
     float avgBuoyancy = 0.0f;  // src: GUESS (medium)
     char* inner = dataRef ? (char*)&dataRef->collidable : 0;  // src: GUESS (low)
@@ -426,11 +351,11 @@ float bhkRefObject::GetBuoyancy() {
         if (mat)
             avgBuoyancy = mat->buoyancy;
     }
-    Struct_140404540_root* root = (Struct_140404540_root*)this->referencedObject;  // src: GUESS (low)
+    hkpWorldObject* root = (hkpWorldObject*)this->referencedObject;  // src: GUESS (low)
     float scale = 1.0f;  // src: GUESS (medium)
-    Struct_140404540_rootInner* rootInner = (Struct_140404540_rootInner*)(root ? (char*)&root->collidable : 0);  // src: GUESS (low)
+    hkpLinkedCollidable* rootInner = (hkpLinkedCollidable*)(root ? (char*)&root->collidable : 0);  // src: GUESS (low)
     if (root && rootInner)
-        flags = rootInner->flags;
+        flags = rootInner->broadPhaseHandle.collisionFilterInfo;
     unsigned int typeBits = flags & 0x7f;  // src: GUESS (medium)
     if (typeBits == 8 || typeBits - 0x20 <= 1) {
         if (avgBuoyancy <= 0.0f) {
@@ -580,10 +505,10 @@ float bhkRefObject::GetMaxAngularVelocity() {
     hkReferencedObject* referenced = this->referencedObject;
     if (referenced) {
         // index into the DAT table; each branch reads its own byte directly
-        Struct_14105ca20_alt* alt = (Struct_14105ca20_alt*)hkpRigidBody_getStoredDynamicMotion((char*)referenced);  // src: GUESS (low) (result only null-checked)
+        hkpMotion* alt = hkpRigidBody_getStoredDynamicMotion((char*)referenced);  // src: GUESS (low) (result only null-checked)
         if (alt)
-            return str_Empty_11[*(unsigned char*)&alt->maxAngularVelocity];
-        return str_Empty_11[*(unsigned char*)((Struct_14105ca20_referenced*)referenced)->maxAngularVelocity];
+            return str_Empty_11[*(unsigned char*)&alt->motionState.maxAngularVelocity];
+        return str_Empty_11[*(unsigned char*)((hkpEntity*)referenced)->motion.motionState.maxAngularVelocity];
     }
     return 0.0f;
 }
@@ -592,11 +517,11 @@ float bhkRefObject::GetMaxAngularVelocity() {
 // Returns float table[idx] (idx from byte at +0xCA of sub_140b4d460(obj->+0x10), else +0x21A); 0.0f if obj->+0x10 is null.
 float bhkRefObject::GethkMaxLinearVelocity() {
     SKD_FN(14105ca70);
-    Struct_14105ca70_refObj* refObj = (Struct_14105ca70_refObj*)this->referencedObject;  // src: GUESS (medium) (object at +0x10 of this)
+    hkpEntity* refObj = (hkpEntity*)this->referencedObject;  // src: GUESS (medium) (object at +0x10 of this)
     if (!refObj)
         return 0.0f;
-    Struct_14105ca70_resolved* resolved = (Struct_14105ca70_resolved*)hkpRigidBody_getStoredDynamicMotion((char*)refObj);  // src: GUESS (medium) (result of lookup on refObj)
-    unsigned idx = resolved ? resolved->maxLinearVelocity : refObj->maxLinearVelocity;  // src: GUESS (high) (table index)
+    hkpMotion* resolved = hkpRigidBody_getStoredDynamicMotion((char*)refObj);  // src: GUESS (medium) (result of lookup on refObj)
+    unsigned idx = resolved ? resolved->motionState.maxLinearVelocity[0] : refObj->motion.motionState.maxLinearVelocity[0];  // src: GUESS (high) (table index)
     return str_Empty_11[idx];
 }
 
@@ -829,13 +754,13 @@ void bhkRefObject::ExportTransformToWorld(float* out /* src: GUESS (high) */) {
     __m128 row1;  // src: GUESS (medium)
     __m128 row2;  // src: GUESS (medium)
     __m128 trans;  // src: GUESS (medium)
-    Struct_140805070_child* child = (Struct_140805070_child*)this->referencedObject;  // src: GUESS (high)
+    hkpShapePhantom* child = (hkpShapePhantom*)this->referencedObject;  // src: GUESS (high)
     if (child) {
         // Load the 3 basis rows and the translation from the child's transform block.
-        row0 = _mm_loadu_ps(&child->rotationColumnX);
-        row1 = _mm_loadu_ps(&child->rotationColumnY);
-        row2 = _mm_loadu_ps(&child->rotationColumnZ);
-        trans = _mm_loadu_ps(&child->translation);
+        row0 = _mm_loadu_ps(&child->motionState.transform.rotation.col0.x);
+        row1 = _mm_loadu_ps(&child->motionState.transform.rotation.col1.x);
+        row2 = _mm_loadu_ps(&child->motionState.transform.rotation.col2.x);
+        trans = _mm_loadu_ps(&child->motionState.transform.translation.x);
     }
     // Column-major rotation: each row's lanes are written as columns of out[0..8].
     out[0] = _mm_cvtss_f32(row0);

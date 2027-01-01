@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSNavmeshSearch.h"
 
+struct PathingRequestHide;
 struct NavMeshSearchHide;
 
 struct NavMeshSearchHide_vtbl {
@@ -31,7 +32,7 @@ struct NavMeshSearchHide : public BSNavmeshSearch {
 
     // flat union member was: const NavMeshSearchHide_vtbl* vtbl;           // classhdr: vtable access
 
-    void* currentHideRequest;                 // 1B0  // src: FO4_PDB (confidence: high) NavMeshSearchHide::rCurrentHideRequest (old: unk1B0)
+    PathingRequestHide* currentHideRequest;   // 1B0  // src: FO4_PDB (confidence: high) NavMeshSearchHide::rCurrentHideRequest (old: unk1B0)  // type src: FO4_PDB
     void* navmesh;                            // 1B8  src: GUESS (medium)
     unsigned short triIndex;                  // 1C0  src: GUESS (medium)
     unsigned char _pad_1C2[0x6];

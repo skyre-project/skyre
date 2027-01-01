@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/AStarSearch.h"
 
+struct PathingRequestClosePoint;
 struct NavMeshSearchClosePoint;
 
 struct NavMeshSearchClosePoint_vtbl {
@@ -32,7 +33,7 @@ struct NavMeshSearchClosePoint : public AStarSearch {
 
     uint8_t unk158;                           // 158  std::uint8_t
     unsigned char _pad_159[0x7];
-    void* currentRequest;                     // 160  // src: FO4_PDB +0x160 (old: unk160)
+    PathingRequestClosePoint* currentRequest;  // 160  // src: FO4_PDB +0x160 (old: unk160)  // type src: FO4_PDB
     unsigned char _pad_168[0x10];
     uint64_t startNodeLocation;               // 178  std::uint64_t  // src: FO4_PDB (confidence: medium) NavMeshSearchClosePoint::StartNode.Location (sits just before the minimum distance, where Fallout 4 has the start node location)
     uint32_t unk180;                          // 180  std::uint32_t

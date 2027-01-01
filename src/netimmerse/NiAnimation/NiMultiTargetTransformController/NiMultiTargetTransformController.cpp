@@ -43,15 +43,6 @@ static_assert(sizeof(Struct_140f5db00_blendInterps_el) == 0x48, "Struct_140f5db0
 }
 
 namespace {
-// Struct_140f5d900_object: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f5d900_object {
-    unsigned char _pad_0[0x50];
-    char* targets;  // 50  src: GUESS (low) (field of NiMultiTargetTransformController)
-};
-static_assert(sizeof(Struct_140f5d900_object) == 0x58, "Struct_140f5d900_object layout");
-}
-
-namespace {
 // Struct_140f5e300_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5e300_rtti {
     unsigned char _pad_0[0x8];
@@ -248,7 +239,7 @@ bool NiMultiTargetTransformController::IsEqual(NiObject* object) {
     if (count) {
         do {
             unsigned long long byteOff = 8ULL * index;  // src: GUESS (medium)
-            char* otherTarget = *(char**)(byteOff + ((Struct_140f5d900_object*)object)->targets);  // src: GUESS (medium)
+            char* otherTarget = *(char**)(byteOff + (char *)((NiMultiTargetTransformController*)object)->targets);  // src: GUESS (medium)
             char* myTarget = *(char**)(byteOff + (char*)this->targets);  // src: GUESS (medium)
             // both slots must be empty or both filled; a filled slot's target must pass the 0xE0 check
             if (myTarget) {

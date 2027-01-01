@@ -98,15 +98,6 @@ static_assert(sizeof(Struct_14021d170_a1_el) == 0x78, "Struct_14021d170_a1_el la
 }
 
 namespace {
-// Struct_14021d170_geom: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14021d170_geom {
-    unsigned char _pad_0[0x130];
-    void* skinInstance;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14021d170_geom) == 0x138, "Struct_14021d170_geom layout");
-}
-
-namespace {
 // Struct_14021d170_vftbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021d170_vftbl {
     unsigned char _pad_0[0x18];
@@ -134,18 +125,6 @@ struct Struct_14021d170_prop {
     void* subProp;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021d170_prop) == 0x20, "Struct_14021d170_prop layout");
-}
-
-namespace {
-// Struct_14021d170_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14021d170_node {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short subCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14021d170_node) == 0x128, "Struct_14021d170_node layout");
 }
 
 namespace {
@@ -195,15 +174,6 @@ struct Opaque_14021d170_itemArr;
 
 // Opaque_14021d170_subChild: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14021d170_subChild;
-
-namespace {
-// Struct_14021d170_geom2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021d170_geom2 {
-    unsigned char _pad_0[0x130];
-    void* skinInstance;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14021d170_geom2) == 0x138, "Struct_14021d170_geom2 layout");
-}
 
 namespace {
 // Struct_14021d170_newProp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -369,7 +339,7 @@ void* sub_14021d170(
             }
             void* child = ((void**)container->children.data)[i];
             if (child) {
-                Struct_14021d170_geom* geom = (Struct_14021d170_geom*)((NiObject*)child)->AsGeometry();
+                BSGeometry* geom = ((NiObject*)child)->AsGeometry();
                 if (geom && geom->skinInstance != nullptr) {
                     ++validCount;
                 }
@@ -407,7 +377,7 @@ void* sub_14021d170(
                     void* child = ((void**)container->children.data)[j];
                     BSGeometry* geom1 = ((NiObject*)child)->AsGeometry();
                     if (geom1) {
-                        Struct_14021d170_geom2* geom2 = (Struct_14021d170_geom2*)((NiObject*)child)->AsGeometry();
+                        BSGeometry* geom2 = ((NiObject*)child)->AsGeometry();
                         if (geom2->skinInstance != nullptr) {
                             void* item = ((void**)container->children.data)[j];
                             ListNode* node = (ListNode*)MemoryManager::Instance().Allocate(0x18, 0, false);
@@ -508,9 +478,9 @@ void* sub_14021d170(
                         if (geom) {
                             DoAdjustSkinComplexion_call(&ctx.idx, geom);
                         } else {
-                            Struct_14021d170_node* node = (Struct_14021d170_node*)(char*)((NiObject*)child)->AsNode();  // class: GUESS (confidence: medium) (read, not recorded)
+                            NiNode* node = ((NiObject*)child)->AsNode();  // class: GUESS (confidence: medium) (read, not recorded)
                             if (node) {
-                                unsigned int subCount = node->subCount;
+                                unsigned int subCount = node->children.freeIdx;
                                 if (subCount != 0) {
                                     unsigned int m = 0;
                                     size_t off = 0;
@@ -518,7 +488,7 @@ void* sub_14021d170(
                                         if (stopFlag == 1) {
                                             break;
                                         }
-                                        Opaque_14021d170_subChild* subChild = (Opaque_14021d170_subChild*)*(long long**)(node->children + off);
+                                        Opaque_14021d170_subChild* subChild = (Opaque_14021d170_subChild*)*(long long**)((char *)node->children.data + off);
                                         stopFlag = BSVisit_TraverseScenegraphObjects_1e7a0((long long*)subChild, &ctx.idx);
                                         ++m;
                                         off += 8;

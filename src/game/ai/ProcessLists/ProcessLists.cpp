@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/GarbageCollector.h"
+#include "types/_nested.h"
 #include "types/TESEffectShader.h"
 #include "types/NiObject.h"
 #include "types/PlayerCharacter.h"
@@ -135,24 +136,6 @@ static_assert(sizeof(Struct_140785310_entry) == 0x110, "Struct_140785310_entry l
 }
 
 namespace {
-// Struct_140785310_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140785310_lock {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140785310_lock) == 0x8, "Struct_140785310_lock layout");
-}
-
-namespace {
-// Struct_140785420_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140785420_lock {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140785420_lock) == 0x8, "Struct_140785420_lock layout");
-}
-
-namespace {
 // Struct_140785420_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140785420_node {
     unsigned char _pad_0[0x8];
@@ -182,17 +165,6 @@ struct Struct_140784cc0_obj30 {
     unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140784cc0_obj30) == 0xF8, "Struct_140784cc0_obj30 layout");
-}
-
-namespace {
-// Struct_140781980_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140781980_table {
-    void* handleBase;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140781980_table) == 0x18, "Struct_140781980_table layout");
 }
 
 namespace {
@@ -1482,12 +1454,12 @@ void ProcessLists::MoveActorsToReference(TESObjectREFR* target /* src: GUESS (lo
         s64 remaining = 4;  // src: GUESS (medium)
         s64 remainingNext = 4;  // src: GUESS (medium)
         do {
-            Struct_140781980_table* table = (Struct_140781980_table*)*slot;  // src: GUESS (medium)
+            clib::BSTArray<BSTempEffect *>* table = (clib::BSTArray<BSTempEffect *>*)*slot;  // src: GUESS (medium)
             if (table) {
                 unsigned i = 0;  // src: GUESS (medium)
-                if (table->count) {
+                if (table->size) {
                     do {
-                        char* handleBase = (char*)table->handleBase;  // src: GUESS (medium)
+                        char* handleBase = (char*)table->data;  // src: GUESS (medium)
                         Actor* refPtr = 0;  // src: GUESS (medium)
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)handleBase + i, (char**)&refPtr);
                         {
@@ -1513,7 +1485,7 @@ void ProcessLists::MoveActorsToReference(TESObjectREFR* target /* src: GUESS (lo
                             }
                         }
                         i++;
-                    } while (i < table->count);
+                    } while (i < table->size);
                     remaining = remainingNext;
                 }
             }
@@ -1707,12 +1679,12 @@ void ProcessLists::RemoveStateEntriesForOwner(char* owner /* src: GUESS (medium)
     SKD_FN(140784cc0);
     LockGuard_140784cc0 g((char*)&this->globalEffectsLock);
     if (owner && this->globalTempEffects.size) {
-        Struct_140781980_table* children = (Struct_140781980_table*)&this->globalTempEffects;  // src: GUESS (medium)
+        clib::BSTArray<BSTempEffect *>* children = &this->globalTempEffects;  // src: GUESS (medium)
         char** cursor = 0;  // src: GUESS (medium)
-        if (children->count) cursor = (char**)children->handleBase;
+        if (children->size) cursor = (char**)children->data;
         while (1) {
-            unsigned count = children->count;  // src: GUESS (medium)
-            char** end = count ? (char**)children->handleBase + count : 0;  // src: GUESS (medium)
+            unsigned count = children->size;  // src: GUESS (medium)
+            char** end = count ? (char**)children->data + count : 0;  // src: GUESS (medium)
             if (end == cursor) break;
             Struct_140784cc0_child* child = (Struct_140784cc0_child*)*cursor;  // src: GUESS (medium)
             if ((*(unsigned (**)(char*))(*(char**)child + 0x160))((char*)child) == 4 && child && child->owner == owner) {
@@ -1720,10 +1692,10 @@ void ProcessLists::RemoveStateEntriesForOwner(char* owner /* src: GUESS (medium)
                 if (obj30) obj30->flags |= 1u;
                 child->unk18 = 0;
                 Ref r(((char*)child));  // src: GUESS (medium)
-                unsigned index = ((char*)cursor - (char*)children->handleBase) >> 3;  // src: GUESS (medium)
+                unsigned index = ((char*)cursor - (char*)children->data) >> 3;  // src: GUESS (medium)
                 BSTArray_RemoveRange_03b80(children, index, 1);
-                if (children->count)
-                    cursor = (char**)children->handleBase + index;
+                if (children->size)
+                    cursor = (char**)children->data + index;
                 else
                     cursor = 0;
                 g_pGarbageCollector->QueueDeferredRelease((long long*)&child);
@@ -1793,7 +1765,7 @@ unsigned ProcessLists::sub_140784e70(float amount /* src: GUESS (low) */) {
 // sub_140785310  name: ProcessLists::FinishShaderEffect  // src: FO4_PDB (ProcessLists::FinishShaderEffect, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.97; callees same 1, other 0)
 int ProcessLists::NotifyEntriesRemoved(TESObjectREFR* key /* src: GUESS (low) */, TESEffectShader* owner /* src: GUESS (low) */) {
     SKD_FN(140785310);
-    Struct_140785310_lock* lock = (Struct_140785310_lock*)&this->magicEffectsLock;  // src: GUESS (high)
+    clib::BSSpinLock* lock = &this->magicEffectsLock;  // src: GUESS (high)
     unsigned long long value;  // src: GUESS (low)
     unsigned entryIndex;  // src: GUESS (medium)
     unsigned outValue;  // src: GUESS (medium)
@@ -1845,7 +1817,7 @@ int ProcessLists::NotifyEntriesRemoved(TESObjectREFR* key /* src: GUESS (low) */
 // Walks the 0x108 callback array, marks matching entries, then releases the spin lock at this+0x120 if owned by the current thread.
 int ProcessLists::FinishModelEffect(TESObjectREFR* ref /* src: GUESS (low) (passed to TESObjectREFR::GetHandle) */, BGSArtObject* form /* src: GUESS (low) (compared against entry+0xb8) */) {
     SKD_FN(140785420);
-    Struct_140785420_lock* lock = (Struct_140785420_lock*)&this->magicEffectsLock;  // src: GUESS (medium) (lock at this+0x120)
+    clib::BSSpinLock* lock = &this->magicEffectsLock;  // src: GUESS (medium) (lock at this+0x120)
     int result;  // src: GUESS (medium) (return value: thread id or lock state)
     unsigned key;  // src: GUESS (low) (compared against a value from sub_1402f60c0)
     unsigned tmp;  // src: GUESS (low) (out buffer passed to sub_1402f60c0)

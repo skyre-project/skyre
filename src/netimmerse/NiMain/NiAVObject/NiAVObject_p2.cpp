@@ -2,6 +2,7 @@
 // Layout: types/NiAVObject.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiAVObject.cpp.
 #include "types/NiObject.h"
+#include "types/NiSwitchNode.h"
 #include "types/BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection.h"
 #include "types/hkpWorldObject.h"
 #include "types/HavokCollidableRecord.h"
@@ -23,14 +24,6 @@
 #include "types/bhkNiCollisionObject.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_14150f0c0_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14150f0c0_this {
-    unsigned char _pad_0[0xF0];
-    int unkF0;  // F0
-};
-}
 
 namespace {
 struct Struct_140405d70_entry;
@@ -55,56 +48,6 @@ struct Struct_1410547e0_entry {
 static_assert(sizeof(Struct_1410547e0_entry) == 0x10, "Struct_1410547e0_entry layout");
 }
 
-namespace {
-// Struct_140405d70_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140405d70_children {
-    unsigned char _pad_0[0x118];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140405d70_children) == 0x128, "Struct_140405d70_children layout");
-}
-
-namespace {
-// Struct_14150ed00_altTree: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14150ed00_altTree {
-    unsigned char _pad_0[0x118];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x8];
-    unsigned int index;  // 12C  src: GUESS (low) (field of NiSwitchNode)
-};
-static_assert(sizeof(Struct_14150ed00_altTree) == 0x130, "Struct_14150ed00_altTree layout");
-}
-
-namespace {
-// Struct_14150ed00_childTree: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14150ed00_childTree {
-    long long unk00;  // 00
-    unsigned char _pad_8[0x110];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14150ed00_childTree) == 0x128, "Struct_14150ed00_childTree layout");
-}
-
-namespace {
-// Struct_14150f0c0_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14150f0c0_root {
-    long long unk00;  // 00
-    unsigned char _pad_8[0x110];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14150f0c0_root) == 0x128, "Struct_14150f0c0_root layout");
-}
 extern "C" char DAT_143337690[];
 extern "C" unsigned long long NiAVObject_FindCollisionObjectRecursive(long long* node, void** outNode);  // 140405d70
 extern "C" char* NiObjectNET_GetTypedExtraData(NiNode*);  // 140fd2f90
@@ -255,9 +198,9 @@ unsigned long long NiAVObject::FindCollisionObjectRecursive(void** outNode /* sr
     *outNode = match;
     unsigned long long count = (match != 0);  // src: GUESS (medium)
 
-    Struct_140405d70_children* children = (Struct_140405d70_children*)(long long)this->AsNode();  // src: GUESS (medium)
+    NiNode* children = this->AsNode();  // src: GUESS (medium)
     if (children != 0) {
-        unsigned short childCount = children->childCount;  // src: GUESS (medium)
+        unsigned short childCount = children->children.freeIdx;  // src: GUESS (medium)
         unsigned long long ret = count;  // src: GUESS (medium)
         if (childCount != 0) {
             unsigned int idx = 0;  // src: GUESS (medium)
@@ -266,7 +209,7 @@ unsigned long long NiAVObject::FindCollisionObjectRecursive(void** outNode /* sr
                 if ((unsigned int)ret == 1)
                     return ret;  // src: GUESS (low)
                 count = NiAVObject_FindCollisionObjectRecursive(  // src: GUESS (low)
-                    ((long long**)children->children)[(long long)idx], outNode);
+                    ((long long**)children->children.data)[(long long)idx], outNode);
                 ret = (unsigned int)count;
                 ++idx;
             } while (idx < childCount);
@@ -320,7 +263,7 @@ unsigned long long NiAVObject::SetCollisionFilterInfoRecursive(unsigned int* tag
         }
     }
 
-    NiNode* desc = (NiNode*)(long long)this->AsNode();  // src: GUESS (medium)
+    NiNode* desc = this->AsNode();  // src: GUESS (medium)
     unsigned long long result = 0;
     if (desc != 0) {
         unsigned short childCount = desc->children.freeIdx;  // src: GUESS (medium)
@@ -347,16 +290,16 @@ unsigned char NiAVObject::VisitNodeTree(ShadowSceneNode* visitCtx /* src: GUESS 
     SKD_FN(14150ed00);
     NiNode* self /* src: GUESS (medium) */ = (NiNode*)this;
     if (self == nullptr) return 1;
-    Struct_14150ed00_childTree* childTree /* src: GUESS (low) */ = (Struct_14150ed00_childTree*)(long long)self->AsNode();
+    NiNode* childTree /* src: GUESS (low) */ = self->AsNode();
     // bit 0 of flags (0xF4) gates the visit; the 0xF0 field must be non-zero
     if (childTree != 0 && (int)*(long long*)&self->worldBound.radius != 0 && (*(&self->flags) & 1) == 0) {
         unsigned long long childIndex /* src: GUESS (medium) */ = 0;
         unsigned char allVisited /* src: GUESS (medium) */ = 1;
-        Struct_14150ed00_altTree* altTree /* src: GUESS (low) */ = (Struct_14150ed00_altTree*)(long long)((NiObject*)childTree)->AsSwitchNode();  // class: RECORDED (receiver seen in the original game)
+        NiSwitchNode* altTree /* src: GUESS (low) */ = ((NiObject*)childTree)->AsSwitchNode();  // class: RECORDED (receiver seen in the original game)
         if (altTree == 0) {
-            if (childTree->childCount != 0) {
+            if (childTree->children.freeIdx != 0) {
                 do {
-                    long long* child /* src: GUESS (medium) */ = ((long long**)childTree->children)[childIndex];
+                    long long* child /* src: GUESS (medium) */ = ((long long**)childTree->children.data)[childIndex];
                     if (child != 0) {
                         // slot 7 test: zero selects the plain tree visit, nonzero the light-list update
                         s64 childKind /* src: GUESS (low) */ = (long long)((NiObject*)child)->AsGeometry();  // class: RECORDED (receiver seen in the original game)
@@ -369,12 +312,12 @@ unsigned char NiAVObject::VisitNodeTree(ShadowSceneNode* visitCtx /* src: GUESS 
                     }
                     unsigned nextIndex /* src: GUESS (low) */ = (unsigned)childIndex + 1;
                     childIndex = nextIndex;
-                } while ((unsigned)childIndex < childTree->childCount);
+                } while ((unsigned)childIndex < childTree->children.freeIdx);
             }
         } else {
             unsigned altChildIdx /* src: GUESS (low) */ = altTree->index;
-            if ((int)altChildIdx > -1 && (int)altChildIdx < (int)(unsigned)altTree->childCount) {
-                NiNode* altChild /* src: GUESS (low) */ = (NiNode*)((long long*)altTree->children)[(unsigned long long)altChildIdx];
+            if ((int)altChildIdx > -1 && (int)altChildIdx < (int)(unsigned)altTree->children.freeIdx) {
+                NiNode* altChild /* src: GUESS (low) */ = (NiNode*)((long long*)altTree->children.data)[(unsigned long long)altChildIdx];
                 if (altChild != 0) {
                     unsigned char altResult /* src: GUESS (low) */ = altChild->VisitNodeTree(visitCtx, visitMode, visitArg0, visitArg1);
                     return altResult & 1;
@@ -393,16 +336,16 @@ unsigned char NiAVObject::VisitNodeTree(ShadowSceneNode* visitCtx /* src: GUESS 
 unsigned char NiAVObject::DispatchHandlersToChildren(void* data /* src: GUESS (low) */, long long* handlers /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(14150f0c0);
     if (this == nullptr) return 1;
-    Struct_14150f0c0_root* root = (Struct_14150f0c0_root*)this->AsNode();  // src: GUESS (medium) (vslot 3 result)
-    if (root != 0 && ((Struct_14150f0c0_this*)(this))->unkF0 != 0 && (*(unsigned char*)&this->flags & 1) == 0) {
+    NiNode* root = this->AsNode();  // src: GUESS (medium) (vslot 3 result)
+    if (root != 0 && (*(int*)&this->worldBound.radius) != 0 && (*(unsigned char*)&this->flags & 1) == 0) {
         unsigned long long childIdx = 0;  // src: GUESS (medium)
         unsigned char ok = 1;  // src: GUESS (medium)
-        Struct_14150ed00_altTree* selected = (Struct_14150ed00_altTree*)((NiObject*)root)->AsSwitchNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+        NiSwitchNode* selected = ((NiObject*)root)->AsSwitchNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
         if (selected == 0) {
-            if (root->childCount != 0) {
+            if (root->children.freeIdx != 0) {
                 do {
                     s64 handlerIdx = 0;  // src: GUESS (medium)
-                    BSGeometry* child = (BSGeometry*)((long long**)root->children)[childIdx];  // src: GUESS (medium)
+                    BSGeometry* child = (BSGeometry*)((long long**)root->children.data)[childIdx];  // src: GUESS (medium)
                     if (child != 0) {
                         if (child->AsGeometry() == 0) {
                             unsigned char childResult = child->DispatchHandlersToChildren(data, handlers, flag);  // src: GUESS (low)
@@ -422,12 +365,12 @@ unsigned char NiAVObject::DispatchHandlersToChildren(void* data /* src: GUESS (l
                     }
                     unsigned nextIdx = (unsigned)childIdx + 1;  // src: GUESS (low)
                     childIdx = nextIdx;
-                } while ((unsigned)childIdx < (unsigned short)root->childCount);
+                } while ((unsigned)childIdx < (unsigned short)root->children.freeIdx);
             }
         } else {
             unsigned selIdx = selected->index;  // src: GUESS (medium) (selected child index)
-            if (-1 < (int)selIdx && (int)selIdx < (int)(unsigned)selected->childCount) {
-                NiAVObject* selectedChild = (NiAVObject*)((long long**)selected->children)[(unsigned long long)selIdx];  // src: GUESS (medium)
+            if (-1 < (int)selIdx && (int)selIdx < (int)(unsigned)selected->children.freeIdx) {
+                NiAVObject* selectedChild = (NiAVObject*)((long long**)selected->children.data)[(unsigned long long)selIdx];  // src: GUESS (medium)
                 if (selectedChild != 0) {
                     unsigned char childResult = ShadowSceneNode_UpdateQueuedObjectLightingList((long long*)selectedChild, data, handlers, flag);  // src: GUESS (low)
                     return childResult & 1;

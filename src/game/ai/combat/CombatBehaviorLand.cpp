@@ -1,6 +1,7 @@
 // CombatBehaviorLand: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorLand.h
 #include "types/CombatBehaviorLand.h"
+#include "types/CombatController.h"
 #include "types/PlayerCharacter.h"
 #include "types/Actor.h"
 #include "types/TESObjectREFR.h"
@@ -142,14 +143,6 @@ struct Struct_1408ab630_unk20 {
 static_assert(sizeof(Struct_1408ab630_unk20) == 0x10, "Struct_1408ab630_unk20 layout");
 }
 namespace {
-// Struct_1408ab630_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ab630_result {
-    unsigned char _pad_0[0xC8];
-    int actorStateFlags;  // C8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408ab630_result) == 0xCC, "Struct_1408ab630_result layout");
-}
-namespace {
 // Struct_1408ab630_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ab630_tlsSlot {
     Struct_1408ab630_unk00* currentThread;  // 00  src: LE_MAP (CombatBehaviorController::pCurrentThread)
@@ -166,18 +159,6 @@ struct Struct_1408ab630_resolved {
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab630_resolved) == 0x30, "Struct_1408ab630_resolved layout");
-}
-namespace {
-// Struct_1408ab630_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408ab630_info {
-    unsigned char _pad_0[0x28];
-    int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    Struct_1408ab630_result* cachedAttacker;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ab630_info) == 0xD8, "Struct_1408ab630_info layout");
 }
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" unsigned int DAT_14369a278;
@@ -347,9 +328,9 @@ long long CombatBehaviorLand::Update() {
     }
 
     Struct_1408ab630_tlsSlot* tlsSlot = (Struct_1408ab630_tlsSlot*)(TlsBase() + 0x6a0);  // src: GUESS (low)
-    Struct_1408ab630_info* info = (Struct_1408ab630_info*)((Struct_1408ab630_unk158*)tlsSlot->currentThread->unk158)->combatController;  // src: GUESS (low)
+    CombatController* info = (CombatController*)((Struct_1408ab630_unk158*)tlsSlot->currentThread->unk158)->combatController;  // src: GUESS (low)
     Struct_1408ab630_resolved* resolved = 0;  // src: GUESS (low)
-    Struct_1408ab630_result* result;  // src: GUESS (low)
+    Actor* result;  // src: GUESS (low)
     int flag;  // src: GUESS (low)
     if (info->cacheCount) {
         result = info->cachedAttacker;
@@ -380,20 +361,20 @@ long long CombatBehaviorLand::Update() {
     if (flag) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleVal, &outPtr);  // BSPointerHandle::get (src: GUESS (low))
         resolved = (Struct_1408ab630_resolved*)outPtr;
-        result = (Struct_1408ab630_result*)outPtr;
+        result = (Actor*)outPtr;
         outCopy = outPtr;
     } else {
         outCopy = (char*)result;
     }
     (void)outCopy;
     (void)resultCopy;
-    if (((result->actorStateFlags) & 0x1c0000) == 0 ||
-        ((result->actorStateFlags) & 0x1c0000) == 0x140000)
+    if (((result->actorState1.lifeState) & 0x1c0000) == 0 ||
+        ((result->actorState1.lifeState) & 0x1c0000) == 0x140000)
         CombatBehaviorThread_Ascend((char*)tlsSlot->currentThread);  // CombatBehaviorThread::Ascend
     if (resolved) {
         long prev = _InterlockedExchangeAdd((volatile long*)&resolved->refCount, -1);  // src: GUESS (low)
         unsigned int newCount = prev - 1;  // src: GUESS (low)
-        result = (Struct_1408ab630_result*)newCount;
+        result = (Actor*)newCount;
         if ((newCount & 0x3ff) == 0)
             return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&resolved->handleRefObject))->DeleteThis)((char*)&resolved->handleRefObject);
     }

@@ -2,6 +2,8 @@
 // Layout: types/TESActorBaseData.h
 #include "mem_context.h"
 #include "types/TESActorBaseData.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
 #include "mem_tag_ref_rwlock_havok_alloc.h"
 #include "types/TESNPC.h"
 #include <windows.h>
@@ -18,13 +20,6 @@ namespace {
 struct Struct_1401dc4c0_this {
     unsigned char _pad_0[0x10];
     unsigned int level;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401dddd0_unk40_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401dddd0_unk40_el {
-    unsigned char unk00[0x10];  // 00
 };
 }
 
@@ -53,39 +48,12 @@ static_assert(sizeof(Struct_1401dd3b0_refData) == 0x38, "Struct_1401dd3b0_refDat
 }
 
 namespace {
-// Struct_1401dda10_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401dda10_obj {
-    unsigned char _pad_0[0x1B];
-    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
-};
-static_assert(sizeof(Struct_1401dda10_obj) == 0x20, "Struct_1401dda10_obj layout");
-}
-
-namespace {
-// Struct_1401ddaf0_loadBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401ddaf0_loadBuffer {
-    unsigned char _pad_0[0x40];
-    unsigned int changeFlags;  // 40  src: GUESS (low) (field of BGSLoadFormBuffer)
-};
-static_assert(sizeof(Struct_1401ddaf0_loadBuffer) == 0x44, "Struct_1401ddaf0_loadBuffer layout");
-}
-
-namespace {
 // Struct_1401dd3b0_statBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401dd3b0_statBlock {
     unsigned char _pad_0[0x10];
     unsigned short scale;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401dd3b0_statBlock) == 0x12, "Struct_1401dd3b0_statBlock layout");
-}
-
-namespace {
-// Struct_1401ddf00_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ddf00_cursor {
-    unsigned char _pad_0[0x8];
-    unsigned char rank;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ddf00_cursor) == 0x9, "Struct_1401ddf00_cursor layout");
 }
 
 // Opaque_1401dd2c0_dynCast: an object the code only passes on; src: SHAPE (class not known)
@@ -264,29 +232,10 @@ struct DepthGuard {
 }
 struct TESReactionForm;
 namespace {
-// Struct_1401dd510_unk40_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401dd510_unk40_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_1401dd510_unk40_el) == 0x10, "Struct_1401dd510_unk40_el layout");
-}
-namespace {
-// Struct_1401dd510_listOwnerA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401dd510_listOwnerA {
-    unsigned char _pad_0[0x40];
-    Struct_1401dd510_unk40_el* factions;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x8];
-    unsigned int countA;  // 50  src: GUESS (low)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1401dd510_listOwnerA) == 0x58, "Struct_1401dd510_listOwnerA layout");
-}
-namespace {
 // Struct_1401dd510_listOwnerB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401dd510_listOwnerB {
     unsigned char _pad_0[0x70];
-    Struct_1401dd510_unk40_el* factions;  // 70  src: GUESS (medium)
+    clib::FACTION_RANK* factions;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
     unsigned int countB;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
@@ -482,7 +431,7 @@ uint16_t TESActorBaseData::func() {
     SKD_FN(1401dd3b0);
     const TESActorBaseData* obj /* src: GUESS (medium) */ = this;
     uint16_t value = obj->actorData.level;  // src: GUESS (medium)
-    if ((uint8_t)((const uint32_t)obj->actorData.actorBaseFlags >> 7) & 1) {
+    if ((uint8_t)(obj->actorData.actorBaseFlags >> 7) & 1) {
         Struct_1401dd3b0_refData* refData = (Struct_1401dd3b0_refData*)*(char**)&g_pPlayer->data.objectReference;  // src: GUESS (low)
         Struct_1401dd3b0_statBlock* statBlock = (Struct_1401dd3b0_statBlock*)(refData ? (char*)&refData->actorBaseData : nullptr);  // src: GUESS (low)
         if (statBlock) {
@@ -504,12 +453,12 @@ uint16_t TESActorBaseData::func() {
 // sub_1401dda10: walks obj's flag bits 1/6 and, for each 0x10-byte entry in self's table, issues helper calls on obj.
 long long TESActorBaseData::SaveGame(char* obj /* src: GUESS (medium) */) {
     SKD_FN(1401dda10);
-    unsigned flags = *(unsigned*)((Struct_1401dda10_obj*)obj)->headerChangeFlags;  // src: GUESS (medium) (flag word read from obj at +0x1B)
+    unsigned flags = *(unsigned*)&((BGSSaveFormBuffer*)obj)->headerChangeFlags;  // src: GUESS (medium) (flag word read from obj at +0x1B)
     long long ret = flags >> 1;  // src: GUESS (low) (result of the shift, returned unless overwritten)
     if ((flags & 2) != 0) {
         // flag bit 1: save the 0x18-byte block at this+8
         ret = ((F00Fn)BGSSaveGameBuffer_SaveDataEndian)(obj, &this->actorData, 0x18, 1, 0);
-        flags = *(unsigned*)((Struct_1401dda10_obj*)obj)->headerChangeFlags;
+        flags = *(unsigned*)&((BGSSaveFormBuffer*)obj)->headerChangeFlags;
     }
     if ((flags & 0x40) != 0) {
         // flag bit 6: save the count header and then each table entry
@@ -541,7 +490,7 @@ void TESActorBaseData::LoadGame(char* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1401ddaf0);
     TagScope_1401ddaf0 tagScope(0x65);
 
-    if ((((Struct_1401ddaf0_loadBuffer*)loadBuffer)->changeFlags >> 1) & 1) {
+    if ((((BGSLoadFormBuffer*)loadBuffer)->changeFlags >> 1) & 1) {
         uint8_t oldBit = *(uint8_t*)&this->actorData.actorBaseFlags & 1;
         BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &this->actorData, 0x18, 1);
         if ((*(uint8_t*)&this->actorData.actorBaseFlags & 1) != oldBit) {
@@ -567,7 +516,7 @@ void TESActorBaseData::LoadGame(char* loadBuffer /* src: GUESS (medium) */) {
         }
     }
 
-    if ((((Struct_1401ddaf0_loadBuffer*)loadBuffer)->changeFlags >> 6) & 1) {
+    if ((((BGSLoadFormBuffer*)loadBuffer)->changeFlags >> 6) & 1) {
         uint32_t count = BGSLoadGameBuffer_ReadVarCount(loadBuffer);
         FactionArray* arr = (FactionArray*)&this->factions;
         if (arr->data) {
@@ -652,12 +601,12 @@ unsigned char TESActorBaseData::HasUnflaggedFactionEntry(TESFaction* key) {
     bool pending = false;  // src: GUESS (low)
     unsigned char found = 0;  // src: GUESS (medium)
     bool stopScan = false;  // src: GUESS (high)
-    Struct_1401ddf00_cursor* cursor;  // src: GUESS (medium)
+    clib::FACTION_RANK* cursor;  // src: GUESS (medium)
     if (entryCount == 0) {
         cursor = 0;
         pending = false;
     } else {
-        cursor = (Struct_1401ddf00_cursor*)this->factions.data;
+        cursor = (clib::FACTION_RANK*)this->factions.data;
     }
     for (;;) {
         bool keepScanning;  // src: GUESS (medium)
@@ -679,9 +628,9 @@ unsigned char TESActorBaseData::HasUnflaggedFactionEntry(TESFaction* key) {
         if (!keepScanning) return found;
         if (((long long)key) == *(long long*)cursor) {
             stopScan = true;
-            found = (unsigned char)(~cursor->rank) >> 7;
+            found = (unsigned char)(~((unsigned char)cursor->rank)) >> 7;
         }
-        cursor = (Struct_1401ddf00_cursor*)((long long*)cursor + 2);
+        cursor = (clib::FACTION_RANK*)((long long*)cursor + 2);
     }
 }
 
@@ -804,22 +753,22 @@ char TESActorBaseData::HasCircularTemplateHierarchy(void* form__p) {
 // sub_1401dd510: scan two 16-byte-entry arrays (a1 +0x40/+0x50, a2 +0x70/+0x80), best-match score search.
 int TESActorBaseData::GetFactionReaction(void* listOwnerB__p, int* outSlot /* src: GUESS (low) */) {
     SKD_FN(1401dd510);
-    Struct_1401dd510_listOwnerA* listOwnerA /* src: GUESS (low) */ = (Struct_1401dd510_listOwnerA*)this;
+    TESActorBaseData* listOwnerA /* src: GUESS (low) */ = this;
     Struct_1401dd510_listOwnerB* listOwnerB /* src: GUESS (low) */ = (Struct_1401dd510_listOwnerB*)listOwnerB__p;
     int bestScore = 0;  // src: GUESS (medium)
     int bestSlot = 0;  // src: GUESS (medium)
     int worstSlot = 0;  // src: GUESS (medium)
     int minScore = 0x2710;  // src: GUESS (medium) -- 0x2710 is the "nothing found" sentinel
-    char* entryA = listOwnerA->countA ? (char*)listOwnerA->factions : 0;  // src: GUESS (medium)
+    char* entryA = listOwnerA->factions.size ? (char*)listOwnerA->factions.data : 0;  // src: GUESS (medium)
     for (;;) {
-        unsigned countA = listOwnerA->countA;  // src: GUESS (medium)
-        char* endA = countA ? (char*)(listOwnerA->factions)[(size_t)countA].unk00 : 0;  // src: GUESS (medium)
+        unsigned countA = listOwnerA->factions.size;  // src: GUESS (medium)
+        char* endA = countA ? (char*)&(((clib::FACTION_RANK *)listOwnerA->factions.data))[(size_t)countA].faction : 0;  // src: GUESS (medium)
         if (endA == entryA)
             break;
         char* entryB = listOwnerB->countB ? (char*)listOwnerB->factions : 0;  // src: GUESS (medium)
         for (;;) {
             unsigned countB = listOwnerB->countB;  // src: GUESS (medium)
-            char* endB = countB ? (char*)(listOwnerB->factions)[(size_t)countB].unk00 : 0;  // src: GUESS (medium)
+            char* endB = countB ? (char*)&(listOwnerB->factions)[(size_t)countB].faction : 0;  // src: GUESS (medium)
             if (endB == entryB)
                 break;
             // skip entries flagged negative, and ones the player-reference check rules out
@@ -868,7 +817,7 @@ void TESActorBaseData::SetFactionRank(TESFaction* key /* src: GUESS (medium) */,
 
     bool found = false;  // set when key already present in the array // src: GUESS (high)
     Struct_1401dd700_entries* entries = (Struct_1401dd700_entries*)&((TESActorBaseData*)self)->factions.data;  // BSTArray header (data pointer at +0x40) (src: GUESS (low))
-    unsigned* pSize = (unsigned*)&((TESActorBaseData*)self)->factions.size;  // element count // src: GUESS (medium)
+    unsigned* pSize = &((TESActorBaseData*)self)->factions.size;  // element count // src: GUESS (medium)
     Entry* it = *pSize ? (Entry*)entries->entries : nullptr;  // src: GUESS (low)
 
     while (!found && it != (*pSize ? (Entry*)entries->entries + *pSize : nullptr)) {
@@ -933,7 +882,7 @@ void TESActorBaseData::SetPCFactionFlags(int mode) {
     unsigned count = this->factions.size;  // src: GUESS (high) -- array element count
     long long* entry = (count == 0) ? 0 : (long long*)this->factions.data;  // src: GUESS (medium) -- current element
     for (;;) {
-        long long* entryEnd = (this->factions.size == 0) ? 0 : (long long*)&((Struct_1401dddd0_unk40_el*)this->factions.data)[(unsigned long long)this->factions.size];  // src: GUESS (medium) -- one past last element
+        long long* entryEnd = (this->factions.size == 0) ? 0 : (long long*)&((clib::FACTION_RANK*)this->factions.data)[(unsigned long long)this->factions.size];  // src: GUESS (medium) -- one past last element
         if (entryEnd == entry) return;
         if (*entry != 0) {
             char state = -2;  // src: GUESS (medium) -- default lookup state

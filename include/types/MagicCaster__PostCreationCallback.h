@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/MagicTarget__IPostCreationModification.h"
 
+struct Projectile;
 struct ActiveEffect;
 struct ActorMagicCaster;
 struct Character;
@@ -37,7 +38,7 @@ struct MagicCaster__PostCreationCallback : public MagicTarget__IPostCreationModi
     void* effectItem;                         // 10  // src: FO4_PDB +0x10 (old: unk10)
     void* dominantEffect;                     // 18  // src: FO4_PDB +0x18 (old: unk18)
     Character* actorCaster;                   // 20  (run time: Character)  // src: FO4_PDB +0x20 (old: character)
-    void* projectile;                         // 28  // src: FO4_PDB +0x28 (old: magicItem)
+    Projectile* projectile;                   // 28  // src: FO4_PDB +0x28 (old: magicItem)  // type src: FO4_PDB
     float effectivenessMult;                  // 30  // src: FO4_PDB +0x30 (old: unk30)
     unsigned char _pad_34[0x4];
     void* location;                           // 38  // src: FO4_PDB +0x38 (old: unk38)

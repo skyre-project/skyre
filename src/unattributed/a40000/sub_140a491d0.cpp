@@ -2,6 +2,7 @@
 // SetMotionType: validate motion type, queue SetMotionTypeFunctor, report errors via vtable.
 #include "polymorphic_object.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/NiAVObject.h"
 #include "types/TESForm.h"
 #include "types/MemoryManager.h"
 #include "types/SkyrimVM.h"
@@ -9,15 +10,6 @@
 #include "types/TESObjectREFR.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_140a491d0_node3D: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a491d0_node3D {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a491d0_node3D) == 0xC, "Struct_140a491d0_node3D layout");
-}
 
 namespace {
 // Struct_140a491d0_oldFunctor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -64,7 +56,7 @@ extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: GUESS (low) */, unsigned requestId /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */, int motionType /* src: GUESS (high) */, bool flag /* src: GUESS (low) */) {  // src: GUESS (confidence: medium) (read off the code: task -> BSScript__Internal__VirtualMachine)
     bool success;  // src: GUESS (high)
     bool reportError;  // src: GUESS (high)
-    Struct_140a491d0_node3D* node3D;  // src: GUESS (medium)
+    NiAVObject* node3D;  // src: GUESS (medium)
     Struct_140a491d0_functor* functor;  // src: GUESS (medium)
     char* taskVtbl;  // src: GUESS (medium)
     Opaque_140a491d0_ctx* ctx;  // src: GUESS (low)
@@ -80,10 +72,10 @@ extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: G
         goto label25;
     }
     // 3D node of the ref; its refcount is bumped while the functor is queued
-    node3D = (Struct_140a491d0_node3D*)ref->Get3D2();
+    node3D = ref->Get3D2();
     holder[2] = node3D;
     if (node3D) {
-        _InterlockedIncrement((volatile long*)&node3D->refCount);
+        _InterlockedIncrement((volatile long*)&node3D->_refCount);
         functor = (Struct_140a491d0_functor*)MemoryManager::Instance().Allocate(0x28, 0, 0);
         holder[3] = functor;
         if (functor) {
@@ -120,7 +112,7 @@ extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: G
         reportError = true;
         SkyrimScript_LogFormError(ref, str_HasNo3dAndSoCannotHaveItsMotionTypeChanged, task, requestId, 2);
     }
-    if (node3D && _InterlockedExchangeAdd((volatile long*)&node3D->refCount, -1) == 1)
+    if (node3D && _InterlockedExchangeAdd((volatile long*)&node3D->_refCount, -1) == 1)
         ((NiRefObject*)node3D)->DeleteThis();
     if (reportError)
         goto label25;

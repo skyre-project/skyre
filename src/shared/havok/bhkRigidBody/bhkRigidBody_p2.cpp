@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkRigidBody.cpp.
 #include "mem_context.h"
 #include "types/hkpWorldObject.h"
+#include "types/hkpLinkedCollidable.h"
 #include "types/bhkRigidBodyCinfo.h"
 #include "types/hkpEntity.h"
 #include "types/ahkpWorld.h"
@@ -40,24 +41,6 @@ static_assert(sizeof(Struct_141056e80_cloneRef) == 0x28, "Struct_141056e80_clone
 }
 
 namespace {
-// Struct_141056e80_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141056e80_refObj {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141056e80_refObj) == 0x28, "Struct_141056e80_refObj layout");
-}
-
-namespace {
-// Struct_1410572a0_refTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410572a0_refTarget {
-    unsigned char _pad_0[0x20];
-    long long shape;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410572a0_refTarget) == 0x28, "Struct_1410572a0_refTarget layout");
-}
-
-namespace {
 // Struct_1410588c0_referenced: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410588c0_referenced {
     unsigned char _pad_0[0x1A0];
@@ -76,39 +59,12 @@ static_assert(sizeof(Struct_1410588f0_refObj) == 0x1E4, "Struct_1410588f0_refObj
 }
 
 namespace {
-// Struct_141058ae0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141058ae0_p {
-    unsigned char _pad_0[0x1F0];
-    float centerOfMassLocal;  // 1F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141058ae0_p) == 0x1F4, "Struct_141058ae0_p layout");
-}
-
-namespace {
 // Struct_141058b10_rigidData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141058b10_rigidData {
     unsigned char _pad_0[0x1C0];
     float centerOfMassWorld;  // 1C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058b10_rigidData) == 0x1C4, "Struct_141058b10_rigidData layout");
-}
-
-namespace {
-// Struct_141056e80_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141056e80_referencedObject {
-    unsigned char _pad_0[0x2B0];
-    void* localFrame;  // 2B0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141056e80_referencedObject) == 0x2B8, "Struct_141056e80_referencedObject layout");
-}
-
-namespace {
-// Struct_1410572a0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410572a0_target {
-    unsigned char _pad_0[0x21A];
-    unsigned char deactivationClass;  // 21A  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410572a0_target) == 0x21B, "Struct_1410572a0_target layout");
 }
 
 namespace {
@@ -130,24 +86,6 @@ struct Struct_141056e80_cloneExtra {
     unsigned int cloneFlags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141056e80_cloneExtra) == 0x30, "Struct_141056e80_cloneExtra layout");
-}
-
-namespace {
-// Struct_141056e80_refExtra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141056e80_refExtra {
-    unsigned char _pad_0[0x2C];
-    unsigned int refFlags;  // 2C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141056e80_refExtra) == 0x30, "Struct_141056e80_refExtra layout");
-}
-
-namespace {
-// Struct_1410572a0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410572a0_r {
-    unsigned char _pad_0[0xCA];
-    unsigned char deactivationClass;  // CA  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410572a0_r) == 0xCB, "Struct_1410572a0_r layout");
 }
 
 namespace {
@@ -296,16 +234,16 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
     float unitScale = kFloat_1_copy10;  // src: GUESS (medium) (compared against ctx scale, default 1.0)
     if (ctx->scale.x != unitScale)
         bhkRigidBody_ApplyScale((char*)data, ctx->scale.x);
-    data->localFrame = ((Struct_141056e80_referencedObject*)this->referencedObject)->localFrame;
+    data->localFrame = ((hkpEntity*)this->referencedObject)->localFrame;
     bhkWorldObject_CopyMembers(this, (char*)clone, (char*)ctx);
     clone->world =
         (*(unsigned short*)&this->world | clone->world) & 0xfc07;
 
-    Struct_141056e80_refObj* refObj = (Struct_141056e80_refObj*)this->referencedObject;  // src: GUESS (high) (source referenced object)
-    Struct_141056e80_refExtra* refExtra = (Struct_141056e80_refExtra*)(refObj ? (char*)&refObj->collidable : 0);  // src: GUESS (medium) (extra data block of refObj)
+    hkpWorldObject* refObj = (hkpWorldObject*)this->referencedObject;  // src: GUESS (high) (source referenced object)
+    hkpLinkedCollidable* refExtra = (hkpLinkedCollidable*)(refObj ? (char*)&refObj->collidable : 0);  // src: GUESS (medium) (extra data block of refObj)
     unsigned refFlags = 0;  // src: GUESS (medium) (flags read from refExtra)
     if (refObj && refExtra)
-        refFlags = refExtra->refFlags;
+        refFlags = refExtra->broadPhaseHandle.collisionFilterInfo;
     // Re-flag the clone's node when the source has bit 13 or the scale differs
     if (bit(refFlags, 13) || unitScale != ctx->scale.x) {
         Struct_141056e80_cloneRef* cloneRef = clone->cloneRef;  // src: GUESS (medium) (referenced object of clone)
@@ -421,8 +359,8 @@ long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
     if ((unsigned char)(ctrlMode - 1) <= 2u || ctrlMode == 6) {
         HavokCollidableRecord* ctrl = this->GetCollidable();  // src: GUESS (low)
         if (ctrl) {
-            Struct_1410572a0_refTarget* refTarget = (Struct_1410572a0_refTarget*)this->referencedObject;  // src: GUESS (medium)
-            long long* cobjSlot = refTarget ? (long long*)&refTarget->shape : (long long*)0;  // src: GUESS (low)
+            hkpWorldObject* refTarget = (hkpWorldObject*)this->referencedObject;  // src: GUESS (medium)
+            long long* cobjSlot = refTarget ? (long long*)&refTarget->collidable : (long long*)0;  // src: GUESS (low)
             hkpShape* colObj = 0;  // src: GUESS (low)
             if (cobjSlot)
                 colObj = (hkpShape*)*cobjSlot;
@@ -449,8 +387,8 @@ long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
             if (!limited) {
                 hkReferencedObject* target = this->referencedObject;  // src: GUESS (low)
                 if (target) {
-                    Struct_1410572a0_r* r = (Struct_1410572a0_r*)hkpRigidBody_getStoredDynamicMotion(target);
-                    long long cls = r ? r->deactivationClass : ((Struct_1410572a0_target*)target)->deactivationClass;  // src: GUESS (low)
+                    hkpMotion* r = hkpRigidBody_getStoredDynamicMotion(target);
+                    long long cls = r ? r->motionState.maxLinearVelocity[0] : ((hkpRigidBody*)target)->motion.motionState.maxLinearVelocity[0];  // src: GUESS (low)
                     tolerance = str_Empty_11[cls];
                 }
                 limited = (tolerance * kFloat_69p99125) < g_TES_ctor_float_14;
@@ -530,9 +468,9 @@ void* bhkRigidBody::GetRotation(void* outRotation__p) {
 void* bhkRigidBody::GetCenterOfMassLocal(void* outCenterOfMassLocal__p) {
     SKD_FN(141058ae0);
     __m128* outCenterOfMassLocal /* src: GUESS (high) */ = (__m128*)outCenterOfMassLocal__p;
-    Struct_141058ae0_p* p = (Struct_141058ae0_p*)this->referencedObject;  // 0x10: hkRefPtr<hkReferencedObject>
+    hkpEntity* p = (hkpEntity*)this->referencedObject;  // 0x10: hkRefPtr<hkReferencedObject>
     if (p) {
-        _mm_storeu_ps((float*)outCenterOfMassLocal, _mm_loadu_ps(&p->centerOfMassLocal));
+        _mm_storeu_ps((float*)outCenterOfMassLocal, _mm_loadu_ps(&p->motion.motionState.sweptTransform.centerOfMassLocal.x));
         return outCenterOfMassLocal;  // src: GUESS (low)
     }
     // Fall back to the global default when no referenced havok object is attached.

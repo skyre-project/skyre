@@ -119,24 +119,6 @@ static_assert(sizeof(Struct_1402984e0_e) == 0x18, "Struct_1402984e0_e layout");
 }
 
 namespace {
-// Struct_1402984e0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402984e0_data_el {
-    unsigned char npc[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-};
-static_assert(sizeof(Struct_1402984e0_data_el) == 0x18, "Struct_1402984e0_data_el layout");
-}
-
-namespace {
-// Struct_1402980f0_loc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402980f0_loc {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSLocation)
-};
-static_assert(sizeof(Struct_1402980f0_loc) == 0x20, "Struct_1402980f0_loc layout");
-}
-
-namespace {
 struct Struct_1402984e0_o;
 }
 namespace {
@@ -656,14 +638,6 @@ struct Actor;
 struct Calendar;
 struct TESForm;
 namespace {
-// Struct_14029af60_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14029af60_obj_2 {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14029af60_obj_2) == 0x2C, "Struct_14029af60_obj_2 layout");
-}
-namespace {
 // Struct_14029af60_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029af60_obj {
     unsigned char _pad_0[0x28];
@@ -774,7 +748,7 @@ char* BGSLocation::Construct() {
     BGSLocation_1402980f0* loc = new ((char*)this) BGSLocation_1402980f0();  // src: GUESS (medium)
     loc->fa8 = 0;
     loc->fc8 = 0;
-    *((unsigned char*)((Struct_1402980f0_loc*)loc)->formType) = 0x68;
+    *((unsigned char*)&((BGSLocation*)loc)->formType) = 0x68;
     loc->fcc = 0;
     loc->fa0 = 0;
     loc->f48 = 0;
@@ -809,7 +783,7 @@ bool BGSLocation::Load(TESFile* mod) {
         if (TESForm_GetFile(this, -1)) {
             unsigned n = this->uniqueNPCs.size;
             for (unsigned i = 0; i < n; i++) {
-                Struct_1402984e0_p* p = (Struct_1402984e0_p*)((Struct_1402984e0_data_el*)this->uniqueNPCs.data)[i].npc;
+                Struct_1402984e0_p* p = (Struct_1402984e0_p*)&((clib::UniqueNPCData*)this->uniqueNPCs.data)[i].actor;
                 Struct_1402984e0_o* o = p->linkedForm;
                 if (o)
                     *(unsigned long long*)&p->linkedForm = o->formId;
@@ -1634,7 +1608,7 @@ notify:
 // grow helper's failure (0).
 char BGSLocation::FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS (medium) */) {
     SKD_FN(14029bd10);
-    BGSLocation* src /* src: GUESS (medium) */ = (BGSLocation*)this;
+    BGSLocation* src /* src: GUESS (medium) */ = this;
     unsigned* dstSize = &dst->size;  // src: GUESS (medium)
     unsigned srcCount = src->formFlags;  // src: GUESS (medium)
     if (*dstSize >= srcCount) {
@@ -1876,7 +1850,7 @@ bool BGSLocation::IsRefDead(unsigned id /* src: GUESS (medium) */) {
             obj = form;
         guard.p = (char*)obj;
         if (obj) {
-            _InterlockedIncrement((volatile long*)&(((Struct_14029af60_obj_2*)obj)->refCount));
+            _InterlockedIncrement((volatile long*)&(((Actor*)obj)->_refCount));
             if ((char)obj->formType == 0x3e)  // formType byte check
                 refObj = (char*)obj;
             if (refObj) {

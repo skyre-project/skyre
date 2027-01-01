@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiBinaryStream.h"
+#include "types/_nested.h"
 #include "types/hkMemoryAllocator.h"
 #include "stored_function.h"
 #include "havok_array_copy.h"
@@ -147,30 +148,12 @@ static_assert(sizeof(Struct_1410a7210_data_el) == 0x10, "Struct_1410a7210_data_e
 }
 
 namespace {
-// Struct_1410a6150_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410a6150_this {
-    unsigned char _pad_0[0x40];
-    unsigned char boundsMax[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410a6150_this) == 0x48, "Struct_1410a6150_this layout");
-}
-
-namespace {
 // Struct_1410a6150_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a6150_data {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1410a6150_data) == 0x8, "Struct_1410a6150_data layout");
-}
-
-namespace {
-// Struct_1410a6150_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410a6150_arr {
-    unsigned char _pad_0[0x8];
-    int count;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410a6150_arr) == 0xC, "Struct_1410a6150_arr layout");
 }
 
 namespace {
@@ -549,7 +532,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     NiStreamLoadBinary(*stream, this->indexMask);
     NiStreamLoadBinary(*stream, this->error);
     NiStreamLoadBinary(*stream, *(NiStreamBlock<16>*)&this->bounds);
-    NiStreamLoadBinary(*stream, *(NiStreamBlock<16>*)(((Struct_1410a6150_this*)this)->boundsMax));
+    NiStreamLoadBinary(*stream, *(NiStreamBlock<16>*)(&this->bounds[16]));
     NiStreamLoadBinary(*stream, this->weldingType);
     NiStreamLoadBinary(*stream, this->materialType);
 
@@ -589,12 +572,12 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     int namedCount = 0;  // src: GUESS (medium) count of namedMaterials
     NiStreamLoadBinary(*stream, namedCount);
     {
-        Struct_1410a6150_arr* arr = (Struct_1410a6150_arr*)&this->namedMaterials;
+        clib::hkArray* arr = &this->namedMaterials;
         reserveFor((char*)arr, namedCount, 0x10);
-        int size = arr->count;
+        int size = arr->size;
         for (int i = size - namedCount - 1; i >= 0; --i)
             hkStringPtr_dtor((unsigned long long*)&((Struct_1410a6150_arr_el*)(*(char**)arr))[(long long)(namedCount + i)].materialName[0], 0, 0);
-        size = arr->count;
+        size = arr->size;
         Struct_1410a6150_e* e = (Struct_1410a6150_e*)&((Struct_1410a6150_arr_el*)(*(char**)arr))[(long long)size];
         for (long long k = namedCount - size; k > 0; --k, (e = (Struct_1410a6150_e*)((Struct_1410a6150_e_2*)e)->unk10)) {
             if (e) {
@@ -602,7 +585,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
                 *(int*)e = 0;
             }
         }
-        arr->count = namedCount;
+        arr->size = namedCount;
     }
     long long nameId = 0;  // src: GUESS (low) scratch id read per named element
     for (int i = 0; i < this->namedMaterials.size; ++i) {
@@ -667,9 +650,9 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     int bigTriangleCount = 0;  // src: GUESS (medium) count of bigTriangles
     NiStreamLoadBinary(*stream, bigTriangleCount);
     {
-        Struct_1410a6150_arr* arr = (Struct_1410a6150_arr*)&this->bigTriangles;
+        clib::hkArray* arr = &this->bigTriangles;
         reserveFor((char*)arr, bigTriangleCount, 0x10);
-        int size = arr->count;
+        int size = arr->size;
         Struct_1410a6150_e* e = (Struct_1410a6150_e*)&((Struct_1410a6150_arr_el*)(*(char**)arr))[(long long)size];
         for (long long k = bigTriangleCount - size; k > 0; --k, (e = (Struct_1410a6150_e*)((Struct_1410a6150_e_2*)e)->unk10)) {
             if (e) {
@@ -677,7 +660,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
                 e->unk0C = 0xffff0000u;
             }
         }
-        arr->count = bigTriangleCount;
+        arr->size = bigTriangleCount;
     }
     for (int i = 0; i < this->bigTriangles.size; ++i) {
         long long off = (long long)i << 4;
@@ -692,9 +675,9 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     int chunkCount = 0;  // src: GUESS (medium) count of chunks
     NiStreamLoadBinary(*stream, chunkCount);
     {
-        Struct_1410a6150_arr* arr = (Struct_1410a6150_arr*)&this->chunks;
+        clib::hkArray* arr = &this->chunks;
         reserveFor((char*)arr, chunkCount, 0x60);
-        int size = arr->count;
+        int size = arr->size;
         for (int i = size - chunkCount - 1; i >= 0; --i) {
             Struct_1410a6150_e* e = (Struct_1410a6150_e*)&((Struct_1410a6150_arr_el_b*)(*(char**)arr))[(long long)(chunkCount + i)];
             hkArrFree<2>((char*)&e->unk40);
@@ -702,7 +685,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
             hkArrFree<2>((char*)((Struct_1410a6150_e_2*)e)->unk20);
             hkArrFree<2>((char*)((Struct_1410a6150_e_2*)e)->unk10);
         }
-        size = arr->count;
+        size = arr->size;
         Struct_1410a6150_e* e = (Struct_1410a6150_e*)&((Struct_1410a6150_arr_el_b*)(*(char**)arr))[(long long)size];
         for (long long k = chunkCount - size; k > 0; --k, (e = (Struct_1410a6150_e*)((Struct_1410a6150_e_2*)e)->unk60)) {
             if (e) {
@@ -716,7 +699,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
                 e->unk50 = 0;
             }
         }
-        arr->count = chunkCount;
+        arr->size = chunkCount;
     }
     for (int i = 0; i < this->chunks.size; ++i) {
         long long off = (long long)i * 0x60;
@@ -733,16 +716,16 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     int convexPieceCount = 0;  // src: GUESS (medium) count of convexPieces
     NiStreamLoadBinary(*stream, convexPieceCount);
     {
-        Struct_1410a6150_arr* arr = (Struct_1410a6150_arr*)&this->convexPieces;
+        clib::hkArray* arr = &this->convexPieces;
         reserveFor((char*)arr, convexPieceCount, 0x50);
-        int size = arr->count;
+        int size = arr->size;
         for (int i = size - convexPieceCount - 1; i >= 0; --i) {
             char* e = (char*)&((Struct_1410a6150_arr_el_c*)(*(char**)arr))[(long long)(convexPieceCount + i)];
             hkArrFree<2>((char*)&((Struct_1410a6150_e_2*)e)->unk30[0]);
             hkArrFree<1>((char*)&((Struct_1410a6150_e_2*)e)->unk20[0]);
             hkArrFree<2>((char*)&((Struct_1410a6150_e_2*)e)->unk10[0]);
         }
-        size = arr->count;
+        size = arr->size;
         Struct_1410a6150_e* e = (Struct_1410a6150_e*)&((Struct_1410a6150_arr_el_c*)(*(char**)arr))[(long long)size];
         for (long long k = convexPieceCount - size; k > 0; --k, (e = (Struct_1410a6150_e*)&e->unk50)) {
             if (e) {
@@ -754,7 +737,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
                 *(unsigned long long*)&e->unk08 = 0;
             }
         }
-        arr->count = convexPieceCount;
+        arr->size = convexPieceCount;
     }
     for (int i = 0; i < this->convexPieces.size; ++i) {
         long long off = (long long)i * 0x50;
@@ -778,7 +761,7 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high
     NiStreamSaveBinary(*stream, *(const unsigned*)&this->indexMask);
     NiStreamSaveBinary(*stream, *(const unsigned*)&this->error);
     NiStreamSaveBinary(*stream, *(const NiStreamBlock<0x10>*)&this->bounds);
-    NiStreamSaveBinary(*stream, *(const NiStreamBlock<0x10>*)((Struct_1410a6150_this*)this)->boundsMax);
+    NiStreamSaveBinary(*stream, *(const NiStreamBlock<0x10>*)&this->bounds[16]);
     NiStreamSaveBinary(*stream, *(const unsigned char*)&this->weldingType);
     NiStreamSaveBinary(*stream, *(const unsigned char*)&this->materialType);
 

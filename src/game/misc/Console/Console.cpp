@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ConsoleLog.h"
+#include "types/TESKey.h"
+#include "types/TESBoundObject.h"
 #include "types/NiRefObject.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140992640.h"
@@ -87,21 +89,6 @@ struct Struct_140909e00_dataBlock {
 static_assert(sizeof(Struct_140909e00_dataBlock) == 0xC, "Struct_140909e00_dataBlock layout");
 }
 
-namespace {
-struct Struct_14090b9d0_baseForm;
-}
-namespace {
-// Struct_14090b9d0_selected: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14090b9d0_selected {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;                 // 10  src: GUESS (low) (field of TESObjectREFR)
-    int formID;                          // 14  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_18[0x28];
-    Struct_14090b9d0_baseForm* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14090b9d0_selected) == 0x48, "Struct_14090b9d0_selected layout");
-}
-
 struct ControlMap;
 
 // Opaque_1409092d0_pLock: an object the code only passes on; src: SHAPE (class not known)
@@ -118,15 +105,6 @@ struct Opaque_140909da0_cachedObj;
 
 // Opaque_140909e00_wrapper: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140909e00_wrapper;
-
-namespace {
-// Struct_14090b9d0_baseForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14090b9d0_baseForm {
-    unsigned char _pad_0[0x14];
-    int baseId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14090b9d0_baseForm) == 0x18, "Struct_14090b9d0_baseForm layout");
-}
 
 namespace {
 // Struct_14090b9d0_selectedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -449,14 +427,6 @@ struct Entry {
     Entry* next;
 };
 
-}
-namespace {
-// Struct_14090aeb0_keyForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14090aeb0_keyForm {
-    unsigned char _pad_0[0x30];
-    unsigned char fullName[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14090aeb0_keyForm) == 0x38, "Struct_14090aeb0_keyForm layout");
 }
 namespace {
 // Struct_14090aeb0_actorRef: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -977,14 +947,14 @@ long long Console::SetSelectedRef_Impl(int* selectedHandleIn /* src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)selectedHandleIn, &selected);
     selectedObj = (Struct_14090b9d0_selectedObj*)selected;
     if (selected) {
-        Struct_14090b9d0_baseForm* baseForm = ((Struct_14090b9d0_selected*)selected)->baseForm;  // src: GUESS (low)
+        TESBoundObject* baseForm = ((TESObjectREFR*)selected)->data.objectReference;  // src: GUESS (low)
         if (baseForm)
-            baseId = baseForm->baseId;
+            baseId = baseForm->formID;
         else
             baseId = 0;
-        refId = ((Struct_14090b9d0_selected*)selected)->formID;
+        refId = ((TESObjectREFR*)selected)->formID;
         flagSuffix = str_Empty_19;
-        if ((((Struct_14090b9d0_selected*)selected)->formFlags & 0x20) != 0)
+        if ((((TESObjectREFR*)selected)->formFlags & 0x20) != 0)
             flagSuffix = "[D]";
         editorName = (*(char* (**)(char*))(*(char**)selected + 0x190))(selected);
         crt_sprintf_s_18990(info, 0x104, "'%s' RefID: (%08x)%s | BaseID: (%08x) ", editorName, refId, flagSuffix, baseId);
@@ -1180,7 +1150,7 @@ void Console::ExecuteQueuedCommand() {
                     cmdCtx[2] = cmdText;
 
                     TES* tes = g_tes;
-                    TESObjectCELL* interior = (TESObjectCELL*)(*(long long*)&tes->interiorCell);  // src: GUESS (medium)
+                    TESObjectCELL* interior = tes->interiorCell;  // src: GUESS (medium)
                     if (interior) {
                         Console_ExecuteCommandOnCellReferences(interior, cmdCtx);
                     } else {
@@ -1240,7 +1210,7 @@ void Console::ExecuteQueuedCommand() {
 // static
 void Console::HideComplete() {
     SKD_FN(14090a610);
-    unsigned int idx = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium) thread slot index
+    unsigned int idx = (*&g_tls_index);  // src: GUESS (medium) thread slot index
     Struct_14090a610_base* base = (Struct_14090a610_base*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium) per-thread data block
     TagScope_14090a610 tag((int*)&base->memContext, 0x46);  // tag held only for the duration of the call
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->console, 3, 0);
@@ -1424,9 +1394,9 @@ void Console::DisplayRef(void* refSlot__p) {
                 DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);
                 lineY += lineStep;
 
-                Struct_14090aeb0_keyForm* keyForm = (Struct_14090aeb0_keyForm*)lockData->key;  // src: GUESS (medium)
+                TESKey* keyForm = lockData->key;  // src: GUESS (medium)
                 if (keyForm) {
-                    TESFullName* fullNameComp = (TESFullName*)&keyForm->fullName;  // src: GUESS (medium)
+                    TESFullName* fullNameComp = (TESFullName*)&static_cast<TESFullName&>(*keyForm);  // src: GUESS (medium)
                     const char* keyName = fullNameComp->GetFullName();  // src: GUESS (medium)
                     FormatString_27190(&line, "Key '%s'.", keyName);
                     DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);

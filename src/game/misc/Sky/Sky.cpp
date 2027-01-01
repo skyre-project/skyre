@@ -97,14 +97,6 @@ struct Struct_140412df0_x88 {
 }
 
 namespace {
-// Struct_140412df0_x88_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140412df0_x88_b {
-    unsigned char _pad_0[0x510];
-    unsigned short layerCount;  // 510  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_TES_sky_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_TES_sky_el {
     unsigned char unk00[0xC];  // 00
@@ -135,42 +127,6 @@ struct Struct_140411660_vt {
 static_assert(sizeof(Struct_140411660_vt) == 0x10, "Struct_140411660_vt layout");
 }
 
-namespace {
-// Struct_140411ec0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140411ec0_self_2 {
-    unsigned char _pad_0[0x3C];
-    unsigned int lightingTransitionTimer;  // 3C  src: GUESS (low) (field of Sky)
-};
-static_assert(sizeof(Struct_140411ec0_self_2) == 0x40, "Struct_140411ec0_self_2 layout");
-}
-
-namespace {
-// Struct_140412df0_clouds: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140412df0_clouds {
-    unsigned char _pad_0[0x510];
-    unsigned short layerCount;  // 510  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140412df0_clouds) == 0x512, "Struct_140412df0_clouds layout");
-}
-
-namespace {
-// Struct_140414780_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140414780_entry {
-    unsigned char _pad_0[0x28];
-    void* modelRoot;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140414780_entry) == 0x30, "Struct_140414780_entry layout");
-}
-
-namespace {
-// Struct_140414cf0_weatherBits: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140414cf0_weatherBits {
-    unsigned char _pad_0[0x672];
-    unsigned char lightningColorBlue;  // 672  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140414cf0_weatherBits) == 0x673, "Struct_140414cf0_weatherBits layout");
-}
-
 struct Main;
 struct SceneGraph;
 struct TESWaterSystem;
@@ -180,24 +136,6 @@ struct Opaque_140410900_snapshot;
 
 // Opaque_140418880_initialRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140418880_initialRef;
-
-namespace {
-// Struct_140411660_node10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140411660_node10 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_140411660_node10) == 0xF8, "Struct_140411660_node10 layout");
-}
-
-namespace {
-// Struct_140414780_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140414780_req {
-    unsigned char _pad_0[0xC];
-    unsigned int flags;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140414780_req) == 0x10, "Struct_140414780_req layout");
-}
 
 namespace {
 struct Struct_140418880_prop;
@@ -1076,7 +1014,7 @@ void Sky::SetMode(int newState /* src: GUESS (medium) */) {
         }
         Sun* node80 = this->sun;  // src: GUESS (low)
         if (node80) {
-            Struct_140411660_node10* node10 = (Struct_140411660_node10*)(*(char**)&node80->sunBaseNode);  // src: GUESS (low)
+            NiAVObject* node10 = (NiAVObject*)(*(char**)&node80->sunBaseNode);  // src: GUESS (low)
             if (node10) {
                 uint32_t bits = node10->flags;  // src: GUESS (low)
                 if (newState == 2)
@@ -1124,7 +1062,7 @@ void Sky::SetMode(int newState /* src: GUESS (medium) */) {
 
     Sun* node80 = this->sun;  // src: GUESS (low)
     if (node80) {
-        Struct_140411660_node10* node18 = (Struct_140411660_node10*)(*(char**)&node80->sunGlareNode);  // src: GUESS (low)
+        NiAVObject* node18 = (NiAVObject*)(*(char**)&node80->sunGlareNode);  // src: GUESS (low)
         uint32_t bits = node18->flags;  // src: GUESS (low)
         if (skipSubCleanup) {
             node18->flags = bits & ~1u;
@@ -1210,7 +1148,7 @@ after_lookup:
     } else if ((flags1DC & 0x100) != 0) {
         this->previousRoom = resolvedId;
         *idPtr = resolvedId;
-        ((Struct_140411ec0_self_2*)self)->lightingTransitionTimer = 0;
+        (*(unsigned int*)&self->lightingTransitionTimer) = 0;
         g_ImageSpaceEffectHDR_flag = 1;
         resetBlend = true;
         this->flags &= ~0x100u;
@@ -1446,10 +1384,10 @@ uint32_t Sky::UpdateColors() {
         *(float*)&this->skyColor[3].green = 0.35f;
         *(float*)&this->skyColor[3].blue = 0.43f;
 
-        Struct_140412df0_clouds* clouds = (Struct_140412df0_clouds*)*(char**)&this->clouds;
+        Clouds* clouds = this->clouds;
         if (clouds) {
             int i = 0;
-            if (clouds->layerCount) {
+            if (clouds->numLayers) {
                 Vec3 defCol = {0.1f, 0.1f, 0.1f};
                 intptr_t colOff = 0;
                 intptr_t alphaOff = 0x490;
@@ -1460,7 +1398,7 @@ uint32_t Sky::UpdateColors() {
                     colOff += 0xC;
                     *(Vec3*)&((Struct_140412df0_c*)((char*)c + colOff))->colorRed = defCol;
                     *(float*)&((Struct_140412df0_x88*)((char*)(*(char**)&this->clouds) + alphaOff))[-1].alpha = 1.0f;
-                } while (i < *(uint16_t*)&((Struct_140412df0_x88_b*)(*(char**)&this->clouds))->layerCount);
+                } while (i < *(uint16_t*)&this->clouds->numLayers);
             }
         }
 
@@ -1541,10 +1479,10 @@ uint32_t Sky::UpdateColors() {
         *(uint32_t*)&this->skyColor[0].blue = z;
         *(uint32_t*)&this->skyColor[7].blue = z;
 
-        Struct_140412df0_clouds* clouds = (Struct_140412df0_clouds*)*(char**)&this->clouds;
+        Clouds* clouds = this->clouds;
         if (clouds) {
             int i = 0;
-            if (clouds->layerCount) {
+            if (clouds->numLayers) {
                 intptr_t colOff = 0;
                 intptr_t alphaOff = 0x490;
                 do {
@@ -1555,7 +1493,7 @@ uint32_t Sky::UpdateColors() {
                     *(uint64_t*)&((Struct_140412df0_c*)((char*)c + colOff))->colorRed = *(uint64_t*)&this->skyColor[12].red;
                     *(uint32_t*)&((Struct_140412df0_c*)((char*)c + colOff))->colorBlue = *(uint32_t*)&this->skyColor[12].blue;
                     *(float*)&((Struct_140412df0_x88*)((char*)(*(char**)&this->clouds) + alphaOff))[-1].alpha = 1.0f;
-                } while (i < *(uint16_t*)&((Struct_140412df0_x88_b*)(*(char**)&this->clouds))->layerCount);
+                } while (i < *(uint16_t*)&this->clouds->numLayers);
             }
         }
 
@@ -1658,7 +1596,7 @@ uint32_t Sky::UpdateColors() {
                     colOff += 0xC;
                     *(float*)(*(char**)&this->clouds + alphaOff) = alpha;
                     alphaOff += 4;
-                    if (layer >= *(uint16_t*)&((Struct_140412df0_x88_b*)(*(char**)&this->clouds))->layerCount)
+                    if (layer >= *(uint16_t*)&this->clouds->numLayers)
                         break;
                     curIdx0 = idx0;
                 }
@@ -1975,7 +1913,7 @@ void Sky::UpdateAurora() {
         if (fade > 0.0f) {
             BSEffectShaderProperty_SetBaseColorAlphaRecurse(this->auroraRoot, fade);
             if (this->auroraRoot == nullptr) {
-                Struct_140414780_req* req = (Struct_140414780_req*)this->auroraModel.entry;
+                BSResourceEntry* req = (BSResourceEntry*)this->auroraModel.entry;
                 if (!req) {
                     TESWeather* src = (hasCurr ? this->currentWeather : this->lastWeather);
                     TESModel* texObj = (TESModel*)&src->aurora;
@@ -1985,10 +1923,10 @@ void Sky::UpdateAurora() {
                     params.unk04 = 3;
                     params.unk08 = 0x01010001;
                     BSModelDB_Request(name, &this->auroraModel, &params, 1);
-                    req = (Struct_140414780_req*)this->auroraModel.entry;
+                    req = (BSResourceEntry*)this->auroraModel.entry;
                 }
-                if (req && (((req->flags & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-                    NiPointer sp((NiRefObject_tu*)((Struct_140414780_entry*)this->auroraModel.entry)->modelRoot);
+                if (req && (((req->refCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
+                    NiPointer sp((NiRefObject_tu*)((BSResourceEntry*)this->auroraModel.entry)->loadedObject);
                     if (sp.p) {
                         NiRefObject_tu* old = (NiRefObject_tu*)this->auroraRoot;
                         if (old != sp.p) {
@@ -2144,7 +2082,7 @@ long long Sky::SetColor(float* color /* src: GUESS (medium) */, unsigned char* m
         color[1] = limitG;
     }
     long long weatherBits = (long long)this->currentWeather;  // src: GUESS (low)
-    float limitB = (float)((Struct_140414cf0_weatherBits*)weatherBits)->lightningColorBlue * 0.0039215689f;  // src: GUESS (medium)
+    float limitB = (float)(*(unsigned char*)&((TESWeather*)weatherBits)->data.lightningColor.blue) * 0.0039215689f;  // src: GUESS (medium)
     if (bBoosted <= limitB) {
         if (bBoosted < 0.0f)
             color[2] = 0.0f;

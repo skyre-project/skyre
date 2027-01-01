@@ -262,9 +262,9 @@ long long PathingRequestFlyAction::Read_1404f5ce0(void* stream__p) {
     stream->vtbl->ReadFloat(stream, &this->targetLocation.z);
 
     bool hasIdle = false;
-    ReadIdleForm(stream, &hasIdle, &this->formEntry);
-    ReadIdleForm(stream, &hasIdle, &this->formAction);
-    ReadIdleForm(stream, &hasIdle, &this->formActionFailed);
+    ReadIdleForm(stream, &hasIdle, (void **)&this->formEntry);
+    ReadIdleForm(stream, &hasIdle, (void **)&this->formAction);
+    ReadIdleForm(stream, &hasIdle, (void **)&this->formActionFailed);
 
     stream->vtbl->ReadBool(stream, (bool*)&this->disableCollisionChecks);
     return stream->vtbl->ReadUInt32(stream, &this->targetCollisionGroup);

@@ -41,15 +41,6 @@ static_assert(sizeof(Struct_140fba980_src) == 0x80, "Struct_140fba980_src layout
 }
 
 namespace {
-// Struct_140fba140_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fba140_clone {
-    unsigned char _pad_0[0x48];
-    unsigned int radius;  // 48  src: GUESS (low) (field of NiPSysSphericalCollider)
-};
-static_assert(sizeof(Struct_140fba140_clone) == 0x4C, "Struct_140fba140_clone layout");
-}
-
-namespace {
 // Struct_140fba980_colliderObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fba980_colliderObj {
     unsigned char _pad_0[0x7C];
@@ -136,10 +127,10 @@ struct Obj {
 char* NiPSysSphericalCollider::CreateClone(char* ctx /* src: GUESS (low) */) {
     SKD_FN(140fba140);
     AutoMemContext scope(MC_GB_PARTICLES);
-    Struct_140fba140_clone* clone = (Struct_140fba140_clone*)new ClonedObj();  // src: GUESS (medium)
+    NiPSysSphericalCollider* clone = (NiPSysSphericalCollider*)new ClonedObj();  // src: GUESS (medium)
     this->NiPSysCollider::CopyMembers((char*)clone, ctx);  // src: GUESS (low)
     // Copies the 0x48 slot as a raw dword (header types it as float; kept as-is for identical codegen)
-    clone->radius = *(uint32_t*)&this->radius;
+    (*(unsigned int*)&clone->radius) = *(uint32_t*)&this->radius;
     return (char*)clone;  // src: GUESS (low)
 }
 

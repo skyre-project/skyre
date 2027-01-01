@@ -1,6 +1,7 @@
 // ExtraUsedMarkers: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraUsedMarkers.h
 #include "types/ExtraUsedMarkers.h"
+#include "types/_nested.h"
 #include "skd_ints.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
@@ -8,15 +9,6 @@
 #include "mem_tag_ref_rwlock_spin_assign.h"
 #include "types/BSExtraData.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_ExtraUsedMarkers_usedMarkers_data_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_ExtraUsedMarkers_usedMarkers_data_el {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    unsigned char _pad_8[0x4];          // 08
-};
-}
 
 namespace {
 // Struct_1401820a0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,16 +20,6 @@ static_assert(sizeof(Struct_1401820a0_unk08) == 0xC, "Struct_1401820a0_unk08 lay
 }
 
 namespace {
-// Struct_140181f20_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140181f20_data_el {
-    unsigned char _pad_0[0x4];
-    int markerIndex;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-};
-static_assert(sizeof(Struct_140181f20_data_el) == 0xC, "Struct_140181f20_data_el layout");
-}
-
-namespace {
 // Struct_1401820a0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401820a0_slot {
     unsigned char _pad_0[0x8];
@@ -46,17 +28,6 @@ struct Struct_1401820a0_slot {
 static_assert(sizeof(Struct_1401820a0_slot) == 0x10, "Struct_1401820a0_slot layout");
 }
 
-namespace {
-// Struct_140304450_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140304450_obj {
-    unsigned char _pad_0[0x10];
-    void* entries;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    int entryCount;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140304450_obj) == 0x28, "Struct_140304450_obj layout");
-}
 extern "C" void BSTArrayBase_MoveItems(void*, long long, unsigned long long, unsigned, unsigned, int);  // 140ce0980
 extern "C" void BSTArray_Add_8d300(long long, int, Actor*, float);  // 14018d300
 extern "C" char DAT_1421a4280[];
@@ -75,7 +46,7 @@ char ExtraUsedMarkers::GetMarkerUsed(int key /* src: GUESS (low) */) {
     if (!n)
         return 0;
     do {
-        if (key == ((Struct_140181f20_data_el*)this->usedMarkers.data)[i].markerIndex)
+        if (key == ((clib::MarkerUsedData*)this->usedMarkers.data)[i].markerID)
             return 1;
         i = (unsigned)(i + 1);
     } while ((unsigned)i < n);
@@ -102,10 +73,10 @@ void ExtraUsedMarkers::SetMarkerUsed(int key /* src: GUESS (high) */, Actor* for
             break;
         }
         long long data = (long long)self->usedMarkers.data;  // src: GUESS (medium) entry array base
-        if (key == ((Struct_ExtraUsedMarkers_usedMarkers_data_el*)data)[index].unk04) {
+        if (key == ((clib::MarkerUsedData*)data)[index].markerID) {
             char buf[4];  // src: GUESS (low) scratch output for the form lookup
             if (form == nullptr ||
-                (*form->GetHandle((unsigned*)buf) == ((Struct_ExtraUsedMarkers_usedMarkers_data_el*)data)[index].unk00)) {
+                (*form->GetHandle((unsigned*)buf) == ((clib::MarkerUsedData*)data)[index].actorinMarker)) {
                 if (add == 0) {
                     // Shift the tail down over the removed entry unless it was the last one.
                     unsigned shift = (*entryCount - n != 1);  // src: GUESS (medium) 1 when tail must move
@@ -136,7 +107,7 @@ unsigned* ExtraUsedMarkers::FindValidHandleByKey(unsigned* out /* src: GUESS (me
     char* entries = (char*)self->usedMarkers.data;  // src: GUESS (high)
     unsigned* entry;  // src: GUESS (high)
     do {
-        entry = (unsigned*)&((Struct_ExtraUsedMarkers_usedMarkers_data_el*)entries)[(unsigned long long)index];
+        entry = (unsigned*)&((clib::MarkerUsedData*)entries)[(unsigned long long)index];
         if (key == (int)entry[1]) goto found;
         index++;
     } while (index < count);
@@ -165,13 +136,13 @@ found:
 BSExtraData* ExtraUsedMarkers::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140304450);
     ExtraUsedMarkers* self = this;
-    Struct_140304450_obj* obj = (Struct_140304450_obj*)self;  // src: GUESS (medium)
-    if (obj->entries) {
-        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &obj->entries);
-        obj->entryCount = 0;
+    ExtraUsedMarkers* obj = self;  // src: GUESS (medium)
+    if (obj->usedMarkers.data) {
+        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &obj->usedMarkers.data);
+        obj->usedMarkers.size = 0;
     }
-    CallNoexcept(BSTArrayBase_dtor_e0ca0, &obj->entryCount);
-    CallNoexcept(BSTArrayHeapAllocator_dtor, &obj->entries);
+    CallNoexcept(BSTArrayBase_dtor_e0ca0, (int*)&obj->usedMarkers.size);
+    CallNoexcept(BSTArrayHeapAllocator_dtor, &obj->usedMarkers.data);
     (*(void**)self) = BSExtraData_vftable;  // reset vtable to base
     if ((freeSelf & 1) != 0)
         CallNoexcept(operator_delete_sized, self, 0x28);

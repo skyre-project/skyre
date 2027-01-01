@@ -14,6 +14,7 @@
 // EH unwind map: ref sub_14017bca0/sub_14017b620, queued entry sub_1402d1a00,
 // functors sub_14010fca0.
 #include "types/NiObject.h"
+#include "types/BSMultiBound.h"
 #include "ref_release.h"
 #include "slot_call.h"
 #include "types/TESObjectREFR.h"
@@ -32,14 +33,6 @@ struct Struct_1402cbc20_base {
     unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x6];
     unsigned char formType;  // 1A  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1402cbc20_x128: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402cbc20_x128 {
-    unsigned char _pad_0[0x18];
-    char* unk18;  // 18
 };
 }
 
@@ -191,6 +184,6 @@ extern "C" void sub_1402cbc20(TESObjectCELL* self /* src: GUESS (medium) */, voi
         // Controller counter reset only for type 0x26 refs whose 3D matches DAT_1433d3cd8.
         if (obj3d && ((Struct_1402cbc20_base*)(*base))->formType == 0x26 &&
             CallSlot<void*>(&NiObject_vtbl::GetRTTI, obj3d) == BSTreeNode_ms_RTTI)  // class: RECORDED (receiver seen in the original game)
-            *(unsigned*)(((Struct_1402cbc20_x128*)(*(char**)&((BSMultiBoundNode*)(BSTreeNode_GetMultiBoundNode(obj3d)))->multiBound))->unk18 + 0x10) = 0;
+            *(unsigned*)((char *)((BSMultiBoundNode*)(BSTreeNode_GetMultiBoundNode(obj3d)))->multiBound->data + 0x10) = 0;
     }
 }

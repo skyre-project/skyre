@@ -40,15 +40,6 @@ static_assert(sizeof(Struct_140f80f90_newRef) == 0xC, "Struct_140f80f90_newRef l
 struct Opaque_140f80e10_resolved;
 
 namespace {
-// Struct_140f80cf0_dest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f80cf0_dest {
-    unsigned char _pad_0[0x20];
-    long long pkLookAt;  // 20  src: GUESS (low) (field of NiLookAtInterpolator)
-};
-static_assert(sizeof(Struct_140f80cf0_dest) == 0x28, "Struct_140f80cf0_dest layout");
-}
-
-namespace {
 // Struct_140f80cf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f80cf0_node {
     unsigned long long key;           // 00  src: GUESS (medium)
@@ -56,44 +47,6 @@ struct Struct_140f80cf0_node {
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f80cf0_node) == 0x18, "Struct_140f80cf0_node layout");
-}
-
-namespace {
-// Struct_140f7fcc0_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f7fcc0_clone {
-    unsigned char _pad_0[0x18];
-    short flags;  // 18  src: GUESS (low)
-    unsigned char _pad_1A[0x6];
-    long long pkLookAt;                    // 20  src: GUESS (medium)
-    unsigned char lookAtName[0x8];           // 28  src: GUESS (low) (field of NiLookAtInterpolator)
-    int translateX;                          // 30  src: GUESS (low)
-    int translateY;                          // 34  src: GUESS (low)
-    int translateZ;                          // 38  src: GUESS (low)
-    unsigned char transformValueRotate[0x10];          // 3C  src: GUESS (low) (field of NiLookAtInterpolator)
-    int transformValueScale;                          // 4C  src: GUESS (low) (field of NiLookAtInterpolator)
-    unsigned char interpolators[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiLookAtInterpolator)
-};
-static_assert(sizeof(Struct_140f7fcc0_clone) == 0x58, "Struct_140f7fcc0_clone layout");
-}
-
-namespace {
-// Struct_140f80170_other: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f80170_other {
-    unsigned char _pad_0[0x18];
-    unsigned short flags;  // 18  src: GUESS (low) (field of NiLookAtInterpolator)
-    unsigned char _pad_1A[0x6];
-    long long otherLookAt;  // 20  src: GUESS (low)
-    unsigned char _pad_28[0x8];
-    float translateX;                        // 30  src: GUESS (medium)
-    float translateY;                        // 34  src: GUESS (medium)
-    float translateZ;                        // 38  src: GUESS (medium)
-    float rotationW;                        // 3C  src: GUESS (medium)
-    float rotationX;                        // 40  src: GUESS (medium)
-    float rotationY;                        // 44  src: GUESS (medium)
-    float rotationZ;                        // 48  src: GUESS (medium)
-    float transformValueScale;                        // 4C  src: GUESS (low) (field of NiLookAtInterpolator)
-};
-static_assert(sizeof(Struct_140f80170_other) == 0x50, "Struct_140f80170_other layout");
 }
 
 namespace {
@@ -178,20 +131,6 @@ struct NiInterpolator;
 namespace {
 // Struct_140f7fe50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of NiLookAtInterpolator at the same offsets
-struct Struct_140f7fe50_self {
-    unsigned char _pad_0[0x18];
-    unsigned short flags;  // 18
-    unsigned char _pad_1A[0x6];
-    unsigned long long pkLookAt;  // 20
-    unsigned char _pad_28[0x8];
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    float unk3C;                        // 3C
-    unsigned char _pad_40[0xC];
-    unsigned int transformValueScale;  // 4C
-};
-static_assert(sizeof(Struct_140f7fe50_self) == 0x50, "Struct_140f7fe50_self layout");
 }
 namespace {
 // Struct_140f7fe50_dest: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -219,9 +158,9 @@ NiObject* NiLookAtInterpolator::CreateClone(void* cloning /* src: GUESS (medium)
     SKD_FN(140f7fcc0);
     TagGuard tg;  // src: GUESS (low)
     NiLookAtInterpolator* mem = (NiLookAtInterpolator*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
-    Struct_140f7fcc0_clone* clone;  // src: GUESS (medium)
+    NiLookAtInterpolator* clone;  // src: GUESS (medium)
     if (mem)
-        clone = (Struct_140f7fcc0_clone*)mem->Construct_140f80330(0, 0, 0);  // src: GUESS (low)
+        clone = (NiLookAtInterpolator*)mem->Construct_140f80330(0, 0, 0);  // src: GUESS (low)
     else
         clone = 0;
     NiInterpolator_CopyMembers((char*)this, (char*)clone, cloning);  // src: GUESS (low)
@@ -235,13 +174,13 @@ NiObject* NiLookAtInterpolator::CreateClone(void* cloning /* src: GUESS (medium)
         newFlags = flagsCopy & 0xFFFE;
     clone->flags = newFlags;
     clone->flags = newFlags ^ (((short)this->flags ^ newFlags) & 6);
-    clone->pkLookAt = (long long)this->pkLookAt;
+    clone->pkLookAt = (NiAVObject *)(long long)this->pkLookAt;
     BSFixedString_assign_b11e0((char**)&clone->lookAtName, (char**)g_EmptyFS);  // src: GUESS (low)
-    clone->translateX = (*(int*)&this->transformValueTranslate.x);
-    clone->translateY = (*(int*)&this->transformValueTranslate.y);
-    clone->translateZ = (*(int*)&this->transformValueTranslate.z);
+    (*(int*)&clone->transformValueTranslate.x) = (*(int*)&this->transformValueTranslate.x);
+    (*(int*)&clone->transformValueTranslate.y) = (*(int*)&this->transformValueTranslate.y);
+    (*(int*)&clone->transformValueTranslate.z) = (*(int*)&this->transformValueTranslate.z);
     (*(__m128i*)&clone->transformValueRotate) = *(__m128i*)&this->transformValueRotate;  // src: GUESS (confidence: medium) (read off the code: member none)
-    clone->transformValueScale = (*(int*)&this->transformValueScale);
+    (*(int*)&clone->transformValueScale) = (*(int*)&this->transformValueScale);
     // walk the 3 ref slots at +0x50 and copy each ref from the source
     volatile long** refSlot = (volatile long**)&clone->interpolators;  // src: GUESS (medium)
     long long delta = ((char*)this) - (char*)clone;  // src: GUESS (medium)
@@ -338,19 +277,19 @@ void NiLookAtInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */)
 // sub_140f80170: compares two objects (tag, child ptr at +0x20, 8 floats at +0x30, 3 ptr pairs from +0x50) for equality via vtbl+0xE0.
 bool NiLookAtInterpolator::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     SKD_FN(140f80170);
-    Struct_140f80170_other* other = (Struct_140f80170_other*)pkObject;
+    NiLookAtInterpolator* other = (NiLookAtInterpolator*)pkObject;
     char baseEqual = ((char (*)(__int64, __int64))(void*)NiInterpolator_IsEqual)((__int64)this, (__int64)other);  // src: GUESS (medium)
     if (!baseEqual || this->flags != other->flags)
         return 0;
     NiAVObject* selfLookAt = this->pkLookAt;  // src: GUESS (medium)
-    NiObject* otherLookAt = (NiObject*)other->otherLookAt;  // src: GUESS (medium)
+    NiObject* otherLookAt = (NiObject*)other->pkLookAt;  // src: GUESS (medium)
     if (selfLookAt) {
         if (!otherLookAt || !selfLookAt->IsEqual(otherLookAt))
             return 0;
     } else if (otherLookAt) {
         return 0;
     }
-    if (other->translateX != *(float*)((__int64)this + 0x30) || other->translateY != *(float*)((__int64)this + 0x34) || other->translateZ != *(float*)((__int64)this + 0x38) || other->rotationW != *(float*)((__int64)this + 0x3C) || other->rotationX != *(float*)((__int64)this + 0x40) || other->rotationY != *(float*)((__int64)this + 0x44) || other->rotationZ != *(float*)((__int64)this + 0x48) || other->transformValueScale != *(float*)((__int64)this + 0x4C))
+    if (other->transformValueTranslate.x != *(float*)((__int64)this + 0x30) || other->transformValueTranslate.y != *(float*)((__int64)this + 0x34) || other->transformValueTranslate.z != *(float*)((__int64)this + 0x38) || other->transformValueRotate.w != *(float*)((__int64)this + 0x3C) || other->transformValueRotate.x != *(float*)((__int64)this + 0x40) || other->transformValueRotate.y != *(float*)((__int64)this + 0x44) || other->transformValueRotate.z != *(float*)((__int64)this + 0x48) || other->transformValueScale != *(float*)((__int64)this + 0x4C))
         return 0;
     unsigned int i = 0;
     __int64* pairPtr = (__int64*)((__int64)other + 0x50);  // src: GUESS (medium)
@@ -428,7 +367,7 @@ void NiLookAtInterpolator::ProcessClone(long long kCloning /* name src: FO4_PDB 
     SKD_FN(140f80cf0);
     Struct_140f80cf0_map* map = (Struct_140f80cf0_map*)kCloning;  // src: GUESS (medium)
     unsigned int idx;  // src: GUESS (low)
-    Struct_140f80cf0_dest* dest;  // src: GUESS (medium)
+    NiLookAtInterpolator* dest;  // src: GUESS (medium)
     unsigned long long bucketHead;  // src: GUESS (medium)
     Struct_140f80cf0_node* node;  // src: GUESS (medium)
     unsigned long long key2;  // src: GUESS (medium)
@@ -448,7 +387,7 @@ void NiLookAtInterpolator::ProcessClone(long long kCloning /* name src: FO4_PDB 
                 if ((unsigned long long*)node == (unsigned long long*)map->mapSentinel)
                     goto LABEL_7;
             }
-            dest = (Struct_140f80cf0_dest*)node->clone;
+            dest = (NiLookAtInterpolator*)node->clone;
         }
     }
 LABEL_7:
@@ -467,7 +406,7 @@ LABEL_7:
     LABEL_11:
         result = (long long)this->pkLookAt;
     }
-    dest->pkLookAt = result;
+    dest->pkLookAt = (NiAVObject *)result;
     return;
 }
 
@@ -613,7 +552,7 @@ NiLookAtInterpolator* NiLookAtInterpolator::DeletingDtor(unsigned int deleteFlag
 void NiLookAtInterpolator::CopyMembers(void* pkDest__p, __int64 kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7fe50);
     Struct_140f7fe50_dest* pkDest /* name src: FO4_PDB */ = (Struct_140f7fe50_dest*)pkDest__p;
-    ((long long (*)(NiInterpolator* aw1, NiInterpolator* aw2, void* aw3))NiInterpolator_CopyMembers)((NiInterpolator*)((Struct_140f7fe50_self*)this), (NiInterpolator*)pkDest, (void*)kCloning);
+    ((long long (*)(NiInterpolator* aw1, NiInterpolator* aw2, void* aw3))NiInterpolator_CopyMembers)((NiInterpolator*)(this), (NiInterpolator*)pkDest, (void*)kCloning);
 
     // Copy the flags word, then rewrite bit 0 and bits 1-2 from the source (the store order is kept as-is).
     uint16_t flags = this->flags;  // src: GUESS (medium)
@@ -626,15 +565,15 @@ void NiLookAtInterpolator::CopyMembers(void* pkDest__p, __int64 kCloning /* name
     // Name field copy (BSFixedString assignment) from the default string.
     ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&pkDest->lookAtName, &(*(char**)&g_EmptyFS));
 
-    pkDest->unk30 = ((Struct_140f7fe50_self*)this)->unk30;
-    pkDest->unk34 = ((Struct_140f7fe50_self*)this)->unk34;
-    pkDest->unk38 = ((Struct_140f7fe50_self*)this)->unk38;
+    pkDest->unk30 = (*(unsigned int*)&this->transformValueTranslate.x);
+    pkDest->unk34 = (*(unsigned int*)&this->transformValueTranslate.y);
+    pkDest->unk38 = (*(unsigned int*)&this->transformValueTranslate.z);
     _mm_storeu_ps(&pkDest->unk3C, _mm_loadu_ps(&this->transformValueRotate.w));
-    pkDest->unk4C = ((Struct_140f7fe50_self*)this)->transformValueScale;
+    pkDest->unk4C = (*(unsigned int*)&this->transformValueScale);
 
     // Three pointer slots starting at +0x50: each is cloned from the source and swapped in with refcounting.
     void*** dstPtr = (void***)&pkDest->partInterpolators;  // src: GUESS (medium)
-    ptrdiff_t diff = (char*)((Struct_140f7fe50_self*)this) - (char*)pkDest;  // src: GUESS (medium)
+    ptrdiff_t diff = (char*)(this) - (char*)pkDest;  // src: GUESS (medium)
     size_t count = 3;  // src: GUESS (high) (loop runs over the three slots)
     do {
         NiObject* srcObj = (NiObject*)*(void***)((char*)dstPtr + diff);  // src: GUESS (medium)

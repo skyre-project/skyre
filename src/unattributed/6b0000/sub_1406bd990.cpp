@@ -1,5 +1,6 @@
 // name: Actor::GetCollisionBoxBounds  // src: GUESS (confidence: medium) (walks node to collision object to shape, requires shape type 5, writes two transformed corner vector)
 #include "types/bhkRigidBody.h"
+#include "types/hkpWorldObject.h"
 #include "types/Struct_14069e080.h"
 #include "types/NiNode.h"
 #include "types/bhkNiCollisionObject.h"
@@ -15,15 +16,6 @@ struct Struct_1406bd990_shape_3 {
     unsigned char vertexB[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406bd990_shape_3) == 0x48, "Struct_1406bd990_shape_3 layout");
-}
-
-namespace {
-// Struct_1406bd990_refTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406bd990_refTarget {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406bd990_refTarget) == 0x28, "Struct_1406bd990_refTarget layout");
 }
 
 namespace {
@@ -64,7 +56,7 @@ extern "C" bool sub_1406bd990(Obj* obj /* src: GUESS (medium) */, Struct_14069e0
         if (collisionObj) {
             bhkRefObject* refObj = bhkCollisionObject_func(collisionObj);  // src: GUESS (medium)
             if (refObj) {
-                Struct_1406bd990_refTarget* refTarget = (Struct_1406bd990_refTarget*)*(char**)&refObj->referencedObject;  // src: GUESS (medium)
+                hkpWorldObject* refTarget = (hkpWorldObject*)*(char**)&refObj->referencedObject;  // src: GUESS (medium)
                 char* hkObj = refTarget ? (char*)&refTarget->collidable : 0;  // src: GUESS (medium)
                 if (hkObj) {
                     if (*(char**)hkObj) {

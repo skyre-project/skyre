@@ -148,7 +148,7 @@ long long CombatPathT_Generic_FindHideCover_Standard_None::LoadGame_1408a4b90(BG
         char* prev38 = (char*)this->request;  // src: GUESS (medium) old cached ref
         if (newRef != prev38) {
             if (newRef) _InterlockedIncrement((volatile long*)(newRef + 8));
-            this->request = newRef;
+            this->request = (CombatPathingRequest*)newRef;
             if (prev38 && _InterlockedExchangeAdd((volatile long*)(prev38 + 8), -1) == 1)
                 ((PolymorphicObject*)prev38)->DeletingDtor(1);
         }
@@ -250,7 +250,7 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CreateFindHideCoverReques
             return this->request;
         if (generic)
             _InterlockedIncrement((volatile long*)&generic->refCount);
-        this->request = generic;
+        this->request = (CombatPathingRequest*)generic;
         if (!old)
             return generic;  // src: GUESS (low)
         if (_InterlockedExchangeAdd((volatile long*)(old + 8), -1) == 1)
@@ -285,7 +285,7 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CloneCombatPathingRequest
     // The slot takes its own reference to the new request.
     if (clone)
         _InterlockedIncrement((volatile long*)&clone->refCount);
-    this->request = clone;
+    this->request = (CombatPathingRequest*)clone;
     if (!oldRequest)
         return clone;  // src: GUESS (low)
     // Last reference dropped: release the old request.

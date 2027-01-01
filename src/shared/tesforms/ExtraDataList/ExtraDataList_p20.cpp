@@ -3,6 +3,7 @@
 // Part 20: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "mem_context.h"
 #include "types/BSExtraData.h"
+#include "types/ExtraCreatureMovementSound.h"
 #include "types/BaseExtraList.h"
 #include "extra_list_compare_helpers.h"
 #include "polymorphic_object.h"
@@ -293,14 +294,6 @@ static __forceinline char* ActivateRefFor(char* list) {
     return x;
 }
 struct MemoryManager;
-namespace {
-// Struct_140160c70_scaleRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140160c70_scaleRecord {
-    unsigned char _pad_0[0x10];
-    float scale;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140160c70_scaleRecord) == 0x14, "Struct_140160c70_scaleRecord layout");
-}
 extern "C" char DAT_1417e9c38[];
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -325,18 +318,6 @@ struct Struct_140164ae0_outValue {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140164ae0_outValue) == 0x10, "Struct_140164ae0_outValue layout");
-}
-namespace {
-// Struct_140164ae0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140164ae0_entry {
-    unsigned char _pad_0[0x10];
-    int soundID;                          // 10  src: GUESS (medium)
-    unsigned char unk14;                // 14
-    unsigned char _pad_15[0x3];
-    unsigned int unk18;  // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140164ae0_entry) == 0x20, "Struct_140164ae0_entry layout");
 }
 // Opaque_14017f180_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f180_callbackArg;
@@ -386,14 +367,6 @@ struct LockGuard {
         if (l) BSReadWriteLock_UnlockForWrite(l);
     }
 };
-}
-namespace {
-// Struct_14016af70_found: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14016af70_found {
-    unsigned char _pad_0[0x10];
-    void* data;  // 10  src: GUESS (low) (field of ExtraOcclusionPlaneRefData)
-};
-static_assert(sizeof(Struct_14016af70_found) == 0x18, "Struct_14016af70_found layout");
 }
 namespace {
 // Struct_14016af70_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1475,7 +1448,7 @@ long long ExtraDataList::SetScale(float scale /* src: GUESS (medium) */) {
     TagScope_140160c70 tagScope((char*)tlsBase);  // src: GUESS (medium) (RAII restore of tag 0x61)
     char* lock = (char*)&self->_lock;  // src: GUESS (high) (BSReadWriteLock member at 0x18)
     BSReadWriteLock_LockForWrite(lock);
-    Struct_140160c70_scaleRecord* scaleRecord = (Struct_140160c70_scaleRecord*)extraList->GetExtraByType(0x2F);  // src: GUESS (medium) (lookup of existing ExtraScale)
+    ExtraScale* scaleRecord = (ExtraScale*)extraList->GetExtraByType(0x2F);  // src: GUESS (medium) (lookup of existing ExtraScale)
     if (scaleRecord) {
         if (scale == 1.0f) {
             ExtraDataList_RemoveExtra(self, scaleRecord, true);
@@ -1489,7 +1462,7 @@ long long ExtraDataList::SetScale(float scale /* src: GUESS (medium) */) {
             *(void**)newRecord = ExtraScale_vftable;
             newRecord->scale = scale;
         }
-        scaleRecord = (Struct_140160c70_scaleRecord*)self->Add(newRecord);
+        scaleRecord = (ExtraScale*)self->Add(newRecord);
     }
     if (lock)
         BSReadWriteLock_UnlockForWrite(lock);
@@ -1531,11 +1504,11 @@ long long ExtraDataList::GetCreatureMovementSound(void* outValue__p) {
     SKD_FN(140164ae0);
     BaseExtraList* owner /* src: GUESS (low) */ = (BaseExtraList*)this;
     Struct_140164ae0_outValue* outValue /* src: GUESS (medium) */ = (Struct_140164ae0_outValue*)outValue__p;
-    Struct_140164ae0_entry* entry = (Struct_140164ae0_entry*)owner->GetExtraByType(0x86);  // src: GUESS (medium) (lookup result record)
+    ExtraCreatureMovementSound* entry = (ExtraCreatureMovementSound*)owner->GetExtraByType(0x86);  // src: GUESS (medium) (lookup result record)
     if (entry) {
-        outValue->soundID = entry->soundID;
-        outValue->unk04 = entry->unk14;
-        unsigned int value = entry->unk18;  // src: GUESS (medium) (copied field)
+        outValue->soundID = entry->handle.soundID;
+        outValue->unk04 = entry->handle.assumeSuccess;
+        unsigned int value = entry->handle.state;  // src: GUESS (medium) (copied field)
         outValue->unk08 = value;
         return value;
     }
@@ -1668,7 +1641,7 @@ unsigned long long ExtraDataList::SetLinkedPlaneRef(int* value /* src: GUESS (me
     }
     unsigned long long found = (unsigned long long)((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)((void*)refr, 0x72);  // src: GUESS (medium)
     if (found) {
-        int* slotBlock = (int*)((Struct_14016af70_found*)found)->data;  // src: GUESS (medium) [retyped slotBlock -> int*: GUESS (confidence: low), read off the code]
+        int* slotBlock = (int*)((ExtraOcclusionPlaneRefData*)found)->data;  // src: GUESS (medium) [retyped slotBlock -> int*: GUESS (confidence: low), read off the code]
         if (slotBlock) {
             found = (unsigned int)*value;
             ((int*)slotBlock)[index] = found;

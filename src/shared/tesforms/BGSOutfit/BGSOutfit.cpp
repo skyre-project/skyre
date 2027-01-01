@@ -12,15 +12,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140264820_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140264820_holder {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-};
-static_assert(sizeof(Struct_140264820_holder) == 0x14, "Struct_140264820_holder layout");
-}
-
 // Opaque_1402648a0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402648a0_p;
 extern "C" char vtbl_14180e338[];
@@ -160,10 +151,10 @@ void* BGSOutfit::Construct() {
 void BGSOutfit::ClearData() {
     SKD_FN(140264820);
     AutoMemContext t(MC_GAME_FORMS);
-    Struct_140264820_holder* holder = (Struct_140264820_holder*)&this->outfitItems;
+    clib::BSTArray<TESForm *>* holder = &this->outfitItems;
     if (*(void**)holder) {
         BSTArrayHeapAllocator_Deallocate((void**)holder);
-        holder->unk10 = 0;
+        holder->size = 0;
     }
 }
 

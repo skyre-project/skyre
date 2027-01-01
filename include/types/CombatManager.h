@@ -43,7 +43,8 @@ struct CombatManager {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
     char* combatGroupsBase;                  // 08  // src: FO4_PDB (confidence: high) CombatManager::CombatGroups.m_pBase (group array walked and emptied in UpdateMainThread in both games)
-    uint32_t unk10;                          // 10
+    uint16_t combatGroupsMaxSize;            // 10  // src: FO4_PDB (confidence: high) CombatManager::CombatGroups.m_usMaxSize (next to m_usESize in the same array)
+    uint16_t combatGroupsSize;               // 12  // src: FO4_PDB (confidence: high) CombatManager::CombatGroups.m_usSize (the loops over the groups end here)
     uint16_t combatGroupsESize;              // 14  // src: FO4_PDB (confidence: high) CombatManager::CombatGroups.m_usESize (lowered for each removed group in UpdateMainThread)
     unsigned char _pad_16[0x2];
     unsigned char localActorLock[0x8];       // 18  // src: FO4_PDB (confidence: medium) (CombatManager::LocalActorLock)

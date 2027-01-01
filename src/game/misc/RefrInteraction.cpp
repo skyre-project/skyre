@@ -100,14 +100,6 @@ struct RefHold {
     }
 };
 }
-namespace {
-// Struct_14078d610_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14078d610_p {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14078d610_p) == 0x78, "Struct_14078d610_p layout");
-}
 // Opaque_14078d610_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14078d610_arg;
 extern "C" unsigned DAT_14219e55c;
@@ -226,7 +218,7 @@ void RefrInteraction::ClearHelper(void* arg__p) {
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&id, &owner.p);
     if (owner.p) {
         NiP t;  // src: GUESS (low) (temporary NiPointer released after call)
-        ExtraDataList_SetInteraction(((Struct_14078d610_p*)owner.p)->extraList, &t.p);
+        ExtraDataList_SetInteraction(&((TESObjectREFR*)owner.p)->extraList, &t.p);
     }
     {
         NiP outPtr;  // src: GUESS (low) (NiPointer returned by vfunc[6])

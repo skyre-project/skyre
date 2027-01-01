@@ -1,6 +1,7 @@
 // StorageSpaceBar: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/StorageSpaceBar.h
 #include "types/UI_Text3.h"
+#include "types/UI_image3.h"
 #include "types/StorageSpaceBar.h"
 #include <windows.h>
 #include <math.h>
@@ -17,40 +18,6 @@ struct Struct_1415f3690_entryArray {
     unsigned char controlBlock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f3690_entryArray) == 0x10, "Struct_1415f3690_entryArray layout");
-}
-
-namespace {
-// Struct_1415f2ee0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415f2ee0_unk00 {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415f2ee0_unk00) == 0x48, "Struct_1415f2ee0_unk00 layout");
-}
-
-namespace {
-// Struct_1415f3440_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415f3440_slot {
-    unsigned char _pad_0[0xA0];
-    unsigned int red;                 // A0  src: GUESS (medium)
-    unsigned int green;                 // A4  src: GUESS (medium)
-    unsigned int blue;                 // A8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415f3440_slot) == 0xAC, "Struct_1415f3440_slot layout");
-}
-
-namespace {
-// Struct_1415f2ee0_rectA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415f2ee0_rectA {
-    Struct_1415f2ee0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    unsigned int left;                 // 0C  src: GUESS (low) (field of UI_image3)
-    unsigned int top;                 // 10  src: GUESS (low) (field of UI_image3)
-    float barWidth;                        // 14  src: GUESS (low)
-    unsigned int bottom;                 // 18  src: GUESS (low) (field of UI_image3)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1415f2ee0_rectA) == 0x20, "Struct_1415f2ee0_rectA layout");
 }
 
 namespace {
@@ -185,7 +152,7 @@ long long StorageSpaceBar::Update(float dt) {
         this->pendingBar->alpha = alpha;
     }
 
-    Struct_1415f2ee0_rectA* rectA = (Struct_1415f2ee0_rectA*)this->backgroundImage;  // src: GUESS (medium) UI_image3 rect
+    UI_image3* rectA = (UI_image3*)this->backgroundImage;  // src: GUESS (medium) UI_image3 rect
     float barWidth = this->barWidth;  // src: GUESS (low)
     float barWidthInset = barWidth - kFloat_4;  // src: GUESS (low)
     Ev ev;  // src: GUESS (low) vertex/rect args reused for each UI call
@@ -193,13 +160,13 @@ long long StorageSpaceBar::Update(float dt) {
     ev.b = 80.0f;
     ev.c = barWidth;
     ev.d = kFloat_140;
-    if (rectA->vtbl == (void*)UI_image3_vftable) {
-        rectA->barWidth = barWidth;
-        rectA->left = 0u;
-        rectA->top = 0x42a00000u;
-        rectA->bottom = 0x430c0000u;
+    if ((*(UI_image3 **)rectA) == (void*)UI_image3_vftable) {
+        rectA->right = barWidth;
+        rectA->left = 0.0f;
+        rectA->top = 80.0f;
+        rectA->bottom = 140.0f;
     } else {
-        (*(void (**)(void*, void*))(rectA->vtbl)->unk40)(rectA, &ev);
+        (*(void (**)(void*, void*))&((*(UI_image3 **)rectA))->childrenEnd)(rectA, &ev);
     }
 
     UI_image* rectB = this->usedBar;  // src: GUESS (medium) UI_image3 rect
@@ -289,20 +256,20 @@ void** StorageSpaceBar::UpdateLayout() {
     int fillTopRaw = *(int*)&blk60Again->top;  // src: GUESS (low)
     int fillBottomRaw = *(int*)&blk60Again->bottom;  // src: GUESS (low)
     if (this->hasEnoughSpace) {
-        Struct_1415f3440_slot* slot = (Struct_1415f3440_slot*)this->pendingBar;  // src: GUESS (low)
-        slot->red = 0x3e570a3d;
-        slot = (Struct_1415f3440_slot*)this->pendingBar;
-        slot->green = 0x3e570a3d;
-        slot = (Struct_1415f3440_slot*)this->pendingBar;
-        slot->blue = 0x3e570a3d;
+        UI_image* slot = this->pendingBar;  // src: GUESS (low)
+        slot->red = 0.21f;
+        slot = this->pendingBar;
+        slot->green = 0.21f;
+        slot = this->pendingBar;
+        slot->blue = 0.21f;
     } else {
         double scale2 = this->barWidth;  // src: GUESS (low)
-        Struct_1415f3440_slot* slot = (Struct_1415f3440_slot*)this->pendingBar;  // src: GUESS (low)
-        slot->red = 0x3f0f5c29;
-        slot = (Struct_1415f3440_slot*)this->pendingBar;
-        slot->green = 0x3d75c28f;
-        slot = (Struct_1415f3440_slot*)this->pendingBar;
-        slot->blue = 0x3d75c28f;
+        UI_image* slot = this->pendingBar;  // src: GUESS (low)
+        slot->red = 0.56f;
+        slot = this->pendingBar;
+        slot->green = 0.06f;
+        slot = this->pendingBar;
+        slot->blue = 0.06f;
         spanA = scale2 - (double)(float)(yNew - barStart) - kDouble_10;
     }
     UI_image* blk68 = this->pendingBar;  // src: GUESS (medium)
@@ -311,9 +278,9 @@ void** StorageSpaceBar::UpdateLayout() {
     r.d = fillBottomRaw;
     float yFinal = (double)yNew + spanA;  // src: GUESS (low)
     r.c = yFinal;
-    Struct_1415f2ee0_unk00* vtbl68 = (Struct_1415f2ee0_unk00*)*(void***)blk68;  // src: GUESS (low)
+    UI_image3* vtbl68 = (UI_image3*)*(void***)blk68;  // src: GUESS (low)
     if ((char*)vtbl68 != UI_image3_vftable)
-        return (void**)(*(void* (**)(void*, void*))vtbl68->unk40)(blk68, &r);
+        return (void**)(*(void* (**)(void*, void*))&vtbl68->childrenEnd)(blk68, &r);
     blk68->left = yNew;
     *(int*)&blk68->top = fillTopRaw;
     blk68->right = yFinal;

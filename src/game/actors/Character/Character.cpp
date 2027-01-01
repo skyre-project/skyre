@@ -38,14 +38,6 @@
 #include "array_element.h"
 
 namespace {
-// Struct_140739c10_xF8: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140739c10_xF8 {
-    unsigned char _pad_0[0x28];
-    char* interruptData;                        // 28  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_140739c10_subPackage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140739c10_subPackage {
     unsigned char _pad_0[0x8];
@@ -88,15 +80,6 @@ struct Struct_140739c10_newPackage {
     unsigned char packType;                // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140739c10_newPackage) == 0x25, "Struct_140739c10_newPackage layout");
-}
-
-namespace {
-// Struct_140739c10_aiProcess: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140739c10_aiProcess {
-    unsigned char _pad_0[0x20];
-    void* ownerPackage;                        // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140739c10_aiProcess) == 0x28, "Struct_140739c10_aiProcess layout");
 }
 
 // Opaque_140739c10_holder2: an object the code only passes on; src: SHAPE (class not known)
@@ -434,7 +417,7 @@ void Character::InitiateSpectator(Actor* target /* src: GUESS (medium) */) {
                 unsigned flags = this->actorState1.lifeState;  // src: GUESS (medium)
                 if ((flags & 0x3C000) == 0 || (flags & 0x3C000) == 0xC000 || (flags & 0x3C000) == 0x1C000) {
                     if (!this->ShouldSkipFallOutBehavior(2)) {
-                        Struct_140739c10_aiProcess* aiProcess = (Struct_140739c10_aiProcess*)*(char**)&this->currentProcess;  // src: GUESS (medium)
+                        AIProcess* aiProcess = this->currentProcess;  // src: GUESS (medium)
                         if (aiProcess) {
                             TESNPC* linkedRef = (TESNPC*)*(char**)&this->data.objectReference;  // src: GUESS (low)
                             Struct_140739c10_newPackage* newPackage;  // src: GUESS (low)
@@ -443,7 +426,7 @@ void Character::InitiateSpectator(Actor* target /* src: GUESS (medium) */) {
                                 TESPackage_InitializeChosenPackage((long long)newPackage, (long long)this, nullptr, nullptr);
                                 AIProcess_SetCurrentPackage(*(char**)&this->currentProcess, newPackage, ((char*)this));
                                 if (newPackage->packType == 0x12) {
-                                    Struct_140739c10_subPackage* subPackage = (Struct_140739c10_subPackage*)((Struct_140739c10_xF8*)(*(char**)&this->currentProcess))->interruptData;  // src: GUESS (low)
+                                    Struct_140739c10_subPackage* subPackage = (Struct_140739c10_subPackage*)this->currentProcess->currentPackage.data;  // src: GUESS (low)
                                     if (subPackage) {
                                         unsigned targetHandleTmp;  // src: GUESS (low)
                                         unsigned* targetHandle = target->GetHandle(&targetHandleTmp);  // src: GUESS (low)
@@ -455,10 +438,10 @@ void Character::InitiateSpectator(Actor* target /* src: GUESS (medium) */) {
                                 long mask = 0x40024000;  // src: GUESS (medium)
                                 unsigned bit1;  // src: GUESS (low)
                                 if (!currentPackage || (bit1 = currentPackage->procedureType) > 0x1E || !_bittest(&mask, bit1)) {
-                                    TESPackage* ownerPackage = (TESPackage*)aiProcess->ownerPackage;  // src: GUESS (medium)
+                                    TESPackage* ownerPackage = (TESPackage*)aiProcess->currentPackage.package;  // src: GUESS (medium)
                                     unsigned bit2;  // src: GUESS (low)
                                     if (!ownerPackage || (bit2 = ownerPackage->procedureType) > 0x1E || !_bittest(&mask, bit2)) {
-                                        ((AIProcess*)*(char**)&this->currentProcess)->ClearRunOncePackage(this);
+                                        this->currentProcess->ClearRunOncePackage(this);
                                         AIProcess_ClearActionHeadtrackTarget(*(char**)&this->currentProcess, true);
                                         if (Actor_IsInSittingSleepingState(((char*)this), 0)) {
                                             ((void (*)(char*))(*(Character_vtbl**)this)->InitiateGetUpPackage)(((char*)this));
@@ -469,14 +452,14 @@ void Character::InitiateSpectator(Actor* target /* src: GUESS (medium) */) {
                                             TESPackage* ownerData = (TESPackage*)Actor_GetCurrentPackage_a15c0(((char*)this));  // src: GUESS (low)
                                             TESPackage_CopyAllFlags(spectatorPackage, ownerData);
                                         }
-                                        AIProcess* process = (AIProcess*)*(char**)&this->currentProcess;  // src: GUESS (low)
+                                        AIProcess* process = this->currentProcess;  // src: GUESS (low)
                                         if (process && process->GetPackageThatIsRunning()) {
-                                            TESPackage* processTarget = ((AIProcess*)*(char**)&this->currentProcess)->GetPackageThatIsRunning();  // src: GUESS (low)
+                                            TESPackage* processTarget = this->currentProcess->GetPackageThatIsRunning();  // src: GUESS (low)
                                             if (processTarget->IsInterruptPackage()) {
                                                 this->EndInterruptPackage(0);
                                             }
                                         }
-                                        ((AIProcess*)*(char**)&this->currentProcess)->SavePackageToExtraData(this);
+                                        this->currentProcess->SavePackageToExtraData(this);
                                         ((void (*)(char*, void*, uintptr_t, bool))(*(Character_vtbl**)this)->PutCreatedPackage)(((char*)this), spectatorPackage, 0, true);
                                         Actor_ClearPath(((char*)this));
                                         Actor* graphHolder = (Actor*)(((char* (*)(char*))(*(Character_vtbl**)this)->GetCurrentScene)(((char*)this)));  // src: GUESS (low)

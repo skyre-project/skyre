@@ -49,16 +49,6 @@ extern "C" bool BGSSaveLoadManager_IsSaveFileNameGenerated(const char* p);
 extern "C" bool BGSSaveLoadManager_IsSaveFileNameAutosave(void* p);
 extern "C" bool BGSSaveLoadManager_IsSaveFileNameQuicksave(void* p);
 extern "C" long long sub_140622780(BGSSaveLoadManager* g, void* p, unsigned int v);
-namespace {
-// Struct_1406147a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSSaveLoadFileEntry by the code it comes from or goes to, field names from there)
-struct Struct_1406147a0_self {
-    void* fileName;  // 00
-    unsigned char _pad_8[0x48];
-    int fileTimeLow;                          // 50  src: GUESS (medium)
-    int fileTimeHigh;                          // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406147a0_self) == 0x58, "Struct_1406147a0_self layout");
-}
 extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* result /* src: GUESS (low) (out block) */, const void* query /* src: GUESS (low) (response buffer) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, void* arg6 /* src: GUESS (low) */);
 extern "C" void BSSystemFile_dtor(void* self);
 extern "C" int BSSystemFile_DoGetInfo(void* record /* src: GUESS (low) (resolved record) */, void* out /* src: GUESS (low) (output buffer) */);
@@ -194,21 +184,21 @@ char BGSSaveLoadFileEntry::SaveGame() {
 // sub_1406147a0: if a1->0x50/0x54 are both zero, query virtual service, resolve record, and cache result into a1->0x50.
 void BGSSaveLoadFileEntry::CalculateFileTime() {
     SKD_FN(1406147a0);
-    Struct_1406147a0_self* self /* src: GUESS (medium) (cache record at +0x50) */ = (Struct_1406147a0_self*)this;
-    if (self->fileTimeHigh == 0 && self->fileTimeLow == 0) {
+    BGSSaveLoadFileEntry* self /* src: GUESS (medium) (cache record at +0x50) */ = this;
+    if (self->fileTimeHigh == 0 && self->fileTime == 0) {
         Res res;  // src: GUESS (medium) (scoped result holder, released by dtor)
         unsigned long long out[5];  // src: GUESS (medium) retail rsp+0x48..0x70: sub_140ec08f0 writes up to +0x18 (was o[2]: 0x10 bytes past it)
         char buf[0x110];  // src: GUESS (low) (query response buffer)
         BSWin32SaveDataSystemUtility* obj = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) (singleton returned by GetSingleton)
         bool flag = false;  // src: GUESS (low) (trailing bool argument of the virtual query)
         ((void (*)(void*, void*, void*, void*, bool))(*(BSWin32SaveDataSystemUtility_vtbl**)(obj))->PrepareFileSavePath)(
-            obj, self->fileName, buf, nullptr, flag);
+            obj, (void *)self->fileName.data, buf, nullptr, flag);
         BSSystemFile_ctor_bfd70(res.v, buf, nullptr, nullptr, false, nullptr);
         if ((res.v[0] & 0x5FFFFFFFu) == 0) {
             int status = BSSystemFile_DoGetInfo(res.v, out);  // src: GUESS (medium) (nonzero on failure)
             res.v[0] = (unsigned)status | (res.v[0] & 0xA0000000u);
             if (!status)
-                *(unsigned long long*)&self->fileTimeLow = out[1];
+                *(unsigned long long*)&self->fileTime = out[1];
         }
     }
 }

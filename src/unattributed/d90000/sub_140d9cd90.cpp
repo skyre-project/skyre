@@ -7,15 +7,6 @@
 #include <string.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-namespace {
-// Struct_140d9cd90_displayObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d9cd90_displayObj {
-    unsigned char _pad_0[0x58];
-    unsigned char matrix[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d9cd90_displayObj) == 0x60, "Struct_140d9cd90_displayObj layout");
-}
-
 // Opaque_140d9cd90_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d9cd90_value;
 
@@ -45,7 +36,7 @@ extern "C" bool sub_140d9cd90(GFxEditTextCharacter* displayObj /* src: GUESS (hi
                               unsigned char flag /* src: GUESS (medium) */) {
     switch (propId) {
     case 0: {
-        M6 matrix = *(M6*)((Struct_140d9cd90_displayObj*)displayObj)->matrix;  // src: GUESS (medium)
+        M6 matrix = *(M6*)displayObj->Matrix_1;  // src: GUESS (medium)
         double xTwips = GASValue_ToNumber((char*)value, ((void* (*)(void*))(*(const GFxEditTextCharacter_vtbl**)displayObj)->GetASEnvironment_1C)(displayObj)) * 20.0;  // src: GUESS (medium)
         float xTwipsF = xTwips;  // src: GUESS (medium)
         float inPt[2], outPt[2];  // src: GUESS (medium)
@@ -78,7 +69,7 @@ extern "C" bool sub_140d9cd90(GFxEditTextCharacter* displayObj /* src: GUESS (hi
     }
     case 1: {
         double yUnits = GASValue_ToNumber((char*)value, ((void* (*)(void*))(*(const GFxEditTextCharacter_vtbl**)displayObj)->GetASEnvironment_1C)(displayObj));  // src: GUESS (medium)
-        M6 matrix = *(M6*)((Struct_140d9cd90_displayObj*)displayObj)->matrix;  // src: GUESS (medium)
+        M6 matrix = *(M6*)displayObj->Matrix_1;  // src: GUESS (medium)
         double yTwips = yUnits * 20.0;  // src: GUESS (medium)
         float inPt[2], outPt[2];  // src: GUESS (medium)
         inPt[0] = 0.0f;

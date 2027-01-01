@@ -20,16 +20,6 @@ struct Struct_140203480_cur {
 static_assert(sizeof(Struct_140203480_cur) == 0x8, "Struct_140203480_cur layout");
 }
 extern "C" void sub_140203750(void*, void*, bool);
-namespace {
-// Struct_1402033e0_decalArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402033e0_decalArr {
-    void* elements;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1402033e0_decalArr) == 0x18, "Struct_1402033e0_decalArr layout");
-}
 extern "C" long long* BSTArray_RefPtr_erase_03c80(void* arr, void* out, void* it);  // 140203c80
 namespace {
 struct RelPtr {
@@ -59,17 +49,17 @@ void BGSDecalNode::RemoveTempDecals(BSTriShape* x) {
 long long* BGSDecalNode::RemoveDecal_1402033e0(long long val /* src: GUESS (medium) */) {
     SKD_FN(1402033e0);
     unsigned int loopFlags = 0;  // src: GUESS (low)
-    Struct_1402033e0_decalArr* decalArr = (Struct_1402033e0_decalArr*)&this->decals;  // src: GUESS (medium)
+    clib::BSTArray<BSTempEffect *>* decalArr = &this->decals;  // src: GUESS (medium)
     s64* erased = nullptr;  // src: GUESS (medium)
     s64 outVal;  // src: GUESS (low)
 
     *(unsigned int*)&erased = 0;
-    long long* cursor = (this->decals.size != 0) ? (long long*)decalArr->elements : nullptr;  // src: GUESS (high)
+    long long* cursor = (this->decals.size != 0) ? (long long*)decalArr->data : nullptr;  // src: GUESS (high)
 
     for (int scanning = 1;;) {
-        unsigned int count = decalArr->count;  // src: GUESS (medium)
+        unsigned int count = decalArr->size;  // src: GUESS (medium)
         loopFlags |= 1;
-        long long* arrEnd = count ? ((long long*)decalArr->elements + count) : nullptr;  // src: GUESS (medium)
+        long long* arrEnd = count ? ((long long*)decalArr->data + count) : nullptr;  // src: GUESS (medium)
         if (cursor == arrEnd || scanning != 1)
             break;
         loopFlags &= ~1u;

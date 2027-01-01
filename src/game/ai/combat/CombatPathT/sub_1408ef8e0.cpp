@@ -13,15 +13,6 @@ extern "C" char DAT_141968968[];
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-namespace {
-// Struct_1408ef8e0_request: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ef8e0_request {
-    unsigned char _pad_0[0x148];
-    int chosenGoal;                         // 148  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
-};
-static_assert(sizeof(Struct_1408ef8e0_request) == 0x14C, "Struct_1408ef8e0_request layout");
-}
-
 extern "C" void CombatPathingRequest_ctor_e4d90(void* self);  // 1408e4d90
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -37,7 +28,7 @@ extern "C" CombatPathingRequestMultiGoal* sub_1408ef8e0(s64* smartPtr /* src: GU
     EHCALL(BSTArrayBase_ctor(request + 0x128));
     EHCALL(BSTArrayHeapAllocator_ctor(request + 0x130));
     EHCALL(BSTArrayBase_ctor(request + 0x140));
-    ((Struct_1408ef8e0_request*)request)->chosenGoal = -1;
+    (*(int*)&((CombatPathingRequestMultiGoal*)request)->chosenGoal) = -1;
   } else {
     request = 0;
   }

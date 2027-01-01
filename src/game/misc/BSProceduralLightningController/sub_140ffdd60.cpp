@@ -25,15 +25,6 @@ struct Struct_140ffdd60_task {
 static_assert(sizeof(Struct_140ffdd60_task) == 0x8E, "Struct_140ffdd60_task layout");
 }
 
-namespace {
-// Struct_140ffdd60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ffdd60_self {
-    unsigned char _pad_0[0x154];
-    unsigned short unk154;  // 154
-};
-static_assert(sizeof(Struct_140ffdd60_self) == 0x156, "Struct_140ffdd60_self layout");
-}
-
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" char BSTaskletManager_CreateTaskGroup(BSTaskletManager* self, void* out);  // 140ec39f0
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a30
@@ -71,7 +62,7 @@ extern "C" void sub_140ffdd60(BSProceduralLightningController* self /* src: GUES
             BSProceduralLightningController_Init((BSProceduralLightningController*)&task->lightningInstance);
             task->shape = 0;
             *(int*)&task->genParams = *(int*)&self->unkA0[22];
-            ((Struct_140ffdd60_task*)task)->unk8C = ((Struct_140ffdd60_self*)self)->unk154;
+            ((Struct_140ffdd60_task*)task)->unk8C = self->unk154;
             task->procParams = ctlr->unkA0[23];
             task->unk98 = ctlr->unkA0[24];
             task->unkA0 = ctlr->unkA0[25];

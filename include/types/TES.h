@@ -18,6 +18,7 @@
 #include "types/ICellAttachDetachEventSource.h"
 #include "types/BSTEvent.h"
 
+struct QueuedFile;
 struct BSResource__ArchiveStreamOpenedEvent;
 
 struct BSTempNodeManager;
@@ -112,8 +113,8 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     clib::BSSimpleList<void*> deadCount;      // 150  BSSimpleList<void*>
     void* preloadedAddonNodes;                // 160  // src: FO4_PDB (confidence: medium) TES::spPreloadedAddonNodes (old: unk160)
     void* bloodDecalPreload1;                 // 168  // src: FO4_PDB +0x168 (old: unk168)
-    void* preloadedForms;                     // 170  // src: FO4_PDB (confidence: high) TES::spPreloadedForms (queued file built in PreloadForms and released in UnPreloadForms)
-    void* preloadedDefaultModels;             // 178  // src: FO4_PDB +0x178 (old: unk178)
+    QueuedFile* preloadedForms;               // 170  // src: FO4_PDB (confidence: high) TES::spPreloadedForms (queued file built in PreloadForms and released in UnPreloadForms)  // type src: FO4_PDB
+    QueuedFile* preloadedDefaultModels;       // 178  // src: FO4_PDB +0x178 (old: unk178)  // type src: FO4_PDB
     uint64_t unk180;                          // 180  std::uint64_t
     uint64_t unk188;                          // 188  std::uint64_t
     uint64_t unk190;                          // 190  std::uint64_t

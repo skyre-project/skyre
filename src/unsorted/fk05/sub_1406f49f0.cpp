@@ -10,14 +10,6 @@ struct AIProcess;
 struct Actor;
 struct TESForm;
 
-namespace {
-// Struct_1406f49f0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f49f0_v4 {
-    unsigned char _pad_0[0x240];
-    void* greetQueue;  // 240  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f49f0_v4) == 0x248, "Struct_1406f49f0_v4 layout");
-}
 // Opaque_1406f45c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f45c0_ctx;
 
@@ -44,11 +36,11 @@ extern "C" void sub_1406f49f0(AIProcess* process /* src: GUESS (medium) */, Acto
         return;
 
     if (!Actor_IsTalking(actor)) {
-        Struct_1406f49f0_v4* greetState = (Struct_1406f49f0_v4*)*(long long*)&process->high;
+        HighProcessData* greetState = process->high;
         unsigned int* countPtr = (unsigned int*)((long long)greetState + 0x250);
         unsigned int count = *countPtr;
         if (count != 0) {
-            QueuedItem** base = (QueuedItem**)greetState->greetQueue;
+            QueuedItem** base = (QueuedItem**)greetState->queueofGreetings.data;
             QueuedItem* item = *base;
             if (count == 1) {
                 if (base)

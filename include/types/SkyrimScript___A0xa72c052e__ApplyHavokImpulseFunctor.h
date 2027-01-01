@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor(); // slot 000 (no vtable struct)
@@ -20,7 +21,7 @@ struct SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor {
     clib::NiPoint3 impulseAxis;               // 14  NiPoint3  // src: FO4_PDB (confidence: medium) ApplyHavokImpulseFunctor::kImpulseAxis (x: x of the direction scaled by the magnitude; y: y of the direction scaled by the magnitude; z: z of the direction scaled by the magnitude)
     float magnitude;                          // 20  // src: COMMUNITY +0x20 (old: unk20)
     unsigned char _pad_24[0x4];
-    void* vm;                                 // 28  // src: FO4_PDB (confidence: medium) ApplyHavokImpulseFunctor::pVM (virtual machine pointer kept by the functor)
+    BSScript__IVirtualMachine* vm;            // 28  // src: FO4_PDB (confidence: medium) ApplyHavokImpulseFunctor::pVM (virtual machine pointer kept by the functor)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* sub_140a43ca0(unsigned long long* result /* src: GUESS (medium) */); // sub_140a43ca0

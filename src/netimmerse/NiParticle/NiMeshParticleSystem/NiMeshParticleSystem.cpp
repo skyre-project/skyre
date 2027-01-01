@@ -2,6 +2,7 @@
 // Layout: types/NiMeshParticleSystem.h
 #include "mem_context.h"
 #include "types/NiTimeController.h"
+#include "types/NiAVObject.h"
 #include "types/NiUpdateData.h"
 #include "types/MemoryManager.h"
 #include "types/NiParticleSystem.h"
@@ -52,15 +53,6 @@ struct Struct_140f9e620_listener {
     Struct_140f9e620_listener* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9e620_listener) == 0x10, "Struct_140f9e620_listener layout");
-}
-
-namespace {
-// Struct_140f9e820_subObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f9e820_subObject {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_140f9e820_subObject) == 0xF8, "Struct_140f9e820_subObject layout");
 }
 
 namespace {
@@ -249,7 +241,7 @@ void* NiMeshParticleSystem::SetSelectiveUpdateFlags(char* selectiveUpdate /* src
     Struct_140f9e820_particleData* particleData = (Struct_140f9e820_particleData*)this->particleData;
     (*(void (**)(void*, char*, bool, char*))(*(char**)(particleData->subObject) + 0x158))(particleData->subObject, selectiveUpdate, true, rigid);
     *rigid = 0;
-    Struct_140f9e820_subObject* subObject = (Struct_140f9e820_subObject*)particleData->subObject;  // src: GUESS (medium)
+    NiAVObject* subObject = (NiAVObject*)particleData->subObject;  // src: GUESS (medium)
     subObject->flags &= ~0x10u;
     return subObject;  // src: GUESS (low)
 }

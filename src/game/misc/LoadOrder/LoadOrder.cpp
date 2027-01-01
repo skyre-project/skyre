@@ -318,19 +318,6 @@ struct Struct_1415f8a10_self {
 };
 static_assert(sizeof(Struct_1415f8a10_self) == 0xA8, "Struct_1415f8a10_self layout");
 }
-namespace {
-// Struct_1415f8a10_textFmt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415f8a10_textFmt {
-    unsigned char _pad_0[0xD0];
-    float fadeAlpha;                        // D0  src: GUESS (medium)
-    float previousAlpha;                        // D4  src: GUESS (medium)
-    unsigned int targetAlpha;                 // D8  src: GUESS (medium)
-    unsigned char fadeEasing[0x4];           // DC  src: GUESS (low)
-    unsigned char _pad_E0[0x4];
-    unsigned char fadeElapsed[0x8];  // E4  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415f8a10_textFmt) == 0xEC, "Struct_1415f8a10_textFmt layout");
-}
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void LoadOrderBox_SetMods(void*, void*, int*);  // 141603460
 extern "C" void std_vector_T32_ctor(void*, void*);  // 140119be0
@@ -826,13 +813,13 @@ void LoadOrder::ApplyIfChanged() {
 void LoadOrder::RefreshList() {
     SKD_FN(1415f8a10);
     this->focusedPart = 0;
-    Struct_1415f8a10_textFmt* textFmt = (Struct_1415f8a10_textFmt*)this->descriptionBox;  // src: GUESS (medium) text format block
-    float old = textFmt->fadeAlpha;
-    textFmt->fadeAlpha = 0.6f;  // 0.6f
-    textFmt->previousAlpha = old;
-    textFmt->targetAlpha = 0x3f19999a;  // 0.6f
-    *(unsigned long long*)&textFmt->fadeEasing = 3;
-    (*(unsigned long long*)&textFmt->fadeElapsed) = 0;
+    DescriptionBox* textFmt = this->descriptionBox;  // src: GUESS (medium) text format block
+    float old = textFmt->brightness;
+    textFmt->brightness = 0.6f;  // 0.6f
+    textFmt->brightnessFrom = old;
+    textFmt->brightnessTo = 0x3f19999a;  // 0.6f
+    *(unsigned long long*)&textFmt->brightnessCurve = 3;
+    (*(unsigned long long*)&textFmt->brightnessElapsed) = 0;
     float layoutHeight = (g_MenuManager_UpdateViewportLayout_float + 1.0f) * 2160.0f;  // src: GUESS (low) layout height
     *(unsigned long long*)&this->left = 0;
     this->right = 3840.0f;

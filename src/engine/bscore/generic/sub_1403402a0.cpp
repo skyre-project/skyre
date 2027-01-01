@@ -8,16 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1403402a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403402a0_refObj {
-    long _refCount;  // 00  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
-    unsigned char _pad_4[0x4];
-    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
-};
-static_assert(sizeof(Struct_1403402a0_refObj) == 0x10, "Struct_1403402a0_refObj layout");
-}
-
-namespace {
 // Struct_1403402a0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403402a0_src {
     unsigned char _pad_0[0x8];
@@ -45,7 +35,7 @@ struct Variant {
 extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValueFunc* self /* src: GUESS (medium) */, Struct_1403402a0_src* src /* src: GUESS (low) */, void* a3) {
     (void)a3;
     unsigned int result = 0;  // src: GUESS (high)
-    volatile Struct_1403402a0_refObj* refObj = 0;  // src: GUESS (medium) refcounted object acquired from src+8
+    volatile BSScript__ObjectTypeInfo* refObj = 0;  // src: GUESS (medium) refcounted object acquired from src+8
     BSScript__ObjectTypeInfo* refHeld = 0;  // src: GUESS (medium) keeps refObj alive for the release at the end
     if (src) {
         refObj = 0;
@@ -53,7 +43,7 @@ extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValu
         {
             volatile long* refPtr = (volatile long*)src->typeInfo;  // src: GUESS (low)
             if (refPtr) {
-                refObj = (Struct_1403402a0_refObj*)refPtr;
+                refObj = (BSScript__ObjectTypeInfo*)refPtr;
                 _InterlockedIncrement(refPtr);
                 refHeld = (BSScript__ObjectTypeInfo*)refPtr;
             }
@@ -113,7 +103,7 @@ extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValu
                 }
             }
         }
-        if (refObj && _InterlockedExchangeAdd(&refObj->_refCount, -1) == 1) {
+        if (refObj && _InterlockedExchangeAdd((long*)&refObj->_refCount, -1) == 1) {
             refHeld->Destruct_141491e00();
             operator_delete_sized(refHeld, 0x38u);
         }

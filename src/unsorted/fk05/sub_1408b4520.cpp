@@ -1,6 +1,7 @@
 // name: BGSActionData::UpdateTargetAnimValue  // src: GUESS (confidence: low) (sets flag 0x100 on state, refills float +0x98 when near zero, resolves a TLS-based target handle, an)
 // sub_1408b4520: updates actor action data float value (+0x98) via BGSActionData if near zero
 #include "types/NiRefObject.h"
+#include "types/CombatProjectileAimController.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/CombatBehaviorTreeNode.h"
 #include <intrin.h>
@@ -36,15 +37,6 @@ struct Struct_1408b4520_state {
     float timer;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4520_state) == 0x9C, "Struct_1408b4520_state layout");
-}
-
-namespace {
-// Struct_1408b4520_children: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b4520_children {
-    unsigned char _pad_0[0x98];
-    float timer;  // 98  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408b4520_children) == 0x9C, "Struct_1408b4520_children layout");
 }
 
 // Opaque_1408b4520_act: an object the code only passes on; src: SHAPE (class not known)
@@ -207,7 +199,7 @@ extern "C" void sub_1408b4520(CombatBehaviorTreeNode* node /* src: GUESS (low) *
     if (CombatAnimation_Check((char*)&actionData)) {
         void* caster = sub_1405c12a0((ActorMagicCaster*)(*(void**)node));
         if (sub_14080e1d0(&actionData, caster, &outVal)) {
-            ((Struct_1408b4520_children*)node->children)->timer = outVal;
+            ((CombatProjectileAimController*)node->children)->releaseTime = outVal;
         }
     }
 }

@@ -38,7 +38,7 @@ struct ActorPackage {
 
     // members: what the code uses; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    void* package;                            // 08  // src: FO4_PDB (confidence: high) ActorPackage::pPackage (old: unk08)
+    TESPackage* package;                      // 08  // src: FO4_PDB (confidence: high) ActorPackage::pPackage (old: unk08)  // type src: FO4_PDB
     void* packageData;                        // 10  // src: GUESS (confidence: medium) (replaced by the set package data function, holds execution state)
     uint32_t unk18;                           // 18  std::uint32_t
     uint32_t currentProcedureIndex;           // 1C  std::uint32_t  // src: FO4_PDB (confidence: high) ActorPackage::iCurrentProcedureIndex (old: unk1C)

@@ -1,6 +1,8 @@
 // CombatBehaviorGroundAttack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorGroundAttack.h
 #include "types/CombatBehaviorGroundAttack.h"
+#include "types/CombatInventory.h"
+#include "types/CombatController.h"
 #include "types/Actor.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -97,18 +99,6 @@ struct Struct_1408aa950_ctx {
     void* actor;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408aa950_ctx) == 0xD8, "Struct_1408aa950_ctx layout");
-}
-namespace {
-// Struct_1408aa950_ctx2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408aa950_ctx2 {
-    unsigned char _pad_0[0x2C];
-    unsigned int targetHandle;  // 2C  src: GUESS (low)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0xC];
-    void* cachedTarget;  // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aa950_ctx2) == 0xE0, "Struct_1408aa950_ctx2 layout");
 }
 extern "C" unsigned int _tls_index;
 extern "C" ProcessLists* DAT_14219e570;
@@ -209,11 +199,10 @@ struct HandlerObj {
 struct Opaque_1408aae50_subObj;
 struct TESObjectREFR;
 namespace {
-struct Struct_1408aae50_refCtx;
 // Struct_1408aae50_holder: a record only this function uses (the object at manager+0x158); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1408aae50_holder {
     unsigned char _pad_0[0x20];
-    Struct_1408aae50_refCtx* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408aae50_holder) == 0x28, "Struct_1408aae50_holder layout");
 // Struct_1408aae50_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -231,32 +220,6 @@ struct Struct_1408aae50_vres {
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1408aae50_vres) == 0x88, "Struct_1408aae50_vres layout");
-}
-namespace {
-// Struct_1408aae50_settings: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408aae50_settings {
-    unsigned char _pad_0[0x19C];
-    float dist;                       // 19C  src: GUESS (low)
-    float optimalRange;                       // 1A0  src: GUESS (low)
-    unsigned char _pad_1A4[0x4];
-};
-static_assert(sizeof(Struct_1408aae50_settings) == 0x1A8, "Struct_1408aae50_settings layout");
-}
-namespace {
-// Struct_1408aae50_refCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408aae50_refCtx {
-    unsigned char _pad_0[0x10];
-    Struct_1408aae50_settings* inventory;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x10];
-    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
-    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;                        // D0  src: GUESS (medium)
-    void* cachedTarget;                        // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aae50_refCtx) == 0xE0, "Struct_1408aae50_refCtx layout");
 }
 extern "C" bool Actor_CanFly(Actor* self);  // 140673bb0
 extern "C" void Actor_RequestFlight(char* actor);  // 1406a42f0
@@ -344,7 +307,7 @@ void CombatBehaviorGroundAttack::Enter() {
     }
     Actor* actorSaved = actor;  // src: GUESS (medium)
 
-    Struct_1408aa950_ctx2* ctx2 = (Struct_1408aa950_ctx2*)((Struct_1408aa950_unk158*)mgr->behaviorController)->combatController;
+    CombatController* ctx2 = (CombatController*)((Struct_1408aa950_unk158*)mgr->behaviorController)->combatController;
     // second query handle: target ref
     char* target;  // src: GUESS (medium)
     unsigned int targetHandle;  // src: GUESS (medium)
@@ -477,12 +440,12 @@ void CombatBehaviorGroundAttack::Update() {
     CombatBehaviorGroundAttack* slot /* src: GUESS (low) */ = this;
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_1408aae50_manager* manager = (Struct_1408aae50_manager*)tlsData->currentThread;  // src: GUESS (medium)
-    Struct_1408aae50_refCtx* refCtx = manager->behaviorController->unk20;  // src: GUESS (medium)
+    CombatController* refCtx = manager->behaviorController->unk20;  // src: GUESS (medium)
 
     unsigned int handle1;  // src: GUESS (medium)
     Actor* ptr1;  // src: GUESS (medium) (the acting actor: later passed to Actor functions)
     if (refCtx->cacheCount != 0) {
-        ptr1 = (Actor*)refCtx->cachedAttacker;
+        ptr1 = refCtx->cachedAttacker;
         handle1 = 0;
     } else {
         handle1 = refCtx->attackerHandle;
@@ -544,7 +507,7 @@ void CombatBehaviorGroundAttack::Update() {
             }
         } else {
             Struct_1408aae50_manager* manager2 = (Struct_1408aae50_manager*)tlsData->currentThread;  // src: GUESS (medium)
-            Struct_1408aae50_refCtx* refCtx2 = manager2->behaviorController->unk20;  // src: GUESS (medium)
+            CombatController* refCtx2 = manager2->behaviorController->unk20;  // src: GUESS (medium)
             unsigned int handle2;  // src: GUESS (medium)
             TESObjectREFR* ptr2;  // src: GUESS (low) (the path target reference)
             if (refCtx2->cacheCount != 0) {
@@ -567,11 +530,11 @@ void CombatBehaviorGroundAttack::Update() {
             }
             guard2.ptr = (char*)ptr2;
 
-            Struct_1408aae50_settings* settings = manager2->behaviorController->unk20->inventory;  // src: GUESS (medium)
-            float dist = settings->dist;  // src: GUESS (medium)
+            CombatInventory* settings = manager2->behaviorController->unk20->inventory;  // src: GUESS (medium)
+            float dist = settings->maxRange;  // src: GUESS (medium)
             Actor* actor = (Actor*)guard1.ptr;  // src: GUESS (medium)
             if (CombatUtilities_CalculateDistanceSquared_6a730(actor, ptr2) >= dist * dist) {
-                float param3 = settings->optimalRange;  // src: GUESS (low)
+                float param3 = settings->optimalMinRange;  // src: GUESS (low)
                 CombatPathT* newObj = CombatPathUtilities_CreatePath_ecc80((char*)actor, (long long)ptr2, param3, 3);  // src: GUESS (medium)
                 CombatPathT* oldObj = (CombatPathT*)slot->path;  // src: GUESS (medium)
                 if (oldObj != newObj) {

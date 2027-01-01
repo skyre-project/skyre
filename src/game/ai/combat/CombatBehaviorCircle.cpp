@@ -227,22 +227,8 @@ struct Struct_1408850a0_sub2 {
 static_assert(sizeof(Struct_1408850a0_sub2) == 0xE0, "Struct_1408850a0_sub2 layout");
 }
 namespace {
-// Struct_1408850a0_ctx_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408850a0_ctx::unk00; class not known)
-struct Struct_1408850a0_ctx_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_1408850a0_ctx_unk00) == 0x18, "Struct_1408850a0_ctx_unk00 layout");
-}
-namespace {
 // Struct_1408850a0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatBehaviorCircle at the same offsets
-struct Struct_1408850a0_ctx {
-    Struct_1408850a0_ctx_unk00* path;  // 00
-    float lastCheckTime;                        // 08  src: GUESS (medium)
-    float checkInterval;                        // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408850a0_ctx) == 0x10, "Struct_1408850a0_ctx layout");
 }
 extern "C" float CombatNavmeshSearchT_Distance(char* first, char* second, float t);  // 14086a460
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
@@ -332,7 +318,7 @@ void CombatBehaviorCircle::Update() {
     CombatPath* refr = (CombatPath*)this->path;  // src: GUESS (low)
     refr->Update();
 
-    int moveState = ((Struct_1408850a0_ctx_unk00*)this->path)->unk14;  // src: GUESS (medium)
+    int moveState = ((CombatPath*)this->path)->state;  // src: GUESS (medium)
     if (moveState == 5) {
         char* tlsObj = tls_currentThread;  // src: GUESS (medium)
         ((void (*)(char* a, char* b))CombatBehaviorThread_SetStatus)(tlsObj, (char*)1);
@@ -402,7 +388,7 @@ void CombatBehaviorCircle::Update() {
             ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_currentThread);
         } else {
             TempPoint pt;
-            if ((uint8_t)CombatPath_GetPathDestination((Struct_1408850a0_ctx_unk00*)this->path, &pt)) {
+            if ((uint8_t)CombatPath_GetPathDestination((CombatPath*)this->path, &pt)) {
                 Struct_1408c85a0* sub3 = (Struct_1408c85a0*)((Struct_1408850a0_unk158_b*)(((Struct_1408850a0_tlsObj*)tls_currentThread)->behaviorContext))->combatController;  // src: GUESS (low)
                 RefPair pair3;
                 Struct_1408850a0_p3* pointRef;
@@ -440,7 +426,7 @@ void CombatBehaviorCircle::Update() {
 
         // Reset the tick timestamp and the interval (0.1f).
         this->checkPathTimer.startTime = AITimer_fTimer;
-        *(uint32_t*)&((Struct_1408850a0_ctx*)this)->checkInterval = 0x3DCCCCCDu;
+        *(uint32_t*)&this->checkPathTimer.targetTime = 0x3DCCCCCDu;
     }
 }
 

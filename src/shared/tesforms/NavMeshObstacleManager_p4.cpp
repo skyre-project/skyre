@@ -63,14 +63,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_1404cf2c0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404cf2c0_refObj {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char collidable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1404cf2c0_job: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cf2c0_job {
     unsigned char _pad_0[0x99];
@@ -116,16 +108,6 @@ struct Struct_1404cb130_val {
     int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb130_val) == 0xC, "Struct_1404cb130_val layout");
-}
-namespace {
-// Struct_1404cb130_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404cb130_list {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404cb130_list) == 0x18, "Struct_1404cb130_list layout");
 }
 namespace {
 // Struct_1404cb130_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -191,7 +173,7 @@ char NavMeshObstacleManager::AddObstaclesFor3DRecursive(NiAVObject* self, Struct
         if (bhkObj) {
             bhkRefObject* owner = (bhkRefObject*)bhkCollisionObject_func(bhkObj);  // src: GUESS (medium)
             if (owner) {
-                Struct_1404cf2c0_refObj* refObj = (Struct_1404cf2c0_refObj*)*(char**)&owner->referencedObject;  // src: GUESS (low)
+                hkpWorldObject* refObj = (hkpWorldObject*)*(char**)&owner->referencedObject;  // src: GUESS (low)
                 hkpCollidable* refObjBase = (hkpCollidable*)&refObj->collidable;  // src: GUESS (low)
                 if (!refObj)
                     refObjBase = 0;
@@ -270,7 +252,7 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                             _InterlockedIncrement((volatile long*)&val->refCount);
                             held = (char*)val;
                         }
-                        Struct_1404cb130_list* list = (Struct_1404cb130_list*)&this->obstaclesUpdates;  // src: GUESS (medium)
+                        clib::BSTArray<void>* list = &this->obstaclesUpdates;  // src: GUESS (medium)
                         unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium)
                         unsigned cur = 0;  // src: GUESS (medium)
                         unsigned count = (this->obstaclesUpdates.size);  // src: GUESS (medium)
@@ -278,7 +260,7 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                         if (count) {
                             while (idx == 0xFFFFFFFFu) {
                                 idx = cur;
-                                if (((char**)list->entries)[cur] != (char*)ref)
+                                if (((char**)list->data)[cur] != (char*)ref)
                                     idx = 0xFFFFFFFFu;
                                 if (++cur >= count) {
                                     if (idx == 0xFFFFFFFFu)
@@ -293,10 +275,10 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                             AllocFunctor functor;  // src: GUESS (medium)
                             functor.vtbl = vtbl_1417e16e8;
                             functor.arr = list;
-                            unsigned slot = BSTArrayBase_AddUninitialized(&list->count, (IAllocatorFunctor*)&functor,  // src: GUESS (low)
+                            unsigned slot = BSTArrayBase_AddUninitialized(&list->size, (IAllocatorFunctor*)&functor,  // src: GUESS (low)
                                                                           list->capacity, 8);  // src: GUESS (medium)
                             if (slot != 0xFFFFFFFFu) {
-                                char** data = (char**)list->entries;  // src: GUESS (medium)
+                                char** data = (char**)list->data;  // src: GUESS (medium)
                                 data[slot] = (char*)ref;
                                 if (ref) {
                                     _InterlockedIncrement((volatile long*)&ref->refCount);

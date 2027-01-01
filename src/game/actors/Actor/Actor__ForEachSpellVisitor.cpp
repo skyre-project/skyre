@@ -4,14 +4,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14082b890_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14082b890_this {
-    unsigned char _pad_0[0x8];
-    unsigned char spells[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14082b890_this) == 0x10, "Struct_14082b890_this layout");
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_14191dea8[];
 struct ScrapArray;
@@ -34,7 +26,7 @@ void** Actor__ForEachSpellVisitor::Destruct_14082b890() {
     SKD_FN(14082b890);
     // Release the scrap array only if it was populated.
     if (this->unk10) {
-        BSScrapArrayAllocator_Deallocate((ScrapArray*)((Struct_14082b890_this*)this)->spells);
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)&this->unk08);
         this->unk20 = 0;
     }
     BSTArrayBase_dtor_e0ca0(&this->unk20);

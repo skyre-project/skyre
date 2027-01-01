@@ -24,23 +24,6 @@ struct Struct_releaseRef_a0_5 {
 };
 }
 
-namespace {
-// Struct_1408fdfe0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408fdfe0_cur {
-    unsigned char _pad_0[0x10];
-    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1408fdfe0_cur) == 0x18, "Struct_1408fdfe0_cur layout");
-}
-
-namespace {
-// Struct_1408fdfe0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408fdfe0_old {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408fdfe0_old) == 0xC, "Struct_1408fdfe0_old layout");
-}
 struct PlayerCharacter;
 
 // Opaque_1408feb00_cameraState: an object the code only passes on; src: SHAPE (class not known)
@@ -162,18 +145,18 @@ long long ThirdPersonState::UpdateTranslation() {
 void ThirdPersonState::SetAnimatedBone(char* newRef /* src: GUESS (medium) */, unsigned char clearOnly /* src: GUESS (medium) */) {
     SKD_FN(1408fdfe0);
     // Swap the ref-counted pointer at +0xa0 (ThirdPersonState::animatedBoneNode): add-ref new, release old.
-    Struct_1408fdfe0_old* old = (Struct_1408fdfe0_old*)(*(char**)&this->animatedBoneNode);  // src: GUESS (medium)
+    NiAVObject* old = (NiAVObject*)(*(char**)&this->animatedBoneNode);  // src: GUESS (medium)
     if ((char*)old != newRef) {
         if (newRef) _InterlockedIncrement((volatile long*)&((NiRefObject*)newRef)->_refCount);
         this->animatedBoneNode = newRef;
         if (old) {
-            if (_InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1) ((NiRefObject*)old)->DeleteThis();  // class: RECORDED (memory, call not seen)
+            if (_InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1) ((NiRefObject*)old)->DeleteThis();  // class: RECORDED (memory, call not seen)
         }
     }
-    Struct_1408fdfe0_cur* cur = (Struct_1408fdfe0_cur*)(*(char**)&this->animatedBoneNode);  // src: GUESS (medium)
+    NiAVObject* cur = (NiAVObject*)(*(char**)&this->animatedBoneNode);  // src: GUESS (medium)
     void* name = cur ? (void*)&cur->name : InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
     BSFixedString_assign_b11e0(&this->animatedBoneName, name);
-    cur = (Struct_1408fdfe0_cur*)(*(char**)&this->animatedBoneNode);
+    cur = (NiAVObject*)(*(char**)&this->animatedBoneNode);
     *(float*)&this->animationBlendRate = cur ? 1.0f : -1.0f;
     if (clearOnly == 0) {
         this->animationBlend = cur ? 1.0f : 0.0f;

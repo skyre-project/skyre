@@ -6,17 +6,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1409a3590_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409a3590_array {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409a3590_array) == 0x18, "Struct_1409a3590_array layout");
-}
-
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -45,10 +34,10 @@ extern "C" BSEventNotifyControl sub_1409a3590(FavoriteItemHandler* self /* src: 
             --*(int*)&self->recentItems.size;
         }
     }
-    Struct_1409a3590_array* array = (Struct_1409a3590_array*)&self->recentItems;  // src: GUESS (medium)
+    clib::BSTArray<void>* array = &self->recentItems;  // src: GUESS (medium)
     AllocF slotAlloc(((char*)array));  // src: GUESS (low)
     // Pick a free slot index via the allocator (BSTArrayBase::ReserveSlot).
-    unsigned slotIndex = BSTArrayBase_AddUninitialized(&array->count, &slotAlloc, array->capacity, 8);  // src: GUESS (low)
+    unsigned slotIndex = BSTArrayBase_AddUninitialized(&array->size, &slotAlloc, array->capacity, 8);  // src: GUESS (low)
     if (slotIndex != 0xFFFFFFFFu)
         *(unsigned long long*)(*(char**)array + 8ULL * slotIndex) = *value;
     return BSEventNotifyControl::kContinue;

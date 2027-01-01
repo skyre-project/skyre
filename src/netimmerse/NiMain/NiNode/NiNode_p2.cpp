@@ -66,17 +66,6 @@ static_assert(sizeof(Struct_1401ee0e0_map) == 0x1C, "Struct_1401ee0e0_map layout
 }
 
 namespace {
-// Struct_140ee1d60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ee1d60_p {
-    unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    int parentIndex;                          // 38  src: GUESS (low) (field of NiAVObject)
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140ee1d60_p) == 0x40, "Struct_140ee1d60_p layout");
-}
-
-namespace {
 struct Struct_1402757e0_q;
 }
 
@@ -112,18 +101,6 @@ struct Struct_1415199b0_candidate {
     Struct_1415199b0_candidate* unk128;  // 128
 };
 static_assert(sizeof(Struct_1415199b0_candidate) == 0x130, "Struct_1415199b0_candidate layout");
-}
-
-namespace {
-// Struct_1415199b0_node1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415199b0_node1 {
-    unsigned char _pad_0[0x118];
-    void* unk118;  // 118
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1415199b0_node1) == 0x128, "Struct_1415199b0_node1 layout");
 }
 
 namespace {
@@ -316,13 +293,13 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
     SKD_FN(1401ee0e0);
     NiNode* node /* src: GUESS (medium) */ = this;
     if (!node) return false;
-    Struct_1415199b0_node1* childHost = (Struct_1415199b0_node1*)(char*)node->AsNode();  // src: GUESS (medium) -- node's child-array holder
+    NiNode* childHost = node->AsNode();  // src: GUESS (medium) -- node's child-array holder
     if (childHost) {
-        unsigned childCount = childHost->childCount;  // src: GUESS (medium) -- child count
+        unsigned childCount = childHost->children.freeIdx;  // src: GUESS (medium) -- child count
         unsigned childIndex = 0;  // src: GUESS (medium) -- loop counter
         if (!childCount) return false;
         for (long long offset = 0;; offset += 8) {  // src: GUESS (medium) -- byte offset into child array
-            NiNode* child = (NiNode*)(*(char**)(offset + (char*)childHost->unk118));  // src: GUESS (medium) -- child node
+            NiNode* child = (NiNode*)(*(char**)(offset + (char*)childHost->children.data));  // src: GUESS (medium) -- child node
             if (child) {
                 if (::SwapTexturesRecurse_ee0e0(child, (char*)map, cursor)) return true;
             }
@@ -462,7 +439,7 @@ void NiNode::ParseNameForValue(void* child__p, bool firstAvail /* src: GUESS (hi
         unsigned short n = this->children.freeIdx;
         bool placed = false;  // src: GUESS (medium) set once an empty slot is filled
         if (n) {
-            NiAVObject** data = (NiAVObject**)this->children.data;
+            NiAVObject** data = this->children.data;
             while (i < n) {
                 Obj** slot = (Obj**)data + i;  // src: GUESS (medium) candidate slot in the scan
                 Obj* old = *slot;
@@ -504,8 +481,8 @@ long long NiNode::DetachChild1(NiAVObject* child, void* childOut__p) {
     for (unsigned i = 0; i < this->children.freeIdx; ++i) {  // src: GUESS (high)
         Ref_140ee1d60 cur(((Obj_140ee1d60*)this->children.data[i]));  // src: GUESS (medium)
         if (cur.p && cur.p == (Obj_140ee1d60*)child) {  // an empty slot is no match for a null child
-            ((Struct_140ee1d60_p*)cur.p)->unk30 = 0;
-            ((Struct_140ee1d60_p*)cur.p)->parentIndex = -1;
+            (*(long long*)&((NiAVObject*)cur.p)->parent) = 0;
+            (*(int*)&((NiAVObject*)cur.p)->parentIndex) = -1;
             {
                 Ref_140ee1d60 removed;  // src: GUESS (medium)
                 NiTArray_NiPointer_NiTNewInterface_RemoveAt(&this->children, &removed.p, i);

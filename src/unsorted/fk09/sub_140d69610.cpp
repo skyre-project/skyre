@@ -12,15 +12,6 @@ struct GMemoryHeap;
 struct GStringBuffer;
 
 namespace {
-// Struct_140d69610_env: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d69610_env {
-    unsigned char _pad_0[0xF0];
-    char* stringContext;  // F0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d69610_env) == 0xF8, "Struct_140d69610_env layout");
-}
-
-namespace {
 // Struct_140d69610_sc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d69610_sc {
     unsigned char _pad_0[0x10];
@@ -95,8 +86,8 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
         GFxLogBase_GFxLog_LogScriptError(logPtr + 0x18, "256 levels of recursion is reached\n");
 
         GASValue* res = call->Result;  // src: GUESS (confidence: low) (read off the code: res -> GASValue)
-        Struct_140d69610_env* env = (Struct_140d69610_env*)call->Env;
-        Struct_140d69610_sc* sc = (Struct_140d69610_sc*)env->stringContext;
+        GASEnvironment* env = call->Env;
+        Struct_140d69610_sc* sc = (Struct_140d69610_sc*)env->StringContext_pContext;
         if (res->T >= 5u) {
             GASValue_DropRefs(res);
         }
@@ -106,8 +97,8 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
         ++emptyStr->refCount;
     } else {
         StringBuffer buf;
-        Struct_140d69610_env* env = (Struct_140d69610_env*)call->Env;
-        Struct_140d69610_sc* sc = (Struct_140d69610_sc*)env->stringContext;
+        GASEnvironment* env = call->Env;
+        Struct_140d69610_sc* sc = (Struct_140d69610_sc*)env->StringContext_pContext;
         GStringBuffer_ctor_fcaa0((GStringBuffer*)&buf, (GMemoryHeap*)sc->heap);
         GASArrayObject_JoinToString(arr, call->Env, (GStringBuffer*)&buf, ",");
 

@@ -124,30 +124,12 @@ static_assert(sizeof(Struct_1409bc830_node) == 0x10, "Struct_1409bc830_node layo
 }
 
 namespace {
-// Struct_1409bc980_guardRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409bc980_guardRec {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409bc980_guardRec) == 0x8, "Struct_1409bc980_guardRec layout");
-}
-
-namespace {
 // Struct_1409bcba0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bcba0_node {
     unsigned char _pad_0[0x14];
     unsigned int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bcba0_node) == 0x18, "Struct_1409bcba0_node layout");
-}
-
-namespace {
-// Struct_1409bce70_guardHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409bce70_guardHolder {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409bce70_guardHolder) == 0x8, "Struct_1409bce70_guardHolder layout");
 }
 
 namespace {
@@ -669,14 +651,6 @@ __forceinline void NoteThing(SkyrimScript__ObjectBindPolicy* self, BSScript__IOb
 }
 
 }
-namespace {
-// Struct_1409bc300_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409bc300_entry {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409bc300_entry) == 0x8, "Struct_1409bc300_entry layout");
-}
 // Opaque_1409bc3f0_guardLock: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409bc3f0_guardLock;
 struct BSMemStorage;
@@ -774,7 +748,7 @@ void SkyrimScript__ObjectBindPolicy::RemoveHandle(void* handle /* src: GUESS (me
     unsigned foundIdx;  // src: GUESS (medium)
     unsigned count;  // src: GUESS (medium)
     unsigned idx;  // src: GUESS (medium)
-    Struct_1409bc980_guardRec* guardRec;  // src: GUESS (medium)
+    clib::BSSpinLock* guardRec;  // src: GUESS (medium)
 
     keyVal = (long long)handle;
     guard[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
@@ -825,7 +799,7 @@ void SkyrimScript__ObjectBindPolicy::RemoveHandle(void* handle /* src: GUESS (me
         }
     }
 LABEL_17:
-    guardRec = (Struct_1409bc980_guardRec*)guard[0];
+    guardRec = (clib::BSSpinLock*)guard[0];
     if (guardRec && (_mm_lfence(), guardRec->owningThread == (int)GetCurrentThreadId())) {
         if (guardRec->lockCount == 1) {
             guardRec->owningThread = 0;
@@ -914,7 +888,7 @@ unsigned int SkyrimScript__ObjectBindPolicy::Reset() {
     SKD_FN(1409bce70);
     Scope s;
     Opaque_1409bce70_unkHolder* unkHolder;  // src: GUESS (low)
-    Struct_1409bce70_guardHolder* guardHolder;  // src: GUESS (medium)
+    clib::BSSpinLock* guardHolder;  // src: GUESS (medium)
     unsigned int result;  // src: GUESS (medium)
     // per-thread TLS slot holding the current thread's tag word
     unsigned int* tlsTag = &tls_memContext;  // src: GUESS (high)
@@ -928,7 +902,7 @@ unsigned int SkyrimScript__ObjectBindPolicy::Reset() {
         this->unfilledAliasHandles.size = 0;
     }
     // lock owner record: thread id at +0, recursion count at +4
-    Struct_1409bce70_guardHolder* owner = guardHolder;  // src: GUESS (medium)
+    clib::BSSpinLock* owner = guardHolder;  // src: GUESS (medium)
     if (owner && (_mm_lfence(), result = GetCurrentThreadId(), owner->owningThread == result)) {
         if ((long)owner->lockCount == 1) {
             owner->owningThread = 0;
@@ -1607,10 +1581,10 @@ void SkyrimScript__ObjectBindPolicy::InitScriptsImpl(unsigned long long thing /*
 unsigned long SkyrimScript__ObjectBindPolicy::StartSaveLoad() {
     SKD_FN(1409bc300);
     DWORD status;  // src: GUESS (low)
-    Struct_1409bc300_entry* owner;  // src: GUESS (medium) — lock-owner entry filled by sub_140199fa0
+    clib::BSSpinLock* owner;  // src: GUESS (medium) — lock-owner entry filled by sub_140199fa0
     status = (DWORD)(unsigned int)((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&owner, &this->lock);  // src: GUESS (low)
     *(unsigned short*)&this->initializesImmediately = 0x100;
-    Struct_1409bc300_entry* entry = owner;  // src: GUESS (medium) — +0 owner thread id, +4 recursion count
+    clib::BSSpinLock* entry = owner;  // src: GUESS (medium) — +0 owner thread id, +4 recursion count
     if (entry) {
         _mm_lfence();
         status = GetCurrentThreadId();

@@ -52,20 +52,6 @@ struct Struct_1405554f0_tableRef {
 static_assert(sizeof(Struct_1405554f0_tableRef) == 0x10, "Struct_1405554f0_tableRef layout");
 }
 
-namespace {
-// Struct_1405554f0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405554f0_table {
-    unsigned char _pad_0[0x40];
-    int graphCapacity;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-    char* entries;                        // 48  src: GUESS (low)
-    unsigned int graphCount;                 // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4C];
-    unsigned char updateLock[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAnimationGraphManager)
-};
-static_assert(sizeof(Struct_1405554f0_table) == 0xA8, "Struct_1405554f0_table layout");
-}
-
 // Opaque_140553430_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140553430_arg3;
 
@@ -91,15 +77,6 @@ struct Struct_140554520_lockGuard {
     unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140554520_lockGuard) == 0x8, "Struct_140554520_lockGuard layout");
-}
-
-namespace {
-// Struct_140555ac0_lockNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140555ac0_lockNode {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140555ac0_lockNode) == 0x8, "Struct_140555ac0_lockNode layout");
 }
 
 namespace {
@@ -532,19 +509,6 @@ struct Struct_140554060_unk48_el {
     unsigned char graph[0x8];  // 00  src: GUESS (low)
 };
 }
-namespace {
-// Struct_140554060_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140554060_entry {
-    unsigned char _pad_0[0x40];
-    int graphCapacity;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-    void* graphs;                        // 48  src: GUESS (medium)
-    unsigned int graphCount;                 // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4C];
-    unsigned char updateLock[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAnimationGraphManager)
-};
-static_assert(sizeof(Struct_140554060_entry) == 0xA8, "Struct_140554060_entry layout");
-}
 extern "C" unsigned long long RagdollSystemUtils_SetPhysicsWorldFunctor_call(void* visitor, void* item);  // 140556020
 namespace {
 template <class R, class... A>
@@ -889,15 +853,15 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableIntLocked(void* cons
         Ref16 fixedNameGuard(&fixedName, srcName);  // src: GUESS (low)
         int value = *valPtr;  // src: GUESS (medium)
         unsigned char aggregate = 1;  // src: GUESS (medium)
-        Struct_1405554f0_table* table = (Struct_1405554f0_table*)tableHandle;  // src: GUESS (medium)
+        BSAnimationGraphManager* table = (BSAnimationGraphManager*)tableHandle;  // src: GUESS (medium)
         // Per-thread TLS slot is set to 0x3A for the duration of the loop and restored after.
         AutoMemContext tag(MC_HAVOK_BEHAVIOR);
         BSAutoLock_BSSpinLock_ctor(autoLock, (volatile unsigned long*)&table->updateLock);
         unsigned int idx;  // src: GUESS (high)
-        for (idx = 0; idx < table->graphCount; ++idx) {
-            char* entries = (char*)&table->entries;  // src: GUESS (medium)
-            if (table->graphCapacity >= 0)
-                entries = table->entries;
+        for (idx = 0; idx < table->graphs.size; ++idx) {
+            char* entries = (char*)&table->graphs.data;  // src: GUESS (medium)
+            if (((int)table->graphs.capacity) >= 0)
+                entries = (char *)table->graphs.data;
             BShkbAnimationGraph* entry = (BShkbAnimationGraph*)(((char**)entries)[idx]);  // src: GUESS (medium)
             if (entry) {
                 bool wasSet;  // src: GUESS (medium)
@@ -958,7 +922,7 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableBoolLocked(void* con
                     }
                 }
             }
-            Struct_140555ac0_lockNode* lockNode = (Struct_140555ac0_lockNode*)guard[0];  // src: GUESS (medium)
+            clib::BSSpinLock* lockNode = (clib::BSSpinLock*)guard[0];  // src: GUESS (medium)
             if (lockNode) {
                 _mm_lfence();
                 if (lockNode->owningThread == GetCurrentThreadId()) {
@@ -1203,13 +1167,13 @@ bool IAnimationGraphManagerHolder::SetAnimationGraphManager(s64* handle /* src: 
         visitor.b = 0;
         Ref obj;  // src: GUESS (medium)
         if (CallSlot<bool>(&IAnimationGraphManagerHolder_vtbl::GetAnimationGraphManagerImpl, this, &obj.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            Struct_140554060_entry* entry = (Struct_140554060_entry*)obj.p;  // src: GUESS (medium)
+            BSAnimationGraphManager* entry = (BSAnimationGraphManager*)obj.p;  // src: GUESS (medium)
             AutoMemContext tag(MC_HAVOK_BEHAVIOR);
             LockGuard_140554060 lg;  // src: GUESS (low)
-            ((void* (*)(void* lockOut, void* src))BSAutoLock_BSSpinLock_ctor)(&lg.p, &entry->updateLock);
+            ((void* (*)(void* lockOut, void* src))BSAutoLock_BSSpinLock_ctor)(&lg.p, (unsigned char(*)[8])&entry->updateLock);
             int visitResult = 1;  // src: GUESS (medium)
             {
-                for (unsigned i = 0; i < entry->graphCount; visitResult = RagdollSystemUtils_SetPhysicsWorldFunctor_call(&visitor, (char*)&((Struct_140554060_unk48_el*)(entry->graphCapacity >= 0 ? (char*)entry->graphs : (char*)&entry->graphs))[i++])) {  // src: GUESS (low) i
+                for (unsigned i = 0; i < entry->graphs.size; visitResult = RagdollSystemUtils_SetPhysicsWorldFunctor_call(&visitor, (char*)&((Struct_140554060_unk48_el*)(((int)entry->graphs.capacity) >= 0 ? (char*)entry->graphs.data : (char*)&entry->graphs.data))[i++])) {  // src: GUESS (low) i
                     if (visitResult != 1)
                         break;
                 }

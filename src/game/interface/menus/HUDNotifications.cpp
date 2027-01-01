@@ -2,6 +2,7 @@
 // Layout: types/HUDNotifications.h
 #include "mem_context.h"
 #include "types/GFxValue__ObjectInterface.h"
+#include "types/_nested.h"
 #include "types/HUDData.h"
 #include "types/GFxMovieView.h"
 #include "types/TESFullName.h"
@@ -24,24 +25,6 @@
 #include <string.h>
 #include "free_global_block.h"
 #include "types/InterfaceStrings.h"
-
-namespace {
-// Struct_140936a80_root_40: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140936a80_root_40 {
-    unsigned char _pad_0[0x8];
-    unsigned int valueType;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* rootObject;  // 10  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140936a80_objectives: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140936a80_objectives {
-    unsigned char _pad_0[0x10];
-    void* arrayValue;  // 10  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_140936de0_objectivesData: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -102,17 +85,6 @@ struct Struct_140936a80_o {
     Struct_140936a80_unk28* _args;  // 28
 };
 static_assert(sizeof(Struct_140936a80_o) == 0x30, "Struct_140936a80_o layout");
-}
-
-namespace {
-// Struct_140937570_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140937570_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140937570_arr) == 0x18, "Struct_140937570_arr layout");
 }
 
 namespace {
@@ -466,11 +438,11 @@ void HUDNotifications::RegisterHUDComponent(FxDelegateArgs* params /* src: GUESS
     Struct_140936a80_o* o = (Struct_140936a80_o*)params;  // src: GUESS (medium) FxDelegateArgs base
     GFxValue_assign((long long*)&this->root, (long long*)o->_args);
     GFxValue_assign((long long*)&this->root_40, &o->_args->unk30);
-    unsigned int flagsWord = ((Struct_140936a80_root_40*)(&this->root_40))->valueType;  // src: GUESS (medium) flags word at 0x48
+    unsigned int flagsWord = (&this->root_40)->type;  // src: GUESS (medium) flags word at 0x48
     bool flag = ((unsigned char)flagsWord & 0x8f) == 8;  // src: GUESS (low) state bit test on flags
-    GFxValue_ObjectInterface_GetMember((GFxValue__ObjectInterface*)(*(void***)&this->root_40), *(VObj**)&((Struct_140936a80_root_40*)(&this->root_40))->rootObject, str_ObjectivesA,
+    GFxValue_ObjectInterface_GetMember((GFxValue__ObjectInterface*)(*(void***)&this->root_40), *(VObj**)&(&this->root_40)->value, str_ObjectivesA,
                                        (char*)&this->objectives, flag);
-    GFxValue_ObjectInterface_SetArraySize(*(void**)&this->objectives, ((Struct_140936a80_objectives*)(&this->objectives))->arrayValue, 0x28);
+    GFxValue_ObjectInterface_SetArraySize(*(void**)&this->objectives, (void *)(&this->objectives)->value, 0x28);
 }
 
 // sub_140936b10  name: HUDNotifications::CleanUp  // src: COMMONLIB (vtable slot 0x4: void CleanUp() override)
@@ -851,11 +823,11 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
     }
 
     if (doInsert) {
-        Struct_140937570_arr* arr = (Struct_140937570_arr*)&this->queue;
+        clib::BSTArray<void>* arr = &this->queue;
         HeapFunctor f;
         f.vtbl = vtbl_1417e16e8;
         f.arr = arr;
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &f, arr->capacity, 0x60);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &f, arr->capacity, 0x60);
         if (idx != 0xFFFFFFFFu)
             sub_14093ae60(arr, idx, 1, &rec);
     }

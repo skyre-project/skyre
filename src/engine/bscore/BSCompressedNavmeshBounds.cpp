@@ -1,6 +1,8 @@
 // BSCompressedNavmeshBounds: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSCompressedNavmeshBounds.h
 #include "types/BSCompressedNavmeshBounds.h"
+#include "types/NiPoint3.h"
+#include "types/BSNavmeshBounds.h"
 #include <stdint.h>
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -31,14 +33,6 @@ struct Struct_1411ecc00_unk18 {
 };
 }
 
-namespace {
-// Struct_1411ecc00_srcVerts_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1411ecc00_srcVerts_el {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-}
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -53,24 +47,6 @@ struct Struct_1411ecc00_unk20_el {
     unsigned char position[0x3];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ecc00_unk20_el) == 0x3, "Struct_1411ecc00_unk20_el layout");
-}
-namespace {
-// Struct_1411ecc00_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ecc00_src {
-    unsigned int minX;                 // 00  src: GUESS (medium)
-    unsigned int minY;                 // 04  src: GUESS (medium)
-    unsigned int minZ;                 // 08  src: GUESS (medium)
-    unsigned int maxX;                 // 0C  src: GUESS (medium)
-    unsigned int maxY;                 // 10  src: GUESS (medium)
-    unsigned int maxZ;                 // 14  src: GUESS (medium)
-    char* triangles;                        // 18  src: GUESS (low) (field of BSNavmeshBounds)
-    char* verts;                        // 20  src: GUESS (low)
-    unsigned char indexCount;                // 28  src: GUESS (low)
-    unsigned char _pad_29[0x1];
-    unsigned char vertCount;  // 2A  src: GUESS (low)
-    unsigned char _pad_2B[0x5];
-};
-static_assert(sizeof(Struct_1411ecc00_src) == 0x30, "Struct_1411ecc00_src layout");
 }
 namespace {
 // Struct_1411ecc00_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -109,39 +85,8 @@ struct Struct_1411ece40_bytes {
 static_assert(sizeof(Struct_1411ece40_bytes) == 0x8, "Struct_1411ece40_bytes layout");
 }
 namespace {
-// Struct_1411ece40_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411ece40_dst {
-    unsigned int minX;                 // 00  src: GUESS (medium)
-    unsigned int minY;                 // 04  src: GUESS (medium)
-    unsigned int minZ;                 // 08  src: GUESS (medium)
-    unsigned int maxX;                 // 0C  src: GUESS (medium)
-    unsigned int maxY;                 // 10  src: GUESS (medium)
-    unsigned int maxZ;                 // 14  src: GUESS (medium)
-    void* triangles;                        // 18  src: GUESS (low) (field of BSNavmeshBounds)
-    void* vertices;                        // 20  src: GUESS (low) (field of BSNavmeshBounds)
-    unsigned short numTriangles;               // 28  src: GUESS (medium)
-    unsigned short numVertices;               // 2A  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_1411ece40_dst) == 0x30, "Struct_1411ece40_dst layout");
-}
-namespace {
 // Struct_1411ece40_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSCompressedNavmeshBounds at the same offsets
-struct Struct_1411ece40_src {
-    float minX;                        // 00  src: GUESS (medium)
-    float minY;                        // 04  src: GUESS (medium)
-    float minZ;                        // 08  src: GUESS (medium)
-    float maxX;                        // 0C  src: GUESS (medium)
-    float maxY;                        // 10  src: GUESS (medium)
-    float maxZ;                        // 14  src: GUESS (medium)
-    void* triangles;                        // 18
-    Struct_1411ece40_unk20_el* vertices;   // 20
-    unsigned char numTriangles;                // 28
-    unsigned char numVertices;                // 29
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_1411ece40_src) == 0x30, "Struct_1411ece40_src layout");
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
@@ -150,7 +95,7 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 // sub_1411ecb00: initializes a 0x2a-byte object with two global 3D vectors and zeroes trailing fields
 BSCompressedNavmeshBounds* BSCompressedNavmeshBounds::Construct_1411ecb00() {
     SKD_FN(1411ecb00);
-    BSCompressedNavmeshBounds* self = (BSCompressedNavmeshBounds*)this;
+    BSCompressedNavmeshBounds* self = this;
     self->boundingBoxMin.x = NiPoint3_ZERO;
     self->boundingBoxMin.y = g_HighProcessData_ctor_float;
     self->boundingBoxMin.z = g_HighProcessData_ctor_float_2;
@@ -167,7 +112,7 @@ BSCompressedNavmeshBounds* BSCompressedNavmeshBounds::Construct_1411ecb00() {
 // sub_1411ecb70: lazy-init MM singleton guard, then release two pointers from a1+0x18 / a1+0x20.
 void BSCompressedNavmeshBounds::Destruct_1411ecb70() {
     SKD_FN(1411ecb70);
-    BSCompressedNavmeshBounds* self /* src: GUESS (low) */ = (BSCompressedNavmeshBounds*)this;
+    BSCompressedNavmeshBounds* self /* src: GUESS (low) */ = this;
     Opaque_1411ecb70_heapCtx0* heapCtx0 = (Opaque_1411ecb70_heapCtx0*)*(void**)&self->triangles;  // src: GUESS (medium)
     FreeGameBlock(heapCtx0);
     Opaque_1411ecb70_heapCtx1* heapCtx1 = (Opaque_1411ecb70_heapCtx1*)*(void**)&self->vertices;  // src: GUESS (medium)
@@ -179,18 +124,18 @@ void BSCompressedNavmeshBounds::Destruct_1411ecb70() {
 void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
     SKD_FN(1411ecc00);
     BSCompressedNavmeshBounds* dst /* src: GUESS (medium) */ = this;
-    Struct_1411ecc00_src* src /* src: GUESS (medium) */ = (Struct_1411ecc00_src*)src__p;
+    BSNavmeshBounds* src /* src: GUESS (medium) */ = (BSNavmeshBounds*)src__p;
     unsigned short vertIdx = 0;  // src: GUESS (low)
-    *(unsigned int*)&dst->boundingBoxMin.x = src->minX;  // src: GUESS (confidence: low) (read off the code: member BSCompressedNavmeshBounds)
-    *(unsigned int*)&dst->boundingBoxMin.y = src->minY;
-    *(unsigned int*)&dst->boundingBoxMin.z = src->minZ;
-    *(unsigned int*)&dst->max.x = src->maxX;
-    *(unsigned int*)&dst->max.y = src->maxY;
-    *(unsigned int*)&dst->max.z = src->maxZ;
-    unsigned char indexCount = src->indexCount;  // src: GUESS (medium)
+    *(unsigned int*)&dst->boundingBoxMin.x = (*(unsigned int*)&src->boundingBoxMin.x);  // src: GUESS (confidence: low) (read off the code: member BSCompressedNavmeshBounds)
+    *(unsigned int*)&dst->boundingBoxMin.y = (*(unsigned int*)&src->boundingBoxMin.y);
+    *(unsigned int*)&dst->boundingBoxMin.z = (*(unsigned int*)&src->boundingBoxMin.z);
+    *(unsigned int*)&dst->max.x = (*(unsigned int*)&src->boundingBoxMax.x);
+    *(unsigned int*)&dst->max.y = (*(unsigned int*)&src->boundingBoxMax.y);
+    *(unsigned int*)&dst->max.z = (*(unsigned int*)&src->boundingBoxMax.z);
+    unsigned char indexCount = (*(unsigned char*)&src->numTriangles);  // src: GUESS (medium)
     void* retVal = (void*)(unsigned long long)indexCount;  // src: GUESS (low)
     dst->numTriangles = indexCount;
-    if (*(unsigned short*)&src->indexCount) {
+    if (src->numTriangles) {
         unsigned long long indexBytes = mul3sat(indexCount);  // src: GUESS (low)
         retVal = MemoryManager::Instance().Allocate(indexBytes, 0, 0);  // src: GUESS (low)
         unsigned short entryIdx = 0;  // src: GUESS (low)
@@ -206,9 +151,9 @@ void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
             ((Struct_1411ecc00_unk18*)((char*)dst->triangles + dstOff))->vertexC = (unsigned char)(unsigned long long)retVal;
         }
     }
-    unsigned char vertCount = src->vertCount;  // src: GUESS (medium)
+    unsigned char vertCount = (*(unsigned char*)&src->numVertices);  // src: GUESS (medium)
     dst->numVertices = vertCount;
-    if (*(unsigned short*)&src->vertCount) {
+    if (src->numVertices) {
         unsigned long long vertBytes = mul3sat(vertCount);  // src: GUESS (low)
         retVal = MemoryManager::Instance().Allocate(vertBytes, 0, 0);  // src: GUESS (low)
         float scaleZ = 250.0f;  // src: GUESS (low)
@@ -226,12 +171,12 @@ void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
             scaleZ = 250.0f / extentZ;
         if (dst->numVertices) {
             do {
-                char* srcVerts = src->verts;  // src: GUESS (medium)
+                char* srcVerts = (char *)src->vertices;  // src: GUESS (medium)
                 unsigned long long vi = vertIdx++;  // src: GUESS (low)
                 Struct_1411ecc00_out* out = (Struct_1411ecc00_out*)((Struct_1411ecc00_unk20_el*)dst->vertices)[vi].position;  // src: GUESS (medium)
-                out->x = (unsigned char)(int)((((Struct_1411ecc00_srcVerts_el*)srcVerts)[vi].x - dst->boundingBoxMin.x) * scaleX);
-                out->y = (unsigned char)(int)((((Struct_1411ecc00_srcVerts_el*)srcVerts)[vi].y - dst->boundingBoxMin.y) * scaleY);
-                out->z = (unsigned char)(int)((((Struct_1411ecc00_srcVerts_el*)srcVerts)[vi].z - dst->boundingBoxMin.z) * scaleZ);
+                out->x = (unsigned char)(int)((((NiPoint3*)srcVerts)[vi].x - dst->boundingBoxMin.x) * scaleX);
+                out->y = (unsigned char)(int)((((NiPoint3*)srcVerts)[vi].y - dst->boundingBoxMin.y) * scaleY);
+                out->z = (unsigned char)(int)((((NiPoint3*)srcVerts)[vi].z - dst->boundingBoxMin.z) * scaleZ);
                 retVal = (void*)(unsigned long long)dst->numVertices;
             } while (vertIdx < (unsigned short)(unsigned long long)retVal);
         }
@@ -243,15 +188,15 @@ void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
 // Copies a 0x2C-byte record, allocates uint16-triple and float-triple arrays, and expands per-element byte data into them.
 unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__p) {
     SKD_FN(1411ece40);
-    Struct_1411ece40_src* src /* src: GUESS (medium) */ = (Struct_1411ece40_src*)this;
-    Struct_1411ece40_dst* arBounds /* name src: FO4_PDB */ = (Struct_1411ece40_dst*)arBounds__p;
+    BSCompressedNavmeshBounds* src /* src: GUESS (medium) */ = this;
+    BSNavmeshBounds* arBounds /* name src: FO4_PDB */ = (BSNavmeshBounds*)arBounds__p;
     unsigned short elemIndex = 0;  // src: GUESS (low) -- counter for the float loop
-    arBounds->minX = *(unsigned int*)src;
-    arBounds->minY = *(unsigned int*)&src->minY;
-    arBounds->minZ = *(unsigned int*)&src->minZ;
-    arBounds->maxX = *(unsigned int*)&src->maxX;
-    arBounds->maxY = *(unsigned int*)&src->maxY;
-    arBounds->maxZ = *(unsigned int*)&src->maxZ;
+    (*(unsigned int*)&arBounds->boundingBoxMin.x) = *(unsigned int*)src;
+    (*(unsigned int*)&arBounds->boundingBoxMin.y) = *(unsigned int*)&src->boundingBoxMin.y;
+    (*(unsigned int*)&arBounds->boundingBoxMin.z) = *(unsigned int*)&src->boundingBoxMin.z;
+    (*(unsigned int*)&arBounds->boundingBoxMax.x) = *(unsigned int*)&src->max.x;
+    (*(unsigned int*)&arBounds->boundingBoxMax.y) = *(unsigned int*)&src->max.y;
+    (*(unsigned int*)&arBounds->boundingBoxMax.z) = *(unsigned int*)&src->max.z;
     arBounds->numTriangles = src->numTriangles;
     unsigned char count16 = src->numTriangles;  // src: GUESS (medium) -- element count, 6 bytes each
     if (count16) {
@@ -284,9 +229,9 @@ unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__
         float scaleX = kScale;  // src: GUESS (low)
         float scaleY = kScale;  // src: GUESS (low)
         float scaleZ = kScale;  // src: GUESS (low)
-        float extentX = src->maxX - src->minX;  // src: GUESS (low)
-        float extentY = src->maxY - src->minY;  // src: GUESS (low)
-        float extentZ = src->maxZ - src->minZ;  // src: GUESS (low)
+        float extentX = src->max.x - src->boundingBoxMin.x;  // src: GUESS (low)
+        float extentY = src->max.y - src->boundingBoxMin.y;  // src: GUESS (low)
+        float extentZ = src->max.z - src->boundingBoxMin.z;  // src: GUESS (low)
         if (extentX >= 1.0f) scaleX = extentX * kScale;
         if (extentY >= 1.0f) scaleY = extentY * kScale;
         if (extentZ >= 1.0f) scaleZ = extentZ * kScale;
@@ -295,10 +240,10 @@ unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__
                 Opaque_1411ece40_vecBase* vecBase = (Opaque_1411ece40_vecBase*)arBounds->vertices;  // src: GUESS (medium)
                 u64 idx = elemIndex++;
                 u64 tripleIdx = 3 * idx;  // src: GUESS (low)
-                Struct_1411ece40_bytes* bytes = (Struct_1411ece40_bytes*)(src->vertices)[idx].unk00;  // src: GUESS (medium)
-                ((float*)vecBase)[tripleIdx] = (float)bytes->x * scaleX + src->minX;
-                ((float*)vecBase)[tripleIdx + 1] = (float)bytes->y * scaleY + src->minY;
-                ((float*)vecBase)[tripleIdx + 2] = (float)bytes->z * scaleZ + src->minZ;
+                Struct_1411ece40_bytes* bytes = (Struct_1411ece40_bytes*)(((Struct_1411ece40_unk20_el *)src->vertices))[idx].unk00;  // src: GUESS (medium)
+                ((float*)vecBase)[tripleIdx] = (float)bytes->x * scaleX + src->boundingBoxMin.x;
+                ((float*)vecBase)[tripleIdx + 1] = (float)bytes->y * scaleY + src->boundingBoxMin.y;
+                ((float*)vecBase)[tripleIdx + 2] = (float)bytes->z * scaleZ + src->boundingBoxMin.z;
                 ret = src->numVertices;
             } while (elemIndex < (unsigned short)ret);
         }

@@ -2338,13 +2338,6 @@ static_assert(sizeof(Struct_14078c850_unk00) == 0x68, "Struct_14078c850_unk00 la
 namespace {
 // Struct_14078c850_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of RefrInteraction at the same offsets
-struct Struct_14078c850_self {
-    Struct_14078c850_unk00* _refCount;  // 00  src: GUESS (low) (field of RefrInteraction)
-    unsigned char _pad_8[0x10];
-    char synced;  // 18
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_14078c850_self) == 0x20, "Struct_14078c850_self layout");
 }
 namespace {
 // Struct_14078c540_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -2487,10 +2480,10 @@ long long RefrInteraction::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS 
 // sub_14078c850: virtual +0x60 call; if this->flag(+0x18) then tail-call virtual +0x40, else return first result
 long long RefrInteraction::FinishLoadGame() {
     SKD_FN(14078c850);
-    Struct_14078c850_self* self /* src: GUESS (medium) */ = (Struct_14078c850_self*)this;
-    long long result = (*(long long (**)(void*))(self->_refCount)->unk60)(self);  // src: GUESS (medium)
+    RefrInteraction* self /* src: GUESS (medium) */ = this;
+    long long result = (*(long long (**)(void*))((*(Struct_14078c850_unk00 **)self))->unk60)(self);  // src: GUESS (medium)
     if (self->synced)
-        return (*(long long (**)(void*))(self->_refCount)->unk40)(self);
+        return (*(long long (**)(void*))((*(Struct_14078c850_unk00 **)self))->unk40)(self);
     return result;
 }
 

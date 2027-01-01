@@ -2,6 +2,7 @@
 // Layout: types/CombatController.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with CombatController.cpp.
 #include "types/CombatController.h"
+#include "types/CombatAimController.h"
 #include "types/NiRefObject.h"
 #include "mem_tag_high_counted_ref_rwlock.h"
 #include <intrin.h>
@@ -61,19 +62,6 @@ struct Struct_1405629f0_self {
     unsigned char aimControllerLock[0x8];  // 68  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405629f0_self) == 0x70, "Struct_1405629f0_self layout");
-}
-namespace {
-// Struct_1405629f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405629f0_entry {
-    unsigned char _pad_0[0x10];
-    void* key;                        // 10  src: GUESS (medium)
-    unsigned int aimX;                 // 18  src: GUESS (low)
-    unsigned int aimY;                 // 1C  src: GUESS (low)
-    unsigned int aimZ;                 // 20  src: GUESS (low)
-    unsigned char _pad_24[0x18];
-    unsigned int ownerID;  // 3C  src: GUESS (low) (field of CombatAimController)
-};
-static_assert(sizeof(Struct_1405629f0_entry) == 0x40, "Struct_1405629f0_entry layout");
 }
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -163,13 +151,13 @@ bool CombatController::GetAimLocation_1405629f0(void* key /* src: GUESS (medium)
     unsigned long long index = 0;  // src: GUESS (high)
     if (self->aimControllerCount != 0) {
         do {
-            Struct_1405629f0_entry* entry = (Struct_1405629f0_entry*)((char**)self->aimControllers)[index];  // src: GUESS (high)
-            if (((~(unsigned char)(entry->ownerID >> 1)) & 1) != 0 && entry->key == key) {
-                out[0] = entry->aimX;
-                out[1] = entry->aimY;
-                out[2] = entry->aimZ;
+            CombatAimController* entry = (CombatAimController*)((char**)self->aimControllers)[index];  // src: GUESS (high)
+            if (((~(unsigned char)(((unsigned int)entry->ownerID) >> 1)) & 1) != 0 && entry->unk10 == key) {
+                out[0] = (*(unsigned int*)&entry->targetLocation.x);
+                out[1] = (*(unsigned int*)&entry->targetLocation.y);
+                out[2] = (*(unsigned int*)&entry->targetLocation.z);
                 // bit6 is cleared unless bit10 is set
-                if (((entry->ownerID >> 10) & 1) == 0) entry->ownerID &= 0xffffffbfu;
+                if (((((unsigned int)entry->ownerID) >> 10) & 1) == 0) (*(unsigned int*)&entry->ownerID) &= 0xffffffbfu;
                 found = true;
                 break;
             }

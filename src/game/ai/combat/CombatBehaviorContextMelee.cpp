@@ -350,16 +350,6 @@ extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140
 struct BGSLoadGameBuffer;
 struct CellRefRecordEntry;
 namespace {
-// Struct_1408b8d10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b8d10_self {
-    unsigned char _pad_0[0x8];
-    float attackTime;                        // 08  src: GUESS (low)
-    unsigned char _pad_C[0x28];
-    unsigned char unk34[0x4];           // 34  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408b8d10_self) == 0x38, "Struct_1408b8d10_self layout");
-}
-namespace {
 // Struct_1408b8d10_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b8d10_unk18 {
     unsigned char _pad_0[0x28];
@@ -1216,7 +1206,7 @@ void CombatBehaviorContextMelee::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
 
     // header fields are read in stream order: two u32s, a float, then the ref object
     stream->LoadDataEndian(self, 4u);
-    stream->LoadDataEndian(((Struct_1408b8d10_self*)self)->unk34, 4u);
+    stream->LoadDataEndian((unsigned char*)&self->unk34, 4u);
     stream->LoadDataEndian(&self->attackFilterMode, 4u);
     AITimeStamp_LoadGame(&self->unk08, stream);
     newRef = ReadTaggedObject_55090(stream);

@@ -33,14 +33,6 @@ extern "C" bool BSAudioManager_IsValid(void* mgr, int h);  // 140ccc5c0
 extern "C" float BSAudioManager_GetVolume(BSAudioManager*, unsigned int);  // 140ccbe60
 extern "C" void sub_140ccc180(void* mgr, int id, float a, float b, float c);
 extern "C" void sub_140ccc2e0(BSAudioManager*, int, unsigned short);
-namespace {
-// Struct_140cc9d60_retval: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cc9d60_retval {
-    unsigned char _pad_0[0x16C];
-    unsigned char flags[0x4];  // 16C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAudioManager)
-};
-static_assert(sizeof(Struct_140cc9d60_retval) == 0x170, "Struct_140cc9d60_retval layout");
-}
 extern "C" long long BSAudioManager_SetPlayCallback(BSAudioManager*, unsigned int, void*, long long);  // 140ccc710
 
 // sub_140cc95d0  name: BSSoundHandle::Play  // src: COMMONLIB (CommonLibSSE-po3)
@@ -398,10 +390,10 @@ __int64 BSSoundHandle::GetPlaybackPosition(__int64 ctx /* src: GUESS (low) */) {
 long long BSSoundHandle::Release(long long (*callback)(long long, long long) /* src: GUESS (medium) */, s64 callbackArg /* src: GUESS (medium) */) {
     SKD_FN(140cc9d60);
     unsigned int* soundId /* src: GUESS (low) */ = (unsigned int*)this;
-    Struct_140cc9d60_retval* retval = (Struct_140cc9d60_retval*)((unsigned long long (*)())BSAudioManager_GetSingleton_ca610)();  // src: GUESS (low)
+    BSAudioManager* retval = (BSAudioManager*)((unsigned long long (*)())BSAudioManager_GetSingleton_ca610)();  // src: GUESS (low)
     // flag bit 0 at +0x16C of the audio manager gates the fade callback
     if ((*(unsigned char*)&retval->flags & 1) == 0 && callback)
-        retval = (Struct_140cc9d60_retval*)callback(callbackArg, 0x1388);
+        retval = (BSAudioManager*)callback(callbackArg, 0x1388);
     unsigned int id = *soundId;  // src: GUESS (low)
     if (id != 0xFFFFFFFFu) {
         BSAudioManager* audioManager = (BSAudioManager*)((unsigned long long (*)())BSAudioManager_GetSingleton_ca610)();  // src: GUESS (low)

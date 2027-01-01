@@ -1,6 +1,7 @@
 // name: ConfigureSAO_Execute  // src: EXE (script command table entry 1420949d0 "ConfigureSAO": its execute function)
 // sub_14037ebc0: SAO (Scalable Ambient Obscurance) console command handler
 #include "types/SCRIPT_PARAMETER.h"
+#include "types/ImageSpaceManager.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
@@ -8,15 +9,6 @@
 #include <string.h>
 #include <stdlib.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14037ebc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14037ebc0_p {
-    unsigned char _pad_0[0x64];
-    unsigned int debugDisplayTarget;  // 64  src: GUESS (low) (field of ImageSpaceManager)
-};
-static_assert(sizeof(Struct_14037ebc0_p) == 0x68, "Struct_14037ebc0_p layout");
-}
 
 #pragma intrinsic(strcmp, memset)
 
@@ -78,7 +70,7 @@ extern "C" unsigned int sub_14037ebc0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_
         g_ConfigureSAO_Execute_flag = b;
         ConsoleLog_PrintLine(g_pConsoleLog, "SAO is now %s", b ? "downscaled" : "full resolution");
 
-        Struct_14037ebc0_p* p = (Struct_14037ebc0_p*)ImageSpaceManager_pInstance;
+        ImageSpaceManager* p = (ImageSpaceManager*)ImageSpaceManager_pInstance;
         unsigned v = p->debugDisplayTarget;
         if (v - 0x2E <= 1) {
             p->debugDisplayTarget = (unsigned char)g_ConfigureSAO_Execute_flag + 0x2E;
@@ -86,13 +78,13 @@ extern "C" unsigned int sub_14037ebc0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_
             p->debugDisplayTarget = (unsigned char)g_ConfigureSAO_Execute_flag + 0x3E;
         }
     } else if (!strcmp(cmdStr, "final")) {
-        Struct_14037ebc0_p* p = (Struct_14037ebc0_p*)ImageSpaceManager_pInstance;
+        ImageSpaceManager* p = (ImageSpaceManager*)ImageSpaceManager_pInstance;
         if (p->debugDisplayTarget == -1)
             p->debugDisplayTarget = (unsigned char)g_ConfigureSAO_Execute_flag + 0x2E;
         else
             *(int*)&p->debugDisplayTarget = -1;
     } else if (!strcmp(cmdStr, "rawao")) {
-        Struct_14037ebc0_p* p = (Struct_14037ebc0_p*)ImageSpaceManager_pInstance;
+        ImageSpaceManager* p = (ImageSpaceManager*)ImageSpaceManager_pInstance;
         if (p->debugDisplayTarget == -1)
             p->debugDisplayTarget = (unsigned char)g_ConfigureSAO_Execute_flag + 0x3E;
         else

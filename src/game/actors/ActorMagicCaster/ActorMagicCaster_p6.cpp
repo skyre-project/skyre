@@ -2,14 +2,8 @@
 // Layout: types/ActorMagicCaster.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with ActorMagicCaster.cpp.
 #include "types/ActorMagicCaster.h"
+#include "types/Actor.h"
 
-namespace {
-// Struct_1405c1800_owner_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405c1800_owner_h {
-    unsigned char _pad_0[0x1C8];
-    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (low) (field of Actor)
-};
-}
 struct MagicItem;
 #pragma optimize("t", on)
 
@@ -28,7 +22,7 @@ void ActorMagicCaster::PrepareSound(unsigned int soundId /* src: GUESS (medium) 
         if (owner) {
             long long slot = (int)this->castingSource;
             if ((unsigned int)slot <= 3) {
-                spell = ((MagicItem**)((Struct_1405c1800_owner_h*)owner)->selectedSpells)[slot];
+                spell = ((MagicItem**)((Actor*)owner)->selectedSpells)[slot];
             }
         }
     }

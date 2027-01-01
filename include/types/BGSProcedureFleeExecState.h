@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BGSTypedItem.h"
 
+struct BSPathingRequest;
 struct BGSProcedureFleeExecState;
 
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -47,7 +48,7 @@ struct BGSProcedureFleeExecState : public BGSTypedItem {
 
     void* location;                           // 08  // src: FO4_PDB +0x8 (old: unk08)
     void* travelExecState;                    // 10  // src: FO4_PDB +0x10 (old: unk10)
-    void* request;                            // 18  // src: FO4_PDB +0x18 (old: unk18)
+    BSPathingRequest* request;                // 18  // src: FO4_PDB +0x18 (old: unk18)  // type src: FO4_PDB
     float fleePoint;                          // 20  // src: FO4_PDB (confidence: high) BGSProcedureFleeExecState::pFleePoint (point set to zero in the constructor and saved and loaded as twelve bytes)
     float fleePointY;                         // 24  // src: FO4_PDB (confidence: high) BGSProcedureFleeExecState::pFleePoint.y (second part of the same point)
     float fleePointZ;                         // 28  // src: FO4_PDB (confidence: high) BGSProcedureFleeExecState::pFleePoint.z (third part of the same point)

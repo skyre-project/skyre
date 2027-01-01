@@ -98,18 +98,6 @@ namespace {
 // BleedoutCameraState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BleedoutCameraState at the same offsets
 }
-namespace {
-// Struct_1408f4370_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408f4370_src {
-    unsigned char _pad_0[0xA0];
-    unsigned int positionX;                 // A0  src: GUESS (low)
-    unsigned int positionY;                 // A4  src: GUESS (low)
-    unsigned int positionZ;                 // A8  src: GUESS (low)
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_1408f4370_src) == 0xB0, "Struct_1408f4370_src layout");
-}
-
 // sub_1408f3d40  name: BleedoutCameraState::Update  // src: COMMONLIB (vtable slot 0x3: void Update(BSTSmartPointer<TESCameraState>& a_nextState) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1408f3d40 (camera state update / collision step)
@@ -261,16 +249,16 @@ long long BleedoutCameraState::GetTargetPos(float* outVec /* src: GUESS (medium)
     BleedoutCameraState* self = (BleedoutCameraState*)this;
     Actor* ref = nullptr;  // src: GUESS (medium) out-param filled by sub_1408fb240, released at end
     if (((unsigned char (*)(char*, char**))PlayerCamera_GetCameraTarget)((char*)self->camera, (char**)&ref)) {
-        Struct_1408f4370_src* src = (Struct_1408f4370_src*)self->animatedBone;  // src: GUESS (medium) cached vector holder
+        NiAVObject* src = self->animatedBone;  // src: GUESS (medium) cached vector holder
         if (src) {
-            *(unsigned*)&outVec[0] = src->positionX;
-            *(unsigned*)&outVec[1] = src->positionY;
-            *(unsigned*)&outVec[2] = src->positionZ;
+            *(unsigned*)&outVec[0] = (*(unsigned int*)&src->world.translate.x);
+            *(unsigned*)&outVec[1] = (*(unsigned int*)&src->world.translate.y);
+            *(unsigned*)&outVec[2] = (*(unsigned int*)&src->world.translate.z);
         } else {
-            Struct_1408f4370_src* vsrc = (Struct_1408f4370_src*)((TESObjectREFR*)ref)->Get3D1(0);  // src: GUESS (medium) vfunc 0x378 result
-            *(unsigned*)&outVec[0] = vsrc->positionX;
-            *(unsigned*)&outVec[1] = vsrc->positionY;
-            *(unsigned*)&outVec[2] = vsrc->positionZ;
+            NiAVObject* vsrc = ((TESObjectREFR*)ref)->Get3D1(0);  // src: GUESS (medium) vfunc 0x378 result
+            *(unsigned*)&outVec[0] = (*(unsigned int*)&vsrc->world.translate.x);
+            *(unsigned*)&outVec[1] = (*(unsigned int*)&vsrc->world.translate.y);
+            *(unsigned*)&outVec[2] = (*(unsigned int*)&vsrc->world.translate.z);
             float zOffset = ((float (*)(Actor* p))Actor_GetEyeLevel)(ref);  // src: GUESS (low) z offset added to vector
             outVec[2] = zOffset + outVec[2];
         }

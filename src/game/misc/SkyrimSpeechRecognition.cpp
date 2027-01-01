@@ -1,6 +1,7 @@
 // SkyrimSpeechRecognition: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimSpeechRecognition.h
 #include "types/TESShout.h"
+#include "types/ControlMap.h"
 #include "types/BSTEventSink.h"
 #include <windows.h>
 #include "types/TESForm.h"
@@ -11,14 +12,6 @@
 #include "global_names.h"  // global names
 #include "second_base.h"
 
-namespace {
-// Struct_140a66b80_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a66b80_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
-};
-static_assert(sizeof(Struct_140a66b80_DAT_1431a5690) == 0x124, "Struct_140a66b80_DAT_1431a5690 layout");
-}
 struct ControlMap;
 
 // Opaque_140a66b80_events__p: an object the code only passes on; src: SHAPE (class not known)
@@ -184,7 +177,7 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_even
                         } while (!foundForm);
 
                         bool ok = false;  // src: GUESS (medium)
-                        if (foundForm && (((Struct_140a66b80_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 0x840) == 0x840 && *(uint8_t*)&g_pMenuControls->beastForm == 0 && (*((uint8_t*)foundForm->variations[0].word + 0x12) & 1) != 0 && Actor_GetCurrentVoiceState(g_pPlayer) == 0) {
+                        if (foundForm && (ControlMap_pInstance->enabledControls & 0x840) == 0x840 && *(uint8_t*)&g_pMenuControls->beastForm == 0 && (*((uint8_t*)foundForm->variations[0].word + 0x12) & 1) != 0 && Actor_GetCurrentVoiceState(g_pPlayer) == 0) {
                             self->lastShout = (TESForm*)foundForm;
                             int level = -1;  // src: GUESS (medium)
                             if (power == 1)

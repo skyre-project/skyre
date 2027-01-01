@@ -1,6 +1,7 @@
 // ActorEquipManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorEquipManager.h
 #include "types/ActorEquipManager.h"
+#include "types/TESObjectWEAP.h"
 #include "types/ActorEquipManager.h"
 #include "types/Struct_1406c93b0.h"
 #include "types/Actor.h"
@@ -57,14 +58,6 @@ struct Tmp {
     bool f;
 };
 extern "C" void ActorEquipManager_EquipMagicItem(ActorEquipManager*, Actor*, TESForm*, Tmp*);  // 1406dec80
-namespace {
-// Struct_1406dc610_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406dc610_form {
-    unsigned char _pad_0[0x198];
-    unsigned short weaponFlags;  // 198  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406dc610_form) == 0x19A, "Struct_1406dc610_form layout");
-}
 namespace {
 // Struct_1406dc610_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406dc610_e {
@@ -342,7 +335,7 @@ void ActorEquipManager::EquipSummonedWeapon(Actor* actor /* src: GUESS (high) */
                         e->extraList = (long long)extra;
                     }
                 }
-            } else if (form && (form->formType != 0x29 || !((((Struct_1406dc610_form*)form)->weaponFlags >> 0xd) & 1))) {
+            } else if (form && (form->formType != 0x29 || !((((TESObjectWEAP*)form)->weaponData.flags2 >> 0xd) & 1))) {
                 InventoryChanges* inv = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)actor);  // src: GUESS (medium) (actor inventory)
                 InventoryEntryData* entry = (InventoryEntryData*)inv->GetObjectInList(form, 1, 0);  // src: GUESS (medium) (inventory entry for form)
                 if (entry) {

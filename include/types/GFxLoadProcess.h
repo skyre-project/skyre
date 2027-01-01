@@ -12,6 +12,7 @@
 #include "types/GFxStream.h"
 #include "types/GFxSWFProcessInfo.h"
 
+struct GFxStream;
 struct GASExecuteTag;
 struct GFxFontDataUseNode;
 struct GFxImportData;
@@ -71,7 +72,7 @@ struct GFxLoadProcess {
     GFxTimelineIODef* pTimelineDef;           // 398  // src: SCALEFORM_SDK (the sprite that is being loaded)
     GFxLoadProcess__TagArray FrameTags[2];    // 3A0  // src: SCALEFORM_SDK (one for each LoadState)
     GFxLoadProcess__TagArray InitActionTags;  // 3D0  // src: SCALEFORM_SDK +0x3D0 (old: unk3D0)
-    void* pAltStream;                         // 3E8  // src: SCALEFORM_SDK +0x3E8 (old: unk3E8)
+    GFxStream* pAltStream;                    // 3E8  // src: SCALEFORM_SDK +0x3E8 (old: unk3E8)  // type src: COMMONLIB
 
     // It has a stream of its own, but may be told to read from another one.
     __forceinline GFxStream* GetStream() { return pAltStream ? (GFxStream*)pAltStream : (GFxStream*)ProcessInfo.Stream; }

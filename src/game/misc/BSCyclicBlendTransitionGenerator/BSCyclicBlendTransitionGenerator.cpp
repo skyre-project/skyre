@@ -1,6 +1,7 @@
 // BSCyclicBlendTransitionGenerator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSCyclicBlendTransitionGenerator.h
 #include "types/hkbTransitionEffect.h"
+#include "types/hkbBehaviorGraph.h"
 #include "types/hkbGenerator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140bb40f0.h"
@@ -110,18 +111,6 @@ static_assert(sizeof(Struct_140bb3c80_cur2) == 0x18, "Struct_140bb3c80_cur2 layo
 }
 
 namespace {
-// Struct_140bb3da0_t3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb3da0_t3 {
-    unsigned char _pad_0[0x50];
-    int duration;  // 50  src: GUESS (low) (field of hkbBlendingTransitionEffect)
-    unsigned char _pad_54[0x2C];
-    int timeRemaining;                          // 80  src: GUESS (low) (field of hkbBlendingTransitionEffect)
-    int timeInTransition;                          // 84  src: GUESS (low) (field of hkbBlendingTransitionEffect)
-};
-static_assert(sizeof(Struct_140bb3da0_t3) == 0x88, "Struct_140bb3da0_t3 layout");
-}
-
-namespace {
 // Struct_140bb42e0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb42e0_cursor {
     char* timerName;                        // 00  src: GUESS (medium)
@@ -153,30 +142,8 @@ struct Struct_140bb4400_ctx;
 // Opaque_140bb3b60_childClass: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb3b60_childClass;
 
-// Opaque_140bb3b60_ctxObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bb3b60_ctxObj;
-
 // Opaque_140bb42e0_current: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb42e0_current;
-
-namespace {
-// Struct_140bb3b60_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb3b60_newNode {
-    unsigned char _pad_0[0x42];
-    unsigned char isActive;  // 42  src: GUESS (low)
-    unsigned char _pad_43[0x5];
-};
-static_assert(sizeof(Struct_140bb3b60_newNode) == 0x48, "Struct_140bb3b60_newNode layout");
-}
-
-namespace {
-// Struct_140bb3b60_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb3b60_tls {
-    unsigned char _pad_0[0x58];
-    void* heap;  // 58  src: GUESS (low) (field of hkMemoryRouter)
-};
-static_assert(sizeof(Struct_140bb3b60_tls) == 0x60, "Struct_140bb3b60_tls layout");
-}
 
 namespace {
 // Struct_140bb3c80_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -330,30 +297,30 @@ void* BSCyclicBlendTransitionGenerator::activate(void** ctx /* src: GUESS (mediu
     SKD_FN(140bb3b60);
     void* ret;  // src: GUESS (medium) return value, copied from *ctx
     BGSGamebryoSequenceGenerator* child;  // src: GUESS (low) object held in unk50
-    Opaque_140bb3b60_ctxObj* ctxObj;  // src: GUESS (medium) pointer stored at ctx+0x58
+    hkbBehaviorGraph* ctxObj;  // src: GUESS (medium) pointer stored at ctx+0x58
     Opaque_140bb3b60_childClass* childClass;  // src: GUESS (low) result of child's slot-1 call
-    Struct_140bb3b60_newNode* newNode;  // src: GUESS (medium) object created by child's slot-12 call
-    Struct_140bb3b60_tls* tls;  // src: GUESS (medium) per-thread context from TLS
+    hkbBlenderGenerator* newNode;  // src: GUESS (medium) object created by child's slot-12 call
+    hkMemoryRouter* tls;  // src: GUESS (medium) per-thread context from TLS
     hkbBlendingTransitionEffect* mem;  // src: GUESS (medium) 0x90-byte block from TLS allocator
     Struct_140bb3b60_handle* handle;  // src: GUESS (low) result of sub_140b1b5d0
 
     this->currentMode = 0;
     ret = *ctx;
     child = this->blenderGenerator;
-    ctxObj = (Opaque_140bb3b60_ctxObj*)*(char**)&((hkbCharacter*)(*ctx))->behaviorGraph;
+    ctxObj = ((hkbCharacter*)(*ctx))->behaviorGraph;
     if (child && ctxObj) {
         childClass = (Opaque_140bb3b60_childClass*)child->getClassType();
         ret = GetGlobal_dd660();  // src: GUESS (low)
         if (childClass == ret) {
             // child creates a new node bound to ctxObj
-            newNode = (Struct_140bb3b60_newNode*)((void* (*)(void*, void*))(*(const hkbGenerator_vtbl**)this->blenderGenerator)->cloneNode)(this->blenderGenerator, ctxObj);  // class: GUESS (confidence: medium) (read, not recorded)
+            newNode = (hkbBlenderGenerator*)((void* (*)(void*, void*))(*(const hkbGenerator_vtbl**)this->blenderGenerator)->cloneNode)(this->blenderGenerator, ctxObj);  // class: GUESS (confidence: medium) (read, not recorded)
             this->transitionBlenderGenerator = newNode;
-            newNode->isActive = 1;
-            tls = (Struct_140bb3b60_tls*)TlsGetValue(*(unsigned long*)hkMemoryRouter_s_memoryRouter);
+            newNode->cloneState = 1;
+            tls = (hkMemoryRouter*)TlsGetValue(*(unsigned long*)hkMemoryRouter_s_memoryRouter);
             mem = (hkbBlendingTransitionEffect*)((hkMemoryAllocator*)tls->heap)->blockAlloc(0x90);  // class: GUESS (confidence: medium) (read, not recorded)
             mem->memSizeAndFlags = 0x90;
             handle = (Struct_140bb3b60_handle*)mem->ctor();
-            this->transitionEffect = handle;
+            this->transitionEffect = (hkbBlendingTransitionEffect*)handle;
             handle->flags |= 2;
             ret = hkbBehaviorGraph_getOrCreateNodeClone((char*)ctxObj, (char*)this->blenderGenerator);  // src: GUESS (low)
             ((Struct_140bb3b60_ret*)ret)->blendParameter = *(uint32_t*)&this->blendParameter;
@@ -368,7 +335,7 @@ void BSCyclicBlendTransitionGenerator::Deactivate() {
     SKD_FN(140bb3c20);
     this->currentMode = 0xFF;
     // release the ref held at +0x90 and clear the slot
-    Struct_140bb3b60_newNode* unk90Ref = (Struct_140bb3b60_newNode*)this->transitionBlenderGenerator;  // src: GUESS (medium)
+    hkbBlenderGenerator* unk90Ref = this->transitionBlenderGenerator;  // src: GUESS (medium)
     if (unk90Ref) {
         hkReferencedObject_RemoveReference((RefObj*)unk90Ref);
         this->transitionBlenderGenerator = 0;
@@ -390,7 +357,7 @@ void BSCyclicBlendTransitionGenerator::Update(char* arContext /* name src: FO4_P
     hkbBlenderGenerator* out;  // src: GUESS (low)
     uint8_t state;  // src: GUESS (medium)  copy of this->unkA8
     void* child;  // src: GUESS (low)
-    Struct_140bb3b60_tls* parent;  // src: GUESS (low)
+    hkMemoryRouter* parent;  // src: GUESS (low)
     Struct_140bb3c80_target* target;  // src: GUESS (low)
     Struct_140bb3c80_tls* tls2;  // src: GUESS (medium)
     Struct_140bb3c80_cur2* cur2;  // src: GUESS (medium)
@@ -425,7 +392,7 @@ void BSCyclicBlendTransitionGenerator::Update(char* arContext /* name src: FO4_P
                 goto L14;
             this->currentMode = 0;
         }
-        parent = (Struct_140bb3b60_tls*)*(char**)arContext;
+        parent = (hkMemoryRouter*)*(char**)arContext;
         target = (Struct_140bb3c80_target*)(char*)parent->heap;
         if (target)
             target->unk12E = 1;
@@ -472,9 +439,9 @@ void BSCyclicBlendTransitionGenerator::handleEvent(char* arContext /* name src: 
                         ((void (*)(void*, void*))(*(const hkbTransitionEffect_vtbl**)toEffect)->setToGenerator)(toEffect, this->blenderGenerator);
                         char* fromEffect = (char*)this->transitionEffect;  // src: GUESS (low) transition re-fetch
                         ((void (*)(void*, void*))(*(const hkbTransitionEffect_vtbl**)fromEffect)->setFromGenerator)(fromEffect, this->transitionBlenderGenerator);
-                        Struct_140bb3da0_t3* effectState = (Struct_140bb3da0_t3*)this->transitionEffect;  // src: GUESS (low) transition re-fetch
+                        hkbBlendingTransitionEffect* effectState = (hkbBlendingTransitionEffect*)this->transitionEffect;  // src: GUESS (low) transition re-fetch
                         effectState->timeRemaining = effectState->duration;
-                        effectState->timeInTransition = 0;
+                        effectState->timeInTransition = 0.0f;
                     }
                     ((Struct_140bb3da0_arContext*)arContext)->updateFlags |= kInt8_2;
                 }

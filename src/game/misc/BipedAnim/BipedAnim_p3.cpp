@@ -2,6 +2,7 @@
 // Layout: types/BipedAnim.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BipedAnim.cpp.
 #include "types/NiRefObject.h"
+#include "types/NiNode.h"
 #include "types/NiObject.h"
 #include "types/FixedStrings.h"
 #include "types/BipedAnim.h"
@@ -42,17 +43,6 @@ struct Struct_140218560_chainRoot {
 static_assert(sizeof(Struct_140218560_chainRoot) == 0xA8, "Struct_140218560_chainRoot layout");
 }
 
-namespace {
-// Struct_140218560_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140218560_owner {
-    unsigned char _pad_0[0x118];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140218560_owner) == 0x128, "Struct_140218560_owner layout");
-}
 namespace {
 // Struct_140218560_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140218560_cur {
@@ -95,7 +85,7 @@ void BipedAnim::RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(long 
         return;
 
     FixedStrings* singletonA = (FixedStrings*)FixedStrings_GetSingleton();  // src: GUESS (medium)
-    Struct_140218560_owner* owner = (Struct_140218560_owner*)BSUtilities_GetObjectByName(obj, &singletonA->weapon, true);  // src: GUESS (medium)
+    NiNode* owner = BSUtilities_GetObjectByName(obj, &singletonA->weapon, true);  // src: GUESS (medium)
     if (owner == 0)
         return;
 
@@ -107,14 +97,14 @@ void BipedAnim::RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(long 
     long long pendingId = ((long long (*)(void*))(*(const NiObject_vtbl**)obj)->AsTriShape)(obj);  // src: GUESS (medium); class: RECORDED (memory, call not seen)
     if (pendingId == 0) {
         // No pending id: recurse over children. owner is reused as the child node here.
-        owner = (Struct_140218560_owner*)((long long (*)(void*))(*(const NiObject_vtbl**)obj)->AsNode)(obj);  // class: RECORDED (memory, call not seen)
+        owner = (NiNode*)((long long (*)(void*))(*(const NiObject_vtbl**)obj)->AsNode)(obj);  // class: RECORDED (memory, call not seen)
         if (owner != 0) {
             unsigned long long childIdx = 0;  // src: GUESS (medium)
-            if (owner->childCount != 0) {
+            if (owner->children.freeIdx != 0) {
                 do {
-                    ::BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(this, ((long long**)owner->children)[childIdx]);
+                    ::BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(this, ((long long**)owner->children.data)[childIdx]);
                     childIdx = (unsigned int)(childIdx + 1);
-                } while (childIdx < owner->childCount);
+                } while (childIdx < owner->children.freeIdx);
             }
         }
     } else if (*(long long*)&((Struct_140218560_obj*)obj)->unk130 != 0) {

@@ -42,15 +42,6 @@ struct Struct_obj_obj {
 };
 }
 
-namespace {
-// Struct_14071fc90_fetched_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14071fc90_fetched_p {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14071fc90_fetched_p) == 0x14, "Struct_14071fc90_fetched_p layout");
-}
-
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" unsigned DAT_14219e55c;
 extern "C" void CreateRefHandle(unsigned*, TESObjectREFR*);  // 14017e640
@@ -749,7 +740,7 @@ void HighProcessData::ValidateTrackTargetHandles() {
         fetched.p = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(handleSlot, (TESObjectREFR**)&fetched.p);
         // Stale when the handle is gone, or its target has bit 5 of +0x10 set.
-        if (*flagByte != 0 && (fetched.p == 0 || ((((Struct_14071fc90_fetched_p*)fetched.p)->formFlags >> 5) & 1) != 0)) {
+        if (*flagByte != 0 && (fetched.p == 0 || ((((TESObjectREFR*)fetched.p)->formFlags >> 5) & 1) != 0)) {
             *flagByte = 0;
             *handleSlot = 0;
             changed = true;

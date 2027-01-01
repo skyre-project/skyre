@@ -133,15 +133,6 @@ static_assert(sizeof(Struct_14047e230_v87) == 0x10, "Struct_14047e230_v87 layout
 }
 
 namespace {
-// Struct_14047fb20_r15_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047fb20_r15_actor {
-    unsigned char _pad_0[0xC8];
-    unsigned int actorState;  // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047fb20_r15_actor) == 0xCC, "Struct_14047fb20_r15_actor layout");
-}
-
-namespace {
 // Struct_14047dd90_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047dd90_subobj {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -177,9 +168,6 @@ struct Opaque_14047df30_mgr;
 
 // Opaque_14047df30_mgr2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14047df30_mgr2;
-
-// Opaque_14047e090_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14047e090_child;
 
 // Opaque_14047e0d0_keyA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14047e0d0_keyA;
@@ -219,15 +207,6 @@ struct Opaque_140482bc0_mgr;
 
 // Opaque_140482bc0_mgr2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140482bc0_mgr2;
-
-namespace {
-// Struct_14047e090_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047e090_obj {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14047e090_obj) == 0x100, "Struct_14047e090_obj layout");
-}
 
 namespace {
 // Struct_14047eee0_b83: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -752,8 +731,8 @@ void BGSProcedureSandboxExecState::CleanUp(void** arContext /* name src: FO4_PDB
     if (handle) {
         // vtable slot 1 (offset 8) of the handle object: release it
         handle->CleanUp();
-        Struct_14047e090_obj* obj = (Struct_14047e090_obj*)*arContext;
-        Opaque_14047e090_child* child = (Opaque_14047e090_child*)obj->currentProcess;  // src: GUESS (low)
+        Actor* obj = (Actor*)*arContext;
+        AIProcess* child = obj->currentProcess;  // src: GUESS (low)
         if (child)
             AIProcess_SetSandboxLocation((char*)child, 0);
     }
@@ -803,7 +782,7 @@ unsigned long long BGSProcedureSandboxExecState::RecycleChildren() {
 void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* src: GUESS (low) */) {
     SKD_FN(14047e230);
     Actor* actor = (Actor*)(**context);  // src: GUESS (high) (*context deref, passed as actor everywhere)
-    AIProcess* process = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium) (currentProcess of the actor)
+    AIProcess* process = actor->currentProcess;  // src: GUESS (medium) (currentProcess of the actor)
     AIProcess* activeProcess = process;  // src: GUESS (low) (copy of process, updated after re-check)
     void** reqSlot = (void**)&this->pathRequest;  // src: GUESS (high) (a1+0x30 request slot)
     TESObjectREFR* pathRef = 0;  // src: GUESS (medium) (ref from a1+0x6C handle)
@@ -1447,7 +1426,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor* actor /* src: 
                     r15_actor = target;
                 }
                 if (r15_actor) {
-                    if ((((Struct_14047fb20_r15_actor*)r15_actor)->actorState & 0x3C000) == 0x1C000) {
+                    if ((((Actor*)r15_actor)->actorState1.lifeState & 0x3C000) == 0x1C000) {
                         radius = kFloat_90;
                         flag_r9 = false;
                     } else {

@@ -1,6 +1,7 @@
 // NiBlendInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendInterpolator.h
 #include "types/MemoryManager.h"
+#include "types/NiBlendInterpolator__InterpArrayItem.h"
 #include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -45,14 +46,6 @@ struct Struct_140f5b7e0_srcArray {
 }
 
 namespace {
-// Struct_NiBlendInterpolator_interpArray: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_NiBlendInterpolator_interpArray {
-    unsigned char _pad_0[0x10];
-    signed char unk10;  // 10
-};
-}
-
-namespace {
 // Struct_140f5c550_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f5c550_base {
     unsigned char _pad_0[0x18];
@@ -88,15 +81,6 @@ struct Struct_140f5be50_interpArray_el {
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_140f5be50_interpArray_el) == 0x20, "Struct_140f5be50_interpArray_el layout");
-}
-
-namespace {
-// Struct_140f5b7e0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f5b7e0_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f5b7e0_newObj) == 0x10, "Struct_140f5b7e0_newObj layout");
 }
 
 // Opaque_140f5c190_otherObj: an object the code only passes on; src: SHAPE (class not known)
@@ -218,7 +202,7 @@ long long NiBlendInterpolator::CopyMembers(char* dst__p /* src: GUESS (medium) *
     } else {
         arrayData = 0;
     }
-    dst->interpArray = arrayData;
+    dst->interpArray = (NiBlendInterpolator__InterpArrayItem*)arrayData;
     long long result = *(unsigned int*)&this->weightThreshold;  // src: GUESS (medium)
     *(unsigned int*)&dst->weightThreshold = result;
     if (((unsigned char)(char)this->flags & 1) == 0) {
@@ -232,7 +216,7 @@ long long NiBlendInterpolator::CopyMembers(char* dst__p /* src: GUESS (medium) *
                 NiRefObject* oldObj = (NiRefObject*)*(volatile int**)(dstArray + offset);  // src: GUESS (medium)
                 if (oldObj != newObj) {
                     if (newObj)
-                        _InterlockedIncrement((volatile long*)((Struct_140f5b7e0_newObj*)newObj)->refCount);
+                        _InterlockedIncrement((volatile long*)&newObj->_refCount);
                     *(void**)(dstArray + offset) = newObj;
                     if (oldObj) {
                         if (_InterlockedExchangeAdd(&oldObj->_refCount, -1) == 1)
@@ -450,7 +434,7 @@ char* NiBlendInterpolator::RemoveInterpInfo(unsigned char slotIndex /* src: GUES
             s64 remaining = count;  // src: GUESS (medium)
             do {
                 if (*(void**)cur) {
-                    char slotState = ((Struct_NiBlendInterpolator_interpArray*)cur)->unk10;  // src: GUESS (medium)
+                    char slotState = ((NiBlendInterpolator__InterpArrayItem*)cur)->priority;  // src: GUESS (medium)
                     if (slotState > *stateAlias) {
                         char cur1C = this->highPriority;  // src: GUESS (medium)
                         if (slotState <= cur1C) {
@@ -458,7 +442,7 @@ char* NiBlendInterpolator::RemoveInterpInfo(unsigned char slotIndex /* src: GUES
                                 *stateAlias = slotState;
                         } else {
                             *stateAlias = cur1C;
-                            this->highPriority = ((Struct_NiBlendInterpolator_interpArray*)cur)->unk10;
+                            this->highPriority = ((NiBlendInterpolator__InterpArrayItem*)cur)->priority;
                         }
                     }
                 }
@@ -760,7 +744,7 @@ long long NiBlendInterpolator::Construct_140f5cba0(char flag /* src: GUESS (low)
             elements = (char*)&block->entries;
             EHVectorConstructorIterator(elements, 0x20, n, (void(__cdecl*)(void*))NiBlendInterpolator_InterpArrayItem_ctor, (void(__cdecl*)(void*))NiPointer_DecRefAndRelease);
         }
-        this->interpArray = elements;
+        this->interpArray = (NiBlendInterpolator__InterpArrayItem*)elements;
     }
     return (long long)this;
 }

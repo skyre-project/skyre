@@ -5,20 +5,12 @@
 // {two floats of the graphics state, "a menu pauses the game", 0.1}. Also stores 1/w, 1/h and the scaled size in a1.
 // Written from the retail asm (2026-11-17); every block below names its retail offset.
 #include "types/TemporalAAPass.h"
+#include "types/UI.h"
 #include "types/NiCamera.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_14100ef50_DAT_143335600_el.h"
-
-namespace {
-// Struct_141545ab0_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141545ab0_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_141545ab0_DAT_14219e5c0) == 0x164, "Struct_141545ab0_DAT_14219e5c0 layout");
-}
 
 extern "C" float DAT_1417e2820;  // -1.0
 extern "C" float DAT_141b5c098;  // -0.5
@@ -114,7 +106,7 @@ extern "C" void sub_141545ab0(TemporalAAPass* owner /* src: GUESS (high) */, flo
     _mm_storeu_ps(out + 12, _mm_setr_ps(stepX * invW, stepY * invH, 0.0f, 0.0f));  // +0x3f9
     _mm_storeu_ps(out + 16, _mm_setr_ps(g_ConfigureTAA_Execute_float_2, g_ConfigureTAA_Execute_float_3, g_ConfigureTAA_Execute_float_4, g_ConfigureTAA_Execute_float_5));  // +0x43a
 
-    float paused = (((Struct_141545ab0_DAT_14219e5c0*)UI_pInstance)->numPausesGame > 0) ? 1.0f : 0.0f;  // +0x43f  // src: GUESS (medium)
+    float paused = (((UI*)UI_pInstance)->numPausesGame > 0) ? 1.0f : 0.0f;  // +0x43f  // src: GUESS (medium)
     NiCamera* gs = g_pNiCamera;  // graphics state  // src: GUESS (medium)
     _mm_storeu_ps(out + 20, _mm_setr_ps(gs->viewFrustum.fNear, gs->viewFrustum.fFar, paused, fTAAEffectThreshold_Display));  // +0x4ba
 

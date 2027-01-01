@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BGSTypedItem.h"
 
+struct PathingRequest;
 struct BGSProcedureFlightGrabExecState;
 
 struct BGSSaveGameBuffer;  // classhdr: method type
@@ -43,7 +44,7 @@ struct BGSProcedureFlightGrabExecState : public BGSTypedItem {
 
     uint32_t target;                          // 08  std::uint32_t  // src: FO4_PDB +0x8 (old: unk08)
     unsigned char _pad_C[0x4];
-    void* pathRequest;                        // 10  // src: FO4_PDB +0x10 (old: unk10)
+    PathingRequest* pathRequest;              // 10  // src: FO4_PDB +0x10 (old: unk10)  // type src: FO4_PDB
     uint8_t initInFlight;                     // 18  std::uint8_t  // src: FO4_PDB +0x18 (old: unk18)
     uint8_t grabStarted;                      // 19  std::uint8_t  // src: FO4_PDB +0x19 (old: unk19)
     unsigned char _pad_1A[0x6];

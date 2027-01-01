@@ -1,6 +1,7 @@
 // name: ShadowSceneNode::OnVisible  // src: COMMONLIB (vtable slot 0x34: void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex) override)
 // sub_14150c280: scene/portal culling traversal with scrap-heap flag save/restore
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/NiCamera.h"
 #include "types/ScrapHeap.h"
 #include "types/NiAVObject.h"
@@ -38,15 +39,6 @@ struct Struct_14150c280_node {
     unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14150c280_node) == 0xF8, "Struct_14150c280_node layout");
-}
-
-namespace {
-// Struct_14150c280_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14150c280_arr {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14150c280_arr) == 0x14, "Struct_14150c280_arr layout");
 }
 
 namespace {
@@ -196,14 +188,14 @@ extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */
             }
         } else {
             shadowNode->NiNode::OnVisible((NiCullingProcess*)cullProcess, cullFlags);
-            Struct_14150c280_arr* arr = (Struct_14150c280_arr*)&cullProcess->portalGraphEntry->multiBoundRoomAccumList;
+            clib::BSTArray<BSMultiBoundRoom *>* arr = &cullProcess->portalGraphEntry->multiBoundRoomAccumList;
             if ((((*(unsigned int*)&cullProcess->cullMode) - 1) & 0xFFFFFFFD) == 0)
-                arr = (Struct_14150c280_arr*)((char*)shadowNode->portalGraph + 0x40);
-            char** iter = arr->count ? *(char***)arr : nullptr;
+                arr = (clib::BSTArray<BSMultiBoundRoom *>*)((char*)shadowNode->portalGraph + 0x40);
+            char** iter = arr->size ? *(char***)arr : nullptr;
             {
                 ScopedObj scoped;
                 for (;;) {
-                    unsigned int cnt = arr->count;
+                    unsigned int cnt = arr->size;
                     char** end = cnt ? (*(char***)arr + cnt) : nullptr;
                     if (iter == end)
                         break;

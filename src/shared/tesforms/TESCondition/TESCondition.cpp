@@ -32,17 +32,6 @@ struct Struct_1404a6ab0_srcNode {
 static_assert(sizeof(Struct_1404a6ab0_srcNode) == 0x8, "Struct_1404a6ab0_srcNode layout");
 }
 
-namespace {
-// Struct_1403ba390_condNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403ba390_condNode {
-    long long next;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x28];
-    unsigned char conditionFlags;  // 30  src: GUESS (medium)
-    unsigned char _pad_31[0x7];
-};
-static_assert(sizeof(Struct_1403ba390_condNode) == 0x38, "Struct_1403ba390_condNode layout");
-}
-
 // sub_1403ba390 -- evaluate a chain of condition nodes (linked through node[0]) against the
 // query record `q`: each node is run through sub_1403baa30(ctx, node, q); nodes flagged "OR"
 // (bit 0 of the byte at node+0x30) group with the following ones. Uses q->+0x28 as an
@@ -108,17 +97,6 @@ static_assert(sizeof(Struct_1404a6d90_node) == 0x8, "Struct_1404a6d90_node layou
 struct Opaque_1404a6df0_next;
 // Unlink target from the singly linked list headed at *listHead, zero it, then destroy/free via sub_1404a73e0 and sub_1415a743c.
 struct TESConditionItem_1404a6c70;
-namespace {
-struct Struct_1404a6c70_listHead;
-}
-namespace {
-// Struct_1404a6c70_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404a6c70_listHead {
-    Struct_1404a6c70_listHead* next;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404a6c70_listHead) == 0x8, "Struct_1404a6c70_listHead layout");
-}
-
 // sub_1403ba390  name: TESCondition::EvaluateChain  // src: GUESS (confidence: medium) (walks a node chain via node[0], OR-group flag at +0x30, calls per-node evaluator sub_1403baa30, retu)
 // sub_1403ba390 -- evaluate a chain of condition nodes (linked through node[0]) against the
 // query record `q`: each node is run through sub_1403baa30(ctx, node, q); nodes flagged "OR"
@@ -130,7 +108,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
     SKD_FN(1403ba390);
     TESConditionItem* chainHead /* src: GUESS (medium) */ = (TESConditionItem*)this;
     record->isOrGroupTrue = 0;
-    Struct_1403ba390_condNode* condNode = (Struct_1403ba390_condNode*)chainHead->next;  // src: GUESS (medium)
+    TESConditionItem* condNode = chainHead->next;  // src: GUESS (medium)
     bool ok = true;  // src: GUESS (medium)
     if (condNode == 0) return true;
     char lastNodeResult = 0;  // src: GUESS (medium)
@@ -158,7 +136,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
                 if ((((orGroupOpen == 0) && (record->isOrGroupTrue == 0)) || (orGroupOpen = 1, record->isOrGroupTrue == 0)) && (lastNodeResult == 0)) groupFailed = true;
             }
             // node+0x30 bit 0 set: this node is still part of the current OR group
-            if ((condNode->conditionFlags & 1) != 0) goto L49d;
+            if ((condNode->data.flags & 1) != 0) goto L49d;
             inOrGroup = false;
             if (!ok || lastNodeResult == 0) {
                 ok = false;
@@ -173,7 +151,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
             ok = true;
         } else {
             lastNodeResult = TESConditionItem_EvaluateStateCondition(ctx, condNode, record);
-            if ((condNode->conditionFlags & 1) == 0) {
+            if ((condNode->data.flags & 1) == 0) {
                 if (ok && lastNodeResult != 0)
                     ok = true;
                 else
@@ -192,7 +170,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
             }
         }
     L4b0:
-        condNode = (Struct_1403ba390_condNode*)condNode->next;
+        condNode = condNode->next;
     } while (condNode != 0);
     if (inOrGroup) {
         if (!ok || lastNodeResult == 0) {
@@ -314,7 +292,7 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
     SKD_FN(1404a6fa0);
     TESConditionItem* chainHead /* src: GUESS (medium) */ = (TESConditionItem*)this;
     ctx->isOrGroupTrue = 0;
-    Struct_1403ba390_condNode* node = (Struct_1403ba390_condNode*)chainHead->next;  // src: GUESS (medium)
+    TESConditionItem* node = chainHead->next;  // src: GUESS (medium)
     bool result = true;  // src: GUESS (low)
     if (node == 0) return true;
     char nodeResult = 0;  // src: GUESS (low)
@@ -337,7 +315,7 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
                 nodeResult = TESConditionItem_IsTrue_a7b10(node, ctx);
                 if ((((savedVerdict == 0) && (ctx->isOrGroupTrue == 0)) || (savedVerdict = 1, ctx->isOrGroupTrue == 0)) && (nodeResult == 0)) failedAfterFlag = true;
             }
-            if ((node->conditionFlags & 1) != 0) goto L_aa;
+            if ((node->data.flags & 1) != 0) goto L_aa;
             inFlagged = false;
             if (result == false || nodeResult == 0) {
                 result = false;
@@ -352,7 +330,7 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
             result = true;
         } else {
             nodeResult = TESConditionItem_IsTrue_a7b10(node, ctx);
-            if ((node->conditionFlags & 1) == 0) {
+            if ((node->data.flags & 1) == 0) {
                 if (result && nodeResult != 0)
                     result = true;
                 else
@@ -371,7 +349,7 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
             }
         }
     L_bd:
-        node = (Struct_1403ba390_condNode*)node->next;
+        node = node->next;
     } while (node != 0);
     if (inFlagged) {
         if (result == false || nodeResult == 0) {
@@ -404,7 +382,7 @@ L_191:
 char TESCondition::Compare(void* apCompare__p) {
     SKD_FN(1404a6ba0);
     TESCondition* apCompare /* name src: FO4_PDB */ = (TESCondition*)apCompare__p;
-    TESConditionItem* nodeB = (TESConditionItem*)apCompare->head;  // src: GUESS (medium) current node of list B
+    TESConditionItem* nodeB = apCompare->head;  // src: GUESS (medium) current node of list B
     bool found = false;  // src: GUESS (medium) pairing seen on the previous step
     TESConditionItem* nodeA = this->head;  // src: GUESS (medium) current node of list A
     while (nodeB != 0) {
@@ -501,9 +479,9 @@ void* TESCondition::ForceTrailingAnd() {
 // Unlink target from the singly linked list headed at *listHead, zero it, then destroy/free via sub_1404a73e0 and sub_1415a743c.
 void* TESCondition::RemoveConditionItem(void** target /* src: GUESS (medium) */) {
     SKD_FN(1404a6c70);
-    Struct_1404a6c70_listHead* listHead /* src: GUESS (medium) */ = (Struct_1404a6c70_listHead*)this;
-    void** node = (void**)listHead->next;  // src: GUESS (medium)
-    Struct_1404a6c70_listHead* prev = 0;  // src: GUESS (medium)
+    TESCondition* listHead /* src: GUESS (medium) */ = this;
+    void** node = (void**)listHead->head;  // src: GUESS (medium)
+    TESCondition* prev = 0;  // src: GUESS (medium)
     void** next;  // src: GUESS (medium)
     if (!node)
         return node;  // src: GUESS (low)
@@ -511,16 +489,16 @@ void* TESCondition::RemoveConditionItem(void** target /* src: GUESS (medium) */)
         next = (void**)*node;
         if (node == target)
             break;
-        prev = (Struct_1404a6c70_listHead*)node;
+        prev = (TESCondition*)node;
         node = next;
         if (!next)
             return node;  // src: GUESS (low)
     }
     // Splice the target out of the list, then clear and free it.
     if (prev)
-        *(void**)&prev->next = next;
+        *(void**)&prev->head = next;
     else
-        *(void**)&listHead->next = next;
+        *(void**)&listHead->head = next;
     *target = 0;
     ((void (*)(TESConditionItem_1404a6c70* a))TESConditionItem_dtor)((TESConditionItem_1404a6c70*)target);
     return ((void* (*)(void*, int))operator_delete_sized)(target, 0x38);

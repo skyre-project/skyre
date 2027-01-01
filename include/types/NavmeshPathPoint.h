@@ -10,8 +10,9 @@
 #include "types/_nested.h"
 
 
+struct BSNavmesh;
 struct NavmeshPathPoint {
-    void* triangle;                           // 00  // src: GUESS (confidence: medium) +0x0 (old: unk00)
+    BSNavmesh* navmesh;                       // 00  // src: GUESS (confidence: high) (the code stores this class here) (old: triangle)  // type src: EXE (the code stores or reads this class here)
     uint16_t triangleIndex;                   // 08  std::uint16_t  // src: GUESS (confidence: high) (indexes the triangles of the point's navmesh)
     unsigned char _pad_A[0x6];
     uint32_t edgeIndex;                       // 10  std::uint32_t  // src: GUESS (confidence: medium) (the triangle edge last crossed, fed to the next crossing test)
@@ -21,7 +22,7 @@ struct NavmeshPathPoint {
 };
 
 static_assert(sizeof(NavmeshPathPoint) == 0x28, "NavmeshPathPoint layout");
-static_assert(offsetof(NavmeshPathPoint, triangle) == 0x00, "NavmeshPathPoint layout");
+static_assert(offsetof(NavmeshPathPoint, navmesh) == 0x00, "NavmeshPathPoint layout");
 static_assert(offsetof(NavmeshPathPoint, triangleIndex) == 0x08, "NavmeshPathPoint layout");
 static_assert(offsetof(NavmeshPathPoint, edgeIndex) == 0x10, "NavmeshPathPoint layout");
 static_assert(offsetof(NavmeshPathPoint, pos) == 0x18, "NavmeshPathPoint layout");

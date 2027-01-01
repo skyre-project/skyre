@@ -38,15 +38,6 @@ struct Actor;
 struct MagicTarget;
 
 namespace {
-// Struct_1405e2a10_helper_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e2a10_helper_2 {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e2a10_helper_2) == 0x28, "Struct_1405e2a10_helper_2 layout");
-}
-
-namespace {
 // Struct_1405e2a10_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e2a10_unk20 {
     unsigned char _pad_0[0x8];
@@ -134,7 +125,7 @@ long long SoulTrapEffect::Update() {
         unsigned old = _InterlockedExchangeAdd(&*(long*)&helper->_refCount, -1);
         result = (unsigned)(old - 1);
         if ((result & 0x3FF) == 0)
-            ((BSHandleRefObject*)&(((Struct_1405e2a10_helper_2*)helper)->handleRefObject))->DeleteThis();
+            ((BSHandleRefObject*)&(static_cast<BSHandleRefObject&>(*(helper))))->DeleteThis();
     }
     return result;
 }

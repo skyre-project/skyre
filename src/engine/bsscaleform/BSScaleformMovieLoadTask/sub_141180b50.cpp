@@ -5,14 +5,6 @@
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141180b50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141180b50_self {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_141180b50_self) == 0x8, "Struct_141180b50_self layout");
-}
-
 // Opaque_141180b50_unk10Obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141180b50_unk10Obj;
 
@@ -29,7 +21,7 @@ struct Struct_140e0b610;
 // sub_141180b50: vtable-set teardown of object at a1; releases members, base dtor, optional free (a2&1)
 extern "C" GFxDrawTextImpl* sub_141180b50(GFxDrawTextImpl* self, unsigned flags /* src: GUESS (medium) */) {
     void* handle = self->colorMatrix;  // src: GUESS (low)
-    ((((Struct_141180b50_self*)self)->unk00)) = GFxDrawTextImpl_vftable_3;
+    ((self->vtbl)) = (const GVClass_141a9c8b0_vtbl *)GFxDrawTextImpl_vftable_3;
     if (handle) {
         void* obj = GMemory_pGlobalHeap;  // src: GUESS (low)
         ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, handle);
@@ -43,7 +35,7 @@ extern "C" GFxDrawTextImpl* sub_141180b50(GFxDrawTextImpl* self, unsigned flags 
     Opaque_141180b50_unk10Obj* unk10Obj = (Opaque_141180b50_unk10Obj*)self->drawTextManager;  // src: GUESS (low)
     if (unk10Obj)
         GRefCountNTSImpl_Release(unk10Obj);
-    ((((Struct_141180b50_self*)self)->unk00)) = Scaleform_vftable_with_Destruct_80ae0;
+    ((self->vtbl)) = (const GVClass_141a9c8b0_vtbl *)Scaleform_vftable_with_Destruct_80ae0;
     GRefCountImplCore_dtor_f3100(self);
     gfx::FinishDelete(self, flags, 0x80);
     return self;

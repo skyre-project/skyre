@@ -1,41 +1,13 @@
 // InventoryChanges__FindBestSoulGemVisitor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryChanges__FindBestSoulGemVisitor.h
 #include "types/_nested.h"
+#include "types/TESSoulGem.h"
 #include "types/BaseExtraList.h"
 #include "types/InventoryChanges__FindBestSoulGemVisitor.h"
 #include "types/ExtraDataList.h"
 #include "global_names.h"  // global names
 struct Actor;
 
-namespace {
-// Struct_140237180_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140237180_candidate {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESSoulGem)
-    unsigned char _pad_14[0xF5];
-    unsigned char soulCapacity;  // 109  src: GUESS (low) (field of TESSoulGem)
-    unsigned char _pad_10A[0x2];
-};
-static_assert(sizeof(Struct_140237180_candidate) == 0x10C, "Struct_140237180_candidate layout");
-}
-
-namespace {
-// Struct_140237180_bestEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140237180_bestEntry {
-    unsigned char _pad_0[0x109];
-    unsigned char soulCapacity;  // 109  src: GUESS (low) (field of TESSoulGem)
-};
-static_assert(sizeof(Struct_140237180_bestEntry) == 0x10A, "Struct_140237180_bestEntry layout");
-}
-
-namespace {
-// Struct_140237180_currentBest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140237180_currentBest {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESSoulGem)
-};
-static_assert(sizeof(Struct_140237180_currentBest) == 0x14, "Struct_140237180_currentBest layout");
-}
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
 extern "C" bool Actor_IsNPC(Actor* self);  // 1406acad0
 extern "C" long long Actor_GetSoulLevel(void* self);  // 1406d9570
@@ -47,7 +19,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 int32_t InventoryChanges__FindBestSoulGemVisitor::Visit(InventoryEntryData* entryData) {
     SKD_FN(140237180);
     void** ctx = (void**)entryData;  // src: GUESS (low)
-    Struct_140237180_candidate* candidate = (Struct_140237180_candidate*)*ctx;  // src: GUESS (medium)
+    TESSoulGem* candidate = (TESSoulGem*)*ctx;  // src: GUESS (medium)
     // Only consider candidates of type 0x34 at +0x1a that are not flagged at +0x108.
     if (candidate && ((char*)candidate)[0x1a] == 0x34 && !((char*)candidate)[0x108]) {
         int remainingCount = ((int*)ctx)[4];  // src: GUESS (medium)
@@ -69,11 +41,11 @@ int32_t InventoryChanges__FindBestSoulGemVisitor::Visit(InventoryEntryData* entr
             if (remainingCount > 0 && (!skipCheck || (*(unsigned int*)(*(char**)ctx + 0x10) & 0x20000) != 0)) {
                 unsigned int candidateCapacity = TESSoulGem_GetSoulLevelValue(candidate->soulCapacity);  // src: GUESS (medium)
                 unsigned int bestCapacity = 0;  // src: GUESS (medium)
-                Struct_140237180_bestEntry* bestEntry = (Struct_140237180_bestEntry*)this->bestSoulGem;  // src: GUESS (medium)
+                TESSoulGem* bestEntry = (TESSoulGem*)this->bestSoulGem;  // src: GUESS (medium)
                 if (bestEntry)
                     bestCapacity = TESSoulGem_GetSoulLevelValue(bestEntry->soulCapacity);
                 if (candidateCapacity >= gemCapacity) {
-                    Struct_140237180_currentBest* currentBest = (Struct_140237180_currentBest*)this->bestSoulGem;  // src: GUESS (medium)
+                    TESSoulGem* currentBest = (TESSoulGem*)this->bestSoulGem;  // src: GUESS (medium)
                     // Replace the recorded best when it is empty or the candidate is at least as good.
                     if (!currentBest || bestCapacity > candidateCapacity ||
                         (!skipCheck && bestCapacity == candidateCapacity &&

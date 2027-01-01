@@ -742,14 +742,9 @@ void BGSProcedureFollowExecState::ProcessLow(char** context /* src: GUESS (mediu
 }
 
 namespace {
-// Struct_140472500_child: queued child object whose vtable slot 0x13 yields its creator key; src: SHAPE (class not known)
-struct Struct_140472500_child;
 struct Struct_140472500_childVtbl {
     unsigned char _pad_0[0x98];
-    void* (*unk98)(Struct_140472500_child*);
-};
-struct Struct_140472500_child {
-    const Struct_140472500_childVtbl* unk00;
+    void* (*unk98)(IAIWorldLocation*);
 };
 }
 
@@ -760,7 +755,7 @@ BGSProcedureFollowExecState* BGSProcedureFollowExecState::DeletingDtor(unsigned 
     (*(void**)this) = BGSProcedureFollowExecState_vftable;
 
     // child slot 0: release via the object's vtable after looking up its key
-    Struct_140472500_child* child0 = (Struct_140472500_child*)this->endWhenFollowerAtLocation;  // src: GUESS (medium)
+    IAIWorldLocation* child0 = this->endWhenFollowerAtLocation;  // src: GUESS (medium)
     if (child0) {
         Opaque_140472500_key0* key0 = (Opaque_140472500_key0*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)child0)->QType)(child0);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
         Opaque_140472500_mgr0* mgr0 = (Opaque_140472500_mgr0*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
@@ -771,7 +766,7 @@ BGSProcedureFollowExecState* BGSProcedureFollowExecState::DeletingDtor(unsigned 
     }
 
     // child slot 1: same release sequence
-    Struct_140472500_child* child1 = (Struct_140472500_child*)this->endWhenLeaderAtLocation;  // src: GUESS (medium)
+    IAIWorldLocation* child1 = this->endWhenLeaderAtLocation;  // src: GUESS (medium)
     if (child1) {
         Opaque_140472500_key1* key1 = (Opaque_140472500_key1*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)child1)->QType)(child1);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
         Opaque_140472500_mgr1* mgr1 = (Opaque_140472500_mgr1*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
@@ -782,7 +777,7 @@ BGSProcedureFollowExecState* BGSProcedureFollowExecState::DeletingDtor(unsigned 
     }
 
     // child slot 2: same release sequence
-    Struct_140472500_child* child2 = (Struct_140472500_child*)this->endWhenLeaderLeavesLocation;  // src: GUESS (medium)
+    IAIWorldLocation* child2 = this->endWhenLeaderLeavesLocation;  // src: GUESS (medium)
     if (child2) {
         Opaque_140472500_key2* key2 = (Opaque_140472500_key2*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)child2)->QType)(child2);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
         Opaque_140472500_mgr2* mgr2 = (Opaque_140472500_mgr2*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)

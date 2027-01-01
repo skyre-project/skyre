@@ -28,17 +28,6 @@ struct Struct_NiPSysData_particleInfo_el {
 };
 }
 
-namespace {
-// Struct_140fbfa40_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fbfa40_dst {
-    unsigned char _pad_0[0x54];
-    unsigned int chanceToInherit;                 // 54  src: GUESS (low) (field of BSPSysInheritVelocityModifier)
-    unsigned int velocityMultiplier;                 // 58  src: GUESS (low) (field of BSPSysInheritVelocityModifier)
-    unsigned int velocityVariation;                 // 5C  src: GUESS (low) (field of BSPSysInheritVelocityModifier)
-};
-static_assert(sizeof(Struct_140fbfa40_dst) == 0x60, "Struct_140fbfa40_dst layout");
-}
-
 // Opaque_140fbfec0_baseArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fbfec0_baseArg;
 
@@ -102,12 +91,12 @@ NiObject* BSPSysInheritVelocityModifier::CreateClone(void* aw3__p /* src: GUESS 
     SKD_FN(140fbfa40);
     NiCloningProcess* cloningProcess = (NiCloningProcess*)aw3__p;
     AutoMemContext scope(MC_GB_PARTICLES);  // tag active while the clone is allocated
-    Struct_140fbfa40_dst* dst = (Struct_140fbfa40_dst*)(new Obj60());  // src: GUESS (medium) new clone object
+    BSPSysInheritVelocityModifier* dst = (BSPSysInheritVelocityModifier*)(new Obj60());  // src: GUESS (medium) new clone object
     this->CopyMembers((NiPSysModifier*)dst, cloningProcess);
     // trailing three members are copied as raw 32-bit values
-    dst->chanceToInherit = *(uint32_t*)&this->chanceToInherit;
-    dst->velocityMultiplier = *(uint32_t*)&this->velocityMultiplier;
-    dst->velocityVariation = *(uint32_t*)&this->velocityVariation;
+    (*(unsigned int*)&dst->chanceToInherit) = *(uint32_t*)&this->chanceToInherit;
+    (*(unsigned int*)&dst->velocityMultiplier) = *(uint32_t*)&this->velocityMultiplier;
+    (*(unsigned int*)&dst->velocityVariation) = *(uint32_t*)&this->velocityVariation;
     return (NiObject*)(dst);
 }
 
@@ -302,7 +291,7 @@ BSPSysInheritVelocityModifier* BSPSysInheritVelocityModifier::DeletingDtor(unsig
 // Calls sub_140fa0f00 then copies dwords +0x54,+0x58,+0x5c from src to dst; returns the +0x5c value.
 unsigned int BSPSysInheritVelocityModifier::CopyMembers_140fbfb20(void* apDest__p, NiCloningProcess* arCloning /* name src: FO4_PDB */) {
     SKD_FN(140fbfb20);
-    BSPSysInheritVelocityModifier* src /* src: GUESS (medium) */ = (BSPSysInheritVelocityModifier*)this;
+    BSPSysInheritVelocityModifier* src /* src: GUESS (medium) */ = this;
     BSPSysInheritVelocityModifier* apDest /* name src: FO4_PDB */ = (BSPSysInheritVelocityModifier*)apDest__p;
     NiPSysModifier_CopyMembers((NiPSysModifier*)src, (NiPSysModifier*)apDest, arCloning);
     (*(unsigned int*)&apDest->chanceToInherit) = (*(unsigned int*)&src->chanceToInherit);

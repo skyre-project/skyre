@@ -44,21 +44,6 @@ static_assert(sizeof(Struct_1416042e0_entry) == 0x48, "Struct_1416042e0_entry la
 }
 
 namespace {
-// Struct_1416042e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1416042e0_owner {
-    unsigned long long unk00;           // 00
-    char isVisible;                         // 08  src: GUESS (low)
-    unsigned char _pad_9[0x2F];
-    long long childBegin;                    // 38  src: GUESS (medium)
-    long long childEnd;                    // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x20];
-    char isLayoutDone;  // 68  src: GUESS (medium)
-    unsigned char _pad_69[0x7];
-};
-static_assert(sizeof(Struct_1416042e0_owner) == 0x70, "Struct_1416042e0_owner layout");
-}
-
-namespace {
 // Struct_141604460_bottom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141604460_bottom {
     char* unk00;  // 00
@@ -300,23 +285,23 @@ unsigned long long Options::Update() {
     child = this->selectionImage;
     (*(void (**)(void*))(*(char**)child + 0x10))(child);
 
-    Struct_1416042e0_owner* owner = (Struct_1416042e0_owner*)this->bottomBar;  // src: GUESS (low)
-    unsigned long long ret = owner->unk00;  // src: GUESS (medium)
-    unsigned long long (*tailFn)(void*) = *(unsigned long long (**)(void*))((Struct_1416042e0_unk00*)owner->unk00)->unk10;  // src: GUESS (low)
-    if ((void*)owner->unk00 != (void*)vtbl_141b59790)
+    UI_bottomBar* owner = (UI_bottomBar*)this->bottomBar;  // src: GUESS (low)
+    unsigned long long ret = (*(unsigned long long*)owner);  // src: GUESS (medium)
+    unsigned long long (*tailFn)(void*) = *(unsigned long long (**)(void*))((Struct_1416042e0_unk00*)(*(unsigned long long*)owner))->unk10;  // src: GUESS (low)
+    if ((void*)(*(unsigned long long*)owner) != (void*)vtbl_141b59790)
         return tailFn(owner);  // src: GUESS (low)
-    if (!owner->isLayoutDone) {
+    if (!owner->unk68) {
         I_bottomBar_UpdateLayout(owner);
-        owner->isLayoutDone = 1;
+        owner->unk68 = 1;
     }
-    if (owner->isVisible) {
-        ret = (owner->childEnd - owner->childBegin) >> 3;
+    if (owner->visible) {
+        ret = ((long long)owner->childrenEnd - (long long)owner->childrenBegin) >> 3;
         if (ret) {
             do {
-                void* item = ((void**)owner->childBegin)[idx];  // src: GUESS (medium)
+                void* item = ((void**)owner->childrenBegin)[idx];  // src: GUESS (medium)
                 (*(void (**)(void*))(*(char**)item + 0x10))(item);
                 ++idx;
-                ret = (owner->childEnd - owner->childBegin) >> 3;
+                ret = ((long long)owner->childrenEnd - (long long)owner->childrenBegin) >> 3;
             } while (idx < ret);
         }
     }

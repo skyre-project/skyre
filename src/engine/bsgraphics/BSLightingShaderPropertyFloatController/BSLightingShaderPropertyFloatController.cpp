@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
+#include "types/BSLightingShaderProperty.h"
 #include "types/BSShaderProperty.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
@@ -40,18 +41,6 @@ struct Struct_14157ac20_vtbl {
     unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14157ac20_vtbl) == 0x160, "Struct_14157ac20_vtbl layout");
-}
-
-namespace {
-// Struct_14157ac20_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14157ac20_target {
-    unsigned char _pad_0[0x78];
-    void* material;  // 78  src: GUESS (low) (field of BSShaderProperty)
-    unsigned char _pad_80[0x78];
-    float emissiveMult;  // F8  src: GUESS (medium)
-    unsigned char _pad_FC[0x4];
-};
-static_assert(sizeof(Struct_14157ac20_target) == 0x100, "Struct_14157ac20_target layout");
 }
 
 namespace {
@@ -207,7 +196,7 @@ do_update:
             float value = outVal;  // src: GUESS (low)
             if (idx == 0xB) {
                 // slot 0xB lives directly in the target object
-                ((Struct_14157ac20_target*)self->target)->emissiveMult = value;
+                ((BSLightingShaderProperty*)self->target)->emissiveMult = value;
             } else {
                 u64 offset = BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[idx];  // src: GUESS (low)
                 if (idx >= 0x14) {
@@ -215,7 +204,7 @@ do_update:
                     float* arr = (float*)((BSShaderProperty*)self->target)->material;  // src: GUESS (low)
                     arr[offset + tlsIdx] = value;
                 } else {
-                    float* arr = (float*)((Struct_14157ac20_target*)self->target)->material;  // src: GUESS (low)
+                    float* arr = (float*)((BSLightingShaderProperty*)self->target)->material;  // src: GUESS (low)
                     arr[offset] = value;
                 }
             }

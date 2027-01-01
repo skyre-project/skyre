@@ -15,16 +15,6 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140997390_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140997390_refObj {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140997390_refObj) == 0x10, "Struct_140997390_refObj layout");
-}
-
-namespace {
 // Struct_140559570_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140559570_record {
     unsigned char _pad_0[0xA0];
@@ -138,9 +128,9 @@ int TransitionState::UpdateTargetFromCameraRef() {
 // TESCameraState-like dtor: release member at +0x70, set vtable, optional sized delete (flag bit 0).
 TransitionState* TransitionState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140997390);
-    Struct_140997390_refObj* refObj = (Struct_140997390_refObj*)this->targetState;  // src: GUESS (medium)
+    TESCameraState* refObj = (TESCameraState*)this->targetState;  // src: GUESS (medium)
     // Drop one reference on the member at +0x70; the last release destroys it via vtable slot 0.
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     // Reset the vtable pointer to TransitionState's own vtable.
     *(void**)this = TESCameraState_vftable;

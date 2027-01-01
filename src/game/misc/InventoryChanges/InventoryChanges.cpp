@@ -2,6 +2,9 @@
 // Layout: types/InventoryChanges.h
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
+#include "types/ContainerItemExtra.h"
+#include "types/TESContainer.h"
 #include "types/_A0x3f954fdf__CollectUsedUniqueIDsVisitor.h"
 #include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
@@ -55,14 +58,6 @@ struct Struct_14023bee0_unk08 {
 };
 }
 namespace {
-// Struct_14023c660_ownerData_b: the fields this code uses; src: SHAPE (class not known)
-struct Struct_14023c660_ownerData_b {
-    void* unk00;                        // 00
-    void* containerObjects;                        // 08  src: GUESS (low) (field of TESContainer)
-};
-}
-
-namespace {
 // Struct_140237300_form: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140237300_form {
     unsigned char _pad_0[0x1A];
@@ -113,15 +108,6 @@ static_assert(sizeof(Struct_14023c380_data_el) == 0x28, "Struct_14023c380_data_e
 }
 
 namespace {
-// Struct_14022b760_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14022b760_target {
-    unsigned char _pad_0[0x200];
-    unsigned int equippedWeight;  // 200  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14022b760_target) == 0x204, "Struct_14022b760_target layout");
-}
-
-namespace {
 // Struct_14023c380_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14023c380_rec {
     unsigned char _pad_0[0x218];
@@ -138,24 +124,6 @@ struct Struct_14023c380_vt {
     unsigned char entries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023c380_vt) == 0x28, "Struct_14023c380_vt layout");
-}
-
-namespace {
-// Struct_14023c380_entryList: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14023c380_entryList {
-    unsigned char _pad_0[0x8];
-    void* extraHead;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14023c380_entryList) == 0x10, "Struct_14023c380_entryList layout");
-}
-
-namespace {
-// Struct_14023c380_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14023c380_unk10 {
-    unsigned char _pad_0[0x10];
-    float scale;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14023c380_unk10) == 0x14, "Struct_14023c380_unk10 layout");
 }
 
 namespace {
@@ -196,37 +164,6 @@ struct Struct_140237a20_item {
     void* extraData;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140237a20_item) == 0x10, "Struct_140237a20_item layout");
-}
-
-namespace {
-// Struct_14023b710_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14023b710_container {
-    unsigned char _pad_0[0x8];
-    void* objs;                        // 08  src: GUESS (low)
-    unsigned int objectCount;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14023b710_container) == 0x18, "Struct_14023b710_container layout");
-}
-
-namespace {
-// Struct_14023c380_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14023c380_arr {
-    unsigned char _pad_0[0x8];
-    void* entries;                        // 08  src: GUESS (medium)
-    unsigned int count;                 // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14023c380_arr) == 0x18, "Struct_14023c380_arr layout");
-}
-
-namespace {
-// Struct_14023c660_ownerData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14023c660_ownerData {
-    unsigned char _pad_0[0x10];
-    unsigned int entryCount;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14023c660_ownerData) == 0x14, "Struct_14023c660_ownerData layout");
 }
 
 namespace {
@@ -638,16 +575,16 @@ InventoryChanges* InventoryChanges::Ctor(TESObjectREFR* owner /* src: GUESS (med
     } else {
         node = 0;
     }
-    this->entryList = (clib::BSSimpleList<InventoryEntryData*>*)node;
+    this->entryList = node;
     this->armorWeight = this->totalWeight;
     this->totalWeight = -1.0f;
     TESObjectREFR* ref = this->owner;  // src: GUESS (medium)
-    Struct_14022b760_target* target = 0;  // src: GUESS (low)
+    Actor* target = 0;  // src: GUESS (low)
     if (ref) {
         if ((char)ref->formType == 0x3e)
-            target = (Struct_14022b760_target*)ref;
+            target = (Actor*)ref;
         if (target)
-            target->equippedWeight = 0xBF800000;
+            target->equippedWeight = -1.0f;
     }
     *(unsigned short*)&this->changed = 0;
     return this;
@@ -961,9 +898,9 @@ float InventoryChanges::GetInventoryWeight() {
         actor = 0;
     float total = 0.0f;
     float unitWeight = 0.0f;  // src: GUESS (medium) per-object weight
-    Struct_14023b710_container* container = (Struct_14023b710_container*)(owner ? owner->GetContainer() : 0);  // src: GUESS (medium) owner's base container
-    unsigned int n = container->objectCount;
-    ContainerObject** objs = (ContainerObject**)container->objs;
+    TESContainer* container = (TESContainer*)(owner ? owner->GetContainer() : 0);  // src: GUESS (medium) owner's base container
+    unsigned int n = container->numContainerObjects;
+    ContainerObject** objs = (ContainerObject**)container->containerObjects;
     if (n) {
         u64 left = n;
         do {
@@ -1069,9 +1006,9 @@ long long* InventoryChanges::InitLeveledItems() {
         if (f.vt) InventoryChanges_ProcessEntryArray(((Struct_14023c380_vt*)f.vt)->entries, &f);
     }
     TESObjectREFR* owner = this->owner;  // src: GUESS (medium) owner reference
-    Struct_14023c380_arr* arr = (Struct_14023c380_arr*)(owner ? (char*)owner->GetContainer() : nullptr);  // src: GUESS (medium) owner's entry array
-    unsigned count = arr->count;  // src: GUESS (high) element count of entry array
-    long long* result = (long long*)arr->entries;  // src: GUESS (high) first element of entry array
+    TESContainer* arr = (TESContainer*)(owner ? (char*)owner->GetContainer() : nullptr);  // src: GUESS (medium) owner's entry array
+    unsigned count = arr->numContainerObjects;  // src: GUESS (high) element count of entry array
+    long long* result = (long long*)arr->containerObjects;  // src: GUESS (high) first element of entry array
     unsigned outer = 0;  // src: GUESS (high) loop counter over entries
     if (count) {
         do {
@@ -1084,7 +1021,7 @@ long long* InventoryChanges::InitLeveledItems() {
                     do {
                         InventoryChanges* nextp = (InventoryChanges*)&n->owner;  // src: GUESS (low) next chain link slot
                         if ((!n->owner && !n->entryList) || !n->entryList || found) break;
-                        for (InventoryChanges* e = (InventoryChanges*)*(void***)&((Struct_14023c380_entryList*)n->entryList)->extraHead; e; e = (InventoryChanges*)e->owner) {  // src: GUESS (low) chain element
+                        for (InventoryChanges* e = (InventoryChanges*)*(void***)&n->entryList->next; e; e = (InventoryChanges*)e->owner) {  // src: GUESS (low) chain element
                             if (!e->entryList) break;
                             if (ExtraDataList_GetExtraLevelItemFormID(e->entryList) == idx) found = 1;
                         }
@@ -1109,7 +1046,7 @@ long long* InventoryChanges::InitLeveledItems() {
                         unsigned k = 0;  // src: GUESS (medium) inner loop counter
                         if (sa.size) {
                             do {
-                                sub_140156170((sa.data)[outer].unk10, ((Struct_14023c380_unk10*)entry->itemExtra)->scale);
+                                sub_140156170((sa.data)[outer].unk10, ((ContainerItemExtra*)entry->itemExtra)->healthMultiplier);
                                 ++k;
                             } while (k < sa.size);
                         }
@@ -1138,15 +1075,15 @@ long long* InventoryChanges::InitLeveledItems() {
 // helper onto that holder's 0x10-byte list node and register it with a1.
 void InventoryChanges::InitFromContainerExtra() {
     SKD_FN(14023c660);
-    Struct_14023c660_ownerData* ownerData;  // src: GUESS (low)
+    TESContainer* ownerData;  // src: GUESS (low)
     TESObjectREFR* ownerPtr = this->owner;  // src: GUESS (medium)
     if (ownerPtr)
-        ownerData = (Struct_14023c660_ownerData*)ownerPtr->GetContainer();
+        ownerData = ownerPtr->GetContainer();
     else
         ownerData = 0;
 
-    unsigned entryCount = ownerData->entryCount;  // src: GUESS (medium)
-    long long** entryIt = (long long**)((Struct_14023c660_ownerData_b*)ownerData)->containerObjects;  // src: GUESS (high)
+    unsigned entryCount = ownerData->numContainerObjects;  // src: GUESS (medium)
+    long long** entryIt = (long long**)ownerData->containerObjects;  // src: GUESS (high)
     if (entryCount) {
         s64 remaining = entryCount;  // src: GUESS (high)
         do {

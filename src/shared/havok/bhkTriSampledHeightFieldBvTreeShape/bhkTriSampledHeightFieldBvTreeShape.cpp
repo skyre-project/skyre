@@ -24,15 +24,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1410935d0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410935d0_refObj {
-    unsigned char _pad_0[0x30];
-    char* shapeCollection;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410935d0_refObj) == 0x38, "Struct_1410935d0_refObj layout");
-}
-
-namespace {
 // Struct_1410935d0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410935d0_obj {
     unsigned char _pad_0[0x10];
@@ -265,7 +256,7 @@ bhkSerializable* bhkTriSampledHeightFieldBvTreeShape::GetOrCreateSerializable(bo
             bhkBvTreeShape_CopyCinfo(this, obj);
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
             if (refObj) {
-                Opaque_1410935d0_shapeData* shapeData = (Opaque_1410935d0_shapeData*)((Struct_1410935d0_refObj*)refObj)->shapeCollection;  // src: GUESS (low)
+                Opaque_1410935d0_shapeData* shapeData = (Opaque_1410935d0_shapeData*)((hkpTriSampledHeightFieldBvTreeShape*)refObj)->childContainer.childShape;  // src: GUESS (low)
                 if (shapeData) {
                     Struct_1410935d0_info* info = (Struct_1410935d0_info*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)shapeData);  // src: GUESS (low)
                     if (info) {

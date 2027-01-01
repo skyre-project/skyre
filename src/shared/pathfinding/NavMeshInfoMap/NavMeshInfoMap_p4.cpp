@@ -37,14 +37,6 @@ struct Struct_TES_worldSpace {
 }
 
 namespace {
-// Struct_1404c6f30_unk38: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404c6f30_unk38 {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_1404c5810_firstUsed_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404c5810_firstUsed_cur {
     unsigned char _pad_0[0x10];
@@ -651,7 +643,7 @@ void NavMeshInfoMap::RemoveNavMeshInfo(char* info /* src: GUESS (medium) */) {
     unsigned keyLo = keyForm ? keyForm->formID : keyObj->pathingCellInfo.unk04;  // src: GUESS (low)
     unsigned keyHi = 0;  // src: GUESS (low)
     if (!keyObj->GetWaterForm())
-        keyHi = ((Struct_1404c6f30_unk38*)(((TESForm * (*)(void* p)) PathingCell_GetWorldSpace)(((Struct_1404c6f30_info*)info)->cell)))->formId;
+        keyHi = ((TESForm * (*)(void* p)) PathingCell_GetWorldSpace)(((Struct_1404c6f30_info*)info)->cell)->formID;
     unsigned long long mapKey = ((unsigned long long)keyHi << 32) | keyLo;  // src: GUESS (high)
     unsigned bucketHash;  // src: GUESS (high)
     BSCRC32_CRC_8Bytes(&bucketHash, mapKey);

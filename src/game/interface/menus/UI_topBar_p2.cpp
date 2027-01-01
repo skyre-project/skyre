@@ -26,15 +26,6 @@ static_assert(sizeof(Struct_14161f520_unk00) == 0x48, "Struct_14161f520_unk00 la
 }
 
 namespace {
-// Struct_14161f520_container: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14161f520_container {
-    unsigned char _pad_0[0x5C];
-    unsigned int unk5C;  // 5C
-};
-static_assert(sizeof(Struct_14161f520_container) == 0x60, "Struct_14161f520_container layout");
-}
-
-namespace {
 // Struct_14161f520_img_main_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14161f520_img_main_2 {
     unsigned char _pad_0[0xC];
@@ -344,13 +335,13 @@ tex1_done:
         container->SetState(container->state);
     }
 
-    ((Struct_14161f520_container*)container)->unk5C = 0x42960000;
+    container->textPadding = 75.0f;
     Rect r_c1;
     _mm_storeu_ps(&r_c1.x, kVec4_3620_13_3810_103);
     container->vf8(&r_c1);
     UIContainer_SetContent((long long*)container, (long long)img2);
     *(char**)&this->iconContainer = (char*)container;
-    ((Struct_14161f520_container*)container)->unk5C = 0;
+    container->textPadding = 0.0f;
 
     _mm_storeu_ps(&r_c1.x, kVec4_3620_13_3810_103);
     Struct_14161f520_c_ptr* c_ptr = (Struct_14161f520_c_ptr*)this->iconContainer;

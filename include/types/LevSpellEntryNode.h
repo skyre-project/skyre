@@ -17,7 +17,7 @@ struct LevSpellEntryNode {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     int64_t item;                             // 00  std::int64_t  // src: GUESS (confidence: medium) +0x0 (old: unk00)
-    int64_t next;                             // 08  std::int64_t  // src: GUESS (confidence: medium) +0x8 (old: unk08)
+    LevSpellEntryNode* next;                  // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* dtor(unsigned flags); // sub_140273280

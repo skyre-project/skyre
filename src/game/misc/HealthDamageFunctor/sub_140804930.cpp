@@ -7,6 +7,7 @@
 // chain contains DAT_1433377f8), takes both points into shape space and calls shape->castRay (vtable +0x40, hkBool
 // returned through rdx). A hit closer than 1.0 shortens the request and records the reference at +0x18. Returns 0.
 #include "types/hkpShape.h"
+#include "types/hkpWorldObject.h"
 #include "types/bhkRigidBody.h"
 #include "types/NiAVObject.h"
 #include "types/BSFadeNode.h"
@@ -23,24 +24,6 @@ struct Struct_140804930_handle {
     unsigned char _pad_0[0x10];
     char* shapeHolder;  // 10  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140804930_coll_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140804930_coll_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140804930_coll_2) == 0x28, "Struct_140804930_coll_2 layout");
-}
-
-namespace {
-// Struct_140804930_coll: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140804930_coll {
-    unsigned char _pad_0[0x4C];
-    unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140804930_coll) == 0x50, "Struct_140804930_coll layout");
 }
 
 namespace {
@@ -120,12 +103,12 @@ extern "C" unsigned long long sub_140804930(Req* req /* src: GUESS (high) */, BS
     if (obj == 0) return 0;
     bhkRefObject* body = (bhkRefObject*)bhkCollisionObject_func(obj);  // src: GUESS (medium)
     if (body == 0) return 0;
-    Struct_140804930_coll* coll = (Struct_140804930_coll*)*(char**)&body->referencedObject;  // src: GUESS (medium)
-    char* handle = coll ? (char*)((Struct_140804930_coll_2*)coll)->unk20 : 0;  // src: GUESS (medium)
+    hkpWorldObject* coll = (hkpWorldObject*)*(char**)&body->referencedObject;  // src: GUESS (medium)
+    char* handle = coll ? (char*)&coll->collidable : 0;  // src: GUESS (medium)
     if (handle == 0 || *(char**)handle == 0) return 0;
     Struct_140804930_shapeHolder* shapeHolder = (Struct_140804930_shapeHolder*)((Struct_140804930_handle*)(*(char**)handle))->shapeHolder;  // src: GUESS (medium)
     if (shapeHolder == 0) return 0;
-    unsigned layer = coll ? coll->collisionFilterInfo : 0;  // src: GUESS (medium)
+    unsigned layer = coll ? coll->collidable.broadPhaseHandle.collisionFilterInfo : 0;  // src: GUESS (medium)
     if ((layer & 0x7f) != 8 && (layer & 0x7f) != 0x21) return 0;
     if ((layer & 0x1f00) == 0x1300) return 0;
     if (req->onlySolid != 0 && (layer & 0x1f00) == 0x100) return 0;

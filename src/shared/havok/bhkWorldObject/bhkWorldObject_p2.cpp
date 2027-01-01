@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkWorldObject.cpp.
 #include "mem_context.h"
 #include "types/HavokCollidableRecord.h"
+#include "types/hkpWorldObject.h"
 #include "types/ahkpWorld.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkWorldObject.h"
@@ -12,33 +13,6 @@
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_141047ba0_world: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141047ba0_world {
-    unsigned char _pad_0[0x430];
-    void* userData;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141047ba0_world) == 0x438, "Struct_141047ba0_world layout");
-}
-
-namespace {
-// Struct_141047b20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141047b20_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141047b20_obj) == 0x28, "Struct_141047b20_obj layout");
-}
-
-namespace {
-// Struct_141048570_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141048570_ref {
-    unsigned char _pad_0[0x20];
-    unsigned char collidableShape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141048570_ref) == 0x28, "Struct_141048570_ref layout");
-}
 
 namespace {
 // Struct_141048570_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -56,7 +30,7 @@ extern "C" void bhkWorld_UpdateCollisionFilter(bhkSerializable*, bhkRefObject*);
 // if (p && p->+0x430) sub_14104fd00(it); return obj + 0x20. Compile: -EHs with per-call try/catch wrappers.
 HavokCollidableRecord* bhkWorldObject::GetCollidable() {
     SKD_FN(141047b20);
-    Struct_141047b20_obj* obj = ((Struct_141047b20_obj*)this->referencedObject);  // src: GUESS (medium) (hkRefPtr target, +0x20 is its subobject)
+    hkpWorldObject* obj = ((hkpWorldObject*)this->referencedObject);  // src: GUESS (medium) (hkRefPtr target, +0x20 is its subobject)
     if (obj != 0) {
         ahkpWorld* p = this->GetWorld2();  // src: GUESS (low) (vtbl slot 0x28 = GetWorld2, offset 0x140)
         if (p && p->userData) { T_(bhkWorld_LockForWrite((*(void**)&p->userData))); }
@@ -77,7 +51,7 @@ void bhkWorldObject::UpdateCFilter() {
     if (world == 0)
         linked = 0;
     else
-        linked = (bhkWorld*)(((Struct_141047ba0_world*)world)->userData);  // src: GUESS (low)
+        linked = (bhkWorld*)(((ahkpWorld*)world)->userData);  // src: GUESS (low)
     if (linked != 0) bhkWorld_UpdateCollisionFilter(linked, this);  // src: GUESS (low)
 }
 
@@ -87,8 +61,8 @@ unsigned bhkWorldObject::ReleaseReferencedObject() {
     SKD_FN(141048570);
     AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) (RAII guard that restores the TLS tag on exit)
     // referencedObject at +0x10; the +0x20 offset is into the referenced object, so keep it byte-addressed
-    Struct_141048570_ref* ref = (Struct_141048570_ref*)this->referencedObject;  // src: GUESS (medium)
-    char* refSlot = ref ? (char*)&ref->collidableShape : 0;  // src: GUESS (low)
+    hkpWorldObject* ref = (hkpWorldObject*)this->referencedObject;  // src: GUESS (medium)
+    char* refSlot = ref ? (char*)&ref->collidable : 0;  // src: GUESS (low)
     if (refSlot) {
         Struct_141048570_target* target = (Struct_141048570_target*)*(char**)refSlot;  // src: GUESS (low)
         if (target) {

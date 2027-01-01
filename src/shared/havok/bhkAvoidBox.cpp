@@ -2,6 +2,7 @@
 // Layout: types/bhkAvoidBox.h
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
+#include "types/hkAvoidBox.h"
 #include "types/bhkAvoidBox.h"
 #include <windows.h>
 #include <intrin.h>
@@ -21,24 +22,6 @@ struct Struct_14108eaa0_info {
 static_assert(sizeof(Struct_14108eaa0_info) == 0x44, "Struct_14108eaa0_info layout");
 }
 
-namespace {
-// Struct_14108eaa0_newObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14108eaa0_newObj {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned short memSizeAndFlags;               // 08  src: GUESS (low) (field of hkAvoidBox)
-    unsigned char _pad_A[0x126];
-    void* arrayStorage;                       // 130  src: GUESS (low)
-    unsigned int arrayCount;                // 138  src: GUESS (low)
-    unsigned int arrayCapacity;                // 13C  src: GUESS (low)
-    unsigned int unk140;                // 140
-    unsigned char _pad_144[0x4];
-    void* unk148;  // 148
-    unsigned char _pad_150[0x90];
-    unsigned short unk1E0;  // 1E0
-    unsigned char _pad_1E2[0x6];
-};
-static_assert(sizeof(Struct_14108eaa0_newObj) == 0x1E8, "Struct_14108eaa0_newObj layout");
-}
 struct RefObj;
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
@@ -74,13 +57,13 @@ int bhkAvoidBox::Init(unsigned int* info /* src: GUESS (low) */) {
     _mm_storeu_ps((float*)&this->aabbMin, _mm_loadu_ps(&((Struct_14108eaa0_info*)info)->aabbMin));
     _mm_storeu_ps((float*)&this->aabbMax, _mm_loadu_ps(&((Struct_14108eaa0_info*)info)->aabbMax));
     char* allocator = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) per-thread allocator
-    Struct_14108eaa0_newObj* newObj = (Struct_14108eaa0_newObj*)(*(void* (**)(void*, unsigned int))(*(char**)allocator + 8))(allocator, 0x1F0);  // src: GUESS (medium) newly allocated object
+    hkAvoidBox* newObj = (hkAvoidBox*)(*(void* (**)(void*, unsigned int))(*(char**)allocator + 8))(allocator, 0x1F0);  // src: GUESS (medium) newly allocated object
     newObj->memSizeAndFlags = 0x1F0;
     hkpAabbPhantom_ctor_4e380((char*)newObj, &((Struct_14108eaa0_info*)info)->aabbMin, *info);
-    newObj->vtbl = hkAvoidBox_vftable;
-    newObj->arrayStorage = 0;
-    newObj->arrayCount = 0;
-    newObj->arrayCapacity = 0x80000000u;
+    (*(void **)newObj) = hkAvoidBox_vftable;
+    newObj->collidableAreas = 0;
+    newObj->collidableAreaCount = 0;
+    newObj->areaCapacityAndFlags = 0x80000000u;
     newObj->unk148 = 0;
     newObj->unk140 = 0;
     newObj->unk1E0 = 0x100;

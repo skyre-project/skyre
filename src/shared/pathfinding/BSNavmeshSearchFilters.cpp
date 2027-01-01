@@ -2,6 +2,7 @@
 // Layout: types/BSNavmeshSearchFilters.h
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "types/_nested.h"
 #include "types/BSPathingLockData.h"
 #include "types/BSNavmeshSearchFilters.h"
 #include "types/BSPathingRequest.h"
@@ -10,14 +11,6 @@
 #include <windows.h>
 #include "types/RefCountedArray.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411ff100_tris_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411ff100_tris_h {
-    unsigned char _pad_0[0x6];
-    unsigned char extraEdgeIndices[0x8];  // 06  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1411fee00_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -86,25 +79,6 @@ struct Struct_1411fee00_EntryMatches_e {
     unsigned int unk10;  // 10
 };
 static_assert(sizeof(Struct_1411fee00_EntryMatches_e) == 0x14, "Struct_1411fee00_EntryMatches_e layout");
-}
-
-namespace {
-// Struct_1411ff100_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411ff100_data_el {
-    unsigned char edgeInfo[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-};
-static_assert(sizeof(Struct_1411ff100_data_el) == 0xC, "Struct_1411ff100_data_el layout");
-}
-
-namespace {
-// Struct_1411fee00_request: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411fee00_request {
-    unsigned char _pad_0[0xA0];
-    unsigned char filterCenter[0xC];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float filterRadius;                        // AC  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411fee00_request) == 0xB0, "Struct_1411fee00_request layout");
 }
 
 namespace {
@@ -246,10 +220,10 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
     this->allowedNavmeshInfos = navmesh;
     BSNavmeshArrayLock_ctor(&this->highLevelSolutionFilterLockMeshes[0], navmesh);  // src: GUESS (low)
     unsigned fltMax = 0x7F7FFFFF;
-    float radius = ((Struct_1411fee00_request*)request)->filterRadius;
+    float radius = (*(float*)&request->restrictions.areaRestrictions[3]);
     if (radius == *(float*)&fltMax)
         radius = 0.0f;
-    this->distFromCenterFilterCenter = ((Struct_1411fee00_request*)request)->filterCenter;
+    this->distFromCenterFilterCenter = request->restrictions.areaRestrictions;
     this->distFromCenterFilterSqrRadius = radius * radius;
     unsigned flags = request->actorAttributes.data;
     this->doorFilterActorLockData = request->actorAttributes.lockData;
@@ -375,9 +349,9 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
         char* tris = (char*)mesh->triangles.data;  // src: GUESS (medium)
         unsigned short tri = ((Struct_1411ff100_arTraversalData*)arTraversalData)->sourceTriangleIndex;  // src: GUESS (medium)
         if ((*(unsigned*)&((Struct_BSNavmesh_triangles_data_el_2*)tris)[tri].unk0C >> edgeIndex) & 1) {
-            unsigned idx = ((unsigned short*)((Struct_1411ff100_tris_h*)tris)->extraEdgeIndices)[(edgeIndex + 8ULL * tri)];  // src: GUESS (low)
+            unsigned idx = ((unsigned short*)((clib::BSNavmeshTriangle*)tris)->triangles)[(edgeIndex + 8ULL * tri)];  // src: GUESS (low)
             if (idx < mesh->extraEdgeInfo.size) {
-                unsigned* rec = (unsigned*)((Struct_1411ff100_data_el*)mesh->extraEdgeInfo.data)[idx].edgeInfo;  // src: GUESS (low)
+                unsigned* rec = (unsigned*)&((clib::BSNavmeshEdgeExtraInfo*)mesh->extraEdgeInfo.data)[idx].type;  // src: GUESS (low)
                 if (rec && (*rec & 0xFFFFFFFDu))
                     return 0;
             }

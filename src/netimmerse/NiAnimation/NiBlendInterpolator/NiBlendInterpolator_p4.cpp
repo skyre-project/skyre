@@ -38,7 +38,7 @@ uint8_t NiBlendInterpolator::GetHighestWeightedIndex() {
     float bestWeight = 0.0f;  // src: GUESS (medium)
 
     for (uint8_t i = 0; i < count; ++i) {  // src: GUESS (medium)
-        const Entry* e = &static_cast<const Entry*>(this->interpArray)[i];  // src: GUESS (medium)
+        const Entry* e = &reinterpret_cast<const Entry*>(this->interpArray)[i];  // src: GUESS (medium)
         if (e->ptr && e->weight > bestWeight) {
             bestIdx = i;
             bestWeight = e->weight;

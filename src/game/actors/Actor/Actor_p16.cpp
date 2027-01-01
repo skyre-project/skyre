@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 16: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/CombatState.h"
+#include "types/TESCameraState.h"
 #include "types/CombatSearchLocation.h"
 #include "types/RefrInteraction.h"
 #include <xmmintrin.h>
@@ -148,14 +149,6 @@ extern "C" char* PackageTarget_GetTargObject(char* a);  // 1404a5b20
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned DAT_143230774;
 
-namespace {
-// Struct_14074a1a0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14074a1a0_state {
-    unsigned char _pad_0[0x18];
-    unsigned int cameraStateId;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14074a1a0_state) == 0x1C, "Struct_14074a1a0_state layout");
-}
 extern "C" char DAT_1420b763c;
 extern "C" int DAT_143275610;
 extern "C" float DAT_1420b7634;
@@ -238,25 +231,8 @@ struct Query {
 };
 }
 extern "C" char PlayerCharacter_CancelDragonLanding();  // 140762c30
-namespace {
-// Struct_140762f00_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140762f00_result {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140762f00_result) == 0x2C, "Struct_140762f00_result layout");
-}
 extern "C" bool Actor_InitiateDismountPackage(char* actor);  // 1406ac260
 extern "C" void Actor_InitiateClearMountPosition(Actor* self);  // 1406ac730
-namespace {
-// Struct_140762fb0_resultBits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140762fb0_resultBits {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140762fb0_resultBits) == 0x28, "Struct_140762fb0_resultBits layout");
-}
 extern "C" void Actor_Dismount_5db50(void* a, int b);  // 14075db50
 extern "C" void PlayerCharacter_MoveDragonPatrolMarker(int p1);  // 140762950
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
@@ -266,16 +242,6 @@ extern "C" const char* DAT_1420af548;
 extern "C" const char* DAT_1420af530;
 extern "C" float DAT_1420b75b0;
 extern "C" const char* DAT_1420af560;
-namespace {
-// Struct_140763170_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140763170_p {
-    unsigned char _pad_0[0x104];
-    unsigned int currentCombatTarget;  // 104  src: GUESS (low) (field of Actor)
-    unsigned char _pad_108[0x58];
-    char* combatController;  // 160  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140763170_p) == 0x168, "Struct_140763170_p layout");
-}
 namespace {
 // Struct_140763170_task: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140763170_task {
@@ -662,14 +628,6 @@ extern "C" float DAT_1420a1b28;
 extern "C" float DAT_1420a1b40;
 extern "C" float DAT_1420a1b58;
 namespace {
-// Struct_140688470_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140688470_a1_2 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140688470_a1_2) == 0xC0, "Struct_140688470_a1_2 layout");
-}
-namespace {
 // Struct_140688470_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140688470_DAT_143230778 {
     unsigned char _pad_0[0xB8];
@@ -806,7 +764,7 @@ void Actor::UpdateLookAtBlend() {
     // Actor flag bits 0x3C000 select the camera-driven path; otherwise set heading directly.
     if (this->actorState1.lifeState & 0x3C000) {
         PlayerCamera* camera = PlayerCamera_pInstance;  // src: GUESS (medium)
-        Struct_14074a1a0_state* state = (Struct_14074a1a0_state*)*(char**)&camera->currentState;  // src: GUESS (medium)
+        TESCameraState* state = camera->currentState;  // src: GUESS (medium)
         if ((char*)state == (char*)camera->cameraStates[0]) {
             float heading = this->GetHeading(0);  // src: GUESS (medium)
             PlayerCamera_SetSittingRotation((char*)camera, lerpYaw - heading);
@@ -814,7 +772,7 @@ void Actor::UpdateLookAtBlend() {
         } else {
             bool hasState = false;  // src: GUESS (low)
             if (state)
-                hasState = state->cameraStateId >= 9u;
+                hasState = state->id >= 9u;
             if (hasState) {
                 struct {
                     float f;
@@ -967,7 +925,7 @@ long long Actor::UpdateMountState() {
     Actor* mount = 0;  // src: GUESS (high) (filled by GetMount, sub_1406d32c0)
     g_PlayerCharacter_LoadGame_data = 0;
     Actor_GetMount(g_pPlayer, (char**)&mount);
-    Struct_140762f00_result* result = (Struct_140762f00_result*)mount;
+    Actor* result = mount;
     // Mount flag bits 0x1c0000 gate the dispatch; 0x140000 is excluded.
     if (mount && (mount->actorState1.lifeState & 0x1c0000) != 0 &&
         (mount->actorState1.lifeState & 0x1c0000) != 0x140000) {
@@ -975,12 +933,12 @@ long long Actor::UpdateMountState() {
             Actor_InitiateDismountPackage(g_pPlayer);  // TryDismountFromMount
         else
             Actor_InitiateClearMountPosition(mount);  // QueueCreatedProcedurePackage
-        result = (Struct_140762f00_result*)mount;
+        result = mount;
     }
     if (result) {
-        NiRefObject* refBase = (NiRefObject*)&result->handleRefObject;  // src: GUESS (medium) (BSHandleRefObject subobject at 0x20)
-        unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&result->refCount, -1) - 1;  // src: GUESS (high) (value after decrement)
-        result = (Struct_140762f00_result*)newRefCount;
+        NiRefObject* refBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*result);  // src: GUESS (medium) (BSHandleRefObject subobject at 0x20)
+        unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&result->_refCount, -1) - 1;  // src: GUESS (high) (value after decrement)
+        result = (Actor*)newRefCount;
         // Release the object when the low 10 bits of the count reach zero.
         if ((newRefCount & 0x3ff) == 0)
             return ((long long (*)(void*))(*(const NiRefObject_vtbl**)refBase)->DeleteThis)(refBase);
@@ -993,11 +951,11 @@ long long Actor::UpdateMountState() {
 // static
 unsigned long long Actor::CheckMountRestrictions() {
     SKD_FN(140762fb0);
-    Struct_140762fb0_resultBits* resultBits = 0;  // src: GUESS (medium) (holds the actor pointer as 64-bit return value)
+    Actor* resultBits = 0;  // src: GUESS (medium) (holds the actor pointer as 64-bit return value)
     Actor* actor = 0;  // src: GUESS (medium) (out param of Actor::GetMount)
     if (g_PlayerCharacter_ActivatePickRef_float <= 0.0f) {
         bool found = Actor_GetMount(g_pPlayer, (char**)&actor);  // src: GUESS (medium) (success flag of GetMount)
-        resultBits = (Struct_140762fb0_resultBits*)actor;
+        resultBits = actor;
         if (found && ((((actor->actorState1.lifeState) & 0x1c0000u) - 0x100000u) & 0xfffbffffu) != 0) {
             if (g_PlayerCharacter_LoadGame_flag) {
                 actor->StopHover();
@@ -1009,12 +967,12 @@ unsigned long long Actor::CheckMountRestrictions() {
             } else {
                 SendHUDMessage_ShowHUDMessage(sTESVDLC2FlyingMountCannotLandMessage, 0, true);
             }
-            resultBits = (Struct_140762fb0_resultBits*)actor;
+            resultBits = actor;
         }
     }
     if (resultBits) {
         // release the refcount held at object+0x20 (BSHandleRefObject subobject)
-        NiRefObject* refcountBase = (NiRefObject*)&resultBits->handleRefObject;  // src: GUESS (medium) (subobject address used for refcount)
+        NiRefObject* refcountBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*resultBits);  // src: GUESS (medium) (subobject address used for refcount)
         unsigned int refCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refcountBase->_refCount, -1) - 1u;  // src: GUESS (medium) (post-decrement refcount)
         if ((refCount & 0x3ffu) == 0)
             return ((unsigned long long (*)(char*))(*(const NiRefObject_vtbl**)refcountBase)->DeleteThis)((char*)refcountBase);
@@ -1075,7 +1033,7 @@ void Actor::MountHorse() {
             if (((unsigned char)(formFlags >> 5) & 1) == 0 && (formFlags & 0x820) == 0) {
                 if (((PlayerCharacter*)g_pPlayer)->IsOnMount()) {
                     if (((PlayerCharacter*)g_pPlayer)->GetMount(&mountGuard.p)) {
-                        unsigned int mountHandle = ((Struct_140763170_p*)mountGuard.p)->currentCombatTarget;  // src: GUESS (medium)
+                        unsigned int mountHandle = ((Actor*)mountGuard.p)->currentCombatTarget;  // src: GUESS (medium)
                         RefGuard targetGuard;  // src: GUESS (medium)
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&mountHandle, &targetGuard.p);
                         if (targetGuard.p == (char*)actor) {
@@ -1098,8 +1056,8 @@ void Actor::MountHorse() {
                                     Actor_AttackAlarm_82e70((char*)actor, g_pPlayer, 0);
                                 }
                                 Actor_Dismount_5db50(g_pPlayer, 0x16);
-                                CombatController_ShutdownCombat(((Struct_140763170_p*)mountGuard.p)->combatController);
-                                Struct_140763170_task* task = (Struct_140763170_task*)(new MountTask((void*)((Struct_140763170_p*)mountGuard.p)->combatController, (char*)actor, 3));  // src: GUESS (medium)
+                                CombatController_ShutdownCombat((char *)((Actor*)mountGuard.p)->combatController);
+                                Struct_140763170_task* task = (Struct_140763170_task*)(new MountTask((void*)((Actor*)mountGuard.p)->combatController, (char*)actor, 3));  // src: GUESS (medium)
                                 void* current = g_Actor_MountHorse_pNiRefObject;  // src: GUESS (medium)
                                 if (current != task) {
                                     NiRefObject* previous = (NiRefObject*)current;  // src: GUESS (medium)
@@ -1884,10 +1842,10 @@ float Actor::GetCombatScore() {
 // sub_140688470: computes an integer actor-value/level formula (powf + perk entry 0x2E) against the player singleton.
 int64_t Actor::CalculateBribeAmount() {
     SKD_FN(140688470);
-    Actor* actor = (Actor*)this;
+    Actor* actor = this;
     typedef float(__fastcall * GetAVFn)(void*, int);
 
-    void* avTarget = ((Struct_140688470_a1_2*)actor)->actorValueOwner;
+    void* avTarget = &static_cast<ActorValueOwner&>(*(actor));
     float mult = (*(GetAVFn*)(*(char**)avTarget + 0x8))(avTarget, 3) * fBribeMoralityMult + 1.0f;
 
     uint16_t playerLvl = TESActorBaseData_func((const Obj1dd3b0*)((char*)(*(PlayerCharacter**)&g_pPlayer)->data.objectReference + 0x30));

@@ -90,20 +90,6 @@ static_assert(sizeof(Struct_14046b300_otherRef) == 0x60, "Struct_14046b300_other
 namespace {
 // Struct_14046b300_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BGSProcedureFleeExecState at the same offsets
-struct Struct_14046b300_self {
-    unsigned char _pad_0[0x8];
-    void* location;  // 08
-    unsigned char _pad_10[0x10];
-    unsigned int fleePoint;                 // 20
-    unsigned int fleePointY;                 // 24
-    unsigned int fleePointZ;                 // 28
-    unsigned char _pad_2C[0x34];
-    unsigned int teleportDoorHandle;  // 60
-    unsigned char _pad_64[0x5];
-    unsigned char isExterior;  // 69  src: GUESS (low)
-    unsigned char _pad_6A[0x6];
-};
-static_assert(sizeof(Struct_14046b300_self) == 0x70, "Struct_14046b300_self layout");
 }
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(
@@ -192,12 +178,12 @@ char BGSProcedureFleeExecState::EvaluateReferenceforTeleportDoor(TESObjectREFR* 
 // sub_14046b300: computes target position into out (NiPoint3) and caches it at self+0x20
 float* BGSProcedureFleeExecState::CalculateFleePointExterior(float* outPos /* src: GUESS (high) */, TESObjectREFR* srcRef /* src: GUESS (medium) */, void* otherRef__p, bool allowSnap /* src: GUESS (low) */) {
     SKD_FN(14046b300);
-    Struct_14046b300_self* self /* src: GUESS (medium) */ = (Struct_14046b300_self*)this;
+    BGSProcedureFleeExecState* self /* src: GUESS (medium) */ = this;
     Struct_14046b300_otherRef* otherRef /* src: GUESS (medium) */ = (Struct_14046b300_otherRef*)otherRef__p;
     *(uint64_t*)outPos = 0;
     ((Struct_14046b300_outPos*)outPos)->z = 0;
 
-    if (self->isExterior != 0) {
+    if (self->unk69 != 0) {
         pcombatActor = (char*)otherRef;
         if (allowSnap && TESObjectREFR_GetRefPersists((char*)srcRef)) {
             float searchRadius = kFloat_4000;  // src: GUESS (low)
@@ -292,8 +278,8 @@ float* BGSProcedureFleeExecState::CalculateFleePointExterior(float* outPos /* sr
         *(uint32_t*)&outPos[2] = ownerPos[2];
     }
 
-    self->fleePoint = *(uint32_t*)&outPos[0];
-    self->fleePointY = *(uint32_t*)&outPos[1];
-    self->fleePointZ = *(uint32_t*)&outPos[2];
+    (*(unsigned int*)&self->fleePoint) = *(uint32_t*)&outPos[0];
+    (*(unsigned int*)&self->fleePointY) = *(uint32_t*)&outPos[1];
+    (*(unsigned int*)&self->fleePointZ) = *(uint32_t*)&outPos[2];
     return outPos;  // src: GUESS (low)
 }

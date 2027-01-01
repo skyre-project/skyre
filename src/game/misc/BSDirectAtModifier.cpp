@@ -1,6 +1,7 @@
 // BSDirectAtModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDirectAtModifier.h
 #include "types/BSIDirectAtModifierSingleton.h"
+#include "types/hkbCharacterSetup.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/BSDirectAtModifier.h"
@@ -9,14 +10,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/hkbCharacter.h"
-
-namespace {
-// Struct_140bb6830_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140bb6830_x50 {
-    unsigned char _pad_0[0x20];
-    long long animationSkeleton;  // 20  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_140bb6830_traceCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -165,7 +158,7 @@ void* BSDirectAtModifier::modify(__int64* ctx /* src: GUESS (low) */, __int64 ex
         tlsData->traceCursor = (unsigned long long)&traceCursor->unk10;
     }
     __int64 worldTransform = *(__int64*)&((hkbCharacter*)(*ctx))->worldFromModel;  // src: GUESS (low)
-    __int64 field50Ptr = ((Struct_140bb6830_x50*)(*(__int64*)&((hkbCharacter*)(*ctx))->setup))->animationSkeleton;  // src: GUESS (low)
+    __int64 field50Ptr = (long long)((hkbCharacter*)(*ctx))->setup->animationSkeleton;  // src: GUESS (low)
     __int64 ctxResult = hkbContext_getWorldUpWS(ctx);  // src: GUESS (low)
     BSDirectAtModifierUtils_modifyInternal((long long)this, field50Ptr, worldTransform, ctxResult, extra);
     Struct_140bb6830_result* result = (Struct_140bb6830_result*)TlsGetValue(hkMonitorStream_m_instance);

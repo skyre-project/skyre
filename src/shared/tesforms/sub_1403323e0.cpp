@@ -8,24 +8,6 @@
 struct TESActorBaseData;
 struct TESFaction;
 
-namespace {
-// Struct_1403323e0_factionListA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403323e0_factionListA {
-    unsigned char _pad_0[0x30];
-    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403323e0_factionListA) == 0x38, "Struct_1403323e0_factionListA layout");
-}
-
-namespace {
-// Struct_1403323e0_factionListB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403323e0_factionListB {
-    unsigned char _pad_0[0x30];
-    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403323e0_factionListB) == 0x38, "Struct_1403323e0_factionListB layout");
-}
-
 extern "C" unsigned char TESActorBaseData_GetFactionRank(TESActorBaseData* self, const TESFaction* target, bool strict);  // 1401dd650
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" long long DAT_143230778;
@@ -42,15 +24,15 @@ extern "C" char sub_1403323e0(TESObjectREFR* self /* src: GUESS (medium) */, TES
         if (((char*)self)[0x1a] == 0x3e)
             refA = self;
         if (refA && otherRef) {
-            Struct_1403323e0_factionListA* factionListA = (Struct_1403323e0_factionListA*)refA->data.objectReference;  // src: GUESS (medium)
-            Struct_1403323e0_factionListB* factionListB = (Struct_1403323e0_factionListB*)otherRef->data.objectReference;  // src: GUESS (medium)
+            TESFaction* factionListA = (TESFaction*)refA->data.objectReference;  // src: GUESS (medium)
+            TESFaction* factionListB = (TESFaction*)otherRef->data.objectReference;  // src: GUESS (medium)
             // Form type 0x0b marks the faction to measure ranks against.
             if (target && (char)target->formType == 0x0b)
                 validTarget = target;
             if (factionListA && factionListB && validTarget) {
                 // Each rank lookup is strict only when the ref equals the global DAT_143230778.
-                int rankA = (signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)&factionListA->actorBaseData, validTarget, (long long)refA == g_pPlayer);  // src: GUESS (medium)
-                int rankB = (signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)&factionListB->actorBaseData, validTarget, (long long)otherRef == g_pPlayer);  // src: GUESS (medium)
+                int rankA = (signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)&static_cast<TESReactionForm&>(*factionListA), validTarget, (long long)refA == g_pPlayer);  // src: GUESS (medium)
+                int rankB = (signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)&static_cast<TESReactionForm&>(*factionListB), validTarget, (long long)otherRef == g_pPlayer);  // src: GUESS (medium)
                 if (rankA != -1 && rankB != -1)
                     *(double*)rankDiff = rankA - rankB;
             }

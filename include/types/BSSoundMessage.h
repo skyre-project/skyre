@@ -7,6 +7,7 @@
 #include "skd.h"
 #include "types/_nested.h"
 
+struct NiAVObject;
 struct BSSoundMessage {
     SKD_METHOD void SetSPData(void* srcRef__p);         // sub_140cd4510
     SKD_METHOD BSSoundMessage* sub_140cd28f0(void* src__p); // sub_140cd28f0
@@ -17,7 +18,7 @@ struct BSSoundMessage {
     int32_t tickCount;                        // 08  std::int32_t  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     unsigned char _pad_C[0x4];
     void* payload;                            // 10  // src: GUESS (confidence: low) (carries what the message needs: pointer, flags or end time)
-    void* sharedPayload;                      // 18  // src: GUESS (confidence: medium) (counted object given with the payload, replaced by the setter)
+    NiAVObject* sharedPayload;                // 18  // src: GUESS (confidence: medium) (counted object given with the payload, replaced by the setter)  // type src: COMMONLIB
     float payloadX;                           // 20  // src: GUESS (confidence: low) (first of three floats, position X in the position message)
     float payloadY;                           // 24  // src: GUESS (confidence: low) (second of three floats, position Y in the position message)
     float payloadZ;                           // 28  // src: GUESS (confidence: low) (third of three floats, position Z in the position message)

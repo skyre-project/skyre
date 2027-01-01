@@ -14,14 +14,6 @@ extern "C" NiObject* NiObject_ctor(NiObject*);  // 140edcbc0
 extern "C" char vtbl_14181e710[];
 extern "C" char vtbl_14181e860[];
 extern "C" float DAT_1431a5810;
-namespace {
-// Struct_1402a4400_DAT_1431a57d0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a4400_DAT_1431a57d0 {
-    unsigned char _pad_0[0x24];
-    unsigned int flags;  // 24  src: GUESS (low) (field of ImageSpaceModifierInstanceForm)
-};
-static_assert(sizeof(Struct_1402a4400_DAT_1431a57d0) == 0x28, "Struct_1402a4400_DAT_1431a57d0 layout");
-}
 struct RC {
     void** vt;
     volatile long rc;
@@ -164,7 +156,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::StopCrossFade(fl
     if (nextObj) {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = (RC*)nextObj;
         nextObj->flags &= ~2u;
-        ((Struct_1402a4400_DAT_1431a57d0*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->flags |= 4u;
+        ((ImageSpaceModifierInstanceForm*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->flags |= 4u;
     } else {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = 0;
     }

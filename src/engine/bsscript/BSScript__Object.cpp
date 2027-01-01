@@ -114,14 +114,6 @@ struct Struct_14148e360_r15_val {
 static_assert(sizeof(Struct_14148e360_r15_val) == 0x84, "Struct_14148e360_r15_val layout");
 }
 namespace {
-// Struct_14148e360_type_info: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14148e360_type_info {
-    unsigned char _pad_0[0x8];
-    char* name;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14148e360_type_info) == 0x10, "Struct_14148e360_type_info layout");
-}
-namespace {
 struct Stream;
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -145,14 +137,6 @@ struct BSFixedString {
 };
 
 }
-namespace {
-// Struct_14148e6d0_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14148e6d0_buffer {
-    unsigned char _pad_0[0x10];
-    char* head;  // 10  // src: FO4_PDB (confidence: medium) (BSStorageDefs::StreamBuffer::pHead)
-};
-static_assert(sizeof(Struct_14148e6d0_buffer) == 0x18, "Struct_14148e6d0_buffer layout");
-}
 // Opaque_14148e6d0_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14148e6d0_owner;
 // Opaque_14148e6d0_typeInfo: an object the code only passes on; src: SHAPE (class not known)
@@ -160,14 +144,6 @@ struct Opaque_14148e6d0_typeInfo;
 // sub_14148e6d0: serialize flag byte + three 32-bit words (optional byteswap) via buffer or vfunc write
 struct Stream_14148e6d0;
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-namespace {
-// Struct_14148e8a0_ti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14148e8a0_ti {
-    unsigned char _pad_0[0x8];
-    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
-};
-static_assert(sizeof(Struct_14148e8a0_ti) == 0x10, "Struct_14148e8a0_ti layout");
-}
 namespace {
 // Struct_14148e8a0_scriptState_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148e8a0_scriptState_el {
@@ -183,14 +159,6 @@ struct Struct_14148e8a0_vtbl {
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14148e8a0_vtbl) == 0x28, "Struct_14148e8a0_vtbl layout");
-}
-namespace {
-// Struct_14148e8a0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14148e8a0_unk08 {
-    unsigned char _pad_0[0x8];
-    char* name;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14148e8a0_unk08) == 0x10, "Struct_14148e8a0_unk08 layout");
 }
 namespace {
 struct ScrapArray {
@@ -684,12 +652,12 @@ after_basic:
         void* mgr = (*(void**)&BSScript_Object_pHandlePolicy);
         ((SkyrimScript__HandlePolicy*)mgr)->ConvertHandleToString(saveRec->handle, &str29.data);  // class: GUESS (confidence: medium) (read, not recorded)
         char buffer[1024];
-        Struct_14148e360_type_info* type_info = (Struct_14148e360_type_info*)(*(unsigned long long*)&saveRec->type);
+        BSScript__ObjectTypeInfo* type_info = (BSScript__ObjectTypeInfo*)(*(unsigned long long*)&saveRec->type);
         crt_sprintf_s_18990(
             buffer,
             0x400,
             "Failed to write basic script data for %s attached to %s",
-            type_info->name,
+            type_info->name.data,
             str29.data);
         writer->PostErrorToLogger_3(buffer, 2);
     }
@@ -718,13 +686,13 @@ check_bit0:
             BSFixedString str28("<unknown variable>");
             BSScript_ObjectTypeInfo_GetNameForVariable((void*)(*(unsigned long long*)&saveRec->type), &str28.data, i);
             char buffer[1024];
-            Struct_14148e360_type_info* type_info = (Struct_14148e360_type_info*)(*(unsigned long long*)&saveRec->type);
+            BSScript__ObjectTypeInfo* type_info = (BSScript__ObjectTypeInfo*)(*(unsigned long long*)&saveRec->type);
             crt_sprintf_s_18990(
                 buffer,
                 0x400,
                 "Failed to write variable %s on script %s attached to %s to save game",
                 str28.data,
-                type_info->name,
+                type_info->name.data,
                 str29.data);
             writer->PostErrorToLogger_3(buffer, 2);
         }
@@ -747,10 +715,10 @@ char BSScript__Object::SaveEmptyObject(BSMemStorage* arkStorage /* name src: FO4
     } else {
         if (((int (*)(void* s /* src: GUESS (low) */, unsigned long long n /* src: GUESS (low) */))BSStorage_PrepareStreamBuffer)(arkStorage, 1))
             return 0;
-        Struct_14148e6d0_buffer* buffer /* src: GUESS (medium) */ = (Struct_14148e6d0_buffer*)arkStorage->streamBuffer;
-        char* cursor /* src: GUESS (medium) */ = buffer->head;
+        BSStorageDefs__StreamBuffer* buffer /* src: GUESS (medium) */ = arkStorage->streamBuffer;
+        char* cursor /* src: GUESS (medium) */ = (char *)buffer->head;
         *cursor = flag;
-        buffer->head = cursor + 1;
+        buffer->head = (void *)(cursor + 1);
     }
     Opaque_14148e6d0_typeInfo* typeInfo /* src: GUESS (low) */ = (Opaque_14148e6d0_typeInfo*)GetEmptyUserEvent();
     Opaque_14148e6d0_owner* owner /* src: GUESS (low) */ = (Opaque_14148e6d0_owner*)((void* (*)(void*))(*(const BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable)(akSaveLoadInterface);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -761,10 +729,10 @@ char BSScript__Object::SaveEmptyObject(BSMemStorage* arkStorage /* name src: FO4
         if (arkStorage->useStreamBuffer && arkStorage->streamBuffer) {
             if (((int (*)(void* s /* src: GUESS (low) */, unsigned long long n /* src: GUESS (low) */))BSStorage_PrepareStreamBuffer)(arkStorage, 4))
                 return 0;
-            Struct_14148e6d0_buffer* buffer /* src: GUESS (medium) */ = (Struct_14148e6d0_buffer*)arkStorage->streamBuffer;
-            char* cursor /* src: GUESS (medium) */ = buffer->head;
+            BSStorageDefs__StreamBuffer* buffer /* src: GUESS (medium) */ = arkStorage->streamBuffer;
+            char* cursor /* src: GUESS (medium) */ = (char *)buffer->head;
             *(unsigned int*)cursor = word0;
-            buffer->head = cursor + 4;
+            buffer->head = (void *)(cursor + 4);
         } else if (((int (*)(char*, unsigned long long, unsigned int*))(*(BSMemStorage_vtbl**)arkStorage)->Write)((char*)arkStorage, 4, &word0)) {  // class: GUESS (confidence: medium) (read, not recorded)
             return 0;
         }
@@ -774,10 +742,10 @@ char BSScript__Object::SaveEmptyObject(BSMemStorage* arkStorage /* name src: FO4
         if (arkStorage->useStreamBuffer && arkStorage->streamBuffer) {
             if (((int (*)(void* s /* src: GUESS (low) */, unsigned long long n /* src: GUESS (low) */))BSStorage_PrepareStreamBuffer)(arkStorage, 4))
                 return 0;
-            Struct_14148e6d0_buffer* buffer /* src: GUESS (medium) */ = (Struct_14148e6d0_buffer*)arkStorage->streamBuffer;
-            char* cursor /* src: GUESS (medium) */ = buffer->head;
+            BSStorageDefs__StreamBuffer* buffer /* src: GUESS (medium) */ = arkStorage->streamBuffer;
+            char* cursor /* src: GUESS (medium) */ = (char *)buffer->head;
             *(unsigned int*)cursor = word1;
-            buffer->head = cursor + 4;
+            buffer->head = (void *)(cursor + 4);
         } else if (((int (*)(char*, unsigned long long, unsigned int*))(*(BSMemStorage_vtbl**)arkStorage)->Write)((char*)arkStorage, 4, &word1)) {  // class: GUESS (confidence: medium) (read, not recorded)
             return 0;
         }
@@ -786,10 +754,10 @@ char BSScript__Object::SaveEmptyObject(BSMemStorage* arkStorage /* name src: FO4
             word2 = _byteswap_ulong(word2);
         if (arkStorage->useStreamBuffer && arkStorage->streamBuffer) {
             if (!((int (*)(void* s /* src: GUESS (low) */, unsigned long long n /* src: GUESS (low) */))BSStorage_PrepareStreamBuffer)(arkStorage, 4)) {
-                Struct_14148e6d0_buffer* buffer /* src: GUESS (medium) */ = (Struct_14148e6d0_buffer*)arkStorage->streamBuffer;
-                char* cursor /* src: GUESS (medium) */ = buffer->head;
+                BSStorageDefs__StreamBuffer* buffer /* src: GUESS (medium) */ = arkStorage->streamBuffer;
+                char* cursor /* src: GUESS (medium) */ = (char *)buffer->head;
                 *(unsigned int*)cursor = word2;
-                buffer->head = cursor + 4;
+                buffer->head = (void *)(cursor + 4);
                 return 1;
             }
         } else if (!((int (*)(char*, unsigned long long, unsigned int*))(*(BSMemStorage_vtbl**)arkStorage)->Write)((char*)arkStorage, 4, &word2)) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -895,7 +863,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
             buf1,
             0x400,
             "Failed to read basic script data for %s attached to %s",
-            ((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
+            ((BSScript__ObjectTypeInfo*)(*(unsigned long long*)&scriptState->type))->name.data,
             errStr.data);
         ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf1, 2);  // class: GUESS (confidence: medium) (read, not recorded)
     }
@@ -916,7 +884,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
         ScrapArray idxArr;
         uint8_t foundType = 0;
         if (scriptState) {
-            Struct_14148e8a0_ti* ti = (Struct_14148e8a0_ti*)(*(unsigned long long*)&scriptState->type);
+            BSScript__ObjectTypeInfo* ti = (BSScript__ObjectTypeInfo*)(*(unsigned long long*)&scriptState->type);
             BSScript__Internal__ReadableTypeTable* tbl = (BSScript__Internal__ReadableTypeTable*)vm->GetReadableTypeTable();
             foundType = BSScript_Internal_ReadableTypeTable_GetTypeIndexArray((void**)tbl, &ti->name, &idxArr);
             if (!foundType) {
@@ -927,7 +895,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                     buf2,
                     0x400,
                     "Could not find type %s in the type table in save",
-                    ((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name);
+                    ((BSScript__ObjectTypeInfo*)(*(unsigned long long*)&scriptState->type))->name.data);
                 ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf2, 1);  // class: GUESS (confidence: medium) (read, not recorded)
             }
         }
@@ -951,7 +919,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                                     0x400,
                                     "Variable index %u from variable index table on script %s loaded from save is out of range. Variable NOT loaded.",
                                     idx,
-                                    ((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name);
+                                    ((BSScript__ObjectTypeInfo*)(*(unsigned long long*)&scriptState->type))->name.data);
                                 ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf3, 1);  // class: GUESS (confidence: medium) (read, not recorded)
                             }
                         }
@@ -965,7 +933,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                         0x400,
                         "Failed to read variable data for variable %u on script %s attached to %s from save",
                         i,
-                        ((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
+                        ((BSScript__ObjectTypeInfo*)(*(unsigned long long*)&scriptState->type))->name.data,
                         errStr.data);
                     ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf4, 2);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
@@ -985,7 +953,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                 buf5,
                 0x400,
                 "Failed to read variable count for script %s attached to %s from save",
-                ((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
+                ((BSScript__ObjectTypeInfo*)(*(unsigned long long*)&scriptState->type))->name.data,
                 errStr.data);
             ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf5, 2);  // class: GUESS (confidence: medium) (read, not recorded)
         }

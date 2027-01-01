@@ -17,16 +17,6 @@ struct Struct_140f49d30_pt0 {
 static_assert(sizeof(Struct_140f49d30_pt0) == 0xC, "Struct_140f49d30_pt0 layout");
 }
 
-namespace {
-// Struct_140f49d30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f49d30_this {
-    unsigned char _pad_0[0x70];
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-};
-static_assert(sizeof(Struct_140f49d30_this) == 0x78, "Struct_140f49d30_this layout");
-}
-
 struct NiIntersector;
 extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int iterationLimit);  // 140f43660
 extern "C" char DAT_141a515b0[];
@@ -71,8 +61,8 @@ NiSphereTriIntersector* NiSphereTriIntersector::Construct(NiSphereBV* sphere /* 
     this->tri.unk18 = edge02X;
     // sphere radius from the sphere's float at +0x14; store 1/r^2
     float sphereRadius = *(float*)&sphere->sphereRadius;  // src: GUESS (medium)
-    ((Struct_140f49d30_this*)this)->unk70 = 0x7F7FFFFF;
-    ((Struct_140f49d30_this*)this)->unk74 = 0x7F7FFFFF;
+    this->parameter0 = 340282346638528859811704183484516925440.0f;
+    this->parameter1 = 340282346638528859811704183484516925440.0f;
     this->invRadiusSqr = kFloat_1_copy10 / (sphereRadius * sphereRadius);
     return this;
 }

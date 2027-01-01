@@ -15,15 +15,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141082fd0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141082fd0_parent {
-    unsigned char _pad_0[0x2B0];
-    void* unk2B0;  // 2B0
-};
-static_assert(sizeof(Struct_141082fd0_parent) == 0x2B8, "Struct_141082fd0_parent layout");
-}
-
-namespace {
 // Struct_141083110_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141083110_object {
     unsigned char _pad_0[0x2A];
@@ -66,12 +57,12 @@ void* bhkEntity::DeletingDtor_141082fd0(long long flags /* src: GUESS (low) */) 
     SKD_FN(141082fd0);
     *((void**)this) = bhkEntity_vftable;
     // Parent object is stored at this[2]; its +0x2B0 field holds the child ref.
-    Struct_141082fd0_parent* parent = (Struct_141082fd0_parent*)this->referencedObject;  // src: GUESS (medium)
+    hkpEntity* parent = (hkpEntity*)this->referencedObject;  // src: GUESS (medium)
     if (parent) {
-        RefObj* child = (RefObj*)parent->unk2B0;  // src: GUESS (medium)
+        RefObj* child = (RefObj*)parent->localFrame;  // src: GUESS (medium)
         if (child)
             hkReferencedObject_RemoveReference((hkReferencedObject*)child);
-        parent->unk2B0 = 0;
+        parent->localFrame = 0;
     }
     this->bhkSerializable::Kill();
     --g_TESObjectREFR_BuildAcousticSpaceRigidBody_count;

@@ -33,16 +33,6 @@ struct bhkCollisionObject : bhkNiCollisionObject {
 }  // namespace made
 
 namespace {
-// Struct_14105d420_refdBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14105d420_refdBase {
-    unsigned char _pad_0[0x230];
-    unsigned char linearVelocity[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char angularVelocity[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105d420_refdBase) == 0x248, "Struct_14105d420_refdBase layout");
-}
-
-namespace {
 // Struct_1403f9650_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f9650_unk10 {
     unsigned char _pad_0[0x214];
@@ -108,15 +98,6 @@ struct Struct_14105d680_out {
     float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d680_out) == 0xC, "Struct_14105d680_out layout");
-}
-
-namespace {
-// Struct_14105d680_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14105d680_src {
-    unsigned char _pad_0[0x230];
-    unsigned char linearVelocity[0x8];  // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105d680_src) == 0x238, "Struct_14105d680_src layout");
 }
 
 namespace {
@@ -703,13 +684,13 @@ void bhkCollisionObject::ClearVelocities() {
         }
         bhkWorldObject* refObj = (bhkWorldObject*)(found ? ((char*)body) : 0);  // src: GUESS (medium) body viewed as ref object
         if (refObj) {
-            Struct_14105d420_refdBase* refdBase = (Struct_14105d420_refdBase*)refObj->referencedObject;  // src: GUESS (low) referenced object base
-            __m128* slotA = (__m128*)(refdBase ? (char*)&refdBase->linearVelocity : kVec4_Zero_copy2);  // src: GUESS (low) first slot at +0x230
+            hkpEntity* refdBase = (hkpEntity*)refObj->referencedObject;  // src: GUESS (low) referenced object base
+            __m128* slotA = (__m128*)(refdBase ? (char*)&refdBase->motion.linearVelocity : kVec4_Zero_copy2);  // src: GUESS (low) first slot at +0x230
             if (rangeMask(*slotA) != 7) {
                 bhkRigidBody_SetLinearVelocity((char*)refObj, kVec4_Zero_copy2);
-                refdBase = (Struct_14105d420_refdBase*)refObj->referencedObject;
+                refdBase = (hkpEntity*)refObj->referencedObject;
             }
-            char* slotB = refdBase ? (char*)&refdBase->angularVelocity : kVec4_Zero_copy2;  // src: GUESS (low) second slot at +0x240
+            char* slotB = refdBase ? (char*)&refdBase->motion.angularVelocity : kVec4_Zero_copy2;  // src: GUESS (low) second slot at +0x240
             if (rangeMask(*(__m128*)slotB) != 7)
                 bhkRigidBody_SetAngularVelocity((char*)refObj, kVec4_Zero_copy2);
         }
@@ -814,7 +795,7 @@ void* bhkCollisionObject::GetVelocity(char* out /* src: GUESS (medium) */) {
     }
     if (obj) {
         hkReferencedObject* src = obj->referencedObject;  // src: GUESS (medium)
-        char* data = src ? ((char*)((Struct_14105d680_src*)src)->linearVelocity) : kVec4_Zero_copy2;  // src: GUESS (low)
+        char* data = src ? ((char*)&((hkpEntity*)src)->motion.linearVelocity) : kVec4_Zero_copy2;  // src: GUESS (low)
         __m128 vec = _mm_loadu_ps((float*)data);  // src: GUESS (low)
         float k = (*(float*)&kFloat_69p99125);  // src: GUESS (low)
         ((Struct_14105d680_out*)out)->z = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0xAA)) * k;

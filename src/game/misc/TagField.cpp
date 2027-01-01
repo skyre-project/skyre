@@ -2,6 +2,7 @@
 // Layout: types/TagField.h
 #include "polymorphic_object.h"
 #include "types/UIImageTextureSlot.h"
+#include "types/UI_Text3.h"
 #include "types/UIDisplayNode.h"
 #include "types/UIMenuListNode.h"
 #include "types/TagField.h"
@@ -19,16 +20,6 @@ static_assert(sizeof(Struct_14160b0e0_unk00) == 0x18, "Struct_14160b0e0_unk00 la
 }
 
 namespace {
-// Struct_14160b0e0_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14160b0e0_unk00_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x60];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14160b0e0_unk00_2) == 0x78, "Struct_14160b0e0_unk00_2 layout");
-}
-
-namespace {
 // Struct_14160b0e0_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160b0e0_elem {
     Struct_14160b0e0_unk00* vtbl;  // 00  src: GUESS (medium)
@@ -39,20 +30,6 @@ struct Struct_14160b0e0_elem {
 static_assert(sizeof(Struct_14160b0e0_elem) == 0x68, "Struct_14160b0e0_elem layout");
 }
 
-namespace {
-// Struct_14160b0e0_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14160b0e0_inner {
-    Struct_14160b0e0_unk00_2* vtbl;    // 00  src: GUESS (medium)
-    unsigned char visible;                // 08  src: GUESS (low) (field of UI_Text3)
-    unsigned char _pad_9[0x17];
-    void* viewport;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x40];
-    unsigned long long textLength;  // 68  src: GUESS (low)
-    unsigned char _pad_70[0x68];
-    void* debugText;  // D8  src: GUESS (low) (field of UI_Text3)
-};
-static_assert(sizeof(Struct_14160b0e0_inner) == 0xE0, "Struct_14160b0e0_inner layout");
-}
 extern "C" char DAT_141b5b998[];
 extern "C" char DAT_141b599b8[];
 extern "C" char DAT_141b5be98[];
@@ -79,7 +56,7 @@ unsigned long long TagField::Update() {
     unsigned long long outValue;  // src: GUESS (low)
     unsigned long long idx;  // src: GUESS (low)
     Struct_14160b0e0_elem* elem;  // src: GUESS (medium)
-    Struct_14160b0e0_inner* inner;  // src: GUESS (medium)
+    UI_Text3* inner;  // src: GUESS (medium)
     void (*updateFn)(void*);  // src: GUESS (medium)
     UIDisplayNode* node;  // src: GUESS (medium)
     float minX;  // src: GUESS (low)
@@ -101,25 +78,25 @@ unsigned long long TagField::Update() {
             (*(void (**)(void*))(elem->vtbl)->unk10)(elem);
             goto L11;
         }
-        inner = (Struct_14160b0e0_inner*)elem->label;
-        updateFn = *(void (**)(void*))(inner->vtbl)->unk10;
-        if (inner->vtbl != (void*)UI_Text3_vftable) {
+        inner = (UI_Text3*)elem->label;
+        updateFn = *(void (**)(void*))&((*(UI_Text3 **)inner))->top;
+        if ((*(UI_Text3 **)inner) != (void*)UI_Text3_vftable) {
             updateFn(inner);
             goto L10;
         }
-        if (inner->textLength) {
+        if (inner->unk68) {
             if (inner->debugText)
                 goto L8;
-            (*(void (**)(void*))(inner->vtbl)->unk70)(inner);
+            (*(void (**)(void*))&((*(UI_Text3 **)inner))->textCapacity)(inner);
         }
         if (!inner->debugText)
             goto L10;
     L8:
         if (!inner->visible)
             goto L10;
-        PushMenuViewport(inner->viewport);
+        PushMenuViewport((void *)inner->viewport);
         GFxDrawTextManager_SetDisplayState();
-        (*(void (**)(void*))(*(char**)(inner->debugText) + 0x110))(inner->debugText);
+        (*(void (**)(void*))(*(char**)(inner->debugText) + 0x110))((void *)inner->debugText);
         PopMenuViewport();
         (*(void (**)(void*))(*(char**)(elem->unk60) + 0x10))(elem->unk60);
         goto L11;

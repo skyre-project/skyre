@@ -13,15 +13,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1401c7090_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401c7090_self {
-    unsigned char _pad_0[0x8];
-    char* elements;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401c7090_self) == 0x10, "Struct_1401c7090_self layout");
-}
-
-namespace {
 // Struct_140eebb50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eebb50_self {
     char* unk00;                        // 00
@@ -39,14 +30,6 @@ struct Struct_140eee2c0_self {
 static_assert(sizeof(Struct_140eee2c0_self) == 0x10, "Struct_140eee2c0_self layout");
 }
 
-namespace {
-// Struct_141554cd0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141554cd0_base {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    char* elements;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141554cd0_base) == 0x10, "Struct_141554cd0_base layout");
-}
 extern "C" char DAT_1417f5d88[];
 extern "C" void crt_NiFree(char* str) throw(...);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -85,7 +68,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_BGSAddonNode(unsigned int fla
     SKD_FN(1401c7090);
     NiTPrimitiveArray* self /* src: GUESS (high) */ = this;
     *(void**)self = NiTArray_BGSAddonNode_Ptr_NiTMallocInterface_BGSAddonNode_Ptr_vftable;
-    crt_NiFree(((Struct_1401c7090_self*)self)->elements);  // src: GUESS (low)
+    crt_NiFree((char *)self->elements);  // src: GUESS (low)
     if (flags & 1)
         operator_delete_sized(self, 0x18);
     return self;  // src: GUESS (low)
@@ -319,7 +302,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_Int(unsigned int freeSelf /* 
     // vtable pointer is at offset 0
     *(void**)self = NiTArray_int_NiTMallocInterface_int_vftable_2;
     // buffer pointer at +8 is released first
-    crt_NiFree(((Struct_1401c7090_self*)self)->elements);  // src: GUESS (low)
+    crt_NiFree((char *)self->elements);  // src: GUESS (low)
     // bit 0 of the flag selects whether the object memory itself is freed
     if ((freeSelf & 1) != 0)
         operator_delete_sized(self, 0x18);
@@ -356,9 +339,9 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_ImageSpaceEffectParam(unsigne
 NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_ImageSpaceTexture(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(141554cd0);
     NiTPrimitiveArray* self /* src: GUESS (high) */ = this;
-    Struct_141554cd0_base* base = (Struct_141554cd0_base*)self;  // src: GUESS (medium) (same object viewed as bytes for offset writes)
-    base->vtbl = NiTArray_ImageSpaceTexture_Ptr_NiTMallocInterface_ImageSpaceTexture_Ptr_vftable;  // reset vtable pointer at offset 0
-    crt_NiFree(base->elements);  // release the member buffer at +8
+    NiTPrimitiveArray* base = self;  // src: GUESS (medium) (same object viewed as bytes for offset writes)
+    (*(char **)base) = NiTArray_ImageSpaceTexture_Ptr_NiTMallocInterface_ImageSpaceTexture_Ptr_vftable;  // reset vtable pointer at offset 0
+    crt_NiFree((char *)base->elements);  // release the member buffer at +8
     if ((deleteFlag & 1) != 0)
         operator_delete_sized(self, 0x18);  // delete flag set: free the 0x18-byte object
     return self;  // src: GUESS (low)

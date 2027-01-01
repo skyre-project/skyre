@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/NiObject.h"
+#include "types/BSDismemberSkinInstance.h"
 #include "types/NiRefObject.h"
 #include "types/BSShaderLightData.h"
 #include "types/NiAlphaProperty.h"
@@ -52,15 +53,6 @@ struct Struct_141520f70_slot {
 }
 
 namespace {
-// Struct_14151e2f0_skin: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14151e2f0_skin {
-    unsigned char _pad_0[0x98];
-    signed char visiblePartitions;  // 98  src: GUESS (low) (field of BSDismemberSkinInstance)
-};
-static_assert(sizeof(Struct_14151e2f0_skin) == 0x99, "Struct_14151e2f0_skin layout");
-}
-
-namespace {
 // Struct_14151e4e0_lightData_2: the part of an object this function uses; src: SHAPE (a view, used as BSShaderPropertyLightData by the code it comes from or goes to, field names from there)
 struct Struct_14151e4e0_lightData_2 {
     unsigned char _pad_0[0x20];
@@ -97,18 +89,14 @@ static_assert(sizeof(Struct_1415212d0_entry) == 0x10, "Struct_1415212d0_entry la
 }
 
 namespace {
-struct Struct_14151e940_node;
-}
-namespace {
 // Struct_14151e940_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e940_list {
-    Struct_14151e940_node* head;  // 00  src: GUESS (medium)
+    BSRenderPass* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151e940_list) == 0x8, "Struct_14151e940_list layout");
 }
 
 namespace {
-struct Struct_14151e4e0_node;
 struct Struct_14151e4e0_pass;
 struct Struct_14151e9c0_cur;
 struct Struct_14151eba0_node;
@@ -130,18 +118,6 @@ static_assert(sizeof(Struct_14151e4e0_additionalPasses) == 0x8, "Struct_14151e4e
 }
 
 namespace {
-// Struct_14151e4e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14151e4e0_node {
-    unsigned char _pad_0[0x18];
-    unsigned int passEnum;                 // 18  src: GUESS (medium)
-    unsigned char accumulationHint;                // 1C  src: GUESS (medium)
-    unsigned char _pad_1D[0xB];
-    Struct_14151e4e0_node* next;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14151e4e0_node) == 0x30, "Struct_14151e4e0_node layout");
-}
-
-namespace {
 // Struct_14151e4e0_pass: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e4e0_pass {
     unsigned char _pad_0[0x1C];
@@ -155,7 +131,7 @@ static_assert(sizeof(Struct_14151e4e0_pass) == 0x30, "Struct_14151e4e0_pass layo
 namespace {
 // Struct_14151e4e0_passList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e4e0_passList {
-    Struct_14151e4e0_node* head;  // 00  src: GUESS (medium)
+    BSRenderPass* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151e4e0_passList) == 0x8, "Struct_14151e4e0_passList layout");
 }
@@ -178,16 +154,6 @@ struct Struct_14151e9c0_cur {
     Struct_14151e9c0_cur* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151e9c0_cur) == 0x30, "Struct_14151e9c0_cur layout");
-}
-
-namespace {
-// Struct_14151e9c0_subject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14151e9c0_subject {
-    unsigned char _pad_0[0x30];
-    unsigned char flags;  // 30  src: GUESS (low)
-    unsigned char _pad_31[0x7];
-};
-static_assert(sizeof(Struct_14151e9c0_subject) == 0x38, "Struct_14151e9c0_subject layout");
 }
 
 namespace {
@@ -230,17 +196,6 @@ static_assert(sizeof(Struct_14151ec10_renderPasses) == 0x8, "Struct_14151ec10_re
 }
 
 namespace {
-// Struct_14151e940_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14151e940_node {
-    unsigned char _pad_0[0x18];
-    unsigned int passEnum;  // 18  src: GUESS (low) (field of BSRenderPass)
-    unsigned char _pad_1C[0xC];
-    void* next;  // 28  src: GUESS (low) (field of BSRenderPass)
-};
-static_assert(sizeof(Struct_14151e940_node) == 0x30, "Struct_14151e940_node layout");
-}
-
-namespace {
 // Struct_14151e9c0_it: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14151e9c0_it {
     unsigned char _pad_0[0x1C];
@@ -263,39 +218,8 @@ static_assert(sizeof(Struct_14151e9c0_linked_unk70) == 0x21, "Struct_14151e9c0_l
 namespace {
 // Struct_14151e9c0_linked: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSShaderProperty at the same offsets
-struct Struct_14151e9c0_linked {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x68];
-    Struct_14151e9c0_linked_unk70* lightData;  // 70
-};
-static_assert(sizeof(Struct_14151e9c0_linked) == 0x78, "Struct_14151e9c0_linked layout");
 }
 
-namespace {
-// Struct_14151e9c0_refBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14151e9c0_refBytes {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x114];
-    float boundRadius;                       // 11C  src: GUESS (low)
-    Struct_14151e9c0_subject* alphaProperty;   // 120  src: GUESS (low) (field of BSGeometry)
-};
-static_assert(sizeof(Struct_14151e9c0_refBytes) == 0x128, "Struct_14151e9c0_refBytes layout");
-}
-
-namespace {
-// Struct_14151e9c0_nodeBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14151e9c0_nodeBytes {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x30];
-    unsigned long long nodeFlags;  // 38  src: GUESS (low)
-    unsigned char _pad_40[0x30];
-    Struct_14151e9c0_extra* lightData;  // 70  src: GUESS (low) (field of BSShaderProperty)
-    unsigned char _pad_78[0x8];
-    unsigned int lastAccumulatedFrameCount;  // 80  src: GUESS (low) (field of BSShaderProperty)
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_14151e9c0_nodeBytes) == 0x88, "Struct_14151e9c0_nodeBytes layout");
-}
 extern "C" void NiAlphaAccumulator_ctor(BSShaderAccumulator* self);  // 140f0f370
 extern "C" BSBatchRenderer* BSBatchRenderer_ctor(long long, unsigned int);  // 14155e1c0
 extern "C" long _tls_index;
@@ -462,17 +386,6 @@ static_assert(sizeof(Struct_14151ed40_list) == 0x8, "Struct_14151ed40_list layou
 // Opaque_14151ed40_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14151ed40_arg2;
 namespace {
-// Struct_14151ed40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14151ed40_entry {
-    unsigned char _pad_0[0x18];
-    int passEnum;                          // 18  src: GUESS (medium)
-    unsigned char accumulationHint;                // 1C  src: GUESS (medium)
-    unsigned char _pad_1D[0xB];
-    void* next;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14151ed40_entry) == 0x30, "Struct_14151ed40_entry layout");
-}
-namespace {
 // Struct_1415210e0_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1415210e0_entry {
     unsigned char _pad_0[0x14];
@@ -573,7 +486,7 @@ void BSShaderAccumulator::Destruct() {
 char BSShaderAccumulator::ProcessGeometry(BSGeometry* geometry /* src: GUESS (high) */, char* passData /* src: GUESS (low) */) {
     SKD_FN(14151e2f0);
     BSShaderAccumulator* accumulator /* src: GUESS (medium) */ = this;
-    Struct_14151e2f0_skin* skin = (Struct_14151e2f0_skin*)geometry->skinInstance;  // src: GUESS (medium)
+    BSDismemberSkinInstance* skin = (BSDismemberSkinInstance*)geometry->skinInstance;  // src: GUESS (medium)
     if (skin && ((NiObject*)skin)->GetRTTI() == BSDismemberSkinInstance_ms_RTTI && !skin->visiblePartitions)
         return 1;
     BSShaderProperty* shader = geometry->shaderProperty;  // src: GUESS (medium)
@@ -637,7 +550,7 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
 
     Struct_14151e4e0_passList* passList = (Struct_14151e4e0_passList*)shaderProperty->GetRenderPasses(geometry, this->renderMode, this);  // src: GUESS (medium)
     if (passList) {
-        Struct_14151e4e0_node* node = passList->head;
+        BSRenderPass* node = passList->head;
         if (node) {
             do {
                 if (node->passEnum != 0) {
@@ -730,7 +643,7 @@ char BSShaderAccumulator::FinishAccumulatingAppendLitPassesUngrouped_1e940(void*
     Struct_14151e940_list* list = (Struct_14151e940_list*)((BSShaderProperty*)target)->GetRenderPasses((BSGeometry*)key, this->renderMode, this);  // src: GUESS (low)
     target[0x20] = g_BSGraphics_Renderer_End_count;
     if (list) {
-        for (Struct_14151e940_node* node = list->head; node; node = (Struct_14151e940_node*)node->next) {  // src: GUESS (low)
+        for (BSRenderPass* node = list->head; node; node = node->next) {  // src: GUESS (low)
             if (node->passEnum)
                 this->batchRenderer->RegisterPassUnsorted(node, node->passEnum);  // retail r8d = [rbx+0x18] (loaded before test, still live at call)
         }
@@ -742,18 +655,18 @@ char BSShaderAccumulator::FinishAccumulatingAppendLitPassesUngrouped_1e940(void*
 // sub_14151e9c0: gated visitor over a3's child list, dispatching through a1/a2/a3 vtables, returns 1.
 char BSShaderAccumulator::RegisterObject_LocalMap(void* ref /* src: GUESS (low) */, void* node /* src: GUESS (low) */) {
     SKD_FN(14151e9c0);
-    Struct_14151e9c0_refBytes* refBytes = (Struct_14151e9c0_refBytes*)ref;  // src: GUESS (low)
-    Struct_14151e9c0_nodeBytes* nodeBytes = (Struct_14151e9c0_nodeBytes*)node;  // src: GUESS (low)
+    BSGeometry* refBytes = (BSGeometry*)ref;  // src: GUESS (low)
+    BSShaderProperty* nodeBytes = (BSShaderProperty*)node;  // src: GUESS (low)
     // Early out: ref is beyond the 50.0 distance threshold, so skip the visit.
-    if (50.0f > refBytes->boundRadius)
+    if (50.0f > refBytes->modelBound.radius)
         return 1;
-    unsigned long long nodeFlags = nodeBytes->nodeFlags;  // src: GUESS (medium)
-    Struct_14151e9c0_subject* subject = 0;  // src: GUESS (low)
-    if ((nodeFlags & 0x4000000000000ULL) == 0 && (((nodeFlags & 0x4000000) == 0 && (nodeFlags & 0x8000000) == 0) || ((char*)this)[0x12c] || (((char*)this)[0x12d] && (nodeFlags & 0x100000000ULL) != 0 && (nodeFlags & 0x40000) != 0 && (subject = refBytes->alphaProperty) != 0 && (subject->flags & 1) != 0)) && (!((char*)this)[0x128] || (*(void* (**)(void*))(*(char**)node + 0x10))(node) != g_SetShaderPropertyValueRecursive_data)) {
+    unsigned long long nodeFlags = nodeBytes->flags;  // src: GUESS (medium)
+    NiAlphaProperty* subject = 0;  // src: GUESS (low)
+    if ((nodeFlags & 0x4000000000000ULL) == 0 && (((nodeFlags & 0x4000000) == 0 && (nodeFlags & 0x8000000) == 0) || ((char*)this)[0x12c] || (((char*)this)[0x12d] && (nodeFlags & 0x100000000ULL) != 0 && (nodeFlags & 0x40000) != 0 && (subject = refBytes->alphaProperty) != 0 && ((*(unsigned char*)&subject->alphaFlags) & 1) != 0)) && (!((char*)this)[0x128] || (*(void* (**)(void*))(*(char**)node + 0x10))(node) != g_SetShaderPropertyValueRecursive_data)) {
         char savedFlag = 0;  // src: GUESS (low)
         BSMultiIndexTriShape* childObj = ((BSGeometry*)ref)->AsMultiIndexTriShape();  // src: GUESS (low)
         if (childObj) {
-            Struct_14151e9c0_extra* extra = nodeBytes->lightData;  // src: GUESS (low)
+            Struct_14151e9c0_extra* extra = (Struct_14151e9c0_extra *)nodeBytes->lightData;  // src: GUESS (low)
             if (extra)
                 savedFlag = extra->lightListChanged;
         }
@@ -768,10 +681,10 @@ char BSShaderAccumulator::RegisterObject_LocalMap(void* ref /* src: GUESS (low) 
                     cur = cur->next;
                 } while (cur);
                 if (childObj) {
-                    Struct_14151e9c0_linked* linked = (Struct_14151e9c0_linked*)childObj->additionalShaderProperty;  // src: GUESS (low)
+                    BSShaderProperty* linked = childObj->additionalShaderProperty;  // src: GUESS (low)
                     if (linked) {
-                        linked->lightData->lightListChanged = savedFlag;
-                        s64* items = (s64*)((BSShaderProperty*)linked)->GetRenderPasses_LocalMap((BSGeometry*)ref, this->renderMode, this);  // src: GUESS (low)
+                        ((Struct_14151e9c0_linked_unk70 *)linked->lightData)->lightListChanged = savedFlag;
+                        s64* items = (s64*)linked->GetRenderPasses_LocalMap((BSGeometry*)ref, this->renderMode, this);  // src: GUESS (low)
                         if (items) {
                             for (Struct_14151e9c0_it* it = (Struct_14151e9c0_it*)(*items); it; it = (Struct_14151e9c0_it*)it->next) {  // src: GUESS (medium)
                                 it->accumulationHint = 0xC;
@@ -1126,7 +1039,7 @@ char BSShaderAccumulator::ProcessEntryList(void* arg2__p, char* target /* src: G
         target, lookupKey, self->renderMode, self);  // src: GUESS (medium)
     if (!list)
         return 1;
-    Struct_14151ed40_entry* entry = (Struct_14151ed40_entry*)list->head;  // src: GUESS (medium)
+    BSRenderPass* entry = (BSRenderPass*)list->head;  // src: GUESS (medium)
     while (entry) {
         if (entry->passEnum) {
             unsigned int mode;  // src: GUESS (low)
@@ -1141,7 +1054,7 @@ char BSShaderAccumulator::ProcessEntryList(void* arg2__p, char* target /* src: G
                 BSBatchRenderer_RegisterPassGeometryGroup(self->batchRenderer, entry, mode, 0);
             }
         }
-        entry = (Struct_14151ed40_entry*)entry->next;
+        entry = entry->next;
     }
     return 1;
 }

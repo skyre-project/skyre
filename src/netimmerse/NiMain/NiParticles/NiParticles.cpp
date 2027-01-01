@@ -84,21 +84,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct BSGeometry;
 struct MemoryManager;
 struct NiCloningProcess;
-// Opaque_140f04cc0_oldData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f04cc0_oldData;
-namespace {
-// Struct_140f04cc0_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f04cc0_clone {
-    unsigned char _pad_0[0x138];
-    void* rendererData;  // 138  src: GUESS (low) (field of NiParticles)
-    unsigned char _pad_140[0x20];
-    unsigned short farFadeBegin;              // 160  src: GUESS (medium)
-    unsigned short farFadeEnd;              // 162  src: GUESS (medium)
-    unsigned short nearFadeBegin;              // 164  src: GUESS (medium)
-    unsigned short nearFadeEnd;              // 166  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f04cc0_clone) == 0x168, "Struct_140f04cc0_clone layout");
-}
 extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);
 extern "C" BSGeometry* BSGeometry_ctor_fc4b0(BSGeometry* self);
 extern "C" void* vtbl_141a4b380[];
@@ -297,10 +282,10 @@ NiParticles* NiParticles::DeletingDtor(unsigned int freeMemory /* src: GUESS (me
 // sub_140f04cc0: NiParticles::CreateClone
 void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: GUESS (medium) */) {
     SKD_FN(140f04cc0);
-    NiParticles* source = (NiParticles*)this;
+    NiParticles* source = this;
     AutoMemContext tag(MC_GB_SYSTEM);
 
-    Struct_140f04cc0_clone* clone = (Struct_140f04cc0_clone*)(new NiParticles_140f04cc0());
+    NiParticles* clone = (NiParticles*)(new NiParticles_140f04cc0());
     BSGeometry_CopyMembers(source, clone, cloneContext);
 
     clone->farFadeBegin = source->farFadeBegin;
@@ -308,7 +293,7 @@ void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: 
     clone->nearFadeBegin = source->nearFadeBegin;
     clone->nearFadeEnd = source->nearFadeEnd;
 
-    Opaque_140f04cc0_oldData* oldData = (Opaque_140f04cc0_oldData*)clone->rendererData;
+    BSGeometryRendererData* oldData = clone->rendererData;
     if (oldData) {
         void* mgr = IRendererResourceManager_pInstance;
         (*(void (**)(void*, void*))(*(char**)mgr + 0x90))(mgr, oldData);
@@ -318,7 +303,7 @@ void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: 
     if (srcData) {
         void* mgr = IRendererResourceManager_pInstance;
         (*(void (**)(void*, void*))(*(char**)mgr + 0x88))(mgr, srcData);
-        clone->rendererData = (*(void**)&source->rendererData);
+        clone->rendererData = source->rendererData;
     }
 
     return clone;

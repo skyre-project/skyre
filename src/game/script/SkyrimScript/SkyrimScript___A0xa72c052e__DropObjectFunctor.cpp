@@ -23,14 +23,6 @@ struct Struct_140a436b0_newRef {
 static_assert(sizeof(Struct_140a436b0_newRef) == 0xC, "Struct_140a436b0_newRef layout");
 }
 
-namespace {
-// Struct_140a436b0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a436b0_oldRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a436b0_oldRef) == 0xC, "Struct_140a436b0_oldRef layout");
-}
 struct VObj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -89,10 +81,10 @@ long long SkyrimScript___A0xa72c052e__DropObjectFunctor::Drop(long long returnVa
                 SkyrimScript_LogFormError((char*)item, "cannot be dropped, it has no 3d", (VObj*)this->vm, (this->stackID), 2);
             }
         } else {
-            ((BSScript__IVirtualMachine*)this->vm)->PostErrorToLogger_2("Cannot drop a None object", this->stackID, 2);  // class: GUESS (confidence: medium) (read, not recorded)
+            this->vm->PostErrorToLogger_2("Cannot drop a None object", this->stackID, 2);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     } else {
-        ((BSScript__IVirtualMachine*)this->vm)->PostErrorToLogger_2("Cannot drop from a None object", this->stackID, 2);  // class: GUESS (confidence: medium) (read, not recorded)
+        this->vm->PostErrorToLogger_2("Cannot drop from a None object", this->stackID, 2);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_535d0((void*)returnValue, droppedRef, this->vm);  // src: GUESS (low)
     guard.p = dropOwner;
@@ -127,13 +119,13 @@ unsigned int SkyrimScript___A0xa72c052e__DropObjectFunctor::Load(BSMemStorage* s
     } else {
         ok = 0;
     }
-    Struct_140a436b0_oldRef* oldRef = (Struct_140a436b0_oldRef*)this->vm;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* oldRef = this->vm;  // src: GUESS (medium)
     Struct_140a436b0_newRef* newRef = (Struct_140a436b0_newRef*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->refCount);
-        this->vm = newRef;
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
+        this->vm = (BSScript__IVirtualMachine*)newRef;
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     return (unsigned int)(unsigned char)(ok);
@@ -142,7 +134,7 @@ unsigned int SkyrimScript___A0xa72c052e__DropObjectFunctor::Load(BSMemStorage* s
 // sub_140a50e00  name: SkyrimScript::`anonymous namespace'::DropObjectFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 SkyrimScript___A0xa72c052e__DropObjectFunctor* SkyrimScript___A0xa72c052e__DropObjectFunctor::Destruct_140a50e00(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a50e00);
-    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (high) (member at +0x20, refcounted)
+    BSScript__IVirtualMachine* refObj = this->vm;  // src: GUESS (high) (member at +0x20, refcounted)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)refObj)->__vecDelDtor)(refObj, 1);
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low)

@@ -1,6 +1,7 @@
 // BSNavmeshObstacleData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmeshObstacleData.h
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include "types/bhkRigidBody.h"
 #include "types/bhkRefObject.h"
@@ -30,15 +31,6 @@ static_assert(sizeof(Struct_1404cf4a0_body) == 0x1E8, "Struct_1404cf4a0_body lay
 }
 
 namespace {
-// Struct_1411f2630_obstacleSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f2630_obstacleSub {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411f2630_obstacleSub) == 0x18, "Struct_1411f2630_obstacleSub layout");
-}
-
-namespace {
 // Struct_1404cf4a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cf4a0_this {
     unsigned char _pad_0[0x24];
@@ -50,15 +42,6 @@ struct Struct_1404cf4a0_this {
 static_assert(sizeof(Struct_1404cf4a0_this) == 0x9C, "Struct_1404cf4a0_this layout");
 }
 
-namespace {
-// Struct_1411f2630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f2630_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x98];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411f2630_self) == 0xA8, "Struct_1411f2630_self layout");
-}
 extern "C" char DAT_1420ced68[];
 extern "C" char DAT_1420ced6c[];
 extern "C" char DAT_1420ced70[];
@@ -94,29 +77,29 @@ extern "C" void crt_global_delete(char*);  // 141177a80
 // sub_1411f2630  name: BSNavmeshObstacleData::BSNavmeshObstacleData  // src: LE_MAP (??0BSNavmeshObstacleData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 BSNavmeshObstacleData* BSNavmeshObstacleData::Construct() {
     SKD_FN(1411f2630);
-    Struct_1411f2630_self* self /* src: GUESS (high) */ = (Struct_1411f2630_self*)this;
-    self->vtbl = NiRefObject_vftable;
+    BSNavmeshObstacleData* self /* src: GUESS (high) */ = this;
+    (*(void **)self) = NiRefObject_vftable;
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    self->vtbl = BSNavmeshObstacleData_vftable;
+    (*(void **)self) = BSNavmeshObstacleData_vftable;
     this->obstacleArray = 0;
     this->rigidBody = nullptr;
     this->centerX = 0;
     this->centerZ = 0;
-    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMinX = 0;
-    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMinZ = 0;
-    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMaxY = 0;
-    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMinX = 0;
-    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMinZ = 0;
-    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMaxY = 0;
+    *(unsigned long long*)&self->boxMinX = 0;
+    *(unsigned long long*)&self->boxMinZ = 0;
+    *(unsigned long long*)&self->boxMaxY = 0;
+    *(unsigned long long*)&self->aabbMinX = 0;
+    *(unsigned long long*)&self->aabbMinZ = 0;
+    *(unsigned long long*)&self->aabbMaxY = 0;
     this->lastUpdateTime = 0;
     this->unk98 = 0x101;
     // sub-object at +0xA0; its second member block lives at +0xB0
-    Struct_1411f2630_obstacleSub* obstacleSub = (Struct_1411f2630_obstacleSub*)&self->unkA0;  // src: GUESS (medium)
+    clib::BSTArray<void>* obstacleSub = &self->unkA0;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)obstacleSub);
-    BSTArrayBase_ctor((char*)&obstacleSub->unk10);
+    BSTArrayBase_ctor((char*)&obstacleSub->size);
     this->sp3DNode = nullptr;
-    return (BSNavmeshObstacleData*)self;  // src: GUESS (low)
+    return self;  // src: GUESS (low)
 }
 
 // sub_1411f26f0  name: BSNavmeshObstacleData::~BSNavmeshObstacleData  // src: FO4_PDB (??1BSNavmeshObstacleData@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 5.9)

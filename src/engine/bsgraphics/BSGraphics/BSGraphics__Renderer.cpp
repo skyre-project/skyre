@@ -397,14 +397,6 @@ extern "C" char DAT_1420ccad8[];
 extern "C" long long DAT_143334778;
 extern "C" int DAT_1433363f4;
 extern "C" char DAT_143336400;
-namespace {
-// Struct_14100a530_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14100a530_self_2 {
-    unsigned char _pad_0[0x2020];
-    unsigned char depthStencilViews[0x8];  // 2020  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14100a530_self_2) == 0x2028, "Struct_14100a530_self_2 layout");
-}
 // Opaque_14100a530_tableEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100a530_tableEntry;
 extern "C" int DAT_1420cfc38;
@@ -806,8 +798,6 @@ static_assert(sizeof(Struct_141010ae0_entry) == 0x18, "Struct_141010ae0_entry la
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" int DAT_143331a84;
 extern "C" char DAT_143334780[];
-// Opaque_1410155b0_unused: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410155b0_unused;
 struct DevTbl {
     char pad[0xa58];
     long long e[64][6];
@@ -1362,7 +1352,7 @@ long long BSGraphics__Renderer::ClearDepthStencil(unsigned int slot /* src: GUES
     self->isDepthReadOnly = 0;  // reset the flag at +0x32 before the render call
     char* renderContext = BSGraphics_pContext;  // src: GUESS (medium)
     long long tableIndex = (long long)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword * 0x13 + g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_int;  // src: GUESS (low)
-    Opaque_14100a530_tableEntry* tableEntry = (Opaque_14100a530_tableEntry*)((void**)(((Struct_14100a530_self_2*)self)->depthStencilViews))[tableIndex];  // src: GUESS (low)
+    Opaque_14100a530_tableEntry* tableEntry = (Opaque_14100a530_tableEntry*)((void**)(self->depthViews))[tableIndex];  // src: GUESS (low)
     bool flag = self->stencilClearValue;  // src: GUESS (low)
     return ((long long (*)(void*, void*, unsigned int, float, bool))(*(ID3D11DeviceContext_vtbl**)renderContext)->ClearDepthStencilView)(renderContext, tableEntry, slot, kFloat_1_copy10, flag);
 }
@@ -2060,7 +2050,7 @@ void* BSGraphics__Renderer::CleanupCommandBuffer(unsigned long long* key /* src:
 // issues a virtual call on the device with the pair stored at DAT_143331f40+0xa58+idx*0x30.
 void BSGraphics__Renderer::SetRenderTarget(unsigned slot /* src: GUESS (medium) */, int value /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, char flush /* src: GUESS (medium) */) {
     SKD_FN(1410155b0);
-    Opaque_1410155b0_unused* unused /* src: GUESS (low) */ = (Opaque_1410155b0_unused*)this;
+    BSGraphics__Renderer* unused /* src: GUESS (low) */ = this;
     if (mode == 5) {
         // mode 5 is remapped to 3 and pushes the stored pair to the device first
         mode = 3;

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/GFxMovieView.h"
+#include "types/BSUIMessageData.h"
 #include "types/GMemoryHeap.h"
 #include "types/FxDelegateHandler__CallbackProcessor.h"
 #include "types/TESShout.h"
@@ -39,24 +40,6 @@ struct Struct_GStr_base {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_140951fe0_DAT_1432309f8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140951fe0_DAT_1432309f8 {
-    unsigned char _pad_0[0x161];
-    unsigned char fitModelToBound[0x7];  // 161  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Inventory3DManager)
-};
-static_assert(sizeof(Struct_140951fe0_DAT_1432309f8) == 0x168, "Struct_140951fe0_DAT_1432309f8 layout");
-}
-
-namespace {
-// Struct_140952080_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140952080_v9 {
-    unsigned char _pad_0[0x18];
-    void* userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140952080_v9) == 0x20, "Struct_140952080_v9 layout");
 }
 
 namespace {
@@ -543,7 +526,7 @@ void MagicMenu::Destruct() {
     SKD_FN(140951fe0);
     // install MagicMenu vtable before any base-class teardown runs
     (*(const MagicMenu_vtbl**)this) = (const MagicMenu_vtbl*)MagicMenu_vftable;
-    *((char*)((Struct_140951fe0_DAT_1432309f8*)g_pInventory3DManager)->fitModelToBound) = 1;
+    *((char*)&g_pInventory3DManager->fitModelToBound) = 1;
     UIBlurManager_DecrementBlurCount(g_pUIBlurManager);
     SendHUDMessage_PopHUDMode(str_InventoryMode);
     ModelLoader_ClearUnusedModels(ModelLoader_pInstance, 1, 0, 0);
@@ -702,10 +685,10 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
         break;
     }
     case 7: {
-        Struct_140952080_v9* eventInfo = (Struct_140952080_v9*)*(char**)&message->data;
+        BSUIMessageData* eventInfo = (BSUIMessageData*)*(char**)&message->data;
         if (!eventInfo)
             break;
-        Opaque_140952080_v10* unk18 = (Opaque_140952080_v10*)eventInfo->userEvent;
+        Opaque_140952080_v10* unk18 = (Opaque_140952080_v10*)eventInfo->fixedStr.data;
         UserEvents* strHolder = g_pUserEvents;
         if (unk18 == (void*)strHolder->yButton.data) {
             MagicFavoriteEntry* selectedItem = (MagicFavoriteEntry*)MagicItemList_GetSelectedItem((char*)this->itemList);

@@ -20,15 +20,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1408a42b0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a42b0_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a42b0_ref) == 0x10, "Struct_1408a42b0_ref layout");
-}
-
-namespace {
 // Struct_1408a4600_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a4600_request {
     void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequest)
@@ -120,12 +111,12 @@ long long CombatPathT_Generic_Flee_Standard_None::SaveGame_1408a42b0(BGSSaveGame
     ((CombatPath*)this)->CombatPath::SaveGame(buf);
     {
         ScopedTemp temp(buf);  // src: GUESS (medium)
-        Struct_1408a42b0_ref* ref = (Struct_1408a42b0_ref*)this->request;  // src: GUESS (medium) (refcounted member at +0x38)
+        CombatPathingRequest* ref = this->request;  // src: GUESS (medium) (refcounted member at +0x38)
         if (ref)
-            _InterlockedIncrement((volatile long*)ref->refCount);
+            _InterlockedIncrement((volatile long*)&ref->_refCount);
         (*(void (**)(void*, void**))(*(char**)temp.d + 0x60))(temp.d, (void**)&ref);
         // release the refcount taken above; destroy object when last reference drops
-        if (ref && _InterlockedExchangeAdd((volatile long*)ref->refCount, -1) == 1)
+        if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
             ((PolymorphicObject*)ref)->DeletingDtor(1);
     }
     CombatPathingGoalPolicyRetreat_SaveGame((char*)&this->unk40, buf);
@@ -152,7 +143,7 @@ long long CombatPathT_Generic_Flee_Standard_None::LoadGame_1408a4360(BGSLoadGame
     if (newObj != oldObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)(newObj + 8));
-        this->request = newObj;
+        this->request = (CombatPathingRequest*)newObj;
         if (oldObj && RelRef(oldObj) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
@@ -214,10 +205,10 @@ unsigned int CombatPathT_Generic_Flee_Standard_None::RefreshTargetRef() {
 unsigned int CombatPathT_Generic_Flee_Standard_None::IsDestinationValid_1408a4590() {
     SKD_FN(1408a4590);
     Ref_1408a4590 guard;  // src: GUESS (medium) holds the addref'd object for the call
-    Struct_1408a42b0_ref* obj = (Struct_1408a42b0_ref*)this->request;  // src: GUESS (medium) object stored at +0x38
+    CombatPathingRequest* obj = this->request;  // src: GUESS (medium) object stored at +0x38
     guard.p = obj;
     if (obj)
-        _InterlockedIncrement((volatile long*)obj->refCount);
+        _InterlockedIncrement((volatile long*)&obj->_refCount);
     bool result = ((bool (*)(void* g, void* self, void** out))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &guard.p);  // src: GUESS (medium)
     return (unsigned int)(bool)(result);
 }
@@ -245,7 +236,7 @@ void* CombatPathT_Generic_Flee_Standard_None::CreatePathingRequest_1408a4600() {
     // addref the new object before publishing it
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!oldRequest)
         return request;  // src: GUESS (low)
     // release the old object; destroy it when the last reference goes away
@@ -275,7 +266,7 @@ void* CombatPathT_Generic_Flee_Standard_None::DetachRequest() {
         return this->request;
     if (newCopy)
         _InterlockedIncrement((volatile long*)&newCopy->refCount);
-    this->request = newCopy;
+    this->request = (CombatPathingRequest*)newCopy;
     if (!prev)
         return newCopy;  // src: GUESS (low)
     // Last reference dropped: release the old object.

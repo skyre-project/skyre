@@ -46,7 +46,7 @@ struct RefGuard {
 // locals: src: GUESS (confidence: medium) (named from their use)
 bool CombatMagicItemData::GatherData() {
     SKD_FN(140832b20);
-    Struct_140832b20* s = this->combatController;  // src: GUESS (low) (sub-object at unk18)
+    Struct_140832b20* s = (Struct_140832b20 *)this->combatController;  // src: GUESS (low) (sub-object at unk18)
     Handle attackerHandle;  // src: GUESS (low) (handle pair for first slot)
     if (s->cacheCount) {
         attackerHandle.p = (char*)s->unkD0;
@@ -65,13 +65,13 @@ bool CombatMagicItemData::GatherData() {
         if (cur != now) {
             if (now)
                 add_ref(now);
-            this->attacker = now;
+            this->attacker = (Actor*)now;
             if (cur)
                 release_ref(cur);
         }
     }
 
-    s = this->combatController;
+    s = (Struct_140832b20 *)this->combatController;
     Handle targetHandle;  // src: GUESS (low) (handle pair for second slot)
     if (s->cacheCount) {
         targetHandle.p = (char*)s->unkD8;

@@ -22,15 +22,6 @@ static_assert(sizeof(Struct_140986d40_a1) == 0x38, "Struct_140986d40_a1 layout")
 }
 
 namespace {
-// Struct_140986d40_msgData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140986d40_msgData {
-    unsigned char _pad_0[0x18];
-    void* userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140986d40_msgData) == 0x20, "Struct_140986d40_msgData layout");
-}
-
-namespace {
 // Struct_140986d40_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140986d40_item {
     unsigned char _pad_0[0x20];
@@ -163,8 +154,8 @@ extern "C" unsigned int sub_140986d40(IMenu* menuObject /* src: GUESS (medium) *
         return 1;
     }
     if (msgType == 7) {
-        Struct_140986d40_msgData* msgData = (Struct_140986d40_msgData*)*(char**)&menuEvent->data;
-        if (msgData && msgData->userEvent == ((void*)g_pUserEvents->cancel.data)) {
+        BSUIMessageData* msgData = (BSUIMessageData*)*(char**)&menuEvent->data;
+        if (msgData && (void *)msgData->fixedStr.data == ((void*)g_pUserEvents->cancel.data)) {
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->tutorialMenu, 3, 0);
             return 0;
         }

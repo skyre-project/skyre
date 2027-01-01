@@ -2,6 +2,7 @@
 // Layout: types/BGSRefAliasInstanceData.h
 #include "mem_context.h"
 #include "types/BGSRefAliasInstanceData.h"
+#include "types/BGSRefAlias.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSBaseAlias.h"
 #include "types/TESForm.h"
@@ -30,15 +31,6 @@ struct ScatterEntry {
 };
 }
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_1401874d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401874d0_owner {
-    unsigned char _pad_0[0x18];
-    unsigned int aliasID;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1401874d0_owner) == 0x20, "Struct_1401874d0_owner layout");
-}
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 
 // sub_1401873a0  name: BGSRefAliasInstanceData::LoadGame  // src: FO4_PDB (order: between 1401869c0 and 140187920; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 208, here 294)
@@ -56,7 +48,7 @@ void BGSRefAliasInstanceData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
     unsigned int objKey = 0;  // src: GUESS (medium)
     stream->LoadDataEndian(&objKey, 4);
     if (outPair->quest) {
-        outPair->alias = TESQuest_GetAlias(outPair->quest, objKey);  // TESQuest::LoadAliasReference
+        outPair->alias = (BGSRefAlias*)TESQuest_GetAlias(outPair->quest, objKey);  // TESQuest::LoadAliasReference
     }
     BGSBaseAlias* keyPtr = (BGSBaseAlias*)outPair->alias;  // src: GUESS (medium)
     if (keyPtr) {
@@ -85,7 +77,7 @@ void BGSRefAliasInstanceData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (med
     SKD_FN(1401874d0);
     unsigned int value;  // src: GUESS (medium) - dword written to buf
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)this->quest, 0);
-    Struct_1401874d0_owner* owner = (Struct_1401874d0_owner*)this->alias;  // src: GUESS (low) - object whose +0x18 is written
+    BGSRefAlias* owner = this->alias;  // src: GUESS (low) - object whose +0x18 is written
     if (owner)
         value = owner->aliasID;
     else

@@ -36,11 +36,6 @@ struct Stage {
 };
 static_assert(sizeof(Stage) == 0x18, "Stage layout");
 
-struct Struct_140365c20_quest {
-    unsigned char _pad_0[0xE8];
-    clib::BSSimpleList<Stage*> stages;  // E8 src: GUESS (confidence: medium) (this command lists them as the stages)
-};
-static_assert(offsetof(Struct_140365c20_quest, stages) == offsetof(TESQuest, executedStages), "TESQuest stages");
 
 const unsigned char kStageDone = 1;  // src: GUESS (confidence: medium) (printed as the second number)
 const unsigned int kUnknownLength = 0xFFFF;
@@ -143,7 +138,7 @@ extern "C" bool sub_140365c20(SCRIPT_PARAMETER* parameters, SCRIPT_FUNCTION__Scr
     line.length = 0;
     line.capacity = 0;
     if (tls_systemOutput) {
-        const clib::BSSimpleList<Stage*>* node = &((Struct_140365c20_quest*)quest)->stages;  // src: GUESS (high)
+        const clib::BSSimpleList<Stage*>* node = (clib::BSSimpleList<Stage *>*)&quest->executedStages;  // src: GUESS (high)
         for (; node && node->item; node = node->next)
             PrintStage(line, node->item);
     }

@@ -27,13 +27,10 @@ struct Struct_140883b10_unk158_2 {
 static_assert(sizeof(Struct_140883b10_unk158_2) == 0x28, "Struct_140883b10_unk158_2 layout");
 }
 namespace {
-struct Struct_140883b10_proc;
-}
-namespace {
 // Struct_140883b10_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140883b10_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_140883b10_proc* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_140883b10_unk158) == 0x28, "Struct_140883b10_unk158 layout");
 }
@@ -61,20 +58,6 @@ struct Struct_140883b10_tls_base {
     void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_140883b10_tls_base) == 0x6A8, "Struct_140883b10_tls_base layout");
-}
-namespace {
-// Struct_140883b10_proc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140883b10_proc {
-    unsigned char _pad_0[0x28];
-    unsigned int firstId;                 // 28  src: GUESS (low)
-    unsigned int secondId;                 // 2C  src: GUESS (low)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
-    Actor* cachedTarget;     // D8  src: GUESS (low) (field of CombatController)
-};
-static_assert(sizeof(Struct_140883b10_proc) == 0xE0, "Struct_140883b10_proc layout");
 }
 extern "C" unsigned _tls_index;
 extern "C" __declspec(thread) char* tls_currentThread;
@@ -294,7 +277,7 @@ void CombatBehaviorFallback::Enter() {
     clib::BSTArray<void>* pathSlot = (clib::BSTArray<void>*)this;
     Struct_140883b10_tls_base* tls_base = (Struct_140883b10_tls_base*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_140883b10_ctx* ctx = (Struct_140883b10_ctx*)tls_base->currentThread;
-    Struct_140883b10_proc* proc = (ctx->behaviorController)->unk20;
+    CombatController* proc = (ctx->behaviorController)->unk20;
 
     HandlePair firstPair;
     Actor* actor1;
@@ -303,7 +286,7 @@ void CombatBehaviorFallback::Enter() {
         actor1 = (Actor*)proc->cachedAttacker;
         firstId = 0;
     } else {
-        firstId = proc->firstId;
+        firstId = proc->attackerHandle;
         actor1 = nullptr;
     }
     firstPair.handle = firstId;
@@ -317,7 +300,7 @@ void CombatBehaviorFallback::Enter() {
     }
     firstGuard.ptr = (char*)actor1;
 
-    Struct_140883b10_proc* proc2 = (ctx->behaviorController)->unk20;
+    CombatController* proc2 = (ctx->behaviorController)->unk20;
     HandlePair secondPair;
     Actor* actor2;
     unsigned secondId;
@@ -325,7 +308,7 @@ void CombatBehaviorFallback::Enter() {
         actor2 = proc2->cachedTarget;
         secondId = 0;
     } else {
-        secondId = proc2->secondId;
+        secondId = proc2->targetHandle;
         actor2 = nullptr;
     }
     secondPair.handle = secondId;

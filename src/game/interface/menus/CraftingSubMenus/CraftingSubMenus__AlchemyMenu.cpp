@@ -44,17 +44,6 @@ static_assert(sizeof(Struct_1409190e0_p118) == 0x20, "Struct_1409190e0_p118 layo
 }
 
 namespace {
-// Struct_140923090_msgBox: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140923090_msgBox {
-    unsigned char _pad_0[0x38];
-    unsigned int warningType;  // 38  src: GUESS (low) (field of MessageBoxData)
-    unsigned char _pad_3C[0xC];
-    unsigned int menuDepth;  // 48  src: GUESS (low) (field of MessageBoxData)
-};
-static_assert(sizeof(Struct_140923090_msgBox) == 0x4C, "Struct_140923090_msgBox layout");
-}
-
-namespace {
 // Struct_1409190e0_p138: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409190e0_p138 {
     unsigned char _pad_0[0x10];
@@ -552,12 +541,12 @@ bool CraftingSubMenus__AlchemyMenu::ProcessUserEvent(void* event__p /* src: GUES
         return 1;
     }
     if (eventCode == (long long)ui->cancel.data) {
-        Struct_140923090_msgBox* msgBox = (Struct_140923090_msgBox*)new MsgBox();  // src: GUESS (medium)
-        BSString_Set_0d710((BSStr*)&((MessageBoxData*)msgBox)->bodyText, sQuitAlchemy, 0);
-        BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sYes);
-        BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sNo);
+        MessageBoxData* msgBox = (MessageBoxData*)new MsgBox();  // src: GUESS (medium)
+        BSString_Set_0d710((BSStr*)&msgBox->bodyText, sQuitAlchemy, 0);
+        BSTArray_AppendStringSlot(&(*(long long*)&msgBox->buttonText.data), sYes);
+        BSTArray_AppendStringSlot(&(*(long long*)&msgBox->buttonText.data), sNo);
         QuitCb* quitCb = new QuitCb(MenuPtr(self));  // src: GUESS (medium)
-        BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&((MessageBoxData*)msgBox)->callback), quitCb);
+        BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&msgBox->callback), quitCb);
         msgBox->warningType = 0x19;
         msgBox->menuDepth = 4;
         MessageBoxMenu_QueueMessage((long long)msgBox);

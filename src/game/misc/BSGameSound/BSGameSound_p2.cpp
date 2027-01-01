@@ -2,28 +2,20 @@
 // Layout: types/BSGameSound.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSGameSound.cpp.
 #include "types/BSISoundOutputModel.h"
+#include "types/BSAudioManager.h"
 #include "types/BSISoundCategory.h"
 #include "types/BSGameSound.h"
 #include <windows.h>
 #include <intrin.h>
 #include <math.h>
 
-namespace {
-// Struct_140cd5550_audioManager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd5550_audioManager {
-    unsigned char _pad_0[0x170];
-    float masterVolume;  // 170  src: GUESS (low) (field of BSAudioManager)
-    unsigned char _pad_174[0x4];
-};
-static_assert(sizeof(Struct_140cd5550_audioManager) == 0x178, "Struct_140cd5550_audioManager layout");
-}
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 
 // sub_140cd5550  name: BSGameSound::CalcEffectiveVolumeMillibels  // src: LE_MAP (?CalcEffectiveVolumeMillibels@BSGameSound@@IBEFXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140cd5550: computes a clamped, log10-scaled 16-bit value from object fields with virtual-call gating.
 unsigned short BSGameSound::CalcEffectiveVolumeMillibels() {
     SKD_FN(140cd5550);
-    Struct_140cd5550_audioManager* audioManager;  // src: GUESS (medium)
+    BSAudioManager* audioManager;  // src: GUESS (medium)
     BSISoundCategory* category;  // src: GUESS (medium)
     BSISoundOutputModel* outputModel;  // src: GUESS (medium)
     float scaledVolume;  // src: GUESS (medium)
@@ -36,7 +28,7 @@ unsigned short BSGameSound::CalcEffectiveVolumeMillibels() {
     if ((this->flags >> 10) & 1)
         return 0xD8F0;
 
-    audioManager = (Struct_140cd5550_audioManager*)BSAudioManager_GetSingleton_ca610();
+    audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
     category = this->category;
     scaledVolume = audioManager->masterVolume * this->volume;
     if (category)

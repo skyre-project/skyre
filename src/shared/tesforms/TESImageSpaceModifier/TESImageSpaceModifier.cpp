@@ -157,19 +157,6 @@ struct Struct_1402a78a0_ownerHolder {
 };
 static_assert(sizeof(Struct_1402a78a0_ownerHolder) == 0x38, "Struct_1402a78a0_ownerHolder layout");
 }
-namespace {
-// Struct_1402a78a0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402a78a0_owner {
-    unsigned char _pad_0[0x10];
-    int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-    void* keys;                        // 18  src: GUESS (low) (field of NiColorData)
-    unsigned int capacity;                 // 20  src: GUESS (low)
-    unsigned char keySize;                // 24  src: GUESS (low) (field of NiColorData)
-    unsigned char _pad_25[0x3];
-};
-static_assert(sizeof(Struct_1402a78a0_owner) == 0x28, "Struct_1402a78a0_owner layout");
-}
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void __cdecl NiLinColorKey_ctor(void* p);  // 1402a8ae0
@@ -484,14 +471,14 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
     float ratio = g_Main_OnIdle_float / (this->data).duration;  // src: GUESS (medium)
     if (ratio == 0.0f || ratio == 1.0f)
         return 0;
-    Struct_1402a78a0_owner* owner = (Struct_1402a78a0_owner*)ownerHolder->ref;  // src: GUESS (medium)
+    NiColorData* owner = (NiColorData*)ownerHolder->ref;  // src: GUESS (medium)
     int count;  // src: GUESS (medium)
     unsigned int capacity;  // src: GUESS (medium)
     char* data;  // src: GUESS (medium)
     unsigned char flag;  // src: GUESS (low)
     if (owner) {
-        count = owner->count;
-        capacity = owner->capacity;
+        count = owner->numKeys;
+        capacity = owner->type;
         flag = owner->keySize;
         data = (char*)owner->keys;
     } else {

@@ -83,7 +83,7 @@ struct OwnedController : public ReferenceEffectController {
     void* art;                                // 18  // src: FO4_PDB +0x18 (old: unk18)
     int32_t facingTargetHandle;               // 20  std::int32_t  // src: FO4_PDB +0x20 (old: unk20)
     unsigned char _pad_24[0x4];
-    void* attachRootOverride;                 // 28  // src: FO4_PDB +0x28 (old: unk28)
+    NiAVObject* attachRootOverride;           // 28  // src: FO4_PDB +0x28 (old: unk28)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD OwnedController* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 = delete after destruction) */);       // sub_1402f9030

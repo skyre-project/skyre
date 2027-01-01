@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/GMemoryHeap.h"
+#include "types/NiNode.h"
 #include "types/InputEvent.h"
 #include "types/NiRefObject.h"
 #include "types/DebugText.h"
@@ -358,16 +359,6 @@ struct ByteColor {
     unsigned char r;
     unsigned char a;
 };
-}
-namespace {
-// Struct_141179b20_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141179b20_owner {
-    unsigned char _pad_0[0x20];
-    char* extra;                        // 20  src: GUESS (low) (field of NiNode)
-    unsigned short extraDataSize;               // 28  src: GUESS (low) (field of NiNode)
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_141179b20_owner) == 0x30, "Struct_141179b20_owner layout");
 }
 namespace {
 // Struct_141179b20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -954,13 +945,13 @@ void DebugText::ClearFloatingText(void* self__p, int key /* src: GUESS (low) */)
     if (!self) return;
     Opaque_141179b20_root* root = (Opaque_141179b20_root*)VCall0((char*)self);  // src: GUESS (medium)
     bool rootMatches = Chain((char*)root, NiNode_ms_RTTI);  // src: GUESS (medium)
-    Struct_141179b20_owner* owner = (Struct_141179b20_owner*)(rootMatches ? (char*)self : nullptr);  // src: GUESS (medium)
+    NiNode* owner = (NiNode*)(rootMatches ? (char*)self : nullptr);  // src: GUESS (medium)
     if (!owner) {
         // Fall back to the parent node when self does not match the chain.
         char* parent = self->parent;  // src: GUESS (medium)
         if (!parent) return;
         bool parentMatches = Chain(VCall0(parent), NiNode_ms_RTTI);  // src: GUESS (medium)
-        owner = (Struct_141179b20_owner*)(parentMatches ? parent : nullptr);
+        owner = (NiNode*)(parentMatches ? parent : nullptr);
         if (!owner) return;
     }
     unsigned short idx = 0;  // src: GUESS (medium)

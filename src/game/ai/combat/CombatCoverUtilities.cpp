@@ -1,6 +1,7 @@
 // CombatCoverUtilities: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatCoverUtilities.h
 #include "types/CombatCoverUtilities.h"
+#include "types/BSNavmeshInfo.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <windows.h>
@@ -49,14 +50,6 @@ struct Rel {
         }
     }
 };
-}
-namespace {
-// Struct_1408154e0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408154e0_unk08 {
-    unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408154e0_unk08) == 0x40, "Struct_1408154e0_unk08 layout");
 }
 namespace {
 // Struct_1408154e0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -264,7 +257,7 @@ bool CombatCoverUtilities::CheckCoverLocation(CombatCoverEdge* edge /* src: LE_M
                 } while (idx < cfg->searchDataSize);
             }
 
-            Opaque_1408154e0_ref* ref = (Opaque_1408154e0_ref*)((Struct_1408154e0_unk08*)edge->edgeHandle.navmeshInfo)->unk38;  // src: GUESS (medium)
+            Opaque_1408154e0_ref* ref = (Opaque_1408154e0_ref*)&edge->edgeHandle.navmeshInfo->cell;  // src: GUESS (medium)
             PathObj path1(&firstPoint, (char**)ref);  // src: GUESS (medium)
             if (!path1.check(*(float*)&cfg->searchDataActorRadius)) {
                 status = 11;

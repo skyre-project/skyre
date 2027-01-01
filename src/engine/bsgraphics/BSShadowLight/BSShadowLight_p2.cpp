@@ -104,18 +104,6 @@ static_assert(sizeof(Struct_14155ca00_unk1A0) == 0x178, "Struct_14155ca00_unk1A0
 }
 
 namespace {
-// Struct_14155d110_unk1A8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14155d110_unk1A8 {
-    unsigned char _pad_0[0x12C];
-    char drawDecals;                        // 12C  src: GUESS (low) (field of BSShaderAccumulator)
-    char drawBlendedDecals;                        // 12D  src: GUESS (low) (field of BSShaderAccumulator)
-    unsigned char _pad_12E[0x22];
-    int renderMode;  // 150  src: GUESS (low) (field of BSShaderAccumulator)
-};
-static_assert(sizeof(Struct_14155d110_unk1A8) == 0x154, "Struct_14155d110_unk1A8 layout");
-}
-
-namespace {
 // Struct_14155cea0_cullState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155cea0_cullState {
     unsigned char _pad_0[0xAC];
@@ -174,14 +162,6 @@ struct Struct_14155cea0_sceneNode {
 static_assert(sizeof(Struct_14155cea0_sceneNode) == 0x20, "Struct_14155cea0_sceneNode layout");
 }
 
-namespace {
-// Struct_14155d110_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14155d110_obj {
-    unsigned char _pad_0[0x148];
-    long long activeShadowSceneNode;  // 148  src: GUESS (low) (field of BSShaderAccumulator)
-};
-static_assert(sizeof(Struct_14155d110_obj) == 0x150, "Struct_14155d110_obj layout");
-}
 typedef void (*VFv)(void*);
 typedef void (*VFi)(void*, int);
 extern "C" unsigned DAT_1420d8ff8;
@@ -559,7 +539,7 @@ void BSShadowLight::UpdateShadowSlots() {
     {
         Struct_14155d110_slot* slot = (Struct_14155d110_slot*)&((Struct_14155d110_this_el*)this)[(size_t)i];  // src: GUESS (medium)
         slot->isEnabled = 1;
-        Struct_14155d110_obj* obj = (Struct_14155d110_obj*)slot->accumulator;  // src: GUESS (low)
+        BSShaderAccumulator* obj = (BSShaderAccumulator*)slot->accumulator;  // src: GUESS (low)
         if (!obj) {
             volatile int* created = (volatile int*)MemoryManager::Instance().Allocate(0x180, 0, 0);  // src: GUESS (medium)
             if (created)
@@ -572,12 +552,12 @@ void BSShadowLight::UpdateShadowSlots() {
                 if (prev && _InterlockedExchangeAdd((volatile long*)&prev->_refCount, -1) == 1)
                     prev->DeleteThis();
             }
-            ((Struct_14155d110_unk1A8*)slot->accumulator)->renderMode = 0xE;
-            ((Struct_14155d110_unk1A8*)slot->accumulator)->drawDecals = 0;
-            ((Struct_14155d110_unk1A8*)slot->accumulator)->drawBlendedDecals = 1;
-            obj = (Struct_14155d110_obj*)slot->accumulator;
+            ((BSShaderAccumulator*)slot->accumulator)->renderMode = 0xE;
+            ((BSShaderAccumulator*)slot->accumulator)->drawDecals = 0;
+            ((BSShaderAccumulator*)slot->accumulator)->drawBlendedDecals = 1;
+            obj = (BSShaderAccumulator*)slot->accumulator;
         }
-        obj->activeShadowSceneNode = (*(long long*)&g_pMainShadowSceneNode);
+        obj->activeShadowSceneNode = (ShadowSceneNode *)(*(long long*)&g_pMainShadowSceneNode);
         BSShaderAccumulator* current = (BSShaderAccumulator*)slot->accumulator;  // src: GUESS (medium)
         if (current)
             BSShaderAccumulator_AccumulateSceneGraph(current, *(void**)&((Struct_g_pElem_el*)g_pElem)[(size_t)i].unk08, 0);

@@ -2,6 +2,7 @@
 // Layout: types/BGSLoadGameSubBuffer.h
 #include "mem_context.h"
 #include "types/BGSLoadGameSubBuffer.h"
+#include "types/Actor.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
 #include <stdint.h>
@@ -32,14 +33,6 @@ struct LoadBufObj {
     LoadBufObj() { BGSLoadGameBuffer_ctor(d); }
     ~LoadBufObj() { BGSLoadGameBuffer_dtor((BGSLoadGameBuffer*)d); }
 };
-}
-namespace {
-// Struct_1406381f0_charObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406381f0_charObj {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1406381f0_charObj) == 0x100, "Struct_1406381f0_charObj layout");
 }
 // Opaque_1406381f0_errCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406381f0_errCtx;
@@ -175,9 +168,9 @@ void BGSLoadGameSubBuffer::LoadCharController(TESForm* apForm /* name src: FO4_P
     BGSLoadGameSubBuffer_CreateLoadFormData(self, &lb, apForm);
     TESObjectREFR* loaded = apForm->AsReference2();  // src: GUESS (low) (vtbl 0x160 result)
     if (loaded) {
-        Struct_1406381f0_charObj* charObj = 0;  // src: GUESS (low) (type id 0x3e check)
+        Actor* charObj = 0;  // src: GUESS (low) (type id 0x3e check)
         if (((char*)loaded)[0x1a] == 0x3e)
-            charObj = (Struct_1406381f0_charObj*)loaded;
+            charObj = (Actor*)loaded;
         if (charObj) {
             if (Actor_GetCharController((char*)charObj)) {
                 AIProcess_LoadCharController(charObj->currentProcess, (BGSLoadGameBuffer*)buf.d);

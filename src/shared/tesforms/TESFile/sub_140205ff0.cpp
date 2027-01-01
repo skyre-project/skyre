@@ -7,6 +7,7 @@
 // resulting form sub_1401e5860(key[0])->vfunc 0x160() into *holder (refcount at +0x28, release via the +0x20
 // sub-object's vfunc 1); then, for a form (type 0x3e) with flag bit 11, notifies sub_14077a940 and frees +0xf8.
 #include "types/Actor.h"
+#include "types/TESFileArray.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESForm.h"
 #include "types/TESFile.h"
@@ -24,15 +25,6 @@ struct Struct_140205ff0_nv {
     int unk28;  // 28
 };
 static_assert(sizeof(Struct_140205ff0_nv) == 0x2C, "Struct_140205ff0_nv layout");
-}
-
-namespace {
-// Struct_140205ff0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140205ff0_arr {
-    unsigned char _pad_0[0x8];
-    int fileCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140205ff0_arr) == 0xC, "Struct_140205ff0_arr layout");
 }
 
 namespace {
@@ -106,8 +98,8 @@ extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205f
     pLastLoadedWorld = 0;
     TESForm* form = TESForm_GetFormByNumericID(key[1]);
     if (form) {
-        Struct_140205ff0_arr* arr = (Struct_140205ff0_arr*)*(char**)&form->sourceFiles.array;
-        int n = arr ? arr->fileCount : 0;
+        TESFileArray* arr = form->sourceFiles.array;
+        int n = arr ? ((int)arr->numElements) : 0;
         for (int i = n - 1; i >= 0; --i) {
             if (file)
                 break;

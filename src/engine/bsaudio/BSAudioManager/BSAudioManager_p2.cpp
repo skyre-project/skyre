@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "bs_spin_lock.h"
 #include "types/NiRefObject.h"
+#include "types/SoundMessageStack.h"
 #include "types/Struct_140cca900.h"
 #include "types/BSAudioManagerThread.h"
 #include "types/MemoryManager.h"
@@ -23,15 +24,6 @@ namespace {
 struct Struct_140cd0230_entry {
     void* sound;  // 00  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140cca900_FillFreeMessages_freeMessages: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140cca900_FillFreeMessages_freeMessages {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
-};
-static_assert(sizeof(Struct_140cca900_FillFreeMessages_freeMessages) == 0x5, "Struct_140cca900_FillFreeMessages_freeMessages layout");
 }
 
 namespace {
@@ -250,8 +242,8 @@ __forceinline void FillFreeMessages(BSAudioManager* manager) {
         }
         SoundMessageStack_Push(manager->freeMessages, (void**)&message);
     }
-    ((Struct_140cca900_FillFreeMessages_freeMessages*)manager->freeMessages)->unk04 = 1;  // they belong to the list; src: GUESS (low)
-    ((Struct_140cca900_FillFreeMessages_freeMessages*)manager->processedMessages)->unk04 = 0;
+    manager->freeMessages->canAllocate = 1;  // they belong to the list; src: GUESS (low)
+    manager->processedMessages->canAllocate = 0;
 }
 
 __forceinline BSAudioManagerThread* MakeThread() {

@@ -3,6 +3,8 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BSPathing.cpp.
 #include "mem_context.h"
 #include "types/BSPathing.h"
+#include "types/_nested.h"
+#include "types/BSPathingSolution.h"
 #include "types/BSPathingLocation.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1404f9830.h"
@@ -32,24 +34,6 @@ namespace {
 struct Struct_1411be0f0_arr_el {
     unsigned char virtualNode[0x48];  // 00  src: GUESS (low)
 };
-}
-namespace {
-// Struct_1411be0f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411be0f0_obj {
-    unsigned char _pad_0[0x90];
-    unsigned char currentPathingNodes[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPathingSolution)
-};
-static_assert(sizeof(Struct_1411be0f0_obj) == 0x98, "Struct_1411be0f0_obj layout");
-}
-namespace {
-// Struct_1411be0f0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411be0f0_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411be0f0_arr) == 0x18, "Struct_1411be0f0_arr layout");
 }
 extern "C" float DAT_1420d3d60;
 extern "C" void* vtbl_1417e1408;
@@ -171,14 +155,14 @@ bool BSPathing::MakeSimplePathFromPoints(void* nodes__p, void* splineSlot__p) {
             float dy = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->y - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->y) * scale;  // src: GUESS (medium)
             float dz = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->z - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->z) * scale;  // src: GUESS (medium)
 
-            Struct_1411be0f0_obj* obj = (Struct_1411be0f0_obj*)*splineSlot;  // src: GUESS (medium)
+            BSPathingSolution* obj = (BSPathingSolution*)*splineSlot;  // src: GUESS (medium)
             NodeTemp sourceNode(base + offset);  // src: GUESS (medium)
-            Struct_1411be0f0_arr* arr = (Struct_1411be0f0_arr*)&obj->currentPathingNodes;  // src: GUESS (medium) element array inside spline
+            clib::BSTArray<void>* arr = &obj->currentPathingNodes;  // src: GUESS (medium) element array inside spline
 
             unsigned idx;  // src: GUESS (medium) slot index, ~0 on failure
             {
                 AllocFuncScope af(((char*)arr));  // src: GUESS (medium)
-                idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &af.f, arr->capacity, 0x48u);
+                idx = BSTArrayBase_AddUninitialized(&arr->size, &af.f, arr->capacity, 0x48u);
             }
             if (idx != 0xFFFFFFFFu) {
                 NodeTemp copiedNode(sourceNode.ptr);  // src: GUESS (medium)

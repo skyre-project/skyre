@@ -348,15 +348,6 @@ struct Struct_1401f1d10_self_unk08 {
 };
 static_assert(sizeof(Struct_1401f1d10_self_unk08) == 0x18, "Struct_1401f1d10_self_unk08 layout");
 }
-namespace {
-// Struct_1401f1d10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f1d10_self {
-    unsigned char _pad_0[0x8];
-    Struct_1401f1d10_self_unk08* list;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401f1d10_self) == 0x10, "Struct_1401f1d10_self layout");
-}
-
 // sub_1401f0a90  name: TESSpellList::~TESSpellList  // src: EXE (stores the vtables TESSpellList -> BaseFormComponent into its object in this order (RTTI))
 // TESSpellList ctor: set vptr, call base ctor sub_1401f1440, reset vptr to BaseFormComponent; returns BaseFormComponent vtable.
 void** TESSpellList::Destruct() {
@@ -918,12 +909,12 @@ void TESSpellList::RemoveSpell_1401f1c60(void* item__p, bool ordered /* src: GUE
 // Remove first occurrence of value from pointer array at a1->+8 (order-preserving if flag set, else swap-with-last).
 void TESSpellList::RemoveSpell_1401f1d10(unsigned long long value /* src: GUESS (high) */, bool preserveOrder /* src: GUESS (high) */) {
     SKD_FN(1401f1d10);
-    Struct_1401f1d10_self* self /* src: GUESS (medium) */ = (Struct_1401f1d10_self*)this;
-    Struct_1401f1d10_listAfter* list = (Struct_1401f1d10_listAfter*)self->list;  // src: GUESS (medium)
+    TESSpellList* self /* src: GUESS (medium) */ = this;
+    Struct_1401f1d10_listAfter* list = (Struct_1401f1d10_listAfter*)self->actorEffects;  // src: GUESS (medium)
     if (list) {
         unsigned index = 0;  // src: GUESS (high)
         if (list->index) {
-            Struct_1401f1d10_listAfter* listAfter = (Struct_1401f1d10_listAfter*)self->list;  // src: GUESS (low)
+            Struct_1401f1d10_listAfter* listAfter = (Struct_1401f1d10_listAfter*)self->actorEffects;  // src: GUESS (low)
             do {
                 unsigned long long* entries = (unsigned long long*)list->entries;  // src: GUESS (medium)
                 if (entries[index] == value) {
@@ -931,19 +922,19 @@ void TESSpellList::RemoveSpell_1401f1d10(unsigned long long value /* src: GUESS 
                     if (preserveOrder) {
                         if (index < lastIndex) {
                             do {
-                                unsigned long long* shiftEntries = (unsigned long long*)self->list->unk10;  // src: GUESS (low)
+                                unsigned long long* shiftEntries = (unsigned long long*)((Struct_1401f1d10_self_unk08 *)self->actorEffects)->unk10;  // src: GUESS (low)
                                 shiftEntries[index] = shiftEntries[index + 1];
                                 index = index + 1;
-                                list = (Struct_1401f1d10_listAfter*)self->list;
+                                list = (Struct_1401f1d10_listAfter*)self->actorEffects;
                             } while (index < list->index - 1);
                         }
                     } else {
                         entries[index] = entries[lastIndex];
-                        list = (Struct_1401f1d10_listAfter*)self->list;
+                        list = (Struct_1401f1d10_listAfter*)self->actorEffects;
                     }
                     index = list->index;
                     list->index = index - 1;
-                    listAfter = (Struct_1401f1d10_listAfter*)self->list;
+                    listAfter = (Struct_1401f1d10_listAfter*)self->actorEffects;
                 }
                 index = index + 1;
                 list = listAfter;

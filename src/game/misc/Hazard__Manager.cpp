@@ -52,14 +52,6 @@ struct LockRef {
     }
 };
 }
-namespace {
-// Struct_1407ed3b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ed3b0_self {
-    unsigned char _pad_0[0x4];
-    unsigned char hazardLock[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Hazard__Manager)
-};
-static_assert(sizeof(Struct_1407ed3b0_self) == 0x8, "Struct_1407ed3b0_self layout");
-}
 extern "C" bool TESForm_IsCreated(char* obj /* src: GUESS (medium) */);  // 1401e6010
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* obj /* src: GUESS (medium) */);  // 1402e4ac0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_c8c10(void* h, void* pp);  // 1405c8c10
@@ -157,7 +149,7 @@ void Hazard__Manager::Add(TESObjectREFR* key /* src: GUESS (medium) -- object wh
 void Hazard__Manager::Update(float dt /* src: GUESS (medium) */) {
     SKD_FN(1407ed3b0);
     Struct_1407ed000* self /* src: GUESS (high) */ = (Struct_1407ed000*)this;
-    LockGuard guard((volatile unsigned long*)((Struct_1407ed3b0_self*)self)->hazardLock);
+    LockGuard guard((volatile unsigned long*)((Hazard__Manager*)self)->hazardLock);
     unsigned int entryIdx = 0;  // src: GUESS (medium)
     if (self->handleCount > 0) {
         do {

@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/_A0xd9af04ff__GetStatsNode.h"
+#include "types/BGSPerk.h"
 #include "types/BSTEventSink.h"
 #include "ref_release.h"
 #include "types/MenuControls.h"
@@ -48,14 +49,6 @@ namespace {
 // Struct_StatsMenu_statsNodes_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_StatsMenu_statsNodes_data_el {
     unsigned char unk00[0x8];  // 00
-};
-}
-
-namespace {
-// Struct_14097e710_treeId: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14097e710_treeId {
-    unsigned char _pad_0[0x118];
-    char* perkTree;  // 118  src: GUESS (low) (field of ActorValueInfo)
 };
 }
 
@@ -620,30 +613,6 @@ __forceinline void AddArg(FxResponseArgs2& args, const InlineGFxValue& v) {
 }
 
 }
-namespace {
-// Struct_14097bd30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14097bd30_node {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_14097bd30_node) == 0xC, "Struct_14097bd30_node layout");
-}
-namespace {
-// Struct_14097bd30_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14097bd30_old {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_14097bd30_old) == 0xC, "Struct_14097bd30_old layout");
-}
-namespace {
-// Struct_14097bd30_cam: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14097bd30_cam {
-    unsigned char _pad_0[0x184];
-    unsigned int lodAdjust;  // 184  src: GUESS (low) (field of NiCamera)
-};
-static_assert(sizeof(Struct_14097bd30_cam) == 0x188, "Struct_14097bd30_cam layout");
-}
 extern "C" void NiFrustum_ctor_f89d0(float* frustum, bool ortho);  // 140ef89d0
 extern "C" void NiCamera_SetViewFrustum(char* self, const float* frustum);  // 140eefae0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -748,20 +717,6 @@ struct TagScope {
 namespace {
 // Struct_1409796c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of StatsMenu at the same offsets
-struct Struct_1409796c0_self {
-    unsigned char _pad_0[0x50];
-    void* skillTrees;  // 50
-    unsigned char _pad_58[0x8];
-    unsigned int skillTreeCount;  // 60  src: GUESS (medium)
-    unsigned char _pad_64[0x15C];
-    unsigned int selectedTree;  // 1C0
-    unsigned char _pad_1C4[0xFC];
-    void* statsNodes;  // 2C0
-    unsigned char _pad_2C8[0x8];
-    unsigned int callResult;  // 2D0  src: GUESS (low)
-    unsigned char _pad_2D4[0x4];
-};
-static_assert(sizeof(Struct_1409796c0_self) == 0x2D8, "Struct_1409796c0_self layout");
 }
 extern "C" char DAT_141980348[];
 namespace {
@@ -771,25 +726,14 @@ struct Functor_1409796c0 {
 };
 }
 namespace {
-struct Struct_14097f8b0_entry;
-}
-namespace {
 // Struct_14097f8b0_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14097f8b0_v16 {
     unsigned char _pad_0[0x40];
-    Struct_14097f8b0_entry* unk40;  // 40
+    BGSPerk* unk40;  // 40
 };
 static_assert(sizeof(Struct_14097f8b0_v16) == 0x48, "Struct_14097f8b0_v16 layout");
 }
 struct PlayerCharacter;
-namespace {
-// Struct_14097f8b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14097f8b0_entry {
-    unsigned char _pad_0[0x78];
-    Struct_14097f8b0_entry* nextPerk;  // 78  src: GUESS (low) (field of BGSPerk)
-};
-static_assert(sizeof(Struct_14097f8b0_entry) == 0x80, "Struct_14097f8b0_entry layout");
-}
 extern "C" char TESCondition_IsTrue_a6e20(void* condition /* src: GUESS (low) */, void* ref /* src: GUESS (low) */, void* unused /* src: GUESS (low) */);  // 1404a6e20
 extern "C" char Actor_HasPerk(char* actor /* src: GUESS (low) */, char* perk /* src: GUESS (low) */);  // 14069f920
 // 14069f920
@@ -818,11 +762,6 @@ struct Struct_1409781d0_this_a_eA0 {
     unsigned int unk04;                 // 04
 };
 static_assert(sizeof(Struct_1409781d0_this_a_eA0) == 0x8, "Struct_1409781d0_this_a_eA0 layout");
-// Struct_1409781d0_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_1409781d0_this_a {
-    unsigned char _pad_0[0xA0];
-    Struct_1409781d0_this_a_eA0 glowStates[1];  // A0  src: GUESS (low)
-};
 }
 
 // sub_1409781d0  name: StatsMenu::InterpolateCamera  // src: LE_MAP (?InterpolateCamera@StatsMenu@@QAEXM@Z, matched within its source file (tools: small pool), confidence: medium: score 19.0, gap 11.2)
@@ -863,8 +802,8 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
         }
         if (!treeState && !this->unk31E) {
             long long treeOffset = 2LL * (int)this->selectedTree;  // src: GUESS (medium)
-            ((Struct_1409781d0_this_a*)this)->glowStates[treeOffset].unk04 = appTimer;
-            ((Struct_1409781d0_this_a*)this)->glowStates[treeOffset].unk00 = 1;
+            ((Struct_1409781d0_this_a_eA0*)&this->treeLines[0].state)[treeOffset].unk04 = appTimer;
+            ((Struct_1409781d0_this_a_eA0*)&this->treeLines[0].state)[treeOffset].unk00 = 1;
             UIUtils_PlayMenuSound_920a0(str_UISkillsGlow);
             this->hasReachedTree = 0;
         }
@@ -1143,7 +1082,7 @@ unsigned StatsMenu::GetAvailablePerkCount() {
     } else if (selected < this->skillTrees.size) {
         treeId = *ARRAY_ELEMENT(unsigned, this->skillTrees.data, selected);
     }
-    BGSSkillPerkTreeNode* targetRecord = (BGSSkillPerkTreeNode*)(((Struct_14097e710_treeId*)(((char* (*)(int index))ActorValueList_GetActorValueInfo)(treeId)))->perkTree);  // src: GUESS (medium)
+    BGSSkillPerkTreeNode* targetRecord = (BGSSkillPerkTreeNode*)(((ActorValueInfo*)(((char* (*)(int index))ActorValueList_GetActorValueInfo)(treeId)))->perkTree);  // src: GUESS (medium)
     Tmp scratch;  // src: GUESS (low)
     scratch.value = 0;
     StatsMenu_perk_tree_CountAvailablePerks(targetRecord, scratch.d);
@@ -1220,8 +1159,8 @@ void StatsMenu::SetupCamera() {
     BSFadeNode* sky = this->skydomeNode;  // src: GUESS (medium)
     char* name;  // src: GUESS (low)
     char** key = BSFixedString_ctor_b0f90(&name, "CameraPosition");  // src: GUESS (low)
-    Struct_14097bd30_node* node = (Struct_14097bd30_node*)((VFind)vfn(sky, 0x150))((char*)sky, key);  // src: GUESS (medium)
-    Struct_14097bd30_old* old = (Struct_14097bd30_old*)this->cameraPosition;  // src: GUESS (medium)
+    NiNode* node = (NiNode*)((VFind)vfn(sky, 0x150))((char*)sky, key);  // src: GUESS (medium)
+    NiNode* old = this->cameraPosition;  // src: GUESS (medium)
     if ((char*)old != (char*)node) {
         if (node)
             _InterlockedIncrement((volatile long*)&node->_refCount);
@@ -1375,7 +1314,7 @@ void StatsMenu::SetupCamera() {
             ((VDel)vfn(prev, 8))((char*)prev);
         *(unsigned int*)&this->camera->lodAdjust = 0;
     } else {
-        ((Struct_14097bd30_cam*)cam)->lodAdjust = 0;
+        ((NiCamera*)cam)->lodAdjust = 0.0f;
     }
 }
 
@@ -1549,7 +1488,7 @@ StatsMenu* StatsMenu::Create() {
 // sub_1409796c0: builds a UpdateConstellationAnims functor from self->[0x1c0]/[0x50] state, then invokes it over the self->[0x2c0] pointer array until a callback returns non-1.
 long long StatsMenu::UpdateConstellationAnims() {
     SKD_FN(1409796c0);
-    Struct_1409796c0_self* self = (Struct_1409796c0_self*)this;
+    StatsMenu* self = this;
     Functor_1409796c0 functor;  // src: GUESS (medium)
     unsigned int avIndex = self->selectedTree;  // src: GUESS (medium)
     unsigned int avId = 0xb;  // src: GUESS (medium)
@@ -1562,8 +1501,8 @@ long long StatsMenu::UpdateConstellationAnims() {
         unsigned int altId = 0x9f;  // src: GUESS (low)
         if (avIndex != 1) altId = 0xb;
         avId = altId;
-    } else if (avIndex < self->skillTreeCount) {
-        avId = ((unsigned int*)(self->skillTrees))[avIndex];
+    } else if (avIndex < self->skillTrees.size) {
+        avId = ((unsigned int*)(self->skillTrees.data))[avIndex];
     }
     functor.vt = (void**)UpdateConstellationAnims_vftable;
     if (avId == 0xa4)  // 0xa4 is treated as "no value" by the callee
@@ -1572,9 +1511,9 @@ long long StatsMenu::UpdateConstellationAnims() {
         functor.val = ((ActorValueInfo * (*)(unsigned int)) ActorValueList_GetActorValueInfo)(avId);
 L12: {
     // count of callbacks, then the last callback result
-    long long callResult = self->callResult;  // src: GUESS (medium)
+    long long callResult = self->statsNodes.size;  // src: GUESS (medium)
     if ((unsigned int)callResult) {
-        void** cbIt = (void**)self->statsNodes;  // src: GUESS (medium)
+        void** cbIt = (void**)self->statsNodes.data;  // src: GUESS (medium)
         void** cbEnd = cbIt + (unsigned int)callResult;  // src: GUESS (medium)
         for (; cbIt != cbEnd; ++cbIt) {
             callResult = (*(int (**)(void*, void*))functor.vt)(&functor, *cbIt);
@@ -1616,7 +1555,7 @@ bool StatsMenu::HasUnmetPerkRequirements() {
             unsigned int passCount = 0;  // src: GUESS (medium)
             unsigned int nodeCount = 0;  // src: GUESS (medium)
             if (blk.v16) {
-                Struct_14097f8b0_entry* entry = (blk.v16)->unk40;  // src: GUESS (low)
+                BGSPerk* entry = (blk.v16)->unk40;  // src: GUESS (low)
                 if (entry) {
                     bool stopped = false;  // src: GUESS (medium)
                     do {

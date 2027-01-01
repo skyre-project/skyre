@@ -9,15 +9,6 @@
 struct MemoryManager;
 
 namespace {
-// Struct_1402546b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402546b0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402546b0_self) == 0x10, "Struct_1402546b0_self layout");
-}
-
-namespace {
 // Struct_1402546b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402546b0_node {
     unsigned char _pad_0[0x8];
@@ -43,8 +34,8 @@ extern "C" bool sub_1402546b0(TESRegionGrassObjectList* self, u64 value /* src: 
     unsigned long long* newNode;  // src: GUESS (medium) 16-byte node allocated for a non-empty tail
     if (!value)
         return 0;
-    tail = (Struct_1402546b0_cur*)((Struct_1402546b0_self*)self)->entries;
-    cur = (Struct_1402546b0_cur*)((Struct_1402546b0_self*)self)->entries;
+    tail = (Struct_1402546b0_cur*)&self->item;
+    cur = (Struct_1402546b0_cur*)&self->item;
     if (cur) {
         while (cur->item != value) {
             cur = (Struct_1402546b0_cur*)cur->next;

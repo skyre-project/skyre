@@ -7,14 +7,6 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_1411b1100_cur_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411b1100_cur_h {
-    unsigned char _pad_0[0x18];
-    unsigned char children[0x8];  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1411b1100_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b1100_slot {
     void* child;  // 00  src: GUESS (medium)
@@ -40,7 +32,7 @@ extern "C" PatriciaTreeNode* sub_1411b1100(PatriciaTreeNode* root /* src: GUESS 
         for (;;) {
             u64 bit = bits >> 63;  // src: GUESS (medium)
             bits += bits;
-            Struct_1411b1100_slot* slot = &((Struct_1411b1100_slot*)((Struct_1411b1100_cur_h*)cur)->children)[bit];  // src: GUESS (medium)
+            Struct_1411b1100_slot* slot = &((Struct_1411b1100_slot*)&cur->unk18)[bit];  // src: GUESS (medium)
             PatriciaTreeNode* child = (PatriciaTreeNode*)slot->child;  // src: GUESS (medium)
             if (!child) {
                 slot->child = node;

@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/IPathFollowerState.h"
 
+struct PathIdleData;
 struct PathFollowerStatePlayIdle;
 
 struct PathingStreamSaveGame;  // classhdr: method type
@@ -34,7 +35,7 @@ struct PathFollowerStatePlayIdle : public IPathFollowerState {
 
     // flat union member was: const PathFollowerStatePlayIdle_vtbl* vtbl;   // classhdr: vtable access
 
-    void* idleData;                           // 08  // src: FO4_PDB +0x8 (old: unk08)
+    PathIdleData* idleData;                   // 08  // src: FO4_PDB +0x8 (old: unk08)  // type src: FO4_PDB
     uint32_t state;                           // 10  std::uint32_t  // src: FO4_PDB +0x10 (old: unk10)
     unsigned char _pad_14[0x4];
 

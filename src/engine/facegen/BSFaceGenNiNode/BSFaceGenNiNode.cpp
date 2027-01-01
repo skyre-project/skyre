@@ -35,15 +35,6 @@ struct Struct_Holder_cap_el {
 }
 
 namespace {
-// Struct_140439270_oldAnimData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140439270_oldAnimData {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of BSFaceGenAnimationData)
-};
-static_assert(sizeof(Struct_140439270_oldAnimData) == 0xC, "Struct_140439270_oldAnimData layout");
-}
-
-namespace {
 // Struct_140439270_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140439270_clone {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -303,7 +294,7 @@ BSFaceGenNiNode* BSFaceGenNiNode::CreateClone(void* cloning /* src: GUESS (high)
     }
     if (clone) {
         this->CopyMembers((NiNode*)clone, (NiCloningProcess*)cloning);  // src: GUESS (low)
-        Struct_140439270_oldAnimData* oldAnimData = (Struct_140439270_oldAnimData*)clone->animData;  // src: GUESS (low)
+        BSFaceGenAnimationData* oldAnimData = (BSFaceGenAnimationData*)clone->animData;  // src: GUESS (low)
         BSFaceGenAnimationData* newAnimData = this->animationData;  // src: GUESS (low)
         if ((char*)oldAnimData != (char*)newAnimData) {
             if (newAnimData)

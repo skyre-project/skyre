@@ -107,14 +107,6 @@ struct Struct_14045c070_bucket {
 };
 static_assert(sizeof(Struct_14045c070_bucket) == 0x18, "Struct_14045c070_bucket layout");
 }
-namespace {
-// Struct_14045c650_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14045c650_obj {
-    unsigned char _pad_0[0x34];
-    int unk34;                          // 34
-};
-static_assert(sizeof(Struct_14045c650_obj) == 0x38, "Struct_14045c650_obj layout");
-}
 extern "C" char Actor_CanUseMount(Actor* p);  // 1406acc10
 extern "C" char Actor_InitiateMountPackage(Actor* self, Actor* horse);  // 1406abe40
 #pragma optimize("t", on)
@@ -178,7 +170,7 @@ void BGSProcedureBase::Load(TESFile* apFile /* name src: FO4_PDB */) {
 
     if (apFile->GetCurrentSubRecordType() == 0x324F4650u) {
         PFORObj* obj = new PFORObj();  // src: GUESS (medium)
-        this->flagOverrides = obj;
+        this->flagOverrides = (BGSPackageFlagOverrides*)obj;
 
         PFO2Data tmp = {};  // src: GUESS (medium)
         if (*(uint8_t*)&apFile->isBigEndian && apFile->actualChunkSize < 0x10u) {
@@ -202,7 +194,7 @@ void BGSProcedureBase::Load(TESFile* apFile /* name src: FO4_PDB */) {
         obj->b0 = tmp.b0;
     } else if (apFile->GetCurrentSubRecordType() == 0x524F4650u) {
         PFORObj* obj = new PFORObj();  // src: GUESS (medium)
-        this->flagOverrides = obj;
+        this->flagOverrides = (BGSPackageFlagOverrides*)obj;
 
         PFORData tmp = {};  // src: GUESS (medium)
         if (*(uint8_t*)&apFile->isBigEndian && apFile->actualChunkSize < 0xCu) {
@@ -327,7 +319,7 @@ void BGSProcedureBase::SetFlagOverrides(Opaque_14045c240_newValue* newValue /* s
     SKD_FN(14045c240);
   Opaque_14045c240_oldValue* oldValue = (Opaque_14045c240_oldValue*)this->flagOverrides;  // src: GUESS (medium)
   if (oldValue) operator_delete_sized(oldValue, 0x10);
-  this->flagOverrides = newValue;
+  this->flagOverrides = (BGSPackageFlagOverrides*)newValue;
 }
 
 // sub_14045cc90  name: BGSProcedureBase::~BGSProcedureBase  // src: EXE (stores the vtables BGSProcedureBase -> IProcedure into its object in this order (RTTI))
@@ -405,7 +397,7 @@ char BGSProcedureBase::MountOrDismountHorse(char abMount /* name src: FO4_PDB */
         // flag set: only act when sub_1406acc10 accepts the actor
         if (Actor_CanUseMount(actor))
             return Actor_InitiateMountPackage(actor, 0);
-    } else if ((((Struct_14045c650_obj*)obj)->unk34) <= 1) {
+    } else if ((obj->processLevel) <= 1) {
         return actor->InitiateDismountPackage();
     }
     return 0;

@@ -69,17 +69,6 @@ struct Struct_1401ff100_entry {
 static_assert(sizeof(Struct_1401ff100_entry) == 0x141, "Struct_1401ff100_entry layout");
 }
 namespace {
-// Struct_1401ff100_handlerTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ff100_handlerTable {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1401ff100_handlerTable) == 0x128, "Struct_1401ff100_handlerTable layout");
-}
-namespace {
 // Struct_1401ff100_activeHandler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ff100_activeHandler {
     void* unk00;  // 00
@@ -282,14 +271,14 @@ void BGSDecalManager::AddDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) *
 // sub_1401ff100: pick the active handler for an entry, create a record for it and queue it under a spin lock
 int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, char noRangeCheck /* src: GUESS (low) */) {
     SKD_FN(1401ff100);
-    Struct_1401ff100_handlerTable* handlerTable = (Struct_1401ff100_handlerTable*)((BSTriShape*)data->avObject)->parent;  // src: GUESS (medium)
+    NiNode* handlerTable = ((BSTriShape*)data->avObject)->parent;  // src: GUESS (medium)
     if (!handlerTable) return -1;
     Struct_1401ff100_activeHandler* activeHandler = 0;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (medium)
-    if (handlerTable->childCount) {
+    if (handlerTable->children.freeIdx) {
         do {
             if (activeHandler) break;
-            Struct_1401ff100_entry* entry = (Struct_1401ff100_entry*)((char**)handlerTable->children)[idx];  // src: GUESS (medium)
+            Struct_1401ff100_entry* entry = (Struct_1401ff100_entry*)((char**)handlerTable->children.data)[idx];  // src: GUESS (medium)
             if (entry) {
                 if (((NiObject*)entry)->GetRTTI() == g_BGSDecalManager_InitializeNonSkinnedDecal_data) {
                     activeHandler = (Struct_1401ff100_activeHandler*)entry;
@@ -297,7 +286,7 @@ int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA* data /* src:
                 }
             }
             ++idx;
-        } while (idx < handlerTable->childCount);
+        } while (idx < handlerTable->children.freeIdx);
     }
     char ok = 1;  // src: GUESS (low)
     // range check: skipped when noRangeCheck is set or no handler was picked

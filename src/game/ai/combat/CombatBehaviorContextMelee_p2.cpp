@@ -2,6 +2,7 @@
 // Layout: types/CombatBehaviorContextMelee.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatBehaviorContextMelee.cpp.
 #include "types/CombatBehaviorContextMelee.h"
+#include "types/CombatThreadContext.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include <intrin.h>
@@ -51,18 +52,6 @@ struct Struct_1408b8b40_tlsObj {
 };
 static_assert(sizeof(Struct_1408b8b40_tlsObj) == 0x6A8, "Struct_1408b8b40_tlsObj layout");
 }
-namespace {
-// Struct_1408b8b40_stateObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408b8b40_stateObj {
-    unsigned char _pad_0[0x28];
-    unsigned int handleId;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (low) (field of CombatThreadContext)
-    unsigned char _pad_CC[0x4];
-    void* actor;  // D0  src: GUESS (low) (field of CombatThreadContext)
-};
-static_assert(sizeof(Struct_1408b8b40_stateObj) == 0xD8, "Struct_1408b8b40_stateObj layout");
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" float DAT_14324430c;
 extern "C" float DAT_1417f4248;
@@ -92,7 +81,7 @@ void CombatBehaviorContextMelee::FinishedAttack_b8b40() {
     Struct_1408b8b40_tlsObj* tlsObj = (Struct_1408b8b40_tlsObj*)((char**)tlsBase)[(unsigned long long)g_tls_index];  // src: GUESS (low)
     Struct_1408b8b40_subObj* subObj = tlsObj->currentThread;  // src: GUESS (low)
     Struct_1408b8b40_innerObj* innerObj = subObj->innerObj;  // src: GUESS (low)
-    Struct_1408b8b40_stateObj* stateObj = (Struct_1408b8b40_stateObj*)innerObj->stateObj;  // src: GUESS (low)
+    CombatThreadContext* stateObj = (CombatThreadContext*)innerObj->stateObj;  // src: GUESS (low)
     char* tempRef = 0;  // src: GUESS (medium) (released by RelGuard)
     Actor* target;  // src: GUESS (low) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handleId;  // src: GUESS (low)
@@ -116,7 +105,7 @@ void CombatBehaviorContextMelee::FinishedAttack_b8b40() {
         target = (Actor*)stateObj->actor;
         handleId = 0;
     } else {
-        handleId = stateObj->handleId;
+        handleId = stateObj->actorHandle;
         target = 0;
     }
     handleRec = handleId;

@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/NiCollisionObject.h"
 
+struct NiPoint3;
 struct BSDynamicTriShape;
 struct BSFadeNode;
 struct BSGeometry;
@@ -116,8 +117,8 @@ struct NiCollisionData : public NiCollisionObject {
     NiOBBRoot* obbRoot;                       // 48  (FO4_PDB: NiOBBRoot)  // src: GAMEBRYO_SRC +0x48 (old: unk48)
     uint64_t pfnCollideCallback;              // 50  std::uint64_t  // src: GAMEBRYO_SRC +0x50 (old: unk50)
     uint64_t pvCollideCallbackData;           // 58  std::uint64_t  // src: GAMEBRYO_SRC +0x58 (old: unk58)
-    void* worldVertex;                        // 60  // src: GAMEBRYO_SRC +0x60 (old: unk60)
-    void* worldNormal;                        // 68  // src: GAMEBRYO_SRC +0x68 (old: unk68)
+    NiPoint3* worldVertex;                    // 60  // src: GAMEBRYO_SRC +0x60 (old: unk60)  // type src: FO4_PDB
+    NiPoint3* worldNormal;                    // 68  // src: GAMEBRYO_SRC +0x68 (old: unk68)  // type src: FO4_PDB
     uint16_t worldVerticesNeedUpdate;         // 70  std::uint16_t  // src: GAMEBRYO_SRC +0x70 (old: unk70)
     int16_t numVertices;                      // 72  std::int16_t  // src: GAMEBRYO_SRC +0x72 (old: unk72)
     unsigned char _pad_74[0x2];

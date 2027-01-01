@@ -3,6 +3,7 @@
 // `this` to such a method). Methods of BaseExtraList's class files keep their address tags and SKD_FN markers.
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "types/BGSLoadFormBuffer.h"
 #include "types/BSCurrent__ActionArray.h"
 #include "types/MemoryManager.h"
 #include "types/ExtraPresenceBits.h"
@@ -46,15 +47,6 @@ struct Struct_140173db0_found {
     void* extraData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140173db0_found) == 0x18, "Struct_140173db0_found layout");
-}
-
-namespace {
-// Struct_140179a70_settings: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140179a70_settings {
-    unsigned char _pad_0[0x44];
-    int oldChangeFlags;  // 44  src: GUESS (low) (field of BGSLoadFormBuffer)
-};
-static_assert(sizeof(Struct_140179a70_settings) == 0x48, "Struct_140179a70_settings layout");
 }
 
 namespace {
@@ -372,7 +364,7 @@ void ExtraDataList::RevertUnsavedExtra(long long settings /* src: GUESS (low) */
     ((BaseExtraList*)this)->RemoveExtraByType(0x41);
     ((BaseExtraList*)this)->RemoveExtraByType(0x3C);
     ((BaseExtraList*)this)->RemoveExtraByType(0x40);
-    if (((Struct_140179a70_settings*)settings)->oldChangeFlags < 0)
+    if (((int)((BGSLoadFormBuffer*)settings)->oldChangeFlags) < 0)
         ((BaseExtraList*)this)->RemoveExtraByType(0x12);
 }
 // sub_14017ee40  name: ExtraDataList::GetCount  // src: GUESS (confidence: medium) (takes a read lock at self+0x18, walks the next-linked list counting nodes, returns the count)

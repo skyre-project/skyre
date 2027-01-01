@@ -10,16 +10,6 @@
 #include <new>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140862ad0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140862ad0_obj {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140862ad0_obj) == 0x30, "Struct_140862ad0_obj layout");
-}
-
 // Opaque_140861d50_ownedObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140861d50_ownedObj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
@@ -89,15 +79,15 @@ int CombatTargetSelectorFixed::ResolveAndValidateTarget() {
     SKD_FN(140862ad0);
     TESObjectREFR* smartPtr = 0;  // src: GUESS (medium) out-param filled by GetSmartPointer
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->target, &smartPtr);
-    Struct_140862ad0_obj* obj = (Struct_140862ad0_obj*)smartPtr;  // src: GUESS (medium) resolved smart-pointer target
+    TESObjectREFR* obj = smartPtr;  // src: GUESS (medium) resolved smart-pointer target
     char status = CombatGroup_CheckTargetValid(*(void**)this->combatController, obj);  // src: GUESS (medium) validation result, reused as refcount low byte
     if (!status)
         this->flags |= 2u;  // validation failed: flag the selector
     if (obj) {
-        long refCount = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (medium) intrusive refcount release
+        long refCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1;  // src: GUESS (medium) intrusive refcount release
         status = refCount;
         if ((refCount & 0x3FF) == 0)
-            status = ((char (*)(void*))(*(const NiRefObject_vtbl**)&obj->handleRefObject)->DeleteThis)(&obj->handleRefObject);
+            status = ((char (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis)((char **)&static_cast<BSHandleRefObject&>(*obj));
     }
     return status;  // src: GUESS (low)
 }

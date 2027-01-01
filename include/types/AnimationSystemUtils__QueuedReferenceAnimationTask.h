@@ -14,6 +14,7 @@
 #include "skd.h"
 #include "types/IAnimationGraphManagerLoadingTask.h"
 
+struct TESObjectREFR;
 struct QueuedFile;
 struct AnimationSystemUtils__QueuedReferenceAnimationTask;
 
@@ -49,7 +50,7 @@ struct AnimationSystemUtils__QueuedReferenceAnimationTask : public IAnimationGra
 
     // flat union member was: const AnimationSystemUtils__QueuedReferenceAnimationTask_vtbl* vtbl; // classhdr: vtable access
 
-    void* refrAnimToLoad;                     // 2D0  // src: FO4_PDB +0x2D0 (old: unk2D0)
+    TESObjectREFR* refrAnimToLoad;            // 2D0  // src: FO4_PDB +0x2D0 (old: unk2D0)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD AnimationSystemUtils__QueuedReferenceAnimationTask* QueuedReferenceAnimationTask(void** objRef /* src: GUESS (medium) */, long long initArg /* src: GUESS (low) */, unsigned int initFlags /* src: GUESS (low) */); // sub_1405465a0

@@ -1,6 +1,8 @@
 // PathBuilderFlee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathBuilderFlee.h
 #include "types/PathBuilderFlee.h"
+#include "types/_nested.h"
+#include "types/BSNavmesh.h"
 #include "types/Struct_141204a20.h"
 #include "types/BSPathingLocation.h"
 #include "types/BSPathingSolution.h"
@@ -35,24 +37,6 @@ struct Struct_1404fa350_outPath {
     unsigned char _pad_98[0x8];
     unsigned int nodeCount;  // A0  src: GUESS (medium)
 };
-}
-namespace {
-// Struct_1404fa350_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404fa350_unk28_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_1404fa350_unk28_el) == 0x10, "Struct_1404fa350_unk28_el layout");
-}
-namespace {
-// Struct_1404fa350_mesh: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmesh, field names from there)
-struct Struct_1404fa350_mesh {
-    unsigned char _pad_0[0x10];
-    void* vertices;  // 10
-    unsigned char _pad_18[0x10];
-    Struct_1404fa350_unk28_el* triangles;  // 28
-};
-static_assert(sizeof(Struct_1404fa350_mesh) == 0x30, "Struct_1404fa350_mesh layout");
 }
 namespace {
 // Struct_1404fa350_p1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -207,7 +191,7 @@ struct NavStartInfo {
 };
 
 struct Arr1Elem {  // 0x20-byte path-search node: navmesh, triangle index
-    Struct_1404fa350_mesh* mesh;
+    BSNavmesh* mesh;
     uint16_t tri;  // +8 (retail reads word [elem+8]; this was pad[4] = +0x10 -> garbage triangle, OOB read)
     uint16_t pad[3];
     uint8_t rest[16];
@@ -335,23 +319,23 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
     bool res = false;
     if (NavMeshSearchFlee_BuildNodePath(searchScope.buf, req, &startInfo, &arr1, &arr2)) {
         Arr1Elem* lastElem = &((Arr1Elem*)arr1.data)[(arr1.size - 1)];
-        Struct_1404fa350_mesh* mesh = lastElem->mesh;
-        uint16_t* triPtr = (uint16_t*)(mesh->triangles)[lastElem->tri].unk00;
+        BSNavmesh* mesh = lastElem->mesh;
+        uint16_t* triPtr = (uint16_t*)(((clib::BSNavmeshTriangle *)mesh->triangles.data))[lastElem->tri].vertices;
 
-        float* verts0 = (float*)mesh->vertices;
+        float* verts0 = (float*)mesh->vertices.data;
         uint32_t cornerA = triPtr[0] * 3;
         float endPos[3];
         endPos[0] = verts0[cornerA];
         endPos[1] = verts0[cornerA + 1];
         endPos[2] = verts0[cornerA + 2];
 
-        float* verts1 = (float*)mesh->vertices;
+        float* verts1 = (float*)mesh->vertices.data;
         uint32_t cornerB = triPtr[1] * 3;
         endPos[0] += verts1[cornerB];
         endPos[1] += verts1[cornerB + 1];
         endPos[2] += verts1[cornerB + 2];
 
-        float* verts2 = (float*)mesh->vertices;
+        float* verts2 = (float*)mesh->vertices.data;
         uint32_t cornerC = triPtr[2] * 3;
         endPos[0] += verts2[cornerC];
         endPos[1] += verts2[cornerC + 1];
@@ -458,8 +442,8 @@ bool PathBuilderFlee::BuildFleePathNoNavMesh(void** req /* src: GUESS (low) */, 
         float vx = startPoint->x - tmp.x;  // src: GUESS (low)
         float lenSq = (vx * vx + dy * dy) + dz * dz;  // src: GUESS (medium)
         float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
-        if (len > (*(float*)&kFloat_1em6_copy2)) {
-            float inv = (*(float*)&kFloat_1_copy10) / len;  // src: GUESS (low)
+        if (len > (*&kFloat_1em6_copy2)) {
+            float inv = (*&kFloat_1_copy10) / len;  // src: GUESS (low)
             dx = inv * vx;
             dy = dy * inv;
             dz = dz * inv;

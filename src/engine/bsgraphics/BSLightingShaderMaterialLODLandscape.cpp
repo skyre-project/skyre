@@ -10,16 +10,6 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_141527ae0_base: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_141527ae0_base {
-    unsigned char _pad_0[0xA0];
-    unsigned char parentDiffuseTexture[0x8];           // A0  src: GUESS (medium)
-    unsigned char parentNormalTexture[0x8];           // A8  src: GUESS (medium)
-    unsigned char landscapeNoiseTexture[0x8];           // B0  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_141527ca0_apSource: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_141527ca0_apSource {
     unsigned char _pad_0[0xA0];
@@ -100,12 +90,12 @@ void BSLightingShaderMaterialLODLandscape::Destruct() {
     BSLightingShaderMaterialBase* base = self;  // src: GUESS (medium)
     // vtable is replaced with the LODLandscape vtable before the members are released
     *(void**)base = BSLightingShaderMaterialLODLandscape_vftable;
-    relref_null((char*)&((Struct_141527ae0_base*)base)->parentDiffuseTexture[0]);
-    relref_null((char*)&((Struct_141527ae0_base*)base)->parentNormalTexture[0]);
-    relref_null((char*)&((Struct_141527ae0_base*)base)->landscapeNoiseTexture[0]);
-    relref((char*)&((Struct_141527ae0_base*)base)->landscapeNoiseTexture[0]);
-    relref((char*)&((Struct_141527ae0_base*)base)->parentNormalTexture[0]);
-    relref((char*)&((Struct_141527ae0_base*)base)->parentDiffuseTexture[0]);
+    relref_null((char*)&((unsigned char*)&((BSLightingShaderMaterialLODLandscape*)base)->parentDiffuseTexture)[0]);
+    relref_null((char*)&((unsigned char*)&((BSLightingShaderMaterialLODLandscape*)base)->parentNormalTexture)[0]);
+    relref_null((char*)&((BSLightingShaderMaterialLODLandscape*)base)->landscapeNoiseTexture[0]);
+    relref((char*)&((BSLightingShaderMaterialLODLandscape*)base)->landscapeNoiseTexture[0]);
+    relref((char*)&((unsigned char*)&((BSLightingShaderMaterialLODLandscape*)base)->parentNormalTexture)[0]);
+    relref((char*)&((unsigned char*)&((BSLightingShaderMaterialLODLandscape*)base)->parentDiffuseTexture)[0]);
     base->Destruct();
 }
 

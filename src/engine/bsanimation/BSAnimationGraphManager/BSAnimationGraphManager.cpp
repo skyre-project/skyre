@@ -5,6 +5,7 @@
 #include "polymorphic_object.h"
 #include "placeholder_slots.h"
 #include "types/IAnimationStreamRead.h"
+#include "types/BShkbHkxDB__ProjectDBData.h"
 #include "types/BSTAnimationGraphDataChannel.h"
 #include "types/BSAnimationGraphChannel.h"
 #include "types/Struct_140bc0e70.h"
@@ -56,24 +57,6 @@ struct Struct_140bc2df0_subMgrSlot_el {
 }
 
 namespace {
-// Struct_14054baf0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14054baf0_entry {
-    unsigned char _pad_0[0xC0];
-    unsigned char characterInstance[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
-};
-static_assert(sizeof(Struct_14054baf0_entry) == 0xC8, "Struct_14054baf0_entry layout");
-}
-
-namespace {
-// Struct_140550ec0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140550ec0_node {
-    unsigned char _pad_0[0x100];
-    unsigned char syncAnimEvents[0x8];  // 100  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbHkxDB__ProjectDBData)
-};
-static_assert(sizeof(Struct_140550ec0_node) == 0x108, "Struct_140550ec0_node layout");
-}
-
-namespace {
 // Struct_140bc0fc0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc0fc0_elem {
     char* unk00;                        // 00
@@ -112,15 +95,6 @@ struct Struct_140547a50_elem {
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140547a50_elem) == 0x20, "Struct_140547a50_elem layout");
-}
-
-namespace {
-// Struct_140547a50_outArr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140547a50_outArr {
-    unsigned char _pad_0[0x18];
-    unsigned int entryCount;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140547a50_outArr) == 0x1C, "Struct_140547a50_outArr layout");
 }
 
 namespace {
@@ -203,17 +177,6 @@ static_assert(sizeof(Struct_140bc0e70_entry) == 0x10, "Struct_140bc0e70_entry la
 }
 
 namespace {
-// Struct_140bc3190_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bc3190_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int arrCount;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bc3190_arr) == 0x14, "Struct_140bc3190_arr layout");
-}
-
-namespace {
 // Struct_14054bcd0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054bcd0_slot {
     void* graph;  // 00  src: GUESS (medium)
@@ -244,15 +207,6 @@ struct Opaque_140bc1d80_otherLock;
 // Opaque_140bc22d0_cur: an object the code only passes on; src: SHAPE (class not known)
 
 // Opaque_140bc2740_cur: an object the code only passes on; src: SHAPE (class not known)
-
-namespace {
-// Struct_14054baf0_guardOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14054baf0_guardOwner {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14054baf0_guardOwner) == 0x8, "Struct_14054baf0_guardOwner layout");
-}
 
 namespace {
 // Struct_14054bcd0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -808,15 +762,6 @@ struct ScrapAllocFunctor : IAllocatorFunctor {
 };
 
 }
-namespace {
-// Struct_140bc0bf0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bc0bf0_self {
-    unsigned char _pad_0[0x10];
-    unsigned char boundChannels[0x90];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAnimationGraphManager)
-    unsigned char updateLock[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAnimationGraphManager)
-};
-static_assert(sizeof(Struct_140bc0bf0_self) == 0xA8, "Struct_140bc0bf0_self layout");
-}
 // Opaque_140bc0bf0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bc0bf0_key;
 namespace {
@@ -874,14 +819,6 @@ struct Struct_140bc2df0_a3 {
 };
 static_assert(sizeof(Struct_140bc2df0_a3) == 0x18, "Struct_140bc2df0_a3 layout");
 }
-namespace {
-// Struct_140bc2df0_innerGuardPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bc2df0_innerGuardPtr {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bc2df0_innerGuardPtr) == 0x8, "Struct_140bc2df0_innerGuardPtr layout");
-}
 extern "C" void BSTArray_Remove_c40b0(void* self, unsigned int idx, unsigned int flag);  // 140bc40b0
 extern "C" void sub_140bc3410(void* obj, void* a3, void* out);
 
@@ -922,7 +859,7 @@ char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low)
                         Functor g;  // src: GUESS (medium) functor for the append reserve call
                         g.vt = vtbl_1417efb40;
                         g.owner = outArr;
-                        unsigned slot = BSTArrayBase_AddUninitialized(&((Struct_140547a50_outArr*)outArr)->entryCount, &g, (*(int32_t*)&outArr->capacity), 0x20);  // src: GUESS (medium) index of appended slot
+                        unsigned slot = BSTArrayBase_AddUninitialized(&outArr->size, &g, (*(int32_t*)&outArr->capacity), 0x20);  // src: GUESS (medium) index of appended slot
                         g.vt = vtbl_1417e1408;
                         if (slot != 0xFFFFFFFFu) {
                             Struct_140547a50_dst* dst = &((Struct_140547a50_dst*)outArr->data)[slot];  // src: GUESS (medium) destination record
@@ -1045,7 +982,7 @@ int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medi
             if (entrySlot->graph) {
                 result = (Struct_14054baf0_result*)BShkbAnimationGraph_GetClassID(entrySlot->graph);
                 if (result->key == *(unsigned long long*)BShkbAnimationGraph_GraphTypeName) {
-                    Struct_14054baf0_entry* entry = (Struct_14054baf0_entry*)entrySlot->graph;  // src: GUESS (medium) matching entry object
+                    BShkbAnimationGraph* entry = (BShkbAnimationGraph*)entrySlot->graph;  // src: GUESS (medium) matching entry object
                     Struct_14054baf0_owner* owner = (Struct_14054baf0_owner*)*ownerSlot;  // src: GUESS (medium) table owner
                     unsigned val[2];  // src: GUESS (medium) one 8-byte record at rsp+0x28
                     val[0] = 0;
@@ -1079,7 +1016,7 @@ int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medi
             ++index;
         } while (index < this->graphs.size);
     }
-    Struct_14054baf0_guardOwner* guardOwner = (Struct_14054baf0_guardOwner*)guard[0];  // src: GUESS (medium) lock owner record
+    clib::BSSpinLock* guardOwner = (clib::BSSpinLock*)guard[0];  // src: GUESS (medium) lock owner record
     if (guardOwner && (_mm_lfence(), result = (Struct_14054baf0_result*)GetCurrentThreadId(), guardOwner->owningThread == (unsigned)(unsigned long long)result)) {
         if (guardOwner->lockCount == 1) {
             guardOwner->owningThread = 0;
@@ -1238,7 +1175,7 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
             if (*entryKey == (*(long long*)&BShkbAnimationGraph_GraphTypeName)) {
                 result = (long long)*slot;
                 Struct_140550ec0_outObj* outObj = (Struct_140550ec0_outObj*)*outKey;  // src: GUESS (medium)
-                Struct_140550ec0_node* node = (Struct_140550ec0_node*)*(char**)&((BShkbAnimationGraph*)(*slot))->projectDBData;  // src: GUESS (medium)
+                BShkbHkxDB__ProjectDBData* node = ((BShkbAnimationGraph*)(*slot))->projectDBData;  // src: GUESS (medium)
                 Struct_140550ec0_table* table = (Struct_140550ec0_table*)&node->syncAnimEvents;  // src: GUESS (medium)
                 if (!node)
                     table = 0;
@@ -1741,7 +1678,7 @@ unsigned char BSAnimationGraphManager::Load(AnimationStreamLoadGame* visitor /* 
 // sub_140bc15e0: forwards (a1, a2) to sub_140bc1600 and returns 0.
 BSEventNotifyControl BSAnimationGraphManager::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (low) */) {
     SKD_FN(140bc15e0);
-    BSAnimationGraphManager_SendEventToSubManagers((BSAnimationGraphManager*)this, (unsigned long long*)event);
+    BSAnimationGraphManager_SendEventToSubManagers(this, (unsigned long long*)event);
     return BSEventNotifyControl::kContinue;
 }
 
@@ -1978,9 +1915,9 @@ void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS 
         do {
             RefItem* srcItem = ((RefItem**)srcList->channels)[(size_t)srcIdx];  // src: GUESS (medium)
             if (srcItem) {
-                Struct_140bc3190_arr* arr = (Struct_140bc3190_arr*)&this->boundChannels;  // src: GUESS (medium)
+                clib::BSTArray<BSAnimationGraphChannel *>* arr = &this->boundChannels;  // src: GUESS (medium)
                 unsigned int matchIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-                unsigned int arrCount = arr->arrCount;  // src: GUESS (medium)
+                unsigned int arrCount = arr->size;  // src: GUESS (medium)
                 unsigned int scanIdx = 0;  // src: GUESS (medium)
                 if (arrCount != 0) {
                     size_t byteOff = 0;  // src: GUESS (medium)
@@ -2016,7 +1953,7 @@ void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS 
                             BSTArray_ReleaseRange((char*)&this->bumpedChannels, mapIdx, 1);
                             {
                                 HeapAllocFunctor func1(arr);
-                                unsigned int newIdx1 = BSTArrayBase_AddUninitialized(&arr->arrCount, &func1, arr->capacity, 8);  // src: GUESS (medium)
+                                unsigned int newIdx1 = BSTArrayBase_AddUninitialized(&arr->size, &func1, arr->capacity, 8);  // src: GUESS (medium)
                                 if (newIdx1 != 0xFFFFFFFF) {
                                     *(RefItem**)(*(char**)arr + (size_t)newIdx1 * 8) = moved;
                                     if (moved)
@@ -2047,8 +1984,8 @@ bool BSAnimationGraphManager::IsChannelRegistered(void* key__p) {
     BSAnimationGraphManager* self /* src: GUESS (medium) */ = this;
     Opaque_140bc0bf0_key* key /* src: GUESS (low) */ = (Opaque_140bc0bf0_key*)key__p;
     Struct_140bc0bf0_lockOwner* lockOwner;  // src: GUESS (medium) // written by BSAutoLock, holds the owner record
-    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockOwner, ((Struct_140bc0bf0_self*)self)->updateLock);
-    int lookupResult = FindAnimationGraphChannel(((Struct_140bc0bf0_self*)self)->boundChannels, key, 0, g_BSAnimationGraphManager_IsChannelRegistered_data);  // src: GUESS (low)
+    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockOwner, (unsigned char*)&self->updateLock);
+    int lookupResult = FindAnimationGraphChannel(&self->boundChannels, key, 0, g_BSAnimationGraphManager_IsChannelRegistered_data);  // src: GUESS (low)
     Struct_140bc0bf0_lockOwner* ownerRecord = lockOwner;  // src: GUESS (medium)
     bool found = lookupResult != -1;  // src: GUESS (medium)
     if (ownerRecord) {
@@ -2107,8 +2044,8 @@ bool BSAnimationGraphManager::RevertManager() {
 unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned long long* managerRef /* src: GUESS (medium) */, void* a3__p) {
     SKD_FN(140bc2df0);
     Struct_140bc2df0_a3* source = (Struct_140bc2df0_a3*)a3__p;
-    Struct_140bc2df0_innerGuardPtr* outerGuard;  // src: GUESS (medium)
-    Struct_140bc2df0_innerGuardPtr* innerGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* outerGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* innerGuard;  // src: GUESS (medium)
     char* subMgrSlot;  // src: GUESS (low)
     unsigned int matchIdx;  // src: GUESS (medium)
     unsigned int subMgrCount;  // src: GUESS (high)
@@ -2121,8 +2058,8 @@ unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned lo
     void** end;
     u64 remaining;
     Struct_140bc2df0_v17* element;
-    Struct_140bc2df0_innerGuardPtr* innerGuardPtr;  // src: GUESS (low)
-    Struct_140bc2df0_innerGuardPtr* outerGuardPtr;  // src: GUESS (low)
+    clib::BSSpinLock* innerGuardPtr;  // src: GUESS (low)
+    clib::BSSpinLock* outerGuardPtr;  // src: GUESS (low)
     void* allocator[2];
     // splitlocal_fix: retail stack record rsp+0x38..0x4c {scrapBuf +0x0, v23 +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v22[0x8 + 0x20];

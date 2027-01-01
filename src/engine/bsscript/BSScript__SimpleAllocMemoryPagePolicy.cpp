@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/BSScript__SimpleAllocMemoryPagePolicy.h"
 #include <stdint.h>
 #include <windows.h>
@@ -12,15 +13,6 @@
 
 // Opaque_1414a3d60_lockHolder: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414a3d60_lockHolder;
-
-namespace {
-// Struct_1414a3c20_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414a3c20_lockOwner {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414a3c20_lockOwner) == 0x8, "Struct_1414a3c20_lockOwner layout");
-}
 
 extern "C" char vtbl_141b257d0[];
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
@@ -87,8 +79,8 @@ unsigned int BSScript__SimpleAllocMemoryPagePolicy::Allocate(unsigned int reques
     AutoMemContext tag(MC_VM_SYSTEM);
     unsigned int result = 0;  // src: GUESS (medium)
     unsigned int size, maxMem, curMem, overage;  // src: GUESS (medium)
-    Struct_1414a3c20_lockOwner* lockOwner;  // src: GUESS (medium)
-    Struct_1414a3c20_lockOwner* lockRecord;  // src: GUESS (medium)
+    clib::BSSpinLock* lockOwner;  // src: GUESS (medium)
+    clib::BSSpinLock* lockRecord;  // src: GUESS (medium)
 
     this->DisposePage(buffer);
     BSAutoLock_BSSpinLock_ctor(&lockOwner, &this->dataLock);

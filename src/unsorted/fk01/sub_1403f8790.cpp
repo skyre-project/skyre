@@ -3,6 +3,7 @@
 #include "shared_names.h"
 #include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
+#include "types/_nested.h"
 #include "types/bhkRigidBody.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
@@ -24,15 +25,6 @@
 #include "static_fixed_name.h"
 
 namespace {
-// Struct_1403f8790_ext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f8790_ext {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403f8790_ext) == 0x18, "Struct_1403f8790_ext layout");
-}
-
-namespace {
 // Struct_1403f8790_hk3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f8790_hk3 {
     unsigned char _pad_0[0x20];
@@ -48,15 +40,6 @@ struct Struct_1403f8790_hk3Coll {
     unsigned int filterInfo;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f8790_hk3Coll) == 0x30, "Struct_1403f8790_hk3Coll layout");
-}
-
-namespace {
-// Struct_1403f8790_newRb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f8790_newRb {
-    unsigned char _pad_0[0x28];
-    unsigned char constraints[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkRigidBody)
-};
-static_assert(sizeof(Struct_1403f8790_newRb) == 0x30, "Struct_1403f8790_newRb layout");
 }
 
 namespace {
@@ -353,16 +336,16 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
             cinfo.collisionFilterInfo = (filterInfo & 0xFFFFFF80u) | 0x21u;
             cinfo.shape = (hkpShape*)sphere->referencedObject;
 
-            Struct_1403f8790_newRb* newRb = (Struct_1403f8790_newRb*)MemoryManager_Allocate_0b9f0(0x40);
+            bhkRigidBody* newRb = (bhkRigidBody*)MemoryManager_Allocate_0b9f0(0x40);
             if (newRb) {
                 bhkWorldObject_ctor((void**)newRb);
                 ((void**)newRb)[0] = vtbl_141827120;
                 ++g_TESObjectREFR_BuildAcousticSpaceRigidBody_count;
                 ((void**)newRb)[0] = vtbl_141828198;
-                Struct_1403f8790_ext* ext = (Struct_1403f8790_ext*)&newRb->constraints;
+                clib::BSTArray<void *>* ext = &newRb->constraints;
                 BSTArrayHeapAllocator_ctor((char*)ext);
-                BSTArrayBase_ctor((char*)&ext->unk10);
-                ((bhkRigidBody*)newRb)->bhkRigidBody::Init((char*)&cinfo);
+                BSTArrayBase_ctor((char*)&ext->size);
+                newRb->bhkRigidBody::Init((char*)&cinfo);
                 ++bhkRigidBody_iCount;
             } else {
                 newRb = nullptr;

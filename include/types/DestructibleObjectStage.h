@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct TESModelTextureSwap;
 struct DestructibleObjectStage {
     __declspec(noinline) void CreateReplacementModel();           // sub_1401d2410
     SKD_METHOD void Copy(void* apCopy__p);              // sub_1401d2480
@@ -21,6 +22,6 @@ struct DestructibleObjectStage {
     uint64_t debris;                         // 10  // src: FO4_PDB (confidence: high) DestructibleObjectStage::pDebris (sixth value in Copy in both games, pointer sized)
     uint32_t debrisCount;                    // 18  // src: FO4_PDB (confidence: high) DestructibleObjectStage::iDebrisCount (seventh value in Copy in both games, before the replacement model)
     unsigned char _pad_1C[0x4];
-    void* replacementModel;                  // 20  // src: FO4_PDB (confidence: medium) (DestructibleObjectStage::pReplacementModel)
+    TESModelTextureSwap* replacementModel;   // 20  // src: FO4_PDB (confidence: medium) (DestructibleObjectStage::pReplacementModel)  // type src: COMMONLIB
 };
 static_assert(offsetof(DestructibleObjectStage, replacementModel) == 0x20, "DestructibleObjectStage layout");

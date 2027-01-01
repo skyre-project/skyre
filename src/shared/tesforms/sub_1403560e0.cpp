@@ -1,6 +1,7 @@
 // name: Say_Execute  // src: EXE (script command table entry 14207fa80 "Say": its execute function)
 // sub_1403560e0: Script command handler for equipping/adding items to an Actor or TESObjectREFR
 #include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
 #include "types/AIProcess.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/DialogueItem.h"
@@ -14,15 +15,6 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1403560e0_subObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403560e0_subObj {
-    unsigned char _pad_0[0x3C];
-    unsigned short infoFlags;  // 3C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403560e0_subObj) == 0x3E, "Struct_1403560e0_subObj layout");
-}
 
 namespace {
 // Struct_1403560e0_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -202,8 +194,8 @@ extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         if (entry) {
             target->SetSayToTopicInfo(entry);
             if (!slot) {
-                Struct_1403560e0_subObj* subObj = (Struct_1403560e0_subObj*)(*(long long*)&entry->info);
-                if (subObj && ((subObj->infoFlags >> 13) & 1)) {
+                TESTopicInfo* subObj = entry->info;
+                if (subObj && ((subObj->data.flags >> 13) & 1)) {
                     slot = (TESForm*)BSTHashMap_Find_f2930((long long)subObj);
                 }
             }
@@ -257,8 +249,8 @@ extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         long long res = 0;  // src: GUESS (low) sub-object result
         if (entry) {
             target->SetSayToTopicInfo(entry);
-            Struct_1403560e0_subObj* subObj = (Struct_1403560e0_subObj*)(*(long long*)&entry->info);
-            if (subObj && ((subObj->infoFlags >> 13) & 1)) {
+            TESTopicInfo* subObj = entry->info;
+            if (subObj && ((subObj->data.flags >> 13) & 1)) {
                 res = BSTHashMap_Find_f2930((long long)subObj);
             }
         }

@@ -222,14 +222,6 @@ struct ScrapArray {
 };
 }
 extern "C" void BSPathingNode_dtor(void*) throw(...);
-namespace {
-// Struct_1411de8a0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411de8a0_self {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411de8a0_self) == 0x18, "Struct_1411de8a0_self layout");
-}
 extern "C" void ReleaseRefCounted_cca40(void* p);
 
 // sub_1401c64b0  name: BSTArray::~BSTArray  // src: GUESS (confidence: high) (sets the size to 0 and frees the block; TESDataHandler's constructor and destructor call it for the 0x8a form arrays)
@@ -720,7 +712,7 @@ if (self->data) {
   BSTArrayHeapAllocator_Deallocate(self);
   self->size = 0;
 }
-((fn1)&BSTArrayBase_dtor_e0ca0)(((Struct_1411de8a0_self*)self)->count);
+((fn1)&BSTArrayBase_dtor_e0ca0)((unsigned char*)&self->size);
 ((fn1)&BSTArrayHeapAllocator_dtor)(self);
 }
 

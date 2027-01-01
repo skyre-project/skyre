@@ -10,6 +10,8 @@
 #include "types/_nested.h"
 
 
+struct TESObjectREFR;
+struct Actor;
 struct CombatThreadContext {
     void* combatGroup;                        // 00  // src: GUESS (confidence: medium) (passed to CombatGroup_FindTargetNearLocation when fleeing through a door)
     void* combatState;                        // 08  // src: GUESS (confidence: high) (returned by CombatBehaviorController::GetCurrentCombatState)
@@ -23,8 +25,8 @@ struct CombatThreadContext {
     unsigned char _pad_40[0x88];
     uint32_t useActorPointers;                // C8  std::uint32_t  // src: GUESS (confidence: medium) (if set readers take the two actor pointers, otherwise they resolve the two handles)
     unsigned char _pad_CC[0x4];
-    void* actor;                              // D0  // src: GUESS (confidence: medium) (direct pointer to the acting combatant, read instead of its handle)
-    void* target;                             // D8  // src: GUESS (confidence: medium) (direct pointer to the target, read instead of the target handle)
+    Actor* actor;                             // D0  // src: GUESS (confidence: medium) (direct pointer to the acting combatant, read instead of its handle)  // type src: EXE (the code stores or reads this class here)
+    TESObjectREFR* target;                    // D8  // src: GUESS (confidence: medium) (direct pointer to the target, read instead of the target handle)  // type src: EXE (the code stores or reads this class here)
     unsigned char _pad_E0[0x78];
     CombatThreadContext* nextContext;         // 158  // src: GUESS (confidence: medium) +0x158 (old: unk158)
 };

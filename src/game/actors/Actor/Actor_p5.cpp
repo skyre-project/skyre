@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/ahkpWorld.h"
+#include "types/_nested.h"
 #include "slot_call.h"
 #include "types/ProcessLists.h"
 #include "types/NiRefObject.h"
@@ -66,15 +67,6 @@ static_assert(sizeof(Struct_140683c70_victim) == 0x238, "Struct_140683c70_victim
 }
 
 namespace {
-// Struct_140683c70_w_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140683c70_w_p {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140683c70_w_p) == 0x100, "Struct_140683c70_w_p layout");
-}
-
-namespace {
 // Struct_1406c93b0_group: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406c93b0_group {
     unsigned char _pad_0[0x30];
@@ -83,23 +75,6 @@ struct Struct_1406c93b0_group {
 static_assert(sizeof(Struct_1406c93b0_group) == 0x34, "Struct_1406c93b0_group layout");
 }
 
-namespace {
-// Struct_1406c93b0_pkg: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1406c93b0_pkg {
-    unsigned char _pad_0[0x24];
-    unsigned int packFlags;  // 24  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406c93b0_pkg) == 0x28, "Struct_1406c93b0_pkg layout");
-}
-
-namespace {
-// Struct_1406a2830_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406a2830_cell {
-    unsigned char _pad_0[0x44];
-    unsigned char cellState;  // 44  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1406a2830_cell) == 0x45, "Struct_1406a2830_cell layout");
-}
 struct ProcessLists;
 struct TESDataHandler;
 
@@ -472,15 +447,6 @@ struct BipedPtr {
 typedef Biped** (*GetBipedFn)(void*, bool);
 typedef Biped** (*GetBipedFn2)(void*);
 }
-namespace {
-// Struct_14069d730_criminalRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14069d730_criminalRef {
-    void* unk00;  // 00
-    unsigned char _pad_8[0xF0];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14069d730_criminalRef) == 0x100, "Struct_14069d730_criminalRef layout");
-}
 extern "C" unsigned DAT_14219e55c;
 extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420af9c8;
@@ -615,7 +581,7 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
             if (w.p) {
                 unsigned h = list.data[i];  // src: GUESS (low)
                 Crime_AddtoActorKnowList(crime, &h);
-                AIProcess_SetCrimeReaction(((Struct_140683c70_w_p*)w.p)->currentProcess, crime);
+                AIProcess_SetCrimeReaction(((Actor*)w.p)->currentProcess, crime);
             }
         }
     }
@@ -690,7 +656,7 @@ unsigned int Actor::CalculateLOS(Actor* target /* src: GUESS (high) */, float ma
     } cellU;
     cellU.cell = (char*)this->parentCell;
 
-    if (cellU.cell && ((Struct_1406a2830_cell*)cellU.cell)->cellState == 7) {
+    if (cellU.cell && ((TESObjectCELL*)cellU.cell)->cellState == 7) {
         RaycastData rcData((char*)target);
 
         AIProcess* proc = this->currentProcess;
@@ -993,7 +959,7 @@ bool Actor::StartCombat(Actor* target /* src: GUESS (medium) */, char* group /* 
         noalarm: {
             AIProcess* proc = this->currentProcess;  // src: GUESS (medium) actor's current process
             char* pkg = proc->currentPackage.package ? (char*)&proc->currentPackage : 0;  // src: GUESS (low) package sub-struct
-            if (proc->currentPackage.package && pkg && ((unsigned char)(((Struct_1406c93b0_pkg*)pkg)->packFlags >> 21) & 1) && !((unsigned char)(((Struct_1406c93b0_pkg*)pkg)->packFlags >> 20) & 1)) {
+            if (proc->currentPackage.package && pkg && ((unsigned char)(((clib::ActorPackage*)pkg)->modifiedPackageFlag >> 21) & 1) && !((unsigned char)(((clib::ActorPackage*)pkg)->modifiedPackageFlag >> 20) & 1)) {
                 void** item = Actor_GetBestWeapon(this, 5);  // src: GUESS (medium) combat spell/potion slot
                 if (item && *item && ((TESForm*)(*item))->formType == ')') {
                     ActorEquipManager_EquipObject_dc220(ActorEquipManager_pInstance, this, item, 1, 0);
@@ -1100,7 +1066,7 @@ void Actor::AddCrimeTrackingFactionCrimeGold(Crime* crime /* src: GUESS (medium)
     }
     (*(char**)&crime->crimeFaction) = faction;
     ActorPtr_14069d730 criminal((char*)&crime->criminalHandle);
-    Struct_14069d730_criminalRef* criminalRef = (Struct_14069d730_criminalRef*)criminal.p;  // src: GUESS (medium)
+    Actor* criminalRef = (Actor*)criminal.p;  // src: GUESS (medium)
     if (criminalRef) {
         if (criminalRef->currentProcess) AIProcess_SetEndAlarm(criminalRef->currentProcess, 0);
         if (criminalRef == ((void*)TESObjectREFR_pPlayerRefr)) {
@@ -1108,7 +1074,7 @@ void Actor::AddCrimeTrackingFactionCrimeGold(Crime* crime /* src: GUESS (medium)
             unsigned short bounty = Actor_CalculateCrimeGold(this, crime->crimeType, ((void*)crime->crimeFaction), Crime_CalculateValueofStolenItem(crime));  // src: GUESS (medium)
             bool violent = Crime_IsCrimeViolent(crime);  // src: GUESS (medium)
             crime->crimeGoldAdded = bounty;
-            ((Vf5b0)(((void**)criminalRef->unk00))[0x5b0 / 8])(criminalRef, faction, violent, bounty);
+            ((Vf5b0)(((void**)(*(void **)criminalRef)))[0x5b0 / 8])(criminalRef, faction, violent, bounty);
             if (violent) TESFaction_SetPCAnEnemy(faction, true);
             if (bounty) {
                 void** factionNameObj = (void**)(faction + 0x20);  // src: GUESS (low)

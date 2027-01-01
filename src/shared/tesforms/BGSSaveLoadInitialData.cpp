@@ -51,32 +51,10 @@ struct Struct_1406210b0_ref {
 };
 }
 namespace {
-// Struct_1406210b0_parentCell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406210b0_parentCell {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x2C];
-    unsigned char cellFlags;  // 40  src: GUESS (medium)
-    unsigned char _pad_41[0xE7];
-    void* worldSpace;  // 128  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1406210b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406210b0_this {
     unsigned char _pad_0[0x38];
     long long unk38;  // 38
-};
-}
-namespace {
-// Struct_1406210b0_curCell: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406210b0_curCell {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x2C];
-    unsigned char cellFlags;  // 40  src: GUESS (medium)
-    unsigned char _pad_41[0xE7];
-    void* worldSpace;  // 128  src: GUESS (medium)
 };
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -444,10 +422,10 @@ unsigned int BGSSaveLoadInitialData::LoadInitialData(BGSLoadGameBuffer* self, ch
         cell = (TESForm*)TESForm_LookupFormByID((char*)pworld, gx, gy);
     }
 
-    Struct_1406210b0_curCell* curCell = (Struct_1406210b0_curCell*)cell;
+    TESObjectCELL* curCell = (TESObjectCELL*)cell;
     if (curCell && (curCell->formFlags & 0x2000) != 0) {
         TESForm* w = nullptr;
-        if ((curCell->cellFlags & 1) == 0)
+        if (((*(unsigned char*)&curCell->cellFlags) & 1) == 0)
             w = (TESForm*)curCell->worldSpace;
         pworld = w;
     }
@@ -534,9 +512,9 @@ unsigned int BGSSaveLoadInitialData::LoadInitialData(BGSLoadGameBuffer* self, ch
                 }
             }
             {
-                Struct_1406210b0_parentCell* parentCell = (Struct_1406210b0_parentCell*)((Struct_1406210b0_ref*)ref)->parentCell;
+                TESObjectCELL* parentCell = (TESObjectCELL*)((Struct_1406210b0_ref*)ref)->parentCell;
                 if (parentCell && (parentCell->formFlags & 0x2000) != 0) {
-                    void* pw = (parentCell->cellFlags & 1) ? nullptr : parentCell->worldSpace;
+                    void* pw = ((*(unsigned char*)&parentCell->cellFlags) & 1) ? nullptr : ((void *)parentCell->worldSpace);
                     TESWorldSpace_RemoveFromSky(pw, ref);
                 }
                 TESObjectREFR_MoveRefToNewSpace((long long*)ref, nullptr, (long long*)pworld);
@@ -623,9 +601,9 @@ unsigned int BGSSaveLoadInitialData::LoadInitialData(BGSLoadGameBuffer* self, ch
             if (pworld && cell && (cell->formFlags & 0x2000) != 0) {
                 TESWorldSpace_AddToSky((char*)pworld, (void**)ref);
             } else {
-                Struct_1406210b0_parentCell* parentCell = (Struct_1406210b0_parentCell*)((Struct_1406210b0_ref*)ref)->parentCell;
+                TESObjectCELL* parentCell = (TESObjectCELL*)((Struct_1406210b0_ref*)ref)->parentCell;
                 if (parentCell && (parentCell->formFlags & 0x2000) != 0) {
-                    void* pw = (parentCell->cellFlags & 1) ? nullptr : parentCell->worldSpace;
+                    void* pw = ((*(unsigned char*)&parentCell->cellFlags) & 1) ? nullptr : ((void *)parentCell->worldSpace);
                     TESWorldSpace_RemoveFromSky(pw, ref);
                 }
             }
@@ -894,7 +872,7 @@ TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: G
         return nullptr;
     }
     if (ref) {
-        TESObjectREFR* refFromVtbl = ((TESForm*)ref)->AsReference2();  // src: GUESS (medium)
+        TESObjectREFR* refFromVtbl = ref->AsReference2();  // src: GUESS (medium)
         bool dropRef = false;  // src: GUESS (medium)
         if (!refFromVtbl) {
             dropRef = true;

@@ -63,15 +63,6 @@ struct Struct_1409458f0_res {
 static_assert(sizeof(Struct_1409458f0_res) == 0x20, "Struct_1409458f0_res layout");
 }
 
-namespace {
-// Struct_1409452b0_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409452b0_v7 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1409452b0_v7) == 0x1B, "Struct_1409452b0_v7 layout");
-}
-
 struct VObj;
 extern "C" char DAT_141978208[];
 extern "C" char DAT_141978250[];
@@ -310,14 +301,6 @@ struct ContainerItemEntry;
 struct InventoryEntryData;
 struct ItemList;
 struct TESObjectREFR;
-namespace {
-// Struct_140943fb0_itemNode: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140943fb0_itemNode {
-    unsigned char _pad_0[0x48];
-    void* itemList;  // 48  src: GUESS (low) (field of InventoryMenu)
-};
-static_assert(sizeof(Struct_140943fb0_itemNode) == 0x50, "Struct_140943fb0_itemNode layout");
-}
 struct ProcessLists;
 // Opaque_140943fb0_actionCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140943fb0_actionCtx;
@@ -480,14 +463,6 @@ struct Opaque_140944590_v26;
 // Opaque_140944590_v36: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140944590_v36;
 namespace {
-// Struct_140944590_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140944590_v3 {
-    unsigned char _pad_0[0x48];
-    void* itemList;  // 48  src: GUESS (low) (field of InventoryMenu)
-};
-static_assert(sizeof(Struct_140944590_v3) == 0x50, "Struct_140944590_v3 layout");
-}
-namespace {
 struct BaseExtraList_tu;
 struct Obj_140944590;
 struct Source;
@@ -525,14 +500,6 @@ struct ScrapArray_140944590 {
     }
 };
 
-}
-namespace {
-// Struct_140944910_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140944910_state {
-    unsigned char _pad_0[0x10];
-    unsigned char isOpen[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140944910_state) == 0x18, "Struct_140944910_state layout");
 }
 extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
 extern "C" long long ControlMap_PopInputContext(void* self, int id);  // 140cef980
@@ -668,36 +635,11 @@ struct Val {
 };
 extern "C" IMenu* IMenu_ctor(IMenu* a);  // 14116ed40
 struct Inventory3DManager;
-namespace {
-// Struct_140943d00_flags: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140943d00_flags {
-    unsigned char _pad_0[0x10];
-    unsigned char shouldShow[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140943d00_flags) == 0x18, "Struct_140943d00_flags layout");
-}
-namespace {
-// Struct_140943d00_menu: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140943d00_menu {
-    unsigned char _pad_0[0x48];
-    void* itemList;  // 48  src: GUESS (low) (field of InventoryMenu)
-};
-static_assert(sizeof(Struct_140943d00_menu) == 0x50, "Struct_140943d00_menu layout");
-}
 extern "C" void EmptyFunction_6f6a0();  // 14066f6a0
 extern "C" void Inventory3DManager_LoadInventoryItem_3ddd0(Inventory3DManager* manager /* src: GUESS (medium) */, InventoryEntryData* item /* src: GUESS (medium) */);  // 14093ddd0
 struct FxDelegateArgs;
 // Opaque_140943d80_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140943d80_slot;
-namespace {
-// Struct_140943d80_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140943d80_holder {
-    unsigned char _pad_0[0x48];
-    void* itemList;                        // 48  src: GUESS (low) (field of InventoryMenu)
-    void* itemCard;                        // 50  src: GUESS (low) (field of InventoryMenu)
-};
-static_assert(sizeof(Struct_140943d80_holder) == 0x58, "Struct_140943d80_holder layout");
-}
 extern "C" void ItemCard_SetItem(void*, void*, bool);  // 1409472c0
 extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs*, void*);  // 14117a8a0
 // 1415a7fc4
@@ -717,14 +659,6 @@ struct ArrGuard_140943d80 {
         CRT_EHVectorDestructorIterator(f->arr, 0x18, 2, GFxValue_Release);
     }
 };
-}
-namespace {
-// Struct_140943ed0_menuObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140943ed0_menuObj {
-    unsigned char _pad_0[0x81];
-    char isClosing;  // 81  src: GUESS (low) (field of InventoryMenu)
-};
-static_assert(sizeof(Struct_140943ed0_menuObj) == 0x82, "Struct_140943ed0_menuObj layout");
 }
 struct PlayerCamera;
 extern "C" void sub_1408f99e0(PlayerCamera* a);
@@ -940,7 +874,7 @@ void InventoryMenu::RefreshItemList() {
             }
             RefGuard rg;
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &rg.p);
-            Struct_1409452b0_v7* ownerObj = (Struct_1409452b0_v7*)rg.p;  // src: GUESS (confidence: low)
+            TESObjectREFR* ownerObj = (TESObjectREFR*)rg.p;  // src: GUESS (confidence: low)
             if (ownerObj) {
                 char* ownerActor = nullptr;
                 if (ownerObj->formType == 0x3E) {
@@ -1247,7 +1181,7 @@ long long InventoryMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (low) */)
 // static
 void InventoryMenu::ItemDrop(FxDelegateArgs* self /* src: GUESS (medium) */) {
     SKD_FN(140943fb0);
-    Struct_140943fb0_itemNode* itemNode = (Struct_140943fb0_itemNode*)*(char**)&self->_handler;  // src: GUESS (medium) (field 0x18 of self)
+    InventoryMenu* itemNode = (InventoryMenu*)*(char**)&self->_handler;  // src: GUESS (medium) (field 0x18 of self)
     if (!itemNode) return;
     InventoryEntryData* itemEntry = ItemList_GetSelectedEntry((ItemList*)itemNode->itemList);  // src: GUESS (medium) (resolved from node+0x48)
     if (!itemEntry) return;
@@ -1384,7 +1318,7 @@ void InventoryMenu::ShowSoulGemList(FxDelegateArgs* self /* src: GUESS (low) */)
 // static
 void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
     SKD_FN(140944590);
-    Struct_140944590_v3* menu = (Struct_140944590_v3*)(*(char**)&self->_handler);
+    InventoryMenu* menu = (InventoryMenu*)(*(char**)&self->_handler);
     if (!menu)
         return;
     ItemList* unk48 = (ItemList*)menu->itemList;
@@ -1402,7 +1336,7 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
         double unk10 = firstArg->numberValue;
         if (unk10 < (double)(unsigned int)arr.size) {
             InventoryEntryData* soulGem = (InventoryEntryData*)arr.data[(uint32_t)unk10];  // src: GUESS (confidence: low) (read off the code: v7 -> InventoryEntryData)
-            InventoryEntryData* innerPointer = ((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)(menu->itemList);
+            InventoryEntryData* innerPointer = ((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)((void *)menu->itemList);
             float soulLevel = ((int (*)(InventoryEntryData* a1))InventoryEntryData_GetSoulLevel)(soulGem);
             ((void (*)(int id_, Obj_140944590* obj, ...))BGSEntryPoint_HandleEntryPoint)(0x31, (Obj_140944590*)(*(PlayerCharacter**)&g_pPlayer), (void*)innerPointer->object, &soulLevel);
             if (soulLevel > 0.0f) {
@@ -1470,9 +1404,9 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
 long long InventoryMenu::QuantitySliderOpen(FxDelegateArgs* self /* src: GUESS (medium) */) {
     SKD_FN(140944910);
     char* owner = (char*)self->_handler;  // src: GUESS (low) (flag at +0x80 checked)
-    Struct_140944910_state* state = (Struct_140944910_state*)*(char**)&self->_args;  // src: GUESS (low) (flag at +0x10 checked)
+    GFxValue* state = self->_args;  // src: GUESS (low) (flag at +0x10 checked)
     long long callResult;  // src: GUESS (high) (holds the last input-context call result)
-    if (*(char*)&state->isOpen) {
+    if (*(char*)&state->Value) {
         // Active branch: pop context 4, then pop context 3; push 9 if the gamepad check fails.
         ControlMap_pInstance->PopInputContext(4);
         callResult = ControlMap_PopInputContext(ControlMap_pInstance, 3);  // src: GUESS (low)
@@ -1611,11 +1545,11 @@ InventoryMenu* InventoryMenu::Create() {
 void InventoryMenu::UpdateItem3D() {
     SKD_FN(140943d00);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
-    Struct_140943d00_menu* menu = (Struct_140943d00_menu*)*(char**)&self->_handler;  // src: GUESS (low)
+    InventoryMenu* menu = (InventoryMenu*)*(char**)&self->_handler;  // src: GUESS (low)
     if (menu) {
         EmptyFunction_6f6a0();
-        Struct_140943d00_flags* flags = (Struct_140943d00_flags*)*(char**)&self->_args;  // src: GUESS (low)
-        if (*(char*)&flags->shouldShow) {
+        GFxValue* flags = self->_args;  // src: GUESS (low)
+        if (*(char*)&flags->Value) {
             // Flag set: load the item if one resolves (sub_14093ddd0 = Inventory3DManager::LoadInventoryItem)
             InventoryEntryData* item = ((InventoryEntryData * (*)(ItemList * key /* src: GUESS (low) */)) ItemList_GetSelectedEntry)((ItemList*)menu->itemList);  // src: GUESS (low)
             if (item)
@@ -1632,7 +1566,7 @@ void InventoryMenu::UpdateItem3D() {
 void InventoryMenu::RequestItemCardInfo() {
     SKD_FN(140943d80);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
-    Struct_140943d80_holder* holder = (Struct_140943d80_holder*)*(long long*)&self->_handler;  // src: GUESS (low)
+    InventoryMenu* holder = (InventoryMenu*)*(long long*)&self->_handler;  // src: GUESS (low)
     if (holder) {
         Frame f;  // src: GUESS (medium) (stack FxResponseArgs vector frame)
         f.vt = (void**)FxResponseArgs_1_vftable;
@@ -1645,7 +1579,7 @@ void InventoryMenu::RequestItemCardInfo() {
                 unsigned int i = f.v7;  // src: GUESS (medium) (current arg index before increment)
                 Opaque_140943d80_slot* slot = (Opaque_140943d80_slot*)&f.arr[3 * i];  // src: GUESS (low)
                 f.v7 = i + 1;
-                ((long long* (*)(void* a, void* b))GFxValue_assign)(slot, holder->itemCard);
+                ((long long* (*)(void* a, void* b))GFxValue_assign)(slot, (void *)holder->itemCard);
             }
             FxDelegateArgs_Respond(self, &f);
         }
@@ -1657,7 +1591,7 @@ void InventoryMenu::RequestItemCardInfo() {
 void InventoryMenu::CloseTweenMenu() {
     SKD_FN(140943ed0);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
-    Struct_140943ed0_menuObj* menuObj = (Struct_140943ed0_menuObj*)*(char**)&self->_handler;  // src: GUESS (low) cached object at +0x18
+    InventoryMenu* menuObj = (InventoryMenu*)*(char**)&self->_handler;  // src: GUESS (low) cached object at +0x18
     sub_1408f99e0(PlayerCamera_pInstance);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->tweenMenu, 3, 0);  // UIMessageQueue::AddMessage
     menuObj->isClosing = 1;

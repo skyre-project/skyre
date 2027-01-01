@@ -1,6 +1,8 @@
 // WerewolfEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/WerewolfEffect.h
 #include "types/NiRefObject.h"
+#include "types/TESForm.h"
+#include "types/EffectSetting.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Actor.h"
 #include "types/WerewolfEffect.h"
@@ -14,30 +16,12 @@ struct EffectSetting;
 struct PlayerControls;
 
 namespace {
-// Struct_1405e7b80_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e7b80_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e7b80_target) == 0x1B, "Struct_1405e7b80_target layout");
-}
-
-namespace {
 // Struct_1405e7c60_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e7c60_unk20 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405e7c60_unk20) == 0x10, "Struct_1405e7c60_unk20 layout");
-}
-
-namespace {
-// Struct_1405e7b80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e7b80_ref {
-    unsigned char _pad_0[0x70];
-    Struct_1405e7b80_target* associatedForm;  // 70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e7b80_ref) == 0x78, "Struct_1405e7b80_ref layout");
 }
 
 namespace {
@@ -66,7 +50,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 void WerewolfEffect::Start() {
     SKD_FN(1405e7b80);
     unsigned int handleKey = this->caster;  // src: GUESS (medium)
-    Struct_1405e7b80_target* target = nullptr;  // src: GUESS (medium)
+    TESForm* target = nullptr;  // src: GUESS (medium)
     Actor* foundObj = nullptr;  // src: GUESS (medium)
     char status = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleKey, &foundObj);  // src: GUESS (medium)
     Actor* object = foundObj;  // src: GUESS (medium)
@@ -77,10 +61,10 @@ void WerewolfEffect::Start() {
             MovementHandlerAgentPlayerControls_SetEnabled(PlayerControls_pInstance, nullptr);
             MenuControls_SetBeastForm(g_pMenuControls, 1);
         }
-        Struct_1405e7b80_ref* ref = (Struct_1405e7b80_ref*)ActiveEffect_QEffectSetting(this);  // src: GUESS (low)
+        EffectSetting* ref = ActiveEffect_QEffectSetting(this);  // src: GUESS (low)
         if (ref) {
-            ref = (Struct_1405e7b80_ref*)ActiveEffect_QEffectSetting(this);
-            target = ref->associatedForm;
+            ref = ActiveEffect_QEffectSetting(this);
+            target = ref->data.associatedForm;
         }
         if (target && target->formType == 0xe)
             status = Actor_PreloadRaceData((char*)object, (char*)target);  // src: GUESS (low)

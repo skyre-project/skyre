@@ -262,14 +262,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141abc9a0[];
 extern "C" char DAT_141868408[];
 extern "C" long long DAT_1431ec8d8;
-namespace {
-// Struct_1411b90f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411b90f0_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char start[0x48];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PathingRequest)
-    unsigned char goalLocation[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
 extern "C" void BSCRC32_CRC_4Bytes(unsigned*, int);  // 140ce2570
 extern "C" void BSPathingLocation_ClearTriangleData(void*);  // 1411b7d80
 extern "C" bool BSPathingSolution_IsValid(void*);  // 1411d7a50
@@ -325,13 +317,6 @@ struct Struct_1411bb8d0_area_2 {
     float centerY;                        // 64  src: GUESS (medium)
     float centerZ;                        // 68  src: GUESS (medium)
     float radius;                        // 6C  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1411bb8d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411bb8d0_data_el {
-    unsigned char edgeInfo[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x4];
 };
 }
 namespace {
@@ -1400,8 +1385,8 @@ bool BSPathing::BuildPath(BSPathingRequest** movie /* src: GUESS (medium) */, lo
     }
     void** hd = e->handler;  // src: GUESS (medium) -- handler object registered for ((Pathing*)this) type
     if (!hd) return ok;
-    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)*movie)->start);
-    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)*movie)->goalLocation);
+    BSPathingLocation_ClearTriangleData(&((PathingRequest*)*movie)->start);
+    BSPathingLocation_ClearTriangleData(&((PathingRequest*)*movie)->goal.location);
     long* r = *req;  // src: GUESS (medium) -- request reference handed to the handler
     if (r) _InterlockedIncrement(r);
     ok = ((bool (*)(void**, char**, long**))(*(const PathingRequest_vtbl**)hd)->GetType)(hd, (char**)movie, &r);
@@ -1603,7 +1588,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
                                         if (_bittest((long*)&fl, edge)) {
                                             unsigned pi = *ARRAY_ELEMENT(unsigned short, (((Struct_1411bb8d0_wt_2*)wt)->extraEdgeIndices), (int)edge);
                                             if (pi < walk->extraEdgeInfo.size) {
-                                                int* portal = (int*)((Struct_1411bb8d0_data_el*)walk->extraEdgeInfo.data)[pi].edgeInfo;
+                                                int* portal = (int*)&((clib::BSNavmeshEdgeExtraInfo*)walk->extraEdgeInfo.data)[pi].type;
                                                 if (portal && *portal == 1) break;
                                             }
                                         }

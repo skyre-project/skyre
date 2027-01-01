@@ -1,6 +1,7 @@
 // name: ProcessScatterTableEntries  // src: GUESS (confidence: low) (walks scatter table nodes, calls vtbl+0x28 check, then refcounts children and queues them via sub_14)
 // sub_14066c6a0: iterates scatter table entries and dispatches or queues refcounted children
 #include "types/NiObject.h"
+#include "types/BSFadeNode.h"
 #include "types/TESFullName.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -21,20 +22,6 @@ struct Opaque_140ebb070_first;
 
 // Opaque_14066c370_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14066c370_owner;
-
-namespace {
-// Struct_14066c6a0_childInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14066c6a0_childInfo {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-    unsigned char _pad_F8[0x11];
-    unsigned char fadeFlags;  // 109  src: GUESS (low)
-    unsigned char _pad_10A[0x26];
-    float fadeTime;  // 130  src: GUESS (low)
-    unsigned char _pad_134[0x4];
-};
-static_assert(sizeof(Struct_14066c6a0_childInfo) == 0x138, "Struct_14066c6a0_childInfo layout");
-}
 
 extern "C" char DAT_1420d663c;
 extern "C" void sub_14066c180(void* obj);
@@ -120,13 +107,13 @@ extern "C" uint64_t sub_14066c6a0(Table* table /* src: GUESS (medium) */, char**
                         }
                         Opaque_14066c370_owner* queue = (Opaque_14066c370_owner*)*ctxInner;  // src: GUESS (low)
                         if (child) {
-                            Struct_14066c6a0_childInfo* childInfo = (Struct_14066c6a0_childInfo*)(char*)((NiObject*)child)->AsFadeNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+                            BSFadeNode* childInfo = ((NiObject*)child)->AsFadeNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
                             if (!childInfo ||
                                 ((childInfo->flags >> 15) & 1) == 0 &&
                                     BSFadeNode_bFadeEnabled != 0 &&
-                                    childInfo->fadeTime <= 0.0f &&
-                                    (childInfo->fadeFlags & 4) != 0) {
-                                if (!childInfo || (childInfo->fadeFlags & 4) != 0) {
+                                    childInfo->currentFade <= 0.0f &&
+                                    (childInfo->flags02 & 4) != 0) {
+                                if (!childInfo || (childInfo->flags02 & 4) != 0) {
                                     _InterlockedIncrement(refCountPtr);
                                     BSJobs_JobList_AddJob(queue, (void*)sub_14066c180, child, 0);
                                 }

@@ -124,17 +124,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1403974c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403974c0_node {
-    void* next;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    unsigned short functionID;  // 18  src: GUESS (medium)
-    unsigned char _pad_1A[0x6];
-    void* parameter;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403974c0_node) == 0x28, "Struct_1403974c0_node layout");
-}
 extern "C" void Script_GetIsSexConditionFunction(TESObjectREFR* a, void* b, int c, double* d);  // 140333890
 namespace {
 // Struct_140397810_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -142,16 +131,6 @@ struct Struct_140397810_entry {
     void* unk00;  // 00
 };
 static_assert(sizeof(Struct_140397810_entry) == 0x8, "Struct_140397810_entry layout");
-}
-namespace {
-// Struct_140397470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140397470_self {
-    unsigned char _pad_0[0x53];
-    char keepWalking;  // 53  src: GUESS (low)
-    unsigned char _pad_54[0x4];
-    void* perkConditions;  // 58  // src: FO4_PDB (confidence: medium) (BGSPerk::PerkConditions)
-};
-static_assert(sizeof(Struct_140397470_self) == 0x60, "Struct_140397470_self layout");
 }
 extern "C" __int64 DAT_143230778;
 
@@ -491,16 +470,16 @@ void* BGSPerk::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 // sub_1403974c0: walk a1+0x58 linked list; for nodes with type 0x46 call sub_140333890 and set result = (out == 1.0)
 bool BGSPerk::IsPerkAttainable(TESObjectREFR* ctx /* src: GUESS (low) */) {
     SKD_FN(1403974c0);
-    Struct_1403974c0_node* node = (Struct_1403974c0_node*)this->perkConditions.head;  // src: GUESS (medium)
+    TESConditionItem* node = this->perkConditions.head;  // src: GUESS (medium)
     bool conditionMet = true;  // src: GUESS (medium)
     while (node) {
-        if (node->functionID == 0x46) {
-            TESObjectREFR* target = (TESObjectREFR*)node->parameter;  // src: GUESS (medium)
+        if (node->data.functionData.function == 0x46) {
+            TESObjectREFR* target = (TESObjectREFR*)node->data.functionData.params[0];  // src: GUESS (medium)
             double out = 0.0;  // src: GUESS (medium)
             Script_GetIsSexConditionFunction(ctx, target, 0, &out);
             conditionMet = (out == 1.0);
         }
-        node = (Struct_1403974c0_node*)node->next;
+        node = node->next;
     }
     return conditionMet;  // src: GUESS (low)
 }
@@ -528,10 +507,10 @@ void BGSPerk::RemovePerk(PlayerCharacter* arg /* src: GUESS (low) */) {
 // sub_140397470: if a1->[0x53] set, walk list at a1->[0x58] calling sub_1404a7ae0 on type-0x46 nodes while it returns true.
 unsigned char BGSPerk::GetIsPlayable() {
     SKD_FN(140397470);
-    Struct_140397470_self* self /* src: GUESS (medium) */ = (Struct_140397470_self*)this;
-    unsigned char keepWalking = self->keepWalking;  // src: GUESS (medium) flag gating the walk
+    BGSPerk* self /* src: GUESS (medium) */ = this;
+    unsigned char keepWalking = self->data.playable;  // src: GUESS (medium) flag gating the walk
     if (keepWalking) {
-        TESConditionItem* listEntry = (TESConditionItem*)self->perkConditions;  // src: GUESS (medium) head of the linked list
+        TESConditionItem* listEntry = self->perkConditions.head;  // src: GUESS (medium) head of the linked list
         do {
             if (!listEntry)
                 break;

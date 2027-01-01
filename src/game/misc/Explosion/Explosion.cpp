@@ -1,6 +1,7 @@
 // Explosion: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Explosion.h
 #include "types/ScriptEventSourceHolder.h"
+#include "types/hkpLinkedCollidable.h"
 #include "mem_context.h"
 struct NiAVObject;
 #include "mem_context.h"
@@ -72,14 +73,6 @@ struct NiAVObject;
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/BGSDecalManager.h"
-
-namespace {
-// Struct_1407e6850_body: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407e6850_body {
-    unsigned char _pad_0[0x4C];
-    unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1407e6850_hitBody: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -156,24 +149,6 @@ static_assert(sizeof(Struct_1407e6850_ray) == 0xC8, "Struct_1407e6850_ray layout
 }
 
 namespace {
-// Struct_1407e8080_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e8080_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e8080_obj) == 0x28, "Struct_1407e8080_obj layout");
-}
-
-namespace {
-// Struct_1407e8080_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e8080_obj2 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e8080_obj2) == 0x28, "Struct_1407e8080_obj2 layout");
-}
-
-namespace {
 // Struct_1407e45b0_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e45b0_objectReference {
     unsigned char _pad_0[0x40];
@@ -220,15 +195,6 @@ static_assert(sizeof(Struct_1407e6850_refObj) == 0x30, "Struct_1407e6850_refObj 
 }
 
 namespace {
-// Struct_1407e6850_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407e6850_objectReference {
-    unsigned char _pad_0[0xB0];
-    char* impactDataSet;  // B0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e6850_objectReference) == 0xB8, "Struct_1407e6850_objectReference layout");
-}
-
-namespace {
 // Struct_1407e6850_shape0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e6850_shape0 {
     unsigned char _pad_0[0x10];
@@ -268,23 +234,6 @@ struct Struct_1407e6850_pt {
 static_assert(sizeof(Struct_1407e6850_pt) == 0x38, "Struct_1407e6850_pt layout");
 }
 
-namespace {
-// Struct_1407e8080_col: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e8080_col {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e8080_col) == 0x30, "Struct_1407e8080_col layout");
-}
-
-namespace {
-// Struct_1407e8080_col2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e8080_col2 {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e8080_col2) == 0x30, "Struct_1407e8080_col2 layout");
-}
 struct BGSImpactManager;
 struct ShadowSceneNode;
 
@@ -441,7 +390,7 @@ struct Explosion_1407e3d50 : ExplosionBase {
 
         long long ownerRef = *(long long*)&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk10;  // src: GUESS (low)
         unsigned actorHandle;  // src: GUESS (medium) -- stored at +0xF8
-        if (ownerRef && ((uint32_t)((Struct_1407e3be0_Explosion_1407e3d50_ownerRef*)ownerRef)->unk28 & 0x3FFU) == 0) {
+        if (ownerRef && (((Struct_1407e3be0_Explosion_1407e3d50_ownerRef*)ownerRef)->unk28 & 0x3FFU) == 0) {
             actorHandle = BSUntypedPointerHandle_16_10_hNull;
         } else {
             unsigned tmpHandle;  // src: GUESS (medium)
@@ -461,22 +410,22 @@ struct Explosion_1407e3d50 : ExplosionBase {
         sub_1402eedb0((char*)self, (char*)((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk4C);
 
         if (*(void**)srcRef != 0) {
-            self->radius = BGSExplosion_GetOuterRadius(self->data.objectReference) * *(float*)&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk70;
+            self->radius = BGSExplosion_GetOuterRadius(self->data.objectReference) * *&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk70;
             void* modelRoot = *(void**)&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk30;  // src: GUESS (low)
             if (modelRoot && EffectItem_GetArea(modelRoot) > 0) {
                 float factor = fMagicUnitsPerFoot;  // src: GUESS (medium) -- scale constant
                 int val = EffectItem_GetArea(*(void**)&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk30);  // src: GUESS (medium)
-                self->radius = ((float)val * factor) * *(float*)&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk70;
+                self->radius = ((float)val * factor) * *&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk70;
             }
-            self->imodRadius = sub_1402612d0(self->data.objectReference) * *(float*)&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk70;
+            self->imodRadius = sub_1402612d0(self->data.objectReference) * *&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk70;
 
             char* baseObj = (char*)self->data.objectReference;  // src: GUESS (low)
-            if ((((uint32_t)((Struct_1407e3be0_Explosion_1407e3d50_baseObj*)baseObj)->unkDC >> 6) & 1) != 0) {
+            if (((((Struct_1407e3be0_Explosion_1407e3d50_baseObj*)baseObj)->unkDC >> 6) & 1) != 0) {
                 self->flags |= 0x10U;
             } else {
                 self->flags &= ~0x10U;
             }
-            if ((uint8_t)((uint32_t)((Struct_1407e3be0_Explosion_1407e3d50_baseObj*)baseObj)->unkDC >> 1) & 1) {
+            if ((uint8_t)(((Struct_1407e3be0_Explosion_1407e3d50_baseObj*)baseObj)->unkDC >> 1) & 1) {
                 sub_1402eedb0((char*)self, NiMatrix3_IDENTITY);
             }
         }
@@ -1054,7 +1003,7 @@ __forceinline NiControllerManager* FindManager(NiAVObject* model) {
         NiNode* const node = model->AsNode();
         if (!node || node->children.freeIdx == 0)
             return nullptr;
-        NiAVObject* const child = *(NiAVObject**)node->children.data;
+        NiAVObject* const child = *node->children.data;
         if (child)
             controller = child->controllers;
     }
@@ -1642,10 +1591,10 @@ void Explosion::ApplyImpactDecals() {
                     alignas(16) char ray[0xD0];
                     ((Struct_1407e6850_ray*)ray)->unk20 = 0;
                     ((Struct_1407e6850_ray*)ray)->collisionFilterInfo = 0;
-                    *(uint32_t*)&((Struct_1407e6850_ray*)ray)->hitFraction = 0x3F800000;
+                    *&((Struct_1407e6850_ray*)ray)->hitFraction = 0x3F800000;
                     *(uint64_t*)&((Struct_1407e6850_ray*)ray)->shapeKeys[0] = ~0ULL;
                     ((Struct_1407e6850_ray*)ray)->unk70 = 0;
-                    *(uint32_t*)&((Struct_1407e6850_ray*)ray)->rootShapeKey = 0xFFFFFFFF;
+                    *&((Struct_1407e6850_ray*)ray)->rootShapeKey = 0xFFFFFFFF;
                     ((Struct_1407e6850_ray*)ray)->unk80 = 0;
                     _mm_store_ps((float*)((Struct_1407e6850_ray*)ray)->unkA0, _mm_setzero_ps());
                     _mm_store_ps((float*)((Struct_1407e6850_ray*)ray)->unkB0, _mm_setzero_ps());
@@ -1672,7 +1621,7 @@ void Explosion::ApplyImpactDecals() {
                     _mm_store_ps((float*)((Struct_1407e6850_ray*)ray)->rayDirection, _mm_set_ps(0.0f, dz * toHavok, dy * toHavok, dx * toHavok));
                     {
                         char* body = ((char*)this->phantom->referencedObject);
-                        *(uint32_t*)&((Struct_1407e6850_ray*)ray)->collisionFilterInfo = body ? ((Struct_1407e6850_body*)body)->collisionFilterInfo : 0;
+                        *&((Struct_1407e6850_ray*)ray)->collisionFilterInfo = body ? ((hkpWorldObject*)body)->collidable.broadPhaseHandle.collisionFilterInfo : 0;
                     }
                     *(void**)&((Struct_1407e6850_ray*)ray)->collector = &rayHits;
 
@@ -1732,7 +1681,7 @@ void Explosion::ApplyImpactDecals() {
                             done = true;
 
                             BGSMaterialType* material = BGSMaterialType::GetMaterialType(matId);
-                            BGSImpactDataSet* impactSet = (BGSImpactDataSet*)((Struct_1407e6850_objectReference*)this->data.objectReference)->impactDataSet;
+                            BGSImpactDataSet* impactSet = ((BGSExplosion*)this->data.objectReference)->data.impactDataSet;
                             BGSImpactData* impact = nullptr;
                             if (impactSet && material)
                                 impact = impactSet->GetImpactData(material);
@@ -1866,7 +1815,7 @@ void Explosion::ApplyImpactDecals() {
                                                         decal.depth = impact->dData.data.depth;
                                                         if (geom) {
                                                             _InterlockedIncrement((volatile long*)&geom->_refCount);
-                                                            decal.avObject = (NiAVObject*)geom;
+                                                            decal.avObject = geom;
                                                         }
                                                         decal.textureSet = (BGSTextureSet*)decalTex;
                                                         decal.textureSet2 = impact->decalTextureSet2;
@@ -2027,9 +1976,9 @@ void Explosion::PushRigidBody(bhkRefObject* rigidBody /* src: GUESS (high) */) {
         dirZ = 0.0f;
     }
 
-    Struct_1407e8080_obj* obj = (Struct_1407e8080_obj*)*(char**)&rigidBody->referencedObject;
-    Struct_1407e8080_col* col = (Struct_1407e8080_col*)(obj ? (char*)&obj->collidable : nullptr);
-    unsigned layer = (obj && col) ? (col->collisionFilterInfo & 0x7F) : 0;
+    hkpWorldObject* obj = (hkpWorldObject*)*(char**)&rigidBody->referencedObject;
+    hkpLinkedCollidable* col = (hkpLinkedCollidable*)(obj ? (char*)&obj->collidable : nullptr);
+    unsigned layer = (obj && col) ? (col->broadPhaseHandle.collisionFilterInfo & 0x7F) : 0;
     if (layer == 8 || (layer - 0x20) <= 1u) {
         dirZ += fExplosionForceClutterUpBias;
     }
@@ -2044,9 +1993,9 @@ void Explosion::PushRigidBody(bhkRefObject* rigidBody /* src: GUESS (high) */) {
         TESObjectREFR* node = (TESObjectREFR*)(prop ? (void*)prop->sceneObject : nullptr);
         RefGuard_1407e8080 ref2((char*)TESObjectREFR_FindReferenceFor3D(node));
         if (ref2.p && ref2.p == ref1.p) {
-            Struct_1407e8080_obj2* obj2 = (Struct_1407e8080_obj2*)*(char**)&rigidBody->referencedObject;
-            Struct_1407e8080_col2* col2 = (Struct_1407e8080_col2*)(obj2 ? (char*)&obj2->collidable : nullptr);
-            unsigned layer2 = (obj2 && col2) ? (col2->collisionFilterInfo & 0x7F) : 0;
+            hkpWorldObject* obj2 = (hkpWorldObject*)*(char**)&rigidBody->referencedObject;
+            hkpLinkedCollidable* col2 = (hkpLinkedCollidable*)(obj2 ? (char*)&obj2->collidable : nullptr);
+            unsigned layer2 = (obj2 && col2) ? (col2->broadPhaseHandle.collisionFilterInfo & 0x7F) : 0;
             if ((uint8_t)layer2 == 0x14) {
                 bhkRigidBody_SetMotionType(rigidBody, 1);
             }
@@ -2131,7 +2080,7 @@ void Explosion::CheckLimbTarget(unsigned* refHandle /* src: GUESS (medium) */, v
                     return;
             }
 
-            NiNode* vres = (NiNode*)((NiObject*)provider)->AsNode();  // src: GUESS (medium)
+            NiNode* vres = ((NiObject*)provider)->AsNode();  // src: GUESS (medium)
             int key = Actor_GetDamageLocation((char*)form, (char*)vres);  // src: GUESS (medium)
             if (key != -1) {
                 AutoMemContext tag(MC_GAME_EXPLOSION);

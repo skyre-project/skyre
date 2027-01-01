@@ -90,15 +90,6 @@ static_assert(sizeof(Struct_1403e3da0_hd) == 0x98, "Struct_1403e3da0_hd layout")
 }
 
 namespace {
-// Struct_1403e3da0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403e3da0_arr {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e3da0_arr) == 0x14, "Struct_1403e3da0_arr layout");
-}
-
-namespace {
 // Struct_1403e3da0_tint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e3da0_tint {
     unsigned char _pad_0[0x2];
@@ -487,9 +478,9 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 break;
             case 0x4D414E51: {  // 'QNAM'
                 unsigned long long v = readU32((char*)apFile);  // src: GUESS (medium)
-                Struct_1403e3da0_arr* arr = (Struct_1403e3da0_arr*)&this->equipSlots;  // src: GUESS (medium)
+                clib::BSTArray<BGSEquipSlot *>* arr = &this->equipSlots;  // src: GUESS (medium)
                 unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
-                unsigned n = arr->count;  // src: GUESS (medium)
+                unsigned n = arr->size;  // src: GUESS (medium)
                 for (unsigned i = 0; i < n && found == 0xFFFFFFFFu; ++i)
                     found = ((*(unsigned long long**)arr)[i] == v) ? i : 0xFFFFFFFFu;
                 if (found == 0xFFFFFFFFu) {

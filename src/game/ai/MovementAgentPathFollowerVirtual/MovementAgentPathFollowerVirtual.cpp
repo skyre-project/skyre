@@ -45,17 +45,6 @@ struct Struct_14122a080_cache {
 }
 
 namespace {
-// Struct_14122ac30_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 5 accesses, class not known)
-struct Struct_14122ac30_a0 {
-    unsigned char _pad_0[0x18];
-    void* movementAgentPathFollowerVirtualVtbl;                        // 18  src: GUESS (medium)
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-};
-}
-
-namespace {
 // Struct_14122a080_oldFirst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122a080_oldFirst {
     char* unk00;                        // 00
@@ -652,10 +641,10 @@ void** MovementAgentPathFollowerVirtual::DeletingDtor(unsigned int freeFlag /* s
     void** raw /* src: GUESS (high) */ = (void**)this;
     MovementAgentPathFollowerVirtual* const self = (MovementAgentPathFollowerVirtual*)raw;  // src: GUESS (low)
     raw[0] = MovementAgentPathFollowerVirtual_vftable;
-    ((Struct_14122ac30_a0*)raw)->movementAgentPathFollowerVirtualVtbl = MovementAgentPathFollowerVirtual_vftable_IMovementPlannerAgent;
-    ((Struct_14122ac30_a0*)raw)->unk20 = MovementAgentPathFollowerVirtual_vftable_IMovementPathManagerAgent;
-    ((Struct_14122ac30_a0*)raw)->unk28 = MovementAgentPathFollowerVirtual_vftable_IMovementQueryPathFollowing;
-    ((Struct_14122ac30_a0*)raw)->unk30 = MovementAgentPathFollowerVirtual_vftable_IMovementSetPathFollowing;
+    ((MovementAgentPathFollowerVirtual*)raw)->__vftable_IMovementPlannerAgent_ = MovementAgentPathFollowerVirtual_vftable_IMovementPlannerAgent;
+    ((MovementAgentPathFollowerVirtual*)raw)->__vftable_IMovementPathManagerAgent_ = MovementAgentPathFollowerVirtual_vftable_IMovementPathManagerAgent;
+    ((MovementAgentPathFollowerVirtual*)raw)->__vftable_IMovementQueryPathFollowing_ = MovementAgentPathFollowerVirtual_vftable_IMovementQueryPathFollowing;
+    ((MovementAgentPathFollowerVirtual*)raw)->__vftable_IMovementSetPathFollowing_ = MovementAgentPathFollowerVirtual_vftable_IMovementSetPathFollowing;
     if (self->registerInterface) {
         // release the two NPC controller subobjects before clearing the link
         ((void (*)(void*, void*))(*(const MovementControllerNPC_vtbl**)(self->registerInterface))->UnregisterInterface)(self->registerInterface, IMovementQueryPathFollowing_TypeString);
@@ -672,7 +661,7 @@ void** MovementAgentPathFollowerVirtual::DeletingDtor(unsigned int freeFlag /* s
     PathingRequest* sharedPtr /* src: GUESS (medium) */ = self->request;
     if (sharedPtr && _InterlockedExchangeAdd((volatile long*)&sharedPtr->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const PathingRequest_vtbl**)sharedPtr)->__vecDelDtor)(sharedPtr, 1);
-    ((Struct_14122ac30_a0*)raw)->unk30 = IMovementSetPathFollowing_vftable;
+    ((MovementAgentPathFollowerVirtual*)raw)->__vftable_IMovementSetPathFollowing_ = IMovementSetPathFollowing_vftable;
     IMovementInterface_dtor_15fa0(raw + 6);  // src: GUESS (low)
     IMovementQueryPathFollowing_dtor(raw + 5);  // src: GUESS (low)
     IPipelineStageInterface_dtor(raw + 4);  // src: GUESS (low)

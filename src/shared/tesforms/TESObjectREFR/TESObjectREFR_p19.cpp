@@ -31,13 +31,6 @@ struct Struct_RefHold_p {
 };
 }
 namespace {
-// Struct_1402e4d50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402e4d50_this {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-}
-namespace {
 // Struct_1402e4d50_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e4d50_ref {
     unsigned char _pad_0[0x10];
@@ -101,7 +94,7 @@ extern "C" __int64 ExtraDataList_AddAliasToExtraInstanceArray(void* self, TESQue
 void TESObjectREFR::RemoveParentsFromPersistentChildren() {
     SKD_FN(1402e4d50);
     TESForm* self = (TESForm*)this;
-    LinkedRefListNode* node = (LinkedRefListNode*)ExtraDataList_GetActivateRefChildren(((Struct_1402e4d50_this*)self)->extraList);  // src: GUESS (medium)
+    LinkedRefListNode* node = (LinkedRefListNode*)ExtraDataList_GetActivateRefChildren(&((TESObjectREFR*)self)->extraList);  // src: GUESS (medium)
     while (node) {
         if (!node->next && !node->item)
             break;
@@ -138,7 +131,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren() {
     AddExtra extra;  // src: GUESS (medium)
     extra.vt = AddExtraMissingRefIDFunctor_vftable;
     extra.v = self->formID;
-    sub_140167c20(((Struct_1402e4d50_this*)self)->extraList, (long long*)&extra);
+    sub_140167c20(&((TESObjectREFR*)self)->extraList, (long long*)&extra);
 }
 
 // sub_1402e6810  name: TESObjectREFR::AddQuestAlias  // src: LE_MAP (order: between 1402e6780 and 1402e6ab0, callees or strings agree)
@@ -147,7 +140,7 @@ __int64 TESObjectREFR::AddQuestAlias(TESQuest* quest /* src: GUESS (low) */, BGS
     TESForm* self = (TESForm*)this;
     // slot 0x0A (AddChange) called with the 0x80000000 flag; cast kept so the return width stays as compiled
     __int64 result = ((__int64 (*)(void*, unsigned int))(*(const TESForm_vtbl**)self)->AddChange)(self, 0x80000000u);
-    ExtraDataList* subObj = (ExtraDataList*)((Struct_1402e4d50_this*)self)->extraList;  // src: GUESS (medium)
+    ExtraDataList* subObj = (ExtraDataList*)&((TESObjectREFR*)self)->extraList;  // src: GUESS (medium)
     if (subObj != 0)
         return ExtraDataList_AddAliasToExtraInstanceArray(subObj, quest, refAlias, arg4);
     return result;

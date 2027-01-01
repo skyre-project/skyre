@@ -33,16 +33,6 @@ static_assert(sizeof(Struct_141246250_unk90_el) == 0x48, "Struct_141246250_unk90
 }
 
 namespace {
-// Struct_141245e80_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141245e80_newRef {
-    char* _refCount;                        // 00  src: GUESS (low) (field of MovementParameters)
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141245e80_newRef) == 0x10, "Struct_141245e80_newRef layout");
-}
-
-namespace {
 // Struct_141245e80_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141245e80_unk20 {
     unsigned char _pad_0[0xA0];
@@ -133,20 +123,20 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
     pathResult->unk08 = 0;
     pathResult->unk0C = atan2f_a996c(lo, hi);
     pathResult->unk10 = nodeValue;
-    Struct_141245e80_newRef* newRef = (Struct_141245e80_newRef*)*(char**)&((BSPathingRequest*)followState->pathingRequest)->defaultParameters;  // src: GUESS (low)
+    MovementParameters* newRef = (MovementParameters*)*(char**)&((BSPathingRequest*)followState->pathingRequest)->defaultParameters;  // src: GUESS (low)
     if (newRef)
-        _InterlockedIncrement((volatile long*)&newRef->refCount);
+        _InterlockedIncrement((volatile long*)&newRef->_refCount);
     pathResult->unk28 = 0x3F800000;
     MovementParameters* oldRef = (MovementParameters*)pathResult->unk30;  // src: GUESS (low) [retyped oldRef -> MovementParameters: GUESS (confidence: medium), read off the code]
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->refCount);
+            _InterlockedIncrement((volatile long*)&newRef->_refCount);
         pathResult->unk30 = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     if (newRef) {
-        if (_InterlockedExchangeAdd((volatile long*)&newRef->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&newRef->_refCount, -1) == 1)
             ((PolymorphicObject*)newRef)->DeletingDtor(1);
     }
     pathResult->unk14 = 0x3F000000;

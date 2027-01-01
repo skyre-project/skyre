@@ -25,15 +25,6 @@ static_assert(sizeof(Struct_140ec8a60_DAT_14331b4c0) == 0x30, "Struct_140ec8a60_
 }
 
 namespace {
-// Struct_140ec8a60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ec8a60_self {
-    unsigned char _pad_0[0x80];
-    unsigned char slotIndices[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ec8a60_self) == 0x88, "Struct_140ec8a60_self layout");
-}
-
-namespace {
 // Struct_140ec8a60_leaf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec8a60_leaf {
     unsigned char _pad_0[0x3FC];
@@ -50,7 +41,7 @@ extern "C" bool sub_140ec8a60(BPlusTreeCursorState* self, BSResource__ID* key /*
         if (self->entryIndex == ((Struct_140ec8a60_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth) {
             unsigned slotIndex = ((Struct_140ec8a60_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth - 1;  // src: GUESS (medium)
             Struct_140ec8a60_leaf* leaf = (Struct_140ec8a60_leaf*)((Struct_140ec8a60_self_el*)self)[(unsigned long long)slotIndex].page;  // src: GUESS (medium)
-            unsigned entryIndex = ((unsigned*)(((Struct_140ec8a60_self*)self)->slotIndices))[(unsigned long long)slotIndex];  // src: GUESS (medium)
+            unsigned entryIndex = ((unsigned*)(&self->unk80))[(unsigned long long)slotIndex];  // src: GUESS (medium)
             if (entryIndex < (leaf->entryCount & 0x7fffffff)) {
                 long long entry = ((long long*)leaf)[(unsigned long long)entryIndex];  // src: GUESS (medium)
                 // cache the resolved entry on self, then hand it to the stream helper

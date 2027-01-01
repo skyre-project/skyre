@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "record_of.h"
 #include "types/BSGameSound.h"
+#include "types/NiAVObject.h"
+#include "types/BSAudioManagerThread.h"
 #include "slot_call.h"
 #include "types/TESObjectREFR.h"
 #include "types/IOManager.h"
@@ -102,35 +104,6 @@ struct Struct_140ccdc90_e {
 }
 
 namespace {
-// Struct_140ccdc90_thr_v: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140ccdc90_thr_v {
-    unsigned char _pad_0[0x60];
-    signed char isShuttingDown;                  // 60  src: GUESS (low)
-    signed char isPaused;                  // 61  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccdc90_thr_v) == 0x62, "Struct_140ccdc90_thr_v layout");
-}
-
-namespace {
-// Struct_140ccdc90_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ccdc90_ref {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccdc90_ref) == 0xC, "Struct_140ccdc90_ref layout");
-}
-
-namespace {
-// Struct_140ccdc90_thr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ccdc90_thr {
-    unsigned char _pad_0[0x50];
-    unsigned char resumeSemaphore[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char pausedSemaphore[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccdc90_thr) == 0x60, "Struct_140ccdc90_thr layout");
-}
-
-namespace {
 // Struct_140ccdc90_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ccdc90_desc {
     unsigned char _pad_0[0xC];
@@ -149,17 +122,6 @@ struct IOManager;
 // Opaque_140ccdc90_found: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ccdc90_found;
 extern "C" char DAT_14331c458[];
-namespace {
-// Struct_140ccdc90_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ccdc90_head {
-    unsigned char _pad_0[0x20];
-    float x;                        // 20  src: GUESS (medium)
-    float y;                        // 24  src: GUESS (medium)
-    float z;                        // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140ccdc90_head) == 0x30, "Struct_140ccdc90_head layout");
-}
 extern "C" char* DAT_143273938;
 extern "C" char* DAT_143273930;
 extern "C" IOManager* DAT_14331f570;
@@ -442,7 +404,7 @@ unsigned BSAudioManager::ProcessMessage(BSSoundMessage* msg) {
                     *(unsigned*)&this->flags &= ~2u;
                     thr = *(char**)&this->ownerThread;
                 }
-                ((Struct_140ccdc90_thr_v*)thr)->isShuttingDown = 1;
+                ((BSAudioManagerThread*)thr)->exit = 1;
             }
         }
         break;
@@ -658,11 +620,11 @@ unsigned BSAudioManager::ProcessMessage(BSSoundMessage* msg) {
         if (Ready((char*)s))
             ((Fn1)((const BSXAudio2GameSound_vtbl*)(VT(s)))->SetEmitterPositionImpl)(s, v);  // class: GUESS (confidence: medium) (read, not recorded)
         else {
-            Struct_140ccdc90_head* head = (Struct_140ccdc90_head*)*(char**)&s->soundMessageList.head;
+            BSSoundMessage* head = s->soundMessageList.head;
             if (head && U32((char*)head, 0) == 0x13) {  // coalesce with a parked position message
-                head->x = msg->payloadX;
-                head->y = msg->payloadY;
-                head->z = msg->payloadZ;
+                head->payloadX = msg->payloadX;
+                head->payloadY = msg->payloadY;
+                head->payloadZ = msg->payloadZ;
             } else {
                 rc = 1;
                 AppendNodeToTailList((char**)&s->soundMessageList, (char*)msg);
@@ -835,12 +797,12 @@ unsigned BSAudioManager::ProcessMessage(BSSoundMessage* msg) {
 
     case 0x20:
         if (*(char**)&msg->payload) {
-            Struct_140ccdc90_ref* ref = (Struct_140ccdc90_ref*)*(char**)&msg->sharedPayload;
+            NiAVObject* ref = (NiAVObject*)*(char**)&msg->sharedPayload;
             if (ref)
-                _InterlockedIncrement((volatile long*)&ref->refCount);
+                _InterlockedIncrement((volatile long*)&ref->_refCount);
             void* pair[2] = {*(char**)&msg->payload, (char**)&ref};
             sub_140cd1570((char*)SCATTER_BODY(&this->movingSounds), pair);
-            if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
+            if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
                 ((Fn0)((const TESObjectREFR_vtbl*)(VT(ref)))->InitializeDataComponent)(ref);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         break;
@@ -854,11 +816,11 @@ unsigned BSAudioManager::ProcessMessage(BSSoundMessage* msg) {
 
     case 0x27: {  // pause the audio thread until resumed
         SoundMessageStack_Push(*(char**)&this->processedMessages, &((char*)msg));
-        Struct_140ccdc90_thr* thr = (Struct_140ccdc90_thr*)*(char**)&this->ownerThread;
-        ((Struct_140ccdc90_thr_v*)thr)->isPaused = 1;
-        ReleaseSemaphore(*(HANDLE*)thr->pausedSemaphore, 1, 0);
-        WaitForSingleObject(*(HANDLE*)thr->resumeSemaphore, INFINITE);
-        ((Struct_140ccdc90_thr_v*)thr)->isPaused = 0;
+        BSAudioManagerThread* thr = this->ownerThread;
+        thr->suspended = 1;
+        ReleaseSemaphore(*(HANDLE*)&thr->semaphore2, 1, 0);
+        WaitForSingleObject(*(HANDLE*)&thr->semaphore1, INFINITE);
+        thr->suspended = 0;
         rc = 2;
         break;
     }

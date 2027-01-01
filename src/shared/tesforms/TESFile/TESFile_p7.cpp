@@ -118,12 +118,6 @@ static_assert(sizeof(Struct_1401ccb40_node) == 0x18, "Struct_1401ccb40_node layo
 namespace {
 // Struct_1401ccb40_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESFile at the same offsets
-struct Struct_1401ccb40_list {
-    unsigned char _pad_0[0x2D8];
-    void* grouplist;                       // 2D8
-    void* grouplistNext;                       // 2E0
-};
-static_assert(sizeof(Struct_1401ccb40_list) == 0x2E8, "Struct_1401ccb40_list layout");
 }
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -264,7 +258,7 @@ void TESFile::AddMaster(const char* path /* src: GUESS (medium) */) {
 // sub_1401ccb40: TLS-tagged list-node insert: allocs 0x1C node (+0x10 chain link when head set), copies a2 payload, updates a1 head/tail.
 void* TESFile::OpenGroup(void* payload__p) {
     SKD_FN(1401ccb40);
-    Struct_1401ccb40_list* list /* src: GUESS (medium) (head/tail owner, +0x2D8/+0x2E0) */ = (Struct_1401ccb40_list*)this;
+    TESFile* list /* src: GUESS (medium) (head/tail owner, +0x2D8/+0x2E0) */ = this;
     Struct_1401ccb40_node* payload /* src: GUESS (medium) (16-byte record copied in) */ = (Struct_1401ccb40_node*)payload__p;
     void** tlsArr = (void**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block pointer)
     void* current = tlsArr;  // src: GUESS (low) (return value, starts as TLS block)
@@ -285,11 +279,11 @@ void* TESFile::OpenGroup(void* payload__p) {
                 } else {
                     chainLink = nullptr;
                 }
-                current = list->grouplistNext;
+                current = (void *)list->grouplistNext;
                 chainLink->next = current;
-                list->grouplistNext = chainLink;
+                list->grouplistNext = (uint64_t)chainLink;
             }
-            list->grouplist = node;
+            list->grouplist = (Struct_1401cac40 *)node;
         }
         // Copy the 16-byte payload into the new node.
         _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((const __m128i*)payload));

@@ -90,15 +90,6 @@ static_assert(sizeof(Struct_140f084c0_ctx) == 0x28, "Struct_140f084c0_ctx layout
 }
 
 namespace {
-// Struct_140f084c0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f084c0_child {
-    unsigned char _pad_0[0x178];
-    unsigned char dynamicData[0x8];  // 178  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f084c0_child) == 0x180, "Struct_140f084c0_child layout");
-}
-
-namespace {
 // Struct_140f07040_partitionData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f07040_partitionData {
     unsigned long long vertexDesc;  // 00  src: GUESS (medium)
@@ -461,7 +452,7 @@ char NiSkinPartition::Render(void** ctx /* src: GUESS (low) */, unsigned int rec
         void* mgr = IRendererResourceManager_pInstance;  // src: GUESS (medium) global manager
         void** mgrVt = *(void***)mgr;  // src: GUESS (low)
         ((void (*)(void*, void*, void*, void*, unsigned, unsigned))((const BSShaderResourceManager_vtbl*)mgrVt)->vf6)(  // class: GUESS (confidence: medium) (read, not recorded)
-            mgr, rec->rendererData, ((Struct_140f084c0_child*)child)->dynamicData, nullptr,
+            mgr, rec->rendererData, (unsigned char*)&child->dynamicDataOffset, nullptr,
             rec->unk3A, ((Struct_140f084c0_ctx*)ctx)->unk24);
     } else {
         void* mgr = IRendererResourceManager_pInstance;  // src: GUESS (medium) global manager

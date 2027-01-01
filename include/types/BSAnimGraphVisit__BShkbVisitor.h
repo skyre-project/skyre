@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct hkbCharacter;
 struct BSAnimGraphVisit__BShkbVisitor;
 
 struct BSAnimGraphVisit__BShkbVisitor_vtbl {
@@ -24,7 +25,7 @@ struct BSAnimGraphVisit__BShkbVisitor {
 
     // flat union member was: const BSAnimGraphVisit__BShkbVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    void* character;                          // 08  // src: FO4_PDB +0x8 (old: unk08)
+    hkbCharacter* character;                  // 08  // src: FO4_PDB +0x8 (old: unk08)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSAnimGraphVisit__BShkbVisitor* Destruct_14036d7a0(unsigned int flags /* src: GUESS (medium) */); // sub_14036d7a0

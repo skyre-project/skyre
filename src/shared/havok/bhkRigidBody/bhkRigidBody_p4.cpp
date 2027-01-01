@@ -14,17 +14,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141059220_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141059220_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // +08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141059220_arr) == 0x18, "Struct_141059220_arr layout");
-}
-
-namespace {
 // Struct_141059050_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141059050_refObj {
     unsigned char _pad_0[0x150];
@@ -110,14 +99,14 @@ void bhkRigidBody::AddLinkedObject(bhkConstraint* obj) {
             }
         }
         if (hit) {
-            Struct_141059220_arr* arr = (Struct_141059220_arr*)&this->constraints;  // src: GUESS (medium) (BSTArray at +0x28: data at 0, size at 8)
+            clib::BSTArray<void *>* arr = &this->constraints;  // src: GUESS (medium) (BSTArray at +0x28: data at 0, size at 8)
             struct {
                 void* vt;
                 void* a;
             } fn;  // src: GUESS (medium) (allocator functor: vtable plus array ptr)
             fn.vt = vtbl_1417e16e8;
             fn.a = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &fn, arr->capacity, 8);  // src: GUESS (medium) (grown index, 0xffffffff = failure)
+            unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &fn, arr->capacity, 8);  // src: GUESS (medium) (grown index, 0xffffffff = failure)
             if (idx != 0xffffffff) {
                 F_(void*, *(char**)arr, (unsigned long long)idx * 8) = obj;
                 _InterlockedIncrement((volatile long*)&obj->_refCount);

@@ -46,15 +46,6 @@ static_assert(sizeof(Struct_1408cd2d0_result) == 0xC, "Struct_1408cd2d0_result l
 }
 
 namespace {
-// Struct_1408cd170_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408cd170_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408cd170_p) == 0x10, "Struct_1408cd170_p layout");
-}
-
-namespace {
 // Struct_1408cd1e0_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408cd1e0_request {
     unsigned char _pad_0[0x118];
@@ -150,7 +141,7 @@ void CombatPathT_Generic_Search_Standard_None::UpdateDestination_1408ccf40(BGSLo
     if (newRef != oldRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)(newRef + 8));
-        this->request = newRef;
+        this->request = (CombatPathingRequest*)newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)(oldRef + 8), -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
@@ -215,7 +206,7 @@ unsigned int CombatPathT_Generic_Search_Standard_None::CheckDestinationValid() {
     RefHold_1408cd170 hold;  // src: GUESS (high) (holds ref-counted object for the call's duration)
     hold.p = this->request;
     if (hold.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408cd170_p*)hold.p)->refCount);
+        _InterlockedIncrement((volatile long*)&((CombatPathingRequest*)hold.p)->_refCount);
     bool ok = ((bool (*)(void* mgr, void* self, void** out))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &hold.p);  // src: GUESS (medium) (result of the call, returned as 32-bit)
     return (unsigned int)(bool)(ok);
 }
@@ -286,9 +277,9 @@ unsigned long long* CombatPathT_Generic_Search_Standard_None::Destruct_1408cd3e0
     *(void**)base = CombatPathT_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard_Co_vftable;
     CombatPath_Stop((CombatPath*)base);
     CombatPathingGoalPolicySearch_dtor(&base->unk40);
-    Struct_1408cd170_p* owner = (Struct_1408cd170_p*)base->request;  // src: GUESS (medium)
+    CombatPathingRequest* owner = base->request;  // src: GUESS (medium)
     // release the refcounted owner; the last reference destroys it
-    if (owner && _InterlockedExchangeAdd((volatile long*)owner->refCount, -1) == 1)
+    if (owner && _InterlockedExchangeAdd((volatile long*)&owner->_refCount, -1) == 1)
         ((PolymorphicObject*)owner)->DeletingDtor(1);
     ((void (*)(void*))CombatPath_dtor_d8c20)(base);
     // bit 0 set: free the storage after destruction

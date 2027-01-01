@@ -1,6 +1,7 @@
 // BGSConstructFormsInAllFilesMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSConstructFormsInAllFilesMap.h
 #include "types/BGSConstructFormsInAllFilesMap.h"
+#include "types/TESNPC.h"
 #include <windows.h>
 #include "types/_nested.h"
 #include "skd_ints.h"
@@ -217,16 +218,6 @@ struct FlagGuard {
             *p |= 1u;
     }
 };
-}
-namespace {
-// Struct_1401fc100_altRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1401fc100_altRef {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (low) (field of TESForm)
-    unsigned char _pad_1B[0x15];
-    unsigned char actorBaseData[0x8];  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401fc100_altRef) == 0x38, "Struct_1401fc100_altRef layout");
 }
 struct AIProcess;
 struct ProcessLists;
@@ -514,7 +505,7 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(bool keepLockFlag /* sr
     NiAVObject* lockedRefSub;  // src: GUESS (low)
     Actor* lockedObj;  // src: GUESS (medium)
     AIProcess* oldSideBlock;  // src: GUESS (medium)
-    Struct_1401fc100_altRef* altRef;  // src: GUESS (low)
+    TESNPC* altRef;  // src: GUESS (low)
     TESActorBaseData* subObj;  // src: GUESS (low)
     void* newSideBlock;  // src: GUESS (medium)
     ProcessLists* processList;  // src: GUESS (low)
@@ -592,9 +583,9 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(bool keepLockFlag /* sr
             }
         }
     } else {
-        altRef = (Struct_1401fc100_altRef*)(char*)(*refSlot);
+        altRef = (TESNPC*)(char*)(*refSlot);
         if (altRef->formType == 0x2b) {
-            subObj = (TESActorBaseData*)altRef->actorBaseData;
+            subObj = &static_cast<TESActorBaseData&>(*altRef);
             if (!altRef)
                 subObj = 0;
             subObj->CopyFromTemplateForms(nullptr);

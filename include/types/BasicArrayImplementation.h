@@ -12,6 +12,7 @@
 #include "skd.h"
 
 
+struct hkMemoryAllocator;
 struct BasicArrayImplementation {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BasicArrayImplementation();         // slot 000 (no vtable struct)
@@ -21,7 +22,7 @@ struct BasicArrayImplementation {
     void* elements;                           // 10  // src: GUESS (confidence: high) (element buffer, freed through the allocator and regrown by setSize)
     int32_t elementCount;                     // 18  std::int32_t  // src: GUESS (confidence: high) (set to 0 by clear and the destructor, count of the array at the buffer)
     int32_t capacityAndFlags;                 // 1C  std::int32_t  // src: GUESS (confidence: high) (low 30 bits are capacity, top bit set means the buffer is not freed)
-    void* allocator;                          // 20  // src: GUESS (confidence: high) (its virtual functions free and grow the element buffer)
+    hkMemoryAllocator* allocator;             // 20  // src: GUESS (confidence: high) (its virtual functions free and grow the element buffer)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BasicArrayImplementation* DeletingDtor_UChar(unsigned flags /* src: GUESS (medium) */); // sub_140c5dbb0

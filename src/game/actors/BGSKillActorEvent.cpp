@@ -10,17 +10,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_14052fce0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14052fce0_self {
-    unsigned int victimHandle;          // 00  // src: FO4_PDB (confidence: medium) (BGSKillActorEvent::hVictim)
-    unsigned int killerHandle;                 // 04  src: GUESS (medium)
-    unsigned long long location;  // +08  src: GUESS (medium)
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-};
-static_assert(sizeof(Struct_14052fce0_self) == 0x18, "Struct_14052fce0_self layout");
-}
 extern "C" unsigned DAT_14219e55c;
 extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);
 namespace {
@@ -60,7 +49,7 @@ struct Fn {
 // sub_14052fce0 -- init 24-byte record: two ids derived from forms (flags &0x3ff==0 -> default id), ptr, two values
 unsigned long long* BGSKillActorEvent::Construct_14052fce0(TESObjectREFR* firstRef /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, BGSLocation* extra /* src: GUESS (low) */, unsigned value1 /* src: GUESS (low) */, unsigned value2 /* src: GUESS (low) */) {
     SKD_FN(14052fce0);
-    Struct_14052fce0_self* self = (Struct_14052fce0_self*)this;
+    BGSKillActorEvent* self = this;
     unsigned id;  // src: GUESS (medium)
     *(unsigned long long*)self = 0;
     if (firstRef && !(firstRef->_refCount & 0x3ff))
@@ -79,9 +68,9 @@ unsigned long long* BGSKillActorEvent::Construct_14052fce0(TESObjectREFR* firstR
         id = tmpId;
     }
     self->killerHandle = id;
-    self->unk10 = value1;
-    self->unk14 = value2;
-    self->location = (unsigned long long)extra;
+    self->crimeStatus = value1;
+    self->relationshipRankToKillerBeforeDeath = value2;
+    self->location = (BGSLocation *)(unsigned long long)extra;
     return (unsigned long long*)self;
 }
 

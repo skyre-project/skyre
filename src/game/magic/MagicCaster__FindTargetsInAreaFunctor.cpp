@@ -32,14 +32,6 @@ struct Opaque_1405cf950_slot2;
 struct Opaque_1405cf950_slot5;
 // Opaque_1405cf950_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405cf950_target;
-namespace {
-// Struct_1405cf950_caster: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405cf950_caster {
-    unsigned char _pad_0[0x3C];
-    float radius;  // 3C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405cf950_caster) == 0x40, "Struct_1405cf950_caster layout");
-}
 extern "C" float TESObjectREFR_GetDistanceSqFromPoint(TESObjectREFR* form, void* pos);
 extern "C" float EffectItem_GetMagnitude(void* p);
 extern "C" bool MagicCaster_CheckWillKill(MagicCaster* caster, Actor* form, void* p);
@@ -94,23 +86,23 @@ void* MagicCaster__FindTargetsInAreaFunctor::FindTargetsInAreaFunctor(void* owne
     Opaque_1405cf880_extra12* extra12 /* src: GUESS (low) */ = (Opaque_1405cf880_extra12*)extra12__p;
     Opaque_1405cf880_extra14* extra14 /* src: GUESS (low) */ = (Opaque_1405cf880_extra14*)extra14__p;
     MagicCaster__FindTargetsInAreaFunctor* self = obj;  // src: GUESS (medium) this pointer for field writes
-    self->caster = owner;
+    self->caster = (MagicCaster*)owner;
     self->target = parent;
     self->dominantEffect = ctx6;
     self->spell = ctx7;
-    self->sourceObject = ctx8;
+    self->sourceObject = (TESBoundObject*)ctx8;
     self->location = extra12;
     self->projectile = extra14;
     self->adjustOnlyHostileEffectiveness = mode10;
     self->targetLocationEffectAppliedToCaster = mode11;
     self->skipAreaCheck = mode13;
     self->effectivenessMult = scale;
-    self->effectItem = source;
+    self->effectItem = (EffectItem*)source;
     self->targetCount = 0;
     self->loadCast = flags;
     float scaleFactor = fMagicUnitsPerFoot;  // src: GUESS (medium) global scale factor
     int sourceValue = EffectItem_GetArea(source);  // src: GUESS (medium) value read from source
-    MagicCaster* /* src: FO4_PDB */ ownerObj = (MagicCaster*)self->caster;  // src: GUESS (medium) owner object whose vfunc is called below
+    MagicCaster* /* src: FO4_PDB */ ownerObj = self->caster;  // src: GUESS (medium) owner object whose vfunc is called below
     self->areaSq = ((float)sourceValue * scaleFactor) * ((float)sourceValue * scaleFactor);
     self->actorCaster = ownerObj->GetCasterAsActor();
     return obj;  // src: GUESS (low)
@@ -131,9 +123,9 @@ int MagicCaster__FindTargetsInAreaFunctor::sub_1405cf950(Actor* candidate /* src
     bool isSameRef = typedRef && (char*)typedRef == (char*)state->actorCaster;  // src: GUESS (medium) compare against state slot 6
     if (target && !isSameRef && target != state->target && (!typedRef || (vcall<void*>(typedRef, 0x380) && !typedRef->IsGhost())) && (state->skipAreaCheck || !(TESObjectREFR_GetDistanceSqFromPoint(candidate, state->location) > state->areaSq))) {
         float radius = EffectItem_GetMagnitude(state->effectItem);  // src: GUESS (low) range value from state slot 2
-        Struct_1405cf950_caster* caster = (Struct_1405cf950_caster*)state->caster;  // src: GUESS (medium) owning caster
-        if (caster->radius != 0.0f)
-            radius = caster->radius;
+        MagicCaster* caster = state->caster;  // src: GUESS (medium) owning caster
+        if (caster->magnitudeOverride != 0.0f)
+            radius = caster->magnitudeOverride;
         Cb cb;  // src: GUESS (medium) PostCreationCallback passed to the descriptor
         cb.vtbl = vtbl_1418f8768;
         cb.caster = caster;
@@ -171,12 +163,12 @@ int MagicCaster__FindTargetsInAreaFunctor::sub_1405cf950(Actor* candidate /* src
         ((char*)&desc.f48)[1] = vcall<bool>(state->caster, 0xB0);
         if (vcall<bool>(target, 8, &desc))
             ++state->targetCount;
-        if (((int (*)(void* p))EffectItem_GetArea)(state->effectItem) > 0 && MagicCaster_CheckWillKill((MagicCaster*)state->caster, candidate, state->spell) && typedRef) {
+        if (((int (*)(void* p))EffectItem_GetArea)((void *)state->effectItem) > 0 && MagicCaster_CheckWillKill(state->caster, candidate, state->spell) && typedRef) {
             float pos[3];  // src: GUESS (medium) position copied from the typed ref
             pos[0] = typedRef->data.location.x;
             pos[1] = typedRef->data.location.y;
             pos[2] = typedRef->data.location.z;
-            MagicCaster_ExplodeActor((MagicCaster*)state->caster, typedRef, pos, (Effect*)state->effectItem);
+            MagicCaster_ExplodeActor(state->caster, typedRef, pos, (Effect*)state->effectItem);
         }
     }
     if (typedRef && (_InterlockedDecrement((volatile long*)&typedRef->_refCount) & 0x3FF) == 0)

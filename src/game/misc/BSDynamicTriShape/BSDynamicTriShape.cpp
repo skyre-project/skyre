@@ -2,6 +2,7 @@
 // Layout: types/BSDynamicTriShape.h
 #include "mem_context.h"
 #include "types/IRendererResourceManager.h"
+#include "types/_nested.h"
 #include "types/Struct_14100c2f0.h"
 #include "types/BSGeometry.h"
 #include "types/NiCloningProcess.h"
@@ -90,26 +91,6 @@ extern "C" void BSTriShape_dtor_f2290(void* a) throw(...);  // 140ef2290
 extern "C" void NiBound_ComputeFromData(void*, int, void*);  // 140efe640
 extern "C" void BSGraphics_PackFloatChannelToBytes(void* dst /* src: GUESS (medium) */, unsigned int dstStride /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */, unsigned int srcStride /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, float rangeMin /* src: GUESS (medium) */, float rangeMax /* src: GUESS (medium) */, const void* indices /* src: GUESS (medium) */);  // 141019090
 extern "C" void CopyStridedFloats(void* dst /* src: GUESS (medium) */, unsigned int dstStride /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned int srcStride /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, const void* indices /* src: GUESS (medium) */);  // 1410193c0
-namespace {
-// Struct_140efdd10_dataHi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140efdd10_dataHi {
-    unsigned char _pad_0[0x4];
-    unsigned char green[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char blue[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char alpha[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140efdd10_dataHi) == 0x10, "Struct_140efdd10_dataHi layout");
-}
-namespace {
-// Struct_140efdd10_dataLo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140efdd10_dataLo {
-    unsigned char _pad_0[0x4];
-    unsigned char green[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char blue[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char alpha[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140efdd10_dataLo) == 0x10, "Struct_140efdd10_dataLo layout");
-}
 struct Opaque_140efe000_dynamicData;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);  // 140ef2640
@@ -324,23 +305,23 @@ void BSDynamicTriShape::UpdateDynamicLandPositionsNormalsColors(float* pos /* sr
 // sub_140efdd10: two conditional 4-call batches to sub_141019090 using a1+0x148/0x160/0x15A state
 long long BSDynamicTriShape::UpdateDynamicLandTextureWeights(void* dataLo__p, void* dataHi__p) {
     SKD_FN(140efdd10);
-    Struct_140efdd10_dataLo* dataLo /* src: GUESS (low) */ = (Struct_140efdd10_dataLo*)dataLo__p;
-    Struct_140efdd10_dataHi* dataHi /* src: GUESS (low) */ = (Struct_140efdd10_dataHi*)dataHi__p;
+    clib::NiColorA* dataLo /* src: GUESS (low) */ = (clib::NiColorA*)dataLo__p;
+    clib::NiColorA* dataHi /* src: GUESS (low) */ = (clib::NiColorA*)dataHi__p;
     unsigned long long descBits = *(unsigned long long*)&this->vertexDesc;  // src: GUESS (medium) (vertex desc qword at 0x148)
     unsigned long long slotBase = (unsigned long long)this->dynamicData + ((unsigned)(descBits >> 0x1E) & 0x3C);  // src: GUESS (medium) (slot index from desc bits)
     unsigned bitOffset = (unsigned)(descBits >> 0x2) & 0x3C;  // src: GUESS (low) (second field of desc bits)
     long long batchAResult;  // src: GUESS (high) (last call result of first batch)
     if (dataLo) {
         ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase, bitOffset, dataLo, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
-        ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 1, bitOffset, &dataLo->green, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
-        ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 2, bitOffset, &dataLo->blue, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
-        batchAResult = ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 3, bitOffset, &dataLo->alpha, 0x10, this->vertexCount, 0.0f, 1.0f, 0);  // src: GUESS (low)
+        ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 1, bitOffset, (unsigned char(*)[4])&dataLo->green, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
+        ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 2, bitOffset, (unsigned char(*)[4])&dataLo->blue, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
+        batchAResult = ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 3, bitOffset, (unsigned char(*)[4])&dataLo->alpha, 0x10, this->vertexCount, 0.0f, 1.0f, 0);  // src: GUESS (low)
     }
     if (dataHi) {
         ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 4, bitOffset, dataHi, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
-        ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 5, bitOffset, &dataHi->green, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
-        ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 6, bitOffset, &dataHi->blue, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
-        return ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 7, bitOffset, &dataHi->alpha, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
+        ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 5, bitOffset, (unsigned char(*)[4])&dataHi->green, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
+        ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 6, bitOffset, (unsigned char(*)[4])&dataHi->blue, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
+        return ((long long (*)(long long a, unsigned b, const void* c, int d, unsigned e, float f, float g, long long h))BSGraphics_PackFloatChannelToBytes)(slotBase + 7, bitOffset, (unsigned char(*)[4])&dataHi->alpha, 0x10, this->vertexCount, 0.0f, 1.0f, 0);
     }
     return batchAResult;  // src: GUESS (low)
 }

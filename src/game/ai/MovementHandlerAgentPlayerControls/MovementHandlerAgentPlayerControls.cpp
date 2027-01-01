@@ -71,15 +71,6 @@ static_assert(sizeof(Struct_1407a3fd0_sub70) == 0x1C, "Struct_1407a3fd0_sub70 la
 }
 
 namespace {
-// Struct_1407a3fd0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407a3fd0_DAT_143230778 {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-};
-static_assert(sizeof(Struct_1407a3fd0_DAT_143230778) == 0x78, "Struct_1407a3fd0_DAT_143230778 layout");
-}
-
-namespace {
 // Struct_1407a3fd0_DAT_1420b8168: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3fd0_DAT_1420b8168 {
     unsigned char _pad_0[0x8];
@@ -327,7 +318,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         inX = 0.0f;
 
     if (!((g_pPlayer->boolFlags >> 1) & 1)) {
-        Struct_1407a3fd0_sub70* sub70 = (Struct_1407a3fd0_sub70*)((Struct_1407a3fd0_DAT_143230778*)g_pPlayer)->extraList;  // src: GUESS (low)
+        Struct_1407a3fd0_sub70* sub70 = (Struct_1407a3fd0_sub70*)&g_pPlayer->extraList;  // src: GUESS (low)
         bool hasInput;  // src: GUESS (low)
         {
             RdGuard g2((unsigned*)&sub70->lock);

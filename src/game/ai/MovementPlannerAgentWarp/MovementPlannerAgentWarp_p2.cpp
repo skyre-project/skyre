@@ -176,7 +176,7 @@ void MovementPlannerAgentWarp::ResetStateToIdle() {
         if (newA != oldA) {
             if (newA)
                 _InterlockedIncrement((volatile long*)newA);
-            this->backwardPathQueue = newA;
+            this->backwardPathQueue = (BSActorPathingMessageQueue*)newA;
             // last reference to the old object: release its array and free it
             if (oldA && _InterlockedExchangeAdd((volatile long*)oldA, -1) == 1) {
                 ReleaseRefCountedArrayElements(&oldA->unk08);
@@ -196,7 +196,7 @@ void MovementPlannerAgentWarp::ResetStateToIdle() {
         if (newB != oldB) {
             if (newB)
                 _InterlockedIncrement((volatile long*)newB);
-            this->forwardPathQueue = newB;
+            this->forwardPathQueue = (BSActorPathingMessageQueue*)newB;
             if (oldB) {
                 unsigned oldRefs = _InterlockedExchangeAdd((volatile long*)oldB, -1);  // src: GUESS (medium)
                 if (oldRefs == 1) {

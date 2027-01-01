@@ -70,15 +70,6 @@ extern "C" long long BGSDistantObjectBlock_SetMapMode(char b);  // 140505920
 extern "C" void BGSTerrainChunk_SetMapMode(bool b, long long x);  // 140511630
 extern "C" long long AppResourceCaching_Resume(void* p);  // 14063bf70
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
-namespace {
-// Struct_1409a0600_flaggedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409a0600_flaggedObj {
-    unsigned char _pad_0[0x10];
-    unsigned short flags;  // 10  src: GUESS (low) (field of TESWaterReflections)
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_1409a0600_flaggedObj) == 0x18, "Struct_1409a0600_flaggedObj layout");
-}
 extern "C" char DAT_143258d23;
 extern "C" char DAT_143258d20;
 extern "C" char DAT_143258d25;
@@ -202,7 +193,7 @@ __int64 WorldCameraMode::DoCameraMoveTransition(MapCameraStates__Transition* ctx
 void WorldCameraMode::UndoCameraMoveTransition() {
     SKD_FN(1409a0600);
     Sky* sky;
-    Struct_1409a0600_flaggedObj* flaggedObj;  // src: GUESS (low)
+    TESWaterReflections* flaggedObj;  // src: GUESS (low)
     if (g_WorldCameraMode_ReturnAllToNormal_flag_2) {
         (*(char*)&g_WorldCameraMode_ReturnAllToNormal_flag) = 1;
         if (!(*(char*)&g_MapMenu_ctor_flag))
@@ -229,7 +220,7 @@ void WorldCameraMode::UndoCameraMoveTransition() {
             sky->ClearStoredCloudTextures();
         }
         (*(void**)&g_WorldCameraMode_ptr) = 0;
-        flaggedObj = (Struct_1409a0600_flaggedObj*)TESWaterSystem_FindWaterReflectionCubeMap(TESWaterSystem_pInstance, 0);
+        flaggedObj = TESWaterSystem_FindWaterReflectionCubeMap(TESWaterSystem_pInstance, 0);
         if (flaggedObj)
             flaggedObj->flags &= 0xefff;
         TESWaterSystem_pInstance->worldSpace = nullptr;

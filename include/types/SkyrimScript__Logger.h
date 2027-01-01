@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSScript__ErrorLogger.h"
 
+struct BSLog;
 struct SkyrimScript__Logger;
 
 struct SkyrimScript__Logger_vtbl {
@@ -31,7 +32,7 @@ struct SkyrimScript__Logger : public BSScript__ErrorLogger {
 
     clib::BSFixedString logName;              // 98  BSFixedString
     clib::BSFixedString logPath;              // A0  BSFixedString
-    void* log;                                // A8  // src: GUESS (confidence: high) (created by GetLog and closed with SkyrimScript_Log_Close)
+    BSLog* log;                               // A8  // src: GUESS (confidence: high) (created by GetLog and closed with SkyrimScript_Log_Close)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_1409bbc30();               // sub_1409bbc30

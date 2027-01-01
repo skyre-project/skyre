@@ -1,6 +1,7 @@
 // ArrowProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ArrowProjectile.h
 #include "types/FixedStrings.h"
+#include "types/Projectile__LaunchData.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "ref_handle.h"
@@ -35,16 +36,6 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "singletons.h"
-
-namespace {
-// Struct_1407ddd60_src: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1407ddd60_src {
-    unsigned char _pad_0[0x80];
-    void* enchantItem;                        // 80  src: GUESS (medium)
-    void* poison;                        // 88  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ddd60_src) == 0x90, "Struct_1407ddd60_src layout");
-}
 
 
 namespace {
@@ -248,8 +239,8 @@ ArrowProjectile* ArrowProjectile::Construct_1407ddd60(char* src /* src: GUESS (m
     self->__vftable_BSTEventSink_ = vtbl_14193c888;
     self->__vftable_IAnimationGraphManagerHolder_ = vtbl_14193c8a0;
     self->formType = 0x40;
-    *(void**)&self->enchantItem = ((Struct_1407ddd60_src*)src)->enchantItem;
-    Opaque_1407ddd60_shooter* shooter = (Opaque_1407ddd60_shooter*)(((Struct_1407ddd60_src*)src)->poison);  // src: GUESS (medium) shooter handle copied from create-info
+    *(void**)&self->enchantItem = ((Projectile__LaunchData*)src)->enchantItem;
+    Opaque_1407ddd60_shooter* shooter = (Opaque_1407ddd60_shooter*)(((Projectile__LaunchData*)src)->poison);  // src: GUESS (medium) shooter handle copied from create-info
     *(void**)&self->poison = shooter;
     if (shooter != 0) {
         if (TESForm_IsCreated((char*)shooter) != 0) {

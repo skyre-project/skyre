@@ -1,6 +1,8 @@
 // CombatBehaviorAttackFromCover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAttackFromCover.h
 #include "types/CombatBehaviorAttackFromCover.h"
+#include "types/CombatState.h"
+#include "types/CombatController.h"
 #include "types/CombatPathT.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -97,8 +99,6 @@ struct Struct_1408d3d20_combatCtx {
 };
 static_assert(sizeof(Struct_1408d3d20_combatCtx) == 0xD8, "Struct_1408d3d20_combatCtx layout");
 }
-namespace {
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" float DAT_1419675c0;
 extern "C" float DAT_14324430c;
@@ -122,14 +122,6 @@ union Buf {
 };
 }
 namespace {
-// Struct_1408d3e80_s2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d3e80_s2_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3e80_s2_2) == 0x10, "Struct_1408d3e80_s2_2 layout");
-}
-namespace {
 // Struct_1408d3e80_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3e80_unk158 {
     unsigned char _pad_0[0x20];
@@ -138,57 +130,12 @@ struct Struct_1408d3e80_unk158 {
 static_assert(sizeof(Struct_1408d3e80_unk158) == 0x28, "Struct_1408d3e80_unk158 layout");
 }
 namespace {
-// Struct_1408d3e80_s2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d3e80_s2 {
-    unsigned char _pad_0[0x14];
-    int state;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408d3e80_s2) == 0x18, "Struct_1408d3e80_s2 layout");
-}
-namespace {
 // Struct_1408d3e80_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3e80_mgr {
     unsigned char _pad_0[0x158];
     char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3e80_mgr) == 0x160, "Struct_1408d3e80_mgr layout");
-}
-namespace {
-// Struct_1408d3e80_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d3e80_ctx {
-    unsigned char _pad_0[0x8];
-    char* combatState;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x18];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    char* cached;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3e80_ctx) == 0xD8, "Struct_1408d3e80_ctx layout");
-}
-namespace {
-// Struct_1408d3e80_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d3e80_sub {
-    unsigned char _pad_0[0x24];
-    float coverStartTime;                        // 24  src: GUESS (low)
-    float lastHitTime;                        // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408d3e80_sub) == 0x2C, "Struct_1408d3e80_sub layout");
-}
-namespace {
-// Struct_1408d3e80_ctx2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d3e80_ctx2 {
-    unsigned char _pad_0[0x2C];
-    unsigned int targetHandle;  // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0xC];
-    void* cached;  // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3e80_ctx2) == 0xE0, "Struct_1408d3e80_ctx2 layout");
-}
-namespace {
 }
 extern "C" bool CombatUtilities_IsInAttackRange(Actor* a1, char* a2, float a3);  // 14086b3d0
 extern "C" void CombatBehaviorAccessors_Fail(char* unusedArg, char* a2);  // 1408728f0
@@ -223,14 +170,10 @@ struct RefGuard {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self /* src: GUESS (medium) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, void* obj /* src: GUESS (medium) */);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
@@ -300,7 +243,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
     CombatPath* s = (CombatPath*)coverNode->path;
     if (s) {
         s->Update();
-        Struct_1408d3e80_s2* pathRef = (Struct_1408d3e80_s2*)coverNode->path;
+        CombatPath* pathRef = (CombatPath*)coverNode->path;
         int state = pathRef->state;
         if (state == 5) {
             char* mgr = tls_currentThread;
@@ -311,7 +254,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
         if ((unsigned)(state - 1) > 2 && pathRef) {
             coverNode->path = nullptr;
             if (pathRef) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d3e80_s2_2*)pathRef)->refCount, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&pathRef->_refCount, -1) == 1) {
                     ((NiRefObject*)pathRef)->DeleteThis();
                 }
             }
@@ -329,18 +272,18 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
         *(uint32_t*)&coverNode->attackTimer.targetTime = 0x3E800000u;
 
         Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_currentThread;
-        Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
-        Struct_1408d3e80_sub* sub = (Struct_1408d3e80_sub*)ctx->combatState;
+        CombatController* ctx = (CombatController*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
+        CombatState* sub = ctx->state;
         float now2 = AITimer_fTimer;
-        if (now2 - sub->coverStartTime >= fCombatCoverAttackMaxWaitTime ||
-            now2 - sub->lastHitTime < kFloat_0p5_copy3) {
+        if (now2 - sub->lastAttackTimeStamp >= fCombatCoverAttackMaxWaitTime ||
+            now2 - sub->lastDamagedTimeStamp < kFloat_0p5_copy3) {
             CombatBehaviorThread_Ascend((char*)mgr);
             return;
         }
 
         HandlePair speakerPair;
         if (ctx->cacheCount != 0) {
-            speakerPair.cached = ctx->cached;
+            speakerPair.cached = (char *)ctx->cachedAttacker;
             speakerPair.handle = 0;
         } else {
             speakerPair.handle = ctx->attackerHandle;
@@ -358,10 +301,10 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
             speakerGuard.ptr = (char*)speakerRef;
         }
 
-        Struct_1408d3e80_ctx2* ctx2 = (Struct_1408d3e80_ctx2*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
+        CombatController* ctx2 = (CombatController*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
         HandlePair targetPair;
         if (ctx2->cacheCount != 0) {
-            targetPair.cached = (char*)ctx2->cached;
+            targetPair.cached = (char*)ctx2->cachedTarget;
             targetPair.handle = 0;
         } else {
             targetPair.handle = ctx2->targetHandle;
@@ -389,15 +332,15 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
             return;
         }
         Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_currentThread;
-        Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
-        Struct_1408d3e80_sub* sub = (Struct_1408d3e80_sub*)ctx->combatState;
-        if (now - sub->coverStartTime > elapsed) {
+        CombatController* ctx = (CombatController*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
+        CombatState* sub = ctx->state;
+        if (now - sub->lastAttackTimeStamp > elapsed) {
             return;
         }
 
         HandlePair waitPair;
         if (ctx->cacheCount != 0) {
-            waitPair.cached = ctx->cached;
+            waitPair.cached = (char *)ctx->cachedAttacker;
             waitPair.handle = 0;
         } else {
             waitPair.handle = ctx->attackerHandle;

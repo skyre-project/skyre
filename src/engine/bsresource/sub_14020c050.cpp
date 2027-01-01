@@ -26,15 +26,6 @@ static_assert(sizeof(Struct_14020c050_self) == 0x15C, "Struct_14020c050_self lay
 }
 
 namespace {
-// Struct_14020c050_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14020c050_obj {
-    unsigned char _pad_0[0x18];
-    unsigned char next[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14020c050_obj) == 0x20, "Struct_14020c050_obj layout");
-}
-
-namespace {
 // Struct_14020c050_ringEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14020c050_ringEntry {
     unsigned int lock;  // 00  src: GUESS (medium)
@@ -103,10 +94,10 @@ extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, BSResou
                     while (_InterlockedCompareExchange((volatile long*)ringEntry, 1, 0)) Sleep(0);
                     _mm_mfence();
                     *(char**)ringEntry->tail = (char*)obj;
-                    ringEntry->tail = ((Struct_14020c050_obj*)obj)->next;
+                    ringEntry->tail = &obj->next;
                     ringEntry->lock = 0;
                     _mm_mfence();
-                    return (unsigned long long)((Struct_14020c050_obj*)obj)->next;
+                    return (unsigned long long)&obj->next;
                 }
                 return (unsigned int)prevFlags;
             }

@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 struct BSPathingRequest;
 #include "types/Struct_1408ee9d0.h"
+#include "types/CombatPathingRequest.h"
 #include "types/PathingRequestFlyHover.h"
 #include "types/MemoryManager.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -31,14 +32,6 @@ struct Struct_1408ec000_owner {
 static_assert(sizeof(Struct_1408ec000_owner) == 0x120, "Struct_1408ec000_owner layout");
 }
 
-namespace {
-// Struct_1408ec0d0_previous: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ec0d0_previous {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ec0d0_previous) == 0x10, "Struct_1408ec0d0_previous layout");
-}
 struct Opaque_1408ebf80_result;
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
@@ -103,7 +96,7 @@ unsigned int CombatPathT_Hover_None::SubmitPathRequest_1408ec000() {
     if (out)
         _InterlockedIncrement((volatile long*)&out->_refCount);
     // CombatPathCache::InsertEntry(g, this, &out); result is the byte it returns
-    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&out);  // src: GUESS (low)
+    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, &out);  // src: GUESS (low)
     if (out && _InterlockedExchangeAdd((volatile long*)&out->_refCount, -1) == 1)
         ((void (*)(long long, int))(*(const BSPathingRequest_vtbl**)out)->__vecDelDtor)((long long)out, 1);
     return (unsigned int)(unsigned char)(result);
@@ -131,10 +124,10 @@ CombatPathingRequestAdapter* CombatPathT_Hover_None::UpdateRequestAdapter() {
     // take a reference on the new object before swapping it in
     if (created)
         _InterlockedIncrement((volatile long*)&created->_refCount);
-    this->request = created;
+    this->request = (CombatPathingRequest*)created;
     if (previous) {
         // drop the reference on the old object; release it when the count hits zero
-        if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ec0d0_previous*)previous)->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((CombatPathingRequest*)previous)->_refCount, -1) == 1)
             ((PolymorphicObject*)previous)->DeletingDtor(1);
         return (CombatPathingRequestAdapter*)(this->request);
     }
@@ -164,9 +157,9 @@ void* CombatPathT_Hover_None::Destruct_1408ec1e0(char flags /* src: GUESS (high)
 CombatPathT* CombatPathT_Hover_None::Construct_1408ee9d0(Actor* baseSrc /* src: GUESS (low) */, Struct_1408ee9d0* source /* src: GUESS (medium) */) {
     SKD_FN(1408ee9d0);
     CombatPath_ctor(this, baseSrc);
-    this->request = source->unk00;
+    this->request = (CombatPathingRequest*)source->unk00;
     if (source->unk00)
-        _InterlockedIncrement((volatile long*)((Struct_1408ec0d0_previous*)source->unk00)->refCount);
+        _InterlockedIncrement((volatile long*)&((CombatPathingRequest*)source->unk00)->_refCount);
     BSTArrayHeapAllocator_ctor((char*)&this->unk40);
     BSTArrayBase_ctor((char*)&this->hoverPointCount);
     void* allocFunctor[2];  // src: GUESS (medium) (vtable + owner pair passed as functor)

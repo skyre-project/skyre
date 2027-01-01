@@ -2,6 +2,7 @@
 // Layout: types/MovementPlannerAgentKeepOffset.h
 #include "static_fixed_name.h"
 #include "types/NiRefObject.h"
+#include "types/IMovementSetKeepOffsetFromActor.h"
 #include "types/MovementControllerAI.h"
 #include "types/MovementPlannerAgent.h"
 #include "types/MovementPlannerAgentKeepOffset.h"
@@ -61,16 +62,6 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 140687400
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-namespace {
-// Struct_1407a8610_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407a8610_a1_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char keepOffsetInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407a8610_a1_2) == 0x28, "Struct_1407a8610_a1_2 layout");
-}
-namespace {
-}
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14324fe58;
 extern "C" char DAT_14324fe50[];
@@ -216,7 +207,7 @@ int64_t MovementPlannerAgentKeepOffset::RegisterWithController_1407a8610(Movemen
     SKD_FN(1407a8610);
     MovementPlannerAgentKeepOffset* agent = this;
     agent->movementController = controller;
-    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)controller)->RegisterInterface)(controller, IMovementSetKeepOffsetFromActor_TypeString, ((Struct_1407a8610_a1_2*)agent)->keepOffsetInterface);
+    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)controller)->RegisterInterface)(controller, IMovementSetKeepOffsetFromActor_TypeString, (unsigned char*)&static_cast<IMovementSetKeepOffsetFromActor&>(*(agent)));
 }
 
 // sub_1407a8690  name: MovementPlannerAgentKeepOffset::GetAgentType  // src: LE_MAP (?GetAgentType@MovementPlannerAgentKeepOffset@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementPlannerAgentKeepOffset)

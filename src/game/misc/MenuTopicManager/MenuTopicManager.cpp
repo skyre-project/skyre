@@ -90,30 +90,12 @@ static_assert(sizeof(Struct_1405f1110_handleRef) == 0x30, "Struct_1405f1110_hand
 }
 
 namespace {
-// Struct_1405ee360_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405ee360_self_2 {
-    unsigned char _pad_0[0xB7];
-    unsigned char packedFlags[0x1];  // B7  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405ee360_self_2) == 0xB8, "Struct_1405ee360_self_2 layout");
-}
-
-namespace {
 // Struct_1405ee850_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ee850_unk20 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405ee850_unk20) == 0x10, "Struct_1405ee850_unk20 layout");
-}
-
-namespace {
-// Struct_1405ee910_handle: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405ee910_handle {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Character)
-};
-static_assert(sizeof(Struct_1405ee910_handle) == 0x78, "Struct_1405ee910_handle layout");
 }
 
 namespace {
@@ -143,15 +125,6 @@ struct Struct_1405f0a50_foundObj {
     unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f0a50_foundObj) == 0x1B, "Struct_1405f0a50_foundObj layout");
-}
-
-namespace {
-// Struct_1405f1110_validRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405f1110_validRef {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1405f1110_validRef) == 0x100, "Struct_1405f1110_validRef layout");
 }
 
 namespace {
@@ -253,15 +226,6 @@ struct Struct_1405f04b0_refObj {
     Struct_1405ee850_unk20* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f04b0_refObj) == 0x28, "Struct_1405f04b0_refObj layout");
-}
-
-namespace {
-// Struct_1405f1560_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405f1560_head {
-    unsigned long long item;           // 00  src: GUESS (medium)
-    unsigned long long next;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f1560_head) == 0x10, "Struct_1405f1560_head layout");
 }
 
 namespace {
@@ -854,7 +818,7 @@ MenuTopicManager* MenuTopicManager::ctor() {
     BSTArrayBase_ctor((char*)&self->unkA8);  // src: GUESS (low)
     self->isGreetingPlayer = 0;
     *(unsigned char*)&this->rumorTopicAdded = 0;
-    *(unsigned int*)((Struct_1405ee360_self_2*)self)->packedFlags = 0x1000000;
+    *(unsigned int*)&((MenuTopicManager*)self)->skipFirstDialogue = 0x1000000;
     *(unsigned char*)&this->isStoppingDialogue = 0;
     BSTArrayHeapAllocator_ctor((char*)&self->topics);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&self->unkD0);  // src: GUESS (low)
@@ -928,7 +892,7 @@ void MenuTopicManager::ClearData() {
             resetOwner = true;
         } else {
             char* ownerCheck = (handle->formType == 0x3e) ? (char*)handle : 0;  // src: GUESS (low)
-            if (ownerCheck || !sub_14016e0c0(((Struct_1405ee910_handle*)handle)->extraList))
+            if (ownerCheck || !sub_14016e0c0(&handle->extraList))
                 resetOwner = true;
         }
     }
@@ -1417,12 +1381,12 @@ bool MenuTopicManager::GetSpeakerAsActor(void** outObj /* src: GUESS (medium) */
 // Resolves a handle at a1+0x68 and, if it is a valid ref with type 0x3E, walks the a1+0x18 list.
 long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (low) */) {
     SKD_FN(1405f1110);
-    Struct_1405f1110_validRef* validRef = 0;  // src: GUESS (medium) (set only when type byte at +0x1A is 0x3E)
+    Actor* validRef = 0;  // src: GUESS (medium) (set only when type byte at +0x1A is 0x3E)
     Struct_1405f0a50_foundObj* handleRef = 0;  // src: GUESS (medium) (ref resolved from this+0x68)
     BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&handleRef);
     long long result = (long long)handleRef;  // src: GUESS (low) (return value, defaults to the resolved ref)
     if (handleRef && handleRef->formType == 0x3E)
-        validRef = (Struct_1405f1110_validRef*)handleRef;
+        validRef = (Actor*)handleRef;
     if (handleRef) {
         // Drop the reference; the last release calls the object's destructor slot.
         NiRefObject* releaseOwner = (NiRefObject*)((Struct_1405f1110_handleRef*)handleRef)->handleRefObject;  // src: GUESS (low) (sub-object holding a release vfunc)
@@ -1454,7 +1418,7 @@ long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (l
                 *listHeadSlot = cursor;
             }
         }
-        float ratio = AIProcess_GetGreetingTimer(validRef->currentProcess);  // src: GUESS (low) (value compared against 0.5)
+        float ratio = AIProcess_GetGreetingTimer((char *)validRef->currentProcess);  // src: GUESS (low) (value compared against 0.5)
         this->ProcessCurrentTopic(ratio <= 0.5f, 0);
         return MenuTopicManager_LoadNextTopicList(this);
     }
@@ -1485,72 +1449,72 @@ void* MenuTopicManager::CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) *
         newObj = MenuTopic_ctor((DialogueResponseEntry*)mem, ownerQuest, topic, obj, ownerRef, nodeFlag);  // src: GUESS (low)
     else
         newObj = 0;
-    Struct_1405f1560_head* head = (Struct_1405f1560_head*)this->dialogueList;  // src: GUESS (medium) -- inline list head
+    clib::BSSimpleList<void *>* head = this->dialogueList;  // src: GUESS (medium) -- inline list head
     newObj->currentResponse = &newObj->responses;
     if ((&newObj->responses) == nullptr || !newObj->responses) {
         goto L38;
     }
     if (!head) goto L51;
-    for (Struct_1405f1560_head* node = head; node; node = (Struct_1405f1560_head*)node->next)
-        if ((unsigned long long*)node->item == (unsigned long long*)newObj) goto L38;
+    for (clib::BSSimpleList<void *>* node = head; node; node = (clib::BSSimpleList<void *>*)(*(unsigned long long*)&node->next))
+        if ((unsigned long long*)(*(unsigned long long*)&node->item) == (unsigned long long*)newObj) goto L38;
     {
         TESTopic* unkRef = (TESTopic*)newObj->topic;  // src: GUESS (low)
         if ((tailFlag || unkRef == 0 || ((Struct_1403ef3c0_DAT_14209ce58_el*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype)[unkRef->data.subtype].unk00 != 1) && !g_MenuTopicManager_flag) {
-            if (head->item) {
+            if ((*(unsigned long long*)&head->item)) {
                 unsigned long long* nn = (unsigned long long*)allocBytes(0x10);
                 if (nn) {
-                    nn[0] = head->item;
+                    nn[0] = (*(unsigned long long*)&head->item);
                     ((Struct_1405f1560_nn*)nn)->next = 0;
-                    ((Struct_1405f1560_nn*)nn)->next = head->next;
-                    head->next = (unsigned long long)nn;
-                    head->item = (unsigned long long)newObj;
+                    ((Struct_1405f1560_nn*)nn)->next = (*(unsigned long long*)&head->next);
+                    (*(unsigned long long*)&head->next) = (unsigned long long)nn;
+                    (*(unsigned long long*)&head->item) = (unsigned long long)newObj;
                     return newObj;  // src: GUESS (low)
                 }
-                *(volatile unsigned long long*)8 = head->next;
-                head->next = 0;
+                *(volatile unsigned long long*)8 = (*(unsigned long long*)&head->next);
+                (*(unsigned long long*)&head->next) = 0;
             }
-            head->item = (unsigned long long)newObj;
+            (*(unsigned long long*)&head->item) = (unsigned long long)newObj;
             return newObj;  // src: GUESS (low)
         }
-        for (Struct_1405f1560_head* i = (Struct_1405f1560_head*)head->next; i; i = (Struct_1405f1560_head*)i->next)
+        for (clib::BSSimpleList<void *>* i = (clib::BSSimpleList<void *>*)(*(unsigned long long*)&head->next); i; i = (clib::BSSimpleList<void *>*)(*(unsigned long long*)&i->next))
             head = i;
-        if (!head->item) {
-            head->item = (unsigned long long)newObj;
+        if (!(*(unsigned long long*)&head->item)) {
+            (*(unsigned long long*)&head->item) = (unsigned long long)newObj;
             return newObj;  // src: GUESS (low)
         }
         unsigned long long* nn = (unsigned long long*)allocBytes(0x10);
         if (nn) {
             nn[0] = (unsigned long long)newObj;
             ((Struct_1405f1560_nn*)nn)->next = 0;
-            head->next = (unsigned long long)nn;
+            (*(unsigned long long*)&head->next) = (unsigned long long)nn;
         } else {
-            head->next = 0;
+            (*(unsigned long long*)&head->next) = 0;
         }
         return newObj;  // src: GUESS (low)
     }
 L38:
     if (head) {
-        Struct_1405f1560_head* next = (Struct_1405f1560_head*)head->next;  // src: GUESS (low)
-        if (next || head->item) {
-            Struct_1405f1560_head* cur = head;  // src: GUESS (low)
-            Struct_1405f1560_head* prev = head;  // src: GUESS (low)
-            while ((unsigned long long*)cur->item != (unsigned long long*)newObj) {
+        clib::BSSimpleList<void *>* next = (clib::BSSimpleList<void *>*)(*(unsigned long long*)&head->next);  // src: GUESS (low)
+        if (next || (*(unsigned long long*)&head->item)) {
+            clib::BSSimpleList<void *>* cur = head;  // src: GUESS (low)
+            clib::BSSimpleList<void *>* prev = head;  // src: GUESS (low)
+            while ((unsigned long long*)(*(unsigned long long*)&cur->item) != (unsigned long long*)newObj) {
                 prev = cur;
-                cur = (Struct_1405f1560_head*)cur->next;
+                cur = (clib::BSSimpleList<void *>*)(*(unsigned long long*)&cur->next);
                 if (!cur) goto L51;
             }
             if (cur == head) {
                 if (!next) {
-                    head->item = 0;
+                    (*(unsigned long long*)&head->item) = 0;
                     goto L51;
                 }
-                head->next = next->next;
-                head->item = next->item;
-                next->next = 0;
+                (*(unsigned long long*)&head->next) = (*(unsigned long long*)&next->next);
+                (*(unsigned long long*)&head->item) = (*(unsigned long long*)&next->item);
+                (*(unsigned long long*)&next->next) = 0;
                 cur = next;
             } else {
-                prev->next = cur->next;
-                cur->next = 0;
+                (*(unsigned long long*)&prev->next) = (*(unsigned long long*)&cur->next);
+                (*(unsigned long long*)&cur->next) = 0;
             }
             BSSimpleList_MenuTopic_DeletingDtor(cur, 1);
         }

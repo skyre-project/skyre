@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiNode.h"
+#include "types/NiAVObject.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -30,15 +31,6 @@ struct Struct_140fa34f0_meshToRelease {
     unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa34f0_meshToRelease) == 0x10, "Struct_140fa34f0_meshToRelease layout");
-}
-
-namespace {
-// Struct_140fa30f0_newMeshes: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fa30f0_newMeshes {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_140fa30f0_newMeshes) == 0x10, "Struct_140fa30f0_newMeshes layout");
 }
 
 namespace {
@@ -241,14 +233,6 @@ struct RefRel {
     }
 };
 }
-namespace {
-// Struct_140fa3690_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa3690_entry {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_140fa3690_entry) == 0xF8, "Struct_140fa3690_entry layout");
-}
 extern "C" int NiPSysData_ResolveAddedParticles(void* self);  // 140fab490
 struct MemoryManager;
 namespace {
@@ -450,7 +434,7 @@ long long NiMeshPSysData::SetParticleMeshes(NiStream* stream /* src: GUESS (medi
     if ((volatile long*)oldMeshes != (volatile long*)newMeshes) {
         // Take a reference on the new object before dropping the old one.
         if (newMeshes)
-            _InterlockedIncrement((volatile long*)((Struct_140fa30f0_newMeshes*)newMeshes)->_refCount);
+            _InterlockedIncrement((volatile long*)&((NiNode*)newMeshes)->_refCount);
         *(long long*)&this->particleMeshes = newMeshes;
         if (oldMeshes) {
             newMeshes = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldMeshes->_refCount, -1);
@@ -761,7 +745,7 @@ int NiMeshPSysData::ResolveAddedParticles() {
         do {
             NiNode* owner = p->particleMeshes;
             uint8_t** table = (uint8_t**)owner->children.data;
-            Struct_140fa3690_entry* entry = (Struct_140fa3690_entry*)table[i];
+            NiAVObject* entry = (NiAVObject*)table[i];
             if (entry) {
                 entry->flags &= ~1u;
             }

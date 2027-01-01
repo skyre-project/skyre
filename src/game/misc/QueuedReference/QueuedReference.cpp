@@ -122,15 +122,6 @@ static_assert(sizeof(Struct_140193380_DAT_14219e5e8) == 0xB0, "Struct_140193380_
 }
 
 namespace {
-// Struct_140193680_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140193680_unk40 {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_140193680_unk40) == 0x1B, "Struct_140193680_unk40 layout");
-}
-
-namespace {
 // Struct_1401944d0_collection: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401944d0_collection {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -185,17 +176,6 @@ struct Struct_140193380_newTask {
 static_assert(sizeof(Struct_140193380_newTask) == 0x14, "Struct_140193380_newTask layout");
 }
 
-namespace {
-// Struct_140193680_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140193680_smartPtr {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_18[0x28];
-    Struct_140193680_unk40* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140193680_smartPtr) == 0x48, "Struct_140193680_smartPtr layout");
-}
-
 // Opaque_140193770_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140193770_arg2;
 
@@ -240,18 +220,6 @@ struct Struct_140193270_target {
     void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140193270_target) == 0x48, "Struct_140193270_target layout");
-}
-
-namespace {
-// Struct_140193380_releaseRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140193380_releaseRef {
-    unsigned char _pad_0[0x54];
-    unsigned int x;                 // 54  src: GUESS (medium)
-    unsigned int y;                 // 58  src: GUESS (medium)
-    unsigned int z;                 // 5C  src: GUESS (medium)
-    void* parentCell;                        // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140193380_releaseRef) == 0x68, "Struct_140193380_releaseRef layout");
 }
 
 namespace {
@@ -452,15 +420,15 @@ void QueuedReference::AttachDistant3D(BSFadeNode* target /* src: GUESS (high) */
     unsigned handle[2];  // resolve key taken from this->unk2C0
     handle[0] = this->refHandle;
     long long* task = 0;
-    Struct_140193380_releaseRef* resolvedRef = 0;  // src: GUESS (medium)
+    TESObjectREFR* resolvedRef = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &resolvedRef);
     long long releaseRef = (long long)resolvedRef;  // src: GUESS (medium) -- ref to release at the end
 
     if (resolvedRef != 0) {
         // copy position
-        *(unsigned*)((long long)target + 0x6c) = resolvedRef->x;
-        *(unsigned*)((long long)target + 0x70) = resolvedRef->y;
-        *(unsigned*)((long long)target + 0x74) = resolvedRef->z;
+        *(unsigned*)((long long)target + 0x6c) = (*(unsigned int*)&resolvedRef->data.location.x);
+        *(unsigned*)((long long)target + 0x70) = (*(unsigned int*)&resolvedRef->data.location.y);
+        *(unsigned*)((long long)target + 0x74) = (*(unsigned int*)&resolvedRef->data.location.z);
 
         // copy 3x3 orientation
         char orientBuffer[0x30];
@@ -566,11 +534,11 @@ long long QueuedReference::GetDebugString(char* dst /* src: GUESS (medium) */, u
     unsigned char result = 0;  // src: GUESS (high)
     if ((int32_t)this->taskState != 6) {
         unsigned handle = this->refHandle;  // src: GUESS (medium)
-        Struct_140193680_smartPtr* smartPtr = 0;  // src: GUESS (medium)
+        TESObjectREFR* smartPtr = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &smartPtr);
         RefGuard_140193680 g = {(char*)smartPtr};  // src: GUESS (low) (scope guard that releases the ref on exit)
         if (smartPtr) {
-            const char* name = *(const char**)(g_pszNONE + (unsigned long long)(smartPtr->baseObject)->unk1A * 24);  // src: GUESS (low)
+            const char* name = *(const char**)(g_pszNONE + (unsigned long long)((smartPtr->data.objectReference))->formType * 24);  // src: GUESS (low)
             int id = smartPtr->formID;  // src: GUESS (low)
             const char* desc = (*(const char* (**)(void*))(*(char**)smartPtr + 0x190))(smartPtr);  // src: GUESS (medium)
             crt_sprintf_s_18990(dst, cap, str_QueuedRefSXOfTypeS, desc, id, name);
@@ -730,7 +698,7 @@ void QueuedReference::DoOnCanceled(Opaque_140193b90_ctx2* ctx2 /* src: GUESS (lo
     SKD_FN(140193b90);
     // Cancel the pending attach task, if any.
     if (this->attachDistant3DTask != nullptr)
-        *(unsigned*)&this->attachDistant3DTask->taskState = 6;
+        *&this->attachDistant3DTask->taskState = 6;
 
     unsigned refHandle[2];  // src: GUESS (medium)
     refHandle[0] = this->refHandle;
@@ -1099,7 +1067,7 @@ long long QueuedReference::DoTaskFinishedWork(QueuedReference* self) {
         base = (unsigned long long)&self->entryData;
         if (self->entryCapacity >= 0)
             base = self->entryData;
-        if (!((Struct_QueuedReference_unk60_el*)base)[(long long)index].unk00 || ref == TESObjectREFR_pPlayerRefr || !TES_IsCellLoaded((TES*)g_tes, (TESObjectCELL*)*(long long*)&((TESObjectREFR*)ref)->parentCell, 0) || !((bool (*)(TES* p1, TESObjectREFR* p2))TES_CanAttach3D)((TES*)g_tes, (TESObjectREFR*)ref) || ((NiNode * (*)(void* ref)) TESObjectREFR_Get3D2)((char*)ref)) {
+        if (!((Struct_QueuedReference_unk60_el*)base)[(long long)index].unk00 || ref == TESObjectREFR_pPlayerRefr || !TES_IsCellLoaded((TES*)g_tes, ((TESObjectREFR*)ref)->parentCell, 0) || !((bool (*)(TES* p1, TESObjectREFR* p2))TES_CanAttach3D)((TES*)g_tes, (TESObjectREFR*)ref) || ((NiNode * (*)(void* ref)) TESObjectREFR_Get3D2)((char*)ref)) {
         L13:
             QueuedReference_CreateAnimationGraph(self, &ref);
             BSHandleRefObject_DecRefHandle(self);

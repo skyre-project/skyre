@@ -2,6 +2,7 @@
 // Layout: types/CombatNavmeshSearchT.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatNavmeshSearchT.cpp.
 #include "types/CombatNavmeshSearchInstances.h"
+#include "types/BSNavmeshTriHandle.h"
 #include "types/BSNavmesh.h"
 #include "types/NavSearchNodePage.h"
 #include "types/CombatNavmeshSearchFilter.h"
@@ -74,14 +75,11 @@ static_assert(sizeof(Struct_1408956e0_unk28_el) == 0x10, "Struct_1408956e0_unk28
 }
 
 namespace {
-struct Struct_14085d8c0_parent;
-}
-namespace {
 // Struct_14085d8c0_startNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085d8c0_startNode {
     unsigned char _pad_0[0x8];
     unsigned char location[0x40];  // +08  src: GUESS (medium)
-    Struct_14085d8c0_parent* parent;  // 48  src: GUESS (medium)
+    NavSearchNodePage* parent;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085d8c0_startNode) == 0x50, "Struct_14085d8c0_startNode layout");
 }
@@ -143,29 +141,6 @@ struct Struct_14085d8c0_edgeRec {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14085d8c0_edgeRec) == 0x20, "Struct_14085d8c0_edgeRec layout");
-}
-
-namespace {
-// Struct_14085d8c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14085d8c0_elem {
-    void* navmesh;                        // 00  src: GUESS (medium)
-    unsigned short triangle;               // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-    unsigned int edge;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14085d8c0_elem) == 0x18, "Struct_14085d8c0_elem layout");
-}
-
-namespace {
-// Struct_14085d8c0_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14085d8c0_parent {
-    unsigned char _pad_0[0x8];
-    void* navmesh;                        // 08  src: GUESS (medium)
-    unsigned short triangle;               // 10  src: GUESS (medium)
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_14085d8c0_parent) == 0x18, "Struct_14085d8c0_parent layout");
 }
 
 namespace {
@@ -589,12 +564,12 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
     Struct_14085d8c0_edgeRec* edgeRec = (Struct_14085d8c0_edgeRec*)&((Struct_14085d8c0_startNode*)startNode)->location[0];  // src: GUESS (low) edge record at node+8
     ScrapArrayScope arr;
 
-    Struct_14085d8c0_parent* parent = ((Struct_14085d8c0_startNode*)startNode)->parent;
+    NavSearchNodePage* parent = ((Struct_14085d8c0_startNode*)startNode)->parent;
     char* prevMesh;
     uint32_t prevTri;
     if (parent) {
         prevTri = parent->triangle;
-        prevMesh = (char*)parent->navmesh;
+        prevMesh = (char*)parent->navMesh;
     } else {
         prevMesh = nullptr;
         prevTri = 0xFFFF;
@@ -649,8 +624,8 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
                                     break;
                                 }
                                 char* data = (char*)filterArr->data;
-                                Struct_14085d8c0_elem* elem = &((Struct_14085d8c0_elem*)data)[idx];
-                                bool match = ((char*)elem->navmesh == curMeshVal &&
+                                BSNavmeshTriHandle* elem = &((BSNavmeshTriHandle*)data)[idx];
+                                bool match = ((char*)elem->navMeshInfo == curMeshVal &&
                                               elem->triangle == curTriVal &&
                                               elem->edge == curEdgeVal);
                                 foundIdx = match ? idx : 0xFFFFFFFF;
@@ -856,12 +831,12 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
     Struct_14085d8c0_edgeRec* edgeData = (Struct_14085d8c0_edgeRec*)&((Struct_14085d8c0_startNode*)startNode)->location[0];  // src: GUESS (low)
     ScrapArrayScope_14088a3e0 arr;
 
-    Struct_14085d8c0_parent* parent = ((Struct_14085d8c0_startNode*)startNode)->parent;
+    NavSearchNodePage* parent = ((Struct_14085d8c0_startNode*)startNode)->parent;
     char* prevMesh;
     uint32_t prevTri;
     if (parent) {
         prevTri = parent->triangle;
-        prevMesh = (char*)parent->navmesh;
+        prevMesh = (char*)parent->navMesh;
     } else {
         prevMesh = nullptr;
         prevTri = 0xFFFF;
@@ -916,8 +891,8 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
                                     break;
                                 }
                                 char* data = (char*)filterArr->data;
-                                Struct_14085d8c0_elem* elem = &((Struct_14085d8c0_elem*)data)[idx];
-                                bool match = ((char*)elem->navmesh == curMeshVal &&
+                                BSNavmeshTriHandle* elem = &((BSNavmeshTriHandle*)data)[idx];
+                                bool match = ((char*)elem->navMeshInfo == curMeshVal &&
                                               elem->triangle == curTriVal &&
                                               elem->edge == curEdgeVal);
                                 foundIdx = match ? idx : 0xFFFFFFFF;
@@ -1124,12 +1099,12 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
     Struct_14085d8c0_edgeRec* curInfo = (Struct_14085d8c0_edgeRec*)(ctx + 8);
     ScrapArrayGuard neighbors;
 
-    Struct_14085d8c0_parent* prevNode = ((Struct_14085d8c0_startNode*)ctx)->parent;
+    NavSearchNodePage* prevNode = ((Struct_14085d8c0_startNode*)ctx)->parent;
     uint32_t prevTri;
     void* prevMesh;
     if (prevNode) {
         prevTri = prevNode->triangle;
-        prevMesh = prevNode->navmesh;
+        prevMesh = (void *)prevNode->navMesh;
     } else {
         prevMesh = nullptr;
         prevTri = 0xFFFF;
@@ -1177,8 +1152,8 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
                             uint32_t k = 0;
                             while (idx == 0xFFFFFFFF) {
                                 char* items = (char*)blockedList->data;
-                                Struct_14085d8c0_elem* item = (Struct_14085d8c0_elem*)(items + 0x18ULL * k);
-                                bool match = (item->navmesh == curEdge.mesh &&
+                                BSNavmeshTriHandle* item = (BSNavmeshTriHandle*)(items + 0x18ULL * k);
+                                bool match = ((void *)item->navMeshInfo == curEdge.mesh &&
                                               item->triangle == curEdge.tri &&
                                               item->edge == curEdge.edge);
                                 idx = match ? k : 0xFFFFFFFF;
@@ -1362,12 +1337,12 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
     Struct_14085d8c0_edgeRec* curPos = (Struct_14085d8c0_edgeRec*)(srcNode + 8);  // src: GUESS (medium) (position block of srcNode, read at +0x10..+0x18)
     ScrapArrayScope_1408e7dd0 arr;
 
-    Struct_14085d8c0_parent* parent = ((Struct_14085d8c0_startNode*)srcNode)->parent;
+    NavSearchNodePage* parent = ((Struct_14085d8c0_startNode*)srcNode)->parent;
     char* prevMesh;
     uint32_t prevTri;
     if (parent) {
         prevTri = parent->triangle;
-        prevMesh = (char*)parent->navmesh;
+        prevMesh = (char*)parent->navMesh;
     } else {
         prevMesh = nullptr;
         prevTri = 0xFFFF;
@@ -1422,8 +1397,8 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
                                     break;
                                 }
                                 char* data = (char*)filterArr->data;
-                                Struct_14085d8c0_elem* elem = (Struct_14085d8c0_elem*)(data + 0x18ULL * idx);
-                                bool match = ((char*)elem->navmesh == curMeshVal &&
+                                BSNavmeshTriHandle* elem = (BSNavmeshTriHandle*)(data + 0x18ULL * idx);
+                                bool match = ((char*)elem->navMeshInfo == curMeshVal &&
                                               elem->triangle == curTriVal &&
                                               elem->edge == curEdgeVal);
                                 foundIdx = match ? idx : 0xFFFFFFFF;

@@ -1,6 +1,8 @@
 // CombatBehaviorContextFlankingMovement: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextFlankingMovement.h
 #include "types/CombatBehaviorContextFlankingMovement.h"
+#include "types/CombatTargetLocation.h"
+#include "types/CombatController.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include <intrin.h>
@@ -34,20 +36,6 @@ struct Struct_140896e80_unk6A0 {
 };
 static_assert(sizeof(Struct_140896e80_unk6A0) == 0x160, "Struct_140896e80_unk6A0 layout");
 }
-namespace {
-// Struct_140896e80_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140896e80_ctx {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
-    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;                        // D0  src: GUESS (medium)
-    void* cachedTarget;                        // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140896e80_ctx) == 0xE0, "Struct_140896e80_ctx layout");
-}
 struct Actor;
 extern "C" unsigned _tls_index;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -77,15 +65,6 @@ struct RefGuard {
 };
 
 }
-namespace {
-// Struct_1408970d0_oldTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408970d0_oldTarget {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408970d0_oldTarget) == 0xC, "Struct_1408970d0_oldTarget layout");
-}
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_140896e80  name: CombatBehaviorContextFlankingMovement::CheckShouldStop  // src: LE_MAP (?CheckShouldStop@CombatBehaviorContextFlankingMovement@@QAE_NM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -98,7 +77,7 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
     bool result = false;  // src: GUESS (high)
     if (controllerPath->targetLocation) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-        Struct_140896e80_ctx* ctx = (Struct_140896e80_ctx*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->currentThread)->behaviorController))->combatController;  // src: GUESS (medium)
+        CombatController* ctx = (CombatController*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->currentThread)->behaviorController))->combatController;  // src: GUESS (medium)
 
         HandleEntry entry1;  // src: GUESS (medium)
         if (ctx->cacheCount) {
@@ -119,7 +98,7 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
             guard1.ptr = (char*)ref1;
         }
 
-        Struct_140896e80_ctx* ctx2 = (Struct_140896e80_ctx*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->currentThread)->behaviorController))->combatController;  // src: GUESS (medium)
+        CombatController* ctx2 = (CombatController*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->currentThread)->behaviorController))->combatController;  // src: GUESS (medium)
         HandleEntry entry2;  // src: GUESS (medium)
         if (ctx2->cacheCount) {
             entry2.ptr = (char*)ctx2->cachedTarget;
@@ -154,14 +133,14 @@ void* CombatBehaviorContextFlankingMovement::LoadGame(BGSLoadGameBuffer* stream 
     SKD_FN(1408970d0);
     CombatBehaviorContextFlankingMovement* slot /* src: GUESS (medium) */ = this;
     CombatProjectileAimController* target = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    volatile Struct_1408970d0_oldTarget* oldTarget = (Struct_1408970d0_oldTarget*)slot->targetLocation;  // src: GUESS (medium)
+    volatile CombatTargetLocation* oldTarget = (CombatTargetLocation*)slot->targetLocation;  // src: GUESS (medium)
     if ((void*)oldTarget != target) {
         // take a reference on the new target before dropping the old one
         if (target)
             _InterlockedIncrement((volatile long*)&target->_refCount);
         slot->targetLocation = target;
         if (oldTarget) {
-            target = (CombatProjectileAimController*)(unsigned long long)(unsigned)_InterlockedExchangeAdd((volatile long*)&oldTarget->refCount, -1);
+            target = (CombatProjectileAimController*)(unsigned long long)(unsigned)_InterlockedExchangeAdd((volatile long*)&oldTarget->_refCount, -1);
             // last reference released: call the object's vtable slot 1
             if (target == (void*)1)
                 return ((void* (*)(void*))(*(const NiRefObject_vtbl**)oldTarget)->DeleteThis)((void*)oldTarget);

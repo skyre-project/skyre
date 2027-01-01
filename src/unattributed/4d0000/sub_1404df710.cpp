@@ -7,15 +7,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1404df710_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404df710_elem {
-    unsigned char _pad_0[0x8];
-    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404df710_elem) == 0x10, "Struct_1404df710_elem layout");
-}
-
-namespace {
 // Struct_1404df710_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404df710_src {
     unsigned char _pad_0[0x8];
@@ -63,7 +54,7 @@ extern "C" bool sub_1404df710(clib::BSScrapArray<void>* scrapArray /* src: GUESS
     if (ok) {
         PathingCoverLocation* elem = &((PathingCoverLocation*)scrapArray->data)[index64];  // src: GUESS (medium)
         // copy the embedded sub-object first, then install the element vtable
-        BSPathingLocation_ctor_b6600(((Struct_1404df710_elem*)elem)->location, &src->location);
+        BSPathingLocation_ctor_b6600(elem->location, &src->location);
         *(void**)elem = PathingCoverLocation_vftable;
         *(unsigned int*)&elem->leftVertex.x = src->leftVertexX;
         *(unsigned int*)&elem->leftVertex.y = src->leftVertexY;

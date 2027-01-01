@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSStorage.h"
 
+struct Win32FileType;
 struct BSMemStorage;
 
 struct SkyrimScript__DataFileHandleReaderWriter;  // classhdr: method type
@@ -37,7 +38,7 @@ struct BSMemStorage : public BSStorage {
 
     // flat union member was: const BSMemStorage_vtbl* vtbl;                // classhdr: vtable access
 
-    void* file;                               // 20  Win32FileType*
+    Win32FileType* file;                      // 20  Win32FileType*  // type src: COMMONLIB
     void* currentPos;                         // 28  // src: FO4_PDB +0x28 (old: unk28)
 
     // ---- class methods (classhdr.py) ----

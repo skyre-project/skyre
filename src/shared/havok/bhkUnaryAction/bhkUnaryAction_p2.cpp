@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkUnaryAction.cpp.
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/HavokError.h"
+#include "types/hkpUnaryAction.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/bhkUnaryAction.h"
@@ -38,16 +39,6 @@ struct Struct_141090bf0_target {
 static_assert(sizeof(Struct_141090bf0_target) == 0xC6E4, "Struct_141090bf0_target layout");
 }
 namespace {
-// Struct_141090bf0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141090bf0_t {
-    unsigned char _pad_0[0x18];
-    void* worldObj;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x10];
-    void* entity;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141090bf0_t) == 0x38, "Struct_141090bf0_t layout");
-}
-namespace {
 // Struct_141090bf0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141090bf0_v7 {
     Struct_141090bf0_unk00* vtbl;  // 00  src: GUESS (medium)
@@ -81,11 +72,11 @@ void* bhkUnaryAction::ProcessEntity(char* target /* src: GUESS (medium) */) {
     unsigned* slot = &base->memContext;  // src: GUESS (medium) thread-state slot holding a tag
     unsigned saved = *slot;  // src: GUESS (medium) previous tag value, restored on exit
     *slot = 0x31;
-    Struct_141090bf0_t* t = (Struct_141090bf0_t*)this->referencedObject;  // src: GUESS (low)
+    hkpUnaryAction* t = (hkpUnaryAction*)this->referencedObject;  // src: GUESS (low)
     if (t)
-        t = (Struct_141090bf0_t*)t->entity;
+        t = (hkpUnaryAction*)t->entity;
     if (t) {
-        Struct_141090bf0_v7* worldObj = (Struct_141090bf0_v7*)t->worldObj;  // src: GUESS (low) world/entity object
+        Struct_141090bf0_v7* worldObj = (Struct_141090bf0_v7*)t->island;  // src: GUESS (low) world/entity object
         if (worldObj) {
             r = (*(void* (**)(void*))(worldObj->vtbl)->unk138)(worldObj);
             if (!r && !((Struct_141090bf0_target*)target)->lockCount) {

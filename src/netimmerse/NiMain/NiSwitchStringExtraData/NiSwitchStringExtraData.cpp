@@ -17,18 +17,6 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 
-namespace {
-// Struct_140f16660_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f16660_dst {
-    unsigned char _pad_0[0x18];
-    unsigned int size;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-    void* ppcValue;                        // 20  src: GUESS (low) (field of NiSwitchStringExtraData)
-    int index;                          // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140f16660_dst) == 0x30, "Struct_140f16660_dst layout");
-}
 extern "C" void* vtbl_141a4e950[];
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(char* src /* src: GUESS (low) */, char* dst /* src: GUESS (low) */, NiCloningProcess* aw3 /* src: GUESS (low) */);  // 140ef9840
@@ -77,7 +65,7 @@ NiObject* NiSwitchStringExtraData::CreateClone(void* cloningProcess__p /* src: G
     NiCloningProcess* cloningProcess = (NiCloningProcess*)cloningProcess__p;
     AutoMemContext scope(MC_GB_EXTRADATA);  // scoped TLS alloc tag for the clone allocations  // src: GUESS (medium)
     NiSwitchStringExtraData_140f16660* clone = new NiSwitchStringExtraData_140f16660();  // src: GUESS (high)
-    Struct_140f16660_dst* dst = (Struct_140f16660_dst*)clone;  // src: GUESS (high)
+    NiSwitchStringExtraData* dst = (NiSwitchStringExtraData*)clone;  // src: GUESS (high)
     NiExtraData_CopyMembers((char*)this, (char*)dst, cloningProcess);
     if (this->ppcValue != nullptr && this->size != 0) {
         dst->size = this->size;

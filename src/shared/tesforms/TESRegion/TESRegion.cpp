@@ -2,6 +2,7 @@
 // Layout: types/TESRegion.h
 #include "mem_context.h"
 #include "types/TESRegionDataWeather.h"
+#include "types/TESRegionDataList.h"
 #include "types/Struct_14024f6a0.h"
 #include "types/Struct_140250e80.h"
 #include "types/TESRegionDataNode.h"
@@ -41,22 +42,6 @@ struct Opaque_14024f070_i;
 // Opaque_14024f1a0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024f1a0_p;
 
-namespace {
-// Struct_14024f6a0_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14024f6a0_handler {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_14024f6a0_handler) == 0x8, "Struct_14024f6a0_handler layout");
-}
-
-namespace {
-// Struct_14024f6a0_handlerList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14024f6a0_handlerList {
-    void* handler;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14024f6a0_handlerList) == 0x10, "Struct_14024f6a0_handlerList layout");
-}
 extern "C" char* TESRegionDataList_ctor(char* a, char* b);  // 140250e60
 extern "C" char DAT_141809318[];
 extern "C" void TESRegion_ClearEntryList(void* p);  // 140250e80
@@ -394,14 +379,14 @@ void TESRegion::InitItemImpl() {
                 ((void (*)(TESWorldSpace* ws, int flag))TESWorldSpace_SetHasBorderRegion)(castResult, 1);
             }
         }
-        Struct_14024f6a0_handlerList* handlerList = (Struct_14024f6a0_handlerList*)this->dataList;  // src: GUESS (medium) linked list of handlers
+        TESRegionDataList* handlerList = this->dataList;  // src: GUESS (medium) linked list of handlers
         while (handlerList != nullptr) {
-            Struct_14024f6a0_handler* handler = (Struct_14024f6a0_handler*)handlerList->handler;  // src: GUESS (medium) list node payload
+            TESRegionData* handler = handlerList->item;  // src: GUESS (medium) list node payload
             if (handler == nullptr) {
                 break;
             }
-            ((TESRegionData*)handler)->LoadData((TESForm*)this);
-            handlerList = (Struct_14024f6a0_handlerList*)handlerList->next;
+            handler->LoadData((TESForm*)this);
+            handlerList = (TESRegionDataList*)handlerList->next;
         }
         ((void (*)(void* p, int flag))TESForm_SetInitialized)(this, 1);
     }

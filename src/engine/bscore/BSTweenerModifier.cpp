@@ -1,6 +1,7 @@
 // BSTweenerModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTweenerModifier.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkbGeneratorSyncInfo.h"
 #include "types/hkbContext.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
@@ -95,16 +96,6 @@ struct StartPose {
 };
 static_assert(offsetof(BSTweenerModifier, time) == sizeof(StartPose), "the start transform ends where the time begins");
 }
-namespace {
-// Struct_140bbc170_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bbc170_a3 {
-    unsigned char _pad_0[0x40];
-    float baseFrequency;  // 40  src: GUESS (low) (field of hkbGeneratorSyncInfo)
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_140bbc170_a3) == 0x48, "Struct_140bbc170_a3 layout");
-}
-
 // sub_140bbbfa0  name: BSTweenerModifier::BSTweenerModifier  // src: LE_MAP (??0BSTweenerModifier@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140bbbfa0: BSTweenerModifier::BSTweenerModifier(this) — hkbNode base init, returns this
 BSTweenerModifier* BSTweenerModifier::Construct_140bbbfa0() {
@@ -241,7 +232,7 @@ int BSTweenerModifier::Activate_140bbc110(const hkbContext* context) {
 // Updates float field at +0x80 from either a fixed value at +0x54 or the reciprocal of a3+0x40.
 void BSTweenerModifier::modifySyncInfo_140bbc170(void* unusedArg /* src: GUESS (low) */, void* syncInfo__p) {
     SKD_FN(140bbc170);
-    const Struct_140bbc170_a3* syncInfo /* src: GUESS (medium) */ = (const Struct_140bbc170_a3*)syncInfo__p;
+    const hkbGeneratorSyncInfo* syncInfo /* src: GUESS (medium) */ = (const hkbGeneratorSyncInfo*)syncInfo__p;
     (void)unusedArg;
     if (this->useTweenDuration != 0) {
         *(unsigned int*)&this->duration = this->tweenDuration;

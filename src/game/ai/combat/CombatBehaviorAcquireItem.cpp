@@ -78,14 +78,6 @@ struct Struct_140877320_unk6A0 {
 static_assert(sizeof(Struct_140877320_unk6A0) == 0x160, "Struct_140877320_unk6A0 layout");
 }
 namespace {
-// Struct_140877320_pathObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140877320_pathObj {
-    unsigned char _pad_0[0x14];
-    int state;  // 14  src: GUESS (low) (field of CombatPath)
-};
-static_assert(sizeof(Struct_140877320_pathObj) == 0x18, "Struct_140877320_pathObj layout");
-}
-namespace {
 // Struct_140877320_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140877320_mgr {
     unsigned char _pad_0[0x28];
@@ -96,18 +88,6 @@ struct Struct_140877320_mgr {
     char* actor;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140877320_mgr) == 0xD8, "Struct_140877320_mgr layout");
-}
-namespace {
-// Struct_140877320_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140877320_actor {
-    unsigned char _pad_0[0x5C];
-    float locationZ;  // 5C  src: GUESS (medium)
-    unsigned char _pad_60[0x6C];
-    unsigned int actorStateFlags;  // CC  src: GUESS (low)
-    unsigned char _pad_D0[0x28];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140877320_actor) == 0x100, "Struct_140877320_actor layout");
 }
 namespace {
 // Struct_140877320_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -249,7 +229,7 @@ void CombatBehaviorAcquireItem::Enter() {
     Actor* actor;  // src: GUESS (medium) (actor being driven) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handle;  // src: GUESS (medium) (actor handle)
     if (combatState->cacheCount != 0) {
-        actor = (Actor*)combatState->cachedAttacker;
+        actor = combatState->cachedAttacker;
         handle = 0;
     } else {
         handle = combatState->attackerHandle;
@@ -321,7 +301,7 @@ void CombatBehaviorAcquireItem::Update() {
     if (path) {
         path->Update();
         NiRefObject* pathObj = (NiRefObject*)thread->path;  // src: GUESS (medium)
-        int pathState = ((Struct_140877320_pathObj*)pathObj)->state;  // src: GUESS (medium)
+        int pathState = ((CombatPath*)pathObj)->state;  // src: GUESS (medium)
         if (pathState == 5) {
             Opaque_140877320_behaviorThread* behaviorThread = (Opaque_140877320_behaviorThread*)get_tls_6a0();  // src: GUESS (medium)
             ((void (*)(char* a, char* b))CombatBehaviorThread_SetStatus)((char*)behaviorThread, (char*)1);
@@ -340,10 +320,10 @@ void CombatBehaviorAcquireItem::Update() {
     if (thread->waitTimer.targetTime == 0.0f) {
         Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(*(char**)(get_tls_6a0() + 0x158) + 0x20);  // src: GUESS (medium)
         HandleRef ref;
-        Struct_140877320_actor* actor;  // src: GUESS (medium)
+        Actor* actor;  // src: GUESS (medium)
         unsigned h;  // src: GUESS (medium)
         if (mgr->cacheCount) {
-            actor = (Struct_140877320_actor*)mgr->actor;
+            actor = (Actor*)mgr->actor;
             h = 0;
         } else {
             h = mgr->attackerHandle;
@@ -356,11 +336,11 @@ void CombatBehaviorAcquireItem::Update() {
         if (h) {
             ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&pr.h, &out);
             ref.p = out;
-            actor = (Struct_140877320_actor*)out;
+            actor = (Actor*)out;
         }
         volatile char* keep = (char*)actor;  // src: GUESS (medium)
         (void)keep;
-        if ((actor->actorStateFlags & 0xE0u) < 0x60u) {
+        if ((actor->actorState2.weaponState & 0xE0u) < 0x60u) {
             float actionDelay = fCombatAcquirePickupAnimationDelay;  // src: GUESS (medium)
             float now = AITimer_fTimer;  // src: GUESS (medium)
             thread->waitTimer.startTime = now;
@@ -439,10 +419,10 @@ void CombatBehaviorAcquireItem::Update() {
                 Struct_140877320_tls* tls = (Struct_140877320_tls*)get_tls_base();  // src: GUESS (medium)
                 Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->currentThread)->behaviorController + 0x20);  // src: GUESS (medium)
                 HandleRef ref_player;
-                Struct_140877320_actor* actor;  // src: GUESS (medium)
+                Actor* actor;  // src: GUESS (medium)
                 unsigned hp;  // src: GUESS (medium)
                 if (mgr->cacheCount) {
-                    actor = (Struct_140877320_actor*)mgr->actor;
+                    actor = (Actor*)mgr->actor;
                     hp = 0;
                 } else {
                     hp = mgr->attackerHandle;
@@ -456,14 +436,14 @@ void CombatBehaviorAcquireItem::Update() {
                 if (hp) {
                     ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&pr.h, &out_p);
                     ref_player.p = out_p;
-                    actor = (Struct_140877320_actor*)out_p;
+                    actor = (Actor*)out_p;
                     keep = out_p;
                 } else {
                     keep = (char*)actor;
                 }
                 (void)keep;
 
-                AIProcess_SetHigh_ActivationHeight(actor->currentProcess, weaponRefPtr->data.location.z - actor->locationZ);
+                AIProcess_SetHigh_ActivationHeight((char *)actor->currentProcess, weaponRefPtr->data.location.z - actor->data.location.z);
                 {
                     TESActionDataLocal actionData(((char*)actor), (char*)weaponRefPtr, 9);
                     if (CombatAnimation_Check((char*)&actionData)) {

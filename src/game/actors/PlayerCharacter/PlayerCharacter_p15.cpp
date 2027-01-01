@@ -2,6 +2,7 @@
 // Layout: types/PlayerCharacter.h
 // Part 15: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
 #include "types/PlayerCharacter.h"
+#include "types/BSLightingShaderMaterialFacegen.h"
 struct BipedAnim;
 #include "global_names.h"  // global names
 #include "types/TESObject.h"
@@ -118,14 +119,6 @@ extern "C" BGSSaveLoadManager* DAT_143223e60;
 extern "C" Main* DAT_143230530;
 struct NiAVObject;
 namespace {
-// Struct_140754690_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140754690_self_2 {
-    unsigned char _pad_0[0x698];
-    int magicCastSound;  // 698  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140754690_self_2) == 0x69C, "Struct_140754690_self_2 layout");
-}
-namespace {
 // Struct_140754690_handle: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140754690_handle {
     unsigned char _pad_0[0x4];
@@ -170,14 +163,6 @@ struct Struct_140757ef0_refr {
 static_assert(sizeof(Struct_140757ef0_refr) == 0xCC, "Struct_140757ef0_refr layout");
 }
 namespace {
-// Struct_140757ef0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140757ef0_unk00 {
-    unsigned char _pad_0[0x378];
-    unsigned char unk378[0x8];  // 378  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140757ef0_unk00) == 0x380, "Struct_140757ef0_unk00 layout");
-}
-namespace {
 // Struct_140757ef0_outVec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140757ef0_outVec {
     float x;                        // 00  src: GUESS (medium)
@@ -197,14 +182,6 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void NiMatrix3_TransformVertices(const void*, void*, unsigned int, void*, void*);  // 140eded80
 struct NiSourceTexture;
-namespace {
-// Struct_14075cf20_material: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14075cf20_material {
-    unsigned char _pad_0[0xA0];
-    void* tintTexture;  // A0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14075cf20_material) == 0xA8, "Struct_14075cf20_material layout");
-}
 // Opaque_14075cf20_dataBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14075cf20_dataBase;
 namespace {
@@ -286,8 +263,6 @@ struct Struct_1407688c0_target {
 static_assert(sizeof(Struct_1407688c0_target) == 0x28, "Struct_1407688c0_target layout");
 }
 struct ImageSpaceModifierInstanceDOF;
-// Opaque_140778930_rec: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140778930_rec;
 struct Ref;
 extern "C" ImageSpaceModifierInstanceDOF* BSTempEffectManager_CreateTempEffect(float a, float b, int kind, float c, float d);  // 1402a48a0
 extern "C" char DAT_1433d3d97;
@@ -296,15 +271,6 @@ extern "C" float DAT_1420a53c0;
 extern "C" float DAT_1420a5390;
 extern "C" float DAT_1420a5378;
 extern "C" float DAT_143275608;
-namespace {
-// Struct_140778a10_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140778a10_result {
-    unsigned char _pad_0[0x68];
-    float dist;  // 68  src: GUESS (low)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140778a10_result) == 0x70, "Struct_140778a10_result layout");
-}
 extern "C" float DAT_1420a5408;
 extern "C" float DAT_1420a53f0;
 extern "C" float DAT_1420a53d8;
@@ -360,9 +326,9 @@ void PlayerCharacter::DeathMenu(unsigned char button /* src: GUESS (medium) */) 
 // Refreshes the cached record at self+0x698 (conditionally, via state checks and a vcall) and stores a2 at self+0x9a0.
 void PlayerCharacter::ResetMagicCastSound_140754690(int soundId /* src: GUESS (low) */) {
     SKD_FN(140754690);
-    PlayerCharacter* self = (PlayerCharacter*)this;
+    PlayerCharacter* self = this;
     // handle is the BSSoundHandle cached at self+0x698
-    int* handle = &((Struct_140754690_self_2*)self)->magicCastSound;  // src: GUESS (medium)
+    int* handle = (int*)&self->unusedSound.soundID;  // src: GUESS (medium)
     if (BSSoundHandle_IsValid(handle) && BSSoundHandle_IsPlaying(handle))
         BSSoundHandle_Stop(handle);
     if (BSSoundHandle_IsValid(handle) && soundId == self->cachedSoundID) {
@@ -473,7 +439,7 @@ bool PlayerCharacter::PlayerCharacter_ListContains(const void* target) {
 // sub_140757ef0: vector-transform helper (scale by 1/len from a3, optional z-zero, out to a2 or sub_140eded80)
 char PlayerCharacter::ComputeProjectedDirection(void* outVec__p, TESObjectREFR* target /* src: GUESS (low) */, bool useNodeBounds /* src: GUESS (low) */, bool zeroZ /* src: GUESS (medium) */) {
     SKD_FN(140757ef0);
-    PlayerCharacter* self /* src: GUESS (medium) */ = (PlayerCharacter*)this;
+    PlayerCharacter* self /* src: GUESS (medium) */ = this;
     Struct_140757ef0_outVec* outVec /* src: GUESS (medium) */ = (Struct_140757ef0_outVec*)outVec__p;
     float scaleVec[3];  // src: GUESS (low) copy of constant vector
     float dir[3];  // src: GUESS (medium) direction being transformed
@@ -517,7 +483,7 @@ char PlayerCharacter::ComputeProjectedDirection(void* outVec__p, TESObjectREFR* 
 
     if (useNodeBounds) {
         // Virtual slot 0x378 (index 0x6F, Get3D1) with firstPerson = false yields the actor's 3D root.
-        NiAVObject* root3D = (NiAVObject*)((*(void* (**)(void*, int))((*(Struct_140757ef0_unk00**)self))->unk378)(self, 0));  // src: GUESS (medium)
+        NiAVObject* root3D = (NiAVObject*)((*(void* (**)(void*, int))((*(PlayerCharacter**)self))->unk378)(self, 0));  // src: GUESS (medium)
         FixedStrings* key = FixedStrings_GetSingleton();  // src: GUESS (low)
         NiNode* collidable = BSUtilities_GetObjectByName(root3D, key, true);  // src: GUESS (low)
         if (!collidable)
@@ -543,7 +509,7 @@ bool PlayerCharacter::TestDragonRideTargetLocked() {
 // sub_14075cf20  name: PlayerCharacter::ResetSkeletonShaderState  // src: GUESS (confidence: low) (scans a scrap array for entry type 1, resolves a node, checks shape property type, then toggles a re)
 void PlayerCharacter::ResetSkeletonShaderState() {
     SKD_FN(14075cf20);
-    PlayerCharacter* self /* src: GUESS (medium) */ = (PlayerCharacter*)this;
+    PlayerCharacter* self /* src: GUESS (medium) */ = this;
     // one BSScrapArray (retail rsp+0x28): {a, data, cap} with the size at +0x18
     struct {
         Scrap s;
@@ -580,7 +546,7 @@ void PlayerCharacter::ResetSkeletonShaderState() {
                     BSShaderProperty* prop = shape->shaderProperty;  // src: GUESS (low)
                     if (prop) {
                         if (prop->GetRTTI() == (void*)BSLightingShaderProperty_ms_RTTI) {
-                            NiRefObject* lockCounter = (NiRefObject*)*(volatile long**)&((Struct_14075cf20_material*)prop->material)->tintTexture;  // src: GUESS (low)
+                            NiRefObject* lockCounter = (NiRefObject*)*(volatile long**)&((BSLightingShaderMaterialFacegen*)prop->material)->tintTexture;  // src: GUESS (low)
                             if (lockCounter)
                                 _InterlockedIncrement((volatile long*)&lockCounter->_refCount);
                             BSFaceGenUtils_GenerateFaceTintTexture(&self->tintMasks, 0);
@@ -660,7 +626,7 @@ void PlayerCharacter::ResetFKDefaults() {
 // Per-frame directional check: normalize a vector, test against a dot threshold, and run a timer/callback at self+0xaec.
 char PlayerCharacter::UpdateSunGlare(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(140761b60);
-    PlayerCharacter* self /* src: GUESS (high) */ = (PlayerCharacter*)this;
+    PlayerCharacter* self /* src: GUESS (high) */ = this;
     TES* tes = g_tes;  // src: GUESS (high)
     char ret = (char)(long long)((char*)tes);  // src: GUESS (low)
     Sky* sky;  // src: GUESS (high)
@@ -749,7 +715,7 @@ void PlayerCharacter::sub_1407688c0() noexcept {
 // sub_140778930: lazily create record at +0x6F0, decay its float at +0x14 toward zero, clamp to max.
 void* PlayerCharacter::UpdateDOFModifier(int arg2 /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */) {
     SKD_FN(140778930);
-    PlayerCharacter* owner /* src: GUESS (medium) */ = (PlayerCharacter*)this;
+    PlayerCharacter* owner /* src: GUESS (medium) */ = this;
     PlayerCharacter* self = owner;  // src: GUESS (medium)
     if (self->ironsightsDOFInstance == nullptr) {
         ImageSpaceModifierInstanceDOF* record = BSTempEffectManager_CreateTempEffect(fIronSightsDOFDistance, fIronSightsDOFRange, 1, 0.0f, 0.0f);  // src: GUESS (medium)
@@ -758,10 +724,10 @@ void* PlayerCharacter::UpdateDOFModifier(int arg2 /* src: GUESS (low) */, __int6
             record->flags |= 1u;
     }
     // strength (+0x14) of the DOF record
-    float decay = ((ImageSpaceModifierInstanceDOF*)self->ironsightsDOFInstance)->strength;  // src: GUESS (medium)
+    float decay = self->ironsightsDOFInstance->strength;  // src: GUESS (medium)
     g_PlayerCharacter_flag_9 = 0;
     if (decay == 0.0f) {
-        ((ImageSpaceModifierInstanceDOF*)self->ironsightsDOFInstance)->strength = 0.0f;
+        self->ironsightsDOFInstance->strength = 0.0f;
         return self->ironsightsDOFInstance;
     }
     float step = appTimer_2 / fIronSightsDOFSwitchSeconds;  // src: GUESS (low)
@@ -771,12 +737,12 @@ void* PlayerCharacter::UpdateDOFModifier(int arg2 /* src: GUESS (low) */, __int6
         next = decay - step;
     else
         next = decay + step;
-    Opaque_140778930_rec* rec = (Opaque_140778930_rec*)self->ironsightsDOFInstance;  // src: GUESS (medium)
+    ImageSpaceModifierInstanceDOF* rec = self->ironsightsDOFInstance;  // src: GUESS (medium)
     // clamp to the max value and floor at zero
     if (next <= fIronSightsDOFStrengthCap)
-        ((ImageSpaceModifierInstanceDOF*)self->ironsightsDOFInstance)->strength = (next > 0.0f ? next : 0.0f);
+        self->ironsightsDOFInstance->strength = (next > 0.0f ? next : 0.0f);
     else
-        ((ImageSpaceModifierInstanceDOF*)self->ironsightsDOFInstance)->strength = fIronSightsDOFStrengthCap;
+        self->ironsightsDOFInstance->strength = fIronSightsDOFStrengthCap;
     return rec;  // src: GUESS (low)
 }
 
@@ -784,7 +750,7 @@ void* PlayerCharacter::UpdateDOFModifier(int arg2 /* src: GUESS (low) */, __int6
 // Lazily creates the per-object record at +0x6f8, updates its +0x14 speed-like value toward a target derived from the global's distance, and stores the result at +0x68.
 void* PlayerCharacter::UpdateDOFFocus() {
     SKD_FN(140778a10);
-    PlayerCharacter* self /* src: GUESS (medium) */ = (PlayerCharacter*)this;
+    PlayerCharacter* self /* src: GUESS (medium) */ = this;
     float dist = 0.0f;  // src: GUESS (medium)
     if (self->vatsDOFInstance == nullptr) {
         ImageSpaceModifierInstanceDOF* dof = BSTempEffectManager_CreateTempEffect(0.0f, fVATSDOFRange, 0, 0.0f, 0.0f);  // src: GUESS (medium)
@@ -793,7 +759,7 @@ void* PlayerCharacter::UpdateDOFFocus() {
             dof->flags |= 1u;
     }
     float targetSpeed = 0.0f;  // src: GUESS (medium)
-    ImageSpaceModifierInstanceDOF* record = (ImageSpaceModifierInstanceDOF*)self->vatsDOFInstance;  // src: GUESS (medium)
+    ImageSpaceModifierInstanceDOF* record = self->vatsDOFInstance;  // src: GUESS (medium)
     float speed = record->strength;  // src: GUESS (medium)
     VATS* globalRef = (VATS*)VATS_pInstance;  // src: GUESS (low)
     if ((unsigned)(globalRef->mode - 2) <= 1) {
@@ -820,8 +786,8 @@ void* PlayerCharacter::UpdateDOFFocus() {
             speed = fVATSDOFStrengthCap;
     }
     record->strength = speed;
-    Struct_140778a10_result* result = (Struct_140778a10_result*)self->vatsDOFInstance;  // src: GUESS (medium)
-    result->dist = dist;
+    ImageSpaceModifierInstanceDOF* result = self->vatsDOFInstance;  // src: GUESS (medium)
+    result->data.data[14] = dist;
     return result;
 }
 

@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SkyrimScript__Profiler.cpp.
 #include "record_of.h"
 #include "types/BSScript__Object.h"
+#include "types/_nested.h"
+#include "types/BSScript__IVirtualMachine.h"
 #include "polymorphic_object.h"
 #include "types/BSLog.h"
 #include "types/SkyrimScript__Profiler.h"
@@ -286,24 +288,8 @@ struct Guard_1409c3640 {  // src: GUESS (medium)
     }
 };
 }
-namespace {
-// Struct_1409c37c0_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c37c0_lockOwner {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c37c0_lockOwner) == 0x8, "Struct_1409c37c0_lockOwner layout");
-}
 extern "C" int BSTScatterTable_BSFixedString_u64_InsertOrAssign_c4eb0(SkyrimScript__Profiler* self48, const void* name, void* a, void* b);  // 1409c4eb0
 extern "C" void* DAT_1420bca30;
-namespace {
-// Struct_1409c3b60_vmSystem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c3b60_vmSystem {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c3b60_vmSystem) == 0xC, "Struct_1409c3b60_vmSystem layout");
-}
 struct SkyrimVM;
 namespace {
 // Struct_1409c3b60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -842,7 +828,7 @@ int SkyrimScript__Profiler::RegisterScriptForProfile(const char** name /* src: G
     u64 remaining;                          // src: GUESS (low)
     Struct_140ff9ac0* mm;                                              // src: GUESS (medium)
     Struct_140ff9ac0* builtObj;                                        // src: GUESS (medium)
-    Struct_1409c37c0_lockOwner* lockOwner;                                       // src: GUESS (medium)
+    clib::BSSpinLock* lockOwner;                                       // src: GUESS (medium)
     unsigned nameHash;                                     // src: GUESS (medium)
     Struct_140ff9ac0* entryTmp;                                        // src: GUESS (low)
     Struct_140ff9ac0* resultTmp;                                       // src: GUESS (low)
@@ -900,7 +886,7 @@ L18:
     resultTmp = builtObj;
     result = BSTScatterTable_BSFixedString_u64_InsertOrAssign_c4eb0(subTable, name, &resultTmp, &entryTmp);
 L24:
-    lockOwner = (Struct_1409c37c0_lockOwner*)guard[0];
+    lockOwner = (clib::BSSpinLock*)guard[0];
     if (lockOwner) {
         _mm_lfence();
         result = GetCurrentThreadId();
@@ -926,9 +912,9 @@ L24:
 void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: GUESS (medium) */) {
     SKD_FN(1409c3b60);
   VmRef vm;
-  Struct_1409c3b60_vmSystem* vmSystem = (Struct_1409c3b60_vmSystem*)GameVM_pInstance->impl; // src: GUESS (low)
+  BSScript__IVirtualMachine* vmSystem = GameVM_pInstance->impl; // src: GUESS (low)
   if (vmSystem)
-    _InterlockedIncrement((volatile long*)&vmSystem->refCount);
+    _InterlockedIncrement((volatile long*)&vmSystem->_refCount);
   vm.p = (char*)vmSystem;
   long long vmgr = (*(long long (**)(char*))(*(char**)vmSystem + 0x168))((char*)vmSystem); // src: GUESS (low)
   if (handle == (*(long long (**)(long long))(*(long long*)vmgr + 0x18))(vmgr))

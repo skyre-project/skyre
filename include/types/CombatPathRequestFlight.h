@@ -6,11 +6,12 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct CombatPathingRequest;
 struct CombatPathT;  // classhdr: method type
 struct CombatPathRequestFlight {
     SKD_METHOD void SetupRequest(CombatPathT* source /* src: GUESS (low) */); // sub_1408daef0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* destination;                        // 00  src: GUESS (low)
+    CombatPathingRequest* request;            // 00  // src: FO4_PDB (confidence: high) (old: destination)  // type src: FO4_PDB
 };
-static_assert(offsetof(CombatPathRequestFlight, destination) == 0x00, "CombatPathRequestFlight layout");
+static_assert(offsetof(CombatPathRequestFlight, request) == 0x00, "CombatPathRequestFlight layout");

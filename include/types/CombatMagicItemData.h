@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/MagicItemTraversalFunctor.h"
 
+struct Actor;
 struct MagicItem;
 struct Struct_140832b20;
 struct Struct_140832d20;
@@ -38,9 +39,9 @@ struct CombatMagicItemData : public MagicItemTraversalFunctor {
     // flat union member was: const CombatMagicItemData_vtbl* vtbl;         // classhdr: vtable access
 
     MagicItem* magic;                         // 10  (retail code: MagicItem)  // src: FO4_PDB +0x10 (old: magicItem)
-    Struct_140832b20* combatController;       // 18  (retail code: Struct_140832b20)  // src: FO4_PDB +0x18 (old: unk18)
-    void* attacker;                           // 20  // src: FO4_PDB +0x20 (old: unk20)
-    Struct_1408385f0* target;                 // 28  (retail code: Struct_1408385f0)  // src: FO4_PDB +0x28 (old: unk28)
+    CombatController* combatController;       // 18  (retail code: Struct_140832b20)  // src: FO4_PDB +0x18 (old: unk18)  // type src: FO4_PDB
+    Actor* attacker;                          // 20  // src: FO4_PDB +0x20 (old: unk20)  // type src: FO4_PDB
+    Actor* target;                            // 28  (retail code: Struct_1408385f0)  // src: FO4_PDB +0x28 (old: unk28)  // type src: FO4_PDB
     Struct_140832d20* bestEffect;             // 30  (retail code: Struct_140832d20)  // src: FO4_PDB +0x30 (old: unk30)
     float bestEffectScore;                    // 38  // src: FO4_PDB +0x38 (old: unk38)
     unsigned char _pad_3C[0x4];

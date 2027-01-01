@@ -25,16 +25,6 @@ struct Struct_140edba70_blockData {
     unsigned long long unk00;  // 00
 };
 }
-namespace {
-// Struct_140edba70_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140edba70_cursor {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140edba70_cursor) == 0x10, "Struct_140edba70_cursor layout");
-}
-
 // sub_140edb870  name: BSResource::ReadBuffer::KillSDM  // src: FO4_PDB (?KillSDM@ReadBuffer@BSResource@@YAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 7.4)
 // sub_140edb870: if cached global is set and its +8 pointer is non-null, release it via MM (aligned=true), then clear the global.
 // static
@@ -104,10 +94,10 @@ void* BSResource__ReadBuffer::Allocate(unsigned size /* src: GUESS (high) */) {
     BSResourceArenaBlock* allocator = (BSResourceArenaBlock*)g_BSResource_InitReadAheadArena_pBSResourceArenaBlock;  // src: GUESS (medium) (global bump-allocator state)
     _mm_lfence();
     unsigned long threadId = GetCurrentThreadId();  // src: GUESS (high) (owner id compared at +0x28)
-    if ((unsigned long)allocator->size != threadId) {
+    if (allocator->size != threadId) {
         threadId = GetCurrentThreadId();
         _mm_lfence();
-        if ((unsigned long)allocator->size == threadId) {
+        if (allocator->size == threadId) {
             // Already owned by this thread: just bump the recursion count.
             _InterlockedIncrement((volatile long*)&allocator->refCount);
         } else {
@@ -151,9 +141,9 @@ unsigned long long BSResource__ReadBuffer::Deallocate(char* blockData /* src: GU
     const unsigned long long flagBit = 0x80000000ull;  // src: GUESS (high) (bit31 of the block header)
     if (manager->arenaStart != nullptr) {
         ((Struct_140edba70_blockData*)blockData)[-1].unk00 = ((Struct_140edba70_blockData*)blockData)[-1].unk00 | flagBit;
-        Struct_140edba70_cursor* cursor;  // src: GUESS (medium) (scan cursor, stored at +0x20)
-        for (cursor = (Struct_140edba70_cursor*)manager->lastBlockHeader; cursor != 0; cursor = (Struct_140edba70_cursor*)cursor->unk00) {
-            if (((unsigned long long)cursor->unk08 & flagBit) == 0) {
+        BSAllocationHeader* cursor;  // src: GUESS (medium) (scan cursor, stored at +0x20)
+        for (cursor = manager->lastBlockHeader; cursor != 0; cursor = (BSAllocationHeader*)cursor->unk00) {
+            if (((unsigned long long)(*(unsigned int*)&cursor->blockSize) & flagBit) == 0) {
                 result = (unsigned long long)manager->arenaStart;
                 goto storeCursor;  // src: GUESS (low)
             }
@@ -168,7 +158,7 @@ unsigned long long BSResource__ReadBuffer::Deallocate(char* blockData /* src: GU
         _mm_lfence();
         unsigned long threadId = GetCurrentThreadId();  // src: GUESS (high) (current thread for lock owner check)
         result = threadId;
-        if ((unsigned long)manager->size == threadId) {  // lock owner tid
+        if (manager->size == threadId) {  // lock owner tid
             if (manager->refCount == 1) {  // recursion count
                 manager->size = 0;
                 _mm_mfence();

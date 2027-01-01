@@ -7,15 +7,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1411984e0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411984e0_state {
-    unsigned char _pad_0[0x158];
-    unsigned char zstream[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411984e0_state) == 0x160, "Struct_1411984e0_state layout");
-}
-
 struct ZStream;
 
 extern "C" char str_141ab8100[];
@@ -96,7 +87,7 @@ extern "C" void sub_1411984e0(s64* png_slot /* src: GUESS (medium) */,
         state->zstream.zalloc = (void*)png_zalloc;
         state->zstream.zfree = (void*)png_free_Thunk;
         // zlib-style stream init; dispatch on its return code
-        int zret = zlib_inflateInit(((Struct_1411984e0_state*)state)->zstream, str_1_2_3, 0x58);  // src: GUESS (medium)
+        int zret = zlib_inflateInit(&state->zstream, str_1_2_3, 0x58);  // src: GUESS (medium)
         if (zret == -6) {
             png_error(state, str_ZlibVersion);
         } else if (((zret + 4) & 0xfffffffd) == 0) {

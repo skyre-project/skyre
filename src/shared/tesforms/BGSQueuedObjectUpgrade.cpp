@@ -3,16 +3,10 @@
 #include <stdint.h>
 #include <new>
 #include "types/BGSQueuedObjectUpgrade.h"
+#include "types/BGSTerrainNode.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14051b040_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14051b040_base_el {
-    unsigned char quadData[0x50];  // 00  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_14051b040_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -58,18 +52,6 @@ struct Struct_14051b180_refObj {
     int refCount;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051b180_refObj) == 0x10, "Struct_14051b180_refObj layout");
-}
-
-namespace {
-// Struct_14051b040_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14051b040_obj {
-    unsigned char _pad_0[0x30];
-    void* quads;  // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x8];
-    unsigned int flags;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_14051b040_obj) == 0x48, "Struct_14051b040_obj layout");
 }
 
 namespace {
@@ -217,9 +199,9 @@ char* BGSQueuedObjectUpgrade::Apply() {
     do {
         Struct_14051b040_entry* entry = (Struct_14051b040_entry*)*slot;  // src: GUESS (medium)
         if (entry && (((entry->stateRefCount & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
-            Struct_14051b040_obj* owner = (Struct_14051b040_obj*)this->node;  // src: GUESS (medium)
-            char* base = (char*)owner->quads;  // src: GUESS (medium)
-            Struct_14051b040_quad* quad = (Struct_14051b040_quad*)(base ? ((char*)&((Struct_14051b040_base_el*)base)[index]) : nullptr);  // src: GUESS (medium)
+            BGSTerrainNode* owner = this->node;  // src: GUESS (medium)
+            char* base = (char*)owner->children;  // src: GUESS (medium)
+            Struct_14051b040_quad* quad = (Struct_14051b040_quad*)(base ? ((char*)&((BGSTerrainNode*)base)[index]) : nullptr);  // src: GUESS (medium)
             BGSDistantObjectBlock_Attach(((Struct_14051b040_slot*)(*slot))->distantBlock);
             Struct_14051b040_entry* newRef = (Struct_14051b040_entry*)*slot;  // src: GUESS (medium)
             Struct_14051b040_entry* oldRef = (Struct_14051b040_entry*)quad->ref;  // src: GUESS (medium)
@@ -252,9 +234,9 @@ char* BGSQueuedObjectUpgrade::Apply() {
         ++slot;
     } while (index < 4);
     BGSTerrainNode_UnloadData((char*)this->node, 2);
-    Struct_14051b040_obj* obj = (Struct_14051b040_obj*)this->node;  // src: GUESS (medium)
-    obj->flags &= 0xFFFFFE5Fu;  // clear state bits, then set 0x40
-    obj->flags |= 0x40u;
+    BGSTerrainNode* obj = this->node;  // src: GUESS (medium)
+    obj->nodeState &= 0xFFFFFE5Fu;  // clear state bits, then set 0x40
+    obj->nodeState |= 0x40u;
     return (char*)obj;  // src: GUESS (low)
 }
 

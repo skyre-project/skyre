@@ -88,14 +88,6 @@ struct Struct_140293b10_entry {
 };
 static_assert(sizeof(Struct_140293b10_entry) == 0x10, "Struct_140293b10_entry layout");
 }
-namespace {
-// Struct_140293b10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140293b10_self {
-    unsigned char _pad_0[0x4];
-    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140293b10_self) == 0x8, "Struct_140293b10_self layout");
-}
 extern "C" void BSTScatterTable_NoOpFunctor(void*, void*);  // 140294250
 namespace {
 // Struct_14029c8f0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -121,14 +113,6 @@ struct Struct_14062bf20_cur {
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_14062bf20_cur) == 0x18, "Struct_14062bf20_cur layout");
-}
-namespace {
-// Struct_14062bf20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14062bf20_self {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14062bf20_self) == 0x8, "Struct_14062bf20_self layout");
 }
 extern "C" void EmptyFunction_2f260(void*, void*);  // 14062f260
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -187,11 +171,11 @@ long long BSTHashMap::Destruct_140293b10() {
         }
         // one-time init of the memory manager; state 2 means already initialised
         FreeGameBlock(entry);  // MemoryManager::Deallocate
-        *(long long*)((Struct_140293b10_self*)self)->capacity = 0;
+        *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->good = 0;
     } else {
-        *(long long*)((Struct_140293b10_self*)self)->capacity = 0;
+        *(long long*)&self->capacity = 0;
         self->good = 0;
     }
     return retval;  // src: GUESS (low)
@@ -253,11 +237,11 @@ void BSTHashMap::Destruct_14062bf20() {
         }
         // Lazily initialise the allocator once before handing the block back.
         FreeGameBlock(entries);
-        *(unsigned long long*)((Struct_14062bf20_self*)self)->unk04 = 0;
+        *(unsigned long long*)&self->capacity = 0;
         self->entries = 0;
         self->good = 0;
     } else {
-        *(unsigned long long*)((Struct_14062bf20_self*)self)->unk04 = 0;
+        *(unsigned long long*)&self->capacity = 0;
         self->good = 0;
     }
 }

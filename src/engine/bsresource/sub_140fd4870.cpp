@@ -32,15 +32,6 @@ struct Struct_140fd4870_poolBase {
 }
 
 namespace {
-// Struct_140fd4870_newResolver: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fd4870_newResolver {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fd4870_newResolver) == 0x14, "Struct_140fd4870_newResolver layout");
-}
-
-namespace {
 // Struct_140fd4870_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd4870_entry {
     unsigned char _pad_0[0xC];
@@ -111,10 +102,10 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
         }
         {
             void* oldResolver = entry->resolver;  // src: GUESS (low)
-            Struct_140fd4870_newResolver* newResolver = (Struct_140fd4870_newResolver*)resolver;  // src: GUESS (low)
+            BSResource__Stream* newResolver = resolver;  // src: GUESS (low)
             if (newResolver != oldResolver) {
                 if (newResolver) {
-                    volatile long* rc = (volatile long*)&newResolver->refCount;  // src: GUESS (low)
+                    volatile long* rc = (volatile long*)&newResolver->flags;  // src: GUESS (low)
                     long rcCur = *rc, rcPrev;  // src: GUESS (low)
                     do {
                         rcPrev = rcCur;

@@ -5,15 +5,6 @@
 struct TESFile;
 
 namespace {
-// Struct_1401c55b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401c55b0_obj {
-    unsigned char _pad_0[0x58];
-    unsigned char fileName[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESFile)
-};
-static_assert(sizeof(Struct_1401c55b0_obj) == 0x60, "Struct_1401c55b0_obj layout");
-}
-
-namespace {
 // Struct_1401c55b0_flagPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c55b0_flagPtr {
     void* foundFlag;  // 00  src: GUESS (medium)
@@ -44,7 +35,7 @@ extern "C" int sub_1401c55b0(Struct_1401c55b0_self* self /* src: GUESS (medium) 
     do {
         TESFile* obj = (TESFile*)*entry;  // src: GUESS (medium) current list item
         if (obj != 0 && TESFile_IsCompiledFile(obj) != 0 && TESFile_GetCompileIndex(obj) != 0 &&
-            BSGameDataSystemUtility_IsDLCMasterOrCCFile((const char*)((Struct_1401c55b0_obj*)obj)->fileName) == 0 && sub_140a69260(g_Main_Init_ptr, ((Struct_1401c55b0_obj*)obj)->fileName) == 0) {
+            BSGameDataSystemUtility_IsDLCMasterOrCCFile((const char*)obj->fileName) == 0 && sub_140a69260(g_Main_Init_ptr, obj->fileName) == 0) {
             // item passes the filter: mark the output flag
             *(char*)flagPtr->foundFlag = 1;
         }

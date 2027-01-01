@@ -15,15 +15,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1401aa880_cell: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401aa880_cell {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1401aa880_cell) == 0x14, "Struct_1401aa880_cell layout");
-}
-
-namespace {
 // Struct_1401ab080_renderData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401ab080_renderData {
     unsigned char _pad_0[0x124];
@@ -32,14 +23,6 @@ struct Struct_1401ab080_renderData {
 static_assert(sizeof(Struct_1401ab080_renderData) == 0x126, "Struct_1401ab080_renderData layout");
 }
 
-namespace {
-// Struct_1401ab080_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ab080_world {
-    unsigned char _pad_0[0x250];
-    unsigned char largeRefData[0x8];  // 250  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESWorldSpace)
-};
-static_assert(sizeof(Struct_1401ab080_world) == 0x258, "Struct_1401ab080_world layout");
-}
 struct BGSSaveLoadGame;
 struct ProcessLists;
 struct TESDataHandler;
@@ -236,7 +219,7 @@ bool TES::AllCellsInGridLoaded(TESWorldSpace* world, int cx, int cy) {
                                 }
                             }
                             if (cell == 0) return false;
-                            if (((((Struct_1401aa880_cell*)cell)->formFlags >> 3) & 1) == 0 && tls_saveLoad == 0) cell = 0;
+                            if (((((TESObjectCELL*)cell)->formFlags >> 3) & 1) == 0 && tls_saveLoad == 0) cell = 0;
                             if (cell == 0) return false;
                         }
                         if (g_TES_index == 0) return false;
@@ -322,7 +305,7 @@ void TES::GridArrayLoad() {
         do {
             do {
                 if ((u64)this->worldSpace != 0) {
-                    char* cell = (char*)g_pTESDataHandler->GetCellFromCellCoord((int)pass2Row + (int)originX, (int)pass2Col + (int)originY, (TESWorldSpace*)(this->worldSpace), 0);
+                    char* cell = (char*)g_pTESDataHandler->GetCellFromCellCoord((int)pass2Row + (int)originX, (int)pass2Col + (int)originY, this->worldSpace, 0);
                     if (cell != 0 && *(char*)&((TESObjectCELL*)cell)->cellState == 6) {
                         TESObjectCELL_AttachModels(cell, frozenFlag == 0);
                         this->AddToExteriorBuffer((TESObjectCELL*)cell);
@@ -340,10 +323,10 @@ void TES::GridArrayLoad() {
         } while (pass2Row < gridCount);
     }
     if (*ExteriorCellSingleton_pInstance != 0) bhkWorld_StopBatchingAdds(*ExteriorCellSingleton_pInstance, 0);
-    Struct_1401ab080_world* world = (Struct_1401ab080_world*)this->worldSpace;  // src: GUESS (medium)
-    if (world != 0 && (((TESWorldSpace*)world)->flags & 0x40) != 0) {
+    TESWorldSpace* world = this->worldSpace;  // src: GUESS (medium)
+    if (world != 0 && (world->flags & 0x40) != 0) {
         TESWorldSpace_AttachMultiBoundNodes(world);  // retail 0x1401ab3b9: rcx = world
-        world = (Struct_1401ab080_world*)this->worldSpace;
+        world = this->worldSpace;
     }
     if (world != 0) TESWorldSpace_LoadGridAroundPlayer(&world->largeRefData, 0);
 }

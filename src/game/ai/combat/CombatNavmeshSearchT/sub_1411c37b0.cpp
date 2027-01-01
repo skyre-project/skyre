@@ -26,20 +26,6 @@ struct Struct_1411c37b0_navData_el {
 }
 
 namespace {
-// Struct_1411c37b0_nav: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411c37b0_nav {
-    unsigned char _pad_0[0x28];
-    long long triangles;  // 28  src: GUESS (medium)
-    unsigned char _pad_30[0x10];
-    long long extraEdgeInfo;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x8];
-    unsigned int extraEdgeInfoCount;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1411c37b0_nav) == 0x58, "Struct_1411c37b0_nav layout");
-}
-
-namespace {
 struct Struct_1411c37b0_startState;
 }
 namespace {
@@ -163,12 +149,12 @@ extern "C" long long sub_1411c37b0(Struct_1411c37b0_query* query /* src: GUESS (
         {
             long long edgeRec = 0;  // src: GUESS (low)
             if (edgeIdx <= 2) {
-                long long navData = ((Struct_1411c37b0_nav*)curState.nav)->triangles;  // src: GUESS (low)
+                long long navData = (long long)((BSNavmesh*)curState.nav)->triangles.data;  // src: GUESS (low)
                 int edgeMask = *(int*)&((Struct_1411c37b0_navData_el*)navData)[(unsigned long long)curState.tri].flags;  // src: GUESS (low)
                 if ((edgeMask >> edgeIdx) & 1) {
                     unsigned edgeRecIdx = *ARRAY_ELEMENT(unsigned short, ((Struct_1411c37b0_navData_h*)navData)->edgeLinks, ((int)edgeIdx + 8LL * curState.tri));  // src: GUESS (low)
-                    if (edgeRecIdx < ((Struct_1411c37b0_nav*)curState.nav)->extraEdgeInfoCount)
-                        edgeRec = ((Struct_1411c37b0_nav*)curState.nav)->extraEdgeInfo + 0xC * (unsigned long long)edgeRecIdx;
+                    if (edgeRecIdx < ((BSNavmesh*)curState.nav)->extraEdgeInfo.size)
+                        edgeRec = (long long)((BSNavmesh*)curState.nav)->extraEdgeInfo.data + 0xC * (unsigned long long)edgeRecIdx;
                 }
             }
             if (!BSNavmesh_GetMatchingEdge_e0100(&curState, &nextState))

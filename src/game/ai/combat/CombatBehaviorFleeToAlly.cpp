@@ -30,17 +30,6 @@ struct Struct_14089f240_slot {
 static_assert(sizeof(Struct_14089f240_slot) == 0x10, "Struct_14089f240_slot layout");
 }
 namespace {
-// Struct_14089f240_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089f240_actorRef {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x6];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x1];
-};
-static_assert(sizeof(Struct_14089f240_actorRef) == 0x1C, "Struct_14089f240_actorRef layout");
-}
-namespace {
 // Struct_14089f240_nodeObjBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089f240_nodeObjBase {
     unsigned char _pad_0[0xD0];
@@ -184,10 +173,10 @@ void CombatBehaviorFleeToAlly::Enter() {
             unsigned actorHandle = slot ? slot->actorHandle : 0;  // src: GUESS (medium)
             do ++slot;
             while ((char*)slot < scanEnd && !slot->nextSlot);
-            Struct_14089f240_actorRef* actorRef = 0;  // src: GUESS (medium)
+            TESObjectREFR* actorRef = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer(&actorHandle, (char**)&actorRef);
             if (actorRef && !(actorRef->formFlags & 0x820) && actorRef->formType == 0x3e &&
-                !((TESObjectREFR*)actorRef)->IsDead(0) && (char*)actorRef != attacker &&
+                !actorRef->IsDead(0) && (char*)actorRef != attacker &&
                 (char*)actorRef != (char*)target) {
                 Actor* actor = (Actor*)(actorRef->formType == 0x3e ? (char*)actorRef : 0);  // src: GUESS (medium)
                 char* avOwner = (char*)&static_cast<ActorValueOwner&>(*actor);  // src: GUESS (medium)

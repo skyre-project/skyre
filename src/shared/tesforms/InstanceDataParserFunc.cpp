@@ -34,22 +34,6 @@ struct Actor;
 struct BGSRelationship;
 struct TESActorBase;
 struct TESNPC;
-namespace {
-// Struct_14039a950_found1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14039a950_found1 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESForm)
-};
-static_assert(sizeof(Struct_14039a950_found1) == 0x20, "Struct_14039a950_found1 layout");
-}
-namespace {
-// Struct_14039a950_found2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14039a950_found2 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESForm)
-};
-static_assert(sizeof(Struct_14039a950_found2) == 0x20, "Struct_14039a950_found2 layout");
-}
 // Opaque_14039a950_fallback1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14039a950_fallback1;
 // Opaque_14039a950_fallback2: an object the code only passes on; src: SHAPE (class not known)
@@ -145,7 +129,7 @@ unsigned long long InstanceDataParserFunc::GetRelationshipText(const char* name1
         if (entry1) {
             int entryKey1 = entry1->aliasID;  // src: GUESS (medium)
             Struct_14039a790* list1 = handles->textData;  // src: GUESS (medium)
-            Struct_14039a950_found1* found1 = 0;  // src: GUESS (medium)
+            TESForm* found1 = 0;  // src: GUESS (medium)
             unsigned count1 = list1->entryCount;  // src: GUESS (medium)
             if (count1) {
                 int* cur1 = (int*)list1->entries;  // src: GUESS (medium)
@@ -155,7 +139,7 @@ unsigned long long InstanceDataParserFunc::GetRelationshipText(const char* name1
                         cur1 += 2;
                         if (cur1 == end1) goto L13;
                     }
-                    found1 = (Struct_14039a950_found1*)TESForm_GetFormByNumericID(cur1[1]);
+                    found1 = TESForm_GetFormByNumericID(cur1[1]);
                 L13:
                     if (found1 && *(char*)&found1->formType == 0x2b) form1 = (char*)found1;
                 }
@@ -175,7 +159,7 @@ unsigned long long InstanceDataParserFunc::GetRelationshipText(const char* name1
         if (entry2) {
             int entryKey2 = entry2->aliasID;  // src: GUESS (medium)
             Struct_14039a790* list2 = handles->textData;  // src: GUESS (medium)
-            Struct_14039a950_found2* found2 = 0;  // src: GUESS (medium)
+            TESForm* found2 = 0;  // src: GUESS (medium)
             unsigned count2 = list2->entryCount;  // src: GUESS (medium)
             if (count2) {
                 int* cur2 = (int*)list2->entries;  // src: GUESS (medium)
@@ -185,7 +169,7 @@ unsigned long long InstanceDataParserFunc::GetRelationshipText(const char* name1
                         cur2 += 2;
                         if (cur2 == end2) goto L28;
                     }
-                    found2 = (Struct_14039a950_found2*)TESForm_GetFormByNumericID(cur2[1]);
+                    found2 = TESForm_GetFormByNumericID(cur2[1]);
                 L28:
                     if (found2 && *(char*)&found2->formType == 0x2b) form2 = (char*)found2;
                 }

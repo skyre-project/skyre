@@ -48,14 +48,6 @@ struct Struct_ListShape_tlsSlot_b {
 }
 
 namespace {
-// Struct_1410b5190_arg3: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1410b5190_arg3 {
-    unsigned char _pad_0[0x10];
-    long long referencedObject;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1410b4e40_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b4e40_shape {
     unsigned char _pad_0[0x20];
@@ -71,24 +63,6 @@ struct Struct_1410b4580_unk00 {
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1410b4580_unk00) == 0x28, "Struct_1410b4580_unk00 layout");
-}
-
-namespace {
-// Struct_1410b4730_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b4730_refObj {
-    unsigned char _pad_0[0x38];
-    unsigned int childCount;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b4730_refObj) == 0x3C, "Struct_1410b4730_refObj layout");
-}
-
-namespace {
-// Struct_1410b4730_table: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b4730_table {
-    unsigned char _pad_0[0x30];
-    char* children;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b4730_table) == 0x38, "Struct_1410b4730_table layout");
 }
 
 namespace {
@@ -123,15 +97,6 @@ struct Struct_1410b5310_refObj {
     char* shapeContainer;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b5310_refObj) == 0x28, "Struct_1410b5310_refObj layout");
-}
-
-namespace {
-// Struct_1410b55f0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b55f0_refObj {
-    unsigned char _pad_0[0x38];
-    int childCount;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b55f0_refObj) == 0x3C, "Struct_1410b55f0_refObj layout");
 }
 
 namespace {
@@ -204,17 +169,6 @@ struct Struct_1410b5310_entry {
     Struct_1410b5310_child* unk10;  // 10
 };
 static_assert(sizeof(Struct_1410b5310_entry) == 0x18, "Struct_1410b5310_entry layout");
-}
-
-namespace {
-// Struct_1410b4580_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410b4580_o {
-    Struct_1410b4580_unk00* unk00;  // 00
-    unsigned char _pad_8[0x10];
-    int shapeType;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1410b4580_o) == 0x20, "Struct_1410b4580_o layout");
 }
 
 namespace {
@@ -445,8 +399,8 @@ void bhkListShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
             if (extra) {
                 // cache the "is alias-able" flag on this on first use
                 if (!this->hasContainerChild) {
-                    Struct_1410b4580_o* o = (Struct_1410b4580_o*)extra->referencedObject;  // src: GUESS (low)
-                    int t = o->shapeType;  // src: GUESS (low)
+                    hkpListShape* o = (hkpListShape*)extra->referencedObject;  // src: GUESS (low)
+                    int t = o->type;  // src: GUESS (low)
                     bool si = ((((unsigned)(t - 0xB)) & 0xFFFFFFFAu) == 0) && t != 0x10;  // src: GUESS (low)
                     bool al = (((hkpShape*)o)->getContainer() != 0) && !si;  // src: GUESS (low)
                     this->hasContainerChild = al;
@@ -474,14 +428,14 @@ long long bhkListShape::RegisterStreamables_1410b4730(NiStream* stream /* src: G
     unsigned entryCount;  // src: GUESS (medium) count stored at refObj+0x38
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium) hkReferencedObject payload
     if (refObj)
-        entryCount = ((Struct_1410b4730_refObj*)refObj)->childCount;
+        entryCount = ((hkpListShape*)refObj)->childInfo.size;
     else
         entryCount = 0;
     if (entryCount) {
         do {
             hkReferencedObject* table = this->referencedObject;  // src: GUESS (medium) re-read each pass
             if (table) {
-                Struct_1410b4730_entry* entry = (Struct_1410b4730_entry*)*(char**)(((Struct_1410b4730_table*)table)->children + (long long)(int)loopIndex * 0x20);  // src: GUESS (medium) 0x20-byte entries
+                Struct_1410b4730_entry* entry = (Struct_1410b4730_entry*)*(char**)((char *)((hkpListShape*)table)->childInfo.data + (long long)(int)loopIndex * 0x20);  // src: GUESS (medium) 0x20-byte entries
                 if (entry) {
                     char* child = (char*)entry->wrapper;  // src: GUESS (medium) child object
                     if (child)
@@ -741,7 +695,7 @@ void bhkListShape::CopyMembers(bhkListShape* otherList /* src: GUESS (low) */, v
                     // replace the child with its substitute unless the vfunc +0x1a8 check accepts it
                     if (!((unsigned char (*)(void*, void*))(*(bhkShape_vtbl**)child)->CanShare)(child, cloneContext))
                         *(long long*)(byteOffset + container->children) =
-                            ((Struct_1410b5190_arg3*)(child->CreateClone(cloneContext)))->referencedObject;
+                            (long long)((bhkRefObject*)(child->CreateClone(cloneContext)))->referencedObject;
                 }
             }
             ++entryIndex;
@@ -833,17 +787,17 @@ void bhkListShape::AdjustRefCount(char increment__p /* src: GUESS (high) */) {
         unsigned* slot = &tls_memContext;  // src: GUESS (medium)
         int savedValue = *slot;  // src: GUESS (medium)
         *slot = MC_HAVOK_SHAPE;
-        Struct_1410b55f0_refObj* refObj = (Struct_1410b55f0_refObj*)this->referencedObject;  // src: GUESS (medium)
-        int objCount = refObj ? refObj->childCount : 0;  // src: GUESS (medium)
+        hkpListShape* refObj = (hkpListShape*)this->referencedObject;  // src: GUESS (medium)
+        int objCount = refObj ? refObj->childInfo.size : 0;  // src: GUESS (medium)
         long long remaining = objCount;  // src: GUESS (medium)
         if (objCount) {
             long long offset = 0x20LL * objCount;  // src: GUESS (medium)
             do {
                 --remaining;
                 offset -= 0x20;
-                Struct_1410b4730_table* cur = (Struct_1410b4730_table*)this->referencedObject;  // src: GUESS (medium)
+                hkpListShape* cur = (hkpListShape*)this->referencedObject;  // src: GUESS (medium)
                 if (cur) {
-                    Struct_1410b55f0_entry* entry = (Struct_1410b55f0_entry*)*(char**)(offset + cur->children);  // src: GUESS (medium)
+                    Struct_1410b55f0_entry* entry = (Struct_1410b55f0_entry*)*(char**)(offset + (char *)cur->childInfo.data);  // src: GUESS (medium)
                     if (entry) {
                         char* rc = entry->userData;  // src: GUESS (medium)
                         if (rc) {

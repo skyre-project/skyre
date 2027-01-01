@@ -18,19 +18,6 @@
 #include "global_names.h"  // global names
 // Opaque_140248b60_nullArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140248b60_nullArg;
-namespace {
-// Struct_140248b60_shared2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140248b60_shared2 {
-    unsigned char _pad_0[0x6C];
-    float translateX;                        // 6C  src: GUESS (medium)
-    float translateY;                        // 70  src: GUESS (medium)
-    float translateZ;                        // 74  src: GUESS (medium)
-    unsigned char _pad_78[0x78];
-    unsigned int fadeAmount;                 // F0  src: GUESS (low)
-    unsigned int flags;                 // F4  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_140248b60_shared2) == 0xF8, "Struct_140248b60_shared2 layout");
-}
 struct Node;
 struct GridCellArray;
 struct MemoryManager;
@@ -67,15 +54,6 @@ struct Struct_140992f30_self_2 {
 };
 static_assert(sizeof(Struct_140992f30_self_2) == 0x303A8, "Struct_140992f30_self_2 layout");
 }
-namespace {
-// Struct_140992f30_prevHandler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140992f30_prevHandler {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140992f30_prevHandler) == 0x10, "Struct_140992f30_prevHandler layout");
-}
 extern "C" long long BSScaleformExternalTexture_SetTextureRenderTarget(char* self, char** a2, int value);
 extern "C" void MenuControls_RegisterHandler(char* a, char* b);
 extern "C" void LocalMapCamera_SetMinFrustum(char* a, float b, float c);
@@ -99,14 +77,14 @@ void LocalMapRenderer::SetupFogOfWar() {
     Arg arg;
     NiNode* node;  // src: GUESS (medium) [retyped node -> NiNode: GUESS (confidence: medium), read off the code]
     NiRefObject* oldNode;  // src: GUESS (medium)
-    Struct_140248b60_shared2* shared;  // src: GUESS (medium)
+    NiNode* shared;  // src: GUESS (medium)
     TES* root;  // src: GUESS (low)
     TESObjectCELL* special;  // src: GUESS (low)
     GridCellArray* list;  // src: GUESS (low)
     TESObjectCELL* child;  // src: GUESS (low)
     TESWorldSpace* skyParent;  // src: GUESS (low)
     TESObjectCELL* skyCell;  // src: GUESS (low)
-    Struct_140248b60_shared2* shared2;  // src: GUESS (medium)
+    NiNode* shared2;  // src: GUESS (medium)
     unsigned short argFlags;  // src: GUESS (medium)
     int keepGoing;  // src: GUESS (low)
     unsigned outer;  // src: GUESS (low)
@@ -127,9 +105,9 @@ void LocalMapRenderer::SetupFogOfWar() {
         if (oldNode && _InterlockedExchangeAdd((volatile long*)&oldNode->_refCount, -1) == 1)
             oldNode->DeleteThis();
     }
-    shared = (Struct_140248b60_shared2*)self->fogOfWarOverlay;
+    shared = (NiNode*)self->fogOfWarOverlay;
     shared->flags |= 0x800u;
-    shared->fadeAmount = 0x3F800000u;
+    shared->worldBound.radius = 1.0f;
     root = g_tes;
     special = root->interiorCell;
     arg.p = self->fogOfWarOverlay;
@@ -180,13 +158,13 @@ void LocalMapRenderer::SetupFogOfWar() {
         }
     }
 LABEL_28:
-    shared2 = (Struct_140248b60_shared2*)self->fogOfWarOverlay;
-    savedX = shared2->translateX;
-    t1 = shared2->translateY;
+    shared2 = (NiNode*)self->fogOfWarOverlay;
+    savedX = shared2->local.translate.x;
+    t1 = shared2->local.translate.y;
     t2 = (self->unk302A0 - self->unk302AC) * 0.5f;
-    shared2->translateX = savedX;
-    shared2->translateY = t1;
-    shared2->translateZ = t2;
+    shared2->local.translate.x = savedX;
+    shared2->local.translate.y = t1;
+    shared2->local.translate.z = t2;
     nullArg = 0;
     NiAVObject_Update((NiAVObject*)self->fogOfWarOverlay, (NiUpdateData*)&nullArg);
 }
@@ -226,13 +204,13 @@ char* LocalMapRenderer::SetTextureDimensions() {
     } else {
         handler = 0;
     }
-    Struct_140992f30_prevHandler* prevHandler = (Struct_140992f30_prevHandler*)self->unk303F0;  // src: GUESS (medium) - handler being replaced
+    LocalMapMenu__InputHandler* prevHandler = (LocalMapMenu__InputHandler*)self->unk303F0;  // src: GUESS (medium) - handler being replaced
     if ((char*)handler != (char*)prevHandler) {
         if (handler)
             _InterlockedIncrement((volatile long*)&handler->_refCount);
         self->unk303F0 = (char*)handler;
         // Release the previous handler; destroy it when its refcount drops to zero.
-        if (prevHandler && _InterlockedExchangeAdd((volatile long*)&prevHandler->refCount, -1) == 1)
+        if (prevHandler && _InterlockedExchangeAdd((volatile long*)&prevHandler->_refCount, -1) == 1)
             ((PolymorphicObject*)prevHandler)->DeletingDtor(1);
     }
     MenuControls_RegisterHandler(g_pMenuControls, self->unk303F0);  // src: GUESS (low)

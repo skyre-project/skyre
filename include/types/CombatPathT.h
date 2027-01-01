@@ -11,6 +11,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct CombatPathingRequest;
 struct BGSLoadGameBuffer;
 struct BGSSaveGameBuffer;
 struct CombatPathT;
@@ -59,7 +60,7 @@ struct CombatPathT {
     clib::AITimer retryTimer;                 // 20  AITimer
     clib::AITimer waitTimer;                  // 28  AITimer
     void* pathController;                     // 30  // src: FO4_PDB +0x30 (old: unk30)
-    void* request;                            // 38  // src: FO4_PDB +0x38 (old: unk38)
+    CombatPathingRequest* request;            // 38  // src: FO4_PDB +0x38 (old: unk38)  // type src: EXE (the code stores or reads this class here)
     uint32_t unk40;                           // 40  std::uint32_t
     int32_t unk44;                            // 44  std::int32_t
 

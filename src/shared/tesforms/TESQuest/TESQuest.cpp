@@ -3,6 +3,10 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/TESGlobal.h"
+#include "types/_nested.h"
+#include "types/UI.h"
+#include "types/DialogueItem.h"
+#include "types/BGSLoadFormBuffer.h"
 #include "ref_handle.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1403dab70.h"
@@ -290,24 +294,6 @@ static_assert(sizeof(Struct_1403da770_ref) == 0x100, "Struct_1403da770_ref layou
 }
 
 namespace {
-// Struct_1403da770_h_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403da770_h_2 {
-    unsigned char _pad_0[0x20];
-    unsigned long long info;  // 20  src: GUESS (low) (field of DialogueItem)
-};
-static_assert(sizeof(Struct_1403da770_h_2) == 0x28, "Struct_1403da770_h_2 layout");
-}
-
-namespace {
-// Struct_1403db310_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403db310_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_1403db310_DAT_14219e5c0) == 0x164, "Struct_1403db310_DAT_14219e5c0 layout");
-}
-
-namespace {
 // Struct_140399350_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140399350_arr {
     unsigned char _pad_0[0x8];
@@ -326,17 +312,6 @@ struct Struct_1403ce450_nx {
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_1403ce450_nx) == 0x10, "Struct_1403ce450_nx layout");
-}
-
-namespace {
-// Struct_1403ce9d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403ce9d0_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403ce9d0_arr) == 0x18, "Struct_1403ce9d0_arr layout");
 }
 
 namespace {
@@ -367,17 +342,6 @@ struct Struct_1403d9200_v50 {
 static_assert(sizeof(Struct_1403d9200_v50) == 0x1B, "Struct_1403d9200_v50 layout");
 }
 
-namespace {
-// Struct_1403da770_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403da770_h {
-    long _refCount;  // 00  src: GUESS (low) (field of DialogueItem)
-    unsigned char _pad_4[0x1C];
-    unsigned long long info;  // 20  src: GUESS (low) (field of DialogueItem)
-    unsigned char _pad_28[0x8];
-    char* quest;  // 30  src: GUESS (low) (field of DialogueItem)
-};
-static_assert(sizeof(Struct_1403da770_h) == 0x38, "Struct_1403da770_h layout");
-}
 struct MenuTopicManager;
 
 // Opaque_1403d8cc0_outBuf: an object the code only passes on; src: SHAPE (class not known)
@@ -468,11 +432,6 @@ static_assert(sizeof(Struct_1403d1230_list) == 0x18, "Struct_1403d1230_list layo
 namespace {
 // Struct_1403d28a0_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BGSLoadFormBuffer at the same offsets
-struct Struct_1403d28a0_buf {
-    unsigned char _pad_0[0x44];
-    unsigned int oldChangeFlags;  // 44
-};
-static_assert(sizeof(Struct_1403d28a0_buf) == 0x48, "Struct_1403d28a0_buf layout");
 }
 
 namespace {
@@ -1479,10 +1438,10 @@ bool TESQuest::Load(TESFile* mod) {
                 if (!v)
                     break;
                 AutoMemContext inner(MC_GAME_FORMS);
-                Struct_1403ce9d0_arr* arr = (Struct_1403ce9d0_arr*)this->textGlobals;
+                clib::BSTArray<TESGlobal *>* arr = this->textGlobals;
                 if (!arr) {
                     char* o = (char*)MemoryManager_Allocate_0b9f0(0x18);
-                    arr = (Struct_1403ce9d0_arr*)o;
+                    arr = (clib::BSTArray<TESGlobal *>*)o;
                     if (o) {
                         BSTArrayHeapAllocator_ctor(o);
                         BSTArrayBase_ctor(o + 0x10);
@@ -1494,7 +1453,7 @@ bool TESQuest::Load(TESFile* mod) {
                 unsigned i;
                 {
                     HeapFunctor f(arr);
-                    i = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &f, arr->capacity, 8);
+                    i = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &f, arr->capacity, 8);
                 }
                 ((unsigned long long*)(*(char**)arr))[i] = v;
                 break;
@@ -1919,7 +1878,7 @@ void TESQuest::FinishLoadGame(BGSLoadFormBuffer* buf) {
 // sub_1403d28a0: cleans up cached actor/magic state, arrays, and hash tables under a write lock
 void TESQuest::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     SKD_FN(1403d28a0);
-    Struct_1403d28a0_buf* buf = (Struct_1403d28a0_buf*)buf__p;
+    BGSLoadFormBuffer* buf = buf__p;
     WriteLockGuard guard((char*)&this->aliasAccessLock);  // src: GUESS (high) RAII lock on aliasAccessLock
 
     TESForm_Revert(this, buf);
@@ -2791,19 +2750,19 @@ bool TESQuest::IsNotTargetedByTrackedActors() {
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&refId, (long long*)&ref);
             if (ref) {
                 volatile long* tmp = nullptr;  // src: GUESS (low) extra handle released at end
-                volatile Struct_1403da770_h* h = nullptr;  // src: GUESS (medium) target handle
+                volatile DialogueItem* h = nullptr;  // src: GUESS (medium) target handle
                 AIProcess* target = (AIProcess*)ref->currentProcess;  // src: GUESS (low) target object of the reference
                 if (target) {
-                    h = (Struct_1403da770_h*)*(volatile long**)AIProcess_GetGreetingInfo(target, &tmp);
-                    volatile long* keep = &h->_refCount;  // src: GUESS (low) keeps handle alive across releases
-                    if (h) _InterlockedIncrement(&h->_refCount);
-                    if (h) _InterlockedIncrement(&h->_refCount);
+                    h = (DialogueItem*)*(volatile long**)AIProcess_GetGreetingInfo(target, &tmp);
+                    volatile long* keep = (long*)&h->_refCount;  // src: GUESS (low) keeps handle alive across releases
+                    if (h) _InterlockedIncrement((long*)&h->_refCount);
+                    if (h) _InterlockedIncrement((long*)&h->_refCount);
                     Release(keep);
                     Release(tmp);
                 }
-                noActiveTarget = !h || !((Struct_1403da770_h_2*)h)->info || *(char**)&h->quest != (char*)this;
-                if (h && _InterlockedExchangeAdd(&h->_refCount, -1) == 1) {
-                    DialogueItem_dtor(&h->_refCount);
+                noActiveTarget = !h || !(*(unsigned long long*)&h->info) || *(char**)&h->quest != (char*)this;
+                if (h && _InterlockedExchangeAdd((long*)&h->_refCount, -1) == 1) {
+                    DialogueItem_dtor((long*)&h->_refCount);
                     ((void (*)(void* p, u32 size))operator_delete_sized)((void*)h, 0x48);
                 }
             }
@@ -2878,12 +2837,12 @@ void TESQuest::UpdateScenes() {
         for (; cursor != last; ++cursor) {
             BGSScene* scene = (BGSScene*)*cursor;  // src: GUESS (medium)
             // +0x160 of the global is the gate that stops further scene updates
-            if (scene && scene->isPlaying && ((Struct_1403db310_DAT_14219e5c0*)UI_pInstance)->numPausesGame == 0)
+            if (scene && scene->isPlaying && ((UI*)UI_pInstance)->numPausesGame == 0)
                 scene->Update();
         }
     }
     // second pass only runs while the global gate is still clear
-    if (((Struct_1403db310_DAT_14219e5c0*)UI_pInstance)->numPausesGame == 0) {
+    if (((UI*)UI_pInstance)->numPausesGame == 0) {
         unsigned count2 = this->scenes.size;  // src: GUESS (medium)
         if (count2) {
             char** cursor2 = (char**)this->scenes.data;  // src: GUESS (medium)

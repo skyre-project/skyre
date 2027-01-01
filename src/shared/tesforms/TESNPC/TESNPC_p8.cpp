@@ -1,6 +1,7 @@
 // TESNPC: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESNPC.h
 #include "types/TESRace.h"
+#include "types/UI.h"
 #include "types/TESRaceForm.h"
 #include "types/TESNPC.h"
 #include "types/TESForm.h"
@@ -8,14 +9,6 @@
 #include "types/NPCItemListNode.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1403bbb40_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403bbb40_DAT_14219e5c0 {
-    unsigned char _pad_0[0x8];
-    unsigned char sinks[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_1403bbb40_DAT_14219e5c0) == 0x10, "Struct_1403bbb40_DAT_14219e5c0 layout");
-}
 // Opaque_1403cd740_callback: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403cd740_callback;
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
@@ -122,7 +115,7 @@ void* TESNPC::Destruct() {
     }
 LABEL_14:
     if (UI_pInstance)
-        ::BSTEventSource_MenuOpenCloseEvent_UnregisterSink(((Struct_1403bbb40_DAT_14219e5c0*)UI_pInstance)->sinks, &(*(void**)&static_cast<BSTEventSink&>(*(this))));
+        ::BSTEventSource_MenuOpenCloseEvent_UnregisterSink(&((UI*)UI_pInstance)->menuOpenClose, &(*(void**)&static_cast<BSTEventSink&>(*(this))));
     BSFixedString_Release(&this->shortName);
     (*(void**)&static_cast<BSTEventSink&>(*(this))) = BSTEventSink_MenuOpenCloseEvent_vftable;
     BaseFormComponent_dtor_daab0(&(*(void**)&static_cast<BGSOverridePackCollection&>(*(this))));

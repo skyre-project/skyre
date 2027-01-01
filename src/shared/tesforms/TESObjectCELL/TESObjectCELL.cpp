@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSMultiBoundNode.h"
+#include "types/ahkpWorld.h"
 #include "types/hkMemoryAllocator.h"
 #include "ref_release.h"
 #include "types/MemoryManager.h"
@@ -55,15 +56,6 @@ struct Struct_1402b7f10_refBlock {
     unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b7f10_refBlock) == 0x28, "Struct_1402b7f10_refBlock layout");
-}
-
-namespace {
-// Struct_1402dafa0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402dafa0_owner {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1402dafa0_owner) == 0x78, "Struct_1402dafa0_owner layout");
 }
 
 namespace {
@@ -159,14 +151,6 @@ struct Struct_1402b79e0_heldRef {
 static_assert(sizeof(Struct_1402b79e0_heldRef) == 0x30, "Struct_1402b79e0_heldRef layout");
 }
 
-namespace {
-// Struct_1401b5930_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401b5930_holder {
-    unsigned char _pad_0[0x430];
-    void* havokWorld;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401b5930_holder) == 0x438, "Struct_1401b5930_holder layout");
-}
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
 extern "C" void TESObjectCELL_CullNonMarkerNodeMarkers(TESObjectCELL* cell, unsigned char flag);  // 1402c72b0
 using namespace h11;
@@ -568,9 +552,9 @@ void TESObjectCELL::UpdatePhysicsTransforms(TESObjectCELL* visitRoot /* src: GUE
 
     {
         AutoMemContext inner(MC_HAVOK_SYSTEM);
-        Struct_1401b5930_holder* holder = (Struct_1401b5930_holder*)(char*)owner->GetWorld2();  // src: GUESS (medium)
-        if (holder != 0 && holder->havokWorld != 0)
-            bhkWorld_LockForWrite(holder->havokWorld);
+        ahkpWorld* holder = owner->GetWorld2();  // src: GUESS (medium)
+        if (holder != 0 && holder->userData != 0)
+            bhkWorld_LockForWrite(holder->userData);
 
         for (int i = 0; i < nodes.size; i++) {  // src: GUESS (low)
             Struct_1401b5930_e* e = (Struct_1401b5930_e*)(nodes.data + i * 0x30);  // src: GUESS (low)
@@ -602,8 +586,8 @@ void TESObjectCELL::UpdatePhysicsTransforms(TESObjectCELL* visitRoot /* src: GUE
                 ((void (*)(void*, void*))((void**)*ifc)[0x88 / 8])(ifc, nodes.data + i * 0x30 + 0x10);
             }
         }
-        if (holder != 0 && holder->havokWorld != 0)
-            bhkWorld_UnlockForWrite(holder->havokWorld);
+        if (holder != 0 && holder->userData != 0)
+            bhkWorld_UnlockForWrite(holder->userData);
     }
     if ((((unsigned char*)this)[0x40] & 1) == 0) {
         if (cellGrid != 0) cellGrid->UpdateManagedNodeTransforms();
@@ -1091,7 +1075,7 @@ void TESObjectCELL::AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium)
         char* outPtr = nullptr;  // src: GUESS (low) -- out param of sub_14017ebe0
         NullableRefGuard outGuard;
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &outPtr);
-        Struct_1402dafa0_owner* owner = (Struct_1402dafa0_owner*)outPtr;  // src: GUESS (medium) -- owner returned by lookup
+        TESObjectREFR* owner = (TESObjectREFR*)outPtr;  // src: GUESS (medium) -- owner returned by lookup
         outGuard.p = (char*)owner;
 
         ExtraDataList_SetPersistentCell((char*)&owner->extraList, (long long)container);

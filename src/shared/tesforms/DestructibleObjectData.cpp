@@ -1,20 +1,12 @@
 // DestructibleObjectData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DestructibleObjectData.h
 #include "types/DestructibleObjectData.h"
+#include "types/QueuedFile.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_1401d25e0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d25e0_ref {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1401d25e0_ref) == 0x10, "Struct_1401d25e0_ref layout");
-}
 // Opaque_1401d25e0_items: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d25e0_items;
 namespace {
@@ -44,12 +36,12 @@ long long DestructibleObjectData::Destruct_1401d25e0() {
     }
     Opaque_1401d25e0_items* items = (Opaque_1401d25e0_items*)list->stagesArray;  // src: GUESS (medium)
     FreeGameBlock(items);
-    Struct_1401d25e0_ref* ref = (Struct_1401d25e0_ref*)list->preloadedReplacementModels;  // src: GUESS (medium)
+    QueuedFile* ref = (QueuedFile*)list->preloadedReplacementModels;  // src: GUESS (medium)
     long long remaining = 0;  // src: GUESS (low)
     if (ref) {
         remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1);
         if ((int)remaining == 1)
-            return (*(long long (**)(void*, int))(ref->vtbl))(ref, 1);
+            return (*(long long (**)(void*, int))((*(char **)ref)))(ref, 1);
     }
     return remaining;  // src: GUESS (low)
 }

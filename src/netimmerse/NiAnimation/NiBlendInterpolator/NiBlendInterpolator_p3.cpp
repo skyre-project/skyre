@@ -73,6 +73,6 @@ char NiBlendInterpolator::ReallocateArrays() {
         operator_delete_array_sized(oldHeader, 0x20ULL * *(unsigned long long*)oldHeader + 8);
     }
     this->arraySize = newCount;
-    this->interpArray = entries;
+    this->interpArray = (NiBlendInterpolator__InterpArrayItem*)entries;
     return 1;
 }

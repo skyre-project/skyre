@@ -286,14 +286,6 @@ static_assert(sizeof(Struct_1406f5e40_p2) == 0x2B0, "Struct_1406f5e40_p2 layout"
 }
 struct TESObjectCELL;
 struct TESPackage;
-namespace {
-// Struct_1406f6560_owner_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1406f6560_owner::unk10; class not known)
-struct Struct_1406f6560_owner_unk10 {
-    unsigned char _pad_0[0x2D8];
-    short unk2D8;  // 2D8
-};
-static_assert(sizeof(Struct_1406f6560_owner_unk10) == 0x2DA, "Struct_1406f6560_owner_unk10 layout");
-}
 extern "C" float Actor_IsPointDeepUnderWater(Actor* self, float thr, TESObjectCELL* p);  // 140685c30
 extern "C" TESPackage* Actor_GetCurrentPackage_a15c0(Actor* a);  // 1406a15c0
 extern "C" unsigned char Actor_Request360LOS(Actor* self, Actor* a, unsigned int b);  // 1406a2460
@@ -306,14 +298,6 @@ struct Struct_1406f7280_self {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_1406f7280_self) == 0x18, "Struct_1406f7280_self layout");
-}
-namespace {
-// Struct_1406fd960_p: a record only this function uses, as far as it is known; src: SHAPE (used as HighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1406fd960_p {
-    unsigned char _pad_0[0x3AC];
-    unsigned char sceneHeadTrackTimer[0x4];  // 3AC  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406fd960_p) == 0x3B0, "Struct_1406fd960_p layout");
 }
 // Opaque_1406fe110_p3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406fe110_p3;
@@ -339,14 +323,6 @@ struct Struct_1406ffe80_p {
 static_assert(sizeof(Struct_1406ffe80_p) == 0x3FC, "Struct_1406ffe80_p layout");
 }
 namespace {
-// Struct_1406ffeb0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406ffeb0_p_2 {
-    unsigned char _pad_0[0x3FA];
-    short secondReplacedItemType;  // 3FA  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406ffeb0_p_2) == 0x3FC, "Struct_1406ffeb0_p_2 layout");
-}
-namespace {
 // Struct_1406ffeb0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ffeb0_p {
     unsigned char _pad_0[0x3F8];
@@ -368,14 +344,6 @@ extern "C" float DAT_1420a12d0;
 extern "C" float DAT_1420a12e8;
 extern "C" float DAT_1420a1300;
 extern "C" char DAT_1431e7950[];
-namespace {
-// Struct_140700e70_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140700e70_p {
-    unsigned char _pad_0[0x214];
-    unsigned char playerActionReaction[0x4];  // 214  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HighProcessData)
-};
-static_assert(sizeof(Struct_140700e70_p) == 0x218, "Struct_140700e70_p layout");
-}
 // sub_140701230: returns *(float*)(*(char**)(this + 0x10) + 0xD4) or 0.0f if null
 namespace {
 struct Struct_140701230_p;
@@ -446,14 +414,6 @@ __forceinline void release_lock(void* lockWord /* src: GUESS (medium) */) {
 }
 }
 namespace {
-// Struct_1407023c0_p: a record only this function uses, as far as it is known; src: SHAPE (used as HighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1407023c0_p {
-    unsigned char _pad_0[0x418];
-    unsigned char animationDelta[0x8];  // 418  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407023c0_p) == 0x420, "Struct_1407023c0_p layout");
-}
-namespace {
 struct NiRefObj {
     void (**vtbl)(NiRefObj*);
     volatile long refCount;
@@ -489,14 +449,6 @@ struct TESObjectREFR;
 extern "C" long long BSFadeNode_GetFurnitureMarkerAt(BSFadeNode* obj, unsigned int idx);  // 14026eb30
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(TESObjectREFR* a);  // 1402ffa60
 namespace {
-// Struct_1407233b0_inner: a record only this function uses, as far as it is known; src: SHAPE (used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1407233b0_inner {
-    unsigned char _pad_0[0xB0];
-    unsigned char rotation[0x8];  // B0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407233b0_inner) == 0xB8, "Struct_1407233b0_inner layout");
-}
-namespace {
 // Struct_140724430_formData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140724430_formData {
     unsigned char _pad_0[0x4];
@@ -519,34 +471,10 @@ extern "C" float DAT_14207b160;
 namespace {
 // Struct_140726ee0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of MiddleHighProcessData at the same offsets
-struct Struct_140726ee0_owner {
-    unsigned char _pad_0[0x100];
-    void* commandedActors;  // 100
-    unsigned char _pad_108[0x8];
-    unsigned int count;  // 110  src: GUESS (low)
-    unsigned char _pad_114[0x4];
-};
-static_assert(sizeof(Struct_140726ee0_owner) == 0x118, "Struct_140726ee0_owner layout");
 }
 extern "C" long DAT_1432442a0;
 extern "C" long DAT_1432442a4;
 // sub_1407270f0: returns float at [*(this+8) + 0x2cc], or 0.0f if null.
-namespace {
-// Struct_1407270f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407270f0_p {
-    unsigned char _pad_0[0x2CC];
-    unsigned char scriptRefractPower[0x4];  // 2CC  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MiddleHighProcessData)
-};
-static_assert(sizeof(Struct_1407270f0_p) == 0x2D0, "Struct_1407270f0_p layout");
-}
-namespace {
-// Struct_140727eb0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140727eb0_obj {
-    unsigned char _pad_0[0xEC];
-    unsigned int bleedoutAttacker;  // EC  src: GUESS (low) (field of MiddleHighProcessData)
-};
-static_assert(sizeof(Struct_140727eb0_obj) == 0xF0, "Struct_140727eb0_obj layout");
-}
 namespace {
 
 struct Holder {
@@ -735,7 +663,7 @@ bool AIProcess::CanForceGreet(Actor* candidate /* src: GUESS (medium) */) {
                 if ((!linked || *(unsigned char*)((char*)Actor_GetCurrentPackage_a15c0(g_pPlayer) + 0x24) != 6) &&
                     (!shapeBits || shapeBits == 3) &&
                     Actor_IsPointDeepUnderWater(g_pPlayer, g_pPlayer->data.location.z, g_pPlayer->parentCell) < 0.875f &&
-                    ((((int)((Struct_1406f6560_owner_unk10*)this->high)->unk2D8 + 1) & (int)0xfffffff7) == 0)) {
+                    ((((int)(*(short*)&this->high->animAction) + 1) & (int)0xfffffff7) == 0)) {
                     unsigned flags = candidate->actorState1.lifeState;  // src: GUESS (medium)
                     if ((flags & 0x3c000) == 0 || (flags & 0x3c000) == 0xc000 || (flags & 0x3c000) == 0x1c000)
                         return true;
@@ -792,9 +720,9 @@ float AIProcess::GetDialogueDistanceOrZero() {
 // sub_1406fd960: returns float at [*(rcx + 0x10) + 0x3AC] or 0.0f if null.
 float AIProcess::ActorProcessData_GetFloat3AC() {
     SKD_FN(1406fd960);
-    const Struct_1406fd960_p* p = (Struct_1406fd960_p*)this->high;
+    const HighProcessData* p = this->high;
     if (p)
-        return *(const float*)&p->sceneHeadTrackTimer;
+        return *&p->sceneHeadTrackTimer;
     return 0.0f;
 }
 
@@ -837,11 +765,11 @@ HighProcessData* AIProcess::SetHighSlotIfUnset(int slotIndex /* src: GUESS (high
     HighProcessData* p = this->high;
     if (p) {
         if (slotIndex == 0) {
-            if ((int16_t)*(short*)&p->replacedItemTypes == -1)
+            if (*(short*)&p->replacedItemTypes == -1)
                 *(short*)&p->replacedItemTypes = newIndex;
         } else if (slotIndex == 1) {
-            if ((int16_t)(((Struct_1406ffeb0_p_2*)p)->secondReplacedItemType) == -1)
-                (((Struct_1406ffeb0_p_2*)p)->secondReplacedItemType) = newIndex;
+            if (p->replacedItemTypes[1] == -1)
+                (p->replacedItemTypes[1]) = newIndex;
         }
     }
     return p;
@@ -927,9 +855,9 @@ void* AIProcess::GetAttackData() {
 uint32_t AIProcess::GetPlayerActionReactionType() {
     SKD_FN(140700e70);
     const void* procSelf = this;
-    const Struct_140700e70_p* p = (Struct_140700e70_p*)*(const char**)&((AIProcess*)procSelf)->high;
+    const HighProcessData* p = ((AIProcess*)procSelf)->high;
     if (p)
-        return *(const uint32_t*)&p->playerActionReaction;
+        return *&p->playerActionReaction;
     return 0;
 }
 
@@ -962,7 +890,7 @@ void AIProcess::RefreshLockedState(Actor* arg /* src: GUESS (low) */) {
 // sub_1407023c0: returns ptr+0x418 from *(this+0x10), or default DAT_14331c458 if null
 void* AIProcess::GetMovementControllerOrDefault() {
     SKD_FN(1407023c0);
-    Struct_1407023c0_p* p = (Struct_1407023c0_p*)this->high;
+    HighProcessData* p = this->high;
     if (p)
         return &p->animationDelta;
     return NiPoint3_ZERO;
@@ -1075,7 +1003,7 @@ bool AIProcess::ShouldDisableCharController(TESObjectREFR* target /* src: GUESS 
 void* AIProcess::GetMovementRotation() {
     SKD_FN(1407233b0);
     AIProcess* owner /* src: GUESS (low) */ = (AIProcess*)this;
-    Struct_1407233b0_inner* inner = (Struct_1407233b0_inner*)owner->middleHigh;  // src: GUESS (medium)
+    MiddleHighProcessData* inner = owner->middleHigh;  // src: GUESS (medium)
     if (inner)
         return &inner->rotation;
     return NiPoint3_ZERO;
@@ -1125,10 +1053,10 @@ void AIProcess::InvalidateCommandedActorEffect(ReanimateEffect* target /* src: G
     if (obj->middleHigh) {
         // BSRecursiveLock::Lock on the owner's lock word
         ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&CommandedActorDataSpinLock, 0);
-        Struct_140726ee0_owner* owner = (Struct_140726ee0_owner*)obj->middleHigh;  // src: GUESS (medium)
-        unsigned count = owner->count;  // src: GUESS (medium)
+        MiddleHighProcessData* owner = obj->middleHigh;  // src: GUESS (medium)
+        unsigned count = owner->commandedActors.size;  // src: GUESS (medium)
         if (count) {
-            void** begin = (void**)owner->commandedActors;  // src: GUESS (medium)
+            void** begin = (void**)owner->commandedActors.data;  // src: GUESS (medium)
             void** end = begin + 2 * count;  // src: GUESS (medium)
             if (begin != end) {
                 void** slot = begin + 1;  // src: GUESS (medium)
@@ -1159,9 +1087,9 @@ void AIProcess::InvalidateCommandedActorEffect(ReanimateEffect* target /* src: G
 float AIProcess::GetScriptRefractionPower() {
     SKD_FN(1407270f0);
     const void* self = this;
-    const Struct_1407270f0_p* p = (Struct_1407270f0_p*)*reinterpret_cast<const char* const*>(static_cast<const char*>(self) + 0x8);
+    const MiddleHighProcessData* p = (MiddleHighProcessData*)*reinterpret_cast<const char* const*>(static_cast<const char*>(self) + 0x8);
     if (p)
-        return *(const float*)&p->scriptRefractPower;
+        return *&p->scriptRefractPower;
     return 0.0f;
 }
 
@@ -1193,7 +1121,7 @@ float AIProcess::GetMiddleHighUnk2B8() {
 uint32_t* AIProcess::GetBleedoutAttacker(uint32_t* out /* src: GUESS (high) (caller-supplied return buffer) */) {
     SKD_FN(140727eb0);
     Holder* self /* src: GUESS (medium) (holder whose data pointer may be null) */ = (Holder*)this;
-    Struct_140727eb0_obj* obj = (Struct_140727eb0_obj*)self->data;  // src: GUESS (low) (object whose +0xEC holds the value)
+    MiddleHighProcessData* obj = (MiddleHighProcessData*)self->data;  // src: GUESS (low) (object whose +0xEC holds the value)
     if (obj)
         *out = obj->bleedoutAttacker;
     else

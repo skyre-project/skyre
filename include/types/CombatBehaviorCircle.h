@@ -7,6 +7,7 @@
 #include "skd.h"
 #include "types/_nested.h"
 
+struct CombatPath;
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatBehaviorTreeNodeObject;  // classhdr: method type
@@ -18,7 +19,7 @@ struct CombatBehaviorCircle {
     static __declspec(noinline) CombatBehaviorTreeNodeObject* Create(); // sub_1408c58f0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* path;                              // 00  // src: FO4_PDB (confidence: high) CombatBehaviorCircle::spPath (path saved and loaded after the timer, as in FO4)
+    CombatPath* path;                        // 00  // src: FO4_PDB (confidence: high) CombatBehaviorCircle::spPath (path saved and loaded after the timer, as in FO4)  // type src: FO4_PDB
     clib::AITimer checkPathTimer;             // 08  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorCircle::CheckPathTimer (the only timer, saved and loaded before the path)
 };
 static_assert(offsetof(CombatBehaviorCircle, checkPathTimer) == 0x08, "CombatBehaviorCircle layout");

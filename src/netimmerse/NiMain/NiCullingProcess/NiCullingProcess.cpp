@@ -1,6 +1,7 @@
 // NiCullingProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiCullingProcess.h
 #include "types/NiCamera.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include "types/NiCullingProcess.h"
 #include "field_vcall_fixed_strings_ref.h"
@@ -9,15 +10,6 @@
 #include "skd_ints.h"
 #include "types/NiNode.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140f04740_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f04740_p {
-    unsigned char _pad_0[0x10];
-    unsigned char nextPlane[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f04740_p) == 0x18, "Struct_140f04740_p layout");
-}
 
 extern "C" char vtbl_141a4b160[];
 extern "C" float* NiFrustum_ctor_f89f0(float* self, float left, float right, float top, float bottom, float nearZ, float farZ, bool ortho);  // 140ef89f0
@@ -47,19 +39,19 @@ long long* NiCullingProcess::Construct_140f04740(long long owner) {
     this->camera = nullptr;
     NiFrustum_ctor_f89f0((float*)((long long*)this + 4), 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, false);
     s64 n = 6;
-    Struct_140f04740_p* p = (Struct_140f04740_p*)&c->planes;
+    clib::NiFrustumPlanes* p = &c->planes;
     s64 planesLeft = 6;
     do {
         NiPlane_ctor_f7430(p);
-        p = (Struct_140f04740_p*)&p->nextPlane;
+        p = (clib::NiFrustumPlanes*)&p->cullingPlanes[1].normal;
         planesLeft = planesLeft - 1;
     } while (planesLeft != 0);
     (*(int*)&c->planes.activePlanes) = 0x3f;
-    p = (Struct_140f04740_p*)&c->customCullPlanes;
+    p = &c->customCullPlanes;
     (*(int*)&c->planes.basePlaneStates) = 0x3f;
     do {
         NiPlane_ctor_f7430(p);
-        p = (Struct_140f04740_p*)&p->nextPlane;
+        p = (clib::NiFrustumPlanes*)&p->cullingPlanes[1].normal;
         n = n - 1;
     } while (n != 0);
     (*(int*)&c->customCullPlanes.activePlanes) = 0x3f;

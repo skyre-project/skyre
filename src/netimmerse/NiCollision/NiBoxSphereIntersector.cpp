@@ -8,15 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140f439b0_geometry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f439b0_geometry {
-    unsigned char _pad_0[0x14];
-    float sphereRadius;  // 14  src: GUESS (low) (field of NiSphereBV)
-};
-static_assert(sizeof(Struct_140f439b0_geometry) == 0x18, "Struct_140f439b0_geometry layout");
-}
-
-namespace {
 // Struct_140f439b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f439b0_this {
     unsigned char _pad_0[0x58];
@@ -60,7 +51,7 @@ NiBoxSphereIntersector* NiBoxSphereIntersector::Construct(void* target /* src: G
     this->box = (NiBoxBV*)target;  // target bounding box
     this->sphere = (NiSphereBV*)geometry;  // bounding sphere, source of the radius
     // 0x50 = 1 / (geometry->0x14)^2
-    this->invRadiusSqr = kFloat_1_copy10 / (((Struct_140f439b0_geometry*)geometry)->sphereRadius * ((Struct_140f439b0_geometry*)geometry)->sphereRadius);
+    this->invRadiusSqr = kFloat_1_copy10 / ((*(float*)&((NiSphereBV*)geometry)->sphereRadius) * (*(float*)&((NiSphereBV*)geometry)->sphereRadius));
     // 0x7F7FFFFF is FLT_MAX bit pattern, used as "unset" sentinel
     *(int*)&this->parameter = 0x7F7FFFFF;
     ((Struct_140f439b0_this*)this)->unk58 = 0x7F7FFFFF;

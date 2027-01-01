@@ -55,15 +55,6 @@ static_assert(sizeof(Struct_140fb8d60_buffers) == 0xA0, "Struct_140fb8d60_buffer
 }
 
 namespace {
-// Struct_140fb8f20_targetData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fb8f20_targetData_2 {
-    unsigned char _pad_0[0x98];
-    void* rotationSpeeds;  // 98  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb8f20_targetData_2) == 0xA0, "Struct_140fb8f20_targetData_2 layout");
-}
-
-namespace {
 // Struct_140fb8f20_targetData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb8f20_targetData {
     unsigned char _pad_0[0x7C];
@@ -275,7 +266,7 @@ void NiPSysRotationModifier::ApplyLegacyRotationSpeedToTarget(NiStream* kStream 
     if (kStream->nifMaxVersion < 0x14000002u) {
         // target's data block is not in a shown header, so its fields stay as raw offsets
         NiParticlesData* targetData = this->target->particleData;  // src: GUESS (low)
-        uint32_t* list = (uint32_t*)(((Struct_140fb8f20_targetData_2*)targetData)->rotationSpeeds);  // src: GUESS (low) [retyped list -> uint32_t*: GUESS (confidence: low), read off the code]
+        uint32_t* list = (uint32_t*)(((NiPSysData*)targetData)->rotationSpeeds);  // src: GUESS (low) [retyped list -> uint32_t*: GUESS (confidence: low), read off the code]
         if (list) {
             uint16_t i = 0;  // src: GUESS (medium)
             if (i < targetData->active) {

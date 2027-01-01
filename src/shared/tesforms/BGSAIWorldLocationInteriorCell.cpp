@@ -38,13 +38,6 @@ struct Struct_140449260_DAT_14331c458 {
     float z;                        // 08  src: GUESS (medium)
 };
 }
-namespace {
-// Struct_140449260_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140449260_this {
-    unsigned char _pad_0[0x14];
-    float pointY;  // 14  src: GUESS (medium)
-};
-}
 extern "C" void* vtbl_1418c4008[];
 extern "C" char DAT_14331c458[];
 
@@ -98,7 +91,7 @@ BGSAIWorldLocationPointRadius* BGSAIWorldLocationInteriorCell::Construct() {
     (*(const BGSAIWorldLocationPointRadius_vtbl**)(self)) = (const BGSAIWorldLocationPointRadius_vtbl*)vtbl_1418c4008;
     self->point.z = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->x;
     // +0x14 is padding and +0x18 holds a pointer slot in the header, so these stay as raw offsets
-    ((Struct_140449260_this*)self)->pointY = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->y;
+    (*(float*)&self->unk14) = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->y;
     *(float*)&self->parentCell = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->z;
     return self;
 }

@@ -12,15 +12,6 @@
 struct BSResourceNiBinaryStream;
 struct MemoryManager;
 
-namespace {
-// Struct_1407c7370_mem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407c7370_mem {
-    unsigned char _pad_0[0x10];
-    unsigned char responseMap[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407c7370_mem) == 0x18, "Struct_1407c7370_mem layout");
-}
-
 typedef uint32_t u32;
 struct ScatterTable;
 struct RefTarget;
@@ -187,7 +178,7 @@ extern "C" uint8_t sub_1407c7370(const void** srcName /* src: GUESS (medium) */,
             if (mem) {
                 mem->_refCount = 0;
                 *reinterpret_cast<void**>(mem) = &vtbl_141937b18;
-                BSTHashMap_ctor(((Struct_1407c7370_mem*)mem)->responseMap, &mapWrap.unk58);
+                BSTHashMap_ctor(&mem->unk10, &mapWrap.unk58);
                 mem->backupResponse = backupResp;
                 if (backupResp)
                     _InterlockedIncrement(&backupResp->refCount);

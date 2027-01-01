@@ -30,15 +30,6 @@ static_assert(sizeof(Struct_140f7fc80_rtti) == 0x10, "Struct_140f7fc80_rtti layo
 struct Opaque_140f7f3e0_result;
 
 namespace {
-// Struct_140f7fa80_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f7fa80_found {
-    unsigned char _pad_0[0x50];
-    unsigned long long lookAt;  // 50  src: GUESS (low) (field of NiLookAtController)
-};
-static_assert(sizeof(Struct_140f7fa80_found) == 0x58, "Struct_140f7fa80_found layout");
-}
-
-namespace {
 // Struct_140f7fa80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7fa80_node {
     unsigned long long key;           // 00  src: GUESS (medium)
@@ -331,7 +322,7 @@ void NiLookAtController::Update(void* updateData /* src: GUESS (high) */) {
 long long NiLookAtController::ProcessClone(NiCloningProcess* map /* src: GUESS (low) */) {
     SKD_FN(140f7fa80);
     NiCloningProcess* hashMap = map;  // src: GUESS (low)
-    Struct_140f7fa80_found* found = 0;  // src: GUESS (medium)
+    NiLookAtController* found = 0;  // src: GUESS (medium)
     unsigned long long value;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     Struct_140f7fa80_node* node;  // src: GUESS (medium)
@@ -350,7 +341,7 @@ long long NiLookAtController::ProcessClone(NiCloningProcess* map /* src: GUESS (
                 if ((unsigned long long*)node == (unsigned long long*)hashMap->cloneMap.sentinel)
                     goto LABEL_7;
             }
-            found = (Struct_140f7fa80_found*)node->clone;
+            found = (NiLookAtController*)node->clone;
         }
     }
 LABEL_7: {
@@ -371,7 +362,7 @@ LABEL_7: {
         LABEL_12:
             value = (unsigned long long)this->lookAt;
         }
-        found->lookAt = value;
+        found->lookAt = (NiAVObject *)value;
     }
     return value;
 }

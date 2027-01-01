@@ -1,5 +1,6 @@
 // name: bhkRigidBody::CollectBodiesAndNodes  // src: GUESS (confidence: low) (attaches a new node via SetBody, appends refObj to bodies array, gathers matching children's nodes i)
 #include "types/bhkRefObject.h"
+#include "types/hkReferencedObject.h"
 #include "types/bhkBlendCollisionObject.h"
 #include "types/NiNode.h"
 #include "types/bhkNiCollisionObject.h"
@@ -19,9 +20,6 @@ struct Struct_14107b450_typeInfo {
 };
 static_assert(sizeof(Struct_14107b450_typeInfo) == 0x10, "Struct_14107b450_typeInfo layout");
 }
-
-// Opaque_14107b450_childNode: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14107b450_childNode;
 
 struct ArrData {
     void** data;
@@ -87,7 +85,7 @@ extern "C" void sub_14107b450(char* ctx /* src: GUESS (low) */, bhkRigidBody* ri
                 if (matched)
                     matchedChild = child;
                 if (matchedChild) {
-                    Opaque_14107b450_childNode* childNode = (Opaque_14107b450_childNode*)*(char**)&((bhkRefObject*)matchedChild)->referencedObject;  // src: GUESS (medium)
+                    hkReferencedObject* childNode = ((bhkRefObject*)matchedChild)->referencedObject;  // src: GUESS (medium)
                     int nodeCount = outNodes->count;  // src: GUESS (medium)
                     if (nodeCount == (int)(outNodes->cap & 0x3fffffffu)) {
                         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, outNodes, 8);

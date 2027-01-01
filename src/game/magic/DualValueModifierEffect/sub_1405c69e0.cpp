@@ -22,14 +22,6 @@ struct ActiveEffect;
 struct EffectSetting;
 struct MemoryManager;
 
-namespace {
-// Struct_1405c69e0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405c69e0_src {
-    unsigned char _pad_0[0xE0];
-    int secondActorValue;  // E0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c69e0_src) == 0xE4, "Struct_1405c69e0_src layout");
-}
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090
 
 namespace {
@@ -54,7 +46,7 @@ extern "C" DualValueModifierEffect* sub_1405c69e0(Actor* self /* src: GUESS (low
         (*(void**)effect) = DualValueModifierEffect_vftable;
         EffectSetting* src = ActiveEffect_QEffectSetting(effect);  // src: GUESS (low) lookup of the associated actor value owner
         float v;  // src: GUESS (medium) secondary AV weight
-        if (((Struct_1405c69e0_src*)src)->secondActorValue == -1)
+        if (src->data.secondaryAV == -1)
             v = 0.0f;
         else
             v = src->data.secondAVWeight;

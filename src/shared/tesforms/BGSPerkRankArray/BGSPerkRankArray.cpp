@@ -78,16 +78,6 @@ struct Struct_1401db1d0_dstBase {
 static_assert(sizeof(Struct_1401db1d0_dstBase) == 0x10, "Struct_1401db1d0_dstBase layout");
 }
 
-namespace {
-// Struct_1401db120_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401db120_src {
-    unsigned char _pad_0[0x8];
-    long long perks;                    // 08  src: GUESS (low) (field of BGSPerkRankArray)
-    unsigned int count;                 // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401db120_src) == 0x18, "Struct_1401db120_src layout");
-}
 extern "C" void BGSPerkRankArray_ClearPerks(BGSPerkRankArray* self, unsigned int flag);  // 1401db450
 extern "C" char DAT_1417f8498[];
 extern "C" char DAT_1417df548[];
@@ -139,17 +129,17 @@ BGSPerkRankArray* BGSPerkRankArray::CopyComponent_1401db120(BaseFormComponent* r
     ((void (*)(BGSPerkRankArray* a1, bool b))BGSPerkRankArray_ClearPerks)(this, 1);
     __int64 offset = 0;  // src: GUESS (medium) byte offset into the record buffers
     __int64 castResult = (__int64)RTDynamicCast_a97da(rhsBytes, 0, desc_1420db9a8, desc_1420dfde0, 0);  // src: GUESS (medium) dynamic-cast result
-    Struct_1401db120_src* src = (Struct_1401db120_src*)castResult;  // src: GUESS (medium) source record array
+    BGSPerkRankArray* src = (BGSPerkRankArray*)castResult;  // src: GUESS (medium) source record array
     if (src) {
         if (src->perks) {
-            unsigned int count = src->count;  // src: GUESS (medium) record count
+            unsigned int count = src->perkCount;  // src: GUESS (medium) record count
             if (count) {
                 this->AllocatePerkRankArray(count);
                 size_t remaining = count;  // src: GUESS (medium) loop counter
                 do {
                     offset += 0x10;
-                    *(__int64*)&((Struct_1401db120_perks*)((char*)this->perks + offset))[-1].unk00 = *(__int64*)&((Struct_1401db120_offset*)((char*)offset + src->perks))[-1].unk00;
-                    castResult = ((Struct_1401db120_offset*)((char*)offset + src->perks))[-1].unk08;
+                    *(__int64*)&((Struct_1401db120_perks*)((char*)this->perks + offset))[-1].unk00 = *(__int64*)&((Struct_1401db120_offset*)((char*)offset + (long long)src->perks))[-1].unk00;
+                    castResult = ((Struct_1401db120_offset*)((char*)offset + (long long)src->perks))[-1].unk08;
                     ((Struct_1401db120_perks*)((char*)this->perks + offset))[-1].unk08 = castResult;
                     --remaining;
                 } while (remaining);

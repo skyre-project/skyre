@@ -2,16 +2,9 @@
 // sub_14092bd10: looks up entry in singleton table DAT_14219d180 and invokes sub_140cd48e0 / sub_140cd4a70
 #include "singletons.h"
 #include "types/TESForm.h"
+#include "types/BGSDefaultObjectManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14092bd10_table_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14092bd10_table_h {
-    unsigned char _pad_0[0x20];
-    unsigned char objects[0x8];  // 20  src: GUESS (low) (field of BGSDefaultObjectManager)
-};
-}
 
 namespace {
 // Struct_14092bd10_table: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -61,7 +54,7 @@ extern "C" void sub_14092bd10(int index /* src: GUESS (medium) */, unsigned shor
     int64_t slot = index;  // src: GUESS (medium)
     TESForm* table = (TESForm*)QInstance<BGSDefaultObjectManager>();  // src: GUESS (medium) singleton table
     if (((Struct_14092bd10_table*)((char*)table + slot))->isInitialized != 0) {
-        Struct_14092bd10_entry* entry = (Struct_14092bd10_entry*)((char**)((Struct_14092bd10_table_h*)table)->objects)[slot];  // src: GUESS (medium)
+        Struct_14092bd10_entry* entry = (Struct_14092bd10_entry*)((char**)((BGSDefaultObjectManager*)table)->objects)[slot];  // src: GUESS (medium)
         if (entry) {
             Opaque_14092bd10_buf* buf;  // src: GUESS (low) output buffer
             InitPointerHolder(&buf, &entry->soundCategory);

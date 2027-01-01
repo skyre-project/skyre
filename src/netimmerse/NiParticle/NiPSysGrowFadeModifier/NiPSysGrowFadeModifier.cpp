@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
+#include "types/NiPSysData.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysGrowFadeModifier.h"
 #include "types/NiStream.h"
@@ -17,19 +18,6 @@
 #include "types/NiCloningProcess.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
-
-namespace {
-// Struct_140fb19b0_particleData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fb19b0_particleData {
-    unsigned char _pad_0[0x48];
-    char* sizes;  // 48  src: GUESS (medium)
-    unsigned char _pad_50[0x2C];
-    unsigned short activeCount;  // 7C  src: GUESS (medium)
-    unsigned char _pad_7E[0x12];
-    char* particleInfo;  // 90  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb19b0_particleData) == 0x98, "Struct_140fb19b0_particleData layout");
-}
 
 namespace {
 // Struct_140fb19b0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -174,10 +162,10 @@ char NiPSysGrowFadeModifier::Update(char* unused /* src: GUESS (low) */, char* p
     unsigned short recIdx = 0;  // src: GUESS (high)
     float invBase = 1.0f - this->baseScale;  // src: GUESS (medium)
     // record layout: +0x0C age, +0x10 end time, +0x18 generation
-    while (recIdx < ((Struct_140fb19b0_particleData*)particleData)->activeCount) {
+    while (recIdx < ((NiPSysData*)particleData)->active) {
         size_t recIdx64 = recIdx;  // src: GUESS (medium)
         float growScale = 1.0f;  // src: GUESS (medium)
-        Struct_140fb19b0_rec* rec = (Struct_140fb19b0_rec*)(((Struct_140fb19b0_particleData*)particleData)->particleInfo + (recIdx64 << 5));  // src: GUESS (medium)
+        Struct_140fb19b0_rec* rec = (Struct_140fb19b0_rec*)((char *)((NiPSysData*)particleData)->particleInfo + (recIdx64 << 5));  // src: GUESS (medium)
         unsigned short gen = rec->gen;  // src: GUESS (medium)
         if (gen == this->growGeneration) {
             float age = rec->age;  // src: GUESS (medium)
@@ -195,7 +183,7 @@ char NiPSysGrowFadeModifier::Update(char* unused /* src: GUESS (low) */, char* p
         float scale = (fadeScale < growScale) ? fadeScale : growScale;  // src: GUESS (medium)
         float r = scale * invBase + this->baseScale;  // src: GUESS (medium)
         float clamped = (r > 0.0001f) ? r : 0.0001f;  // src: GUESS (medium)
-        *(float*)(((Struct_140fb19b0_particleData*)particleData)->sizes + 4 * recIdx64) = clamped;
+        *(float*)((char *)((NiPSysData*)particleData)->sizes + 4 * recIdx64) = clamped;
         recIdx++;
     }
     return 1;

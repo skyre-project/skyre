@@ -2,21 +2,13 @@
 // Layout: types/BSPathingSearchRayCast.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSPathingSearchRayCast.cpp.
 #include "types/bhkWorld.h"
+#include "types/hkpClosestRayHitCollector.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_141240710.h"
 #include "types/BSPathingSearchRayCast.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141240a20_res_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141240a20_res_2 {
-    unsigned char _pad_0[0x24];
-    unsigned char shapeKeys[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141240a20_res_2) == 0x28, "Struct_141240a20_res_2 layout");
-}
 
 namespace {
 // Struct_141240a20_req: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -120,7 +112,7 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
     Struct_141240a20_res* res = (Struct_141240a20_res*)*(char**)&this->hitCollector;  // src: GUESS (medium)
     res->unk60 = 0;
     res->hitFraction = 0x3F800000;
-    *(uint64_t*)((Struct_141240a20_res_2*)res)->shapeKeys = ~0ULL;
+    *(uint64_t*)&((hkpClosestRayHitCollector*)res)->rayHit.extraInfo = ~0ULL;
     res->unk50 = 0;
     res->unk30 = 0xFFFFFFFF;
     res->earlyOutFraction = 0x3F800000;
@@ -162,7 +154,7 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
     res = (Struct_141240a20_res*)*(char**)&this->hitCollector;
     res->unk60 = 0;
     res->hitFraction = 0x3F800000;
-    *(uint64_t*)((Struct_141240a20_res_2*)res)->shapeKeys = ~0ULL;
+    *(uint64_t*)&((hkpClosestRayHitCollector*)res)->rayHit.extraInfo = ~0ULL;
     res->unk50 = 0;
     res->unk30 = 0xFFFFFFFF;
     res->earlyOutFraction = 0x3F800000;

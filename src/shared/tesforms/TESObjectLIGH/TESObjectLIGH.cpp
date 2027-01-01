@@ -303,14 +303,6 @@ extern "C" __int64 TESValueForm_SaveGame(__int64 self, __int64 a2);  // 1401f366
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 namespace {
-// Struct_140273a80_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140273a80_self_2 {
-    unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
-};
-static_assert(sizeof(Struct_140273a80_self_2) == 0xF8, "Struct_140273a80_self_2 layout");
-}
-namespace {
 // Struct_140273a80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESObjectLIGH at the same offsets
 struct Struct_140273a80_self {
@@ -357,34 +349,6 @@ namespace {
 __forceinline bool HasFlagBit1(void* a1) {
     return (unsigned char)(*(unsigned*)((char*)a1 + 0xEC) >> 1) & 1;
 }
-}
-namespace {
-// Struct_140275340_leaf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140275340_leaf {
-    unsigned char _pad_0[0xE4];
-    float centerX;                        // E4  src: GUESS (medium)
-    float centerY;                        // E8  src: GUESS (medium)
-    float centerZ;                        // EC  src: GUESS (medium)
-    float radius;                        // F0  src: GUESS (medium)
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_140275340_leaf) == 0xF8, "Struct_140275340_leaf layout");
-}
-namespace {
-// Struct_140275340_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140275340_obj {
-    unsigned char _pad_0[0xE4];
-    float centerX;                        // E4  src: GUESS (medium)
-    float centerY;                        // E8  src: GUESS (medium)
-    float centerZ;                        // EC  src: GUESS (medium)
-    float radius;                        // F0  src: GUESS (medium)
-    unsigned char _pad_F4[0x24];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140275340_obj) == 0x128, "Struct_140275340_obj layout");
 }
 extern "C" char TESObjectLIGH_GetLightDistance(NiAVObject* node /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, float* bestDist /* src: GUESS (medium) */);  // 140275340
 
@@ -907,7 +871,7 @@ TESObjectLIGH* TESObjectLIGH::DeletingDtor(unsigned int flags /* src: GUESS (hig
     TESTexture_dtor_f2a20((void**)this + 0xF);
     BGSModelMaterialSwap_dtor((void**)this + 8);
     *(void**)&static_cast<TESFullName&>(*this) = TESFullName_vftable;
-    BSFixedString_Release((clib::BSFixedString*)&((TESObjectLIGH*)((void**)this))->fullName.data);
+    BSFixedString_Release((clib::BSFixedString*)&this->fullName.data);
     *(void**)&static_cast<TESFullName&>(*this) = BaseFormComponent_vftable;
     TESBoundObject_dtor_79110((void**)this);
     if ((flags & 1) != 0)
@@ -929,7 +893,7 @@ uint64_t TESObjectLIGH::InitializeData_140273a80() {
     _ReadWriteBarrier();
     *(uint32_t*)&self->unkF8 = 0x3A83126Fu;
     self->fade = 0x3F800000u;
-    ((Struct_140273a80_self_2*)self)->unkF4 = 0x42B40000u;
+    ((TESObjectLIGH*)self)->data_E0.fov = 90.0f;
     self->lensFlare = 0;
     return 0;
 }
@@ -983,32 +947,32 @@ char TESObjectLIGH::GetLightDistance(NiAVObject* node /* src: FO4_PDB */ /* src:
     char hit = 0;  // src: GUESS (medium) accumulates child hits
     if (!node)
         return 0;
-    Struct_140275340_obj* obj = (Struct_140275340_obj*)node->AsNode();  // src: GUESS (medium) inner object from vtable slot 3
+    NiNode* obj = node->AsNode();  // src: GUESS (medium) inner object from vtable slot 3
     if (obj) {
-        float dz = rLightPoint[2] - obj->centerZ;  // src: GUESS (low) offset delta
-        float dy = rLightPoint[1] - obj->centerY;  // src: GUESS (low) offset delta
-        float dx = *rLightPoint - obj->centerX;  // src: GUESS (low) offset delta
+        float dz = rLightPoint[2] - obj->worldBound.center.z;  // src: GUESS (low) offset delta
+        float dy = rLightPoint[1] - obj->worldBound.center.y;  // src: GUESS (low) offset delta
+        float dx = *rLightPoint - obj->worldBound.center.x;  // src: GUESS (low) offset delta
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)))  // src: GUESS (low)
-                     - obj->radius;  // src: GUESS (medium) distance minus bounding radius
+                     - obj->worldBound.radius;  // src: GUESS (medium) distance minus bounding radius
         if (dist <= *rfRadius) {
-            int remaining = obj->childCount;  // src: GUESS (medium) child count
-            if (obj->childCount) {
-                size_t byteOffset = 8 * (size_t)obj->childCount;  // src: GUESS (low) byte offset into child array
+            int remaining = obj->children.freeIdx;  // src: GUESS (medium) child count
+            if (obj->children.freeIdx) {
+                size_t byteOffset = 8 * (size_t)obj->children.freeIdx;  // src: GUESS (low) byte offset into child array
                 do {
                     byteOffset -= 8;
-                    hit |= TESObjectLIGH_GetLightDistance((NiAVObject*)(*(void**)(byteOffset + (char*)obj->children)), rLightPoint, rfRadius);  // src: GUESS (low) recurse into child slot
+                    hit |= TESObjectLIGH_GetLightDistance((NiAVObject*)(*(void**)(byteOffset + (char*)obj->children.data)), rLightPoint, rfRadius);  // src: GUESS (low) recurse into child slot
                     --remaining;
                 } while (remaining);
             }
         }
     } else {
-        Struct_140275340_leaf* leaf = (Struct_140275340_leaf*)node->AsGeometry();  // src: GUESS (medium) leaf object from vtable slot 7
+        BSGeometry* leaf = node->AsGeometry();  // src: GUESS (medium) leaf object from vtable slot 7
         if (leaf) {
-            float dy = rLightPoint[1] - leaf->centerY;  // src: GUESS (low) offset delta
-            float dx = *rLightPoint - leaf->centerX;  // src: GUESS (low) offset delta
-            float dz = rLightPoint[2] - leaf->centerZ;  // src: GUESS (low) offset delta
+            float dy = rLightPoint[1] - leaf->worldBound.center.y;  // src: GUESS (low) offset delta
+            float dx = *rLightPoint - leaf->worldBound.center.x;  // src: GUESS (low) offset delta
+            float dz = rLightPoint[2] - leaf->worldBound.center.z;  // src: GUESS (low) offset delta
             float leafDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)))  // src: GUESS (low)
-                             - leaf->radius;  // src: GUESS (medium) distance minus bounding radius
+                             - leaf->worldBound.radius;  // src: GUESS (medium) distance minus bounding radius
             if (leafDist < *rfRadius) {
                 *rfRadius = leafDist;
                 return 1;

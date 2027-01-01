@@ -2,6 +2,7 @@
 // Layout: types/CombatCoverSearchResult.h
 #include "static_name_hash.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/CombatCoverLocation.h"
 #include "types/CombatObject.h"
 #include "types/NiRefObject.h"
 #include "types/CombatCoverSearchResult.h"
@@ -28,25 +29,6 @@ struct Struct_140814640_owner {
     long long unk68;  // 68
 };
 static_assert(sizeof(Struct_140814640_owner) == 0x70, "Struct_140814640_owner layout");
-}
-
-namespace {
-// Struct_140816150_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140816150_owner {
-    unsigned char _pad_0[0x68];
-    unsigned long long coverSearchResult;  // 68  src: GUESS (low) (field of CombatCoverSearch)
-};
-static_assert(sizeof(Struct_140816150_owner) == 0x70, "Struct_140816150_owner layout");
-}
-
-namespace {
-// Struct_140814850_oldRef18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140814850_oldRef18 {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140814850_oldRef18) == 0xC, "Struct_140814850_oldRef18 layout");
 }
 
 // Opaque_140814810_stream: an object the code only passes on; src: SHAPE (class not known)
@@ -128,14 +110,14 @@ __int64 CombatCoverSearchResult::Load(BGSLoadGameBuffer* stream /* src: FO4_PDB 
             ((NiRefObject*)oldRef)->DeleteThis();
     }
     CombatProjectileAimController* newRef18 = ReadTaggedObject_55090(stream);  // src: GUESS (medium) -- acquired ref for slot +0x18 [retyped newRef18 -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
-    volatile Struct_140814850_oldRef18* oldRef18 = (Struct_140814850_oldRef18*)this->coverLocation;  // src: GUESS (medium) -- previous ref in slot +0x18
+    volatile CombatCoverLocation* oldRef18 = (CombatCoverLocation*)this->coverLocation;  // src: GUESS (medium) -- previous ref in slot +0x18
     if ((__int64)oldRef18 != (__int64)newRef18) {
         if (newRef18)
             _InterlockedIncrement((volatile long*)&newRef18->_refCount);
         this->coverLocation = newRef18;
         if (oldRef18) {
             // Release the old ref; return the destructor result when this was the last one.
-            if (_InterlockedExchangeAdd((volatile long*)&oldRef18->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldRef18->_refCount, -1) == 1)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldRef18)->DeleteThis)((void*)oldRef18);
         }
     }
@@ -148,7 +130,7 @@ CombatCoverSearchResult* CombatCoverSearchResult::DeletingDtor(unsigned int flag
     SKD_FN(140816150);
     Struct_140816150_guardState* guardState;  // src: GUESS (medium)
     *((void**)this) = CombatCoverSearchResult_vftable;
-    Struct_140816150_owner* owner = (Struct_140816150_owner*)this->coverSearch;  // src: GUESS (medium)
+    CombatCoverSearch* owner = (CombatCoverSearch*)this->coverSearch;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor((void**)&guardState, (volatile unsigned long*)((Struct_140814640_owner_2*)owner)->lock);
     owner->coverSearchResult = 0;
     Struct_140816150_guardState* guardRecord = guardState;  // src: GUESS (medium)

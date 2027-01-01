@@ -18,14 +18,6 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" char vtbl_141a49908[];
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-namespace {
-// Struct_140ef70a0_pDest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ef70a0_pDest {
-    unsigned char _pad_0[0x18];
-    char* value;  // 18  src: GUESS (low) (field of NiStringExtraData)
-};
-static_assert(sizeof(Struct_140ef70a0_pDest) == 0x20, "Struct_140ef70a0_pDest layout");
-}
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331d770[];
 extern "C" char DAT_14331d7a0[];
@@ -122,7 +114,7 @@ char** NiStringExtraData::CopyMembers_140ef70a0(NiExtraData* pDest /* name src: 
     SKD_FN(140ef70a0);  // this: GUESS (confidence: medium) (read off the code: this -> NiStringExtraData)
     NiExtraData_CopyMembers(this, pDest, kCloning);
     // +0x18 sub-objects are swapped: dst's goes first, as in the original call order
-    return (char**)BSFixedString_assign_b11e0(&((Struct_140ef70a0_pDest*)pDest)->value, &this->value);
+    return (char**)BSFixedString_assign_b11e0(&((NiStringExtraData*)pDest)->value, &this->value);
 }
 
 // sub_1400e51e0  name: NiStringExtraData::InitRTTI  // src: GUESS (confidence: medium) (static initializer builds the NiRTTI for "NiStringExtraData" via NiRTTI::NiRTTI with parent RTTI)

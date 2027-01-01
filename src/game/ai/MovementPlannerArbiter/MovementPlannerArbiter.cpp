@@ -3,6 +3,7 @@
 #include "static_fixed_name.h"
 #include "array_element.h"
 #include "types/MovementAgent.h"
+#include "types/MovementManager.h"
 #include "types/IMovementPlannerSetArbitration.h"
 #include "types/IMovementPlannerAgent.h"
 #include "polymorphic_object.h"
@@ -55,17 +56,6 @@ struct Struct_1412250c0_unk08_el {
     unsigned char unk00[0x1C];  // 00
 };
 static_assert(sizeof(Struct_1412250c0_unk08_el) == 0x1C, "Struct_1412250c0_unk08_el layout");
-}
-
-namespace {
-// Struct_141224ac0_DAT_143350a00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141224ac0_DAT_143350a00 {
-    void* vectorAdd;  // 00  src: GUESS (low) (field of MovementManager)
-    unsigned char _pad_8[0x8];
-    void* vectorMaxWeight;                        // 10  src: GUESS (low) (field of MovementManager)
-    void* parametersMaxWeight;                        // 18  src: GUESS (low) (field of MovementManager)
-};
-static_assert(sizeof(Struct_141224ac0_DAT_143350a00) == 0x20, "Struct_141224ac0_DAT_143350a00 layout");
 }
 
 namespace {
@@ -297,9 +287,9 @@ void MovementPlannerArbiter::InitArbitration() {
 
     // Subobject at +0x18 (IMovementPlannerSetArbitration), used as the vtable receiver.
     IMovementPlannerSetArbitration* setArbitration = &static_cast<IMovementPlannerSetArbitration&>(*this);  // src: GUESS (low) [retyped setArbitration -> IMovementPlannerSetArbitration: GUESS (confidence: medium), read off the code]
-    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetTranslationArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->vectorAdd));
-    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetAngleArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->vectorMaxWeight));
-    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetMovementParametersArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->parametersMaxWeight));
+    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetTranslationArbitration)(setArbitration, Ptr(*(RcObj**)&((MovementManager*)MovementManager_pInstance)->vectorAdd));
+    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetAngleArbitration)(setArbitration, Ptr(*(RcObj**)&((MovementManager*)MovementManager_pInstance)->vectorMaxWeight));
+    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetMovementParametersArbitration)(setArbitration, Ptr(*(RcObj**)&((MovementManager*)MovementManager_pInstance)->parametersMaxWeight));
 }
 
 // sub_141224bf0  name: MovementPlannerArbiter::RegisterWithController  // src: FO4_PDB (MovementPlannerArbiter::RegisterWithController, Diaphora partial match (Local affinity, ratio 0.858), agrees with candidate rank 1)

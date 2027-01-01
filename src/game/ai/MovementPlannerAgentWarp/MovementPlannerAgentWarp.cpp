@@ -370,11 +370,11 @@ MovementPlannerAgentWarp* MovementPlannerAgentWarp::Construct_1407a8fe0() {
     *(int*)&this->warpTimer = 0;  // float field zeroed as raw bits
     this->actor = nullptr;
     char* backwardQueue = AllocRC();  // src: GUESS (medium)
-    this->backwardPathQueue = backwardQueue;
+    this->backwardPathQueue = (BSActorPathingMessageQueue*)backwardQueue;
     if (backwardQueue)
         _InterlockedIncrement((volatile long*)backwardQueue);
     char* rcA0 = AllocRC();  // src: GUESS (medium)
-    this->forwardPathQueue = rcA0;
+    this->forwardPathQueue = (BSActorPathingMessageQueue*)rcA0;
     if (rcA0)
         _InterlockedIncrement((volatile long*)rcA0);
     this->registerInterface = nullptr;
@@ -730,7 +730,7 @@ __forceinline void AssignRequest(BSPathingRequest*& pointer, BSPathingRequest* r
     if (old == request)
         return;
     if (request)
-        _InterlockedIncrement((volatile long*)&((BSPathingRequest*)request)->_refCount);
+        _InterlockedIncrement((volatile long*)&request->_refCount);
     pointer = request;
     relObj_1407a9f20((char*)old);
 }
@@ -842,7 +842,7 @@ bool MovementPlannerAgentWarp::BuildBackwardRequest(char** requestOut /* src: GU
 
     NearActors actors;
     Avoid(request, actors, here);
-    ((BSPathingRequest*)request)->searchParameters.flags |= 1;
+    request->searchParameters.flags |= 1;
     SetFlag(request, kUnk10, sub_140673b20((char*)this->actor) != 0);
     SetFlag(request, kUnk20, Actor_DoesSwim((char*)this->actor) != 0);
     request->actorAttributes.radius = MovementSize(this->actor, (void* ActorState_vtbl::*)&ActorState_vtbl::DoGetMovementRadius);

@@ -1,6 +1,7 @@
 // CombatBehaviorRepeat: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorRepeat.h
 #include "types/CombatBehaviorRepeat.h"
+#include "types/CombatBehaviorThread.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "types/CombatBehaviorTreeNodeObject.h"
@@ -16,15 +17,6 @@ struct Struct_140870fc0_tlsBase {
     char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_140870fc0_tlsBase) == 0x6A8, "Struct_140870fc0_tlsBase layout");
-}
-namespace {
-// Struct_140870fc0_combatMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140870fc0_combatMgr {
-    unsigned char _pad_0[0x148];
-    unsigned int status;  // 148  src: GUESS (low) (field of CombatBehaviorThread)
-    unsigned char _pad_14C[0x4];
-};
-static_assert(sizeof(Struct_140870fc0_combatMgr) == 0x150, "Struct_140870fc0_combatMgr layout");
 }
 extern "C" float DAT_14324430c;
 extern "C" uint32_t _tls_index;
@@ -55,7 +47,7 @@ void CombatBehaviorRepeat::Update() {
 
     // Per-thread base; slot +0x6A0 holds the combat manager.
     Struct_140870fc0_tlsBase* tlsBase = (Struct_140870fc0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_140870fc0_combatMgr* combatMgr = (Struct_140870fc0_combatMgr*)tlsBase->currentThread;  // src: GUESS (medium)
+    CombatBehaviorThread* combatMgr = (CombatBehaviorThread*)tlsBase->currentThread;  // src: GUESS (medium)
     if (combatMgr->status == 1) {
         if (((self->flags >> 1) & 1) == 0) {
             CombatBehaviorThread_Ascend(combatMgr);

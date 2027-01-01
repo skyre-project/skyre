@@ -2,6 +2,7 @@
 // Layout: types/Script.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Script.cpp.
 #include "types/TES.h"
+#include "types/UI.h"
 #include "types/MemoryManager.h"
 #include "types/Script.h"
 #include <stddef.h>
@@ -38,14 +39,6 @@ struct Struct_140344770_entry {
 }
 
 namespace {
-// Struct_140344770_quest: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140344770_quest {
-    unsigned char _pad_0[0xD8];
-    float questDelayTime;  // D8  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1403436e0_node: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1403436e0_node {
     unsigned char _pad_0[0x8];
@@ -77,9 +70,6 @@ struct Opaque_140343960_teb;
 
 // Opaque_140344770_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140344770_entry;
-
-// Opaque_140344770_quest: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140344770_quest;
 
 // Opaque_140346560_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140346560_item;
@@ -214,15 +204,6 @@ __forceinline unsigned char TlsFlag600() {
 }
 }
 struct Opaque_140352f10_scriptData;
-namespace {
-// Struct_140352f10_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140352f10_manager {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-    unsigned char _pad_164[0x4];
-};
-static_assert(sizeof(Struct_140352f10_manager) == 0x168, "Struct_140352f10_manager layout");
-}
 extern "C" char* DAT_14219e5c0;
 extern "C" double DAT_141b5be38;
 struct ScriptLocals;
@@ -513,8 +494,8 @@ void Script::InitItem(Script* other) {
             }
         }
         int mask = Script_InitItem_iquestScriptCount & 0xff;
-        Opaque_140344770_quest* quest = (Opaque_140344770_quest*)*(char**)&this->parentQuest;  // src: GUESS (medium)
-        if (quest && ((Struct_140344770_quest*)quest)->questDelayTime > 0.0f) {
+        TESQuest* quest = this->parentQuest;  // src: GUESS (medium)
+        if (quest && quest->data.questDelayTime > 0.0f) {
             this->questScriptDelay = 0.0f;
         } else if ((char)Script_InitItem_iquestScriptCount == 0) {
             this->questScriptDelay = fQuestScriptDelayTime_MAIN;
@@ -722,7 +703,7 @@ bool Script::GameModeFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, voi
     (void)((void*)script);
     (void)((char*)locals);
     (void)result;
-    Struct_140352f10_manager* manager = (Struct_140352f10_manager*)UI_pInstance;  // src: GUESS (medium) global manager object
+    UI* manager = (UI*)UI_pInstance;  // src: GUESS (medium) global manager object
     // count at +0x160; zero or missing manager yields 1.0
     *result = manager && manager->numPausesGame > 0 ? 0.0 : kDouble_1;
     return true;

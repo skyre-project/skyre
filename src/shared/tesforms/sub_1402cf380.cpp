@@ -1,6 +1,7 @@
 // name: ScatterTable_CollectTypedRefs  // src: GUESS (confidence: low) (walks a table's entry array, filters by base form type byte 0x1D, prepends matches into a list)
 // sub_1402cf380: scatter table collector prepending form-type 0x1D objects into a list
 #include "types/TESObjectDOOR.h"
+#include "types/TESObjectREFR.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -17,18 +18,6 @@ struct Struct_1402cf380_baseForm {
     unsigned char unk1A;  // 1A
 };
 static_assert(sizeof(Struct_1402cf380_baseForm) == 0x1B, "Struct_1402cf380_baseForm layout");
-}
-
-namespace {
-// Struct_1402cf380_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402cf380_obj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x14];
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* baseForm;                        // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402cf380_obj) == 0x48, "Struct_1402cf380_obj layout");
 }
 
 // Opaque_1402cf380_ok: an object the code only passes on; src: SHAPE (class not known)
@@ -109,20 +98,20 @@ extern "C" int sub_1402cf380(Table* table /* src: GUESS (medium) */, ListNode***
     }
 
     while (cur != end2) {
-        Struct_1402cf380_obj* obj = (Struct_1402cf380_obj*)cur->val;  // src: GUESS (medium) candidate form reference
+        TESObjectREFR* obj = (TESObjectREFR*)cur->val;  // src: GUESS (medium) candidate form reference
         char* held = (char*)obj;  // src: GUESS (medium) ref-counted copy of obj
         if (obj) {
-            _InterlockedIncrement((volatile long*)&obj->refCount);
+            _InterlockedIncrement((volatile long*)&obj->_refCount);
             held = (char*)obj;
         }
         RefGuard guard{&held};
         ListNode*** ctx = *ctxSlot;  // src: GUESS (low) list context
         if (obj && (obj->formFlags & 0x820) == 0) {
-            char* baseForm = obj->baseForm;  // src: GUESS (medium) base form of obj
+            char* baseForm = (char *)obj->data.objectReference;  // src: GUESS (medium) base form of obj
             if (((TESObjectDOOR*)baseForm)->formType == 0x1D && baseForm != pJailMarker) {
                 auto checkFn = (void* (*)(char*))TESObjectREFR_GetTeleport;
                 Opaque_1402cf380_ok* ok = (Opaque_1402cf380_ok*)checkFn((char*)obj);  // src: GUESS (low) check result
-                obj = (Struct_1402cf380_obj*)held;
+                obj = (TESObjectREFR*)held;
                 if (ok) {
                     ListNode* head = **ctx;  // src: GUESS (medium) list head
                     if (obj) {

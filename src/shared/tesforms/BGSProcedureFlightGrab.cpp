@@ -79,14 +79,6 @@ struct Tmp {
 };
 }
 namespace {
-// Struct_14046d870_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14046d870_owner {
-    unsigned char _pad_0[0xC8];
-    unsigned int lifeState;  // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14046d870_owner) == 0xCC, "Struct_14046d870_owner layout");
-}
-namespace {
 // Struct_14046d870_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046d870_unk20 {
     unsigned char _pad_0[0x8];
@@ -122,14 +114,6 @@ struct Ent {
 };  // src: GUESS (confidence: low) (read off the code: slot2->ptr -> unsigned*)
 }
 struct BGSProcedureFlightGrab;
-namespace {
-// Struct_14046d6e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14046d6e0_unk00 {
-    unsigned char _pad_0[0x34];
-    int processLevel;  // 34  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14046d6e0_unk00) == 0x38, "Struct_14046d6e0_unk00 layout");
-}
 extern "C" void BGSProcedureFlightGrab_ProcessHigh(BGSProcedureFlightGrab* self, void* a2);  // 14046da20
 extern "C" void BGSProcedureFlightGrab_ProcessLow(BGSProcedureFlightGrab* self, void* a2);  // 14046de80
 // Opaque_14046da20_v32: an object the code only passes on; src: SHAPE (class not known)
@@ -423,8 +407,8 @@ long long BGSProcedureFlightGrab::UpdateExecState(BGSProcessContext* args /* src
     if (!entry || ((entry->formFlags >> 11) & 1) ||
         (retVal = (unsigned char)(unsigned char)((TESObjectREFR*)entry)->IsDead(0),
          (unsigned char)retVal)) {
-        Struct_14046d870_owner* owner = (Struct_14046d870_owner*)args->params->processingActor;  // src: GUESS (medium) (owning object)
-        retVal = owner->lifeState & 0x1c0000;
+        Actor* owner = args->params->processingActor;  // src: GUESS (medium) (owning object)
+        retVal = owner->actorState1.lifeState & 0x1c0000;
         if (retVal != 0x180000)
             BGSProcessContext_SetNodeFailed((char*)args);
     }
@@ -441,7 +425,7 @@ long long BGSProcedureFlightGrab::UpdateExecState(BGSProcessContext* args /* src
 // sub_14046d6e0: dispatches on (*context)->field_34 to sub_14046da20 (0..1) or sub_14046de80 (2..3)
 void BGSProcedureFlightGrab::Process_14046d6e0(BGSProcessContext* context /* src: GUESS (medium) */) {
     SKD_FN(14046d6e0);
-    switch (((Struct_14046d6e0_unk00*)context->params)->processLevel) {
+    switch (context->params->processLevel) {
     case 0:
     case 1:
         BGSProcedureFlightGrab_ProcessHigh(this, context);

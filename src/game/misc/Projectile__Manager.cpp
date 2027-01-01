@@ -20,14 +20,6 @@
 #include "types/NiRefObject.h"
 #include "skd_ints.h"
 extern "C" long long Projectile_Manager_Update_f7de0(void* state, void* seconds);
-namespace {
-// Struct_1407f7600_sub8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f7600_sub8 {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407f7600_sub8) == 0x18, "Struct_1407f7600_sub8 layout");
-}
 // Opaque_140ebac00_arg9: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebac00_arg9;
 // Opaque_1407f7600_createdObj: an object the code only passes on; src: SHAPE (class not known)
@@ -74,10 +66,10 @@ Projectile__Manager* Projectile__Manager::Manager() {
     Opaque_1407f7600_createdObj* createdObj;  // src: GUESS (low) result of the first allocation, otherwise unused
     void** taskGroup = 0;  // src: GUESS (medium) result of CreateTaskGroup, swapped into the global
     char* nameStr = 0;  // src: GUESS (medium) BSFixedString built for the task group
-    Struct_1407f7600_sub8* sub8 = (Struct_1407f7600_sub8*)&self->unlimited;  // src: GUESS (low) embedded subobject at +0x08
+    clib::BSTArray<void>* sub8 = &self->unlimited;  // src: GUESS (low) embedded subobject at +0x08
     Projectile_Manager_pInstance = self;
     ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub8);
-    ((char* (*)(void* a))BSTArrayBase_ctor)(&sub8->arraySize);
+    ((char* (*)(void* a))BSTArrayBase_ctor)((unsigned char(*)[8])&sub8->size);
     char* sub20 = (char*)&self->limited;  // src: GUESS (low) embedded subobject at +0x20
     ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub20);
     ((char* (*)(void* a))BSTArrayBase_ctor)(&self->limited.size);

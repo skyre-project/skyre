@@ -2,19 +2,11 @@
 // Updates grid container items from an input array, resizing and re-laying out as needed.
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "types/InfiniteList.h"
 #include "types/SearchResultsPage.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141615970_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141615970_parent {
-    unsigned char _pad_0[0x58];
-    unsigned char items[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141615970_parent) == 0x60, "Struct_141615970_parent layout");
-}
 
 namespace {
 // Struct_141615970_item: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,16 +15,6 @@ struct Struct_141615970_item {
     void* result;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141615970_item) == 0x60, "Struct_141615970_item layout");
-}
-
-namespace {
-// Struct_141615970_g2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141615970_g2 {
-    unsigned char _pad_0[0x58];
-    void* itemsBegin;                        // 58  src: GUESS (medium)
-    void* itemsEnd;                        // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141615970_g2) == 0x68, "Struct_141615970_g2 layout");
 }
 
 namespace {
@@ -202,11 +184,11 @@ extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */
         if (idx < (size_t)(inEnd - inBegin)) {
             do {
                 Opaque_141615970_elemData* elemData = (Opaque_141615970_elemData*)inBegin[idx];
-                Struct_141615970_parent* parent = (Struct_141615970_parent*)*(char**)&pageRoot->resultList;
+                InfiniteList* parent = pageRoot->resultList;
                 char* newElem = (char*)new GridElem(((char*)parent), (void*)elemData);
                 unsigned long long elemVal = (unsigned long long)newElem;
                 (*(void (**)(char*))(*(char**)newElem + 0x70))(newElem);
-                Struct_141615970_vec* vec = (Struct_141615970_vec*)&parent->items;
+                Struct_141615970_vec* vec = (Struct_141615970_vec*)&parent->entriesBegin;
                 char* curEnd = (char*)vec->end;
                 if ((char*)vec->capacityEnd == curEnd) {
                     Vector_InsertReallocate((char**)vec, curEnd, &elemVal);
@@ -263,8 +245,8 @@ extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */
 
     SetBtnFlag((char*)pageRoot->upArrow, false);
 
-    Struct_141615970_g2* finalGrid = (Struct_141615970_g2*)*(char**)&pageRoot->resultList;
-    size_t finalItems = (char**)finalGrid->itemsEnd - (char**)finalGrid->itemsBegin;
+    InfiniteList* finalGrid = pageRoot->resultList;
+    size_t finalItems = (char**)finalGrid->entriesEnd - (char**)finalGrid->entriesBegin;
     size_t rows = (finalItems - 1) >> 2;
     bool moreRows = (float)rows > 3.0f;
 

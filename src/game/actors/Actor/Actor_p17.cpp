@@ -88,14 +88,6 @@ struct Struct_TESNPC_faceNPC {
 }
 
 namespace {
-// Struct_140677c90_item: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140677c90_item {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESBoundObject)
-};
-}
-
-namespace {
 // Struct_1402dfbd0_ownerCell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402dfbd0_ownerCell {
     unsigned char _pad_0[0x40];
@@ -1067,7 +1059,7 @@ void Actor::DropAddOnObjects() {
 
     if (held1 &&
         !ExtraDataList_GetCanNotWear(*(char**)held1->entryData) &&
-        (((Struct_140677c90_item*)held1->item)->formType != 0x1A ||
+        (((TESBoundObject*)held1->item)->formType != 0x1A ||
          ((TESBoundObject*)held1->item)->GetPlayable())) {
         Opaque_140677c90_biped1* biped1 = (Opaque_140677c90_biped1*)this->GetBiped1(0);  // src: GUESS (low)
         NiNode* node1 = AIProcess_GetShieldBone(this->currentProcess, (char**)biped1);  // src: GUESS (low)

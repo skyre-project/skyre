@@ -31,20 +31,6 @@ struct Struct_BGSProcedureTreeBranch_conditions_10_data_el {
 };
 }
 
-namespace {
-// Struct_14048a990_apCopy: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048a990_apCopy {
-    unsigned char _pad_0[0x10];
-    char* childArray;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    unsigned int childCount;                 // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-    unsigned int flags;                 // 28  src: GUESS (low) (field of BGSProcedureTreeBranch)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_14048a990_apCopy) == 0x30, "Struct_14048a990_apCopy layout");
-}
-
 // Opaque_14048a990_created: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14048a990_created;
 
@@ -279,9 +265,9 @@ void** BGSProcedureTreeBranch::Destruct() {
 unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */, char* apOwner /* name src: FO4_PDB */) {
     SKD_FN(14048a990);
     TESCondition_Copy((char**)&this->conditions, (char**)(apCopy + 8), apOwner);
-    this->flags = ((Struct_14048a990_apCopy*)apCopy)->flags;
+    this->flags = ((BGSProcedureTreeBranch*)apCopy)->flags;
 
-    unsigned int count = ((Struct_14048a990_apCopy*)apCopy)->childCount;
+    unsigned int count = ((BGSProcedureTreeBranch*)apCopy)->conditions_10.size;
     clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->conditions_10;
     unsigned int req = arr->size + count;
     unsigned int cur = arr->capacity;
@@ -295,7 +281,7 @@ unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */,
         size_t offset = 0;
         u64 rem = count;
         do {
-            void* srcElem = *(void**)(((Struct_14048a990_apCopy*)apCopy)->childArray + offset);
+            void* srcElem = *(void**)((char *)((BGSProcedureTreeBranch*)apCopy)->conditions_10.data + offset);
             u64* keyObj = (*(unsigned long long* (**)(void*))(*(char**)srcElem + 0x30))(srcElem);
             Opaque_14048a990_created* created = nullptr;
 
@@ -329,7 +315,7 @@ unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */,
             ((void**)((*(char**)&arr->data)))[idx] = created;
 
             void* dstElem = *(void**)((*(char**)&arr->data) + offset);
-            Opaque_14048a990_srcElem2* srcElem2 = (Opaque_14048a990_srcElem2*)*(void**)(((Struct_14048a990_apCopy*)apCopy)->childArray + offset);
+            Opaque_14048a990_srcElem2* srcElem2 = (Opaque_14048a990_srcElem2*)*(void**)((char *)((BGSProcedureTreeBranch*)apCopy)->conditions_10.data + offset);
             (*(void (**)(void*, void*, char*))(*(char**)dstElem + 0x8))(dstElem, srcElem2, apOwner);
 
             offset += 8;

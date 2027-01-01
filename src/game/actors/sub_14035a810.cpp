@@ -16,15 +16,6 @@ struct AIProcess;
 struct TESObjectREFR;
 
 namespace {
-// Struct_14035a810_resolvedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14035a810_resolvedRef {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14035a810_resolvedRef) == 0x1B, "Struct_14035a810_resolvedRef layout");
-}
-
-namespace {
 // Struct_14035a810_scriptRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035a810_scriptRef {
     unsigned char _pad_0[0x24];
@@ -79,7 +70,7 @@ extern "C" char sub_14035a810(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                         char* handleKey = AIProcess_GetTarget(actor->currentProcess, nameBuf);  // src: GUESS (low) (lookup key)
                         long long smartPtr = 0;  // src: GUESS (medium) (out param of sub_14017ed00)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handleKey, &smartPtr);
-                        Struct_14035a810_resolvedRef* resolvedRef = (Struct_14035a810_resolvedRef*)smartPtr;  // src: GUESS (medium) (resolved smart pointer)
+                        TESObjectREFR* resolvedRef = (TESObjectREFR*)smartPtr;  // src: GUESS (medium) (resolved smart pointer)
                         RefRelease refGuard;  // src: GUESS (medium) (scope guard for resolvedRef)
                         refGuard.p = (char*)resolvedRef;
                         if (resolvedRef && resolvedRef->formType == 0x3E)

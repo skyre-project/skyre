@@ -11,26 +11,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140a23590_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a23590_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a23590_oldRef) == 0x10, "Struct_140a23590_oldRef layout");
-}
-
-namespace {
-// Struct_140a23420_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a23420_stream {
-    unsigned char _pad_0[0x10];
-    void* streamBuffer;                        // 10  src: GUESS (low) (field of BSStorage)
-    char useStreamBuffer;                         // 18  src: GUESS (low) (field of BSStorage)
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_140a23420_stream) == 0x20, "Struct_140a23420_stream layout");
-}
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
 extern "C" char SkyrimScript_SaveObjectReferenceHandle(char* s, char* p);  // 1409d1ad0
@@ -53,9 +33,9 @@ char SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::WriteFlagIfMatching
     if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && SkyrimScript_SaveObjectReferenceHandle(stream, (char*)&this->refAHandle[0]) && SkyrimScript_SaveObjectReferenceHandle(stream, (char*)&this->refBHandle[0]) && !Stream_WriteStringWithLength(stream, *(void**)&this->refANode, 0) && !Stream_WriteStringWithLength(stream, *(void**)&this->refBNode, 0) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.x) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.y) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.z) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.x) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.y) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.z)) {
         flag = this->isAdding != 0;
         // Buffered path when the stream has a write buffer; otherwise delegate via vtable.
-        if (((Struct_140a23420_stream*)stream)->useStreamBuffer && ((Struct_140a23420_stream*)stream)->streamBuffer) {
+        if (((BSStorage*)stream)->useStreamBuffer && ((BSStorage*)stream)->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1ull)) {
-                Struct_140a23420* buffer = (Struct_140a23420*)*(char**)&((Struct_140a23420_stream*)stream)->streamBuffer;  // src: GUESS (medium) (context field at +0x10 holds the write buffer)
+                Struct_140a23420* buffer = (Struct_140a23420*)*(char**)&((BSStorage*)stream)->streamBuffer;  // src: GUESS (medium) (context field at +0x10 holds the write buffer)
                 Struct_140a43b40* dst = buffer->writePosition;  // src: GUESS (medium) (write cursor inside the buffer)
                 dst->unk00 = flag;
                 (*(char**)&buffer->writePosition)++;
@@ -133,13 +113,13 @@ join:
     this->isAdding = flagByte != 0;
     {
         SkyrimVM* vm = GameVM_pInstance;  // src: GUESS (medium) global VM singleton
-        Struct_140a23590_oldRef* oldRef = (Struct_140a23590_oldRef*)this->virtualMachine;  // src: GUESS (low)
+        BSScript__IVirtualMachine* oldRef = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (low)
         BSScript__IVirtualMachine* newRef = vm->impl;  // src: GUESS (low) refcounted ref loaded from VM+0x210
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)&newRef->_refCount);
             this->virtualMachine = newRef;
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
     }

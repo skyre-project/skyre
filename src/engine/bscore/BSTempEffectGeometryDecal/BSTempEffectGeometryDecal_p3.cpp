@@ -2,6 +2,8 @@
 // Layout: types/BSTempEffectGeometryDecal.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSTempEffectGeometryDecal.cpp.
 #include "types/NiSkinInstance.h"
+#include "types/BGSTextureSet.h"
+#include "types/BSDismemberSkinInstance.h"
 #include "types/NiRefObject.h"
 #include "types/BSTextureSet.h"
 #include "types/BSGraphicsBufferPairRecord.h"
@@ -53,30 +55,12 @@ struct Struct_1404ab410_dstV {
 }
 
 namespace {
-// Struct_1404ab410_v4: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404ab410_v4 {
-    unsigned char _pad_0[0x90];
-    unsigned long long partitions;  // 90  src: GUESS (low) (field of BSDismemberSkinInstance)
-};
-static_assert(sizeof(Struct_1404ab410_v4) == 0x98, "Struct_1404ab410_v4 layout");
-}
-
-namespace {
 // Struct_1404ab410_pPart: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ab410_pPart {
     unsigned char _pad_0[0xE];
     unsigned char triData[0x2];  // 0E  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ab410_pPart) == 0x10, "Struct_1404ab410_pPart layout");
-}
-
-namespace {
-// Struct_1404ab410_texSet: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ab410_texSet {
-    unsigned char _pad_0[0x30];
-    unsigned char textureSet[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ab410_texSet) == 0x38, "Struct_1404ab410_texSet layout");
 }
 
 namespace {
@@ -258,7 +242,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
     if (!skinInstance)
         return;
 
-    Struct_1404ab410_v4* dismemberInstance = (Struct_1404ab410_v4*)skinBinding;
+    BSDismemberSkinInstance* dismemberInstance = (BSDismemberSkinInstance*)skinBinding;
     if (((char*(__fastcall*)(u64*))(*(const NiSkinInstance_vtbl**)skinBinding)->GetRTTI)((u64*)skinBinding) != BSDismemberSkinInstance_ms_RTTI)  // class: GUESS (confidence: medium) (read, not recorded)
         dismemberInstance = nullptr;
 
@@ -348,7 +332,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
         for (uint32_t i = 0; i < numPartitions; ++i) {
             uint8_t active = 1;
             if (dismemberInstance) {
-                active = *(uint8_t*)(dismemberInstance->partitions + off4);
+                active = *(uint8_t*)((unsigned long long)dismemberInstance->partitions + off4);
             }
             if (active) {
                 anyActive = true;
@@ -571,7 +555,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                 NiObjectNET_SetName(triShape, g_strSkinnedDecal);
 
                 volatile long* texSet = nullptr;
-                BSTextureSet* matSource = (BSTextureSet*)((Struct_1404ab410_texSet*)this->texSet)->textureSet;
+                BSTextureSet* matSource = &static_cast<BSTextureSet&>(*(this->texSet));
                 ((void(__fastcall*)(char*, u64, volatile long**))(*(const BSTextureSet_vtbl**)matSource)->SetTexture)((char*)matSource, 0, &texSet);  // class: GUESS (confidence: medium) (read, not recorded)
 
                 BSEffectShaderProperty* shaderMem = (BSEffectShaderProperty*)MMAlloc(0xa0);
@@ -588,7 +572,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                             ((void(__fastcall*)(volatile long*))(*(const NiRefObject_vtbl**)oldTex)->DeleteThis)(oldTex);  // class: GUESS (confidence: high) (read, not recorded)
                     }
 
-                    BSTextureSet* matSrc2 = (BSTextureSet*)((Struct_1404ab410_texSet*)this->texSet)->textureSet;
+                    BSTextureSet* matSrc2 = &static_cast<BSTextureSet&>(*(this->texSet));
                     const char* rawStr = ((const char*(__fastcall*)(char*, u64))(*(const BSTextureSet_vtbl**)matSrc2)->GetTexturePath)((char*)matSrc2, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                     {
                         FixedStrTemp tmpStr(rawStr);

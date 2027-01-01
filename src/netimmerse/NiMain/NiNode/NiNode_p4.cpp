@@ -10,16 +10,6 @@
 #include "types/TESObjectREFR.h"
 
 namespace {
-// Struct_14024dce0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14024dce0_child {
-    unsigned char _pad_0[0x38];
-    int parentIndex;  // 38  src: GUESS (low) (field of NiAVObject)
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_14024dce0_child) == 0x40, "Struct_14024dce0_child layout");
-}
-
-namespace {
 // Struct_14024dce0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024dce0_slot {
     void* ref;  // 00  src: GUESS (low)
@@ -36,7 +26,7 @@ void NiNode::ReleaseChildren() {
     unsigned short count = this->children.freeIdx;  // src: GUESS (medium)
     if (count) {
         do {
-            Struct_14024dce0_child* child = (Struct_14024dce0_child*)*ARRAY_ELEMENT(char*, this->children.data, idx);  // src: GUESS (medium)
+            NiAVObject* child = (NiAVObject*)*ARRAY_ELEMENT(char*, this->children.data, idx);  // src: GUESS (medium)
             if (child)
                 child->parentIndex = -1;
             ++idx;

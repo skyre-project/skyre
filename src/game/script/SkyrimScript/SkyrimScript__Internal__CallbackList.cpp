@@ -64,15 +64,6 @@ static_assert(sizeof(Struct_1409adfc0_dbg) == 0xC, "Struct_1409adfc0_dbg layout"
 }
 
 namespace {
-// Struct_1409adfc0_dbgRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409adfc0_dbgRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409adfc0_dbgRef) == 0xC, "Struct_1409adfc0_dbgRef layout");
-}
-
-namespace {
 // Struct_1409adbb0_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409adbb0_cursor {
     unsigned char _pad_0[0x8];
@@ -419,12 +410,12 @@ bool SkyrimScript__Internal__CallbackList::Load(char* predicate /* src: GUESS (l
             Struct_1409adfc0_entry* entry = (Struct_1409adfc0_entry*)*it;  // src: GUESS (medium)
             if (!entry)
                 return false;
-            Struct_1409adfc0_dbgRef* dbgRef = 0;  // src: GUESS (medium)
+            BSScript__IVirtualMachine* dbgRef = 0;  // src: GUESS (medium)
             BSScript__IVirtualMachine* dbgRefHeld = 0;  // src: GUESS (medium)
             // Take a temporary reference on the VM's debug interface for this item's check.
             BSScript__IVirtualMachine* dbg = ((SkyrimVM*)GameVM_pInstance)->impl;  // src: GUESS (medium)
             if (dbg) {
-                dbgRef = (Struct_1409adfc0_dbgRef*)dbg;
+                dbgRef = dbg;
                 _InterlockedIncrement((volatile long*)&*(int*)&dbg->_refCount);
                 dbgRefHeld = dbg;
             }
@@ -432,7 +423,7 @@ bool SkyrimScript__Internal__CallbackList::Load(char* predicate /* src: GUESS (l
                            !ChkB0(ctx, entry->refCount) &&
                            !ChkB0(ctx, entry->stackId);  // src: GUESS (medium)
             // release the reference taken above; destroy the object on last release
-            if (dbgRef && _InterlockedExchangeAdd((volatile long*)&dbgRef->refCount, -1) == 1)
+            if (dbgRef && _InterlockedExchangeAdd((volatile long*)&dbgRef->_refCount, -1) == 1)
                 ((PolymorphicObject*)dbgRefHeld)->DeletingDtor(1u);
             if (!entryOk)
                 return false;

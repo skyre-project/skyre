@@ -78,7 +78,7 @@ void NiPSysEmitterCtlrData::SaveBinary_140fad5e0(char* stream__p /* src: GUESS (
             if (keyCount) {
                 NiStreamSaveBinary(*stream, this->emitterActiveKeyType);
                 ((void (*)(char*, void*, unsigned int))((void**)NiAnimationKey_ms_saves)[this->emitterActiveKeyType + 0x1E])(
-                    (char*)stream, this->pkEmitterActiveKeys, this->numEmitterActiveKeys);
+                    (char*)stream, (void *)this->pkEmitterActiveKeys, this->numEmitterActiveKeys);
                 keyCount = this->numEmitterActiveKeys;
             }
             ++keyIndex;

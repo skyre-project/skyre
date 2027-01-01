@@ -1,6 +1,7 @@
 // name: GFxEditTextCharacter::CreateCompositionString  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.836, 2 matched callees agree; declared void GFxEditTextCharacter::CreateCompositionString(void))
 // sub_140d90520: refcount/flag update on a1->+0x118 object, returns result (vtable +0xa8) or sub_140cf3270(v4).
 #include "types/GASTextFieldObject.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxValueStorage.h"
 #include "types/GFxEditTextCharacter.h"
 #include "global_names.h"  // global names
@@ -12,15 +13,6 @@ struct Struct_140d90520_objectPtr {
     unsigned char getObjectType[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d90520_objectPtr) == 0x18, "Struct_140d90520_objectPtr layout");
-}
-
-namespace {
-// Struct_140d90520_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d90520_unk118 {
-    unsigned char _pad_0[0x180];
-    char* editorKit;  // 180  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d90520_unk118) == 0x188, "Struct_140d90520_unk118 layout");
 }
 
 // Opaque_140d90520_id: an object the code only passes on; src: SHAPE (class not known)
@@ -75,7 +67,7 @@ extern "C" char* sub_140d90520(GFxEditTextCharacter* self /* src: GUESS (medium)
                 CopyMaskedEntries((char*)handle, name);
         }
         GFxTextCompositionString_SetText((char*)handle, str_Empty_15, 0xFFFFFFFFFFFFFFFFull);
-        Opaque_140d90520_id* id = (Opaque_140d90520_id*)GFxTextEditorKit_GetCursorPos(((Struct_140d90520_unk118*)self->textDocView)->editorKit);  // src: GUESS (low) (key derived from owner+0x180)
+        Opaque_140d90520_id* id = (Opaque_140d90520_id*)GFxTextEditorKit_GetCursorPos((char *)((GFxTextDocView*)self->textDocView)->pEditorKit);  // src: GUESS (low) (key derived from owner+0x180)
         sub_140e538a0((char*)handle, (char*)id);
         owner = (Struct_140d90520_owner*)((char* (*)(char*))(*(const GFxEditTextCharacter_vtbl**)((char*)self))->GetMovieRoot)((char*)self);  // vtable slot +0xa8 on self; class: GUESS (confidence: medium) (read, not recorded)
         if (owner)

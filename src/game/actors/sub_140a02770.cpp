@@ -1,21 +1,13 @@
 // name: Papyrus_Actor_SetOutfit  // src: EXE (Papyrus native registration "Actor"."SetOutfit")
 // sub_140a02770: set sleep/default outfit on actor (a5 selects sleep slot 0x220 vs default slot 0x218); reports error if outfit is None.
 #include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/TESNPC.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include "types/TESForm.h"
 struct BSScript__IVirtualMachine;
 struct TESForm;
 
-namespace {
-// Struct_140a02770_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a02770_baseForm {
-    unsigned char _pad_0[0x218];
-    void* defaultOutfit;                       // 218  src: GUESS (medium)
-    void* sleepOutfit;                       // 220  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a02770_baseForm) == 0x228, "Struct_140a02770_baseForm layout");
-}
 struct VObj;
 extern "C" void sub_1403bf500(void* a, void* b);
 extern "C" void sub_1403bf520(void* a, void* b);
@@ -27,7 +19,7 @@ extern "C" void sub_140a02770(BSScript__Internal__VirtualMachine* reporter /* sr
         SkyrimScript_LogFormError(self, "Cannot set sleep or default outfit to None", reporter, errorArg, 2);
         return;
     }
-    Struct_140a02770_baseForm* baseForm /* src: GUESS (low) */ = (Struct_140a02770_baseForm*)*(char**)&self->data.objectReference;
+    TESNPC* baseForm /* src: GUESS (low) */ = (TESNPC*)*(char**)&self->data.objectReference;
     if (useSleepSlot) {
         TESForm* currentOutfit /* src: GUESS (medium) */ = (TESForm*)baseForm->sleepOutfit;  // src: GUESS (confidence: low) (read off the code: currentOutfit -> TESForm)
         if (outfit == (char*)currentOutfit)

@@ -78,15 +78,6 @@ static_assert(sizeof(Struct_141097260_self) == 0x368, "Struct_141097260_self lay
 }
 
 namespace {
-// Struct_141098800_proxyObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141098800_proxyObj {
-    unsigned char _pad_0[0x70];
-    float velocity;  // 70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141098800_proxyObj) == 0x74, "Struct_141098800_proxyObj layout");
-}
-
-namespace {
 // Struct_141098c90_subC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141098c90_subC {
     unsigned char _pad_0[0x20];
@@ -185,16 +176,6 @@ struct Struct_141098b80_filterSource {
     Struct_141098b80_filterInfo* filterInfo;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141098b80_filterSource) == 0x20, "Struct_141098b80_filterSource layout");
-}
-
-namespace {
-// Struct_141098c90_charProxy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141098c90_charProxy {
-    unsigned char _pad_0[0xE0];
-    int stateValue;  // E0  src: GUESS (low)
-    unsigned char _pad_E4[0x4];
-};
-static_assert(sizeof(Struct_141098c90_charProxy) == 0xE8, "Struct_141098c90_charProxy layout");
 }
 
 namespace {
@@ -660,7 +641,7 @@ void bhkCharProxyController::SetPositionImpl(char* pos /* src: GUESS (high) */, 
         hkVector4_setRotatedDir(&offset, (const __m128*)((char*)((bhkRefObject*)self->cachingShapePhantom)->referencedObject + 0xf0), (const __m128*)self->direction);
     }
     __m128 target = _mm_add_ps(_mm_loadu_ps((const float*)pos), offset);  // src: GUESS (medium)
-    Struct_141098800_proxyObj* proxyObj = (Struct_141098800_proxyObj*)self->proxy.unk10;  // src: GUESS (medium)
+    ahkpCharacterProxy* proxyObj = (ahkpCharacterProxy*)self->proxy.unk10;  // src: GUESS (medium)
     if (!proxyObj)
         return;
     ahkpWorld* ctrlSub = (ahkpWorld*)(char*)((bhkSerializable*)&self->proxy)->GetWorld1();  // src: GUESS (low)
@@ -680,7 +661,7 @@ void bhkCharProxyController::SetPositionImpl(char* pos /* src: GUESS (high) */, 
         savedInner = 0;
     }
     sub_140b9dda0((char*)proxyObj, (char*)&target);
-    _mm_storeu_ps(&proxyObj->velocity, _mm_setzero_ps());
+    _mm_storeu_ps(&proxyObj->oldDisplacement.x, _mm_setzero_ps());
     ((Struct_141098800_ret*)(hkpCharacterProxy_GetManifoldAddress((char*)proxyObj)))->unk08 = 0;
     if (rbx) {
         bhkWorld* innerB = rbx->userData;  // src: GUESS (low)
@@ -832,10 +813,10 @@ char bhkCharProxyController::IntegrateStepImpl() {
     float speedSq = _mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0xAA)) +  // src: GUESS (medium)
                     (_mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0x55)) + _mm_cvtss_f32(squared));
     self->noStairFixup = speedSq > 500.0f;
-    Struct_141098c90_charProxy* charProxy = (Struct_141098c90_charProxy*)self->proxy.unk10;  // src: GUESS (low)
+    ahkpCharacterProxy* charProxy = (ahkpCharacterProxy*)self->proxy.unk10;  // src: GUESS (low)
     int stateValue = 0xA;  // src: GUESS (low)
     if ((self->flags >> 20) & 1) stateValue = 1;
-    charProxy->stateValue = stateValue;
+    charProxy->maxCastIterations = stateValue;
     bhkSerializable* ctrlSub = (bhkSerializable*)&self->proxy;  // src: GUESS (low)
     hkReferencedObject* ctrlSubPtr = ctrlSub->referencedObject;  // src: GUESS (low)
     char ret = 1;  // src: GUESS (medium)
@@ -864,7 +845,7 @@ char bhkCharProxyController::IntegrateStepImpl() {
     } else {
         ret = 1;
     }
-    charProxy->stateValue = 0xA;
+    charProxy->maxCastIterations = 0xA;
     return ret;  // src: GUESS (low)
 }
 

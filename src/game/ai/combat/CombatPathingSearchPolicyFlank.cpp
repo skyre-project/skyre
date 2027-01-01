@@ -2,6 +2,7 @@
 // Layout: types/CombatPathingSearchPolicyFlank.h
 #include "static_name_hash.h"
 #include "types/CombatPathingSearchPolicyFlank.h"
+#include "types/CombatPathingRequest.h"
 #include "types/CombatNavmeshSearch.h"
 #include "types/Struct_14085efd0.h"
 #include "types/Struct_1408963e0.h"
@@ -325,36 +326,12 @@ struct Struct_14089b040_unk160 {
 static_assert(sizeof(Struct_14089b040_unk160) == 0x1C, "Struct_14089b040_unk160 layout");
 }
 namespace {
-// Struct_14089b040_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089b040_v9_2 {
-    unsigned char _pad_0[0x28];
-    float startDirectionX;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089b040_v9_2) == 0x2C, "Struct_14089b040_v9_2 layout");
-}
-namespace {
-// Struct_14089b040_unk168: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089b040_unk168 {
-    unsigned char _pad_0[0x3B];
-    unsigned char unk3B;  // 3B
-};
-static_assert(sizeof(Struct_14089b040_unk168) == 0x3C, "Struct_14089b040_unk168 layout");
-}
-namespace {
 // Struct_14089b040_navmeshPath: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089b040_navmeshPath {
     unsigned char _pad_0[0x58];
     int directionIndex;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089b040_navmeshPath) == 0x5C, "Struct_14089b040_navmeshPath layout");
-}
-namespace {
-// Struct_14089b040_sub168: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089b040_sub168 {
-    unsigned char _pad_0[0x104];
-    unsigned char requestFlags;  // 104  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089b040_sub168) == 0x105, "Struct_14089b040_sub168 layout");
 }
 namespace {
 // Struct_14089b040_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -708,7 +685,7 @@ not_found_1:
                             ins_func[0] = vtbl_1417e1408;
                             if (ok) {
                                 ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)insertIndex)->distanceSquared = candidateDistSq;
-                                *(uint32_t*)&ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)insertIndex)->locationIndex = candidateIndex;
+                                *&ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)insertIndex)->locationIndex = candidateIndex;
                             }
                         }
                     skip_insert:
@@ -725,7 +702,7 @@ not_found_1:
                 if (sortedCount > 0) {
                     float thresh_angle = kFloat_0p7853982;
                     while (true) {
-                        uint32_t candidateSlot = *(uint32_t*)&ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)sortedIndex)->locationIndex;
+                        uint32_t candidateSlot = *&ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)sortedIndex)->locationIndex;
                         char* arr_base = policy->list->unk30;
                         float* candidatePos = (float*)ARRAY_ELEMENT(Struct_140899e80_arr_base_el, arr_base, (size_t)candidateSlot);
 
@@ -1099,7 +1076,7 @@ float CombatPathingSearchPolicyFlank::CalculateCost(void* query__p, Struct_1404e
     Opaque_14089af30_query* query /* src: GUESS (low) */ = (Opaque_14089af30_query*)query__p;
     float baseScore = CombatPathingSearchPolicyStandard_CalculateCost(self, query, point);  // src: GUESS (medium)
     float score = baseScore;  // src: GUESS (medium)
-    unsigned flags = *(unsigned*)&((Struct_14089af30_unk120*)(((Struct_14089af30_unk50*)self->search)->searchNode))->flags & 0xF;  // src: GUESS (medium)
+    unsigned flags = *&((Struct_14089af30_unk120*)(((Struct_14089af30_unk50*)self->search)->searchNode))->flags & 0xF;  // src: GUESS (medium)
     if (flags >> 1) {
         float halfCount = (float)(long long)(((flags >> 1) + 1) >> 1);  // src: GUESS (low)
         score = baseScore * (halfCount * fCombatFlankingDirectionOffsetCostMult);
@@ -1152,8 +1129,8 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
     float* goalData = goalPolicy;
     Struct_14089b040_v9* pathData = (Struct_14089b040_v9*)flankState->navmeshPath;
 
-    Struct_14089b040_sub168* sub168 = (Struct_14089b040_sub168*)navSearch->request;
-    if ((sub168->requestFlags & 1) == 0) {
+    CombatPathingRequest* sub168 = navSearch->request;
+    if (((*(unsigned char*)&sub168->flags) & 1) == 0) {
         pathData->startX = buf.x;
         pathData->startY = buf.y;
         pathData->startZ = buf.z;
@@ -1184,7 +1161,7 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
             dx = 0.0f;
         }
 
-        float* dir = &((Struct_14089b040_v9_2*)pathData)->startDirectionX;
+        float* dir = &((CombatFlankingSearchData*)pathData)->startDirection.x;
         dir[0] = dx;
         pathData->startDirectionY = dy;
         pathData->startDirectionZ = dz;
@@ -1203,7 +1180,7 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
             pathData->fCombatFlankingGoalAngleNear = MapRangeClamped(curLen, fCombatFlankingGoalAngleFarMinDistance, fCombatFlankingGoalAngleFarMaxDistance, fCombatFlankingGoalAngleFarMin, fCombatFlankingGoalAngleFarMax);
         }
 
-        ((Struct_14089b040_unk168*)navSearch->request)->unk3B = 0;
+        navSearch->request->start.location.clientData = 0;
 
         if (iCombatFlankingDirectionOffsetCount + 1 != 0) {
             int odd = 1;
@@ -1260,7 +1237,7 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
         }
 
         CombatFlankingSearchData* state = (CombatFlankingSearchData*)flankState->navmeshPath;  // src: GUESS (confidence: low) (read off the code: state -> CombatFlankingSearchData)
-        *(float*)&state->currentAngle = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(delta), _mm_set_ss(*(float*)&state->currentAngle)));
+        *&state->currentAngle = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(delta), _mm_set_ss(state->currentAngle)));
     }
 
     CombatFlankingSearchData* res = (CombatFlankingSearchData*)flankState->navmeshPath;  // src: GUESS (confidence: low) (read off the code: res -> CombatFlankingSearchData)

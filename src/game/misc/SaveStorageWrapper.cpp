@@ -43,16 +43,6 @@ extern "C" void* DAT_14190c4c0;
 struct Stream;
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
-namespace {
-// Struct_14063a4d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14063a4d0_p {
-    unsigned char _pad_0[0x8];
-    unsigned char bufferStart[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char cursor[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14063a4d0_p) == 0x18, "Struct_14063a4d0_p layout");
-}
-
 // sub_14063a310  name: SaveStorageWrapper::SaveStorageWrapper  // src: FO4_PDB (??0SaveStorageWrapper@@QEAA@AEAVBGSSaveLoadFile@@@Z, matched within its source file (tools: small pool), confidence: medium: score 22.3, gap 19.6)
 // SaveStorageWrapper ctor: init fields, allocate 0x18 block, swap into a1+0x10, set flag at +0x18.
 SaveStorageWrapper* SaveStorageWrapper::Construct(char* src /* src: GUESS (medium) */) {
@@ -172,10 +162,10 @@ void* SaveStorageWrapper::DeletingDtor(unsigned int freeFlags /* src: GUESS (med
 unsigned int SaveStorageWrapper::GetPosition_14063a4d0() {
     SKD_FN(14063a4d0);
     if ((const uint8_t)this->useStreamBuffer != 0) {
-        const Struct_14063a4d0_p* p = (Struct_14063a4d0_p*)this->streamBuffer;
+        const BSStorageDefs__StreamBuffer* p = this->streamBuffer;
         if (p) {
-            return *(const unsigned int*)&p->cursor -
-                   *(const unsigned int*)&p->bufferStart;
+            return *(const unsigned int*)&p->head -
+                   *(const unsigned int*)&p->buffer;
         }
     }
     const Struct_14063a310* q = this->file;

@@ -7,15 +7,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140a1a600_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a1a600_holder {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a1a600_holder) == 0x10, "Struct_140a1a600_holder layout");
-}
 struct Variant;
 extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
 namespace {
@@ -51,9 +42,9 @@ void SkyrimScript___A0x0b1d96e2__ScriptMessageBoxCallback::SetBoolVariable(char 
 // sub_140a1a600  name: SkyrimScript::`anonymous namespace'::ScriptMessageBoxCallback::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IMessageBoxCallback; the LE vtable of the class has the same number of slots and this function there; 17 of 17 other sourced functions in this slot have the name)
 SkyrimScript___A0x0b1d96e2__ScriptMessageBoxCallback* SkyrimScript___A0x0b1d96e2__ScriptMessageBoxCallback::Destruct_140a1a600(char flags /* src: GUESS (high) */) {
     SKD_FN(140a1a600);
-    Struct_140a1a600_holder* holder = (Struct_140a1a600_holder*)this->vm;  // src: GUESS (medium) refcounted holder at +0x18
+    BSScript__IVirtualMachine* holder = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) refcounted holder at +0x18
     // Drop one reference; only the last release destroys the holder.
-    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
+    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->_refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     *(void**)this = IMessageBoxCallback_vftable;
     if (flags & 1)

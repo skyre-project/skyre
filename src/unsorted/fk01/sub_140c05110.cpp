@@ -20,17 +20,6 @@ static_assert(sizeof(Struct_140c05110_a4) == 0x18, "Struct_140c05110_a4 layout")
 }
 
 namespace {
-// Struct_140c05110_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c05110_dst {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c05110_dst) == 0x58, "Struct_140c05110_dst layout");
-}
-
-namespace {
 // Struct_140c05110_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c05110_unk00 {
     unsigned char _pad_0[0x18];
@@ -125,9 +114,9 @@ extern "C" uint64_t sub_140c05110(hkpWorldLinearCaster* castState /* src: GUESS 
     *(uint64_t*)&dst->filter = subData->f18;
     *(uint64_t*)&dst->convexListFilter = subData->f20;
     dst->createPredictiveAgents = subData->f28;
-    (*(__m128*)((Struct_140c05110_dst*)dst)->unk30) = subData->f30;
-    (*(__m128*)((Struct_140c05110_dst*)dst)->unk40) = subData->f40;
-    (*(__m128*)((Struct_140c05110_dst*)dst)->unk50) = subData->f50;
+    (*(__m128*)&dst->aabb32Info) = subData->f30;
+    (*(__m128*)&dst->aabb32Info.bitOffsetHigh) = subData->f40;
+    (*(__m128*)&dst->aabb32Info.bitScale) = subData->f50;
 
     *(unsigned long long*)&castState->shapeInput.config = configBits;
 

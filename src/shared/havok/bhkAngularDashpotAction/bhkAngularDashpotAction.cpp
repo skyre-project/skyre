@@ -17,24 +17,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1410bca60_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410bca60_obj2 {
-    unsigned char _pad_0[0x40];
-    float rotation;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410bca60_obj2) == 0x44, "Struct_1410bca60_obj2 layout");
-}
-
-namespace {
-// Struct_1410bca60_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410bca60_obj {
-    unsigned char _pad_0[0x54];
-    float unk54;  // 54
-};
-static_assert(sizeof(Struct_1410bca60_obj) == 0x58, "Struct_1410bca60_obj layout");
-}
-
-namespace {
 // Struct_1410bca60_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bca60_src {
     unsigned int x;                 // 00  src: GUESS (medium)
@@ -43,15 +25,6 @@ struct Struct_1410bca60_src {
     unsigned int w;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bca60_src) == 0x10, "Struct_1410bca60_src layout");
-}
-
-namespace {
-// Struct_1410bca60_obj3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410bca60_obj3 {
-    unsigned char _pad_0[0x50];
-    float unk50;  // 50
-};
-static_assert(sizeof(Struct_1410bca60_obj3) == 0x54, "Struct_1410bca60_obj3 layout");
 }
 
 namespace {
@@ -73,17 +46,6 @@ static_assert(sizeof(Struct_1410bcca0_cinfo) == 0x38, "Struct_1410bcca0_cinfo la
 
 // hkpAngularDashpotAction in sub_1410bcca0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_1410bcca0_action: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410bcca0_action {
-    unsigned char _pad_0[0x40];
-    float rotation;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0xC];
-    float strength;                        // 50  src: GUESS (low) (field of hkpAngularDashpotAction)
-    float damping;                        // 54  src: GUESS (low) (field of hkpAngularDashpotAction)
-};
-static_assert(sizeof(Struct_1410bcca0_action) == 0x58, "Struct_1410bcca0_action layout");
-}
 extern "C" char DAT_141a90608[];
 extern "C" int DAT_143338a40;
 extern "C" __int64 bhkBinaryAction_dtor_eda80(bhkBinaryAction* self) throw(...);  // 1410eda80
@@ -190,16 +152,16 @@ bhkSerializable* bhkAngularDashpotAction::GetOrCreateParameters(bool* outCreated
         *(void**)&this->serializable = paramBlock;
         if (this->referencedObject != nullptr) {
             bhkBinaryAction_CopyCinfo(this, paramBlock);
-            Struct_1410bca60_obj* obj = (Struct_1410bca60_obj*)this->referencedObject;  // src: GUESS (low)
-            paramBlock->unk34 = obj ? obj->unk54 : 0.0f;
-            Struct_1410bca60_obj2* obj2 = (Struct_1410bca60_obj2*)this->referencedObject;  // src: GUESS (low)
-            const Struct_1410bca60_src* src = (Struct_1410bca60_src*)(obj2 ? (const float*)&obj2->rotation : kVec4_0_0_0_1_copy3);  // src: GUESS (low)
+            hkpAngularDashpotAction* obj = (hkpAngularDashpotAction*)this->referencedObject;  // src: GUESS (low)
+            paramBlock->unk34 = obj ? obj->damping : 0.0f;
+            hkpAngularDashpotAction* obj2 = (hkpAngularDashpotAction*)this->referencedObject;  // src: GUESS (low)
+            const Struct_1410bca60_src* src = (Struct_1410bca60_src*)(obj2 ? (const float*)&obj2->rotation.x : kVec4_0_0_0_1_copy3);  // src: GUESS (low)
             *(uint32_t*)&paramBlock->unk20 = src->x;
             *(uint32_t*)&paramBlock->unk24 = src->y;
             *(uint32_t*)&paramBlock->unk28 = src->z;
             *(uint32_t*)&paramBlock->unk2C = src->w;
-            Struct_1410bca60_obj3* obj3 = (Struct_1410bca60_obj3*)this->referencedObject;  // src: GUESS (low)
-            paramBlock->unk30 = obj3 ? obj3->unk50 : 0.0f;
+            hkpAngularDashpotAction* obj3 = (hkpAngularDashpotAction*)this->referencedObject;  // src: GUESS (low)
+            paramBlock->unk30 = obj3 ? obj3->strength : 0.0f;
         }
     }
     return this->serializable;
@@ -234,10 +196,10 @@ void bhkAngularDashpotAction::CreateHavokObject(char* cinfo /* src: GUESS (low) 
     hkpAngularDashpotAction* mem = (hkpAngularDashpotAction*)(*(char* (**)(void*, int))(*(char**)router + 8))(router, 0x60);  // src: GUESS (low)
     mem->memSizeAndFlags = 0x60;
     // hkp action ctor; entities come from the cinfo, user data is 0
-    Struct_1410bcca0_action* action = (Struct_1410bcca0_action*)hkpAngularDashpotAction_ctor(mem, ((Struct_1410bcca0_cinfo*)cinfo)->entityA, ((Struct_1410bcca0_cinfo*)cinfo)->entityB, nullptr);  // src: GUESS (medium)
+    hkpAngularDashpotAction* action = (hkpAngularDashpotAction*)hkpAngularDashpotAction_ctor(mem, ((Struct_1410bcca0_cinfo*)cinfo)->entityA, ((Struct_1410bcca0_cinfo*)cinfo)->entityB, nullptr);  // src: GUESS (medium)
     action->strength = ((Struct_1410bcca0_cinfo*)cinfo)->strength;
     action->damping = ((Struct_1410bcca0_cinfo*)cinfo)->damping;
-    _mm_storeu_ps(&action->rotation,
+    _mm_storeu_ps(&action->rotation.x,
                   _mm_setr_ps(((Struct_1410bcca0_cinfo*)cinfo)->rotationX, ((Struct_1410bcca0_cinfo*)cinfo)->rotationY, ((Struct_1410bcca0_cinfo*)cinfo)->rotationZ,
                               ((Struct_1410bcca0_cinfo*)cinfo)->rotationW));
     // slot 0x25 is SetReferencedObject: installs the new action

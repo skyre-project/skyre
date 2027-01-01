@@ -30,14 +30,6 @@ struct Struct_1403def40_arr_el {
 }
 
 namespace {
-// Struct_IOManager_unkE0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_IOManager_unkE0 {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-};
-}
-
-namespace {
 // Struct_1403e0a50_locationReferencesArray: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403e0a50_locationReferencesArray {
     unsigned char _pad_0[0x8];
@@ -88,17 +80,6 @@ struct Struct_1403df6e0_unk00 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1403df6e0_unk00) == 0x10, "Struct_1403df6e0_unk00 layout");
-}
-
-namespace {
-// Struct_1403def40_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403def40_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403def40_arr) == 0x18, "Struct_1403def40_arr layout");
 }
 
 namespace {
@@ -260,9 +241,9 @@ unsigned QueuedPromoteQuestTask::AddValueToKeyedArray(int value /* src: GUESS (m
         TmpArr tmp;  // src: GUESS (medium)
         BSTArrayHeapAllocator_ctor((char*)&tmp);
         BSTArrayBase_ctor((char*)&tmp.count);
-        Struct_1403def40_arr* arr = (Struct_1403def40_arr*)&this->locationReferencesArray;  // src: GUESS (medium)
+        clib::BSTArray<void>* arr = &this->locationReferencesArray;  // src: GUESS (medium)
         Functor f = {vtbl_1417e16e8, (char*)arr};
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &f, arr->capacity, 0x20);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &f, arr->capacity, 0x20);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) {
             Struct_1403def40_newEntry* newEntry = (Struct_1403def40_newEntry*)&((Struct_1403def40_arr_el*)(*(char**)arr))[(unsigned long long)idx];  // src: GUESS (medium)
             newEntry->key = (long long)key;
@@ -296,7 +277,7 @@ long long QueuedPromoteQuestTask::Finish_1403df6e0() {
     void** mgr = (void**)ioMgr->postProcessQueue;  // src: GUESS (medium) (manager object with vtable)
     int slotKey = this->priority;  // src: GUESS (medium) (key packed in task header)
     unsigned char bucket = slotKey >> 16;  // src: GUESS (medium) (high bits select bucket)
-    Struct_1403df6e0_entry* entry = (Struct_1403df6e0_entry*)((void**)((Struct_IOManager_unkE0*)mgr)->unk08)[bucket];  // src: GUESS (medium) (table entry for bucket)
+    Struct_1403df6e0_entry* entry = (Struct_1403df6e0_entry*)((void**)((SynchronizedPriorityQueue*)mgr)->queues)[bucket];  // src: GUESS (medium) (table entry for bucket)
     Struct_1403df6e0_guardObj* guardState = 0;  // src: GUESS (medium) (output of BSAutoLock)
     BSAutoLock_BSSpinLock_ctor((void**)&guardState, &entry->queueLock);
     Struct_1403df6e0_tlsSlot* tlsSlot = entry->tlsSlot;  // src: GUESS (medium) (per-thread slot descriptor)

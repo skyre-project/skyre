@@ -54,16 +54,6 @@ struct Struct_14053c260_obj {
 static_assert(sizeof(Struct_14053c260_obj) == 0xDE, "Struct_14053c260_obj layout");
 }
 
-namespace {
-// Struct_14053c260_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14053c260_array {
-    void* items;                        // 00  src: GUESS (low)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14053c260_array) == 0x18, "Struct_14053c260_array layout");
-}
 extern "C" void BGSStoryTeller_RemoveWaitingStageForQuest(BGSStoryTeller*, unsigned int, unsigned int, unsigned int);  // 14053c370
 namespace {
 struct Table;
@@ -381,14 +371,6 @@ struct QuestStageSink : BaseSink {
 }
 struct BSTEventSource;
 struct SkyrimScript__QuestCallbackMgr;
-namespace {
-// Struct_140539f70_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140539f70_arr {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140539f70_arr) == 0x18, "Struct_140539f70_arr layout");
-}
 extern "C" void BSTEventSource_RegisterSink_3d9b0(BSTEventSource* a, SkyrimScript__QuestCallbackMgr* b);  // 14053d9b0
 extern "C" char DAT_1420b3ba0[];
 struct MenuTopicManager;
@@ -959,12 +941,12 @@ void* BGSStoryTeller::ShutDownQuestHelper(void* obj /* src: GUESS (medium) */) {
     // flag 0x80 on the object's 16-bit flags word
     ((Struct_14053c260_obj*)obj)->questFlags |= 0x80;
     TESQuest_RunShutDownStage((TESForm*)obj);
-    Struct_14053c260_array* array = (Struct_14053c260_array*)&this->helloTopicQuests;  // src: GUESS (medium) (BSTArray embedded at this+0x70)
+    clib::BSTArray<TESQuest *>* array = &this->helloTopicQuests;  // src: GUESS (medium) (BSTArray embedded at this+0x70)
     AllocFunctor allocator;  // src: GUESS (medium) (functor passed to the append helper)
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.arr = array;
-    unsigned index = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity, 8);  // src: GUESS (medium) (index of the appended slot)
-    void** items = (void**)array->items;  // src: GUESS (medium) (array data pointer)
+    unsigned index = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, 8);  // src: GUESS (medium) (index of the appended slot)
+    void** items = (void**)array->data;  // src: GUESS (medium) (array data pointer)
     items[index] = obj;
     return items;  // src: GUESS (low)
 }
@@ -1135,9 +1117,9 @@ BGSStoryTeller* BGSStoryTeller::Construct_140539f70() {
     *(void**)this = vtbl_1418e8940;
     // six empty BSTArrays, 0x18 bytes apart, each with a base sub-object at +0x10
     for (int i = 0; i < 6; ++i) {  // src: GUESS (low)
-        Struct_140539f70_arr* arr = &((Struct_140539f70_arr*)(&this->queuedStartQuests))[i];  // src: GUESS (low)
+        clib::BSTArray<TESQuest *>* arr = &(&this->queuedStartQuests)[i];  // src: GUESS (low)
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(arr);
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&arr->count);
+        ((char* (*)(void* a))BSTArrayBase_ctor)((unsigned char(*)[8])&arr->size);
     }
     *(unsigned char*)&this->startUpQuestsInitialized = 0;
     *(unsigned long long*)&this->questStageWaitMap.capacity = 0;

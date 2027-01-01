@@ -59,14 +59,6 @@ extern "C" char DAT_1420de278[];
 extern "C" void TESForm_Revert();  // 1401e5850
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
-// Struct_140267410_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140267410_a2 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140267410_a2) == 0x20, "Struct_140267410_a2 layout");
-}
-namespace {
 // Struct_140267410_vtbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140267410_vtbl {
     unsigned char _pad_0[0x50];
@@ -256,9 +248,9 @@ BGSTalkingActivator* BGSTalkingActivator::DeletingDtor(unsigned int deleteFlags 
 // sub_140267410: sets form at +0xC8 if null or formType == 0x3E, then notifies via vtable +0x50/+0x58
 void BGSTalkingActivator::SetTempRef(void* a2__p) {
     SKD_FN(140267410);
-    Struct_140267410_a2* tempRef = (Struct_140267410_a2*)a2__p;
+    TESObjectREFR* tempRef = (TESObjectREFR*)a2__p;
     if (!tempRef || (*(unsigned char*)&tempRef->formType == 0x3E ? (void*)tempRef : nullptr) != nullptr) {
-        this->tempRef = (TESObjectREFR*)tempRef;
+        this->tempRef = tempRef;
         Struct_140267410_vtbl* vtbl = (Struct_140267410_vtbl*)*(void**)this;
         if (tempRef)
             (((void (*)(void*, uint32_t))vtbl->unk50))(this, 0x800000);

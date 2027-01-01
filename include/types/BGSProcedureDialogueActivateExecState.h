@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BGSTypedItem.h"
 
+struct BSPathingRequest;
 struct IAIWorldLocation;
 struct BGSProcedureDialogueActivateExecState;
 
@@ -47,7 +48,7 @@ struct BGSProcedureDialogueActivateExecState : public BGSTypedItem {
 
     IAIWorldLocation* waitLocation;           // 08  (run time: IAIWorldLocation)  // src: FO4_PDB +0x8 (old: unk08)
     void* targetTriggerLocation;              // 10  // src: FO4_PDB +0x10 (old: unk10)
-    void* pathRequest;                        // 18  // src: FO4_PDB +0x18 (old: unk18)
+    BSPathingRequest* pathRequest;            // 18  // src: FO4_PDB +0x18 (old: unk18)  // type src: FO4_PDB
     uint32_t actorToSpeakToHandle;            // 20  std::uint32_t  // src: FO4_PDB +0x20 (old: refHandle)
     float aiSocialTimerToWaitForEvent;        // 24  // src: EXE +0x24 (old: unk24)
     uint8_t topicSelection[16];               // 28  std::uint8_t [0x10]  // src: FO4_PDB (confidence: high) BGSProcedureDialogueActivateExecState::TopicSelection (topic union built in the constructor and destroyed in the destructor)

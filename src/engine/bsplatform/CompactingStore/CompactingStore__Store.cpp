@@ -55,26 +55,11 @@ struct Struct_140ce5660_owner {
     unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
-namespace {
-// Struct_140ce5660_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ce5660_this {
-    unsigned char _pad_0[0x8];
-    unsigned char lock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CompactingStore__Store)
-};
-}
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();
 extern "C" __declspec(dllimport) void Sleep(unsigned long ms);
 extern "C" void CompactingStore_Store_DeallocateBlock(CompactingStore__Store* self, void* ctx, unsigned char flags, void* owner);  // 140ce5fd0
 extern "C" unsigned long long CompactingStore_Store_MergeFrom(void* self, void* blk);  // 140ce64a0
 extern "C" void CompactingStore_Store_TryDecommit(void*);  // 140ce5d20
-namespace {
-// Struct_140ce5280_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ce5280_self {
-    unsigned char _pad_0[0x8];
-    unsigned char lock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CompactingStore__Store)
-};
-static_assert(sizeof(Struct_140ce5280_self) == 0x10, "Struct_140ce5280_self layout");
-}
 namespace {
 // Struct_140ce5280_curBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce5280_curBlock {
@@ -131,38 +116,6 @@ static_assert(sizeof(Struct_140ce58b0_pendingBlk) == 0x18, "Struct_140ce58b0_pen
 }
 typedef unsigned long long u64;
 typedef void* Blk;
-namespace {
-// Struct_140ce5a50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ce5a50_a1 {
-    unsigned char _pad_0[0x8];
-    int lock;  // 08  src: GUESS (low) (field of CompactingStore__Store)
-    unsigned char _pad_C[0x4];
-    unsigned long long allocBase;  // 10  src: GUESS (low) (field of CompactingStore__Store)
-    unsigned char _pad_18[0x8];
-    unsigned long long allocEnd;           // 20  src: GUESS (low) (field of CompactingStore__Store)
-    int storeEnd;                          // 28  src: GUESS (low) (field of CompactingStore__Store)
-    unsigned char _pad_2C[0x22C];
-    int storeBlockMin;  // 258  src: GUESS (low) (field of CompactingStore__Store)
-    unsigned char _pad_25C[0x14];
-    int currentThread;  // 270  src: GUESS (low) (field of CompactingStore__Store)
-    unsigned char _pad_274[0x4];
-    long long allocated;                   // 278  src: GUESS (low) (field of CompactingStore__Store)
-    unsigned int numAllocatedBlocks;                // 280  src: GUESS (low) (field of CompactingStore__Store)
-    unsigned char _pad_284[0x4];
-    long long free;                   // 288  src: GUESS (low) (field of CompactingStore__Store)
-    unsigned int numFreeBlocks;                // 290  src: GUESS (medium)
-    unsigned char _pad_294[0x4];
-};
-static_assert(sizeof(Struct_140ce5a50_a1) == 0x298, "Struct_140ce5a50_a1 layout");
-}
-namespace {
-// Struct_140ce5c10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ce5c10_self {
-    unsigned char _pad_0[0x38];
-    unsigned char smallFreeA[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CompactingStore__Store)
-};
-static_assert(sizeof(Struct_140ce5c10_self) == 0x40, "Struct_140ce5c10_self layout");
-}
 extern "C" unsigned long long CompactingStore_Store_MergeBlockList(Struct_140ce4c40*, void*, unsigned long long);  // 140ce6c70
 extern "C" long long CompactingStore_Store_PushFree(void*, void*, unsigned char);  // 140ce6670
 extern "C" unsigned long long CompactingStore_Store_UpdateFree(void*, void*);  // 140ce69f0
@@ -523,7 +476,7 @@ void CompactingStore__Store::DeallocatePinned(void* ctx /* src: GUESS (low) */, 
     SKD_FN(140ce5660);
     CompactingStore__Store* self = this;
     if (slot != nullptr) {
-        volatile long* spinLock = (volatile long*)((Struct_140ce5660_this*)self)->lock;  // src: GUESS (high)
+        volatile long* spinLock = (volatile long*)&self->lock;  // src: GUESS (high)
         while (_InterlockedCompareExchange(spinLock, 1L, 0L) != 0L) {
             Sleep(0);
         }
@@ -616,7 +569,7 @@ __int64* CompactingStore__Store::Deallocate(const char* context /* src: GUESS (l
         }
     } else {
         _InterlockedIncrement(&CompactingStore_uiWantFree);
-        volatile long* lockWord = (volatile long*)((Struct_140ce5280_self*)self)->lock;  // src: GUESS (medium) spin-lock word
+        volatile long* lockWord = (volatile long*)&self->lock;  // src: GUESS (medium) spin-lock word
         while (_InterlockedCompareExchange(lockWord, 1, 0))
             Sleep(0);
         _mm_mfence();
@@ -713,15 +666,15 @@ unsigned long long CompactingStore__Store::QSizePinned(char* userPtr /* src: GUE
 // Fills a compacting-store stats record from heap state; optionally locks and scans block headers.
 int CompactingStore__Store::GetHeapStats(void* a2__p, char walkBlocks /* src: GUESS (medium) */) {
     SKD_FN(140ce5a50);
-    Struct_140ce5a50_a1* object /* src: GUESS (low) */ = (Struct_140ce5a50_a1*)this;
+    CompactingStore__Store* object /* src: GUESS (low) */ = this;
     HeapStats* heapInfo = (HeapStats*)a2__p;
     unsigned int handleCount = object->numFreeBlocks + object->numAllocatedBlocks;
-    long long unk278 = object->allocated;
-    long long unk288 = object->free;
-    unsigned long long committedSize = ((unsigned int)(object->storeEnd - object->storeBlockMin) + 0xFFFFu) & 0xFFFF0000u;
-    unsigned long long reservedSize = object->allocEnd + committedSize - object->allocBase;
+    long long unk278 = (*(long long*)&object->allocated);
+    long long unk288 = (*(long long*)&object->free);
+    unsigned long long committedSize = ((unsigned int)((*(int*)&object->storeEnd) - (*(int*)&object->storeBlockMin)) + 0xFFFFu) & 0xFFFF0000u;
+    unsigned long long reservedSize = object->allocEnd + committedSize - (*(unsigned long long*)&object->allocBase);
     heapInfo->heapName = "Compacting Store";
-    heapInfo->memHeapSize = (unsigned int)((unsigned int)object->storeEnd - *(unsigned int*)&object->allocBase);
+    heapInfo->memHeapSize = (unsigned int)((unsigned int)(*(int*)&object->storeEnd) - *(unsigned int*)&object->allocBase);
     heapInfo->numBlocks = handleCount;
     heapInfo->memHeapCommitted = (unsigned int)reservedSize;
     heapInfo->memAllocatedToBlocks = (long long)(int)((int)unk288 + (int)unk278);
@@ -743,7 +696,7 @@ int CompactingStore__Store::GetHeapStats(void* a2__p, char walkBlocks /* src: GU
         bool storeEmpty = (unsigned int)result == 0;
         if ((unsigned int)result) {
             result = GetCurrentThreadId();
-            if (object->currentThread != (int)result)
+            if ((*(int*)&object->currentThread) != (int)result)
                 return result;
         } else {
             _mm_mfence();
@@ -752,7 +705,7 @@ int CompactingStore__Store::GetHeapStats(void* a2__p, char walkBlocks /* src: GU
         heapInfo->memUsedInBlocks = 0;
         if (storeEmpty) {
             unsigned long long unk20 = object->allocEnd;
-            unsigned long long* unk10 = (unsigned long long*)object->allocBase;
+            unsigned long long* unk10 = (unsigned long long*)(*(unsigned long long*)&object->allocBase);
             if ((unsigned long long)unk10 < unk20) {
                 u64 sum = 0;
                 do {
@@ -769,7 +722,7 @@ int CompactingStore__Store::GetHeapStats(void* a2__p, char walkBlocks /* src: GU
                     unk10 = (unsigned long long*)((char*)unk10 + result);
                 } while ((unsigned long long)unk10 < unk20);
             }
-            object->lock = 0;
+            (*(int*)&object->lock) = 0;
             _mm_mfence();
         }
     }
@@ -785,9 +738,9 @@ unsigned long long CompactingStore__Store::RequestCompact(u64 want) {
     SKD_FN(140ce5c10);
     Struct_140ce4c40* self = (Struct_140ce4c40*)this;
     u64 foundSize = 0;  // src: GUESS (medium)
-    if ((unsigned int)self->compacted < 1 && self->numFreeBlocks > 1) {
+    if (self->compacted < 1 && self->numFreeBlocks > 1) {
         unsigned long long accum = (unsigned long long)self->lastBlock;  // src: GUESS (low)
-        char* slotPtr = (char*)((Struct_140ce5c10_self*)self)->smallFreeA;  // src: GUESS (high)
+        char* slotPtr = (char*)((CompactingStore__Store*)self)->smallFreeA;  // src: GUESS (high)
         for (s64 i = 0; i < 0x42; ++i, slotPtr += 8) {
             accum = CompactingStore_Store_MergeBlockList(self, slotPtr, accum);
         }
@@ -907,7 +860,7 @@ void CompactingStore__Store::RemoveFreeBlock(void* node__p, size_t size /* src: 
 // sub_140ce6150  name: CompactingStore::Store::InsertFreeBlock  // src: FO4_PDB (order: between 140ce60c0 and 140ce61d0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 107, here 111)
 void CompactingStore__Store::InsertFreeBlock(void* node__p, size_t size /* src: GUESS (medium) block size in bytes */) {
     SKD_FN(140ce6150);
-    CompactingStore__Store* self /* src: GUESS (medium) allocator base */ = (CompactingStore__Store*)this;
+    CompactingStore__Store* self /* src: GUESS (medium) allocator base */ = this;
     Struct_140ce6150_head* node /* src: GUESS (medium) block being linked */ = (Struct_140ce6150_head*)node__p;
     unsigned cls = (unsigned)((size + 7) >> 3) - 1;  // src: GUESS (high) size class index, 8-byte granules
     u64 off = 8ull * cls + 0x38;  // src: GUESS (high) byte offset of the class list head
@@ -1106,7 +1059,7 @@ long long CompactingStore__Store::PushFree(u64** pfree /* src: GUESS (high) */, 
                 if (!(lastHdr & 1)) goto L11;
                 unk08 = (Struct_140ce6670_v37*)nextBlk->ownerHandle;
                 curFreeSize = freeSize;
-                savedLockBits = (u32)unk08->lockBits & 0x7F800000;
+                savedLockBits = unk08->lockBits & 0x7F800000;
                 lockBits = savedLockBits;
                 alignShift = savedLockBits >> 23;
                 alignSize = (u32)alignShift + 1;
@@ -1126,7 +1079,7 @@ long long CompactingStore__Store::PushFree(u64** pfree /* src: GUESS (high) */, 
                 } else if (sum) {
                     goto L10;
                 }
-                if (savedLockBits != (u32)_InterlockedCompareExchange(&unk08->lockBits, savedLockBits | 0x80000000u, savedLockBits))
+                if (savedLockBits != _InterlockedCompareExchange(&unk08->lockBits, savedLockBits | 0x80000000u, savedLockBits))
                     goto L10;
                 curFreeBlk = 0;
                 destination = cursor + 0x10;
@@ -1258,7 +1211,7 @@ u64 CompactingStore__Store::UpdateFree(u64** pp /* src: GUESS (medium) */) {
             } else {
                 desc = (u64*)cur[1];
                 stateWord = (unsigned)desc[1] & 0x7f800000u;
-                dst = ((i64)blk + (u64)(stateWord >> 0x17) + 0x10) & (u64)(unsigned)~(stateWord >> 0x17);
+                dst = ((i64)blk + (u64)(stateWord >> 0x17) + 0x10) & (u64)~(stateWord >> 0x17);
                 dstHdr = (u64*)(dst - 0x10);
                 if (dstHdr == blk && (remain = gap - ((unsigned)hdr & 0xfffffffcu), remain <= gap) &&
                     (0x16 < remain - 1)) {
@@ -1298,7 +1251,7 @@ u64 CompactingStore__Store::UpdateFree(u64** pp /* src: GUESS (medium) */) {
                         } else {
                             blk = (u64*)(dst + (i64)dstHdr);
                             *blk = remain;
-                            ((void (*)(void* heap, void* blk, unsigned long long size))CompactingStore_Store_InsertFreeBlock)(this, blk, (unsigned)remain);  // mov r8d, r15d
+                            ((void (*)(void* heap, void* blk, unsigned long long size))CompactingStore_Store_InsertFreeBlock)(this, blk, remain);  // mov r8d, r15d
                             resBlk = blk;
                             ret = ((long long (*)(void* heap, void* blk, unsigned char a))CompactingStore_Store_PushFree)(this, &resBlk, 0);
                             desc = resBlk;

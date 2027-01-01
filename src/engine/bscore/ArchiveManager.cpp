@@ -80,14 +80,6 @@ __forceinline void call_f30(void* p) {
 }
 // Archive in sub_140eb53b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
-// Struct_140eb53b0_newArc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eb53b0_newArc {
-    unsigned char _pad_0[0x188];
-    int _refCount;  // 188  src: GUESS (low) (field of Archive)
-};
-static_assert(sizeof(Struct_140eb53b0_newArc) == 0x18C, "Struct_140eb53b0_newArc layout");
-}
-namespace {
 // Struct_140eb53b0_oldArc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb53b0_oldArc {
     unsigned char _pad_0[0x180];
@@ -215,15 +207,6 @@ struct Struct_140eb6770_slash {
     unsigned char unk103[0x5];          // 103  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140eb6770_slash) == 0x108, "Struct_140eb6770_slash layout");
-}
-namespace {
-// Struct_140eb6770_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140eb6770_p {
-    unsigned char _pad_0[0x1B8];
-    unsigned char directoryEntries[0x50];         // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Archive)
-    unsigned char archiveFlags;               // 208  src: GUESS (low) (field of Archive)
-};
-static_assert(sizeof(Struct_140eb6770_p) == 0x209, "Struct_140eb6770_p layout");
 }
 namespace {
 // Struct_140eb6770_folderEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -446,7 +429,7 @@ long long ArchiveManager::GetFile(char* path /* src: GUESS (medium) */, s64 open
                     if (arc && arc != (char*)defaultArc && ((unsigned short)typeMask & F_(unsigned short, arc, 0x1b0)) &&
                         Archive_FindDirectory(arc, &hashKey, &archiveFolder, normPath) &&
                         Archive_FindFileInDirectory(arc, archiveFolder, hashParts, &fileIndex, normPath, 0)) {
-                        Struct_140eb53b0_newArc* newArc = (Struct_140eb53b0_newArc*)*arcIt;  // src: GUESS (medium)
+                        Archive* newArc = (Archive*)*arcIt;  // src: GUESS (medium)
                         Struct_140eb53b0_oldArc* oldArc = (Struct_140eb53b0_oldArc*)ArchiveManager_spLastArchive;  // src: GUESS (medium)
                         if ((char*)oldArc != (char*)newArc) {
                             if (newArc) _InterlockedIncrement((volatile long*)&newArc->_refCount);
@@ -802,7 +785,7 @@ bool ArchiveManager::ResolveArchiveFilePath(char* outPath /* src: GUESS (high) *
             found_in_loop:
                 assignGlobalRef(&ArchiveManager_spLastArchive, (char*)cur);
                 foundArc.reset(*it);
-                folderEntry = (Struct_140eb6770_folderEntry*)(*(uintptr_t*)((Struct_140eb6770_p*)foundArc.p)->directoryEntries + 0x18 * sectionIdx);
+                folderEntry = (Struct_140eb6770_folderEntry*)(*(uintptr_t*)&((Archive*)foundArc.p)->directoryEntries + 0x18 * sectionIdx);
             }
         next_iter:
             ++it;
@@ -827,7 +810,7 @@ after_search:
     if (!fileCount) {
         return false;
     }
-    unsigned char noLock = ((Struct_140eb6770_p*)foundArc.p)->archiveFlags & 0x20;
+    unsigned char noLock = ((Archive*)foundArc.p)->archiveFlags & 0x20;
     if (!noLock) {
         EnterCriticalSection((LPCRITICAL_SECTION)(foundArc.p + 0x1E0));
         fileCount = folderEntry->fileCount;

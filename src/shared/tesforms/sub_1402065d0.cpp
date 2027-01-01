@@ -11,13 +11,6 @@
 #include <new>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1402065d0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402065d0_a1 {
-    unsigned char _pad_0[0x30];
-    void* model;  // 30  src: GUESS (medium)
-};
-}
 struct TESModel;
 
 namespace {
@@ -132,7 +125,7 @@ struct LookupKey {
 }
 
 extern "C" void sub_1402065d0(BSQueuedResourceCollectionBase* owner /* src: GUESS (medium) */, TESGrass* ref /* src: GUESS (medium) */, Desc* desc /* src: GUESS (medium) */) {
-    void** subObj = &(((Struct_1402065d0_a1*)ref)->model);  // model sub-object at +0x30
+    void** subObj = (void **)&(static_cast<TESModel&>(*(ref)));  // model sub-object at +0x30
     sub_1401d1510((TESModel*)(ref ? subObj : nullptr), owner);
 
     char* rawPath = (char*)((TESModel*)subObj)->GetModel();

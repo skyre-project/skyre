@@ -1,15 +1,9 @@
 // BSResourceStreamParser: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResourceStreamParser.h
 #include "types/BSResourceStreamParser.h"
+#include "types/BSStreamParserData.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141572270_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_141572270_a0 {
-    unsigned char _pad_0[0x38];
-    void* bsResourceStreamParserVtbl;  // 38  src: GUESS (medium)
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141a9aaa8[];
 extern "C" char DAT_141a9aae0[];
@@ -32,7 +26,7 @@ void BSResourceStreamParser::Destruct() {
     SKD_FN(141572270);
     void** self = (void**)this;  // src: GUESS (medium)
     self[0] = BSResourceStreamParser_vftable;
-    ((Struct_141572270_a0*)self)->bsResourceStreamParserVtbl = BSResourceStreamParser_vftable_BSStreamParserData;
-    BSStreamParserData_dtor(&((Struct_141572270_a0*)self)->bsResourceStreamParserVtbl);
+    (*(void **)&static_cast<BSStreamParserData&>(*((BSResourceStreamParser*)self))) = BSResourceStreamParser_vftable_BSStreamParserData;
+    BSStreamParserData_dtor(&static_cast<BSStreamParserData&>(*((BSResourceStreamParser*)self)));
     this->dtor();
 }

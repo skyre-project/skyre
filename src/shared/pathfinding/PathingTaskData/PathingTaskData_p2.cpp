@@ -3,18 +3,10 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with PathingTaskData.cpp.
 #include "polymorphic_object.h"
 #include "types/PathingTaskData.h"
+#include "types/BSPathingRequest.h"
 #include <intrin.h>
 #include "array_add_item.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411f4410_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411f4410_oldObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f4410_oldObj) == 0x10, "Struct_1411f4410_oldObj layout");
-}
 
 namespace {
 // Struct_1411f4410_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -53,9 +45,9 @@ volatile long* PathingTaskData::SetSources(void** src /* src: GUESS (medium) */,
     if (newObj != oldObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->refCount);
-        this->request = newObj;
+        this->request = (BSPathingRequest*)newObj;
         // Last reference to the old object: release it through its vtable.
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)((Struct_1411f4410_oldObj*)oldObj)->refCount, -1) == 1)
+        if (oldObj && _InterlockedExchangeAdd((volatile long*)&((BSPathingRequest*)oldObj)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     volatile long* newRef = *dst;  // src: GUESS (medium)

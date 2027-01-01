@@ -29,14 +29,6 @@ struct Struct_1407b8f70_unk20 {
 static_assert(sizeof(Struct_1407b8f70_unk20) == 0x10, "Struct_1407b8f70_unk20 layout");
 }
 
-namespace {
-// Struct_1407b9340_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b9340_p {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407b9340_p) == 0x100, "Struct_1407b9340_p layout");
-}
 struct PlayerCharacter;
 
 namespace {
@@ -86,14 +78,6 @@ struct LookA : Ref28 {
 struct LookB : Ref28 {
     __forceinline LookB(unsigned* h) : Ref28(0) { BSPointerHandleManagerInterface_GetSmartPointer_676c0(h, &p); }
 };
-}
-namespace {
-// Struct_1407b91d0_objA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b91d0_objA {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407b91d0_objA) == 0x208, "Struct_1407b91d0_objA layout");
 }
 extern "C" char DAT_143275608[];
 namespace {
@@ -237,7 +221,7 @@ void DialoguePackage::SetSceneGenerated(char flag /* src: GUESS (medium) */) {
     uint32_t formHandle = this->targetActorHandle;  // src: GUESS (medium)
     LookB handleB(&formHandle);  // src: GUESS (low)
     Actor* targetPtr = (Actor*)handleB.p;  // src: GUESS (medium)
-    if (handleA.p != 0 && targetPtr != 0 && ((Struct_1407b9340_p*)handleA.p)->currentProcess != 0) {
+    if (handleA.p != 0 && targetPtr != 0 && ((Actor*)handleA.p)->currentProcess != 0) {
         targetPtr->PutCreatedPackage(this, 0, 1);
         Actor_StopMoving(targetPtr, 1.0f);
     }
@@ -255,8 +239,8 @@ bool DialoguePackage::Update() {
     Rel handleB_ref;  // src: GUESS (low)
     handleB_ref.p = 0;
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&self->targetActorHandle, &handleB_ref.p);  // src: GUESS (low)
-    Struct_1407b91d0_objA* objB = (Struct_1407b91d0_objA*)handleB_ref.p;  // src: GUESS (medium)
-    Struct_1407b91d0_objA* objA = (Struct_1407b91d0_objA*)handleA_ref.p;  // src: GUESS (medium)
+    Actor* objB = (Actor*)handleB_ref.p;  // src: GUESS (medium)
+    Actor* objA = (Actor*)handleA_ref.p;  // src: GUESS (medium)
     if (objA && objB && ((objA->boolFlags >> 4) & 1) && ((objB->boolFlags >> 4) & 1) && ((*(float*)&self->eventWaitTimer) >= 0.0f || (vcall((char*)objA) != 0 && vcall((char*)objB) == vcall((char*)objA))) && (!vcall((char*)objA) || !vcall((char*)objB))) {
         // Gate passed: decrement the float at +0xF4 by the global constant.
         (*(float*)&self->eventWaitTimer) = (*(float*)&self->eventWaitTimer) - *(float*)appTimer_2;

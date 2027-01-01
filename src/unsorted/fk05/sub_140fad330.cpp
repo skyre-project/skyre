@@ -84,7 +84,7 @@ extern "C" void sub_140fad330(NiPSysEmitterCtlrData* self, NiStream* stream /* s
         if (buf2 && emitterActiveCount) {
             self->emitterActiveSize = pFlag2->emitterActiveSize;
             self->numEmitterActiveKeys = emitterActiveCount;
-            self->pkEmitterActiveKeys = buf2;
+            self->pkEmitterActiveKeys = (NiBoolKey*)buf2;
             self->emitterActiveKeyType = idx2;
         } else {
             self->numEmitterActiveKeys = 0;

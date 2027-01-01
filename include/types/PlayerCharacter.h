@@ -23,6 +23,7 @@
 #include "skd.h"
 #include "types/Character.h"
 
+struct EffectSetting;
 struct AIProcess;
 struct Actor;
 struct ActorMagicCaster;
@@ -606,7 +607,7 @@ struct PlayerCharacter : public Character {
     TESFaction* currentPrisonFaction;         // 728
     int32_t jailSentence;                     // 730  std::int32_t
     uint32_t pad734;                          // 734  std::uint32_t
-    void* cellAttachedModel;                  // 738  // src: GUESS (confidence: low) (player's own scene node hung under the model of the cell)
+    NiAVObject* cellAttachedModel;            // 738  // src: GUESS (confidence: low) (player's own scene node hung under the model of the cell)  // type src: EXE (the code stores or reads this class here)
     clib::PlayerCharacter__QueuedWeapon queuedWeaponAttachs[10]; // 740  QueuedWeapon [WEAPON_TYPE::kTotal]
     int32_t vampireFeedDetection;             // 7E0  std::int32_t
     uint32_t mapMarkerIterator;               // 7E4  std::uint32_t
@@ -708,7 +709,7 @@ struct PlayerCharacter : public Character {
     uint64_t savedRace;                       // B90  std::uint64_t  // src: GUESS (confidence: medium) (written into the player's actor base race field when game data is loaded)
     int32_t savedSex;                         // B98  std::int32_t  // src: GUESS (confidence: medium) (value 1 sets flag 1 of the player's actor base on load)
     uint32_t padB9C;                          // B9C  std::uint32_t
-    uint64_t currentAlchemyEffect;            // BA0  std::uint64_t  // src: FO4_PDB (confidence: high) PlayerCharacter::pCurrentAlchemyEffect (cleared just before the tempering item in both constructors)
+    EffectSetting* currentAlchemyEffect;      // BA0  // src: FO4_PDB (confidence: high) PlayerCharacter::pCurrentAlchemyEffect (cleared just before the tempering item in both constructors)  // type src: FO4_PDB
     InventoryEntryData* temperingItem;        // BA8
     clib::BSTSmallArray<32> bowDrawTimers;    // BB0  BSTSmallArray<void*, 4>  // src: GUESS (confidence: medium) (per-shot records of draw time and tick stamp, filled only for bows)
     Struct_14075d0a0* preTransformationData;  // BE0  PreTransformationData*  (retail code: Struct_14075d0a0)

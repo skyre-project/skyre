@@ -797,7 +797,7 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
     this->pageHost = parent;
 
     Obj90A* headerWidget = new Obj90A(((char*)this));  // src: GUESS (medium)
-    this->bottomBar = headerWidget;
+    this->bottomBar = (UI_bottomBar*)headerWidget;
     UI_bottomBar_Initialize(headerWidget, parent);
 
     this->vf11();

@@ -1083,7 +1083,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
                 if ((char*)cb != oldCb) {
                     if (cb)
                         _InterlockedIncrement((volatile long*)&cb->refCount);
-                    midHigh->weaponAnimationCallback = cb;
+                    midHigh->weaponAnimationCallback = (IAnimationSetCallbackFunctor*)cb;
                     if (oldCb && _InterlockedExchangeAdd((volatile long*)(oldCb + 8), -1) == 1)
                         ((PolymorphicObject*)oldCb)->DeletingDtor(1);
                 }

@@ -1,6 +1,7 @@
 // UI_tag: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI_tag.h
 #include "types/UI_Text3.h"
+#include "types/UI_image3.h"
 #include "types/UI_tag.h"
 #include "types/UIDisplayNode.h"
 #include <stdint.h>
@@ -141,17 +142,6 @@ __forceinline Tag::Tag(void* parent) : Widget(parent) {
     UI_tag_SetRect(this, &r3);
 }
 }
-namespace {
-// Struct_141621100_child: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141621100_child {
-    unsigned char _pad_0[0xC];
-    float left;                        // 0C  src: GUESS (low) (field of UI_image3)
-    float top;                        // 10  src: GUESS (low) (field of UI_image3)
-    float right;                        // 14  src: GUESS (low) (field of UI_image3)
-    float bottom;                        // 18  src: GUESS (low) (field of UI_image3)
-};
-static_assert(sizeof(Struct_141621100_child) == 0x1C, "Struct_141621100_child layout");
-}
 struct Vec4 {
     float x, y, z, w;
 };
@@ -225,10 +215,10 @@ void UI_tag::SetRect(void* rectInput /* src: GUESS (medium) */) {
     tmp.z = zCopy;
     tmp.w = wCopy;
     if (*(char**)child == vtbl_141b59880) {
-        ((Struct_141621100_child*)child)->left = xCopy;
-        ((Struct_141621100_child*)child)->top = yCopy;
-        ((Struct_141621100_child*)child)->right = zCopy;
-        ((Struct_141621100_child*)child)->bottom = wCopy;
+        ((UI_image3*)child)->left = xCopy;
+        ((UI_image3*)child)->top = yCopy;
+        ((UI_image3*)child)->right = zCopy;
+        ((UI_image3*)child)->bottom = wCopy;
         return;
     }
     child->set(&tmp);

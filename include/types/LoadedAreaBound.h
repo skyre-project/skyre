@@ -37,7 +37,7 @@ struct LoadedAreaBound : public NiRefObject {
     uint64_t unk28;                           // 28  std::uint64_t
     uint64_t unk30;                           // 30  std::uint64_t
     uint64_t maxYPhantom;                     // 38  std::uint64_t  // src: GUESS (confidence: medium) (sixth face phantom, built beyond the area's maximum y)
-    void* currentCell;                        // 40  TESObjectCell*
+    TESObjectCELL* currentCell;               // 40  TESObjectCell*  // type src: FO4_PDB
     uint64_t contactBodies;                   // 48  std::uint64_t  // src: GUESS (confidence: medium) (hash map replaced with the bodies collected from the face phantoms)
     uint8_t unk50[4];                         // 50  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 2 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint32_t contactBodyCapacity;             // 54  std::uint32_t  // src: GUESS (confidence: medium) (capacity of the hash table of bodies found in the face phantoms)

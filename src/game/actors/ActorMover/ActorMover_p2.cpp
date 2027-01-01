@@ -225,45 +225,10 @@ struct Hold {
 };
 }
 struct Pathing;
-namespace {
-// Struct_140790020_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140790020_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x40];
-    float goalRange;  // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x8];
-    float goalSlack;  // 54  src: GUESS (low)
-    unsigned char _pad_58[0x2B];
-    char flags;  // 83  src: GUESS (medium)
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_140790020_obj) == 0x88, "Struct_140790020_obj layout");
-}
 // sub_140790020: lazy-init pool alloc, build request via sub_1404d75a0/sub_140792650, set flags/floats on result object, release and return sub_14078fca0 result.
 struct Traversal;
 extern "C" unsigned char ActorMover_SetGoal_8fca0(ActorMover* self, void* a);
 struct MemoryManager;
-namespace {
-// Struct_140790180_req: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140790180_req {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140790180_req) == 0x10, "Struct_140790180_req layout");
-}
-namespace {
-// Struct_140790180_reqBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140790180_reqBytes {
-    unsigned char _pad_0[0x48];
-    float goalAngle;  // 48  src: GUESS (medium)
-    unsigned char _pad_4C[0x8];
-    float unk54;  // 54
-    unsigned char _pad_58[0x2B];
-    char flags;  // 83  src: GUESS (medium)
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_140790180_reqBytes) == 0x88, "Struct_140790180_reqBytes layout");
-}
 struct Traversal_140790180;
 // 1411b6ab0
 namespace {
@@ -571,7 +536,7 @@ unsigned long long ActorMover::SetGoalAndAngle(void* goalPos /* src: GUESS (low)
     PathingRequest* req;  // src: GUESS (medium) request object, refcounted
     unsigned char ret;  // src: GUESS (medium) result of sub_14078fca0
     Character* actor;  // src: GUESS (high) actor from this->actor
-    Struct_140790020_obj* obj;  // src: GUESS (medium) request object viewed as bytes
+    PathingRequest* obj;  // src: GUESS (medium) request object viewed as bytes
 
     pool = (PathingRequest*)MemoryManager::Instance().Allocate(0x100, 0, 0);
     if (pool)
@@ -583,10 +548,10 @@ unsigned long long ActorMover::SetGoalAndAngle(void* goalPos /* src: GUESS (low)
     (*(Pathing**)&Pathing_pInstance)->MakePathingLocation(buf, goalPos, (TESObjectCELL*)(long long)goalCellId, goalWorld);
     ActorMover::BuildRequest(actor, (char**)&req, (BSPathingLocation*)buf, tolerance, (Opaque_140792650_trav__p*)trav);
     BSPathingLocation_dtor_b6ab0(buf);
-    obj = (Struct_140790020_obj*)req;
-    obj->flags = ((unsigned char)obj->flags & 0xF7) | 4;
-    obj->goalRange = goalRange;
-    obj->goalSlack = goalSlack;
+    obj = req;
+    obj->goal.location.clientData = ((unsigned char)obj->goal.location.clientData & 0xF7) | 4;
+    obj->goal.targetPoint.x = goalRange;
+    obj->goal.targetAngleTolerance = goalSlack;
     ret = ActorMover_SetGoal_8fca0(this, &req);  // src: GUESS (low)
     if (req && _InterlockedExchangeAdd((volatile long*)&req->_refCount, -1) == 1) {
         void** vt = *(void***)req;
@@ -624,13 +589,13 @@ unsigned char ActorMover::SetGoalAndAngle_140790180(TESObjectREFR* request /* sr
         (*(Pathing**)&Pathing_pInstance)->MakePathingLocation(s.d, &request->data.location, parentCell, worldSpace);
         ActorMover::BuildRequest(actorBase, (char**)&req, (BSPathingLocation*)s.d, tolerance, (Opaque_140792650_trav__p*)trav);
     }
-    Struct_140790180_reqBytes* reqBytes = (Struct_140790180_reqBytes*)req;  // src: GUESS (low)
-    reqBytes->flags = (reqBytes->flags & 0xF7) | 4;  // keeps flag bit 2 set, clears bit 3
-    reqBytes->goalAngle = floatAt50;
-    reqBytes->unk54 = valueAt54;
+    PathingRequest* reqBytes = (PathingRequest*)req;  // src: GUESS (low)
+    reqBytes->goal.location.clientData = (reqBytes->goal.location.clientData & 0xF7) | 4;  // keeps flag bit 2 set, clears bit 3
+    reqBytes->goal.targetPoint.x = floatAt50;
+    reqBytes->goal.targetAngleTolerance = valueAt54;
     unsigned char result = ActorMover_SetGoal_8fca0(this, &req);  // src: GUESS (medium)
     void** reqObj = (void**)req;  // src: GUESS (low)
-    if (req && _InterlockedExchangeAdd((volatile long*)((Struct_140790180_req*)req)->refCount, -1) == 1)
+    if (req && _InterlockedExchangeAdd((volatile long*)&((PathingRequest*)req)->_refCount, -1) == 1)
         ((PolymorphicObject*)reqObj)->DeletingDtor(1);
     return result;
 }

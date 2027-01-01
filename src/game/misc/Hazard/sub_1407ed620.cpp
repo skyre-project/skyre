@@ -10,17 +10,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1407ed620_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ed620_self {
-    unsigned char _pad_0[0x4];
-    unsigned int lock;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    unsigned char size[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HazardHandleArray)
-};
-static_assert(sizeof(Struct_1407ed620_self) == 0x28, "Struct_1407ed620_self layout");
-}
-
-namespace {
 // Struct_1407ed620_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ed620_obj {
     unsigned char _pad_0[0x8];
@@ -91,9 +80,9 @@ struct TableLockGuard {
 
 extern "C" void sub_1407ed620(HazardHandleArray* container /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
     HazardHandleArray* const self_ = container;
-    Struct_1407ed620_self* self = (Struct_1407ed620_self*)container;  // src: GUESS (medium)
+    HazardHandleArray* self = container;  // src: GUESS (medium)
     AutoMemContext tag(MC_GAME_HAZARD);  // src: GUESS (low)
-    SpinLockGuard guard((volatile unsigned long*)&self->lock);  // src: GUESS (low)
+    SpinLockGuard guard((volatile unsigned long*)&self->unk04);  // src: GUESS (low)
 
     // handle table entry for this index; zeroed once its slot is released
     uint32_t* handleElem = (uint32_t*)((char*)self_->data + 4ULL * index);  // src: GUESS (medium)

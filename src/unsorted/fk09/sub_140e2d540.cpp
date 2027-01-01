@@ -31,15 +31,6 @@ static_assert(sizeof(Struct_140e2d540_pTexGlyph_2) == 0x30, "Struct_140e2d540_pT
 }
 
 namespace {
-// Struct_140e2d540_pFont: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e2d540_pFont {
-    unsigned char _pad_0[0x20];
-    char* pPackData;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e2d540_pFont) == 0x28, "Struct_140e2d540_pFont layout");
-}
-
-namespace {
 // Struct_140e2d540_pTexGlyph: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2d540_pTexGlyph {
     unsigned char _pad_0[0x8];
@@ -305,7 +296,7 @@ extern "C" void sub_140e2d540(GFxFontGlyphPacker* cache /* src: GUESS (medium) *
             do {
                 GlyphNode* base = arr->items;
                 GlyphNode* n = &base[idx3];
-                Struct_140e2d540_pFont* pFont = (Struct_140e2d540_pFont*)n->font;
+                GFxFontResource* pFont = n->font;
                 float left = n->bounds.Left;
                 float top = n->bounds.Top;
                 float right = n->bounds.Right;
@@ -378,7 +369,7 @@ extern "C" void sub_140e2d540(GFxFontGlyphPacker* cache /* src: GUESS (medium) *
                     pTexGlyph->originU = ox * invW;
                     pTexGlyph->originV = oy * invH;
 
-                    Opaque_140e2d540_pPackData* pPackData = (Opaque_140e2d540_pPackData*)pFont->pPackData;
+                    Opaque_140e2d540_pPackData* pPackData = (Opaque_140e2d540_pPackData*)pFont->pTGData;
                     if (pImgRes)
                         GFxResource_AddRef_077d0((char*)pImgRes);
                     if (pTexGlyph->unk10 == 0) {

@@ -3,6 +3,7 @@
 // release (lock at self+8); returns the last eax value like retail.
 #include "polymorphic_object.h"
 #include "types/PathingTaskData.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -14,15 +15,6 @@ struct Struct_1411f5580_self {
     unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f5580_self) == 0x18, "Struct_1411f5580_self layout");
-}
-
-namespace {
-// Struct_1411f5580_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f5580_lock {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f5580_lock) == 0x8, "Struct_1411f5580_lock layout");
 }
 
 namespace {
@@ -52,7 +44,7 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 
 extern "C" unsigned sub_1411f5580(Struct_1411f5580_self* self /* src: GUESS (medium) */, Struct_1411f5580_entry* src /* src: GUESS (medium) */) {
-    Struct_1411f5580_lock* lock = (Struct_1411f5580_lock*)&self->lock;  // src: GUESS (medium)
+    clib::BSSpinLock* lock = (clib::BSSpinLock*)&self->lock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(&self->lock, 0);
     Struct_1411f5580_slots* slots = (Struct_1411f5580_slots*)&self->entries;  // src: GUESS (medium)
     void* allocCtx[2];  // src: GUESS (low)

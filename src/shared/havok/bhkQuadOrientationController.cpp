@@ -1,6 +1,7 @@
 // bhkQuadOrientationController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkQuadOrientationController.h
 #include "types/hkpLinkedCollidable.h"
+#include "types/hkpClosestRayHitCollector.h"
 #include "types/ahkpWorld.h"
 #include "types/MemoryManager.h"
 #include "types/bhkQuadOrientationController.h"
@@ -135,15 +136,6 @@ static_assert(sizeof(Struct_1410c9fb0_this) == 0x1C, "Struct_1410c9fb0_this layo
 }
 
 namespace {
-// Struct_1410ca150_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410ca150_shape {
-    unsigned char _pad_0[0x294];
-    float height;  // 294  src: GUESS (low) (field of bhkCharacterController)
-};
-static_assert(sizeof(Struct_1410ca150_shape) == 0x298, "Struct_1410ca150_shape layout");
-}
-
-namespace {
 // Struct_1410ca150_startDir: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ca150_startDir {
     unsigned char _pad_0[0x10];
@@ -186,23 +178,6 @@ struct Struct_1410ca760_out {
     void* collector;                        // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ca760_out) == 0x80, "Struct_1410ca760_out layout");
-}
-
-namespace {
-// Struct_1410ca760_hc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410ca760_hc {
-    unsigned char _pad_0[0x8];
-    float earlyOutHitFraction;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x14];
-    float hitFraction;                        // 20  src: GUESS (medium)
-    unsigned char unk24[0xC];           // 24  src: SHAPE (embedded object: address only)
-    unsigned int shapeKey;                 // 30  src: GUESS (low)
-    unsigned char _pad_34[0x1C];
-    unsigned int shapeKeyIndex;  // 50  src: GUESS (low)
-    unsigned char _pad_54[0xC];
-    unsigned long long collidable;  // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410ca760_hc) == 0x68, "Struct_1410ca760_hc layout");
 }
 
 namespace {
@@ -438,7 +413,7 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(char* axi
     __m128 delta;  // src: GUESS (medium)
     __m128 start = _mm_loadu_ps((const float*)startDir);  // src: GUESS (medium)
     ((bhkCharacterController*)shape)->GetPositionImpl(supportBuf, 0);
-    float scale = 2.0f / ((Struct_1410ca150_shape*)shape)->height;  // src: GUESS (low)
+    float scale = 2.0f / ((bhkCharacterController*)shape)->height;  // src: GUESS (low)
     shapeAxis = _mm_loadu_ps((const float*)&((bhkCharacterController*)shape)->forwardVec);
     delta = _mm_sub_ps(start, supportBuf[0]);
     ((int*)&shapeAxis)[2] = 0;
@@ -561,12 +536,12 @@ char bhkQuadOrientationController::FindSupportPoint(bhkCharacterController* cont
     ((Struct_1410ca760_out*)out)->collidable = 0;
     ((Struct_1410ca760_out*)out)->unk70 = 0;
     out[0x90] = 0;
-    ((Struct_1410ca760_hc*)hc)->collidable = 0;
-    ((Struct_1410ca760_hc*)hc)->hitFraction = 1.0f;
-    *(unsigned long long*)((Struct_1410ca760_hc*)hc)->unk24 = 0xFFFFFFFFFFFFFFFFull;
-    ((Struct_1410ca760_hc*)hc)->shapeKeyIndex = 0;
-    ((Struct_1410ca760_hc*)hc)->shapeKey = 0xFFFFFFFFu;
-    ((Struct_1410ca760_hc*)hc)->earlyOutHitFraction = 1.0f;
+    ((hkpClosestRayHitCollector*)hc)->rayHit.rootCollidable = 0;
+    ((hkpClosestRayHitCollector*)hc)->rayHit.hitFraction = 1.0f;
+    *(unsigned long long*)&((hkpClosestRayHitCollector*)hc)->rayHit.extraInfo = 0xFFFFFFFFFFFFFFFFull;
+    ((hkpClosestRayHitCollector*)hc)->rayHit.shapeKeyIndex = 0;
+    ((hkpClosestRayHitCollector*)hc)->rayHit.shapeKeys[0] = 0xFFFFFFFFu;
+    ((hkpClosestRayHitCollector*)hc)->earlyOutHitFraction = 1.0f;
     *(void**)hc = vtbl_141a92d68;
     ((Struct_1410ca760_out*)out)->collector = hc;
     _mm_store_si128((__m128i*)&((Struct_1410ca760_out_b*)out)->unk80[0], _mm_setzero_si128());

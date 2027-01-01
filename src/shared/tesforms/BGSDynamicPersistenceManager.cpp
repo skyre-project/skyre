@@ -60,15 +60,6 @@ struct Struct_140204dd0_g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator {
 }
 
 namespace {
-// Struct_1402049c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402049c0_self {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402049c0_self) == 0x78, "Struct_1402049c0_self layout");
-}
-
-namespace {
 // Struct_140204ba0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140204ba0_dst {
     int actorHandle;  // 00  src: GUESS (medium)
@@ -422,7 +413,7 @@ bool BGSDynamicPersistenceManager::PromoteReference(TESForm* self, TESForm* key 
         if (!TESObjectREFR_GetPersistFlagValue((char*)self)) {
             TESObjectREFR_SetRefPersists((TESObjectREFR*)self, 1);
         }
-        ExtraDataList_AddPromotedRefOwner(((Struct_1402049c0_self*)self)->extraList, key);
+        ExtraDataList_AddPromotedRefOwner(&((TESObjectREFR*)self)->extraList, key);
         if (!TESObjectREFR_GetPermanentlyPersistent((char*)self) && !BGSSaveLoadGame_LoadForm_160b0(pSaveLoadGame, (char*)self)) {
             self->formFlags &= 0xffdfffffu;
         }

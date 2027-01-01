@@ -1,6 +1,7 @@
 // name: ActiveEffect::LoadActiveEffectList  // src: GUESS (confidence: medium) (clears the existing effect list, then reads effect records from the save buffer and inserts each int)
 // sub_1405bc3e0: loads active magic effects from a save game stream into a sorted BSSimpleList
 #include "types/Effect.h"
+#include "types/EffectSetting.h"
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
 #include "types/TESForm.h"
@@ -17,15 +18,6 @@ struct MagicItem;
 struct MemoryManager;
 struct TESBoundObject;
 struct TESForm;
-
-namespace {
-// Struct_1405bc3e0_baseEffect: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405bc3e0_baseEffect {
-    unsigned char _pad_0[0xC0];
-    unsigned int actualArch;  // C0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405bc3e0_baseEffect) == 0xC4, "Struct_1405bc3e0_baseEffect layout");
-}
 
 // Opaque_1405bc3e0_currItem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405bc3e0_currItem;
@@ -103,8 +95,8 @@ extern "C" void sub_1405bc3e0(BGSLoadGameBuffer* self, ListNode* effectList /* s
         if (magicItem && (unsigned)effectIdx < magicItem->effects.size) {
             effectItem = (Effect*)((char**)magicItem->effects.data)[effectIdx];
             if (effectItem) {
-                Struct_1405bc3e0_baseEffect* baseEffect = (Struct_1405bc3e0_baseEffect*)effectItem->baseEffect;
-                actualArch = baseEffect->actualArch;
+                EffectSetting* baseEffect = effectItem->baseEffect;
+                actualArch = baseEffect->data.archetype;
             }
         } else {
             effectItem = nullptr;

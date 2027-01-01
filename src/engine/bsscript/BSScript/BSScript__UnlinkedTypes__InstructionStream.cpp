@@ -300,31 +300,6 @@ static_assert(sizeof(Struct_1414d8e40_block) == 0x28, "Struct_1414d8e40_block la
 }
 extern "C" void* BSScript_Variable_ctor(void* dst, const void* src);  // 1414dc360
 // sub_1414d74d0 -- InstructionStream swap(a, b): exchange the 0x48 bytes of state field by field.
-namespace {
-// Struct_1414d74d0_lhs: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414d74d0_lhs {
-    unsigned char _pad_0[0x8];
-    unsigned int numInstructions;  // 08  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-};
-static_assert(sizeof(Struct_1414d74d0_lhs) == 0xC, "Struct_1414d74d0_lhs layout");
-}
-namespace {
-// Struct_1414d74d0_rhs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414d74d0_rhs {
-    long long swapTmp;                    // 00  src: GUESS (low)
-    unsigned int numInstructions;                 // 08  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    unsigned int numArguments;                 // 0C  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    unsigned char _pad_10[0x8];
-    long long scrapBuffer;                    // 18  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    long long baseIntruction;                    // 20  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    long long currentInstruction;                    // 28  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    long long head;                    // 30  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    long long current;                    // 38  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    long long tail;                    // 40  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-};
-static_assert(sizeof(Struct_1414d74d0_rhs) == 0x48, "Struct_1414d74d0_rhs layout");
-}
-
 // sub_1414d72d0  name: BSScript::UnlinkedTypes::InstructionStream::InstructionStream  // src: FO4_PDB (order: between 1414d7230 and 1414d7400; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 283, here 292)
 // sub_1414d72d0: builds a 0x48-byte table at a1 from entry array a2 (12-byte records) and list a3, returns a1.
 char* BSScript__UnlinkedTypes__InstructionStream::InstructionStream_1414d72d0(clib::BSTArray<void>* entries /* src: GUESS (medium) */, clib::BSTArray<void>* list /* src: GUESS (medium) */) {
@@ -829,35 +804,35 @@ void* BSScript__UnlinkedTypes__InstructionStream::AddArgument(void* arArgument__
 void BSScript__UnlinkedTypes__InstructionStream::Swap(void* rhs__p) {
     SKD_FN(1414d74d0);
     long long* lhs /* src: GUESS (medium) */ = (long long*)this;
-    Struct_1414d74d0_rhs* rhs /* src: GUESS (medium) */ = (Struct_1414d74d0_rhs*)rhs__p;
+    BSScript__UnlinkedTypes__InstructionStream* rhs /* src: GUESS (medium) */ = (BSScript__UnlinkedTypes__InstructionStream*)rhs__p;
     // Layout: qword @0, dword @8, dword @0xC, qwords @0x18..0x40 (swapped in place).
-    long long swapTmp = rhs->swapTmp;  // src: GUESS (medium)
-    rhs->swapTmp = *lhs;
+    long long swapTmp = (long long)rhs->scrapHeap;  // src: GUESS (medium)
+    rhs->scrapHeap = (void *)*lhs;
     *lhs = swapTmp;
     unsigned dwordAt8 = rhs->numInstructions;  // src: GUESS (medium)
-    rhs->numInstructions = ((Struct_1414d74d0_lhs*)lhs)->numInstructions;
-    ((Struct_1414d74d0_lhs*)lhs)->numInstructions = dwordAt8;
+    rhs->numInstructions = ((BSScript__UnlinkedTypes__InstructionStream*)lhs)->numInstructions;
+    ((BSScript__UnlinkedTypes__InstructionStream*)lhs)->numInstructions = dwordAt8;
     unsigned dwordAt12 = rhs->numArguments;  // src: GUESS (medium)
     rhs->numArguments = *((unsigned*)lhs + 3);
     *((unsigned*)lhs + 3) = dwordAt12;
     long long lhsQword24 = lhs[3];  // src: GUESS (medium)
-    long long rhsQword24 = rhs->scrapBuffer;  // src: GUESS (medium)
-    rhs->scrapBuffer = lhsQword24;
+    long long rhsQword24 = (long long)rhs->scrapBuffer;  // src: GUESS (medium)
+    rhs->scrapBuffer = (void *)lhsQword24;
     lhs[3] = rhsQword24;
-    long long qwordTmp = rhs->baseIntruction;  // src: GUESS (medium)
-    rhs->baseIntruction = lhs[4];
+    long long qwordTmp = (long long)rhs->baseIntruction;  // src: GUESS (medium)
+    rhs->baseIntruction = (void *)lhs[4];
     lhs[4] = qwordTmp;
-    qwordTmp = rhs->currentInstruction;
-    rhs->currentInstruction = lhs[5];
+    qwordTmp = (long long)rhs->currentInstruction;
+    rhs->currentInstruction = (void *)lhs[5];
     lhs[5] = qwordTmp;
-    qwordTmp = rhs->head;
-    rhs->head = lhs[6];
+    qwordTmp = (long long)rhs->head;
+    rhs->head = (void *)lhs[6];
     lhs[6] = qwordTmp;
-    qwordTmp = rhs->current;
-    rhs->current = lhs[7];
+    qwordTmp = (long long)rhs->current;
+    rhs->current = (void *)lhs[7];
     lhs[7] = qwordTmp;
     long long lhsQword64 = lhs[8];  // src: GUESS (medium)
-    long long scratch = rhs->tail;  // src: GUESS (medium)
-    rhs->tail = lhsQword64;
+    long long scratch = (long long)rhs->tail;  // src: GUESS (medium)
+    rhs->tail = (void *)lhsQword64;
     lhs[8] = scratch;
 }

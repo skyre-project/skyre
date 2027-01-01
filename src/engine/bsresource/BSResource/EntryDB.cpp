@@ -99,15 +99,6 @@ static_assert(sizeof(Struct_140507350_self_v) == 0x240, "Struct_140507350_self_v
 }
 
 namespace {
-// Struct_14051e710_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14051e710_self_2 {
-    unsigned char _pad_0[0xD0];
-    unsigned char asyncRequestManager[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14051e710_self_2) == 0xD8, "Struct_14051e710_self_2 layout");
-}
-
-namespace {
 // Struct_1402460f0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402460f0_base {
     unsigned char _pad_0[0x60];
@@ -141,15 +132,6 @@ struct Struct_140fd8740_self {
     unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fd8740_self) == 0x118, "Struct_140fd8740_self layout");
-}
-
-namespace {
-// Struct_1402454a0_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402454a0_base_2 {
-    unsigned char _pad_0[0x130];
-    unsigned char loadQueues[0x8];  // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402454a0_base_2) == 0x138, "Struct_1402454a0_base_2 layout");
 }
 
 namespace {
@@ -238,16 +220,6 @@ struct Struct_14042b4e0_base {
     unsigned char requestPool[0x8];          // 238  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042b4e0_base) == 0x240, "Struct_14042b4e0_base layout");
-}
-
-namespace {
-// Struct_14042b680_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14042b680_self {
-    unsigned char _pad_0[0xD0];
-    unsigned char taskQueue[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char loadQueueCursor[0x8];          // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14042b680_self) == 0x1F8, "Struct_14042b680_self layout");
 }
 
 namespace {
@@ -586,7 +558,7 @@ EntryDB* EntryDB::DeletingDtor_1402454a0(unsigned int flags /* src: GUESS (low) 
         } while (headSigned != _InterlockedCompareExchange((long*)&base->bucketIndex, (bucketIndex + 1) & 7, headSigned));
         unsigned long long bucketOffset = (unsigned long long)bucketIndex * 3;  // src: GUESS (low) 24-byte bucket stride
         Struct_1402454a0_item* item = 0;  // src: GUESS (medium) dequeued node
-        Struct_1402454a0_bucket* bucket = (Struct_1402454a0_bucket*)&((Struct_1402454a0_unk130_el*)(((Struct_1402454a0_base_2*)base)->loadQueues))[bucketOffset];  // src: GUESS (medium) bucket spinlock and queue head
+        Struct_1402454a0_bucket* bucket = (Struct_1402454a0_bucket*)&((Struct_1402454a0_unk130_el*)(&((EntryDB*)base)->loadQueues))[bucketOffset];  // src: GUESS (medium) bucket spinlock and queue head
         unsigned long long* queueHead = (unsigned long long*)&bucket->head;  // src: GUESS (medium) queue head link
         for (;;) {
             while (_InterlockedCompareExchange((long*)bucket, 1, 0))
@@ -890,7 +862,7 @@ EntryDB* EntryDB::DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) 
 // Destructor / deleting destructor for queued task manager (drains 8 queues)
 EntryDB* EntryDB::DeletingDtor_14042b680(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14042b680);
-    Struct_14042b680_self* self /* src: GUESS (high) */ = (Struct_14042b680_self*)this;
+    EntryDB* self /* src: GUESS (high) */ = this;
     *(uint64_t*)self = (uint64_t)BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_vftable;
     {
         BaseGuard bg{(void**)self};
@@ -944,7 +916,7 @@ EntryDB* EntryDB::DeletingDtor_14042b680(unsigned int deleteFlags /* src: GUESS 
     }
     if (deleteFlags & 1)
         operator_delete_sized(self, 0x3250);
-    return (EntryDB*)self;
+    return self;
 }
 
 // sub_14042c220  name: BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>::CancelLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
@@ -1588,7 +1560,7 @@ unsigned long long* EntryDB::DeletingDtor_14051e710(unsigned int flags /* src: G
     } while (slotsLeft);
     BSResource_FlushDeferredBuckets((char*)self, 1);  // BSResource::FlushDeferredBuckets
     g_pBSResource_EntryDB = slotsLeft;
-    BSResource_AsyncRequestManager_dtor(&(*(unsigned char(*)[288])((Struct_14051e710_self_2*)self)->asyncRequestManager));  // ~AsyncRequestManager
+    BSResource_AsyncRequestManager_dtor(&(*(unsigned char(*)[288])self->taskQueue));  // ~AsyncRequestManager
     BSResource_IEntryDB_dtor_cd4c0((void**)self);  // ~IEntryDB
     if (flags & 1)
         operator_delete_sized(self, 0x9a0);  // scalar delete of 0x9a0-byte object

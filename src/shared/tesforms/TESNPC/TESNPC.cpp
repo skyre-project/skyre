@@ -93,14 +93,6 @@ struct Struct_1403c1570_foundIdx {
 }
 
 namespace {
-// Struct_1403c6630_raceRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403c6630_raceRef {
-    unsigned char _pad_0[0x258];
-    long long voiceTypes;  // 258  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1403c71f0_self_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403c71f0_self_b {
     unsigned char _pad_0[0xA2];
@@ -146,15 +138,6 @@ static_assert(sizeof(Struct_1403bfe40_listEntry) == 0x14, "Struct_1403bfe40_list
 }
 
 namespace {
-// Struct_1403c05c0_activator_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c05c0_activator_2 {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1403c05c0_activator_2) == 0x100, "Struct_1403c05c0_activator_2 layout");
-}
-
-namespace {
 // Struct_1403c6330_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c6330_node_2 {
     unsigned char _pad_0[0x1A];
@@ -171,25 +154,6 @@ struct Struct_1403c1570_linkedNpc {
     unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c1570_linkedNpc) == 0x38, "Struct_1403c1570_linkedNpc layout");
-}
-
-namespace {
-// Struct_1403bdd00_apCopy: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403bdd00_apCopy {
-    unsigned char _pad_0[0x190];
-    unsigned char playerSkills[0x70];         // 190  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESNPC)
-    void* unk200;                       // 200
-};
-static_assert(sizeof(Struct_1403bdd00_apCopy) == 0x208, "Struct_1403bdd00_apCopy layout");
-}
-
-namespace {
-// Struct_1403be3c0_v2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403be3c0_v2 {
-    unsigned char _pad_0[0x108];
-    unsigned int raceFlags;  // 108  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403be3c0_v2) == 0x10C, "Struct_1403be3c0_v2 layout");
 }
 
 namespace {
@@ -440,15 +404,6 @@ struct Struct_1403c4440_e_unk00 {
     unsigned char unk19D;  // 19D
 };
 static_assert(sizeof(Struct_1403c4440_e_unk00) == 0x19E, "Struct_1403c4440_e_unk00 layout");
-}
-
-namespace {
-// Struct_1403c4440_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403c4440_e {
-    Struct_1403c4440_e_unk00* object;    // 00  src: GUESS (low) (field of InventoryEntryData)
-    void* extraSlot;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403c4440_e) == 0x10, "Struct_1403c4440_e layout");
 }
 
 namespace {
@@ -1193,7 +1148,7 @@ void TESNPC::Copy(TESForm* apCopy /* name src: FO4_PDB */) {
     BGSOverridePackCollection_CopyComponent(&(*(void**)&static_cast<BGSOverridePackCollection&>(*this)), apCopy);
     BGSPerkRankArray_CopyComponent((char*)&(*(void**)&static_cast<BGSPerkRankArray&>(*this)), apCopy);
 
-    *(Block2C*)&this->playerSkills.values[0] = *(const Block2C*)((Struct_1403bdd00_apCopy*)apCopy)->playerSkills;
+    *(Block2C*)&this->playerSkills.values[0] = *(const Block2C*)&((TESNPC*)apCopy)->playerSkills;
     this->gearedUpWeapons = ((TESNPC*)apCopy)->gearedUpWeapons;
     BSFixedString_assign_b11e0((char**)&this->shortName, (char**)&((TESNPC*)apCopy)->shortName);
 
@@ -1271,7 +1226,7 @@ char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
         *(char**)&this->race = resolvedRace;
         this->RemoveChange(0x2000000);
         this->originalRace = nullptr;
-    } else if ((((Struct_1403be3c0_v2*)resolvedRace)->raceFlags & 0xC000000) == 0) {
+    } else if ((((TESRace*)resolvedRace)->data.flags & 0xC000000) == 0) {
         *(char**)&this->race = resolvedRace;
         this->AddChange(0x2000000);
         if (npcId != 7 || resolvedRace != ((char*)g_pPlayer->charGenRace)) {
@@ -1319,7 +1274,7 @@ char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
                 }
             }
         }
-        if (((((Struct_1403be3c0_v2*)resolvedRace)->raceFlags >> 26) & 1) != 0) {
+        if (((((TESRace*)resolvedRace)->data.flags >> 26) & 1) != 0) {
             this->CollectHeadParts((Opaque_1403ca2e0_visit__p*)&pair_ctx);
         }
         *(char**)&this->race = resolvedRace;
@@ -1546,7 +1501,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
 
     if (!activator)
         return false;
-    if (!(((Struct_1403c05c0_activator_2*)activator)->currentProcess))
+    if (!(((Actor*)activator)->currentProcess))
         return false;
     if (!sub_140690b60((char*)target))
         return false;
@@ -1564,7 +1519,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
     if (aiProc->GetFadeState() != 0)
         return false;
 
-    TESPackage* activatorPkg = ((AIProcess*)*(char**)&(((Struct_1403c05c0_activator_2*)activator)->currentProcess))->GetPackageThatIsRunning();  // src: GUESS (medium)
+    TESPackage* activatorPkg = ((AIProcess*)*(char**)&(((Actor*)activator)->currentProcess))->GetPackageThatIsRunning();  // src: GUESS (medium)
     TESPackage* targetPkg = aiProc->GetPackageThatIsRunning();  // src: GUESS (medium)
 
     PlayerCharacter* player = g_pPlayer;
@@ -1604,7 +1559,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
             target->AddChange(0x80000000u);
         }
         if (activator != g_pPlayer) {
-            Actor* activatorAIProc = (Actor*)(((Struct_1403c05c0_activator_2*)activator)->currentProcess);  // src: GUESS (medium)
+            Actor* activatorAIProc = (Actor*)(((Actor*)activator)->currentProcess);  // src: GUESS (medium)
             if (activatorAIProc)
                 AIProcess_SetTargetActivated(activatorAIProc, true);
         }
@@ -1662,7 +1617,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
     if ((((target->actorState1.lifeState & 0x1E00000) - 0xC00000) & 0xFFDFFFFF) != 0 &&
         (target->boolBits >> 31) == 0) {
         if ((char*)activator != (char*)g_pPlayer && Actor_IsHostileToActorWithThreshold((char*)activator, target, 0xFF)) {
-            if (AIProcess_EnterCombat((long long)(((Struct_1403c05c0_activator_2*)activator)->currentProcess), (long long)activator, (long long)target, 0))
+            if (AIProcess_EnterCombat((long long)(((Actor*)activator)->currentProcess), (long long)activator, (long long)target, 0))
                 return true;
         } else {
             if (((target->boolBits >> 30) & 1) == 0) {
@@ -1686,7 +1641,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
             return true;
         }
         if (activatorPkgCur && activatorPkgCur->packData.packType == 2) {
-            ((AIProcess*)*(char**)&(((Struct_1403c05c0_activator_2*)activator)->currentProcess))->AddToProcedureIndexRunning((Actor*)activator, 2);
+            ((AIProcess*)*(char**)&(((Actor*)activator)->currentProcess))->AddToProcedureIndexRunning((Actor*)activator, 2);
             return true;
         }
         return true;
@@ -1795,7 +1750,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
         int procType = 2;  // src: GUESS (low)
         if (&activatorPkg->packSched == nullptr || activatorPkg->packSched.psData.duration != 0)
             procType = 1;
-        ((AIProcess*)*(char**)&(((Struct_1403c05c0_activator_2*)activator)->currentProcess))->AddToProcedureIndexRunning((Actor*)activator, procType);
+        ((AIProcess*)*(char**)&(((Actor*)activator)->currentProcess))->AddToProcedureIndexRunning((Actor*)activator, procType);
         ((void (*)(char*, int, bool, void*))(*(const TESObjectREFR_vtbl**)activator)->SetDialogueWithPlayer)((char*)activator, 1, true, nullptr);
         target->InterruptCast(0);
         VATS_QuitVATSPlayback(VATS_pInstance, false, false, false);
@@ -2207,12 +2162,12 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
         if (actor) {
             if (((u32)actor->boolBits >> 0x1a) & 1) {
                 for (u32 i = 0; (int)i < 0x20; ++i) {
-                    Struct_1403c4440_e* e = (Struct_1403c4440_e*)InventoryChanges_GetBestArmor((char*)invChanges, (char*)ref, i, true);
+                    InventoryEntryData* e = (InventoryEntryData*)InventoryChanges_GetBestArmor((char*)invChanges, (char*)ref, i, true);
                     if (!e)
                         continue;
                     char* item = (char*)e->object;
                     if (!ref->WearingObject((TESBoundObject*)item)) {
-                        char** ex = (char**)e->extraSlot;
+                        char** ex = (char**)e->extraLists;
                         BaseExtraList* extra = (BaseExtraList*)(ex ? *ex : 0);
                         Actor* asActor = 0;
                         if (ref && (u8)ref->formType == 0x3e)
@@ -2288,10 +2243,10 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
             for (;;) {
                 if (!(u8)cnt)
                     break;
-                Struct_1403c4440_e* rec = (Struct_1403c4440_e*)sorted[k];
+                InventoryEntryData* rec = (InventoryEntryData*)sorted[k];
                 if (rec) {
                     if (!ref->WearingObject((TESBoundObject*)rec->object)) {
-                        if ((((u8)(u8)rec->object->unk19D - 7) & 0xfd) == 0) {
+                        if ((((u8)(u8)((Struct_1403c4440_e_unk00 *)rec->object)->unk19D - 7) & 0xfd) == 0) {
                             char** w = InventoryChanges_GetBestAmmo((char*)invChanges, this, (char*)rec->object);
                             if (w) {
                                 Struct_1403c4440_w1* ammoExtra = (Struct_1403c4440_w1*)w[1];
@@ -2304,7 +2259,7 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
                                     freeRec(w);
                             }
                         }
-                        char** extraSlot = (char**)rec->extraSlot;
+                        char** extraSlot = (char**)rec->extraLists;
                         BaseExtraList* rx = (BaseExtraList*)(extraSlot ? *extraSlot : 0);
                         char* act = 0;
                         if ((u8)ref->formType == 0x3e)
@@ -2714,7 +2669,7 @@ long long TESNPC::GetObjectVoiceType_1403c6630() {
     if (!cachedVoice) {
         char* raceRef = (char*)this->race;  // src: GUESS (medium) (race of this NPC)
         if (raceRef)
-            return (&((Struct_1403c6630_raceRef*)raceRef)->voiceTypes)[(int)::TESActorBase_GetSex(this)];
+            return ((long long*)&((TESRace*)raceRef)->defaultVoiceTypes)[(int)::TESActorBase_GetSex(this)];
         else
             return 0;
     }

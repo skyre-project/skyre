@@ -5,6 +5,8 @@
 #include "module_tls.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimVM.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
+#include "types/BSStorage.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -68,24 +70,6 @@ static_assert(sizeof(Struct_1409d9120_vtbl) == 0x160, "Struct_1409d9120_vtbl lay
 }
 
 namespace {
-// Struct_1409d8440_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d8440_lockWord {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409d8440_lockWord) == 0x8, "Struct_1409d8440_lockWord layout");
-}
-
-namespace {
-// Struct_1409d8e40_lockPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d8e40_lockPtr {
-    unsigned char _pad_0[0x4];
-    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409d8e40_lockPtr) == 0x8, "Struct_1409d8e40_lockPtr layout");
-}
-
-namespace {
 // Struct_1409d92a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d92a0_entry {
     unsigned char _pad_0[0x8];
@@ -93,33 +77,6 @@ struct Struct_1409d92a0_entry {
     unsigned int timeoutMs;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409d92a0_entry) == 0x10, "Struct_1409d92a0_entry layout");
-}
-
-namespace {
-// Struct_1409d92a0_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d92a0_lockWord {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409d92a0_lockWord) == 0x8, "Struct_1409d92a0_lockWord layout");
-}
-
-namespace {
-// Struct_1409da960_recLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409da960_recLock {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409da960_recLock) == 0x8, "Struct_1409da960_recLock layout");
-}
-
-namespace {
-// Struct_1409daf60_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409daf60_lockWord {
-    unsigned char _pad_0[0x4];
-    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409daf60_lockWord) == 0x8, "Struct_1409daf60_lockWord layout");
 }
 
 namespace {
@@ -1030,34 +987,8 @@ struct Struct_1409e4ff0_unk00 {
 static_assert(sizeof(Struct_1409e4ff0_unk00) == 0x30, "Struct_1409e4ff0_unk00 layout");
 }
 namespace {
-// Struct_1409e4ff0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e4ff0_lock {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e4ff0_lock) == 0x8, "Struct_1409e4ff0_lock layout");
-}
-namespace {
-// Struct_1409e4ff0_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e4ff0_buffer {
-    unsigned char _pad_0[0x10];
-    void* writePos;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e4ff0_buffer) == 0x18, "Struct_1409e4ff0_buffer layout");
-}
-namespace {
 // Struct_1409e4ff0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSStorage at the same offsets
-struct Struct_1409e4ff0_stream {
-    Struct_1409e4ff0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    char swapBytes;  // 0C
-    unsigned char _pad_D[0x3];
-    Struct_1409e4ff0_buffer* streamBuffer;     // 10
-    char useStreamBuffer;                         // 18
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_1409e4ff0_stream) == 0x20, "Struct_1409e4ff0_stream layout");
 }
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" unsigned int sub_1409eb170(void* self, void* p);
@@ -1194,7 +1125,7 @@ __forceinline bool ReadU32(char* stream, volatile unsigned* outVal) {
 // sub_1409d8440: lock-guarded slot swap + release, then conditional sub_1409e7df0 call with fallback float
 long long SkyrimVM::DispatchRenderSafeCalls(float seconds /* src: GUESS (low) */) {
     SKD_FN(1409d8440);
-    Struct_1409d8440_lockWord* lockWord = (Struct_1409d8440_lockWord*)&this->renderSafeQueueLock;  // src: GUESS (medium)
+    clib::BSSpinLock* lockWord = &this->renderSafeQueueLock;  // src: GUESS (medium)
     float t = seconds;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)lockWord, 0u);
     // swap the post-render queue slot pair under the lock
@@ -1379,7 +1310,7 @@ __int64 SkyrimVM::WaitRealTime(float timeoutSeconds /* src: GUESS (medium) */, u
     int totalTimeoutMs = clampedMs + (int)SkyrimVM_GetTimeOutsideMenus(this);  // src: GUESS (low)
     // Per-thread TLS block; the tag slot at +0x768 is saved and restored around the call.
     TagScope_1409d8e40 tag(&tls_memContext, 0x14);
-    Struct_1409d8e40_lockPtr* lockPtr = (Struct_1409d8e40_lockPtr*)&this->queuedWaitEventLock;  // src: GUESS (medium) (recursive lock, owner at +0 and count at +4)
+    clib::BSSpinLock* lockPtr = &this->queuedWaitEventLock;  // src: GUESS (medium) (recursive lock, owner at +0 and count at +4)
     BSRecursiveLock_Lock((unsigned*)lockPtr, 0);
     Args args;
     args.timeoutMs = totalTimeoutMs;
@@ -1453,7 +1384,7 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
     TagScope_1409d92a0 scope(tagBlock);
     unsigned int oldTag = scope.old;  // src: GUESS (medium) -- restored on exit
 
-    Struct_1409d92a0_lockWord* lockWord = (Struct_1409d92a0_lockWord*)&this->queuedOnUpdateEventLock;  // src: GUESS (high) -- per-VM spin lock
+    clib::BSSpinLock* lockWord = &this->queuedOnUpdateEventLock;  // src: GUESS (high) -- per-VM spin lock
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
 
     Arr* arr = (Arr*)&this->queuedOnUpdateEvents;  // src: GUESS (high) -- entry array
@@ -1786,15 +1717,15 @@ void SkyrimVM::IndexFormByKey(unsigned long long key /* src: GUESS (low) */, TES
 // Forgets the inventory event filter of an object: takes its key out of the map at this+0x8958, under the recursive lock at this+0x8950.
 unsigned long SkyrimVM::ReleaseRecursiveLock_1409da960(unsigned long long key /* src: GUESS (high) (what is erased) */) {
     SKD_FN(1409da960);
-    Struct_1409da960_recLock* recLock = (Struct_1409da960_recLock*)&this->InventoryEventFilterMapLock;  // src: GUESS (high) recursive lock at +0x8950, not a header member
+    clib::BSSpinLock* recLock = &this->InventoryEventFilterMapLock;  // src: GUESS (high) recursive lock at +0x8950, not a header member
     BSRecursiveLock_Lock((unsigned*)recLock, 0);
     BSTCRC32Map_Erase(&this->InventoryEventFilterMap, &key);
     DWORD result = 0;
     if (recLock) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if ((DWORD)recLock->owningThread == result) {
-            if ((DWORD)recLock->lockCount == 1) {
+        if (recLock->owningThread == result) {
+            if (recLock->lockCount == 1) {
                 recLock->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange(&recLock->lockCount, 0, 1);
@@ -1870,7 +1801,7 @@ unsigned long SkyrimVM::Freeze(unsigned char flag /* src: GUESS (medium) */) {
 __int64 SkyrimVM::IsFrozen() {
     SKD_FN(1409daf60);
     // Lock word sits at +0x688, inside currentVMTimeLock (0x684).
-    Struct_1409daf60_lockWord* lockWord = (Struct_1409daf60_lockWord*)&this->frozenLock;  // src: GUESS (medium)
+    clib::BSSpinLock* lockWord = &this->frozenLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
     // Byte read at +0x690 (currentVMMenuModeTime) is captured before the lock is released.
     unsigned char savedByte = *(&this->isFrozen);  // src: GUESS (low)
@@ -2396,8 +2327,8 @@ unsigned char SkyrimVM::FindMatchingRef(long long key /* src: GUESS (low) */, in
 // Locked 4-byte stream write (optional byteswap, direct-buffer or vcall fallback), then lock release.
 bool SkyrimVM::WriteBlockSize(void* stream__p) {
     SKD_FN(1409e4ff0);
-    Struct_1409e4ff0_stream* stream /* src: GUESS (low) */ = (Struct_1409e4ff0_stream*)stream__p;
-    Struct_1409e4ff0_lock* lock = (Struct_1409e4ff0_lock*)&this->userLogMapLock;  // src: GUESS (medium)
+    BSStorage* stream /* src: GUESS (low) */ = (BSStorage*)stream__p;
+    clib::BSSpinLock* lock = &this->userLogMapLock;  // src: GUESS (medium)
     char* lockAcquire = (char*)&this->userLogMapLock;  // src: GUESS (medium)
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(lockAcquire, 0);
     char* stringRecords = (char*)&this->userLogMap.pad08;  // src: GUESS (low)
@@ -2416,7 +2347,7 @@ bool SkyrimVM::WriteBlockSize(void* stream__p) {
     if (stream->swapBytes) {
         // stream requests big-endian block sizes
         blockSize = _byteswap_ulong(blockSize);
-        lock = (Struct_1409e4ff0_lock*)lockAcquire;
+        lock = (clib::BSSpinLock*)lockAcquire;
     }
     if (stream->useStreamBuffer && stream->streamBuffer) {
         // direct buffer path: write the size without a virtual call
@@ -2424,12 +2355,12 @@ bool SkyrimVM::WriteBlockSize(void* stream__p) {
         ok = writeResult == 0;
         if (writeResult)
             goto LABEL_9;
-        Struct_1409e4ff0_buffer* buffer = stream->streamBuffer;  // src: GUESS (medium)
-        *(unsigned int*)buffer->writePos = blockSize;
-        *(unsigned long long*)&buffer->writePos += 4;
+        BSStorageDefs__StreamBuffer* buffer = stream->streamBuffer;  // src: GUESS (medium)
+        *(unsigned int*)buffer->head = blockSize;
+        *(unsigned long long*)&buffer->head += 4;
     } else {
         // fallback: stream's own write vcall
-        writeResult = (*(int (**)(void*, unsigned long long, unsigned int*))(stream->vtbl)->unk28)(stream, 4, &blockSize);
+        writeResult = (*(int (**)(void*, unsigned long long, unsigned int*))((*(Struct_1409e4ff0_unk00 **)stream))->unk28)(stream, 4, &blockSize);
     }
     ok = writeResult == 0;
 LABEL_9:
@@ -2442,9 +2373,9 @@ LABEL_9:
     }
     if (lock) {
         _mm_lfence();
-        if (lock->ownerThread == (int)GetCurrentThreadId()) {
+        if (lock->owningThread == (int)GetCurrentThreadId()) {
             if (lock->lockCount == 1) {
-                lock->ownerThread = 0;
+                lock->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
                 return result;

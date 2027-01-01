@@ -76,24 +76,6 @@ struct Opaque_1411ea4e0_subField30;
 namespace {
 // Struct_1411ea4e0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSNavmeshInfo at the same offsets
-struct Struct_1411ea4e0_rec {
-    unsigned int formID;                 // 00  src: GUESS (medium)
-    float approxLocationX;                        // 04  src: GUESS (medium)
-    float approxLocationY;                        // 08  src: GUESS (medium)
-    float approxLocationZ;                        // 0C  src: GUESS (medium)
-    void* connectedDoors;                        // 10
-    void* adjacentMeshes;                        // 18
-    unsigned short connectedDoorCount;               // 20
-    unsigned short adjacentMeshCount;               // 22
-    float preferredPercent;                        // 24
-    unsigned char _pad_28[0x8];
-    void* bounds;                        // 30  // src: FO4_PDB (confidence: medium) (BSNavmeshInfo::pBounds)
-    void* cell;                         // 38
-    unsigned short preferredStartIndex;  // 40  // src: FO4_PDB (confidence: medium) (BSNavmeshInfo::usPreferredStartIndex)
-    unsigned char flags;                 // 42
-    unsigned char _pad_43[0x5];
-};
-static_assert(sizeof(Struct_1411ea4e0_rec) == 0x48, "Struct_1411ea4e0_rec layout");
 }
 struct IAllocatorFunctor;
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -252,14 +234,6 @@ __forceinline unsigned long long SatMul4(unsigned int v) {
     unsigned __int64 lo = _umul128(v, 4ull, &hi);
     return hi ? ~0ull : lo;
 }
-}
-namespace {
-// Struct_1411eaad0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411eaad0_self {
-    unsigned char _pad_0[0x30];
-    void* bounds;  // 30  src: GUESS (low) (field of BSNavmeshInfo)
-};
-static_assert(sizeof(Struct_1411eaad0_self) == 0x38, "Struct_1411eaad0_self layout");
 }
 // Opaque_1411eaad0_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411eaad0_child;
@@ -424,7 +398,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
     } else {
         rec->bounds = 0;
     }
-    BSTPathingFactoryManager_Read(arc, &rec->cell);
+    BSTPathingFactoryManager_Read(arc, (void **)&rec->cell);
 
     void** doorCursor = (void**)doorArray[1];
     if (doorArray[1]) {
@@ -455,13 +429,13 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
 // sub_1411ea4e0: serializes object fields, index arrays, refcounted sub-objects, and extra data to stream
 void BSNavmeshInfo::Write(void* writer /* src: GUESS (medium) */) {
     SKD_FN(1411ea4e0);
-    Struct_1411ea4e0_rec* rec /* src: GUESS (medium) */ = (Struct_1411ea4e0_rec*)this;
-    (*(void (**)(void*, unsigned int))(*(char**)writer + 0x58))(writer, rec->formID);
+    BSNavmeshInfo* rec /* src: GUESS (medium) */ = this;
+    (*(void (**)(void*, unsigned int))(*(char**)writer + 0x58))(writer, rec->navMeshID);
     (*(void (**)(void*, unsigned int))(*(char**)writer + 0x20))(writer, rec->flags);
-    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->approxLocationX);
-    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->approxLocationY);
-    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->approxLocationZ);
-    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->preferredPercent);
+    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->approxLocation.x);
+    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->approxLocation.y);
+    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->approxLocation.z);
+    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, (*(float*)&rec->preferredPercent));
 
     unsigned int totalIndices = rec->adjacentMeshCount;
     IntScrapArray intArr(totalIndices);
@@ -684,8 +658,8 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short index /* src: GUESS
 // sub_1411eaac0  name: BSNavmeshInfo::SetNavMesh  // src: FO4_PDB (order: between 1411ea0e0 and 1411eacf0; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 5, here 5)
 void BSNavmeshInfo::SetNavMesh(unsigned long long b) {
     SKD_FN(1411eaac0);
-    BSNavmeshInfo* self = (BSNavmeshInfo*)this;
-    self->navMesh = (char*)b;
+    BSNavmeshInfo* self = this;
+    self->navMesh = (BSNavmesh*)(char*)b;
 }
 
 // sub_1411eaad0  name: BSNavmeshInfo::GetBounds  // src: FO4_PDB (order: between 1411ea0e0 and 1411eacf0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 34, here 35)
@@ -693,7 +667,7 @@ bool BSNavmeshInfo::GetBounds(void* context__p) {
     SKD_FN(1411eaad0);
     BSNavmeshInfo* self /* src: GUESS (medium) */ = this;
     Struct_1411eaad0_context* context /* src: GUESS (low) */ = (Struct_1411eaad0_context*)context__p;
-    Opaque_1411eaad0_child* child = (Opaque_1411eaad0_child*)((Struct_1411eaad0_self*)self)->bounds;  // src: GUESS (medium)
+    Opaque_1411eaad0_child* child = (Opaque_1411eaad0_child*)self->bounds;  // src: GUESS (medium)
     bool hasChild = child != 0;  // src: GUESS (high)
     if (child) ((void (*)(void* p, void* a2))BSCompressedNavmeshBounds_ToBSNavmeshBounds)(child, context);
     return hasChild;  // src: GUESS (low)

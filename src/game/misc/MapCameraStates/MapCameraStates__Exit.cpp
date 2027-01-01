@@ -2,6 +2,7 @@
 // Layout: types/MapCameraStates__Exit.h
 #include "mem_context.h"
 #include "types/Struct_140998970.h"
+#include "types/MapCamera.h"
 #include "types/TESCameraState.h"
 #include "types/Struct_140996740.h"
 #include "types/UIMessageQueue.h"
@@ -20,14 +21,6 @@ struct Struct_1409988b0_t1 {
 static_assert(sizeof(Struct_1409988b0_t1) == 0x60, "Struct_1409988b0_t1 layout");
 }
 
-namespace {
-// Struct_140998970_camera: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140998970_camera {
-    unsigned char _pad_0[0x50];
-    long long worldSpace;  // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140998970_camera) == 0x58, "Struct_140998970_camera layout");
-}
 extern "C" char DAT_141806460[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned DAT_14369a278;
@@ -70,7 +63,7 @@ void MapCameraStates__Exit::SendMessages() {
 TESCamera* MapCameraStates__Exit::GetHeadingDirection(Struct_140998970* outDirection /* src: GUESS (medium) out pointer for the 2D sin/cos pair */) {
     SKD_FN(140998970);
     TESCamera* camera = this->camera;  // src: GUESS (high) field name from header
-    __int64 target = ((Struct_140998970_camera*)camera)->worldSpace;  // src: GUESS (low) pointer at +0x50 of camera
+    __int64 target = (long long)((MapCamera*)camera)->worldSpace;  // src: GUESS (low) pointer at +0x50 of camera
     if (target) {
         Struct_140996740* state = (Struct_140996740*)TESWorldSpace_GetWorldMapData((void*)target);  // src: GUESS (low) helper returns sub-object
         float scale = *(float*)kFloat_Neg0p008726646;  // src: GUESS (medium) constant multiplier

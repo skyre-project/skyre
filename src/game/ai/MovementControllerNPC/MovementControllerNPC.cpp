@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/IMovementSetTweener.h"
+#include "types/Character.h"
+#include "types/ActorState.h"
 #include "types/MovementPlannerAgentDirectControl.h"
 #include "types/BSPathingStreamRead.h"
 #include "types/BSPathingStreamWrite.h"
@@ -87,15 +89,6 @@ static_assert(sizeof(Struct_140795350_data_el) == 0x68, "Struct_140795350_data_e
 }
 
 namespace {
-// Struct_140795120_ctrlObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140795120_ctrlObj {
-    unsigned char _pad_0[0xC0];
-    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140795120_ctrlObj) == 0xC8, "Struct_140795120_ctrlObj layout");
-}
-
-namespace {
 // Struct_140795c60_oldValue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140795c60_oldValue {
     unsigned char _pad_0[0x8];
@@ -148,9 +141,6 @@ struct Opaque_140797ee0_payload;
 // Opaque_1407982a0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407982a0_arg;
 
-// Opaque_140795120_ctrlObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140795120_ctrlObj;
-
 // Opaque_140795350_res78: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140795350_res78;
 
@@ -179,15 +169,6 @@ static_assert(sizeof(Struct_1407964d0_owner) == 0x200, "Struct_1407964d0_owner l
 }
 
 namespace {
-// Struct_140798d30_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140798d30_v9 {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140798d30_v9) == 0x8, "Struct_140798d30_v9 layout");
-}
-
-namespace {
 // Struct_140798e20_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140798e20_v4 {
     void* entries;                        // 00  src: GUESS (medium)
@@ -196,15 +177,6 @@ struct Struct_140798e20_v4 {
     unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140798e20_v4) == 0x18, "Struct_140798e20_v4 layout");
-}
-
-namespace {
-// Struct_140795c60_lockRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140795c60_lockRecord {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140795c60_lockRecord) == 0x8, "Struct_140795c60_lockRecord layout");
 }
 
 namespace {
@@ -734,7 +706,7 @@ struct RefGuard_140798330 {
 struct IAllocatorFunctor_140798d30;
 namespace {
 struct GuardHolder {
-    Struct_140798d30_v9* p;
+    clib::BSSpinLock* p;
     GuardHolder() {}
     ~GuardHolder() {}
 };
@@ -876,14 +848,6 @@ __forceinline void WriteU8_50(StreamWrapper& s, unsigned char val) {
 
 }
 namespace {
-// Struct_140797c60_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140797c60_owner {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140797c60_owner) == 0x8, "Struct_140797c60_owner layout");
-}
-namespace {
 struct Cap {
     void* p;
     __forceinline Cap(volatile unsigned long* l) { ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)(&p, l); }
@@ -940,8 +904,8 @@ void MovementControllerNPC::Init() {
     AutoMemContext ts(MC_NM_MOVEMENT);
 
     if (!((IMovementControllerRegisterInterface*)this)->GetInterface_3(MovementManager_CurrentMovementStateInterfaceName)) {
-        Opaque_140795120_ctrlObj* ctrlObj = (Opaque_140795120_ctrlObj*)*(void**)&this->actorPtr;  // src: GUESS (low)
-        void* ctrlSub = ctrlObj ? ((Struct_140795120_ctrlObj*)ctrlObj)->actorState : 0;  // src: GUESS (low)
+        Character* ctrlObj = this->actorPtr;  // src: GUESS (low)
+        void* ctrlSub = ctrlObj ? ((unsigned char*)&static_cast<ActorState&>(*(ctrlObj))) : 0;  // src: GUESS (low)
         ((IMovementControllerRegisterInterface*)this)->RegisterInterface(MovementManager_CurrentMovementStateInterfaceName, (IMovementInterface*)ctrlSub);
     }
     if (!((IMovementControllerRegisterInterface*)this)->GetInterface_3(IMovementSelectIdle_TypeString))
@@ -1196,7 +1160,7 @@ done_reset:
 unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* target /* src: GUESS (low) */) {
     SKD_FN(140795c60);
     const WholeObject<MovementControllerNPC, 0x130> self(this);  // called through the IMovementSelectIdle part at 130
-    Struct_140795c60_lockRecord* lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->animationSetLock);
     MovementMessagePlayIdle* obj = (MovementMessagePlayIdle*)MemoryManager::Instance().Allocate(0xA8, 0, 0);  // src: GUESS (medium)
     MovementMessagePlayIdle* newValue;  // src: GUESS (medium)
@@ -1215,7 +1179,7 @@ unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low
     }
     MovementControllerNPC_PlayIdleInternal(self);
     unsigned long result;  // src: GUESS (medium)
-    Struct_140795c60_lockRecord* lockRecord = lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockRecord = lockGuard;  // src: GUESS (medium)
     if (lockRecord) {
         _mm_lfence();
         result = GetCurrentThreadId();
@@ -1962,7 +1926,7 @@ unsigned MovementControllerNPC::PostWarpToMessage(void* location /* src: GUESS (
         dst->z = result;
         dst->sequenceIndex = unk3C;
     }
-    Struct_140798d30_v9* owningLock = g.p;
+    clib::BSSpinLock* owningLock = g.p;
     if (owningLock) {
         _mm_lfence();
         result = GetCurrentThreadId();
@@ -2038,12 +2002,12 @@ unsigned int MovementControllerNPC::MessageDelivered(MovementMessageMovementType
     unsigned int curId = MovementMessagePlayIdle::GetClassType();  // src: GUESS (medium)
     unsigned int result = curId;  // src: GUESS (medium)
     if (ownerId == (int)curId) {
-        Struct_140798d30_v9* guard;  // src: GUESS (medium)
+        clib::BSSpinLock* guard;  // src: GUESS (medium)
         BSAutoLock_BSSpinLock_ctor(&guard, &this->animationSetLock);
         if (this->animationSet != 0)
             this->animationSet = 0;
         // guard holds the spin lock record; offset 0 is the owner thread id, offset 4 the recursion count
-        Struct_140798d30_v9* lock = guard;  // src: GUESS (medium)
+        clib::BSSpinLock* lock = guard;  // src: GUESS (medium)
         if (lock) {
             _mm_lfence();
             result = GetCurrentThreadId();
@@ -2356,7 +2320,7 @@ unsigned char MovementControllerNPC::ClearPendingMessagesOfType(unsigned int arg
     SKD_FN(140797c60);
     Cap cap((volatile unsigned long*)&this->messageLock);  // src: GUESS (low)
     unsigned char result = ((unsigned char (*)(void* lock, unsigned int arg, void* aux))MovementControllerNPC_RemoveEntriesByType)(&this->messagesA, arg, &this->warpMessages);  // src: GUESS (medium)
-    Struct_140797c60_owner* owner = (Struct_140797c60_owner*)cap.p;  // src: GUESS (medium)
+    clib::BSSpinLock* owner = (clib::BSSpinLock*)cap.p;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();
         if (*(volatile long*)&owner->owningThread == (long)GetCurrentThreadId()) {

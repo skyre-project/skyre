@@ -2,6 +2,9 @@
 // Layout: types/ActorStateManager.h
 #include "mem_context.h"
 #include "types/ActorStateManager.h"
+#include "types/CombatController.h"
+#include "types/TESActorBase.h"
+#include "types/TESAmmo.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/ActorValueOwner.h"
 #include "types/TESObjectREFR.h"
@@ -197,7 +200,7 @@ __forceinline void AddReplayDelay(const TESActionData* data) {
     Delay* const delay = (Delay*)MemoryManager_Allocate_0b9f0(sizeof(Delay));
     delay->idle = data->animObjIdle;
     delay->seconds = data->animObjIdle->data.replayDelay;
-    SmallArray* const delays = (SmallArray*)((const TESObjectREFR*)data->source)->loadedData;
+    SmallArray* const delays = (SmallArray*)data->source->loadedData;
     IAllocatorFunctor growing;
     growing.vtbl = vtbl_141835d38;
     growing.alloc = delays;
@@ -297,15 +300,6 @@ __forceinline bool CanBlock(Actor* actor) {
 }
 
 }
-namespace {
-// Struct_1406e1ca0_ammo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406e1ca0_ammo {
-    unsigned char _pad_0[0x118];
-    unsigned char flags;  // 118  src: GUESS (medium)
-    unsigned char _pad_119[0x7];
-};
-static_assert(sizeof(Struct_1406e1ca0_ammo) == 0x120, "Struct_1406e1ca0_ammo layout");
-}
 extern "C" long long DAT_1431df410;
 extern "C" const char* DAT_1420aea80;
 extern "C" const char* DAT_1420aea68;
@@ -316,16 +310,6 @@ extern "C" char Actor_IsFalling(void* a);  // 140674890
 extern "C" void HUDMenu_FlashMeter(int a);  // 14098dbe0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 struct BGSAttackData;
-namespace {
-// Struct_1406e2110_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406e2110_actor_2 {
-    unsigned char _pad_0[0xB8];
-    void* actorValueOwner;  // B8  src: GUESS (medium)
-    unsigned char _pad_C0[0xA0];
-    void* combatController;  // 160  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1406e2110_actor_2) == 0x168, "Struct_1406e2110_actor_2 layout");
-}
 namespace {
 // Struct_1406e2110_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e2110_p {
@@ -343,29 +327,11 @@ struct Struct_1406e2110_unkB8 {
 static_assert(sizeof(Struct_1406e2110_unkB8) == 0x10, "Struct_1406e2110_unkB8 layout");
 }
 namespace {
-// Struct_1406e2110_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e2110_extra {
-    unsigned char _pad_0[0x42];
-    char unk42;                         // 42
-    char unk43;                         // 43
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_1406e2110_extra) == 0x48, "Struct_1406e2110_extra layout");
-}
-namespace {
-// Struct_1406e2110_actor_unk40: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1406e2110_actor::unk40; class not known)
-struct Struct_1406e2110_actor_unk40 {
-    unsigned char _pad_0[0x130];
-    void* attackDataMap;  // 130  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406e2110_actor_unk40) == 0x138, "Struct_1406e2110_actor_unk40 layout");
-}
-namespace {
 // Struct_1406e2110_actor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e2110_actor {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    Struct_1406e2110_actor_unk40* unk40;  // 40
+    TESActorBase* unk40;  // 40
     unsigned char _pad_48[0x70];
     void* unkB8;  // B8
     unsigned char _pad_C0[0xA0];
@@ -462,7 +428,7 @@ unsigned long long ActorStateManager::TestAction(TESActionData* actionData /* sr
     } else if (target->ShouldBeRagdolled() == 0) {
         // generic path: not an actor-class object
         FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium)
-        char* ownerField = (char*)&static_cast<IAnimationGraphManagerHolder&>(*(TESObjectREFR*)actionData->source);  // src: GUESS (low)
+        char* ownerField = (char*)&static_cast<IAnimationGraphManagerHolder&>(*actionData->source);  // src: GUESS (low)
         char pathOk = ((char (*)(void*, void*, char*))(*(const IAnimationGraphManagerHolder_vtbl**)ownerField)->GetGraphVariableImpl3)(ownerField, &fixedStrings->bIsSynced, &resolved);  // src: GUESS (low)
         long long keywordHandle = BGSSynchronizedAnimationManager_pInstance;  // src: GUESS (low)
         if (pathOk != 0 && resolved != 0) {
@@ -478,7 +444,7 @@ unsigned long long ActorStateManager::TestAction(TESActionData* actionData /* sr
         else if (!isKey6b) {
             // falls through to the generic path above
             FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium)
-            char* ownerField = (char*)&static_cast<IAnimationGraphManagerHolder&>(*(TESObjectREFR*)actionData->source);  // src: GUESS (low)
+            char* ownerField = (char*)&static_cast<IAnimationGraphManagerHolder&>(*actionData->source);  // src: GUESS (low)
             char pathOk = ((char (*)(void*, void*, char*))(*(const IAnimationGraphManagerHolder_vtbl**)ownerField)->GetGraphVariableImpl3)(ownerField, &fixedStrings->bIsSynced, &resolved);  // src: GUESS (low)
             long long keywordHandle = BGSSynchronizedAnimationManager_pInstance;  // src: GUESS (low)
             if (pathOk != 0 && resolved != 0) {
@@ -532,7 +498,7 @@ unsigned long long ActorStateManager::TestAction(TESActionData* actionData /* sr
             }
         } else if (actionKind == ((TESForm * (*)(unsigned long long key)) BGSDefaultObjectManager_GetDefaultObject)(0x31)) {
             TESObjectWEAP* weapon = target->GetCurrentWeapon(0);  // src: GUESS (medium)
-            Struct_1406e1ca0_ammo* ammo = (Struct_1406e1ca0_ammo*)(char*)target->GetCurrentAmmo();  // src: GUESS (medium) retail +0x367
+            TESAmmo* ammo = target->GetCurrentAmmo();  // src: GUESS (medium) retail +0x367
             if (weapon != 0) {
                 unsigned char weaponType = weapon->weaponData.animationType;  // src: GUESS (medium)
                 if (((weaponType - 7) & 0xfd) == 0) {
@@ -541,7 +507,7 @@ unsigned long long ActorStateManager::TestAction(TESActionData* actionData /* sr
                         // with ammunition: refused only when its kind does not fit the weapon (+0x118 bit 2 = non-bolt -> bow 7, else crossbow 9)
                         bool mismatch = true;  // src: GUESS (medium)
                         if (ammo != 0) {
-                            if ((~(ammo->flags >> 2) & 1) != 0)
+                            if ((~(ammo->data_110.flags >> 2) & 1) != 0)
                                 mismatch = (weaponType != 9);
                             else
                                 mismatch = (weaponType != 7);
@@ -582,15 +548,15 @@ bool ActorStateManager::TestInterpretedAction(TESActionData* action /* src: GUES
         TESObjectREFR* actor = 0;  // src: GUESS (medium)
         if ((char)target->formType == 0x3e) actor = target;
         if (actor) {
-            Struct_1406e2110_extra* extra = (Struct_1406e2110_extra*)(((Struct_1406e2110_actor_2*)actor)->combatController);  // src: GUESS (low)
-            if (!(extra && !extra->unk43 && !extra->unk42)) {
+            CombatController* extra = ((Actor*)actor)->combatController;  // src: GUESS (low)
+            if (!(extra && !extra->inactive && !extra->ignoringCombat)) {
                 Ref72 g;  // looked-up counted form ref, released by destructor (src: GUESS (low))
                 g.p = 0;
-                BGSAttackDataMap_Find_AttackDataMap(((Struct_1406e2110_actor_unk40*)actor->data.objectReference)->attackDataMap, &action->animEvent, &g.p);
+                BGSAttackDataMap_Find_AttackDataMap(((TESActorBase*)actor->data.objectReference)->attackDataMap, &action->animEvent, &g.p);
                 if (g.p) {
                     // flags bit 2 on the looked-up form short-circuits to the flash path
                     if (((unsigned char)(((Struct_1406e2110_p*)g.p)->flags >> 2) & 1) && ((Actor*)actor)->IsPowerAttackCoolingDown()) goto L14;
-                    if (CombatFormulas_CalcAttackActionPointsDrain(&(((Struct_1406e2110_actor_2*)actor)->actorValueOwner), (BGSAttackData*)g.p) > 0.0f && ((ActorValueOwner*)&(((Struct_1406e2110_actor_2*)actor)->actorValueOwner))->GetActorValue(0x1a) <= 0.0f) {
+                    if (CombatFormulas_CalcAttackActionPointsDrain(&(static_cast<ActorValueOwner&>(*((Actor*)actor))), (BGSAttackData*)g.p) > 0.0f && ((ActorValueOwner*)&(static_cast<ActorValueOwner&>(*((Actor*)actor))))->GetActorValue(0x1a) <= 0.0f) {
                         if ((char*)actor != TESObjectREFR_pPlayerRefr) {
                         L15:
                             ok = false;

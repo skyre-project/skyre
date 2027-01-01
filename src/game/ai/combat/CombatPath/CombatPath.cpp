@@ -551,18 +551,6 @@ struct RefRel {
 }
 extern "C" float IMovementState_NormalizeSpeed(void* p, float f);  // 1411d6a50
 namespace {
-// Struct_1408d96b0_mp: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d96b0_mp {
-    unsigned char _pad_0[0x10];
-    float maxSpeed;                        // 10  src: GUESS (low) (field of MovementParameters)
-    float acceleration;                        // 14  src: GUESS (low) (field of MovementParameters)
-    float deceleration;                        // 18  src: GUESS (low) (field of MovementParameters)
-    float maxVal;                        // 1C  src: GUESS (low)
-    float angleAcceleration;                        // 20  src: GUESS (low) (field of MovementParameters)
-};
-static_assert(sizeof(Struct_1408d96b0_mp) == 0x24, "Struct_1408d96b0_mp layout");
-}
-namespace {
 // Struct_1408d96b0_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d96b0_state {
     unsigned char _pad_0[0xF8];
@@ -1298,14 +1286,14 @@ void CombatPath::SetNormalizedSpeed(float newF10 /* src: GUESS (low) */) {
         unsigned curId = ((IMovementParameters*)cur)->GetType();  // src: GUESS (medium)
         if (curId == nameId) {
             // reuse the existing MovementParameters in place
-            Struct_1408d96b0_mp* mp = (Struct_1408d96b0_mp*)state->movementParameters;  // src: GUESS (medium)
+            MovementParameters* mp = (MovementParameters*)state->movementParameters;  // src: GUESS (medium)
             float savedF20 = ((IMovementParameters*)mp)->GetAngleAcceleration();  // src: GUESS (medium)
             float savedF18 = ((IMovementParameters*)mp)->GetDeceleration();  // src: GUESS (medium)
             float savedF10 = ((IMovementParameters*)mp)->GetAcceleration();  // src: GUESS (medium)
             mp->maxSpeed = newF10;
             mp->acceleration = savedF10;
             mp->deceleration = savedF18;
-            mp->maxVal = maxVal;
+            mp->maxRotationSpeed = maxVal;
             mp->angleAcceleration = savedF20;
             return;
         }

@@ -1,6 +1,7 @@
 // ExtraActivateRef: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraActivateRef.h
 #include "types/ExtraActivateRef.h"
+#include "types/_nested.h"
 #include "types/BSExtraData.h"
 #include <windows.h>
 #include "types/TESObjectREFR.h"
@@ -12,22 +13,6 @@ extern "C" char DAT_1417e9ed8[];
 extern "C" char DAT_1417e5f20[];
 extern "C" void FreeActivateList(long long* self);  // 140182d20
 extern "C" void ExtraActivateRefChildren_ClearChildList(void* self);  // 14017b660
-namespace {
-// Struct_140182fb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140182fb0_self {
-    unsigned char _pad_0[0x10];
-    unsigned char parents[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraActivateRef)
-};
-static_assert(sizeof(Struct_140182fb0_self) == 0x18, "Struct_140182fb0_self layout");
-}
-namespace {
-// Struct_140182fb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140182fb0_node {
-    long long record;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140182fb0_node) == 0x10, "Struct_140182fb0_node layout");
-}
 namespace {
 // Struct_140183090_rhsNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140183090_rhsNode {
@@ -48,15 +33,6 @@ struct Struct_140182e10_entry {
 static_assert(sizeof(Struct_140182e10_entry) == 0x10, "Struct_140182e10_entry layout");
 }
 extern "C" unsigned DAT_14219e55c;
-namespace {
-// Struct_140183020_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140183020_node {
-    void* record;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140183020_node) == 0x10, "Struct_140183020_node layout");
-}
-
 // sub_14017c100  name: ExtraActivateRef::~ExtraActivateRef  // src: COMMONLIB (vtable slot 0x0: ~ExtraActivateRef() override)
 // sub_14017c100: call sub_140182dc0; if (a2 & 1) sized-release a1 (size 0x28); return a1.
 void* ExtraActivateRef::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
@@ -89,10 +65,10 @@ int* ExtraActivateRef::GetData(TESObjectREFR* apRef /* name src: FO4_PDB */) {
     if (apRef) {
         int recordId[2];  // src: GUESS (medium) -- id filled in by sub_1402f60c0
         apRef->GetHandle((unsigned*)recordId);
-        Struct_140182fb0_node* node = (Struct_140182fb0_node*)((Struct_140182fb0_self*)self)->parents;  // src: GUESS (medium) -- list head node
-        while (node && (node->next != 0 || node->record != 0)) {
-            int* record = (int*)node->record;  // src: GUESS (medium) -- record pointer from node
-            node = (Struct_140182fb0_node*)node->next;
+        clib::BSSimpleList<REF_ACTIVATE_DATA *>* node = &((ExtraActivateRef*)self)->parents;  // src: GUESS (medium) -- list head node
+        while (node && (node->next != 0 || node->item != 0)) {
+            int* record = (int*)node->item;  // src: GUESS (medium) -- record pointer from node
+            node = node->next;
             if (*record == recordId[0]) return record;
         }
     }
@@ -157,7 +133,7 @@ unsigned long long ExtraActivateRef::IsNotEqual_140183090(BSExtraData* rhs) {
 // list and copy param_2's entries into it (fresh records, pushed front), plus the +0x20 byte. tag(0x61).
 void ExtraActivateRef::Copy(long long* srcExtra /* src: GUESS (medium) */) {
     SKD_FN(140182e10);
-    ExtraActivateRef* dst /* src: GUESS (medium) */ = (ExtraActivateRef*)this;
+    ExtraActivateRef* dst /* src: GUESS (medium) */ = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
 
     int lhsType = ((long long (*)(long long*))(*(const ExtraActivateRef_vtbl**)dst)->GetType)((long long*)dst);  // src: GUESS (low)
@@ -197,22 +173,22 @@ void ExtraActivateRef::Copy(long long* srcExtra /* src: GUESS (medium) */) {
 // sub_140183020: walk the list at this+0x10 for a node whose first dword matches the key derived from a2; return it or null.
 unsigned* ExtraActivateRef::GetData_140183020(TESObjectREFR* ref /* src: GUESS (low) */) {
     SKD_FN(140183020);
-    ExtraActivateRef* self = (ExtraActivateRef*)this;
+    ExtraActivateRef* self = this;
     unsigned handle;  // src: GUESS (medium) handle derived from ref via GetHandle
-    Struct_140183020_node* node;  // src: GUESS (medium) current list node
-    Struct_140183020_node* next;  // src: GUESS (medium) following node
+    clib::BSSimpleList<REF_ACTIVATE_DATA *>* node;  // src: GUESS (medium) current list node
+    clib::BSSimpleList<REF_ACTIVATE_DATA *>* next;  // src: GUESS (medium) following node
     if (!ref)
         return 0;
     ref->GetHandle(&handle);
-    node = (Struct_140183020_node*)&self->parents;
+    node = &self->parents;
     if (!node)
         return 0;
     do {
-        next = (Struct_140183020_node*)node->next;
-        if (!next && !node->record)
+        next = node->next;
+        if (!next && !node->item)
             break;
-        if (*(unsigned*)node->record == handle)
-            return (unsigned*)node->record;
+        if (*(unsigned*)node->item == handle)
+            return (unsigned*)node->item;
         node = next;
     } while (next);
     return 0;

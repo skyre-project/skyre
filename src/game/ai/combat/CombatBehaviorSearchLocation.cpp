@@ -1,6 +1,7 @@
 // CombatBehaviorSearchLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSearchLocation.h
 #include "types/CombatBehaviorSearchLocation.h"
+#include "types/CombatController.h"
 #include "types/CombatGroup.h"
 #include "types/TESObjectREFR.h"
 #include "types/CombatPathState.h"
@@ -115,13 +116,10 @@ extern "C" bool CombatUtilities_CheckNavmeshLocation(char* a, void* b);  // 1408
 extern "C" unsigned int BSPathingLocation_ClearTriangleData(char* a);  // 1411b7d80
 extern "C" float DAT_1420a3b98;
 namespace {
-struct Struct_1408c78c0_mgr;
-}
-namespace {
 // Struct_1408c78c0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c78c0_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_1408c78c0_mgr* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408c78c0_unk158) == 0x28, "Struct_1408c78c0_unk158 layout");
 }
@@ -149,18 +147,6 @@ struct Struct_1408c78c0_elem {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408c78c0_elem) == 0x10, "Struct_1408c78c0_elem layout");
-}
-namespace {
-// Struct_1408c78c0_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408c78c0_mgr {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c78c0_mgr) == 0xD8, "Struct_1408c78c0_mgr layout");
 }
 namespace {
 struct Rec {
@@ -338,7 +324,7 @@ void CombatBehaviorSearchLocation::Enter() {
     SKD_FN(1408c78c0);
     CombatPathState* pathState /* src: GUESS (medium) */ = (CombatPathState*)this;
     Struct_1408c78c0_c* tlsCtx = (Struct_1408c78c0_c*)tls_currentThread;  // src: GUESS (medium)
-    Struct_1408c78c0_mgr* mgr = (tlsCtx->behaviorController)->unk20;  // src: GUESS (medium)
+    CombatController* mgr = (tlsCtx->behaviorController)->unk20;  // src: GUESS (medium)
     Actor* target = 0;  // src: GUESS (medium) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handle = 0;  // src: GUESS (medium)
     if (mgr->cacheCount != 0) {

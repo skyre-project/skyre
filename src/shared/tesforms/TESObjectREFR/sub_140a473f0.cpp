@@ -7,13 +7,6 @@
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140a473f0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140a473f0_a2 {
-    unsigned char _pad_0[0x38];
-    void* animGraphHolder;  // 38  src: GUESS (medium)
-};
-}
 struct BSScript__IVirtualMachine;
 struct BSScript__Internal__VirtualMachine;
 struct TESForm;
@@ -74,7 +67,7 @@ extern "C" bool sub_140a473f0(
         SkyrimScript_LogFormError((const TESForm*)ref, "is available only for non-actors.  Returning immediately.", (BSScript__IVirtualMachine*)vm, stackID, 2);
     } else {
         FixedStr anim(animName);  // src: GUESS (medium) (animation name string)
-        IAnimationGraphManagerHolder* animGraphHolder = (IAnimationGraphManagerHolder*)&(((Struct_140a473f0_a2*)ref)->animGraphHolder);  // src: GUESS (medium) (graph holder subobject)
+        IAnimationGraphManagerHolder* animGraphHolder = (IAnimationGraphManagerHolder*)&(static_cast<IAnimationGraphManagerHolder&>(*(ref)));  // src: GUESS (medium) (graph holder subobject)
         res = ((bool (*)(void*, FixedStr*))(*(IAnimationGraphManagerHolder_vtbl**)animGraphHolder)->NotifyAnimationGraph)(animGraphHolder, &anim);
         if (res) {
             FixedStr ev(eventName);  // src: GUESS (medium) (callback event name string)

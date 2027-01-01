@@ -5,14 +5,6 @@
 #include "types/GMemoryHeap.h"
 #include "types/BSTask.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140d9d5b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d9d5b0_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d9d5b0_unk00) == 0x10, "Struct_140d9d5b0_unk00 layout");
-}
 // Opaque_140d9d5b0_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d9d5b0_a3;
 // Opaque_140d9d5b0_allocated: an object the code only passes on; src: SHAPE (class not known)
@@ -48,7 +40,7 @@ long long GFxTextClipboard::RebuildCachedHandle(void* ctx__p, void* a3__p, void*
     void* fallback = str_Empty_15;  // src: GUESS (low) default used when +0x18 is empty
     if (this->PlainText)
         fallback = this->PlainText;
-    (*(void (**)(void*, void*, void*))(*(Struct_140d9d5b0_unk00**)this)->unk08)(this, fallback, (void*)this->PlainText_Length);
+    (*(void (**)(void*, void*, void*))&(*(GFxTextClipboard**)this)->RefCount)(this, fallback, (void*)this->PlainText_Length);
     void* curHandle = this->pStyledText;  // src: GUESS (medium) handle re-read after the virtual call
     if (curHandle)
         GRefCountNTSImpl_Release(curHandle);

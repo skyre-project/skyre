@@ -2,6 +2,9 @@
 // Layout: types/ExtraDataList.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "types/BSExtraData.h"
+#include "types/ExtraWeaponAttackSound.h"
+#include "types/ExtraSound.h"
+#include "types/ExtraCreatureAwakeSound.h"
 #include "types/ExtraCount.h"
 #include "mem_tag_scope_field64.h"
 #include "types/ExtraDataList.h"
@@ -93,43 +96,10 @@ struct Struct_140164a40_out {
 };
 }
 namespace {
-// Struct_140164a40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140164a40_entry {
-    unsigned char _pad_0[0x10];
-    int soundID;                          // 10  src: GUESS (medium)
-    char unk14;                         // 14
-    unsigned char _pad_15[0x3];
-    int unk18;  // 18
-    unsigned char _pad_1C[0x4];
-};
-}
-namespace {
 // Struct_140164a90_outTuple: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140164a90_outTuple {
     unsigned char _pad_0[0x4];
     char unk04;  // 04
-};
-}
-namespace {
-// Struct_140164a90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140164a90_entry {
-    unsigned char _pad_0[0x10];
-    int soundID;                          // 10  src: GUESS (medium)
-    char unk14;                         // 14
-    unsigned char _pad_15[0x3];
-    int unk18;  // 18
-    unsigned char _pad_1C[0x4];
-};
-}
-namespace {
-// Struct_140164b80_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140164b80_extra {
-    unsigned char _pad_0[0x10];
-    unsigned int soundID;                 // 10  src: GUESS (medium)
-    char unk14;                         // 14
-    unsigned char _pad_15[0x3];
-    unsigned int unk18;  // 18
-    unsigned char _pad_1C[0x4];
 };
 }
 namespace {
@@ -255,11 +225,11 @@ void ExtraDataList::GetSound(void* out__p) {
     SKD_FN(140164a40);
     BaseExtraList* self = (BaseExtraList*)this;
     Struct_140164a40_out* out = (Struct_140164a40_out*)out__p;
-    Struct_140164a40_entry* entry = (Struct_140164a40_entry*)self->GetExtraByType(0x4e);  // src: GUESS (medium) extra entry for type 0x4e
+    ExtraSound* entry = (ExtraSound*)self->GetExtraByType(0x4e);  // src: GUESS (medium) extra entry for type 0x4e
     if (entry) {
-        ((int*)out)[0] = entry->soundID;
-        out->unk04 = entry->unk14;
-        ((int*)out)[2] = entry->unk18;
+        ((int*)out)[0] = entry->handle.soundID;
+        out->unk04 = entry->handle.assumeSuccess;
+        ((int*)out)[2] = entry->handle.state;
         return;
     }
     ((int*)out)[0] = -1;
@@ -273,11 +243,11 @@ void ExtraDataList::GetCreatureAwakeSound(void* outTuple__p) {
     BaseExtraList* self = (BaseExtraList*)this;
     Struct_140164a90_outTuple* outTuple /* src: GUESS (medium) */ = (Struct_140164a90_outTuple*)outTuple__p;
     // outTuple layout: [0] int value, [1] byte flag (low byte), [2] int extra
-    Struct_140164a90_entry* entry = (Struct_140164a90_entry*)self->GetExtraByType(0x79);  // src: GUESS (medium)
+    ExtraCreatureAwakeSound* entry = (ExtraCreatureAwakeSound*)self->GetExtraByType(0x79);  // src: GUESS (medium)
     if (entry) {
-        ((int*)outTuple)[0] = entry->soundID;
-        outTuple->unk04 = entry->unk14;
-        ((int*)outTuple)[2] = entry->unk18;
+        ((int*)outTuple)[0] = entry->handle.soundID;
+        outTuple->unk04 = entry->handle.assumeSuccess;
+        ((int*)outTuple)[2] = entry->handle.state;
         return;
     }
     // entry absent: write the default tuple
@@ -291,11 +261,11 @@ void ExtraDataList::GetWeaponAttackSound(unsigned* out /* src: GUESS (medium) */
     SKD_FN(140164b80);
     BaseExtraList* self = (BaseExtraList*)this;
     // Look up the extra entry with type 0x82; on a miss, zero the output fields.
-    Struct_140164b80_extra* extra = (Struct_140164b80_extra*)self->GetExtraByType(0x82);  // src: GUESS (low)
+    ExtraWeaponAttackSound* extra = (ExtraWeaponAttackSound*)self->GetExtraByType(0x82);  // src: GUESS (low)
     if (extra != 0) {
-        out[0] = extra->soundID;
-        ((Struct_140164b80_out*)out)->unk04 = extra->unk14;
-        out[2] = extra->unk18;
+        out[0] = extra->handle.soundID;
+        ((Struct_140164b80_out*)out)->unk04 = extra->handle.assumeSuccess;
+        out[2] = extra->handle.state;
         return;
     }
     out[0] = 0xffffffff;

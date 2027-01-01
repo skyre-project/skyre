@@ -1,15 +1,7 @@
 // name: SaveElementCount  // src: GUESS (confidence: low) (writes a u32 difference of two fields likely end-begin count to stream, honoring a byte-swap flag, t)
 #include <intrin.h>
 #include "types/BSStorage.h"
-
-namespace {
-// Struct_1409c8e10_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c8e10_buf {
-    unsigned char _pad_0[0x10];
-    void* writeCursor;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c8e10_buf) == 0x18, "Struct_1409c8e10_buf layout");
-}
+#include "types/BSStorageDefs__StreamBuffer.h"
 
 namespace {
 // Struct_1409c8e10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -40,9 +32,9 @@ extern "C" unsigned char sub_1409c8e10(Struct_1409c8e10_self* self /* src: GUESS
     if (*((char*)&((BSStorage*)stream)->useStreamBuffer) && (*(char**)&((BSStorage*)stream)->streamBuffer)) {
         status = BSStorage_PrepareStreamBuffer(stream, 4);
         if (status == 0) {
-            Struct_1409c8e10_buf* buf = (Struct_1409c8e10_buf*)((BSStorage*)stream)->streamBuffer;  // src: GUESS (low)
-            *(unsigned int*)buf->writeCursor = value;
-            *(char**)&buf->writeCursor += 4;
+            BSStorageDefs__StreamBuffer* buf = ((BSStorage*)stream)->streamBuffer;  // src: GUESS (low)
+            *(unsigned int*)buf->head = value;
+            *(char**)&buf->head += 4;
         }
     } else {
         status = (*(int (**)(Stream*, unsigned long long, unsigned int*))(*(char**)stream + 0x28))(stream, 4, &value);

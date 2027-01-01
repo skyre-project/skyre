@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESNPC.cpp.
 #include "mem_context.h"
 #include "types/TESModel.h"
+#include "types/BGSTextureSet.h"
 #include "types/Struct_140528cd0.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -79,17 +80,6 @@ struct Struct_1403bc130_NewMorphs_p {
     unsigned char unk54[0x8];           // 54
 };
 static_assert(sizeof(Struct_1403bc130_NewMorphs_p) == 0x5C, "Struct_1403bc130_NewMorphs_p layout");
-}
-
-namespace {
-// Struct_1403bc130_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403bc130_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403bc130_arr) == 0x14, "Struct_1403bc130_arr layout");
 }
 
 namespace {
@@ -490,14 +480,6 @@ struct TempBuf54 {
     char pad[3];
 };
 
-}
-namespace {
-// Struct_1403c36c0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c36c0_owner {
-    unsigned char _pad_0[0xB8];
-    unsigned char morphModel[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c36c0_owner) == 0xC0, "Struct_1403c36c0_owner layout");
 }
 namespace {
 // Struct_1403c36c0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -930,22 +912,6 @@ struct ScrapFunctor {
 };
 }
 namespace {
-// Struct_1403c6bd0_comp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403c6bd0_comp {
-    unsigned char _pad_0[0x14];
-    unsigned char formID[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c6bd0_comp) == 0x18, "Struct_1403c6bd0_comp layout");
-}
-namespace {
-// Struct_1403c6bd0_race: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403c6bd0_race {
-    unsigned char _pad_0[0x14];
-    unsigned char formID[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRace)
-};
-static_assert(sizeof(Struct_1403c6bd0_race) == 0x18, "Struct_1403c6bd0_race layout");
-}
-namespace {
 // Struct_1403c6bd0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c6bd0_entry {
     unsigned char _pad_0[0x8];
@@ -953,17 +919,6 @@ struct Struct_1403c6bd0_entry {
     float alpha;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c6bd0_entry) == 0x10, "Struct_1403c6bd0_entry layout");
-}
-namespace {
-// Struct_1403c6bd0_part: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403c6bd0_part {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of BGSHeadPart)
-    unsigned char _pad_18[0x50];
-    unsigned char flags;  // 68  src: GUESS (low) (field of BGSHeadPart)
-    unsigned char _pad_69[0x7];
-};
-static_assert(sizeof(Struct_1403c6bd0_part) == 0x70, "Struct_1403c6bd0_part layout");
 }
 struct BSFile;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -1144,9 +1099,9 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
             break;
         case 0x434e4954: {  // TINC
             if (TintsAllowed((char*)this)) {
-                Struct_1403bc130_arr* arr = (Struct_1403bc130_arr*)this->tintLayers;
+                clib::BSTArray<void *>* arr = this->tintLayers;
                 if (arr) {
-                    unsigned n = arr->count;
+                    unsigned n = arr->size;
                     if (n) TESFile_ReadUInt32_46260(mod, (unsigned*)(*(char***)arr)[n - 1]);
                 }
             }
@@ -1238,10 +1193,10 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
             mod->ReadData(&idx, 2);
             if (mod->isBigEndian) idx = _rotr16(idx, 8);
             if (!this->tintLayers) {
-                Struct_1403bc130_arr* arr = (Struct_1403bc130_arr*)MemoryManager_Allocate_0b9f0(0x18);
+                clib::BSTArray<void *>* arr = (clib::BSTArray<void *>*)MemoryManager_Allocate_0b9f0(0x18);
                 if (arr) {
                     BSTArrayHeapAllocator_ctor(arr);
-                    BSTArrayBase_ctor((char*)&arr->count);
+                    BSTArrayBase_ctor((char*)&arr->size);
                 } else {
                     arr = 0;
                 }
@@ -1256,11 +1211,11 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
             } else {
                 layer = 0;
             }
-            Struct_1403bc130_arr* arr = (Struct_1403bc130_arr*)this->tintLayers;
+            clib::BSTArray<void *>* arr = this->tintLayers;
             Functor f;
             f.vtbl = vtbl_1417e16e8;
             f.arr = arr;
-            unsigned i = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);
+            unsigned i = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
             f.vtbl = vtbl_1417e1408;
             (*(char***)arr)[i] = (char*)layer;
             break;
@@ -1368,9 +1323,9 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
                 int v = ReadU32Zero((char*)mod);
                 int c = 0;
                 if (v > 0) c = v;
-                Struct_1403bc130_arr* arr = (Struct_1403bc130_arr*)this->tintLayers;
+                clib::BSTArray<void *>* arr = this->tintLayers;
                 if (arr) {
-                    unsigned n = arr->count;
+                    unsigned n = arr->size;
                     if (n) (*(char***)arr)[n - 1][8] = c;
                 }
             }
@@ -1486,8 +1441,8 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
                 unsigned short v = 0;
                 mod->ReadData(&v, 2);
                 if (mod->isBigEndian) v = _rotr16(v, 8);
-                Struct_1403bc130_arr* arr = (Struct_1403bc130_arr*)this->tintLayers;
-                unsigned n = arr ? arr->count : 0;
+                clib::BSTArray<void *>* arr = this->tintLayers;
+                unsigned n = arr ? arr->size : 0;
                 if (n) *(unsigned short*)((*(char***)arr)[n - 1] + 6) = v;
             }
             break;
@@ -1800,7 +1755,7 @@ void TESNPC::PrepareHeadGeometry(NiObject* object /* src: GUESS (medium) */, BGS
     }
 
     if (((self->actorData.actorBaseFlags >> 20) & 1) == 0) {
-        char* ownerSub = (char*)((Struct_1403c36c0_owner*)owner)->morphModel;  // src: GUESS (low)
+        char* ownerSub = (char*)&owner->morphs[40];  // src: GUESS (low)
         if (ownerSub) {
             const char* name = ((TESModel*)ownerSub)->GetModel();  // src: GUESS (medium)
             BSFaceGenUtils_LoadFaceGenMorphData(morphData, name, flag);
@@ -1904,7 +1859,7 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
                             rec->texture = &src->texture;
                             rec->layerType = (unsigned char)src->layerType;
                             layer = 0;
-                            layers = (clib::BSTArray<void*>*)self->tintLayers;
+                            layers = self->tintLayers;
                             if (layers) {
                                 layerIdx = 0;
                                 while (1) {
@@ -2255,7 +2210,7 @@ void TESNPC::ExportChargenData(const char* filePath /* src: GUESS (medium) */) {
     crt_sprintf_s_18990(Buffer, 0x100u, "Sex:%s\r\n", sex ? "F" : "M");
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
 
-    Struct_1403c6bd0_race* race = (Struct_1403c6bd0_race*)*reinterpret_cast<char**>((char*)&playerNpc->race);
+    TESRace* race = (TESRace*)*reinterpret_cast<char**>((char*)&playerNpc->race);
     unsigned int idx = 0;
     unsigned int raceId = race ? *(unsigned int*)&race->formID : 0;
     crt_sprintf_s_18990(Buffer, 0x100u, "Race:%08X\r\n", raceId);
@@ -2306,7 +2261,7 @@ void TESNPC::ExportChargenData(const char* filePath /* src: GUESS (medium) */) {
     crt_sprintf_s_18990(Buffer, 0x100u, "Height:%f\r\n", static_cast<double>(hNum / hDenom));
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
 
-    Struct_1403c6bd0_comp* comp = (Struct_1403c6bd0_comp*)*reinterpret_cast<char**>((char*)&g_pPlayer->complexion);
+    BGSTextureSet* comp = (BGSTextureSet*)*reinterpret_cast<char**>((char*)&g_pPlayer->complexion);
     unsigned int compId = comp ? *(unsigned int*)&comp->formID : 0;
     crt_sprintf_s_18990(Buffer, 0x100u, "Complexion:%08X\r\n", compId);
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
@@ -2354,7 +2309,7 @@ after_lookup:
         u64 count = numHeadParts;
         char hpBuf[256];
         do {
-            Struct_1403c6bd0_part* part = (Struct_1403c6bd0_part*)*headParts;
+            BGSHeadPart* part = (BGSHeadPart*)*headParts;
             if (part && ((static_cast<int>((int8_t)part->flags) >> 3) & 1) == 0) {
                 crt_sprintf_s_18990(hpBuf, 0x100u, "HeadPart:%08X\r\n", part->formID);
                 unsigned int len = strlen(hpBuf);
@@ -2514,7 +2469,7 @@ void TESNPC::SetCombatStyle_1403c9100(unsigned long long b) {
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 Struct_1403c86b0* TESNPC::FindTintLayerById(unsigned short id /* src: GUESS (medium) */) {
     SKD_FN(1403c86b0);
-    clib::BSTArray<void*>* arr = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium) pointer array
+    clib::BSTArray<void*>* arr = this->tintLayers;  // src: GUESS (medium) pointer array
     Struct_1403c86b0_e* found = nullptr;
     if (arr) {
         unsigned n = arr->size;

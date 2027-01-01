@@ -155,14 +155,6 @@ struct Slot {
     }
 };
 }
-namespace {
-// Struct_1409283d0_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409283d0_entryPtr {
-    unsigned char _pad_0[0x40];
-    void* createdItem;  // 40  src: GUESS (low) (field of BGSConstructibleObject)
-};
-static_assert(sizeof(Struct_1409283d0_entryPtr) == 0x48, "Struct_1409283d0_entryPtr layout");
-}
 struct Owner;
 struct GFxObj;
 extern "C" InventoryEntryData* InventoryEntryData_ctor(char* self, void* a, unsigned b);  // 140227ef0
@@ -470,8 +462,8 @@ void CraftingSubMenus__CraftingSubMenu::UpdateItemInfo() {
 
     unsigned int idx = menu->currentIndex;
     if (idx < menu->recipes.size) {
-        Struct_1409283d0_entryPtr* entryPtr = (Struct_1409283d0_entryPtr*)*(char**)((char*)menu->recipes.data + ((uintptr_t)idx << 4));
-        InvEntry tempEntry(entryPtr->createdItem);
+        BGSConstructibleObject* entryPtr = (BGSConstructibleObject*)*(char**)((char*)menu->recipes.data + ((uintptr_t)idx << 4));
+        InvEntry tempEntry((void *)entryPtr->createdItem);
 
         if (((menu->itemInfo.type & 0x8Fu) - 6u) <= 2u) {
             ((ItemCard*)((ItemCardUpdater*)menu->itemCard))->SetItem((void**)tempEntry.buf, false);

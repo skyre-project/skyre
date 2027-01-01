@@ -14,14 +14,6 @@ struct Struct_1403361e0_a1 {
 }
 
 namespace {
-// Struct_1403361e0_GetCustomPackageData: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403361e0_GetCustomPackageData {
-    unsigned char _pad_0[0x30];
-    char* package;  // 30  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_1403361e0_tls: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403361e0_tls {
     unsigned char _pad_0[0x600];
@@ -59,7 +51,7 @@ extern "C" char sub_1403361e0(TESObjectREFR* pkgArg /* src: GUESS (medium) */, c
                 // prefer the package's owner-quest-linked package when one resolves
                 if (TESPackage_GetIsCreated(found) && ExtraDataList_GetPackageExtra(&pkg->ownerQuest))
                     match = ExtraDataList_GetPackageExtra(&pkg->ownerQuest);
-                if (match && ((char*)match == target || (match->GetCustomPackageData() && ((Struct_1403361e0_GetCustomPackageData*)(match->GetCustomPackageData()))->package == target)))
+                if (match && ((char*)match == target || (match->GetCustomPackageData() && (char *)match->GetCustomPackageData()->templateParent == target)))
                     *(long long*)outValue = 0x3FF0000000000000LL;
             }
         }

@@ -2,6 +2,7 @@
 // Layout: types/BarrierProjectile.h
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/BGSProjectile.h"
 #include "types/MagicTarget.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1407f2c00.h"
@@ -37,37 +38,6 @@
 #include "types/MagicItem.h"
 
 namespace {
-// Struct_1407deaa0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407deaa0_m {
-    unsigned char _pad_0[0x10];
-    unsigned char arrayBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407deaa0_m) == 0x18, "Struct_1407deaa0_m layout");
-}
-
-namespace {
-// Struct_1407deaa0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407deaa0_self {
-    unsigned char _pad_0[0x1E0];
-    unsigned int width;  // 1E0  src: GUESS (low) (field of BarrierProjectile)
-    unsigned char _pad_1E4[0x4];
-    unsigned char collisionData[0x8];  // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BarrierProjectile)
-};
-static_assert(sizeof(Struct_1407deaa0_self) == 0x1F0, "Struct_1407deaa0_self layout");
-}
-
-namespace {
-// Struct_1407debd0_self: the part of an object this function uses; src: SHAPE (a view, used as BarrierProjectile by the code it comes from or goes to, field names from there)
-struct Struct_1407debd0_self {
-    unsigned char _pad_0[0x1E8];
-    void* collisionData;  // 1E8
-    unsigned char _pad_1F0[0x8];
-    unsigned char collisionCount[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407debd0_self) == 0x200, "Struct_1407debd0_self layout");
-}
-
-namespace {
 // Struct_1407deca0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407deca0_parent {
     unsigned char _pad_0[0x122];
@@ -93,15 +63,6 @@ struct Struct_1407deca0_vtbl_2 {
     unsigned char unk1A8[0x8];  // 1A8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407deca0_vtbl_2) == 0x1B0, "Struct_1407deca0_vtbl_2 layout");
-}
-
-namespace {
-// Struct_1407def90_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407def90_helper {
-    unsigned char _pad_0[0x18];
-    unsigned int value;  // 18  src: GUESS (low) (field of BSXFlags)
-};
-static_assert(sizeof(Struct_1407def90_helper) == 0x1C, "Struct_1407def90_helper layout");
 }
 
 // Opaque_1407def90_box: an object the code only passes on; src: SHAPE (class not known)
@@ -337,14 +298,6 @@ extern "C" unsigned char Projectile_ProcessImpacts(Projectile* self);  // 1407fa
 extern "C" void Projectile_ImpactData_dtor(char* self);  // 1407f6c40
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
-namespace {
-// Struct_1407df690_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407df690_p {
-    unsigned char _pad_0[0xF0];
-    float lifetime;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407df690_p) == 0xF4, "Struct_1407df690_p layout");
-}
 struct TESObjectREFR;
 namespace {
 // Struct_1407df980_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -485,7 +438,7 @@ long long BarrierProjectile::Destruct() noexcept {
         self_->collisionData.size = 0;
     }
     // Tear down the sub-objects at +0x1f8 and +0x1e8.
-    BSTArrayBase_dtor_e0ca0(((Struct_1407debd0_self*)self)->collisionCount);
+    BSTArrayBase_dtor_e0ca0(&self->collisionData.size);
     BSTArrayHeapAllocator_dtor(&self->collisionData.data);
     // Tail call into the base destructor.
     return Projectile_dtor_f8e30(self);
@@ -586,14 +539,14 @@ void BarrierProjectile::InitHavok() {
         xf.scale = 1.0f;
 
         NiAVObject* root = this->Get3D2();
-        Struct_1407def90_helper* helper = (Struct_1407def90_helper*)root->GetExtraData((long long*)BSXFlags_TagS);
+        BSXFlags* helper = (BSXFlags*)root->GetExtraData((long long*)BSXFlags_TagS);
         if (!helper) {
             AutoMemContext contextScope(MC_GB_EXTRADATA);
             BSXFlags* mem = (BSXFlags*)MmAlloc(0x20);
-            helper = (Struct_1407def90_helper*)(mem ? (char*)mem->Construct_140fd2ec0() : 0);
+            helper = (BSXFlags*)(mem ? (char*)mem->Construct_140fd2ec0() : 0);
             NiObjectNET_AddExtraData_ead40(node, helper);
         }
-        helper->value |= 2;
+        (*(unsigned int*)&helper->value) |= 2;
 
         PhantomCinfo cinfo;
         cinfo.shape = bvShape;
@@ -772,8 +725,8 @@ BarrierProjectile* BarrierProjectile::DeletingDtor(unsigned int flags /* src: GU
 void BarrierProjectile::UpdateImpl_1407df690() {
     SKD_FN(1407df690);
     Projectile* self = this;
-    Struct_1407df690_p* p = (Struct_1407df690_p*)self->data.objectReference;
-    if (!(p->lifetime > self->livingTime))
+    BGSProjectile* p = (BGSProjectile*)self->data.objectReference;
+    if (!(p->data_80.lifetime > self->livingTime))
         self->Kill();
 }
 #pragma float_control(pop)

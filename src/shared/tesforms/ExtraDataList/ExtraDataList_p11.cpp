@@ -119,16 +119,6 @@ struct TagScope_140172a00 {
 };
 }
 namespace {
-// Struct_140172e00_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140172e00_target {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x5C];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140172e00_target) == 0x78, "Struct_140172e00_target layout");
-}
-namespace {
 // Struct_140172e00_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140172e00_smartPtr {
     unsigned char _pad_0[0x10];
@@ -151,16 +141,6 @@ struct RelGuard {
 };
 }
 extern "C" long long ExtraAliasInstanceArray_GetAliasID(long long* self, long long key);  // 1401889d0
-namespace {
-// Struct_140178f70_curObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140178f70_curObj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x5C];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140178f70_curObj) == 0x78, "Struct_140178f70_curObj layout");
-}
 // Opaque_140178f70_listener: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140178f70_listener;
 extern "C" unsigned DAT_142076e90;
@@ -501,7 +481,7 @@ bool ExtraDataList::HasAlias() {
         flagSource = (BSUntypedPointerHandle_16_10_hNull);
     Struct_140172e00_smartPtr* smartPtr = 0;  // src: GUESS (medium) out-param from GetSmartPointer
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&flagSource, (char**)&smartPtr);
-    Struct_140172e00_target* target = (Struct_140172e00_target*)smartPtr;  // src: GUESS (medium) resolved object
+    TESObjectREFR* target = (TESObjectREFR*)smartPtr;  // src: GUESS (medium) resolved object
     guard.p = (char*)target;
     BaseExtraList* lookupBase;  // src: GUESS (medium) object to search for the 0x88 record [retyped lookupBase -> BaseExtraList: GUESS (confidence: medium), read off the code]
     if (target && (target->formFlags & 0x20))
@@ -558,7 +538,7 @@ void ExtraDataList::InitLoadGame(Struct_140178f70* refr /* src: GUESS (medium) *
             if (listNode) {
                 RefrPtr curRef;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer(&listNode->dropper, &curRef.rcPtr);  // src: GUESS (low)
-                Struct_140178f70_curObj* curObj = (Struct_140178f70_curObj*)curRef.rcPtr;  // src: GUESS (medium)
+                TESObjectREFR* curObj = (TESObjectREFR*)curRef.rcPtr;  // src: GUESS (medium)
                 if (!curObj || ((curObj->formFlags >> 5) & 1) != 0) {
                     self->RemoveExtraByType(0x38);
                     if (!TESObjectREFR_HasAlias(changedRef))

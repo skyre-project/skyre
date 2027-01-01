@@ -19,14 +19,6 @@
 struct MemoryManager;
 struct NiExtraData;
 
-namespace {
-// Struct_140f12100_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f12100_self {
-    unsigned char _pad_0[0x18];
-    unsigned char value[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiIntegerExtraData)
-};
-static_assert(sizeof(Struct_140f12100_self) == 0x20, "Struct_140f12100_self layout");
-}
 extern "C" void* vtbl_141a4da08[];
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self) throw(...);  // 140ef9a70
@@ -94,7 +86,7 @@ void NiIntegerExtraData::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f12100);
     NiExtraData* self /* src: GUESS (high) */ = this;
     self->NiExtraData::LoadBinary(kStream);
-    NiStreamLoadBinary(*kStream, (unsigned int*)((((Struct_140f12100_self*)self)->value)), 1);
+    NiStreamLoadBinary(*kStream, (unsigned int*)((&((NiIntegerExtraData*)self)->value)), 1);
     return;  // src: GUESS (low)
 }
 

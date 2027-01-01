@@ -61,7 +61,7 @@ struct Morph : BaseObj {
         AutoMemContext tag(MC_FG_ANIM);
         BSDynamicTriShape* morphData = (BSDynamicTriShape*)((NiObject*)form)->AsDynamicTriShape();  // src: GUESS (medium) morph-data block from vfunc 0x60, a dynamic tri shape (passed to LockDynamicData); class: GUESS (confidence: medium) (read, not recorded)
         if (morphData) {
-            unsigned extraCount = (unsigned)((Struct_140438a50_Morph_extra*)extra)->unk40;  // src: GUESS (medium) count of extra entries
+            unsigned extraCount = ((Struct_140438a50_Morph_extra*)extra)->unk40;  // src: GUESS (medium) count of extra entries
             unsigned baseCount = morphData->vertexCount;  // src: GUESS (medium) base vertex count
             morph->vertsModelCount = baseCount;
             unsigned totalCount = baseCount + extraCount;  // src: GUESS (medium) total vertex count
@@ -82,9 +82,9 @@ struct Morph : BaseObj {
                             *p = 0;
                             p += 3;
                         } while (--count);
-                        morph->baseVerts = block;
+                        morph->baseVerts = (NiPoint3*)block;
                     } else {
-                        morph->baseVerts = block;
+                        morph->baseVerts = (NiPoint3*)block;
                     }
                 } else {
                     morph->baseVerts = nullptr;
@@ -100,7 +100,7 @@ struct Morph : BaseObj {
             if (extraCount) {
                 Lk l2;
                 Lk l3;
-                if ((unsigned)((Struct_140438a50_Morph_extra*)extra)->unk40) extraVerts = *(const void**)&((Struct_140438a50_Morph_extra*)extra)->unk30;
+                if (((Struct_140438a50_Morph_extra*)extra)->unk40) extraVerts = *(const void**)&((Struct_140438a50_Morph_extra*)extra)->unk30;
                 memcpy((char*)&((Struct_BSDynamicTriShape_dynamicData_el*)verts)[(unsigned long long)morph->vertsModelCount], extraVerts, 0xc * (unsigned long long)extraCount);
             }
         } else {
@@ -166,7 +166,7 @@ void* BSFaceGenBaseMorphExtraData::ResetAllBaseVertices(NiObjectNET* handle /* s
     unsigned long long key = ((unsigned long long (*)(void* p1))BSDynamicTriShape_LockDynamicDataForRead)(target);  // src: GUESS (low)
     char scratch[32];  // src: GUESS (medium) (32-byte scratch object passed to sub_140ce4800)
     ((char* (*)(void* a))CompactingStore_Accessor_ctor_e4800)(scratch);
-    ((void (*)(void* src, void* dst, int flag))BSGraphics_CopyVec4ArrayToVec3Array)((char*)key, self->baseVerts, self->vertsModelCount);
+    ((void (*)(void* src, void* dst, int flag))BSGraphics_CopyVec4ArrayToVec3Array)((char*)key, (void *)self->baseVerts, self->vertsModelCount);
     ((unsigned int (*)(void* self))BSDynamicTriShape_Unlock)(target);  // unlock the dynamic data taken above
     return ((void* (*)(void* slot))CompactingStore_Accessor_dtor)(scratch);
 }

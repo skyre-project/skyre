@@ -5,13 +5,6 @@
 #include "singletons.h"
 extern "C" void FixedStrings_ctor(void* obj);
 // Registers ~370 named nodes/markers/anim-vars into self's slot table (sub_140224be0).
-namespace {
-// Struct_140224be0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140224be0_self_2 {
-    char* npcRoot;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140224be0_self_2) == 0x8, "Struct_140224be0_self_2 layout");
-}
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" const char* DAT_1418beda0;
 
@@ -23,7 +16,7 @@ extern "C" const char* DAT_1418beda0;
 FixedStrings* FixedStrings::GetSingleton() {
     SKD_FN(1401544f0);
     FixedStrings* fixedStrings = QInstance<FixedStrings>();
-    return (FixedStrings*)fixedStrings;
+    return fixedStrings;
 }
 
 // sub_140224be0  name: FixedStrings::FixedStrings  // src: LE_MAP (??0FixedStrings@@QAE@XZ, matched by unique string "HeadMeshForExport_FaceGenAndMorphs:0"; was: PlayerCharacter_DropObject (src: FNV_XBOX_PDB))
@@ -32,7 +25,7 @@ char* FixedStrings::Construct_140224be0() {
     SKD_FN(140224be0);
     FixedStrings* self /* src: GUESS (high) */ = this;
     // Each 8-byte slot in the table at self is filled with a BSFixedString name.
-    BSFixedString_ctor_b0f90(&((Struct_140224be0_self_2*)self)->npcRoot, "NPC Root [Root]");  // src: GUESS (low)
+    BSFixedString_ctor_b0f90(&self->npcRoot.data, "NPC Root [Root]");  // src: GUESS (low)
     BSFixedString_ctor_b0f90((char**)&self->npc, "NPC");  // src: GUESS (low)
     BSFixedString_ctor_b0f90((char**)&self->npcHead, "NPC Head [Head]");  // src: GUESS (low)
     BSFixedString_ctor_b0f90((char**)&self->npcPelvis_Pelv, "NPC Pelvis [Pelv]");  // src: GUESS (low)

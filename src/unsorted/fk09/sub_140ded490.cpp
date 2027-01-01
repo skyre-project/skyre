@@ -3,6 +3,7 @@
 #include "engine_slots.h"
 #include "public_slots.h"
 #include "types/GFxKeyboardState.h"
+#include "types/GFxKeyboardState__IListener.h"
 #include <stdint.h>
 
 namespace {
@@ -24,16 +25,8 @@ struct Opaque_140ded490_a4;
 // Opaque_140ded490_a5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ded490_a5;
 
-namespace {
-// Struct_140ded490_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ded490_sub {
-    Struct_140ded490_unk00* unk00;  // 00
-};
-static_assert(sizeof(Struct_140ded490_sub) == 0x8, "Struct_140ded490_sub layout");
-}
-
 extern "C" void sub_140ded490(GFxKeyboardState* keyboardState, Opaque_140ded490_a2* a2, int16_t keyCode /* src: GUESS (medium) */, Opaque_140ded490_a4* a4, Opaque_140ded490_a5* a5, int eventType /* src: GUESS (medium) */) {
-    Struct_140ded490_sub* sub = (Struct_140ded490_sub*)*(void**)&keyboardState->pListener;
+    GFxKeyboardState__IListener* sub = keyboardState->pListener;
     if (sub) {
         typedef void (*VFunc)(void*, void*, int, void*, void*, bool);
         if (eventType == 5) {

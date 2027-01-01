@@ -11,15 +11,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14087d8f0_tlsState: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14087d8f0_tlsState {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_14087d8f0_tlsState) == 0x130, "Struct_14087d8f0_tlsState layout");
-}
-
-namespace {
 // Struct_14087d8f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087d8f0_this {
     unsigned char _pad_0[0x28];
@@ -44,7 +35,7 @@ namespace {
 // Struct_14087d8f0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087d8f0_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_14087d8f0_tlsState* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
+    CombatBehaviorThread* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_14087d8f0_tlsBlock) == 0x6A8, "Struct_14087d8f0_tlsBlock layout");
 }
@@ -103,8 +94,8 @@ void CombatBehaviorTreeNodeEvaluateFunction::Update_CombatBehaviorEquipContext(C
     long long stateBefore = (long long)thread->currentNode;  // snapshot to detect re-entry  // src: GUESS (high)
     unsigned int tlsIndex = g_tls_index;  // TLS slot index  // src: GUESS (low)
     Struct_14087d8f0_tlsBlock* tlsBlock = (Struct_14087d8f0_tlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (low)
-    Struct_14087d8f0_tlsState* tlsState = tlsBlock->currentThread;  // src: GUESS (low)
-    Pair16 range = *(Pair16*)tlsState->currentContextPtr;  // src: GUESS (low)
+    CombatBehaviorThread* tlsState = tlsBlock->currentThread;  // src: GUESS (low)
+    Pair16 range = *(Pair16*)&tlsState->currentContextPtr;  // src: GUESS (low)
     long long arg = 0;  // src: GUESS (low)
     if (range.p)
         arg = *(long long*)range.p + range.n;
@@ -161,7 +152,7 @@ void CombatBehaviorTreeNodeEvaluateFunction::Update_CombatBehaviorContextFlee(Co
     // this+0x28 holds the callback; context carries the snapshot key at +0x138
     unsigned long long before = (unsigned long long)context->currentNode;  // src: GUESS (medium) snapshot of context+0x138
     Struct_14087d8f0_tlsBlock* thread = (Struct_14087d8f0_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) TLS block
-    TlsSlot slot = *(TlsSlot*)(thread->currentThread)->currentContextPtr;  // src: GUESS (medium) TLS slot record
+    TlsSlot slot = *(TlsSlot*)&(thread->currentThread)->currentContextPtr;  // src: GUESS (medium) TLS slot record
     unsigned long long arg;  // src: GUESS (low) callback argument
     if (slot.p)
         arg = *(unsigned long long*)slot.p + slot.d;
@@ -231,7 +222,7 @@ __int64 CombatBehaviorTreeNodeEvaluateFunction::Evaluate_1408d7a90(CombatBehavio
         } s;
     } record;  // src: GUESS (low)
     Struct_14087d8f0_tlsBlock* tlsBlock = (Struct_14087d8f0_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
-    record.v = _mm_loadu_si128((__m128i*)(tlsBlock->currentThread)->currentContextPtr);  // TLS +0x6a0 holds a pointer
+    record.v = _mm_loadu_si128((__m128i*)&(tlsBlock->currentThread)->currentContextPtr);  // TLS +0x6a0 holds a pointer
     __int64 arg;  // src: GUESS (medium)
     if (record.s.p)
         arg = *(__int64*)record.s.p + record.s.d;

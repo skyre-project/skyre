@@ -9,6 +9,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSStringPool__Entry.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Object.h"
 #include "types/BSScript__IFunction.h"
 #include "types/Struct_14149fc70.h"
@@ -19,15 +20,6 @@
 #include "global_names.h"  // global names
 struct BSScript__ObjectTypeInfo;
 struct BSStringPool__Entry;
-
-namespace {
-// Struct_14149e920_frame_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14149e920_frame_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char selfVariable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14149e920_frame_2) == 0x30, "Struct_14149e920_frame_2 layout");
-}
 
 namespace {
 // Struct_14149e920_function: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -128,7 +120,7 @@ extern "C" void sub_14149e920(BSScript__Stack* stack /* src: GUESS (medium) */, 
         char Destination[0x400];  // src: GUESS (medium)
         char Buffer[16];  // src: GUESS (medium)
         unsigned long long variant[2] = {0, 0};  // src: GUESS (medium)
-        BSScript_Variable_Assign(variant, ((Struct_14149e920_frame_2*)frame)->selfVariable);
+        BSScript_Variable_Assign(variant, &((BSScript__StackFrame*)frame)->self);
         unsigned typeTag = variant[0];  // src: GUESS (medium)
         unsigned kindCode = typeTag;  // src: GUESS (medium)
         if (typeTag >= 0x10)

@@ -9,6 +9,7 @@
 // EH unwind map: std::function dtor sub_1401195f0 / sub_140119a80, sized deletes 0xa8/0xf8/0xb8.
 #include "polymorphic_object.h"
 #include "types/UI_bottomBar.h"
+#include "types/UI_element.h"
 #include "types/UI_Text3.h"
 #include "types/UIImageTextureSlot.h"
 #include "types/UIMenuItemNode.h"
@@ -20,27 +21,6 @@ extern "C" char* DAT_14369aff8;
 extern "C" void* vtbl_141b59880[];  // UI_image3
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1415e6640_button: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415e6640_button {
-    unsigned char _pad_0[0x5C];
-    float height;  // 5C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415e6640_button) == 0x60, "Struct_1415e6640_button layout");
-}
-
-namespace {
-// Struct_1415e6640_im: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415e6640_im {
-    unsigned char _pad_0[0xC];
-    float left;                        // 0C  src: GUESS (medium)
-    unsigned int top;                 // 10  src: GUESS (medium)
-    float right;                        // 14  src: GUESS (medium)
-    float bottom;                        // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415e6640_im) == 0x1C, "Struct_1415e6640_im layout");
-}
 
 namespace {
 // Struct_1415e6640_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -97,7 +77,7 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
     } else {
         button = 0;
     }
-    ((Struct_1415e6640_button*)button)->height = 75.0f;
+    button->textPadding = 75.0f;
     UI_Text3* text;  // src: GUESS (high) (text label built by sub_1415e8bd0)
     block = mmAlloc(0xf8);
     if (block) {
@@ -165,7 +145,7 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
     image->vf8(&rect);
     if (*(void***)button == vtbl_141b59cc8) {
         if (button->label) labelWidth = vc<float, 0x58>(button->label);
-        Struct_1415e6640_im* im = (Struct_1415e6640_im*)button->image3;
+        UI_element* im = (UI_element*)button->image3;
         if (im) labelWidth += im->right - im->left;
     } else {
         labelWidth = vc<float, 0x58>(button);
@@ -181,10 +161,10 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
     imageRect.y = 0.0f;
     imageRect.w = 70.0f;
     imageRect.h = 70.0f;
-    Struct_1415e6640_im* im = (Struct_1415e6640_im*)button->image3;
+    UI_element* im = (UI_element*)button->image3;
     if (*(void***)im == vtbl_141b59880) {
         im->left = imageRect.x;
-        im->top = 0;
+        im->top = 0.0f;
         im->right = 70.0f;
         im->bottom = 70.0f;
     } else {

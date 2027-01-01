@@ -31,13 +31,6 @@
 #include "global_names.h"  // global names
 #include "types/UI_Manager.h"
 
-namespace {
-// Struct_141169b40_cursor: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141169b40_cursor {
-    unsigned char _pad_0[0x18];
-    unsigned char depthPriority;                // 18  src: GUESS (low) (field of IMenu)
-};
-}
 extern "C" void UI_Dialog_Draw(void* self);  // 14160ab00
 extern "C" bool BSTCRC32Map_Find(void*, void*, void*) throw(...);  // 14116cda0
 extern "C" void RefCountImpl_Release(void*) throw(...);  // 140cf3250
@@ -994,7 +987,7 @@ unsigned long UI::GetTopMenu(s64* outRef /* src: GUESS (low) */, int minPriority
             flags &= ~1u;
         if (!keepGoing)
             break;
-        if (((Struct_141169b40_cursor*)(*cursor))->depthPriority < minPriority) {
+        if ((*(unsigned char*)&((IMenu*)(*cursor))->depthPriority) < minPriority) {
             if (*cursor) {
                 RefCountImpl_AddRef((void*)*cursor);
                 curEntry = *outRef;
@@ -1368,7 +1361,7 @@ void UI::RenderMenus_1415ef5b0() {
             if (splash)
                 delete splash;
             (*(void**)&menuMgr->splashMenu) = nullptr;
-            sub_1415ffea0(menuMgr->homePage);
+            sub_1415ffea0((char *)menuMgr->homePage);
         }
     }
 

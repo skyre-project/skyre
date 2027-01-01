@@ -31,15 +31,6 @@ struct Struct_ObjRel_p {
 }
 
 namespace {
-// Struct_1408d5500_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d5500_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d5500_ref) == 0x10, "Struct_1408d5500_ref layout");
-}
-
-namespace {
 // Struct_1408d5980_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d5980_src {
     unsigned char _pad_0[0x118];
@@ -130,16 +121,16 @@ extern "C" char DAT_141966748[];
 void CombatPathT_Generic_FindCover_Standard_None::SaveGame_1408d5500(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1408d5500);
     void* helper[4];  // src: GUESS (low) (scratch object passed to sub_1407ac290)
-    Struct_1408d5500_ref* ref;  // src: GUESS (medium) (refcounted pointer copied from this+0x38)
+    CombatPathingRequest* ref;  // src: GUESS (medium) (refcounted pointer copied from this+0x38)
     ((CombatPath*)this)->CombatPath::SaveGame(buf);
     PathingStreamSaveGame_ctor((char*)helper, (char*)buf);
     char* refObj = (char*)this->request;  // src: GUESS (medium) (refcounted object)
-    ref = (Struct_1408d5500_ref*)refObj;
+    ref = (CombatPathingRequest*)refObj;
     if (refObj)
         _InterlockedIncrement((volatile long*)(refObj + 8));
     (*(void (**)(void*, void*))((char*)helper[0] + 0x60))(helper, &ref);
     void** refPtr = (void**)ref;  // src: GUESS (medium) (same object viewed as a vtable holder)
-    if (ref && _InterlockedExchangeAdd((volatile long*)ref->refCount, -1) == 1)
+    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
         ((PolymorphicObject*)refPtr)->DeletingDtor(1);
     PathingStreamSaveGame_dtor(helper);
     CombatObject_Save(buf, (VObj*)*(void**)&this->unk40);
@@ -163,7 +154,7 @@ __int64 CombatPathT_Generic_FindCover_Standard_None::LoadGame_1408d55b0(BGSLoadG
         if (newObj != oldObj) {
             if (newObj)
                 _InterlockedIncrement((volatile long*)(newObj + 8));
-            this->request = newObj;
+            this->request = (CombatPathingRequest*)newObj;
             if (oldObj && _InterlockedExchangeAdd((volatile long*)(oldObj + 8), -1) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }
@@ -265,7 +256,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CreatePathingRequest_1408d588
         return this->request;
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!oldRequest)
         return request;  // src: GUESS (low)
     // Last reference to the old request: release it through its vtable.
@@ -280,7 +271,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CopyCombatPathingRequest_1408
     CombatPathingRequestGeneric* alloc = (CombatPathingRequestGeneric*)MemoryManager::Instance().Allocate(0x130, 0, 0);  // src: GUESS (medium)
     CombatPathingRequestGeneric* clone = alloc;  // src: GUESS (medium)
     if (clone) {
-        CombatPathingRequest* src = (CombatPathingRequest*)this->request;  // src: GUESS (medium)
+        CombatPathingRequest* src = this->request;  // src: GUESS (medium)
         clone->Construct_1404e32b0(src);  // src: GUESS (low)
         *(void**)clone = CombatPathingRequest_vftable;
         clone->actorHandle = (int)src->actorHandle;
@@ -305,7 +296,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CopyCombatPathingRequest_1408
         return this->request;
     if (clone)
         _InterlockedIncrement((volatile long*)&clone->_refCount);
-    this->request = clone;
+    this->request = (CombatPathingRequest*)clone;
     if (!oldReq)
         return clone;  // src: GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)(oldReq + 8), -1) == 1)

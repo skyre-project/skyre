@@ -98,14 +98,6 @@ struct NodeData {
 };
 
 }
-namespace {
-// Struct_140898fb0_handle_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140898fb0_handle::unk00; class not known)
-struct Struct_140898fb0_handle_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_140898fb0_handle_unk00) == 0x18, "Struct_140898fb0_handle_unk00 layout");
-}
 // Opaque_140898fb0_thread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140898fb0_thread;
 extern "C" void CombatPath_Update(void* s);  // 1408d8da0
@@ -155,8 +147,8 @@ void CombatBehaviorFlankDistant::Enter() {
 // sub_140898fb0  name: CombatBehaviorFlankDistant::Update  // src: FO4_PDB (CombatBehaviorFlankDistant::Update, Diaphora partial match (Local affinity, ratio 0.816), agrees with candidate rank 1)
 void CombatBehaviorFlankDistant::Update() {
     SKD_FN(140898fb0);
-    CombatPath_Update((Struct_140898fb0_handle_unk00*)this->path);
-    int state = ((Struct_140898fb0_handle_unk00*)this->path)->unk14;  // src: GUESS (medium) state at +0x14
+    CombatPath_Update((CombatPath*)this->path);
+    int state = ((CombatPath*)this->path)->state;  // src: GUESS (medium) state at +0x14
     if (state == 5) {
         Opaque_140898fb0_thread* thread = (Opaque_140898fb0_thread*)CurrentBehaviorThread();  // src: GUESS (medium) per-thread combat thread
         ((void (*)(void* a, void* b))CombatBehaviorThread_SetStatus)(thread, (char*)1);

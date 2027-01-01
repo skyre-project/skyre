@@ -3,15 +3,6 @@
 #include "types/ArchivePathKey.h"
 #include "ref_counted_inc_dec_release.h"
 #include "skd_ints.h"
-namespace {
-// Struct_140ed3eb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ed3eb0_a1 {
-    unsigned int fileHash;  // +00  src: GUESS (medium)
-    int extension;  // +04  src: GUESS (medium)
-    unsigned char directoryHash[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ed3eb0_a1) == 0x10, "Struct_140ed3eb0_a1 layout");
-}
 extern "C" char* BSResource_EntryDB_GetSingleton();
 extern "C" int BSResource_ComputeMappedCRC32(void*, const char*, int, const char*);
 extern "C" void sub_140ce2220(void*);
@@ -24,7 +15,7 @@ extern "C" void sub_140ce2220(void*);
 // body: MUDCRAB (bssystem/PathID_ed3eb0.cpp)
 char* ArchivePathKey::Construct_140ed3eb0(const char* dirPath /* src: GUESS (high) */, const char* fileName /* src: GUESS (high) */) {
     SKD_FN(140ed3eb0);
-    Struct_140ed3eb0_a1* resultKey = (Struct_140ed3eb0_a1*)this;
+    ArchivePathKey* resultKey = this;
     *(unsigned long long*)&resultKey->fileHash = 0;
     *(int*)&resultKey->directoryHash = 0;
     if (dirPath) {

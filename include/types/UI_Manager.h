@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct UI_page;
 struct UI_Manager {
     SKD_METHOD char* Construct_1415f0720(int menuMode /* src: GUESS (low) */);       // sub_1415f0720
 
@@ -13,7 +14,7 @@ struct UI_Manager {
     uint64_t pageStackBegin;                 // 00  // src: GUESS (confidence: medium) (start of the vector of page numbers, last one is shown)
     char* pageStackEnd;                      // 08  // src: GUESS (confidence: medium) (end of the page number vector, moves up on push)
     void* pageStackCapacityEnd;              // 10  // src: GUESS (confidence: medium) (push reallocates the vector when the end reaches it)
-    char* homePage;                          // 18  // src: GUESS (confidence: medium) (initialised as home page, updated for page number zero)
+    UI_page* homePage;                       // 18  // src: GUESS (confidence: medium) (initialised as home page, updated for page number zero)  // type src: EXE (the code stores or reads this class here)
     uint64_t searchResultsPage;              // 20  // src: GUESS (confidence: medium) (initialised by the search results page layout function)
     uint64_t searchPage;                     // 28  // src: GUESS (confidence: medium) (initialised by the search page function)
     uint64_t detailsPage;                    // 30  // src: GUESS (confidence: medium) (compared with the details page class, updated for page one)

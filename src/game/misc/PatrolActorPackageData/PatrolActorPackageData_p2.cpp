@@ -9,15 +9,6 @@
 #include "types/PatrolActorPackageData.h"
 
 namespace {
-// Struct_1407bcbc0_old_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407bcbc0_old_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407bcbc0_old_2) == 0x28, "Struct_1407bcbc0_old_2 layout");
-}
-
-namespace {
 // Struct_1407bcbc0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407bcbc0_next {
     unsigned char _pad_0[0x28];
@@ -45,16 +36,6 @@ struct Struct_1407bcda0_vt {
 static_assert(sizeof(Struct_1407bcda0_vt) == 0x10, "Struct_1407bcda0_vt layout");
 }
 
-namespace {
-// Struct_1407bcda0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407bcda0_obj {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x48];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1407bcda0_obj) == 0x78, "Struct_1407bcda0_obj layout");
-}
 struct IAllocatorFunctor;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" unsigned BSTArray_PushBack_8fc50(char* array, unsigned* value);  // 14018fc50
@@ -136,7 +117,7 @@ bool PatrolActorPackageData::BuildReferenceArray(unsigned* handle /* src: GUESS 
                 if (old) {
                     volatile long* rc = (volatile long*)(int*)&old->_refCount;
                     if (((_InterlockedExchangeAdd(rc, -1) - 1) & 0x3FF) == 0) {
-                        BSHandleRefObject* obj = (BSHandleRefObject*)&(*(unsigned char(*)[8])((Struct_1407bcbc0_old_2*)old)->handleRefObject);
+                        BSHandleRefObject* obj = (BSHandleRefObject*)&(*(unsigned char(*)[8])&static_cast<BSHandleRefObject&>(*(old)));
                         obj->DeleteThis();
                     }
                     cur = (TESObjectREFR*)guard.p;
@@ -192,18 +173,18 @@ int PatrolActorPackageData::ClearReservedPatrolRef() {
         unsigned* handle = &((unsigned*)(*(void**)&this->references))[(size_t)idx];  // src: GUESS (medium)
         char* subObj = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(handle, &subObj);
-        Struct_1407bcda0_obj* obj = (Struct_1407bcda0_obj*)subObj;  // src: GUESS (medium)
-        if (obj && (&obj->extraList) != nullptr) {
+        TESObjectREFR* obj = (TESObjectREFR*)subObj;  // src: GUESS (medium)
+        if (obj && ((unsigned char(*)[8])&obj->extraList) != nullptr) {
             result = ExtraDataList_SetPatrolRefInUse(&obj->extraList, 0);
         }
         if (obj) {
             // drop one reference on the sub-object; release when the low bits hit zero
-            volatile long* refCount = (volatile long*)&obj->refCount;  // src: GUESS (medium)
+            volatile long* refCount = (volatile long*)&obj->_refCount;  // src: GUESS (medium)
             unsigned n = (unsigned)_InterlockedExchangeAdd(refCount, -1) - 1;
             result = n;
             if ((n & 0x3ff) == 0) {
-                Struct_1407bcda0_vt* vt = (Struct_1407bcda0_vt*)obj->handleRefObject;  // src: GUESS (medium)
-                result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&obj->handleRefObject)->DeleteThis)(&obj->handleRefObject);
+                Struct_1407bcda0_vt* vt = (Struct_1407bcda0_vt*)(*(void **)&static_cast<BSHandleRefObject&>(*obj));  // src: GUESS (medium)
+                result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis)((void **)&static_cast<BSHandleRefObject&>(*obj));
             }
         }
     }

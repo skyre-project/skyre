@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/AStarSearch.h"
 
+struct BSPathingAvoidNodeArray;
 struct NavMeshSearchFitSphere;
 
 struct NavMeshSearchFitSphere_vtbl {
@@ -39,7 +40,7 @@ struct NavMeshSearchFitSphere : public AStarSearch {
     float sphereRadius;                       // 170  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::fSphereRadius (radius of the sphere tested by IsGoalNode in both games)
     unsigned char _pad_174[0x4];
     clib::BSTArray<void> keepMeshesAround;    // 178  BSTArray<void>  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::keepMeshesAround (old: unk178)
-    void* avoidNodeArray;                     // 190  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::pAvoidNodeArray (IsGoalNode rejects a goal inside these avoid shapes in both games)
+    BSPathingAvoidNodeArray* avoidNodeArray;  // 190  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::pAvoidNodeArray (IsGoalNode rejects a goal inside these avoid shapes in both games)  // type src: FO4_PDB
     uint8_t allowWaterTriangles;              // 198  std::uint8_t  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::bAllowWaterTriangles (when clear, IsGoalNode also rejects water triangles; follows the avoid array)
     uint8_t isDragonRiderLanding;             // 199  std::uint8_t  // src: GUESS (confidence: medium) (with it the landing clear radius is used and an extra check against the player runs)
     unsigned char _pad_19A[0x6];

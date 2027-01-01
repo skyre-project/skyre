@@ -62,36 +62,6 @@ static_assert(sizeof(Struct_14044a3c0_valueRef) == 0x18, "Struct_14044a3c0_value
 }
 
 namespace {
-// Struct_14044a880_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044a880_srcEntry {
-    unsigned char _pad_0[0x10];
-    unsigned char event[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSAttackData)
-    unsigned char data[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSAttackData)
-};
-static_assert(sizeof(Struct_14044a880_srcEntry) == 0x20, "Struct_14044a880_srcEntry layout");
-}
-
-namespace {
-// Struct_14044a880_srcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044a880_srcObj {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of BGSAttackData)
-};
-static_assert(sizeof(Struct_14044a880_srcObj) == 0xC, "Struct_14044a880_srcObj layout");
-}
-
-namespace {
-// Struct_14044a880_srcVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044a880_srcVal {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14044a880_srcVal) == 0x38, "Struct_14044a880_srcVal layout");
-}
-
-namespace {
 // Struct_14044a110_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044a110_entry {
     unsigned char _pad_0[0x8];
@@ -430,7 +400,7 @@ void BGSAttackDataMap::Load(void* /*a2*/, TESFile* stream /* src: GUESS (high) *
     if (sig == 0x444B5441) {
         BGSAttackData* mem = (BGSAttackData*)MemoryManager::Instance().Allocate(0x50, 0, false);
         void* allocMem /* src: GUESS (medium) */ = mem;
-        AttackDataObj* obj = mem ? (AttackDataObj*)BGSAttackData_ctor((BGSAttackData*)mem) : nullptr;
+        AttackDataObj* obj = mem ? (AttackDataObj*)BGSAttackData_ctor(mem) : nullptr;
         SmartPtr sp(obj);
         sub_140449bb0(obj->data, stream);
         stream->NextChunk();
@@ -593,12 +563,12 @@ void BGSAttackDataMap::Copy(Struct_14044a880* other /* src: GUESS (medium) */) {
         if ((char*)cur == otherEnd)
             return;
         RefRel srcGuard(0);  // src: GUESS (low)
-        Struct_14044a880_srcEntry* srcEntry = 0;  // src: GUESS (medium) (source entry object, addref'd)
+        BGSAttackData* srcEntry = 0;  // src: GUESS (medium) (source entry object, addref'd)
         if (cur) {
-            Struct_14044a880_srcObj* srcObj = (Struct_14044a880_srcObj*)cur->attackData;  // src: GUESS (medium)
+            BGSAttackData* srcObj = (BGSAttackData*)cur->attackData;  // src: GUESS (medium)
             if (srcObj) {
                 _InterlockedIncrement((volatile long*)&srcObj->_refCount);
-                srcEntry = (Struct_14044a880_srcEntry*)srcObj;
+                srcEntry = srcObj;
                 srcGuard.p = (char*)srcObj;
             }
         }
@@ -606,22 +576,22 @@ void BGSAttackDataMap::Copy(Struct_14044a880* other /* src: GUESS (medium) */) {
             ++cur;
         } while ((char*)cur < end && !cur->next);
         BGSAttackData* mem = (BGSAttackData*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) (raw allocation)
-        BGSAttackData* newObj = (BGSAttackData*)(mem ? (char*)BGSAttackData_ctor((BGSAttackData*)mem) : 0);  // src: GUESS (medium) (new clone)
+        BGSAttackData* newObj = (BGSAttackData*)(mem ? (char*)BGSAttackData_ctor(mem) : 0);  // src: GUESS (medium) (new clone)
         BGSAttackData* newObjOwned = newObj;  // src: GUESS (medium)
         if (newObj)
             _InterlockedIncrement(&newObj->_refCount);
         RefRel newGuard(((char*)newObj));  // src: GUESS (low)
         BSFixedString_assign_b11e0((char**)&newObj->event, (char**)&srcEntry->event);
         Struct_14044a880_dst* dst = (Struct_14044a880_dst*)&newObj->data;  // src: GUESS (medium)
-        Struct_14044a880_srcVal* srcVal = (Struct_14044a880_srcVal*)&srcEntry->data;  // src: GUESS (medium)
+        clib::AttackData* srcVal = &srcEntry->data;  // src: GUESS (medium)
         if (dst && srcVal) {
             __m128i copyBlockA = _mm_loadu_si128((__m128i*)srcVal);  // src: GUESS (low) (16-byte copy lane)
             _mm_storeu_si128((__m128i*)dst, copyBlockA);
-            __m128i copyBlockB = _mm_loadu_si128((__m128i*)&srcVal->unk10);  // src: GUESS (low) (16-byte copy lane)
+            __m128i copyBlockB = _mm_loadu_si128((__m128i*)&srcVal->flags);  // src: GUESS (low) (16-byte copy lane)
             _mm_storeu_si128((__m128i*)&dst->unk10, copyBlockB);
-            __m128i copyBlockC = _mm_loadu_si128((__m128i*)&srcVal->unk20);  // src: GUESS (low) (16-byte copy lane)
+            __m128i copyBlockC = _mm_loadu_si128((__m128i*)&srcVal->attackType);  // src: GUESS (low) (16-byte copy lane)
             _mm_storeu_si128((__m128i*)&dst->unk20, copyBlockC);
-            __m128i copyBlockD = _mm_loadl_epi64((__m128i*)&srcVal->unk30);  // src: GUESS (low) (8-byte copy lane)
+            __m128i copyBlockD = _mm_loadl_epi64((__m128i*)&srcVal->staminaMult);  // src: GUESS (low) (8-byte copy lane)
             _mm_storel_epi64((__m128i*)&dst->unk30, copyBlockD);
         } else {
             if (dst) {

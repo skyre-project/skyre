@@ -17,14 +17,6 @@
 #include "global_names.h"  // global names
 #include "types/MapMarkerData.h"
 namespace {
-// Struct_140993880_cell_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140993880_cell_2 {
-    unsigned char _pad_0[0x120];
-    unsigned char spinLock[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_140993880_cell_2) == 0x128, "Struct_140993880_cell_2 layout");
-}
-namespace {
 // Struct_140993880_cell2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140993880_cell2 {
     unsigned char _pad_0[0x90];
@@ -48,18 +40,6 @@ struct Struct_140993880_refObj {
     unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140993880_refObj) == 0x10, "Struct_140993880_refObj layout");
-}
-namespace {
-// Struct_140993880_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140993880_cell {
-    unsigned char _pad_0[0x44];
-    unsigned char cellState;  // 44  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_45[0x4F];
-    unsigned int referenceCapacity;  // 94  src: GUESS (medium)
-    unsigned char _pad_98[0x18];
-    void* table;  // B0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140993880_cell) == 0xB8, "Struct_140993880_cell layout");
 }
 namespace {
 // Struct_140993880_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -264,7 +244,7 @@ void LocalMapMenu::ResetMarkers() {
 
     ListNode* listHead = nullptr;
     TES* tes = g_tes;
-    TESObjectCELL* interiorCell = (TESObjectCELL*)(*(char**)&tes->interiorCell);
+    TESObjectCELL* interiorCell = tes->interiorCell;
     if (interiorCell) {
         interiorCell->VisitEntries((u64*)&listHead);
     } else {
@@ -276,9 +256,9 @@ void LocalMapMenu::ResetMarkers() {
                 do {
                     unsigned int y = 0;
                     for (unsigned int curDim = dim; y < curDim; curDim = grid->length) {
-                        Struct_140993880_cell* cell = (Struct_140993880_cell*)*(char**)GridCellArray_Get((char*)grid, (char*)(uintptr_t)x, (char*)(uintptr_t)y);
+                        TESObjectCELL* cell = (TESObjectCELL*)*(char**)GridCellArray_Get((char*)grid, (char*)(uintptr_t)x, (char*)(uintptr_t)y);
                         if (cell && cell->cellState == 7) {
-                            ((TESObjectCELL*)cell)->VisitEntries((u64*)&listHead);
+                            cell->VisitEntries((u64*)&listHead);
                         }
                         ++y;
                     }
@@ -322,17 +302,17 @@ void LocalMapMenu::ResetMarkers() {
     if (form13F) {
         float radius = sub_140277ad0(form13F);
         if (radius > 0.0f) {
-            Struct_140993880_cell* cell = (Struct_140993880_cell*)*(char**)&g_tes->interiorCell;
+            TESObjectCELL* cell = g_tes->interiorCell;
             if (cell) {
                 unsigned int matchCount = 0;
                 Opaque_140993880_lockGuard1* lockGuard1 = nullptr;
-                BSAutoLock_BSSpinLock_ctor((void**)&lockGuard1, (volatile unsigned long*)((Struct_140993880_cell_2*)cell)->spinLock);
+                BSAutoLock_BSSpinLock_ctor((void**)&lockGuard1, (volatile unsigned long*)&cell->spinLock);
 
                 u64* curEntry = nullptr;
                 u64* endEntry = nullptr;
-                u64* table = (u64*)cell->table;
+                u64* table = (u64*)cell->references.entries;
                 if (table) {
-                    endEntry = table + 2ULL * cell->referenceCapacity;
+                    endEntry = table + 2ULL * cell->references.capacity;
                     uint8_t found = 0;
                     curEntry = table;
                     while (curEntry < endEntry) {
@@ -345,7 +325,7 @@ void LocalMapMenu::ResetMarkers() {
                             break;
                     }
                 }
-                u64* stopEntry = table ? (table + 2ULL * cell->referenceCapacity) : nullptr;
+                u64* stopEntry = table ? (table + 2ULL * cell->references.capacity) : nullptr;
                 while (curEntry != stopEntry) {
                     Struct_140993880_elem* elem = (Struct_140993880_elem*)*curEntry;
                     if (elem->baseForm == ((void*)form13F) && ((elem->formFlags >> 11) & 1) == 0) {

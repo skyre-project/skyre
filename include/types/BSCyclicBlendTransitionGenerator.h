@@ -14,6 +14,7 @@
 #include "types/_hk.h"
 #include "types/hkbGenerator.h"
 
+struct hkbBlendingTransitionEffect;
 struct BGSGamebryoSequenceGenerator;
 struct hkbVariableBindingSet;
 struct BSCyclicBlendTransitionGenerator;
@@ -84,9 +85,9 @@ struct BSCyclicBlendTransitionGenerator : public hkbGenerator {
     float transitionDuration;                 // 7C  // src: EXE +0x7C (old: unk7C)
     uint8_t blendCurve;                       // 80  std::uint8_t  // src: EXE +0x80 (old: unk80)
     unsigned char _pad_81[0xF];
-    void* transitionBlenderGenerator;         // 90  // src: EXE +0x90 (old: unk90)
+    hkbBlenderGenerator* transitionBlenderGenerator; // 90  // src: EXE +0x90 (old: unk90)  // type src: COMMONLIB
     unsigned char _pad_98[0x8];
-    void* transitionEffect;                   // A0  // src: EXE +0xA0 (old: unkA0)
+    hkbBlendingTransitionEffect* transitionEffect; // A0  // src: EXE +0xA0 (old: unkA0)  // type src: COMMONLIB
     uint8_t currentMode;                      // A8  std::uint8_t  // src: EXE +0xA8 (old: unkA8)
     unsigned char _pad_A9[0x7];
 

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/ModelLoader.h"
+#include "types/UI.h"
 #include "types/Struct_14019a5f0.h"
 #include "types/SynchronizedQueueNode.h"
 #include "types/Struct_1401952c0.h"
@@ -37,14 +38,6 @@
 #include "types/QueuedFile.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BackgroundProcessThread.h"
-
-namespace {
-// Struct_140195c90_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140195c90_a0 {
-    unsigned char _pad_0[0x20];
-    int* sentinel;  // 20  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140195c90_a0_2: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -191,15 +184,6 @@ extern "C" void BSRenderGraph_ProcessPendingTasks(), sub_140199550(), sub_140199
     sub_1401995b0(), sub_140199640(), sub_140199690();
 extern "C" char vtbl_1417ef510[];
 extern "C" char vtbl_1417ef530[];
-namespace {
-// Struct_140195680_unkB0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140195680_unkB0 {
-    unsigned char _pad_0[0x58];
-    unsigned char semaphore[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char shouldExit;                         // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140195680_unkB0) == 0x61, "Struct_140195680_unkB0 layout");
-}
 extern "C" __int64 BSModelDB_OutputCache(__int64 a1, int a2);  // 140fc9820
 extern "C" void BSThread_Close(void* self);  // 140ce4190
 extern "C" void BSTHashMap_Clear_9acd0(char* table);  // 14019acd0
@@ -226,28 +210,12 @@ struct Struct_140195c90_DAT_143223e18 {
 static_assert(sizeof(Struct_140195c90_DAT_143223e18) == 0x344, "Struct_140195c90_DAT_143223e18 layout");
 }
 namespace {
-// Struct_140195c90_model: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140195c90_model {
-    unsigned char _pad_0[0x10];
-    unsigned int taskFlags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140195c90_model) == 0x14, "Struct_140195c90_model layout");
-}
-namespace {
 // Struct_140195c90_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140195c90_DAT_143230530 {
     unsigned char _pad_0[0x28];
     unsigned int mainThreadID;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140195c90_DAT_143230530) == 0x2C, "Struct_140195c90_DAT_143230530 layout");
-}
-namespace {
-// Struct_140195c90_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140195c90_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_140195c90_DAT_14219e5c0) == 0x164, "Struct_140195c90_DAT_14219e5c0 layout");
 }
 namespace {
 // Struct_140195c90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -492,15 +460,6 @@ __forceinline void Clear(clib::BSTScatterTableBody& map) {
 }
 // namespace model_loader
 using model_loader::ModelLoader_140197440;
-namespace {
-// Struct_140197a30_flagsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140197a30_flagsObj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140197a30_flagsObj) == 0x18, "Struct_140197a30_flagsObj layout");
-}
 typedef long long i64;
 extern "C" char DAT_143327878[];
 extern "C" void ModelLoader_LoadAddons(void* ctx, void* node);  // 140197aa0
@@ -605,14 +564,6 @@ extern "C" __int64 ReleaseRefCountedPtr_473f0(volatile long** pointer);  // 1401
 extern "C" char BSScatterTable_Insert_99bc0(long long, void*, void*, void*);  // 140199bc0
 extern "C" char vtbl_1417ef048[], vtbl_1417ef0e8[], vtbl_1417ef108[], vtbl_1417ef1a8[];
 namespace {
-// Struct_140196be0_unkB0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140196be0_unkB0 {
-    unsigned char _pad_0[0x60];
-    char exit;  // 60  src: GUESS (low) (field of BackgroundProcessThread)
-};
-static_assert(sizeof(Struct_140196be0_unkB0) == 0x61, "Struct_140196be0_unkB0 layout");
-}
-namespace {
 // Struct_140196be0_DAT_14331f570: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140196be0_DAT_14331f570 {
     unsigned char _pad_0[0x110];
@@ -621,17 +572,6 @@ struct Struct_140196be0_DAT_14331f570 {
 static_assert(sizeof(Struct_140196be0_DAT_14331f570) == 0x118, "Struct_140196be0_DAT_14331f570 layout");
 }
 extern "C" void SignalWorkerThread_At50(void* lockState /* src: GUESS (low) */);  // 140fc27b0
-namespace {
-// Struct_140197050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140197050_self {
-    unsigned char _pad_0[0x74];
-    unsigned int totalCount;                 // 74  src: GUESS (low)
-    unsigned int usedCount;                 // 78  src: GUESS (low)
-    unsigned char _pad_7C[0x24];
-    unsigned char lock[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140197050_self) == 0xA8, "Struct_140197050_self layout");
-}
 // 140ce3510: BSReadWriteLock::UnlockForRead
 namespace {
 struct UnlockGuard {
@@ -735,15 +675,15 @@ long long ModelLoader::Construct_1401952c0() {
 // sub_140195680: shutdown routine that sets TLS tag 0x59, releases a semaphore and tears down two sub-objects.
 void ModelLoader::Destruct_140195680() {
     SKD_FN(140195680);
-    ModelLoader* self /* src: GUESS (medium) */ = (ModelLoader*)this;
+    ModelLoader* self /* src: GUESS (medium) */ = this;
     {
         AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (medium)
         BSModelDB_OutputCache(0, 2);
         void** subObjA = (void**)self->taskQueue;  // src: GUESS (medium)
         if (subObjA)
             ((PolymorphicObject*)subObjA)->DeletingDtor(1);
-        ((Struct_140195680_unkB0*)self->backgroundProcessThread)->shouldExit = 1;
-        ReleaseSemaphore(*(HANDLE*)((Struct_140195680_unkB0*)self->backgroundProcessThread)->semaphore, 1, nullptr);
+        ((BackgroundProcessThread*)self->backgroundProcessThread)->exit = 1;
+        ReleaseSemaphore(*(HANDLE*)&((BackgroundProcessThread*)self->backgroundProcessThread)->semaphoreHandle, 1, nullptr);
         BSThread_Close(self->backgroundProcessThread);
         void** subObjB = (void**)self->backgroundProcessThread;  // src: GUESS (medium)
         if (subObjB)
@@ -819,7 +759,7 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
     if (ref->AsProjectile() != nullptr)
         return;
 
-    long long lock = (long long)&((ModelLoader*)this)->lockReferences;  // src: GUESS (medium)
+    long long lock = (long long)&this->lockReferences;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lock);
     long long* model = 0;  // src: GUESS (medium)
     long long* modelHandle = 0;  // src: GUESS (medium)
@@ -827,8 +767,8 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
     BSCRC32_CRC_4Bytes(hashBuf, keyBuf[0]);
 
     bool found = false;  // src: GUESS (medium)
-    if (((ModelLoader*)this)->queuedReferencesEntries != nullptr) {
-        Struct_140195c90_entry* entry = &((Struct_140195c90_entry*)((ModelLoader*)this)->queuedReferencesEntries)[(unsigned long long)(((int)((ModelLoader*)this)->queuedReferencesSize - 1U) & hashBuf[0])];  // src: GUESS (low)  // src: GUESS (medium)
+    if (this->queuedReferencesEntries != nullptr) {
+        Struct_140195c90_entry* entry = &((Struct_140195c90_entry*)this->queuedReferencesEntries)[(unsigned long long)(((int)this->queuedReferencesSize - 1U) & hashBuf[0])];  // src: GUESS (low)  // src: GUESS (medium)
         if (entry->next != 0) {
             do {
                 if (entry->key == keyBuf[0]) {
@@ -838,13 +778,13 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
                         model = existing;
                         modelHandle = existing;
                     }
-                    if ((((Struct_140195c90_model*)model)->taskFlags >> 0x10 & 0xff) != lodLevel)
+                    if ((((QueuedReference*)model)->taskKey >> 0x10 & 0xff) != lodLevel)
                         ((IOTask*)model)->Requeue(lodLevel);
                     found = true;
                     break;
                 }
                 entry = (Struct_140195c90_entry*)entry->next;
-            } while (&entry->key != ((Struct_140195c90_a0*)(this))->sentinel);
+            } while (&entry->key != (int *)this->unk20);
         }
     }
 
@@ -918,14 +858,14 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
             tls_memContext = MC_GAME_REF;
         }
 
-        sub_140199db0((long long)&((ModelLoader*)this)->queuedReferencesTable[0], keyBuf, &modelHandle, &obSlots[0]);
+        sub_140199db0((long long)&this->queuedReferencesTable[0], keyBuf, &modelHandle, &obSlots[0]);
         ref->modelState = 1;
         if (deferFlag == 0 ||
             GetCurrentThreadId() != ((Struct_140195c90_DAT_143230530*)appMain)->mainThreadID ||
-            ((Struct_140195c90_DAT_14219e5c0*)UI_pInstance)->numPausesGame != 0)
+            ((UI*)UI_pInstance)->numPausesGame != 0)
             QueuedFile_QueueMe(model);
         else
-            sub_140199db0((long long)&((ModelLoader*)this)->delayedQueueTable[0], keyBuf, &modelHandle, &obSlots[1]);
+            sub_140199db0((long long)&this->delayedQueueTable[0], keyBuf, &modelHandle, &obSlots[1]);
 
         if (ref->parentCell != nullptr) {
             sub_1402c9740(ref->parentCell);  // retail 0x140195fce: rcx = ref+0x60
@@ -965,7 +905,7 @@ void ModelLoader::CancelReference(TESObjectREFR* apRef /* name src: FO4_PDB */) 
 // sub_140197d10, release the gathered refs (sub_14019b4c0) and free the chunks.
 void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (medium) */) {
     SKD_FN(1401960c0);
-    ModelLoader* manager /* src: GUESS (medium) */ = (ModelLoader*)this;
+    ModelLoader* manager /* src: GUESS (medium) */ = this;
     if (cell == nullptr)
         return;
     if (sub_1402c9700(cell) == 0)
@@ -1194,7 +1134,7 @@ unsigned long long ModelLoader::UpdateQueuedReferencePriorities(void* arg__p) {
 // spent or the map end is reached. Returns true when the whole map was processed.
 bool ModelLoader::UpdateReferencesToQueue() {
     SKD_FN(140196880);
-    ModelLoader* queue /* src: GUESS (medium) */ = (ModelLoader*)this;
+    ModelLoader* queue /* src: GUESS (medium) */ = this;
     long long* heldObj = 0;  // src: GUESS (medium) -- smart-pointer value currently held
     long long startTime;  // src: GUESS (medium) -- timestamp taken before the slice
     float budget;  // src: GUESS (high) -- time budget compared against elapsed ticks
@@ -1429,7 +1369,7 @@ void ModelLoader::CancelAllFiles() {
 // sub_140197a30  name: ModelLoader::LoadAddonNodes  // src: LE_MAP (?LoadAddonNodes@ModelLoader@@QAEXPAVTESObjectREFR@@PAVNiNode@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void ModelLoader::LoadAddonNodes(void* flagsObj__p, NiObjectNET* refObj /* src: GUESS (low) */) {
     SKD_FN(140197a30);
-    Struct_140197a30_flagsObj* flagsObj /* src: GUESS (low) */ = (Struct_140197a30_flagsObj*)flagsObj__p;
+    TESObjectREFR* flagsObj /* src: GUESS (low) */ = (TESObjectREFR*)flagsObj__p;
     if (refObj) {
         NiIntegerExtraData* record = (NiIntegerExtraData*)refObj->GetExtraData((long long*)BSXFlags_TagS);  // src: GUESS (medium) integer extra data (the BSX flags record: value at +0x18)
         if (record) {
@@ -1565,7 +1505,7 @@ void ModelLoader::CancelReferenceHelper(TESObjectREFR* ref /* src: GUESS (medium
 // (sub_140199bc0), then ref-assign the found/created collection into *param_3.
 void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, QueuedFile** outColl /* src: GUESS (medium) */, unsigned ctorFlags /* src: GUESS (low) */, QueuedCharacter* ctorArg /* src: GUESS (low) */) {
     SKD_FN(140195980);
-    ModelLoader* mgr /* src: GUESS (medium) */ = (ModelLoader*)this;
+    ModelLoader* mgr /* src: GUESS (medium) */ = this;
     QueuedFile* coll = 0;  // src: GUESS (medium) (built by the QueuedFile ctor sub_140fc8380; refcount +8, vtable dtor)
     QueuedFile* collHold = 0;  // src: GUESS (low)
     int modelKey[2];  // src: GUESS (medium)
@@ -1676,7 +1616,7 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
 // Clears thread-state flag, optionally releases the owner semaphore, and zeroes global slots.
 IOManager* ModelLoader::ResetThreadState() {
     SKD_FN(140196be0);
-    ((Struct_140196be0_unkB0*)this->backgroundProcessThread)->exit = 1;
+    ((BackgroundProcessThread*)this->backgroundProcessThread)->exit = 1;
     BackgroundProcessThread* lockState = (BackgroundProcessThread*)this->backgroundProcessThread;  // src: GUESS (medium)
     DWORD ownerThreadId = lockState->threadID;  // src: GUESS (medium)
     // Only release the semaphore when called from a different thread than the owner.
@@ -1715,10 +1655,10 @@ unsigned ModelLoader::GetPendingCount() {
 // sub_140197050: lock this+0xA0, return this[0x74]-this[0x78], unlock this+0xA0.
 unsigned ModelLoader::GetAvailableCount() {
     SKD_FN(140197050);
-    Struct_140197050_self* self /* src: GUESS (high) */ = (Struct_140197050_self*)this;
-    BSReadWriteLock_LockForRead(&self->lock);
+    ModelLoader* self /* src: GUESS (high) */ = this;
+    BSReadWriteLock_LockForRead(&self->unkA0);
     UnlockGuard guard;  // releases the read lock on every return path (src: GUESS (low))
-    guard.p = &self->lock;
+    guard.p = &self->unkA0;
     unsigned diff = self->totalCount - self->usedCount;  // src: GUESS (medium)
     return diff;  // src: GUESS (low)
 }

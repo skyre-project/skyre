@@ -2,6 +2,7 @@
 // Layout: types/BGSMessage.h
 #include "mem_context.h"
 #include "types/BSStringPool__Entry.h"
+#include "types/TESFullName.h"
 #include "types/BGSMessageListNode.h"
 #include "types/MemoryManager.h"
 #include "types/TESForm.h"
@@ -13,21 +14,6 @@
 #include <stddef.h>
 #include <new>
 #include "types/BGSMessageListNode.h"
-
-namespace {
-// Struct_140324570_a0: the fields this code uses; src: SHAPE (12 accesses, class not known)
-struct Struct_140324570_a0 {
-    unsigned char _pad_0[0x20];
-    void* secondVtable;  // 20  src: GUESS (low)
-    unsigned char _pad_28[0x8];
-    void* thirdVtable;  // 30  src: GUESS (low)
-    unsigned char _pad_38[0x8];
-    void* icon;  // 40  src: GUESS (low) (field of BGSMessage)
-    unsigned char _pad_48[0x8];
-    void* headButton;                        // 50  src: GUESS (medium)
-    void* nextButtonNode;                        // 58  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1403235f0_fullName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -70,14 +56,6 @@ struct Struct_140323b80_blk {
 static_assert(sizeof(Struct_140323b80_blk) == 0x778, "Struct_140323b80_blk layout");
 }
 
-namespace {
-// Struct_140323b80_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140323b80_v7 {
-    long long button;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140323b80_v7) == 0x10, "Struct_140323b80_v7 layout");
-}
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" TESDescription* TESDescription_ctor(char* self);  // 1401e1200
 extern "C" char vtbl_1417e1430[];
@@ -196,14 +174,6 @@ struct Struct_140323e90_cur {
 static_assert(sizeof(Struct_140323e90_cur) == 0x10, "Struct_140323e90_cur layout");
 }
 struct MemoryManager;
-namespace {
-// Struct_140323e90_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140323e90_newNode {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140323e90_newNode) == 0x10, "Struct_140323e90_newNode layout");
-}
 extern "C" __declspec(dllimport) int isdigit(int character);
 namespace {
 
@@ -413,14 +383,14 @@ long long BGSMessage::InitItemImpl_140323b80() {
         *(void**)&this->ownerQuest = RTDynamicCast_a97da(byID, 0, TESForm_TypeDescriptor, TESQuest_TypeDescriptor, 0);
     }
 
-    Struct_140323b80_v7* menuButtons = (Struct_140323b80_v7*)&this->menuButtons;
+    clib::BSSimpleList<void *>* menuButtons = &this->menuButtons;
     if (menuButtons) {
         Struct_140323b80_tlsp* tlsp = (Struct_140323b80_tlsp*)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
         do {
-            long long unk00 = menuButtons->button;
-            if (!menuButtons->next && !unk00)
+            long long unk00 = (*(long long*)&menuButtons->item);
+            if (!(*(long long*)&menuButtons->next) && !unk00)
                 break;
-            menuButtons = (Struct_140323b80_v7*)menuButtons->next;
+            menuButtons = (clib::BSSimpleList<void *>*)(*(long long*)&menuButtons->next);
             TESCondition_InitItem((char*)(unk00 + 8), (char*)this);
             Struct_140323b80_blk* blk = (Struct_140323b80_blk*)tlsp->blk;
             unsigned unk774 = blk->unk774;
@@ -504,23 +474,23 @@ void** BGSMessage::DeletingDtor(unsigned int flags) {
     SKD_FN(140324570);
     void** message = (void**)this;
     *message = &(*(void**)&vtbl_141833328);
-    ((Struct_140324570_a0*)message)->secondVtable = &(*(void**)&vtbl_141833508);
-    ((Struct_140324570_a0*)message)->thirdVtable = &(*(void**)&vtbl_141833540);
-    ((Struct_140324570_a0*)message)->icon = nullptr;
+    (*(void **)&static_cast<TESFullName&>(*((BGSMessage*)message))) = &(*(void**)&vtbl_141833508);
+    (*(void **)&static_cast<TESDescription&>(*((BGSMessage*)message))) = &(*(void**)&vtbl_141833540);
+    ((BGSMessage*)message)->icon = nullptr;
 
     while (true) {
-        BGSMessageListNode* messageListNode = (BGSMessageListNode*)((Struct_140324570_a0*)message)->nextButtonNode;
-        if (!messageListNode && !((Struct_140324570_a0*)message)->headButton)
+        BGSMessageListNode* messageListNode = (BGSMessageListNode*)((BGSMessage*)message)->menuButtons.next;
+        if (!messageListNode && !((BGSMessage*)message)->menuButtons.item)
             break;
-        BSStringPool__Entry* stringPoolEntry = (BSStringPool__Entry*)((Struct_140324570_a0*)message)->headButton;
+        BSStringPool__Entry* stringPoolEntry = (BSStringPool__Entry*)((BGSMessage*)message)->menuButtons.item;
         if (messageListNode) {
-            ((Struct_140324570_a0*)message)->nextButtonNode = messageListNode->next;
-            ((Struct_140324570_a0*)message)->headButton = messageListNode->data;
+            ((BGSMessage*)message)->menuButtons.next = (clib::BSSimpleList<void *> *)messageListNode->next;
+            ((BGSMessage*)message)->menuButtons.item = messageListNode->data;
             messageListNode->next = nullptr;
             ClearNodeListRecursive((void**)messageListNode);
             SizedDeleter_140324570::free10(messageListNode);
         } else {
-            ((Struct_140324570_a0*)message)->headButton = nullptr;
+            ((BGSMessage*)message)->menuButtons.item = nullptr;
         }
         if (stringPoolEntry) {
             TESCondition_dtor((void**)&stringPoolEntry->_crc);
@@ -530,10 +500,10 @@ void** BGSMessage::DeletingDtor(unsigned int flags) {
     }
 
     ClearNodeListRecursive(message + 10);
-    ((Struct_140324570_a0*)message)->thirdVtable = &vtbl_1417df548;
-    ((Struct_140324570_a0*)message)->secondVtable = &(*(void**)&vtbl_1417e1430);
+    (*(void **)&static_cast<TESDescription&>(*((BGSMessage*)message))) = &vtbl_1417df548;
+    (*(void **)&static_cast<TESFullName&>(*((BGSMessage*)message))) = &(*(void**)&vtbl_1417e1430);
     BSFixedString_Release((clib::BSFixedString*)(message + 5));
-    ((Struct_140324570_a0*)message)->secondVtable = &vtbl_1417df548;
+    (*(void **)&static_cast<TESFullName&>(*((BGSMessage*)message))) = &vtbl_1417df548;
     ((TESForm*)message)->Destruct();
     if (flags & 1)
         SizedDeleter_140324570::free68(message);
@@ -544,24 +514,24 @@ void** BGSMessage::DeletingDtor(unsigned int flags) {
 // sub_140323e90: append a node (value=a2) to the list headed at a1+0x50/0x58, allocating via MM singleton.
 void BGSMessage::AddButton(void* node__p) {
     SKD_FN(140323e90);
-    BGSMessage* self /* src: GUESS (medium) */ = (BGSMessage*)this;
+    BGSMessage* self /* src: GUESS (medium) */ = this;
     Opaque_140323e90_node* node /* src: GUESS (medium) */ = (Opaque_140323e90_node*)node__p;
     if (!node)
         return;
-    Struct_140323e90_newNode* tail = (Struct_140323e90_newNode*)&self->menuButtons;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* tail = &self->menuButtons;  // src: GUESS (medium)
     Struct_140323e90_cur* cur = (Struct_140323e90_cur*)self->menuButtons.next;  // src: GUESS (medium)
     while (cur) {
-        tail = (Struct_140323e90_newNode*)cur;
+        tail = (clib::BSSimpleList<void *>*)cur;
         cur = cur->next;
     }
     if (tail->item) {
-        Struct_140323e90_newNode* newNode = (Struct_140323e90_newNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
+        clib::BSSimpleList<void *>* newNode = (clib::BSSimpleList<void *>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
         if (newNode) {
             newNode->item = node;
-            newNode->next = 0;
-            tail->next = newNode;
+            (*(void **)&newNode->next) = 0;
+            (*(void **)&tail->next) = newNode;
         } else {
-            tail->next = 0;
+            (*(void **)&tail->next) = 0;
         }
     } else {
         tail->item = node;
@@ -634,7 +604,7 @@ bool BGSMessage::IsValidMessageText(const char* text) {
 // Removes node a2 from intrusive list at a1+0x50 (head ptr at a1+0x58), frees it, then tears down a2.
 long long BGSMessage::RemoveMenuButton(void* node__p) {
     SKD_FN(1403241f0);
-    BGSMessage* self /* src: GUESS (medium) */ = (BGSMessage*)this;
+    BGSMessage* self /* src: GUESS (medium) */ = this;
     Struct_1403241f0_node* node /* src: GUESS (medium) */ = (Struct_1403241f0_node*)node__p;
     void** listHeadSlot;  // src: GUESS (medium)  (address of self+0x50)
     BGSMessageListNode* tailNode;  // src: GUESS (medium)  (self+0x58)

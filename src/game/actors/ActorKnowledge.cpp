@@ -41,15 +41,6 @@ static_assert(sizeof(Struct_1407c3c10_owner_p) == 0x3C, "Struct_1407c3c10_owner_
 }
 
 namespace {
-// Struct_1407c4580_ownerRef_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1407c4580_ownerRef_p {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407c4580_ownerRef_p) == 0x100, "Struct_1407c4580_ownerRef_p layout");
-}
-
-namespace {
 // Struct_14071e230_aiProc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14071e230_aiProc {
     unsigned char _pad_0[0x24];
@@ -365,7 +356,7 @@ bool ActorKnowledge::ProcessInteraction() {
             ownerActor->InitiateDeadReaction(targetActor);
             AIProcess* procVal = (AIProcess*)(*(__int64*)&ownerActor->currentProcess);  // src: GUESS (low)
             unsigned outHandle;  // src: GUESS (low)
-            unsigned* handleOut = ((Actor*)targetActor)->GetActorHandle(&outHandle);  // src: GUESS (low)
+            unsigned* handleOut = targetActor->GetActorHandle(&outHandle);  // src: GUESS (low)
             AIProcess_AddActorToDeadBodyArray(procVal, handleOut);
             result = false;
         }
@@ -480,8 +471,8 @@ void ActorKnowledge::SetFloatAtF44IfUnsetAndNotifyProcess(unsigned newValue /* s
         RefG20 ownerRef;  // src: GUESS (medium) owner reference fetched from +0x14
         ownerRef.p = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->target, &ownerRef.p);
-        if (ownerRef.p != 0 && ((Struct_1407c4580_ownerRef_p*)ownerRef.p)->currentProcess != 0)
-            sub_1407265a0((void*)((Struct_1407c4580_ownerRef_p*)ownerRef.p)->currentProcess);
+        if (ownerRef.p != 0 && ((Actor*)ownerRef.p)->currentProcess != 0)
+            sub_1407265a0((void*)((Actor*)ownerRef.p)->currentProcess);
     }
 }
 

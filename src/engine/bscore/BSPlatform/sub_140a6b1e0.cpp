@@ -17,15 +17,6 @@ static_assert(sizeof(Struct_140a6b1e0_lookupTbl) == 0x30, "Struct_140a6b1e0_look
 }
 
 namespace {
-// Struct_140a6b1e0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a6b1e0_entry {
-    unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a6b1e0_entry) == 0x88, "Struct_140a6b1e0_entry layout");
-}
-
-namespace {
 // Struct_140a6b1e0_cfg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6b1e0_cfg {
     int unk00;  // 00
@@ -94,7 +85,7 @@ extern "C" bool sub_140a6b1e0(
             entry->unk78 = cfg->unk00;
             if (cfg->fallbackName)
                 fallbackName = (char*)cfg->fallbackName;
-            BSString_Set_0d710(((Struct_140a6b1e0_entry*)entry)->unk80, fallbackName, 0);
+            BSString_Set_0d710(&entry->unk80, fallbackName, 0);
             BSTArray_BSFixedString_Assign(entry, owner);
             entry->unk70 = value;
             entry->active = flag;

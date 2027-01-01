@@ -2,6 +2,7 @@
 // Layout: types/bhkWorldObject.h
 #include "mem_context.h"
 #include "types/hkEntityCinfo.h"
+#include "types/bhkRigidBody.h"
 #include "types/hkpShape.h"
 #include "types/hkpWorldObject.h"
 #include "types/NiRefObject.h"
@@ -25,48 +26,12 @@
 #include "types/bhkShape.h"
 
 namespace {
-// Struct_141047920_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141047920_refObj {
-    unsigned char _pad_0[0x20];
-    unsigned char collidableShape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141047920_refObj) == 0x28, "Struct_141047920_refObj layout");
-}
-
-namespace {
 // Struct_141047890_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141047890_data {
     unsigned char _pad_0[0x18];
     unsigned int shapeType;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141047890_data) == 0x1C, "Struct_141047890_data layout");
-}
-
-namespace {
-// Struct_141047cc0_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141047cc0_referenced {
-    unsigned char _pad_0[0x10];
-    void* world;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141047cc0_referenced) == 0x18, "Struct_141047cc0_referenced layout");
-}
-
-namespace {
-// Struct_141047ce0_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141047ce0_referenced {
-    unsigned char _pad_0[0x10];
-    long long world;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141047ce0_referenced) == 0x18, "Struct_141047ce0_referenced layout");
-}
-
-namespace {
-// Struct_14105a190_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14105a190_this {
-    unsigned char _pad_0[0x28];
-    unsigned char constraints[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105a190_this) == 0x30, "Struct_14105a190_this layout");
 }
 
 namespace {
@@ -173,13 +138,6 @@ extern "C" void* DAT_1420bce08[];
 extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" unsigned long long ByteSwapDWordArray(void* buffer, int byteCount, void* a3);  // 141095180
 // 141095180
-namespace {
-// Struct_141047be0_other: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141047be0_other {
-    unsigned char _pad_0[0x10];
-    void* referencedObject;  // 10  src: GUESS (low)
-};
-}
 // Opaque_141047be0_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141047be0_slot;
 namespace {
@@ -205,22 +163,6 @@ static_assert(sizeof(Struct_141047be0_state) == 0x28, "Struct_141047be0_state la
 }
 extern "C" long long bhkSerializable_CopyMembers(bhkSerializable*, bhkSerializable*, void*);  // 141082860
 // 141082860
-namespace {
-// Struct_141048300_inner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141048300_inner_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141048300_inner_2) == 0x28, "Struct_141048300_inner_2 layout");
-}
-namespace {
-// Struct_141048300_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141048300_inner {
-    unsigned char _pad_0[0x4C];
-    unsigned int fieldWord;  // 4C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141048300_inner) == 0x50, "Struct_141048300_inner layout");
-}
 extern "C" long long bhkWorldObject_SetCollisionFilter(bhkRefObject* target /* src: GUESS (low) */, int collisionGroup /* src: GUESS (medium) */);  // 14066cea0
 namespace {
 // Struct_141048380_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -278,8 +220,8 @@ void bhkWorldObject::LinkObject(NiStream* stream /* src: GUESS (high) */) {
 // sub_141047920: guarded vtable dispatch at +0xD0 on a1->+0x10 chain, then tail-call sub_1410827c0(a1,a2).
 long long bhkWorldObject::RegisterStreamables_141047920(NiStream* stream) {
     SKD_FN(141047920);
-    Struct_141047920_refObj* refObj = (Struct_141047920_refObj*)this->referencedObject;  // src: GUESS (medium) hkRefPtr target
-    char* refSlot = refObj ? (char*)&refObj->collidableShape : 0;  // src: GUESS (low) inner pointer slot
+    hkpWorldObject* refObj = (hkpWorldObject*)this->referencedObject;  // src: GUESS (medium) hkRefPtr target
+    char* refSlot = refObj ? (char*)&refObj->collidable : 0;  // src: GUESS (low) inner pointer slot
     if (refSlot) {
         Struct_141047920_hkObj* hkObj = (Struct_141047920_hkObj*)*(char**)refSlot;  // src: GUESS (low) object held in slot
         if (hkObj) {
@@ -325,7 +267,7 @@ hkpWorld* bhkWorldObject::GetWorld1() {
     SKD_FN(141047cc0);
     hkReferencedObject* referenced = this->referencedObject;  // src: GUESS (low)
     if (referenced)
-        return (hkpWorld*)(((Struct_141047cc0_referenced*)referenced)->world);
+        return (hkpWorld*)(((hkpWorldObject*)referenced)->world);
     return (hkpWorld*)(referenced);  // src: GUESS (low)
 }
 
@@ -333,7 +275,7 @@ hkpWorld* bhkWorldObject::GetWorld1() {
 // sub_141047ce0: returns *(*(self + 0x10) + 0x10), or null when the inner pointer is null.
 ahkpWorld* bhkWorldObject::GetWorld2() {
     SKD_FN(141047ce0);
-    Struct_141047ce0_referenced* referenced = (Struct_141047ce0_referenced*)*(long long*)&this->referencedObject;  // src: GUESS (medium) inner hkReferencedObject pointer
+    hkpWorldObject* referenced = (hkpWorldObject*)*(long long*)&this->referencedObject;  // src: GUESS (medium) inner hkReferencedObject pointer
     if (referenced)
         return (ahkpWorld*)(referenced->world);
     return (ahkpWorld*)(referenced);  // src: GUESS (low)
@@ -445,7 +387,7 @@ void bhkWorldObject::UpdateConstraints(char add /* src: GUESS (low) */) {
         ahkpWorld* owner = (ahkpWorld*)this->bhkWorldObject::GetWorld1();  // src: GUESS (medium)
         long long world = owner ? (long long)owner->userData : 0;  // src: GUESS (medium)
         if (world) {
-            PtrArray* arr = (PtrArray*)((Struct_14105a190_this*)this)->constraints;  // src: GUESS (medium)
+            PtrArray* arr = (PtrArray*)&((bhkRigidBody*)this)->constraints;  // src: GUESS (medium)
             void** it = arr->size ? arr->data : 0;  // src: GUESS (medium)
             while (it != EndOf(arr)) {
                 void* obj = *it;  // src: GUESS (medium)
@@ -537,7 +479,7 @@ __int64 bhkWorldObject::CopyMembers_47be0(bhkSerializable* context /* src: GUESS
         bhkShape* target /* src: GUESS (low) */ = (bhkShape*)link->shape;
         if (target) {
             if (!((unsigned char (*)(void*, void*))(*(bhkShape_vtbl**)target)->CanShare)(target, other))
-                state->link = ((Struct_141047be0_other*)(target->CreateClone(other)))->referencedObject;
+                state->link = ((bhkRefObject*)(target->CreateClone(other)))->referencedObject;
         }
     }
     state->unk02 = 0;
@@ -549,10 +491,10 @@ __int64 bhkWorldObject::CopyMembers_47be0(bhkSerializable* context /* src: GUESS
 long long bhkWorldObject::SetCollisionGroup(int highBits /* src: GUESS (low) */) {
     SKD_FN(141048300);
     bhkRefObject* self /* src: GUESS (medium) */ = (bhkRefObject*)this;
-    Struct_141048300_inner* inner = (Struct_141048300_inner*)*(char**)&self->referencedObject;  // src: GUESS (medium)
+    hkpWorldObject* inner = (hkpWorldObject*)*(char**)&self->referencedObject;  // src: GUESS (medium)
     unsigned fieldWord = 0;  // src: GUESS (medium)
-    if (inner && ((char*)((Struct_141048300_inner_2*)inner)->collidable) != 0)
-        fieldWord = inner->fieldWord;
+    if (inner && ((char*)&inner->collidable) != 0)
+        fieldWord = inner->collidable.broadPhaseHandle.collisionFilterInfo;
     return bhkWorldObject_SetCollisionFilter(self, (unsigned short)fieldWord | ((unsigned)highBits << 16));
 }
 

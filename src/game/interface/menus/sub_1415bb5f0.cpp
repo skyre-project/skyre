@@ -2,47 +2,8 @@
 // sub_1415bb5f0: copy 0x34-byte viewport record to globals, compute layout, call sub_1415ef5b0, run deferred teardown by state.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/GViewport.h"
 struct GFxDrawTextManager;
-
-namespace {
-// Struct_1415bb5f0_DAT_1420db890: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415bb5f0_DAT_1420db890 {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int left;                          // 08  src: GUESS (medium)
-    int top;                          // 0C  src: GUESS (low)
-    int width;                          // 10  src: GUESS (medium)
-    int height;                          // 14  src: GUESS (medium)
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    int unk20;                          // 20
-    int unk24;                          // 24
-    float scale;                        // 28  src: GUESS (medium)
-    float unk2C;                        // 2C
-    int unk30;                          // 30
-};
-static_assert(sizeof(Struct_1415bb5f0_DAT_1420db890) == 0x34, "Struct_1415bb5f0_DAT_1420db890 layout");
-}
-
-namespace {
-// Struct_1415bb5f0_viewport: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415bb5f0_viewport {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int left;                          // 08  src: GUESS (medium)
-    int top;                          // 0C  src: GUESS (low)
-    int width;                          // 10  src: GUESS (low)
-    int height;                          // 14  src: GUESS (low)
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    int unk20;                          // 20
-    int unk24;                          // 24
-    float scale;                        // 28  src: GUESS (low)
-    float unk2C;                        // 2C
-    int unk30;                          // 30
-};
-static_assert(sizeof(Struct_1415bb5f0_viewport) == 0x34, "Struct_1415bb5f0_viewport layout");
-}
 
 extern "C" __int64 UI_RenderMenus_ef5b0();  // 1415ef5b0
 extern "C" long long GFxDrawTextManager_EndDisplay(GFxDrawTextManager*);  // 141181bb0
@@ -56,36 +17,36 @@ extern "C" int DAT_14369acb4;
 extern "C" char* DAT_14369ae18;
 extern "C" char* DAT_14369ade0;
 
-extern "C" __int64 sub_1415bb5f0(Struct_1415bb5f0_viewport* viewport /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1415bb5f0(GViewport* viewport /* src: GUESS (medium) */) {
     __int64 returnValue;  // src: GUESS (medium)
     int width;  // src: GUESS (medium) value at +0x10, used as the aspect numerator
     int slot30;  // src: GUESS (low) value at +0x30, copied to two destinations
     int fitted;  // src: GUESS (medium) clamped width when aspect >= 2
     float height;  // src: GUESS (medium) value at +0x14, used as the aspect denominator
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk00 = viewport->unk00;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk04 = viewport->unk04;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->left = viewport->left;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->top = viewport->top;
-    width = viewport->width;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->width = width;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->height = viewport->height;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk18 = viewport->unk18;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk1C = viewport->unk1C;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk20 = viewport->unk20;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk24 = viewport->unk24;
-    slot30 = viewport->unk30;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk30 = slot30;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->scale = viewport->scale;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk2C = viewport->unk2C;
-    height = viewport->height;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->BufferWidth = viewport->BufferWidth;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->BufferHeight = viewport->BufferHeight;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->Left = viewport->Left;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->Top = viewport->Top;
+    width = viewport->Width;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->Width = width;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->Height = viewport->Height;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->ScissorLeft = viewport->ScissorLeft;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->ScissorTop = viewport->ScissorTop;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->ScissorWidth = viewport->ScissorWidth;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->ScissorHeight = viewport->ScissorHeight;
+    slot30 = viewport->Flags;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->Flags = slot30;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->Scale = viewport->Scale;
+    ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->AspectRatio = viewport->AspectRatio;
+    height = viewport->Height;
     // Wide aspect (>= 2:1): clamp width to a 16:9 fit and centre it.
-    if ((float)((float)viewport->width / height) >= 2.0f) {
+    if ((float)((float)viewport->Width / height) >= 2.0f) {
         fitted = (int)(float)(height * 1.7777778f);
-        ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->width = fitted;
-        ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->scale = (float)fitted * 0.00026041668f;
-        ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->left = viewport->width / 2 - fitted / 2;
+        ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->Width = fitted;
+        ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->Scale = (float)fitted * 0.00026041668f;
+        ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->Left = viewport->Width / 2 - fitted / 2;
     } else {
-        ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->scale = (float)width * 0.00026041668f;
+        ((GViewport*)g_MenuManager_UpdateViewportLayout_vector_4)->Scale = (float)width * 0.00026041668f;
     }
     {
         __m128 a = _mm_load_ps((float*)g_MenuManager_UpdateViewportLayout_vector_4);

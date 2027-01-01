@@ -9,15 +9,6 @@
 #include "global_names.h"  // global names
 struct TESTexture;
 
-namespace {
-// Struct_140263330_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140263330_self_2 {
-    unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140263330_self_2) == 0x28, "Struct_140263330_self_2 layout");
-}
-
 extern "C" TESTexture* TESTexture_ctor(TESTexture* self);  // 1401f2950
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14180d798[];
@@ -52,7 +43,7 @@ struct Rec {
 // sub_140263330  name: BGSLensFlareSprite::BGSLensFlareSprite  // src: FO4_PDB (??0BGSLensFlareSprite@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 10.0)
 BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
     SKD_FN(140263330);
-    BGSLensFlareSprite* self /* src: GUESS (high) */ = (BGSLensFlareSprite*)this;
+    BGSLensFlareSprite* self /* src: GUESS (high) */ = this;
     (*(void**)self) = NiRefObject_vftable;
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
@@ -61,7 +52,7 @@ BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
     this->unk18 = 0x3F800000;
     this->unk1C = 0x3DCCCCCD;
     this->unk20 = 0x3DCCCCCD;
-    *(long long*)((Struct_140263330_self_2*)self)->unk24 = 0x3F800000;
+    *(long long*)&self->unk24 = 0x3F800000;
     this->unk2C = 0x3F800000;
     this->unk30 = 1;
     *(void**)&this->textureName = 0;
@@ -70,7 +61,7 @@ BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
     (*(void**)self) = BGSLensFlareSprite_vftable;
     // Construct the embedded sub-object; the catch only rethrows, so it is a no-op.
     TESTexture_ctor((TESTexture*)&self->spriteTexture);
-    return (BGSLensFlareSprite*)self;
+    return self;
 }
 
 // sub_1402633c0  name: BGSLensFlareSprite::StartTextureLoad  // src: FO4_PDB (BGSLensFlareSprite::StartTextureLoad, vtable sim 0.90)

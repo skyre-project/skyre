@@ -2,6 +2,7 @@
 // Layout: types/SummonPlacementEffect.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SummonPlacementEffect.cpp.
 #include "types/TESModelTextureSwap.h"
+#include "types/BGSArtObject.h"
 #include "types/NiAVObject.h"
 #include "types/BGSArtObjectCloneTask.h"
 #include <intrin.h>
@@ -22,15 +23,6 @@ struct Struct_1405e4ee0_newArt3D {
     int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e4ee0_newArt3D) == 0xC, "Struct_1405e4ee0_newArt3D layout");
-}
-
-namespace {
-// Struct_1405e4ee0_artObject: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e4ee0_artObject {
-    unsigned char _pad_0[0x30];
-    unsigned char model[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e4ee0_artObject) == 0x38, "Struct_1405e4ee0_artObject layout");
 }
 
 // Opaque_1405e4ee0_artData: an object the code only passes on; src: SHAPE (class not known)
@@ -63,7 +55,7 @@ bool SummonPlacementEffect::CheckArtReady() {
             return false;
         IAnimationGraphManagerHolder_ClearAnimationGraphManager(&static_cast<SimpleAnimationGraphManagerHolder&>(*this));
         BSFadeNode* taskArt3D = (BSFadeNode*)(*(void**)&this->cloneTask->entryCount);  // src: GUESS (medium)
-        TESModelTextureSwap* obj = (TESModelTextureSwap*)((Struct_1405e4ee0_artObject*)this->artObject)->model;  // src: GUESS (low)
+        TESModelTextureSwap* obj = &static_cast<TESModelTextureSwap&>(*(this->artObject));  // src: GUESS (low)
         Opaque_1405e4ee0_artData* artData = (Opaque_1405e4ee0_artData*)((void* (*)(void*))(*(const TESModelTextureSwap_vtbl**)obj)->GetModel)(obj);  // src: GUESS (low)
         if (SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(&static_cast<SimpleAnimationGraphManagerHolder&>(*this), artData, taskArt3D, 0))
             return false;

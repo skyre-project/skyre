@@ -580,7 +580,7 @@ __forceinline void AddToTarget(MagicCaster* self, MagicItem* item, unsigned inde
     data.magicItem = item;
     data.effect = effect;
     data.source = nullptr;
-    data.resultsCollector = results;
+    data.resultsCollector = (MagicTarget__ResultsCollector*)results;
     data.power = 1.0f;
     data.castingSource = castingSource;
     data.magnitude = magnitude;

@@ -13,15 +13,6 @@ struct TESActorBaseData;
 struct TESFaction;
 struct TESNPC;
 
-namespace {
-// Struct_140a01ab0_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a01ab0_container {
-    unsigned char _pad_0[0x70];
-    unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a01ab0_container) == 0x78, "Struct_140a01ab0_container layout");
-}
-
 extern "C" long long ExtraDataList_AddFactionChangesExtra(void* self);  // 140170f10
 extern "C" void ExtraDataList_GetFactionChangesExtra(void* a);  // 140171100
 extern "C" void ExtraFactionChanges_ExpelFromAllFactions(ExtraFactionChanges* self, TESNPC* src);  // 140185ce0
@@ -79,7 +70,7 @@ extern "C" long long sub_140a01ab0(BSScript__Internal__VirtualMachine* a1, long 
     self->AddChange(0x80000000u);
     TESActorBase* owner = Actor_GetActorBase(self);  // src: GUESS (low)
     if (owner && ((owner->actorData.actorBaseFlags >> 5) & 1) != 0) {
-        Struct_140a01ab0_container* container = (Struct_140a01ab0_container*)*(char**)&self->data.objectReference;  // src: GUESS (low)
+        TESActorBase* container = (TESActorBase*)*(char**)&self->data.objectReference;  // src: GUESS (low)
         SmallArray arr;  // src: GUESS (medium) (filled by BSSmallArray::AppendValidEntries)
         FactionUtil_CopyFactionArray(&arr.cap, &container->factions);
         for (long long* it = arr.begin(); it != arr.end(); ++it) {  // src: GUESS (medium) (array cursor)

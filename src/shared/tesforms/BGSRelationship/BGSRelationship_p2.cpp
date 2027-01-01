@@ -2,20 +2,12 @@
 // Layout: types/BGSRelationship.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSRelationship.cpp.
 #include "types/BGSRelationship.h"
+#include "types/TESNPC.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
 struct TESNPC;
-
-namespace {
-// Struct_1403a5580_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a5580_entry_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403a5580_entry_2) == 0x10, "Struct_1403a5580_entry_2 layout");
-}
 
 namespace {
 // Struct_1403a5580_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -65,7 +57,7 @@ void BGSRelationship::ClearNpcEntries() {
             do {
                 --count;
                 if (entry->next) {
-                    EmptyFunction_c8190(entry, ((Struct_1403a5580_entry_2*)entry)->unk08);
+                    EmptyFunction_c8190(entry, (char*)entry + 8);
                     entry->next = 0;
                 }
                 ++entry;

@@ -8,14 +8,6 @@
 #include "types/MovementPlannerAgentNavmeshBounds.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_140ce26c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ce26c0_self {
-    unsigned char _pad_0[0x8];
-    void* buffer;  // 08  src: GUESS (low) (field of BSTSmallArrayHeapAllocatorCore)
-};
-static_assert(sizeof(Struct_140ce26c0_self) == 0x10, "Struct_140ce26c0_self layout");
-}
 // Opaque_140ce26c0_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce26c0_buffer;
 extern "C" bool BSTSmallArrayHeapAllocatorCore_Allocate(void* arr, unsigned int newCount, unsigned int elemSize, unsigned int inlineBytes);
@@ -42,7 +34,7 @@ bool BSTSmallArrayHeapAllocatorCore::Allocate(unsigned auiMinNewSize /* name src
     unsigned capacity = (auiElemSize + 0xf) / auiElemSize;  // src: GUESS (medium)
     if (capacity < auiMinNewSize) capacity = auiMinNewSize;
     Opaque_140ce26c0_buffer* buffer = (Opaque_140ce26c0_buffer*)MemoryManager::Instance().Allocate(capacity * auiElemSize, 0, 0);  // src: GUESS (medium)
-    ((Struct_140ce26c0_self*)self)->buffer = buffer;
+    ((BSTSmallArrayHeapAllocatorCore*)self)->buffer = buffer;
     if (buffer != 0) {
         *self = capacity & 0x7fffffff;
         return true;

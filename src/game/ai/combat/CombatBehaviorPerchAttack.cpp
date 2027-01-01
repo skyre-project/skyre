@@ -1,6 +1,7 @@
 // CombatBehaviorPerchAttack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorPerchAttack.h
 #include "types/CombatBehaviorPerchAttack.h"
+#include "types/CombatController.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -14,23 +15,12 @@
 #include <windows.h>
 #include <math.h>
 namespace {
-struct Struct_1408ac0e0_mgrState;
-}
-namespace {
 // Struct_1408ac0e0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac0e0_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_1408ac0e0_mgrState* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408ac0e0_unk158) == 0x28, "Struct_1408ac0e0_unk158 layout");
-}
-namespace {
-// Struct_1408ac0e0_val: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac0e0_val {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1408ac0e0_val) == 0x100, "Struct_1408ac0e0_val layout");
 }
 // Opaque_1408ac0e0_ptr3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408ac0e0_ptr3;
@@ -41,20 +31,6 @@ struct Struct_1408ac0e0_mgr {
     Struct_1408ac0e0_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ac0e0_mgr) == 0x160, "Struct_1408ac0e0_mgr layout");
-}
-namespace {
-// Struct_1408ac0e0_mgrState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408ac0e0_mgrState {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
-    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;                        // D0  src: GUESS (medium)
-    void* cachedTarget;                        // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ac0e0_mgrState) == 0xE0, "Struct_1408ac0e0_mgrState layout");
 }
 extern "C" unsigned int _tls_index;
 extern "C" float DAT_14324430c;
@@ -217,7 +193,7 @@ void CombatBehaviorPerchAttack::Update() {
     TargetState* self = (TargetState*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408ac0e0_mgr* mgr = (Struct_1408ac0e0_mgr*)tls->currentThread;  // src: GUESS (medium) per-thread manager
-    Struct_1408ac0e0_mgrState* mgrState = (mgr->behaviorController)->unk20;  // src: GUESS (low) combat state block
+    CombatController* mgrState = (mgr->behaviorController)->unk20;  // src: GUESS (low) combat state block
 
     char* handlePtr1;  // src: GUESS (low)
     unsigned int handle1;  // src: GUESS (low)
@@ -274,7 +250,7 @@ void CombatBehaviorPerchAttack::Update() {
     if (self->dur1 != 0.0f && (AITimer_fTimer - self->time1) > self->dur1) {
         if (self->obj0 != nullptr || self->dur0 != 0.0f) {
             Struct_1408ac0e0_mgr* mgr2 = (Struct_1408ac0e0_mgr*)tls->currentThread;  // src: GUESS (medium) per-thread manager
-            Struct_1408ac0e0_mgrState* mgrState2 = (mgr2->behaviorController)->unk20;  // src: GUESS (low) combat state block
+            CombatController* mgrState2 = (mgr2->behaviorController)->unk20;  // src: GUESS (low) combat state block
             char* handlePtr2;  // src: GUESS (low)
             unsigned int handle2;  // src: GUESS (low)
             if (mgrState2->cacheCount != 0) {
@@ -299,7 +275,7 @@ void CombatBehaviorPerchAttack::Update() {
             }
 
             unsigned int tmpHandle;  // src: GUESS (low)
-            unsigned int* handleRef = AIProcess_GetOccupiedFurniture(((Struct_1408ac0e0_val*)guard1.val)->currentProcess, &tmpHandle);  // src: GUESS (low)
+            unsigned int* handleRef = AIProcess_GetOccupiedFurniture(((Actor*)guard1.val)->currentProcess, &tmpHandle);  // src: GUESS (low)
 
             SimpleRefGuard ptrGuard;  // src: GUESS (medium) holds a ref-counted pointer
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handleRef, &ptrGuard.p);

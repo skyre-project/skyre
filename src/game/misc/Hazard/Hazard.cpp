@@ -25,24 +25,6 @@
 #include "field_vcall_ref_lock_dyn_cast.h"
 
 namespace {
-// Struct_1407eda30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407eda30_self {
-    unsigned char _pad_0[0xA0];
-    unsigned char hazardDBHandle[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Hazard)
-};
-static_assert(sizeof(Struct_1407eda30_self) == 0xA8, "Struct_1407eda30_self layout");
-}
-
-namespace {
-// Struct_1407edf50_hazard: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407edf50_hazard {
-    unsigned char _pad_0[0x40];
-    unsigned char model[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407edf50_hazard) == 0x48, "Struct_1407edf50_hazard layout");
-}
-
-namespace {
 // Struct_1407ed880_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ed880_self {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -86,22 +68,6 @@ struct Opaque_1407ed910_owner;
 // Opaque_1402dd7d0_handleArg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402dd7d0_handleArg4;
 
-namespace {
-// Struct_1407ee680_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407ee680_self {
-    unsigned char _pad_0[0xA8];
-    int ownerActor;                          // A8  src: GUESS (low) (field of Hazard)
-    unsigned char age[0x8];           // AC  src: GUESS (low) (field of Hazard)
-    unsigned char targetTimer[0x8];           // B4  src: GUESS (low) (field of Hazard)
-    int magnitude;                          // BC  src: GUESS (low) (field of Hazard)
-    unsigned char _pad_C0[0x8];
-    void* light;                        // C8  src: GUESS (low) (field of Hazard)
-    int soundHandle;                          // D0  src: GUESS (medium)
-    unsigned char _pad_D4[0x8];
-    int flags;  // DC  src: GUESS (low) (field of Hazard)
-};
-static_assert(sizeof(Struct_1407ee680_self) == 0xE0, "Struct_1407ee680_self layout");
-}
 extern "C" void* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" char DAT_1419405d8[];
 extern "C" char DAT_141940b08[];
@@ -156,23 +122,6 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
 extern "C" char* DAT_14219ded8;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1407ee770_resolvedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ee770_resolvedRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ee770_resolvedRef) == 0x10, "Struct_1407ee770_resolvedRef layout");
-}
-namespace {
-// Struct_1407ee770_oldCached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ee770_oldCached {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ee770_oldCached) == 0xC, "Struct_1407ee770_oldCached layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_c8c10(void*, void*);  // 1405c8c10
 extern "C" void Hazard_KillNow(void*);  // 1407eec00
 // 1407eec00
@@ -271,7 +220,7 @@ void** Hazard::Destruct_1407eda30() {
     NiRefObject* sharedBlock = (NiRefObject*)self[0x19];  // src: GUESS (medium) refcounted block at +0xC8
     if (sharedBlock && _InterlockedExchangeAdd((volatile long*)&sharedBlock->_refCount, -1) == 1)
         sharedBlock->DeleteThis();
-    NiPointer_Release_9adc0(((Struct_1407eda30_self*)self)->hazardDBHandle);
+    NiPointer_Release_9adc0(&((Hazard*)self)->hazardDBHandle);
     return ((TESObjectREFR*)self)->Destruct();
 }
 
@@ -281,7 +230,7 @@ int Hazard::Initialize() {
     SKD_FN(1407edf50);
     AutoMemContext tagGuard(MC_GAME_HAZARD);  // src: GUESS (medium) (restores tag on exit)
     unsigned callInfo[3] = {0, 3, 0x1010001};  // src: GUESS (low) (opaque config words passed to callee)
-    TESModel* subObj = (TESModel*)((Struct_1407edf50_hazard*)this->hazard)->model;  // src: GUESS (medium) (sub-object at this+0xC0+0x40)
+    TESModel* subObj = &static_cast<TESModel&>(*(this->hazard));  // src: GUESS (medium) (sub-object at this+0xC0+0x40)
     char* name = (char*)subObj->GetModel();  // src: GUESS (medium) (string returned by vfunc, passed as name)
     return BSModelDB_Request(name, &this->hazardDBHandle, callInfo, 0);
 }
@@ -396,13 +345,13 @@ void Hazard::FinishLoadGame(BGSLoadFormBuffer* changeBuf__p /* src: GUESS (high)
 void Hazard::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1407ee680);
     TESObjectREFR* hazard = this;
-    Struct_1407ee680_self* self = (Struct_1407ee680_self*)hazard;
+    Hazard* self = (Hazard*)hazard;
     // Base TESObjectREFR::Revert runs first, then this class resets its own fields.
     hazard->TESObjectREFR::Revert(apLoadGameBuffer);
     self->ownerActor = BSUntypedPointerHandle_16_10_hNull;
     (*(unsigned long long*)&self->age) = 0;
     (*(unsigned long long*)&self->targetTimer) = 0;
-    self->magnitude = 0;
+    self->magnitude = 0.0f;
     self->flags = 0;
     // Release the refcounted object held at +0xC8 before the final reset call.
     NiRefObject* refObj = (NiRefObject*)self->light;  // src: GUESS (medium) (refcounted object at +0xC8)
@@ -413,7 +362,7 @@ void Hazard::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB */)
             refObj->DeleteThis();
     }
     // Tail call: reset the sound handle at +0xD0 (BSSoundHandle::Stop).
-    return (void)(BSSoundHandle_Stop(&self->soundHandle));
+    return (void)(BSSoundHandle_Stop((int*)&self->sound.soundID));
 }
 
 // sub_1407ee700  name: Hazard::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_dispatcher) override)
@@ -475,16 +424,16 @@ long long Hazard::AttachLight() {
     TESForm* self = ref;  // src: GUESS (medium) object whose +0xc0/+0xc8 fields are used
     long long resolvedRef = (long long)((Hazard*)ref)->Get3D2();  // virtual call at slot 0x70  // src: GUESS (medium)
     if (resolvedRef) {
-        TESObjectLIGH* resolver = (TESObjectLIGH*)(long long)((BGSHazard*)self_->hazard)->data.light;  // src: GUESS (low)
+        TESObjectLIGH* resolver = (TESObjectLIGH*)(long long)self_->hazard->data.light;  // src: GUESS (low)
         if (resolver) {
             resolvedRef = (long long)resolver->GenDynamic((long long*)ref, (long long*)resolvedRef, 1, 1, 0);  // GenDynamic  // src: GUESS (medium)
-            volatile Struct_1407ee770_oldCached* oldCached = (Struct_1407ee770_oldCached*)*(volatile long**)&self_->light;  // src: GUESS (medium)
+            volatile NiLight* oldCached = self_->light;  // src: GUESS (medium)
             if ((long long)oldCached != resolvedRef) {
                 if (resolvedRef)
-                    _InterlockedIncrement((volatile long*)((Struct_1407ee770_resolvedRef*)resolvedRef)->refCount);  // take a ref on the new one
+                    _InterlockedIncrement((volatile long*)&((NiAVObject*)resolvedRef)->_refCount);  // take a ref on the new one
                 *(long long*)&self_->light = resolvedRef;
                 if (oldCached) {
-                    resolvedRef = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldCached->refCount, -1);  // release old
+                    resolvedRef = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldCached->_refCount, -1);  // release old
                     if ((int)resolvedRef == 1)
                         return ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldCached)->DeleteThis)((void*)oldCached);  // last ref: destroy
                 }
@@ -546,13 +495,13 @@ long long Hazard::FindTargets() {
 // Guarded check on this+0xa0 and vfunc calls (+0x380 query, +0x350 action); returns char.
 char Hazard::GetHazardArtReady() {
     SKD_FN(1407eeb90);
-    Hazard* self = (Hazard*)this;
+    Hazard* self = this;
     if ((*(Struct_1407eeb90_entry**)&self->hazardDBHandle) == 0) return 1;
     if (((TESObjectREFR*)self)->Get3D2() != nullptr) return 1;
     Struct_1407eeb90_entry* entry = (*(Struct_1407eeb90_entry**)&self->hazardDBHandle);  // src: GUESS (low) pointer at +0xa0, shape only
     if (!entry) return 0;
     unsigned bits = entry->loadStateFlags;  // src: GUESS (low) bitfield word at +0xc
     if (((bits & 0x70000000u) + 0xd0000000u) & 0xefffffffu) return 0;
-    ((Hazard*)self)->Load3D(0);
+    self->Load3D(0);
     return 1;
 }

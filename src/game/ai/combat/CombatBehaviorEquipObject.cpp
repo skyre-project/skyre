@@ -1,6 +1,7 @@
 // CombatBehaviorEquipObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorEquipObject.h
 #include "types/CombatBehaviorEquipObject.h"
+#include "types/CombatInventoryItem.h"
 #include "types/CombatController.h"
 #include "types/AIProcess.h"
 #include "types/CombatBehaviorThread.h"
@@ -55,15 +56,6 @@ struct Struct_14088cff0_unk00 {
     unsigned int unk148;                // 148
     unsigned char _pad_14C[0xC];
     char* unk158;  // 158
-};
-}
-namespace {
-// Struct_14088cff0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088cff0_unk08 {
-    unsigned char _pad_0[0x10];
-    void* item;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* equipSlot;  // 20  src: GUESS (medium)
 };
 }
 namespace {
@@ -192,9 +184,9 @@ void CombatBehaviorEquipObject::Enter() {
             target = nullptr;
         }
 
-        BGSEquipSlot* equipCtx = (BGSEquipSlot*)((Struct_14088cff0_unk08*)target->item)->equipSlot;  // src: GUESS (low)
+        BGSEquipSlot* equipCtx = (BGSEquipSlot*)((CombatInventoryItem*)target->item)->itemSlot.unk00;  // src: GUESS (low)
         TESBoundObject* equipped = actor->currentProcess->GetEquippedItem(equipCtx);  // src: GUESS (medium)
-        TESObjectWEAP* item = (TESObjectWEAP*)((Struct_14088cff0_unk08*)target->item)->item;
+        TESObjectWEAP* item = (TESObjectWEAP*)((CombatInventoryItem*)target->item)->item;
         if (item == pUnarmed) {
             item = nullptr;
         }

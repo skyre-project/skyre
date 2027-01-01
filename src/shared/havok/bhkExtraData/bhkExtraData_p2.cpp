@@ -14,15 +14,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1410c1ab0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c1ab0_dst {
-    unsigned char _pad_0[0x18];
-    unsigned char objects[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkExtraData)
-};
-static_assert(sizeof(Struct_1410c1ab0_dst) == 0x20, "Struct_1410c1ab0_dst layout");
-}
-
-namespace {
 // Struct_1410c1ab0_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c1ab0_clone {
     unsigned char _pad_0[0x8];
@@ -151,7 +142,7 @@ __int64 bhkExtraData::CopyTo(NiExtraData* dst /* src: GUESS (low) */, NiCloningP
     *tagSlot = MC_GB_EXTRADATA;
     NiExtraData_CopyMembers(this, dst, cloning);
     unsigned count = this->objects.size;  // src: GUESS (medium)
-    NiExtraData* children = (NiExtraData*)((Struct_1410c1ab0_dst*)dst)->objects;  // src: GUESS (medium)
+    NiExtraData* children = (NiExtraData*)&((bhkExtraData*)dst)->objects;  // src: GUESS (medium)
     __int64 resizeResult = BSTArray_NiPointer_Resize(children, count);  // src: GUESS (medium)
     if (count) {
         size_t offset = 0;  // src: GUESS (medium)

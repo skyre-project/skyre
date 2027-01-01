@@ -2,6 +2,7 @@
 // sub_1414c1fe0: reads suspended stacks from save game stream and cleans up failed stacks from the VM table
 #include "mem_context.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Object.h"
 #include "polymorphic_object.h"
 #include "types/_nested.h"
@@ -42,17 +43,6 @@ struct Struct_1414c1fe0_cur {
     char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c1fe0_cur) == 0x18, "Struct_1414c1fe0_cur layout");
-}
-
-namespace {
-// Struct_1414c1fe0_frame: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c1fe0_frame {
-    unsigned char _pad_0[0x8];
-    Struct_1414c1fe0_frame* next;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x18];
-    unsigned char variable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c1fe0_frame) == 0x30, "Struct_1414c1fe0_frame layout");
 }
 
 namespace {
@@ -309,12 +299,12 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                 _InterlockedIncrement((volatile long*)val);
                                 stackPtr.p = (char*)val;
 
-                                for (Struct_1414c1fe0_frame* frame = (Struct_1414c1fe0_frame*)*(char**)&val->top; frame;) {
-                                    BSScript__Object* obj = (BSScript__Object*)*(void**)BSScript_Variable_AsObjectReference((unsigned*)&frame->variable);
+                                for (BSScript__StackFrame* frame = val->top; frame;) {
+                                    BSScript__Object* obj = (BSScript__Object*)*(void**)BSScript_Variable_AsObjectReference((unsigned*)&frame->self);
                                     if (obj) {
                                         BSScript_Object_UnlockForRunning(obj, val);
                                     }
-                                    frame = frame->next;
+                                    frame = frame->previousFrame;
                                     BSScript_Stack_PopFrame(val);
                                 }
 

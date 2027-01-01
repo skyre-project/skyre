@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkRagdollController.cpp.
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpLimitedHingeConstraintData.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkaRagdollInstance.h"
@@ -254,13 +256,6 @@ struct Local {
 };
 }
 namespace {
-// Struct_14106fcc0_pName1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14106fcc0_pName1 {
-    void* name;                        // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14106fcc0_pName1) == 0x8, "Struct_14106fcc0_pName1 layout");
-}
-namespace {
 // Struct_14106fcc0_boneNames: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106fcc0_boneNames {
     void* names;                        // 00  src: GUESS (medium)
@@ -350,7 +345,7 @@ __forceinline FixedStrTemp::~FixedStrTemp() {
 struct HkObj {
     char pad[0xF0];
     static void* operator new(size_t sz) {
-        void** tls = static_cast<void**>(TlsGetValue((*(uint32_t*)&hkMemoryRouter_s_memoryRouter)));
+        void** tls = static_cast<void**>(TlsGetValue((*&hkMemoryRouter_s_memoryRouter)));
         void* alloc = tls[11];
         void* p = ((void* (*)(void*, uint32_t))(*(const hkMemoryAllocator_vtbl**)alloc)->blockAlloc)(alloc, sz);  // class: GUESS (confidence: medium) (read, not recorded)
         *reinterpret_cast<uint16_t*>( static_cast<char*>(p) + 8 ) = sz;
@@ -461,14 +456,6 @@ __forceinline ConstraintData* FindHinge(const RigidBody* body) {
 }
 }
 namespace {
-// Struct_1410723d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410723d0_unk00 {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410723d0_unk00) == 0x60, "Struct_1410723d0_unk00 layout");
-}
-namespace {
 // Struct_1410723d0_track: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410723d0_track {
     void* boneTransforms;                        // 00  src: GUESS (medium)
@@ -479,15 +466,6 @@ static_assert(sizeof(Struct_1410723d0_track) == 0x8, "Struct_1410723d0_track lay
 struct Opaque_1410723d0_mem;
 // Opaque_1410723d0_poseMatch: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410723d0_poseMatch;
-namespace {
-// Struct_1410723d0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410723d0_item {
-    Struct_1410723d0_unk00* unk00;                        // 00
-    unsigned char _pad_8[0xC8];
-    void* motor;                        // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410723d0_item) == 0xD8, "Struct_1410723d0_item layout");
-}
 namespace {
 struct Lifo_1410723d0 {
     void* v0;
@@ -546,7 +524,7 @@ struct LifoBuf {
     int m_pad;
 
     __forceinline LifoBuf(int n, int alignedBytes) {
-        Lifo_1410723d0* lifo = (Lifo_1410723d0*)TlsGetValue((*(unsigned int*)&hkMemoryRouter_s_memoryRouter));
+        Lifo_1410723d0* lifo = (Lifo_1410723d0*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
         char* cur = lifo->cur;
         char* next = cur + (ptrdiff_t)alignedBytes;
         Vec30* p;
@@ -561,7 +539,7 @@ struct LifoBuf {
     }
 
     __forceinline void Release(int alignedBytes) {
-        Lifo_1410723d0* lifo = (Lifo_1410723d0*)TlsGetValue((*(unsigned int*)&hkMemoryRouter_s_memoryRouter));
+        Lifo_1410723d0* lifo = (Lifo_1410723d0*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
         int freeBytes = (alignedBytes + 0xF) & ~0xF;
         if (alignedBytes > lifo->slabSize ||
             (char*)m_data + (ptrdiff_t)freeBytes != lifo->cur ||
@@ -1381,12 +1359,12 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
             info.f70 = val2;
             this->raycastDistanceDown = val2;
 
-            Struct_14106fcc0_pName1* pName1 = (Struct_14106fcc0_pName1*)(collisionA ? reinterpret_cast<void**>((char*)&collisionA->sceneObject->name) : &g_EmptyFS);
-            void* name1 = pName1->name;
-            Struct_14106fcc0_pName1* pName2 = (Struct_14106fcc0_pName1*)(collisionB ? reinterpret_cast<void**>((char*)&collisionB->sceneObject->name) : &g_EmptyFS);
-            void* name2 = pName2->name;
-            Struct_14106fcc0_pName1* pName3 = (Struct_14106fcc0_pName1*)(collisionC ? reinterpret_cast<void**>((char*)&collisionC->sceneObject->name) : &g_EmptyFS);
-            void* name3 = pName3->name;
+            clib::BSFixedString* pName1 = (clib::BSFixedString*)(collisionA ? reinterpret_cast<void**>((char*)&collisionA->sceneObject->name) : &g_EmptyFS);
+            void* name1 = pName1->data;
+            clib::BSFixedString* pName2 = (clib::BSFixedString*)(collisionB ? reinterpret_cast<void**>((char*)&collisionB->sceneObject->name) : &g_EmptyFS);
+            void* name2 = pName2->data;
+            clib::BSFixedString* pName3 = (clib::BSFixedString*)(collisionC ? reinterpret_cast<void**>((char*)&collisionC->sceneObject->name) : &g_EmptyFS);
+            void* name3 = pName3->data;
 
             if (name2 && name3 && collisionA != collisionB && collisionA != collisionC && collisionC != collisionB) {
                 info.idx0 = ((int (*)(Struct_140bf2450* a1, void* a2, int (*a3)(void*, void*)))hkaSkeletonUtils_findBoneWithName)(skel, name1, nullptr);
@@ -1530,15 +1508,15 @@ void bhkRagdollController::InitPoseMatching(const char* name /* src: GUESS (low)
             do {
                 if (!ok)
                     goto check_bones;
-                Struct_1410723d0_item* item = (Struct_1410723d0_item*)list->constraints.items[i]->data;  // src: GUESS (high) its constraint data
+                hkpLimitedHingeConstraintData* item = (hkpLimitedHingeConstraintData*)list->constraints.items[i]->data;  // src: GUESS (high) its constraint data
                 typedef unsigned int(__fastcall* GetTypeFn)(char*);
-                if ((*(GetTypeFn*)(item->unk00)->unk58)((char*)item) == 0xD ||
-                    (*(GetTypeFn*)(item->unk00)->unk58)((char*)item) == 0xC) {
+                if ((*(GetTypeFn*)&((*(hkpLimitedHingeConstraintData **)item))->atoms.transforms.transformA.rotation.col2.z)((char*)item) == 0xD ||
+                    (*(GetTypeFn*)&((*(hkpLimitedHingeConstraintData **)item))->atoms.transforms.transformA.rotation.col2.z)((char*)item) == 0xC) {
                     ok = false;
                 } else {
-                    unsigned int t = (*(GetTypeFn*)(item->unk00)->unk58)((char*)item);
+                    unsigned int t = (*(GetTypeFn*)&((*(hkpLimitedHingeConstraintData **)item))->atoms.transforms.transformA.rotation.col2.z)((char*)item);
                     if (t == 2) {
-                        if (item->motor == nullptr)
+                        if (item->atoms.angMotor.motor == nullptr)
                             ok = false;
                     } else if (t == 7) {
                         if (!hkpRagdollConstraintData_getTwistMotor((char*)item) || !hkpRagdollConstraintData_getPlaneMotor((char*)item) || !hkpRagdollConstraintData_getConeMotor((char*)item))
@@ -1557,7 +1535,7 @@ check_bones:
     }
 
     {
-        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue((*(unsigned int*)&hkMemoryRouter_s_memoryRouter));
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
         void** heap = (void**)tls->heap;
         typedef void* (__fastcall* AllocFn)(void*, int);
         Opaque_1410723d0_mem* mem = (Opaque_1410723d0_mem*)(*(AllocFn*)((char*)*heap + 8))(heap, 0x30);

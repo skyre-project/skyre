@@ -18,21 +18,6 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "skd_ints.h"
 
-namespace {
-// Struct_140191c00_fetchedRaw: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140191c00_fetchedRaw {
-    unsigned char _pad_0[0x20];
-    void* handleRef;  // 20  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1401918a0_g_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401918a0_g_obj {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1401918a0_g_obj) == 0x68, "Struct_1401918a0_g_obj layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
 // 14017ed00
 namespace {
@@ -146,7 +131,7 @@ TESForm* DoorTeleportData::GetTeleportCell() {
     TESForm* form = 0;  // src: GUESS (medium) resolved object, returned to caller
     RefG g;  // src: GUESS (medium) RAII guard releasing the resolved reference
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &g.obj);
-    if (g.obj) form = (TESForm*)(((Struct_1401918a0_g_obj*)g.obj)->parentCell);
+    if (g.obj) form = (TESForm*)(((TESObjectREFR*)g.obj)->parentCell);
     return form;
 }
 
@@ -181,7 +166,7 @@ void DoorTeleportData::SetConnectedCellsPublic(TESObjectREFR* ref /* src: GUESS 
         // The fetched object is a TESObjectREFR; its handle-ref refcount is released below.
         TESObjectREFR* fetched = fetchedRaw;  // src: GUESS (low)
         cell = fetched->parentCell;
-        BSHandleRefObject* handleObj = (BSHandleRefObject*)&(((Struct_140191c00_fetchedRaw*)fetched)->handleRef);  // src: GUESS (low)
+        BSHandleRefObject* handleObj = (BSHandleRefObject*)&(static_cast<BSHandleRefObject&>(*(fetched)));  // src: GUESS (low)
         if ((_InterlockedDecrement((volatile long*)&fetched->_refCount) & 0x3ff) == 0)
             handleObj->DeleteThis();
     }
@@ -199,7 +184,7 @@ void DoorTeleportData::SetConnectedCellsPublic(TESObjectREFR* ref /* src: GUESS 
 // sub_140191ce0  name: DoorTeleportData::Load  // src: FO4_PDB (DoorTeleportData::Load, Diaphora partial match (Same rare constant, ratio 0.712), agrees with candidate rank 1)
 void DoorTeleportData::Load(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(140191ce0);
-    if (!apFile || (unsigned)apFile->GetCurrentSubRecordType() != 0x4C455458) return;
+    if (!apFile || apFile->GetCurrentSubRecordType() != 0x4C455458) return;
     union {
         unsigned long long q[4];
         unsigned u[8];

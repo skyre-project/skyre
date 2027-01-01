@@ -7,6 +7,7 @@
 #include "game_memory.h"
 #include "scatter_table_find.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -137,14 +138,6 @@ struct Struct_140290f90_entry {
     Struct_140290f90_entry* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140290f90_entry) == 0x18, "Struct_140290f90_entry layout");
-}
-namespace {
-// Struct_140290f90_lk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140290f90_lk {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140290f90_lk) == 0x8, "Struct_140290f90_lk layout");
 }
 namespace {
 // Struct_140290f90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -380,7 +373,7 @@ void BGSLargeRefData::DecrementQueuedRefTimer(TESObjectREFR* refr /* src: GUESS 
                     entry = entry->next;
                 }
             }
-            Struct_140290f90_lk* lk = (Struct_140290f90_lk*)g.p;  // src: GUESS (medium)
+            clib::BSSpinLock* lk = (clib::BSSpinLock*)g.p;  // src: GUESS (medium)
             if (lk) {
                 _mm_lfence();
                 if (*(volatile long*)&lk->owningThread == (long)GetCurrentThreadId()) {

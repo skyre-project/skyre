@@ -45,42 +45,11 @@ static_assert(sizeof(Struct_1408e5830_data_el) == 0x18, "Struct_1408e5830_data_e
 }
 
 namespace {
-// Struct_1408e5a10_apRequest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408e5a10_apRequest {
-    unsigned char _pad_0[0x100];
-    int actorHandle;                         // 100  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
-    int flags;                         // 104  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
-    int searchRadius;                         // 108  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
-    unsigned char _pad_10C[0x4];
-    void* updatingPath;  // 110  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
-};
-static_assert(sizeof(Struct_1408e5a10_apRequest) == 0x118, "Struct_1408e5a10_apRequest layout");
-}
-
-namespace {
 struct Struct_1408ef250_d;
 }
 namespace {
 struct Struct_1408ef250_e;
 }
-namespace {
-// Struct_1408ef250_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ef250_src {
-    unsigned char _pad_0[0x118];
-    Struct_1408ef250_d* goals;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x8];
-    unsigned int goalCount;  // 128  src: GUESS (medium)
-    unsigned char _pad_12C[0x4];
-    Struct_1408ef250_e* goalLocations;  // 130  src: GUESS (medium)
-    unsigned char _pad_138[0x8];
-    unsigned int goalLocationCount;  // 140  src: GUESS (medium)
-    unsigned char _pad_144[0x4];
-    unsigned int chosenGoal;  // 148  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
-    unsigned char _pad_14C[0x4];
-};
-static_assert(sizeof(Struct_1408ef250_src) == 0x150, "Struct_1408ef250_src layout");
-}
-
 namespace {
 // Struct_1408ef250_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ef250_dst {
@@ -236,35 +205,8 @@ struct AllocFunctor {
     ~AllocFunctor() { vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 }
-namespace {
-// Struct_1408e6c60_source: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408e6c60_source {
-    unsigned char _pad_0[0x104];
-    unsigned char flags;  // 104  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
-};
-static_assert(sizeof(Struct_1408e6c60_source) == 0x105, "Struct_1408e6c60_source layout");
-}
-namespace {
-// Struct_1408e6c60_refC: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408e6c60_refC {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408e6c60_refC) == 0x10, "Struct_1408e6c60_refC layout");
-}
 // Opaque_1408e6c60_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408e6c60_ctx;
-namespace {
-// Struct_1408e6c60_releaseTmp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408e6c60_releaseTmp {
-    void* unk00;                        // 00
-    long refCount;                         // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xF8];
-    unsigned char unk104;  // 104
-    unsigned char _pad_105[0x3];
-};
-static_assert(sizeof(Struct_1408e6c60_releaseTmp) == 0x108, "Struct_1408e6c60_releaseTmp layout");
-}
 extern "C" char DAT_14195b1b0[];
 struct CombatPathBuilderStandard;
 extern "C" char DAT_141969110[];
@@ -498,10 +440,10 @@ struct SharedPathRef1408e5a10 {
 long long CombatPathingRequestMultiGoal::CopyTo(long long apRequest /* name src: FO4_PDB */) {
     SKD_FN(1408e5a10);
     this->BSPathingRequest::CopyTo((BSPathingRequest*)apRequest);
-    ((Struct_1408e5a10_apRequest*)apRequest)->actorHandle = this->actorHandle;
-    ((Struct_1408e5a10_apRequest*)apRequest)->flags = this->flags;
-    ((Struct_1408e5a10_apRequest*)apRequest)->searchRadius = this->searchRadius;
-    *(SharedPathRef1408e5a10*)&((Struct_1408e5a10_apRequest*)apRequest)->updatingPath = *(const SharedPathRef1408e5a10*)&this->updatingPath;
+    ((CombatPathingRequestMultiGoal*)apRequest)->actorHandle = this->actorHandle;
+    ((CombatPathingRequestMultiGoal*)apRequest)->flags = this->flags;
+    ((CombatPathingRequestMultiGoal*)apRequest)->searchRadius = this->searchRadius;
+    *(SharedPathRef1408e5a10*)&((CombatPathingRequestMultiGoal*)apRequest)->updatingPath = *(const SharedPathRef1408e5a10*)&this->updatingPath;
     return CopyRecordArray((long long)this + 0x118, apRequest + 0x118);  // CopyRecordArray
 }
 
@@ -594,12 +536,12 @@ CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CopyFrom(char* src
     BSTArrayBase_ctor((char*)&this->goalArray.size);  // src: GUESS (low)
     {
         AllocFunctor f((void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&this->goalArray);  // src: GUESS (low)
-        BSTArrayBase_InitialReserve(&this->goalArray.size, (void***)&f, ((Struct_1408ef250_src*)src)->goalCount, 0x40);  // src: GUESS (low)
+        BSTArrayBase_InitialReserve(&this->goalArray.size, (void***)&f, ((CombatPathingRequestMultiGoal*)src)->goalArray.size, 0x40);  // src: GUESS (low)
     }
 
-    unsigned cnt = ((Struct_1408ef250_src*)src)->goalCount;  // src: GUESS (medium) count of 0x40-byte entries
+    unsigned cnt = ((CombatPathingRequestMultiGoal*)src)->goalArray.size;  // src: GUESS (medium) count of 0x40-byte entries
     if (cnt) {
-        Struct_1408ef250_d* d = ((Struct_1408ef250_src*)src)->goals;  // src: GUESS (medium) source entry cursor
+        Struct_1408ef250_d* d = (Struct_1408ef250_d *)((CombatPathingRequestMultiGoal*)src)->goalArray.data;  // src: GUESS (medium) source entry cursor
         char* end = (char*)d + ((unsigned long long)cnt << 6);  // src: GUESS (medium) end of source entries
         if ((char*)d != end) {
             for (; (char*)d != end; ++d) {
@@ -623,12 +565,12 @@ CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CopyFrom(char* src
     BSTArrayBase_ctor((char*)&this->goalLocationArray.size);  // src: GUESS (low)
     {
         AllocFunctor f((void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&this->goalLocationArray);  // src: GUESS (low)
-        BSTArrayBase_InitialReserve(&this->goalLocationArray.size, (void***)&f, ((Struct_1408ef250_src*)src)->goalLocationCount, 0x20);  // src: GUESS (low)
+        BSTArrayBase_InitialReserve(&this->goalLocationArray.size, (void***)&f, ((CombatPathingRequestMultiGoal*)src)->goalLocationArray.size, 0x20);  // src: GUESS (low)
     }
 
-    unsigned cnt2 = ((Struct_1408ef250_src*)src)->goalLocationCount;  // src: GUESS (medium) count of 0x20-byte entries
+    unsigned cnt2 = ((CombatPathingRequestMultiGoal*)src)->goalLocationArray.size;  // src: GUESS (medium) count of 0x20-byte entries
     if (cnt2) {
-        Struct_1408ef250_e* e = ((Struct_1408ef250_src*)src)->goalLocations;  // src: GUESS (medium) source entry cursor
+        Struct_1408ef250_e* e = (Struct_1408ef250_e *)((CombatPathingRequestMultiGoal*)src)->goalLocationArray.data;  // src: GUESS (medium) source entry cursor
         char* end2 = (char*)e + ((unsigned long long)cnt2 << 5);  // src: GUESS (medium) end of source entries
         if ((char*)e != end2) {
             do {
@@ -651,7 +593,7 @@ CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CopyFrom(char* src
         }
     }
 
-    this->chosenGoal = ((Struct_1408ef250_src*)src)->chosenGoal;
+    this->chosenGoal = ((CombatPathingRequestMultiGoal*)src)->chosenGoal;
     return this;  // src: GUESS (low)
 }
 
@@ -665,10 +607,10 @@ CombatPathBuilderT* CombatPathingRequestMultiGoal::CreateBuilder(void* arspSolut
     void* builder;  // src: GUESS (medium)
     long long refA = 0, refB = 0;  // src: GUESS (low)
     long long refC = 0, refD = 0;  // src: GUESS (low)
-    Struct_1408e6c60_releaseTmp* releaseTmp;  // src: GUESS (low)
-    Struct_1408e6c60_releaseTmp* releaseTmp2;  // src: GUESS (low)
+    PathingRequest* releaseTmp;  // src: GUESS (low)
+    PathingRequest* releaseTmp2;  // src: GUESS (low)
 
-    if (((((Struct_1408e6c60_source*)source)->flags) & 1) != 0) {
+    if ((((*(unsigned char*)&((CombatPathingRequestMultiGoal*)source)->flags)) & 1) != 0) {
         builder = MemoryManager::Instance().Allocate(0x1A0, 0, 0);  // src: GUESS (low)
         if (builder) {
             refD = (long long)source;
@@ -683,15 +625,15 @@ CombatPathBuilderT* CombatPathingRequestMultiGoal::CreateBuilder(void* arspSolut
         }
         if ((pendingReleases & 2) != 0) {
             pendingReleases &= ~2;
-            releaseTmp = (Struct_1408e6c60_releaseTmp*)refC;
+            releaseTmp = (PathingRequest*)refC;
             if (refC) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refC)->refCount, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&((PathingRequest*)refC)->_refCount, -1) == 1)
                     ((PolymorphicObject*)releaseTmp)->DeletingDtor(1);
             }
         }
         if ((pendingReleases & 1) != 0 && refD &&
-            _InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refD)->refCount, -1) == 1) {
-            releaseTmp2 = (Struct_1408e6c60_releaseTmp*)refD;
+            _InterlockedExchangeAdd((volatile long*)&((PathingRequest*)refD)->_refCount, -1) == 1) {
+            releaseTmp2 = (PathingRequest*)refD;
             ((PolymorphicObject*)releaseTmp2)->DeletingDtor(1);
         }
     } else {
@@ -709,15 +651,15 @@ CombatPathBuilderT* CombatPathingRequestMultiGoal::CreateBuilder(void* arspSolut
         }
         if ((pendingReleases & 8) != 0) {
             pendingReleases &= ~8;
-            releaseTmp = (Struct_1408e6c60_releaseTmp*)refA;
+            releaseTmp = (PathingRequest*)refA;
             if (refA) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refA)->refCount, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&((PathingRequest*)refA)->_refCount, -1) == 1)
                     ((PolymorphicObject*)releaseTmp)->DeletingDtor(1);
             }
         }
         if ((pendingReleases & 4) != 0 && refB &&
-            _InterlockedExchangeAdd((volatile long*)((Struct_1408e6c60_refC*)refB)->refCount, -1) == 1) {
-            releaseTmp2 = (Struct_1408e6c60_releaseTmp*)refB;
+            _InterlockedExchangeAdd((volatile long*)&((PathingRequest*)refB)->_refCount, -1) == 1) {
+            releaseTmp2 = (PathingRequest*)refB;
             ((PolymorphicObject*)releaseTmp2)->DeletingDtor(1);
         }
     }

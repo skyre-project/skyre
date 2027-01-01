@@ -2,6 +2,7 @@
 // Layout: types/GarbageCollector.h
 #include "singletons.h"
 #include "types/ScriptEventSourceHolder.h"
+#include "types/GarbageCollection.h"
 #include "mem_context.h"
 #include "types/_enums.h"
 #include "tls_block.h"
@@ -20,15 +21,6 @@
 #include "types/GarbageCollector.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14064dab0_DeleteLater_garbageCollection: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14064dab0_DeleteLater_garbageCollection {
-    unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38
-};
-static_assert(sizeof(Struct_14064dab0_DeleteLater_garbageCollection) == 0x40, "Struct_14064dab0_DeleteLater_garbageCollection layout");
-}
 
 namespace {
 // Struct_14064dab0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -172,7 +164,7 @@ __forceinline void DeleteLater(GarbageCollector* collector, TESObjectREFR* refer
     if (!isGameThread || pSaveLoadGame && pSaveLoadGame->globalFlags & kLoading) return;
     unsigned handle;
     const unsigned* const made = reference->GetHandle(&handle);
-    clib::BSTArray<unsigned>* const list = (clib::BSTArray<unsigned>*)((Struct_14064dab0_DeleteLater_garbageCollection*)collector->garbageCollection)->unk38;
+    clib::BSTArray<unsigned>* const list = (clib::BSTArray<unsigned>*)&collector->garbageCollection->queuedRefHandles;
     IAllocatorFunctor allocator(vtbl_1417e16e8, list);
     const unsigned index = BSTArrayBase_AddUninitialized(&list->size, &allocator, list->capacity, sizeof(unsigned));
     list->items[index] = *made;

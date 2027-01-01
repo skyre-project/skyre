@@ -5,6 +5,8 @@
 #include "mem_context.h"
 struct BipedAnim;
 #include "types/BGSEntryPointFunctionData.h"
+#include "types/TESCameraState.h"
+#include "types/Projectile.h"
 #include "polymorphic_object.h"
 #include "types/NiCamera.h"
 #include "types/MenuTopicManager.h"
@@ -101,15 +103,6 @@ struct Struct_14074afa0_rec_b {
     void* quest;  // 08  src: GUESS (medium)
 };
 }
-namespace {
-// Struct_14074afa0_objective: the fields this code uses; src: SHAPE (class not known)
-struct Struct_14074afa0_objective {
-    void* objective;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
-};
-static_assert(sizeof(Struct_14074afa0_objective) == 0x10, "Struct_14074afa0_objective layout");
-}
-
 namespace {
 // Struct_14074c380_holder: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14074c380_holder {
@@ -262,17 +255,6 @@ struct Struct_140744600_mount {
 static_assert(sizeof(Struct_140744600_mount) == 0x68, "Struct_140744600_mount layout");
 }
 namespace {
-// Struct_140744600_mountNow: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140744600_mountNow {
-    unsigned char _pad_0[0x60];
-    char* parentCell;  // 60  src: GUESS (medium)
-    unsigned char _pad_68[0x60];
-    unsigned int lifeState;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_140744600_mountNow) == 0xD0, "Struct_140744600_mountNow layout");
-}
-namespace {
 // Struct_140744600_travelTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140744600_travelTarget {
     unsigned char _pad_0[0xC8];
@@ -386,14 +368,6 @@ __forceinline void ReleaseRef(char* p) {
 }
 }
 extern "C" __int64 AIProcess_ClearDetection(char* self);  // 1406ffbe0
-namespace {
-// Struct_1407466e0_currentState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407466e0_currentState {
-    unsigned char _pad_0[0x18];
-    unsigned int id;  // 18  src: GUESS (low) (field of TESCameraState)
-};
-static_assert(sizeof(Struct_1407466e0_currentState) == 0x1C, "Struct_1407466e0_currentState layout");
-}
 extern "C" char* DAT_1431a5720;
 extern "C" PlayerCamera* DAT_1431a5478;
 extern "C" unsigned char DAT_1420b763c;
@@ -467,14 +441,6 @@ extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" Struct_140772620* PoisonedWeapon_QEventSource();  // 14076f060
 extern "C" void BSTEventSource_PoisonedWeapon_Event_Notify(void* a, void* b);  // 14076c8d0
 extern "C" int* AIProcess_GetFollowTarget(void*, void*);  // 1406e9720
-namespace {
-// Struct_14074aeb0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14074aeb0_data_el {
-    unsigned char objective[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_14074aeb0_data_el) == 0x10, "Struct_14074aeb0_data_el layout");
-}
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
 // Struct_14074afa0_ents: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -503,15 +469,6 @@ struct Struct_14074afa0_e {
     unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074afa0_e) == 0x10, "Struct_14074afa0_e layout");
-}
-namespace {
-// Struct_14074afa0_rec: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_14074afa0_rec {
-    unsigned char _pad_0[0x8];
-    unsigned int instanceID;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14074afa0_rec) == 0x10, "Struct_14074afa0_rec layout");
 }
 // Opaque_14074afa0_guard: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14074afa0_guard;
@@ -578,14 +535,6 @@ struct Ent {
     unsigned long long val;
     unsigned long long next;
 };
-}
-namespace {
-// Struct_14074b6a0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14074b6a0_owner {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14074b6a0_owner) == 0x8, "Struct_14074b6a0_owner layout");
 }
 extern "C" unsigned long BSTHashMap_Erase_72010(clib::BSTScatterTable* table, void* key);  // 140772010
 extern "C" void Actor_GetMountHandle(Actor* self, int* out);  // 1406d3120
@@ -660,14 +609,6 @@ struct LockG {
         if (l) BSReadWriteLock_UnlockForRead(l);
     }
 };
-}
-namespace {
-// Struct_1407557c0_bucketTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407557c0_bucketTable {
-    unsigned char _pad_0[0x10];
-    char* buckets;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407557c0_bucketTable) == 0x18, "Struct_1407557c0_bucketTable layout");
 }
 namespace {
 // Struct_1407557c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1171,14 +1112,6 @@ struct Struct_14075af80_bucket {
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075af80_bucket) == 0x18, "Struct_14075af80_bucket layout");
-}
-namespace {
-// Struct_14075b630_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14075b630_p {
-    unsigned char _pad_0[0x19C];
-    float livingTime;  // 19C  src: GUESS (low) (field of Projectile)
-};
-static_assert(sizeof(Struct_14075b630_p) == 0x1A0, "Struct_14075b630_p layout");
 }
 namespace {
 // Struct_14075b630_slotArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1811,7 +1744,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
     TESWorldSpace* ownerKey = handleObj ? ((TESObjectREFR*)handleObj)->GetWorldSpace() : nullptr;  // src: GUESS (low)
     bool sameOwner = (selfKey && targetKey && selfKey == targetKey && !ownerKey) || (ownerKey == targetKey);  // src: GUESS (low)
 
-    Struct_140744600_mountNow* mountNow = (Struct_140744600_mountNow*)mount;  // src: GUESS (low)
+    Actor* mountNow = (Actor*)mount;  // src: GUESS (low)
     if (mountNow) {
         TESObjectCELL* mountNode;  // src: GUESS (low)
         if ((sameOwner || onMount) && (mountNode = (TESObjectCELL*)mountNow->parentCell) != nullptr) {
@@ -1820,7 +1753,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
             Actor_Dismount(this, 2);
             sub_14066fe00(this);
         }
-        mountNow = (Struct_140744600_mountNow*)mount;
+        mountNow = (Actor*)mount;
     }
 
     NiPoint3_140744600 pos;
@@ -1828,7 +1761,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
     pos.y = apRef->data.location.y;
     pos.z = apRef->data.location.z;
     if (mountNow) {
-        unsigned int flags = mountNow->lifeState & 0x1C0000;
+        unsigned int flags = mountNow->actorState1.lifeState & 0x1C0000;
         if (flags != 0 && flags != 0x140000) {
             pos.z += fFlyingMountFastTravelArrivalHeight_GENERAL;
         }
@@ -2004,7 +1937,7 @@ void PlayerCharacter::UpdateHeadingBlend() {
         pitchTarget = (g_PlayerCharacter_float_4 - g_PlayerCharacter_float_2) * blendFactor + g_PlayerCharacter_float_2;
         if ((self->actorState1.lifeState & 0x3c000) != 0) {
             PlayerCamera* camera = PlayerCamera_pInstance;  // src: GUESS (medium)
-            Struct_1407466e0_currentState* currentState = (Struct_1407466e0_currentState*)*(char**)&PlayerCamera_pInstance->currentState;  // src: GUESS (medium)
+            TESCameraState* currentState = PlayerCamera_pInstance->currentState;  // src: GUESS (medium)
             if ((char*)currentState == (char*)PlayerCamera_pInstance->cameraStates[0]) {
                 float headingDelta = self->GetHeading(false);  // src: GUESS (low)
                 PlayerCamera_SetSittingRotation((char*)camera, yawTarget - headingDelta);
@@ -2206,7 +2139,7 @@ __int64 PlayerCharacter::RemoveQuestObjectives(__int64 key /* src: GUESS (medium
     for (;;) {
         char* arrayEnd;  // src: GUESS (medium) (one past last element)
         if ((unsigned int)liveCount) {
-            arrayEnd = (char*)((Struct_14074aeb0_data_el*)this->objectives.data)[(unsigned __int64)(unsigned int)liveCount].objective;
+            arrayEnd = (char*)&((clib::BGSInstancedQuestObjective*)this->objectives.data)[(unsigned __int64)(unsigned int)liveCount].Objective;
         } else {
             arrayEnd = 0;
             liveCount = 0;
@@ -2228,7 +2161,7 @@ __int64 PlayerCharacter::RemoveQuestObjectives(__int64 key /* src: GUESS (medium
                 liveCount = (unsigned int)--*elemCount;
             }
             if ((unsigned int)liveCount) {
-                cursor = (char*)((Struct_14074aeb0_data_el*)this->objectives.data)[(unsigned __int64)(unsigned int)eraseIdx].objective;
+                cursor = (char*)&((clib::BGSInstancedQuestObjective*)this->objectives.data)[(unsigned __int64)(unsigned int)eraseIdx].Objective;
             } else {
                 liveCount = 0;
                 cursor = 0;
@@ -2323,11 +2256,11 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
     }
 
     // collect distinct values and fill the global set
-    Struct_14074afa0_rec* rec = 0;
-    if (this->objectives.size) rec = (Struct_14074afa0_rec*)*(char**)&this->objectives.data;
+    clib::BGSInstancedQuestObjective* rec = 0;
+    if (this->objectives.size) rec = (clib::BGSInstancedQuestObjective*)*(char**)&this->objectives.data;
     for (;;) {
         unsigned cnt = this->objectives.size;
-        char* end = cnt ? (char*)((Struct_14074afa0_objective*)this->objectives.data + cnt) : 0;
+        char* end = cnt ? (char*)((clib::BGSInstancedQuestObjective*)this->objectives.data + cnt) : 0;
         if ((char*)rec == end) break;
         Opaque_14074afa0_value* value = (Opaque_14074afa0_value*)((Struct_14074afa0_rec_b*)(*(char**)rec))->quest;  // src: GUESS (medium) record payload pointer
         if (value) {
@@ -2503,9 +2436,9 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
 unsigned long PlayerCharacter::RemoveQuestTargets(TESQuest* keyValue /* src: GUESS (medium) */) {
     SKD_FN(14074b6a0);
     unsigned long lockResult;  // src: GUESS (medium)
-    Struct_14074b6a0_owner* ownerEntry;  // src: GUESS (medium)
+    clib::BSSpinLock* ownerEntry;  // src: GUESS (medium)
     TESQuest* key = keyValue;  // src: GUESS (medium)
-    Struct_14074b6a0_owner* owner;  // src: GUESS (medium)
+    clib::BSSpinLock* owner;  // src: GUESS (medium)
     // Lock at +0x3e8 guards the lookup table at +0x5a8.
     ((void** (*)(void** guard /* src: GUESS (medium) */, volatile unsigned long* lock /* src: GUESS (medium) */))BSAutoLock_BSSpinLock_ctor)((void**)&ownerEntry, (volatile unsigned long*)&this->questTargetsLock);
     lockResult = BSTHashMap_Erase_72010(&this->questTargets, &key);  // src: GUESS (low)
@@ -2718,9 +2651,9 @@ char PlayerCharacter::GetLastSpaceForDoor(TESObjectDOOR* key /* src: GUESS (medi
     SKD_FN(1407557c0);
     if (!key) return 0xFF;
     unsigned hash = key->formID;  // src: GUESS (medium)
-    Struct_1407557c0_bucketTable* bucketTable = (Struct_1407557c0_bucketTable*)&this->randomDoorSpaceMap;  // src: GUESS (medium)
+    clib::BV_PlayerCharacter_randomDoorSpaceMap* bucketTable = &this->randomDoorSpaceMap;  // src: GUESS (medium)
     unsigned bucketIndex = (*(unsigned (**)(char*, unsigned))(*(char**)bucketTable + 8))((char*)bucketTable, hash);  // src: GUESS (medium)
-    Struct_1407557c0_node* node = (Struct_1407557c0_node*)((char**)bucketTable->buckets)[bucketIndex];  // src: GUESS (medium)
+    Struct_1407557c0_node* node = (Struct_1407557c0_node*)((char**)bucketTable->unk10)[bucketIndex];  // src: GUESS (medium)
     if (!node) return 0xFF;
     for (;;) {
         // vfunc +0x10 compares the stored key at node+8 against our hash
@@ -3196,9 +3129,9 @@ void PlayerCharacter::TrackRune(TESObjectREFR* ref /* src: GUESS (medium) */) {
                 // empty slot: use it immediately
                 hasEntry = 0;
                 bestSlot = i;
-            } else if (((Struct_14075b630_p*)g.p)->livingTime > bestScore) {
+            } else if (((Projectile*)g.p)->livingTime > bestScore) {
                 // track the entry with the highest score as the eviction candidate
-                bestScore = ((Struct_14075b630_p*)g.p)->livingTime;
+                bestScore = ((Projectile*)g.p)->livingTime;
                 bestSlot = i;
             }
         }

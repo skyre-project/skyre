@@ -43,22 +43,6 @@ struct Struct_1407d7dc0_actor {
 static_assert(sizeof(Struct_1407d7dc0_actor) == 0x2C, "Struct_1407d7dc0_actor layout");
 }
 namespace {
-// Struct_1407d7dc0_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407d7dc0_entryObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d7dc0_entryObj) == 0xC, "Struct_1407d7dc0_entryObj layout");
-}
-namespace {
-// Struct_1407d7dc0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407d7dc0_held {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d7dc0_held) == 0xC, "Struct_1407d7dc0_held layout");
-}
-namespace {
 // Struct_1407d7dc0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d7dc0_old {
     unsigned char _pad_0[0x8];
@@ -346,8 +330,8 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
     SKD_FN(1407d7dc0);
     unsigned oldTag = tls_memContext;  // src: GUESS (medium) -- saved TLS alloc tag, restored on exit
     tls_memContext = MC_GAME_ACTOR;
-    Struct_1407d7dc0_entryObj* entryObj = 0;  // src: GUESS (medium) -- object returned by the allocator, later stored
-    Struct_1407d7dc0_held* held = 0;  // ref-counted object we created
+    QueuedAnimationObject* entryObj = 0;  // src: GUESS (medium) -- object returned by the allocator, later stored
+    QueuedAnimationObject* held = 0;  // ref-counted object we created
     Struct_1407d7dc0_actor* actor = 0;  // src: GUESS (medium) -- actor resolved from the handle
     BSPointerHandleManagerInterface_GetSmartPointer(handle, (char**)&actor);
     if (actor) {
@@ -391,13 +375,13 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
             unsigned mode = Actor_ClampMovementModeForMount(g_pPlayer, 1);  // src: GUESS (low) -- mode value passed to the constructor
             QueuedAnimationObject* obj = (QueuedAnimationObject*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium) -- raw 0x98-byte allocation; MemoryManager::GetThreadScrapHeap
             if (obj) {
-                entryObj = (Struct_1407d7dc0_entryObj*)obj->Construct(target ? (char*)&static_cast<TESModelTextureSwap&>(*target) : 0, mode);
+                entryObj = obj->Construct(target ? (char*)&static_cast<TESModelTextureSwap&>(*target) : 0, mode);
             } else {
                 entryObj = 0;
             }
             if (entryObj) {
                 _InterlockedIncrement((volatile long*)&entryObj->refCount);
-                held = (Struct_1407d7dc0_held*)entryObj;
+                held = entryObj;
             } else {
                 entryObj = 0;
             }
@@ -406,13 +390,13 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
             if ((char*)old != (char*)entryObj) {
                 if (entryObj) {
                     _InterlockedIncrement((volatile long*)&entryObj->refCount);
-                    entryObj = (Struct_1407d7dc0_entryObj*)held;
+                    entryObj = held;
                 }
                 slot->entryObj = entryObj;
                 if (old) {
                     if (_InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
                         ((PolymorphicObject*)old)->DeletingDtor(1);
-                    entryObj = (Struct_1407d7dc0_entryObj*)held;
+                    entryObj = held;
                 }
             }
             if (lock) {

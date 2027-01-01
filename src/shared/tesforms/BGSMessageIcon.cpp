@@ -45,13 +45,6 @@ struct TagScope {
 extern "C" char DAT_1417df548[];
 extern "C" void* TESTexture_dtor_f2a20(TESTexture* self);  // 1401f2a20
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_1401d92f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401d92f0_self {
-    unsigned char _pad_0[0x10];
-    unsigned long long textureName;  // 10  src: GUESS (medium)
-};
-}
 typedef unsigned long long u64;
 namespace {
 struct TagScope_1401d92f0 {
@@ -112,14 +105,14 @@ u64* BGSMessageIcon::SetMessageIconTextureName(const char* str /* src: GUESS (me
     // Per-thread data block is looked up through the TEB thread-local slot array.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
     TagScope_1401d92f0 tagGuard((unsigned*)&tlsBase->memContext, 0x65);  // src: GUESS (medium)
-    return ((u64 * (*)(u64 * self, const char* str)) BSFixedString_write)(&((Struct_1401d92f0_self*)self)->textureName, str);
+    return ((u64 * (*)(u64 * self, const char* str)) BSFixedString_write)((unsigned long long*)&((BGSMessageIcon*)self)->icon.textureName, str);
 }
 
 // sub_1401d9200  name: BGSMessageIcon::InitializeDataComponent  // src: FO4_PDB (order: between 1401d9150 and 1401d9250; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 12, here 12)
 // locals: src: GUESS (confidence: medium) (named from their use)
 void BGSMessageIcon::InitializeDataComponent() {
     SKD_FN(1401d9200);
-    BGSMessageIcon* a = (BGSMessageIcon*)this;
+    BGSMessageIcon* a = this;
     char* component = (char*)a->icon.unk00;
     ((void (*)(char*))((const BaseFormComponent_vtbl*)component)->InitializeDataComponent)(((char*)&a->icon));  // class: GUESS (confidence: medium) (read, not recorded)
     return;
@@ -129,7 +122,7 @@ void BGSMessageIcon::InitializeDataComponent() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void BGSMessageIcon::ClearDataComponent() {
     SKD_FN(1401d9220);
-    BGSMessageIcon* a = (BGSMessageIcon*)this;
+    BGSMessageIcon* a = this;
     char* component = (char*)a->icon.unk00;
     ((void (*)(char*))((const BaseFormComponent_vtbl*)component)->ClearDataComponent)(((char*)&a->icon));  // class: GUESS (confidence: medium) (read, not recorded)
     return;

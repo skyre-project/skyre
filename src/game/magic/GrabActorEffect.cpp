@@ -1,6 +1,7 @@
 // GrabActorEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GrabActorEffect.h
 #include "types/Effect.h"
+#include "types/NiNode.h"
 #include "types/PlayerCharacter.h"
 #include "types/GrabActorEffect.h"
 #include "types/Actor.h"
@@ -26,17 +27,6 @@ struct Struct_1405c6f60_refObj {
     int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c6f60_refObj) == 0x2C, "Struct_1405c6f60_refObj layout");
-}
-
-namespace {
-// Struct_1405c6f60_root3D: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c6f60_root3D {
-    unsigned char _pad_0[0xA0];
-    float posX;                        // A0  src: GUESS (low)
-    float posY;                        // A4  src: GUESS (low)
-    float posZ;                        // A8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405c6f60_root3D) == 0xAC, "Struct_1405c6f60_root3D layout");
 }
 
 // Opaque_1405c6f60_chainObj: an object the code only passes on; src: SHAPE (class not known)
@@ -170,13 +160,13 @@ long long GrabActorEffect::Start_1405c6f60() {
     void* handleNode;  // src: GUESS (low)
     Actor* actor;  // src: GUESS (medium)
     Opaque_1405c6f60_chainObj* chainObj;  // src: GUESS (low)
-    Struct_1405c6f60_root3D* root3D;  // src: GUESS (low)
+    NiNode* root3D;  // src: GUESS (low)
     unsigned grabHandle;  // src: GUESS (medium)
     Opaque_1405c6f60_ctx* ctx;  // src: GUESS (low)
     float f[3];  // src: GUESS (low)
     unsigned handleOut;  // src: GUESS (low)
     if (refObj && resolvedObj && (handleNode = MagicCaster_FindTargetNearCaster(resolvedObj, kFloat_750)) != 0 && (actor = MagicTarget_GetTargetAsActor(handleNode)) != 0 && (chainObj = (Opaque_1405c6f60_chainObj*)ActiveEffect_QEffectSetting((char*)this), EffectSetting_IsTrue_Conditions((char*)chainObj, (char*)actor, (char*)refObj)) /* retail rdx = actor, r8 = refObj */
-        && (root3D = (Struct_1405c6f60_root3D*)actor->GetNamedNodeOr3D()) != 0) {
+        && (root3D = actor->GetNamedNodeOr3D()) != 0) {
         if (actor->_refCount & 0x3ff) {
             BSPointerHandleManager_GetHandle(&handleOut, (long long)actor);
             grabHandle = handleOut;
@@ -185,9 +175,9 @@ long long GrabActorEffect::Start_1405c6f60() {
         }
         this->grabbedActor = grabHandle;
         ctx = (Opaque_1405c6f60_ctx*)((void* (*)(void*))(*(const Actor_vtbl**)actor)->Get3D2)(actor);
-        float posX = root3D->posX;  // src: GUESS (medium)
-        float posY = root3D->posY;  // src: GUESS (medium)
-        float posZ = root3D->posZ;  // src: GUESS (medium)
+        float posX = root3D->world.translate.x;  // src: GUESS (medium)
+        float posY = root3D->world.translate.y;  // src: GUESS (medium)
+        float posZ = root3D->world.translate.z;  // src: GUESS (medium)
         AIProcess* chainNode = actor->currentProcess;  // src: GUESS (low)
         if (chainNode) {
             f[0] = posX;

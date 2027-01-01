@@ -1,6 +1,9 @@
 // UI_homePage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI_homePage.h
 #include "types/Struct_1415fd800.h"
+#include "types/UI_bottomBar.h"
+#include "types/UI_Button3.h"
+#include "types/MenuPageHost.h"
 #include "types/Struct_1415cad60.h"
 #include "types/_nested.h"
 #include "types/Struct_1415e4ea0.h"
@@ -48,15 +51,6 @@ static_assert(sizeof(Struct_1415fd800_listEntry) == 0xB0, "Struct_1415fd800_list
 }
 
 namespace {
-// Struct_1415fd800_unk60: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415fd800_unk60 {
-    unsigned char _pad_0[0x30];
-    void* detailsPage;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415fd800_unk60) == 0x38, "Struct_1415fd800_unk60 layout");
-}
-
-namespace {
 // Struct_1415fd800_vtbl2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fd800_vtbl2 {
     unsigned char _pad_0[0x88];
@@ -85,15 +79,6 @@ static_assert(sizeof(Struct_1415fdb30_sizer2Vtbl) == 0x20, "Struct_1415fdb30_siz
 }
 
 namespace {
-// Struct_1415fdb30_s1Vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415fdb30_s1Vtbl {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415fdb30_s1Vtbl) == 0x18, "Struct_1415fdb30_s1Vtbl layout");
-}
-
-namespace {
 // Struct_1415fdfb0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fdfb0_unk00 {
     unsigned char _pad_0[0x40];
@@ -118,37 +103,6 @@ struct Struct_1415fdfb0_unk00_3 {
     unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1415fdfb0_unk00_3) == 0xA0, "Struct_1415fdfb0_unk00_3 layout");
-}
-
-namespace {
-// Struct_1415fd270_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415fd270_child {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x4];
-    float left;                        // 0C  src: GUESS (medium)
-    float top;                        // 10  src: GUESS (medium)
-    float right;                        // 14  src: GUESS (medium)
-    float bottom;                        // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x34];
-    int buttonID;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1415fd270_child) == 0x58, "Struct_1415fd270_child layout");
-}
-
-namespace {
-// Struct_1415fdb30_bottomBar: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415fdb30_bottomBar {
-    Struct_1415fdb30_s1Vtbl* unk00;     // 00
-    unsigned char isVisible;                // 08  src: GUESS (medium)
-    unsigned char _pad_9[0x2F];
-    unsigned long long childrenBegin;           // 38  src: GUESS (medium)
-    unsigned long long childrenEnd;           // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x20];
-    unsigned char isLaidOut;  // 68  src: GUESS (medium)
-    unsigned char _pad_69[0x7];
-};
-static_assert(sizeof(Struct_1415fdb30_bottomBar) == 0x70, "Struct_1415fdb30_bottomBar layout");
 }
 
 namespace {
@@ -275,7 +229,7 @@ struct Opaque_1415c1cc0_extraArg;
 namespace {
 // Struct_1415fdb30_scroller2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fdb30_scroller2 {
-    Struct_1415fdb30_s1Vtbl* unk00;     // 00
+    UI_bottomBar* unk00;     // 00
     unsigned char isLowerVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x57];
     void* lowerChild;                        // 60  src: GUESS (low)
@@ -418,8 +372,8 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
     if (y > this->bottom || y < this->top) return 0;
     if ((*(char (**)(char*))(*(char**)this->bottomBar + 0x20))((char*)this->bottomBar))
         return 1;
-    Struct_1415fd270_child* child = (Struct_1415fd270_child*)this->scrollDownButton;  // src: GUESS (medium)
-    if (child->unk00 == UI_Button3_vftable) {
+    UI_Button3* child = (UI_Button3*)this->scrollDownButton;  // src: GUESS (medium)
+    if ((*(char **)child) == UI_Button3_vftable) {
         if (((char*)child)[8]) {
             if (((char*)child)[9]) {
                 if (((char*)child)[0xA]) {
@@ -428,7 +382,7 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
                         if (pointY <= child->bottom && pointY >= child->top) {
                             UI_Button3_SetHighlighted((char*)this->scrollDownButton, 1);
                             hit->data = child;
-                            hit->pad14 = child->buttonID;
+                            hit->pad14 = child->unk50;
                             this->isDownButtonHovered = 1;
                             return 1;
                         }
@@ -491,7 +445,7 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
             }
         }
     }
-    if (!(*(char (**)(char*, float*, char*))(child->unk00 + 0x20))((char*)this->scrollDownButton, point, (char*)hit))
+    if (!(*(char (**)(char*, float*, char*))((*(char **)child) + 0x20))((char*)this->scrollDownButton, point, (char*)hit))
         goto LABEL_16;
     this->isDownButtonHovered = 1;
     return 1;
@@ -561,7 +515,7 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
         }
 
         if (item) {
-            UI_detailsPage_SetItem(((Struct_1415fd800_unk60*)this->pageHost)->detailsPage, item);
+            UI_detailsPage_SetItem(((MenuPageHost*)this->pageHost)->detailsPage, item);
             UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 1, 0, 0);
         } else {
             Struct_1415fd800_listEntry2* listEntry2 = (Struct_1415fd800_listEntry2*)((char**)this->scrollingLists.data)[this->selectedListIndex];  // src: GUESS (medium)
@@ -796,8 +750,8 @@ void UI_homePage::Render() {
                 int count2 = (elem2->itemsEnd - elem2->itemsBegin) >> 3;  // src: GUESS (medium) sub-entry count
                 if (count2 > 5) {
                     Struct_1415fdb30_scroller2* scroller1 = (Struct_1415fdb30_scroller2*)elem2->prevArrow;  // src: GUESS (medium) arrow scroller
-                    Struct_1415fdb30_s1Vtbl* s1Vtbl = scroller1->unk00;  // src: GUESS (medium) scroller vtable
-                    void(__fastcall * s1Fn)(char*) = *(void(__fastcall**)(char*))s1Vtbl->unk10;
+                    UI_bottomBar* s1Vtbl = scroller1->unk00;  // src: GUESS (medium) scroller vtable
+                    void(__fastcall * s1Fn)(char*) = *(void(__fastcall**)(char*))&s1Vtbl->top;
                     if (s1Vtbl == (void*)vtbl_141b59b80) {
                         if (scroller1->isUpperVisible) {
                             char* upperChild = (char*)scroller1->upperChild;  // src: GUESS (low) scroller child
@@ -812,8 +766,8 @@ void UI_homePage::Render() {
                     }
 
                     Struct_1415fdb30_scroller2* scroller2 = (Struct_1415fdb30_scroller2*)elem2->nextArrow;  // src: GUESS (medium) arrow scroller
-                    Struct_1415fdb30_s1Vtbl* s2Vtbl = scroller2->unk00;  // src: GUESS (medium) scroller vtable
-                    void(__fastcall * s2Fn)(char*) = *(void(__fastcall**)(char*))s2Vtbl->unk10;
+                    UI_bottomBar* s2Vtbl = scroller2->unk00;  // src: GUESS (medium) scroller vtable
+                    void(__fastcall * s2Fn)(char*) = *(void(__fastcall**)(char*))&s2Vtbl->top;
                     if (s2Vtbl == (void*)vtbl_141b59b80) {
                         if (scroller2->isUpperVisible) {
                             char* upperChild = (char*)scroller2->upperChild;  // src: GUESS (low) scroller child
@@ -832,21 +786,21 @@ void UI_homePage::Render() {
         } while (elemIndex < this->scrollingLists.size);
     }
 
-    Struct_1415fdb30_bottomBar* bottomBar = (Struct_1415fdb30_bottomBar*)this->bottomBar;  // src: GUESS (medium) bottom bar object
-    Struct_1415fdb30_s1Vtbl* bbVtbl = bottomBar->unk00;  // src: GUESS (medium) bottom bar vtable
-    void(__fastcall * bbFn)(char*) = *(void(__fastcall**)(char*))bbVtbl->unk10;
+    UI_bottomBar* bottomBar = this->bottomBar;  // src: GUESS (medium) bottom bar object
+    UI_bottomBar* bbVtbl = (*(UI_bottomBar **)bottomBar);  // src: GUESS (medium) bottom bar vtable
+    void(__fastcall * bbFn)(char*) = *(void(__fastcall**)(char*))&bbVtbl->top;
     if (bbVtbl == (void*)vtbl_141b59790) {
-        if (!bottomBar->isLaidOut) {
+        if (!bottomBar->unk68) {
             I_bottomBar_UpdateLayout((char*)bottomBar);
-            bottomBar->isLaidOut = 1;
+            bottomBar->unk68 = 1;
         }
-        if (bottomBar->isVisible) {
-            uint64_t bbCount = (bottomBar->childrenEnd - bottomBar->childrenBegin) >> 3;  // src: GUESS (medium) child count
+        if (bottomBar->visible) {
+            uint64_t bbCount = (bottomBar->childrenEnd - (unsigned long long)bottomBar->childrenBegin) >> 3;  // src: GUESS (medium) child count
             for (uint64_t k = 0; k < bbCount; ++k)  // src: GUESS (medium) child loop index
             {
                 char* bbChild = ((char**)bottomBar->childrenBegin)[k];  // src: GUESS (medium) child object
                 (*(void(__fastcall**)(char*))(*(uint64_t*)bbChild + 0x10))(bbChild);
-                bbCount = (bottomBar->childrenEnd - bottomBar->childrenBegin) >> 3;
+                bbCount = (bottomBar->childrenEnd - (unsigned long long)bottomBar->childrenBegin) >> 3;
             }
         }
     } else {

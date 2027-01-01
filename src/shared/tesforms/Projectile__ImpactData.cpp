@@ -25,14 +25,6 @@ struct Struct_RefRel_p {
 }
 struct NiNode;
 namespace {
-// Struct_1407f6c80_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f6c80_refObj_2 {
-    unsigned char _pad_0[0x20];
-    void* handleRef;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f6c80_refObj_2) == 0x28, "Struct_1407f6c80_refObj_2 layout");
-}
-namespace {
 // Struct_1407f6c80_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f6c80_unk20 {
     unsigned char _pad_0[0x8];
@@ -143,7 +135,7 @@ void Projectile__ImpactData::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (m
         // release reference; destroy when the low 10 bits of the new count are zero
         unsigned refCountAfter = _InterlockedExchangeAdd(&*(long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium)
         if ((refCountAfter & 0x3FF) == 0)
-            ((BSHandleRefObject*)&(((Struct_1407f6c80_refObj_2*)refObj)->handleRef))->DeleteThis();
+            ((BSHandleRefObject*)&(static_cast<BSHandleRefObject&>(*(refObj))))->DeleteThis();
     }
 }
 

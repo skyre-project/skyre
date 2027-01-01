@@ -11,13 +11,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14082ef90_itemBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14082ef90_itemBase_h {
-    unsigned char _pad_0[0x68];
-    unsigned char variations[0x8];  // 68  src: GUESS (medium)
-};
-}
 struct Actor;
 extern "C" int TESShout_GetHighestVariation(TESShout* p);  // 140387e20
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -67,7 +60,7 @@ MagicItem* CombatInventoryItemShout::GetMagic() {
     TESShout* itemBase = (TESShout*)(self->item);  // src: GUESS (medium)
     if (itemBase) {
         int index = TESShout_GetHighestVariation(itemBase);  // src: GUESS (medium)
-        return (MagicItem*)(((void**)((Struct_14082ef90_itemBase_h*)itemBase)->variations)[((long long)index * 3)]);
+        return (MagicItem*)(((void**)&itemBase->variations[0].spell)[((long long)index * 3)]);
     }
     return nullptr;
 }

@@ -90,7 +90,7 @@ void** PointerArrayImplementation::Destruct() {
     Struct_140c5d900_owner* owner = (Struct_140c5d900_owner*)this->dataClass;  // src: GUESS (low) trailing refcounted object
     release_ref((Struct_140c5d900_release_ref_obj*)owner);
     this->dataClass = 0;
-    hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->allocator;  // src: GUESS (medium) allocator used to free buffer
+    hkMemoryAllocator* allocator = this->allocator;  // src: GUESS (medium) allocator used to free buffer
     *(void**)this = BasicArrayImplementation_hkDataObjectImpl_Ptr_8_vftable;
     int capacity = this->capacityAndFlags;  // src: GUESS (medium) element capacity, sign bit = unowned
     this->elementCount = 0;
@@ -146,7 +146,7 @@ void* PointerArrayImplementation::Construct_140c5d680(hkPooledAllocator* a2, hkD
     p->elementCount = 0;
     p->capacityAndFlags = 0x80000000u;
     *reinterpret_cast<void**>((char*)((Struct_140c5d680_p*)p)->vtbl) = vtbl_141a18288;
-    p->allocator = a2;
+    p->allocator = (hkMemoryAllocator*)a2;
     if (classDict) {
         ++*reinterpret_cast<uint32_t*>(&classDict->count);
     }

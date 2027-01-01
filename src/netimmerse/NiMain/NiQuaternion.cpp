@@ -25,24 +25,10 @@ struct NiQuaternion_140ef8d30 {
     float z;
 };
 }
-namespace {
-// Struct_140ef8d70_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ef8d70_out {
-    int unk00;                          // 00
-    float scaledX;                        // 04  src: GUESS (low)
-    float scaledY;                        // 08  src: GUESS (low)
-    float z;                        // 0C  src: GUESS (low) (field of NiQuaternion)
-};
-static_assert(sizeof(Struct_140ef8d70_out) == 0x10, "Struct_140ef8d70_out layout");
-}
 extern "C" float acosf_a98fa(float);
 extern "C" float crt_sinf(float);
 extern "C" void NiQuaternion_Slerp(void* out, float t, void* p, void* q);
 extern "C" float DAT_141b5be28;
-namespace {
-}
-namespace {
-}
 extern "C" char* NiQuaternion_ctor_f8a30(char* q, float w, float x, float y, float z);
 
 // sub_140ef9250  name: NiQuaternion::FromRotation  // src: LE_MAP (?FromRotation@NiQuaternion@@QAEXABVNiMatrix3@@@Z, matched by call graph: the one unmatched callee of a matched caller)
@@ -179,7 +165,7 @@ void* NiQuaternion::UnitInverse(NiQuaternion* out, const NiQuaternion* in) {
 // static
 void* NiQuaternion::Log(void* out__p, float* quat /* src: GUESS (medium) */) {
     SKD_FN(140ef8d70);
-    Struct_140ef8d70_out* out /* src: GUESS (high) */ = (Struct_140ef8d70_out*)out__p;
+    NiQuaternion* out /* src: GUESS (high) */ = (NiQuaternion*)out__p;
     float cosHalf = quat[0];  // src: GUESS (medium)
     float scale = 1.0f;  // src: GUESS (medium)
     float angle;  // src: GUESS (medium)
@@ -196,11 +182,11 @@ void* NiQuaternion::Log(void* out__p, float* quat /* src: GUESS (medium) */) {
     if (fabsf(sinAngle) >= 0.001f)
         scale = angle / sinAngle;
     float scaledX = scale * quat[1];  // src: GUESS (medium)
-    out->unk00 = 0;
+    out->w = 0.0f;
     float scaledY = scale * quat[2];  // src: GUESS (medium)
     out->z = scale * quat[3];
-    out->scaledX = scaledX;
-    out->scaledY = scaledY;
+    out->x = scaledX;
+    out->y = scaledY;
     return out;  // src: GUESS (low)
 }
 

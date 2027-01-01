@@ -5,6 +5,7 @@
 // squared radius *q[1] of the point *q[0] (q = *ctx) is handed (with a new reference) to sub_1402cdac0(q[2], &ref).
 // Returns true. An unwritten trap stub until 2026-11-12 (melee fight, attacknpc.txt).
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
 #include "types/TESObjectDOOR.h"
 #include "types/_nested.h"
 #include <intrin.h>
@@ -27,22 +28,6 @@ struct Struct_1402cee30_base {
     unsigned char unk1A;  // 1A
 };
 static_assert(sizeof(Struct_1402cee30_base) == 0x1B, "Struct_1402cee30_base layout");
-}
-
-namespace {
-// Struct_1402cee30_handed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402cee30_handed {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x14];
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* baseObject;                        // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xC];
-    float locationX;                        // 54  src: GUESS (medium)
-    float locationY;                        // 58  src: GUESS (medium)
-    float locationZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402cee30_handed) == 0x60, "Struct_1402cee30_handed layout");
 }
 
 namespace {
@@ -81,20 +66,20 @@ extern "C" int sub_1402cee30(clib::BSTScatterTableBody* refSet /* src: GUESS (me
         stopAt = limit;
     }
     while (cursor != stopAt) {
-        Struct_1402cee30_handed* ref = (Struct_1402cee30_handed*)cursor->ref;
+        TESObjectREFR* ref = (TESObjectREFR*)cursor->ref;
         if (ref)
-            _InterlockedIncrement((volatile long*)&ref->refCount);
+            _InterlockedIncrement((volatile long*)&ref->_refCount);
         float** query = (float**)queryCtx->query;  // src: GUESS (medium) query struct: point, radius^2, output
         if (ref && !(ref->formFlags & 0x820)) {
-            char* base = (char*)ref->baseObject;  // src: GUESS (medium) reference's base object
-            if (((TESObjectDOOR*)base)->formType == 0x1d && base != pJailMarker && TESObjectREFR_GetTeleport((TESObjectREFR*)ref)) {
+            char* base = (char*)ref->data.objectReference;  // src: GUESS (medium) reference's base object
+            if (((TESObjectDOOR*)base)->formType == 0x1d && base != pJailMarker && TESObjectREFR_GetTeleport(ref)) {
                 float* point = query[0];  // src: GUESS (medium) query point
-                float dx = point[0] - ref->locationX;  // src: GUESS (medium) x offset to query point
-                float dy = point[1] - ref->locationY;  // src: GUESS (medium) y offset to query point
-                float dz = point[2] - ref->locationZ;  // src: GUESS (medium) z offset to query point
+                float dx = point[0] - ref->data.location.x;  // src: GUESS (medium) x offset to query point
+                float dy = point[1] - ref->data.location.y;  // src: GUESS (medium) y offset to query point
+                float dz = point[2] - ref->data.location.z;  // src: GUESS (medium) z offset to query point
                 if ((dx * dx + dy * dy) + dz * dz < *query[1]) {
-                    Struct_1402cee30_handed* handed = ref;  // src: GUESS (medium) reference passed to the callback
-                    _InterlockedIncrement((volatile long*)&ref->refCount);
+                    TESObjectREFR* handed = ref;  // src: GUESS (medium) reference passed to the callback
+                    _InterlockedIncrement((volatile long*)&ref->_refCount);
                     BSTArray_Add(query[2], &handed);
                 }
             }

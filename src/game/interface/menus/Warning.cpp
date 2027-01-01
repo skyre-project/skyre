@@ -8,23 +8,6 @@
 #include "global_names.h"  // global names
 namespace {
 
-// Struct_1415ed790_page: the page; src: SHAPE (unk<offset>, no class identity)
-struct Struct_1415ed790_page {
-    unsigned char logo[0xB8];          // 00  UI_image: the logo  src: GUESS (low)
-    unsigned char picture[0xB8];          // B8  UI_image  src: GUESS (medium)
-    unsigned char background[0xB8];         // 170  UI_image: the background  src: GUESS (low)
-    unsigned char messageText[0xE8];         // 228  UI_Text  src: GUESS (medium)
-    unsigned long long unk310;          // 310
-    unsigned int unk318;                // 318
-    unsigned int awaitedBannerCount;                // 31C  how many banners it waits for  src: GUESS (medium)
-    unsigned int loadedBannerCount;                // 320  how many have come  src: GUESS (medium)
-    bool isAllLoaded;                        // 324  all have come  src: GUESS (medium)
-    unsigned char _pad_325[0x3];
-    unsigned char handlers[0x10];         // 328  BSTArray of the event handlers: items and capacity  src: GUESS (medium)
-    unsigned int handlerCount;                // 338  and its size  src: GUESS (medium)
-    unsigned int _pad_33C;
-};
-static_assert(sizeof(Struct_1415ed790_page) == 0x340, "Struct_1415ed790_page layout");
 
 // Struct_1415ed790_pictures: where the picture of the second image comes from; src: SHAPE (unk<offset>, no class identity)
 struct Struct_1415ed790_pictures {
@@ -35,14 +18,14 @@ static_assert(sizeof(Struct_1415ed790_pictures) == 0x18, "Struct_1415ed790_pictu
 
 // A member function of the page. It is called with (MARKETPLACE_EVENT_TYPE, std::vector<MarketplaceEventDetail>&, MARKETPLACE_REQUEST_RESULT) too,
 // which neither of the two reads. src: EXE (RTTI: the name of vtbl_141b59c50)
-using EventMethod = void (*)(Struct_1415ed790_page* page);
+using EventMethod = void (*)(Warning* page);
 
 // std::_Func_impl_no_alloc<std::_Binder<...>>: a member function, its three placeholders and the page
 struct BoundMethod {
     const void* vtbl;                   // 00
     EventMethod method;                 // 08
     unsigned char placeholders[3];      // 10  empty objects, never written
-    Struct_1415ed790_page* page;        // 18
+    Warning* page;        // 18
 };
 
 // std::shared_ptr of an event handler
@@ -60,8 +43,8 @@ extern "C" void SharedPtrControlBlock_Decref(void* counts);
 extern "C" UI_Text* UI_Text_ctor_f4e80(void* room, UI_element* parent, msvc::String* text, void* unused, const float* rect);
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* key);
 extern "C" void UIComponent_SetLabelText(UI_Text* label, const char* text);
-extern "C" void sub_1415ed680(Struct_1415ed790_page* page);
-extern "C" void Warning_OnListLoaded(Struct_1415ed790_page* page);
+extern "C" void sub_1415ed680(Warning* page);
+extern "C" void Warning_OnListLoaded(Warning* page);
 extern "C" Struct_1415ed790_pictures* DAT_14369b000;
 extern "C" bool DAT_14369aca1;
 // the menu talks to the server of the released game
@@ -72,7 +55,7 @@ enum { kPicture_Background = 8,
 enum { kEvent_BannerLoaded = 0xE,
        kEvent_ListLoaded = 0x26 };  // src: GUESS (confidence: medium) (MARKETPLACE_EVENT_TYPE; what the two functions count)
 
-__forceinline UI_Text* MakeText(Struct_1415ed790_page* page) {
+__forceinline UI_Text* MakeText(Warning* page) {
     msvc::String text;
     msvc::ConstructString(&text, " ");
     const float unit[4] = {0.0f, 0.0f, 1.0f, 1.0f};
@@ -92,7 +75,7 @@ __forceinline void FillText(UI_Text* text) {
     }
 }
 
-__forceinline HandlerPointer MakeHandler(Struct_1415ed790_page* page, EventMethod method, int type) {
+__forceinline HandlerPointer MakeHandler(Warning* page, EventMethod method, int type) {
     msvc::Function function;
     BoundMethod* bound = (BoundMethod*)function.room;
     bound->vtbl = vtbl_141b59c50;
@@ -107,7 +90,7 @@ __forceinline HandlerPointer MakeHandler(Struct_1415ed790_page* page, EventMetho
     return {(char*)counts + 0x10, counts};
 }
 
-__forceinline void Listen(Struct_1415ed790_page* page, EventMethod method, int type) {
+__forceinline void Listen(Warning* page, EventMethod method, int type) {
     HandlerPointer handler = MakeHandler(page, method, type);
     BSTArray_EmplaceMove(page->handlers, &handler);
     if (handler.counts)
@@ -124,7 +107,7 @@ void* Warning::Construct_1415ed790() {
     UI_image_ctor(this, nullptr);
     UI_image_ctor(&this->picture, nullptr);
     UI_image_ctor(&this->background, nullptr);
-    UI_Text* text = MakeText((Struct_1415ed790_page*)this);  // src: GUESS (high)
+    UI_Text* text = MakeText(this);  // src: GUESS (high)
     this->unk310 = 0;
     this->unk318 = 0;
     this->awaitedBannerCount = 0;
@@ -148,7 +131,7 @@ void* Warning::Construct_1415ed790() {
     ui::SetRect(second, 0.0f, 0.0f, 275.0f, 154.0f);
     ui::Slots(second)->MoveCenterTo(1923.0f, 1160.0f);
 
-    Listen((Struct_1415ed790_page*)this, sub_1415ed680, kEvent_BannerLoaded);
-    Listen((Struct_1415ed790_page*)this, Warning_OnListLoaded, kEvent_ListLoaded);
+    Listen(this, sub_1415ed680, kEvent_BannerLoaded);
+    Listen(this, Warning_OnListLoaded, kEvent_ListLoaded);
     return this;
 }

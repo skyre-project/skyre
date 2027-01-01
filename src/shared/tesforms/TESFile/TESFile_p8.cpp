@@ -21,14 +21,6 @@ struct Struct_1401cbaf0_entry {
 static_assert(sizeof(Struct_1401cbaf0_entry) == 0x10, "Struct_1401cbaf0_entry layout");
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-namespace {
-// Struct_1401cc4e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401cc4e0_node {
-    void* masterName;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401cc4e0_node) == 0x10, "Struct_1401cc4e0_node layout");
-}
 extern "C" TESDataHandler* DAT_14219ded8;
 
 // sub_1401cbaf0  name: TESFile::GenIndexTable  // src: LE_MAP (?GenIndexTable@TESFile@@QAE_NPAV?$BSSimpleList@PAVTESFile@@@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -119,13 +111,13 @@ __int64 TESFile::MastersChanged() {
 // sub_1401cc4e0 (SkyrimSE.exe 1.7.104.0): for each node in list at self+0x440 (until empty tail): if (!f(DAT, node.value)) return 0; return 1
 unsigned long long TESFile::CheckMastersPresent() {
     SKD_FN(1401cc4e0);
-    Struct_1401cc4e0_node* node = (Struct_1401cc4e0_node*)&this->masters;  // src: GUESS (medium) list head at masters
+    clib::BSSimpleList<char *>* node = &this->masters;  // src: GUESS (medium) list head at masters
     if (node == 0) return 1;
     do {
-        if (node->next == 0 && node->masterName == 0) break;  // empty tail node ends the walk
-        TESFile* found = g_pTESDataHandler->GetListFile((const char*)node->masterName);  // src: GUESS (medium) per-entry check result
+        if (node->next == 0 && node->item == 0) break;  // empty tail node ends the walk
+        TESFile* found = g_pTESDataHandler->GetListFile((const char*)node->item);  // src: GUESS (medium) per-entry check result
         if (found == 0) return 0;
-        node = (Struct_1401cc4e0_node*)node->next;
+        node = node->next;
     } while (node != 0);
     return 1;
 }

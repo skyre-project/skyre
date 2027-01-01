@@ -26,7 +26,7 @@ void* Script::SetCompileData(unsigned int size /* src: GUESS (high) */, const vo
     if (size) {
         Opaque_140342ac0_v2* newData = (Opaque_140342ac0_v2*)MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (medium) -- new buffer
         crt_memset(newData, 0, size);
-        this->data = newData;
+        this->data = (SCRIPT_FUNCTION__ScriptData*)newData;
         return crt_memcpy(newData, src, this->header.dataSize);
     }
     return deallocResult;  // src: GUESS (low)

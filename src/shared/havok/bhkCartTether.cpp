@@ -2,6 +2,7 @@
 // Layout: types/bhkCartTether.h
 #include "mem_context.h"
 #include "types/bhkRigidBody.h"
+#include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -29,29 +30,7 @@ static_assert(sizeof(Struct_1403f7f80_node_2) == 0x4C, "Struct_1403f7f80_node_2 
 }
 
 namespace {
-// Struct_1403f7f80_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f7f80_node {
-    unsigned char _pad_0[0x30];
-    char* unk30;  // 30
-    unsigned char _pad_38[0x34];
-    float translateX;                        // 6C  src: GUESS (medium)
-    float translateY;                        // 70  src: GUESS (medium)
-    float translateZ;                        // 74  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f7f80_node) == 0x78, "Struct_1403f7f80_node layout");
-}
-
-namespace {
 struct Struct_1403f7f80_u;
-}
-
-namespace {
-// Struct_1403f7f80_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f7f80_t {
-    unsigned char _pad_0[0x40];
-    Struct_1403f7f80_u* unk40;  // 40
-};
-static_assert(sizeof(Struct_1403f7f80_t) == 0x48, "Struct_1403f7f80_t layout");
 }
 
 namespace {
@@ -338,13 +317,13 @@ void* bhkCartTether::Destruct() {
 void bhkCartTether::Update(long long ctx /* src: GUESS (low) */) {
     SKD_FN(1403f7f80);
     this->bhkCollisionObject::UpdateWorldData(ctx);
-    Struct_1403f7f80_node* node = (Struct_1403f7f80_node*)this->node;  // src: GUESS (medium)
+    NiNode* node = (NiNode*)this->node;  // src: GUESS (medium)
     if (!node) return;
     NiAVObject* sceneObj = this->sceneObject;  // src: GUESS (low)
     if (!sceneObj) return;
-    Struct_1403f7f80_t* t = (Struct_1403f7f80_t*)node->unk30;  // src: GUESS (low) (intermediate node pointer)
+    NiNode* t = node->parent;  // src: GUESS (low) (intermediate node pointer)
     if (!t) return;
-    Struct_1403f7f80_u* u = t->unk40;  // src: GUESS (low) (intermediate node pointer)
+    Struct_1403f7f80_u* u = (Struct_1403f7f80_u *)t->collisionObject;  // src: GUESS (low) (intermediate node pointer)
     if (!u) return;
     bhkRigidBody* motion = (bhkRigidBody*)u->motion;  // src: GUESS (medium) (motion object, vfuncs +0x1a0/+0x198)
     if (!motion) return;
@@ -391,9 +370,9 @@ void bhkCartTether::Update(long long ctx /* src: GUESS (low) */) {
     A.pos[2] = (((px * M.m[2]) + (py * M.m[5])) + (pz * M.m[8])) * invScale;
     NiTransform_times((float*)&A, (float*)&M, (float*)&sceneObj->world);  // src: GUESS (low)
 
-    float dx = (M.pos[0] - node->translateX) * 0.0142875f;  // src: GUESS (medium)
-    float dy = (M.pos[1] - node->translateY) * 0.0142875f;  // src: GUESS (medium)
-    float dz = ((M.pos[2] - node->translateZ) + this->poleZOffset) * 0.0142875f;  // src: GUESS (medium)
+    float dx = (M.pos[0] - node->local.translate.x) * 0.0142875f;  // src: GUESS (medium)
+    float dy = (M.pos[1] - node->local.translate.y) * 0.0142875f;  // src: GUESS (medium)
+    float dz = ((M.pos[2] - node->local.translate.z) + this->poleZOffset) * 0.0142875f;  // src: GUESS (medium)
     ((int*)&tmpVec)[3] = 0;
     __m128 delta = _mm_set_ps(0.0f, dz, dy, dx);  // src: GUESS (medium) (node-relative offset vector)
     __m128 len2 = Splat(Sum3(_mm_mul_ps(delta, delta)));  // src: GUESS (low)

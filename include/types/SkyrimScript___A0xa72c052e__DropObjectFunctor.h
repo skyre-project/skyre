@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct SaveStorageWrapper;  // classhdr: method type
 struct BSMemStorage;  // classhdr: method type
 struct SkyrimScript___A0xa72c052e__DropObjectFunctor {
@@ -22,7 +23,7 @@ struct SkyrimScript___A0xa72c052e__DropObjectFunctor {
     uint32_t itemToDropFormID;                // 14  std::uint32_t  // src: FO4_PDB (confidence: medium) DropObjectFunctor::uiItemToDropFormID (form ID of the item that is dropped)
     uint32_t count;                           // 18  std::uint32_t  // src: COMMUNITY +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
-    void* vm;                                 // 20  // src: EXE +0x20 (old: unk20)
+    BSScript__IVirtualMachine* vm;            // 20  // src: EXE +0x20 (old: unk20)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Drop(long long returnValue /* src: GUESS (low) */); // sub_140a434a0

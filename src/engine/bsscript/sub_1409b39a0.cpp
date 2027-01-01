@@ -17,15 +17,6 @@ struct Struct_1409b39a0_node {
 static_assert(sizeof(Struct_1409b39a0_node) == 0x28, "Struct_1409b39a0_node layout");
 }
 
-namespace {
-// Struct_1409b39a0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b39a0_lock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned char lockCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b39a0_lock) == 0x8, "Struct_1409b39a0_lock layout");
-}
-
 // Opaque_1409b39a0_node: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409b39a0_node;
 
@@ -88,7 +79,7 @@ extern "C" unsigned sub_1409b39a0(clib::SkyrimScript__FragmentSystem* self /* sr
                                   Opaque_1409b39a0_srcA* srcA /* src: GUESS (low) */,
                                   Opaque_1409b39a0_srcB* srcB /* src: GUESS (low) */) {
     TagScope ts((unsigned*)&tls_memContext);
-    Struct_1409b39a0_lock* lock = (Struct_1409b39a0_lock*)&self->unk0A0;
+    clib::BSSpinLock* lock = &self->unk0A0;
     BSRecursiveLock_Lock((unsigned*)lock, 0);
     Opaque_1409b39a0_node* node = nullptr;  // src: GUESS (low)
     SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(self, id, (void**)&node);
@@ -119,9 +110,9 @@ extern "C" unsigned sub_1409b39a0(clib::SkyrimScript__FragmentSystem* self /* sr
     ReleaseRefCountedObject_b90e0(node);
     if (lock) {
         _mm_lfence();
-        if (*(volatile unsigned int*)&lock->ownerThread == (unsigned)GetCurrentThreadId()) {
+        if (*(volatile unsigned int*)&lock->owningThread == (unsigned)GetCurrentThreadId()) {
             if (*(volatile unsigned int*)&lock->lockCount == 1) {
-                lock->ownerThread = 0;
+                lock->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
             } else {

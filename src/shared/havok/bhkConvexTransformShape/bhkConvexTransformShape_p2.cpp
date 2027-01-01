@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkConvexTransformShape.cpp.
 #include "mem_context.h"
 #include "types/hkMemoryRouter.h"
+#include "types/bhkShape.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpShape.h"
@@ -12,10 +13,6 @@
 #include <stdint.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-struct Struct_1410ad080_shapeData;
-}
 
 // Opaque_1410ad080_raw: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410ad080_raw;
@@ -31,20 +28,11 @@ static_assert(sizeof(Struct_1410ad080_init) == 0x18, "Struct_1410ad080_init layo
 // Struct_1410ad080_refShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ad080_refShape {
     unsigned char _pad_0[0x10];
-    Struct_1410ad080_shapeData* unk10;  // 10
+    bhkShape* unk10;  // 10
 };
 static_assert(sizeof(Struct_1410ad080_refShape) == 0x18, "Struct_1410ad080_refShape layout");
 }
 
-namespace {
-// Struct_1410ad080_shapeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410ad080_shapeData {
-    unsigned char _pad_0[0x20];
-    unsigned int materialID;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1410ad080_shapeData) == 0x28, "Struct_1410ad080_shapeData layout");
-}
 struct RefObj;
 extern "C" unsigned int DAT_14325a844;
 extern "C" hkpConvexTransformShape* hkpConvexTransformShape_ctor(void* self, void* convexShape, void* transform, int flag);  // 140b41880
@@ -90,7 +78,7 @@ void bhkConvexTransformShape::CreateHavokShape(char* initData /* src: GUESS (low
     if (refObj) {
         hkpShape* refShape = refObj->childShape.childShape;  // src: HAVOK_SDK (hkpConvexTransformShapeBase::m_childShape)
         if (refShape) {
-            Struct_1410ad080_shapeData* shapeData = (Struct_1410ad080_shapeData*)refShape->userData;  // src: GUESS (low)
+            bhkShape* shapeData = (bhkShape*)refShape->userData;  // src: GUESS (low)
             if (shapeData) {
                 this->materialID = shapeData->materialID;
             }

@@ -25,17 +25,6 @@ static_assert(sizeof(Struct_1409824d0_star) == 0xC, "Struct_1409824d0_star layou
 }
 
 namespace {
-// Struct_1409824d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409824d0_arr {
-    void* storage;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char itemCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409824d0_arr) == 0x18, "Struct_1409824d0_arr layout");
-}
-
-namespace {
 // Struct_1409824d0_ln: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409824d0_ln {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -209,13 +198,13 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
             }
             if (ln)
                 _InterlockedIncrement((volatile long*)&ln->refCount);
-            Struct_1409824d0_arr* arr = (Struct_1409824d0_arr*)&node0->linkLines;
+            clib::BSTArray<BSIntrusiveRefCounted *>* arr = &node0->linkLines;
             void* f[2];
             f[0] = vtbl_1417e16e8;
             f[1] = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->itemCount, f, arr->capacity, 8);
+            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, f, arr->capacity, 8);
             if (idx != 0xffffffffu) {
-                ((char**)arr->storage)[idx] = (char*)ln;
+                ((char**)arr->data)[idx] = (char*)ln;
                 if (ln)
                     _InterlockedIncrement((volatile long*)&ln->refCount);
             }

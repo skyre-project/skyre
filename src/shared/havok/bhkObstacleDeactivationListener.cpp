@@ -8,16 +8,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1404d11e0_arrayHdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d11e0_arrayHdr {
-    char* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d11e0_arrayHdr) == 0x18, "Struct_1404d11e0_arrayHdr layout");
-}
 struct IAllocatorFunctor;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -52,13 +42,13 @@ void bhkObstacleDeactivationListener::entityDeactivatedCallback(hkpWorldObject* 
         TagScope tag(slot);
         NavMeshObstacleManager* owner = (NavMeshObstacleManager*)NavMeshObstacleManager_pInstance;  // src: GUESS (medium) global object owning the array at +0xA0
         BSRecursiveLock_Lock(&g_TESForm_AppendToArray_lock, 0);
-        Struct_1404d11e0_arrayHdr* arrayHdr = (Struct_1404d11e0_arrayHdr*)&owner->obstaclesToRemoveFromUpdates;  // src: GUESS (high) BST array header
+        clib::BSTArray<void>* arrayHdr = &owner->obstaclesToRemoveFromUpdates;  // src: GUESS (high) BST array header
         BSTArrayFunctor allocFunctor;  // src: GUESS (medium) allocator passed to growth routine
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor.self = (char*)arrayHdr;
-        unsigned index = BSTArrayBase_AddUninitialized(&arrayHdr->count, &allocFunctor, arrayHdr->capacity, 8);  // src: GUESS (medium) new element index
+        unsigned index = BSTArrayBase_AddUninitialized(&arrayHdr->size, &allocFunctor, arrayHdr->capacity, 8);  // src: GUESS (medium) new element index
         if (index != 0xFFFFFFFFu)
-            ((void**)(arrayHdr->entries))[index] = item;
+            ((void**)(arrayHdr->data))[index] = item;
         _mm_lfence();
         if (g_TESForm_AppendToArray_lock == (long)GetCurrentThreadId()) {
             if (g_TESForm_AppendToArray_int == 1) {

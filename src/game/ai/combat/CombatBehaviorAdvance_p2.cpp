@@ -2,6 +2,7 @@
 // Layout: types/CombatBehaviorAdvance.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatBehaviorAdvance.cpp.
 #include "types/CombatBehaviorAdvance.h"
+#include "types/CombatController.h"
 #include "types/CombatAimController.h"
 #include "types/CombatPath.h"
 #include "types/CombatTargetLocationSearchResult.h"
@@ -71,12 +72,9 @@ struct Struct_140882ab0_actorCtx {
 static_assert(sizeof(Struct_140882ab0_actorCtx) == 0x18, "Struct_140882ab0_actorCtx layout");
 }
 namespace {
-struct Struct_140882ab0_target;
-}
-namespace {
 // Struct_140882ab0_pTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882ab0_pTarget {
-    Struct_140882ab0_target* aimController;  // 00  src: GUESS (medium)
+    CombatAimController* aimController;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140882ab0_pTarget) == 0x8, "Struct_140882ab0_pTarget layout");
 }
@@ -89,36 +87,12 @@ struct Struct_140882ab0_pathState {
 static_assert(sizeof(Struct_140882ab0_pathState) == 0x108, "Struct_140882ab0_pathState layout");
 }
 namespace {
-// Struct_140882ab0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140882ab0_target {
-    unsigned char _pad_0[0x3C];
-    unsigned int ownerID;  // 3C  src: GUESS (low) (field of CombatAimController)
-};
-static_assert(sizeof(Struct_140882ab0_target) == 0x40, "Struct_140882ab0_target layout");
-}
-namespace {
 // Struct_140882ab0_tlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882ab0_tlsObj {
     unsigned char _pad_0[0x158];
     Struct_140882ab0_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140882ab0_tlsObj) == 0x160, "Struct_140882ab0_tlsObj layout");
-}
-namespace {
-// Struct_140882ab0_ctxA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140882ab0_ctxA {
-    unsigned char _pad_0[0x10];
-    void* inventory;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x10];
-    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
-    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;                        // D0  src: GUESS (medium)
-    void* cachedTarget;                        // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140882ab0_ctxA) == 0xE0, "Struct_140882ab0_ctxA layout");
 }
 extern "C" unsigned int _tls_index;
 extern "C" char vtbl_1417fffb8[];
@@ -265,7 +239,7 @@ void CombatBehaviorAdvance::Enter() {
     RefObj** slots /* src: GUESS (medium) */ = (RefObj**)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_140882ab0_tlsObj* tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->currentThread;
-    Struct_140882ab0_ctxA* ctxA = (Struct_140882ab0_ctxA*)(tlsObj->behaviorController)->unk20;  // src: GUESS (low) actor context
+    CombatController* ctxA = (CombatController*)(tlsObj->behaviorController)->unk20;  // src: GUESS (low) actor context
 
     HandlePair firstPair;
     if (ctxA->cacheCount) {
@@ -284,7 +258,7 @@ void CombatBehaviorAdvance::Enter() {
     }
     firstGuard.ptr = firstPair.p;
 
-    Struct_140882ab0_ctxA* ctxB = (Struct_140882ab0_ctxA*)(tlsObj->behaviorController)->unk20;  // src: GUESS (low) second actor context
+    CombatController* ctxB = (CombatController*)(tlsObj->behaviorController)->unk20;  // src: GUESS (low) second actor context
     HandlePair secondPair;
     if (ctxB->cacheCount) {
         secondPair.p = (char*)ctxB->cachedTarget;
@@ -356,8 +330,8 @@ void CombatBehaviorAdvance::Enter() {
     };
     Pair128 pairRef = *(Pair128*)((Struct_140882ab0_unk6A0*)tlsBase->currentThread)->currentContext;  // src: GUESS (low) target slot pair
     Struct_140882ab0_pTarget* pTarget = (Struct_140882ab0_pTarget*)(pairRef.p ? (char**)(*pairRef.p + pairRef.off) : nullptr);
-    Struct_140882ab0_target* target = pTarget->aimController;
-    target->ownerID |= 2u;
+    CombatAimController* target = pTarget->aimController;
+    (*(unsigned int*)&target->ownerID) |= 2u;
     CombatAimController_ClearAim((char*)target);
 
     RefObj* watchObj = (RefObj*)new Obj50(((char*)actorCtx), 2, fCombatCloseRangeTrackTargetDistance, 0);  // src: GUESS (low) watcher object

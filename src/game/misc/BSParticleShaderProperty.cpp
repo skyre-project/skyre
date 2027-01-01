@@ -2,6 +2,7 @@
 // Layout: types/BSParticleShaderProperty.h
 #include "mem_context.h"
 #include "types/NiSourceTexture.h"
+#include "types/NiAVObject.h"
 #include "types/BSTriShape.h"
 #include "types/MemoryManager.h"
 #include "types/BSParticleShaderEmitter.h"
@@ -206,18 +207,6 @@ extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* a, void* b, 
 extern "C" void* DAT_143698c10;
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 namespace {
-// Struct_141533780_sample: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141533780_sample {
-    unsigned char _pad_0[0xE4];
-    unsigned int accum;                 // E4  src: GUESS (low)
-    unsigned int centerY;                 // E8  src: GUESS (low)
-    unsigned int centerZ;                 // EC  src: GUESS (low)
-    float weight;                        // F0  src: GUESS (low)
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_141533780_sample) == 0xF8, "Struct_141533780_sample layout");
-}
-namespace {
 // Struct_1415335a0_first: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415335a0_first {
     unsigned char _pad_0[0x18];
@@ -403,16 +392,16 @@ void BSParticleShaderProperty::UpdateGeometryBounds() {
     bool haveFirst = false;  // src: GUESS (high) (set once the first valid sample is copied)
     for (unsigned idx = 0; idx < (this->particleEmitters.size); ++idx) {  // src: GUESS (high) (loop index)
         BSParticleShaderEmitter* entry = ((BSParticleShaderEmitter**)this->particleEmitters.data)[(size_t)idx];  // src: GUESS (medium) (element of array at +0x150)
-        Struct_141533780_sample* sample = (Struct_141533780_sample*)entry->GetBoundsObject();  // src: GUESS (medium) (result of vcall slot 2)
-        if (sample && (*(unsigned*)&sample->weight)) {
+        NiAVObject* sample = entry->GetBoundsObject();  // src: GUESS (medium) (result of vcall slot 2)
+        if (sample && (*(unsigned*)&sample->worldBound.radius)) {
             if (haveFirst) {
-                accum->Merge((float*)&sample->accum);  // NiBound::Merge into the accumulator
+                accum->Merge((float*)&sample->worldBound);  // NiBound::Merge into the accumulator
             } else {
                 haveFirst = true;
-                float weight = sample->weight;  // src: GUESS (low) (weight field of sample)
-                *(unsigned*)accum = sample->accum;
-                *(unsigned int*)&accum->center.y = sample->centerY;
-                *(unsigned int*)&accum->center.z = sample->centerZ;
+                float weight = sample->worldBound.radius;  // src: GUESS (low) (weight field of sample)
+                *(unsigned*)accum = (*(unsigned int*)&sample->worldBound.center.x);
+                *(unsigned int*)&accum->center.y = (*(unsigned int*)&sample->worldBound.center.y);
+                *(unsigned int*)&accum->center.z = (*(unsigned int*)&sample->worldBound.center.z);
                 accum->radius = weight;
             }
         }

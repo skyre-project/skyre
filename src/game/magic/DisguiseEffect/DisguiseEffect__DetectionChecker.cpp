@@ -1,6 +1,7 @@
 // DisguiseEffect__DetectionChecker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DisguiseEffect__DetectionChecker.h
 #include "types/NiRefObject.h"
+#include "types/ActiveEffect.h"
 #include "types/MagicTarget.h"
 #include "types/DisguiseEffect.h"
 #include "types/Struct_1405c61e0.h"
@@ -25,15 +26,6 @@ struct Struct_1405c61e0_refPtr {
     unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c61e0_refPtr) == 0xA8, "Struct_1405c61e0_refPtr layout");
-}
-
-namespace {
-// Struct_1405c61e0_disguiseEffect: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405c61e0_disguiseEffect {
-    unsigned char _pad_0[0x40];
-    char* spell;  // 40  src: GUESS (low) (field of ActiveEffect)
-};
-static_assert(sizeof(Struct_1405c61e0_disguiseEffect) == 0x48, "Struct_1405c61e0_disguiseEffect layout");
 }
 
 struct Obj;
@@ -100,7 +92,7 @@ void DisguiseEffect__DetectionChecker::UpdateDetectionState() {
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->effectTarget, &refPtr);
         RefGuard g{(char*)refPtr};  // src: GUESS (medium)
         if (refPtr)
-            this->disguiseEffect = MagicTarget_FindEffect_d2da0(&refPtr->magicTarget, 0x2c, true);
+            this->disguiseEffect = (DisguiseEffect*)MagicTarget_FindEffect_d2da0(&refPtr->magicTarget, 0x2c, true);
     }
     Struct_1405c61e0* holder = (Struct_1405c61e0*)this->disguiseEffect;  // src: GUESS (low)
     if (holder) {
@@ -111,7 +103,7 @@ void DisguiseEffect__DetectionChecker::UpdateDetectionState() {
             }
             holder->state = 3;
             PlayerCharacter* ctx = g_pPlayer;  // src: GUESS (low)
-            char* item = ((Struct_1405c61e0_disguiseEffect*)this->disguiseEffect)->spell;  // src: GUESS (low)
+            char* item = (char *)((ActiveEffect*)this->disguiseEffect)->spell;  // src: GUESS (low)
             unsigned value = (*(unsigned (**)(void*))(*(char**)item + 0x298))(item);  // src: GUESS (low)
             ctx->PlayMagicFailureSound(value);
         } else {

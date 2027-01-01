@@ -15,17 +15,6 @@ struct Struct_14050d9c0_unk130_el {
 }
 
 namespace {
-// Struct_14050d9c0_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14050d9c0_base_2 {
-    unsigned char _pad_0[0x130];
-    unsigned char locks[0x8];          // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char heads[0x8];          // 138  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char tails[0x8];          // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14050d9c0_base_2) == 0x148, "Struct_14050d9c0_base_2 layout");
-}
-
-namespace {
 // Struct_14050d9c0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050d9c0_base {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -168,9 +157,9 @@ void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (lo
                                                                    expected));
         u64 stride = 3ull * slot;  // src: GUESS (medium) 24-byte bucket record
         Struct_14050d9c0_node* node = 0;  // src: GUESS (medium)
-        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->locks))[stride];  // src: GUESS (medium) per-bucket spinlock
-        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->heads))[stride];  // src: GUESS (medium)
-        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->tails))[stride];  // src: GUESS (medium)
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(&((EntryDB*)base)->loadQueues))[stride];  // src: GUESS (medium) per-bucket spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((EntryDB*)base)->unk138))[stride];  // src: GUESS (medium)
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(&((EntryDB*)base)->unk140))[stride];  // src: GUESS (medium)
         for (;;) {
             // spin-acquire the bucket lock, then pop one node under it
             while (_InterlockedCompareExchange(lock, 1, 0))
@@ -286,9 +275,9 @@ void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS 
                                                                       expectedIdx));
         u64 bucketOffset = 3ull * bucketIdx;  // src: GUESS (medium) bucket index scaled by 3 (24-byte bucket stride)
         Struct_14050d9c0_node* node = 0;  // src: GUESS (medium) entry popped from the bucket list
-        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->locks))[bucketOffset];  // src: GUESS (medium) per-bucket spinlock
-        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->heads))[bucketOffset];  // src: GUESS (medium) list head
-        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->tails))[bucketOffset];  // src: GUESS (medium) list tail
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(&((EntryDB*)base)->loadQueues))[bucketOffset];  // src: GUESS (medium) per-bucket spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((EntryDB*)base)->unk138))[bucketOffset];  // src: GUESS (medium) list head
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(&((EntryDB*)base)->unk140))[bucketOffset];  // src: GUESS (medium) list tail
         for (;;) {
             while (_InterlockedCompareExchange(lock, 1, 0))
                 Sleep(0);
@@ -350,9 +339,9 @@ void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) 
                                                                    expected));
         u64 bucketOffset = 3ull * idx;  // src: GUESS (medium) 24-byte bucket stride
         Struct_14050d9c0_node* node = 0;  // src: GUESS (medium) node popped from the bucket list
-        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->locks))[bucketOffset];  // src: GUESS (medium) spinlock
-        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->heads))[bucketOffset];  // src: GUESS (medium) list head
-        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->tails))[bucketOffset];  // src: GUESS (medium) list tail
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(&((EntryDB*)base)->loadQueues))[bucketOffset];  // src: GUESS (medium) spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((EntryDB*)base)->unk138))[bucketOffset];  // src: GUESS (medium) list head
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(&((EntryDB*)base)->unk140))[bucketOffset];  // src: GUESS (medium) list tail
         for (;;) {
             while (_InterlockedCompareExchange(lock, 1, 0))
                 Sleep(0);

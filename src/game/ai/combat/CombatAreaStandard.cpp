@@ -2,6 +2,7 @@
 // Layout: types/CombatAreaStandard.h
 #include "static_name_hash.h"
 #include "types/_nested.h"
+#include "types/CombatState.h"
 #include "types/ExtraDataList.h"
 #include "types/Actor.h"
 #include "types/CombatController.h"
@@ -21,15 +22,6 @@ struct Struct_ReleaseRef_a0_4 {
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
 };
-}
-
-namespace {
-// Struct_14080f270_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14080f270_state {
-    unsigned char _pad_0[0x28];
-    float lastAttackedTime;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14080f270_state) == 0x2C, "Struct_14080f270_state layout");
 }
 
 namespace {
@@ -142,7 +134,7 @@ void CombatAreaStandard::UpdateWatchedPosition() {
     bool active = !(int)self->Actor::GetProcessLevel() && !CombatController_IsFleeing((char*)this->combatController);  // src: GUESS (high)
     this->isActive = active;
     if (active) {
-        float held = AITimer_fTimer - ((Struct_14080f270_state*)this->combatController->state)->lastAttackedTime;  // src: GUESS (medium)
+        float held = AITimer_fTimer - this->combatController->state->lastDamagedTimeStamp;  // src: GUESS (medium)
         bool take = true;  // src: GUESS (medium)
         Pos pos;
         if (held >= 1.0f && wasActive == (unsigned char)active) {

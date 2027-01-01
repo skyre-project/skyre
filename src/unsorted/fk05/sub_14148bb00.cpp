@@ -2,19 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14148bb00: serializes a tagged variant value (object, string, int, float, bool) to a stream
 #include "types/Struct_14148b8f0.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSStorage.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
-
-namespace {
-// Struct_14148bb00_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14148bb00_sub {
-    unsigned char _pad_0[0x10];
-    void* intValue;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14148bb00_sub) == 0x18, "Struct_14148bb00_sub layout");
-}
 
 struct Stream;
 
@@ -66,9 +58,9 @@ extern "C" void sub_14148bb00(Struct_14148b8f0* serializer /* src: GUESS (medium
         }
         if (*((char*)&((BSStorage*)s)->useStreamBuffer) && (*(void**)&((BSStorage*)s)->streamBuffer)) {
             if (!BSStorage_PrepareStreamBuffer(s, 4)) {
-                Struct_14148bb00_sub* sub = (Struct_14148bb00_sub*)*(char**)&(*(void**)&((BSStorage*)s)->streamBuffer);
-                *(unsigned int*)sub->intValue = curIntValue;
-                *(char**)&sub->intValue += 4;
+                BSStorageDefs__StreamBuffer* sub = (BSStorageDefs__StreamBuffer*)*(char**)&(*(void**)&((BSStorage*)s)->streamBuffer);
+                *(unsigned int*)sub->head = curIntValue;
+                *(char**)&sub->head += 4;
             }
         } else {
             (*(void (**)(Stream*, unsigned long long, const void*))(*(char**)s + 0x28))(s, 4, (const void*)&curIntValue);
@@ -85,10 +77,10 @@ extern "C" void sub_14148bb00(Struct_14148b8f0* serializer /* src: GUESS (medium
         }
         if (*((char*)&((BSStorage*)s)->useStreamBuffer) && (*(void**)&((BSStorage*)s)->streamBuffer)) {
             if (!BSStorage_PrepareStreamBuffer(s, 4)) {
-                Struct_14148bb00_sub* sub = (Struct_14148bb00_sub*)*(char**)&(*(void**)&((BSStorage*)s)->streamBuffer);
-                float* ptr = (float*)sub->intValue;
+                BSStorageDefs__StreamBuffer* sub = (BSStorageDefs__StreamBuffer*)*(char**)&(*(void**)&((BSStorage*)s)->streamBuffer);
+                float* ptr = (float*)sub->head;
                 *ptr = savedFloatValue;
-                sub->intValue = ptr + 1;
+                sub->head = ptr + 1;
             }
         } else {
             (*(void (**)(Stream*, unsigned long long, const void*))(*(char**)s + 0x28))(s, 4, (const void*)&savedFloatValue);

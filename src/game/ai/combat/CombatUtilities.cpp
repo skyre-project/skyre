@@ -261,15 +261,6 @@ struct Struct_1406b3360_cur {
 }
 // Opaque_14086b240_candidate: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086b240_candidate;
-namespace {
-// Struct_1406b3360_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406b3360_list {
-    Struct_1406b3360_cur* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-}
 extern "C" float sub_1406874a0(long long);
 extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor* p1, Actor* p2);  // 1408669a0
 extern "C" bool CombatUtilities_IsOffensiveItem(char* p);  // 14086b1b0
@@ -496,7 +487,7 @@ float CombatUtilities::CalculateAttackRange(Actor* self_14086b240, Actor* otherA
     SKD_FN(14086b240);
     Actor* const self = (Actor*)self_14086b240;  // src: GUESS (medium) -- actor the function works on
     AIProcess* process;  // src: GUESS (medium) -- self->currentProcess
-    Struct_1406b3360_list* listHeader;  // src: GUESS (low) -- process sub-block at 0xA0
+    clib::BSTArray<void>* listHeader;  // src: GUESS (low) -- process sub-block at 0xA0
     float result = 0.0f;  // src: GUESS (medium) -- best value found so far
     unsigned entryCount;  // src: GUESS (medium) -- count stored at header + 0x10
     char** entry;  // src: GUESS (medium) -- current 16-byte entry
@@ -512,12 +503,12 @@ float CombatUtilities::CalculateAttackRange(Actor* self_14086b240, Actor* otherA
     process = self->currentProcess;
     if (!process)
         return 0.0f;
-    listHeader = (Struct_1406b3360_list*)&process->equippedForms;
+    listHeader = &process->equippedForms;
     if (listHeader) {
-        entryCount = listHeader->entryCount;
+        entryCount = listHeader->size;
         if (!entryCount)
             goto LABEL_12;
-        entry = (char**)listHeader->unk00;
+        entry = (char**)listHeader->data;
         entryEnd = (char**)&((Struct_14086b240_entry_el*)entry)[(unsigned long long)entryCount];
         for (; entry != entryEnd; entry += 2) {
             candidate = (Opaque_14086b240_candidate*)*entry;

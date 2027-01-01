@@ -97,9 +97,6 @@ struct ProcessLists;
 // Opaque_1406f45c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f45c0_ctx;
 
-// Opaque_14070a780_actionRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14070a780_actionRef;
-
 // Opaque_140716530_otherRef: an object the code only passes on; src: SHAPE (class not known)
 
 extern "C" PlayerCharacter* DAT_143230778;
@@ -348,7 +345,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
     Struct_14070a780_targetRef* targetRef = 0;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorTargetHandle, (char**)&targetRef);
     if (clearState) this->high->processGreetSayTo = 1;
-    Opaque_14070a780_actionRef* currentAction = 0;  // src: GUESS (medium)
+    DialogueItem* currentAction = 0;  // src: GUESS (medium)
     if (!targetRef) BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->high->refHandle, (char**)&targetRef);
     if ((char*)targetRef == (char*)(g_pPlayer)) (*(unsigned char*)&(g_pPlayer)->playerFlags.greetingPlayer) |= 0x40;
 
@@ -415,7 +412,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
                 if (action) {
                     _InterlockedIncrement((volatile long*)action);
                     _InterlockedIncrement((volatile long*)action);
-                    currentAction = (Opaque_14070a780_actionRef*)action;
+                    currentAction = (DialogueItem*)action;
                     action_release(action);
                     DialogueItem_FirstResponse(action);
                     haveAction = true;
@@ -424,12 +421,12 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
                 action = (char*)this->high->greetTopic;
                 if (action) {
                     _InterlockedIncrement((volatile long*)action);
-                    currentAction = (Opaque_14070a780_actionRef*)action;
+                    currentAction = (DialogueItem*)action;
                     haveAction = true;
                 }
             }
             if (haveAction && currentAction) {
-                Opaque_14070a780_actionRef* actionRef = currentAction;  // src: GUESS (low)
+                DialogueItem* actionRef = currentAction;  // src: GUESS (low)
                 _InterlockedIncrement((volatile long*)currentAction);
                 this->ProcessResponse((Opaque_14070abf0_ptrArg__p*)&actionRef, actor, (Actor*)targetRef, forceFlag != 0);
             } else {

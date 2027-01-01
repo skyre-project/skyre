@@ -1,6 +1,7 @@
 // CombatBehaviorPrepareDualCast: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorPrepareDualCast.h
 #include "types/CombatBehaviorPrepareDualCast.h"
+#include "types/CombatThreadContext.h"
 #include "types/CombatController.h"
 #include "types/AIProcess.h"
 #include "types/CombatBehaviorThread.h"
@@ -40,17 +41,6 @@ struct Struct_1408b5a10_currentThread {
 }
 // Opaque_1408b5a10_combatCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408b5a10_combatCtx;
-namespace {
-// Struct_1408b5a10_dialogueState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408b5a10_dialogueState {
-    unsigned char _pad_0[0x28];
-    unsigned int speakerHandle;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (low) (field of CombatThreadContext)
-    unsigned char _pad_CC[0x4];
-    void* speakerRef;  // D0  src: GUESS (low)
-};
-}
 extern "C" char sub_1406cbc60(Actor* self, int a2);
 extern "C" void CombatBehaviorThread_Descend(char* a, char* b);  // 140872ff0
 extern "C" unsigned char CombatBehaviorThread_GetAscendingUpdate(char* a);  // 140873070
@@ -114,14 +104,14 @@ void CombatBehaviorPrepareDualCast::Update() {
         return;
     }
 
-    Struct_1408b5a10_dialogueState* dialogueState = (Struct_1408b5a10_dialogueState*)*(char**)(((Struct_1408b5a10_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (low)
+    CombatThreadContext* dialogueState = (CombatThreadContext*)*(char**)(((Struct_1408b5a10_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (low)
     Actor* speakerRef;  // src: GUESS (medium) [retyped speakerRef -> Actor: GUESS (confidence: medium), read off the code]
     unsigned speakerHandle;  // src: GUESS (medium)
     if (dialogueState->useActorPointers != 0) {
-        speakerRef = (Actor*)dialogueState->speakerRef;
+        speakerRef = (Actor*)dialogueState->actor;
         speakerHandle = 0;
     } else {
-        speakerHandle = dialogueState->speakerHandle;
+        speakerHandle = dialogueState->actorHandle;
         speakerRef = nullptr;
     }
 

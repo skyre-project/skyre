@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/TES.h"
 #include "types/TESWorldSpace.h"
 #include "types/BGSTerrainManager.h"
 #include <intrin.h>
@@ -11,15 +12,6 @@
 #include "types/Sky.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14099fb20_DAT_1432303b8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099fb20_DAT_1432303b8 {
-    unsigned char _pad_0[0x100];
-    void* sky;  // 100  src: GUESS (low) (field of TES)
-};
-static_assert(sizeof(Struct_14099fb20_DAT_1432303b8) == 0x108, "Struct_14099fb20_DAT_1432303b8 layout");
-}
 
 namespace {
 
@@ -120,7 +112,7 @@ void sub_14099fb20() {
 
     AutoMemContext tlsGuard(MC_GAME_MAP);
 
-    Sky* mgr = (Sky*)(((Struct_14099fb20_DAT_1432303b8*)g_tes)->sky);
+    Sky* mgr = (Sky*)(((TES*)g_tes)->sky);
 
     ScrapQueue queue;
     MemoryManager_GetThreadScrapHeap_e3f00(&queue.unk00);

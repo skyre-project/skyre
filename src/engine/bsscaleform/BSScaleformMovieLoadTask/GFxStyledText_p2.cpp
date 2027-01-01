@@ -2,6 +2,7 @@
 // Layout: types/GFxStyledText.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with GFxStyledText.cpp.
 #include "types/GFxStyledText.h"
+#include "types/GFxTextParagraphFormat.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140cfea00.h"
 #include <stdint.h>
@@ -61,20 +62,6 @@ struct Struct_140e3ea10_dd {
     unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3ea10_dd) == 0x10, "Struct_140e3ea10_dd layout");
-}
-namespace {
-// Struct_140e3ea10_pf: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e3ea10_pf {
-    unsigned char _pad_0[0x10];
-    unsigned short blockIndent;               // 10  src: GUESS (medium)
-    short indent;                        // 12  src: GUESS (medium)
-    short leading;                        // 14  src: GUESS (medium)
-    unsigned short leftMargin;               // 16  src: GUESS (medium)
-    unsigned short rightMargin;               // 18  src: GUESS (medium)
-    unsigned char presentMask;                // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x1];
-};
-static_assert(sizeof(Struct_140e3ea10_pf) == 0x1C, "Struct_140e3ea10_pf layout");
 }
 namespace {
 // Struct_140e3ea10_fmtArr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -154,7 +141,7 @@ struct Struct_140e3ea10_para {
     void* text;                        // 00  src: GUESS (medium)
     unsigned long long length;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    Struct_140e3ea10_pf* paragraphFormat;         // 18  src: GUESS (medium)
+    GFxTextParagraphFormat* paragraphFormat;         // 18  src: GUESS (medium)
     unsigned char formatRuns[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3ea10_para) == 0x28, "Struct_140e3ea10_para layout");
@@ -438,24 +425,24 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
         }
         {
             Put(sb, "<TEXTFORMAT");
-            Struct_140e3ea10_pf* pf = para->paragraphFormat;
-            if (pf->presentMask & 4)
-                FmtLong(sb, " INDENT=\"{0}\"", pf->indent);
-            if (pf->presentMask & 2) {
-                unsigned v = pf->blockIndent;
+            GFxTextParagraphFormat* pf = para->paragraphFormat;
+            if ((*(unsigned char*)&pf->PresentMask) & 4)
+                FmtLong(sb, " INDENT=\"{0}\"", (short)pf->Indent);
+            if ((*(unsigned char*)&pf->PresentMask) & 2) {
+                unsigned v = pf->BlockIndent;
                 FmtU(sb, " BLOCKINDENT=\"{0}\"", &v);
             }
-            if (pf->presentMask & 0x10) {
-                unsigned v = pf->leftMargin;
+            if ((*(unsigned char*)&pf->PresentMask) & 0x10) {
+                unsigned v = pf->LeftMargin;
                 FmtU(sb, " LEFTMARGIN=\"{0}\"", &v);
             }
-            if (pf->presentMask & 0x20) {
-                unsigned v = pf->rightMargin;
+            if ((*(unsigned char*)&pf->PresentMask) & 0x20) {
+                unsigned v = pf->RightMargin;
                 FmtU(sb, " RIGHTMARGIN=\"{0}\"", &v);
             }
-            if (pf->presentMask & 8)
-                FmtLong(sb, " LEADING=\"{0}\"", pf->leading);
-            if (pf->presentMask & 0x40) {
+            if ((*(unsigned char*)&pf->PresentMask) & 8)
+                FmtLong(sb, " LEADING=\"{0}\"", (short)pf->Leading);
+            if ((*(unsigned char*)&pf->PresentMask) & 0x40) {
                 Put(sb, " TABSTOPS=\"");
                 uint32_t cnt;
                 uint32_t* stops = GFxTextParagraphFormat_GetTabStops(pf, &cnt);
@@ -471,9 +458,9 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
                 Put(sb, "\"");
             }
             Put(sb, "><");
-            Put(sb, (*(uint16_t*)&pf->presentMask & 0x8080) == 0x8080 ? "LI" : "P");
+            Put(sb, (pf->PresentMask & 0x8080) == 0x8080 ? "LI" : "P");
             Put(sb, " ALIGN=\"");
-            switch ((*(uint16_t*)&pf->presentMask >> 9) & 3) {
+            switch ((pf->PresentMask >> 9) & 3) {
             case 0:
                 Put(sb, "LEFT");
                 break;
@@ -709,7 +696,7 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
                     Put(sb, "</FONT>");
             }
             Put(sb, "</");
-            Put(sb, (*(uint16_t*)&pf->presentMask & 0x8080) == 0x8080 ? "LI" : "P");
+            Put(sb, (pf->PresentMask & 0x8080) == 0x8080 ? "LI" : "P");
             Put(sb, "></TEXTFORMAT>");
             ReleaseFmt(cur);
             ReleaseFmt(it.fmt);

@@ -48,38 +48,12 @@ struct Struct_14104ac30_violatedConstraintArray {
 }
 
 namespace {
-// Struct_14104ac30_DropCollision_collision: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14104ac30_DropCollision_collision {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_14104ac30_DropCollision_collision) == 0x18, "Struct_14104ac30_DropCollision_collision layout");
-}
-
-namespace {
 // Struct_14104ac30_p10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104ac30_p10 {
     unsigned char _pad_0[0x20];
     unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104ac30_p10) == 0x28, "Struct_14104ac30_p10 layout");
-}
-
-namespace {
-// Struct_14104ac30_rb: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14104ac30_rb {
-    unsigned char _pad_0[0x18];
-    char* userData;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x130];
-    unsigned char motion[0x10];  // +150  src: GUESS (medium)
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x7];
-    unsigned char _pad_168[0xC8];
-    unsigned char linearVelocity[0x8];  // 230  src: GUESS (medium)
-    unsigned char _pad_238[0x8];
-    unsigned char angularVelocity[0x8];  // 240  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104ac30_rb) == 0x248, "Struct_14104ac30_rb layout");
 }
 
 namespace {
@@ -121,17 +95,6 @@ struct Struct_14104ac30_v54 {
     void* ownerWorld;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104ac30_v54) == 0x438, "Struct_14104ac30_v54 layout");
-}
-
-namespace {
-// Struct_14104ac30_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14104ac30_arr {
-    void* actions;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int actionCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14104ac30_arr) == 0x18, "Struct_14104ac30_arr layout");
 }
 
 namespace {
@@ -219,16 +182,6 @@ extern "C" VisitFn DAT_1420d16b0;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld* self, hkpEntity* obj, int mode /* src: GUESS (low) */, int flag /* src: GUESS (low) */);  // 140b56fd0
 extern "C" void hkpWorld_updateCollisionFilterOnPhantom(hkpWorld* self, long long* object /* src: GUESS (low) */, int add /* src: GUESS (low) */);  // 140b57710
-namespace {
-// Struct_14104f0a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14104f0a0_self {
-    unsigned char _pad_0[0xC6EC];
-    unsigned int pendingConstraintCount;  // C6EC  src: GUESS (low) (field of bhkWorld)
-    unsigned char _pad_C6F0[0x4];
-    unsigned int pendingAddEntityCount;  // C6F4  src: GUESS (low) (field of bhkWorld)
-};
-static_assert(sizeof(Struct_14104f0a0_self) == 0xC6F8, "Struct_14104f0a0_self layout");
-}
 extern "C" void hkpWorld_addConstraint(void*, void*);  // 140b55940
 extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
 namespace {
@@ -304,24 +257,24 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         }
         float dt = g_UpdateSimulationTimeStep_float;
         {
-            Struct_14104ac30_arr* arr = (Struct_14104ac30_arr*)&this->updatingActions;
-            unsigned n = arr->actionCount;
-            char** it = n ? (char**)arr->actions : 0;
+            clib::BSTArray<void *>* arr = &this->updatingActions;
+            unsigned n = arr->size;
+            char** it = n ? (char**)arr->data : 0;
             for (;;) {
-                char** end = n ? (char**)(arr->actions) + n : 0;
+                char** end = n ? (char**)(arr->data) + n : 0;
                 if (it == end)
                     break;
                 Opaque_14104ac30_obj* obj = (Opaque_14104ac30_obj*)*it;
                 if (vslot<long long (*)(char*)>(obj, SlotOf(bhkWorldObject, GetWorld1))((char*)obj)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     vslot<void (*)(char*, float)>(obj, SlotOf(bhkAction, Update))((char*)obj, dt);  // class: GUESS (confidence: medium) (read, not recorded)
                     ++it;
-                    n = arr->actionCount;
+                    n = arr->size;
                 } else {
-                    unsigned idx = it - (char**)arr->actions;
+                    unsigned idx = it - (char**)arr->data;
                     hkRefCountedArray_RemoveRange((char*)arr, idx, 1);
-                    n = arr->actionCount;
+                    n = arr->size;
                     if (n)
-                        it = (char**)arr->actions + idx;
+                        it = (char**)arr->data + idx;
                     else
                         it = 0;
                 }
@@ -428,9 +381,9 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
             Struct_14104ac30_isl* isl = (Struct_14104ac30_isl*)((char**)wrapper->activeSimulationIslands.data)[i];
             for (int j = 0; j < isl->entityCount; ++j) {
                 char* rb = ((char**)isl->entities)[j];
-                if (!rb || ((Struct_14104ac30_rb*)rb)->motionType != 4)
+                if (!rb || ((hkpEntity*)rb)->motion.type != 4)
                     continue;
-                Struct_14104ac30_p18* rbExtra = (Struct_14104ac30_p18*)((Struct_14104ac30_rb*)rb)->userData;
+                Struct_14104ac30_p18* rbExtra = (Struct_14104ac30_p18*)((hkpEntity*)rb)->userData;
                 if (rbExtra) {
                     Struct_14104ac30_p10* rbInfo = (Struct_14104ac30_p10*)rbExtra->rbInfo;
                     Struct_14104ac30_p20* rbFlags = (Struct_14104ac30_p20*)(rbInfo ? (char*)&rbInfo->collidable : 0);
@@ -443,13 +396,13 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
                     if ((unsigned)(e - 0x20) <= 1)
                         continue;
                 }
-                if (!nearZeroXYZ((char*)&((Struct_14104ac30_rb*)rb)->linearVelocity[0])) {
+                if (!nearZeroXYZ((char*)&((unsigned char*)&((hkpEntity*)rb)->motion.linearVelocity)[0])) {
                     hkpEntity_Activate(rb);
-                    vslot<void (*)(char*, char*)>((char*)&((Struct_14104ac30_rb*)rb)->motion[0], SlotOf(hkpMotion, setLinearVelocity))((char*)&((Struct_14104ac30_rb*)rb)->motion[0], kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
+                    vslot<void (*)(char*, char*)>((char*)&((unsigned char*)&((hkpEntity*)rb)->motion)[0], SlotOf(hkpMotion, setLinearVelocity))((char*)&((unsigned char*)&((hkpEntity*)rb)->motion)[0], kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
-                if (!nearZeroXYZ((char*)&((Struct_14104ac30_rb*)rb)->angularVelocity[0])) {
+                if (!nearZeroXYZ((char*)&((unsigned char*)&((hkpEntity*)rb)->motion.angularVelocity)[0])) {
                     hkpEntity_Activate(rb);
-                    vslot<void (*)(char*, char*)>((char*)&((Struct_14104ac30_rb*)rb)->motion[0], SlotOf(hkpMotion, setAngularVelocity))((char*)&((Struct_14104ac30_rb*)rb)->motion[0], kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
+                    vslot<void (*)(char*, char*)>((char*)&((unsigned char*)&((hkpEntity*)rb)->motion)[0], SlotOf(hkpMotion, setAngularVelocity))((char*)&((unsigned char*)&((hkpEntity*)rb)->motion)[0], kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
             }
         }
@@ -555,7 +508,7 @@ __forceinline void DropCollision(NiAVObject* object) {
         refs::Release(old);
     }
     typedef void (*SetSceneObject)(NiObject*, NiAVObject*);  // for the new one: there is none here
-    if (collision && ((Struct_14104ac30_DropCollision_collision*)collision)->unk10 != object) ((void (*)(NiObject*, NiAVObject*))(*(const NiCollisionObject_vtbl**)collision)->SetSceneGraphObject)(collision, object);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (collision && ((NiCollisionObject*)collision)->sceneObject != object) ((void (*)(NiObject*, NiAVObject*))(*(const NiCollisionObject_vtbl**)collision)->SetSceneGraphObject)(collision, object);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // The root gets the collision of the object.
@@ -665,8 +618,8 @@ void bhkWorld::AddBatchedConstraints() {
     SKD_FN(14104f0a0);
     Owner* self = (Owner*)this;
     AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) (scopes the alloc tag for the flush)
-    unsigned& count = ((Struct_14104f0a0_self*)self)->pendingConstraintCount;  // src: GUESS (medium) (pending entry count)
-    if (count && ((Struct_14104f0a0_self*)self)->pendingAddEntityCount == 0) {
+    unsigned& count = ((bhkWorld*)self)->pendingConstraintCount;  // src: GUESS (medium) (pending entry count)
+    if (count && ((bhkWorld*)self)->pendingAddEntityCount == 0) {
         if (count >= 200) count = 200;
         hkpWorld* target = (((bhkSerializable*)self)->GetWorld1());  // src: GUESS (medium) (release target from vfunc +0x138)
         if (target) {

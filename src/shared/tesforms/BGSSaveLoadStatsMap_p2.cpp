@@ -2,6 +2,7 @@
 // Layout: types/BGSSaveLoadStatsMap.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSSaveLoadStatsMap.cpp.
 #include "types/TESDataHandler.h"
+#include "types/BSFile.h"
 #include "crt_bounded_copy.h"
 #include "scatter_table_erase.h"
 #include "types/BGSSaveLoadGame.h"
@@ -227,8 +228,6 @@ struct Struct_1406339a0_ptr {
 };
 static_assert(sizeof(Struct_1406339a0_ptr) == 0xC, "Struct_1406339a0_ptr layout");
 }
-// Opaque_1406339a0_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406339a0_a1;
 struct BGSSaveLoadManager;
 struct Container;
 struct BGSSaveGameBuffer;
@@ -547,19 +546,6 @@ struct ZStr {
     char rest[0x10];                    // +0x48
 };
 }
-namespace {
-struct Struct_140635b60_target;
-}
-namespace {
-// Struct_140635b60_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140635b60_target {
-    unsigned char _pad_0[0x8];
-    int absoluteCurrentPos;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xC];
-    void* writeFn;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140635b60_target) == 0x20, "Struct_140635b60_target layout");
-}
 struct MemoryManager;
 // 140cde250
 namespace {
@@ -587,7 +573,7 @@ struct ListNode {
 // Forms from the master file are loaded again from it first, so that the measure starts from the form as the file has it.
 void BGSSaveLoadStatsMap::BuildStatsMap() {
     SKD_FN(140633c40);
-    BGSSaveLoadStatsMap* self /* src: GUESS (high) */ = (BGSSaveLoadStatsMap*)this;
+    BGSSaveLoadStatsMap* self /* src: GUESS (high) */ = this;
     SaveBuffer buffer;  // src: GUESS (high)
     if (self->outputStats & 1) {
         struct {
@@ -632,7 +618,7 @@ void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* saveFlags
     buf.form28 = form;
     BGSSaveLoadInitialData_SaveInitialData(&buf, form, saveKind);
     (*(const TESForm_vtbl**)(form))->SaveGame(form, &buf);
-    unsigned int compressedSize = BGSSaveLoadStatsMap_GetCompressedSize(((Opaque_1406339a0_a1*)this), (char*)&buf);
+    unsigned int compressedSize = BGSSaveLoadStatsMap_GetCompressedSize(this, (char*)&buf);
     unsigned char unk20 = buf.unk20;
     unsigned int unk14 = buf.unk14;
     unsigned int reloadedFormType = form->formType;
@@ -1380,14 +1366,14 @@ unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: G
 void BGSSaveLoadStatsMap::WriteFile_140635b60(const char* s) {
     SKD_FN(140635b60);
     BGSSaveLoadStatsMap* self = this;
-    Struct_140635b60_target* target = (Struct_140635b60_target*)self->file;  // src: GUESS (low) (object at self+0x30, no header shown)
+    BSFile* target = (BSFile*)self->file;  // src: GUESS (low) (object at self+0x30, no header shown)
     if (target) {
         u64 len = -1;  // src: GUESS (medium) (strlen loop, unsigned counter) [retyped len -> u64: GUESS (confidence: low), read off the code]
         do
             ++len;
         while (s[len]);
         int flag = 1;  // src: GUESS (low) (passed by pointer to callee, value 1)
-        target->absoluteCurrentPos += (((int (*)(char*, const char*, unsigned int, int*, int))target->writeFn))((char*)target, s, len, &flag, 1);
+        (*(int*)&target->_absoluteCurrentPos) += (((int (*)(char*, const char*, unsigned int, int*, int))target->_writeFn))((char*)target, s, len, &flag, 1);
     }
 }
 

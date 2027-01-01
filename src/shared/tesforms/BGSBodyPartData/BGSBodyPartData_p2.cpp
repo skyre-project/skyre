@@ -2,6 +2,8 @@
 // Layout: types/BGSBodyPartData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSBodyPartData.cpp.
 #include "types/BaseFormComponent.h"
+#include "types/BSGeometry.h"
+#include "types/BGSBodyPart.h"
 #include "types/NiObject.h"
 #include "engine_slots.h"
 #include "types/Struct_14038bca0.h"
@@ -19,24 +21,6 @@
 #include "skd_ints.h"
 #include "types/TESDataHandler.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14038b930_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14038b930_entry {
-    unsigned char _pad_0[0x7D];
-    unsigned char partIndex;  // 7D  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14038b930_entry) == 0x7E, "Struct_14038b930_entry layout");
-}
-
-namespace {
-// Struct_14038bf90_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14038bf90_owner {
-    unsigned char _pad_0[0x130];
-    void* skinInstance;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14038bf90_owner) == 0x138, "Struct_14038bf90_owner layout");
-}
 
 namespace {
 // Struct_14038bca0_part: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -250,17 +234,6 @@ struct Struct_14038bca0_list {
 static_assert(sizeof(Struct_14038bca0_list) == 0x10, "Struct_14038bca0_list layout");
 }
 extern "C" void BGSBodyPart_TestHavokLayer(void* p);  // 14038aeb0
-namespace {
-// Struct_14038bf90_hold: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14038bf90_hold {
-    unsigned char _pad_0[0x118];
-    void* childArray;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short count;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14038bf90_hold) == 0x128, "Struct_14038bf90_hold layout");
-}
 extern "C" unsigned char BSDismemberSkinInstance_UpdateDismemberPartion(BSDismemberSkinInstance*, unsigned short, unsigned char);  // 14021fe10
 extern "C" char DAT_14331d760[];
 namespace {
@@ -438,11 +411,11 @@ bool BGSBodyPartData::ValidateParts(Opaque_14038b930_ctx__p* ctx__p) {
         ptrMap.SetAt((uint64_t)obj, true);
 
         bool byteSeen = false;
-        if (byteMap.GetAt(((Struct_14038b930_entry*)entry)->partIndex, &byteSeen) && byteSeen) {
+        if (byteMap.GetAt(entry->type, &byteSeen) && byteSeen) {
             g_TESDataHandler_CleanUpBadForms_flag = 1;
             return false;
         }
-        byteMap.SetAt(((Struct_14038b930_entry*)entry)->partIndex, true);
+        byteMap.SetAt(entry->type, true);
     }
 
     return true;
@@ -497,7 +470,7 @@ void BGSBodyPartData::TestHavokLayer() {
 unsigned char BGSBodyPartData::UpdateDismemberPartitionValues(NiNode* target /* src: GUESS (medium) */, NiAVObject* root /* src: GUESS (medium) */, int skip /* src: GUESS (medium) */, NiAVObject* holder /* src: GUESS (low) */, unsigned char val /* src: GUESS (medium) */) {
     SKD_FN(14038bf90);
     Opaque_14038bf90_ret* ret = 0;  // src: GUESS (low)
-    Struct_14038bf90_hold* hold = (Struct_14038bf90_hold*)(char*)holder->AsNode();  // src: GUESS (low)
+    NiNode* hold = holder->AsNode();  // src: GUESS (low)
     unsigned char slot = 0;  // src: GUESS (high)
     void** slotPtr = (void**)this->parts;  // src: GUESS (medium)
     do {
@@ -509,14 +482,14 @@ unsigned char BGSBodyPartData::UpdateDismemberPartitionValues(NiNode* target /* 
                     if (node == ((void*)root) || !first) break;
                     if (node == target) {
                         if (hold) {
-                            unsigned short cnt = hold->count;  // src: GUESS (medium)
+                            unsigned short cnt = hold->children.freeIdx;  // src: GUESS (medium)
                             unsigned idx = 0;  // src: GUESS (medium)
                             if (cnt) {
                                 do {
                                     if (cnt > idx) {
-                                        Struct_14038bf90_obj* obj = (Struct_14038bf90_obj*)((void**)hold->childArray)[idx];  // src: GUESS (medium)
+                                        Struct_14038bf90_obj* obj = (Struct_14038bf90_obj*)((void**)hold->children.data)[idx];  // src: GUESS (medium)
                                         if (obj) {
-                                            Struct_14038bf90_owner* owner = (Struct_14038bf90_owner*)((char* (*)(void*))((void**)obj->unk00)[7])(obj);  // src: GUESS (low)
+                                            BSGeometry* owner = (BSGeometry*)((char* (*)(void*))((void**)obj->unk00)[7])(obj);  // src: GUESS (low)
                                             if (owner) {
                                                 void* subObj = owner->skinInstance;  // src: GUESS (low)
                                                 if (subObj) {
@@ -543,10 +516,10 @@ unsigned char BGSBodyPartData::UpdateDismemberPartitionValues(NiNode* target /* 
                                         }
                                     }
                                     idx += 2;
-                                } while (idx < hold->count);
+                                } while (idx < hold->children.freeIdx);
                             }
                         } else {
-                            Struct_14038bf90_owner* owner = (Struct_14038bf90_owner*)(char*)holder->AsGeometry();  // src: GUESS (low)
+                            BSGeometry* owner = holder->AsGeometry();  // src: GUESS (low)
                             if (owner) {
                                 void* subObj = owner->skinInstance;  // src: GUESS (low)
                                 if (subObj) {

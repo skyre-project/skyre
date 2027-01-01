@@ -30,17 +30,6 @@ struct Struct_140fff640_record {
 static_assert(sizeof(Struct_140fff640_record) == 0x10, "Struct_140fff640_record layout");
 }
 
-namespace {
-// Struct_140fff490_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fff490_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140fff490_arr) == 0x18, "Struct_140fff490_arr layout");
-}
 extern "C" void sub_140fffef0(void* arr, unsigned want, unsigned n) throw(...);
 extern "C" void BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(void* arr, unsigned idx, unsigned n) throw(...);  // 140fffea0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize) throw(...);  // 140ce0cd0
@@ -107,17 +96,6 @@ struct Struct_140fff970_entry {
     unsigned char boneName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fff970_entry) == 0x10, "Struct_140fff970_entry layout");
-}
-namespace {
-// Struct_140fff970_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fff970_entries {
-    char* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140fff970_entries) == 0x18, "Struct_140fff970_entries layout");
 }
 // Opaque_140fff970_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fff970_src;
@@ -223,22 +201,22 @@ inline void ReadWord_fff490(NiBinaryStream* binStream, void* value) {
     NiStreamLoadBinary(*binStream, (unsigned int*)value, 1);
 }
 // the LOD table as an array of 0x10-byte entries: grows or shrinks it to the given size
-inline void Resize_fff490(Struct_140fff490_arr* arr, unsigned count) {
+inline void Resize_fff490(clib::BSTArray<void>* arr, unsigned count) {
     bool resized = true;
-    if (count == arr->count) {
+    if (count == arr->size) {
         resized = true;
     } else if (count > arr->capacity) {
         resized = arr->capacity == 0 ? BSTArrayHeapAllocator_Allocate((void**)arr, count, 0x10)
-                                  : BSTArrayHeapAllocator_Reallocate((void**)arr, count, arr->count, 0, 0, 0x10);
+                                  : BSTArrayHeapAllocator_Reallocate((void**)arr, count, arr->size, 0, 0, 0x10);
         if (resized)
-            BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, arr->count, count - arr->count);
-    } else if (count < arr->count) {
-        sub_140fffef0(arr, count, arr->count - count);
+            BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, arr->size, count - arr->size);
+    } else if (count < arr->size) {
+        sub_140fffef0(arr, count, arr->size - count);
     } else {
-        BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, arr->count, count - arr->count);
+        BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, arr->size, count - arr->size);
     }
     if (resized)
-        arr->count = count;
+        arr->size = count;
 }
 // one bone's level and name
 struct BoneEntry_fff490 {
@@ -259,14 +237,14 @@ void BSBoneLODExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) */) th
     unsigned count;  // src: GUESS (medium)
     ReadWord_fff490(stream->iStr, &count);
     if (count) {
-        Struct_140fff490_arr* arr = (Struct_140fff490_arr*)&this->boneLODA;  // src: GUESS (medium)
+        clib::BSTArray<void>* arr = &this->boneLODA;  // src: GUESS (medium)
         Resize_fff490(arr, count);
         // Each element: 4-byte int followed by a BSFixedString at +8.
         BoneEntry_fff490 entry(0, str_Empty_19);
         for (unsigned index = 0; index < count; ++index) {
             ReadWord_fff490(stream->iStr, &entry.level);
             stream->LoadFixedString((long long*)&entry.name);
-            Struct_140fff490_elem* elem = &((Struct_140fff490_elem*)arr->entries)[(size_t)index];
+            Struct_140fff490_elem* elem = &((Struct_140fff490_elem*)arr->data)[(size_t)index];
             elem->level = entry.level;
             BSFixedString_assign_b11e0((char**)&elem->name, (char**)&entry.name);
         }
@@ -338,9 +316,9 @@ void BSBoneLODExtraData::AddBoneLODData(unsigned int key /* src: GUESS (medium) 
     Opaque_140fff970_src* src /* src: GUESS (medium) */ = (Opaque_140fff970_src*)src__p;
     volatile unsigned int keyVal = key;  // src: GUESS (medium) (volatile copy of key, kept for codegen)
     HandleGuard g((void* const*)src);  // src: GUESS (medium) (guard holding the copied handle)
-    Struct_140fff970_entries* entries = (Struct_140fff970_entries*)&self->boneLODA;  // src: GUESS (medium) (sorted entry block at +0x18)
+    clib::BSTArray<void>* entries = &self->boneLODA;  // src: GUESS (medium) (sorted entry block at +0x18)
     unsigned int index = 0xFFFFFFFF;  // src: GUESS (medium)
-    int count = entries->count;  // src: GUESS (medium)
+    int count = entries->size;  // src: GUESS (medium)
     int lo = 0;  // src: GUESS (medium)
     if (count) {
         int hi = count - 1;  // src: GUESS (medium)
@@ -349,7 +327,7 @@ void BSBoneLODExtraData::AddBoneLODData(unsigned int key /* src: GUESS (medium) 
         unsigned int probe = keyVal;  // src: GUESS (medium)
         while (index == 0xFFFFFFFF) {
             unsigned int mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium)
-            unsigned int* midKey = (unsigned int*)(entries->entries + 0x10 * (size_t)mid);  // src: GUESS (medium)
+            unsigned int* midKey = (unsigned int*)((char *)entries->data + 0x10 * (size_t)mid);  // src: GUESS (medium)
             if (probe > *midKey) {
                 lo = (int)mid + 1;
             } else if (probe >= *midKey) {
@@ -376,9 +354,9 @@ insert: {
     SearchFunctor f;  // src: GUESS (medium) (functor for the helper call)
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = (char*)entries;
-    if (BSTArrayBase_InsertUninitialized(&entries->count, &f, entries->entries,
+    if (BSTArrayBase_InsertUninitialized(&entries->size, &f, entries->data,
                                          entries->capacity, index, 16)) {
-        Struct_140fff970_entry* entry = (Struct_140fff970_entry*)(entries->entries + 0x10 * (size_t)index);  // src: GUESS (medium)
+        Struct_140fff970_entry* entry = (Struct_140fff970_entry*)((char *)entries->data + 0x10 * (size_t)index);  // src: GUESS (medium)
         entry->keyVal = keyVal;
         BSFixedString_ctor_b1040(&entry->boneName, &g.h);
     }

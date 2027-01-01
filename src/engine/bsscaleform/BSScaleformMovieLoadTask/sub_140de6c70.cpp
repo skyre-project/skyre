@@ -7,15 +7,6 @@
 struct GString;
 
 namespace {
-// Struct_140de6c70_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140de6c70_base {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140de6c70_base) == 0x10, "Struct_140de6c70_base layout");
-}
-
-namespace {
 // Struct_140de6c70_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de6c70_pair {
     void* key;                        // 00  src: GUESS (low)
@@ -55,7 +46,7 @@ insert:
     } else {
         unsigned long long freeIdx = idx;  // src: GUESS (medium)
         do {
-            freeIdx = (freeIdx + 1) & ((Struct_140de6c70_base*)base)->sizeMask;
+            freeIdx = (freeIdx + 1) & ((ScaleformHashSetTable*)base)->entryCount;
         } while (*(unsigned long long*)(base + (freeIdx << 5) + 0x10) != 0xFFFFFFFFFFFFFFFEULL);
 
         unsigned long long naturalHash = entry[3];  // src: GUESS (medium)

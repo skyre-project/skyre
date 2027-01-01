@@ -1,21 +1,13 @@
 // name: FindBestGrabCandidate  // src: GUESS (confidence: low) (recursive scene walk keeps max float-key candidate; sole caller is StartGrabObject)
 // Recursive scene/node walk: picks best candidate into *best by float key, recurses over child array.
 #include "types/bhkRigidBody.h"
+#include "types/hkpEntity.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiNode.h"
 #include "types/NiObject.h"
 #include "types/bhkCollisionObject.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140766b80_candidateChild: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140766b80_candidateChild {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140766b80_candidateChild) == 0x158, "Struct_140766b80_candidateChild layout");
-}
 
 namespace {
 // Struct_140766b80_currentChild: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -93,7 +85,7 @@ extern "C" unsigned int sub_140766b80(NiObject* node /* src: GUESS (medium) */, 
         // Keep whichever candidate has the larger float key.
         float candidateKey = 0.0f;  // src: GUESS (medium)
         float currentKey = 0.0f;  // src: GUESS (medium)
-        Struct_140766b80_candidateChild* candidateChild = (Struct_140766b80_candidateChild*)candidate->referencedObject;  // src: GUESS (medium)
+        hkpEntity* candidateChild = (hkpEntity*)candidate->referencedObject;  // src: GUESS (medium)
         if (candidateChild) candidateKey = bhkRigidBody_GetInverseMass((char*)&candidateChild->motion);
         current = best->rigidBody;
         Struct_140766b80_currentChild* currentChild = (Struct_140766b80_currentChild*)current->currentChild;  // src: GUESS (medium)

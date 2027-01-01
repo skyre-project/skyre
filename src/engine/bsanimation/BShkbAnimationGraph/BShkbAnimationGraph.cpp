@@ -2,6 +2,9 @@
 // Layout: types/BShkbAnimationGraph.h
 #include "mem_context.h"
 #include "types/bhkSerializable.h"
+#include "types/hkaSkeletonMapper.h"
+#include "types/hkpRigidBody.h"
+#include "types/hkbCharacterSetup.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
 #include "types/hkbVariableValueSet.h"
@@ -321,18 +324,6 @@ static_assert(sizeof(Struct_140bca490_notifyArg) == 0x18, "Struct_140bca490_noti
 }
 
 namespace {
-struct Struct_140bd36a0_cur0;
-}
-namespace {
-// Struct_140bd4cb0_constraintData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bd4cb0_constraintData {
-    unsigned char _pad_0[0x28];
-    Struct_140bd36a0_cur0* ragdoll;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bd4cb0_constraintData) == 0x30, "Struct_140bd4cb0_constraintData layout");
-}
-
-namespace {
 // Struct_140bd3d20_elemPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd3d20_elemPtr {
     void* rigidBody;  // 00  src: GUESS (low)
@@ -349,7 +340,6 @@ struct Struct_140bd3a00_ragdollSub;
 struct Struct_140bd3a00_ragdollSubChild;
 struct Struct_140bd3a00_refreshNode;
 struct Struct_140bd4700_cur;
-struct Struct_140bd36a0_cur0;
 }
 
 // Opaque_140ba4350_owner: an object the code only passes on; src: SHAPE (class not known)
@@ -398,15 +388,6 @@ struct Struct_140bd3040_node {
     Struct_140bd3040_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd3040_node) == 0x18, "Struct_140bd3040_node layout");
-}
-
-namespace {
-// Struct_140bd36a0_cur0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bd36a0_cur0 {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_140bd36a0_cur0) == 0x18, "Struct_140bd36a0_cur0 layout");
 }
 
 namespace {
@@ -477,19 +458,9 @@ static_assert(sizeof(Struct_140bd4cb0_constraintInstance) == 0x60, "Struct_140bd
 namespace {
 // Struct_140bd4f20_rbList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd4f20_rbList {
-    Struct_140bd36a0_cur0* firstRigidBody;  // 00  src: GUESS (medium)
+    hkaSkeletonMapper* firstRigidBody;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd4f20_rbList) == 0x8, "Struct_140bd4f20_rbList layout");
-}
-
-namespace {
-// Struct_140bca490_arrHdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bca490_arrHdr {
-    int capacityAndFlags;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    Struct_140bca490_curData* notify;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bca490_arrHdr) == 0x10, "Struct_140bca490_arrHdr layout");
 }
 
 namespace {
@@ -731,7 +702,7 @@ struct M1F8 {
                 if (observed == 0x30000001) {
                     observed = _InterlockedCompareExchange(&node->rc, 0x40000000, 0x30000001);
                     if (observed == 0x30000001) {
-                        BSResource_EntryQueue_Push_c8620((char*)base->unk1F8, (long long)node, *(unsigned int*)&base->unk228 + 1);
+                        BSResource_EntryQueue_Push_c8620((char*)base->unk1F8, (long long)node, base->unk228 + 1);
                         break;
                     }
                 } else {
@@ -1171,7 +1142,7 @@ struct Obj58 {
     }
     static void operator delete(void* p) noexcept {
         if (p) {
-            uint16_t sz = *(uint16_t*)&((hkReferencedObject*)p)->memSizeAndFlags;
+            uint16_t sz = *&((hkReferencedObject*)p)->memSizeAndFlags;
             void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkContainerHeapAllocator_Allocator_bufFree(((Struct_Obj58_tls_b*)tls)->unk58, p, sz);
         }
@@ -1421,15 +1392,6 @@ struct TagGuard {
     __forceinline TagGuard(int* q /* src: GUESS (medium) */) : p(q), saved(*q) { *q = 0x3a; }
     __forceinline ~TagGuard() { *p = saved; }
 };
-}
-namespace {
-// Struct_140bd3fe0_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bd3fe0_ent {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0xE0];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpRigidBody)
-    float linearVelocity;                       // 230  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bd3fe0_ent) == 0x234, "Struct_140bd3fe0_ent layout");
 }
 namespace {
 // Struct_140bd3fe0_matchedObj: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1730,7 +1692,7 @@ long long BShkbAnimationGraph::InsertSortedRecord(int tag /* src: GUESS (medium)
     void* allocArgs[3];  // src: GUESS (medium)
     Pair rec;  // src: GUESS (medium)
     Struct_140bca490_curData* curData;  // src: GUESS (medium)
-    Struct_140bca490_arrHdr* arrHdr;  // src: GUESS (medium)
+    clib::BSTSmallArray<8>* arrHdr;  // src: GUESS (medium)
     Struct_140bca490_slot* slot;  // src: GUESS (medium)
 
     if (this->stateTagCount) {
@@ -1743,7 +1705,7 @@ long long BShkbAnimationGraph::InsertSortedRecord(int tag /* src: GUESS (medium)
     }
     rec.d = tag;
     rec.q = value;
-    arrHdr = (Struct_140bca490_arrHdr*)&this->stateTags;
+    arrHdr = &this->stateTags;
     index = 0xFFFFFFFF;
     count = this->stateTagCount;
     if (count) {
@@ -1753,7 +1715,7 @@ long long BShkbAnimationGraph::InsertSortedRecord(int tag /* src: GUESS (medium)
         while (index == 0xFFFFFFFF) {
             mid = (unsigned)(lo + (((int)hi - lo) >> 1));
             data = (char*)&this->stateTags.data;
-            if (arrHdr->capacityAndFlags >= 0)
+            if (((int)arrHdr->capacity) >= 0)
                 data = ((char*)this->stateTags.data);
             if (key < ((Struct_BShkbAnimationGraph_unk1C0_data_el*)data)[mid].unk00) {
                 lo = (int)mid + 1;
@@ -1781,11 +1743,11 @@ INSERT:
     allocArgs[1] = &this->stateTags;
     dataBase = (char*)&this->stateTags.data;
     dataPtr = (char*)&this->stateTags.data;
-    if (arrHdr->capacityAndFlags >= 0)
+    if (((int)arrHdr->capacity) >= 0)
         dataPtr = *(char**)dataBase;
     if (BSTArrayBase_InsertUninitialized(&this->stateTagCount, allocArgs, dataPtr,
-                                         (unsigned int)arrHdr->capacityAndFlags & 0x7FFFFFFFu, index, 0x18)) {
-        if (arrHdr->capacityAndFlags >= 0)
+                                         arrHdr->capacity & 0x7FFFFFFFu, index, 0x18)) {
+        if (((int)arrHdr->capacity) >= 0)
             dataBase = *(char**)dataBase;
         unsigned long long byteOff = 3ull * index;  // src: GUESS (low)
         ((Struct_140bca490_dataBase*)(&((unsigned long long*)dataBase)[byteOff]))->sortKey = key;
@@ -1796,14 +1758,14 @@ LABEL_26:
     if (this->stateTagCount == 1)
         goto LABEL_30;
     curData = (Struct_140bca490_curData*)&this->stateTags.data;
-    if (arrHdr->capacityAndFlags >= 0)
-        curData = arrHdr->notify;
+    if (((int)arrHdr->capacity) >= 0)
+        curData = (Struct_140bca490_curData *)arrHdr->data;
     if (prevFirstTag != curData->firstTag) {
     LABEL_30:
         notifyArg = 0;
-        notifyArg = (Struct_140bca490_notifyArg*)&arrHdr->notify;
-        if (arrHdr->capacityAndFlags >= 0)
-            notifyArg = (Struct_140bca490_notifyArg*)arrHdr->notify;
+        notifyArg = (Struct_140bca490_notifyArg*)&arrHdr->data;
+        if (((int)arrHdr->capacity) >= 0)
+            notifyArg = (Struct_140bca490_notifyArg*)arrHdr->data;
         return BShkbAnimationGraph_SetVariableInt(this, g_striState, (char*)&notifyArg->firstTag, hi);
     }
     return (long long)curData;
@@ -1847,7 +1809,7 @@ void BShkbAnimationGraph::RemoveVariableBinding(int tag /* src: GUESS (high) */,
             if (foundIdx != -1)
                 break;
             elems = (dataTag >= 0) ? ((char*)this->stateTags.data) : ((char*)&this->stateTags.data);
-            matched = *(unsigned*)&((Struct_140bca620_elems_el*)elems)[scanIdx].key == key && ((Struct_140bca620_elems_el*)elems)[scanIdx].tag == tag && ((Struct_140bca620_elems_el*)elems)[scanIdx].boundValue == value;
+            matched = *&((Struct_140bca620_elems_el*)elems)[scanIdx].key == key && ((Struct_140bca620_elems_el*)elems)[scanIdx].tag == tag && ((Struct_140bca620_elems_el*)elems)[scanIdx].boundValue == value;
             scanIdx++;
             foundIdx = matched ? (int)curIdx : -1;
             if (scanIdx >= recCount) {
@@ -2122,9 +2084,9 @@ bool BShkbAnimationGraph::AddRagdollToWorld() {
 
             LockGuard guard((char*)ahkWorld);
 
-            Struct_140bd36a0_cur0* sub0 = (Struct_140bd36a0_cur0*)GetSubObj((char*)this);
-            Struct_140bd36a0_cur0* cur0 = (Struct_140bd36a0_cur0*)*(char**)sub0->unk10;
-            char* curTarget = cur0 ? (char*)cur0->unk10 : nullptr;
+            hkaSkeletonMapper* sub0 = (hkaSkeletonMapper*)GetSubObj((char*)this);
+            hkaSkeletonMapper* cur0 = (hkaSkeletonMapper*)*(char**)sub0->mapping.skeletonA;
+            char* curTarget = cur0 ? (char*)cur0->mapping.skeletonA : nullptr;
 
             if (curTarget != (char*)ahkWorld) {
                 Struct_140bd36a0_sub1* sub1 = (Struct_140bd36a0_sub1*)GetSubObj((char*)this);
@@ -2170,9 +2132,9 @@ bool BShkbAnimationGraph::AddRagdollToWorld() {
 
     char* ragdollDriver = (char*)this->characterInstance.unk30;
     if (ragdollDriver && hkbRagdollDriver_getRagdoll(ragdollDriver)) {
-        Struct_140bd36a0_cur0* sub3 = (Struct_140bd36a0_cur0*)GetSubObj((char*)this);
-        Struct_140bd36a0_cur0* p = (Struct_140bd36a0_cur0*)*(char**)sub3->unk10;
-        if (p && p->unk10) {
+        hkaSkeletonMapper* sub3 = (hkaSkeletonMapper*)GetSubObj((char*)this);
+        hkaSkeletonMapper* p = (hkaSkeletonMapper*)*(char**)sub3->mapping.skeletonA;
+        if (p && p->mapping.skeletonA) {
             return true;
         }
     }
@@ -2211,9 +2173,9 @@ bool BShkbAnimationGraph::RemoveRagdollFromWorld() {
     if (!ragdollHandle || !hkbRagdollDriver_getRagdoll(ragdollHandle))
         return false;
     char* ragdollInstCheck = (char*)this->characterInstance.unk30;  // src: GUESS (medium)
-    Struct_140bd36a0_cur0* ragdollObjCheck = (Struct_140bd36a0_cur0*)(ragdollInstCheck ? (char*)hkbRagdollDriver_getRagdoll(ragdollInstCheck) : 0);  // src: GUESS (medium)
-    Struct_140bd36a0_cur0* chainTail = (Struct_140bd36a0_cur0*)*(char**)(ragdollObjCheck->unk10);  // src: GUESS (low)
-    return !chainTail || !chainTail->unk10;
+    hkaSkeletonMapper* ragdollObjCheck = (hkaSkeletonMapper*)(ragdollInstCheck ? (char*)hkbRagdollDriver_getRagdoll(ragdollInstCheck) : 0);  // src: GUESS (medium)
+    hkaSkeletonMapper* chainTail = (hkaSkeletonMapper*)*(char**)(ragdollObjCheck->mapping.skeletonA);  // src: GUESS (low)
+    return !chainTail || !chainTail->mapping.skeletonA;
 }
 
 // sub_140bd3d20  name: BShkbAnimationGraph::SetRagdollConstraintsFromBhkConstraints  // src: COMMONLIB (vtable slot 0x7: void SetRagdollConstraintsFromBhkConstraints() override)
@@ -2336,13 +2298,13 @@ void BShkbAnimationGraph::RemoveAttachmentsFromWorldImpl() {
                     goto not_found;
             } else {
             not_found:
-                Struct_140bd36a0_cur0* itemObj = (Struct_140bd36a0_cur0*)*(char**)((char*)items + offset);  // src: GUESS (low) (collected entry, its +0x10 holds a lock owner)
+                hkaSkeletonMapper* itemObj = (hkaSkeletonMapper*)*(char**)((char*)items + offset);  // src: GUESS (low) (collected entry, its +0x10 holds a lock owner)
                 if (itemObj) {
-                    char* itemLock = (char*)itemObj->unk10;  // src: GUESS (low) (object guarded by LockGuard_140bd44a0)
+                    char* itemLock = (char*)itemObj->mapping.skeletonA;  // src: GUESS (low) (object guarded by LockGuard_140bd44a0)
                     if (itemLock) {
                         LockGuard_140bd44a0 lg(itemLock);
-                        Struct_140bd36a0_cur0* item = (Struct_140bd36a0_cur0*)*(char**)((char*)arr.data + offset);
-                        hkpWorld_RemoveEntity((char*)item->unk10, &outFlag, (char*)item);
+                        hkaSkeletonMapper* item = (hkaSkeletonMapper*)*(char**)((char*)arr.data + offset);
+                        hkpWorld_RemoveEntity((char*)item->mapping.skeletonA, &outFlag, (char*)item);
                     }
                 }
                 itemCount = arr.size;
@@ -2418,8 +2380,8 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
     if (!ragdoll || !havokWorld)
         return;
 
-    Struct_140bd36a0_cur0* firstBody = (Struct_140bd36a0_cur0*)*(char**)ragdoll->bodyCursor;
-    if (!firstBody || !firstBody->unk10)
+    hkaSkeletonMapper* firstBody = (hkaSkeletonMapper*)*(char**)ragdoll->bodyCursor;
+    if (!firstBody || !firstBody->mapping.skeletonA)
         return;
 
     WorldLockGuard lock((char*)this);
@@ -2438,8 +2400,8 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
             }
             arr.data[arr.size++] = item;
 
-            Struct_140bd36a0_cur0* elem = (Struct_140bd36a0_cur0*)arr.data[bodyIndex];
-            char* owner = (char*)elem->unk10;
+            hkaSkeletonMapper* elem = (hkaSkeletonMapper*)arr.data[bodyIndex];
+            char* owner = (char*)elem->mapping.skeletonA;
             if (((char*)havokWorld) != owner) {
                 if (owner) {
                     unsigned char tmpOut[8];
@@ -2463,8 +2425,8 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
     if (numConstraints > 0) {
         for (intptr_t i = 0; i < numConstraints; ++i) {
             char** cList = (char**)ragdoll->cList;
-            Struct_140bd36a0_cur0* cItem = (Struct_140bd36a0_cur0*)cList[i];
-            if (!cItem->unk10) {
+            hkaSkeletonMapper* cItem = (hkaSkeletonMapper*)cList[i];
+            if (!cItem->mapping.skeletonA) {
                 hkpWorld_addConstraint(havokWorld, (char*)cItem);
                 cList = (char**)ragdoll->cList;
             }
@@ -2529,7 +2491,7 @@ void BShkbAnimationGraph::ToggleConstraints(bool disable /* src: COMMONLIB (vtab
         return;
     }
     BShkbHkxDB__ProjectDBData* projectDB = this->projectDBData;  // src: GUESS (medium)
-    Struct_140bd4cb0_constraintData* constraintData = (Struct_140bd4cb0_constraintData*)projectDB->unconstrainedCharacterSetup;  // src: GUESS (low)
+    hkbCharacterSetup* constraintData = projectDB->unconstrainedCharacterSetup;  // src: GUESS (low)
     if (!constraintData) {
         return;
     }
@@ -2538,7 +2500,7 @@ void BShkbAnimationGraph::ToggleConstraints(bool disable /* src: COMMONLIB (vtab
         return;
     }
     if (!disable) {
-        constraintData = (Struct_140bd4cb0_constraintData*)constraintDataAlt;
+        constraintData = (hkbCharacterSetup*)constraintDataAlt;
     }
     if (constraintData) {
         hkReferencedObject_AddReference((char*)constraintData);
@@ -2549,8 +2511,8 @@ void BShkbAnimationGraph::ToggleConstraints(bool disable /* src: COMMONLIB (vtab
     }
     this->characterInstance.unk50 = constraintData;
 
-    Struct_140bd36a0_cur0* constraintInfo = constraintData->ragdoll;  // src: GUESS (low)
-    char* constraintLink = (char*)constraintInfo->unk10;  // src: GUESS (low)
+    hkaSkeletonMapper* constraintInfo = constraintData->ragdollToAnimationSkeletonMapper;  // src: GUESS (low)
+    char* constraintLink = (char*)constraintInfo->mapping.skeletonA;  // src: GUESS (low)
     if (constraintLink) {
         hkReferencedObject_AddReference(constraintLink);
     }
@@ -2558,7 +2520,7 @@ void BShkbAnimationGraph::ToggleConstraints(bool disable /* src: COMMONLIB (vtab
     if (prevSkeleton) {
         hkReferencedObject_RemoveReference(prevSkeleton);
     }
-    hkaSkeleton* newSkeleton = (hkaSkeleton*)constraintInfo->unk10;  // src: GUESS (medium)
+    hkaSkeleton* newSkeleton = constraintInfo->mapping.skeletonA;  // src: GUESS (medium)
     ragdoll->skeleton = newSkeleton;
     if (!newSkeleton) {
         return;
@@ -2602,9 +2564,9 @@ void BShkbAnimationGraph::UpdateRagdollConstraintStateImpl() {
     hkaRagdollInstance* ragdoll = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll(itemTable);  // src: GUESS (medium)
     if (!ragdoll) return;
     Struct_140bd4f20_rbList* rbList = (Struct_140bd4f20_rbList*)*(char**)&ragdoll->rigidBodies.data;  // src: GUESS (low)
-    Struct_140bd36a0_cur0* rb = rbList->firstRigidBody;  // src: GUESS (low)
+    hkaSkeletonMapper* rb = rbList->firstRigidBody;  // src: GUESS (low)
     if (!rb) return;
-    char* guardObj = (char*)rb->unk10;  // src: GUESS (low)
+    char* guardObj = (char*)rb->mapping.skeletonA;  // src: GUESS (low)
     if (!guardObj) return;
     Guard guard(guardObj);  // src: GUESS (medium) holds the lock for the whole pass
     int i = 0;  // src: GUESS (high)
@@ -2883,12 +2845,12 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS
         uint64_t base = cont.e[7].data;
         uint64_t tmp30 = *(uint64_t*)(base + off);
         ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_B)(stream, &tmp30);
-        *(uint32_t*)&tmp208 = *(uint32_t*)&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk20;
+        *(uint32_t*)&tmp208 = *&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk20;
         ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp208);
-        *(uint32_t*)&tmp218 = *(uint32_t*)&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk40;
+        *(uint32_t*)&tmp218 = *&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk40;
         ((void (*)(void*, uint64_t*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_A)(stream, &tmp218);
 
-        for (uint32_t j = 0; j < *(uint32_t*)&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk20; ++j) {
+        for (uint32_t j = 0; j < *&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk20; ++j) {
             __m128i v;
             const __m128i* src = (const __m128i*)(*(uint64_t*)&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk10 + ((uint64_t)j << 4));
             if (src) {
@@ -2901,7 +2863,7 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS
             ((void (*)(void*, __m128i*))(*(AnimationStreamSaveGame_vtbl**)(stream))->WriteImpl_3)(stream, &v);
         }
 
-        for (uint32_t j = 0; j < *(uint32_t*)&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk40; ++j) {
+        for (uint32_t j = 0; j < *&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk40; ++j) {
             __m128i v;
             const __m128i* src = (const __m128i*)(*(uint64_t*)&((Struct_140bd0690_off_c*)((char*)off + cont.e[7].data))->unk30 + ((uint64_t)j << 4));
             if (src) {
@@ -3247,8 +3209,8 @@ void BShkbAnimationGraph::SetMotionType_140bd3fe0(int motionKind /* src: GUESS (
             if (motionKind == 1) {
                 int flagVal2 = *(unsigned char*)(arr.data[i] + 0x160);
                 if (IsDynamicMotionType(&flagVal2)) {
-                    Struct_140bd3fe0_ent* ent = (Struct_140bd3fe0_ent*)arr.data[i];
-                    __m128 v = _mm_loadu_ps(&ent->linearVelocity);
+                    hkpRigidBody* ent = (hkpRigidBody*)arr.data[i];
+                    __m128 v = _mm_loadu_ps(&ent->motion.linearVelocity.x);
                     __m128 v2 = _mm_mul_ps(v, v);
                     __m128 y = _mm_shuffle_ps(v2, v2, 0x55);
                     __m128 xy = _mm_add_ss(y, v2);

@@ -78,16 +78,6 @@ static_assert(sizeof(Struct_14040d030_node) == 0x108, "Struct_14040d030_node lay
 }
 
 namespace {
-// Struct_14040d030_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14040d030_state {
-    unsigned char _pad_0[0x20];
-    unsigned char cloudTextures[0x640];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESWeather)
-    unsigned int cloudLayerDisabledBits;                // 660  src: GUESS (low) (field of TESWeather)
-};
-static_assert(sizeof(Struct_14040d030_state) == 0x664, "Struct_14040d030_state layout");
-}
-
-namespace {
 // Struct_14040cc30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040cc30_node {
     unsigned char _pad_0[0x98];
@@ -290,13 +280,13 @@ void Clouds::SetBaseTexturesFromWeather(TESWeather* weather /* src: GUESS (mediu
 // Lazy-init TLS guard, then iterates a 0x10-stride slot table building 0x108-byte list nodes into a3.
 void Clouds::CollectTexturePaths(Sky* sky /* src: GUESS (high) */, Struct_14040d030* outList /* src: GUESS (low) */) {
     SKD_FN(14040d030);
-    Struct_14040d030_state* state = (Struct_14040d030_state*)sky->currentWeather;  // src: GUESS (medium) current weather record
+    TESWeather* state = sky->currentWeather;  // src: GUESS (medium) current weather record
     if (state)
         goto LABEL_5;
     BGSDefaultObjectManager* defaults;
     defaults = QInstance<BGSDefaultObjectManager>();
     if (defaults->objectInit[DefaultObject::kWorldMapWeather]) {
-        state = (Struct_14040d030_state*)defaults->objects[DefaultObject::kWorldMapWeather];
+        state = (TESWeather*)defaults->objects[DefaultObject::kWorldMapWeather];
         if (state) {
         LABEL_5:
             unsigned layerIdx = 0;  // src: GUESS (medium) loop counter

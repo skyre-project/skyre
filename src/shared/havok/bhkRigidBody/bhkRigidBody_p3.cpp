@@ -2,18 +2,11 @@
 // Layout: types/bhkRigidBody.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkRigidBody.cpp.
 #include "types/hkpShape.h"
+#include "types/hkpRigidBody.h"
 #include "types/bhkRigidBody.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141058bb0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141058bb0_refObj {
-    unsigned char _pad_0[0x20];
-    unsigned char collidableShape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141058bb0_refObj) == 0x28, "Struct_141058bb0_refObj layout");
-}
 extern "C" void hkVector4_setTransformedPos_a71c0(void*, void*, void*);  // 140aa71c0
 extern "C" float DAT_141b5bdc4;
 extern "C" char DAT_141a7e390[];
@@ -26,8 +19,8 @@ void bhkRigidBody::GetAabbWorldspace(void* outAabb__p) {
     __m128* outAabb /* src: GUESS (high) */ = (__m128*)outAabb__p;
     __m128 transform[4];  // src: GUESS (high) hkTransform (rotation 3x__m128 + translation): vfunc +0x1d0 fills all 0x40 bytes (retail rsp+0x40..0x80)
     (*(bhkRigidBody_vtbl**)(this))->GetTransform(this, transform);
-    Struct_141058bb0_refObj* refObj = (Struct_141058bb0_refObj*)this->referencedObject;  // src: GUESS (medium)
-    char** worldSlot = (char**)&refObj->collidableShape;  // src: GUESS (low)
+    hkpRigidBody* refObj = (hkpRigidBody*)this->referencedObject;  // src: GUESS (medium)
+    char** worldSlot = (char**)&refObj->collidable;  // src: GUESS (low)
     if (!refObj)
         worldSlot = nullptr;
     hkpShape* queryObj = nullptr;  // src: GUESS (low)

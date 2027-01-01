@@ -11,15 +11,6 @@ struct InventoryEntryData;
 struct ItemList;
 // Opaque_14092fa10_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14092fa10_slot;
-namespace {
-// Struct_14092fa10_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14092fa10_inner {
-    unsigned char _pad_0[0x48];
-    void* itemList;                        // 48  src: GUESS (low) (field of GiftMenu)
-    void* itemCard;                        // 50  src: GUESS (low) (field of GiftMenu)
-};
-static_assert(sizeof(Struct_14092fa10_inner) == 0x58, "Struct_14092fa10_inner layout");
-}
 extern "C" char DAT_14196f5d8[];
 extern "C" void GFxValue_ctor_75550(void*);
 extern "C" void GFxValue_Release(void*);
@@ -43,7 +34,7 @@ void GiftMenu::RequestItemCardInfo() {
     SKD_FN(14092fa10);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
     // Work only when the sub-object at self+0x18 is present.
-    Struct_14092fa10_inner* inner = (Struct_14092fa10_inner*)*(char**)&self->_handler;  // src: GUESS (medium)
+    GiftMenu* inner = (GiftMenu*)*(char**)&self->_handler;  // src: GUESS (medium)
     if (inner) {
         void** vtblPtr = (void**)FxResponseArgs_1_vftable;  // src: GUESS (low)
         long long slots[6];  // src: GUESS (medium)

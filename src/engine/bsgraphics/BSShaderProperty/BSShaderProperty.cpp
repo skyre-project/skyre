@@ -67,14 +67,6 @@ struct Struct_1414e7390_material {
 static_assert(sizeof(Struct_1414e7390_material) == 0x28, "Struct_1414e7390_material layout");
 }
 
-namespace {
-// Struct_141533280_cachedEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141533280_cachedEntry {
-    unsigned char _pad_0[0x18];
-    unsigned short emitterType;               // 18  src: GUESS (low) (field of BSParticleShaderEmitter)
-};
-static_assert(sizeof(Struct_141533280_cachedEntry) == 0x1A, "Struct_141533280_cachedEntry layout");
-}
 struct MemoryManager;
 struct Opaque_1414e7640_member;
 
@@ -88,17 +80,6 @@ struct Struct_1415336e0_entryA {
 static_assert(sizeof(Struct_1415336e0_entryA) == 0x20, "Struct_1415336e0_entryA layout");
 }
 
-namespace {
-// Struct_1414e7dd0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414e7dd0_entry {
-    long long shader;                    // 00  src: GUESS (medium)
-    long long shaderProperty;                    // 08  src: GUESS (medium)
-    long long unk10;                    // 10
-    int passEnum;                          // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1414e7dd0_entry) == 0x20, "Struct_1414e7dd0_entry layout");
-}
 // sub_1414e72d0: copy +0x38 and cached +0x78 pointer from a1 to a2, plus +0x30/+0x34 fields.
 struct Cache;
 struct Mat;
@@ -166,37 +147,7 @@ struct NiAVObject;
 extern "C" void sub_1414e86a0(void*, NiAVObject*);
 // Opaque_1414e8160_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414e8160_child;
-namespace {
-// Struct_1414e8160_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414e8160_node {
-    unsigned char _pad_0[0x118];
-    void* children;                       // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short unk122;              // 122
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1414e8160_node) == 0x128, "Struct_1414e8160_node layout");
-}
 extern "C" void BSShaderProperty_SetMotionBlurRecurse(NiAVObject* object /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */);  // 1414e8160
-namespace {
-// Struct_1414e81f0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1414e81f0_self {
-    unsigned char _pad_0[0x128];
-    void* shaderProperty;                       // 128  src: GUESS (low) (field of BSGeometry)
-};
-static_assert(sizeof(Struct_1414e81f0_self) == 0x130, "Struct_1414e81f0_self layout");
-}
-namespace {
-// Struct_1414e81f0_c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414e81f0_c {
-    unsigned char _pad_0[0x118];
-    void* children;                       // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short count;              // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1414e81f0_c) == 0x128, "Struct_1414e81f0_c layout");
-}
 extern "C" char DAT_1433d49d8[];
 extern "C" unsigned char BSShaderProperty_SetFlagRecurse(NiAVObject* self, unsigned idx, unsigned char set, unsigned char strict);  // 1414e81f0
 extern "C" float DAT_141b5be28;
@@ -341,16 +292,16 @@ long long* BSShaderProperty::GetSilhouetteRenderPass(long long payload /* src: G
     // vtable slot 0x1E8 returns a flag word; nonzero means the entry needs updating
     int flags = this->DetermineUtilityShaderDecl();  // src: GUESS (medium)
     if (flags) {
-        Struct_1414e7dd0_entry* entry = (Struct_1414e7dd0_entry*)((long long*)this)[10];  // src: GUESS (medium)
+        BSRenderPass* entry = (BSRenderPass*)((long long*)this)[10];  // src: GUESS (medium)
         if (!entry) {
             BSShaderProperty_RenderPassArray_Add((long long*)this + 10, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-            entry = (Struct_1414e7dd0_entry*)((long long*)this)[10];
+            entry = (BSRenderPass*)((long long*)this)[10];
         }
         // only rewrite the record when its stamp differs from the global
-        if (entry->shader != BSUtilityShader_pInstance) {
-            entry->shader = BSUtilityShader_pInstance;
-            entry->shaderProperty = (long long)this;
-            entry->unk10 = payload;
+        if ((long long)entry->shader != BSUtilityShader_pInstance) {
+            entry->shader = (BSShader *)BSUtilityShader_pInstance;
+            entry->shaderProperty = (BSShaderProperty *)(long long)this;
+            entry->geometry = (BSGeometry *)payload;
             entry->passEnum = (flags | 0x80000) + 0x2B;
         }
     }
@@ -450,11 +401,11 @@ void BSShaderProperty::sub_141533280(char* item__p /* src: GUESS (medium) */) {
         operator_delete_sized(item->textureAnims, 8);
         item->textureAnims = 0;
     }
-    Struct_141533280_cachedEntry* cachedEntry;  // src: GUESS (medium) (single entry pointer cached at +0x190)
+    BSParticleShaderEmitter* cachedEntry;  // src: GUESS (medium) (single entry pointer cached at +0x190)
     if (static_cast<BSParticleShaderProperty*>(this)->particleEmitters.size != 1) {
         cachedEntry = 0;
     } else {
-        cachedEntry = (Struct_141533280_cachedEntry*)**(char***)heapArray;
+        cachedEntry = (BSParticleShaderEmitter*)**(char***)heapArray;
         if ((unsigned short)(cachedEntry->emitterType - 3) > 1)
             cachedEntry = 0;
     }
@@ -528,7 +479,7 @@ void BSShaderProperty::SetMotionBlurRecurse(NiAVObject* apObject /* src: FO4_PDB
     // Skip non-geometry objects: only recurse into node children.
     if (!apObject->AsGeometry()) {
         NiNode* node = apObject->AsNode(); // src: GUESS (medium)
-        Struct_1414e8160_node* nodeBase = (Struct_1414e8160_node*)node; // src: GUESS (medium)
+        NiNode* nodeBase = node; // src: GUESS (medium)
         if (node) {
             unsigned short childCount = node->children.freeIdx; // src: GUESS (medium)
             unsigned long long byteOffset = 0; // src: GUESS (medium)
@@ -536,7 +487,7 @@ void BSShaderProperty::SetMotionBlurRecurse(NiAVObject* apObject /* src: FO4_PDB
                 u64 remaining = childCount; // src: GUESS (medium)
                 // Walk the child pointer array (8 bytes per entry); null entries are skipped.
                 do {
-                    Opaque_1414e8160_child* child = (Opaque_1414e8160_child*)*(void**)(byteOffset + (char*)nodeBase->children); // src: GUESS (medium)
+                    Opaque_1414e8160_child* child = (Opaque_1414e8160_child*)*(void**)(byteOffset + (char*)nodeBase->children.data); // src: GUESS (medium)
                     if (child)
                         BSShaderProperty_SetMotionBlurRecurse((NiAVObject*)child, abMotionBlur);
                     byteOffset += 8;
@@ -558,7 +509,7 @@ unsigned char BSShaderProperty::SetFlagRecurse(NiAVObject* self, unsigned idx, u
   if (self != nullptr) {
     BSGeometry* geometry = self->AsGeometry();  // src: GUESS (medium)
     if (geometry != nullptr) {
-      BSShaderProperty* prop = (BSShaderProperty*)((Struct_1414e81f0_self*)self)->shaderProperty;  // src: GUESS (medium)
+      BSShaderProperty* prop = (BSShaderProperty*)((BSGeometry*)self)->shaderProperty;  // src: GUESS (medium)
       if (prop != nullptr && (strict == 0 || prop->GetRTTI() == BSLightingShaderProperty_ms_RTTI)) {
         unsigned long long bit = 1ull << idx;
         unsigned long long cur = prop->flags;
@@ -572,13 +523,13 @@ unsigned char BSShaderProperty::SetFlagRecurse(NiAVObject* self, unsigned idx, u
         return 1;
       }
     } else {
-      Struct_1414e81f0_c* c = (Struct_1414e81f0_c*)(char *)self->AsNode();
+      NiNode* c = self->AsNode();
       if (c != nullptr) {
         long long off = 0;
-        if ((unsigned short)off < c->count) {
-          unsigned long long cnt = c->count;
+        if ((unsigned short)off < c->children.freeIdx) {
+          unsigned long long cnt = c->children.freeIdx;
           do {
-            NiAVObject* child = (NiAVObject*)*(void***)(off + (char*)c->children);
+            NiAVObject* child = (NiAVObject*)*(void***)(off + (char*)c->children.data);
             if (child != nullptr) {
               r |= BSShaderProperty_SetFlagRecurse(child, idx, set, strict);
             }

@@ -2,16 +2,9 @@
 // Layout: types/BGSTerrainManager.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSTerrainManager.cpp.
 #include "types/BGSTerrainManager.h"
+#include "types/BGSTerrainNode.h"
 #include "field_vcall_dyn_cast.h"
 
-namespace {
-// Struct_140516500_hitCell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140516500_hitCell {
-    unsigned char _pad_0[0x40];
-    unsigned int nodeState;  // 40  src: GUESS (low) (field of BGSTerrainNode)
-};
-static_assert(sizeof(Struct_140516500_hitCell) == 0x44, "Struct_140516500_hitCell layout");
-}
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" char vtbl_1417e16e8[];
 extern "C" long long BGSTerrainNode_GetNodeForPoint(long long, float*, unsigned, float);  // 140518c90
@@ -33,7 +26,7 @@ unsigned long BGSTerrainManager::SetNeedsImmediateUpdate(int* cellX /* src: GUES
     if (this->rootNode == nullptr) {
         return *cellX << 0xc;
     }
-    Struct_140516500_hitCell* hitCell = (Struct_140516500_hitCell*)BGSTerrainNode_GetNodeForPoint((long long)this->rootNode, point,  // src: GUESS (medium)
+    BGSTerrainNode* hitCell = (BGSTerrainNode*)BGSTerrainNode_GetNodeForPoint((long long)this->rootNode, point,  // src: GUESS (medium)
                                                                                                   this->maxLevel, point[0]);
     if (hitCell == 0) return 0;
 

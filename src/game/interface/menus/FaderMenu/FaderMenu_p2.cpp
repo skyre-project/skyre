@@ -18,24 +18,6 @@
 #include <stdint.h>
 #include "singletons.h"
 
-namespace {
-// Struct_14092c240_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092c240_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14092c240_newRef) == 0xC, "Struct_14092c240_newRef layout");
-}
-
-namespace {
-// Struct_14092c240_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092c240_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14092c240_oldRef) == 0x10, "Struct_14092c240_oldRef layout");
-}
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -147,14 +129,14 @@ void FaderMenu::InitFade(FaderData* arFaderData /* name src: FO4_PDB */, bool ab
             UI_UpdateMenuMode(UI_pInstance, &g_pInterfaceStrings->faderMenu, pauseGame);
         }
         this->isActive = !(0.0f >= arFaderData->fadeDuration);
-        Struct_14092c240_newRef* newRef = (Struct_14092c240_newRef*)*(char**)&arFaderData->callback;  // src: GUESS (medium)
-        Struct_14092c240_oldRef* oldRef = (Struct_14092c240_oldRef*)*(char**)&this->fadeCallback;  // src: GUESS (medium)
+        IFadeDoneCallback* newRef = (IFadeDoneCallback*)*(char**)&arFaderData->callback;  // src: GUESS (medium)
+        IFadeDoneCallback* oldRef = (IFadeDoneCallback*)*(char**)&this->fadeCallback;  // src: GUESS (medium)
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)&newRef->refCount);
+                _InterlockedIncrement((volatile long*)&newRef->_refCount);
             this->fadeCallback = newRef;
             if (oldRef) {
-                if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                     ((PolymorphicObject*)oldRef)->DeletingDtor(1);
             }
         }

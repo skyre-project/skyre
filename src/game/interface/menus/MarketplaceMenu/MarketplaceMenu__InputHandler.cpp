@@ -33,16 +33,6 @@ extern "C" void* DAT_143210e38;
 namespace {
 struct Struct_140580bf0_menu;
 
-// Struct_140580bf0_handler: MarketplaceMenu::InputHandler; src: SHAPE
-struct Struct_140580bf0_handler {
-    void* vtbl;  // 00
-    unsigned char _pad_08[8];
-    Struct_140580bf0_menu* menu;        // 10  // src: GUESS (medium)
-    unsigned char lastCharacter;        // 18  0xFF: none  // src: GUESS (medium)
-    unsigned char _pad_19[7];
-    msvc::Vector<unsigned int> held;  // 20  the codes of the keys held down  // src: GUESS (medium)
-};
-static_assert(offsetof(Struct_140580bf0_handler, held) == 0x20, "Struct_140580bf0_handler layout");
 
 // Struct_140580bf0_menu: MarketplaceMenu; src: SHAPE
 struct Struct_140580bf0_menu {
@@ -141,7 +131,7 @@ __forceinline bool NameKey(msvc::String* control, unsigned int key) {
 
 // While text entry is on, a keyboard key that typed a character (or that is held with the last one) sends that
 // character; true when it did.
-__forceinline bool SendCharacter(Struct_140580bf0_handler* self, ButtonEvent* event, unsigned int state) {
+__forceinline bool SendCharacter(MarketplaceMenu__InputHandler* self, ButtonEvent* event, unsigned int state) {
     if (ControlMap_pInstance->byTextEntryCount <= 0 || event->device != kKeyboard)
         return false;
     InputEvent* next = event->next;  // src: GUESS (high)
@@ -154,7 +144,7 @@ __forceinline bool SendCharacter(Struct_140580bf0_handler* self, ButtonEvent* ev
         return true;
     }
     const unsigned char character = self->lastCharacter;  // src: GUESS (high)
-    if (character == kNoCharacter || !(event->heldDownSecs > 0.5f) || self->held.last[-1] != event->idCode)
+    if (character == kNoCharacter || !(event->heldDownSecs > 0.5f) || (*(msvc::Vector<unsigned int>*)&self->unk20).last[-1] != event->idCode)
         return false;
     sub_1415b9e10(state, character);
     return true;
@@ -202,17 +192,17 @@ char MarketplaceMenu__InputHandler::ProcessInputEvent(Struct_140581480* argBlock
 // repeated or released. Keyboard keys that are no control get names of their own ("Accept", "Up", ...).
 bool MarketplaceMenu__InputHandler::ProcessButton(ButtonEvent* event /* src: GUESS (high) */) {
     SKD_FN(140580bf0);
-    Struct_140580bf0_handler* self /* src: GUESS (high) */ = (Struct_140580bf0_handler*)this;
+    MarketplaceMenu__InputHandler* self /* src: GUESS (high) */ = this;
     unsigned int state;  // src: GUESS (high)
     if (!IsZero(event->value)) {
         if (IsZero(event->heldDownSecs)) {
             state = kPressed;
             const unsigned int key = event->idCode;  // src: GUESS (high)
-            if (self->held.last == self->held.endOfBlock) {
-                std_vector_int_Emplace_reallocate_81e50(&self->held, self->held.last, &key);
+            if ((*(msvc::Vector<unsigned int>*)&self->unk20).last == (*(msvc::Vector<unsigned int>*)&self->unk20).endOfBlock) {
+                std_vector_int_Emplace_reallocate_81e50((msvc::Vector<unsigned int>*)&self->unk20, (*(msvc::Vector<unsigned int>*)&self->unk20).last, &key);
             } else {
-                *self->held.last = key;
-                ++self->held.last;
+                *(*(msvc::Vector<unsigned int>*)&self->unk20).last = key;
+                ++(*(msvc::Vector<unsigned int>*)&self->unk20).last;
             }
         } else {
             if (0.0f > event->heldDownSecs)
@@ -226,22 +216,22 @@ bool MarketplaceMenu__InputHandler::ProcessButton(ButtonEvent* event /* src: GUE
             return true;
         state = kReleased;
         self->lastCharacter = kNoCharacter;
-        unsigned int* first = self->held.first;  // src: GUESS (high)
-        unsigned int* last = self->held.last;  // src: GUESS (high)
+        unsigned int* first = (*(msvc::Vector<unsigned int>*)&self->unk20).first;  // src: GUESS (high)
+        unsigned int* last = (*(msvc::Vector<unsigned int>*)&self->unk20).last;  // src: GUESS (high)
         const size_t count = last - first;  // src: GUESS (high)
         const unsigned int key = event->idCode;  // src: GUESS (high)
         for (unsigned int i = 0; i < count; ++i) {
             unsigned int* at = &first[i];  // src: GUESS (high)
             if (*at == key) {
                 crt_memmove(at, at + 1, (char*)last - (char*)(at + 1));
-                --self->held.last;
+                --(*(msvc::Vector<unsigned int>*)&self->unk20).last;
                 break;
             }
         }
     }
 
-    if (self->menu->messagePending) {
-        MessageBoxMenu_ShowPendingMessage(self->menu);
+    if (((Struct_140580bf0_menu *)self->menu)->messagePending) {
+        MessageBoxMenu_ShowPendingMessage((Struct_140580bf0_menu *)self->menu);
         return true;
     }
 

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESObjectCELL.h"
 #include "types/MemoryManager.h"
@@ -35,35 +36,6 @@ struct Struct_1405e3540_unk00 {
 static_assert(sizeof(Struct_1405e3540_unk00) == 0x368, "Struct_1405e3540_unk00 layout");
 }
 
-namespace {
-// Struct_1405e4540_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e4540_p {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1405e4540_p) == 0x100, "Struct_1405e4540_p layout");
-}
-
-namespace {
-// Struct_1405e3540_lockState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e3540_lockState {
-    unsigned int threadId;                 // 00  src: GUESS (low)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e3540_lockState) == 0x8, "Struct_1405e3540_lockState layout");
-}
-
-namespace {
-// Struct_1405e3540_actor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405e3540_actor {
-    Struct_1405e3540_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
-    unsigned char _pad_14[0xE4];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1405e3540_actor) == 0x100, "Struct_1405e3540_actor layout");
-}
 extern "C" char DAT_1418fc098[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -214,9 +186,9 @@ int SummonCreatureEffect::Finish_1405e3540() {
     SKD_FN(1405e3540);
     Actor* targetActor;  // src: GUESS (medium)
     Actor* actor;  // src: GUESS (medium)
-    Struct_1405e3540_lockState* lockState;  // src: GUESS (low)
+    clib::BSSpinLock* lockState;  // src: GUESS (low)
     unsigned commandedHandle;  // src: GUESS (medium)
-    Struct_1405e3540_actor* actorRaw;  // src: GUESS (medium)
+    Actor* actorRaw;  // src: GUESS (medium)
     unsigned char dispatchResult;  // src: GUESS (medium)
     MagicTarget* targetObj = this->target;  // src: GUESS (high)
     if (targetObj)
@@ -226,7 +198,7 @@ int SummonCreatureEffect::Finish_1405e3540() {
     commandedHandle = this->commandedActor;
     actorRaw = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&commandedHandle, (char**)&actorRaw);
-    actor = (Actor*)actorRaw;
+    actor = actorRaw;
     if (actorRaw && targetActor) {
         if ((actor->formFlags & 0x20) == 0) {
             if (actor->currentProcess && !(int)actor->Actor::GetProcessLevel()) {
@@ -244,31 +216,31 @@ int SummonCreatureEffect::Finish_1405e3540() {
                 goto LABEL_23;
             }
             // spin lock: owner thread id at +0x90, recursion count at +0x94
-            lockState = (Struct_1405e3540_lockState*)&actor->referenceLock;
+            lockState = &actor->referenceLock;
             unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)
             _mm_lfence();
-            if (lockState->threadId == threadId) {
+            if (lockState->owningThread == threadId) {
                 _InterlockedIncrement((volatile long*)&actor->referenceLock.lockCount);
             } else {
                 if (_InterlockedCompareExchange((volatile long*)&actor->referenceLock.lockCount, 1, 0))
                     goto LABEL_21;
-                lockState->threadId = threadId;
+                lockState->owningThread = threadId;
                 _mm_sfence();
             }
-            actor = (Actor*)actorRaw;
-            (*(void (**)(void*, unsigned long long, unsigned long long))(actorRaw->vtbl)->unk360)(actorRaw, 0, 0);
+            actor = actorRaw;
+            (*(void (**)(void*, unsigned long long, unsigned long long))((*(Struct_1405e3540_unk00 **)actorRaw))->unk360)(actorRaw, 0, 0);
             _mm_lfence();
-            if (lockState->threadId == GetCurrentThreadId()) {
+            if (lockState->owningThread == GetCurrentThreadId()) {
                 if (lockState->lockCount == 1) {
-                    lockState->threadId = 0;
+                    lockState->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&lockState->lockCount, 0, 1);
-                    actor = (Actor*)actorRaw;
+                    actor = actorRaw;
                     goto LABEL_23;
                 }
                 _InterlockedDecrement((volatile long*)&lockState->lockCount);
             LABEL_21:
-                actor = (Actor*)actorRaw;
+                actor = actorRaw;
             }
         }
     LABEL_23:
@@ -464,12 +436,12 @@ int SummonCreatureEffect::FinishLoadGame_1405e4540(BGSLoadGameBuffer* buf /* src
         if (targetActor)
             this->summonVisualPlaced = 0;
         if (holder.p) {
-            AIProcess* f8Value = (AIProcess*)((Struct_1405e4540_p*)holder.p)->currentProcess;  // src: GUESS (low) field at +0xF8 of the held ref
+            AIProcess* f8Value = (AIProcess*)((Actor*)holder.p)->currentProcess;  // src: GUESS (low) field at +0xF8 of the held ref
             if (f8Value) {
                 // Target's refcount low bits gate the handle path; otherwise use the global handle.
                 if (!targetActor || (targetActor->_refCount & 0x3ff) != 0) {
                     BSPointerHandleManager_GetHandle(&refHandle, targetActor);
-                    result = AIProcess_SetCommandingActor((AIProcess*)(((Struct_1405e4540_p*)holder.p)->currentProcess), (int*)&refHandle, holder.p, this);
+                    result = AIProcess_SetCommandingActor((AIProcess*)(((Actor*)holder.p)->currentProcess), (int*)&refHandle, holder.p, this);
                 } else {
                     refHandle = BSUntypedPointerHandle_16_10_hNull;
                     result = AIProcess_SetCommandingActor(f8Value, (int*)&refHandle, holder.p, this);

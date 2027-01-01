@@ -2,17 +2,9 @@
 // sub_1409c1ba0: swap refcounted ptr at a1+8 to global+0x210 entry, read 4-byte value via stream vfunc +0x20, store (optionally byteswapped) into a1.
 #include "polymorphic_object.h"
 #include "types/SkyrimVM.h"
+#include "types/BSScript__IVirtualMachine.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1409c1ba0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c1ba0_newPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c1ba0_newPtr) == 0xC, "Struct_1409c1ba0_newPtr layout");
-}
 
 namespace {
 // Struct_1409c1ba0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -47,10 +39,10 @@ extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" char sub_1409c1ba0(Struct_1409c1ba0_out* out /* src: GUESS (medium) */, Struct_1409c1ba0_stream* stream /* src: GUESS (medium) */) {
     Struct_1409c1ba0_oldPtr* oldPtr = (Struct_1409c1ba0_oldPtr*)out->virtualMachine;  // ref currently held at out+8 (src: GUESS (low))
-    Struct_1409c1ba0_newPtr* newPtr = (Struct_1409c1ba0_newPtr*)GameVM_pInstance->impl;  // global+0x210 entry (src: GUESS (low))
+    BSScript__IVirtualMachine* newPtr = GameVM_pInstance->impl;  // global+0x210 entry (src: GUESS (low))
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&newPtr->refCount);
+            _InterlockedIncrement((volatile long*)&newPtr->_refCount);
         out->virtualMachine = newPtr;
         // Release the old reference; last holder destroys it.
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1)

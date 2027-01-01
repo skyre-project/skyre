@@ -2,6 +2,7 @@
 // sub_14034e800: script actor-value modify check (parse arg, dyn-cast to Actor, call vfunc or warn)
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
+#include "types/ActorValueInfo.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
 #include "types/SCRIPT_PARAMETER.h"
@@ -23,16 +24,6 @@ static_assert(sizeof(Struct_14034e800_actor) == 0xC0, "Struct_14034e800_actor la
 // Opaque_14034e800_actor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14034e800_actor;
 
-namespace {
-// Struct_14034e800_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14034e800_rec {
-    unsigned char _pad_0[0x60];
-    unsigned int flags;  // 60  src: GUESS (low) (field of ActorValueInfo)
-    unsigned char _pad_64[0x4];
-};
-static_assert(sizeof(Struct_14034e800_rec) == 0x68, "Struct_14034e800_rec layout");
-}
-
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, char* script, long long ctx, ...);  // 140344ca0
 extern "C" unsigned long long ActorValueList_GetActorValueEditorName(void* a);  // 1404430e0
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
@@ -52,7 +43,7 @@ extern "C" bool sub_14034e800(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     if (result) {
         Opaque_14034e800_actor* actor = (Opaque_14034e800_actor*)RTDynamicCast_a97da(apRefObject, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (medium) dyn-cast to Actor
         if (actor) {
-            Struct_14034e800_rec* rec = (Struct_14034e800_rec*)*(char**)((char*)g_ActorValueList_ctor_pTable + (long long)avInfo[0] * 8 + 8);  // src: GUESS (low)
+            ActorValueInfo* rec = (ActorValueInfo*)*(char**)((char*)g_ActorValueList_ctor_pTable + (long long)avInfo[0] * 8 + 8);  // src: GUESS (low)
             // skip the call when the actor value record has flag bit 14 set
             if (!((unsigned char)(rec->flags >> 14) & 1)) {
                 char* obj = (char*)((Struct_14034e800_actor*)actor)->actorValueOwner;  // src: GUESS (medium)

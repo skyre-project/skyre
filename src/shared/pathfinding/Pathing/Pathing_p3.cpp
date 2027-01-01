@@ -713,15 +713,6 @@ extern "C" bool BSPathing_ComputeApproximatePathingDistance(Pathing* self, float
 struct BSPathing;
 struct MemoryManager;
 namespace {
-// Struct_1404d6b80_self: the part of an object this function uses; src: SHAPE (a view, used as Pathing by the code it comes from or goes to, field names from there)
-struct Struct_1404d6b80_self {
-    unsigned char _pad_0[0x18];
-    unsigned char __vftable_BSPathingCellManager_[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* __vftable_BSTEventSink_;                        // 20
-    unsigned char __vftable_BSTSingletonSDM_[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-}
-namespace {
 // Struct_1404d6b80_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d6b80_table {
     unsigned char _pad_0[0x10];
@@ -1572,15 +1563,15 @@ BSPathing* Pathing::Construct() {
     void** slot;  // src: GUESS (medium) (walks the table, 0x18-byte stride)
     char* subobj;  // src: GUESS (medium) (self + 0x18 base)
 
-    qword_1431DF208 = (((Struct_1404d6b80_self*)self)->__vftable_BSTSingletonSDM_) ? self : 0;
+    qword_1431DF208 = (((unsigned char*)&self->__vftable_BSTSingletonSDM_)) ? self : 0;
     BSPathing_ctor(self);
-    subobj = (char*)((Struct_1404d6b80_self*)self)->__vftable_BSPathingCellManager_;
-    qword_1431ECCB8 = (&((Struct_1404d6b80_self*)self)->__vftable_BSTEventSink_) ? subobj : 0;
+    subobj = (char*)&self->__vftable_BSPathingCellManager_;
+    qword_1431ECCB8 = (&self->__vftable_BSTEventSink_) ? subobj : 0;
     *(void**)subobj = BSPathingCellManager_vftable;
     MovementManager_ctor_fd4f0(&self->vectorAdd);
     *(void**)self = Pathing_vftable;
     *(void**)subobj = Pathing_vftable_BSPathingCellManager;
-    ((Struct_1404d6b80_self*)self)->__vftable_BSTEventSink_ = Pathing_vftable_BSTSingletonExplicit;
+    self->__vftable_BSTEventSink_ = Pathing_vftable_BSTSingletonExplicit;
     *(void**)&self->cellCacheLock.owningThread = 0;
 
     // Round the table size up to a power of two, capped at 0x20.

@@ -66,14 +66,6 @@ struct RefGuard {
 }
 struct Actor;
 namespace {
-// Struct_140462340_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140462340_vtbl {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140462340_vtbl) == 0x100, "Struct_140462340_vtbl layout");
-}
-namespace {
 // Struct_140462340_childC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140462340_childC {
     unsigned char _pad_0[0x20];
@@ -222,7 +214,7 @@ void BGSProcedureDialogueExecState::ProcessLow(BGSProcessContext* ctx /* src: GU
     SKD_FN(140462340);
     BGSProcedureDialogueExecState* self /* src: GUESS (medium) */ = (BGSProcedureDialogueExecState*)this;
     BGSProcessParams* obj = ctx->params;  // src: GUESS (low)
-    Struct_140462340_vtbl* vtbl = (Struct_140462340_vtbl*)obj->processingActor;  // src: GUESS (medium) vtable pointer
+    Actor* vtbl = obj->processingActor;  // src: GUESS (medium) vtable pointer
     if (vtbl->currentProcess) {
         char* rawC = 0;  // src: GUESS (medium) out-param of GetSmartPointer for +0xC handle
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->initiatingActorHandle, &rawC);

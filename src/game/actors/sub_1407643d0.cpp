@@ -1,6 +1,7 @@
 // name: BuildTargetLockList  // src: GUESS (confidence: medium) (fills the list of actors around the player within fTargetLockXYRange, sorted by distance, that CycleTargetActorHandle steps through)
 // sub_1407643d0: collects and filters target lock actor handles around the player/current target
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -18,14 +19,6 @@ struct Struct_1407643d0_p {
 static_assert(sizeof(Struct_1407643d0_p) == 0x60, "Struct_1407643d0_p layout");
 }
 
-namespace {
-// Struct_1407643d0_tPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407643d0_tPtr {
-    unsigned char _pad_0[0x104];
-    unsigned int currentCombatTarget;  // 104  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407643d0_tPtr) == 0x108, "Struct_1407643d0_tPtr layout");
-}
 struct ProcessLists;
 
 namespace {
@@ -161,7 +154,7 @@ extern "C" void sub_1407643d0() {
     unsigned int targetHandle = handle;  // src: GUESS (low) handle of the target actor
 
     bool hasTarget = Actor_GetMount(g_pPlayer, &targetActor.p);  // src: GUESS (medium) target lookup result
-    Struct_1407643d0_tPtr* tPtr = (Struct_1407643d0_tPtr*)targetActor.p;  // src: GUESS (medium) resolved target actor
+    Actor* tPtr = (Actor*)targetActor.p;  // src: GUESS (medium) resolved target actor
     if (hasTarget) {
         handle = tPtr->currentCombatTarget;
         targetHandle = handle;

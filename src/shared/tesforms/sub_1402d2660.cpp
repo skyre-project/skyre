@@ -10,15 +10,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1402d2660_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402d2660_p {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1402d2660_p) == 0x14, "Struct_1402d2660_p layout");
-}
-
-namespace {
 // Struct_1402d2660_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d2660_list {
     unsigned char _pad_0[0x8];
@@ -173,7 +164,7 @@ extern "C" int sub_1402d2660(Struct_1402d2660_ctx* ctx /* src: GUESS (low) */, S
             } else {
                 ref->InitItemImpl();
                 if (!pSaveLoadGame->LoadForm((TESForm*)held.p, (BGSLoadFormBuffer*)ctx->loadBuffer)) {
-                    ((Struct_1402d2660_p*)held.p)->formFlags &= ~0x200000u;
+                    ((TESObjectREFR*)held.p)->formFlags &= ~0x200000u;
                 }
             }
         }

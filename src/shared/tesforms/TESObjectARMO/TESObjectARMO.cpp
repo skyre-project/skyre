@@ -2,6 +2,7 @@
 // Layout: types/TESObjectARMO.h
 #include "default_objects.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/TESRaceForm.h"
 #include "types/BGSEquipType.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/TESObjectARMO.h"
@@ -27,15 +28,6 @@ namespace {
 struct Struct_14027e780_data_el {
     void* armorAddon;  // 00  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_14027d710_e29b_blk_templateArmor: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14027d710_e29b_blk_templateArmor {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40
-};
-static_assert(sizeof(Struct_14027d710_e29b_blk_templateArmor) == 0x48, "Struct_14027d710_e29b_blk_templateArmor layout");
 }
 
 // Opaque_14027e780_lVar3: an object the code only passes on; src: SHAPE (class not known)
@@ -213,7 +205,7 @@ extern "C" void TESDescription_CopyComponent(void* a, void* b);  // 1401e1260
 extern "C" void BSTArrayBase_MoveItems(void* cnt, void* arr, unsigned long long idx, unsigned int n, unsigned int m, unsigned int esz);  // 140ce0980
 namespace {
 inline char* e29b_blk(TESObjectARMO* p1) {
-    char* r = (char*)((Struct_14027d710_e29b_blk_templateArmor*)p1->templateArmor)->unk40;
+    char* r = (char*)&static_cast<TESRaceForm&>(*(p1->templateArmor));
     if (p1->templateArmor == nullptr) {
         r = nullptr;
     }

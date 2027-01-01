@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct IAnimationSetCallbackFunctor;
 struct AIPerkData;
 struct ActiveEffect;
 struct AnimResponse;
@@ -65,7 +66,7 @@ struct MiddleHighProcessData {
     clib::BSTArray<void*> subGraphHandles;    // 1B8  BSTArray<void*>  // src: FO4_PDB (confidence: medium) MiddleHighProcessData::SubGraphHandleA (array of 0x20 byte sets; weapon change code uses entries two and three in both)
     clib::BSTArray<void*> subGraphIdleManagerRootA; // 1D0  BSTArray<void*>  // src: FO4_PDB +0x1D0 (old: unk1D0)
     clib::BSSpinLock lock;                    // 1E8  mutable BSSpinLock  // src: GUESS (confidence: high) +0x1E8 (old: unk1E8)
-    void* weaponAnimationCallback;            // 1F0  // src: GUESS (confidence: medium) (ref-counted callback made when requesting weapon-change animations, then released)
+    IAnimationSetCallbackFunctor* weaponAnimationCallback;  // 1F0  // src: GUESS (confidence: medium) (ref-counted callback made when requesting weapon-change animations, then released)  // type src: EXE (the code stores or reads this class here)
     uint16_t requestedLeftHandEquipType;      // 1F8  std::uint16_t  // src: GUESS (confidence: medium) (left hand equip type ID of the weapon animations requested, 0xFFFF none)
     uint16_t requestedRightHandEquipType;     // 1FA  std::uint16_t  // src: GUESS (confidence: medium) (right hand equip type ID of the weapon animations requested, 0xFFFF none)
     uint32_t weaponChangeClearTime;           // 1FC  std::uint32_t  // src: EXE +0x1FC (old: unk1FC)

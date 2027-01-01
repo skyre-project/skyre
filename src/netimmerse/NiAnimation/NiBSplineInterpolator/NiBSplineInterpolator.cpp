@@ -1,6 +1,7 @@
 // NiBSplineInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineInterpolator.h
 #include "types/Struct_140194c20.h"
+#include "types/NiBSplineBasisData.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiRefObject.h"
@@ -14,25 +15,6 @@
 #include "types/NiCloningProcess.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140f97740_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f97740_this {
-    unsigned char _pad_0[0x20];
-    char* splineData;                        // 20  src: GUESS (low)
-    char* basisData;                        // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f97740_this) == 0x30, "Struct_140f97740_this layout");
-}
-
-namespace {
-// Struct_140f97510_oldPtr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f97510_oldPtr2 {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f97510_oldPtr2) == 0xC, "Struct_140f97510_oldPtr2 layout");
-}
 extern "C" void NiInterpolator_LoadBinary();  // 140f6cbb0
 extern "C" NiObject* NiStream_ResolveLinkID(NiStream*);  // 140ee5310
 extern "C" void NiInterpolator_RegisterStreamables();  // 140f6cbd0
@@ -62,27 +44,7 @@ struct RefObj {
     volatile long rc;
 };
 }
-namespace {
-// Struct_140f97a40_self: a record only this function uses, as far as it is known; src: SHAPE (used as NiBSplineInterpolator by the code it comes from or goes to, field names from there)
-struct Struct_140f97a40_self {
-    unsigned char _pad_0[0x18];
-    unsigned int startTime;                 // 18
-    float endTime;                        // 1C
-};
-static_assert(sizeof(Struct_140f97a40_self) == 0x20, "Struct_140f97a40_self layout");
-}
 struct NiInterpolator;
-namespace {
-// Struct_140f97450_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f97450_src {
-    unsigned char _pad_0[0x18];
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-};
-static_assert(sizeof(Struct_140f97450_src) == 0x30, "Struct_140f97450_src layout");
-}
 extern "C" long long NiInterpolator_CopyMembers(NiInterpolator*, NiInterpolator*, void*);  // 140f6cba0
 
 // sub_140f97510  name: NiBSplineInterpolator::LoadBinary  // src: FO4_PDB (NiBSplineInterpolator::LoadBinary, vttail_end sim 0.73)
@@ -105,13 +67,13 @@ void NiBSplineInterpolator::LoadBinary(NiStream* stream /* src: GUESS (medium) *
     }
 
     NiObject* newPtr2 = NiStream_ResolveLinkID(stream);  // src: GUESS (medium) (refcounted object from stream)
-    volatile Struct_140f97510_oldPtr2* oldPtr2 = (Struct_140f97510_oldPtr2*)this->basisData;  // src: GUESS (medium) (previous refcounted pointer)
+    volatile NiBSplineBasisData* oldPtr2 = this->basisData;  // src: GUESS (medium) (previous refcounted pointer)
     if ((char*)oldPtr2 != (char*)newPtr2) {
         if (newPtr2)
             _InterlockedIncrement((volatile long*)&newPtr2->_refCount);
-        this->basisData = newPtr2;
+        this->basisData = (NiBSplineBasisData*)newPtr2;
         if (oldPtr2) {
-            if (_InterlockedExchangeAdd((volatile long*)&oldPtr2->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldPtr2->_refCount, -1) == 1)
                 return (void)(((long long (*)(void*))(*(const NiRefObject_vtbl**)oldPtr2)->DeleteThis)((void*)oldPtr2));
         }
     }
@@ -145,7 +107,7 @@ void NiBSplineInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */
     void** vt = *(void***)kStream;  // src: GUESS (low)
     ((long long (*)(void*, void*))vt[0x60 / sizeof(void*)])(kStream, this->splineData);
     vt = *(void***)kStream;
-    return (void)(((long long (*)(void*, void*))vt[0x60 / sizeof(void*)])(kStream, this->basisData));
+    return (void)(((long long (*)(void*, void*))vt[0x60 / sizeof(void*)])(kStream, (void *)this->basisData));
 }
 
 // sub_140f97740  name: NiBSplineInterpolator::IsEqual  // src: FO4_PDB (NiBSplineInterpolator::IsEqual, obj order: same position between paired neighbours, sim 0.79)
@@ -161,7 +123,7 @@ bool NiBSplineInterpolator::IsEqual(NiObject* pkOther /* name src: FO4_PDB */) {
     {
         // child objects at +0x20; vfunc slot 0x1C (+0xE0) is the recursive compare
         char* selfChild20 = (char*)this->splineData;  // src: GUESS (low)
-        char* otherChild20 = ((Struct_140f97740_this*)other)->splineData;  // src: GUESS (low)
+        char* otherChild20 = (char *)other->splineData;  // src: GUESS (low)
         if (selfChild20) {
             if (otherChild20 && (*(char (**)(char*, void*))(*(char**)selfChild20 + 0xE0))(selfChild20, otherChild20))
                 goto label10;
@@ -174,8 +136,8 @@ label10: {
     // second child at +0x28; result is not used, the call is made for its side effects
     char* selfChild28 = (char*)this->basisData;  // src: GUESS (low)
     if (selfChild28) {
-        if (((Struct_140f97740_this*)other)->basisData)
-            (*(void (**)(char*, void*))(*(char**)selfChild28 + 0xE0))(selfChild28, ((Struct_140f97740_this*)other)->basisData);
+        if (other->basisData)
+            (*(void (**)(char*, void*))(*(char**)selfChild28 + 0xE0))(selfChild28, (char *)other->basisData);
     }
 }
     return 0;
@@ -233,7 +195,7 @@ NiBSplineInterpolator* NiBSplineInterpolator::Construct_140f97aa0(NiObject* targ
     // AddRef both held objects (refcount at +8)
     if (target)
         _InterlockedIncrement((volatile long*)&target->_refCount);
-    this->basisData = source;
+    this->basisData = (NiBSplineBasisData*)source;
     if (source)
         _InterlockedIncrement((volatile long*)&source->_refCount);
     return this;
@@ -263,14 +225,14 @@ NiBSplineInterpolator* NiBSplineInterpolator::DeletingDtor(unsigned int deleteFl
 // Reads or zeroes a pair of float bounds at +0x18/+0x1c when both out-params hold [FLT_MAX, -FLT_MAX].
 void NiBSplineInterpolator::GetActiveTimeRange_140f97a40(float* outMin, float* outMax) {
     SKD_FN(140f97a40);
-    const Struct_140f97a40_self* self = (const Struct_140f97a40_self*)this;
+    const NiBSplineInterpolator* self = this;
     uint32_t posMaxBits = 0x7F7FFFFFu;
     uint32_t negMaxBits = 0xFF7FFFFFu;
     if (*(const float*)&posMaxBits == *outMin && *(const float*)&negMaxBits == *outMax) {
         *outMin = 0.0f;
         *outMax = 0.0f;
     } else {
-        *(uint32_t*)outMin = self->startTime;
+        *(uint32_t*)outMin = (*(unsigned int*)&self->startTime);
         *outMax = self->endTime;
     }
 }
@@ -278,33 +240,33 @@ void NiBSplineInterpolator::GetActiveTimeRange_140f97a40(float* outMin, float* o
 // sub_140f97450  name: NiBSplineInterpolator::CopyMembers  // src: FO4_PDB (NiBSplineInterpolator::CopyMembers, name bridge: our GUESS name, sim 0.93, call graph consistent)
 void* NiBSplineInterpolator::CopyMembers(void* pkDest__p, NiCloningProcess* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f97450);
-    Struct_140f97450_src* src /* src: GUESS (medium) */ = (Struct_140f97450_src*)this;
-    Struct_140f97450_src* pkDest /* name src: FO4_PDB */ = (Struct_140f97450_src*)pkDest__p;
+    NiBSplineInterpolator* src /* src: GUESS (medium) */ = this;
+    NiBSplineInterpolator* pkDest /* name src: FO4_PDB */ = (NiBSplineInterpolator*)pkDest__p;
     NiInterpolator_CopyMembers((NiInterpolator*)src, (NiInterpolator*)pkDest, kCloning);
-    pkDest->unk1C = src->unk1C;
-    pkDest->unk18 = src->unk18;
-    volatile long* oldPtr = (volatile long*)pkDest->unk20;  // src: GUESS (medium)
-    NiObject* newPtr = (NiObject*)src->unk20;  // src: GUESS (medium)
+    pkDest->endTime = src->endTime;
+    pkDest->startTime = src->startTime;
+    volatile long* oldPtr = (volatile long*)pkDest->splineData;  // src: GUESS (medium)
+    NiObject* newPtr = (NiObject*)src->splineData;  // src: GUESS (medium)
     if (oldPtr != (volatile long*)newPtr) {
         // Take a reference on the new object before releasing the old one.
         if (newPtr)
             _InterlockedIncrement((volatile long*)&newPtr->_refCount);
-        pkDest->unk20 = newPtr;
+        pkDest->splineData = newPtr;
         if (oldPtr) {
             // Refcount hit zero: call the object's release slot.
             if (_InterlockedExchangeAdd(oldPtr + 2, -1) == 1)
                 newPtr = (NiObject*)((void* (*)(volatile long*))(*(const NiRefObject_vtbl**)oldPtr)->DeleteThis)(oldPtr);
         }
     }
-    NiObject* srcPtr2 = (NiObject*)src->unk28;  // src: GUESS (medium)
+    NiObject* srcPtr2 = (NiObject*)src->basisData;  // src: GUESS (medium)
     if (srcPtr2) {
         newPtr = srcPtr2->CreateSharedClone((clib::BSTScatterTable*)kCloning);  // src: GUESS (low)
-        volatile long* oldPtr2 = (volatile long*)pkDest->unk28;  // src: GUESS (medium)
+        volatile long* oldPtr2 = (volatile long*)pkDest->basisData;  // src: GUESS (medium)
         if (oldPtr2 != (volatile long*)newPtr) {
             // Same acquire-then-release swap as the +0x20 field.
             if (newPtr)
                 _InterlockedIncrement((volatile long*)&newPtr->_refCount);
-            pkDest->unk28 = newPtr;
+            pkDest->basisData = (NiBSplineBasisData*)newPtr;
             if (oldPtr2) {
                 if (_InterlockedExchangeAdd(oldPtr2 + 2, -1) == 1)
                     return ((void* (*)(volatile long*))(*(const NiRefObject_vtbl**)oldPtr2)->DeleteThis)(oldPtr2);

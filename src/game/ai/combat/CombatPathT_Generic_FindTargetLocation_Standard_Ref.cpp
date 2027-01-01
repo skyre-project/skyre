@@ -39,15 +39,6 @@ static_assert(sizeof(Struct_14085eb50_shared) == 0xC, "Struct_14085eb50_shared l
 }
 
 namespace {
-// Struct_14085e9a0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14085e9a0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085e9a0_obj) == 0x10, "Struct_14085e9a0_obj layout");
-}
-
-namespace {
 // Struct_14085eb50_srcReq_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085eb50_srcReq_2 {
     unsigned char _pad_0[0x148];
@@ -205,7 +196,7 @@ long long CombatPathT_Generic_FindTargetLocation_Standard_Ref::LoadGame_14085e6f
         char* oldRef = (char*)this->request;  // src: GUESS (medium)
         if (newRef != oldRef) {
             if (newRef) _InterlockedIncrement((volatile long*)(newRef + 8));
-            this->request = newRef;
+            this->request = (CombatPathingRequest*)newRef;
             if (oldRef && _InterlockedExchangeAdd((volatile long*)(oldRef + 8), -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
@@ -296,10 +287,10 @@ unsigned int CombatPathT_Generic_FindTargetLocation_Standard_Ref::TryResolveDest
     SKD_FN(14085e9a0);
     RefGuard g;  // src: GUESS (low) scope guard releasing the out-ref on return
     g.p = nullptr;
-    Struct_14085e9a0_obj* obj = (Struct_14085e9a0_obj*)this->request;  // src: GUESS (medium) ref-counted object at +0x38
+    CombatPathingRequest* obj = this->request;  // src: GUESS (medium) ref-counted object at +0x38
     void* outRef = obj;  // src: GUESS (medium) out-ref passed to the lookup
     if (obj)
-        _InterlockedIncrement((volatile long*)obj->refCount);
+        _InterlockedIncrement((volatile long*)&obj->_refCount);
     bool found = CombatPathManager_QueueRequest(CombatPathManager_pInstance, this, &outRef);  // src: GUESS (medium) lookup result
     g.p = outRef;
     return (unsigned int)(bool)(found);
@@ -333,7 +324,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdatePathingRequest_
         return this->request;
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!oldRequest)
         return request;  // ((char*)this): GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)&((PathingRequest*)oldRequest)->_refCount, -1) == 1)
@@ -387,7 +378,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::CloneRequest_14085eb5
         return this->request;
     if (clone)
         _InterlockedIncrement((volatile long*)&clone->refCount);
-    this->request = clone;
+    this->request = (CombatPathingRequest*)clone;
     if (!oldReq)
         return clone;  // src: GUESS (low)
     // Release the old request; the last reference calls its vtable destructor.

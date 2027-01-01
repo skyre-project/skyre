@@ -19,15 +19,6 @@ struct Struct_140527480_x_el {
 };
 }
 
-namespace {
-// Struct_1405272e0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405272e0_cur {
-    unsigned char _pad_0[0x28];
-    char* next;  // 28  src: GUESS (low) (field of BGSWaterCollisionManager__BGSWaterUpdateI)
-};
-static_assert(sizeof(Struct_1405272e0_cur) == 0x30, "Struct_1405272e0_cur layout");
-}
-
 // Opaque_140527480_arrRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140527480_arrRef;
 
@@ -140,14 +131,14 @@ BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater
     updateI->currentActions = 0;
     // Global intrusive list of update subobjects; check whether updateI is already linked.
     char* head = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;  // src: GUESS (medium)
-    Struct_1405272e0_cur* cur = (Struct_1405272e0_cur*)head;  // src: GUESS (medium)
+    BGSWaterCollisionManager__BGSWaterUpdateI* cur = (BGSWaterCollisionManager__BGSWaterUpdateI*)head;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (medium)
     if (head) {
         while (!found) {
             if ((char*)cur == (char*)updateI)
                 found = true;
             else
-                cur = (Struct_1405272e0_cur*)cur->next;
+                cur = (BGSWaterCollisionManager__BGSWaterUpdateI*)cur->next;
             if (!cur) {
                 if (found)
                     goto done;

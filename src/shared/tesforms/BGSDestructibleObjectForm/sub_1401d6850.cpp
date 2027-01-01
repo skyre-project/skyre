@@ -3,29 +3,11 @@
 #include "array_element.h"
 #include "polymorphic_object.h"
 #include "types/DestructibleObjectData.h"
+#include "types/QueuedFile.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1401d6850_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d6850_refCounted {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1401d6850_refCounted) == 0x10, "Struct_1401d6850_refCounted layout");
-}
-
-namespace {
-// Struct_1401d6850_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401d6850_self {
-    unsigned char _pad_0[0x18];
-    void* preloadedReplacementModels;  // 18  src: GUESS (low) (field of DestructibleObjectData)
-};
-static_assert(sizeof(Struct_1401d6850_self) == 0x20, "Struct_1401d6850_self layout");
-}
 
 // Opaque_1401d2af0_ptrArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d2af0_ptrArray;
@@ -59,7 +41,7 @@ extern "C" char* sub_1401d6850(DestructibleObjectData* self /* src: GUESS (mediu
     Opaque_1401d2af0_ptrArray* items = (Opaque_1401d2af0_ptrArray*)self->stagesArray;  // src: GUESS (medium)
     FreeGameBlock(items);
     // Refcounted member: decrement at +8 and destroy when the count drops to zero.
-    Struct_1401d6850_refCounted* refCounted = (Struct_1401d6850_refCounted*)(((Struct_1401d6850_self*)self)->preloadedReplacementModels);  // src: GUESS (medium)
+    QueuedFile* refCounted = self->preloadedReplacementModels;  // src: GUESS (medium)
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     if (flags & 1)

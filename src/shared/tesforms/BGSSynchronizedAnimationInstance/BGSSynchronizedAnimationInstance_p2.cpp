@@ -23,35 +23,6 @@ struct TESObjectREFR;
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14054cfb0_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14054cfb0_obj_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14054cfb0_obj_2) == 0x30, "Struct_14054cfb0_obj_2 layout");
-}
-
-namespace {
-// Struct_14054cfb0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14054cfb0_obj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x5];
-    char* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14054cfb0_obj) == 0x28, "Struct_14054cfb0_obj layout");
-}
-
-namespace {
-// Struct_14054cfb0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14054cfb0_target {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14054cfb0_target) == 0x208, "Struct_14054cfb0_target layout");
-}
-
-namespace {
 // Struct_14054d0f0_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054d0f0_v7 {
     unsigned char _pad_0[0x1A];
@@ -582,16 +553,16 @@ void** BGSSynchronizedAnimationInstance::Destruct() {
             arr = (char*)this->characterHandles;
         char* handle = 0;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(arr + 4 * i), (TESObjectREFR**)&handle);
-        Struct_14054cfb0_obj* obj = (Struct_14054cfb0_obj*)handle;  // src: GUESS (medium)
+        TESObjectREFR* obj = (TESObjectREFR*)handle;  // src: GUESS (medium)
         if (obj) {
-            Struct_14054cfb0_target* target = 0;  // src: GUESS (low)
+            Actor* target = 0;  // src: GUESS (low)
             if (obj->formType == 0x3E)
-                target = (Struct_14054cfb0_target*)obj;
+                target = (Actor*)obj;
             if (target)
                 target->boolFlags &= 0xff7fffffu;
         }
-        if (obj && ((_InterlockedExchangeAdd((volatile long*)((Struct_14054cfb0_obj_2*)obj)->refCount, -1) - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
+        if (obj && ((_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1) & 0x3FF) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis();
     }
     char* entries78 = (char*)&this->characterHandles;  // src: GUESS (low)
     if (this->characterHandlesCapacity >= 0)
@@ -881,7 +852,7 @@ void BGSSynchronizedAnimationInstance::SaveGame(BGSSaveGameBuffer* stream /* src
 void* BGSSynchronizedAnimationInstance::Reset() {
     SKD_FN(14054e060);
     unsigned i = 0;  // src: GUESS (medium) loop index over the count field
-    for (i = 0; i < (unsigned)this->currentNumCharactersInScene; ++i)
+    for (i = 0; i < this->currentNumCharactersInScene; ++i)
         this->vf7();
     void** slotPtr = &this->characterHandles;  // src: GUESS (medium) address of the 0x80 pointer field
     if (this->characterHandlesCapacity >= 0)

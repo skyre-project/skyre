@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSResource__Location.h"
 
+struct BSResource__CacheDrive__Impl;
 struct BSResource__CacheDrive;
 
 struct BSResource__CacheDrive_vtbl {
@@ -44,7 +45,7 @@ struct BSResource__CacheDrive : public BSResource__Location {
 
     // flat union member was: const BSResource__CacheDrive_vtbl* vtbl;      // classhdr: vtable access
 
-    void* impl;                               // 10  // src: FO4_PDB +0x10 (old: unk10)
+    BSResource__CacheDrive__Impl* impl;       // 10  // src: FO4_PDB +0x10 (old: unk10)  // type src: FO4_PDB
     int32_t minimumAsyncPacketSize;           // 18  std::int32_t  // src: FO4_PDB +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
     void* partitions;                         // 20  // src: FO4_PDB +0x20 (old: unk20)

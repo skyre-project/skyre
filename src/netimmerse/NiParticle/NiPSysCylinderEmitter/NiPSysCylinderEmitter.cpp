@@ -16,13 +16,6 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 
-namespace {
-// Struct_140f9f2c0_clone: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140f9f2c0_clone {
-    unsigned char _pad_0[0x7C];
-    unsigned int emitterHeight;  // 7C  src: GUESS (low) (field of NiPSysCylinderEmitter)
-};
-}
 extern "C" void* vtbl_141a5ff68[];
 extern "C" void NiPSysVolumeEmitter_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 140fc0300
 extern "C" NiPSysVolumeEmitter* NiPSysVolumeEmitter_ctor_c05f0(void* self);  // 140fc05f0
@@ -65,7 +58,7 @@ NiObject* NiPSysCylinderEmitter::CreateClone(void* cloningProcess /* src: GUESS 
     NiPSysCylinderEmitter_140f9f2c0* clone = new NiPSysCylinderEmitter_140f9f2c0();  // src: GUESS (medium)
     NiPSysVolumeEmitter_CopyMembers(reinterpret_cast<__int64>((char*)this), reinterpret_cast<__int64>(clone), reinterpret_cast<__int64>(cloningProcess));
     *(uint32_t*)&clone->radiusAndHeight = *reinterpret_cast<uint32_t*>((char*)&this->emitterRadius);
-    ((Struct_140f9f2c0_clone*)clone)->emitterHeight = *reinterpret_cast<uint32_t*>((char*)&this->emitterHeight);
+    (*(unsigned int*)&((NiPSysCylinderEmitter*)clone)->emitterHeight) = *reinterpret_cast<uint32_t*>((char*)&this->emitterHeight);
     return (NiObject*)(clone);
 }
 

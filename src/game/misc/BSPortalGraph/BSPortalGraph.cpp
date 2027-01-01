@@ -180,16 +180,6 @@ struct Struct_140fda600_ref {
 };
 static_assert(sizeof(Struct_140fda600_ref) == 0xF8, "Struct_140fda600_ref layout");
 }
-namespace {
-// Struct_140fda600_arrayHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fda600_arrayHolder {
-    void* children;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140fda600_arrayHolder) == 0x18, "Struct_140fda600_arrayHolder layout");
-}
 // 140ce0ed0
 namespace {
 struct ArrGuard {
@@ -796,10 +786,10 @@ void BSPortalGraph::RemoveAllAlwaysRenderChildren() {
                 ref->DeleteThis();
         }
     }
-    Struct_140fda600_arrayHolder* arrayHolder = (Struct_140fda600_arrayHolder*)&this->alwaysRenderChildren;  // src: GUESS (medium)
-    char** cur = (char**)arrayHolder->children;  // src: GUESS (medium)
+    clib::BSTArray<NiAVObject *>* arrayHolder = &this->alwaysRenderChildren;  // src: GUESS (medium)
+    char** cur = (char**)arrayHolder->data;  // src: GUESS (medium)
     if (cur) {
-        unsigned remaining = arrayHolder->count;  // src: GUESS (medium)
+        unsigned remaining = arrayHolder->size;  // src: GUESS (medium)
         if (remaining) {
             do {
                 NiRefObject* elem = (NiRefObject*)*cur;  // src: GUESS (medium)
@@ -811,7 +801,7 @@ void BSPortalGraph::RemoveAllAlwaysRenderChildren() {
             } while (--remaining);
         }
         ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(arrayHolder);
-        arrayHolder->count = 0;
+        arrayHolder->size = 0;
     }
 }
 

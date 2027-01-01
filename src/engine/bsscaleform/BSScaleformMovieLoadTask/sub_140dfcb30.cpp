@@ -34,22 +34,6 @@ static_assert(sizeof(Struct_140dfcb30_tb_2) == 0x10, "Struct_140dfcb30_tb_2 layo
 }
 
 namespace {
-// Struct_140dfcb30_found: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dfcb30_found {
-    unsigned char _pad_0[0x8];
-    void* pTabStops;                        // 08  src: GUESS (low) (field of GFxTextParagraphFormat)
-    unsigned short BlockIndent;               // 10  src: GUESS (low) (field of GFxTextParagraphFormat)
-    unsigned short Indent;               // 12  src: GUESS (low) (field of GFxTextParagraphFormat)
-    unsigned short Leading;               // 14  src: GUESS (low) (field of GFxTextParagraphFormat)
-    unsigned short LeftMargin;               // 16  src: GUESS (low) (field of GFxTextParagraphFormat)
-    unsigned short RightMargin;               // 18  src: GUESS (low) (field of GFxTextParagraphFormat)
-    unsigned short PresentMask;               // 1A  src: GUESS (low) (field of GFxTextParagraphFormat)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140dfcb30_found) == 0x20, "Struct_140dfcb30_found layout");
-}
-
-namespace {
 struct Struct_140dfcb30_tb;
 }
 
@@ -127,8 +111,8 @@ extern "C" char sub_140dfcb30(Struct_140dfcb30_table* table /* src: GUESS (mediu
         if (e->homeIndex == bucket) {
             found = (RC*)*valueRef;
             unsigned short* cand = (unsigned short*)e->paragraphFormat;  // src: GUESS (medium)
-            if (((GFxTextParagraphFormat*)cand)->PresentMask == ((Struct_140dfcb30_found*)found)->PresentMask && cand[8] == ((Struct_140dfcb30_found*)found)->BlockIndent && cand[9] == ((Struct_140dfcb30_found*)found)->Indent && ((GFxTextParagraphFormat*)cand)->Leading == ((Struct_140dfcb30_found*)found)->Leading && ((GFxTextParagraphFormat*)cand)->LeftMargin == ((Struct_140dfcb30_found*)found)->LeftMargin && ((GFxTextParagraphFormat*)cand)->RightMargin == ((Struct_140dfcb30_found*)found)->RightMargin) {
-                matched = GFxTextParagraphFormat_TabStopsEqual((GFxTextParagraphFormat*)cand, ((Struct_140dfcb30_found*)found)->pTabStops);  // src: GUESS (low)
+            if (((GFxTextParagraphFormat*)cand)->PresentMask == ((GFxTextParagraphFormat*)found)->PresentMask && cand[8] == ((GFxTextParagraphFormat*)found)->BlockIndent && cand[9] == ((GFxTextParagraphFormat*)found)->Indent && ((GFxTextParagraphFormat*)cand)->Leading == ((GFxTextParagraphFormat*)found)->Leading && ((GFxTextParagraphFormat*)cand)->LeftMargin == ((GFxTextParagraphFormat*)found)->LeftMargin && ((GFxTextParagraphFormat*)cand)->RightMargin == ((GFxTextParagraphFormat*)found)->RightMargin) {
+                matched = GFxTextParagraphFormat_TabStopsEqual((GFxTextParagraphFormat*)cand, ((GFxTextParagraphFormat*)found)->pTabStops);  // src: GUESS (low)
                 if (matched) break;
             }
         }

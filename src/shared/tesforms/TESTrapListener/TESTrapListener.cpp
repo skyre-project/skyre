@@ -88,16 +88,6 @@ static_assert(sizeof(Struct_140407fc0_entry) == 0x60, "Struct_140407fc0_entry la
 struct Opaque_140408120_ctx;
 
 namespace {
-// Struct_140408940_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140408940_node {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    void* nextNode;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140408940_node) == 0x18, "Struct_140408940_node layout");
-}
-
-namespace {
 // Struct_140407fc0_subList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140407fc0_subList {
     void* storage;                        // 00  src: GUESS (medium)
@@ -211,15 +201,6 @@ extern "C" void BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(void*);  /
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141867e40[];
 extern "C" void ZoneEntry_ctor(void* self, int* p, void* collidableObj);  // 1403f6cd0
-namespace {
-// Struct_1404079c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404079c0_node {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    void* next;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404079c0_node) == 0x18, "Struct_1404079c0_node layout");
-}
 // Opaque_140407cc0_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140407cc0_resolved;
 namespace {
@@ -514,10 +495,10 @@ TESTrapListener* TESTrapListener::DeletingDtor(unsigned int freeSelf /* src: GUE
     (*(void**)&static_cast<bhkTrapListener&>(*this)) = TESTrapListener_vftable_bhkTrapListener;
     this->__vftable_hkpPhantomListener_ = TESTrapListener_vftable_hkpPhantomListener;
     // unk30 holds a singly linked list; each node's next pointer is at +0x10
-    Struct_140408940_node* node = (Struct_140408940_node*)this->triggerHead;  // src: GUESS (medium)
+    TrapListenerNode* node = this->triggerHead;  // src: GUESS (medium)
     if (node) {
         do {
-            Struct_140408940_node* nextNode = (Struct_140408940_node*)node->nextNode;  // src: GUESS (medium)
+            TrapListenerNode* nextNode = node->next;  // src: GUESS (medium)
             ((PolymorphicObject*)node)->DeletingDtor(1);
             node = nextNode;
         } while (node);
@@ -549,11 +530,11 @@ TrapEntry* TESTrapListener::CreateTrapEntry(int* src /* src: GUESS (medium) */, 
 // sub_1404079c0  name: TESTrapListener::ClearNodes  // src: GUESS (confidence: low) (walks list at +0x30, frees each node)
 void TESTrapListener::ClearNodes() {
     SKD_FN(1404079c0);
-    Struct_1404079c0_node* node = (Struct_1404079c0_node*)this->triggerHead;  // src: GUESS (medium)
+    TrapListenerNode* node = this->triggerHead;  // src: GUESS (medium)
     if (node) {
         do {
             // save the link before the call, since the callee may free the node
-            Struct_1404079c0_node* next = (Struct_1404079c0_node*)node->next;  // src: GUESS (medium)
+            TrapListenerNode* next = node->next;  // src: GUESS (medium)
             ((PolymorphicObject*)node)->DeletingDtor(1);
             node = next;
         } while (node);

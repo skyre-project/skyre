@@ -22,14 +22,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1402f6d40_ret: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1402f6d40_ret {
-    unsigned char _pad_0[0x30];
-    char* parent;  // 30  src: GUESS (low) (field of NiAVObject)
-};
-}
-
-namespace {
 // Struct_1402f69f0_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f69f0_unk08_el {
     unsigned int unk00;  // 00
@@ -165,13 +157,6 @@ __forceinline TESObjectREFR* ReferenceOf(NiAVObject* object) {
 }
 }
 extern "C" HandleMap* SAttach_QAttachMap();  // 1402fb710
-namespace {
-// Struct_1402f6d40_curParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402f6d40_curParent {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1402f6d40_curParent) == 0x8, "Struct_1402f6d40_curParent layout");
-}
 namespace {
 // Struct_1402f6d40_handleMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f6d40_handleMap {
@@ -321,8 +306,8 @@ long long CheckWithinMultiBoundTask::Finish_1402f69f0() {
     Struct_1402f69f0_node* node = guardNode;  // src: GUESS (medium)
     if (node) {
         _mm_lfence();
-        if ((DWORD)node->ownerThread == GetCurrentThreadId()) {
-            if ((DWORD)node->lockCount == 1) {
+        if (node->ownerThread == GetCurrentThreadId()) {
+            if (node->lockCount == 1) {
                 node->ownerThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&node->lockCount, 0, 1);
@@ -422,7 +407,7 @@ void CheckWithinMultiBoundTask::DoAttachments() {
                     if (!Get3D((char*)boundRef)) {
                         needAttach = true;
                     } else {
-                        char* parent3D = ((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->parent;
+                        char* parent3D = (char *)((NiAVObject*)(Get3D((char*)boundRef)))->parent;
                         NiNode* cellNode = TESObjectCELL_Get3D(boundRef->parentCell);  // src: GUESS (medium) cell node of the ref's parent cell
                         char* targetNode = nullptr;
                         if (cellNode && 4u < cellNode->children.size) {
@@ -437,9 +422,9 @@ void CheckWithinMultiBoundTask::DoAttachments() {
                         u32 vTmp = itemValue;
                         NiAVObject* node = (NiAVObject*)boundRef->parentCell->GetMultiBoundNode(&vTmp);
                         if (node) {
-                            if (((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->parent) {
-                                Struct_1402f6d40_curParent* curParent = (Struct_1402f6d40_curParent*)((Struct_1402f6d40_ret*)(Get3D((char*)boundRef)))->parent;
-                                char* vtblParent = (char*)curParent->unk00;
+                            if (((NiAVObject*)(Get3D((char*)boundRef)))->parent) {
+                                NiNode* curParent = ((NiAVObject*)(Get3D((char*)boundRef)))->parent;
+                                char* vtblParent = (char*)(*(void **)curParent);
                                 char* child3D = Get3D((char*)boundRef);
                                 ((void (*)(void*, char*))((const NiNode_vtbl*)vtblParent)->DetachChild2)(curParent, child3D);
                             }

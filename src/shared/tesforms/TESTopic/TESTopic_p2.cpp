@@ -162,22 +162,6 @@ struct ListNode {
     ListNode* next;
 };
 }
-namespace {
-// Struct_1403efda0_lhs: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403efda0_lhs {
-    unsigned char _pad_0[0x40];
-    char* ownerQuest;  // 40  src: GUESS (low) (field of TESTopic)
-};
-static_assert(sizeof(Struct_1403efda0_lhs) == 0x48, "Struct_1403efda0_lhs layout");
-}
-namespace {
-// Struct_1403efda0_lhsRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403efda0_lhsRef {
-    unsigned char _pad_0[0x14];
-    int lhsVal;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403efda0_lhsRef) == 0x18, "Struct_1403efda0_lhsRef layout");
-}
 extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 // Opaque_1403efe80_fixedVal: an object the code only passes on; src: SHAPE (class not known)
@@ -706,13 +690,13 @@ bool TESTopic::GetHasSameOwnerQuest(TESTopic* rhs /* src: FO4_PDB */ /* src: GUE
     int rhsVal;  // src: GUESS (medium)
     int result = 0;  // src: GUESS (medium)
     if ((lhs->formFlags & 8) != 0) {
-        Struct_1403efda0_lhsRef* lhsRef = (Struct_1403efda0_lhsRef*)((Struct_1403efda0_lhs*)lhs)->ownerQuest;  // src: GUESS (medium)
+        TESQuest* lhsRef = ((TESTopic*)lhs)->ownerQuest;  // src: GUESS (medium)
         if (lhsRef)
-            lhsVal = lhsRef->lhsVal;
+            lhsVal = lhsRef->formID;
         else
             lhsVal = 0;
     } else {
-        lhsVal = *(int*)&((Struct_1403efda0_lhs*)lhs)->ownerQuest;
+        lhsVal = *(int*)&((TESTopic*)lhs)->ownerQuest;
         TESFile* lhsCtx = TESForm_GetFile((char*)lhs, -1);  // src: GUESS (medium)
         TESForm_AddCompileIndex((unsigned*)&lhsVal, lhsCtx);  // src: GUESS (low)
     }

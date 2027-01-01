@@ -1,16 +1,9 @@
 // BSSoundMessage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSoundMessage.h
 #include "types/BSSoundMessage.h"
+#include "types/NiAVObject.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
-namespace {
-// Struct_140cd4510_current: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd4510_current {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cd4510_current) == 0xC, "Struct_140cd4510_current layout");
-}
 namespace {
 // Struct_140cd4510_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd4510_newRef {
@@ -62,9 +55,9 @@ void BSSoundMessage::SetSPData(void* srcRef__p) {
     SKD_FN(140cd4510);
     BSSoundMessage* self = (BSSoundMessage*)this;
     Struct_140cd4510_srcRef* srcRef /* src: GUESS (high) */ = (Struct_140cd4510_srcRef*)srcRef__p;
-    Struct_140cd4510_current* current = (Struct_140cd4510_current*)self->sharedPayload;  // src: GUESS (medium)
+    NiAVObject* current = (NiAVObject*)self->sharedPayload;  // src: GUESS (medium)
     if (current) {
-        _InterlockedIncrement((long*)&current->refCount);
+        _InterlockedIncrement((long*)&current->_refCount);
         Ref tempRef;  // src: GUESS (medium)
         tempRef.obj = (char*)current;
         QueueNiRefObjectForDeferredRelease(&tempRef.obj);
@@ -73,7 +66,7 @@ void BSSoundMessage::SetSPData(void* srcRef__p) {
     Struct_140cd4510_newRef* newRef = (Struct_140cd4510_newRef*)srcRef->ref;  // src: GUESS (medium)
     if (((char*)oldRef) != (char*)newRef) {
         if (newRef) _InterlockedIncrement((long*)&newRef->refCount);
-        self->sharedPayload = newRef;
+        self->sharedPayload = (NiAVObject*)newRef;
         if (oldRef) {
             if (_InterlockedExchangeAdd((long*)&oldRef->_refCount, -1) == 1) oldRef->DeleteThis();
         }

@@ -42,7 +42,7 @@ void* BSFaceGenBaseMorphExtraData::AllocateBaseVerts() {
             ++cursor;
             --remaining;
         } while (remaining);
-        self->baseVerts = records;
+        self->baseVerts = (NiPoint3*)records;
         return records;  // src: GUESS (low)
     }
     self->baseVerts = 0;

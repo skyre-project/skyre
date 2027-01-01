@@ -1,30 +1,13 @@
 // SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor.h
 #include "types/BSScript__ObjectTypeInfo.h"
+#include "types/BSScript__Object.h"
 #include "types/SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor.h"
 #include <intrin.h>
 #include <windows.h>
 struct BSScript__Object;
 struct BSScript__ObjectTypeInfo;
 
-namespace {
-// Struct_1409c0a40_chain: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409c0a40_chain {
-    unsigned char _pad_0[0x8];
-    char* type;  // 08  src: GUESS (low) (field of BSScript__Object)
-};
-static_assert(sizeof(Struct_1409c0a40_chain) == 0x10, "Struct_1409c0a40_chain layout");
-}
-
-namespace {
-// Struct_1409c0a40_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c0a40_cur {
-    unsigned char _pad_0[0x8];
-    char* name;                        // 08  src: GUESS (medium)
-    char* next;                        // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409c0a40_cur) == 0x18, "Struct_1409c0a40_cur layout");
-}
 extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* self);  // 14148eeb0
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
@@ -39,27 +22,27 @@ extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* obj /* src: GUES
 // on (last owner: sub_141491e00 then sized delete 0x38).  Returns (a1->+0x10 == 0).
 unsigned SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::sub_1409c0a40(char* chain /* src: GUESS (medium) */) {
     SKD_FN(1409c0a40);
-    Struct_1409c0a40_cur* cur = 0;  // src: GUESS (medium)  node currently being examined
+    BSScript__ObjectTypeInfo* cur = 0;  // src: GUESS (medium)  node currently being examined
     char* held = 0;  // src: GUESS (medium)  node whose reference this walk holds
-    char* first = ((Struct_1409c0a40_chain*)chain)->type;  // src: GUESS (medium)  head of the chain
+    char* first = (char *)((BSScript__Object*)chain)->type;  // src: GUESS (medium)  head of the chain
     if (first) {
-        cur = (Struct_1409c0a40_cur*)first;
+        cur = (BSScript__ObjectTypeInfo*)first;
         _InterlockedIncrement((volatile long*)first);
         held = first;
         for (;;) {
             // Stop once a match has already been stored.
             if (this->foundObject != nullptr)
                 break;
-            if (cur->name == (char*)(*(void**)&this->scriptTypeName)) {
+            if (cur->name.data == (char*)(*(void**)&this->scriptTypeName)) {
                 if (chain) {
                     BSScript_Object_IncRef((BSScript__Object*)chain);
                     this->foundObject = chain;
                 }
             } else {
-                char* next = cur->next;  // src: GUESS (medium)  successor node
+                char* next = (char *)cur->parentTypeInfo;  // src: GUESS (medium)  successor node
                 if (next != (char*)cur) {
-                    BSScript__ObjectTypeInfo* old = (BSScript__ObjectTypeInfo*)cur;  // src: GUESS (medium)  node being released
-                    cur = (Struct_1409c0a40_cur*)next;
+                    BSScript__ObjectTypeInfo* old = cur;  // src: GUESS (medium)  node being released
+                    cur = (BSScript__ObjectTypeInfo*)next;
                     if (next)
                         _InterlockedIncrement((volatile long*)next);
                     held = next;
@@ -72,7 +55,7 @@ unsigned SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::sub_1409c0a40(ch
                     }
                 }
             }
-            cur = (Struct_1409c0a40_cur*)held;
+            cur = (BSScript__ObjectTypeInfo*)held;
             if (!cur)
                 break;
         }

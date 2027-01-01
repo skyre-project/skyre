@@ -1,6 +1,7 @@
 // name: AIProcess::ProcessFollow_High  // src: LE_MAP (?ProcessFollow_High@AIProcess@@AAEXPAVActor@@_NH1@Z, grow rv6 G1)
 // sub_140707c70 — AIProcess follow/movement package update and pathing evaluation
 #include "types/BSNavmeshInfoMap.h"
+#include "types/_nested.h"
 #include "types/TESContainer.h"
 #include "types/PlayerCharacter.h"
 #include "polymorphic_object.h"
@@ -104,57 +105,12 @@ static_assert(sizeof(Struct_140707c70_pkg) == 0x23, "Struct_140707c70_pkg layout
 }
 
 namespace {
-// Struct_140707c70_subObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140707c70_subObj {
-    unsigned char _pad_0[0x24];
-    unsigned int boolFlags;  // 24  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140707c70_subObj) == 0x28, "Struct_140707c70_subObj layout");
-}
-
-namespace {
-// Struct_140707c70_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140707c70_p {
-    unsigned char _pad_0[0xE8];
-    unsigned int boolBits;  // E8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140707c70_p) == 0xEC, "Struct_140707c70_p layout");
-}
-
-namespace {
 // Struct_140707c70_req: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140707c70_req {
     unsigned char _pad_0[0xF8];
     char* movementParameters;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140707c70_req) == 0x100, "Struct_140707c70_req layout");
-}
-
-namespace {
-// Struct_140707c70_mp: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140707c70_mp {
-    unsigned char _pad_0[0x290];
-    float pursueTimer;  // 290  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140707c70_mp) == 0x294, "Struct_140707c70_mp layout");
-}
-
-namespace {
-// Struct_140707c70_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140707c70_p_2 {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140707c70_p_2) == 0x68, "Struct_140707c70_p_2 layout");
-}
-
-namespace {
-// Struct_140707c70_p_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140707c70_p_3 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140707c70_p_3) == 0x1B, "Struct_140707c70_p_3 layout");
 }
 
 namespace {
@@ -451,8 +407,8 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
 
     bool flag51 = false;
     if (TESPackage_GetIsCreated((char*)pkg)) {
-        Struct_140707c70_subObj* subObj = (Struct_140707c70_subObj*)((aiRunner->currentPackage.package != nullptr) ? (char*)&aiRunner->currentPackage : nullptr);
-        if (subObj && (subObj->boolFlags & 0x201) == 0x201) {
+        clib::ActorPackage* subObj = (clib::ActorPackage*)((aiRunner->currentPackage.package != nullptr) ? (char*)&aiRunner->currentPackage : nullptr);
+        if (subObj && (subObj->modifiedPackageFlag & 0x201) == 0x201) {
             TESObjectCELL* actorCell = subject->parentCell;
             if (actorCell && actorCell->IsActorCellOwner(subject)) {
                 HighProcessData* highProc = aiRunner->high;
@@ -534,7 +490,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
         float midDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(mdx * mdx + mdy * mdy + mdz * mdz)));
 
         if (gTargetActor.p) {
-            if (hasFlag400 || ((((Struct_140707c70_p*)gTargetActor.p)->boolBits >> 18) & 1) != 0) {
+            if (hasFlag400 || ((((Actor*)gTargetActor.p)->boolBits >> 18) & 1) != 0) {
                 targetPos.z += Actor_GetHeight((void**)gTargetActor.p);
                 float maxZ = TESObjectREFR_GetRelevantWaterHeight(gTargetActor.p);
                 if (targetPos.z >= maxZ) {
@@ -556,7 +512,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                 PathDataGuard leaderPath(Pathing_pInstance, gTargetActor.p);
                 if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)leaderPath.data) || BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)leaderPath.data)) {
                     int mode = 0;
-                    if (hasFlag400 || ((((Struct_140707c70_p*)gTargetActor.p)->boolBits >> 18) & 1) != 0) {
+                    if (hasFlag400 || ((((Actor*)gTargetActor.p)->boolBits >> 18) & 1) != 0) {
                         mode = 2;
                     } else {
                         Struct_140707c70_cp* cp = (Struct_140707c70_cp*)Actor_GetCharController(gTargetActor.p);
@@ -711,8 +667,8 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                     if (preferRun) {
                         float maxD = fAIPursueDistanceLineOfSight;
                         if (distSq > (maxD * maxD) && !subject->RequestLOS((Actor*)gTargetActor.p, 3)) {
-                            Struct_140707c70_mp* mp = (Struct_140707c70_mp*)aiRunner->middleHigh;
-                            mp->pursueTimer += appTimer_2;
+                            MiddleHighProcessData* mp = aiRunner->middleHigh;
+                            (*(float*)&mp->pursueTimer) += appTimer_2;
                             if ((*(float*)&aiRunner->middleHigh->pursueTimer) >= kFloat_30) {
                                 aiRunner->AddToProcedureIndexRunning(subject, 3);
                                 aiRunner->middleHigh->pursueTimer = 0;
@@ -739,7 +695,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                         if (req) {
                             _InterlockedIncrement((volatile long*)((Struct_140707c70_req_2*)req)->refCount);
                         }
-                        TESObjectCELL* c = (TESObjectCELL*)(((Struct_140707c70_p_2*)gTarget.p)->parentCell);
+                        TESObjectCELL* c = (TESObjectCELL*)(((TESObjectREFR*)gTarget.p)->parentCell);
                         TESForm* w = (TESForm*)TESObjectREFR_GetWorldSpace((void**)gTarget.p);
                         subject->BuildRequest(&gArg.p, &targetPos, c, w, rMin, nullptr);
                     }
@@ -779,8 +735,8 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                 bool isType15 = (pkg->packData.packType == 0x15);
                 bool use41 = false;
                 if (TESPackage_GetIsCreated((char*)pkg)) {
-                    Struct_140707c70_subObj* subObj = (Struct_140707c70_subObj*)((aiRunner->currentPackage.package != nullptr) ? (char*)&aiRunner->currentPackage : nullptr);
-                    if (subObj && (subObj->boolFlags & 0x201) == 0x201) {
+                    clib::ActorPackage* subObj = (clib::ActorPackage*)((aiRunner->currentPackage.package != nullptr) ? (char*)&aiRunner->currentPackage : nullptr);
+                    if (subObj && (subObj->modifiedPackageFlag & 0x201) == 0x201) {
                         char* actorCell = (char*)subject->parentCell;
                         if (actorCell && TESObjectCELL_IsActorCellOwner(actorCell, (char*)subject)) {
                             use41 = true;
@@ -804,7 +760,7 @@ AFTER_PATHING: {
     Opaque_140707c70_pH* pH = (Opaque_140707c70_pH*)Actor_GetCurrentPackageTarget((char*)subject, hBuf);
     RefGuard gCurTarget;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)pH, &gCurTarget.p);
-    if (gCurTarget.p && ((Struct_140707c70_p_3*)gCurTarget.p)->formType == 0x3e) {
+    if (gCurTarget.p && ((TESObjectREFR*)gCurTarget.p)->formType == 0x3e) {
         curTargetActor = (TESObjectREFR*)gCurTarget.p;
     }
     unsigned short wFlags = ActorState_DoGetMoveMode((char*)&static_cast<ActorState&>(*subject));

@@ -382,16 +382,6 @@ extern "C" const char* DAT_141b51d18;
 struct Opaque_140624b10_ctx;
 // Opaque_140626d80_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140626d80_target;
-namespace {
-// Struct_140626d80_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140626d80_holder {
-    void* elements;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140626d80_holder) == 0x18, "Struct_140626d80_holder layout");
-}
 extern "C" char BSTArray_BSFixedString_assign(void* a, void* b);  // 140581c10
 using StringArray = clib::BSTArray<clib::BSFixedString>;
 struct IOManager;
@@ -1541,8 +1531,8 @@ long long BGSSaveLoadManager::GetDisplayPlayerName(int characterID /* src: GUESS
 char BGSSaveLoadManager::ResetFileNameList(void* target__p) {
     SKD_FN(140626d80);
     Opaque_140626d80_target* target /* src: GUESS (low) */ = (Opaque_140626d80_target*)target__p;
-    Struct_140626d80_holder* holder = (Struct_140626d80_holder*)&this->contentNamesToApply;  // src: GUESS (medium) BSTArray<void*> at +0x2C0; data ptr is its first field
-    void** elements = (void**)holder->elements;  // src: GUESS (medium)
+    clib::BSTArray<void *>* holder = &this->contentNamesToApply;  // src: GUESS (medium) BSTArray<void*> at +0x2C0; data ptr is its first field
+    void** elements = (void**)holder->data;  // src: GUESS (medium)
     if (elements) {
         // count lives at +0x10 inside the array header (0x2D0)
         unsigned int count = this->contentNamesToApply.size;  // src: GUESS (medium)
@@ -1555,7 +1545,7 @@ char BGSSaveLoadManager::ResetFileNameList(void* target__p) {
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)holder);
-        holder->unk10 = 0;
+        holder->size = 0;
     }
     return BSTArray_BSFixedString_assign(target, holder);
 }

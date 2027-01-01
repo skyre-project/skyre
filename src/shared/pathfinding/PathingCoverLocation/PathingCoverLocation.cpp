@@ -25,15 +25,6 @@ static_assert(sizeof(Struct_1404f4520_tempRef) == 0x10, "Struct_1404f4520_tempRe
 }
 
 namespace {
-// Struct_1404f4460_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404f4460_self {
-    unsigned char _pad_0[0x8];
-    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404f4460_self) == 0x10, "Struct_1404f4460_self layout");
-}
-
-namespace {
 // Struct_1404f4460_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f4460_tempRef {
     char* unk00;                        // 00
@@ -66,31 +57,6 @@ extern "C" char vtbl_1418dce98[];
 extern "C" void BSPathingLocation_ctor_b6900(void*, long long, long long, long long);  // 1411b6900
 extern "C" void BSPathingLocation_Write(void* a, PathingStreamSaveGame* b);  // 1411b8320
 // sub_1404f4940: copy-assign record at +0x8 (via sub_1411b6ae0) then fields 0x38..0x62; returns dst.
-namespace {
-// Struct_1404f4940_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404f4940_srcBytes {
-    unsigned char _pad_0[0x8];
-    unsigned char location[0x30];          // 08  src: GUESS (medium)
-    unsigned int leftVertex;                 // 38  src: GUESS (low) (field of PathingCoverLocation)
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned int rightVertex;                 // 44  src: GUESS (low) (field of PathingCoverLocation)
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int edgeDirection;                 // 50  src: GUESS (low) (field of PathingCoverLocation)
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned char coverHeight;                // 5C  src: GUESS (low) (field of PathingCoverLocation)
-    unsigned char standCover;                // 5D  src: GUESS (low) (field of PathingCoverLocation)
-    unsigned char higherThanCrouch;                // 5E  src: GUESS (low) (field of PathingCoverLocation)
-    unsigned char leftEdgeOpen;                // 5F  src: GUESS (low) (field of PathingCoverLocation)
-    unsigned char rightEdgeOpen;                // 60  src: GUESS (low) (field of PathingCoverLocation)
-    unsigned char edge;                // 61  src: GUESS (low) (field of PathingCoverLocation)
-    unsigned char state;                // 62  src: GUESS (low) (field of PathingCoverLocation)
-    unsigned char _pad_63[0x5];
-};
-static_assert(sizeof(Struct_1404f4940_srcBytes) == 0x68, "Struct_1404f4940_srcBytes layout");
-}
 struct Rec;
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(void* self, void* unused, void* out);  // 1411b6f20
@@ -151,15 +117,6 @@ struct Struct_1404f4bf0_p {
 static_assert(sizeof(Struct_1404f4bf0_p) == 0x98, "Struct_1404f4bf0_p layout");
 }
 namespace {
-// Struct_1404f4bf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f4bf0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char location[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned short obstacleKey;               // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404f4bf0_self) == 0x32, "Struct_1404f4bf0_self layout");
-}
-namespace {
 struct Ref0_1404f4bf0 {
     void** vtbl;
     volatile long rc;
@@ -207,7 +164,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4460(__int64 sourceRe
     PathingCoverLocation* self = this;
     TESObjectREFR* obj = (TESObjectREFR*)sourceRef;
     Struct_1404f4460_tempRef* tempRef /* src: GUESS (medium) */ = 0;
-    BSPathingLocation_ctor_b65c0(((Struct_1404f4460_self*)self)->location);
+    BSPathingLocation_ctor_b65c0(self->location);
     *(void**)self = PathingCoverLocation_vftable;
     // 8-byte stores clear the float pairs at 0x38..0x4F
     *(unsigned long long*)&self->leftVertex.x = 0;
@@ -218,7 +175,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4460(__int64 sourceRe
     // Pathing_VisitObjectRecordPair: fills tempRef from the global record source
     Pathing_GetPathingCell(Pathing_pInstance, obj, &tempRef);
     // PathingCoverLocation::Init on the base at +8, reading the sub-record at obj+0x54
-    BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)((Struct_1404f4460_self*)self)->location, (int*)&obj->data.location, (void**)&tempRef);
+    BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)self->location, (int*)&obj->data.location, (void**)&tempRef);
     // release the temp ref taken above (refcount at +8)
     if (tempRef && _InterlockedExchangeAdd((volatile long*)&tempRef->refCount, -1) == 1) {
         ((PolymorphicObject*)tempRef)->DeletingDtor(1);
@@ -309,20 +266,20 @@ void PathingCoverLocation::Write(PathingStreamSaveGame* aStream /* name src: FO4
 // sub_1404f4940: copy-assign record at +0x8 (via sub_1411b6ae0) then fields 0x38..0x62; returns dst.
 void* PathingCoverLocation::sub_1404f4940(void* aLoc__p) {
     SKD_FN(1404f4940);
-    Struct_1404f4940_srcBytes* aLoc /* name src: FO4_PDB */ = (Struct_1404f4940_srcBytes*)aLoc__p;
-    Struct_1404f4940_srcBytes* dstBytes = (Struct_1404f4940_srcBytes*)this;  // src: GUESS (medium)
-    Struct_1404f4940_srcBytes* srcBytes = aLoc;  // src: GUESS (medium)
+    PathingCoverLocation* aLoc /* name src: FO4_PDB */ = (PathingCoverLocation*)aLoc__p;
+    PathingCoverLocation* dstBytes = this;  // src: GUESS (medium)
+    PathingCoverLocation* srcBytes = aLoc;  // src: GUESS (medium)
     BSPathingLocation_assign(&dstBytes->location, &srcBytes->location);
     // Fields 0x38..0x62 are plain POD values, copied member by member.
-    dstBytes->leftVertex = srcBytes->leftVertex;
-    dstBytes->unk3C = srcBytes->unk3C;
-    dstBytes->unk40 = srcBytes->unk40;
-    dstBytes->rightVertex = srcBytes->rightVertex;
-    dstBytes->unk48 = srcBytes->unk48;
-    dstBytes->unk4C = srcBytes->unk4C;
-    dstBytes->edgeDirection = srcBytes->edgeDirection;
-    dstBytes->unk54 = srcBytes->unk54;
-    dstBytes->unk58 = srcBytes->unk58;
+    dstBytes->leftVertex.x = srcBytes->leftVertex.x;
+    dstBytes->leftVertex.y = srcBytes->leftVertex.y;
+    dstBytes->leftVertex.z = srcBytes->leftVertex.z;
+    dstBytes->rightVertex.x = srcBytes->rightVertex.x;
+    dstBytes->rightVertex.y = srcBytes->rightVertex.y;
+    dstBytes->rightVertex.z = srcBytes->rightVertex.z;
+    dstBytes->edgeDirection.x = srcBytes->edgeDirection.x;
+    dstBytes->edgeDirection.y = srcBytes->edgeDirection.y;
+    dstBytes->edgeDirection.z = srcBytes->edgeDirection.z;
     dstBytes->coverHeight = srcBytes->coverHeight;
     dstBytes->standCover = srcBytes->standCover;
     dstBytes->higherThanCrouch = srcBytes->higherThanCrouch;
@@ -386,7 +343,7 @@ uint32_t PathingCoverLocation::ComputeKey(uint32_t high /* src: GUESS (low) */, 
 // Compare entry field +0x94 against a2 through two refcounted handles.
 bool PathingCoverLocation::CheckDynamicCoverValid(int expected /* src: GUESS (medium) */) {
     SKD_FN(1404f4bf0);
-    Struct_1404f4bf0_self* self /* src: GUESS (medium) */ = (Struct_1404f4bf0_self*)this;
+    PathingCoverLocation* self /* src: GUESS (medium) */ = this;
     Ptr0_1404f4bf0 outer;  // src: GUESS (low) handle obtained from self+8
     if (((bool (*)(void* self /* src: GUESS (medium) */, void* outHandle /* src: GUESS (low) */))BSPathingLocation_GetNavMesh)(&self->location, &outer.p)) {
         Ptr8_1404f4bf0 inner;  // src: GUESS (low) handle resolved from outer

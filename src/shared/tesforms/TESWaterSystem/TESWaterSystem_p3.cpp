@@ -2,6 +2,8 @@
 // Layout: types/TESWaterSystem.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESWaterSystem.cpp.
 #include "types/TESWaterSystem.h"
+#include "types/NiNode.h"
+#include "types/NiAVObject.h"
 #include "engine_slots.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -101,31 +103,6 @@ struct RefHolder {
     }
 };
 
-}
-namespace {
-// Struct_1405297d0_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405297d0_rc {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405297d0_rc) == 0xC, "Struct_1405297d0_rc layout");
-}
-namespace {
-// Struct_1405297d0_rc2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405297d0_rc2 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405297d0_rc2) == 0xC, "Struct_1405297d0_rc2 layout");
-}
-namespace {
-// Struct_1405297d0_rc3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405297d0_rc3 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405297d0_rc3) == 0xC, "Struct_1405297d0_rc3 layout");
 }
 namespace {
 struct Struct_1405297d0_cur;
@@ -301,10 +278,10 @@ __int64 TESWaterSystem::Reset(__int64 a2 /* src: GUESS (low) */) {
         this->activeWaterGroups = 0;
         *(unsigned char*)&this->enabled = 0;
     }
-    volatile Struct_1405297d0_rc* rc = (Struct_1405297d0_rc*)*(volatile long**)&this->defaultDisplacementWaterObject;  // src: GUESS (medium) refcounted member
+    volatile NiAVObject* rc = this->defaultDisplacementWaterObject;  // src: GUESS (medium) refcounted member
     if (rc) {
         this->defaultDisplacementWaterObject = nullptr;
-        if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
             ((NiRefObject*)rc)->DeleteThis();
     }
     BSStringPool__Entry* child = (BSStringPool__Entry*)*(char**)&this->type;  // src: GUESS (low) owned sub-object
@@ -317,8 +294,8 @@ __int64 TESWaterSystem::Reset(__int64 a2 /* src: GUESS (low) */) {
         BSAudioManager_ShutdownGlobalEntries(BGSWaterAudio_pInstance);
         BGSWaterAudio_pInstance = 0;
     }
-    volatile Struct_1405297d0_rc2* displaceHold = (Struct_1405297d0_rc2*)*(volatile long**)&this->defaultDisplacementWaterObject;  // src: GUESS (medium) refcounted member
-    if (displaceHold && _InterlockedExchangeAdd((volatile long*)&displaceHold->refCount, -1) == 1)
+    volatile NiAVObject* displaceHold = this->defaultDisplacementWaterObject;  // src: GUESS (medium) refcounted member
+    if (displaceHold && _InterlockedExchangeAdd((volatile long*)&displaceHold->_refCount, -1) == 1)
         ((NiRefObject*)displaceHold)->DeleteThis();
     Struct_1405297d0_cur* node = (Struct_1405297d0_cur*)*(char**)&this->actorsInWater.head;  // src: GUESS (low) head of singly linked list
     while (node) {
@@ -335,8 +312,8 @@ __int64 TESWaterSystem::Reset(__int64 a2 /* src: GUESS (low) */) {
     this->wadingWaterData.unk00 = NiTMapBase_6_WadingWaterData_Ptr_vftable;
     NiTPointerMap_RemoveAll_2f8d0(&this->wadingWaterData);
     crt_NiFree((char*)this->wadingWaterData.unk10);
-    volatile Struct_1405297d0_rc3* rootHold = (Struct_1405297d0_rc3*)*(volatile long**)&this->waterRoot;  // src: GUESS (medium) refcounted member
-    if (rootHold && _InterlockedExchangeAdd((volatile long*)&rootHold->refCount, -1) == 1)
+    volatile NiNode* rootHold = this->waterRoot;  // src: GUESS (medium) refcounted member
+    if (rootHold && _InterlockedExchangeAdd((volatile long*)&rootHold->_refCount, -1) == 1)
         ((NiRefObject*)rootHold)->DeleteThis();
     BSTSmartPointerArray_dtor_2ea10(&this->waterNormals);
     sub_14052e970(&this->waterDisplacement);

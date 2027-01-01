@@ -22,15 +22,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1409457b0_heldRef_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409457b0_heldRef_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409457b0_heldRef_2) == 0x30, "Struct_1409457b0_heldRef_2 layout");
-}
-
-namespace {
 // Struct_1409457b0_listEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409457b0_listEntry {
     unsigned char _pad_0[0x18];
@@ -39,16 +30,6 @@ struct Struct_1409457b0_listEntry {
 static_assert(sizeof(Struct_1409457b0_listEntry) == 0x20, "Struct_1409457b0_listEntry layout");
 }
 
-namespace {
-// Struct_1409457b0_heldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409457b0_heldRef {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x5];
-    char* unk20;  // 20
-};
-static_assert(sizeof(Struct_1409457b0_heldRef) == 0x28, "Struct_1409457b0_heldRef layout");
-}
 // sub_1409457b0: iterate owner entry list via sub_140238940, dispatch per entry, release refcounted handle
 typedef long long ll;
 struct Owner;
@@ -114,7 +95,7 @@ long long InventoryMenu::PerformPartialUpdate() {
         char* matchedRef = 0;  // src: GUESS (low)
         char* refObj = 0;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &refObj);
-        Struct_1409457b0_heldRef* heldRef = (Struct_1409457b0_heldRef*)refObj;  // src: GUESS (low)
+        TESObjectREFR* heldRef = (TESObjectREFR*)refObj;  // src: GUESS (low)
         if (heldRef) {
             if (heldRef->formType == 0x3e)
                 matchedRef = (char*)heldRef;
@@ -133,9 +114,9 @@ long long InventoryMenu::PerformPartialUpdate() {
             entry = (InventoryEntryData*)invChanges->GetInventoryItemAt(index);
         }
         if (heldRef) {
-            unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1409457b0_heldRef_2*)heldRef)->refCount, -1) - 1;  // src: GUESS (high)
+            unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&heldRef->_refCount, -1) - 1;  // src: GUESS (high)
             if ((refCount & 0x3FF) == 0)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&heldRef->unk20)->DeleteThis)(&heldRef->unk20);
+                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*heldRef))->DeleteThis)((char **)&static_cast<BSHandleRefObject&>(*heldRef));
         }
         return 0;
     }

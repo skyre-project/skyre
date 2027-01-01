@@ -38,15 +38,6 @@ struct Struct_14032c330_table {
 }
 
 namespace {
-// Struct_14032bcc0_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14032bcc0_subobj {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14032bcc0_subobj) == 0x18, "Struct_14032bcc0_subobj layout");
-}
-
-namespace {
 // Struct_14032c2d0_attenuation: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032c2d0_attenuation {
     unsigned char _pad_0[0xC];
@@ -174,9 +165,9 @@ BGSStandardSoundDef* BGSStandardSoundDef::Construct() {
     this->category = nullptr;
     this->alternateSoundFormID = 0;
     *(char**)self = BGSStandardSoundDef_vftable;  // primary vtable
-    Struct_14032bcc0_subobj* subobj = (Struct_14032bcc0_subobj*)&self->soundFiles;  // src: GUESS (medium) (embedded sub-object at +0x18)
+    clib::BSTArray<void>* subobj = &self->soundFiles;  // src: GUESS (medium) (embedded sub-object at +0x18)
     BSTArrayHeapAllocator_ctor((char*)subobj);
-    BSTArrayBase_ctor((char*)&subobj->count);
+    BSTArrayBase_ctor((char*)&subobj->size);
     this->soundCharacteristics.__vftable = BGSStandardSoundDef_SoundPlaybackCharacteristics_vftable;  // secondary vtable
     *(uint16_t*)&self->soundCharacteristics.frequencyShift = 0;
     *(uint32_t*)&self->soundCharacteristics.priority = 0x80;
@@ -266,7 +257,7 @@ bool BGSStandardSoundDef::Load(TESFile* mod) {
             if (mod->ReadData(source, 0x104u)) {
                 const char* path = BSResource_PrepareName(dest, 0x104u, source, "sound\\");  // src: GUESS (medium)
                 uint32_t* desc = (uint32_t*)BSResource_ID_ctor(descStorage, path);  // src: GUESS (medium)
-                clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->soundFiles;  // src: GUESS (medium)
+                clib::BSTArray<void>* arr = &this->soundFiles;  // src: GUESS (medium)
                 unsigned idx;  // src: GUESS (low)
                 {
                     ArrayAllocScope functor(((char*)arr));  // src: GUESS (low)

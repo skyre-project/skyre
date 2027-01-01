@@ -50,15 +50,6 @@ struct Struct_PlayHitEffect_a0 {
 }
 
 namespace {
-// Struct_1405d78f0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d78f0_newNode {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_1405d78f0_newNode) == 0xC, "Struct_1405d78f0_newNode layout");
-}
-
-namespace {
 // Struct_1405d78f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d78f0_unk00 {
     unsigned char _pad_0[0x18];
@@ -81,15 +72,6 @@ struct Struct_1405d7c00_rttiCursor {
     Struct_1405d7c00_rttiCursor* unk08;  // 08
 };
 static_assert(sizeof(Struct_1405d7c00_rttiCursor) == 0x10, "Struct_1405d7c00_rttiCursor layout");
-}
-namespace {
-// Struct_1405d78f0_obj3D: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d78f0_obj3D {
-    Struct_1405d78f0_unk00* unk00;  // 00
-    unsigned char _pad_8[0x28];
-    void* bound;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405d78f0_obj3D) == 0x38, "Struct_1405d78f0_obj3D layout");
 }
 extern "C" unsigned char BGSAttachTechniques_AttachItem(char* self);  // 1401f6170
 extern "C" void BSAttachTechniques_AttachTechniqueInput_SetRoot(char* self, long long* p);  // 1405c3130
@@ -174,11 +156,11 @@ char ModelReferenceEffect::AttachHitEffectArt() {
     SKD_FN(1405d78f0);
     Actor* actor = ReferenceEffect_GetTargetActor(this);  // src: GUESS (medium) owning actor of the effect
     ReferenceEffectController* controllerPtr = this->controller;  // src: GUESS (medium) controller object
-    Struct_1405d78f0_obj3D* obj3D;  // src: GUESS (low)
-    if (!controllerPtr || (obj3D = (Struct_1405d78f0_obj3D*)controllerPtr->GetAttachRoot()) == 0) {
+    NiAVObject* obj3D;  // src: GUESS (low)
+    if (!controllerPtr || (obj3D = (NiAVObject*)controllerPtr->GetAttachRoot()) == 0) {
         if (!actor)
             return 0;
-        obj3D = (Struct_1405d78f0_obj3D*)actor->GetCurrent3D();  // src: GUESS (medium) actor's current 3D root
+        obj3D = actor->GetCurrent3D();  // src: GUESS (medium) actor's current 3D root
         if (!obj3D)
             return 0;
     }
@@ -188,7 +170,7 @@ char ModelReferenceEffect::AttachHitEffectArt() {
     NiAVObject* obj = this->artObject3D;  // src: GUESS (medium) art object root
     {
         Ref nodeRef((char*)obj->AsNode());  // src: GUESS (medium) scoped reference to node
-        Struct_1405d78f0_newNode* newNode = (Struct_1405d78f0_newNode*)nodeRef.p;  // src: GUESS (medium) node now cached
+        NiNode* newNode = (NiNode*)nodeRef.p;  // src: GUESS (medium) node now cached
         NiRefObject* oldNode = (NiRefObject*)*(char**)&this->hitEffectArtData.attachedArt;  // src: GUESS (medium) previously cached node
         if (((char*)oldNode) != (char*)newNode) {
             if (newNode)
@@ -198,9 +180,9 @@ char ModelReferenceEffect::AttachHitEffectArt() {
                 oldNode->DeleteThis();
         }
     }
-    NiNode* bound = (NiNode*)(char*)((NiObject*)obj3D)->AsNode();  // src: GUESS (low) bounds/extra data pointer; class: RECORDED (receiver seen in the original game)
+    NiNode* bound = ((NiObject*)obj3D)->AsNode();  // src: GUESS (low) bounds/extra data pointer; class: RECORDED (receiver seen in the original game)
     if (!bound)
-        bound = (NiNode*)obj3D->bound;
+        bound = obj3D->parent;
     BSAttachTechniques_AttachTechniqueInput_SetRoot((char*)&this->hitEffectArtData, (long long*)bound);
     if (actor) {
         TESObjectCELL* cellPtr = (TESObjectCELL*)(*(long long*)&actor->parentCell);  // src: GUESS (medium) actor's parent cell

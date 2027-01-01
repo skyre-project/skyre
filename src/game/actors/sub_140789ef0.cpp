@@ -11,16 +11,6 @@
 struct GarbageCollector;
 
 namespace {
-// Struct_140789ef0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140789ef0_entry {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x10];
-    long long cell;  // 18  src: GUESS (low) (field of BSTempEffect)
-};
-static_assert(sizeof(Struct_140789ef0_entry) == 0x20, "Struct_140789ef0_entry layout");
-}
-
-namespace {
 struct AllocFunctor {
     void* vt;
     char* arr;
@@ -45,15 +35,15 @@ extern "C" long long sub_140789ef0(clib::BSTArray<void>* arr /* src: GUESS (medi
             end = *(char***)arr + count;
         if (cur == end)
             break;
-        Struct_140789ef0_entry* entry = (Struct_140789ef0_entry*)*cur;  // src: GUESS (medium)
-        Struct_140789ef0_entry* entryRef = entry;  // src: GUESS (medium)
+        BSTempEffect* entry = (BSTempEffect*)*cur;  // src: GUESS (medium)
+        BSTempEffect* entryRef = entry;  // src: GUESS (medium)
         bool dropEntry = false;  // src: GUESS (medium)
         if (!entry) {
             dropEntry = true;
-        } else if (entry->cell == *key) {
+        } else if ((long long)entry->cell == *key) {
             // clear the key, then ask the object whether it should be dropped
             entry->cell = 0;
-            if (((BSTempEffect*)entry)->GetClearWhenCellIsUnloaded())
+            if (entry->GetClearWhenCellIsUnloaded())
                 dropEntry = true;
         }
         if (!dropEntry) {

@@ -9,15 +9,6 @@
 // SkyrimScript::FragmentSystem in sub_1409b3640: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
-// Struct_1409b3640_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b3640_lockWord {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b3640_lockWord) == 0x8, "Struct_1409b3640_lockWord layout");
-}
-
-namespace {
 // Struct_1409b3640_newObjCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3640_newObjCur {
     int refCount;  // 00  src: GUESS (medium)
@@ -87,7 +78,7 @@ struct TagScope {
 extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (medium) */, unsigned kind /* src: GUESS (low) */, Opaque_1409b3640_srcA* srcA /* src: GUESS (low) */, Opaque_1409b3640_srcB* srcB /* src: GUESS (low) */) {
     unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
-    Struct_1409b3640_lockWord* lockWord = (Struct_1409b3640_lockWord*)&self->unk0A0;  // src: GUESS (medium)
+    clib::BSSpinLock* lockWord = &self->unk0A0;  // src: GUESS (medium)
     // BSRecursiveLock::Lock on the object's lock word
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
     void* args[3];  // src: GUESS (low)
@@ -108,7 +99,7 @@ extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* sr
     if ((volatile long*)newObjCur != &oldObj->refCount) {
         if (newObjCur) {
             _InterlockedIncrement((volatile long*)newObjCur);
-            lockWord = (Struct_1409b3640_lockWord*)&self->unk0A0;
+            lockWord = &self->unk0A0;
         }
         *(volatile long**)&holder->objCur = (volatile long*)newObjCur;
         if (oldObj) {
@@ -118,16 +109,16 @@ extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* sr
                 BSFixedString_Release((clib::BSFixedString*)&oldObj->unk08);
                 operator_delete_sized((void*)oldObj, 0x18);
             }
-            lockWord = (Struct_1409b3640_lockWord*)&self->unk0A0;
+            lockWord = &self->unk0A0;
         }
     }
     // ReleaseRefCountedObject on the holder's acquired reference
     ReleaseRefCountedObject_b90e0(args[0]);
     if (lockWord) {
         _mm_lfence();
-        if (lockWord->ownerThread == GetCurrentThreadId()) {
+        if (lockWord->owningThread == GetCurrentThreadId()) {
             if (lockWord->lockCount == 1) {
-                lockWord->ownerThread = 0;
+                lockWord->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lockWord->lockCount, 0, 1);
             } else {

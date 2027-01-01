@@ -97,15 +97,6 @@ extern "C" void BSFixedString_write(void*, const char*);  // 140eb1120
 extern "C" char vtbl_141a43b90[];
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-namespace {
-// Struct_140ec7140_lz4State: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ec7140_lz4State {
-    unsigned char _pad_0[0x8];
-    unsigned int endOffset;                 // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ec7140_lz4State) == 0xC, "Struct_140ec7140_lz4State layout");
-}
-
 // sub_140ec7050  name: BSResource::CompressedArchiveStream::CompressedArchiveStream  // src: GUESS (confidence: high) (constructor sets vtables, copies ArchiveStream fields, zeroes LZ4 state pointer)
 // sub_140ec7050 -- BSResource::CompressedArchiveStream constructor(self, &sharedBlock, startOff, size,
 // compressionFlag, &name): ArchiveStream layout (size at +8, shared data stream add-ref'd at +0x18,
@@ -401,10 +392,10 @@ BSResource__CompressedArchiveStream* BSResource__CompressedArchiveStream::Destru
 // otherwise the plain total size at +8.
 unsigned BSResource__CompressedArchiveStream::GetRemainingSize() {
     SKD_FN(140ec7140);
-    Struct_140ec7140_lz4State* lz4State = (Struct_140ec7140_lz4State*)*(char**)&this->data;  // src: GUESS (medium)
+    Lz4DecompressState* lz4State = (Lz4DecompressState*)*(char**)&this->data;  // src: GUESS (medium)
     if (!lz4State)
         return this->totalSize;
-    return lz4State->endOffset - this->startOffset;
+    return (unsigned int)lz4State->endOffset - this->startOffset;
 }
 
 // sub_140ec7af0  name: BSResource::CompressedArchiveStream::DoRead  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x6 of BSResource::Stream; 1 of 1 other sourced functions in this slot have the name)

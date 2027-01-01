@@ -35,16 +35,6 @@ static_assert(sizeof(Struct_140a32d70_newPtr) == 0xC, "Struct_140a32d70_newPtr l
 }
 
 namespace {
-// Struct_140a32d70_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a32d70_oldPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a32d70_oldPtr) == 0x10, "Struct_140a32d70_oldPtr layout");
-}
-
-namespace {
 // Struct_140a329d0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a329d0_vtbl {
     unsigned char _pad_0[0x10];
@@ -222,7 +212,7 @@ unsigned int SkyrimScript___A0xc56ccd02__CastFunctor::Load(void** stream /* src:
     unsigned char result;  // src: GUESS (medium)
     TESForm* linkedForm;  // src: GUESS (medium)
     TESForm* targetForm;  // src: GUESS (medium)
-    Struct_140a32d70_oldPtr* oldPtr;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* oldPtr;  // src: GUESS (medium)
     BSScript__IVirtualMachine* newPtr;  // src: GUESS (medium)
     char ok;  // src: GUESS (medium)
 
@@ -259,13 +249,13 @@ L14:
     goto L15;
 L16:
     // swap in the new refcounted debug interface, releasing the old one
-    oldPtr = (Struct_140a32d70_oldPtr*)this->vm;
+    oldPtr = (BSScript__IVirtualMachine*)this->vm;
     newPtr = GameVM_pInstance->impl;
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)&*(int*)&newPtr->_refCount);
         this->vm = newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, 0xFFFFFFFF) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, 0xFFFFFFFF) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     return (unsigned int)(unsigned char)(result);

@@ -19,14 +19,6 @@
 #include "types/Struct_TESObjectCELL_references_entries_el.h"
 
 namespace {
-// Struct_1402c04e0_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402c04e0_unk40 {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (low) (field of TESForm)
-};
-}
-
-namespace {
 // Struct_TES_exteriorBuffer: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_TES_exteriorBuffer {
     unsigned char _pad_0[0x20];
@@ -187,7 +179,7 @@ void TESObjectCELL::RemoveObstaclesAndDoors() {
             ObjRef objRef(*(char**)refSlot);  // src: GUESS (medium) -- ref held in the current slot
             if (objRef.p) {
                 if (((bool (*)(void*))(*(const TESForm_vtbl**)objRef.p)->GetObstacle)(objRef.p)) NavMeshObstacleManager_RemoveObstacleForReference(NavMeshObstacleManager_pInstance, objRef.p);
-                if (((Struct_1402c04e0_unk40*)(((Struct_1402c04e0_p*)objRef.p)->baseForm))->formType == 0x1d) NavMeshObstacleManager_OnDoorRemove(NavMeshObstacleManager_pInstance, objRef.p);
+                if (((TESForm*)(((Struct_1402c04e0_p*)objRef.p)->baseForm))->formType == 0x1d) NavMeshObstacleManager_OnDoorRemove(NavMeshObstacleManager_pInstance, objRef.p);
             }
         }
         do refSlot += 16;

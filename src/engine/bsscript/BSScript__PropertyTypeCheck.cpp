@@ -18,16 +18,6 @@ struct Struct_1414e3890_unk00 {
 };
 static_assert(sizeof(Struct_1414e3890_unk00) == 0x18, "Struct_1414e3890_unk00 layout");
 }
-namespace {
-// Struct_1414e3890_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414e3890_ctx {
-    Struct_1414e3890_unk00* linkerProcessor;      // 00  src: GUESS (medium)
-    void* objectName;                        // 08  src: GUESS (medium)
-    unsigned char hasFailed;                // 10  src: GUESS (medium)
-    unsigned char _pad_11[0x7];
-};
-static_assert(sizeof(Struct_1414e3890_ctx) == 0x18, "Struct_1414e3890_ctx layout");
-}
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -80,7 +70,7 @@ struct NativeFunctionStub {
 // sub_1414e3890: validates BSScript property get/set function forms against NativeFunctionStub
 __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src: GUESS (medium) */, Struct_140383dd0* prop /* src: GUESS (medium) */) {
     SKD_FN(1414e3890);
-    Struct_1414e3890_ctx* ctx /* src: GUESS (medium) */ = (Struct_1414e3890_ctx*)this;
+    BSScript__PropertyTypeCheck* ctx /* src: GUESS (medium) */ = this;
     AutoMemContext tagGuard(MC_VM_TYPES);  // src: GUESS (low) scope tag while validating property forms
 
     if (prop->autoVarIndex == 0xFFFFFFFF) {
@@ -114,7 +104,7 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
                     "Error: Property get function for property \"%s\" in object \"%s\" does not have the correct form.",
                     *propName,
                     (const char*)ctx->objectName);
-                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->linkerProcessor->unk10, buf, 2u);
+                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)((Struct_1414e3890_unk00 *)ctx->linkerProcessor)->unk10, buf, 2u);
                 ctx->hasFailed = 1;
             }
             if (funcPtr && _InterlockedExchangeAdd((volatile long*)(funcPtr + 8), -1) == 1) {
@@ -173,7 +163,7 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
                     "Error: Property set function for property \"%s\" in object \"%s\" does not have the correct form.",
                     *propName,
                     (const char*)ctx->objectName);
-                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->linkerProcessor->unk10, buf, 2u);
+                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)((Struct_1414e3890_unk00 *)ctx->linkerProcessor)->unk10, buf, 2u);
                 ctx->hasFailed = 1;
             }
             if (funcPtr && _InterlockedExchangeAdd((volatile long*)(funcPtr + 8), -1) == 1) {

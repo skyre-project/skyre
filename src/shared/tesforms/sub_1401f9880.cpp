@@ -1,6 +1,7 @@
 // name: TESForm::GetOrCreateCacheEntry  // src: GUESS (confidence: low) (hashes key into cache buckets, creates entry on miss, then dispatches to sub_1401f9440 or sub_1401f8)
 // sub_1401f9880: cache lookup/insert keyed by hash of (a3,a4); dispatches to sub_1401f8d60 or sub_1401f9440.
 #include "types/MemoryManager.h"
+#include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
 #include "types/TESWorldSpace.h"
 #include <windows.h>
@@ -28,16 +29,6 @@ static_assert(sizeof(Struct_1401f9880_newEntry) == 0x30, "Struct_1401f9880_newEn
 
 // Opaque_1401f9880_newEntryCopy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f9880_newEntryCopy;
-
-namespace {
-// Struct_1401f9880_innerForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401f9880_innerForm {
-    unsigned char _pad_0[0x18];
-    unsigned char flags;  // 18  src: GUESS (low)
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_1401f9880_innerForm) == 0x20, "Struct_1401f9880_innerForm layout");
-}
 
 namespace {
 // Struct_1401f9880_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -95,14 +86,14 @@ extern "C" char DAT_1420791f8[];
 
 extern "C" long long sub_1401f9880(Struct_1401f9880_cache* cache /* src: GUESS (medium) */, TESWorldSpace* ctx /* src: GUESS (low) */, unsigned int keyLo /* src: GUESS (medium) */, unsigned int keyHi /* src: GUESS (medium) */, char* form /* src: GUESS (medium) */, int paramA /* src: GUESS (low) */, int paramB /* src: GUESS (low) */) {
     TESForm* formArg = (TESForm*)form;  // src: GUESS (medium) original a5, kept for later calls
-    Struct_1401f9880_innerForm* innerForm;  // src: GUESS (low) result of vtable slot 0x160
-    Struct_1401f9880_innerForm* innerFormChk;  // src: GUESS (low) copy of innerForm for null/flag test
+    TESObjectREFR* innerForm;  // src: GUESS (low) result of vtable slot 0x160
+    TESObjectREFR* innerFormChk;  // src: GUESS (low) copy of innerForm for null/flag test
     Struct_1401f9880_entry* entry;  // src: GUESS (medium) cached object at cache+0x30
     unsigned int hashKey;  // src: GUESS (medium) hash of keyLo/keyHi
     char* result;  // src: GUESS (medium) cache entry returned to caller
 
     // Fast path: form resolves to a valid inner form that is not flagged (bit 1 at +0x18).
-    if (form && (innerForm = (Struct_1401f9880_innerForm*)((TESForm*)form)->AsReference2(), (innerFormChk = innerForm) != 0) && TESObjectREFR_GetPermanentlyPersistent((char*)innerForm) && (innerFormChk->flags & 2) == 0) {
+    if (form && (innerForm = ((TESForm*)form)->AsReference2(), (innerFormChk = innerForm) != 0) && TESObjectREFR_GetPermanentlyPersistent((char*)innerForm) && ((*(unsigned char*)&innerFormChk->inGameFormFlags) & 2) == 0) {
         entry = (Struct_1401f9880_entry*)cache->persistentForms;
         if (!entry) {
             // Lazily allocate the per-cache object (0x38 bytes) on first use.

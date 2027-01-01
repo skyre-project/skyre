@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/MagicTarget__ForEachActiveEffectVisitor.h"
 
+struct ActiveEffect;
 struct FinishActiveEffectVisitor;
 
 struct FinishActiveEffectVisitor_vtbl {
@@ -28,7 +29,7 @@ struct FinishActiveEffectVisitor : public MagicTarget__ForEachActiveEffectVisito
 
     // flat union member was: const FinishActiveEffectVisitor_vtbl* vtbl;   // classhdr: vtable access
 
-    void* endingEffect;                       // 08  // src: FO4_PDB +0x8 (old: unk08)
+    ActiveEffect* endingEffect;               // 08  // src: FO4_PDB +0x8 (old: unk08)  // type src: FO4_PDB
     int8_t found;                             // 10  std::int8_t  // src: FO4_PDB +0x10 (old: unk10)
     unsigned char _pad_11[0x7];
 

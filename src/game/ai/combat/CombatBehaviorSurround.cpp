@@ -152,14 +152,6 @@ struct CombatBehaviorTreeNode;
 struct MemoryManager;
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a) throw(...);  // 1408752f0
 extern "C" char DAT_14195ad38[];
-namespace {
-// Struct_1408839f0_obj_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408839f0_obj::unk00; class not known)
-struct Struct_1408839f0_obj_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_1408839f0_obj_unk00) == 0x18, "Struct_1408839f0_obj_unk00 layout");
-}
 // Opaque_1408839f0_tlsObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408839f0_tlsObj;
 extern "C" unsigned int DAT_14369a278;
@@ -348,8 +340,8 @@ CombatBehaviorTreeNodeObject* CombatBehaviorSurround::Create() throw(...) {
 // sub_1408839f0: dispatch on object type field +0x14 (==5 path, 1..3 path, else), TLS-slot helper calls
 char CombatBehaviorSurround::Update() {
     SKD_FN(1408839f0);
-    CombatPath_Update((Struct_1408839f0_obj_unk00*)this->path);
-    int typeId = ((Struct_1408839f0_obj_unk00*)this->path)->unk14;  // src: GUESS (high) (type field at +0x14)
+    CombatPath_Update((CombatPath*)this->path);
+    int typeId = ((CombatPath*)this->path)->state;  // src: GUESS (high) (type field at +0x14)
     if (typeId == 5) {
         Opaque_1408839f0_tlsObj* tlsObj = (Opaque_1408839f0_tlsObj*)TlsSlot6A0();  // src: GUESS (medium)
         ((void (*)(void* thread /* src: GUESS (low) */, void* flag /* src: GUESS (low) */))CombatBehaviorThread_SetStatus)(tlsObj, (char*)1);

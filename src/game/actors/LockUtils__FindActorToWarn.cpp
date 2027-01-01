@@ -13,14 +13,6 @@ struct ActorKnowledge;
 struct DetectionState;
 struct PlayerCharacter;
 namespace {
-// Struct_140477590_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140477590_unk00 {
-    unsigned char _pad_0[0x60];
-    char* parentCell;  // 60  // src: FO4_PDB (confidence: medium) (TESObjectREFR::pParentCell)
-};
-static_assert(sizeof(Struct_140477590_unk00) == 0x68, "Struct_140477590_unk00 layout");
-}
-namespace {
 // Struct_140477590_refHandle_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140477590_refHandle::unk00; class not known)
 struct Struct_140477590_refHandle_unk00 {
     unsigned char _pad_0[0x14];
@@ -34,16 +26,6 @@ struct Struct_140477590_refHandle {
     Struct_140477590_refHandle_unk00* knowledge;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140477590_refHandle) == 0x8, "Struct_140477590_refHandle layout");
-}
-namespace {
-// Struct_140477590_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140477590_owner {
-    Struct_140477590_unk00* actor;      // 00  // src: FO4_PDB (confidence: medium) (LockUtils::FindActorToWarn::pActor)
-    void* actorToWarn;                        // 08  src: GUESS (medium)
-    char needToRepeat;                  // 10  // src: FO4_PDB (confidence: medium) (LockUtils::FindActorToWarn::bNeedToRepeat)
-    unsigned char _pad_11[0x7];
-};
-static_assert(sizeof(Struct_140477590_owner) == 0x18, "Struct_140477590_owner layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" bool Actor_IsKnockedDown(void* a);  // 140687a20
@@ -68,7 +50,7 @@ struct Rel {
 // Resolves a candidate handle, validates it against a1's cached object, and records it on success (refcount released by guard).
 long long LockUtils__FindActorToWarn::sub_140477590(long long unusedArg /* src: GUESS (high) */, void* refHandle__p) {
     SKD_FN(140477590);
-    Struct_140477590_owner* owner /* src: GUESS (low) */ = (Struct_140477590_owner*)this;
+    LockUtils__FindActorToWarn* owner /* src: GUESS (low) */ = this;
     Struct_140477590_refHandle* refHandle /* src: GUESS (medium) */ = (Struct_140477590_refHandle*)refHandle__p;
     Rel guard;  // src: GUESS (high) -- RAII refcount release
     guard.p = 0;
@@ -80,7 +62,7 @@ long long LockUtils__FindActorToWarn::sub_140477590(long long unusedArg /* src: 
     Character* target = resolvedRef;  // src: GUESS (medium) [retyped target -> Character: GUESS (confidence: medium), read off the code]
     guard.p = (char*)target;
     if (target && (char*)target != (char*)owner->actor) {
-        TESObjectCELL* cachedCell = (TESObjectCELL*)(owner->actor)->parentCell;  // src: GUESS (medium)
+        TESObjectCELL* cachedCell = (((Actor *)owner->actor))->parentCell;  // src: GUESS (medium)
         if (cachedCell) {
             if (!((TESObjectREFR*)target)->IsDead(0) && (target->actorState1.lifeState & 0x1e00000) != 0x200000 && !Actor_IsKnockedDown(target) && (int)target->boolBits >= 0 && (target->actorState1.lifeState & 0x1e00000) != 0x600000 && target->parentCell == cachedCell
                 // TESObjectCELL::IsActorCellOwner

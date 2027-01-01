@@ -149,14 +149,6 @@ struct Struct_140254de0_node {
 static_assert(sizeof(Struct_140254de0_node) == 0x10, "Struct_140254de0_node layout");
 }
 namespace {
-// Struct_1402549f0_self: the part of an object this function uses; src: SHAPE (a view, used as TESRegionGrassObjectList by the code it comes from or goes to, field names from there)
-struct Struct_1402549f0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char item[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402549f0_self) == 0x10, "Struct_1402549f0_self layout");
-}
-namespace {
 // Struct_1402549f0_entryInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402549f0_entryInfo {
     unsigned char _pad_0[0x14];
@@ -197,7 +189,7 @@ TESRegionGrassObjectList* TESRegionGrassObjectList::DeletingDtor(unsigned int fl
 // +0x10 to its tail and append a pooled node holding the payload (or store into an empty tail), then bump +0x1c.
 void TESRegionGrassObjectList::AddTailSimple(TESRegionGrassObject* payload /* src: GUESS (medium) */) {
     SKD_FN(1402547c0);
-    TESRegionGrassObjectList* list /* src: GUESS (medium) */ = (TESRegionGrassObjectList*)this;
+    TESRegionGrassObjectList* list /* src: GUESS (medium) */ = this;
     if (payload == nullptr) {
         // null payload only counts
         (list->count)++;
@@ -444,7 +436,7 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
     Struct_1402549f0_entryInfo* entryInfo = (Struct_1402549f0_entryInfo*)(*(void* (**)(void*))(*(char**)entry + 0x10))(entry);  // src: GUESS (medium)
     void* node = TESRegionGrassObjectList_Find(self, entryInfo->formID, subKey);  // src: GUESS (medium)
     if (!node) return 0;
-    Struct_1402549f0_cur* listHead = (Struct_1402549f0_cur*)((Struct_1402549f0_self*)self)->item;  // src: GUESS (medium)
+    Struct_1402549f0_cur* listHead = (Struct_1402549f0_cur*)&self->item;  // src: GUESS (medium)
     Struct_1402549f0* listFirst = (Struct_1402549f0*)self->next;  // src: GUESS (medium)
     if (listFirst || listHead->grassObject) {
         Struct_1402549f0* cur = (Struct_1402549f0*)listHead;  // src: GUESS (medium)

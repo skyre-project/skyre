@@ -97,7 +97,7 @@ long long PathFollowerStatePlayIdle::Update_141245800(void* ctx__p, void** newId
     if ((char*)*newIdle != oldIdle) {
         if ((*newIdle))
             _InterlockedIncrement((volatile long*)(*newIdle));
-        this->idleData = *newIdle;
+        this->idleData = (PathIdleData*)*newIdle;
         if (oldIdle) {
             ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)oldIdle, -1);
             if ((int)ret == 1)

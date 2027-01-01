@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
+#include "types/NiQuaternion.h"
+#include "types/NiPoint3.h"
 #include "types/MemoryManager.h"
 #include "types/NiParticlesData.h"
 #include <stdint.h>
@@ -24,24 +26,6 @@ namespace {
 struct Struct_140faadf0_cursor {
     unsigned long long unk00;  // 00
 };
-}
-
-namespace {
-// Struct_140faadf0_rotations_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140faadf0_rotations_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_140faadf0_rotations_el) == 0x10, "Struct_140faadf0_rotations_el layout");
-}
-
-namespace {
-// Struct_140faadf0_rotationAxes_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140faadf0_rotationAxes_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x4];
-};
-static_assert(sizeof(Struct_140faadf0_rotationAxes_el) == 0xC, "Struct_140faadf0_rotationAxes_el layout");
 }
 
 extern "C" void* vtbl_141a628d8[];
@@ -138,9 +122,9 @@ void NiPSysData::LoadBinary_140faadf0(NiStream* stream /* src: GUESS (high) */) 
         }
         *(char**)&this->rotationAxes = buf;
         for (unsigned short i = 0; i < this->maxNumVertices; ++i)
-            NiQuaternion_ToAngleAxis((char*)((Struct_140faadf0_rotations_el*)this->rotations)[i].unk00,
+            NiQuaternion_ToAngleAxis((char*)&this->rotations[i].w,
                                      (char*)&((unsigned int*)this->rotationAngles)[i],
-                                     (char*)((Struct_140faadf0_rotationAxes_el*)this->rotationAxes)[i].unk00);
+                                     (char*)&this->rotationAxes[i].x);
         this->SetRotations(0);
     }
 

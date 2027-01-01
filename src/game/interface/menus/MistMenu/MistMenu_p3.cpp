@@ -2,17 +2,10 @@
 // Layout: types/MistMenu.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with MistMenu.cpp.
 #include "types/MistMenu.h"
+#include "types/NiAVObject.h"
 #include "types/UI3DSceneManager.h"
 #include "global_names.h"  // global names
 #include "skd_ints.h"
-namespace {
-// Struct_1409668f0_delegate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409668f0_delegate {
-    unsigned char _pad_0[0xE4];
-    unsigned char worldBound[0x4];  // E4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1409668f0_delegate) == 0xE8, "Struct_1409668f0_delegate layout");
-}
 namespace {
 // Struct_1409668f0_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409668f0_out_2 {
@@ -62,14 +55,6 @@ struct Struct_1409669d0_handleData {
 };
 static_assert(sizeof(Struct_1409669d0_handleData) == 0x30, "Struct_1409669d0_handleData layout");
 }
-namespace {
-// Struct_1409669d0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409669d0_node {
-    unsigned char _pad_0[0xE4];
-    unsigned char worldBound[0x4];  // E4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1409669d0_node) == 0xE8, "Struct_1409669d0_node layout");
-}
 // sub_1409668f0  name: MistMenu::GetProbeDelta  // src: GUESS (confidence: low) (writes constant to out, then stores to-from x/y after a probe call with a delegate at +0x28)
 // sub_1409668f0: out = constant; if flag ok, call sub_140ef0970 and store (v6 - v8) x/y to out.
 long long MistMenu::GetProbeDelta(void* out__p) {
@@ -84,7 +69,7 @@ long long MistMenu::GetProbeDelta(void* out__p) {
         ret = (Struct_1409668f0_ret*)(flagBits + 0xD0000000u);
         if ((((unsigned int)(long long)ret) & 0xEFFFFFFFu) == 0) {
             ret = (Struct_1409668f0_ret*)*(long long*)&this->loadScreenModelHandle.entry;
-            Struct_1409668f0_delegate* delegate = (Struct_1409668f0_delegate*)ret->delegate;  // src: GUESS (low)
+            NiAVObject* delegate = (NiAVObject*)ret->delegate;  // src: GUESS (low)
             if (delegate) {
                 ret = (Struct_1409668f0_ret*)NiCamera_ScreenSpaceBoundBoundNoClip(UI3DSceneManager_pInstance->camera,  // src: GUESS (low)
                                                                                   &delegate->worldBound,
@@ -122,12 +107,12 @@ long long MistMenu::ComputeClampedBoundsRatio(u64* outRatio /* src: GUESS (high)
         flags += 0xd0000000u;
         if (!(flags & 0xefffffffu)) {
             handleData = (Struct_1409669d0_handleData*)(*(long long*)&self->loadScreenModelHandle);
-            Struct_1409669d0_node* node = (Struct_1409669d0_node*)handleData->model;  // src: GUESS (low) (pointer at handleData+0x28)
+            NiAVObject* node = (NiAVObject*)handleData->model;  // src: GUESS (low) (pointer at handleData+0x28)
             if (node) {
                 float clampRange = kFloat_1em5;  // src: GUESS (low) (float constant passed through)
                 // NiCamera::ScreenSpaceBoundBoundNoClip clamps lo/hi to screen space
                 handleData = (Struct_1409669d0_handleData*)((long long (*)(void*, void*, void*, void*, float))NiCamera_ScreenSpaceBoundBoundNoClip)(UI3DSceneManager_pInstance->camera,  // src: GUESS (low)
-                                                                                                                                                    &node->worldBound, lo, hi, clampRange);
+                                                                                                                                                    (unsigned char(*)[4])&node->worldBound, lo, hi, clampRange);
                 float loX = lo[0];  // src: GUESS (medium) (clamped low X)
                 float loY = lo[1];  // src: GUESS (medium) (clamped low Y)
                 if (loX <= 1.0f) {

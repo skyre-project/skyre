@@ -41,17 +41,6 @@ static_assert(sizeof(Struct_1403b5750_rankItem) == 0x18, "Struct_1403b5750_rankI
 }
 
 namespace {
-// Struct_1403b5b70_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403b5b70_obj {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // +1A  src: GUESS (low) (field of TESForm)
-    unsigned char _pad_1B[0x15];
-    unsigned char reactionForm[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403b5b70_obj) == 0x38, "Struct_1403b5b70_obj layout");
-}
-
-namespace {
 // Struct_1403b51a0_nextNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b51a0_nextNode {
     unsigned char _pad_0[0x10];
@@ -141,14 +130,6 @@ static_assert(sizeof(Struct_1403b5480_node) == 0x18, "Struct_1403b5480_node layo
 extern "C" float DAT_14324430c;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" void ProcessLists_AlertGuardsToPlayerResistingArrest(void*, void*);  // 140786250
-namespace {
-// Struct_1403b5750_nextNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403b5750_nextNode {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403b5750_nextNode) == 0x10, "Struct_1403b5750_nextNode layout");
-}
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void* BSSimpleList_RANK_DATA_RemoveAll(void* list, void* (*a2)(void*, long long), long long a3);  // 1403b66a0
@@ -263,14 +244,6 @@ extern "C" void TESReactionForm_SetReaction(void* a, long long b, int c);  // 14
 extern "C" void TESReactionForm_ModReaction(void* p, long long modTarget, int modDelta);  // 1401f0130
 extern "C" int FactionReactionsFunctor(void*);  // 1403b5b70
 extern "C" TESDataHandler* DAT_14219ded8;
-namespace {
-// Struct_1403b5830_after: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403b5830_after {
-    long long rankData;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403b5830_after) == 0x10, "Struct_1403b5830_after layout");
-}
 extern "C" const float DAT_1417f4248;
 extern "C" char* SkipIDTagPrefix(void* p);  // 14020d100
 extern "C" unsigned int BGSLocalizedString_QLength(void* p);  // 14020d280
@@ -282,14 +255,6 @@ struct Struct_1403b4970_found {
     unsigned char insignia[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b4970_found) == 0x20, "Struct_1403b4970_found layout");
-}
-namespace {
-// Struct_1403b4970_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403b4970_node {
-    long long rank;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403b4970_node) == 0x10, "Struct_1403b4970_node layout");
 }
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
@@ -465,7 +430,7 @@ void TESFaction::ResetResistArrestTimeStamp() {
 void TESFaction::ClearRankDataList() {
     SKD_FN(1403b5750);
     for (;;) {
-        Struct_1403b5750_nextNode* nextNode = (Struct_1403b5750_nextNode*)this->rankData.next;  // src: GUESS (medium)
+        clib::BSSimpleList<GROUP_REACTION *>* nextNode = (clib::BSSimpleList<GROUP_REACTION *>*)this->rankData.next;  // src: GUESS (medium)
         if (!nextNode && !this->rankData.item)
             break;
         Struct_1403b5750_rankItem* rankItem = (Struct_1403b5750_rankItem*)this->rankData.item;  // src: GUESS (medium)
@@ -475,13 +440,13 @@ void TESFaction::ClearRankDataList() {
             BSFixedString_Release((clib::BSFixedString*)&rankItem->femaleTitle);
             BSFixedString_Release((clib::BSFixedString*)rankItem);
             operator_delete_sized(rankItem, 0x20);
-            nextNode = (Struct_1403b5750_nextNode*)this->rankData.next;
+            nextNode = (clib::BSSimpleList<GROUP_REACTION *>*)this->rankData.next;
         }
         if (nextNode) {
             // unlink the node from the list, then free it
-            *(char**)&this->rankData.next = (char*)nextNode->next;
-            *(char**)&this->rankData.item = (char*)nextNode->item;
-            nextNode->next = 0;
+            *(char**)&this->rankData.next = (char*)(*(void **)&nextNode->next);
+            *(char**)&this->rankData.item = (char*)(*(void **)&nextNode->item);
+            (*(void **)&nextNode->next) = 0;
             BSSimpleList_RANK_DATA_RemoveAll(nextNode, 0, 0);
             operator_delete_sized(nextNode, 0x10);
         } else {
@@ -572,22 +537,22 @@ int TESFaction::ProcessReactions() {
     SKD_FN(1403b5b70);
     if (!this)
         return 1;
-    Struct_1403b5750_nextNode* node = (Struct_1403b5750_nextNode*)&this->reactions;  // src: GUESS (medium) list cursor at reactions (+0x38)
-    if (!this->reactions.next && !node->item)
+    clib::BSSimpleList<GROUP_REACTION *>* node = &this->reactions;  // src: GUESS (medium) list cursor at reactions (+0x38)
+    if (!this->reactions.next && !(*(void **)&node->item))
         return 1;
     do {
-        Struct_1403b5b70_entry* entry = (Struct_1403b5b70_entry*)node->item;  // src: GUESS (medium) list entry
+        Struct_1403b5b70_entry* entry = (Struct_1403b5b70_entry*)(*(void **)&node->item);  // src: GUESS (medium) list entry
         if (entry) {
-            Struct_1403b5b70_obj* obj = (Struct_1403b5b70_obj*)entry->form;  // src: GUESS (medium) object held by entry
+            TESFaction* obj = (TESFaction*)entry->form;  // src: GUESS (medium) object held by entry
             if (obj) {
                 // form type 0x0B is the only one handled here
-                if (obj->formType == 0xb && (unsigned)(entry->combatReaction - 2) <= 1 && (unsigned)TESReactionForm_GetFactionCombatRelation((char*)&obj->reactionForm, this) - 2 > 1) {
-                    TESReactionForm_SetFightReaction((char*)&obj->reactionForm, this, 3);
+                if (obj->formType == 0xb && (unsigned)(entry->combatReaction - 2) <= 1 && (unsigned)TESReactionForm_GetFactionCombatRelation((char*)&static_cast<TESReactionForm&>(*obj), this) - 2 > 1) {
+                    TESReactionForm_SetFightReaction((char*)&static_cast<TESReactionForm&>(*obj), this, 3);
                     ((TESForm*)obj)->AddChange(4);
                 }
             }
         }
-        node = (Struct_1403b5750_nextNode*)node->next;
+        node = (clib::BSSimpleList<GROUP_REACTION *>*)(*(void **)&node->next);
     } while (node);
     return 1;
 }
@@ -711,20 +676,20 @@ done:
 __int64* TESFaction::RemoveRank(s64 key /* src: GUESS (high) */) {
     SKD_FN(1403b5830);
     __int64* link = (__int64*)&this->rankData;  // src: GUESS (medium) list head slot at +0xE0
-    Struct_1403b5830_after* prev = nullptr;  // src: GUESS (medium) node before link
-    Struct_1403b5830_after* node;  // src: GUESS (medium) candidate node
-    Struct_1403b5830_after* after;  // src: GUESS (medium) node after prev
+    clib::BSSimpleList<RANK_DATA *>* prev = nullptr;  // src: GUESS (medium) node before link
+    clib::BSSimpleList<RANK_DATA *>* node;  // src: GUESS (medium) candidate node
+    clib::BSSimpleList<RANK_DATA *>* after;  // src: GUESS (medium) node after prev
     __int64* pred;  // src: GUESS (medium) node before the match
     bool linkNull = link == nullptr;  // src: GUESS (low) loop flag: current link is null
     for (;; linkNull = node == nullptr) {
         if (linkNull)
             return link;  // src: GUESS (low)
-        node = (Struct_1403b5830_after*)link[1];
+        node = (clib::BSSimpleList<RANK_DATA *>*)link[1];
         if (!node && !link[0])
             return link;  // src: GUESS (low)
         if (link[0] == key)
             break;
-        prev = (Struct_1403b5830_after*)link;
+        prev = (clib::BSSimpleList<RANK_DATA *>*)link;
         link = (__int64*)link[1];
     }
     if (!prev) {
@@ -732,37 +697,37 @@ __int64* TESFaction::RemoveRank(s64 key /* src: GUESS (high) */) {
             link[0] = 0;
             return link;  // src: GUESS (low)
         }
-        link[1] = node->next;
-        link[0] = node->rankData;
-        node->next = 0;
+        link[1] = (*(long long*)&node->next);
+        link[0] = (*(long long*)&node->item);
+        (*(long long*)&node->next) = 0;
         BSSimpleList_RANK_DATA_RemoveAll(node, 0, 0);
         return ((__int64* (*)(void*, int))operator_delete_sized)(node, 16);
     }
     if (key) {
-        after = (Struct_1403b5830_after*)prev->next;
-        if (after || prev->rankData) {
+        after = (clib::BSSimpleList<RANK_DATA *>*)(*(long long*)&prev->next);
+        if (after || (*(long long*)&prev->item)) {
             node = prev;
             pred = (__int64*)prev;
-            while (node->rankData != key) {
+            while ((*(long long*)&node->item) != key) {
                 pred = (__int64*)node;
-                node = (Struct_1403b5830_after*)node->next;
+                node = (clib::BSSimpleList<RANK_DATA *>*)(*(long long*)&node->next);
                 if (!node)
                     return link;  // src: GUESS (low)
             }
             if (node == prev) {
                 if (after) {
-                    prev->next = after->next;
-                    prev->rankData = after->rankData;
-                    after->next = 0;
+                    (*(long long*)&prev->next) = (*(long long*)&after->next);
+                    (*(long long*)&prev->item) = (*(long long*)&after->item);
+                    (*(long long*)&after->next) = 0;
                     BSSimpleList_RANK_DATA_RemoveAll(after, 0, 0);
                     return ((__int64* (*)(void*, int))operator_delete_sized)(after, 16);
                 } else {
-                    prev->rankData = 0;
+                    (*(long long*)&prev->item) = 0;
                 }
                 return link;  // src: GUESS (low)
             }
-            pred[1] = node->next;
-            node->next = 0;
+            pred[1] = (*(long long*)&node->next);
+            (*(long long*)&node->next) = 0;
             BSSimpleList_RANK_DATA_RemoveAll(node, 0, 0);
             return ((__int64* (*)(void*, int))operator_delete_sized)(node, 16);
         }
@@ -824,23 +789,23 @@ char* TESFaction::GetRankName(int index /* src: GUESS (medium) */, Struct_14020d
 // sub_1403b4970  name: TESFaction::GetRankInsignia  // src: FO4_PDB (TESFaction::GetRankInsignia, Diaphora partial match (Local affinity, ratio 0.938), agrees with candidate rank 1)
 long long TESFaction::GetRankInsignia(int aiRank /* name src: FO4_PDB */) {
     SKD_FN(1403b4970);
-    TESFaction* self /* src: GUESS (high) */ = (TESFaction*)this;
+    TESFaction* self /* src: GUESS (high) */ = this;
     int i = 0;  // src: GUESS (medium)
-    Struct_1403b4970_node* node = (Struct_1403b4970_node*)&self->rankData;  // src: GUESS (medium)
+    clib::BSSimpleList<RANK_DATA *>* node = &self->rankData;  // src: GUESS (medium)
     Struct_1403b4970_found* found = 0;  // src: GUESS (medium)
     long long next;  // src: GUESS (medium)
     if (!node)
         return 0;
     do {
-        next = node->next;
-        if (!next && !node->rank)
+        next = (*(long long*)&node->next);
+        if (!next && !(*(long long*)&node->item))
             break;
         if (found)
             goto LABEL_9;
         if (i == aiRank)
-            found = (Struct_1403b4970_found*)node->rank;
+            found = (Struct_1403b4970_found*)(*(long long*)&node->item);
         ++i;
-        node = (Struct_1403b4970_node*)node->next;
+        node = (clib::BSSimpleList<RANK_DATA *>*)(*(long long*)&node->next);
     } while (next);
     if (!found)
         return 0;
@@ -856,7 +821,7 @@ LABEL_9: {
 // sub_1403b49f0: walk list at this+0xE0 to idx-th node; if found, call sub_140eb1120(node+0x18,str) with TLS tag 0x65 set.
 uint64_t* TESFaction::SetRankInsignia(int aiRank /* name src: FO4_PDB */, const char* apImageFile /* name src: FO4_PDB */) {
     SKD_FN(1403b49f0);
-    TESFaction* self = (TESFaction*)this;
+    TESFaction* self = this;
     int index = 0;  // src: GUESS (medium) (running node counter)
     uint64_t* match = 0;  // src: GUESS (medium) (node whose index equals idx)
     uint64_t* cursor = (uint64_t*)&self->rankData;  // src: GUESS (medium) (list head at +0xE0)

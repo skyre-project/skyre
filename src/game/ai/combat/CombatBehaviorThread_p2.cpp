@@ -1,6 +1,7 @@
 // CombatBehaviorThread: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorThread.h
 #include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorTreeNode.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1408b7d60.h"
 #include "types/NiRefObject.h"
@@ -191,14 +192,6 @@ extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 14
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 // Checks if either node is in the +0x160 parent chain of the other.
-namespace {
-// Struct_1408730d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408730d0_p {
-    unsigned char _pad_0[0x160];
-    unsigned long long parent;  // 160  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408730d0_p) == 0x168, "Struct_1408730d0_p layout");
-}
 struct CombatBehaviorThread;
 extern "C" void CombatBehaviorThread_SetAborted(void* self /* src: GUESS (medium) */);  // 140873530
 extern "C" void CombatBehaviorController_QueueThread(void*, void*);  // 14086e1c0
@@ -220,14 +213,6 @@ struct Struct_140873530_self {
     unsigned char _pad_194[0x4];
 };
 static_assert(sizeof(Struct_140873530_self) == 0x198, "Struct_140873530_self layout");
-}
-namespace {
-// Struct_1408735a0_unk138: the part of an object this function uses; src: SHAPE (a view, used as CombatBehaviorTreeNode by the code it comes from or goes to, field names from there)
-struct Struct_1408735a0_unk138 {
-    unsigned char _pad_0[0x8];
-    char* name;  // 08
-};
-static_assert(sizeof(Struct_1408735a0_unk138) == 0x10, "Struct_1408735a0_unk138 layout");
 }
 namespace {
 // Struct_1408735a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -461,16 +446,16 @@ bool CombatBehaviorThread::CheckRelated(const void* other /* src: GUESS (high) *
     if (other == self)
         return true;
 
-    const Struct_1408730d0_p* p = (Struct_1408730d0_p*)*(const void* const*)((const char*)self + 0x160);
+    const CombatBehaviorThread* p = (CombatBehaviorThread*)*(const void* const*)((const char*)self + 0x160);
     while (p && p != other)
-        p = (Struct_1408730d0_p*)p->parent;
+        p = p->parent;
 
     if (p == other)
         return true;
 
-    const Struct_1408730d0_p* q = (Struct_1408730d0_p*)*(const void* const*)((const char*)other + 0x160);
+    const CombatBehaviorThread* q = (CombatBehaviorThread*)*(const void* const*)((const char*)other + 0x160);
     while (q && q != self)
-        q = (Struct_1408730d0_p*)q->parent;
+        q = q->parent;
 
     if (q == self)
         return true;
@@ -575,7 +560,7 @@ unsigned short* CombatBehaviorThread::SaveGame(BGSSaveGameBuffer* buf /* src: GU
     this->currentNode = (CombatBehaviorTreeNode*)savedList;
     *tlsSlot = savedSlot;
     if ((unsigned int)this->state == 2) {
-        buf->SaveString(((Struct_1408735a0_unk138*)this->currentNode)->name);
+        buf->SaveString(this->currentNode->name.data);
     }
     return savedList;  // src: GUESS (low)
 }

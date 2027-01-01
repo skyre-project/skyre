@@ -10,15 +10,6 @@ struct NiCollisionData;
 struct NiPoint3;
 
 namespace {
-// Struct_140f24f30_rootB: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f24f30_rootB {
-    unsigned char _pad_0[0x24];
-    unsigned char worldVelocity[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f24f30_rootB) == 0x28, "Struct_140f24f30_rootB layout");
-}
-
-namespace {
 // Struct_140f24f30_objA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f24f30_objA {
     unsigned char _pad_0[0x40];
@@ -128,11 +119,11 @@ extern "C" __int64 sub_140f24f30(
             NiBoundingVolume_FindTriIntersect(
                 distance,
                 (const NiBoundingVolume*)handler,
-                (const NiPoint3*)((Struct_140f24f30_rootB*)rootB)->worldVelocity,
+                (const NiPoint3*)&rootB->unk24,
                 (const NiPoint3*)elem[0],
                 (const NiPoint3*)elem[1],
                 (const NiPoint3*)elem[2],
-                (const NiPoint3*)((Struct_140f24f30_rootB*)owner)->worldVelocity,
+                (const NiPoint3*)&owner->unk24,
                 &contact->collisionTime,
                 (NiPoint3*)(&contact->contactPoint),
                 flags,

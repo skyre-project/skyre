@@ -17,15 +17,6 @@ struct Struct_1403f37e0_entry {
 static_assert(sizeof(Struct_1403f37e0_entry) == 0x18, "Struct_1403f37e0_entry layout");
 }
 
-namespace {
-// Struct_1403f37e0_container: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f37e0_container {
-    unsigned char _pad_0[0x4];
-    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f37e0_container) == 0x8, "Struct_1403f37e0_container layout");
-}
-
 // Opaque_1403f37e0_table: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403f37e0_table;
 
@@ -60,7 +51,7 @@ extern "C" __int64 sub_1403f37e0(clib::BSTScatterTableBody* container /* src: GU
         container->free = count;
         container->good = count;
     } else {
-        *(long long*)((Struct_1403f37e0_container*)container)->capacity = 0;
+        *(long long*)&container->capacity = 0;
         container->good = 0;
     }
     return result;

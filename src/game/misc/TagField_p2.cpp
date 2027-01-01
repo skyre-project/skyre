@@ -2,6 +2,7 @@
 // Layout: types/TagField.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TagField.cpp.
 #include "types/UI_Text3.h"
+#include "types/DebugText.h"
 #include "types/MemoryManager.h"
 #include "types/UI_element.h"
 #include "types/UI_tag.h"
@@ -23,8 +24,6 @@ struct Struct_14160b470_str {
 static_assert(sizeof(Struct_14160b470_str) == 0x20, "Struct_14160b470_str layout");
 }
 
-// Opaque_14160b470_prev: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14160b470_prev;
 struct Vec4 {
     float x, y, z, w;
 };
@@ -78,7 +77,7 @@ long long TagField::AddTaggedNode(char* str) {
     UI_tag_SetRect(node, &initVec);
     UI_Text3* subsystem = node->label;  // src: GUESS (low) (sub-object at node+0x58)
     if (subsystem->fontSize != *(float*)kFloat_60) {
-        Opaque_14160b470_prev* prev = (Opaque_14160b470_prev*)subsystem->debugText;  // src: GUESS (low) (previously held pointer, freed before reset)
+        DebugText* prev = subsystem->debugText;  // src: GUESS (low) (previously held pointer, freed before reset)
         if (prev)
             GRefCountNTSImpl_Release(prev);
         subsystem->debugText = 0;

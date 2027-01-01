@@ -1,19 +1,12 @@
 // name: Papyrus_Debug_StartScriptProfiling  // src: EXE (Papyrus native registration "Debug"."StartScriptProfiling")
 // sub_140a1f690: script profiling request handler (validate script, message on failure, else start profiling).
 #include "types/Struct_1409c33f0.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BSScript__ObjectTypeInfo;
 
-namespace {
-// Struct_140a1f690_scriptObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a1f690_scriptObj {
-    unsigned char _pad_0[0x20];
-    unsigned int linkedValid;  // 20  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
-};
-static_assert(sizeof(Struct_140a1f690_scriptObj) == 0x24, "Struct_140a1f690_scriptObj layout");
-}
 struct SkyrimVM;
 
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -48,7 +41,7 @@ extern "C" void sub_140a1f690(BSScript__Internal__VirtualMachine* self /* src: G
     }
     {
         StrGuard nameGuard(scriptName);  // src: GUESS (medium)
-        Struct_140a1f690_scriptObj* scriptObj = nullptr;  // src: GUESS (medium)
+        BSScript__ObjectTypeInfo* scriptObj = nullptr;  // src: GUESS (medium)
         unsigned char resolved = self->GetScriptObjectType1(&nameGuard.v, &scriptObj);  // src: GUESS (medium)
         if (!resolved || !scriptObj) {
             crt_sprintf_s_18990(errMsg, 0x400u, str_ScriptSDoesNotExistIgnoringProfilingRequest, nameGuard.v);

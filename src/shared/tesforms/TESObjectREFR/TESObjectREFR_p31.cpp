@@ -4,6 +4,8 @@
 struct BipedAnim;
 #include "engine_slots.h"
 #include "types/BSMapBase.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BSShadowLight.h"
 #include "types/TESObjectCELL.h"
 #include "types/ShadowSceneNode.h"
 #include "types/TESSound.h"
@@ -87,15 +89,6 @@ static_assert(sizeof(Struct_140174460_GetParentCell_tls) == 0x600, "Struct_14017
 }
 
 namespace {
-// Struct_1402f4cc0_desc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402f4cc0_desc {
-    unsigned char _pad_0[0x20];
-    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402f4cc0_desc) == 0x28, "Struct_1402f4cc0_desc layout");
-}
-
-namespace {
 // Struct_140303010_initialRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140303010_initialRef {
     unsigned char _pad_0[0x28];
@@ -117,13 +110,13 @@ namespace {
 // Struct_1402f4cc0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f4cc0_base {
     unsigned char _pad_0[0x30];
-    Struct_1402f4cc0_desc* unk30;  // 30
+    BGSSoundDescriptorForm* unk30;  // 30
     unsigned char _pad_38[0x48];
-    Struct_1402f4cc0_desc* staticSound;  // 80  src: GUESS (medium)
+    BGSSoundDescriptorForm* staticSound;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x20];
-    Struct_1402f4cc0_desc* activatorSound;  // A8  src: GUESS (medium)
+    BGSSoundDescriptorForm* activatorSound;  // A8  src: GUESS (medium)
     unsigned char _pad_B0[0x60];
-    Struct_1402f4cc0_desc* unk110;  // 110
+    BGSSoundDescriptorForm* unk110;  // 110
 };
 static_assert(sizeof(Struct_1402f4cc0_base) == 0x118, "Struct_1402f4cc0_base layout");
 }
@@ -135,15 +128,6 @@ struct Struct_140300270_result {
     unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140300270_result) == 0x20, "Struct_140300270_result layout");
-}
-
-namespace {
-// Struct_140300270_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140300270_target {
-    unsigned char _pad_0[0x540];
-    float shadowBiasScale;  // 540  src: GUESS (low) (field of BSShadowLight)
-};
-static_assert(sizeof(Struct_140300270_target) == 0x544, "Struct_140300270_target layout");
 }
 
 namespace {
@@ -289,19 +273,6 @@ extern "C" char DAT_1418290b8[];
 extern "C" float VATS_GetTargetUpdateMult(char* self);  // 1408083d0
 extern "C" void* DAT_1431a5720;
 extern "C" float DAT_143275608;
-namespace {
-// Struct_1402fdbf0_targetAlias: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402fdbf0_targetAlias {
-    unsigned char _pad_0[0x10];
-    unsigned short flags;  // 10  src: GUESS (low) (field of NiControllerManager)
-    unsigned char _pad_12[0x3E];
-    void* seqArray;  // 50  src: GUESS (low)
-    unsigned char _pad_58[0x2];
-    unsigned short sequenceCount;  // 5A  src: GUESS (medium)
-    unsigned char _pad_5C[0x4];
-};
-static_assert(sizeof(Struct_1402fdbf0_targetAlias) == 0x60, "Struct_1402fdbf0_targetAlias layout");
-}
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void BGSOpenCloseForm_HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* item);  // 1401d99b0
 extern "C" char BSAnimGroupSequence_PlaySounds(NiControllerSequence* item, char* self);  // 1402205f0
@@ -484,7 +455,7 @@ void TESObjectREFR::AttachSound(bool attach) {
 
     if (attach) {
         if ((this->formFlags & 0x800800) == 0) {
-            Struct_1402f4cc0_desc* desc = 0;  // src: GUESS (medium) (form-type specific sound/desc pointer)
+            BGSSoundDescriptorForm* desc = 0;  // src: GUESS (medium) (form-type specific sound/desc pointer)
             BGSPrimitiveBox* ofs = 0;  // src: GUESS (high) (fields halfExtent.x/halfExtent.y/halfExtent.z read as ofs[3..5])
             float px = this->data.location.x;  // src: GUESS (medium) (position copy of location.x)
             float py = this->data.location.y;  // src: GUESS (medium) (position copy of location.y)
@@ -498,7 +469,7 @@ void TESObjectREFR::AttachSound(bool attach) {
 
             switch (base->formType) {
             case FormType::kSound:
-                desc = ((Struct_1402f4cc0_desc*)((TESSound*)base)->descriptor);
+                desc = ((TESSound*)base)->descriptor;
                 ofs = ExtraDataList_GetPrimitive(&this->extraList);
                 if (ofs) {
                     M3 mat;  // src: GUESS (medium) (3x3 rotation matrix)
@@ -525,7 +496,7 @@ void TESObjectREFR::AttachSound(bool attach) {
                 desc = ((Struct_1402f4cc0_base*)base)->activatorSound;
                 break;
             case FormType::kLight:
-                desc = ((Struct_1402f4cc0_desc*)((TESObjectLIGH*)base)->sound);
+                desc = ((TESObjectLIGH*)base)->sound;
                 break;
             case FormType::kMovableStatic:
                 desc = ((Struct_1402f4cc0_base*)base)->staticSound;
@@ -544,7 +515,7 @@ void TESObjectREFR::AttachSound(bool attach) {
             }
             if (desc) {
                 BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) (BSAudioManager singleton)
-                mgr->GetSoundHandle(&rec.id, &desc->soundDescriptor, ofs ? 0x4000u : 0u);
+                mgr->GetSoundHandle(&rec.id, (unsigned char(*)[8])&static_cast<BSISoundDescriptor&>(*desc), ofs ? 0x4000u : 0u);
                 BSSoundHandle_SetPosition_c99c0(&rec.id, ax, ay, az);
                 if (ofs)
                     BSSoundHandle_SetPosition_c9a30(&rec.id, bx, by, bz);
@@ -664,7 +635,7 @@ __int64 TESObjectREFR::UpdateAnimation_Controllers() {
     NiObject* controller = objectNET->controllers;  // src: GUESS (medium)
     if (controller) {
         NiControllerManager* target = controller->AsNiControllerManager();  // src: GUESS (low)
-        Struct_1402fdbf0_targetAlias* targetAlias = (Struct_1402fdbf0_targetAlias*)target;  // src: GUESS (low)
+        NiControllerManager* targetAlias = target;  // src: GUESS (low)
         if (target) {
             if ((*(unsigned char*)&target->flags >> 3) & 1) {
                 int remaining = 0;  // src: GUESS (medium)
@@ -672,7 +643,7 @@ __int64 TESObjectREFR::UpdateAnimation_Controllers() {
                 if (target->sequenceArray.freeIdx == 0)
                     goto LABEL_16;
                 do {
-                    char** seqArray = (char**)targetAlias->seqArray;  // src: GUESS (medium)
+                    char** seqArray = (char**)targetAlias->sequenceArray.data;  // src: GUESS (medium)
                     NiControllerSequence* item = (NiControllerSequence*)(seqArray[idx]);  // src: GUESS (medium)
                     if (item && item->state) {
                         if (BSAnimGroupSequence_PlaySounds(item, (char*)this)) {
@@ -685,7 +656,7 @@ __int64 TESObjectREFR::UpdateAnimation_Controllers() {
                         }
                     }
                     ++idx;
-                } while (idx < targetAlias->sequenceCount);
+                } while (idx < targetAlias->sequenceArray.freeIdx);
                 if (!remaining) {
                 LABEL_16:
                     // No entries left pending: clear the list's flag 0x8.
@@ -769,7 +740,7 @@ REFR_LIGHT* TESObjectREFR::SetLightDimmer(float value /* src: GUESS (medium) */)
                     result = (REFR_LIGHT*)(size_t)isValid;
                     // Only write the value back when the light's virtual check accepts it.
                     if (isValid)
-                        ((Struct_140300270_target*)target)->shadowBiasScale = value;
+                        ((BSShadowLight*)target)->shadowBiasScale = value;
                 }
             }
         }

@@ -1,6 +1,7 @@
 // CombatBehaviorBash: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorBash.h
 #include "types/CombatBehaviorBash.h"
+#include "types/CombatState.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1408b7d60.h"
 #include "types/NiRefObject.h"
@@ -14,13 +15,10 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 namespace {
-struct Struct_1408806e0_curState;
-}
-namespace {
 // Struct_1408806e0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408806e0_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_1408806e0_curState* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 }
 namespace {
@@ -32,16 +30,10 @@ struct Struct_1408806e0_curCtx {
 };
 }
 namespace {
-struct Struct_1408806e0_flagObj;
-}
-namespace {
-struct Struct_1408806e0_actorState;
-}
-namespace {
 // Struct_1408806e0_ctx_unk158: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408806e0_ctx::unk158; class not known)
 struct Struct_1408806e0_ctx_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_1408806e0_actorState* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 }
 namespace {
@@ -49,44 +41,6 @@ namespace {
 struct Struct_1408806e0_ctx {
     unsigned char _pad_0[0x158];
     Struct_1408806e0_ctx_unk158* behaviorController;  // 158  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1408806e0_curState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408806e0_curState {
-    unsigned char _pad_0[0x8];
-    Struct_1408806e0_flagObj* flagObj;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x18];
-    unsigned int attackerHandle;                 // 28  src: GUESS (low) (field of CombatController)
-    unsigned int targetHandle;                 // 2C  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
-    void* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
-};
-}
-namespace {
-// Struct_1408806e0_flagObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408806e0_flagObj {
-    unsigned char _pad_0[0x5];
-    unsigned char unk05;  // 05
-    unsigned char _pad_6[0x2];
-};
-}
-namespace {
-// Struct_1408806e0_actorState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408806e0_actorState {
-    unsigned char _pad_0[0x8];
-    void* state;  // 08  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_10[0x18];
-    unsigned int attackerHandle;                 // 28  src: GUESS (low) (field of CombatController)
-    unsigned int targetHandle;                 // 2C  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
-    void* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
 };
 }
 extern "C" unsigned int _tls_index;
@@ -143,7 +97,7 @@ void CombatBehaviorBash::Enter() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     void** ctxSlot = &tlsBlock->currentThread;  // src: GUESS (medium)
     Struct_1408806e0_ctx* ctx = (Struct_1408806e0_ctx*)*ctxSlot;  // src: GUESS (low)
-    Struct_1408806e0_actorState* actorState = ctx->behaviorController->unk20;  // src: GUESS (low)
+    CombatController* actorState = ctx->behaviorController->unk20;  // src: GUESS (low)
 
     char* ptr1;  // src: GUESS (low)
     unsigned int handle1;  // src: GUESS (low)
@@ -169,7 +123,7 @@ void CombatBehaviorBash::Enter() {
         refPair1.ptr = ptr1;
     }
 
-    Struct_1408806e0_actorState* actorState2 = ctx->behaviorController->unk20;  // src: GUESS (low)
+    CombatController* actorState2 = ctx->behaviorController->unk20;  // src: GUESS (low)
     char* ptr2;  // src: GUESS (low)
     unsigned int handle2;  // src: GUESS (low)
     if (actorState2->cacheCount != 0) {
@@ -194,9 +148,9 @@ void CombatBehaviorBash::Enter() {
 
     if (Actor_CanBash(ptr1)) {
         Struct_1408806e0_curCtx* curCtx = (Struct_1408806e0_curCtx*)*ctxSlot;  // src: GUESS (low)
-        Struct_1408806e0_curState* curState = (curCtx->behaviorController)->unk20;  // src: GUESS (low)
-        Struct_1408806e0_flagObj* flagObj = curState->flagObj;  // src: GUESS (low)
-        if (flagObj->unk05 != 0) {
+        CombatController* curState = (curCtx->behaviorController)->unk20;  // src: GUESS (low)
+        CombatState* flagObj = curState->state;  // src: GUESS (low)
+        if (flagObj->isTargetDetected != 0) {
             RelPtr128 rel = *(RelPtr128*)&curCtx->currentContext;  // src: GUESS (low)
             Struct_1408b7d60* arg = nullptr;  // src: GUESS (low)
             if (rel.base) {
@@ -204,7 +158,7 @@ void CombatBehaviorBash::Enter() {
             }
             if (sub_1408b7d60((char*)arg)) {
                 Struct_1408806e0_ctx* ctxNow = (Struct_1408806e0_ctx*)*ctxSlot;  // src: GUESS (low)
-                CombatController* stateBits = (CombatController*)ctxNow->behaviorController->unk20;  // src: GUESS (low)
+                CombatController* stateBits = ctxNow->behaviorController->unk20;  // src: GUESS (low)
                 CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, stateBits, 3, 0x1C, 0);
                 return;  // early exit: the action was dispatched, skip the fallback
             }

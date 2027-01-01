@@ -120,14 +120,6 @@ struct Struct_14051bbc0_Release_database {
 };
 static_assert(sizeof(Struct_14051bbc0_Release_database) == 0x22C, "Struct_14051bbc0_Release_database layout");
 }
-namespace {
-// Struct_14051bbc0_UnloadAround_manager: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14051bbc0_UnloadAround_manager {
-    unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
-};
-static_assert(sizeof(Struct_14051bbc0_UnloadAround_manager) == 0x20, "Struct_14051bbc0_UnloadAround_manager layout");
-}
 extern "C" char vtbl_1418e30f8[];
 extern "C" char vtbl_1418e3130[];
 extern "C" char vtbl_1418e3168[];
@@ -217,7 +209,7 @@ __forceinline bool IsOnItsWay(const Struct_140516c90* updates, const BGSTerrainN
 __forceinline void UnloadAround(BGSTerrainNode* node) {
     BGSTerrainNode_UnloadDataRecurse(node, kObjects);
     for (BGSTerrainNode* above = node->parent; above; above = above->parent) {
-        const unsigned coarsestWithObjects = ((Struct_14051bbc0_UnloadAround_manager*)node->manager)->unk1C;  // src: GUESS (low)
+        const unsigned coarsestWithObjects = node->manager->maxLevel;  // src: GUESS (low)
         if (LevelOf(above) > coarsestWithObjects) return;
         BGSTerrainNode_UnloadData((char*)above, kObjects);
     }

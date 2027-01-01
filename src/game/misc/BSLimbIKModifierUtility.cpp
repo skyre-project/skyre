@@ -1,6 +1,7 @@
 // BSLimbIKModifierUtility: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLimbIKModifierUtility.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkpWorld.h"
 #include "types/Actor.h"
 #include "types/hkpBroadPhase.h"
 #include "types/BSLimbIKModifierUtilityCastInfo.h"
@@ -28,14 +29,6 @@ namespace {
 struct Struct_1405527d0_handleSlot {
     unsigned char _pad_0[0x2];
     unsigned short systemGroup;  // 02  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1405527d0_GetWorld1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405527d0_GetWorld1 {
-    unsigned char _pad_0[0x88];
-    void* broadPhase;  // 88  src: GUESS (medium)
 };
 }
 
@@ -151,7 +144,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
                                     bhkWorld_LockForRead((char*)userData);
                             }
                             bhkSerializable* serializableRaw = (bhkSerializable*)handle->world;  // src: GUESS (medium)
-                            hkpBroadPhase* broadPhase = *(hkpBroadPhase**)&((Struct_1405527d0_GetWorld1*)(serializableRaw->GetWorld1()))->broadPhase;  // src: GUESS (medium)
+                            hkpBroadPhase* broadPhase = *(hkpBroadPhase**)&serializableRaw->GetWorld1()->broadPhase;  // src: GUESS (medium)
                             int aabbCacheSize = broadPhase->getAabbCacheSize();  // src: GUESS (medium)
                             handle->aabbCacheSize = aabbCacheSize;
                             if (aabbCacheSize) {

@@ -1,6 +1,8 @@
 // name: WriteRecordU32  // src: GUESS (confidence: low) (writes a 32-bit field from rec+0x18 to a stream, optionally byte-swapped; caller and name unclear)
 // sub_1409c86d0: cloned from sub_1409c92e0 (same instruction shape; address references re-pointed by shapeclone.py)
 #include <intrin.h>
+#include "types/BSStorage.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 
 namespace {
 // Struct_1409c86d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,34 +24,15 @@ static_assert(sizeof(Struct_1409c86d0_rec) == 0x1C, "Struct_1409c86d0_rec layout
 }
 
 namespace {
-// Struct_1409c86d0_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c86d0_buf {
-    unsigned char _pad_0[0x10];
-    void* writeCursor;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c86d0_buf) == 0x18, "Struct_1409c86d0_buf layout");
-}
-
-namespace {
 // Struct_1409c86d0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSStorage at the same offsets
-struct Struct_1409c86d0_stream {
-    Struct_1409c86d0_unk00* _refCount;  // 00  src: GUESS (low) (field of BSStorage)
-    unsigned char _pad_8[0x4];
-    char swapBytes;  // 0C
-    unsigned char _pad_D[0x3];
-    Struct_1409c86d0_buf* streamBuffer;        // 10
-    char useStreamBuffer;                         // 18
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_1409c86d0_stream) == 0x20, "Struct_1409c86d0_stream layout");
 }
 // Writes a 32-bit value (byte-swapped if flagged) to a stream; on success calls sub_1409c94f0 with a true flag.
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" unsigned char SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(void* p, void* flag);  // 1409c94f0
 
-extern "C" unsigned char sub_1409c86d0(Struct_1409c86d0_rec* rec /* src: GUESS (low) */, Struct_1409c86d0_stream* stream /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1409c86d0(Struct_1409c86d0_rec* rec /* src: GUESS (low) */, BSStorage* stream /* src: GUESS (medium) */) {
     unsigned int value /* src: GUESS (medium) */ = rec->unk18;
     if (stream->swapBytes != 0)
         value = _byteswap_ulong(value);
@@ -60,11 +43,11 @@ extern "C" unsigned char sub_1409c86d0(Struct_1409c86d0_rec* rec /* src: GUESS (
         ok = status == 0;
         if (status)
             goto done;
-        Struct_1409c86d0_buf* buf /* src: GUESS (medium) */ = stream->streamBuffer;
-        *(unsigned int*)buf->writeCursor = value;
-        *(unsigned long long*)&buf->writeCursor += 4;
+        BSStorageDefs__StreamBuffer* buf /* src: GUESS (medium) */ = stream->streamBuffer;
+        *(unsigned int*)buf->head = value;
+        *(unsigned long long*)&buf->head += 4;
     } else {
-        status = (*(int (**)(void*, unsigned int, unsigned int*))(stream->_refCount)->unk28)(stream, 4, &value);
+        status = (*(int (**)(void*, unsigned int, unsigned int*))((*(Struct_1409c86d0_unk00 **)stream))->unk28)(stream, 4, &value);
     }
     ok = status == 0;
 done:

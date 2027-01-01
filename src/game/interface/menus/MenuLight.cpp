@@ -1,6 +1,7 @@
 // MenuLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MenuLight.h
 #include "types/MenuLight.h"
+#include "types/BSLight.h"
 #include "types/NiRefObject.h"
 #include "types/NiNode.h"
 #include <windows.h>
@@ -10,36 +11,10 @@
 #include "global_names.h"  // global names
 struct ShadowSceneNode;
 namespace {
-struct Struct_14098bf90_child;
-}
-namespace {
-// Struct_14098bf90_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14098bf90_child {
-    unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    Struct_14098bf90_child* unk30;      // 30
-};
-static_assert(sizeof(Struct_14098bf90_child) == 0x38, "Struct_14098bf90_child layout");
-}
-namespace {
-// Struct_14098bf90_self_unk28: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14098bf90_self::unk28; class not known)
-struct Struct_14098bf90_self_unk28 {
-    unsigned char _pad_0[0x48];
-    char* unk48;  // 48
-};
-static_assert(sizeof(Struct_14098bf90_self_unk28) == 0x50, "Struct_14098bf90_self_unk28 layout");
-}
-namespace {
 // Struct_14098bf90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of MenuLight at the same offsets
-struct Struct_14098bf90_self {
-    unsigned char _pad_0[0x28];
-    Struct_14098bf90_self_unk28* light;  // 28
-    void* next;                          // 30  // src: FO4_PDB (confidence: medium) (MenuLight::pNext)
-};
-static_assert(sizeof(Struct_14098bf90_self) == 0x38, "Struct_14098bf90_self layout");
 }
-extern "C" long long MenuLight_ClearLights(Struct_14098bf90_self* self);
+extern "C" long long MenuLight_ClearLights(MenuLight* self);
 extern "C" void ShadowSceneNode_RemoveLight_0d120(ShadowSceneNode* self, void* ref);  // 14150d120
 extern "C" UI3DSceneManager* DAT_143230a00;
 namespace {
@@ -49,8 +24,6 @@ struct Struct_14098c240_SlotGuard_parent {
     long long unk30;  // 30
 };
 static_assert(sizeof(Struct_14098c240_SlotGuard_parent) == 0x38, "Struct_14098c240_SlotGuard_parent layout");
-}
-namespace {
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __int64 MenuLight_DeleteChildren(MenuLight* self /* src: GUESS (medium) */);  // 14098c240
@@ -67,12 +40,12 @@ typedef __int64 (*FreeFn)(__int64, unsigned);
 long long MenuLight::ClearLights() {
     SKD_FN(14098bf90);
     long long result = 0;
-    Struct_14098bf90_child* child = (Struct_14098bf90_child*)this->next;  // src: GUESS (medium) first child pointer at +0x30
+    MenuLight* child = (MenuLight*)this->next;  // src: GUESS (medium) first child pointer at +0x30
     if (child)
-        result = MenuLight_ClearLights((Struct_14098bf90_self*)child);
+        result = MenuLight_ClearLights(child);
     if (this->light) {
         ShadowSceneNode_RemoveLight_0d120(UI3DSceneManager_pInstance->shadowSceneNode, &this->light);
-        result = ((long long (*)(char*, char*))(*(const NiNode_vtbl**)(*(char**)&UI3DSceneManager_pInstance->shadowSceneNode))->DetachChild2)(((char*)UI3DSceneManager_pInstance->shadowSceneNode), ((Struct_14098bf90_self_unk28*)this->light)->unk48);
+        result = ((long long (*)(char*, char*))(*(const NiNode_vtbl**)(*(char**)&UI3DSceneManager_pInstance->shadowSceneNode))->DetachChild2)(((char*)UI3DSceneManager_pInstance->shadowSceneNode), (char *)((BSLight*)this->light)->light);
         volatile long* refObj = (volatile long*)this->light;  // src: GUESS (low) refcounted object at +0x28
         if (refObj) {
             this->light = 0;

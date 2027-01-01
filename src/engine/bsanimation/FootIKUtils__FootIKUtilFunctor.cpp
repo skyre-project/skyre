@@ -12,15 +12,6 @@
 #include "singletons.h"
 struct BShkbAnimationGraph;
 namespace {
-// Struct_1407dda40_outState_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407dda40_outState_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char errorTranslationZ[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407dda40_outState_2) == 0x28, "Struct_1407dda40_outState_2 layout");
-}
-namespace {
 // Struct_1407dda40_graph: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dda40_graph {
     unsigned char _pad_0[0x249];
@@ -107,10 +98,10 @@ __int64 FootIKUtils__FootIKUtilFunctor::sub_1407dda40(BShkbAnimationGraph* graph
                 *(float*)&this->errorTranslationY = scalar;
                 __m128 vecZ = _mm_shuffle_ps(vecOut, vecOut, 0xAA);  // src: GUESS (low)
                 _mm_store_ss(&scalar, vecZ);
-                *reinterpret_cast<float*>((char*)((Struct_1407dda40_outState_2*)this)->errorTranslationZ) = scalar;
+                *reinterpret_cast<float*>((char*)&this->unk08) = scalar;
                 char* resultPtr = hkbFootIkDriver_getHitSomething(graph->characterInstance.unk40, &scalar);  // src: GUESS (low)
                 this->hitSomething = (*resultPtr != 0);
-                *reinterpret_cast<unsigned short*>((char*)((Struct_1407dda40_outState_2*)this)->unk20) = 0x101;
+                *reinterpret_cast<unsigned short*>((char*)&this->translError) = 0x101;
             }
         } else {
             this->translError = BShkbAnimationGraph_GetVariableImpl_d35a0(graph, &g_strMErrorOutTranslation, this);

@@ -63,15 +63,6 @@ static_assert(sizeof(Struct_1410dd8a0_entry) == 0x18, "Struct_1410dd8a0_entry la
 }
 
 namespace {
-// Struct_1410dd3d0_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dd3d0_subobj {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410dd3d0_subobj) == 0x18, "Struct_1410dd3d0_subobj layout");
-}
-
-namespace {
 // Struct_1410dd460_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dd460_unk00_el {
     unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
@@ -137,17 +128,6 @@ struct Struct_1410dd8a0_world {
     void* unkC5C0;  // C5C0
 };
 static_assert(sizeof(Struct_1410dd8a0_world) == 0xC5C8, "Struct_1410dd8a0_world layout");
-}
-
-namespace {
-// Struct_1410dd460_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410dd460_arr {
-    Struct_1410dd460_unk00_el* items;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1410dd460_arr) == 0x18, "Struct_1410dd460_arr layout");
 }
 
 extern "C" char DAT_141a96730[];
@@ -233,9 +213,9 @@ bhkCharacterPointCollector* bhkCharacterPointCollector::Construct(bhkCharacterPo
     this->earlyOutDistance = 3.40282e38f;
     *(char**)this = bhkCharacterPointCollector_vftable;
     this->startCollector = target;
-    Struct_1410dd3d0_subobj* subobj = (Struct_1410dd3d0_subobj*)&this->collisions;  // src: GUESS (medium)
+    clib::BSTArray<void>* subobj = &this->collisions;  // src: GUESS (medium)
     BSTAlignedHeapArrayAllocatorBase_ctor((char*)subobj);
-    BSTArrayBase_ctor((char*)&subobj->unk10);
+    BSTArrayBase_ctor((char*)&subobj->size);
     this->hits.size = 0;
     this->earlyOutDistance = 3.40282e38f;
     return this;  // src: GUESS (low)
@@ -251,26 +231,26 @@ void* bhkCharacterPointCollector::Destruct() {
     unsigned* tag = &tls_memContext;  // src: GUESS (medium) (TLS alloc tag pointer)
     unsigned saved = *tag;  // src: GUESS (medium) (previous tag, restored below)
     *tag = MC_HAVOK_COLLECTOR;  // tag used while the array storage is released
-    Struct_1410dd460_arr* arr = (Struct_1410dd460_arr*)&this->collisions;  // src: GUESS (medium) (point-collector entry array: data +0, count +0x10)
-    Struct_1410dd460_cur* cur = (Struct_1410dd460_cur*)((arr->count) ? (char*)arr->items : 0);  // src: GUESS (medium) (iterator over 0x50-byte entries)
+    clib::BSTArray<void>* arr = &this->collisions;  // src: GUESS (medium) (point-collector entry array: data +0, count +0x10)
+    Struct_1410dd460_cur* cur = (Struct_1410dd460_cur*)((arr->size) ? (char*)arr->data : 0);  // src: GUESS (medium) (iterator over 0x50-byte entries)
     for (;;) {
-        unsigned cnt = arr->count;  // src: GUESS (low) (current entry count)
-        char* end = cnt ? (char*)(arr->items)[cnt].unk00 : 0;  // src: GUESS (low) (one past last entry)
+        unsigned cnt = arr->size;  // src: GUESS (low) (current entry count)
+        char* end = cnt ? (char*)(((Struct_1410dd460_unk00_el *)arr->data))[cnt].unk00 : 0;  // src: GUESS (low) (one past last entry)
         if ((char*)cur == end) break;
         Struct_1410dd460_o* o = (Struct_1410dd460_o*)cur->refr;  // src: GUESS (medium) (referenced object of this entry)
         hkReferencedObject_RemoveReference((char*)o + o->ownerOffset);  // release reference
         ++cur;
     }
-    if (arr->items) {
+    if (arr->data) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(arr);
-        arr->count = 0;
+        arr->size = 0;
     }
     *tag = saved;  // restore the caller's tag
-    if (arr->items) {
+    if (arr->data) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(arr);
-        arr->count = 0;
+        arr->size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&arr->count);
+    BSTArrayBase_dtor_e0ca0(&arr->size);
     BSTAlignedHeapArrayAllocatorBase_dtor(arr);
     return hkpAllCdPointCollector_dtor_ffbe0(this);  // base class destructor, tail call
 }

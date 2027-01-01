@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct SkyrimScript___A0xa72c052e__DamageObjectFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SkyrimScript___A0xa72c052e__DamageObjectFunctor(); // slot 000 (no vtable struct)
@@ -18,7 +19,7 @@ struct SkyrimScript___A0xa72c052e__DamageObjectFunctor {
     uint32_t stackID;                         // 0C  VMStackID
     uint8_t objectToDamageHandle[4];          // 10  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) DamageObjectFunctor::hkObjectToDamage (resolved to the reference that gets damaged)
     float damage;                             // 14  // src: COMMUNITY +0x14 (old: unk14)
-    void* vm;                                 // 18  // src: FO4_PDB (confidence: medium) DamageObjectFunctor::pVM (virtual machine used to post errors)
+    BSScript__IVirtualMachine* vm;            // 18  // src: FO4_PDB (confidence: medium) DamageObjectFunctor::pVM (virtual machine used to post errors)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* DamageObject(unsigned long long* out /* src: GUESS (medium) */); // sub_140a42590

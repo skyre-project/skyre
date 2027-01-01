@@ -73,14 +73,6 @@ static_assert(sizeof(Struct_1402205f0_soundHandle) == 0xC, "Struct_1402205f0_sou
 }
 struct PlayerCharacter;
 namespace {
-// Struct_1402205f0_rootNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402205f0_rootNode {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_1402205f0_rootNode) == 0xF8, "Struct_1402205f0_rootNode layout");
-}
-namespace {
 // Struct_1402205f0_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402205f0_r {
     unsigned char _pad_0[0xA0];
@@ -140,14 +132,6 @@ static_assert(sizeof(Struct_14021fea0_src) == 0xC0, "Struct_14021fea0_src layout
 extern "C" long long NiControllerSequence_CreateSequenceFromFile_55750(const NiStream* a1, unsigned int a2, void* out);  // 140f55750
 struct MemoryManager;
 struct NiStream;
-namespace {
-// Struct_140220120_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140220120_resolved {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiControllerSequence)
-};
-static_assert(sizeof(Struct_140220120_resolved) == 0x10, "Struct_140220120_resolved layout");
-}
 // NiControllerSequence in sub_140220120: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140220120_initBlob: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -452,7 +436,7 @@ bool BSAnimGroupSequence::PlaySounds(NiControllerSequence* self, TESObjectREFR* 
                                             node = (NiNode*)V380(refr);
                                         if (node)
                                             node->flags |= 0x20000;
-                                        Struct_1402205f0_rootNode* rootNode = (Struct_1402205f0_rootNode*)V380(refr);  // src: GUESS (medium)
+                                        NiNode* rootNode = (NiNode*)V380(refr);  // src: GUESS (medium)
                                         rootNode->flags |= 0x20000;
                                         if (node) {
                                             pos[0] = node->world.translate.x;
@@ -553,7 +537,7 @@ long long BSAnimGroupSequence::Create_140220120(char* srcName /* src: GUESS (low
     BSAnimGroupSequence* newSeq = (BSAnimGroupSequence*)MemoryManager::Instance().Allocate(0xC0, 0, 0);  // src: GUESS (low)
     long long ret = (long long)newSeq;
     if (newSeq) {
-        NiControllerSequence* src = (NiControllerSequence*)srcSeq;  // src: GUESS (low)
+        NiControllerSequence* src = srcSeq;  // src: GUESS (low)
         newSeq->Construct_140f55200(&srcSeq->name, 0, 1);  // src: GUESS (low)
         *(void**)newSeq = BSAnimGroupSequence_vftable;
         newSeq->animGroup = 0;
@@ -599,7 +583,7 @@ long long BSAnimGroupSequence::Create_140220120(char* srcName /* src: GUESS (low
                 prevRef->DeleteThis();
         }
     }
-    Struct_140220120_resolved* resolved = (Struct_140220120_resolved*)srcSeq;  // src: GUESS (medium) same object as srcSeq, released below
+    NiControllerSequence* resolved = srcSeq;  // src: GUESS (medium) same object as srcSeq, released below
     if (resolved) {
         if (_InterlockedExchangeAdd((volatile long*)&resolved->_refCount, -1) == 1)
             return ((long long (*)(char*))(*(const NiRefObject_vtbl**)resolved)->DeleteThis)((char*)resolved);

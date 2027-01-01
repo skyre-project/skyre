@@ -1,28 +1,18 @@
 // ReferenceInitialData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ReferenceInitialData.h
 #include "types/ReferenceInitialData.h"
+#include "types/TESWorldSpace.h"
+#include "types/TESObjectCELL.h"
 #include "types/TESForm.h"
 struct TESForm;
 struct TESObjectCELL;
 struct TESWorldSpace;
-namespace {
-// Struct_140620360_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140620360_obj {
-    unsigned char _pad_0[0x128];
-    char* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_140620360_obj) == 0x130, "Struct_140620360_obj layout");
-}
-// Opaque_140620360_flaggedObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140620360_flaggedObj;
 namespace {
 // Struct_140620360_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140620360_outRef {
     void* flaggedObj;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140620360_outRef) == 0x8, "Struct_140620360_outRef layout");
-}
-namespace {
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
 extern "C" char GetLocationCellOrWorld(TESForm* a, void* b, void* c);
@@ -34,9 +24,6 @@ struct Struct_140620450_inPtr {
 };
 static_assert(sizeof(Struct_140620450_inPtr) == 0x8, "Struct_140620450_inPtr layout");
 }
-namespace {
-}
-
 // sub_140620360  name: ReferenceInitialData::GetLocationCellAndWorld  // src: FO4_PDB (ReferenceInitialData::GetLocationCellAndWorld, Diaphora partial match (Same rare MD Index, ratio 0.802), agrees with candidate rank 1)
 // sub_140620360: grid-cell lookup via floored float coords (>>12), resolver call, flagged-object pointer out.
 unsigned char ReferenceInitialData::GetLocationCellAndWorld(void* arpCell__p, void* arpWorld__p) {
@@ -63,11 +50,11 @@ unsigned char ReferenceInitialData::GetLocationCellAndWorld(void* arpCell__p, vo
     }
     TESForm* obj = (TESForm*)arpCell->flaggedObj;  // src: GUESS (medium)
     if (obj && ((obj->formFlags >> 13) & 1)) {
-        Opaque_140620360_flaggedObj* flaggedObj;  // src: GUESS (medium)
+        TESWorldSpace* flaggedObj;  // src: GUESS (medium)
         if (((char*)obj)[0x40] & 1)
             flaggedObj = 0;
         else
-            flaggedObj = (Opaque_140620360_flaggedObj*)((Struct_140620360_obj*)obj)->worldSpace;
+            flaggedObj = ((TESObjectCELL*)obj)->worldSpace;
         arpWorld->flaggedObj = flaggedObj;
     }
     return found;  // src: GUESS (low)

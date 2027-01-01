@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/MovementPathManagerAgent.h"
 
+struct BSPathingDoor;
 struct MovementControllerNPC;
 struct PathingLockData;
 struct MovementPathManagerAgentAvoidBox;
@@ -66,7 +67,7 @@ struct MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent {
     unsigned char _pad_74[0x4];
     uint32_t avoidBoxResultSignal;            // 78  std::uint32_t  // src: GUESS (confidence: medium) (signal through which the box manager returns the result)
     unsigned char _pad_7C[0x4];
-    void* avoidBoxResultDoor;                 // 80  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxResult.Value.spDoor (door pointer copied out of the query result in Update in both games)
+    BSPathingDoor* avoidBoxResultDoor;        // 80  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxResult.Value.spDoor (door pointer copied out of the query result in Update in both games)  // type src: FO4_PDB
     uint32_t avoidBoxResultState;             // 88  std::uint32_t  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxResult.eState (swapped from 1 to -1 and back to 0 around the result copy in both)
     unsigned char _pad_8C[0x4];
     clib::BSReadWriteLock lock;               // 90  BSReadWriteLock  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::Lock (read write lock built right after the query result in both constructors)

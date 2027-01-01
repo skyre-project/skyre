@@ -119,14 +119,6 @@ struct Struct_14149c130_array_el {
 };
 static_assert(sizeof(Struct_14149c130_array_el) == 0x10, "Struct_14149c130_array_el layout");
 }
-namespace {
-// Struct_14149c130_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14149c130_array {
-    unsigned char _pad_0[0x10];
-    unsigned int elementCount;  // 10  src: GUESS (low) (field of BSScript__Array)
-};
-static_assert(sizeof(Struct_14149c130_array) == 0x14, "Struct_14149c130_array layout");
-}
 // sub_14149c130: loop reading array elements from save; on failure format a message and report via vtable.
 struct Variant_14149c130;
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
@@ -179,7 +171,7 @@ void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsig
 
         bool truncated = false;
         unsigned int i = 0;
-        if ((((BSScript__Array*)array)->elementCount) > 0) {
+        if ((array->elementCount) > 0) {
             do {
                 if (truncated)
                     break;
@@ -188,7 +180,7 @@ void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsig
 
                 size_t len = strlen((char*)tmp);
                 unsigned int extra = (i != 0 ? 2u : 0u) + (unsigned int)len;
-                unsigned int limit = (i == (((BSScript__Array*)array)->elementCount) - 1) ? (rem - 2) : (rem - 7);
+                unsigned int limit = (i == (array->elementCount) - 1) ? (rem - 2) : (rem - 7);
                 truncated = extra >= limit;
 
                 if (i != 0) {
@@ -210,7 +202,7 @@ void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsig
 
                 ++i;
                 dst += step;
-            } while (i < (((BSScript__Array*)array)->elementCount));
+            } while (i < (array->elementCount));
         }
 
         *(unsigned short*)dst = ']';
@@ -273,7 +265,7 @@ bool BSScript__Array::SaveArray(SaveStorageWrapper* storage /* src: GUESS (low) 
 // static
 long long BSScript__Array::LoadArray(void* array__p, BSMemStorage* reader /* src: GUESS (low) */, BSScript__IVMSaveLoadInterface* source /* src: GUESS (medium) */, BSScript__IVirtualMachine* log /* src: GUESS (medium) */, bool* flag /* src: GUESS (low) */) {
     SKD_FN(14149c130);
-    Struct_14149c130_array* array /* src: GUESS (medium) */ = (Struct_14149c130_array*)array__p;
+    BSScript__Array* array /* src: GUESS (medium) */ = (BSScript__Array*)array__p;
     int* tagSlot = (int*)&tls_memContext;  // src: GUESS (low)
     TagScope ts(tagSlot);
     unsigned char ok = 1;  // src: GUESS (medium)

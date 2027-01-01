@@ -1,6 +1,7 @@
 // NavMesh: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMesh.h
 #include "types/TES.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/BSNavmeshInfoMap.h"
@@ -120,15 +121,6 @@ struct Struct_1404b9640_ret {
 static_assert(sizeof(Struct_1404b9640_ret) == 0x10, "Struct_1404b9640_ret layout");
 }
 
-namespace {
-// Struct_1404b9990_flagsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b9990_flagsObj {
-    unsigned char _pad_0[0x20];
-    short edgeCount;                        // 20  src: GUESS (low)
-    short portalCount;                        // 22  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404b9990_flagsObj) == 0x24, "Struct_1404b9990_flagsObj layout");
-}
 struct TES;
 
 namespace {
@@ -586,22 +578,6 @@ struct Struct_1404bb8f0_holder {
 static_assert(sizeof(Struct_1404bb8f0_holder) == 0x8, "Struct_1404bb8f0_holder layout");
 }
 struct BSNavmesh_1404bc0f0;
-namespace {
-// Struct_1404bc0f0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404bc0f0_newObj {
-    unsigned char _pad_0[0x30];
-    int _refCount;                          // 30  src: GUESS (low) (field of NavMesh)
-};
-static_assert(sizeof(Struct_1404bc0f0_newObj) == 0x34, "Struct_1404bc0f0_newObj layout");
-}
-namespace {
-// Struct_1404bc0f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404bc0f0_self {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404bc0f0_self) == 0x30, "Struct_1404bc0f0_self layout");
-}
 extern "C" bool BSNavmesh_GetMatchingEdge_dfcf0(BSNavmesh_1404bc0f0*, unsigned short, unsigned int, void*, void*, void*);  // 1411dfcf0
 extern "C" __declspec(dllimport) int _finite(double);
 namespace {
@@ -614,38 +590,12 @@ struct Vec3 {
 struct TESObjectCELL;
 struct Pathing;
 namespace {
-// Struct_1404b9090_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404b9090_entry {
-    unsigned char _pad_0[0x40];
-    char cellFlags;                         // 40  src: GUESS (medium)
-    unsigned char _pad_41[0xE7];
-    void* parentSpace;                       // 128  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404b9090_entry) == 0x130, "Struct_1404b9090_entry layout");
-}
-namespace {
-// Struct_1404bacb0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404bacb0_data_el {
-    unsigned char triangle[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_1404bacb0_data_el) == 0x10, "Struct_1404bacb0_data_el layout");
-}
-namespace {
 // Struct_1404bacb0_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404bacb0_data_el_2 {
     unsigned char element[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_1404bacb0_data_el_2) == 0xC, "Struct_1404bacb0_data_el_2 layout");
-}
-namespace {
-// Struct_1404bacb0_nav: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404bacb0_nav {
-    unsigned char _pad_0[0x28];
-    unsigned char navmeshData[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404bacb0_nav) == 0x30, "Struct_1404bacb0_nav layout");
 }
 namespace {
 struct Val16 {
@@ -815,19 +765,8 @@ extern "C" long long BSNavmesh_CreateGrid(void* p);  // 1411e1040
 extern "C" void NiMatrix3_TransformVertices(const void* a, void* b, unsigned int c, void* d, void* e);  // 140eded80
 // Opaque_1404bfb90_callbackCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404bfb90_callbackCtx;
-namespace {
-// Struct_1404bfb90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404bfb90_self {
-    unsigned char _pad_0[0x50];
-    void* triangles;                        // 50  src: GUESS (medium)
-    unsigned char _pad_58[0x8];
-    unsigned int triangleCount;                 // 60  src: GUESS (medium)
-    unsigned char _pad_64[0x4];
-};
-static_assert(sizeof(Struct_1404bfb90_self) == 0x68, "Struct_1404bfb90_self layout");
-}
 extern "C" unsigned BSTScrapArray_UInt16_PushBack(char* self, unsigned short* srcValue);  // 1404c03a0
-extern "C" void NavMesh_FloodFillVisit(Struct_1404bfb90_self* self, unsigned short triIndex, Opaque_1404bfb90_callbackCtx* callbackCtx);
+extern "C" void NavMesh_FloodFillVisit(NavMesh* self, unsigned short triIndex, Opaque_1404bfb90_callbackCtx* callbackCtx);
 
 // sub_1404b8f60  name: NavMesh::NavMesh  // src: LE_MAP (??0NavMesh@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1404b8f60 -- NavMesh constructor (form type 0x49): TESForm base ctor, the TESChildCell
@@ -844,7 +783,7 @@ NavMesh* NavMesh::Construct_1404b8f60() {
 // NavMesh-derived destructor: reset vtables, release +0x138 member, destroy +0x28 sub-object, tail-call base dtor.
 void NavMesh::Destruct_1404b8fd0() {
     SKD_FN(1404b8fd0);
-    NavMesh* self = (NavMesh*)this;
+    NavMesh* self = this;
     (*(void**)self) = NavMesh_vftable;
     self->__vftable_TESChildCell_ = NavMesh_vftable_TESChildCell;
     self->__vftable_BSNavmesh_ = NavMesh_vftable_BSNavmesh;
@@ -927,15 +866,15 @@ char* NavMesh::RemoveDoorPortal(unsigned short key /* src: GUESS (medium) */) {
 // sub_1404b9990: lazily creates/attaches object at a1+0x138, returns whether its flag words are nonzero.
 bool NavMesh::InitNavMeshInfo() {
     SKD_FN(1404b9990);
-    Struct_1404b9990_flagsObj* flagsObj;  // src: GUESS (medium)
+    BSNavmeshInfo* flagsObj;  // src: GUESS (medium)
     MemoryManager* existing = (MemoryManager*)(this->navmeshInfo);  // src: GUESS (medium)
     if (existing) {
         NavMeshInfo_CreateFromNavMesh(existing, this);
-        flagsObj = (Struct_1404b9990_flagsObj*)this->navmeshInfo;
+        flagsObj = (BSNavmeshInfo*)this->navmeshInfo;
     } else {
         BSNavmeshInfo* rawMem = (BSNavmeshInfo*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
         if (rawMem)
-            flagsObj = (Struct_1404b9990_flagsObj*)NavMeshInfo_ctor_c2880(rawMem);
+            flagsObj = (BSNavmeshInfo*)NavMeshInfo_ctor_c2880(rawMem);
         else
             flagsObj = 0;
         NavMeshInfo_CreateFromNavMesh((MemoryManager*)flagsObj, this);
@@ -945,7 +884,7 @@ bool NavMesh::InitNavMeshInfo() {
         this->navmeshInfo = flagsObj;
     }
     // flag words at +0x20/+0x22 of the attached object; object type not in headers
-    return flagsObj->edgeCount != 0 || flagsObj->portalCount != 0;
+    return flagsObj->connectedDoorCount != 0 || flagsObj->adjacentMeshCount != 0;
 }
 
 // sub_1404bc2b0  name: NavMesh::CopyFrom  // src: GUESS (confidence: medium) (copies parentCell into src+0x130 with refcount swap, copies six sub-objects, then rebuilds the obsta)
@@ -1449,7 +1388,7 @@ char NavMesh::TouchAdjacentCellRefs() {
 // neighbours and the array at +0x80 from the old last index to t, then notifies sub_1404bb6a0.
 long long NavMesh::DeleteTriangle(unsigned short t) {
     SKD_FN(1404b91d0);
-    unsigned key = (unsigned short)t;    // sub_1404e1d00 stores a dword through rdx
+    unsigned key = t;    // sub_1404e1d00 stores a dword through rdx
     long long tri = t;
     long long triOff = 0x10ll * t;
     long long triOffset = 0;
@@ -1772,8 +1711,8 @@ __int64 NavMesh::GetMatchingEdge(int argA /* src: GUESS (low) */, int argB /* sr
     SKD_FN(1404bc0f0);
     NavMesh* self = this;
     long long outRef = 0;  // src: GUESS (medium) ref-counted temp filled by callee
-    unsigned char found = BSNavmesh_GetMatchingEdge_dfcf0((BSNavmesh_1404bc0f0*)((Struct_1404bc0f0_self*)self)->unk28, argA, argB, &outRef, (void*)argC, (void*)argD);  // src: GUESS (medium) bool result
-    Struct_1404bc0f0_newObj* newObj = (Struct_1404bc0f0_newObj*)(outRef - 0x28);  // src: GUESS (medium) object base behind the +0x28 subobject
+    unsigned char found = BSNavmesh_GetMatchingEdge_dfcf0((BSNavmesh_1404bc0f0*)&self->__vftable_BSNavmesh_, argA, argB, &outRef, (void*)argC, (void*)argD);  // src: GUESS (medium) bool result
+    NavMesh* newObj = (NavMesh*)(outRef - 0x28);  // src: GUESS (medium) object base behind the +0x28 subobject
     if (!outRef)
         newObj = 0;
     long long oldObj = *slot;  // src: GUESS (medium) previous value of *slot
@@ -1847,13 +1786,13 @@ bool NavMesh::CheckCollinear(uint16_t indexA /* src: GUESS (medium) */, uint16_t
 // sub_1404b9090 -- resolve key at self+0x130 via the global table; return the resolved object's +0x128 pointer unless flagged (bit0 of +0x40), else the lookup result / null.
 TESForm* NavMesh::GetParentSpace() {
     SKD_FN(1404b9090);
-    NavMesh* self = (NavMesh*)this;
+    NavMesh* self = this;
   char* key = (char*)&self->parentCell;  // src: GUESS (medium) lookup key stored inside self
   if (((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key)) {
-    Struct_1404b9090_entry* entry = (Struct_1404b9090_entry*)((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key);  // src: GUESS (medium) resolved table entry
-    if ((entry->cellFlags & 1) || entry->parentSpace == 0) return ((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key);
-    entry = (Struct_1404b9090_entry*)((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key);
-    if (!(entry->cellFlags & 1)) return (TESForm*)entry->parentSpace;
+    TESObjectCELL* entry = ((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key);  // src: GUESS (medium) resolved table entry
+    if (((*(char*)&entry->cellFlags) & 1) || entry->worldSpace == 0) return ((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key);
+    entry = ((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key);
+    if (!((*(char*)&entry->cellFlags) & 1)) return (TESForm*)entry->worldSpace;
   }
   return nullptr;
 }
@@ -1862,19 +1801,19 @@ TESForm* NavMesh::GetParentSpace() {
 // sub_1404bacb0: splits/extracts navmesh triangles, edges, vertices and portals into a target navmesh
 void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target_ref /* src: GUESS (medium) */) {
     SKD_FN(1404bacb0);
-    NavMesh* navmesh /* src: GUESS (medium) */ = (NavMesh*)this;
+    NavMesh* navmesh /* src: GUESS (medium) */ = this;
     Arr* tri_list /* src: GUESS (medium) */ = (Arr*)tri_list__p;
-    NavMesh* const self_ = (NavMesh*)navmesh;
+    NavMesh* const self_ = navmesh;
     Struct_1404b9ca0** target = target_ref;  // src: GUESS (medium)
     Arr* src_list = tri_list;    // src: GUESS (medium)
-    NavMesh* nav = (NavMesh*)navmesh;         // src: GUESS (medium)
+    NavMesh* nav = navmesh;         // src: GUESS (medium)
     uint32_t tri_count = tri_list->size;  // src: GUESS (medium)
     if (tri_count) {
         size_t byte_off = 0;  // src: GUESS (medium)
         size_t remaining = tri_count;  // src: GUESS (medium)
         do {
             uint16_t tri_idx = *(uint16_t*)((char*)src_list->data + byte_off);
-            Val16* tri = (Val16*)((Struct_1404bacb0_data_el*)nav->triangles.data)[tri_idx].triangle;  // src: GUESS (medium)
+            Val16* tri = (Val16*)((clib::BSNavmeshTriangle*)nav->triangles.data)[tri_idx].vertices;  // src: GUESS (medium)
             uint16_t tri_result = sub_1411df380((char*)*target + 0x28, tri);  // src: GUESS (low)
             if ((tri->flags & 0x400) != 0) {
                 uint32_t ref_idx = ((unsigned int (*)(char* a1, unsigned short a2))BSNavmesh_GetDoorPortalArrayIndex)((char*)&navmesh->__vftable_BSNavmesh_, tri_idx);  // src: GUESS (low)
@@ -1894,7 +1833,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
             }
             byte_off += 2;
             --remaining;
-            nav = (NavMesh*)navmesh;
+            nav = navmesh;
         } while (remaining);
     }
 
@@ -1904,7 +1843,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
     ScrapArrGuard vert_map;  // src: GUESS (medium)
     vert_map.reserve_exact(tri_count_copy, 2);
 
-    BSNavmesh* nav_sub = (BSNavmesh*)((Struct_1404bacb0_nav*)nav)->navmeshData;  // src: GUESS (medium)
+    BSNavmesh* nav_sub = (BSNavmesh*)&nav->__vftable_BSNavmesh_;  // src: GUESS (medium)
     Arr* list_alias = tri_list;  // src: GUESS (medium)
     BSNavmesh_GetVerticesForTriangles((char*)nav_sub, list_alias, &vert_map.s);
     if (vert_map.s.size) {
@@ -1920,7 +1859,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
     }
 
     ScrapArrGuard edge_map;  // src: GUESS (medium)
-    BSNavmesh_GetExtraEdgeInfoForTriangles((char*)((Struct_1404bacb0_nav*)nav)->navmeshData, list_alias, &edge_map.s);
+    BSNavmesh_GetExtraEdgeInfoForTriangles((char*)&nav->__vftable_BSNavmesh_, list_alias, &edge_map.s);
     if (edge_map.s.size) {
         size_t off_e = 0;  // src: GUESS (medium)
         size_t left_e = edge_map.s.size;  // src: GUESS (medium)
@@ -1938,7 +1877,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
     if (tgt_nav->unk60) {
         while (true) {
             uint64_t tri_i64 = (uint16_t)tri_i;  // src: GUESS (medium)
-            Val16* tri = (Val16*)((Struct_1404bacb0_data_el*)tgt_nav->unk50)[tri_i64].triangle;  // src: GUESS (low)
+            Val16* tri = (Val16*)((clib::BSNavmeshTriangle*)tgt_nav->unk50)[tri_i64].vertices;  // src: GUESS (low)
 
             tri->v[0] = find_u16((const uint16_t*)vert_map.s.data, vert_map.s.size, tri->v[0]);
             tri->v[1] = find_u16((const uint16_t*)vert_map.s.data, vert_map.s.size, tri->v[1]);
@@ -2014,7 +1953,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
             ++tri_i;
             tgt_nav = *target;
             if (tri_i >= tgt_nav->unk60) {
-                nav = (NavMesh*)navmesh;
+                nav = navmesh;
                 break;
             }
         }
@@ -2115,7 +2054,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
                 ++ci;
                 ++off_c;
             } while (ci < nvert);
-            nav_sub = (BSNavmesh*)((Struct_1404bacb0_nav*)nav)->navmeshData;
+            nav_sub = (BSNavmesh*)&nav->__vftable_BSNavmesh_;
         }
 
         int32_t k = (int32_t)unused_verts.s.size - 1;  // src: GUESS (medium)
@@ -2172,7 +2111,7 @@ void NavMesh::FloodFillVisit(unsigned short triIndex /* src: GUESS (medium) */, 
                 char* cur_base = (char*)this->triangles.data;
                 uint16_t neighbor = *(uint16_t*)(cur_base + edge_off);
                 if (neighbor != 0xFFFF && (*(uint32_t*)(cur_base + offset + 0xC) & mask) == 0) {
-                    NavMesh_FloodFillVisit((Struct_1404bfb90_self*)this, neighbor, callbackCtx);
+                    NavMesh_FloodFillVisit(this, neighbor, callbackCtx);
                 }
                 mask = _rotl(mask, 1);
                 edge_off += 2;

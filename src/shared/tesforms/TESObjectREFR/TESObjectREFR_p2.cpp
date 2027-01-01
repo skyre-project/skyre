@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
 #include "mem_context.h"
 #include "types/hkpMotion.h"
+#include "types/FORM.h"
 #include "ref_release.h"
 #include "types/IMovementQueryPathFollowing.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -177,27 +178,6 @@ static_assert(sizeof(Struct_140a56910_refObj) == 0x10, "Struct_140a56910_refObj 
 }
 
 namespace {
-// Struct_1402df750_outRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402df750_outRecord {
-    unsigned char _pad_0[0xC];
-    unsigned char groupType[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402df750_outRecord) == 0x10, "Struct_1402df750_outRecord layout");
-}
-
-namespace {
-// Struct_1402e02d0_DAT_1431df408: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402e02d0_DAT_1431df408 {
-    unsigned char _pad_0[0x38];
-    void* lastSelectedDialogue;  // 38  src: GUESS (low) (field of MenuTopicManager)
-    unsigned char _pad_40[0x28];
-    int speaker;  // 68  src: GUESS (low) (field of MenuTopicManager)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_1402e02d0_DAT_1431df408) == 0x70, "Struct_1402e02d0_DAT_1431df408 layout");
-}
-
-namespace {
 // Struct_1402e8520_baseObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e8520_baseObj {
     unsigned char _pad_0[0x30];
@@ -205,15 +185,6 @@ struct Struct_1402e8520_baseObj {
     unsigned char npcContainer[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e8520_baseObj) == 0x90, "Struct_1402e8520_baseObj layout");
-}
-
-namespace {
-// Struct_140301360_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140301360_p {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140301360_p) == 0x78, "Struct_140301360_p layout");
 }
 
 namespace {
@@ -269,16 +240,6 @@ struct Struct_1402e8520_countData {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402e8520_countData) == 0x18, "Struct_1402e8520_countData layout");
-}
-
-namespace {
-// Struct_1406c7e50_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406c7e50_helper {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkAttachmentCollisionObject)
-    int heirGain;                          // 28  src: GUESS (low) (field of bhkAttachmentCollisionObject)
-};
-static_assert(sizeof(Struct_1406c7e50_helper) == 0x2C, "Struct_1406c7e50_helper layout");
 }
 
 namespace {
@@ -1136,7 +1097,7 @@ void TESObjectREFR::CreateGroupData(FORM* outRecord__p /* src: GUESS (medium) */
     if ((int)request->groupData.flags != objId && !altMatch)
         return;
     *outRecord = *(unsigned int*)g_TESObjectCELL_CreateGroupData_int;
-    *(unsigned long long*)((Struct_1402df750_outRecord*)outRecord)->groupType = 6;
+    *(unsigned long long*)&((FORM*)outRecord)->formID = 6;
     outRecord[1] = 0;
     outRecord[2] = formId;
 }
@@ -1168,7 +1129,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
             CreateRefHandle((unsigned*)&id, this);
             speakerHandle = id;
         }
-        if (MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->speaker == speakerHandle) {
+        if (MenuTopicManager_pInstance[0xb1] && ((MenuTopicManager*)MenuTopicManager_pInstance)->speaker == speakerHandle) {
             if (!MenuTopicManager_pInstance[0xb9]) {
                 MenuTopicManager_pInstance[0xb5] = 1;
                 MenuTopicManager_AdvanceCurrentResponse(MenuTopicManager_pInstance, 0);
@@ -1209,7 +1170,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
         this->SetSayToTopic(0);
         ExtraDataList_RemoveSayToInfoExtra(&this->extraList);
         SubtitleManager_HideSubtitle(SubtitleManager_pInstance, this);
-        if (!MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->speaker == speakerHandle)
+        if (!MenuTopicManager_pInstance[0xb1] && ((MenuTopicManager*)MenuTopicManager_pInstance)->speaker == speakerHandle)
             MenuTopicManager_SetLastSpeaker(MenuTopicManager_pInstance, 0);
         return;
     }
@@ -1231,8 +1192,8 @@ void TESObjectREFR::UpdateSoundCallBack() {
             return;
     }
 
-    if (((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->lastSelectedDialogue) {
-        DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)MenuTopic_GetCurrentResponse(((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->lastSelectedDialogue);
+    if (((MenuTopicManager*)MenuTopicManager_pInstance)->lastSelectedDialogue) {
+        DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)MenuTopic_GetCurrentResponse(((MenuTopicManager*)MenuTopicManager_pInstance)->lastSelectedDialogue);
         if (soundNode) {
             const char* name = str_Empty_19;
             if (soundNode->response)
@@ -1781,7 +1742,7 @@ void* TESObjectREFR::GetLock() {
     guard.p = result;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&formId, (char**)&guard.p);
     BSPointerHandle_AssignSmartPointer(handle, &guard.p);
-    if (guard.p) result = (REFR_LOCK*)ExtraDataList_GetLock(((Struct_140301360_p*)guard.p)->extraList);
+    if (guard.p) result = (REFR_LOCK*)ExtraDataList_GetLock(&((TESObjectREFR*)guard.p)->extraList);
     return result;
 }
 
@@ -2036,7 +1997,7 @@ long long TESObjectREFR::RefreshBipedSlotCollision(bool flag /* src: GUESS (medi
                             Rc72 bodyRef((char*)collision->body);  // src: GUESS (medium) keeps body alive during swap
                             collision->SetBody(0);
                             bhkAttachmentCollisionObject* helperMem = (bhkAttachmentCollisionObject*)MemoryManager_Allocate_0b9f0(0x48);  // src: GUESS (medium) raw allocation for new helper
-                            Struct_1406c7e50_helper* helper = (Struct_1406c7e50_helper*)(helperMem ? (char*)sub_14107f900(helperMem) : 0);  // src: GUESS (medium) new 0x48-byte helper
+                            bhkAttachmentCollisionObject* helper = (bhkAttachmentCollisionObject*)(helperMem ? (char*)sub_14107f900(helperMem) : 0);  // src: GUESS (medium) new 0x48-byte helper
                             NiAVObject* sceneObj = collision->sceneObject;  // src: GUESS (medium) owner object
                             NiCollisionObject* oldHelper = sceneObj->collisionObject;  // src: GUESS (medium) previous helper
                             if ((char*)oldHelper != (char*)helper) {
@@ -2049,7 +2010,7 @@ long long TESObjectREFR::RefreshBipedSlotCollision(bool flag /* src: GUESS (medi
                             NiCollisionObject* curHelper = sceneObj->collisionObject;  // src: GUESS (medium) helper after swap
                             if (curHelper && curHelper->sceneObject != sceneObj) ((void (*)(void*, void*))(*(NiCollisionObject_vtbl**)curHelper)->SetSceneGraphObject)(curHelper, sceneObj);
                             ((bhkNiCollisionObject*)helper)->SetBody((bhkSimpleShapePhantom*)bodyRef.p);
-                            helper->heirGain = 0x3f800000;
+                            helper->heirGain = 1.0f;
                         }
                     }
                 }

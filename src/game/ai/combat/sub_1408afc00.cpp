@@ -3,15 +3,6 @@
 #include <stdint.h>
 #include "types/CombatBehaviorThread.h"
 
-namespace {
-// Struct_1408afc00_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408afc00_currentThread {
-    unsigned char _pad_0[0x150];
-    unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408afc00_currentThread) == 0x154, "Struct_1408afc00_currentThread layout");
-}
-
 
 // CombatBehaviorThread in sub_1408afc00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -35,6 +26,6 @@ extern "C" void sub_1408afc00(Struct_1408afc00_self* self /* src: GUESS (medium)
         CombatBehaviorThread_Ascend(tls_currentThread);
     } else {
         CombatBehaviorThread_Abort(controller);
-        ((Struct_1408afc00_currentThread*)tls_currentThread)->flags |= 1u;
+        (*(unsigned int*)&((CombatBehaviorThread*)tls_currentThread)->flags) |= 1u;
     }
 }

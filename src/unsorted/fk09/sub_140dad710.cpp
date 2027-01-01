@@ -1,6 +1,8 @@
 // name: Point_normalize  // src: GUESS (confidence: medium) (Scales the x/y pair to a target length from an AS2 argument; otherwise returns "Point" or sets x/y p)
 // sub_140dad710: Scaleform GFx AS2 Point.normalize method implementation
 #include "types/GASPointObject.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include <math.h>
 #include <stdint.h>
@@ -8,25 +10,6 @@
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 struct GASEnvironment;
 struct GASFnCall;
-
-namespace {
-// Struct_140dad710_env_unkF0: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140dad710_env::unkF0; class not known)
-struct Struct_140dad710_env_unkF0 {
-    unsigned char _pad_0[0x418];
-    unsigned char unk418[0x8];          // 418  src: SHAPE (embedded object: address only)
-    unsigned char unk420[0x8];          // 420  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140dad710_env_unkF0) == 0x428, "Struct_140dad710_env_unkF0 layout");
-}
-
-namespace {
-// Struct_140dad710_env: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dad710_env {
-    unsigned char _pad_0[0xF0];
-    Struct_140dad710_env_unkF0* stringContext;  // F0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140dad710_env) == 0xF8, "Struct_140dad710_env layout");
-}
 
 // GASFnCall in sub_140dad710: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -64,8 +47,8 @@ extern "C" void sub_140dad710(GASFnCall* call /* src: GUESS (medium) */) {
 
         char* arg = GASFnCall_Arg(call, 0);
         GASValue_ctor_0b700(&lengthInput, arg);
-        GASPointObject_GetProperties_af2a0(obj, (GASEnvironment*)call->Env, pt);
-        double targetLen = GASValue_ToNumber(&lengthInput, (GASEnvironment*)call->Env);
+        GASPointObject_GetProperties_af2a0(obj, call->Env, pt);
+        double targetLen = GASValue_ToNumber(&lengthInput, call->Env);
 
         double y = pt[1];
         double x = pt[0];
@@ -77,23 +60,23 @@ extern "C" void sub_140dad710(GASFnCall* call /* src: GUESS (medium) */) {
         GASPointObject_SetProperties_af960(obj, call->Env, pt);
         GASValue_dtor(&lengthInput);
     } else {
-        Struct_140dad710_env* env = (Struct_140dad710_env*)call->Env;
+        GASEnvironment* env = call->Env;
         char* base = (char*)&obj->objectInterface;
         char flags;
 
         flags = 0;
         (*(void (**)(char*, char*, char*, char*, char*))(*(char**)base + 0x50))(
             base,
-            (char*)&env->stringContext,
-            (char*)&env->stringContext->unk418,
+            (char*)&env->StringContext_pContext,
+            (char*)&env->StringContext_pContext->Builtins[1032],
             g_StaticInit_CachedDoublePair_byte,
             &flags);
 
         flags = 0;
         (*(void (**)(char*, char*, char*, char*, char*))(*(char**)base + 0x50))(
             base,
-            (char*)&env->stringContext,
-            (char*)&env->stringContext->unk420,
+            (char*)&env->StringContext_pContext,
+            (char*)&env->StringContext_pContext->Builtins[1040],
             g_StaticInit_CachedDoublePair_byte_2,
             &flags);
     }

@@ -7,15 +7,6 @@
 namespace {
 // Struct_1401821a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of ExtraReservedMarkers at the same offsets
-struct Struct_1401821a0_self {
-    unsigned char _pad_0[0x10];
-    void* reservedMarkerArray;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int count;  // 20  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-    unsigned char lock[0x1];  // 28 only its address is used: extent unknown  src: GUESS (low) (field of ExtraReservedMarkers)
-};
-static_assert(sizeof(Struct_1401821a0_self) == 0x30, "Struct_1401821a0_self layout");
 }
 extern "C" void BSTArrayBase_MoveItems(void* sz, void* data, int idx, int next, int cnt, int elem);  // 140ce0980
 extern "C" float DAT_14324430c;
@@ -24,21 +15,21 @@ extern "C" float DAT_14324430c;
 // sub_1401821a0 -- under lock(+0x28): find entry (12-byte) with id == key; if expired (time <= now) erase it, else report live
 bool ExtraReservedMarkers::GetMarkerReserved(int key /* src: GUESS (medium) */) {
     SKD_FN(1401821a0);
-    Struct_1401821a0_self* self = (Struct_1401821a0_self*)this;
+    ExtraReservedMarkers* self = this;
     LockG2 guard((char*)&self->lock);  // src: GUESS (low)
     bool live = false;  // src: GUESS (high) -- set when a matching entry has not expired
     unsigned long long idx = 0;  // src: GUESS (medium) -- index into the 12-byte entry array
-    unsigned count = self->count;  // src: GUESS (medium) -- number of entries
+    unsigned count = self->reservedMarkerArray.size;  // src: GUESS (medium) -- number of entries
     if (count != 0) {
-        char* entries = (char*)self->reservedMarkerArray;  // src: GUESS (medium) -- entry array base
+        char* entries = (char*)self->reservedMarkerArray.data;  // src: GUESS (medium) -- entry array base
         do {
             if (key == *(int*)(entries + 4 + idx * 0xc)) {
                 // expiry test: entry time minus the global "now" value
                 if (*(float*)(entries + 8 + idx * 0xc) - AITimer_fTimer <= 0.0f) {
                     // expired: remove by shifting the tail down (only if not the last entry)
                     unsigned moveCount = count - (int)idx != 1;  // src: GUESS (low)
-                    BSTArrayBase_MoveItems(&self->count, entries, idx, count - moveCount, moveCount, 0xc);
-                    *(int*)&self->count -= 1;
+                    BSTArrayBase_MoveItems(&self->reservedMarkerArray.size, entries, idx, count - moveCount, moveCount, 0xc);
+                    *(int*)&self->reservedMarkerArray.size -= 1;
                 } else {
                     live = true;
                 }

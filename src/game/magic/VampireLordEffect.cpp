@@ -1,6 +1,8 @@
 // VampireLordEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VampireLordEffect.h
 #include "types/NiRefObject.h"
+#include "types/TESForm.h"
+#include "types/EffectSetting.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Actor.h"
 #include "types/VampireLordEffect.h"
@@ -12,30 +14,12 @@ struct EffectSetting;
 struct PlayerControls;
 
 namespace {
-// Struct_1405c7ac0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405c7ac0_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c7ac0_target) == 0x1B, "Struct_1405c7ac0_target layout");
-}
-
-namespace {
 // Struct_1405c7ba0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405c7ba0_unk20 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405c7ba0_unk20) == 0x10, "Struct_1405c7ba0_unk20 layout");
-}
-
-namespace {
-// Struct_1405c7ac0_lookupResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c7ac0_lookupResult {
-    unsigned char _pad_0[0x70];
-    Struct_1405c7ac0_target* associatedForm;  // 70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c7ac0_lookupResult) == 0x78, "Struct_1405c7ac0_lookupResult layout");
 }
 
 namespace {
@@ -64,7 +48,7 @@ void VampireLordEffect::Start() {
     SKD_FN(1405c7ac0);
     unsigned refHandle = this->caster;  // src: GUESS (high) (handle read from this+0x34 and passed to BSPointerHandle::get)
     Actor* lookedUpRef = 0;  // src: GUESS (medium) (out param of the handle lookup)
-    Struct_1405c7ac0_target* target = 0;  // src: GUESS (low) (secondary object resolved from probe)
+    TESForm* target = 0;  // src: GUESS (low) (secondary object resolved from probe)
     char status = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, &lookedUpRef);  // src: GUESS (medium) (return value of the handle lookup)
     Actor* refObj = lookedUpRef;  // src: GUESS (medium) (copy of the looked-up object)
     if (refObj) {
@@ -74,10 +58,10 @@ void VampireLordEffect::Start() {
             MovementHandlerAgentPlayerControls_SetEnabled(PlayerControls_pInstance, 0);
             MenuControls_SetBeastForm(g_pMenuControls, 1);
         }
-        Struct_1405c7ac0_lookupResult* lookupResult = (Struct_1405c7ac0_lookupResult*)ActiveEffect_QEffectSetting(this);  // src: GUESS (low) (intermediate lookup result)
+        EffectSetting* lookupResult = ActiveEffect_QEffectSetting(this);  // src: GUESS (low) (intermediate lookup result)
         if (lookupResult) {
-            lookupResult = (Struct_1405c7ac0_lookupResult*)ActiveEffect_QEffectSetting(this);
-            target = lookupResult->associatedForm;
+            lookupResult = ActiveEffect_QEffectSetting(this);
+            target = lookupResult->data.associatedForm;
         }
         if (target && target->formType == 0xe)
             refObj->PreloadRaceData((char*)target);

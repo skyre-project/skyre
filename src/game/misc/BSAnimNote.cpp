@@ -9,15 +9,6 @@
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
-namespace {
-// Struct_140f8a7b0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f8a7b0_src {
-    unsigned char _pad_0[0x10];
-    unsigned int type;                 // 10  src: GUESS (medium)
-    unsigned int time;                 // 14  src: GUESS (low) (field of BSAnimNote)
-};
-static_assert(sizeof(Struct_140f8a7b0_src) == 0x18, "Struct_140f8a7b0_src layout");
-}
 extern "C" long long NiCloningProcess_AddCloneMapping(void* src /* src: GUESS (low) */, void* dst /* src: GUESS (low) */, void* cloneCtx /* src: GUESS (low) */);
 
 // sub_140f8a600  name: BSAnimNote::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
@@ -62,10 +53,10 @@ bool BSAnimNote::IsEqual(NiObject* object) {
 // sub_140f8a7b0: forwards to sub_140edc750, copies dwords +0x10/+0x14 from a1 to a2, returns the +0x14 value.
 long long BSAnimNote::CopyMembers(BSAnimNote* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(140f8a7b0);
-    Struct_140f8a7b0_src* src /* src: GUESS (low) */ = (Struct_140f8a7b0_src*)this;
+    BSAnimNote* src /* src: GUESS (low) */ = this;
     NiCloningProcess_AddCloneMapping(src, pDest, arCloneData);
     pDest->type = src->type;
-    unsigned int value = src->time;  // src: GUESS (medium)
+    unsigned int value = (*(unsigned int*)&src->time);  // src: GUESS (medium)
     *(unsigned int*)&pDest->time = value;
     return value;  // src: GUESS (low)
 }

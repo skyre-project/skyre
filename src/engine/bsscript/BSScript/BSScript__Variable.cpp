@@ -216,12 +216,6 @@ extern "C" extern char DAT_1433d3798[];  // fallback object
 namespace {
 // Struct_141490c60_var: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::Variable at the same offsets
-struct Struct_141490c60_var {
-    unsigned int typeTag;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned int value;  // 08
-};
-static_assert(sizeof(Struct_141490c60_var) == 0xC, "Struct_141490c60_var layout");
 }
 extern "C" int BSStorage_PrepareStreamBuffer(void* stream, unsigned n);  // 1402fec00
 extern "C" long long* BSScript_Variable_AsArrayReference(void* var);  // 1414909a0
@@ -269,7 +263,7 @@ void BSScript__Variable::SetToNone() {
 // sub_1414906d0: state-dispatch on *a1; state 2 runs TLS-tagged copy via sub_141491a00/sub_140eb1040.
 long long BSScript__Variable::FromString(void* const* src /* src: GUESS (medium) */) {
     SKD_FN(1414906d0);
-    BSScript__Variable* state /* src: GUESS (medium) */ = (BSScript__Variable*)this;
+    BSScript__Variable* state /* src: GUESS (medium) */ = this;
     long long ret = *(unsigned int*)state;  // src: GUESS (medium)
     if ((unsigned int)ret >= 0x10) {
         bool needsReset = (*(unsigned int*)state - 0xbu <= 4u) || ((*(unsigned char*)state & 1) != 0);  // src: GUESS (low)
@@ -797,7 +791,7 @@ unsigned* BSScript__Variable::AsObjectReference() {
 //   others  : 32-bit value at +8, byte-swapped when the stream is big-endian.
 bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high) */, BSScript__IVMSaveLoadInterface* ctx /* src: GUESS (medium) */) {
     SKD_FN(141490c60);
-    Struct_141490c60_var* var /* src: GUESS (high) */ = (Struct_141490c60_var*)this;
+    BSScript__Variable* var /* src: GUESS (high) */ = this;
     char typeByte;
     unsigned value;
     unsigned tag = var->typeTag;
@@ -884,7 +878,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
         }
         if (status)
             return false;
-        value = var->value;
+        value = (*(unsigned int*)&var->value);
         if (stream->swapBytes)
             value = _byteswap_ulong(value);
         if (((char*)stream)[0x18] && stream->streamBuffer) {

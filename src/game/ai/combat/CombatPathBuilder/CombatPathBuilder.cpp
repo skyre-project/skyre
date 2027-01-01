@@ -94,15 +94,6 @@ static_assert(sizeof(Struct_1408dec00_DAT_1431df208) == 0x20, "Struct_1408dec00_
 }
 
 namespace {
-// Struct_1408ded50_comp: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ded50_comp {
-    unsigned char _pad_0[0x10];
-    unsigned char virtualNodes[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ded50_comp) == 0x18, "Struct_1408ded50_comp layout");
-}
-
-namespace {
 // Struct_1408df670_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408df670_p {
     unsigned char _pad_0[0x8];
@@ -614,7 +605,7 @@ bool CombatPathBuilder::UpdatePathState() {
             if ((int)idx < 0) {
                 elemPtr = 0;
             } else {
-                char* base = (char*)((Struct_1408ded50_comp*)comp)->virtualNodes;  // src: GUESS (low)
+                char* base = (char*)&comp->virtualNodes;  // src: GUESS (low)
                 if (comp->virtualNodeCapacity >= 0)
                     base = *(char**)base;
                 elemPtr = (Opaque_1408ded50_elemPtr*)&((Struct_1408ded50_base_el*)base)[idx];
@@ -626,7 +617,7 @@ bool CombatPathBuilder::UpdatePathState() {
                 if ((int)idx2 < 0) {
                     elemPtr2 = 0;
                 } else {
-                    char* base2 = (char*)((Struct_1408ded50_comp*)comp2)->virtualNodes;  // src: GUESS (low)
+                    char* base2 = (char*)&comp2->virtualNodes;  // src: GUESS (low)
                     if (comp2->virtualNodeCapacity >= 0)
                         base2 = *(char**)base2;
                     elemPtr2 = &((Struct_1408ded50_elemPtr2*)base2)[idx2];

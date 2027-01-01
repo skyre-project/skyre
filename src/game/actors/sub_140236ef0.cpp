@@ -21,15 +21,6 @@ static_assert(sizeof(Struct_140236ef0_chainCur) == 0x10, "Struct_140236ef0_chain
 }
 
 namespace {
-// Struct_140236ef0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140236ef0_node {
-    long long entryData;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140236ef0_node) == 0x10, "Struct_140236ef0_node layout");
-}
-
-namespace {
 // Struct_140236ef0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140236ef0_entry {
     void* unk00;                        // 00
@@ -60,7 +51,7 @@ extern "C" long long sub_140236ef0(InventoryChanges* listHead /* src: GUESS (low
     int matchKind = kind;  // src: GUESS (low) copy of kind used by the match tests below
     int* threadTag = (int*)&tls_memContext;  // src: GUESS (medium) TLS slot 0x768 set to 0x62 for the scope
     TagScope ts(threadTag);
-    Struct_140236ef0_node* node = (Struct_140236ef0_node*)listHead->entryList;  // src: GUESS (medium) current list node
+    clib::BSSimpleList<InventoryEntryData *>* node = listHead->entryList;  // src: GUESS (medium) current list node
     InventoryEntryData* entry;  // src: GUESS (medium) entry pulled from node
     clib::BSSimpleList<ExtraDataList*>* chainHead;  // src: GUESS (medium) first element of entry's chain
     bool found;  // src: GUESS (medium) set when a chain element matches
@@ -68,7 +59,7 @@ extern "C" long long sub_140236ef0(InventoryChanges* listHead /* src: GUESS (low
     unsigned char matched;  // src: GUESS (medium) result of sub_140164840 test
     for (;;) {
         if (!node) goto L25;
-        entry = (InventoryEntryData*)node->entryData;
+        entry = (InventoryEntryData*)node->item;
         if (!entry) goto L25;
         chainHead = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists;
         found = false;
@@ -84,7 +75,7 @@ extern "C" long long sub_140236ef0(InventoryChanges* listHead /* src: GUESS (low
             }
         }
         if (chainHead) break;
-        node = (Struct_140236ef0_node*)node->next;
+        node = node->next;
     }
     do {
         if (!chainHead->item) break;

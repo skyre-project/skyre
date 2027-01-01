@@ -3,15 +3,6 @@
 #include "types/png_struct.h"
 
 namespace {
-// Struct_1411a7b60_png_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411a7b60_png_2 {
-    unsigned char _pad_0[0x238];
-    unsigned int crc;  // 238  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411a7b60_png_2) == 0x23C, "Struct_1411a7b60_png_2 layout");
-}
-
-namespace {
 // Struct_1411a7b60_png: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a7b60_png {
     unsigned char _pad_0[0x150];
@@ -36,6 +27,6 @@ extern "C" int sub_1411a7b60(png_struct* png /* src: GUESS (high) */) {
     png_read_data_a18c0(png, crc_bytes, 4);
     if (need_check)
         return (((unsigned)crc_bytes[0] * 0x100 + (unsigned)crc_bytes[1]) * 0x100 + (unsigned)crc_bytes[2]) * 0x100 + (unsigned)crc_bytes[3] !=
-               (((Struct_1411a7b60_png_2*)png)->crc);
+               (png->crc);
     return false;
 }

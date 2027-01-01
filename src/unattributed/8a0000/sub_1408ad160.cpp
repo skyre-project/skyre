@@ -5,15 +5,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_1408ad160_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ad160_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ad160_newObj) == 0x10, "Struct_1408ad160_newObj layout");
-}
-
-namespace {
 // Struct_1408ad160_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ad160_oldObj {
     long unk00;  // 00
@@ -28,7 +19,7 @@ extern "C" long long sub_1408ad160(volatile long** smartPtr /* src: GUESS (mediu
     volatile Struct_1408ad160_oldObj* oldObj = (Struct_1408ad160_oldObj*)*smartPtr;  // src: GUESS (medium)
     if (*smartPtr != (volatile long*)newObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)((Struct_1408ad160_newObj*)newObj)->refCount);
+            _InterlockedIncrement((volatile long*)&((CombatProjectileAimController*)newObj)->_refCount);
         *smartPtr = (volatile long*)newObj;
         if (oldObj) {
             // Release the previous referent; the destructor runs when the count drops to zero.

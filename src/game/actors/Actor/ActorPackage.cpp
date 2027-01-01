@@ -60,31 +60,8 @@ struct CustomActorPackageData;
 struct TESObjectREFR;
 struct TESPackage;
 namespace {
-// Struct_1406e0420_activeInst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e0420_activeInst {
-    unsigned char _pad_0[0x20];
-    unsigned int modifiedPackageFlag;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-    unsigned short modifiedInterruptFlag;  // 28  src: GUESS (medium)
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_1406e0420_activeInst) == 0x30, "Struct_1406e0420_activeInst layout");
-}
-namespace {
 // Struct_1406e0420_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of ActorPackage at the same offsets
-struct Struct_1406e0420_self {
-    unsigned char _pad_0[0x8];
-    void* package;                      // 08  // src: FO4_PDB (confidence: medium) (ActorPackage::pPackage)
-    void* data;                        // 10
-    unsigned int target;                 // 18
-    int currentProcedureIndex;                          // 1C
-    float packageStartTime;             // 20  // src: FO4_PDB (confidence: medium) (ActorPackage::fPackageStartTime)
-    unsigned int modifiedPackageFlag;                 // 24
-    unsigned short modifiedInterruptFlag;               // 28
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_1406e0420_self) == 0x30, "Struct_1406e0420_self layout");
 }
 extern "C" int DAT_14219e55c;
 extern "C" void* DAT_1421a05d0;
@@ -134,18 +111,6 @@ struct Struct_1406e0680_refHelper {
 };
 static_assert(sizeof(Struct_1406e0680_refHelper) == 0x28, "Struct_1406e0680_refHelper layout");
 }
-namespace {
-// Struct_1406e0680_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e0680_child {
-    void* unk00;  // 00
-    unsigned char _pad_8[0xC];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESPackage)
-    unsigned char _pad_18[0xC];
-    char flagByte;  // 24  src: GUESS (low)
-    unsigned char _pad_25[0x3];
-};
-static_assert(sizeof(Struct_1406e0680_child) == 0x28, "Struct_1406e0680_child layout");
-}
 extern "C" char* DAT_14219ded8;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* a, void* b);  // 1401c3680
@@ -161,28 +126,9 @@ struct Struct_1406e0db0_mask {
 };
 static_assert(sizeof(Struct_1406e0db0_mask) == 0x10, "Struct_1406e0db0_mask layout");
 }
-namespace {
-// Struct_1406e0db0_source: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e0db0_source {
-    unsigned char _pad_0[0x20];
-    unsigned int packageFlags;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-    unsigned short packageWordFlags;  // 28  src: GUESS (low)
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_1406e0db0_source) == 0x30, "Struct_1406e0db0_source layout");
-}
 extern "C" unsigned int TESPackage_QMaxSpeed(void* a);  // 140498860
 // sub_1406e01a0 -- default-initialises the 0x2c-byte record embedded at +0x58 of the sub_140732de0 AI record:
 // three null qwords, a zero dword, handle 0xffffffff at +0x1c, -1.0f at +0x20, zero qword at +0x24; returns self.
-namespace {
-// Struct_1406e01a0_self_2: the part of an object this function uses; src: SHAPE (a view, used as ActorPackage by the code it comes from or goes to, field names from there)
-struct Struct_1406e01a0_self_2 {
-    unsigned char _pad_0[0x24];
-    unsigned char modifiedPackageFlag[0x4];  // 24  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406e01a0_self_2) == 0x28, "Struct_1406e01a0_self_2 layout");
-}
 namespace {
 // Struct_1406e01a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of ActorPackage at the same offsets
@@ -204,7 +150,7 @@ static_assert(sizeof(Struct_1406e01a0_self) == 0x28, "Struct_1406e01a0_self layo
 // the cached state fields (+0x18..+0x28 = idle / -1.0f). The guard releases the lock on scope exit.
 void ActorPackage::Clear(Actor* arg /* src: GUESS (low) */) {
     SKD_FN(1406e0210);
-    ActorPackage* self = (ActorPackage*)this;
+    ActorPackage* self = this;
     Leave g;  // src: GUESS (medium) scope guard for the recursive lock
     BSAutoLock_BSSpinLock_ctor(&g.lock, self);
     // packed argument block passed to sub_1406e0e60: {arg, owner}
@@ -234,7 +180,7 @@ void ActorPackage::Clear(Actor* arg /* src: GUESS (low) */) {
 // id/flags. EH unwind map: lock guard dtor sub_14017b5d0 (x2).
 void ActorPackage::InitFromPackage(TESPackage* instance /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, Actor* arg /* src: GUESS (medium) */) {
     SKD_FN(1406e0420);
-    Struct_1406e0420_self* self = (Struct_1406e0420_self*)this;
+    ActorPackage* self = this;
     if (((char*)instance) == (char*)self->package) return;
     RecLockGuard outerLock(((char*)self));  // src: GUESS (medium)
     {
@@ -242,18 +188,18 @@ void ActorPackage::InitFromPackage(TESPackage* instance /* src: GUESS (medium) *
         Functor teardownCtx;  // src: GUESS (medium)
         teardownCtx.arg = arg;
         teardownCtx.owner = self;
-        ActorPackageData* sink = (ActorPackageData*)self->data;  // src: GUESS (medium)
+        ActorPackageData* sink = (ActorPackageData*)self->packageData;  // src: GUESS (medium)
         ((void (*)(void*, void*, void*))ActorPackage_ClearPackage)(self, sink ? ((void* (*)(void*))(*(ActorPackageData_vtbl**)sink)->GetProcedureExecState)(sink) : 0, &teardownCtx);
-        sink = (ActorPackageData*)self->data;
+        sink = (ActorPackageData*)self->packageData;
         if (sink) sink->ClearProcedureExecState();
-        ((void (*)(ActorPackage*, void*))ActorPackage_SetPackageData)((ActorPackage*)self, 0);
-        self->packageStartTime = -1.0f;
+        ((void (*)(ActorPackage*, void*))ActorPackage_SetPackageData)(self, 0);
+        (*(float*)&self->packageStartTime) = -1.0f;
         self->currentProcedureIndex = -1;
         *(unsigned long long*)&self->modifiedPackageFlag = 0;
-        self->target = 0;
+        self->unk18 = 0;
     }
     if (instance) {
-        self->packageStartTime = Calendar_GetHour(Calendar_pInstance);
+        (*(float*)&self->packageStartTime) = Calendar_GetHour(Calendar_pInstance);
         Functor attachCtx;  // src: GUESS (medium)
         attachCtx.arg = arg;
         attachCtx.owner = self;
@@ -262,17 +208,17 @@ void ActorPackage::InitFromPackage(TESPackage* instance /* src: GUESS (medium) *
             _InterlockedIncrement((volatile long*)&instance->refCount);
             self->package = instance;
         }
-        ((void (*)(ActorPackage*, void*))ActorPackage_SetPackageData)((ActorPackage*)self, ActorPackageData_CreateActorPackageData(instance));
+        ((void (*)(ActorPackage*, void*))ActorPackage_SetPackageData)(self, ActorPackageData_CreateActorPackageData(instance));
         self->currentProcedureIndex = 0;
         int handle;  // src: GUESS (medium)
         if (ref && (ref->_refCount & 0x3ff) == 0)
             handle = BSUntypedPointerHandle_16_10_hNull;
         else
             CreateRefHandle(&handle, ref);
-        self->target = handle;
-        Struct_1406e0420_activeInst* activeInst = (Struct_1406e0420_activeInst*)self->package;  // src: GUESS (medium)
-        self->modifiedPackageFlag = activeInst->modifiedPackageFlag;
-        self->modifiedInterruptFlag = activeInst->modifiedInterruptFlag;
+        self->unk18 = handle;
+        TESPackage* activeInst = self->package;  // src: GUESS (medium)
+        self->modifiedPackageFlag = activeInst->packData.packFlags;
+        self->modifiedInterruptFlag = activeInst->packData.foBehaviorFlags;
     }
 }
 
@@ -283,19 +229,19 @@ long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (mediu
     clib::ActorPackage* record /* src: GUESS (low) */ = (clib::ActorPackage*)this;
     Actor* version = archive->GetActor();  // src: GUESS (low) [retyped version -> Actor: GUESS (confidence: low), read off the code]
     archive->WriteTag3((unsigned long long)record->package);
-    Struct_1406e0680_child* owner = (Struct_1406e0680_child*)record->package;  // src: GUESS (medium)
+    TESPackage* owner = record->package;  // src: GUESS (medium)
     s64 status = 0;  // src: GUESS (low)
     if (owner) {
         if (TESDataHandler_IsFormIDCreated((TESDataHandler*)g_pTESDataHandler, (char*)(unsigned long long)owner->formID)) {
-            Struct_1406e0680_child* child = (Struct_1406e0680_child*)record->package;  // src: GUESS (medium)
-            char flagByte = child->flagByte;  // src: GUESS (low)
-            bool accepted = ((TESPackage*)child)->IsPackageOwner(version);  // src: GUESS (low)
+            TESPackage* child = record->package;  // src: GUESS (medium)
+            char flagByte = child->packData.packType;  // src: GUESS (low)
+            bool accepted = child->IsPackageOwner(version);  // src: GUESS (low)
             char flagValue = flagByte;  // src: GUESS (low)
             if (!accepted) flagValue = 0xFF;  // 0xFF marks "not accepted"
             flagByte = flagValue;
             archive->SaveDataEndian(&flagByte, 1);
             if (flagByte != (char)0xFF) {
-                Struct_1406e0680_child* subObj = (Struct_1406e0680_child*)record->package;  // src: GUESS (medium)
+                TESPackage* subObj = record->package;  // src: GUESS (medium)
                 ((TESForm*)subObj)->SaveGame(archive);
             }
         }
@@ -340,9 +286,9 @@ long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (mediu
 unsigned int ActorPackage::ApplyFlagOverrides(void* mask__p) {
     SKD_FN(1406e0db0);
     Struct_1406e0db0_mask* mask /* src: GUESS (medium) */ = (Struct_1406e0db0_mask*)mask__p;
-    Struct_1406e0db0_source* source = (Struct_1406e0db0_source*)this->package;  // src: GUESS (medium) (record pointer at +8)
-    this->modifiedPackageFlag = source->packageFlags;
-    this->modifiedInterruptFlag = source->packageWordFlags;
+    TESPackage* source = this->package;  // src: GUESS (medium) (record pointer at +8)
+    this->modifiedPackageFlag = source->packData.packFlags;
+    this->modifiedInterruptFlag = source->packData.foBehaviorFlags;
     unsigned int result = TESPackage_QMaxSpeed(source);  // src: GUESS (low) (return value reused as flag byte)
     this->preferredSpeed = result;
     if (mask) {
@@ -370,7 +316,7 @@ char* ActorPackage::Construct_1406e01a0() {
     self->package = 0;
     self->data = 0;
     self->target = 0;
-    *(unsigned long long*)((Struct_1406e01a0_self_2*)self)->modifiedPackageFlag = 0;
+    *(unsigned long long*)&((ActorPackage*)self)->modifiedPackageFlag = 0;
     self->currentProcedureIndex = 0xFFFFFFFFu;
     self->packageStartTime = 0xBF800000u;  // -1.0f
     return (char*)self;

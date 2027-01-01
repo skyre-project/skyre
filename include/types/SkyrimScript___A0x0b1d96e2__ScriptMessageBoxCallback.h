@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct SkyrimScript___A0x0b1d96e2__ScriptMessageBoxCallback {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SkyrimScript___A0x0b1d96e2__ScriptMessageBoxCallback(); // slot 000 (no vtable struct)
@@ -18,7 +19,7 @@ struct SkyrimScript___A0x0b1d96e2__ScriptMessageBoxCallback {
     uint32_t pad0C;                           // 0C  std::uint32_t
     uint32_t stackID;                         // 10  std::uint32_t  // src: EXE +0x10 (old: unk10)
     unsigned char _pad_14[0x4];
-    void* vm;                                 // 18  // src: EXE +0x18 (old: unk18)
+    BSScript__IVirtualMachine* vm;            // 18  // src: EXE +0x18 (old: unk18)  // type src: COMMONLIB
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) void SetBoolVariable(char value /* src: GUESS (low) */) noexcept; // sub_140a1a4a0

@@ -35,15 +35,6 @@
 #include "types/NiTriShapeData.h"
 
 namespace {
-// Struct_140f0b850_newModel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f0b850_newModel {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiSkinInstance)
-};
-static_assert(sizeof(Struct_140f0b850_newModel) == 0xC, "Struct_140f0b850_newModel layout");
-}
-
-namespace {
 // Struct_140f0aec0_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f0aec0_other {
     unsigned char _pad_0[0x120];
@@ -687,7 +678,7 @@ long long NiGeometry::ProcessClone(NiCloningProcess* cloning /* src: GUESS (medi
     Struct_140f0b850_nodeA* nodeA;  // src: GUESS (low)
     Struct_140f0b850_nodeB* nodeB;  // src: GUESS (low)
     char* skin;  // src: GUESS (medium) (this->spSkinInstance)
-    Struct_140f0b850_newModel* newSkin;  // src: GUESS (medium) (result of virtual clone of spSkinInstance)
+    NiSkinInstance* newSkin;  // src: GUESS (medium) (result of virtual clone of spSkinInstance)
     volatile NiSkinInstance* oldSkin;  // src: GUESS (medium) (previous clone->spSkinInstance value)
     volatile NiSkinInstance* prevSkin;  // src: GUESS (medium) (previous clone->spSkinInstance value)
 
@@ -733,12 +724,12 @@ LABEL_7:
         } else {
         LABEL_12:
             skin = (char*)this->spSkinInstance;
-            newSkin = (Struct_140f0b850_newModel*)((void* (*)(void*, void*))(*(NiSkinInstance_vtbl**)skin)->CreateClone)(skin, cloning);
+            newSkin = (NiSkinInstance*)((void* (*)(void*, void*))(*(NiSkinInstance_vtbl**)skin)->CreateClone)(skin, cloning);
             oldSkin = clone->spSkinInstance;
             if ((char*)oldSkin != (char*)newSkin) {
                 if (newSkin)
                     _InterlockedIncrement((volatile long*)&newSkin->_refCount);
-                clone->spSkinInstance = (NiSkinInstance*)newSkin;
+                clone->spSkinInstance = newSkin;
                 if (oldSkin) {
                     if (_InterlockedExchangeAdd((volatile long*)&*(volatile int*)&oldSkin->_refCount, -1) == 1)
                         ((NiRefObject*)oldSkin)->DeleteThis();

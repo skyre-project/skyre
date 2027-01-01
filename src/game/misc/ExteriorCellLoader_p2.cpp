@@ -43,15 +43,6 @@ struct BusyScope {
 }
 // QueuedPromoteReferencesTask in sub_1402a2210: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
-// Struct_1402a2210_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a2210_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1402a2210_oldRef) == 0x10, "Struct_1402a2210_oldRef layout");
-}
-namespace {
 // Struct_1402a2210_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a2210_cur {
     unsigned char _pad_0[0x8];
@@ -187,10 +178,10 @@ void ExteriorCellLoader::RefreshGridRefs() {
         if (iter.cur) {
             QueuedPromoteReferencesTask* newRef = ((Struct_1402a2210_cur*)iter.cur)->task;  // src: GUESS (medium) ref from entry
             if ((char*)heldRef != (char*)newRef) {
-                Struct_1402a2210_oldRef* oldRef = (Struct_1402a2210_oldRef*)heldRef;  // src: GUESS (low)
-                heldRef = (QueuedPromoteReferencesTask*)((Struct_1402a2210_cur*)iter.cur)->task;
+                QueuedPromoteReferencesTask* oldRef = heldRef;  // src: GUESS (low)
+                heldRef = ((Struct_1402a2210_cur*)iter.cur)->task;
                 if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
-                entryRef = (QueuedPromoteReferencesTask*)newRef;
+                entryRef = newRef;
                 if (oldRef) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                         ((PolymorphicObject*)oldRef)->DeletingDtor(1);

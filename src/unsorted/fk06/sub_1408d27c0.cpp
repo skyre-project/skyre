@@ -47,16 +47,6 @@ static_assert(sizeof(Struct_1408d27c0_a1) == 0x1F8, "Struct_1408d27c0_a1 layout"
 }
 
 namespace {
-// Struct_1408d27c0_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d27c0_node_2 {
-    unsigned char _pad_0[0x18];
-    float x;                        // 18  src: GUESS (medium)
-    unsigned int y;                 // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d27c0_node_2) == 0x20, "Struct_1408d27c0_node_2 layout");
-}
-
-namespace {
 // Struct_1408d27c0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d27c0_a3 {
     unsigned char _pad_0[0x8];
@@ -498,7 +488,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
                     node->fromTriangle = item->fromTriangle;
                     node->fromEdge = item->fromEdge;
                     *(uint32_t*)&node->x = *(uint32_t*)&item->x;
-                    ((Struct_1408d27c0_node_2*)node)->y = *(uint32_t*)&item->y;
+                    (*(unsigned int*)&((NavSearchNodePage*)node)->pos.y) = *(uint32_t*)&item->y;
                     node->z = item->z;
                     {
                         SmallAllocFunctor fn(((unsigned int*)outQueue));
@@ -508,9 +498,9 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
                     node->itemMesh = (uint64_t)item->itemMesh;
                     node->triangle = item->triangle;
                     float ix = item->x;
-                    ((Struct_1408d27c0_node_2*)node)->x = ix;
+                    ((NavSearchNodePage*)node)->pos.x = ix;
                     float iy = item->y;
-                    *(float*)&((Struct_1408d27c0_node_2*)node)->y = iy;
+                    *(float*)&((NavSearchNodePage*)node)->pos.y = iy;
                     float iz = item->z;
                     node->z = iz;
 

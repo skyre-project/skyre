@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BaseExtraList.h"
+#include "types/ExtraEnableStateParent.h"
 #include "types/ExtraTerminalState.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -17,22 +18,6 @@
 #include "types/TESObjectREFR.h"
 #include "types/ExtraEditorID.h"
 struct MemoryManager;
-namespace {
-// Struct_140163610_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140163610_record {
-    unsigned char _pad_0[0x11];
-    char lockLevel;  // 11  src: GUESS (low) (field of ExtraTerminalState)
-};
-static_assert(sizeof(Struct_140163610_record) == 0x12, "Struct_140163610_record layout");
-}
-namespace {
-// Struct_140163610_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140163610_state {
-    unsigned char _pad_0[0x11];
-    char lockLevel;  // 11  src: GUESS (low) (field of ExtraTerminalState)
-};
-static_assert(sizeof(Struct_140163610_state) == 0x12, "Struct_140163610_state layout");
-}
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock) throw(...);
 extern "C" unsigned int DAT_14369a278;
@@ -47,15 +32,6 @@ struct LockGuard {
 };
 }
 extern "C" unsigned int DAT_14219e55c;
-namespace {
-// Struct_1401657c0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401657c0_holder {
-    unsigned char _pad_0[0x10];
-    unsigned char flags;  // 10  src: GUESS (low)
-    unsigned char _pad_11[0x7];
-};
-static_assert(sizeof(Struct_1401657c0_holder) == 0x18, "Struct_1401657c0_holder layout");
-}
 // Lock guard at a1+0x18: acquire in scope, release on exit; conditionally invokes sub_14017f8b0 when sub_14017e840 returns non-null.
 struct BSExtraData;
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);
@@ -158,13 +134,13 @@ long long ExtraDataList::SetTerminalState_140163610(char flag /* src: GUESS (med
     ExtraDataList* self = (ExtraDataList*)obj;  // src: GUESS (medium)
     // TLS slot tag is set for the duration of the call and restored at the end
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    Struct_140163610_state* state;  // src: GUESS (medium)
-    Struct_140163610_record* record;  // src: GUESS (medium)
+    ExtraTerminalState* state;  // src: GUESS (medium)
+    ExtraTerminalState* record;  // src: GUESS (medium)
     {
         // lock lives at +0x18 (ExtraDataList::_lock)
         LockGuard lock((char*)&self->_lock);  // src: GUESS (medium)
-        state = (Struct_140163610_state*)obj->GetExtraByType(0x4f);  // src: GUESS (low)
-        record = (Struct_140163610_record*)state;
+        state = (ExtraTerminalState*)obj->GetExtraByType(0x4f);  // src: GUESS (low)
+        record = state;
         if (flag) {
             if (!state) {
                 ExtraTerminalState* newRecord = (ExtraTerminalState*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
@@ -172,12 +148,12 @@ long long ExtraDataList::SetTerminalState_140163610(char flag /* src: GUESS (med
                     newRecord->next = 0;
                     *(void**)newRecord = ExtraTerminalState_vftable_2;
                     *(unsigned short*)&newRecord->flags = 0xff00;
-                    state = (Struct_140163610_state*)self->Add(newRecord);  // src: GUESS (low)
+                    state = (ExtraTerminalState*)self->Add(newRecord);  // src: GUESS (low)
                     newRecord->lockLevel = flag;
-                    record = (Struct_140163610_record*)newRecord;
+                    record = newRecord;
                 } else {
                     record = 0;
-                    state = (Struct_140163610_state*)self->Add(0);  // src: GUESS (low)
+                    state = (ExtraTerminalState*)self->Add(0);  // src: GUESS (low)
                 }
             }
             record->lockLevel = flag;
@@ -206,7 +182,7 @@ unsigned int* ExtraDataList::GetOriginalReference(unsigned int* out /* src: GUES
 long long ExtraDataList::SetEnableStateInverse(bool setBit /* src: GUESS (high) */) {
     SKD_FN(1401657c0);
     BaseExtraList* owner /* src: GUESS (low) */ = (BaseExtraList*)this;
-    Struct_1401657c0_holder* holder = (Struct_1401657c0_holder*)owner->GetExtraByType(0x36);  // lookup object for id 0x36
+    ExtraEnableStateParent* holder = (ExtraEnableStateParent*)owner->GetExtraByType(0x36);  // lookup object for id 0x36
     if (holder) {
         unsigned char flags = holder->flags;  // src: GUESS (medium)
         if (setBit)

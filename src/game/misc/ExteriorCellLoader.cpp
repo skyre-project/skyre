@@ -201,14 +201,6 @@ namespace {
 struct Struct_1402a19f0_node;
 }
 namespace {
-// Struct_1402a19f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a19f0_entry {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402a19f0_entry) == 0x18, "Struct_1402a19f0_entry layout");
-}
-namespace {
 // Struct_1402a19f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a19f0_node {
     unsigned int key;  // 00  src: GUESS (medium)
@@ -575,7 +567,7 @@ long long ExteriorCellLoader::RemoveCell(int mode /* src: GUESS (low) */) {
 char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
     SKD_FN(1402a19f0);
     ExteriorCellLoader* table /* src: GUESS (medium) */ = this;
-    Struct_1402a19f0_entry* entry /* src: GUESS (medium) */ = (Struct_1402a19f0_entry*)entry__p;
+    TESObjectCELL* entry /* src: GUESS (medium) */ = (TESObjectCELL*)entry__p;
     if (!entry)
         return 0;
     BSReadWriteLock_LockForRead(table);

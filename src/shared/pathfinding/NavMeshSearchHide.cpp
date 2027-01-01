@@ -1,6 +1,7 @@
 // NavMeshSearchHide: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshSearchHide.h
 #include "types/BSNavmesh.h"
+#include "types/PathingRequestHide.h"
 #include "types/CombatNavmeshSearchCandidate.h"
 #include "types/NavMeshSearchHide.h"
 #include <windows.h>
@@ -24,18 +25,6 @@ static_assert(sizeof(Struct_1404ee290_tri) == 0xF, "Struct_1404ee290_tri layout"
 
 // Opaque_1404ee290_plane: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404ee290_plane;
-
-namespace {
-// Struct_1404ee290_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404ee290_ctx {
-    unsigned char _pad_0[0x98];
-    void* plane;  // 98  src: GUESS (low)
-    unsigned char _pad_A0[0x90];
-    float minDistance;  // 130  src: GUESS (medium)
-    unsigned char _pad_134[0x4];
-};
-static_assert(sizeof(Struct_1404ee290_ctx) == 0x138, "Struct_1404ee290_ctx layout");
-}
 
 namespace {
 // Struct_1404ee290_mesh: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -209,7 +198,7 @@ struct HideFilter {
 NavMeshSearchHide* NavMeshSearchHide::Construct_1404ede20(void* owner /* src: GUESS (low) */, void* solutionRef /* src: GUESS (low) */, void* badNodeList /* src: GUESS (low) */) {
     SKD_FN(1404ede20);
     this->Construct();  // src: GUESS (low)
-    this->currentHideRequest = owner;
+    this->currentHideRequest = (PathingRequestHide*)owner;
     *(void**)this = NavMeshSearchHide_vftable;  // vtable pointer
     *(void**)&this->startNodeLocation = 0;
     this->startNodeLocationZ = 0;
@@ -240,7 +229,7 @@ bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
     float x = node->pos.x;  // src: GUESS (medium) x of query
     float y = node->pos.y;  // src: GUESS (medium) y of query
     float dx = ref_pt[0] - x;  // src: GUESS (medium) x offset from reference point
-    Struct_1404ee290_ctx* ctx = (Struct_1404ee290_ctx*)this->currentHideRequest;  // src: GUESS (medium) search context
+    PathingRequestHide* ctx = this->currentHideRequest;  // src: GUESS (medium) search context
     pos[2] = z;
     float dy = ref_pt[1] - y;  // src: GUESS (medium) y offset from reference point
     pos[0] = x;
@@ -248,7 +237,7 @@ bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
 
     float dist2 = dy * dy + dx * dx;  // src: GUESS (medium) squared 2D distance
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist2)));  // src: GUESS (medium) 2D distance to reference point
-    if (dist < ctx->minDistance)
+    if (dist < ctx->minHideDistance)
         return false;
 
     uint16_t cornerB = ((uint16_t*)tri)[1];  // src: GUESS (medium) second triangle vertex index
@@ -268,9 +257,9 @@ bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
             return false;
     }
 
-    Struct_1404ee290_ctx* ctx2 = (Struct_1404ee290_ctx*)this->currentHideRequest;  // src: GUESS (medium) search context, reloaded after the call
+    PathingRequestHide* ctx2 = this->currentHideRequest;  // src: GUESS (medium) search context, reloaded after the call
     float res = 0.0f;  // src: GUESS (medium) signed plane distance
-    Opaque_1404ee290_plane* plane = (Opaque_1404ee290_plane*)ctx2->plane;  // src: GUESS (medium) plane object, may be null
+    Opaque_1404ee290_plane* plane = (Opaque_1404ee290_plane*)ctx2->restrictions.avoidNodeArray;  // src: GUESS (medium) plane object, may be null
     if (plane)
         res = SumAvoidanceShapeWeights(plane, pos);
 

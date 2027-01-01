@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct BSMemStorage;  // classhdr: method type
 struct SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
@@ -20,7 +21,7 @@ struct SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor {
     uint32_t factionFormID;                   // 10  std::uint32_t  // src: FO4_PDB (confidence: medium) SendPlayerToJailFunctor::uiFactionFormID (form ID looked up and checked as a faction)
     uint8_t jailFlags;                        // 14  std::uint8_t  // src: GUESS (confidence: medium) (bits 1 and 2 are passed as the two bool arguments of GoToPrison)
     unsigned char _pad_15[0x3];
-    void* vm;                                 // 18  // src: EXE +0x18 (old: unk18)
+    BSScript__IVirtualMachine* vm;            // 18  // src: EXE +0x18 (old: unk18)  // type src: COMMONLIB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* Faction_SendPlayerToJail(unsigned long long* dst /* src: GUESS (medium) */); // sub_140a347b0

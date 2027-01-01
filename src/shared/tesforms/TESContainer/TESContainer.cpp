@@ -41,15 +41,6 @@ struct Struct_1401e0f90_dstIdx {
 }
 
 namespace {
-// Struct_1401e0360_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401e0360_entry {
-    unsigned char _pad_0[0x10];
-    void* itemExtra;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401e0360_entry) == 0x18, "Struct_1401e0360_entry layout");
-}
-
-namespace {
 // Struct_1401e01d0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e01d0_record {
     unsigned char _pad_0[0x8];
@@ -300,7 +291,7 @@ void TESContainer::ClearContainerObjects() {
     for (unsigned i = 0; i < this->numContainerObjects; ++i) {  // src: GUESS (high)
         ContainerObject* entry = this->containerObjects[i];  // src: GUESS (medium)
         if (entry) {
-            operator_delete_sized(((Struct_1401e0360_entry*)entry)->itemExtra, 0x18);
+            operator_delete_sized(entry->itemExtra, 0x18);
             operator_delete_sized(entry, 0x18);
         }
     }

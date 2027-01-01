@@ -59,30 +59,6 @@ extern "C" float DAT_14183f3b8;
 extern "C" float DAT_1418cf9d8;
 extern "C" float DAT_14190d8ac;
 namespace {
-// Struct_140645ef0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140645ef0_p {
-    unsigned char _pad_0[0x34];
-    float value;  // 34  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_140645ef0_p) == 0x38, "Struct_140645ef0_p layout");
-}
-namespace {
-// Struct_140645fe0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140645fe0_target {
-    unsigned char _pad_0[0x34];
-    float value;  // 34  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_140645fe0_target) == 0x38, "Struct_140645fe0_target layout");
-}
-namespace {
-// Struct_140646040_timeObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140646040_timeObj {
-    unsigned char _pad_0[0x34];
-    float value;  // 34  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_140646040_timeObj) == 0x38, "Struct_140646040_timeObj layout");
-}
-namespace {
 __forceinline float FloorF(float x) {
     int i = x;
     if (i != (int)0x80000000 && (float)i != x) {
@@ -112,31 +88,6 @@ struct Rec {
 extern "C" float crt_fmodf(float, float);  // 1415a988e
 // sub_140646a40: range/step accumulator over three float fields, calling sub_140223420 per step
 // TESGlobal in sub_140646a40: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_140646bb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140646bb0_p {
-    unsigned char _pad_0[0x34];
-    float value;  // 34  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_140646bb0_p) == 0x38, "Struct_140646bb0_p layout");
-}
-namespace {
-// Struct_140646bb0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140646bb0_a1 {
-    unsigned char _pad_0[0x3C];
-    float rawDaysPassed;  // 3C  src: GUESS (low) (field of Calendar)
-};
-static_assert(sizeof(Struct_140646bb0_a1) == 0x40, "Struct_140646bb0_a1 layout");
-}
-namespace {
-// Struct_140645fa0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140645fa0_owner {
-    unsigned char _pad_0[0x34];
-    float value;  // 34  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_140645fa0_owner) == 0x38, "Struct_140645fa0_owner layout");
-}
-
 // sub_140646170  name: Calendar::GetTimeDateString  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140646170: formats the in-game date/time ("<Weekday>, <h>:<mm> <AM/PM>, <day><suffix> <of> <Month>")
 // into the buffer a2 (size a3); with a4 set it appends the era/year tail ", 4E <year>". a1 points at a block
@@ -220,17 +171,17 @@ Calendar* Calendar::Construct() {
 // sub_140645d60: float time-accumulator normaliser; advances counters via sub_1406470c0/sub_140646e80.
 TESGlobal* Calendar::Update(float timeDelta /* src: GUESS (medium) time delta */) {
     SKD_FN(140645d60);
-    Calendar* selfHandle /* src: GUESS (high) self handle */ = (Calendar*)this;
-    Calendar* const self_ = (Calendar*)selfHandle;
+    Calendar* selfHandle /* src: GUESS (high) self handle */ = this;
+    Calendar* const self_ = selfHandle;
     Calendar* self = selfHandle;  // src: GUESS (medium) self object pointer
     float threshold = kFloat_24;  // src: GUESS (medium) accumulator limit
-    float accum = (float)((float)(timeDelta * ((TESGlobal*)self_->timeScale)->value) * kFloat_0p0002777778)  // src: GUESS (low)
-                  + ((TESGlobal*)self_->gameHour)->value;  // src: GUESS (low) time accumulator
+    float accum = (float)((float)(timeDelta * self_->timeScale->value) * kFloat_0p0002777778)  // src: GUESS (low)
+                  + self_->gameHour->value;  // src: GUESS (low) time accumulator
     float result;  // src: GUESS (medium) return value for the caller
     if (accum > threshold) {
-        float counterA = ((TESGlobal*)self_->gameDay)->value;  // src: GUESS (low) counter A
-        float countB = ((TESGlobal*)self_->gameMonth)->value;  // src: GUESS (low) counter B
-        float countC = ((TESGlobal*)self_->gameYear)->value;  // src: GUESS (low) counter C
+        float counterA = self_->gameDay->value;  // src: GUESS (low) counter A
+        float countB = self_->gameMonth->value;  // src: GUESS (low) counter B
+        float countC = self_->gameYear->value;  // src: GUESS (low) counter C
         unsigned short step = Date_GetDaysInMonth((char)(int)countB);  // src: GUESS (low) per-tick step
         float stepAdd = kFloat_Neg24;  // src: GUESS (low) accumulator step
         float one = kFloat_1_copy10;  // src: GUESS (medium) unit increment
@@ -244,9 +195,9 @@ TESGlobal* Calendar::Update(float timeDelta /* src: GUESS (medium) time delta */
             counterA = counterA - stepF;
             if (nextB >= kFloat_12) {
                 nextB = nextB + kFloat_Neg12;
-                ((TESGlobal*)self_->gameYear)->value = countC + one;
+                self_->gameYear->value = countC + one;
             }
-            ((TESGlobal*)self_->gameMonth)->value = nextB;
+            self_->gameMonth->value = nextB;
         }
         TESGlobal* nodeR = self_->gameDay;  // src: GUESS (low) child node
         int flag = 1;  // src: GUESS (low) out-param for sub_140646e80
@@ -259,7 +210,7 @@ TESGlobal* Calendar::Update(float timeDelta /* src: GUESS (medium) time delta */
     } else {
         result = self_->rawDaysPassed;
     }
-    ((TESGlobal*)self_->gameDaysPassed)->value = (float)(accum * kFloat_0p04166667) + result;
+    self_->gameDaysPassed->value = (float)(accum * kFloat_0p04166667) + result;
     TESGlobal* node = self_->gameHour;  // src: GUESS (low) node holding accum
     node->value = accum;
     return node;
@@ -268,9 +219,9 @@ TESGlobal* Calendar::Update(float timeDelta /* src: GUESS (medium) time delta */
 // sub_140645ef0  name: Calendar::GetYear  // src: LE_MAP (?GetYear@Calendar@@QBEIXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 long long Calendar::GetYear() {
     SKD_FN(140645ef0);
-    Calendar* self /* src: GUESS (low) */ = (Calendar*)this;
+    Calendar* self /* src: GUESS (low) */ = this;
     // Reads a float at +0x34 of the object at +8; 0x4d is returned when that pointer is null.
-    Struct_140645ef0_p* p = (Struct_140645ef0_p*)self->gameYear;
+    TESGlobal* p = self->gameYear;
     if (p) return p->value;
     return 0x4d;
 }
@@ -279,8 +230,8 @@ long long Calendar::GetYear() {
 // sub_140645fe0: returns float at [*(rcx+0x20)+0x34], or 12.0f if *(rcx+0x20) is null.
 float Calendar::GetHour() {
     SKD_FN(140645fe0);
-    const Calendar* self /* src: GUESS (medium) */ = (const Calendar*)this;
-    const Struct_140645fe0_target* target = (Struct_140645fe0_target*)self->gameHour;  // src: GUESS (medium)
+    const Calendar* self /* src: GUESS (medium) */ = this;
+    const TESGlobal* target = self->gameHour;  // src: GUESS (medium)
     if (target)
         return target->value;
     return 12.0f;
@@ -292,8 +243,8 @@ float Calendar::GetHour() {
 // sign bit when the truncation was inexact).
 long long Calendar::GetHoursPassed() {
     SKD_FN(140646040);
-    Calendar* self = (Calendar*)this;
-    Struct_140646040_timeObj* timeObj = (Struct_140646040_timeObj*)self->gameDaysPassed;  // src: GUESS (medium) (object at +0x28 supplying the time value)
+    Calendar* self = this;
+    TESGlobal* timeObj = self->gameDaysPassed;  // src: GUESS (medium) (object at +0x28 supplying the time value)
     float frames = (timeObj ? timeObj->value : kFloat_1_copy10) * kFloat_24;  // src: GUESS (medium) (time scaled to frames)
     return FloorF(frames);
 }
@@ -305,19 +256,19 @@ void Calendar::GetDateFromDaysPassed(void* self__p, float value /* src: GUESS (m
     SKD_FN(140646470);
     Opaque_140646470_self* self = (Opaque_140646470_self*)self__p;
     Calendar* gameSettings = (Calendar*)(*(char***)&Calendar_pInstance);  // src: GUESS (medium)
-    TESGlobal* setting1 = (TESGlobal*)gameSettings->gameYear;  // src: GUESS (medium) (a float read at +0x34 = TESGlobal::value)
+    TESGlobal* setting1 = gameSettings->gameYear;  // src: GUESS (medium) (a float read at +0x34 = TESGlobal::value)
     u64 width;  // src: GUESS (low)
     if (setting1)
         width = (u64)(long long)setting1->value;
     else
         width = 0x4d;  // src: GUESS (low)
-    TESGlobal* setting2 = (TESGlobal*)gameSettings->gameMonth;  // src: GUESS (medium)
+    TESGlobal* setting2 = gameSettings->gameMonth;  // src: GUESS (medium)
     int height;  // src: GUESS (low)
     if (setting2)
         height = (signed char)(int)setting2->value;
     else
         height = 7;  // src: GUESS (low)
-    TESGlobal* setting3 = (TESGlobal*)gameSettings->gameDay;  // src: GUESS (medium)
+    TESGlobal* setting3 = gameSettings->gameDay;  // src: GUESS (medium)
     float scale;  // src: GUESS (low)
     if (setting3)
         scale = setting3->value;
@@ -328,7 +279,7 @@ void Calendar::GetDateFromDaysPassed(void* self__p, float value /* src: GUESS (m
         Opaque_140646470_built* built = (Opaque_140646470_built*)rec.ctor((signed char)(int)scale, (unsigned short)height, (unsigned short)width);  // src: GUESS (low)
         sub_140223280(self, built);
     }
-    TESGlobal* setting5 = (TESGlobal*)((Calendar*)(*(char***)&Calendar_pInstance))->gameDaysPassed;  // src: GUESS (medium)
+    TESGlobal* setting5 = ((Calendar*)(*(char***)&Calendar_pInstance))->gameDaysPassed;  // src: GUESS (medium)
     float baseline;  // src: GUESS (medium)
     if (setting5)
         baseline = setting5->value;
@@ -423,21 +374,21 @@ int Calendar::ComputeDaysbetween(int fromDay /* src: GUESS (low) */, int fromMon
 // sub_140646bb0: stores floor of **(float**)((char*)this + 0x28)[0x34] into *(float*)((char*)this + 0x3c)
 void Calendar::SetRawDaysPassed() {
     SKD_FN(140646bb0);
-    Calendar* calendar = (Calendar*)this;
-    Struct_140646bb0_p* p = (Struct_140646bb0_p*)calendar->gameDaysPassed;
+    Calendar* calendar = this;
+    TESGlobal* p = calendar->gameDaysPassed;
     __m128 v = _mm_set_ss(p->value);
     int i = _mm_cvttss_si32(v);
     if (i != (int)0x80000000u && (float)i != _mm_cvtss_f32(v)) {
         v = _mm_cvt_si2ss(v, i - (_mm_movemask_ps(_mm_unpacklo_ps(v, v)) & 1));
     }
-    ((Struct_140646bb0_a1*)calendar)->rawDaysPassed = _mm_cvtss_f32(v);
+    calendar->rawDaysPassed = _mm_cvtss_f32(v);
 }
 
 // sub_140645fa0  name: Calendar::GetMonth  // src: LE_MAP (matched by hand, confidence: medium: body, callers; Calendar::GetMonth: gives the value of the global gameMonth as a whole number, 7 without it)
 int Calendar::GetMonth() {
     SKD_FN(140645fa0);
-    Calendar* self /* src: GUESS (high) */ = (Calendar*)this;
-    Struct_140645fa0_owner* owner = (Struct_140645fa0_owner*)self->gameMonth;  // src: GUESS (medium) pointer stored at +0x10
+    Calendar* self /* src: GUESS (high) */ = this;
+    TESGlobal* owner = self->gameMonth;  // src: GUESS (medium) pointer stored at +0x10
     if (owner) return (signed char)(int)owner->value;
     return 7;
 }

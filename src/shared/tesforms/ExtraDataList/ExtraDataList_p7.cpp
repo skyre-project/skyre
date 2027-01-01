@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectCELL.h"
+#include "types/ExtraFollower.h"
+#include "types/ExtraSoul.h"
 #include "types/BSExtraData.h"
 #include "types/MemoryManager.h"
 #include "types/ExtraScriptedAnimDependence.h"
@@ -40,15 +42,6 @@ struct Struct_140162c40_unk10_el {
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140162c40_unk10_el) == 0x8, "Struct_140162c40_unk10_el layout");
-}
-
-namespace {
-// Struct_140160a60_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140160a60_record {
-    unsigned char _pad_0[0x10];
-    unsigned char soul;  // 10  src: GUESS (low) (field of ExtraSoul)
-};
-static_assert(sizeof(Struct_140160a60_record) == 0x11, "Struct_140160a60_record layout");
 }
 
 // Opaque_14015fed0_mem: an object the code only passes on; src: SHAPE (class not known)
@@ -125,17 +118,6 @@ struct AutoLock_1401622d0 {
         if (p) BSReadWriteLock_UnlockForWrite((char*)p);
     }
 };
-}
-namespace {
-// Struct_140162c40_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140162c40_table {
-    unsigned char _pad_0[0x10];
-    Struct_140162c40_unk10_el* followers;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    unsigned int followerCount;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140162c40_table) == 0x28, "Struct_140162c40_table layout");
 }
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
@@ -336,14 +318,14 @@ void* ExtraDataList::SetSoul(unsigned int value /* src: GUESS (medium) */) {
     char* lock = (char*)&this->_lock;  // src: GUESS (high)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     LockGuard g(lock);  // src: GUESS (medium)
-    Struct_140160a60_record* record = (Struct_140160a60_record*)((BaseExtraList*)this)->GetExtraByType(0x9c);  // src: GUESS (medium)
+    ExtraSoul* record = (ExtraSoul*)((BaseExtraList*)this)->GetExtraByType(0x9c);  // src: GUESS (medium)
     if (record) {
         record->soul = value;
     } else {
         BSExtraData* newRecord = (BSExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (newRecord)
             newRecord = (BSExtraData*)ExtraSoul_ctor((char*)newRecord, (char*)(unsigned long long)value);
-        record = (Struct_140160a60_record*)this->Add(newRecord);  // src: GUESS (low)
+        record = (ExtraSoul*)this->Add(newRecord);  // src: GUESS (low)
     }
     return record;  // src: GUESS (low)
 }
@@ -405,11 +387,11 @@ bool ExtraDataList::HasFollower(unsigned* key /* src: GUESS (medium) */) {
     BSReadWriteLock_LockForRead((unsigned*)g.p);
     bool found;  // src: GUESS (medium)
     unsigned match, count, idx;  // src: GUESS (medium)
-    Struct_140162c40_table* table = (Struct_140162c40_table*)((BaseExtraList*)this)->GetExtraByType(0x1d);  // src: GUESS (medium)
-    if (table && (match = 0xFFFFFFFF, count = table->followerCount, idx = 0, count)) {
+    ExtraFollower* table = (ExtraFollower*)((BaseExtraList*)this)->GetExtraByType(0x1d);  // src: GUESS (medium)
+    if (table && (match = 0xFFFFFFFF, count = table->actorFollowers.size, idx = 0, count)) {
         while (match == 0xFFFFFFFF) {
             match = idx;
-            if (table->followers[(size_t)idx].unk00 != *key)
+            if (((Struct_140162c40_unk10_el *)table->actorFollowers.data)[(size_t)idx].unk00 != *key)
                 match = 0xFFFFFFFF;
             idx = idx + 1;
             if (idx >= count) {

@@ -1455,17 +1455,6 @@ struct Struct_140eb62b0_lastSlash {
 };
 static_assert(sizeof(Struct_140eb62b0_lastSlash) == 0x108, "Struct_140eb62b0_lastSlash layout");
 }
-namespace {
-// Struct_140eb62b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140eb62b0_p {
-    unsigned char _pad_0[0x1B8];
-    void* directoryEntries;  // 1B8  src: GUESS (low) (field of Archive)
-    unsigned char _pad_1C0[0x48];
-    unsigned char archiveFlags;  // 208  src: GUESS (low) (field of Archive)
-    unsigned char _pad_209[0x7];
-};
-static_assert(sizeof(Struct_140eb62b0_p) == 0x210, "Struct_140eb62b0_p layout");
-}
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
 extern "C" unsigned int BSRandom_UnsignedInt(BSRandom* rng, unsigned int n);  // 140ce44e0
 extern "C" unsigned int ArchiveManager_GetArchiveTypeFromFileExtension_b7230(const char* path);  // 140eb7230
@@ -3491,7 +3480,7 @@ uint8_t BSResource::GetRandomFileInDirectory(char* path /* src: GUESS (medium) *
                                 ReleaseArchive(prevCached);
                             }
                             foundArchive.reset(*it);
-                            foundEntry = (ArchiveDirEntry*)((Struct_140eb62b0_p*)foundArchive.p)->directoryEntries + dirIndex;
+                            foundEntry = (ArchiveDirEntry*)((Archive*)foundArchive.p)->directoryEntries + dirIndex;
                             break;
                         }
                     } while (span >= 2);
@@ -3511,7 +3500,7 @@ check_found:
         if (!fileCount) {
             goto fail;
         }
-        uint8_t noLock = ((Struct_140eb62b0_p*)foundArchive.p)->archiveFlags & 0x20;  // src: GUESS (medium)
+        uint8_t noLock = ((Archive*)foundArchive.p)->archiveFlags & 0x20;  // src: GUESS (medium)
         if (!noLock) {
             EnterCriticalSection((LPCRITICAL_SECTION)(foundArchive.p + 0x1E0));
             fileCount = foundEntry->count;

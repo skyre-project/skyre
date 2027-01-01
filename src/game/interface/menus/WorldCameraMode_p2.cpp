@@ -2,6 +2,7 @@
 // Layout: types/WorldCameraMode.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with WorldCameraMode.cpp.
 #include "types/WorldCameraMode.h"
+#include "types/NiCamera.h"
 #include "types/NiNode.h"
 #include "global_names.h"  // global names
 #include "types/BSFadeNode.h"
@@ -40,14 +41,6 @@ struct NiAVObject;
 struct NiUpdateData;
 struct TESWaterReflections;
 struct TESWorldSpace;
-namespace {
-// Struct_1409a00a0_cameraObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409a00a0_cameraObj {
-    unsigned char _pad_0[0xA0];
-    float position;  // A0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409a00a0_cameraObj) == 0xA4, "Struct_1409a00a0_cameraObj layout");
-}
 namespace {
 // Struct_1409a00a0_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a00a0_target_2 {
@@ -107,13 +100,6 @@ extern "C" long long WorldCameraMode_SwitchWorldToLOD(void);  // 1409a0a40
 extern "C" void FrameTimer_Update(void* t, int now);  // 140ce36b0
 extern "C" long long BSTimer_GetHighPrecisionTime(void*, long long c);  // 140ce8430
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
-namespace {
-// Struct_1409a08d0_cached: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409a08d0_cached {
-    unsigned char _pad_0[0x36];
-    signed char hasLOD;  // 36  src: GUESS (low) (field of BGSTerrainManager)
-};
-}
 struct TES;
 extern "C" TESForm* TESForm_GetFormByEditorID(const char* name);  // 1401e5a30
 extern "C" TESWorldSpace* TESWorldSpace_GetParentWorldSimple(TESWorldSpace* a);  // 14030e090
@@ -174,9 +160,9 @@ void WorldCameraMode::DoImmediateTransition() {
 
     if (g_tes->interiorCell == nullptr && (unsigned long long)selectedRef == TES_GetWorldSpace((char*)g_tes)) {
         *(int*)&arg.val = 1;
-        Struct_1409a00a0_cameraObj* cameraObj = (Struct_1409a00a0_cameraObj*)*(char**)&Main_spWorldRoot->camera;  // src: GUESS (medium) (camera of the menu scene graph)
+        NiCamera* cameraObj = Main_spWorldRoot->camera;  // src: GUESS (medium) (camera of the menu scene graph)
         BGSTerrainManager* cameraState = TESWorldSpace_GetTerrainManager((TESWorldSpace*)selectedRef);  // src: GUESS (low) (state object for the camera update)
-        cameraState->Update(&cameraObj->position, (unsigned int*)&arg.val);
+        cameraState->Update(&cameraObj->world.translate.x, (unsigned int*)&arg.val);
     }
 
     g_WorldCameraMode_ReturnAllToNormal_flag = 1;
@@ -239,7 +225,7 @@ TESWorldSpace* WorldCameraMode::DetermineMapWorld() {
     if (!cached || (cached->flags & 0x40))
         cached = (TESWorldSpace*)TESForm_GetFormByEditorID((const char*)sMapWorldDefaultWorldSpace_MapMenu);
     // +0x36 byte of the bound object is zero: the object is unusable, use the default world
-    if (cached && !((Struct_1409a08d0_cached*)(TESWorldSpace_GetTerrainManager(cached)))->hasLOD)
+    if (cached && !TESWorldSpace_GetTerrainManager(cached)->hasLOD)
         return (TESWorldSpace*)TESForm_GetFormByEditorID((const char*)sMapWorldDefaultWorldSpace_MapMenu);
     return cached;
 }

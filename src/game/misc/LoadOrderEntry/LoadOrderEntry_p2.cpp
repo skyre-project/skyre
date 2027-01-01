@@ -35,25 +35,6 @@ static_assert(sizeof(Struct_141601360_data) == 0xE3, "Struct_141601360_data layo
 }
 
 namespace {
-// Struct_141601360_nodeVal: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141601360_nodeVal {
-    unsigned char _pad_0[0x8];
-    float width;                        // 08  src: GUESS (medium)
-    float height;                        // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141601360_nodeVal) == 0x10, "Struct_141601360_nodeVal layout");
-}
-
-namespace {
-// Struct_141601360_unk90: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141601360_unk90 {
-    unsigned char _pad_0[0x59];
-    unsigned char unk59;  // 59
-};
-static_assert(sizeof(Struct_141601360_unk90) == 0x5A, "Struct_141601360_unk90 layout");
-}
-
-namespace {
 // Struct_141601360_unkA0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141601360_unkA0 {
     unsigned char _pad_0[0x100];
@@ -216,15 +197,15 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     float rectX = 50.0f;  // src: GUESS (medium) rect X
     float rectY = 50.0f;  // src: GUESS (medium) rect Y
     if (nodeVal) {
-        rectY = ((Struct_141601360_nodeVal*)nodeVal)->height;
-        rectX = ((Struct_141601360_nodeVal*)nodeVal)->width;
+        rectY = ((UIImageTextureSlot*)nodeVal)->height;
+        rectX = ((UIImageTextureSlot*)nodeVal)->width;
     }
     *(u64*)&vecTmp = 0;
     *(float*)((char*)&vecTmp + 8) = rectX;
     *(float*)((char*)&vecTmp + 0xc) = rectY;
     bar1->vf8(&vecTmp);
 
-    ((Struct_141601360_unk90*)this->highlightImage)->unk59 = 1;
+    ((UI_image3*)this->highlightImage)->isFrame = 1;
     UI_image* bar1Cur = (UI_image*)this->highlightImage;  // src: GUESS (medium) first bar
     *(unsigned int*)&bar1Cur->leftBorderInPicture = 0x3E99999A;
     *(unsigned int*)&bar1Cur->topBorderInPicture = 0x3E99999A;

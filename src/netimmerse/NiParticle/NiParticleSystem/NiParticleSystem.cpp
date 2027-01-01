@@ -74,25 +74,6 @@ __forceinline char** NewNode() {
 extern "C" char NiParticles_RegisterStreamables(NiParticles* self, NiStream* stream);  // 140f05220
 extern "C" void NiParticles_SaveBinary(NiParticles* a, NiStream* b);  // 140f05260
 namespace {
-// Struct_140f99390_pkObject: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f99390_pkObject {
-    unsigned char _pad_0[0x168];
-    char* modifierList;  // 168  src: GUESS (medium)
-    unsigned char _pad_170[0x21];
-    unsigned char dynamicBounds[0x1];          // 191  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiParticleSystem)
-    unsigned char isWorldspace[0x6];          // 192  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiParticleSystem)
-};
-static_assert(sizeof(Struct_140f99390_pkObject) == 0x198, "Struct_140f99390_pkObject layout");
-}
-namespace {
-// Struct_140f99390_selfItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f99390_selfItem {
-    unsigned char _pad_0[0x10];
-    void* name;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f99390_selfItem) == 0x18, "Struct_140f99390_selfItem layout");
-}
-namespace {
 struct Struct_140f99390_otherItem;
 struct Struct_140f99390_otherNode;
 }
@@ -121,22 +102,6 @@ struct Struct_140f99510_resetData {
     unsigned int addedParticleCount;  // A0  src: GUESS (low) (field of NiPSysData)
 };
 static_assert(sizeof(Struct_140f99510_resetData) == 0xA4, "Struct_140f99510_resetData layout");
-}
-namespace {
-// Struct_140f99510_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f99510_item {
-    unsigned char _pad_0[0x28];
-    unsigned char active;  // 28  src: GUESS (low) (field of NiPSysModifier)
-};
-static_assert(sizeof(Struct_140f99510_item) == 0x29, "Struct_140f99510_item layout");
-}
-namespace {
-// Struct_140f99510_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f99510_i {
-    unsigned char _pad_0[0x40];
-    char* next;  // 40  src: GUESS (low) (field of NiTimeController)
-};
-static_assert(sizeof(Struct_140f99510_i) == 0x48, "Struct_140f99510_i layout");
 }
 namespace {
 struct Struct_140f99510_rtti;
@@ -263,14 +228,6 @@ struct NiParticles;
 extern "C" NiParticles* NiParticles_ctor_05720(NiParticles* self);  // 140f05720
 extern "C" char DAT_141a5ec88[];
 namespace {
-// Struct_140f99d30_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f99d30_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140f99d30_unk00) == 0x18, "Struct_140f99d30_unk00 layout");
-}
-namespace {
 // Struct_140f99d30_pkObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f99d30_pkObject {
     unsigned char _pad_0[0x122];
@@ -296,17 +253,6 @@ static_assert(sizeof(Struct_140f99d30_rtti) == 0x10, "Struct_140f99d30_rtti layo
 }
 // Opaque_140f99d30_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f99d30_child;
-namespace {
-// Struct_140f99d30_ctrl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f99d30_ctrl {
-    Struct_140f99d30_unk00* unk00;  // 00
-    unsigned char _pad_8[0x14];
-    float beginKeyTime;  // 1C  src: GUESS (medium)
-    unsigned char _pad_20[0x20];
-    void* next;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f99d30_ctrl) == 0x48, "Struct_140f99d30_ctrl layout");
-}
 extern "C" char DAT_14331f120[];
 extern "C" void NiParticleSystem_FindMinBeginKeyTimeRecursive(BSGeometry* obj /* src: GUESS (low) */, float* minValue /* src: GUESS (medium) */);  // 140f99d30
 namespace {
@@ -319,14 +265,6 @@ struct Struct_140f99e30_obj {
     Struct_140f99e30_obj* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f99e30_obj) == 0x10, "Struct_140f99e30_obj layout");
-}
-namespace {
-// Struct_140f99f40_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140f99f40_self {
-    unsigned char _pad_0[0x192];
-    signed char isWorldspace;  // 192  src: GUESS (low) (field of NiParticleSystem)
-};
-static_assert(sizeof(Struct_140f99f40_self) == 0x193, "Struct_140f99f40_self layout");
 }
 namespace {
 struct Mat3 {
@@ -466,17 +404,17 @@ char NiParticleSystem::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     if (!((char (*)())NiParticles_IsEqual)())
         return 0;
     // byte flags at +0x192 / +0x191 (isWorldspace / dynamicBounds) must match
-    if (*((char*)&this->isWorldspace) != *((char*)((Struct_140f99390_pkObject*)pkObject)->isWorldspace))
+    if (*((char*)&this->isWorldspace) != *((char*)&((NiParticleSystem*)pkObject)->isWorldspace))
         return 0;
-    if (*((char*)&this->dynamicBounds) != *((char*)((Struct_140f99390_pkObject*)pkObject)->dynamicBounds))
+    if (*((char*)&this->dynamicBounds) != *((char*)&((NiParticleSystem*)pkObject)->dynamicBounds))
         return 0;
     PSysModifierListNode* entry = (PSysModifierListNode*)this->modifierList.head;  // src: GUESS (low)
     if (!entry)
         return 1;
     for (;;) {
         // each list node stores its item at +0x10
-        Struct_140f99390_selfItem* selfItem = (Struct_140f99390_selfItem*)entry->modifier;  // src: GUESS (medium)
-        Struct_140f99390_otherNode* otherNode = (Struct_140f99390_otherNode*)((Struct_140f99390_pkObject*)pkObject)->modifierList;  // src: GUESS (low)
+        NiPSysModifier* selfItem = (NiPSysModifier*)entry->modifier;  // src: GUESS (medium)
+        Struct_140f99390_otherNode* otherNode = (Struct_140f99390_otherNode*)((NiParticleSystem*)pkObject)->modifierList.head;  // src: GUESS (low)
         entry = entry->next;
         Struct_140f99390_otherItem* otherItem = 0;  // src: GUESS (medium)
         if (otherNode) {
@@ -485,7 +423,7 @@ char NiParticleSystem::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
                 otherItem = otherNode->otherItem;
                 otherNode = otherNode->next;
                 if (otherItem) {
-                    if (otherItem->name == selfItem->name)
+                    if (otherItem->name == (void *)selfItem->name.data)
                         break;
                 }
                 if (!otherNode) {
@@ -536,7 +474,7 @@ void NiParticleSystem::Do_UpdateSystem(float time /* src: GUESS (high) */) {
             ((NiPSysModifier*)item)->HandleReset();
         }
 
-        for (Struct_140f99510_i* i = (Struct_140f99510_i*)this->controllers; i; i = (Struct_140f99510_i*)i->next) {
+        for (NiTimeController* i = this->controllers; i; i = i->next) {
             Struct_140f99510_rtti* rtti = (Struct_140f99510_rtti*)((NiObject*)i)->GetRTTI();
             bool match = false;
             while (rtti) {
@@ -569,10 +507,10 @@ void NiParticleSystem::Do_UpdateSystem(float time /* src: GUESS (high) */) {
     NiPoint3* positions = particleData->positions;
     NiColorA* color = particleData->color;
     while (n && ok) {
-        Struct_140f99510_item* item = (Struct_140f99510_item*)n->item;
+        NiPSysModifier* item = (NiPSysModifier*)n->item;
         n = n->next;
         if (item->active != 0) {
-            ok = ((NiPSysModifier*)item)->Update(time, (NiPSysData*)particleData, (void*)positions, nullptr, (void*)color);
+            ok = item->Update(time, (NiPSysData*)particleData, (void*)positions, nullptr, (void*)color);
         } else {
             ok = true;
         }
@@ -798,15 +736,15 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(BSGeometry* pkObject /* name
                     goto LABEL_5;
             }
             // Geometry matched: fold the minimum over its controllers.
-            for (Struct_140f99d30_ctrl* ctrl = (Struct_140f99d30_ctrl*)self->controllers; ctrl; ctrl = (Struct_140f99d30_ctrl*)ctrl->next) {  // src: GUESS (medium)
-                Struct_140f99d30_ctrlRtti* ctrlRtti = (Struct_140f99d30_ctrlRtti*)(*(void* (**)(void*))(ctrl->unk00)->unk10)(ctrl);  // src: GUESS (medium)
+            for (NiTimeController* ctrl = self->controllers; ctrl; ctrl = ctrl->next) {  // src: GUESS (medium)
+                Struct_140f99d30_ctrlRtti* ctrlRtti = (Struct_140f99d30_ctrlRtti*)(*(void* (**)(void*))&((*(NiTimeController **)ctrl))->flags)(ctrl);  // src: GUESS (medium)
                 if (ctrlRtti) {
                     while ((char*)ctrlRtti != NiPSysModifierCtlr_ms_RTTI) {
                         ctrlRtti = ctrlRtti->next;
                         if (!ctrlRtti)
                             goto LABEL_18;
                     }
-                    float value = ctrl->beginKeyTime;  // src: GUESS (medium)
+                    float value = ctrl->loKeyTime;  // src: GUESS (medium)
                     if (value < *fMinTime)
                         *fMinTime = value;
                 }
@@ -866,7 +804,7 @@ char NiParticleSystem::PerformSystemReset() {
             target = ctrl;
         if (target)
             matched = (*(char (**)(void*))(*(char**)target + 0x1E8))(target);
-        ctrl = (NiTimeController*)*(void**)&ctrl->next;
+        ctrl = ctrl->next;
     }
     return matched;  // src: GUESS (low)
 }
@@ -877,7 +815,7 @@ void NiParticleSystem::UpdateSystemTransform(NiUpdateData* data /* src: GUESS (l
     SKD_FN(140f99f40);
     NiAVObject* self = (NiAVObject*)this;
     // +0x192 is the flag byte of NiParticleSystem::isWorldspace; not a member of NiAVObject
-    if (((Struct_140f99f40_self*)self)->isWorldspace) {
+    if (((NiParticleSystem*)self)->isWorldspace) {
         // world transform starts at self->world; +0x24/+0x28/+0x2c is its translation, +0x2c-ish scale is at +0x30 of local
         ((NiTransform*)(&self->world))->translate.x = NiPoint3_ZERO;
         ((NiTransform*)(&self->world))->translate.y = g_HighProcessData_ctor_float;

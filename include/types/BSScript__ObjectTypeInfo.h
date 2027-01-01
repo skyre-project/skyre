@@ -17,7 +17,7 @@ struct BSScript__ObjectTypeInfo {
     uint32_t _refCount;                       // 00  mutable volatile std::uint32_t
     unsigned char _pad_4[0x4];
     clib::BSFixedString name;                 // 08  BSFixedString
-    void* parentTypeInfo;                     // 10  BSTSmartPointer<ObjectTypeInfo>
+    BSScript__ObjectTypeInfo* parentTypeInfo;  // 10  BSTSmartPointer<ObjectTypeInfo>  // type src: FO4_PDB
     clib::BSFixedString docString;            // 18  BSFixedString
     uint32_t linkedValid;                     // 20  LinkValidState
     uint32_t initialValueCount;               // 24  std::uint32_t

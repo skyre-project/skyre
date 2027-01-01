@@ -1,6 +1,7 @@
 // name: BGSBodyPart::UnhideLimb  // src: GUESS (confidence: high) (makes all dismember partitions under the node visible for a limb; ClearDismemberedLimbs calls it, beside other BGSBodyPart code)
 // sub_14038a660: recursive child-tree walk; leaf path marks flag array at +0x90 via vtable lookup.
 #include "types/NiSkinInstance.h"
+#include "types/BSDismemberSkinInstance.h"
 #include "types/NiObject.h"
 #include "types/NiNode.h"
 #include "types/BSGeometry.h"
@@ -19,19 +20,6 @@ struct Struct_14038a660_firstEntry {
 static_assert(sizeof(Struct_14038a660_firstEntry) == 0x10, "Struct_14038a660_firstEntry layout");
 }
 
-namespace {
-// Struct_14038a660_flagNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14038a660_flagNode {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x80];
-    unsigned int numPartitions;  // 88  src: GUESS (low) (field of BSDismemberSkinInstance)
-    unsigned char _pad_8C[0x4];
-    void* partitions;                        // 90  src: GUESS (low) (field of BSDismemberSkinInstance)
-    char visiblePartitions;                         // 98  src: GUESS (low) (field of BSDismemberSkinInstance)
-    unsigned char _pad_99[0x7];
-};
-static_assert(sizeof(Struct_14038a660_flagNode) == 0xA0, "Struct_14038a660_flagNode layout");
-}
 extern "C" char DAT_14331d760[];
 extern "C" void sub_14038a660(unsigned int markValue /* src: GUESS (low) */, NiObject* node /* src: GUESS (medium) */);
 
@@ -68,9 +56,9 @@ extern "C" void sub_14038a660(unsigned int markValue /* src: GUESS (low) */, NiO
                         hasTarget = false;
                     }
                     unsigned int flagIndex = 0;  // src: GUESS (medium)
-                    Struct_14038a660_flagNode* flagNode = 0;  // src: GUESS (medium)
+                    BSDismemberSkinInstance* flagNode = 0;  // src: GUESS (medium)
                     if (hasTarget)
-                        flagNode = (Struct_14038a660_flagNode*)flagOwner;
+                        flagNode = (BSDismemberSkinInstance*)flagOwner;
                     if (flagNode) {
                         flagNode->visiblePartitions = 0;
                         if (flagNode->numPartitions) {
@@ -78,7 +66,7 @@ extern "C" void sub_14038a660(unsigned int markValue /* src: GUESS (low) */, NiO
                                 unsigned int entryIndex = flagIndex++;  // src: GUESS (medium)
                                 *((char*)flagNode->partitions + 4 * entryIndex) = 1;
                                 flagNode->visiblePartitions = 1;
-                            } while (flagIndex < flagNode->numPartitions);
+                            } while (flagIndex < ((unsigned int)flagNode->numPartitions));
                         }
                     }
                 }

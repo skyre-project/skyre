@@ -2,16 +2,9 @@
 // Layout: types/BGSScene.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BGSScene.cpp.
 #include "types/BGSScene.h"
+#include "types/Actor.h"
 #include "types/TESObjectREFR.h"
 #include "ref_ptr_recursive_lock_release.h"
-namespace {
-// Struct_1403a9630_lockedActor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a9630_lockedActor {
-    unsigned char _pad_0[0x280];
-    unsigned char lock[0x8];  // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a9630_lockedActor) == 0x288, "Struct_1403a9630_lockedActor layout");
-}
 extern "C" void* TESQuest_GetAliasedRef(void*, int*, int);
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);
 extern "C" char sub_1403a7630(void*, void*, int);
@@ -32,14 +25,14 @@ int BGSScene::AddorRemoveSceneOnActors(int formId /* src: GUESS (high) */) {
     ObjHold holder;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &holder.p);  // src: GUESS (low)
     TESObjectREFR* actor = (TESObjectREFR*)holder.p;  // src: GUESS (medium) [retyped actor -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-    Struct_1403a9630_lockedActor* lockedActor;  // src: GUESS (medium)
+    Actor* lockedActor;  // src: GUESS (medium)
     char* target;  // src: GUESS (low)
     if (actor) {
         lockedActor = 0;
-        if (actor->formType == 0x3e) lockedActor = (Struct_1403a9630_lockedActor*)actor;
+        if (actor->formType == 0x3e) lockedActor = (Actor*)actor;
         if (!lockedActor) goto L8;
         {
-            long oldLock = _InterlockedCompareExchange((volatile long*)&lockedActor->lock, 1, 0);  // src: GUESS (medium)
+            long oldLock = _InterlockedCompareExchange((volatile long*)&lockedActor->unk280, 1, 0);  // src: GUESS (medium)
             actor = (TESObjectREFR*)holder.p;
             if (oldLock) return 1;
         }
@@ -60,7 +53,7 @@ int BGSScene::AddorRemoveSceneOnActors(int formId /* src: GUESS (high) */) {
         actor->SetCurrentScene((BGSScene*)target);
     L18:
         if (lockedActor) {
-            *(volatile long*)lockedActor->lock = 0;
+            *(volatile long*)&lockedActor->unk280 = 0;
             _mm_mfence();
         }
     }

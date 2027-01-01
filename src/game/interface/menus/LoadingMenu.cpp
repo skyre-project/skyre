@@ -2,6 +2,7 @@
 // Layout: types/LoadingMenu.h
 #include "mem_context.h"
 #include "types/FxDelegateHandler__CallbackProcessor.h"
+#include "types/LoadingMenuData.h"
 #include "types/GFxMovieView.h"
 #include "types/UIMessage.h"
 #include "types/BSScaleformManager.h"
@@ -23,16 +24,6 @@ struct TaggedRef {
 };  // 08; src: SHAPE
 }
 
-namespace {
-// Struct_14094b680_payload: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14094b680_payload {
-    unsigned char _pad_0[0x10];
-    long long currentLocation;                    // 10  src: GUESS (medium)
-    char isLoadingIntoInterior;                         // 18  src: GUESS (medium)
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_14094b680_payload) == 0x20, "Struct_14094b680_payload layout");
-}
 extern "C" void* IMenu_ctor(void* self);  // 14116ed40
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -216,11 +207,11 @@ int LoadingMenu::ProcessMessage_14094b680(UIMessage* request /* src: GUESS (medi
             }
             ControlMap_pInstance->PopInputContext(0);
         }
-        Struct_14094b680_payload* payload = (Struct_14094b680_payload*)*(char**)&request->data;  // src: GUESS (medium) (attached payload pointer)
+        LoadingMenuData* payload = (LoadingMenuData*)*(char**)&request->data;  // src: GUESS (medium) (attached payload pointer)
         if (payload && *(long long*)request == ((long long)g_pInterfaceStrings->loadingMenu.data) && !this->loadScreenShown && (this->root.type & 0x8fu) - 6 <= 2u) {
             if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->mistMenu)) {
-                *(long long*)&this->currentLocation = payload->currentLocation;
-                *((char*)&this->loadingIntoInterior) = payload->isLoadingIntoInterior;
+                *(long long*)&this->currentLocation = (long long)payload->currentLocation;
+                *((char*)&this->loadingIntoInterior) = payload->interior;
                 this->PopulateLoadScreens();
                 GFxValue_ObjectInterface_Invoke((void**)this->root.objectInterface, (char*)this->root.value, 0, str_FadeInMenu, 0, 0,
                                                 (this->root.type & 0x8f) == 8);

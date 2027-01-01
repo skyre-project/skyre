@@ -1,6 +1,7 @@
 // MagicCaster__PostCreationCallback: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicCaster__PostCreationCallback.h
 #include "types/NiNode.h"
+#include "types/Projectile.h"
 #include "types/Actor.h"
 #include "types/ActorMagicCaster.h"
 #include "types/NiRefObject.h"
@@ -22,15 +23,6 @@ static_assert(sizeof(Struct_1405cfcc0_v12) == 0xC, "Struct_1405cfcc0_v12 layout"
 }
 
 namespace {
-// Struct_1405cfcc0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405cfcc0_v13 {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_1405cfcc0_v13) == 0xC, "Struct_1405cfcc0_v13 layout");
-}
-
-namespace {
 // Struct_1405cfc30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405cfc30_self {
     unsigned char _pad_0[0x41];
@@ -40,14 +32,6 @@ struct Struct_1405cfc30_self {
 static_assert(sizeof(Struct_1405cfc30_self) == 0x43, "Struct_1405cfc30_self layout");
 }
 
-namespace {
-// Struct_1405cfcc0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405cfcc0_v3 {
-    unsigned char _pad_0[0x1D4];
-    unsigned int flags;  // 1D4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405cfcc0_v3) == 0x1D8, "Struct_1405cfcc0_v3 layout");
-}
 extern "C" char DAT_1418f8768[];
 extern "C" unsigned int sub_1405bb990(char* a, char* b);
 extern "C" void* DAT_1431df300;
@@ -80,7 +64,7 @@ MagicCaster* MagicCaster__PostCreationCallback::Construct(void* owner /* src: GU
 void MagicCaster__PostCreationCallback::Invoke(ActiveEffect* activeEffect, char* unusedArg /* src: GUESS (low) */) {
     SKD_FN(1405cfcc0);
     if (activeEffect) {
-        Struct_1405cfcc0_v3* projectile = (Struct_1405cfcc0_v3*)this->projectile;
+        Projectile* projectile = (Projectile*)this->projectile;
         if (projectile) {
             unsigned int flags = activeEffect->flags;
             unsigned int flagsWithEffect;
@@ -101,7 +85,7 @@ void MagicCaster__PostCreationCallback::Invoke(ActiveEffect* activeEffect, char*
             if (magnitudeOverride != 0.0f)
                 activeEffect->magnitude = magnitudeOverride;
             NiNode* node = ((MagicCaster*)this->caster)->GetMagicNode();
-            Struct_1405cfcc0_v13* oldNode = (Struct_1405cfcc0_v13*)*(char**)&activeEffect->sourceNode;
+            NiNode* oldNode = activeEffect->sourceNode;
             if ((char*)oldNode != (char*)node) {
                 if (node)
                     _InterlockedIncrement((volatile long*)&*(int*)&node->_refCount);

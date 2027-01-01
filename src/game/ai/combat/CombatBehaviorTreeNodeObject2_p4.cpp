@@ -1,6 +1,7 @@
 // CombatBehaviorTreeNodeObject2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeNodeObject2.h
 #include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorTreeNodeObject2.h"
 
 namespace {
@@ -31,14 +32,6 @@ struct Struct_14087c930_this {
 static_assert(sizeof(Struct_14087c930_this) == 0x34, "Struct_14087c930_this layout");
 }
 
-namespace {
-// Struct_14087c930_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14087c930_src {
-    unsigned char _pad_0[0x120];
-    unsigned int stackPos;  // 120  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_14087c930_src) == 0x124, "Struct_14087c930_src layout");
-}
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* ByteBuffer_ReserveAdvance(void* self, void* out, unsigned int n);  // 14055f110
@@ -67,5 +60,5 @@ char CombatBehaviorTreeNodeObject2::Enter(char* src /* src: GUESS (medium) */) {
     // CombatBehaviorTreeNodeObjectBase::InitResourceRequest on this's +0x28 block
     CombatBehaviorAcquireResource_ctor_71f40(*(char**)src + offset, ((Struct_14087c930_this*)this)->resourceName, ((Struct_14087c930_this*)this)->priority, 0);
     // CombatBehaviorTreeNodeObjectBase::SubmitNodeRequest with the +0x120 offset from src
-    return CombatBehaviorAcquireResource_Enter(*(char**)src + ((Struct_14087c930_src*)src)->stackPos);
+    return CombatBehaviorAcquireResource_Enter(*(char**)src + ((CombatBehaviorThread*)src)->stackPos);
 }

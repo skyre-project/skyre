@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/ShadowSceneNode.h"
+#include "types/AIProcess.h"
 #include "types/TESDataHandler.h"
 #include "mem_tag_ref_field_new_base.h"
 #include "types/TES.h"
@@ -74,27 +75,9 @@ struct TickCtx {
 };
 extern "C" i64 DAT_14219e5f8;
 extern "C" int DAT_1420776ac, DAT_1420776b0;
-namespace {
-// Struct_1401a5c50_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401a5c50_target {
-    unsigned char _pad_0[0x68];
-    void* loadedData;  // 68  src: GUESS (medium)
-    unsigned char _pad_70[0x88];
-    void* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a5c50_target) == 0x100, "Struct_1401a5c50_target layout");
-}
 extern "C" char AIProcess_Test3DUpdateFlags(void* obj, int flags);  // 140724660
 extern "C" GarbageCollector* DAT_14219e5d0;
 extern "C" void Actor_ChangeProcessLevel_88740(void* obj, char* out, int queryFlagA /* src: GUESS (low) */, int queryFlagB /* src: GUESS (low) */);  // 140688740
-namespace {
-// Struct_1401a5d30_typed: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401a5d30_typed {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a5d30_typed) == 0x100, "Struct_1401a5d30_typed layout");
-}
 namespace {
 // Struct_1401a5d30_ref_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a5d30_ref_2 {
@@ -103,8 +86,6 @@ struct Struct_1401a5d30_ref_2 {
 };
 static_assert(sizeof(Struct_1401a5d30_ref_2) == 0x14, "Struct_1401a5d30_ref_2 layout");
 }
-// Opaque_1401a5d30_attached: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401a5d30_attached;
 // Opaque_1401a5d30_ref380: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401a5d30_ref380;
 namespace {
@@ -213,14 +194,6 @@ extern "C" void TESDataHandler_UnloadCell_bbc80(TESDataHandler* obj, TESObjectCE
 extern "C" char DAT_14219e5f4;
 extern "C" void* DAT_1421a0598;
 extern "C" char DAT_1420d1bf0;
-namespace {
-// Struct_1401aabb0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401aabb0_item {
-    unsigned char _pad_0[0x250];
-    unsigned char largeRefData[0x8];  // 250  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (TESWorldSpace::LargeRefData)
-};
-static_assert(sizeof(Struct_1401aabb0_item) == 0x258, "Struct_1401aabb0_item layout");
-}
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" unsigned int TESObjectCELL_GetDataX(char* a);  // 1402bc620
 extern "C" unsigned int TESObjectCELL_GetDataY(char* a);  // 1402bc640
@@ -501,8 +474,8 @@ bool TES::CanAttach3D(TESForm* form /* src: GUESS (medium) */) {
     if (form->formType == '>') {
         target = form;
     }
-    if (target != nullptr && ((Struct_1401a5c50_target*)target)->loadedData != nullptr && ((Struct_1401a5c50_target*)target)->currentProcess != nullptr) {
-        char busy = AIProcess_Test3DUpdateFlags(((Struct_1401a5c50_target*)target)->currentProcess, 0x20);  // src: GUESS (low) (result of a status query)
+    if (target != nullptr && ((Actor*)target)->loadedData != nullptr && ((Actor*)target)->currentProcess != nullptr) {
+        char busy = AIProcess_Test3DUpdateFlags(((Actor*)target)->currentProcess, 0x20);  // src: GUESS (low) (result of a status query)
         return busy == 0;  // src: GUESS (low)
     }
     return true;
@@ -561,7 +534,7 @@ void TES::AttachModel(TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectCEL
         return;
     TESObjectREFR* typed = ((ref->formType == 0x3E) ? ref : 0);  // src: GUESS (medium)
     if (typed && typed->loadedData != nullptr) {
-        Opaque_1401a5d30_attached* attached = (Opaque_1401a5d30_attached*)(((Struct_1401a5d30_typed*)typed)->currentProcess);  // src: GUESS (medium)
+        AIProcess* attached = ((Actor*)typed)->currentProcess;  // src: GUESS (medium)
         if (attached && ((unsigned char (*)(void* a, unsigned b))AIProcess_Test3DUpdateFlags)(attached, 0x20))
             return;
     }
@@ -827,7 +800,7 @@ void* TES::LoadGridCell(unsigned int gridX /* src: GUESS (high) */, unsigned int
         BGSLocation* location = cell->GetLocation();  // src: GUESS (medium)
         if (location)
             location->LoadLocation();
-        BGSLargeRefData_PromoteLargeRefsForCell(((Struct_1401aabb0_item*)this->worldSpace)->largeRefData, cell);
+        BGSLargeRefData_PromoteLargeRefsForCell(&this->worldSpace->largeRefData, cell);
     }
     if (this->gridCells->GetAttached(gridX, gridY))
         return TES_AddToExteriorBuffer_ab460(this, cell);

@@ -1,6 +1,7 @@
 // CombatFormulas: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatFormulas.h
 #include "types/CombatFormulas.h"
+#include "types/VATS.h"
 #include "types/BSRandom.h"
 #include "types/ActorValueOwner.h"
 #include "types/TESObjectWEAP.h"
@@ -45,21 +46,7 @@
 #include "types/BGSAttackData.h"
 #include "ni_math.h"
 
-namespace {
-// Struct_14041e9b0_VATS_pInstance: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14041e9b0_VATS_pInstance {
-    unsigned char _pad_0[0x20];
-    int mode;  // 20  src: GUESS (low) (field of VATS)
-};
-}
 extern "C" float CombatFormulas_CalcWeaponDamage_1e9b0(void* a, TESObjectWEAP* b, int c, float d, float e, unsigned char f);  // 14041e9b0
-namespace {
-// Struct_14041e9b0_other: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14041e9b0_other {
-    unsigned char _pad_0[0x11C];
-    float damage;  // 11C  src: GUESS (medium)
-};
-}
 extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float a1);  // 140421a40
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_1431a5720[];
@@ -214,7 +201,7 @@ float CombatFormulas::CalcWeaponDamage(ActorValueOwner* self, TESObjectWEAP* sta
     } else {
         baseValue = 0.0f;
     }
-    float sum = other ? ((Struct_14041e9b0_other*)other)->damage : 0.0f;  // src: GUESS (low)
+    float sum = other ? ((TESAmmo*)other)->data_110.damage : 0.0f;  // src: GUESS (low)
     float termB = 0.0f;  // src: GUESS (low)
     sum = (sum + baseValue) * F(fDamageWeaponMult);
     bool skipToEnd = false;  // src: GUESS (low)
@@ -271,7 +258,7 @@ float CombatFormulas::CalcWeaponDamage(ActorValueOwner* self, TESObjectWEAP* sta
     }
     float scaled = lerped * mult;  // src: GUESS (low)
     if (stats && (stats->weaponData.flags & 2) && (unsigned)((int)*(signed char*)&stats->weaponData.animationType + 1) <= 7 &&
-        ((Struct_14041e9b0_VATS_pInstance*)(*(char**)VATS_pInstance))->mode == 0)
+        ((VATS*)(*(char**)VATS_pInstance))->mode == 0)
         defaultScale = F(appTimer_2);
     return (((sum + termB) * scaled) + termA) * defaultScale;
 }

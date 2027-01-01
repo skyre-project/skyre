@@ -1,6 +1,7 @@
 // noCreationsDownloadedCallback: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/noCreationsDownloadedCallback.h
 #include "types/MemoryManager.h"
+#include "types/UIMessageQueue.h"
 #include "types/noCreationsDownloadedCallback.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -19,16 +20,6 @@ struct Struct_140606ec0_cloned {
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140606ec0_cloned) == 0x28, "Struct_140606ec0_cloned layout");
-}
-
-namespace {
-// Struct_140606ec0_queueObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140606ec0_queueObj {
-    unsigned char _pad_0[0x8];
-    unsigned char messages[0x370];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UIMessageQueue)
-    unsigned char poolUsed[0x8];          // 378  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UIMessageQueue)
-};
-static_assert(sizeof(Struct_140606ec0_queueObj) == 0x380, "Struct_140606ec0_queueObj layout");
 }
 
 namespace {
@@ -133,7 +124,7 @@ after_lookup:
     BSFixedString_assign_b11e0(reinterpret_cast<char**>((char*)&cloned->text), reinterpret_cast<char**>((char*)&g_pInterfaceStrings->cancelLoading));
 
     InterfaceStrings* srcCtx = g_pInterfaceStrings;
-    Struct_140606ec0_queueObj* queueObj = (Struct_140606ec0_queueObj*)g_pUIMessageQueue;
+    UIMessageQueue* queueObj = (UIMessageQueue*)g_pUIMessageQueue;
     unsigned int idx = *(unsigned int*)&queueObj->poolUsed;
 
     if (idx < 0x40) {

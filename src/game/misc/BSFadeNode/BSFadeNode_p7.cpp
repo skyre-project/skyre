@@ -1,18 +1,8 @@
 // BSFadeNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFadeNode.h
 #include "types/BSFadeNode.h"
+#include "types/NiNode.h"
 #include "skd_ints.h"
-namespace {
-// Struct_141061340_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141061340_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_141061340_node) == 0x128, "Struct_141061340_node layout");
-}
 extern "C" unsigned int bhkRagdollPenetrationUtil_AddIfNotBlocked(void* a, BSFadeNode* b);  // 141061860
 extern "C" unsigned int sub_141061340(BSFadeNode*, void* p2);
 
@@ -25,15 +15,15 @@ unsigned int BSFadeNode::sub_141061340(void* context /* src: GUESS (low) */) {
     unsigned int ret = bhkRagdollPenetrationUtil_AddIfNotBlocked(context, this);
     if (ret == 2) return 0;
     // vt[3] yields the child-list owner node for this object
-    Struct_141061340_node* node = (Struct_141061340_node*)(char*)this->AsNode();
+    NiNode* node = this->AsNode();
     if (node == 0) return ret;
-    unsigned short childCount = node->childCount;  // src: GUESS (medium)
+    unsigned short childCount = node->children.freeIdx;  // src: GUESS (medium)
     if (childCount == 0) return ret;
     unsigned int idx = 0;  // src: GUESS (high)
     u64 byteOff = 0;  // src: GUESS (high)
     do {
         if (ret == 1) return ret;
-        BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->children + byteOff);
+        BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->children.data + byteOff);
         ret = ::sub_141061340(child, context);
         byteOff += 8;
         ++idx;

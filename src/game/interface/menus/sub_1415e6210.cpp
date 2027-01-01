@@ -8,6 +8,7 @@
 // EH unwind map: std::function dtor sub_1401195f0 / sub_140119a80, sized deletes 0xa8/0xf8/0xb8.
 #include "polymorphic_object.h"
 #include "types/UI_bottomBar.h"
+#include "types/UI_element.h"
 #include "types/UI_Text3.h"
 #include "types/UIImageTextureSlot.h"
 #include "types/UIMenuItemNode.h"
@@ -27,27 +28,6 @@ struct Struct_1415e6210_data {
     void* rootSizer;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e6210_data) == 0x10, "Struct_1415e6210_data layout");
-}
-
-namespace {
-// Struct_1415e6210_btn: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415e6210_btn {
-    unsigned char _pad_0[0x5C];
-    float height;  // 5C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415e6210_btn) == 0x60, "Struct_1415e6210_btn layout");
-}
-
-namespace {
-// Struct_1415e6210_im: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415e6210_im {
-    unsigned char _pad_0[0xC];
-    float left;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x4];
-    float right;                        // 14  src: GUESS (medium)
-    float bottom;                        // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415e6210_im) == 0x1C, "Struct_1415e6210_im layout");
 }
 
 namespace {
@@ -106,7 +86,7 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
     } else {
         btn = 0;
     }
-    ((Struct_1415e6210_btn*)btn)->height = 75.0f;
+    btn->textPadding = 75.0f;
     UI_Text3* txt;  // src: GUESS (medium)
     mem = mmAlloc(0xf8);
     if (mem) {
@@ -174,7 +154,7 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
     img->vf8(&r);
     if (*(void***)btn == vtbl_141b59cc8) {
         if (btn->label) lw = vc<float, 0x58>(btn->label);
-        Struct_1415e6210_im* im = (Struct_1415e6210_im*)btn->image3;  // src: GUESS (medium)
+        UI_element* im = (UI_element*)btn->image3;  // src: GUESS (medium)
         if (im) lw += im->right - im->left;
     } else {
         lw = vc<float, 0x58>(btn);
@@ -186,7 +166,7 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
     btn->vf8(&r);
     UIContainer_SetContent(btn, img);
     Rect sq = {0.0f, 0.0f, 70.0f, 70.0f};  // src: GUESS (medium)
-    Struct_1415e6210_im* im = (Struct_1415e6210_im*)btn->image3;  // src: GUESS (medium)
+    UI_element* im = (UI_element*)btn->image3;  // src: GUESS (medium)
     if (*(void***)im == vtbl_141b59880) {
         *(unsigned long long*)&im->left = 0;
         im->right = 70.0f;

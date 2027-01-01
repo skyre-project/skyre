@@ -23,22 +23,6 @@ struct Struct_140fc86e0_vtbl {
 static_assert(sizeof(Struct_140fc86e0_vtbl) == 0x8, "Struct_140fc86e0_vtbl layout");
 }
 namespace {
-// Struct_140fc86e0_oldOut: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fc86e0_oldOut {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_140fc86e0_oldOut) == 0x10, "Struct_140fc86e0_oldOut layout");
-}
-namespace {
-// Struct_140fc86e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc86e0_node {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_140fc86e0_node) == 0xC, "Struct_140fc86e0_node layout");
-}
-namespace {
 // Struct_140fc86e0_outNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc86e0_outNode {
     void* node;  // 00  src: GUESS (medium)
@@ -237,10 +221,10 @@ void BSModelDB__DBTraits::Create(long long* streamSrc /* src: GUESS (medium) */,
     }
 
     if (loaded) {
-        Struct_140fc86e0_node* node = nullptr;  // src: GUESS (medium)
+        NiNode* node = nullptr;  // src: GUESS (medium)
         if (stream.count != 0 && stream.objects[0] != nullptr) {
             NiObject* first = (NiObject*)stream.objects[0];  // src: GUESS (medium)
-            node = (Struct_140fc86e0_node*)first->AsNode();
+            node = first->AsNode();
         }
 
         if (!node) {
@@ -254,7 +238,7 @@ void BSModelDB__DBTraits::Create(long long* streamSrc /* src: GUESS (medium) */,
                          item->AsGeometry() ||
                          item->AsNiGeometry())) {
                         if (!node) {
-                            node = (Struct_140fc86e0_node*)(new Node());
+                            node = (NiNode*)(new Node());
                         }
                         ((void (*)(void*, unsigned int, void*))(*(const NiNode_vtbl**)node)->SetAt2)(node, idx++, item);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
@@ -269,7 +253,7 @@ void BSModelDB__DBTraits::Create(long long* streamSrc /* src: GUESS (medium) */,
                 _InterlockedIncrement((volatile long*)&node->_refCount);
                 outNode->node = node;
                 if (oldOut) {
-                    if (_InterlockedExchangeAdd((volatile long*)((Struct_140fc86e0_oldOut*)oldOut)->_refCount, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&((NiNode*)oldOut)->_refCount, -1) == 1) {
                         ((NiRefObject*)oldOut)->DeleteThis();
                     }
                 }

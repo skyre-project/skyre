@@ -78,16 +78,6 @@ static_assert(sizeof(Struct_1408fbbf0_state) == 0xC, "Struct_1408fbbf0_state lay
 }
 
 namespace {
-// Struct_1408fc8a0_element: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408fc8a0_element {
-    void* _refCount;                        // 00  src: GUESS (low) (field of TESCameraState)
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408fc8a0_element) == 0x10, "Struct_1408fc8a0_element layout");
-}
-
-namespace {
 // Struct_1408f8ca0_firstState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f8ca0_firstState {
     unsigned char _pad_0[0x68];
@@ -114,16 +104,6 @@ struct Struct_1408fb0c0_refObj {
     float unk5C;                        // 5C
 };
 static_assert(sizeof(Struct_1408fb0c0_refObj) == 0x60, "Struct_1408fb0c0_refObj layout");
-}
-
-namespace {
-// Struct_1408fbbf0_smallArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408fbbf0_smallArr {
-    int capacity;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* arrData;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408fbbf0_smallArr) == 0x10, "Struct_1408fbbf0_smallArr layout");
 }
 
 namespace {
@@ -860,20 +840,20 @@ void PlayerCamera::LoadGame(BGSLoadGameBuffer* stream) {
     unsigned entryCount = 0;  // src: GUESS (medium) number of small-array entries that follow
     stream->LoadDataEndian(&entryCount, 4);
     if (entryCount > 0) {
-        Struct_1408fbbf0_smallArr* smallArr = (Struct_1408fbbf0_smallArr*)&this->tempReturnStates;  // src: GUESS (medium) BSTSmallArray at tempReturnStates
+        clib::BV_PlayerCamera_tempReturnStates* smallArr = &this->tempReturnStates;  // src: GUESS (medium) BSTSmallArray at tempReturnStates
         unsigned entryIdx = 0;  // src: GUESS (medium) loop counter over entries
         do {
             stream->LoadDataEndian(&stateIdx, 4);
             Struct_1408fbbf0_slotBase* slotBase = (Struct_1408fbbf0_slotBase*)(((char*)this) + 8ULL * stateIdx);  // src: GUESS (low) address of cameraStates slot
             unsigned slotIdx;  // src: GUESS (low) slot returned by ReserveSlot
             {
-                IAllocatorFunctor allocFunc((&smallArr->capacity));  // src: GUESS (low) allocator for ReserveSlot
-                slotIdx = BSTArrayBase_AddUninitialized((unsigned*)((int*)smallArr + 0x1C), &allocFunc, (unsigned)smallArr->capacity & 0x7FFFFFFFu, 8);
+                IAllocatorFunctor allocFunc((&smallArr->unk00));  // src: GUESS (low) allocator for ReserveSlot
+                slotIdx = BSTArrayBase_AddUninitialized((unsigned*)((int*)smallArr + 0x1C), &allocFunc, (unsigned)smallArr->unk00 & 0x7FFFFFFFu, 8);
             }
             if (slotIdx != 0xFFFFFFFFu) {
-                char** arrData = (char**)&smallArr->arrData;  // src: GUESS (low) inline or heap storage of the array
-                if (smallArr->capacity >= 0) {
-                    arrData = (char**)smallArr->arrData;
+                char** arrData = (char**)&smallArr->unk08;  // src: GUESS (low) inline or heap storage of the array
+                if (smallArr->unk00 >= 0) {
+                    arrData = (char**)smallArr->unk08;
                 }
                 arrData[slotIdx] = (char*)slotBase->state;
                 Struct_1408fbbf0_state* state = (Struct_1408fbbf0_state*)slotBase->state;  // src: GUESS (low) camera state being stored
@@ -1003,12 +983,12 @@ TESCameraState* PlayerCamera::PopState() {
         TESCameraState* poppedValue = (TESCameraState*)base[idx];  // src: GUESS (medium)
         base = &this->tempReturnStates.unk08;
         if (this->tempReturnStates.unk00 >= 0) base = *(void***)base;
-        Struct_1408fc8a0_element* element = (Struct_1408fc8a0_element*)base[idx];  // src: GUESS (medium)
+        TESCameraState* element = (TESCameraState*)base[idx];  // src: GUESS (medium)
         if (element != 0) {
             // Drop one reference; destroy the object when this was the last one.
-            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&element->refCount, -1);  // src: GUESS (medium)
+            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&element->_refCount, -1);  // src: GUESS (medium)
             if (prevRefCount == 1) {
-                void** vtable = (void**)element->_refCount;  // src: GUESS (medium)
+                void** vtable = (void**)(*(void **)element);  // src: GUESS (medium)
                 ((PolymorphicObject*)element)->DeletingDtor(1);
             }
         }

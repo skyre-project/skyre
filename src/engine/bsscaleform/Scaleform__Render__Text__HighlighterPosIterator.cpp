@@ -1,6 +1,7 @@
 // Scaleform__Render__Text__HighlighterPosIterator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Scaleform__Render__Text__HighlighterPosIterator.h
 #include "types/Scaleform__Render__Text__HighlighterPosIterator.h"
+#include "types/GFxTextHighlightDesc.h"
 #include "types/GFxTextHighlighter.h"
 #include "types/Struct_140e75ee0.h"
 
@@ -12,14 +13,6 @@ struct Struct_140e770e0_entry_b {
     unsigned char _pad_10[0x4];
     int unk14;  // 14
 };
-}
-namespace {
-// Struct_140e770e0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e770e0_unk00 {
-    unsigned char _pad_0[0x30];
-    unsigned char rangeEntries[0x8];  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e770e0_unk00) == 0x38, "Struct_140e770e0_unk00 layout");
 }
 namespace {
 // Struct_140e770e0_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
@@ -56,7 +49,7 @@ void Scaleform__Render__Text__HighlighterPosIterator::InitCurDesc() {
         unsigned long long count = ranges->Highlighters_Size;  // src: GUESS (medium)
         int valC = 0;  // src: GUESS (low)
         if (count) {
-            Struct_140e770e0_entry* entry = (Struct_140e770e0_entry*)((Struct_140e770e0_unk00*)ranges->Highlighters)->rangeEntries;  // src: GUESS (low)
+            Struct_140e770e0_entry* entry = (Struct_140e770e0_entry*)&ranges->Highlighters->Info_TextColor;  // src: GUESS (low)
             do {
                 unsigned long long size = ((Struct_140e770e0_entry_b*)entry)[-1].length;  // src: GUESS (medium)
                 unsigned long long start /* src: GUESS (medium) */;

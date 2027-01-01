@@ -36,16 +36,6 @@ static_assert(sizeof(Struct_1415fff20_childAt58) == 0x9C, "Struct_1415fff20_chil
 }
 
 namespace {
-// Struct_1415fff20_tex: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415fff20_tex {
-    unsigned char _pad_0[0x8];
-    float texW;                        // 08  src: GUESS (low)
-    float texH;                        // 0C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415fff20_tex) == 0x10, "Struct_1415fff20_tex layout");
-}
-
-namespace {
 // Struct_1415fff20_unkA0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fff20_unkA0 {
     unsigned char _pad_0[0x100];
@@ -70,63 +60,6 @@ struct Struct_1415fff20_unk00_2 {
     unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1415fff20_unk00_2) == 0x30, "Struct_1415fff20_unk00_2 layout");
-}
-
-namespace {
-// Struct_1415fff20_unk00_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415fff20_unk00_3 {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415fff20_unk00_3) == 0x20, "Struct_1415fff20_unk00_3 layout");
-}
-
-namespace {
-// Struct_1415fff20_elem60c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415fff20_elem60c {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x4];
-    float left;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x4];
-    float right;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x40];
-    unsigned char text[0x18];          // 58  src: GUESS (medium)
-    unsigned long long textCapacity;           // 70  src: GUESS (medium)
-    unsigned char upperText[0x18];          // 78  src: GUESS (medium)
-    unsigned long long upperTextCapacity;           // 90  src: GUESS (medium)
-    unsigned int textStyle;                 // 98  src: GUESS (medium)
-    unsigned char _pad_9C[0x3C];
-    void* textLayout;                        // D8  src: GUESS (low)
-    unsigned char isUpperCase;                // E0  src: GUESS (medium)
-    unsigned char _pad_E1[0x7];
-};
-static_assert(sizeof(Struct_1415fff20_elem60c) == 0xE8, "Struct_1415fff20_elem60c layout");
-}
-
-namespace {
-// Struct_1415fff20_childAt68: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415fff20_childAt68 {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x90];
-    unsigned int textStyle;  // 98  src: GUESS (medium)
-    unsigned char _pad_9C[0x3C];
-    void* textLayout;  // D8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415fff20_childAt68) == 0xE0, "Struct_1415fff20_childAt68 layout");
-}
-
-namespace {
-// Struct_1415fff20_elem80: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415fff20_elem80 {
-    Struct_1415fff20_unk00_3* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    unsigned int left;                 // 0C  src: GUESS (medium)
-    unsigned int top;                 // 10  src: GUESS (medium)
-    unsigned int right;                 // 14  src: GUESS (medium)
-    unsigned int bottom;                 // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1415fff20_elem80) == 0x20, "Struct_1415fff20_elem80 layout");
 }
 
 namespace {
@@ -350,10 +283,10 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     float texH = 50.0f;  // src: GUESS (medium) texture height fallback
     if (((char*)this)[0xA8]) {
         UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;
-        Struct_1415fff20_tex* tex = nullptr;
+        UIImageTextureSlot* tex = nullptr;
         while (node) {
             if ((uint32_t)node->id == 0x18) {
-                tex = (Struct_1415fff20_tex*)node->data;
+                tex = node->data;
                 break;
             }
             node = node->next;
@@ -361,8 +294,8 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
         elem78 = this->previewImage;
         *(void**)&elem78->picture = tex;
         if (tex) {
-            texH = tex->texH;
-            texW = tex->texW;
+            texH = tex->height;
+            texW = tex->width;
         }
     } else {
         UIImageTextureSlot* tex = RecordCache_GetTexture(((Struct_1415fff20_unkA0*)this->content)->textureKey);
@@ -467,9 +400,9 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     _mm_storeu_ps(&rect.x0, kVec4_670_30_1720_140);
     elem58b->vf8(&rect);
 
-    Struct_1415fff20_elem60c* elem60b = (Struct_1415fff20_elem60c*)this->sizeText;  // src: GUESS (medium) element at 60
+    UI_Text3* elem60b = this->sizeText;  // src: GUESS (medium) element at 60
     _mm_storeu_ps(&rect.x0, kVec4_760_146_1810_256);
-    (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)elem60b->unk00)->unk40)(elem60b, &rect);
+    (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)(*(void **)elem60b))->unk40)(elem60b, &rect);
 
     UI_Text3* elem60c = this->sizeText;  // src: GUESS (medium) element at 60
     float span = elem60c->right - elem60c->left;  // src: GUESS (medium) width of elem60
@@ -492,12 +425,12 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
         textWidth = measuredAlt;
     }
 
-    Struct_1415fff20_childAt68* elem68 = (Struct_1415fff20_childAt68*)this->versionText;  // src: GUESS (medium) element at 68
+    UI_Text3* elem68 = this->versionText;  // src: GUESS (medium) element at 68
     rect.x0 = textWidth + 775.0f;
     rect.y0 = 146.0f;
     rect.x1 = textWidth + 1825.0f;
     rect.y1 = 256.0f;
-    (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)elem68->unk00)->unk40)(elem68, &rect);
+    (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)(*(void **)elem68))->unk40)(elem68, &rect);
 
     UI_image* titleImage = this->previewImage;
     ((void (*)(void*, float))(*(UI_image_vtbl**)titleImage)->vf3)(titleImage, dt);
@@ -505,14 +438,14 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     (*(void (**)(void*, float))(*(char**)markerImage + 0x18))(markerImage, dt);
     UI_Text3* titleText = this->titleText;
     ((void (*)(void*, float))(*(UI_Text3_vtbl**)titleText)->vf3)(titleText, dt);
-    Struct_1415fff20_childAt68* statusBox = (Struct_1415fff20_childAt68*)this->versionText;
-    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)statusBox->unk00)->unk18)(statusBox, dt);
-    Struct_1415fff20_elem60c* valueBox = (Struct_1415fff20_elem60c*)this->sizeText;
-    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)valueBox->unk00)->unk18)(valueBox, dt);
-    Struct_1415fff20_elem80* iconImage = (Struct_1415fff20_elem80*)this->enabledIcon;
-    (*(void (**)(void*, float))(iconImage->vtbl)->unk18)(iconImage, dt);
+    UI_Text3* statusBox = this->versionText;
+    (*(void (**)(void*, float))&((UI_image*)(*(void **)statusBox))->bottom)(statusBox, dt);
+    UI_Text3* valueBox = this->sizeText;
+    (*(void (**)(void*, float))&((UI_image*)(*(void **)valueBox))->bottom)(valueBox, dt);
+    UI_image* iconImage = this->enabledIcon;
+    (*(void (**)(void*, float))&((*(UI_image **)iconImage))->bottom)(iconImage, dt);
     Struct_1415fff20_elem88* frameImage = (Struct_1415fff20_elem88*)this->statusIcon;
-    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)frameImage->unk00)->unk18)(frameImage, dt);
+    (*(void (**)(void*, float))&((UI_image*)frameImage->unk00)->bottom)(frameImage, dt);
 }
 
 // sub_141600d50  name: LoadOrderEntry::~LoadOrderEntry  // src: GUESS (confidence: high) (resets vptr, frees owned object at +0xA0 and refcounted at +0xB0, calls base teardown)

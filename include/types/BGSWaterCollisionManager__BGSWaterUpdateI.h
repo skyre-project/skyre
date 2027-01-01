@@ -9,6 +9,8 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct TESWaterForm;
+struct BSCurrent__ActionArray;
 struct BGSWaterCollisionManager__BGSWaterUpdateI;
 
 struct bhkRefObject;  // classhdr: method type
@@ -39,8 +41,8 @@ struct BGSWaterCollisionManager__BGSWaterUpdateI {
     unsigned char _pad_C[0x4];
     clib::BSTArray<void> collisionEntries;    // 10  BSTArray<void>  // src: GUESS (confidence: medium) (array of references in the water, each with its collidables)
     int64_t next;                             // 28  std::int64_t  // src: GUESS (confidence: high) (links the global list of water updaters; walked, spliced and pushed at the head)
-    void* waterType;                          // 30  // src: FO4_PDB (confidence: high) BGSWaterUpdateI::pWaterType (water type used to set the current water in Add in both games)
-    void* currentActions;                     // 38  // src: GUESS (confidence: medium) (action array of the water current applied to bodies)
+    TESWaterForm* waterType;                  // 30  // src: FO4_PDB (confidence: high) BGSWaterUpdateI::pWaterType (water type used to set the current water in Add in both games)  // type src: FO4_PDB
+    BSCurrent__ActionArray* currentActions;   // 38  // src: GUESS (confidence: medium) (action array of the water current applied to bodies)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSWaterCollisionManager__BGSWaterUpdateI* BGSWaterCollisionManager(); // sub_1402f7af0

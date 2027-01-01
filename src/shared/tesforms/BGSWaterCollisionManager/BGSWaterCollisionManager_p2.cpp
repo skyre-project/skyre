@@ -2,6 +2,7 @@
 // Layout: types/BGSWaterCollisionManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSWaterCollisionManager.cpp.
 #include "types/BGSWaterCollisionManager.h"
+#include "types/PlayerCharacter.h"
 #include "types/TESForm.h"
 #include "types/TESWaterSystem.h"
 #include <xmmintrin.h>
@@ -12,14 +13,6 @@
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include <stdint.h>
-namespace {
-// Struct_1405249c0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405249c0_DAT_143230778 {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (low) (field of PlayerCharacter)
-};
-static_assert(sizeof(Struct_1405249c0_DAT_143230778) == 0x68, "Struct_1405249c0_DAT_143230778 layout");
-}
 extern "C" void* BSAudioManager_GetSingleton_ca610();  // BSAudioManager singleton
 extern "C" void BSAudioManager_GetSoundHandleByName(void*, void*, const char*, int);  // build sound handle by editor id
 extern "C" bool BSSoundHandle_IsValid(void*);  // handle valid
@@ -167,8 +160,8 @@ void BGSWaterCollisionManager::PlaySplashEffects_1405249c0(float splashSize /* s
         BSSoundHandle_SetPosition_c99c0(&soundHandle, position[0], position[1], position[2]);
         BSSoundHandle_Play(&soundHandle);
     }
-    if (effectScale > 0.0f && ((Struct_1405249c0_DAT_143230778*)g_pPlayer)->parentCell && TESObjectCELL_GetWaterType(((Struct_1405249c0_DAT_143230778*)g_pPlayer)->parentCell)) {
-        TESForm* effectHost = (TESForm*)TESObjectCELL_GetWaterType(((Struct_1405249c0_DAT_143230778*)g_pPlayer)->parentCell);  // src: GUESS (medium) -- cell effect host
+    if (effectScale > 0.0f && ((PlayerCharacter*)g_pPlayer)->parentCell && TESObjectCELL_GetWaterType(((PlayerCharacter*)g_pPlayer)->parentCell)) {
+        TESForm* effectHost = (TESForm*)TESObjectCELL_GetWaterType(((PlayerCharacter*)g_pPlayer)->parentCell);  // src: GUESS (medium) -- cell effect host
         if (!effectHost->GetDangerous()) {
             unsigned randomBits = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffff);  // src: GUESS (medium) -- random yaw source
             __m128 sinCos = sincosf_a8050((float)(unsigned long long)randomBits * 1.4629181e-09f);  // src: GUESS (medium) -- sin/cos of yaw
@@ -184,7 +177,7 @@ void BGSWaterCollisionManager::PlaySplashEffects_1405249c0(float splashSize /* s
             yawRotation.m[6] = 0.0f;
             yawRotation.m[7] = 0.0f;
             yawRotation.m[8] = 1.0f;
-            BSTempEffectParticle_Spawn_aeaf0(((Struct_1405249c0_DAT_143230778*)g_pPlayer)->parentCell, 1.0f, sSplashParticles, &yawRotation, position, effectScale, 1, nullptr);
+            BSTempEffectParticle_Spawn_aeaf0(((PlayerCharacter*)g_pPlayer)->parentCell, 1.0f, sSplashParticles, &yawRotation, position, effectScale, 1, nullptr);
         }
     }
     if (!TaskQueueInterface_ShouldUseTaskQueue())

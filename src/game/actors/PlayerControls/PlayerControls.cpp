@@ -2,6 +2,8 @@
 // Layout: types/PlayerControls.h
 #include "mem_context.h"
 #include "types/BSFixedString.h"
+#include "types/ControlMap.h"
+#include "types/_nested.h"
 #include "array_element.h"
 #include "types/VATS.h"
 #include "types/MenuOpenCloseEvent.h"
@@ -126,14 +128,14 @@ struct Obj {
         *(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*(PlayerControls*)a1) = vtbl_141935088;
         *(void**)&static_cast<BSTEventSinkT<MenuModeChangeEvent>&>(*(PlayerControls*)a1) = vtbl_1419350a0;
         *(void**)&static_cast<BSTEventSinkT<TESFurnitureEvent>&>(*(PlayerControls*)a1) = vtbl_1419350b8;
-        *(float*)&((PlayerControls*)a1)->data.moveInputVec.x = NiPoint2_ZERO;
-        *(float*)&((PlayerControls*)a1)->data.moveInputVec.y = g_PlayerControls_Ctor_float;
-        *(float*)&((PlayerControls*)a1)->data.lookInputVec.x = NiPoint2_ZERO;
-        *(float*)&((PlayerControls*)a1)->data.lookInputVec.y = g_PlayerControls_Ctor_float;
-        *(float*)&((PlayerControls*)a1)->data.prevMoveVec.x = NiPoint2_ZERO;
-        *(float*)&((PlayerControls*)a1)->data.prevMoveVec.y = g_PlayerControls_Ctor_float;
-        *(float*)&((PlayerControls*)a1)->data.prevLookVec.x = NiPoint2_ZERO;
-        *(float*)&((PlayerControls*)a1)->data.prevLookVec.y = g_PlayerControls_Ctor_float;
+        *&((PlayerControls*)a1)->data.moveInputVec.x = NiPoint2_ZERO;
+        *&((PlayerControls*)a1)->data.moveInputVec.y = g_PlayerControls_Ctor_float;
+        *&((PlayerControls*)a1)->data.lookInputVec.x = NiPoint2_ZERO;
+        *&((PlayerControls*)a1)->data.lookInputVec.y = g_PlayerControls_Ctor_float;
+        *&((PlayerControls*)a1)->data.prevMoveVec.x = NiPoint2_ZERO;
+        *&((PlayerControls*)a1)->data.prevMoveVec.y = g_PlayerControls_Ctor_float;
+        *&((PlayerControls*)a1)->data.prevLookVec.x = NiPoint2_ZERO;
+        *&((PlayerControls*)a1)->data.prevLookVec.y = g_PlayerControls_Ctor_float;
         ((PlayerControls*)a1)->data.pendingLookPitchInput = 0;
         *(short*)&((PlayerControls*)a1)->data.autoMove = 0;
         *(int*)&((PlayerControls*)a1)->data.hasUserInput = 0;
@@ -232,14 +234,6 @@ __forceinline void rel_slot(char* off) {
 }
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1407ae030_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ae030_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
-};
-static_assert(sizeof(Struct_1407ae030_DAT_1431a5690) == 0x124, "Struct_1407ae030_DAT_1431a5690 layout");
-}
 extern "C" char* Actor_GetMagicCasterAt(char* self, int flag);  // 1406d4d20
 namespace {
 // Struct_1407af240_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -277,14 +271,6 @@ struct Struct_1407af6f0_listBase {
 };
 static_assert(sizeof(Struct_1407af6f0_listBase) == 0x18, "Struct_1407af6f0_listBase layout");
 }
-namespace {
-// Struct_1407af6f0_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407af6f0_guard {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407af6f0_guard) == 0x8, "Struct_1407af6f0_guard layout");
-}
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 namespace {
 struct Functor_1407af6f0 {
@@ -317,16 +303,6 @@ extern "C" float Actor_GetCurrentSpeed(Actor* a);  // 140685d70
 extern "C" void AIProcess_SetMiddleHigh_CurrentMovementSpeed(char* a, float b);  // 140723350
 extern "C" float DAT_1420b82f8;
 namespace {
-// Struct_1407ae8b0_handler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407ae8b0_handler {
-    unsigned char _pad_0[0x10];
-    char heldStateActive;                         // 10  src: GUESS (low) (field of HeldStateHandler)
-    char triggerReleaseEvent;                         // 11  src: GUESS (low) (field of HeldStateHandler)
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_1407ae8b0_handler) == 0x18, "Struct_1407ae8b0_handler layout");
-}
-namespace {
 // Struct_1407b0010_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b0010_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
@@ -342,15 +318,6 @@ struct Struct_1407b0010_entryNode {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407b0010_entryNode) == 0x10, "Struct_1407b0010_entryNode layout");
-}
-namespace {
-// Struct_1407b0010_globalState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b0010_globalState {
-    unsigned char _pad_0[0x160];
-    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-    unsigned char _pad_164[0x4];
-};
-static_assert(sizeof(Struct_1407b0010_globalState) == 0x168, "Struct_1407b0010_globalState layout");
 }
 namespace {
 // Struct_1407b0010_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -570,7 +537,7 @@ __forceinline bool IsInputIgnored(const PlayerControls* self) {
     int player = hPlayer;
     if (BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(BGSSynchronizedAnimationManager_pInstance, &player)) return true;
     const unsigned kLifeState = 0xF << 21;  // not alive
-    return (*(const unsigned*)&g_pPlayer->actorState1.lifeState & kLifeState) || Actor_GetKillQueued(g_pPlayer) || self->data.remapMode;
+    return (g_pPlayer->actorState1.lifeState & kLifeState) || Actor_GetKillQueued(g_pPlayer) || self->data.remapMode;
 }
 
 __forceinline void AddAndRemoveHandlers(PlayerControls* self) {
@@ -858,7 +825,7 @@ BSEventNotifyControl PlayerControls::ProcessEvent(TESFurnitureEvent* entry /* sr
 bool PlayerControls::IsFirstPersonViewAllowed() {
     SKD_FN(1407ae030);
     // global flag word at +0x120 must have bit 5 set
-    bool allClear = (((Struct_1407ae030_DAT_1431a5690*)(*(ControlMap**)&ControlMap_pInstance))->enabledControls & 0x20) != 0;  // src: GUESS (medium)
+    bool allClear = ((*(ControlMap**)&ControlMap_pInstance)->enabledControls & 0x20) != 0;  // src: GUESS (medium)
     for (unsigned short byteIdx = 0; byteIdx < 2; ++byteIdx) {  // src: GUESS (low)
         if (!allClear) break;
         bool stillClear = false;  // src: GUESS (low)
@@ -982,10 +949,10 @@ void PlayerControls::RegisterHandler(PlayerInputHandler* item /* src: GUESS (med
 unsigned PlayerControls::RegisterActor(unsigned* value /* src: GUESS (medium) */) {
     SKD_FN(1407af6f0);
     Functor_1407af6f0 f;  // src: GUESS (medium)
-    Struct_1407af6f0_guard* guard;  // src: GUESS (medium)
+    clib::BSSpinLock* guard;  // src: GUESS (medium)
     unsigned result;  // src: GUESS (medium)
     unsigned* slot;  // src: GUESS (medium)
-    Struct_1407af6f0_guard* lockState;  // src: GUESS (low)
+    clib::BSSpinLock* lockState;  // src: GUESS (low)
     Struct_1407af6f0_listBase* listBase;  // src: GUESS (medium)
 
     // Lock lives at +0x168; the array header sits at +0x150 (ptr at +0, size at +8, allocator at +0x10).
@@ -1204,7 +1171,7 @@ void PlayerControls::SetupHeldStatesForForceRelease() {
         char** end = count ? (char**)this->heldStateHandlers.data + count : 0;  // src: GUESS (high)
         if (cursor == end)
             break;
-        Struct_1407ae8b0_handler* handler = (Struct_1407ae8b0_handler*)*cursor;  // src: GUESS (medium)
+        HeldStateHandler* handler = (HeldStateHandler*)*cursor;  // src: GUESS (medium)
         if (handler->heldStateActive)
             handler->triggerReleaseEvent = 1;
         ++cursor;
@@ -1216,7 +1183,7 @@ void PlayerControls::SetupHeldStatesForForceRelease() {
 bool PlayerControls::ShouldProcessPlayerInput() {
     SKD_FN(1407b0010);
     PlayerControls* ctx /* src: GUESS (low) */ = this;
-    Struct_1407b0010_globalState* globalState = (Struct_1407b0010_globalState*)UI_pInstance;  // src: GUESS (medium)
+    UI* globalState = (UI*)UI_pInstance;  // src: GUESS (medium)
     if (globalState->numPausesGame != 0)
         return false;
     // sub_141169530 = TESObjectREFR::IsFlag40Set
@@ -1393,7 +1360,7 @@ long long PlayerControls::RemoveFlaggedEntriesByKey(s64 key) {
                 // shift the tail down over the matched record
                 ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->pendingHandlerChanges.size, (char*)base, idx, idx + 1,
                                                                                                                             (int)self->pendingHandlerChanges.size - (int)idx - 1, 0x10);
-                count = (unsigned int)--self->pendingHandlerChanges.size;
+                count = --self->pendingHandlerChanges.size;
             }
             if ((unsigned int)count) {
                 cur = &((Struct_1407af580_cur*)self->pendingHandlerChanges.data)[(unsigned int)idx];

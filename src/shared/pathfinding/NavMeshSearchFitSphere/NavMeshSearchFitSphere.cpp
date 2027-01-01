@@ -31,15 +31,6 @@ struct Struct_1404eb2d0_table_el {
 };
 }
 
-namespace {
-// Struct_1404ec7e0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ec7e0_state {
-    unsigned char _pad_0[0x78];
-    unsigned char openNodeBuckets[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshSearchFitSphere)
-};
-static_assert(sizeof(Struct_1404ec7e0_state) == 0x80, "Struct_1404ec7e0_state layout");
-}
-
 // Opaque_1404eb2d0_hitActor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404eb2d0_hitActor;
 
@@ -298,7 +289,7 @@ __forceinline Found FindOrAddNode(NavMeshSearchFitSphere* search, unsigned long 
         node->cost = cost;
         return kCheaper;
     }
-    SearchNode* const node = *result = (SearchNode*)PageChainAllocator_AllocElement((char*)&((NavMeshSearchFitSphere*)search)->nodeHeap);
+    SearchNode* const node = *result = (SearchNode*)PageChainAllocator_AllocElement((char*)&search->nodeHeap);
     node->estimate = 0.0f;
     node->place = {0.0f, 0.0f, 0.0f};
     node->parent = nullptr;
@@ -503,7 +494,7 @@ bool NavMeshSearchFitSphere::BuildPathStep() {
             *(SearchNode**)&state->bestNodeSoFar = node;
     }
 
-    *(SearchNode**)&state->lastSearchedNode = TakeFirstNode((*(SearchNode * (*)[20])((Struct_1404ec7e0_state*)state)->openNodeBuckets));
+    *(SearchNode**)&state->lastSearchedNode = TakeFirstNode((*(SearchNode * (*)[20])state->openNodeBuckets));
     return (SearchNode*)state->lastSearchedNode == nullptr;
 }
 

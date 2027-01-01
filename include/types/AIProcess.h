@@ -10,6 +10,7 @@
 #include "skd.h"
 #include "skd_ints.h"
 
+struct BGSListForm;
 struct CachedValues;
 struct HighProcessData;
 struct MiddleHighProcessData;
@@ -89,7 +90,7 @@ struct AIProcess {
     uint32_t target;                          // 114  RefHandle
     uint32_t arrestTarget;                    // 118  RefHandle
     unsigned char _pad_11C[0x4];
-    uint64_t targetFormList;                  // 120  std::uint64_t  // src: FO4_PDB (confidence: high) AIProcess::pTargetFormList (same list cursor with index reset in SetTargetData and form cast in LoadGame)
+    BGSListForm* targetFormList;              // 120  // src: FO4_PDB (confidence: high) AIProcess::pTargetFormList (same list cursor with index reset in SetTargetData and form cast in LoadGame)  // type src: FO4_PDB
     uint64_t topicToSay;                      // 128  std::uint64_t  // src: COMMUNITY +0x128 (old: unk128)
     uint32_t unk130;                          // 130  std::uint32_t
     uint16_t formListNumb;                    // 134  std::uint16_t  // src: FO4_PDB +0x134 (old: unk134)

@@ -32,15 +32,6 @@ static_assert(sizeof(Struct_1407dfe20_src) == 0xA3, "Struct_1407dfe20_src layout
 }
 
 namespace {
-// Struct_1407dffe0_refPtr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407dffe0_refPtr_2 {
-    unsigned char _pad_0[0x54];
-    float positionX;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407dffe0_refPtr_2) == 0x58, "Struct_1407dffe0_refPtr_2 layout");
-}
-
-namespace {
 // Struct_1407e0630_shooterRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e0630_shooterRef {
     unsigned char _pad_0[0x20];
@@ -67,15 +58,6 @@ struct Struct_1407dffe0_p40 {
     float duration;  // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407dffe0_p40) == 0xF8, "Struct_1407dffe0_p40 layout");
-}
-
-namespace {
-// Struct_1407dffe0_refPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407dffe0_refPtr {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1407dffe0_refPtr) == 0x1B, "Struct_1407dffe0_refPtr layout");
 }
 
 struct PlayerCamera;
@@ -288,7 +270,7 @@ void BeamProjectile::UpdateImpl() {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &guard.p);
 
     NiAVObject* node3D = this->Get3D2();  // src: GUESS (medium) (3D node updated below)
-    Struct_1407dffe0_refPtr* refPtr = (Struct_1407dffe0_refPtr*)guard.p;  // src: GUESS (medium) (ref resolved from handle)
+    TESObjectREFR* refPtr = (TESObjectREFR*)guard.p;  // src: GUESS (medium) (ref resolved from handle)
     if (node3D) {
         NiNode* fireNode = this->GetFireNode();  // src: GUESS (medium) (fire node used for origin)
         float* posSrc;  // src: GUESS (medium) (candidate origin position)
@@ -297,7 +279,7 @@ void BeamProjectile::UpdateImpl() {
         } else if (fireNode) {
             posSrc = (float*)&fireNode->world.translate;
         } else if (refPtr) {
-            posSrc = &((Struct_1407dffe0_refPtr_2*)refPtr)->positionX;
+            posSrc = &refPtr->data.location.x;
         } else {
             posSrc = NiPoint3_ZERO;
         }
@@ -406,7 +388,7 @@ BSEventNotifyControl BeamProjectile::ProcessEvent() {
     SKD_FN(1407e0420);
     const WholeObject<BeamProjectile, 0x1E0> self(this);  // called through the BSTEventSink<BSProceduralGeomEvent> part at 1E0
     NiAVObject* node3D = (*(const BeamProjectile_vtbl**)self)->Get3D2(self);  // src: GUESS (medium)
-    BeamProjectile_FindBeamLength((Projectile*)self, node3D);
+    BeamProjectile_FindBeamLength(self, node3D);
     return BSEventNotifyControl::kContinue;
 }
 

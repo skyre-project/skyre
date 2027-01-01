@@ -303,28 +303,6 @@ static_assert(sizeof(Struct_140ff74e0_dstObj) == 0xC8, "Struct_140ff74e0_dstObj 
 namespace {
 // Struct_140ff74e0_srcObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSCompoundFrustum at the same offsets
-struct Struct_140ff74e0_srcObj {
-    void* planes;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int planeCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    void* functionOperators;  // 18
-    unsigned char _pad_20[0x8];
-    unsigned int operatorCount;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-    unsigned char viewFrustum[0x70];          // 30  src: GUESS (low) (field of BSCompoundFrustum)
-    unsigned int viewPosition;                 // A0  src: GUESS (low) (field of BSCompoundFrustum)
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
-    unsigned char _pad_AC[0xC];
-    unsigned int freePlane;                 // B8
-    unsigned int freeOp;                 // BC
-    unsigned int firstOp;                 // C0
-    unsigned char _pad_C4[0x1];
-    char prethreaded;  // C5
-    unsigned char _pad_C6[0x2];
-};
-static_assert(sizeof(Struct_140ff74e0_srcObj) == 0xC8, "Struct_140ff74e0_srcObj layout");
 }
 extern "C" char* sub_140fe8200(char* a, char* b);
 extern "C" char BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(char* s, unsigned n);  // 140ff9a30
@@ -400,14 +378,6 @@ struct Struct_140ff7d30_self {
 };
 static_assert(sizeof(Struct_140ff7d30_self) == 0xC8, "Struct_140ff7d30_self layout");
 }
-namespace {
-// Struct_140ff7df0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ff7df0_data_el {
-    unsigned char planes[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char _pad_8[0x68];
-};
-static_assert(sizeof(Struct_140ff7df0_data_el) == 0x70, "Struct_140ff7df0_data_el layout");
-}
 extern "C" void* NiPlane_ctor_f74f0(void* self, void* param_2, void* param_3, void* param_4);  // 140ef74f0
 extern "C" void BSOcclusionPlane_GetVertices(BSPortal* self, unsigned long long* out);  // 140fe88c0
 namespace {
@@ -447,14 +417,6 @@ static_assert(sizeof(Struct_140ff8010_target) == 0x48, "Struct_140ff8010_target 
 }
 extern "C" char BSOcclusionPlane_WithinFrustumDistFirst(void*, void*, void*);  // 140fe94e0
 extern "C" bool BSOcclusionBox_WithinFrustum(void*, NiCamera*, void*);  // 140fe6d90
-namespace {
-// Struct_140ff86d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ff86d0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x68];
-};
-static_assert(sizeof(Struct_140ff86d0_data_el) == 0x70, "Struct_140ff86d0_data_el layout");
-}
 extern "C" unsigned char BSOcclusionBox_GetFrustumPlanes(BSOcclusionBox* seg, void* ctx, void* v0, void* v1);  // 140fe6d30
 namespace {
 // Struct_140ff8820_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -467,15 +429,6 @@ static_assert(sizeof(Struct_140ff8820_unk00_el) == 0x70, "Struct_140ff8820_unk00
 namespace {
 // Struct_140ff8cf0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSCompoundFrustum at the same offsets
-struct Struct_140ff8cf0_self {
-    unsigned char _pad_0[0x18];
-    void* functionOperators;  // 18
-    unsigned char _pad_20[0x8];
-    int capacity;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x90];
-    int freeOp;  // BC
-};
-static_assert(sizeof(Struct_140ff8cf0_self) == 0xC0, "Struct_140ff8cf0_self layout");
 }
 // Opaque_140ff8e30_from: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ff8e30_from;
@@ -496,14 +449,6 @@ struct Struct_140ff91e0_src {
     unsigned int unk70;  // 70
 };
 static_assert(sizeof(Struct_140ff91e0_src) == 0x74, "Struct_140ff91e0_src layout");
-}
-namespace {
-// Struct_140ff9230_data: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ff9230_data {
-    unsigned char _pad_0[0x60];
-    unsigned char activePlanes[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ff9230_data) == 0x68, "Struct_140ff9230_data layout");
 }
 namespace {
 // Struct_140ff9230_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -728,9 +673,9 @@ void BSCompoundFrustum::CopyMembers(void* dstObj__p) {
     dstObj->freeOp = this->freeOp;
     dstObj->freePlane = this->freePlane;
     dstObj->firstOp = this->firstOp;
-    dstObj->viewPosition = ((Struct_140ff74e0_srcObj*)this)->viewPosition;
-    dstObj->unkA4 = ((Struct_140ff74e0_srcObj*)this)->unkA4;
-    dstObj->unkA8 = ((Struct_140ff74e0_srcObj*)this)->unkA8;
+    dstObj->viewPosition = (*(unsigned int*)&this->viewPosition.x);
+    dstObj->unkA4 = (*(unsigned int*)&this->viewPosition.y);
+    dstObj->unkA8 = (*(unsigned int*)&this->viewPosition.z);
     sub_140fe8200((char*)&dstObj->viewFrustum, (char*)&this->viewFrustum);
     dstObj->prethreaded = this->prethreaded;
     // Resize the 12-byte-stride array at +0x18 to the source count stored at +0x28.
@@ -936,7 +881,7 @@ long long BSCompoundFrustum::AddPortal(BSPortal* rec /* src: GUESS (medium) */) 
     ARRAY_ELEMENT(Struct_140ff7df0_functionOperators_data_el, this->functionOperators.data, (unsigned)(this->freeOp))->operation = this->freePlane;
     unsigned entryIdx = this->freePlane;  // src: GUESS (medium) index of the entry being appended
     ++this->freeOp;
-    rec->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)&this->viewPosition, (unsigned*)((Struct_140ff7df0_data_el*)this->planes.data)[(size_t)entryIdx].planes);
+    rec->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)&this->viewPosition, (unsigned*)((clib::NiFrustumPlanes*)this->planes.data)[(size_t)entryIdx].cullingPlanes);
     int flag = 0x3F;  // src: GUESS (low) flag value, 0 when the plane test passes
     if (!(fabsf((float)((float)((float)(plane[1] * this->viewPosition.y) + (float)(plane[0] * this->viewPosition.x)) + (float)(plane[2] * this->viewPosition.z)) - plane[3]) > 5.0f))
         flag = 0;
@@ -1018,7 +963,7 @@ unsigned char BSCompoundFrustum::AddOcclusionBox(BSOcclusionBox* seg /* src: GUE
         ((void (*)(BSCompoundFrustum* self, unsigned newCap))BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize)(self_, vtxCap + 4);
         vtxIdx = self_->freePlane;
     }
-    unsigned char ok = BSOcclusionBox_GetFrustumPlanes(seg, self_->camera, ((Struct_140ff86d0_data_el*)this->planes.data)[vtxIdx].unk00, ((Struct_140ff86d0_data_el*)this->planes.data)[vtxIdx + 1].unk00);  // src: GUESS (medium)
+    unsigned char ok = BSOcclusionBox_GetFrustumPlanes(seg, self_->camera, ((clib::NiFrustumPlanes*)this->planes.data)[vtxIdx].cullingPlanes, ((clib::NiFrustumPlanes*)this->planes.data)[vtxIdx + 1].cullingPlanes);  // src: GUESS (medium)
     if (ok) {
         unsigned cmdIdx = self_->freeOp;  // src: GUESS (medium) command count
         int cmdCap = self_->functionOperators.size;  // src: GUESS (medium) command capacity
@@ -1199,8 +1144,8 @@ void BSCompoundFrustum::MakeIntoUnion() {
 // sub_140ff8cf0  name: BSCompoundFrustum::MakeIntoIntersection  // src: LE_MAP (?MakeIntoIntersection@BSCompoundFrustum@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 unsigned long long BSCompoundFrustum::MakeIntoIntersection() {
     SKD_FN(140ff8cf0);
-    Struct_140ff8cf0_self* self /* src: GUESS (high) */ = (Struct_140ff8cf0_self*)this;
-    int* records = (int*)self->functionOperators;  // src: GUESS (medium)
+    BSCompoundFrustum* self /* src: GUESS (high) */ = this;
+    int* records = (int*)self->functionOperators.data;  // src: GUESS (medium)
     bool insertOk = true;  // src: GUESS (medium)
     if (*records == 4) {
         int scanCount = self->freeOp;  // src: GUESS (medium)
@@ -1228,19 +1173,19 @@ unsigned long long BSCompoundFrustum::MakeIntoIntersection() {
     int count = self->freeOp;  // src: GUESS (medium)
     unsigned long long result;  // src: GUESS (medium)
     if (insertOk) {
-        int capacity = self->capacity;  // src: GUESS (medium)
+        int capacity = self->functionOperators.size;  // src: GUESS (medium)
         if (count + 1 >= capacity) {
-            ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&self->functionOperators, capacity + 0xA);
+            ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&self->functionOperators.data, capacity + 0xA);
             count = self->freeOp;
-            capacity = self->capacity;
+            capacity = self->functionOperators.size;
         }
         if (count + 1 >= capacity) {
-            ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&self->functionOperators, capacity + 0xA);
+            ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&self->functionOperators.data, capacity + 0xA);
             count = self->freeOp;
         }
         if (count >= 1) {
             do {
-                char* base = (char*)self->functionOperators;  // src: GUESS (medium)
+                char* base = (char*)self->functionOperators.data;  // src: GUESS (medium)
                 unsigned src = (unsigned)(count - 1) * 3u;  // src: GUESS (medium)
                 unsigned dst = count;  // src: GUESS (medium)
                 --count;
@@ -1249,7 +1194,7 @@ unsigned long long BSCompoundFrustum::MakeIntoIntersection() {
         }
         int c = self->freeOp;  // src: GUESS (low)
         self->freeOp = c + 1;
-        result = (unsigned long long)self->functionOperators;
+        result = (unsigned long long)self->functionOperators.data;
         *(int*)result = 4;
     } else {
         result = (unsigned)(count - 1);
@@ -1269,7 +1214,7 @@ void BSCompoundFrustum::BuildForPortal(Struct_140ff79c0* src /* src: GUESS (medi
     ((char (*)(void* list, unsigned int count))BSTArray_SetSize_f99b0)((long long*)dst + 3, recCount);
     ((void (*)(void* dst, int n))BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize)(dst, *(long long*)&src->freePlane);
     Rec3* srcRecs = (Rec3*)src->operators;  // src: GUESS (medium) (12-byte record list at +0x18)
-    Rec3* dstRecs = (Rec3*)(long long)((BSCompoundFrustum*)dst)->functionOperators.data;  // src: GUESS (medium) (12-byte record list at +0x18)
+    Rec3* dstRecs = (Rec3*)(long long)dst->functionOperators.data;  // src: GUESS (medium) (12-byte record list at +0x18)
     unsigned int k = 0;  // src: GUESS (low) (next-index temp)
     if (0 < recCount) {
         unsigned int recBase = 0;  // src: GUESS (low) (second index, advances by 2 per pair)
@@ -1281,7 +1226,7 @@ void BSCompoundFrustum::BuildForPortal(Struct_140ff79c0* src /* src: GUESS (medi
                 bool keep = BSOcclusionPlane_WithinFrustumFullTest(ctx, (char*)&((Struct_140ff79c0_unk00_el*)src->planes)[(unsigned long long)srcRecs[nxt].tag]);  // src: GUESS (low) (keep-entry gate result)
                 dstRecs[i].tag = srcRecs[i].tag;
                 dst->freeOp += 1;
-                dstRecs[nxt].tag = *(long long*)&((BSCompoundFrustum*)dst)->freePlane;
+                dstRecs[nxt].tag = *(long long*)&dst->freePlane;
                 dst->freeOp += 1;
                 Opaque_140ff8e30_from* from = (Opaque_140ff8e30_from*)&((Struct_140ff79c0_unk00_el*)src->planes)[(unsigned long long)srcRecs[nxt].tag];  // src: GUESS (medium) (source 0x70 entry)
                 Opaque_140ff8e30_to* to = (Opaque_140ff8e30_to*)&((Struct_140ff8e30_dst_el*)(((long long*)dst)[0]))[(unsigned long long)srcRecs[nxt].tag];  // src: GUESS (medium) (dest 0x70 entry)
@@ -1345,7 +1290,7 @@ unsigned BSCompoundFrustum::SetActivePlaneState(unsigned* in /* src: GUESS (medi
     unsigned* srcEnd = in + count;  // src: GUESS (medium)
     unsigned* src = in;  // src: GUESS (medium)
     if (src != srcEnd) {
-        Struct_140ff9230_dst* dst = (Struct_140ff9230_dst*)((Struct_140ff9230_data*)this->planes.data)->activePlanes;  // src: GUESS (medium)
+        Struct_140ff9230_dst* dst = (Struct_140ff9230_dst*)&((clib::NiFrustumPlanes*)this->planes.data)->activePlanes;  // src: GUESS (medium)
         do {
             value = src[1];
             ++src;

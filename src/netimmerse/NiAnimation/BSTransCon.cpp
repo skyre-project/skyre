@@ -79,20 +79,6 @@ struct Struct_140221830_node {
 };
 static_assert(sizeof(Struct_140221830_node) == 0xF8, "Struct_140221830_node layout");
 }
-namespace {
-// Struct_140221830_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140221830_self {
-    unsigned char _pad_0[0x10];
-    unsigned char controllerFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_11[0x37];
-    Struct_140221830_unk48_el* interpolators;   // 48  src: GUESS (medium)
-    void* targets;                        // 50  src: GUESS (medium)
-    unsigned short count;               // 58  src: GUESS (low)
-    unsigned char _pad_5A[0x6];
-};
-static_assert(sizeof(Struct_140221830_self) == 0x60, "Struct_140221830_self layout");
-}
-
 // sub_140221700  name: BSTransCon::UpdateTarget  // src: FO4_PDB (?UpdateTarget@BSTransCon@@QEAAXGM@Z, matched within its source file (tools: small pool), confidence: medium: score 10.4, gap 6.5)
 // sub_140221700: queries a slot's transform via vfunc +0x128 and updates translation, rotation matrix, and scale.
 void BSTransCon::UpdateTarget(uint16_t slotIndex /* src: GUESS (medium) */, float deltaTime /* src: GUESS (low) */) {
@@ -140,7 +126,7 @@ void BSTransCon::UpdateTarget(uint16_t slotIndex /* src: GUESS (medium) */, floa
 // sub_140221830: updates transforms across all active slots (0 .. count-1) via vfunc +0x128 and sub_140221bd0.
 void BSTransCon::UpdateAllButTarget(float dt /* src: GUESS (low) */, bool wantUnset /* src: GUESS (low) */) {
     SKD_FN(140221830);
-    Struct_140221830_self* self /* src: GUESS (medium) */ = (Struct_140221830_self*)this;
+    BSTransCon* self /* src: GUESS (medium) */ = this;
     if (((self->controllerFlags >> 3) & 1) == 0)
         return;
     uint16_t count = self->count;  // src: GUESS (medium) active slot count
@@ -162,7 +148,7 @@ void BSTransCon::UpdateAllButTarget(float dt /* src: GUESS (low) */, bool wantUn
         ptrdiff_t i = 0;  // src: GUESS (medium) loop counter
         ptrdiff_t off = 0;  // src: GUESS (medium) byte offset of slot i (stride 0x48)
         do {
-            Struct_140221830_node* node = (Struct_140221830_node*)((void**)self->targets)[i];  // src: GUESS (medium) scene node in slot i
+            Struct_140221830_node* node = (Struct_140221830_node*)((void**)self->slots)[i];  // src: GUESS (medium) scene node in slot i
             if (node) {
                 bool bit = ((node->nodeFlags >> 1) & 1) != 0;  // src: GUESS (medium) node flag bit 1
                 if (wantUnset ? !bit : bit) {
@@ -192,10 +178,10 @@ void BSTransCon::UpdateAllButTarget(float dt /* src: GUESS (low) */, bool wantUn
         } while (i < last);
     }
 
-    Struct_140221830_node* node = (Struct_140221830_node*)((void**)self->targets)[idx];  // src: GUESS (medium) tail slot node
+    Struct_140221830_node* node = (Struct_140221830_node*)((void**)self->slots)[idx];  // src: GUESS (medium) tail slot node
     if (node) {
         if (wantUnset || ((node->nodeFlags >> 1) & 1) != 0) {
-            char* entry = (char*)(self->interpolators)[idx].unk00;  // src: GUESS (medium) per-slot state
+            char* entry = (char*)(((Struct_140221830_unk48_el *)self->interpolators))[idx].unk00;  // src: GUESS (medium) per-slot state
             VFunc128 fn = *(VFunc128*)(*(char**)entry + 0x128);
             if (fn(entry, dt, node, &xform)) {
                 if (xform.pos[0] != kFloat_NegMax) {

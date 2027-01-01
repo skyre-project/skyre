@@ -60,17 +60,6 @@ struct Struct_14029f4e0_DAT_1420cee1e {
 static_assert(sizeof(Struct_14029f4e0_DAT_1420cee1e) == 0x8, "Struct_14029f4e0_DAT_1420cee1e layout");
 }
 
-namespace {
-// Struct_14029f370_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14029f370_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned int size;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14029f370_arr) == 0x14, "Struct_14029f370_arr layout");
-}
-
 // Opaque_14029f4e0_posBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14029f4e0_posBuf;
 
@@ -359,7 +348,7 @@ unsigned int BGSShaderParticleGeometryData::Load_14029f130(TESFile* mod) {
 // others 0 (the "Undefined data type" BSString branch is kept as retail has it; no id in 0..11 reaches it).
 void BGSShaderParticleGeometryData::InitializeData() {
     SKD_FN(14029f370);
-    Struct_14029f370_arr* arr = (Struct_14029f370_arr*)&this->data;  // src: GUESS (medium) {data +0, capacity +8, size +0x10}
+    clib::BSTArray<void>* arr = &this->data;  // src: GUESS (medium) {data +0, capacity +8, size +0x10}
     unsigned size = arr->size;  // src: GUESS (medium) current element count
     bool ok = true;  // src: GUESS (medium) grow succeeded
     if (size != 0xc) {

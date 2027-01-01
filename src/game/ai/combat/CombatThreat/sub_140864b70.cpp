@@ -1,21 +1,13 @@
 // name: CombatThreatMap::CheckLocationForThreats  // src: FO4_PDB (?CheckLocationForThreats@CombatThreatMap@@QEBA_NV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEBVNiPoint3@@MM@Z, best candidate within its source file (tools: small pool), confidence: medium: score 12.5, 2.5 above the next one)
 // sub_140864b70: clears smart-pointer array a5, filters active table entries against a2/a3/a4 into a5, and returns the summed weight divided by actor value 0x18.
 #include "types/NiRefObject.h"
+#include "types/ActorValueOwner.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "types/CombatThreatMap.h"
 #include "skd_ints.h"
 #include "types/Actor.h"
-
-namespace {
-// Struct_140864b70_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140864b70_a2 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140864b70_a2) == 0xC0, "Struct_140864b70_a2 layout");
-}
 
 // Opaque_140864b70_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140864b70_a3;
@@ -165,7 +157,7 @@ extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TE
         } while (rem);
     }
 
-    char* avOwner = (char*)((Struct_140864b70_a2*)queryActor)->actorValueOwner;  // src: GUESS (medium) actor value owner
+    char* avOwner = (char*)&static_cast<ActorValueOwner&>(*((Actor*)queryActor));  // src: GUESS (medium) actor value owner
     float div = (*(float (**)(char*, uint32_t))(*(char**)avOwner + 8))(avOwner, 0x18);  // src: GUESS (medium) actor value 0x18
     total /= div;
     return total;

@@ -1,6 +1,7 @@
 // name: basic_filebuf::uflow  // src: GUESS (confidence: high) (Source header names it uflow; reads gptr/egptr, calls fgetc/ungetc on the FILE handle, uses codecvt:)
 // sub_140a754a0: std::basic_filebuf<char, std::char_traits<char>>::uflow
 #include "record_of.h"
+#include "types/basic_filebuf.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -10,20 +11,6 @@ struct Opaque_140a754a0_p1;
 
 // Opaque_140a754a0_p2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a754a0_p2;
-
-namespace {
-// Struct_140a754a0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a754a0_base {
-    unsigned char _pad_0[0x68];
-    void* codecvtFacet;                        // 68  src: GUESS (low) (field of basic_filebuf)
-    unsigned char pushbackChar[0x4];           // 70  src: GUESS (low) (field of basic_filebuf)
-    unsigned char conversionState[0xC];           // 74  src: GUESS (low) (field of basic_filebuf)
-    void* file;                        // 80  src: GUESS (medium)
-    void* bufferBegin;                        // 88  src: GUESS (low)
-    void* bufferEnd;                        // 90  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140a754a0_base) == 0x98, "Struct_140a754a0_base layout");
-}
 
 extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long long n);  // 14010ec50
 extern "C" void operator_delete_sized();  // 1415a743c
@@ -101,19 +88,19 @@ extern "C" int sub_140a754a0(std::basic_streambuf<char, std::char_traits<char>>*
         }
     }
 
-    Struct_140a754a0_base* base = (Struct_140a754a0_base*)self;
-    if (!base->file) {
+    basic_filebuf* base = (basic_filebuf*)self;
+    if (!base->unk80) {
         return -1;
     }
 
     if (self->eback() == (char*)&base->pushbackChar) {
-        Opaque_140a754a0_p1* bufferBegin = (Opaque_140a754a0_p1*)base->bufferBegin;
-        Opaque_140a754a0_p2* bufferEnd = (Opaque_140a754a0_p2*)base->bufferEnd;
+        Opaque_140a754a0_p1* bufferBegin = (Opaque_140a754a0_p1*)base->savedGetBegin;
+        Opaque_140a754a0_p2* bufferEnd = (Opaque_140a754a0_p2*)base->savedGetEnd;
         self->setg((char*)bufferBegin, (char*)bufferBegin, (char*)bufferEnd);
     }
 
     if (!base->codecvtFacet) {
-        int c = fgetc(base->file);
+        int c = fgetc(base->unk80);
         if (c != -1) {
             return (unsigned char)c;
         }
@@ -124,7 +111,7 @@ extern "C" int sub_140a754a0(std::basic_streambuf<char, std::char_traits<char>>*
     int result;
 
     for (;;) {
-        int c = fgetc(base->file);
+        int c = fgetc(base->unk80);
         if (c == -1) {
             result = -1;
             break;
@@ -222,7 +209,7 @@ extern "C" int sub_140a754a0(std::basic_streambuf<char, std::char_traits<char>>*
                 const char* m = mid_src;
                 do {
                     --rem;
-                    ungetc((signed char)m[rem], base->file);
+                    ungetc((signed char)m[rem], base->unk80);
                 } while (rem > 0);
             }
             result = (unsigned char)out_ch;

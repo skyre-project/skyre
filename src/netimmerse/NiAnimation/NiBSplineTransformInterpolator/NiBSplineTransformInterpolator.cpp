@@ -19,23 +19,6 @@ struct NiBSplineBasisData;
 struct NiBSplineData;
 struct NiBSplineInterpolator;
 struct NiCloningProcess;
-namespace {
-// Struct_140f7b1c0_source: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f7b1c0_source {
-    unsigned char _pad_0[0x30];
-    unsigned int translateX;                 // 30  src: GUESS (low)
-    unsigned int translateY;                 // 34  src: GUESS (low)
-    unsigned int translateZ;                 // 38  src: GUESS (low)
-    float transformValueRotateW;                        // 3C  src: GUESS (low) (field of NiBSplineTransformInterpolator)
-    unsigned char _pad_40[0xC];
-    unsigned int transformValueScale;                 // 4C  src: GUESS (low) (field of NiBSplineTransformInterpolator)
-    unsigned int transCPHandle;                 // 50  src: GUESS (low) (field of NiBSplineTransformInterpolator)
-    unsigned int rotCPHandle;                 // 54  src: GUESS (low) (field of NiBSplineTransformInterpolator)
-    unsigned int scaleCPHandle;                 // 58  src: GUESS (low) (field of NiBSplineTransformInterpolator)
-    unsigned char _pad_5C[0x4];
-};
-static_assert(sizeof(Struct_140f7b1c0_source) == 0x60, "Struct_140f7b1c0_source layout");
-}
 extern "C" void* vtbl_141a58a80[];
 extern "C" float DAT_1420cf250;
 extern "C" float DAT_1420cf254;
@@ -134,15 +117,15 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);
 // NiBSplineTransformInterpolator::CreateClone (sub_140f7b1c0)
 void* NiBSplineTransformInterpolator::CreateClone(NiCloningProcess* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f7b1c0);
-    Struct_140f7b1c0_source* source /* src: GUESS (medium) */ = (Struct_140f7b1c0_source*)this;
+    NiBSplineTransformInterpolator* source /* src: GUESS (medium) */ = this;
     AutoMemContext scope(MC_GB_ANIMATION);
     NiBSplineTransformInterpolator_140f7b1c0* clone = new NiBSplineTransformInterpolator_140f7b1c0();  // src: GUESS (high)
     NiBSplineInterpolator_CopyMembers((NiBSplineInterpolator*)source, (NiBSplineInterpolator*)clone, cloning);  // src: GUESS (low)
-    *(uint32_t*)&clone->f30 = source->translateX;
-    *(uint32_t*)&clone->f34 = source->translateY;
-    *(uint32_t*)&clone->f38 = source->translateZ;
+    *(uint32_t*)&clone->f30 = (*(unsigned int*)&source->transformValueTranslate.x);
+    *(uint32_t*)&clone->f34 = (*(unsigned int*)&source->transformValueTranslate.y);
+    *(uint32_t*)&clone->f38 = (*(unsigned int*)&source->transformValueTranslate.z);
     _mm_storeu_ps(clone->rot, _mm_loadu_ps(&source->transformValueRotateW));
-    *(uint32_t*)&clone->f4C = source->transformValueScale;
+    *(uint32_t*)&clone->f4C = (*(unsigned int*)&source->transformValueScale);
     clone->f50 = source->transCPHandle;
     clone->f54 = source->rotCPHandle;
     clone->f58 = source->scaleCPHandle;

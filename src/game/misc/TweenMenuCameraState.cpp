@@ -13,15 +13,6 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_1408ff3a0_camera: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ff3a0_camera {
-    unsigned char _pad_0[0x13C];
-    float worldFOV;  // 13C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ff3a0_camera) == 0x140, "Struct_1408ff3a0_camera layout");
-}
-
-namespace {
 // Struct_1408ff3a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ff3a0_refObj {
     unsigned char _pad_0[0x48];
@@ -124,7 +115,7 @@ void TweenMenuCameraState::Update() {
             fov = targetFov;
         }
     }
-    ((Struct_1408ff3a0_camera*)this->camera)->worldFOV = fov + this->initialFOV;
+    ((PlayerCamera*)this->camera)->worldFOV = fov + this->initialFOV;
     this->GetRotation(rotOut);  // src: GUESS (confidence: medium) (read off the code: vcall TweenMenuCameraState)
     RefHolder camRef;  // src: GUESS (medium) refcounted camera-side object
     // sub_140558e10 is TESCamera::GetCameraRoot: fetches the camera root ref into camRef

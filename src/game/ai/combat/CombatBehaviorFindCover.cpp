@@ -1,6 +1,9 @@
 // CombatBehaviorFindCover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFindCover.h
 #include "types/CombatBehaviorFindCover.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
 #include "types/BSPathingRequest.h"
 #include <float.h>
 #include <intrin.h>
@@ -89,40 +92,6 @@ struct RefObj;
 
 }
 namespace {
-// Struct_1408d3930_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d3930_owner {
-    unsigned char _pad_0[0x8];
-    unsigned char offsetMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3930_owner) == 0x10, "Struct_1408d3930_owner layout");
-}
-namespace {
-// Struct_1408d3930_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d3930_p2 {
-    unsigned char _pad_0[0x18];
-    char* blackboard;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3930_p2) == 0x20, "Struct_1408d3930_p2 layout");
-}
-namespace {
-// Struct_1408d3930_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d3930_p1 {
-    unsigned char _pad_0[0x20];
-    Struct_1408d3930_p2* procRoot;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408d3930_p1) == 0x28, "Struct_1408d3930_p1 layout");
-}
-namespace {
-// Struct_1408d3930_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d3930_rec {
-    unsigned char _pad_0[0x14];
-    unsigned int state;                 // 14  src: GUESS (low) (field of CombatPath)
-    unsigned int lastState;                 // 18  src: GUESS (low) (field of CombatPath)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1408d3930_rec) == 0x20, "Struct_1408d3930_rec layout");
-}
-namespace {
 // Struct_1408d3930_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d3930_entry {
     unsigned long long key;           // 00  src: GUESS (medium)
@@ -131,17 +100,6 @@ struct Struct_1408d3930_entry {
     void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3930_entry) == 0x18, "Struct_1408d3930_entry layout");
-}
-namespace {
-// Struct_1408d3930_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408d3930_state {
-    Struct_1408d3930_rec* path;           // 00  src: GUESS (medium)
-    unsigned long long coverSearch;              // 08  src: GUESS (low)
-    unsigned long long coverSearchResult;  // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorFindCover::spCoverSearchResult)
-    float checkStartTime;                           // 18  src: GUESS (medium)
-    float checkDuration;                           // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3930_state) == 0x20, "Struct_1408d3930_state layout");
 }
 extern "C" clib::CombatBehaviorStack__ObjectPtr* ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);
 extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
@@ -232,13 +190,13 @@ void CombatBehaviorFindCover::Enter() {
 // Reconstruct sub_1408d3930
 void CombatBehaviorFindCover::Update() {
     SKD_FN(1408d3930);
-    Struct_1408d3930_state* state /* src: GUESS (medium) */ = (Struct_1408d3930_state*)this;
+    CombatBehaviorFindCover* state /* src: GUESS (medium) */ = this;
     CombatPath_Update((char*)state->path);
 
     RefGuard guard;  // src: GUESS (medium)
 
     if (state->coverSearch != 0) {
-        Struct_1408d3930_rec* rec = state->path;  // src: GUESS (low)
+        CombatPath* rec = (CombatPath *)state->path;  // src: GUESS (low)
         if (rec->lastState == 1) {
             uint32_t status = rec->state;  // src: GUESS (low)
             if (((status - 1) & 0xFFFFFFFD) != 0) {
@@ -268,10 +226,10 @@ void CombatBehaviorFindCover::Update() {
                         ReleaseRef(ref2);
                     }
 
-                    if (state->path->state == 5) {  // src: GUESS (confidence: low) (read off the code: member Struct_1408d3930_rec*)
+                    if (((CombatPath *)state->path)->state == 5) {  // src: GUESS (confidence: low) (read off the code: member Struct_1408d3930_rec*)
                         CombatBehaviorThread* tls = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
-                        Struct_1408d3930_p1* tlsRoot = (Struct_1408d3930_p1*)tls->controller;  // src: GUESS (low)
-                        Struct_1408d3930_p2* procRoot = tlsRoot->procRoot;  // src: GUESS (low)
+                        CombatBehaviorController* tlsRoot = tls->controller;  // src: GUESS (low)
+                        CombatController* procRoot = tlsRoot->combatController;  // src: GUESS (low)
                         Struct_1408d3930* owner = (Struct_1408d3930*)procRoot->blackboard;  // src: GUESS (medium)
                         float threshold = AITimer_fTimer;  // src: GUESS (low)
                         unsigned long long key = (unsigned long long)g_CombatBlackboardKey_AITimeStamp_3;  // src: GUESS (medium)
@@ -307,7 +265,7 @@ void CombatBehaviorFindCover::Update() {
                             *(uint32_t*)((char*)owner->valueBuffer + offset) = 0xFF7FFFFFu;
                             found24 = offset;
                             u64 k = key;  // src: GUESS (low)
-                            BSTHashMap_Insert_644c0(((Struct_1408d3930_owner*)owner)->offsetMap, &k, &found24);
+                            BSTHashMap_Insert_644c0(((CombatBlackboard*)owner)->map, &k, &found24);
                         }
 
                     found:
@@ -318,7 +276,7 @@ void CombatBehaviorFindCover::Update() {
         }
     }
 
-    uint32_t kind = state->path->state;  // src: GUESS (medium)
+    uint32_t kind = ((CombatPath *)state->path)->state;  // src: GUESS (medium)
     if (kind == 5) {
         CombatBehaviorThread* thread = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
         ((void (*)(char* a, char* b))CombatBehaviorThread_SetStatus)((char*)thread, (char*)1);
@@ -341,7 +299,7 @@ void CombatBehaviorFindCover::Update() {
 // sub_1408d3bf0: calls sub_140854fa0 on three pointer fields of a1, then tail-calls sub_140736e90 on a1+0x18.
 void CombatBehaviorFindCover::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408d3bf0);
-    CombatBehaviorFindCover* self /* src: GUESS (medium) */ = (CombatBehaviorFindCover*)this;
+    CombatBehaviorFindCover* self /* src: GUESS (medium) */ = this;
     CombatObject_Save(stream, self->path);
     CombatObject_Save(stream, self->coverSearch);
     CombatObject_Save(stream, self->coverSearchResult);

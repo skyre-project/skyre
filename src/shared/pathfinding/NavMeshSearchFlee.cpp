@@ -32,13 +32,6 @@ struct Struct_RefGuard_p {
 }
 
 namespace {
-// Struct_1404ed3f0_verts_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1404ed3f0_verts_el {
-    unsigned char unk00[0xC];  // 00
-};
-}
-
-namespace {
 // Struct_1404ecf40_goalRef: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1404ecf40_goalRef {
     unsigned char _pad_0[0x8];
@@ -87,15 +80,6 @@ static_assert(sizeof(Struct_1404ed500_m_tris_el) == 0x10, "Struct_1404ed500_m_tr
 }
 
 namespace {
-// Struct_1404ed500_c_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ed500_c_2 {
-    unsigned char _pad_0[0xC8];
-    unsigned long long lockData;  // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ed500_c_2) == 0xD0, "Struct_1404ed500_c_2 layout");
-}
-
-namespace {
 // Struct_1404ed500_unk40_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ed500_unk40_el {
     unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
@@ -114,17 +98,6 @@ static_assert(sizeof(Struct_1404ed500_data_el) == 0x10, "Struct_1404ed500_data_e
 }
 
 namespace {
-// Struct_1404ed3f0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ed3f0_record {
-    unsigned char _pad_0[0x8];
-    char* navMesh;                        // 08  src: GUESS (medium)
-    unsigned short triangle;               // 10  src: GUESS (medium)
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_1404ed3f0_record) == 0x18, "Struct_1404ed3f0_record layout");
-}
-
-namespace {
 // Struct_1404ed500_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ed500_cursor {
     unsigned char _pad_0[0x8];
@@ -137,15 +110,6 @@ struct Struct_1404ed500_cursor {
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1404ed500_cursor) == 0x28, "Struct_1404ed500_cursor layout");
-}
-
-namespace {
-// Struct_1404ed500_c: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ed500_c {
-    unsigned char _pad_0[0xD0];
-    unsigned int flags;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404ed500_c) == 0xD4, "Struct_1404ed500_c layout");
 }
 
 namespace {
@@ -391,17 +355,6 @@ struct Struct_1404ecf40_goalObj {
 static_assert(sizeof(Struct_1404ecf40_goalObj) == 0xA0, "Struct_1404ecf40_goalObj layout");
 }
 namespace {
-// Struct_1404ecf40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404ecf40_node {
-    float cost;                        // 00  src: GUESS (medium)
-    unsigned int heuristic;                 // 04  src: GUESS (low)
-    unsigned char _pad_8[0x48];
-    void* prev;                        // 50  src: GUESS (low)
-    void* next;                        // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404ecf40_node) == 0x60, "Struct_1404ecf40_node layout");
-}
-namespace {
 // Struct_1404ecf40_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ecf40_query {
     unsigned long long navMesh;         // 00  // src: FO4_PDB (confidence: medium) (BSFastNavmeshTriHandle::pNavMesh)
@@ -505,14 +458,14 @@ __int64 NavMeshSearchFlee::SetNodeData(char* record /* src: GUESS (medium) */, c
     BSNavmesh* mesh = (BSNavmesh*)mesh__p;
     SKD_FN(1404ed3f0);
     NavMeshSearchFlee* sphere /* src: GUESS (low) */ = this;
-    ((Struct_1404ed3f0_record*)record)->navMesh = (char*)mesh;
-    ((Struct_1404ed3f0_record*)record)->triangle = triIndex;
+    ((NavSearchNodePage*)record)->navMesh = (uint64_t)(char*)mesh;
+    ((NavSearchNodePage*)record)->triangle = triIndex;
     char* verts = (char*)mesh->vertices.data;  // src: GUESS (medium)
     unsigned short* tri = (unsigned short*)&((clib::BSNavmeshTriangle*)mesh->triangles.data)[(unsigned __int64)triIndex];  // src: GUESS (medium)
     __int64 lastIndex = tri[2];  // src: GUESS (medium)
-    float* vertA = (float*)&((Struct_1404ed3f0_verts_el*)verts)[(size_t)tri[0]];  // src: GUESS (high)
-    float* vertB = (float*)&((Struct_1404ed3f0_verts_el*)verts)[(size_t)tri[1]];  // src: GUESS (high)
-    float* vertC = (float*)&((Struct_1404ed3f0_verts_el*)verts)[(size_t)tri[2]];  // src: GUESS (high)
+    float* vertA = (float*)&((clib::BSNavmeshVertex*)verts)[(size_t)tri[0]];  // src: GUESS (high)
+    float* vertB = (float*)&((clib::BSNavmeshVertex*)verts)[(size_t)tri[1]];  // src: GUESS (high)
+    float* vertC = (float*)&((clib::BSNavmeshVertex*)verts)[(size_t)tri[2]];  // src: GUESS (high)
     float* outF = (float*)record;  // src: GUESS (medium)
     // triangle centroid, stored into the record at float indices 6..8
     float cx = (vertA[0] + vertB[0] + vertC[0]) * 0.33333299f;  // src: GUESS (high)
@@ -621,11 +574,11 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                 unsigned short t = adj_tri;
                 char* m_tris = (char*)m->triangles.data;
                 if (((((Struct_1404ed500_m_tris_el*)m_tris)[t].triangleFlags >> 12) & 1) != 0) {
-                    Struct_1404ed500_c* c = (Struct_1404ed500_c*)this->currentRequest;
-                    if ((c->flags & 0xC) == 8)
+                    PathingRequestFlee* c = this->currentRequest;
+                    if ((c->actorAttributes.data & 0xC) == 8)
                         goto next_iter;
                     float dummy_f = 0.0f;
-                    if (!BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle((char*)m, t, &((Struct_1404ed500_c_2*)c)->lockData, &dummy_f))
+                    if (!BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle((char*)m, t, (unsigned long long*)&c->actorAttributes.lockData, &dummy_f))
                         goto next_iter;
                     t = adj_tri;
                     m = adj_mesh;
@@ -915,7 +868,7 @@ bool NavMeshSearchFlee::BuildNodePath(s64* goalRef /* src: GUESS (medium) */, vo
     unsigned int hashOut;
     BSCRC32_CRC_8Bytes(&hashOut, key);
 
-    Struct_1404ecf40_node* node;  // src: GUESS (medium)
+    NavSearchNodePage* node;  // src: GUESS (medium)
     int status;  // src: GUESS (medium)
     unsigned long long* table = (unsigned long long*)self->table;  // src: GUESS (low)
     if (table) {
@@ -927,19 +880,19 @@ bool NavMeshSearchFlee::BuildNodePath(s64* goalRef /* src: GUESS (medium) */, vo
                     goto allocate_node;
                 }
             }
-            node = (Struct_1404ecf40_node*)entry->node;
-            if (node->cost > 0.0f) {
-                Struct_1404ecf40_prev* prev = (Struct_1404ecf40_prev*)node->prev;  // src: GUESS (low)
+            node = (NavSearchNodePage*)entry->node;
+            if (node->totalCost > 0.0f) {
+                Struct_1404ecf40_prev* prev = (Struct_1404ecf40_prev*)node->prevLink;  // src: GUESS (low)
                 if (prev) {
-                    prev->next = node->next;
+                    prev->next = (void *)node->nextNode;
                 }
-                Struct_1404ecf40_next* next = (Struct_1404ecf40_next*)node->next;  // src: GUESS (low)
+                Struct_1404ecf40_next* next = (Struct_1404ecf40_next*)node->nextNode;  // src: GUESS (low)
                 if (next) {
-                    next->bucket = (char*)node->prev;
+                    next->bucket = (char*)node->prevLink;
                 }
                 status = 1;
-                node->prev = 0;
-                node->next = 0;
+                node->prevLink = 0;
+                node->nextNode = 0;
                 *(unsigned int*)node = 0;
             } else {
                 status = 2;
@@ -956,8 +909,8 @@ allocate_node: {
     float qz = query->positionZ;  // src: GUESS (low)
     NavSearchNodePage* newNode = ((NavSearchNodePage * (*)(char* self)) PagePool_Allocate)((char*)&((Struct_1404ecf40_self*)self)->nodeHeap[0]);  // src: GUESS (medium)
     NavSearchNodePage* newNodeVal = newNode;  // src: GUESS (medium)
-    node = (Struct_1404ecf40_node*)newNode;
-    newNode->costs = 0;
+    node = newNode;
+    (*(int64_t*)&newNode->totalCost) = 0;
     newNode->navMesh = queryVal;
     newNode->triangle = queryFlags;
     newNode->pos.x = qx;
@@ -974,7 +927,7 @@ allocate_node: {
 
 node_ready:
     if (status == 0) {
-        node->heuristic = 0;
+        node->heuristicCost = 0.0f;
         CombatNavmeshSearchT_InsertNodeIntoBucket((float*)&self->openList[0], (char*)node);
     } else if (status != 1) {
         node = nullptr;

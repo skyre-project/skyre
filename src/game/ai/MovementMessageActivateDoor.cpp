@@ -44,15 +44,6 @@ static_assert(sizeof(Struct_1412176b0_ownerRef) == 0xC, "Struct_1412176b0_ownerR
 }
 
 namespace {
-// Struct_141217470_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141217470_self {
-    unsigned char _pad_0[0x18];
-    void* movementMessageActivateDoorVtbl;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141217470_self) == 0x20, "Struct_141217470_self layout");
-}
-
-namespace {
 // Struct_1412176b0_ctxParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412176b0_ctxParent {
     unsigned char _pad_0[0xF8];
@@ -88,7 +79,7 @@ extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 // sub_141217470: MovementMessageActivateDoor ctor: this(+0x10) = *a2 (refcount at +8, locked inc), two vtable slots set.
 MovementMessageActivateDoor* MovementMessageActivateDoor::Construct(Struct_1412040c0* target /* src: GUESS (medium) */) {
     SKD_FN(141217470);
-    Struct_141217470_self* self /* src: GUESS (high) */ = (Struct_141217470_self*)this;
+    MovementMessageActivateDoor* self /* src: GUESS (high) */ = this;
     this->_refCount = 0;
     *(void**)self = MovementMessageDoor_vftable;
     *(long long*)&this->door = (long long)target->ptr;
@@ -96,8 +87,8 @@ MovementMessageActivateDoor* MovementMessageActivateDoor::Construct(Struct_14120
     if (target->ptr)
         _InterlockedIncrement((volatile long*)&((Struct_141217470_unk00*)target->ptr)->refCount[0]);
     *(void**)self = MovementMessageActivateDoor_vftable;
-    self->movementMessageActivateDoorVtbl = MovementMessageActivateDoor_vftable_IPathFollowerAction;
-    return (MovementMessageActivateDoor*)self;  // src: GUESS (low)
+    (*(void **)&static_cast<IPathFollowerAction&>(*self)) = MovementMessageActivateDoor_vftable_IPathFollowerAction;
+    return self;  // src: GUESS (low)
 }
 
 // sub_1412174c0  name: MovementMessageActivateDoor::~MovementMessageActivateDoor  // src: EXE (stores the vtables MovementMessageActivateDoor -> MovementMessageDoor into its object in this order (RTTI))

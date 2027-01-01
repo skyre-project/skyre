@@ -1,6 +1,7 @@
 // bhkShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkShape.h
 #include "types/bhkShapeCollection.h"
+#include "types/hkpConstraintData.h"
 #include "types/bhkShape.h"
 #include "types/NiStream.h"
 #include <intrin.h>
@@ -23,15 +24,6 @@ extern "C" char DAT_141826ec8[];
 extern "C" int DAT_143337858;
 extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* a, bhkSerializable* b, void* c);  // 141082860
 extern "C" void hkpInertiaTensorComputer_computeShapeVolumeMassProperties(hkReferencedObject*, float, void*);  // 140bada50
-namespace {
-// Struct_141082fb0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141082fb0_refObj {
-    unsigned char _pad_0[0x10];
-    unsigned int userData;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141082fb0_refObj) == 0x14, "Struct_141082fb0_refObj layout");
-}
-
 // sub_1402f9560  name: bhkShape::~bhkShape  // src: COMMONLIB (vtable slot 0x0: ~bhkShape() override)
 // sub_1402f9560: calls sub_141082e30; if (deleteFlags & 1) calls sub_1415a743c(a1, 0x28); returns a1.
 bhkShape* bhkShape::DeletingDtor_1402f9560(unsigned int deleteFlags /* src: GUESS (high) */) {
@@ -148,7 +140,7 @@ unsigned long long bhkShape::GetCinfo(unsigned* outValue /* src: GUESS (high) */
     bhkRefObject* self = (bhkRefObject*)this;
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium) (hkRefPtr at +0x10)
     if (refObj) {
-        unsigned value = ((Struct_141082fb0_refObj*)refObj)->userData;  // src: GUESS (high) (value read from referenced object +0x10)
+        unsigned value = (*(unsigned int*)&((hkpConstraintData*)refObj)->userData);  // src: GUESS (high) (value read from referenced object +0x10)
         *outValue = value;
         return value;  // src: GUESS (low)
     }

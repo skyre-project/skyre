@@ -10,18 +10,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 namespace {
-}
-
-namespace {
-// Struct_140833370_caster: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140833370_caster {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140833370_caster) == 0xC0, "Struct_140833370_caster layout");
-}
-
-namespace {
 // Struct_140833370_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140833370_rec {
     unsigned char _pad_0[0x78];
@@ -37,8 +25,6 @@ extern "C" char DAT_1417e32a0[];
 extern "C" char vtbl_141953700[];
 struct MagicItem;
 struct MagicItemTraversalFunctor;
-namespace {
-}
 extern "C" void MagicItem_Traverse(MagicItem* magicItem /* src: GUESS (medium) */, MagicItemTraversalFunctor* owner /* src: GUESS (medium) */);
 
 // sub_140833370  name: CombatMagicItemSkillChecker::operator()  // src: LE_MAP (??RCombatMagicItemSkillChecker@@UAE?AW4ForEachResult@BSContainer@@PAVEffectItem@@@Z, matched by vtable slot 0x1 of CombatMagicItemSkillChecker)
@@ -50,7 +36,7 @@ unsigned int CombatMagicItemSkillChecker::operator()(Effect* apEffect /* name sr
     if ((int)(rec->data).associatedSkill == -1)
         return (unsigned int)(bool)(this->valid != 0);
     int threshold = (rec->data).minimumSkill;  // src: GUESS (high) (compared against the float getter result)
-    ActorValueOwner* valueOwner = (ActorValueOwner*)((Struct_140833370_caster*)this->caster)->actorValueOwner;  // src: GUESS (low) (object at unk10+0xB8 whose vtbl slot 1 is the getter)
+    ActorValueOwner* valueOwner = &static_cast<ActorValueOwner&>(*((Character*)this->caster));  // src: GUESS (low) (object at unk10+0xB8 whose vtbl slot 1 is the getter)
     // retail +0xd: edx = [rax+0x78] (the actor value id) stays live into the call at +0x2e
     float value = valueOwner->GetActorValue((rec->data).associatedSkill);  // src: GUESS (medium) (getter result)
     bool r = value >= (float)threshold;  // src: GUESS (medium) (cached comparison result)
@@ -73,7 +59,7 @@ CombatMagicItemSkillChecker* CombatMagicItemSkillChecker::Construct_140833340(Ch
     SKD_FN(140833340);
     *(uint64_t*)&this->index = 0;
     *(void**)this = vtbl_141953700;
-    this->caster = character;
+    this->caster = (Actor*)character;
     this->magic = spellItem;
     this->valid = 1;
     return this;

@@ -41,15 +41,6 @@ struct Struct_141535650_partitionArr_el {
 }
 
 namespace {
-// Struct_1405e1910_emitterSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e1910_emitterSub {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405e1910_emitterSub) == 0x18, "Struct_1405e1910_emitterSub layout");
-}
-
-namespace {
 // Struct_141535650_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141535650_ptr {
     unsigned char _pad_0[0x30];
@@ -67,17 +58,6 @@ struct Struct_141535650_p0 {
     unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141535650_p0) == 0x10, "Struct_141535650_p0 layout");
-}
-
-namespace {
-// Struct_141535650_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141535650_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141535650_arr) == 0x18, "Struct_141535650_arr layout");
 }
 
 namespace {
@@ -356,9 +336,9 @@ BSParticleShaderGeometryEmitter* BSParticleShaderGeometryEmitter::Construct() {
     this->targetRoot = nullptr;
     *(void**)self = BSParticleShaderGeometryEmitter_vftable;
     // embedded sub-object at +0xEE0; its second part is constructed at +0x10
-    Struct_1405e1910_emitterSub* emitterSub = (Struct_1405e1910_emitterSub*)&self->objects;  // src: GUESS (low)
+    clib::BSTArray<void>* emitterSub = &self->objects;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((char*)emitterSub);
-    BSTArrayBase_ctor((char*)&emitterSub->arraySize);
+    BSTArrayBase_ctor((char*)&emitterSub->size);
     return self;  // src: GUESS (low)
 }
 
@@ -399,11 +379,11 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: 
                 return;
         }
 
-        Struct_141535650_arr* arr = (Struct_141535650_arr*)&this->objects;
+        clib::BSTArray<void>* arr = &this->objects;
         unsigned allocIdx;  // src: GUESS (low)
         {
             AllocFunctorScope af(((char*)arr));
-            allocIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &af.f, arr->capacity, 0x20u);  // src: GUESS (low)
+            allocIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &af.f, arr->capacity, 0x20u);  // src: GUESS (low)
         }
         if (allocIdx != 0xFFFFFFFFu) {
             char* elem = (char*)&((Struct_141535650_arr_el*)(*(char**)arr))[(size_t)allocIdx];  // src: GUESS (low)

@@ -2,6 +2,8 @@
 // Layout: types/Script.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with Script.cpp.
 #include "types/TES.h"
+#include "types/TESGlobal.h"
+#include "types/BSXFlags.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "public_slots.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -45,27 +47,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140332990_GetInstance: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140332990_GetInstance {
-    unsigned char _pad_0[0x48];
-    void* currentWeather;  // 48  src: GUESS (low) (field of Sky)
-};
-}
-
-namespace {
 // Struct_140335e40_tebPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140335e40_tebPtr {
     unsigned char _pad_0[0x600];
     signed char isEchoEnabled;  // 600  src: GUESS (medium)
 };
-}
-namespace {
-// Struct_14032fb10_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14032fb10_actor {
-    unsigned char _pad_0[0xF0];
-    int criticalStage;  // F0  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14032fb10_actor) == 0xF4, "Struct_14032fb10_actor layout");
 }
 // Opaque_14032fb10_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14032fb10_ctx;
@@ -219,14 +205,6 @@ struct Opaque_140335f60_unusedArg2;
 struct Opaque_140335f60_unusedArg3;
 extern "C" unsigned char Actor_IsContinuingPackageforPC(char* a);  // 140694810
 namespace {
-// Struct_140335fe0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140335fe0_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140335fe0_unk00) == 0x18, "Struct_140335fe0_unk00 layout");
-}
-namespace {
 struct Struct_140335fe0_node;
 }
 // Opaque_140335fe0_unusedA2: an object the code only passes on; src: SHAPE (class not known)
@@ -240,16 +218,6 @@ struct Struct_140335fe0_node {
     Struct_140335fe0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140335fe0_node) == 0x10, "Struct_140335fe0_node layout");
-}
-namespace {
-// Struct_140335fe0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140335fe0_container {
-    Struct_140335fe0_unk00* unk00;  // 00
-    unsigned char _pad_8[0x10];
-    unsigned int value;  // 18  src: GUESS (low) (field of BSXFlags)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140335fe0_container) == 0x20, "Struct_140335fe0_container layout");
 }
 extern "C" char DAT_143327878[];
 extern "C" char DAT_143327868[];
@@ -286,14 +254,6 @@ extern "C" void PlayerCharacter_RemoveNote(char* self, __int64 key);  // 1407575
 extern "C" unsigned char BSTimer_SetGlobalTimeMultiplier(char* self, float scale, bool force);  // 140ce3970
 extern "C" char DAT_1432755f0[];
 extern "C" char* TESQuest_GetObjective(void* self, unsigned int searchIndex);  // 1403cff90
-namespace {
-// Struct_140363cd0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140363cd0_p {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140363cd0_p) == 0x18, "Struct_140363cd0_p layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned int Script_PutNumericIDInFloat(char* a, char* b);  // 140345810
 namespace {
@@ -341,14 +301,6 @@ struct Struct_14036efb0_form {
     unsigned char ftype;  // 1A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14036efb0_form) == 0x1B, "Struct_14036efb0_form layout");
-}
-namespace {
-// Struct_14036efb0_glob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14036efb0_glob {
-    unsigned char _pad_0[0x34];
-    float value;  // 34  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_14036efb0_glob) == 0x38, "Struct_14036efb0_glob layout");
 }
 // Opaque_14036efb0_id: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14036efb0_id;
@@ -459,14 +411,6 @@ extern "C" char desc_1420de278[];
 extern "C" char desc_1420df628[];
 extern "C" char* DAT_14219e570;
 extern "C" float DAT_141b5be28;
-namespace {
-// Struct_140373a10_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140373a10_actor_2 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140373a10_actor_2) == 0xC0, "Struct_140373a10_actor_2 layout");
-}
 namespace {
 // Struct_140373a10_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140373a10_objectReference {
@@ -585,13 +529,13 @@ extern "C" int StartQuestsFunctor(void* a);  // 140382a30
 char Script::IsInCritStageConditionFunction(TESObjectREFR* self /* src: GUESS (medium) */, int stageId /* src: GUESS (high) */, void* ctx__p, double* outBits /* src: GUESS (high) */) {
     SKD_FN(14032fb10);
     Opaque_14032fb10_ctx* ctx /* src: GUESS (low) */ = (Opaque_14032fb10_ctx*)ctx__p;
-    Struct_14032fb10_actor* actor = 0;  // src: GUESS (medium) (object filtered by type byte 0x1A == 0x3E)
+    Actor* actor = 0;  // src: GUESS (medium) (object filtered by type byte 0x1A == 0x3E)
     double stageMatch;  // src: GUESS (medium) (1.0 when actor's stage equals stageId)
     const char* verb;  // src: GUESS (high) (chooses "IS" / "IS NOT" for log)
     *((unsigned long long*)outBits) = 0;
     stageMatch = 0.0;
     if (self->formType == 0x3E)
-        actor = (Struct_14032fb10_actor*)self;
+        actor = (Actor*)self;
     if (actor && actor->criticalStage == stageId) {
         stageMatch = 1.0;
         *((unsigned long long*)outBits) = 0x3FF0000000000000ULL;
@@ -857,7 +801,7 @@ char Script::GetIsCloudyConditionFunction(TESObjectREFR* self /* src: GUESS (low
     double blended = lowWeight + cloudWeight;  // src: GUESS (medium)
     char* teb = (char*)__readgsqword(0x58);
     // per-thread slot holds the debug/log flag
-    Struct_140332650_threadData* threadData = (Struct_140332650_threadData*)*(char**)(teb + (size_t)(unsigned)g_tls_index * 8);  // src: GUESS (medium)
+    Struct_140332650_threadData* threadData = (Struct_140332650_threadData*)*(char**)(teb + (size_t)g_tls_index * 8);  // src: GUESS (medium)
     *outBlend = blended;
     if (threadData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetIsCloudy >> %0.2f", blended);
@@ -872,7 +816,7 @@ char Script::GetIsCurrentWeatherConditionFunction(TESObjectREFR* self /* src: GU
     Opaque_140332990_unused* unused /* src: GUESS (low) */ = (Opaque_140332990_unused*)unused__p;
     *(unsigned long long*)result = 0;
     // Sky singleton +0x48 holds the current weather
-    TESWeather* currentWeather /* src: GUESS (medium) */ = *(TESWeather**)&((Struct_140332990_GetInstance*)(Sky::GetInstance()))->currentWeather;
+    TESWeather* currentWeather /* src: GUESS (medium) */ = *(TESWeather**)&Sky::GetInstance()->currentWeather;
     if (refr && currentWeather) {
         unsigned char refrType /* src: GUESS (medium) */ = refr->formType;
         if (refrType == 0x36) {
@@ -1093,14 +1037,14 @@ char Script::CanHaveFlamesConditionFunction(TESObjectREFR* self /* src: GUESS (h
     SKD_FN(140335fe0);
     Opaque_140335fe0_unusedA2* unusedA2 /* src: GUESS (low) */ = (Opaque_140335fe0_unusedA2*)unusedA2__p;
     Opaque_140335fe0_unusedA3* unusedA3 /* src: GUESS (low) */ = (Opaque_140335fe0_unusedA3*)unusedA3__p;
-    Struct_140335fe0_container* match = 0;  // src: GUESS (medium)
+    BSXFlags* match = 0;  // src: GUESS (medium)
     *(long long*)outFlag = 0;
     if (self) {
         NiAVObject* owner = self->Get3D2();  // src: GUESS (medium)
         NiExtraData* found = owner->GetExtraData((long long*)BSXFlags_TagS);  // src: GUESS (medium)
-        Struct_140335fe0_container* container = (Struct_140335fe0_container*)found;  // src: GUESS (medium)
+        BSXFlags* container = (BSXFlags*)found;  // src: GUESS (medium)
         if (container) {
-            Struct_140335fe0_node* node = (Struct_140335fe0_node*)(*(void* (**)(void*))(container->unk00)->unk10)(container);  // src: GUESS (medium)
+            Struct_140335fe0_node* node = (Struct_140335fe0_node*)(*(void* (**)(void*))&((*(BSXFlags **)container))->name)(container);  // src: GUESS (medium)
             bool isMatch;  // src: GUESS (medium)
             if (node) {
                 while (node != (void*)BSXFlags_ms_RTTI) {
@@ -1117,7 +1061,7 @@ char Script::CanHaveFlamesConditionFunction(TESObjectREFR* self /* src: GUESS (h
                 match = container;
             double flagValue;  // src: GUESS (medium)
             // bit 4 of the flags word at +0x18 decides whether flames are allowed
-            if (((match->value) >> 4) & 1)
+            if (((((unsigned int)match->value)) >> 4) & 1)
                 flagValue = 1.0;
             else
                 flagValue = 0.0;
@@ -1314,7 +1258,7 @@ char Script::GetPlayerGrabbedRefFunction(SCRIPT_PARAMETER* self /* src: GUESS (l
     grabHold.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&grabbedHandle, &grabHold.p);
     if (grabHold.p) {
-        refId = ((Struct_140363cd0_p*)grabHold.p)->formID;
+        refId = ((TESObjectREFR*)grabHold.p)->formID;
         Script_PutNumericIDInFloat((char*)&refId, (char*)outRef);
     }
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
@@ -1641,7 +1585,7 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
                 unsigned int cnt = dh->formArrays[9].size;
                 char** end = cnt ? ((char**)dh->formArrays[9].data + cnt) : nullptr;
                 if (it == end) break;
-                Struct_14036efb0_glob* glob = (Struct_14036efb0_glob*)*it;
+                TESGlobal* glob = (TESGlobal*)*it;
                 Opaque_14036efb0_id* id = (Opaque_14036efb0_id*)(*(char* (**)(void*))(*(char**)glob + 0x190))(glob);
                 if (BSstristr((char*)id, helpSearchString)) {
                     ConsoleLog* con = (ConsoleLog*)g_pConsoleLog;
@@ -1837,7 +1781,7 @@ bool Script::GetActorValueInfoFunction(SCRIPT_PARAMETER* apParameters /* name sr
     if ((char)tlsBase->systemOutput != 0 && actor != nullptr) {
         long long idx = avIndex;  // src: GUESS (high) (ActorValue index, widened)
         if ((unsigned int)idx <= 0xA3) {
-            void* avOwner = &(*(unsigned char(*)[8])((Struct_140373a10_actor_2*)actor)->actorValueOwner);  // src: GUESS (medium) (actor's ActorValue owner subobject)
+            void* avOwner = &(*(unsigned char(*)[8])&static_cast<ActorValueOwner&>(*((Actor*)actor)));  // src: GUESS (medium) (actor's ActorValue owner subobject)
             float computedBase = (*(float (**)(void*, unsigned int))(*(long long*)avOwner + 0x18))(avOwner, idx);  // src: GUESS (medium)
 
             ConsoleLog* log = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) (debug log sink)

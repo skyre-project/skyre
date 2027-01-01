@@ -1,6 +1,8 @@
 // GFxMovieRoot: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxMovieRoot.h
 #include "types/GASObject.h"
+#include "types/GFxStateBagImpl.h"
+#include "types/GFxASCharacter.h"
 #include "types/GFxAmpViewStats.h"
 #include "types/GFxLoadQueueEntry.h"
 #include "types/GFxMovieRoot.h"
@@ -203,14 +205,6 @@ namespace {
 
 // GFxSprite in sub_140d48a00: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 }
-namespace {
-// Struct_140d4fb10_unk140: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d4fb10_unk140 {
-    unsigned char _pad_0[0x10];
-    unsigned char delegate[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d4fb10_unk140) == 0x18, "Struct_140d4fb10_unk140 layout");
-}
 // 140cf3250
 namespace {
 struct Rec140d4fb10 {
@@ -232,12 +226,6 @@ struct Opaque_140d52400_next;
 namespace {
 // Struct_140d52400_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxASCharacter at the same offsets
-struct Struct_140d52400_node {
-    Struct_140d52400_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0xA8];
-    unsigned long long pPlayNext;  // B0
-};
-static_assert(sizeof(Struct_140d52400_node) == 0xB8, "Struct_140d52400_node layout");
 }
 
 // sub_140d43350  name: GFxMovieRoot::AddVarLoadQueueEntry  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.683, 4 matched callees agree; declared void GFxMovieRoot::AddVarLoadQueueEntry(GASLoadVarsObject *,char const *,GFxLoadQueueEntry::LoadMethod))
@@ -606,7 +594,7 @@ long long GFxMovieRoot::DispatchRecordToChild() {
     Rec140d4fb10 rec;  // src: GUESS (medium)
     rec.v = (long long)this->pGlobalContext;
     rec.tag = 8;
-    GFxStateBag* child = (GFxStateBag*)((Struct_140d4fb10_unk140*)this->pStateBag)->delegate;  // src: GUESS (medium)
+    GFxStateBag* child = (GFxStateBag*)&this->pStateBag->unk10;  // src: GUESS (medium)
     // child vtable slot 0x18 returns the result object for id 0x1C
     void* result = ((void* (*)(void*, unsigned int))child->vtbl->GetStateAddRef)(child, 0x1C);  // src: GUESS (medium)
     if (result) {
@@ -641,12 +629,12 @@ long long GFxMovieRoot::SetPause(unsigned char enable /* src: GUESS (medium) */)
         base->PauseTickMs = ms;
     else
         base->StartTickMs += ms - base->PauseTickMs;
-    Struct_140d52400_node* node = (Struct_140d52400_node*)base->pPlayListHead;  // src: GUESS (low) (head of notify list)
+    GFxASCharacter* node = base->pPlayListHead;  // src: GUESS (low) (head of notify list)
     if (node) {
         do {
             Opaque_140d52400_next* next = (Opaque_140d52400_next*)node->pPlayNext;  // src: GUESS (low) (list link)
-            result = (*(long long (**)(void*, unsigned int))(node->vtbl)->unk1F8)(node, enable);
-            node = (Struct_140d52400_node*)next;
+            result = (*(long long (**)(void*, unsigned int))(((Struct_140d52400_unk00 *)node->vtbl))->unk1F8)(node, enable);
+            node = (GFxASCharacter*)next;
         } while (node);
     }
     return result;

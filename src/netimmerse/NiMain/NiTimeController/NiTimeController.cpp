@@ -1,6 +1,7 @@
 // NiTimeController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTimeController.h
 #include "types/MemoryManager.h"
+#include "types/BSGeometry.h"
 #include "types/NiTimeController.h"
 #include "ni_stream_binary.h"
 #include "types/NiStream.h"
@@ -13,15 +14,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140ef84e0_geom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ef84e0_geom {
-    unsigned char _pad_0[0x120];
-    void* childB;                       // 120  src: GUESS (low)
-    void* childA;                       // 128  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ef84e0_geom) == 0x130, "Struct_140ef84e0_geom layout");
-}
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream;
@@ -303,11 +295,11 @@ void NiTimeController::StartAnimations() {
         unsigned bits = 0xff7fffffu;
         (*(const NiTimeController_vtbl**)(child))->Start(child, *(float*)&bits);
     }
-    Struct_140ef84e0_geom* geom = (Struct_140ef84e0_geom*)self->AsGeometry();  // src: GUESS (medium)
+    BSGeometry* geom = self->AsGeometry();  // src: GUESS (medium)
     if (geom != 0) {
-        NiObjectNET* childA = (NiObjectNET*)geom->childA;  // src: GUESS (low)
+        NiObjectNET* childA = (NiObjectNET*)geom->shaderProperty;  // src: GUESS (low)
         if (childA != 0 && childA->controllers != nullptr) NiTimeController_StartAnimations((NiNode*)childA);
-        NiObjectNET* childB = (NiObjectNET*)geom->childB;  // src: GUESS (low)
+        NiObjectNET* childB = (NiObjectNET*)geom->alphaProperty;  // src: GUESS (low)
         if (childB != 0 && childB->controllers != nullptr) NiTimeController_StartAnimations((NiNode*)childB);
     }
     NiNode* node = self->AsNode();  // src: GUESS (medium)

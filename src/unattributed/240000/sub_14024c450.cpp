@@ -1,5 +1,6 @@
 // name: BSFadeNode::SetFirstChildLocalRotation  // src: COMMUNITY (CrashLogger; the code agrees: copies 3x3 matrix into first child's local rotation, updates)
 #include "types/NiAVObject.h"
+#include "types/NiNode.h"
 #include "types/NiObject.h"
 #include <windows.h>
 #include <intrin.h>
@@ -26,25 +27,12 @@ struct Struct_14024c450_xform {
 static_assert(sizeof(Struct_14024c450_xform) == 0x24, "Struct_14024c450_xform layout");
 }
 
-namespace {
-// Struct_14024c450_ret: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14024c450_ret {
-    void* firstChild;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x110];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14024c450_ret) == 0x128, "Struct_14024c450_ret layout");
-}
-
 extern "C" long long sub_14024c450(NiObject* self, Struct_14024c450_xform* xform /* src: GUESS (low) */) {
-    Struct_14024c450_ret* ret = (Struct_14024c450_ret*)self->AsNode();  // src: GUESS (low)
+    NiNode* ret = self->AsNode();  // src: GUESS (low)
     // Only proceed when the node has a non-zero count at +0x122 and a child slot at +0x118.
-    if (ret && ret->childCount) {
-        ret = (Struct_14024c450_ret*)ret->children;
-        Struct_14024c450_target* target = (Struct_14024c450_target*)ret->firstChild;  // src: GUESS (low)
+    if (ret && ret->children.freeIdx) {
+        ret = (NiNode*)ret->children.data;  // the array of children from here on
+        Struct_14024c450_target* target = *(Struct_14024c450_target**)ret;  // src: GUESS (low)
         if (target) {
             struct {
                 float f;

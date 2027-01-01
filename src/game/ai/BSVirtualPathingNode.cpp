@@ -68,13 +68,6 @@ struct Struct_141203c00_dst {
 };
 static_assert(sizeof(Struct_141203c00_dst) == 0x8, "Struct_141203c00_dst layout");
 }
-namespace {
-// Struct_141203bc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141203bc0_obj {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_141203bc0_obj) == 0x8, "Struct_141203bc0_obj layout");
-}
 extern "C" int MovementMessageActivateDoor_GetClassType(void);
 
 // sub_141203660  name: BSVirtualPathingNode::BSVirtualPathingNode  // src: FO4_PDB (order: between 141202ad0 and 141203770; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 35, here 35)
@@ -271,7 +264,7 @@ char BSVirtualPathingNode::GetActionAtNode(void* dst__p) {
     SKD_FN(141203c00);
     BSVirtualPathingNode* self /* src: GUESS (medium) */ = this;
     Struct_141203c00_dst* dst /* src: GUESS (medium) */ = (Struct_141203c00_dst*)dst__p;
-    MovementMessage* src = (MovementMessage*)self->actionAtNode;  // src: GUESS (medium)
+    MovementMessage* src = self->actionAtNode;  // src: GUESS (medium)
     if (!src)
         return 0;
     void* old = dst->ptr;  // src: GUESS (medium)
@@ -308,9 +301,9 @@ BSVirtualPathingNode* BSVirtualPathingNode::Copy() {
 unsigned char BSVirtualPathingNode::IsVirtualTeleportDoorNode() {
     SKD_FN(141203bc0);
     BSVirtualPathingNode* self /* src: GUESS (medium) */ = (BSVirtualPathingNode*)this;
-    Struct_141203bc0_obj* obj = (Struct_141203bc0_obj*)*(void***)&self->actionAtNode;  // src: GUESS (medium) (object stored at +0x30)
+    MovementMessage* obj = self->actionAtNode;  // src: GUESS (medium) (object stored at +0x30)
     if (obj != 0) {
-        int vslot1Result = ((MovementMessage*)obj)->GetType();  // src: GUESS (medium) (result of vtable slot 1)
+        int vslot1Result = obj->GetType();  // src: GUESS (medium) (result of vtable slot 1)
         int expected = MovementMessageActivateDoor_GetClassType();  // src: GUESS (low) (returns a comparison value); known name GetMovementMessageActivateDoorId
         if (vslot1Result == expected) return 1;
     }

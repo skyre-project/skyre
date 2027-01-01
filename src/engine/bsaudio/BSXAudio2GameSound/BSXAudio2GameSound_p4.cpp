@@ -1,6 +1,7 @@
 // BSXAudio2GameSound: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSXAudio2GameSound.h
 #include "types/BSISoundOutputModel.h"
+#include "types/BSAudioManager.h"
 #include "types/BSISoundCategory.h"
 #include "types/BSXAudio2GameSound.h"
 #include <math.h>
@@ -9,15 +10,6 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 
-namespace {
-// Struct_140cd5410_audioMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd5410_audioMgr {
-    unsigned char _pad_0[0x170];
-    float masterVolume;  // 170  src: GUESS (low) (field of BSAudioManager)
-    unsigned char _pad_174[0x4];
-};
-static_assert(sizeof(Struct_140cd5410_audioMgr) == 0x178, "Struct_140cd5410_audioMgr layout");
-}
 extern "C" float crt_powf(float, float);  // 1415a98ca
 extern "C" float log10f_a9a3e(float);  // 1415a9a3e
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
@@ -37,7 +29,7 @@ float BSXAudio2GameSound::ComputeEffectiveVolume() {
     unsigned char useDistanceAtten;  // src: GUESS (low)
     int attenuation;  // src: GUESS (medium)
     int clamped;  // src: GUESS (low)
-    Struct_140cd5410_audioMgr* audioMgr;  // src: GUESS (high) (BSAudioManager::GetSingleton)
+    BSAudioManager* audioMgr;  // src: GUESS (high) (BSAudioManager::GetSingleton)
     BSISoundCategory* category;  // src: GUESS (medium)
     float scaledVolume;  // src: GUESS (medium)
     float logValue;  // src: GUESS (low)
@@ -47,7 +39,7 @@ float BSXAudio2GameSound::ComputeEffectiveVolume() {
     if (this->flags & 0x400) {
         return crt_powf(kFloat_10, (float)(short)0xD8F0 * kFloat_0p0005);
     }
-    audioMgr = (Struct_140cd5410_audioMgr*)BSAudioManager_GetSingleton_ca610();
+    audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
     category = this->category;
     scaledVolume = audioMgr->masterVolume * this->volume;
     if (category)

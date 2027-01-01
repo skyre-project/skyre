@@ -3,6 +3,7 @@
 #include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/BGSArtObject.h"
 #include "types/TESModel.h"
 #include "types/BSQueuedResourceCollection.h"
 #include "ref_release.h"
@@ -92,23 +93,6 @@ struct Struct_AddLight_GetAVEffect {
 };
 }
 
-namespace {
-// Struct_1405bf120_IsAnimationReady_castingArt: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405bf120_IsAnimationReady_castingArt {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
-};
-static_assert(sizeof(Struct_1405bf120_IsAnimationReady_castingArt) == 0x38, "Struct_1405bf120_IsAnimationReady_castingArt layout");
-}
-
-namespace {
-// Struct_1405c0c70_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c0c70_target {
-    unsigned char _pad_0[0x48];
-    Struct_1405c0c70_target* light;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c0c70_target) == 0x50, "Struct_1405c0c70_target layout");
-}
 struct IOManager;
 struct Opaque_1405bf6a0_result;
 
@@ -327,7 +311,7 @@ long long ActorMagicCaster::RequestCastImpl_1405bf370() {
         this->FailCast(reason);
         return 0;
     }
-    Actor* actor = (Actor*)(*(long long*)&this->actor);  // src: GUESS (high) field at 0xB8
+    Actor* actor = this->actor;  // src: GUESS (high) field at 0xB8
     if (!actor) {
         this->FinishCast();
         return 0;
@@ -514,9 +498,9 @@ int ActorMagicCaster::SetCastingTimerForCharge_1405c0700() {
 // Subtract the vector *a2 from the position (+0xa0..+0xa8) of the object at (self+0xc8)->+0x48.
 long long ActorMagicCaster::AdjustLight(float* offset /* src: GUESS (medium) */) {
     SKD_FN(1405c0c70);
-    Struct_1405c0c70_target* target = (Struct_1405c0c70_target*)*(long long*)&this->light;  // light's +0x48 object (src: GUESS (low))
+    BSLight* target = this->light;  // light's +0x48 object (src: GUESS (low))
     if (target) {
-        target = target->light;
+        target = (BSLight *)target->light;
         if (target) {
             float* position = (float*)target;  // object whose +0xa0..+0xa8 is adjusted (src: GUESS (low))
             float position_a0 = position[0xa0 / 4], position_a4 = position[0xa4 / 4], position_a8 = position[0xa8 / 4];  // src: GUESS (low)
@@ -679,7 +663,7 @@ bool ActorMagicCaster::InitializeAnimationGraphVariables(char** aspNewGraph /* n
                 varKey = (char*)&FixedStrings_GetSingleton()->iRightHandType;
             }
 
-            IAnimationGraphManagerHolder* subobject = (IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*(Actor*)self->actor);  // src: GUESS (low)
+            IAnimationGraphManagerHolder* subobject = (IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*self->actor);  // src: GUESS (low)
             int handTypeValue = 0;  // src: GUESS (medium)
             typedef bool (*VFunc)(char*, char*, int*);
             VFunc fn = ((VFunc)(*(const IAnimationGraphManagerHolder_vtbl**)subobject)->GetGraphVariableImpl2);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -798,7 +782,7 @@ __forceinline bool IsAnimationReady(ActorMagicCaster* self) {
     NiObjectNET_SetName((char*)art, &name);
     bool isLoading = false;
     if (art) {
-        TESModel* const model = (TESModel*)((Struct_1405bf120_IsAnimationReady_castingArt*)self->castingArt)->unk30;
+        TESModel* const model = (TESModel*)&static_cast<TESModelTextureSwap&>(*(self->castingArt));
         typedef void* (*GetPath)(void*);
         isLoading = SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(graph, ((void* (*)(void*))(*(const TESModel_vtbl**)model)->GetModel)(model), (BSFadeNode*)art, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }

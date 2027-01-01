@@ -315,14 +315,6 @@ struct MainObj : Base0, Base1 {
 // namespace
 static_assert(sizeof(SubMemberB) == 0x40, "SubMemberB");
 static_assert(offsetof(MainObj, q2) == 0x108, "q2");
-namespace {
-// Struct_140654480_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140654480_DAT_143230530 {
-    unsigned char _pad_0[0x18];
-    unsigned char wnd[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Main)
-};
-static_assert(sizeof(Struct_140654480_DAT_143230530) == 0x20, "Struct_140654480_DAT_143230530 layout");
-}
 struct BSMusicManager;
 struct BSShaderAccumulator;
 extern "C" Main* DAT_143230530;
@@ -942,14 +934,6 @@ extern "C" float DAT_1420d6630;
 extern "C" float DAT_1420d6634;
 extern "C" float DAT_1420d6638;
 extern "C" TESWorldSpace* TES_GetWorldSpace(TES* a);  // 1401a2610
-namespace {
-// Struct_140659d10_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140659d10_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    int mode;  // 20  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_140659d10_DAT_1431a5720) == 0x24, "Struct_140659d10_DAT_1431a5720 layout");
-}
 extern "C" unsigned char DAT_1420b5ba8;
 extern "C" unsigned char DAT_1420b5830;
 extern "C" unsigned int DAT_1420b5848;
@@ -1177,15 +1161,6 @@ extern "C" void SkyrimVM_ClearAllCallbacks_ObjectBindPolicy(SkyrimVM* self);  //
 extern "C" bool BGSSaveLoadManager_TestSize(BGSSaveLoadManager* self);  // 140624780
 extern "C" void sub_140623910(void* self);
 extern "C" void LockpickingMenu_QueueLockpickMeshes();  // 14094db30
-namespace {
-// Struct_14065c560_prevMenu: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14065c560_prevMenu {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int _refCount;  // 08  src: GUESS (low) (field of SceneGraph)
-};
-static_assert(sizeof(Struct_14065c560_prevMenu) == 0xC, "Struct_14065c560_prevMenu layout");
-}
 struct MemoryManager;
 extern "C" char str_1419144dc[];
 extern "C" long long* DAT_143230788;
@@ -1306,7 +1281,7 @@ void Main::Run() {
     slf_v4_t1& resumeKind = *reinterpret_cast<slf_v4_t1*>(slf_v4 + 0x0 + 0x8);  // src: GUESS (low) value 4 stored with the idle-exit request
     static_assert(sizeof(slf_v4_t1) <= 0x4, "splitlocal_fix: v5 overruns its retail slot");
     memset(&Msg, 0, sizeof(Msg));
-    HWND mainWindow = *(HWND*)((Struct_140654480_DAT_143230530*)appMain)->wnd;  // src: GUESS (high) compared against GetActiveWindow()
+    HWND mainWindow = *(HWND*)&appMain->wnd;  // src: GUESS (high) compared against GetActiveWindow()
     while (1) {
         while (PeekMessageA(&Msg, nullptr, 0, 0, 1u)) {
             TranslateMessage(&Msg);
@@ -1875,7 +1850,7 @@ void Main::Shutdown() {
 // sub_1406553f0: initialize subsystem config from settings globals and register with singleton
 void Main::Main_AudioInit() {
     SKD_FN(1406553f0);
-    Main* settings /* src: GUESS (low) */ = (Main*)this;
+    Main* settings /* src: GUESS (low) */ = this;
     Config cfg((void* const*)InputEvent_QUserEvent_7eed0());  // src: GUESS (medium) config block filled from settings
     {
         const char* s = sAudioAPI_Audio;  // src: GUESS (medium) default-string global
@@ -2231,7 +2206,7 @@ void Main::OnIdle_UpdateTimer() {
     long long quotient = elapsed / interval;  // src: GUESS (medium)
     FrameTimer_Update(g_appTimer, quotient);
     g_Main_OnIdle_UpdateTimer_float = fHavokTauRatio;
-    bool isMode4 = ((Struct_140659d10_DAT_1431a5720*)VATS_pInstance)->mode == 4;  // src: GUESS (low)
+    bool isMode4 = ((VATS*)VATS_pInstance)->mode == 4;  // src: GUESS (low)
     bool hasFlag = (*(unsigned int*)&Main_iSceneIsComplex) != 0;  // src: GUESS (low)
     UpdateSimulationTimeStep(appTimer_2, hasFlag, isMode4);
     if ((*(unsigned char*)&Main_bInMenuMode))
@@ -2709,12 +2684,12 @@ void Main::DoBeforeNewOrLoad() {
 SceneGraph* Main::CreateMenuRootNode() {
     SKD_FN(14065c560);
     SceneGraph* menu;  // src: GUESS (medium) (menu sub-object pointer, kept as integer for return) [retyped menu -> SceneGraph: GUESS (confidence: low), read off the code]
-    volatile Struct_14065c560_prevMenu* prevMenu;  // src: GUESS (medium) (previous value of the global)
+    volatile SceneGraph* prevMenu;  // src: GUESS (medium) (previous value of the global)
     menu = (SceneGraph*)MemoryManager::Instance().Allocate(0x150, 0, 0);  // src: GUESS (low)
     if (menu) {
         menu = menu->Construct("Menu", true, 0);  // src: GUESS (low)
     }
-    prevMenu = (Struct_14065c560_prevMenu*)g_pSceneGraph;
+    prevMenu = (SceneGraph*)g_pSceneGraph;
     if ((long long)prevMenu != (long long)menu) {
         // Take a reference on the new object before publishing it to the global.
         if (menu)

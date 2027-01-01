@@ -1,6 +1,9 @@
 // name: `anonymous namespace'::SynchronizedClipNameVisitor::Visit  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSAnimGraphVisit::BShkbVisitor; the LE vtable of the same class and base has the same number of slots (2) and this function there)
 // Reconstruct sub_140bdc370: iterate entries directly or via a block-queue iterator and register matching paths
 #include "types/hkReferencedObject.h"
+#include "types/_nested.h"
+#include "types/hkbBehaviorGraph.h"
+#include "types/hkbCharacter.h"
 #include "types/_A0xfa78e63f__SynchronizedClipNameVisitor.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -29,34 +32,6 @@ struct Struct_140bdc370_entry {
     unsigned char _pad_0[0x38];
     unsigned long long animationName;  // 38  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140bdc370_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bdc370_manager {
-    unsigned char _pad_0[0x98];
-    long long entries;  // 98  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bdc370_manager) == 0xA0, "Struct_140bdc370_manager layout");
-}
-
-namespace {
-// Struct_140bdc370_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bdc370_owner {
-    unsigned char _pad_0[0x58];
-    long long behaviorGraph;  // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bdc370_owner) == 0x60, "Struct_140bdc370_owner layout");
-}
-
-namespace {
-// Struct_140bdc370_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bdc370_entries {
-    long long entries;                    // 00  src: GUESS (medium)
-    unsigned int entryCount;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140bdc370_entries) == 0x10, "Struct_140bdc370_entries layout");
 }
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
@@ -185,16 +160,16 @@ static_assert(sizeof(BlockIter) == 0x60, "retail iterator object size (sub_140be
 
 extern "C" long long sub_140bdc370(_A0xfa78e63f__SynchronizedClipNameVisitor* self /* src: GUESS (medium) */, s64 key /* src: GUESS (medium) */) {
     int iterFlags = self->traversalFlags;  // src: GUESS (medium)
-    Struct_140bdc370_owner* owner;  // src: GUESS (medium)
-    Struct_140bdc370_manager* manager;  // src: GUESS (medium)
+    hkbCharacter* owner;  // src: GUESS (medium)
+    hkbBehaviorGraph* manager;  // src: GUESS (medium)
     if ((iterFlags & 1) != 0 &&
-        (owner = (Struct_140bdc370_owner*)*(long long*)&self->character) != 0 &&
-        (manager = (Struct_140bdc370_manager*)owner->behaviorGraph) != 0) {
+        (owner = self->character) != 0 &&
+        (manager = owner->behaviorGraph) != 0) {
         // Fast path: walk the manager's entry array directly
-        Struct_140bdc370_entries* entries = (Struct_140bdc370_entries*)manager->entries;  // src: GUESS (medium)
-        unsigned int entryCount = entries->entryCount;  // src: GUESS (medium)
+        clib::hkArray* entries = manager->activeNodes;  // src: GUESS (medium)
+        unsigned int entryCount = entries->size;  // src: GUESS (medium)
         for (unsigned int idx = 0; idx < entryCount; ++idx) {  // src: GUESS (high)
-            uint64_t* entry = (uint64_t*)((Struct_140bdc370_row*)entries->entries)[static_cast<int>(idx)].node;  // src: GUESS (medium)
+            uint64_t* entry = (uint64_t*)((Struct_140bdc370_row*)entries->data)[static_cast<int>(idx)].node;  // src: GUESS (medium)
             if (entry) {
                 void* entryType = ((hkReferencedObject*)entry)->getClassType();  // src: GUESS (medium)
                 if (entryType == GetGlobal_afd50()) {

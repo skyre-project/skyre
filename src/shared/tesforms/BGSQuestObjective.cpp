@@ -67,16 +67,6 @@ struct Opaque_14039b440_entry;
 struct BGSQuestObjective;
 struct HUDData;
 namespace {
-// Struct_14039b500_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14039b500_node {
-    unsigned char _pad_0[0x8];
-    void* ownerQuest;  // 08  src: GUESS (low) (field of BGSQuestObjective)
-    unsigned char _pad_10[0xF];
-    unsigned char state;  // 1F  src: GUESS (low) (field of BGSQuestObjective)
-};
-static_assert(sizeof(Struct_14039b500_node) == 0x20, "Struct_14039b500_node layout");
-}
-namespace {
 // Struct_14039b500_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14039b500_unk08 {
     unsigned char _pad_0[0x50];
@@ -415,7 +405,7 @@ void BGSQuestObjective::ClearTargetList() {
 void BGSQuestObjective::SetState(int newState /* src: GUESS (medium) */) {
     SKD_FN(14039b500);
     void* node /* src: GUESS (medium) */ = (void*)this;
-    TESQuest* owner = (TESQuest*)(((Struct_14039b500_node*)node)->ownerQuest);  // src: GUESS (medium)
+    TESQuest* owner = (TESQuest*)(((BGSQuestObjective*)node)->ownerQuest);  // src: GUESS (medium)
     if (!owner)
         return;
     unsigned char ownerFlags = *(unsigned char*)&owner->data.flags;  // src: GUESS (medium)
@@ -442,7 +432,7 @@ void BGSQuestObjective::SetState(int newState /* src: GUESS (medium) */) {
         HUDNotifications_ShowNotification(0x11, SkipIDTagPrefix(node), owner, (BGSQuestObjective*)node);
     } else if ((unsigned)(newState - 2) <= 3) {
         NodeArray arr;
-        TESQuest_GetVisibleObjectives(((Struct_14039b500_node*)node)->ownerQuest, &arr, node);
+        TESQuest_GetVisibleObjectives(((BGSQuestObjective*)node)->ownerQuest, &arr, node);
         // Notify siblings whose state matches the inverse of the new state's class.
         for (unsigned idx = 0; idx < arr.b.count; ++idx) {  // src: GUESS (high)
             ObjectiveStateNode* sibling = (ObjectiveStateNode*)((char**)arr.data)[idx];  // src: GUESS (medium)
@@ -456,7 +446,7 @@ void BGSQuestObjective::SetState(int newState /* src: GUESS (medium) */) {
             }
         }
     }
-    if ((((Struct_14039b500_node*)node)->state) == 1 &&
+    if ((((BGSQuestObjective*)node)->state) == 1 &&
         !(((*(unsigned char*)&owner->data.flags >> 1) & 1) && owner->data.questType != 6)) {
         if (newState == 3)
             HUDNotifications_ShowNotification(newState + 0xf, SkipIDTagPrefix(node), owner, 0);
@@ -465,10 +455,10 @@ void BGSQuestObjective::SetState(int newState /* src: GUESS (medium) */) {
     }
     Transition transition;  // src: GUESS (medium)
     transition.node = (char*)node;
-    transition.oldState = (char)(((Struct_14039b500_node*)node)->state);
+    transition.oldState = (char)(((BGSQuestObjective*)node)->state);
     transition.newState = newState;
     BSTEventSource_ObjectiveState_Event_Notify(ObjectiveState_QEventSource(), &transition);
-    ((Struct_14039b500_node*)node)->state = newState;
+    ((BGSQuestObjective*)node)->state = newState;
     PlayerCharacter_UpdateInstancedQuestObjective(g_pPlayer, node, owner->currentInstanceID);
 }
 

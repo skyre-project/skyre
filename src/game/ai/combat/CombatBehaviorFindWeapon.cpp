@@ -1,6 +1,7 @@
 // CombatBehaviorFindWeapon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFindWeapon.h
 #include "types/CombatBehaviorFindWeapon.h"
+#include "types/CombatPathT.h"
 #include "types/CombatSearchLocation.h"
 #include <intrin.h>
 #include <float.h>
@@ -438,14 +439,6 @@ static_assert(sizeof(Struct_140876dd0_unk6A0) == 0x130, "Struct_140876dd0_unk6A0
 // Opaque_140876dd0_slotA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140876dd0_slotA;
 namespace {
-// Struct_140876dd0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140876dd0_refObj {
-    unsigned char _pad_0[0x14];
-    unsigned int pathState;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140876dd0_refObj) == 0x18, "Struct_140876dd0_refObj layout");
-}
-namespace {
 // Struct_140876dd0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140876dd0_slot {
     unsigned char _pad_0[0x6A0];
@@ -519,9 +512,9 @@ void CombatBehaviorFindWeapon::Enter() {
 // sub_140876dd0: TLS-slot dispatch; copies a 0x38-byte record into the thread's slot and swaps a refcounted ref
 void CombatBehaviorFindWeapon::Update() {
     SKD_FN(140876dd0);
-    CombatPath_Update((Struct_140876dd0_refObj*)this->ref);  // CombatBehaviorTreeNodeObjectBase::Update
-    Struct_140876dd0_refObj* refObj = (Struct_140876dd0_refObj*)this->ref;  // src: GUESS (medium)
-    unsigned int kind = refObj->pathState;  // src: GUESS (medium)
+    CombatPath_Update((CombatPathT*)this->ref);  // CombatBehaviorTreeNodeObjectBase::Update
+    CombatPathT* refObj = (CombatPathT*)this->ref;  // src: GUESS (medium)
+    unsigned int kind = refObj->state;  // src: GUESS (medium)
     unsigned int kindIdx = kind - 4;  // src: GUESS (low)
     if (kindIdx <= 1) {
         ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)

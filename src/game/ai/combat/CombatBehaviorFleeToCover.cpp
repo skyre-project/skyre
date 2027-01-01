@@ -1,6 +1,7 @@
 // CombatBehaviorFleeToCover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFleeToCover.h
 #include "types/CombatBehaviorFleeToCover.h"
+#include "types/CombatPath.h"
 #include "polymorphic_object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiRefObject.h"
@@ -205,15 +206,6 @@ static_assert(sizeof(Struct_1408a05f0_tlsSlot) == 0x8, "Struct_1408a05f0_tlsSlot
 }
 // Opaque_1408a05f0_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408a05f0_obj;
-namespace {
-// Struct_1408a05f0_ctx_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408a05f0_ctx::unk00; class not known)
-struct Struct_1408a05f0_ctx_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;                          // 14
-    int unk18;                          // 18
-};
-static_assert(sizeof(Struct_1408a05f0_ctx_unk00) == 0x1C, "Struct_1408a05f0_ctx_unk00 layout");
-}
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" void CombatPath_Update(void* s);  // 1408d8da0
@@ -365,9 +357,9 @@ void CombatBehaviorFleeToCover::Enter() {
 void CombatBehaviorFleeToCover::Update() {
     SKD_FN(1408a05f0);
     // sub_1408d8da0 is CombatBehaviorTreeNodeObjectBase::Update.
-    CombatPath_Update((Struct_1408a05f0_ctx_unk00*)this->path);
+    CombatPath_Update((CombatPath*)this->path);
     volatile long* cachedRef = nullptr;  // src: GUESS (medium)
-    if (this->coverSearch && ((Struct_1408a05f0_ctx_unk00*)this->path)->unk18 == 1 && ((((Struct_1408a05f0_ctx_unk00*)this->path)->unk14 - 1) & 0xFFFFFFFD) != 0 && CombatCoverSearchResult_GetResult((CombatCoverSearchResult*)this->coverSearchResult, &cachedRef)) {
+    if (this->coverSearch && ((CombatPath*)this->path)->lastState == 1 && (((int)((CombatPath*)this->path)->state - 1) & 0xFFFFFFFD) != 0 && CombatCoverSearchResult_GetResult((CombatCoverSearchResult*)this->coverSearchResult, &cachedRef)) {
         // sub_140814710 is CombatCoverSearchResult::GetResult.
         volatile long* newRef = cachedRef;  // src: GUESS (medium)
         // sub_1408a7e60 is GetThreadContextBaseOffset; the slot holds the cached ref.
@@ -391,7 +383,7 @@ void CombatBehaviorFleeToCover::Update() {
             relref(ref2);
         }
     }
-    int stateType = ((Struct_1408a05f0_ctx_unk00*)this->path)->unk14;  // src: GUESS (medium)
+    int stateType = ((CombatPath*)this->path)->state;  // src: GUESS (medium)
     if (stateType == 5) {
         char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1408a05f0_tlsSlot* tlsSlot = (Struct_1408a05f0_tlsSlot*)(tlsBlock[g_tls_index] + 0x6a0);  // src: GUESS (medium)

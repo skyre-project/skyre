@@ -14,15 +14,6 @@ struct Struct_140eeb6d0_slots {
 };
 }
 
-namespace {
-// Struct_140eeb6d0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eeb6d0_item {
-    void* unk00;                        // 00
-    int _refCount;                          // 08  src: GUESS (low) (field of NiRefObject)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140eeb6d0_item) == 0x10, "Struct_140eeb6d0_item layout");
-}
 extern "C" char DAT_14331c618[];
 namespace {
 struct Lk {
@@ -39,10 +30,10 @@ void NiObjectNET::RemoveExtraDataAt(unsigned short index /* src: GUESS (high) */
     SKD_FN(140eeb6d0);
     Lk lk(ExtraDataLock);
     if (index < this->extraDataSize) {
-        Struct_140eeb6d0_item* item = (Struct_140eeb6d0_item*)((char**)this->extra)[(unsigned long long)index];  // src: GUESS (medium)
+        NiRefObject* item = (NiRefObject*)((char**)this->extra)[(unsigned long long)index];  // src: GUESS (medium)
         if (item != nullptr) {
             // drop one reference; delete through the vtable when it was the last
-            if (_InterlockedExchangeAdd((volatile long*)&item->_refCount, -1) == 1) ((NiRefObject*)item)->DeleteThis();
+            if (_InterlockedExchangeAdd((volatile long*)&item->_refCount, -1) == 1) item->DeleteThis();
         }
         unsigned short count = this->extraDataSize;  // src: GUESS (medium)
         if ((int)(unsigned)index < (int)(count - 1)) {

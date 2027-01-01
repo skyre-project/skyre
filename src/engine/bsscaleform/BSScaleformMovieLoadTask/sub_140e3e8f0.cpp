@@ -9,14 +9,6 @@ struct GMemoryHeap;
 
 
 namespace {
-// Struct_140e3e8f0_textFactory: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e3e8f0_textFactory {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140e3e8f0_textFactory) == 0x8, "Struct_140e3e8f0_textFactory layout");
-}
-
-namespace {
 // Struct_140e3e8f0_textContext: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3e8f0_textContext {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -54,7 +46,7 @@ extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" StyledTextContextRecord* sub_140e3e8f0(GFxStyledText* self /* src: GUESS (high) */) {
     void* result = self->pTextAllocator;  // src: GUESS (medium) (cached helper pointer at +0x10)
     if (result == 0) {
-        Struct_140e3e8f0_textFactory* textFactory = (Struct_140e3e8f0_textFactory*)((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->GetAllocHeap((GMemoryHeap*)GMemory_pGlobalHeap, (void*)self);  // src: GUESS (low) (factory returned by global manager vcall)
+        GMemoryHeap* textFactory = ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->GetAllocHeap((GMemoryHeap*)GMemory_pGlobalHeap, (void*)self);  // src: GUESS (low) (factory returned by global manager vcall)
         Struct_140e3e8f0_textContext* textContext = (Struct_140e3e8f0_textContext*)((void* (*)(void*, unsigned long long, unsigned int))(*(const GMemoryHeap_vtbl**)textFactory)->Alloc_A)(textFactory, 0x88, 0);  // src: GUESS (medium) (0x88-byte allocation via factory vcall); class: GUESS (confidence: medium) (read, not recorded)
         result = 0;
         if (textContext != 0) {
@@ -68,8 +60,8 @@ extern "C" StyledTextContextRecord* sub_140e3e8f0(GFxStyledText* self /* src: GU
             textContext->NewParagraphId = 1;
             textContext->textFactory = textFactory;
             textContext->unk38 = 1;
-            GFxValue_ctor_fcc30(&textContext->fontList, (GMemoryHeap*)textFactory);
-            GFxValue_ctor_fcc30(&textContext->unk50, (GMemoryHeap*)textFactory);
+            GFxValue_ctor_fcc30(&textContext->fontList, textFactory);
+            GFxValue_ctor_fcc30(&textContext->unk50, textFactory);
             textContext->unk60 = 0;
             textContext->unk68 = 0;
             textContext->color = 0xff000000u;

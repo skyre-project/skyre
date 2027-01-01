@@ -1,6 +1,7 @@
 // SpectatorPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SpectatorPackage.h
 #include "types/NiNode.h"
+#include "types/NiAVObject.h"
 #include "ref_release.h"
 #include "types/Struct_1407c0990.h"
 #include "types/BGSLoadFormBuffer.h"  // sigunify retype: slot parameter type
@@ -16,43 +17,6 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1407c08a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407c08a0_arr {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407c08a0_arr) == 0x18, "Struct_1407c08a0_arr layout");
-}
-
-namespace {
-// Struct_1407c0a90_newp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407c0a90_newp {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_1407c0a90_newp) == 0xC, "Struct_1407c0a90_newp layout");
-}
-
-namespace {
-// Struct_1407c0a90_oldp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407c0a90_oldp {
-    void* unk00;                        // 00
-    int _refCount;                          // 08  src: GUESS (low) (field of NiRefObject)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407c0a90_oldp) == 0x10, "Struct_1407c0a90_oldp layout");
-}
-
-namespace {
-// Struct_1407c1890_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407c1890_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407c1890_unk20) == 0x10, "Struct_1407c1890_unk20 layout");
-}
 
 namespace {
 // Struct_1407c1f40_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -91,7 +55,7 @@ namespace {
 // Struct_1407c1890_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c1890_refA {
     unsigned char _pad_0[0x20];
-    Struct_1407c1890_unk20* handleRefObject;      // 20  src: GUESS (low)
+    NiAVObject* handleRefObject;      // 20  src: GUESS (low)
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c1890_refA) == 0x30, "Struct_1407c1890_refA layout");
@@ -153,17 +117,17 @@ SpectatorPackage* SpectatorPackage::Construct() {
     ((SpectatorPackage*)((void**)this))->eventCenterX = NiPoint3_ZERO;
     *(float*)&((SpectatorPackage*)((void**)this))->eventCenterY = g_HighProcessData_ctor_float;
     *(float*)&((SpectatorPackage*)((void**)this))->eventCenterZ = g_HighProcessData_ctor_float_2;
-    Struct_1407c08a0_arr* arr = (Struct_1407c08a0_arr*)&this->threatInfoList;  // src: GUESS (medium)
+    clib::BSTArray<void>* arr = &this->threatInfoList;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(arr);
-    BSTArrayBase_ctor(&arr->count);
-    *(unsigned int*)&arr->count = 0;
+    BSTArrayBase_ctor(&arr->size);
+    *&arr->size = 0;
     struct Functor {
         void* vtbl;
         void* owner;
     } f;  // src: GUESS (medium)
     f.vtbl = vtbl_1417e16e8;
     f.owner = arr;
-    BSTArrayBase_InitialReserve(&arr->count, &f, 0x20, 0x40);
+    BSTArrayBase_InitialReserve(&arr->size, &f, 0x20, 0x40);
     this->debugGeometry = 0;
     this->SetPackType(0x18);
     this->lastPathRequestTime = 0;
@@ -178,7 +142,7 @@ SpectatorPackage* SpectatorPackage::Construct() {
 void** SpectatorPackage::Destruct_1407c0990() {
     SKD_FN(1407c0990);
     (*(void**)this) = SpectatorPackage_vftable;
-    Struct_1407c0990* owner = this->debugGeometry;  // src: GUESS (low)
+    Struct_1407c0990* owner = (Struct_1407c0990 *)this->debugGeometry;  // src: GUESS (low)
     if (owner) {
         char* holder = (char*)owner->unk30;  // src: GUESS (low)
         if (holder)
@@ -244,8 +208,8 @@ void SpectatorPackage::Copy(TESForm* apCopy /* name src: FO4_PDB */) {
         *(unsigned*)(d + off + 0x30) = *(unsigned*)(s + off + 0x30);
         *(unsigned char*)(d + off + 0x34) = *(unsigned char*)(s + off + 0x34);
         *(unsigned char*)(d + off + 0x35) = *(unsigned char*)(s + off + 0x35);
-        Struct_1407c0a90_oldp* oldp = (Struct_1407c0a90_oldp*)*(char**)(d + off + 0x38);  // src: GUESS (medium) -- smart pointer currently held
-        Struct_1407c0a90_newp* newp = (Struct_1407c0a90_newp*)*(char**)(s + off + 0x38);  // src: GUESS (medium) -- smart pointer being copied
+        NiRefObject* oldp = (NiRefObject*)*(char**)(d + off + 0x38);  // src: GUESS (medium) -- smart pointer currently held
+        NiRefObject* newp = (NiRefObject*)*(char**)(s + off + 0x38);  // src: GUESS (medium) -- smart pointer being copied
         if ((char*)oldp != (char*)newp) {
             // Ref-counted pointer swap: add-ref the new target before releasing the old one.
             if (newp)
@@ -253,7 +217,7 @@ void SpectatorPackage::Copy(TESForm* apCopy /* name src: FO4_PDB */) {
             *(char**)(d + off + 0x38) = (char*)newp;
             if (oldp) {
                 if (_InterlockedExchangeAdd((volatile long*)&oldp->_refCount, -1) == 1)
-                    ((NiRefObject*)oldp)->DeleteThis();
+                    oldp->DeleteThis();
             }
         }
         off += 0x40;
@@ -394,19 +358,19 @@ long long SpectatorPackage::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (me
 SpectatorPackage* SpectatorPackage::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1407c2a50);
     (*(void**)this) = SpectatorPackage_vftable;
-    Struct_1407c0990* holder = this->debugGeometry;  // src: GUESS (medium)
+    Struct_1407c0990* holder = (Struct_1407c0990 *)this->debugGeometry;  // src: GUESS (medium)
     if (holder) {
         NiNode* holderTarget = (NiNode*)holder->unk30;  // src: GUESS (medium)
         if (holderTarget)
             holderTarget->DetachChild2((NiAVObject*)holder);
-        Struct_1407c0990* holderRef = this->debugGeometry;  // src: GUESS (medium)
+        Struct_1407c0990* holderRef = (Struct_1407c0990 *)this->debugGeometry;  // src: GUESS (medium)
         if (holderRef) {
             this->debugGeometry = 0;
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_1407c1890_unk20*)holderRef)->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((NiAVObject*)holderRef)->_refCount, -1) == 1)
                 ((NiRefObject*)holderRef)->DeleteThis();
         }
     }
-    Struct_1407c0990* ownedRef = this->debugGeometry;  // src: GUESS (medium)
+    Struct_1407c0990* ownedRef = (Struct_1407c0990 *)this->debugGeometry;  // src: GUESS (medium)
     if (ownedRef && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ownedRef)->_refCount, -1) == 1)  // src: GUESS (confidence: medium) (read off the code: member NiRefObject)
         ((NiRefObject*)ownedRef)->DeleteThis();
     // unk110 is the element count of the +0x100 array

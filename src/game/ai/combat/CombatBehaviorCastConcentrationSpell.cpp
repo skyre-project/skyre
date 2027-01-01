@@ -1,6 +1,7 @@
 // CombatBehaviorCastConcentrationSpell: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorCastConcentrationSpell.h
 #include "types/CombatBehaviorCastConcentrationSpell.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
 #include <intrin.h>
 #include "types/CombatBehaviorTreeNode.h"
@@ -11,16 +12,6 @@
 #include "types/BGSLoadGameBuffer.h"
 struct CombatBehaviorTreeNode;
 struct CombatBehaviorTreeNodeObjectBase;
-namespace {
-// Struct_1408b5490_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b5490_unk6A0 {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408b5490_unk6A0) == 0x130, "Struct_1408b5490_unk6A0 layout");
-}
-namespace {
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14324430c;
 extern "C" float DAT_1420a2a70;
@@ -86,7 +77,7 @@ char CombatBehaviorCastConcentrationSpell::Enter() {
             unsigned int off;
         } s;
     } probe;  // src: GUESS (medium) cached pointer pair loaded in one 16-byte read
-    probe.v = _mm_loadu_si128((__m128i*)((Struct_1408b5490_unk6A0*)tlsBase->currentThread)->currentContextPtr);
+    probe.v = _mm_loadu_si128((__m128i*)&((CombatBehaviorThread*)tlsBase->currentThread)->currentContextPtr);
     CombatBehaviorTreeNodeObjectBase* state;  // src: GUESS (low) object resolved from the cached pair
     if (probe.s.p)
         state = (CombatBehaviorTreeNodeObjectBase*)(*(uintptr_t*)probe.s.p + probe.s.off);

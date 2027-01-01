@@ -25,15 +25,6 @@ static_assert(sizeof(Struct_14090f1e0_history_el) == 0x20, "Struct_14090f1e0_his
 }
 
 namespace {
-// Struct_14090f1e0_history: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14090f1e0_history {
-    unsigned char _pad_0[0x8];
-    unsigned char messages[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UIMessageQueue)
-};
-static_assert(sizeof(Struct_14090f1e0_history) == 0x10, "Struct_14090f1e0_history layout");
-}
-
-namespace {
 // Struct_14090f1e0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090f1e0_entry {
     unsigned char _pad_0[0x8];
@@ -123,18 +114,18 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
         }
         ((ConsoleData*)category)->type = 0;
         InterfaceStrings* ctx = g_pInterfaceStrings;  // src: GUESS (medium)
-        Struct_14090f1e0_history* history = (Struct_14090f1e0_history*)g_pUIMessageQueue;  // src: GUESS (medium)
-        unsigned count = ((UIMessageQueue*)history)->poolUsed;  // src: GUESS (medium)
+        UIMessageQueue* history = (UIMessageQueue*)g_pUIMessageQueue;  // src: GUESS (medium)
+        unsigned count = history->poolUsed;  // src: GUESS (medium)
         if (count < 0x40) {
             Struct_14090f1e0_entry* entry = &((Struct_14090f1e0_entry*)history)[((unsigned long long)count + 0x1C)];  // src: GUESS (medium)
             BSFixedString_assign_b11e0((char**)entry, (char**)&ctx->console);
             entry->messageType = 0;
             entry->category = category;
             entry->isPooled = 1;
-            unsigned long long slot = (unsigned long long)((Struct_14090f1e0_history_el*)history)[((unsigned long long)((UIMessageQueue*)history)->poolUsed + 0x1C)].message;  // src: GUESS (low)
+            unsigned long long slot = (unsigned long long)((Struct_14090f1e0_history_el*)history)[((unsigned long long)history->poolUsed + 0x1C)].message;  // src: GUESS (low)
             BSTCommonStaticMessageQueue* pushSink = (BSTCommonStaticMessageQueue*)&history->messages;  // src: GUESS (low) [retyped pushSink -> BSTCommonStaticMessageQueue: GUESS (confidence: medium), read off the code]
             pushSink->Push(&slot);
-            ++((UIMessageQueue*)history)->poolUsed;
+            ++history->poolUsed;
         } else {
             Struct_14090f1e0_entry* entry = (Struct_14090f1e0_entry*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
             if (entry) {

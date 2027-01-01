@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct BSPathingRequest;
 struct hkpClosestRayHitCollector;
 struct BSPathingSearchRayCast;
 
@@ -30,7 +31,7 @@ struct BSPathingSearchRayCast {
     float goalLocationLocationY;              // 3C  // src: FO4_PDB (confidence: high) BSPathingSearchRayCast::GoalLocation.Location.y (y of the goal point inside the second location)
     float goalLocationLocationZ;              // 40  // src: FO4_PDB (confidence: high) BSPathingSearchRayCast::GoalLocation.Location.z (z of the goal point, merged into the bounds after y)
     unsigned char _pad_44[0x24];
-    void* request;                            // 68  // src: FO4_PDB +0x68 (old: unk68)
+    BSPathingRequest* request;                // 68  // src: FO4_PDB +0x68 (old: unk68)  // type src: FO4_PDB
     int32_t type;                             // 70  std::int32_t  // src: FO4_PDB +0x70 (old: unk70)
     clib::NiPoint3 boundsMin;                 // 74  NiPoint3  // src: FO4_PDB +0x74 (old: unk74, unk78, unk7C)
     clib::NiPoint3 boundsMax;                 // 80  NiPoint3  // src: FO4_PDB +0x80 (old: unk80, unk84, unk88)

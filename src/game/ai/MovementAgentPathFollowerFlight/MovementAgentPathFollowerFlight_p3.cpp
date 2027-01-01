@@ -1,6 +1,8 @@
 // MovementAgentPathFollowerFlight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAgentPathFollowerFlight.h
 #include "types/_nested.h"
+#include "types/PathingRequestFlyHover.h"
+#include "types/BSPathingSolution.h"
 #include "types/MovementAgentPathFollowerFlight.h"
 #include "texture_list_scrap_array.h"
 
@@ -21,14 +23,6 @@ static_assert(sizeof(Struct_141228b80_unk90_el) == 0x48, "Struct_141228b80_unk90
 }
 
 namespace {
-// Struct_141228b80_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141228b80_unk40 {
-    unsigned char _pad_0[0xC0];
-    float radius;  // C0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141228b80_unk40) == 0xC4, "Struct_141228b80_unk40 layout");
-}
-namespace {
 // Struct_141228b80_pathPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141228b80_pathPt {
     float x;                        // 00  src: GUESS (medium)
@@ -37,17 +31,6 @@ struct Struct_141228b80_pathPt {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141228b80_pathPt) == 0x10, "Struct_141228b80_pathPt layout");
-}
-namespace {
-// Struct_141228b80_curPath: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141228b80_curPath {
-    unsigned char _pad_0[0x90];
-    Struct_141228b80_unk90_el* nodes;  // 90  src: GUESS (medium)
-    unsigned char _pad_98[0x8];
-    unsigned int pointCount;  // A0  src: GUESS (low)
-    unsigned char _pad_A4[0x4];
-};
-static_assert(sizeof(Struct_141228b80_curPath) == 0xA8, "Struct_141228b80_curPath layout");
 }
 extern "C" void BSTArrayBase_InitialReserve(void* base, void* functor, unsigned newCap, unsigned elemSize);  // 140ce09f0
 extern "C" void CurveSampler_ResampleWithArcLength(void* spline, void* points, unsigned flags);  // 1415743c0
@@ -69,12 +52,12 @@ struct P3 {
 // +0x3c = 0. Written from the retail asm (gaps3, 2026-11-22); retail executed it in a recorded session (coverage).
 void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (medium) */, const float* dir /* src: GUESS (medium) */) {
     SKD_FN(141228b80);
-    Struct_141228b80_curPath* path = (Struct_141228b80_curPath*)this->path;  // src: GUESS (medium)
+    BSPathingSolution* path = (BSPathingSolution*)this->path;  // src: GUESS (medium)
     unsigned cursor = this->curPathNodeIndex;  // src: GUESS (medium)
-    if (cursor >= path->pointCount)
+    if (cursor >= path->currentPathingNodes.size)
         return;
     this->lastPathNodeIndex = cursor;
-    unsigned pointCount = path->pointCount;  // src: GUESS (medium)
+    unsigned pointCount = path->currentPathingNodes.size;  // src: GUESS (medium)
     ScrapArr scrapPoints;  // src: GUESS (medium)
     {
         ScrapFunctor scrapFunctor(&scrapPoints);  // src: GUESS (medium)
@@ -93,7 +76,7 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
     }
     if (!this->curPathNodeIndex)
         this->curPathNodeIndex = 1;  // cursor 0 becomes 1 so the walk starts after the current position
-    float scale2 = ((Struct_141228b80_unk40*)this->request)->radius;  // src: GUESS (low)
+    float scale2 = ((PathingRequestFlyHover*)this->request)->actorAttributes.radius;  // src: GUESS (low)
     scale2 = scale2 + scale2;
     float dirX = dir[0];  // src: GUESS (medium)
     float newZ = scale2 * dir[2] + pos[2];  // src: GUESS (medium)
@@ -112,10 +95,10 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
         unsigned added = 0;  // src: GUESS (medium)
         unsigned pathIdx = this->curPathNodeIndex;  // src: GUESS (medium)
         for (;;) {
-            Struct_141228b80_curPath* curPath = (Struct_141228b80_curPath*)this->path;  // src: GUESS (medium)
-            if (pathIdx >= curPath->pointCount)
+            BSPathingSolution* curPath = (BSPathingSolution*)this->path;  // src: GUESS (medium)
+            if (pathIdx >= curPath->currentPathingNodes.size)
                 break;
-            Struct_141228b80_pathPt* pathPt = (Struct_141228b80_pathPt*)(curPath->nodes)[pathIdx].unk00;  // src: GUESS (medium)
+            Struct_141228b80_pathPt* pathPt = (Struct_141228b80_pathPt*)(((Struct_141228b80_unk90_el *)curPath->currentPathingNodes.data))[pathIdx].unk00;  // src: GUESS (medium)
             {
                 ScrapFunctor scrapFunctor(&scrapPoints);  // src: GUESS (low)
                 slot = BSTArrayBase_AddUninitialized(&scrapPoints.size, &scrapFunctor, scrapPoints.cap, 0xc);  // src: GUESS (low)

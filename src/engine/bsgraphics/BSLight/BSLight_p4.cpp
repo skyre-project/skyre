@@ -2,6 +2,8 @@
 // Layout: types/BSLight.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BSLight.cpp.
 #include "types/BSMultiBoundShape.h"
+#include "types/BSMultiBound.h"
+#include "types/BSMultiBoundNode.h"
 #include "types/NiLight.h"
 #include "skd_ints.h"
 #include "types/BSLight.h"
@@ -16,26 +18,8 @@
 #include "global_names.h"  // global names
 #include "types/ShadowSceneNode.h"
 
-namespace {
-// Struct_1415776b0_unk128: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415776b0_unk128 {
-    unsigned char _pad_0[0x18];
-    void* unk18;  // 18
-};
-static_assert(sizeof(Struct_1415776b0_unk128) == 0x20, "Struct_1415776b0_unk128 layout");
-}
 struct ShadowSceneNode;
 static __forceinline float sq(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
-namespace {
-// Struct_1415776b0_childTarget: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415776b0_childTarget {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of BSMultiBoundNode)
-    unsigned char _pad_F8[0x30];
-    Struct_1415776b0_unk128* multiBound;  // 128  src: GUESS (low) (field of BSMultiBoundNode)
-};
-static_assert(sizeof(Struct_1415776b0_childTarget) == 0x130, "Struct_1415776b0_childTarget layout");
-}
 namespace {
 // Struct_1415776b0_childRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415776b0_childRef {
@@ -49,21 +33,6 @@ struct Struct_1415776b0_childRef {
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1415776b0_childRef) == 0x128, "Struct_1415776b0_childRef layout");
-}
-namespace {
-// Struct_1415776b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415776b0_node {
-    unsigned char _pad_0[0x30];
-    void* parent;  // 30  src: GUESS (low) (field of NiNode)
-    unsigned char _pad_38[0xBC];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiNode)
-    unsigned char _pad_F8[0x20];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1415776b0_node) == 0x128, "Struct_1415776b0_node layout");
 }
 extern "C" void BSLight_AddGeometry(BSLight* self, BSGeometry* o);  // 1415765d0
 extern "C" char DAT_1433d4100[];
@@ -145,7 +114,7 @@ void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSPar
     SKD_FN(1415776b0);
     NiNode* resolved = 0;  // src: GUESS (medium)
     if (pobj != 0) resolved = ((NiObject*)pobj)->AsNode();
-    Struct_1415776b0_node* node = (Struct_1415776b0_node*)resolved;  // src: GUESS (medium)
+    NiNode* node = resolved;  // src: GUESS (medium)
     if ((visitAll == 0 || ((node->flags >> 0x1a) & 1) != 0 || this->objectNode != nullptr ||
          ((node->flags >> 0xb) & 1) != 0) &&
         node != 0) {
@@ -157,7 +126,7 @@ void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSPar
         NiLight* lightData = this->light;  // src: GUESS (low)
         float* scale;  // src: GUESS (low)
         if (g_BSShaderManager_SetRenderMode_int == 0x16 || g_BSShaderManager_SetRenderMode_int == 0x11)
-            scale = (float*)&g_pMainShadowSceneNode->lightingOffset.x;
+            scale = &g_pMainShadowSceneNode->lightingOffset.x;
         else
             scale = (float*)NiPoint3_ZERO;  // src: GUESS (low)
         float posY = lightData->world.translate.y + scale[1];  // src: GUESS (medium)
@@ -171,22 +140,22 @@ void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSPar
         *(unsigned*)&vec4[3] = flagBits;
         u64 childIndex = 0;  // src: GUESS (medium)
         unsigned nextIndex;  // src: GUESS (medium)
-        if (node->childCount != 0) {
+        if (node->children.freeIdx != 0) {
             do {
-                void** child = ((void***)node->children)[childIndex];  // src: GUESS (medium)
+                void** child = ((void***)node->children.data)[childIndex];  // src: GUESS (medium)
                 if (child != 0) {
                     NiNode* childRef = ((NiObject*)child)->AsNode();  // src: GUESS (medium)
                     if (childRef == 0) {
                         BSGeometry* fallback = (BSGeometry*)(((NiObject*)child)->AsGeometry());  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                         if (fallback != 0) BSLight_AddGeometry(this, fallback);
                     } else {
-                        Struct_1415776b0_childTarget* childTarget;  // src: GUESS (low)
+                        BSMultiBoundNode* childTarget;  // src: GUESS (low)
                         void** portalNode;  // src: GUESS (low)
                         if (((((childRef->flags >> 0xb) & 1) != 0 ||
-                              (childTarget = (Struct_1415776b0_childTarget*)childRef->AsMultiBoundNode()) == 0) ||
+                              (childTarget = childRef->AsMultiBoundNode()) == 0) ||
                              (visitAll != 0 && (((childTarget->flags >> 0x1a) & 1) == 0 && this->objectNode == nullptr &&
                                           ((childTarget->flags >> 0xb) & 1) == 0))) ||
-                            ((portalNode = (void**)childTarget->multiBound->unk18,
+                            ((portalNode = (void**)childTarget->multiBound->data,
                               ((int (*)(void*, void*))(*(const BSMultiBoundShape_vtbl**)portalNode)->CheckBound_28)(portalNode, vec4) != 0))) {  // class: GUESS (confidence: medium) (read, not recorded)
                             u64 edgeIndex = 0;  // src: GUESS (low)
                             if ((short)childRef->children.freeIdx != 0) {
@@ -206,7 +175,7 @@ void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSPar
                 }
                 nextIndex = (unsigned)childIndex + 1;
                 childIndex = nextIndex;
-            } while (nextIndex < (unsigned short)node->childCount);
+            } while (nextIndex < node->children.freeIdx);
         }
     }
 }

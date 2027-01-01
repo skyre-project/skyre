@@ -1,6 +1,8 @@
 // CombatAnimation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatAnimation.h
 #include "types/BGSActionData.h"
+#include "types/CombatState.h"
+#include "types/CombatController.h"
 #include <stddef.h>
 #include "types/CombatAnimation.h"
 #include "types/TESForm.h"
@@ -205,30 +207,6 @@ struct Struct_1408b9880_argPtr {
 static_assert(sizeof(Struct_1408b9880_argPtr) == 0x8, "Struct_1408b9880_argPtr layout");
 }
 namespace {
-// Struct_1408b9880_refData2_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408b9880_refData2::unk08; class not known)
-struct Struct_1408b9880_refData2_unk08 {
-    unsigned char _pad_0[0x7];
-    char unk07;  // 07
-};
-static_assert(sizeof(Struct_1408b9880_refData2_unk08) == 0x8, "Struct_1408b9880_refData2_unk08 layout");
-}
-namespace {
-// Struct_1408b9880_refData2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b9880_refData2 {
-    unsigned char _pad_0[0x8];
-    Struct_1408b9880_refData2_unk08* unk08;  // 08
-    unsigned char _pad_10[0x18];
-    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
-    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;                        // D0  src: GUESS (medium)
-    void* cachedTarget;                        // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b9880_refData2) == 0xE0, "Struct_1408b9880_refData2 layout");
-}
-namespace {
 // Struct_1408b9880_scriptCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b9880_scriptCtx {
     unsigned char _pad_0[0x158];
@@ -420,7 +398,7 @@ void CombatAnimation::ExecuteFromScript() {
     Struct_1408b9880_argPtr* argPtr = (Struct_1408b9880_argPtr*)(paramIter.base ? (*paramIter.base + paramIter.offset) : nullptr);  // src: GUESS (medium) current argument
 
     if (argPtr->unk04 == 0) {
-        Struct_1408b9880_refData2* refData1 = (Struct_1408b9880_refData2*)((Struct_1408b9880_unk158*)scriptCtx->behaviorController)->combatController;  // src: GUESS (low) owner ref data
+        CombatController* refData1 = (CombatController*)((Struct_1408b9880_unk158*)scriptCtx->behaviorController)->combatController;  // src: GUESS (low) owner ref data
         HandleOrPtr ref1Src;  // src: GUESS (low) handle-or-pointer for first ref
         if (refData1->cacheCount) {
             ref1Src.ptr = (char*)refData1->cachedAttacker;
@@ -433,10 +411,10 @@ void CombatAnimation::ExecuteFromScript() {
         Actor* actor = (Actor*)ref1Wrap.ptr;  // src: GUESS (medium) first ref object
 
         if (Actor_IsAttackReady(actor)) {
-            Struct_1408b9880_refData2* refData2 = (Struct_1408b9880_refData2*)((Struct_1408b9880_x158*)(((Struct_1408b9880_ctxSlot*)(*ctxSlot))->behaviorController))->combatController;  // src: GUESS (low) owner ref data
-            if (refData2->unk08->unk07) {
+            CombatController* refData2 = (CombatController*)((Struct_1408b9880_x158*)(((Struct_1408b9880_ctxSlot*)(*ctxSlot))->behaviorController))->combatController;  // src: GUESS (low) owner ref data
+            if (refData2->state->isTargetVisible) {
                 if (CombatBehaviorContextMelee_CheckAttackRange(argPtr)) {
-                    Struct_1408b9880_refData2* refData3 = (Struct_1408b9880_refData2*)((Struct_1408b9880_x158*)(((Struct_1408b9880_ctxSlot*)(*ctxSlot))->behaviorController))->combatController;  // src: GUESS (low) owner ref data
+                    CombatController* refData3 = (CombatController*)((Struct_1408b9880_x158*)(((Struct_1408b9880_ctxSlot*)(*ctxSlot))->behaviorController))->combatController;  // src: GUESS (low) owner ref data
                     HandleOrPtr ref2Src;  // src: GUESS (low) handle-or-pointer for second ref
                     if (refData3->cacheCount) {
                         ref2Src.ptr = (char*)refData3->cachedTarget;

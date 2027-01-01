@@ -1,17 +1,9 @@
 #include "types/ImageSpaceManager.h"
+#include "types/BSImagespaceShader.h"
 #include "global_names.h"  // global names
 // name: ToggleUM_Execute  // src: EXE (script command table entry 1420945c0 "ToggleUM": its execute function)
 // sub_14037dd30: toggle UnderwaterMask flag and log its state; returns 1
 
-namespace {
-// Struct_14037dd30_underwaterMask: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14037dd30_underwaterMask {
-    unsigned char _pad_0[0x8];
-    char isEnabled;  // 08  src: GUESS (medium)
-    unsigned char _pad_9[0x7];
-};
-static_assert(sizeof(Struct_14037dd30_underwaterMask) == 0x10, "Struct_14037dd30_underwaterMask layout");
-}
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" ImageSpaceManager* DAT_1433d40a0;  // class: ImageSpaceManager (te: EVID1: alloc 0x220 + ctor 0x1414ed370 stored here; COMMONLIB ImageSpaceManager::GetSingleton, sizeof 0x220)
 extern "C" void* DAT_1431dfb70;
@@ -21,10 +13,10 @@ extern "C" char DAT_141840898[];
 
 // body: MUDCRAB (leaves/GlobalToggleHandler.cpp)
 extern "C" char sub_14037dd30() {
-    Struct_14037dd30_underwaterMask* underwaterMask = (Struct_14037dd30_underwaterMask*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISUnderwaterMask);  // src: GUESS (medium)
-    underwaterMask->isEnabled = (underwaterMask->isEnabled == 0);
+    BSImagespaceShader* underwaterMask = ImageSpaceManager_pInstance->BSImagespaceShaderISUnderwaterMask;  // src: GUESS (medium)
+    (*(char*)&underwaterMask->_refCount) = ((*(char*)&underwaterMask->_refCount) == 0);
     // reload the sub-object pointer; the flag was just written through it
-    underwaterMask = (Struct_14037dd30_underwaterMask*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISUnderwaterMask);
-    ConsoleLog_PrintLine(g_pConsoleLog, str_UnderwaterMaskIsNowS, underwaterMask->isEnabled ? str_ON : str_OFF);
+    underwaterMask = ImageSpaceManager_pInstance->BSImagespaceShaderISUnderwaterMask;
+    ConsoleLog_PrintLine(g_pConsoleLog, str_UnderwaterMaskIsNowS, (*(char*)&underwaterMask->_refCount) ? str_ON : str_OFF);
     return 1;
 }

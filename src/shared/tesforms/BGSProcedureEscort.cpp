@@ -174,19 +174,6 @@ struct StrTmp {
 };
 }
 namespace {
-struct Struct_140465810_v34;
-}
-namespace {
-// Struct_140465810_v32: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140465810_v32 {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xE4];
-    Struct_140465810_v34* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140465810_v32) == 0x100, "Struct_140465810_v32 layout");
-}
-namespace {
 // Struct_140465810_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140465810_unk00 {
     unsigned char _pad_0[0x8];
@@ -212,14 +199,6 @@ struct Struct_140465810_v19 {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140465810_v19) == 0x18, "Struct_140465810_v19 layout");
-}
-namespace {
-// Struct_140465810_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140465810_v34 {
-    unsigned char _pad_0[0x20];
-    void* package;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140465810_v34) == 0x28, "Struct_140465810_v34 layout");
 }
 namespace {
 // Struct_140465810_v38: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -581,7 +560,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
         }
     }
 
-    AIProcess* currentProcess = (AIProcess*)(*(char**)&actor->currentProcess);
+    AIProcess* currentProcess = actor->currentProcess;
     if (!currentProcess)
         return;
 
@@ -740,7 +719,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
         return;
     }
 
-    AIProcess* process = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium)
+    AIProcess* process = actor->currentProcess;  // src: GUESS (medium)
     if (!process) {
         return;
     }
@@ -818,18 +797,18 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
             do {
                 char* v76 = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_8ff80(cursor, &v76);
-                Struct_140465810_v32* object = (Struct_140465810_v32*)v76;
+                Actor* object = (Actor*)v76;
                 if (object) {
                     if (((object->formFlags >> 11) & 1) == 0) {
                         if ((char*)object != TESObjectREFR_pPlayerRefr) {
-                            Struct_140465810_v34* unkF8 = object->currentProcess;
-                            Opaque_140465810_v35* followPackage = (Opaque_140465810_v35*)(unkF8 ? (char*)unkF8->package : nullptr);
+                            AIProcess* unkF8 = object->currentProcess;
+                            Opaque_140465810_v35* followPackage = (Opaque_140465810_v35*)(unkF8 ? (char*)unkF8->currentPackage.package : nullptr);
                             if (!unkF8 || !followPackage || !TESPackage_GetIsCreated((char*)followPackage) || !Actor_IsFollowing_9ff80((long long)object, actor)) {
                                 char* packageSlot = ((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 2u, (*targetCtx)[2]);
                                 BGSPackageDataLocation* packageDataLocation = (BGSPackageDataLocation*)(packageSlot ? (packageSlot - 8) : nullptr);
                                 Struct_140465810_v38* mountInput = (Struct_140465810_v38*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*targets)[2]);
                                 unsigned char flag38 = mountInput ? ((mountInput->flags >> 1) & 1) : 0;
-                                this->CreateFollower((Actor*)object, actor, packageDataLocation, procId, unk10, heightLimit, flag38);
+                                this->CreateFollower(object, actor, packageDataLocation, procId, unk10, heightLimit, flag38);
                                 targetCtx = targets;
                             }
                         }
@@ -849,7 +828,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                         BSTSmartPointer_PathingRequest_assign((char**)&aiData->pathingRequest, pathingRequest);
                         if (pathingRequest) {
                             ReleaseRef8((char*)pathingRequest);
-                            object = (Struct_140465810_v32*)v76;
+                            object = (Actor*)v76;
                         }
                     }
                     ++cursor;
@@ -1019,7 +998,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
 void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
     SKD_FN(1404662f0);
     Actor* actor = (Actor*)(**object);  // src: GUESS (medium)
-    AIProcess* process = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium)
+    AIProcess* process = actor->currentProcess;  // src: GUESS (medium)
     if (!process) {
         return;
     }
@@ -1111,7 +1090,7 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
                                     copy = 1;
                                 }
                             } else {
-                                AIProcess* aiProcess = (AIProcess*)(*(char**)&target->currentProcess);
+                                AIProcess* aiProcess = target->currentProcess;
                                 long long targetPackage = 0;
                                 if (!aiProcess || (targetPackage = (long long)aiProcess->GetPackageThatIsRunning()) == 0 || !TESPackage_GetIsCreated((char*)targetPackage) || !target->IsFollowing(actor)) {
                                     char* locationSlot = ((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 2u, (*object)[2]);
@@ -1172,7 +1151,7 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
                             if (((sourceActor->formFlags >> 11) & 1) != 0 || subObj2->IsRefAt(sourceActor)) {
                                 ++index;
                             } else {
-                                AIProcess* aiProcess = (AIProcess*)(*(char**)&sourceActor->currentProcess);
+                                AIProcess* aiProcess = sourceActor->currentProcess;
                                 long long sourcePackage = 0;
                                 if (!aiProcess || (sourcePackage = (long long)aiProcess->GetPackageThatIsRunning()) == 0 || !TESPackage_GetIsCreated((char*)sourcePackage) || !sourceActor->IsFollowing(actor)) {
                                     char* sourceLocationSlot = ((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 2u, (*object)[2]);

@@ -7,6 +7,7 @@
 #include "skd.h"
 #include "types/_nested.h"
 
+struct BSNavmeshInfo;
 struct Struct_141208400;  // classhdr: method type
 struct Struct_1411b6b80;  // classhdr: method type
 struct FindTriangleForLocationFilterCheckDeltaZ;  // classhdr: method type
@@ -48,7 +49,7 @@ struct BSPathingLocation {
     // members: same offsets as in Fallout 4
     clib::NiPoint3 location;                  // 0  NiPoint3  // src: FO4_PDB (confidence: high) BSPathingLocation::Location (copied first by SetLocation)
     unsigned char _pad_C[0x4];
-    void* navMesh;                            // 10  // src: FO4_PDB (confidence: high) BSPathingLocation::pNavMesh (set by the constructors and SetNavMeshInfo)
+    BSNavmeshInfo* navMesh;                   // 10  // src: FO4_PDB (confidence: high) BSPathingLocation::pNavMesh (set by the constructors and SetNavMeshInfo)  // type src: FO4_PDB
     clib::BSTArray<void>* navMeshes;           // 18  // src: FO4_PDB (confidence: high) BSPathingLocation::pNavMeshes (candidate list walked by ResolveNavMeshInfo)
     BSPathingCell* pathingCell;               // 20  // src: FO4_PDB (confidence: high) BSPathingLocation::spCell (counted reference taken in SetLocationAndCell)
     uint16_t triangle;                        // 28  // src: FO4_PDB (confidence: high) BSPathingLocation::usTriangle (returned by GetNavMeshAndTriangle)

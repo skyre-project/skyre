@@ -1,20 +1,13 @@
 // CombatBehaviorAccessors: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAccessors.h
 #include "types/CombatBehaviorAccessors.h"
+#include "types/CombatBehaviorThread.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include <emmintrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_1408a7e60_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408a7e60_ctx {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408a7e60_ctx) == 0x130, "Struct_1408a7e60_ctx layout");
-}
 namespace {
 // Struct_1408a7e60_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a7e60_threadBlock {
@@ -31,7 +24,7 @@ __int64 CombatBehaviorAccessors::GetCombatInventory() {
     SKD_FN(1408a7e60);
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1408a7e60_threadBlock* threadBlock = (Struct_1408a7e60_threadBlock*)tlsSlots[g_tls_index];  // src: GUESS (low)
-    Struct_1408a7e60_ctx* ctx = (Struct_1408a7e60_ctx*)threadBlock->currentThread;  // src: GUESS (low)
+    CombatBehaviorThread* ctx = (CombatBehaviorThread*)threadBlock->currentThread;  // src: GUESS (low)
     __m128i pair = _mm_loadu_si128((const __m128i*)&ctx->currentContextPtr);  // src: GUESS (low)
     u64* ptr = (u64*)_mm_cvtsi128_si64(pair);  // src: GUESS (low)
     if (ptr) {

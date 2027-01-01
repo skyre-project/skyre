@@ -30,15 +30,6 @@ static_assert(sizeof(Struct_141004350_node_2) == 0x80, "Struct_141004350_node_2 
 }
 
 namespace {
-// Struct_141003e20_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141003e20_clone {
-    unsigned char _pad_0[0x48];
-    float localPosition;  // 48  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141003e20_clone) == 0x4C, "Struct_141003e20_clone layout");
-}
-
-namespace {
 // Struct_141004350_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141004350_node {
     unsigned char _pad_0[0x30];
@@ -109,14 +100,6 @@ static_assert(sizeof(Xf) == 0x34, "NiTransform");
 }
 extern "C" char DAT_14331c4a8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_141003f30_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141003f30_dst {
-    unsigned char _pad_0[0x48];
-    float unk48;  // 48
-};
-static_assert(sizeof(Struct_141003f30_dst) == 0x4C, "Struct_141003f30_dst layout");
-}
 // Opaque_141003f30_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141003f30_cloning;
 // NiStream in sub_141003fe0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
@@ -148,7 +131,7 @@ NiObject* BSLagBoneController::CreateClone(void* cloning__p /* src: GUESS (mediu
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = MC_GB_ANIMATION;
     BSLagBoneController* allocation = (BSLagBoneController*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
-    BSLagBoneController* clone = allocation ? (BSLagBoneController*)allocation->Construct_1410042e0() : nullptr;  // src: GUESS (high)
+    BSLagBoneController* clone = allocation ? allocation->Construct_1410042e0() : nullptr;  // src: GUESS (high)
     *tlsTag = MC_GB_ANIMATION;
     this->CopyMembers(clone, (clib::BSTScatterTable*)cloning);
     clone->linVelocity = this->linVelocity;
@@ -157,7 +140,7 @@ NiObject* BSLagBoneController::CreateClone(void* cloning__p /* src: GUESS (mediu
     clone->localPosition.x = this->localPosition.x;
     clone->localPosition.y = this->localPosition.y;
     clone->localPosition.z = this->localPosition.z;
-    _mm_storeu_ps(&((Struct_141003e20_clone*)clone)->localPosition, _mm_loadu_ps(&this->localRotation.w));
+    _mm_storeu_ps(&clone->localRotation.w, _mm_loadu_ps(&this->localRotation.w));
     *(uint32_t*)&this->lastTime = 0xFF7FFFFF;  // source gets -FLT_MAX in lastTime (+0x28)
     *tlsTag = savedTag;
     return clone;
@@ -438,7 +421,7 @@ void BSLagBoneController::CopyMembers_141003f30(BSLagBoneController* dst /* src:
     dst->localPosition.y = this->localPosition.y;
     dst->localPosition.z = this->localPosition.z;
     // copies the 16-byte block at 0x48 (_pad_48) unchanged
-    _mm_storeu_ps(&((Struct_141003f30_dst*)dst)->unk48, _mm_loadu_ps(&this->localRotation.w));
+    _mm_storeu_ps(&dst->localRotation.w, _mm_loadu_ps(&this->localRotation.w));
     // 0xFF7FFFFF is -FLT_MAX, written to the source's lastTime (0x28) as a bit pattern
     *(uint32_t*)&this->lastTime = 0xFF7FFFFFu;
 }

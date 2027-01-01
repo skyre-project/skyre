@@ -1,6 +1,7 @@
 // CombatBehaviorCircleDistant: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorCircleDistant.h
 #include "types/CombatBehaviorCircleDistant.h"
+#include "types/CombatPath.h"
 #include "types/Struct_140882580.h"
 #include "types/CombatThreadContext.h"
 #include "types/Actor.h"
@@ -16,14 +17,6 @@ struct Struct_140885af0_unk158_b {
     unsigned char _pad_0[0x20];
     char* combatController;  // 20  src: GUESS (medium)
 };
-}
-namespace {
-// Struct_140885af0_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140885af0_targetRef {
-    unsigned char _pad_0[0x54];
-    float posX;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140885af0_targetRef) == 0x58, "Struct_140885af0_targetRef layout");
 }
 namespace {
 // Struct_140885af0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -48,8 +41,6 @@ struct Struct_140885af0_newReq {
     int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885af0_newReq) == 0xC, "Struct_140885af0_newReq layout");
-}
-namespace {
 }
 struct Actor;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -92,14 +83,6 @@ struct HandleGuard {
 };
 
 }
-namespace {
-// Struct_140885e80_ctx_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140885e80_ctx::unk00; class not known)
-struct Struct_140885e80_ctx_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_140885e80_ctx_unk00) == 0x18, "Struct_140885e80_ctx_unk00 layout");
-}
 // Opaque_140885e80_behaviorThread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140885e80_behaviorThread;
 extern "C" void CombatPath_Update(void* s);
@@ -125,7 +108,7 @@ void CombatBehaviorCircleDistant::Enter() {
     Actor* actor;  // src: GUESS (medium)
     unsigned int handle1;  // src: GUESS (medium)
     if (ctx->useActorPointers) {
-        actor = (Actor*)ctx->actor;
+        actor = ctx->actor;
         handle1 = 0;
     } else {
         handle1 = ctx->actorHandle;
@@ -145,10 +128,10 @@ void CombatBehaviorCircleDistant::Enter() {
     guard1.ptr = (char*)actor;
 
     CombatThreadContext* targetCtx = (CombatThreadContext*)((Struct_140885af0_unk158*)tlsBlock->combatThread)->context;  // src: GUESS (medium)
-    Struct_140885af0_targetRef* targetRef;  // src: GUESS (medium)
+    Actor* targetRef;  // src: GUESS (medium)
     unsigned int handle2;  // src: GUESS (medium)
     if (targetCtx->useActorPointers) {
-        targetRef = (Struct_140885af0_targetRef*)targetCtx->target;
+        targetRef = (Actor*)targetCtx->target;
         handle2 = 0;
     } else {
         handle2 = targetCtx->targetHandle;
@@ -162,11 +145,11 @@ void CombatBehaviorCircleDistant::Enter() {
     HandleGuard guard2;  // src: GUESS (medium)
     if (handle2) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handlePair2.handle, &guard2.ref);
-        targetRef = (Struct_140885af0_targetRef*)guard2.ref;
+        targetRef = (Actor*)guard2.ref;
     }
     guard2.ptr = (char*)targetRef;
 
-    float* targetPos = &targetRef->posX;  // src: GUESS (high)
+    float* targetPos = &targetRef->data.location.x;  // src: GUESS (high)
     if (!actor->IsMovementAnimationDriven()) {
         if (actor->IsPointInViewCone(targetPos, kFloat_1p047198)) {
             float deltaZ = actor->data.location.z - targetPos[2];  // src: GUESS (medium)
@@ -204,7 +187,7 @@ void CombatBehaviorCircleDistant::Enter() {
                         if (newReq) {
                             _InterlockedIncrement((volatile long*)&newReq->refCount);
                         }
-                        outReq->path = newReq;
+                        outReq->path = (CombatPath*)newReq;
                         if (oldReq && _InterlockedExchangeAdd((volatile long*)&oldReq->_refCount, -1) == 1) {
                             oldReq->DeleteThis();
                         }
@@ -230,8 +213,8 @@ void CombatBehaviorCircleDistant::Enter() {
 // sub_140885e80: dispatches on *(*a1+0x14) (==5 path / 1..3 path), using TLS slot +0x6a0 for tail calls.
 char CombatBehaviorCircleDistant::Update() {
     SKD_FN(140885e80);
-    CombatPath_Update((Struct_140885e80_ctx_unk00*)this->path);
-    int actionState = ((Struct_140885e80_ctx_unk00*)this->path)->unk14;  // src: GUESS (medium)
+    CombatPath_Update(this->path);
+    int actionState = this->path->state;  // src: GUESS (medium)
     if (actionState == 5) {
         // State 5: hand off to the behavior thread, then ascend.
         Opaque_140885e80_behaviorThread* behaviorThread = (Opaque_140885e80_behaviorThread*)CurrentBehaviorThread();  // src: GUESS (medium)

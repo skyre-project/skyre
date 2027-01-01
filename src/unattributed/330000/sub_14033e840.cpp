@@ -5,15 +5,6 @@
 #include <string.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14033e840_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14033e840_self {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14033e840_self) == 0x1B, "Struct_14033e840_self layout");
-}
-
 struct ScrapArray;
 
 extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 140687400
@@ -39,7 +30,7 @@ extern "C" char sub_14033e840(char* self /* src: GUESS (high) */, void* unusedA2
     *outValue = 0;
     if (self) {
         TESObjectREFR* actor = 0;  // src: GUESS (medium)
-        if ((char)((Struct_14033e840_self*)self)->formType == 0x3e)
+        if ((char)((TESObjectREFR*)self)->formType == 0x3e)
             actor = (TESObjectREFR*)self;
         if (actor) {
             // one BSScrapArray (retail rsp+0x28): {lo, hi(data), c} with the size at +0x18

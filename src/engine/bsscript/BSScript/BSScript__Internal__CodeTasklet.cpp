@@ -1,6 +1,7 @@
 // BSScript__Internal__CodeTasklet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__CodeTasklet.h
 #include "types/BSScript__IFunction.h"
+#include "types/BSScript__StackFrame.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__ErrorLogger.h"
 #include "types/BSScript__Internal__CodeTasklet.h"
@@ -29,15 +30,6 @@ struct Struct_Arr_data_2 {
 }
 
 namespace {
-// Struct_1414d45c0_topFrame: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1414d45c0_topFrame {
-    unsigned char _pad_0[0x10];
-    void* function;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414d45c0_topFrame) == 0x18, "Struct_1414d45c0_topFrame layout");
-}
-
-namespace {
 // Struct_1414d45c0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d45c0_p {
     unsigned char _pad_0[0x14];
@@ -47,30 +39,12 @@ static_assert(sizeof(Struct_1414d45c0_p) == 0x18, "Struct_1414d45c0_p layout");
 }
 
 namespace {
-// Struct_1414d58f0_topFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414d58f0_topFrame {
-    unsigned char _pad_0[0x28];
-    unsigned char selfVariable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414d58f0_topFrame) == 0x30, "Struct_1414d58f0_topFrame layout");
-}
-
-namespace {
 // Struct_1414d5b60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d5b60_p {
     unsigned char _pad_0[0x10];
     unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d5b60_p) == 0x14, "Struct_1414d5b60_p layout");
-}
-
-namespace {
-// Struct_1414d58f0_frameBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414d58f0_frameBase {
-    unsigned char _pad_0[0x28];
-    unsigned int slotKind;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414d58f0_frameBase) == 0x2C, "Struct_1414d58f0_frameBase layout");
 }
 
 namespace {
@@ -1569,7 +1543,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
     if (ok && indexed) {
         if (!dst) {
             char buf[0x400];  // src: GUESS (low)
-            ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)(this->stack, str_VariableIsnTAnArrayAndCannotBeIndexed, 2, buf, 0x400);
+            ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)((void *)this->stack, str_VariableIsnTAnArrayAndCannotBeIndexed, 2, buf, 0x400);
             ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(buf, 2);
             ok = false;
         } else if (!BSScript_Internal_CodeTasklet_GetArrayElement(this, dst, index, &dst) || !dst) {
@@ -1586,7 +1560,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
     }
     if (readOnlySelf) {
         char buf[0x400];  // src: GUESS (low)
-        ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)(this->stack, str_SelfVariableIsReadOnlyCannotAssignAValueToIt, 2, buf, 0x400);
+        ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)((void *)this->stack, str_SelfVariableIsReadOnlyCannotAssignAValueToIt, 2, buf, 0x400);
         BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)this->errorLogger, buf, 2);
         return false;
     }
@@ -1595,7 +1569,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
         if (st->unk00) {
             if (RawType(*src) != 2) {
                 char buf[0x400];  // src: GUESS (low)
-                ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)(this->stack, str_CannotSetAnObjectToANonStringState, 2, buf, 0x400);
+                ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)((void *)this->stack, str_CannotSetAnObjectToANonStringState, 2, buf, 0x400);
                 BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)this->errorLogger, buf, 2);
                 return false;
             }
@@ -1610,7 +1584,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
             if (*op == 6) {
                 unsigned idx = 0;  // src: GUESS (low)
                 BSScript_ByteCode_Argument_GetLocalVarIndex((const unsigned*)op, &idx);
-                RcPtr fn((RcObj*)((Struct_1414d45c0_topFrame*)this->topFrame)->function);  // src: GUESS (low)
+                RcPtr fn((RcObj*)this->topFrame->owningFunction);  // src: GUESS (low)
                 ((BSScript__IFunction*)fn.p)->GetVarNameForStackIndex(idx, &name);  // class: RECORDED (receiver seen in the original game)
             } else if (*op == 7) {
                 int idx = 0;  // src: GUESS (low)
@@ -1630,19 +1604,19 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
             if (!IsObjectLike(dst)) {
                 char msg[0x400], buf[0x400];  // src: GUESS (low)
                 crt_sprintf_s_18990(msg, 0x400, str_AssigningNoneToANonObjectVariableNamedS, name.s);
-                ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)(this->stack, msg, 1, buf, 0x400);
+                ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)((void *)this->stack, msg, 1, buf, 0x400);
                 ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(buf, 1);
             }
         } else if (!allowNone) {
             char msg[0x400], buf[0x400];  // src: GUESS (low)
             crt_sprintf_s_18990(msg, 0x400, str_MismatchedTypesAssigningToVariableNamedS, name.s);
-            ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)(this->stack, msg, 2, buf, 0x400);
+            ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)((void *)this->stack, msg, 2, buf, 0x400);
             ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(buf, 2);
             ok = false;
         } else {
             char msg[0x400], buf[0x400];  // src: GUESS (low)
             crt_sprintf_s_18990(msg, 0x400, str_MismatchedTypesAssigningToVariableNamedS_copy2, name.s);
-            ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)(this->stack, msg, 1, buf, 0x400);
+            ((void (*)(void*, const char*, int, char*, int))BSScript_FormatError_9ab10)((void *)this->stack, msg, 1, buf, 0x400);
             ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(buf, 1);
             toNone = true;
         }
@@ -2017,34 +1991,34 @@ char BSScript__Internal__CodeTasklet::ResolveVariableTarget(int* operand /* src:
             return 1;
         }
         if (index == 1) {
-            if (*(long long*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)(((Struct_1414d58f0_topFrame*)this->topFrame)->selfVariable)) {
+            if (*(long long*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((unsigned char*)&this->topFrame->self)) {
                 *resolved = 0;
                 *isStateSlot = 1;
                 return 1;
             }
             msg = "Static functions cannot set state";
         } else {
-            Struct_1414d58f0_frameBase* frameBase = (Struct_1414d58f0_frameBase*)this->topFrame;  // src: GUESS (medium)
-            unsigned slotKind = frameBase->slotKind;  // src: GUESS (medium)
+            BSScript__StackFrame* frameBase = this->topFrame;  // src: GUESS (medium)
+            unsigned slotKind = frameBase->self.typeTag;  // src: GUESS (medium)
             if (slotKind >= 0x10) {
                 slotKind = 1;
-                if (*(unsigned char*)&frameBase->slotKind & 1) slotKind = 0xB;
+                if (*(unsigned char*)&frameBase->self.typeTag & 1) slotKind = 0xB;
             }
-            if (slotKind == 1 && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&frameBase->slotKind)) {
-                s64* memberArray = (s64*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((char*)&frameBase->slotKind);  // src: GUESS (medium)
+            if (slotKind == 1 && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&frameBase->self.typeTag)) {
+                s64* memberArray = (s64*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((char*)&frameBase->self.typeTag);  // src: GUESS (medium)
                 *resolved = *memberArray + 0x10 * ((index - 2) + 3LL);
                 return 1;
             }
             msg = "Static functions cannot set member variables";
         }
-        ((void (*)(void* owner, const char* msg, int sev, char* buf, unsigned n))BSScript_FormatError_9ab10)(this->stack, msg, 2, logBuf, 0x400);
+        ((void (*)(void* owner, const char* msg, int sev, char* buf, unsigned n))BSScript_FormatError_9ab10)((void *)this->stack, msg, 2, logBuf, 0x400);
         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(logBuf, 2);
     } else if (kind == 1) {
         void* nameSrc = InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
         BSFixedString_ctor_b1040((void**)&name, (void* const*)nameSrc);
         BSScript_ByteCode_Argument_GetVarName((unsigned*)operand, &name);
         crt_sprintf_s_18990(logBuf, 0x400, "Attempting to manipulate variable \"%s\" was not successfully looked up", name);
-        ((void (*)(void* owner, const char* msg, int sev, char* buf, unsigned n))BSScript_FormatError_9ab10)(this->stack, logBuf, 2, formatted, 0x400);
+        ((void (*)(void* owner, const char* msg, int sev, char* buf, unsigned n))BSScript_FormatError_9ab10)((void *)this->stack, logBuf, 2, formatted, 0x400);
         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(formatted, 2);
         BSFixedString_Release((clib::BSFixedString*)&name);
     }
@@ -2073,12 +2047,12 @@ char BSScript__Internal__CodeTasklet::GetArrayElementSlot(unsigned int* arrayVar
     arrRef.p = *BSScript_Variable_AsArrayReference(arrayVar);
     if (arrRef.p) {
         _InterlockedIncrement((volatile long*)arrRef.p);
-        if (index >= 0 && (unsigned)index < *(unsigned*)&((Struct_1414d5b60_p*)arrRef.p)->count) {
+        if (index >= 0 && (unsigned)index < *&((Struct_1414d5b60_p*)arrRef.p)->count) {
             *outElement = arrRef.p + 0x10 * (index + 2);
             result = 1;
             goto LABEL_12;
         }
-        crt_sprintf_s_18990(Buffer, 0x400, "Array index %d is out of range (0-%u)", index, *(unsigned*)&((Struct_1414d5b60_p*)arrRef.p)->count - 1);
+        crt_sprintf_s_18990(Buffer, 0x400, "Array index %d is out of range (0-%u)", index, *&((Struct_1414d5b60_p*)arrRef.p)->count - 1);
         ((void (*)(long long param_1, char* param_2, unsigned param_3, char* param_4, unsigned param_5))BSScript_FormatError_9ab10)(*(long long*)&this->stack, Buffer, 2, formatErr, 0x400);
         errText = formatErr;
     } else {

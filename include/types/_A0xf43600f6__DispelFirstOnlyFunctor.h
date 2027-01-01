@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/MagicItemTraversalFunctor.h"
 
+struct Actor;
 struct _A0xf43600f6__DispelFirstOnlyFunctor;
 
 struct _A0xf43600f6__DispelFirstOnlyFunctor_vtbl {
@@ -28,12 +29,12 @@ struct _A0xf43600f6__DispelFirstOnlyFunctor : public MagicItemTraversalFunctor {
 
     // flat union member was: const _A0xf43600f6__DispelFirstOnlyFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
+    Actor* target;                            // 10  // src: FO4_PDB (confidence: high) (old: unk10)  // type src: FO4_PDB
     void* unk18;                              // 18
 };
 
 static_assert(sizeof(_A0xf43600f6__DispelFirstOnlyFunctor) == 0x20, "_A0xf43600f6__DispelFirstOnlyFunctor layout");
 static_assert(offsetof(_A0xf43600f6__DispelFirstOnlyFunctor, index) == 0x08, "_A0xf43600f6__DispelFirstOnlyFunctor layout");
 static_assert(offsetof(_A0xf43600f6__DispelFirstOnlyFunctor, pad0C) == 0x0C, "_A0xf43600f6__DispelFirstOnlyFunctor layout");
-static_assert(offsetof(_A0xf43600f6__DispelFirstOnlyFunctor, unk10) == 0x10, "_A0xf43600f6__DispelFirstOnlyFunctor layout");
+static_assert(offsetof(_A0xf43600f6__DispelFirstOnlyFunctor, target) == 0x10, "_A0xf43600f6__DispelFirstOnlyFunctor layout");
 static_assert(offsetof(_A0xf43600f6__DispelFirstOnlyFunctor, unk18) == 0x18, "_A0xf43600f6__DispelFirstOnlyFunctor layout");

@@ -1,6 +1,7 @@
 // CombatBehaviorTreeValueNodeT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeValueNodeT.h
 #include "types/Struct_14055d960.h"
+#include "types/CombatBehaviorThread.h"
 #include "stored_function.h"
 #include "types/Actor.h"
 #include "types/CombatBehaviorTreeNode.h"
@@ -9,15 +10,6 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408b7290_module: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b7290_module {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408b7290_module) == 0x130, "Struct_1408b7290_module layout");
-}
 
 namespace {
 // Struct_14087d4f0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -182,14 +174,6 @@ extern "C" void* CombatBehaviorController_GetCurrentCombatGroup();  // 14086ebc0
 extern "C" void* CombatBehaviorController_GetCurrentCombatState(void* self /* src: GUESS (medium) */);  // 14086eb40
 extern "C" void* CombatBehaviorController_GetCurrentCombatInventory();  // 14086eb80
 extern "C" void* CombatBehaviorController_GetCurrentCombatController(void);  // 14086ec00
-namespace {
-// Struct_1408c6170_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c6170_currentThread {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408c6170_currentThread) == 0x130, "Struct_1408c6170_currentThread layout");
-}
 namespace {
 // Struct_1408c6170_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c6170_self {
@@ -441,7 +425,7 @@ long long CombatBehaviorTreeValueNodeT::GetValue_b7290() {
     unsigned int moduleIndex = g_tls_index;  // src: GUESS (medium) TLS slot index global
     char* threadLocal = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
     Struct_14087d550_tlsBlock* tlsBlock = (Struct_14087d550_tlsBlock*)((char**)threadLocal)[(unsigned long long)moduleIndex];  // src: GUESS (medium) per-module TLS block
-    Struct_1408b7290_module* module = (Struct_1408b7290_module*)tlsBlock->currentThread;  // src: GUESS (medium) module record
+    CombatBehaviorThread* module = (CombatBehaviorThread*)tlsBlock->currentThread;  // src: GUESS (medium) module record
     union {
         __m128i v;
         struct {
@@ -622,7 +606,7 @@ unsigned int CombatBehaviorTreeValueNodeT::EvaluateOnCurrentAttacker() {
 // Reconstructs sub_1408c6170: invokes callback at a1+0x30 with TLS buffer pointer at +0x6a0 -> +0x128
 unsigned int CombatBehaviorTreeValueNodeT::GetValue_1408c6170() {
     SKD_FN(1408c6170);
-    BufferSlice slice = *(BufferSlice*)((Struct_1408c6170_currentThread*)tls_currentThread)->currentContextPtr;
+    BufferSlice slice = *(BufferSlice*)&((CombatBehaviorThread*)tls_currentThread)->currentContextPtr;
     typedef bool (*Fn)(const void*);
     Fn* fn = (Fn*)((Struct_1408c6170_self*)this)->memberFunction;
     if (slice.base) {

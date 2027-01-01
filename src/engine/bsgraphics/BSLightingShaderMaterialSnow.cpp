@@ -17,14 +17,6 @@ struct BSShaderMaterial;
 struct MemoryManager;
 struct NiStream;
 
-namespace {
-// Struct_141528000_material: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141528000_material {
-    unsigned char _pad_0[0xA0];
-    unsigned char sparkleParams[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSLightingShaderMaterialSnow)
-};
-static_assert(sizeof(Struct_141528000_material) == 0xA8, "Struct_141528000_material layout");
-}
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(BSLightingShaderMaterialBase* self, const BSShaderMaterial* src);  // 1415237e0
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* data, unsigned int len);  // 140ce2510
 extern "C" void NiColorA_SaveBinary_f32b0(void* field, NiStream* stream);  // 140ef32b0
@@ -53,7 +45,7 @@ void* BSLightingShaderMaterialSnow::Create() {
     material->Construct();  // src: GUESS (low)
     // install the vtable pointer and copy the 16-byte default block at +0xA0
     *(void**)material = BSLightingShaderMaterialSnow_vftable;
-    *(__m128i*)((Struct_141528000_material*)material)->sparkleParams = *(__m128i*)NiColorA_WHITE;
+    *(__m128i*)&((BSLightingShaderMaterialSnow*)material)->sparkleParams = *(__m128i*)NiColorA_WHITE;
     return material;  // src: GUESS (low)
 }
 

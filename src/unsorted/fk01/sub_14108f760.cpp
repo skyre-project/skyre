@@ -7,15 +7,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14108f760_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108f760_a1 {
-    unsigned char _pad_0[0x8];
-    void* constraintData;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14108f760_a1) == 0x10, "Struct_14108f760_a1 layout");
-}
-
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpLimitedHingeConstraintData_ctor(void* self);  // 140b64410
 
@@ -50,7 +41,7 @@ struct HkObj {
 
 extern "C" __int64 sub_14108f760(hkLimitedHingeConstraintCinfo* hingeInfo /* src: GUESS (medium) */) {
     AutoMemContext scope(MC_HAVOK_CONSTRAINT);
-    void** slot = &((Struct_14108f760_a1*)hingeInfo)->constraintData;
+    void** slot = (void **)&hingeInfo->unk08;
     if (!*slot) {
         *slot = new HkObj();
     }

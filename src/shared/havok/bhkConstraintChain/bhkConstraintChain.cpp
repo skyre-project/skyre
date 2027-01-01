@@ -2,6 +2,7 @@
 // Layout: types/bhkConstraintChain.h
 #include "mem_context.h"
 #include "types/hkMemoryRouter.h"
+#include "types/hkpConstraintChainInstanceAction.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkThreadMemory.h"
 #include <stddef.h>
@@ -105,15 +106,6 @@ struct Struct_1410ecf30_block {
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410ecf30_block) == 0x10, "Struct_1410ecf30_block layout");
-}
-
-namespace {
-// Struct_1410ecf30_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410ecf30_subObj {
-    unsigned char _pad_0[0x20];
-    void* actionClass;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410ecf30_subObj) == 0x28, "Struct_1410ecf30_subObj layout");
 }
 
 namespace {
@@ -351,9 +343,9 @@ __int64 bhkConstraintChain::BuildInstanceFromData(char* src /* src: GUESS (low) 
         } while (idx < *countPtr);
     }
 
-    Struct_1410ecf30_subObj* subObj = (Struct_1410ecf30_subObj*)clone->action;  // src: GUESS (medium)
+    hkpConstraintChainInstanceAction* subObj = clone->action;  // src: GUESS (medium)
     if (subObj)
-        subObj->actionClass = hkpConstraintChainInstanceActionClass;
+        subObj->userData = (uint64_t)hkpConstraintChainInstanceActionClass;
 
     this->SetReferencedObject((hkReferencedObject*)clone);
     hkReferencedObject_RemoveReference((RefObj*)clone);

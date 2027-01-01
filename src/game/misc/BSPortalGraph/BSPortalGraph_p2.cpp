@@ -21,16 +21,6 @@ struct Struct_140fda4e0_registry {
 static_assert(sizeof(Struct_140fda4e0_registry) == 0x18, "Struct_140fda4e0_registry layout");
 }
 
-namespace {
-// Struct_140fda4e0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fda4e0_list {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;                 // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140fda4e0_list) == 0x18, "Struct_140fda4e0_list layout");
-}
 extern "C" unsigned long DAT_14332de40;
 extern "C" unsigned long DAT_14332de44;
 extern "C" void BSRecursiveLock_Lock(void* lock, int mode);  // 1401b4d80

@@ -110,14 +110,6 @@ struct Struct_CombatGroup_targetArray_el {
 }
 
 namespace {
-// Struct_14081d020_pE0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14081d020_pE0 {
-    unsigned char _pad_0[0x74];
-    float sightRadius;  // 74  src: GUESS (low) (field of BSPathingLOSGridMap)
-};
-}
-
-namespace {
 // Struct_14081d020_unk120_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14081d020_unk120_el {
     unsigned char _pad_0[0x18];
@@ -158,14 +150,6 @@ namespace {
 struct Struct_140821190_unk08_el {
     unsigned int targetHandle;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0xA4];         // 04
-};
-}
-
-namespace {
-// Struct_140821830_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140821830_a0 {
-    unsigned char _pad_0[0xA0];
-    signed char isFleeing;  // A0  src: GUESS (low)
 };
 }
 
@@ -360,16 +344,6 @@ struct Rec {
 }
 struct Actor;
 struct TESObjectREFR;
-namespace {
-// Struct_140818310_refC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140818310_refC {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x78];
-    int refCount;  // 80  src: GUESS (medium)
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_140818310_refC) == 0x88, "Struct_140818310_refC layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" void sub_140852a80(void* a, void* b, TESObjectREFR* c);
 extern "C" void CombatManager_NotifyCombatGroupRemovedMember(void* a, void* b, Actor* c);  // 140852bb0
@@ -393,14 +367,6 @@ struct Struct_140818570_refr_el {
     unsigned char _pad_8[0xA0];
 };
 static_assert(sizeof(Struct_140818570_refr_el) == 0xA8, "Struct_140818570_refr_el layout");
-}
-namespace {
-// Struct_140818570_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140818570_self {
-    unsigned char _pad_0[0x160];
-    unsigned char lock[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatGroup)
-};
-static_assert(sizeof(Struct_140818570_self) == 0x168, "Struct_140818570_self layout");
 }
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
@@ -538,14 +504,6 @@ struct TargetArr {
 };
 }
 namespace {
-// Struct_140818c50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140818c50_self {
-    unsigned char _pad_0[0x160];
-    unsigned char lock[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatGroup)
-};
-static_assert(sizeof(Struct_140818c50_self) == 0x168, "Struct_140818c50_self layout");
-}
-namespace {
 // Struct_140818c50_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140818c50_entry {
     unsigned int targetHandle;  // 00  src: GUESS (medium)
@@ -562,14 +520,6 @@ struct LockGuard_140818c50 {
         if (lk) BSReadWriteLock_UnlockForRead(lk);
     }
 };
-}
-namespace {
-// Struct_140818d00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140818d00_self {
-    unsigned char _pad_0[0x160];
-    unsigned char lock[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatGroup)
-};
-static_assert(sizeof(Struct_140818d00_self) == 0x168, "Struct_140818d00_self layout");
 }
 namespace {
 // Struct_140818d00_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1221,16 +1171,6 @@ struct RefGuard_14081cbc0 {
 };
 }
 namespace {
-// Struct_14081cd70_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14081cd70_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char refObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char refCount[0xC0];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int boolBits;                 // E8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14081cd70_obj) == 0xEC, "Struct_14081cd70_obj layout");
-}
-namespace {
 // Struct_14081d020_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081d020_ref2 {
     unsigned char _pad_0[0x28];
@@ -1245,14 +1185,6 @@ struct Struct_14081d020_ref3 {
     int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081d020_ref3) == 0x2C, "Struct_14081d020_ref3 layout");
-}
-namespace {
-// Struct_14081d020_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14081d020_v34 {
-    unsigned char _pad_0[0x80];
-    int refCount;  // 80  src: GUESS (low) (field of BSPathingLOSGridMap)
-};
-static_assert(sizeof(Struct_14081d020_v34) == 0x84, "Struct_14081d020_v34 layout");
 }
 namespace {
 // Struct_14081d020_v64: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1461,14 +1393,6 @@ struct Struct_14081e070_cur {
 static_assert(sizeof(Struct_14081e070_cur) == 0x20, "Struct_14081e070_cur layout");
 }
 namespace {
-// Struct_14081e070_hObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14081e070_hObj {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14081e070_hObj) == 0x1B, "Struct_14081e070_hObj layout");
-}
-namespace {
 // Struct_14081e070_lastElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081e070_lastElem {
     unsigned char _pad_0[0x8];
@@ -1494,25 +1418,6 @@ static_assert(sizeof(Struct_14081e070_best) == 0x20, "Struct_14081e070_best layo
 namespace {
 // Struct_14081e070_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatGroup at the same offsets
-struct Struct_14081e070_self {
-    unsigned char _pad_0[0x20];
-    Struct_14081e070_unk20_el* memberArray;  // 20
-    unsigned char _pad_28[0x8];
-    unsigned int memberCount;  // 30  src: GUESS (medium)
-    unsigned char _pad_34[0xCC];
-    float searchCenterX;                       // 100  src: GUESS (medium)
-    float searchCenterY;                       // 104  src: GUESS (medium)
-    float searchCenterZ;                       // 108  src: GUESS (medium)
-    unsigned char _pad_10C[0x4];
-    Struct_14081e070_hObj* searchCenterSpace;      // 110
-    float searchRadius;                       // 118
-    unsigned char _pad_11C[0x4];
-    Struct_14081e070_unk120_el* searchLocations;  // 120
-    unsigned char _pad_128[0x8];
-    unsigned int searchLocationCount;  // 130  src: GUESS (medium)
-    unsigned char _pad_134[0x4];
-};
-static_assert(sizeof(Struct_14081e070_self) == 0x138, "Struct_14081e070_self layout");
 }
 namespace {
 struct IAllocatorFunctor_14081e070 {
@@ -1645,14 +1550,6 @@ struct RefGuard_14081eec0 {
 extern "C" Struct_14081f450* CombatGroup_GetCombatSearchDoor(char* self, TESObjectREFR* ref);  // 14081f240
 // CombatState in sub_14081f4d0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
-// Struct_14081f4d0_proc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14081f4d0_proc {
-    unsigned char _pad_0[0x8];
-    char* state;  // 08  src: GUESS (low) (field of CombatController)
-};
-static_assert(sizeof(Struct_14081f4d0_proc) == 0x10, "Struct_14081f4d0_proc layout");
-}
-namespace {
 // Struct_14081f4d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081f4d0_entry {
     unsigned char _pad_0[0x4];
@@ -1705,22 +1602,6 @@ struct Struct_14081f830_ref {
     char* cell;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14081f830_ref) == 0x168, "Struct_14081f830_ref layout");
-}
-namespace {
-// Struct_14081f830_cell_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14081f830_cell::unk08; class not known)
-struct Struct_14081f830_cell_unk08 {
-    unsigned char _pad_0[0x74];
-    float unk74;  // 74
-};
-static_assert(sizeof(Struct_14081f830_cell_unk08) == 0x78, "Struct_14081f830_cell_unk08 layout");
-}
-namespace {
-// Struct_14081f830_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14081f830_cell {
-    unsigned char _pad_0[0x8];
-    Struct_14081f830_cell_unk08* state;  // 08  src: GUESS (low) (field of CombatController)
-};
-static_assert(sizeof(Struct_14081f830_cell) == 0x10, "Struct_14081f830_cell layout");
 }
 namespace {
 // Struct_14081f830_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1814,48 +1695,6 @@ struct SaveVisitor {  // retail rbp+0x07, 0x10 bytes: {vtable, buffer}
 
 }
 namespace {
-// Struct_1408201b0_self_2: the part of an object this function uses; src: SHAPE (a view, used as CombatGroup by the code it comes from or goes to, field names from there)
-struct Struct_1408201b0_self_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char targetArray[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408201b0_self_2) == 0x10, "Struct_1408201b0_self_2 layout");
-}
-namespace {
-// Struct_1408201b0_arr3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408201b0_arr3 {
-    unsigned char _pad_0[0x8];
-    unsigned char locationCapacity[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char locationCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408201b0_arr3) == 0x18, "Struct_1408201b0_arr3 layout");
-}
-namespace {
-// Struct_1408201b0_arr4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408201b0_arr4 {
-    unsigned char _pad_0[0x8];
-    unsigned char doorCapacity[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char doorCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408201b0_arr4) == 0x18, "Struct_1408201b0_arr4 layout");
-}
-namespace {
-// Struct_1408201b0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408201b0_newObj {
-    unsigned char _pad_0[0x80];
-    unsigned char refCount[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPathingLOSGridMap)
-};
-static_assert(sizeof(Struct_1408201b0_newObj) == 0x88, "Struct_1408201b0_newObj layout");
-}
-namespace {
-// Struct_1408201b0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408201b0_oldObj {
-    unsigned char _pad_0[0x80];
-    unsigned char refCount[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPathingLOSGridMap)
-};
-static_assert(sizeof(Struct_1408201b0_oldObj) == 0x88, "Struct_1408201b0_oldObj layout");
-}
-namespace {
 // Struct_1408201b0_refr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408201b0_refr1 {
     unsigned char _pad_0[0x28];
@@ -1902,21 +1741,6 @@ struct StreamWrap {
     }
 };
 
-}
-namespace {
-// Struct_140820ab0_ref3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140820ab0_ref3 {
-    unsigned char _pad_0[0x160];
-    void* combatController;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140820ab0_ref3) == 0x168, "Struct_140820ab0_ref3 layout");
-}
-namespace {
-// Struct_140820ab0_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140820ab0_refHolder {
-    void* combatGroup;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140820ab0_refHolder) == 0x8, "Struct_140820ab0_refHolder layout");
 }
 namespace {
 // Struct_140820ab0_slotEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1973,32 +1797,6 @@ struct RefHold {
         }
     }
 };
-}
-namespace {
-// Struct_1408217e0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408217e0_obj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
-    unsigned char _pad_14[0xB4];
-    unsigned int actorStateFlags;  // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408217e0_obj) == 0xCC, "Struct_1408217e0_obj layout");
-}
-namespace {
-// Struct_140821830_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140821830_obj {
-    unsigned char _pad_0[0x160];
-    char* combatController;  // 160  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140821830_obj) == 0x168, "Struct_140821830_obj layout");
-}
-namespace {
-// Struct_140821830_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140821830_target {
-    unsigned char _pad_0[0x8];
-    void* combatState;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140821830_target) == 0x10, "Struct_140821830_target layout");
 }
 extern "C" bool CombatState_CheckShouldFlee(char* target /* src: GUESS (medium) */);  // 140856ce0
 // 140856ce0
@@ -2196,7 +1994,7 @@ void CombatGroup::Destruct_140818310() {
         BSTArrayBase_dtor_e0ca0(&self->searchLocations.size);
     }
     BSTArrayHeapAllocator_dtor(&self->searchLocations);
-    Struct_140818310_refC* refC = (Struct_140818310_refC*)self->pathingLOSGridMap;  // src: GUESS (low) (refcounted owner at +0xE0)
+    BSPathingLOSGridMap* refC = self->pathingLOSGridMap;  // src: GUESS (low) (refcounted owner at +0xE0)
     if (refC && _InterlockedExchangeAdd((volatile long*)&refC->refCount, -1) == 1)
         ((PolymorphicObject*)refC)->DeletingDtor(1);
     NiRefObject* refD = self->detectionListener;  // src: GUESS (low) (refcounted owner at +0x38)
@@ -2224,7 +2022,7 @@ void CombatGroup::Destruct_140818310() {
 void CombatGroup::Update() {
     SKD_FN(140818570);
     CombatGroup* self /* src: GUESS (high) */ = this;
-    LockGuard guard((char*)((Struct_140818570_self*)self)->lock);  // src: GUESS (medium) lock held for the whole update
+    LockGuard guard((char*)&self->lock);  // src: GUESS (medium) lock held for the whole update
 
     CombatGroup_UpdateCounts((char*)self);
 
@@ -2320,11 +2118,11 @@ bool CombatGroup::AddTarget(TESObjectREFR* target) {
     if (!target) return false;
     {
         // read-side check: already present or blocked means no insert
-        ReadGuard rg(&((CombatGroup*)(this))->lock);  // src: GUESS (medium)
+        ReadGuard rg(&this->lock);  // src: GUESS (medium)
         if (CombatGroup_IsTarget_18c50(((Struct_140818d90*)this), (Character*)target)) return true;
         if (!CombatGroup_CanAddTarget(((Struct_140818d90*)this), (Actor*)target) || CombatGroup_FindRecordByKey(((Struct_140818d90*)this), (Actor*)target)) return false;
     }
-    WriteGuard wg((volatile unsigned long*)&((CombatGroup*)(this))->lock);  // src: GUESS (medium)
+    WriteGuard wg((volatile unsigned long*)&this->lock);  // src: GUESS (medium)
     CombatTarget t;  // src: GUESS (low) scratch template for the new entry
     float now = fCombatStealthPointMax - kFloat_1_copy10;  // src: GUESS (low) timestamp for the entry
     float x = NiPoint3_ZERO;  // src: GUESS (low) initial point x
@@ -2383,8 +2181,8 @@ bool CombatGroup::AddTarget(TESObjectREFR* target) {
 // for an entry whose first dword equals *sub_140687400(key, &tmp); returns whether one was found.
 bool CombatGroup::IsTarget(Character* key /* src: GUESS (medium) */) {
     SKD_FN(140818c50);
-    CombatGroup* self = (CombatGroup*)this;
-    LockGuard_140818c50 lockGuard(((Struct_140818c50_self*)self)->lock);  // src: GUESS (medium) -- RAII unlock of the lock at +0x160
+    CombatGroup* self = this;
+    LockGuard_140818c50 lockGuard((unsigned char*)&self->lock);  // src: GUESS (medium) -- RAII unlock of the lock at +0x160
     char keyBuf[8];  // src: GUESS (medium) -- scratch buffer passed to the key-lookup helper
     unsigned* entryKey = ((Actor*)key)->GetActorHandle((unsigned*)keyBuf);  // src: GUESS (medium) -- key value to match against
     Struct_140818c50_entry* match = 0;  // src: GUESS (high) -- first matching entry, or null
@@ -2410,8 +2208,8 @@ bool CombatGroup::IsTarget(Character* key /* src: GUESS (medium) */) {
 // records for one whose first dword equals *key.
 bool CombatGroup::IsTarget_140818d00(int* key) {
     SKD_FN(140818d00);
-    CombatGroup* self = (CombatGroup*)this;
-    AutoLock lock(((Struct_140818d00_self*)self)->lock);
+    CombatGroup* self = this;
+    AutoLock lock((unsigned char*)&self->lock);
     Struct_140818d00_record* record = 0;  // src: GUESS (medium) matching record, null if none
     if (self->targetArray.size != 0) {
         unsigned int index = 0;  // src: GUESS (high) loop index over record array
@@ -2508,14 +2306,14 @@ void CombatGroup::RemoveAllMembers() {
 // sub_140819800  name: CombatGroup::IncrementAttackerCount  // src: LE_MAP (?IncrementAttackerCount@CombatGroup@@QAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 unsigned long long CombatGroup::IncrementAttackerCount(Actor* obj /* src: GUESS (low) */) {
     SKD_FN(140819800);
-    CombatGroup* self /* src: GUESS (medium) */ = (CombatGroup*)this;
+    CombatGroup* self /* src: GUESS (medium) */ = this;
     unsigned long long result;
     unsigned count;  // src: GUESS (medium)
     unsigned index;  // src: GUESS (medium)
     int key;  // src: GUESS (low)
     Struct_140819800_entry* entry;  // src: GUESS (medium)
     int keyOut;  // src: GUESS (low)
-    result = (unsigned long long)((Actor*)obj)->GetActorHandle((unsigned*)&keyOut);
+    result = (unsigned long long)obj->GetActorHandle((unsigned*)&keyOut);
     count = self->targetArray.size;
     index = 0;
     if (count) {
@@ -2539,7 +2337,7 @@ unsigned long long CombatGroup::IncrementAttackerCount(Actor* obj /* src: GUESS 
 // sub_1408198e0: merges combat group members, targets, threat data, and search data from another combat group
 bool CombatGroup::SplitGroup(Struct_140818d90* srcGroup /* src: GUESS (medium) */) {
     SKD_FN(1408198e0);
-    CombatGroup* dstGroup /* src: GUESS (medium) */ = (CombatGroup*)this;
+    CombatGroup* dstGroup /* src: GUESS (medium) */ = this;
     Struct_140818d90* const self_ = (Struct_140818d90*)dstGroup;
     BSTArray<ElemA8>* srcArr08 = (BSTArray<ElemA8>*)&srcGroup->targets;  // src: GUESS (medium)
     BSTArray<ElemA8>* dstArr08 = (BSTArray<ElemA8>*)&(*(int64_t*)&dstGroup->targetArray.data);  // src: GUESS (medium)
@@ -2690,13 +2488,13 @@ int CombatGroup::UpdateDetection(Actor* member /* src: GUESS (high) */, Actor* t
     CombatGroup* combatGroup /* src: GUESS (high) */ = this;
     Group* const group = (Group*)combatGroup;
     unsigned targetHandle, memberHandle;
-    Enemy* const enemy = Find(group, *((Actor*)target)->GetActorHandle(&targetHandle));
+    Enemy* const enemy = Find(group, *target->GetActorHandle(&targetHandle));
     if (!enemy || !((bool (*)(Struct_140818d90* a1, Actor* member))CombatGroup_FindRecordByKey)((Struct_140818d90*)group, member)) return 0;
     Location place;
     target->GetWorldLocation(&place);
     const bool wasDetected = enemy->lastDetectedTime != kNever;
     const int newLevel = detected->level;
-    ((Actor*)member)->GetActorHandle(&memberHandle);
+    member->GetActorHandle(&memberHandle);
     SetLevel(group, enemy, memberHandle, newLevel);
 
     const bool isKnown = enemy->detectionLevel > 0;
@@ -2735,7 +2533,7 @@ bool CombatGroup::GetTargetDetectionData(Actor* keyObj /* src: GUESS (medium) */
     Struct_14081a690_outFlags* outFlags /* src: GUESS (medium) */ = (Struct_14081a690_outFlags*)outFlags__p;
     unsigned id_out;  // src: GUESS (medium)
     // TESObjectREFR::GetHandle resolves the key object's form id
-    unsigned* id_ptr = ((Actor*)keyObj)->GetActorHandle(&id_out);
+    unsigned* id_ptr = keyObj->GetActorHandle(&id_out);
     unsigned count = table->targetArray.size;  // src: GUESS (medium)
     int val = 0;  // src: GUESS (medium)
     Struct_14081a690_elem* found = nullptr;  // src: GUESS (high)
@@ -2775,7 +2573,7 @@ bool CombatGroup::GetTargetDetectionData(Actor* keyObj /* src: GUESS (medium) */
 // sub_14081a790  name: CombatGroup::GetTargetLost  // src: LE_MAP (?GetTargetLost@CombatGroup@@QAE_NPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 bool CombatGroup::GetTargetLost(TESObjectREFR* obj) {
     SKD_FN(14081a790);
-    CombatGroup* self = (CombatGroup*)this;
+    CombatGroup* self = this;
     uint32_t out;  // src: GUESS (low)
     // Key is the handle of obj; entries are compared by their first dword.
     uint32_t* key = ((Actor*)obj)->GetActorHandle(&out);  // src: GUESS (medium)
@@ -2849,7 +2647,7 @@ char CombatGroup::GetTargetLastNoticedLocation(Actor* key /* src: GUESS (medium)
     CombatGroupRecord* table /* src: GUESS (medium) */ = (CombatGroupRecord*)this;
     Struct_14081aa10_out* out /* src: GUESS (medium) */ = (Struct_14081aa10_out*)out__p;
     unsigned keyStorage;  // src: GUESS (low)
-    unsigned* keyId = ((Actor*)key)->GetActorHandle(&keyStorage);  // src: GUESS (medium)
+    unsigned* keyId = key->GetActorHandle(&keyStorage);  // src: GUESS (medium)
     unsigned entryCount = table->count;  // src: GUESS (medium)
     size_t index = 0;  // src: GUESS (medium)
     Struct_14081aa10_entry* entry;  // src: GUESS (medium)
@@ -3039,7 +2837,7 @@ void* CombatGroup::IsInCombatWithGuard() {
     unsigned count = self->targetArray.size;  // src: GUESS (medium) entry count
     unsigned index = 0;  // src: GUESS (medium) loop counter
     unsigned handle;  // src: GUESS (medium) packed handle value
-    Struct_14081cd70_obj* obj;  // src: GUESS (medium) resolved object
+    Actor* obj;  // src: GUESS (medium) resolved object
     if (!count)
         return 0;
     for (long long offset = 0;; offset += 0xA8) {  // src: GUESS (medium) byte offset into table
@@ -3052,8 +2850,8 @@ void* CombatGroup::IsInCombatWithGuard() {
         }
         if (obj) {
             // release the handle's refcount block
-            char* refBlock = (char*)&obj->refObject;  // src: GUESS (medium) refcount block
-            int refs = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (medium) refcount after release
+            char* refBlock = (char*)&static_cast<BSHandleRefObject&>(*obj);  // src: GUESS (medium) refcount block
+            int refs = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1;  // src: GUESS (medium) refcount after release
             if ((refs & 0x3FF) == 0)
                 ((NiRefObject*)refBlock)->DeleteThis();
         }
@@ -3061,8 +2859,8 @@ void* CombatGroup::IsInCombatWithGuard() {
             return 0;
     }
     // release the refcount block of the matched object before returning it
-    char* refBlock2 = (char*)&obj->refObject;  // src: GUESS (medium) refcount block
-    int refs2 = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (medium) refcount after release
+    char* refBlock2 = (char*)&static_cast<BSHandleRefObject&>(*obj);  // src: GUESS (medium) refcount block
+    int refs2 = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1;  // src: GUESS (medium) refcount after release
     if ((refs2 & 0x3FF) == 0)
         ((NiRefObject*)refBlock2)->DeleteThis();
     return obj;  // src: GUESS (low)
@@ -3180,7 +2978,7 @@ void CombatGroup::UpdateSearch() {
 
     float now = AITimer_fTimer;
     if ((now - group->searchUpdateTimer.startTime) > group->searchUpdateTimer.targetTime) {
-        void** pE0 = (&group->pathingLOSGridMap);
+        void** pE0 = ((void **)&group->pathingLOSGridMap);
         BSPathingLOSGridMap* losGrid = (BSPathingLOSGridMap*)*pE0;
         if (losGrid && losGrid->percentSeen > kFloat_0p99) {
             sub_141200530(losGrid);
@@ -3232,7 +3030,7 @@ void CombatGroup::UpdateSearch() {
                                 BSTSmartPointer_assign_229b0((long long*)pE0, (long long)obj);
                             }
                             BSPathingLOSGridMap_Initialize((char*)*pE0, &pathLocation, group->searchRadius);
-                            ((Struct_14081d020_pE0*)(*pE0))->sightRadius = fCombatSearchSightRadius;
+                            ((BSPathingLOSGridMap*)(*pE0))->sightRadius = fCombatSearchSightRadius;
                         }
                         BSPathingLocation_dtor_b6ab0(&pathLocation);
                     }
@@ -3244,7 +3042,7 @@ void CombatGroup::UpdateSearch() {
                 }
             }
         } else {
-            Struct_14081d020_v34* staleGrid = (Struct_14081d020_v34*)*pE0;
+            BSPathingLOSGridMap* staleGrid = (BSPathingLOSGridMap*)*pE0;
             if (staleGrid) {
                 *pE0 = nullptr;
                 if (_InterlockedExchangeAdd((volatile long*)&staleGrid->refCount, -1) == 1) {
@@ -3401,17 +3199,17 @@ void CombatGroup::UpdateSearchLocations() {
 // sub_14081e070: computes weighted target cluster position and bounding radius using a BSScrapArray
 void CombatGroup::ComputeSearchArea() {
     SKD_FN(14081e070);
-    Struct_14081e070_self* self /* src: GUESS (medium) */ = (Struct_14081e070_self*)this;
-    if (self->searchLocationCount == 0 && self->searchCenterSpace != nullptr)
+    CombatGroup* self /* src: GUESS (medium) */ = this;
+    if (self->searchLocations.size == 0 && self->searchCenterSpace != nullptr)
         return;
 
     ScrapArrayGuard guard;  // src: GUESS (medium) scratch array of weighted entries, 0x20 bytes each
     unsigned zero_i = 0;  // src: GUESS (low) reset value for the lo index
 
-    if (self->searchLocationCount != 0) {
+    if (self->searchLocations.size != 0) {
         unsigned i = 0;  // src: GUESS (high) loop index over entries at self+0x120
         do {
-            Struct_14081e070_base* base = (Struct_14081e070_base*)(self->searchLocations)[i].unk00;  // src: GUESS (medium) current entry
+            Struct_14081e070_base* base = (Struct_14081e070_base*)(((Struct_14081e070_unk120_el *)self->searchLocations.data))[i].unk00;  // src: GUESS (medium) current entry
             float x = base->positionX;
             float y = base->positionY;
             float z = base->positionZ;
@@ -3432,13 +3230,13 @@ void CombatGroup::ComputeSearchArea() {
                 dst->space = h;
             }
             ++i;
-        } while (i < self->searchLocationCount);
+        } while (i < self->searchLocations.size);
 
         zero_i = 0;
         if (self->searchCenterSpace != nullptr) {
-            float x = self->searchCenterX;
-            float y = self->searchCenterY;
-            float z = self->searchCenterZ;
+            float x = self->searchCenter.x;
+            float y = self->searchCenter.y;
+            float z = self->searchCenter.z;
             uint64_t h = (uint64_t)self->searchCenterSpace;  // src: GUESS (medium) handle
 
             IAllocatorFunctor_14081e070 func;
@@ -3460,9 +3258,9 @@ void CombatGroup::ComputeSearchArea() {
     if (count == 0) {
         float maxDistSq = fCombatSearchRadiusMemberDistance * fCombatSearchRadiusMemberDistance;  // src: GUESS (medium) squared search range
         unsigned i = 0;  // src: GUESS (high) loop index over handles at self+0x20
-        if (self->memberCount > 0) {
+        if (self->memberArray.size > 0) {
             do {
-                unsigned memberHandle = self->memberArray[i].unk00;
+                unsigned memberHandle = ((Struct_14081e070_unk20_el *)self->memberArray.data)[i].unk00;
                 Actor* obj1 = nullptr;  // src: GUESS (medium) resolved object
                 ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&memberHandle, (char**)&obj1);
                 Actor* memberRef = obj1;
@@ -3518,7 +3316,7 @@ void CombatGroup::ComputeSearchArea() {
                     }
                 }
                 ++i;
-            } while (i < self->memberCount);
+            } while (i < self->memberArray.size);
             count = guard.arr.size;
         } else {
             return;
@@ -3569,10 +3367,10 @@ void CombatGroup::ComputeSearchArea() {
     if (count != 0) {
         char* data = guard.arr.data;  // src: GUESS (medium) entry array
         Struct_14081e070_best* best = (Struct_14081e070_best*)&((Struct_14081e070_data_el*)data)[(count - 1)];  // src: GUESS (medium) top-ranked entry
-        float* outPos = &self->searchCenterX;  // src: GUESS (medium) output position
-        *(unsigned int*)&self->searchCenterX = best->searchCenterX;
-        self->searchCenterY = best->positionY;
-        self->searchCenterZ = best->positionZ;
+        float* outPos = &self->searchCenter.x;  // src: GUESS (medium) output position
+        *(unsigned int*)&self->searchCenter.x = best->searchCenterX;
+        self->searchCenter.y = best->positionY;
+        self->searchCenter.z = best->positionZ;
         uint64_t bestHandle = best->bestHandle;  // src: GUESS (medium) handle of best entry
         *(uint64_t*)&self->searchCenterSpace = bestHandle;
 
@@ -3583,7 +3381,7 @@ void CombatGroup::ComputeSearchArea() {
 
         Struct_14081e070_cur* cur = (Struct_14081e070_cur*)(data + 0xc);  // src: GUESS (medium) cursor into entries
         u64 rem = count;  // src: GUESS (medium) remaining entries
-        float curZ = self->searchCenterZ;  // src: GUESS (low) z of current entry
+        float curZ = self->searchCenter.z;  // src: GUESS (low) z of current entry
         do {
             if (*(uint64_t*)cur->space == bestHandle) {
                 curZ = outPos[2];
@@ -3598,13 +3396,13 @@ void CombatGroup::ComputeSearchArea() {
                 sumZ += wz;
                 sumW += w;
             } else {
-                curZ = self->searchCenterZ;
+                curZ = self->searchCenter.z;
             }
             ++cur;
             --rem;
         } while (rem != 0);
 
-        float curY = self->searchCenterY;  // src: GUESS (low) y of current entry
+        float curY = self->searchCenter.y;  // src: GUESS (low) y of current entry
         float one = kFloat_1_copy10;  // src: GUESS (low) constant 1.0
         float invW = one / sumW;  // src: GUESS (medium) inverse total weight
         sumX *= invW;
@@ -3629,7 +3427,7 @@ void CombatGroup::ComputeSearchArea() {
         float rad = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(maxDistSq))) + fCombatSearchRadiusBufferDistance;  // src: GUESS (medium) bounding radius
         self->searchRadius = rad;
 
-        Struct_14081e070_hObj* hObj = self->searchCenterSpace;  // src: GUESS (medium) object for the best handle
+        TESForm* hObj = (TESForm *)self->searchCenterSpace;  // src: GUESS (medium) object for the best handle
         float minRad, maxRad;  // src: GUESS (medium) radius clamp range
         if (hObj && hObj->formType == 0x3c) {
             minRad = fCombatSearchInteriorRadiusMin;
@@ -3737,7 +3535,7 @@ void CombatGroup::ClearSearch() {
     SKD_FN(14081e910);
     CombatGroup* self /* src: GUESS (medium) */ = this;
     // drop the owned refcounted object; destroy it when the count hits zero
-    BSPathingLOSGridMap* refCounted = (BSPathingLOSGridMap*)self->pathingLOSGridMap;  // src: GUESS (medium) [retyped refCounted -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]
+    BSPathingLOSGridMap* refCounted = self->pathingLOSGridMap;  // src: GUESS (medium) [retyped refCounted -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]
     if (refCounted) {
         self->pathingLOSGridMap = 0;
         long prevRefCount = _InterlockedExchangeAdd(&refCounted->refCount, -1);  // src: GUESS (high)
@@ -3789,7 +3587,7 @@ CombatSearchLocation* CombatGroup::FindSearchLocation(Actor* other /* src: GUESS
     CombatController* combatArea = other->combatController;  // src: GUESS (medium) (passed as obj to IsPositionInCombatArea)
     CombatSearchLocation* best = 0;  // src: GUESS (medium)
     float bestScore = (float)(unsigned int)minScore;  // src: GUESS (medium)
-    unsigned* lock = &((CombatGroup*)self)->lock;  // src: GUESS (high)
+    unsigned* lock = &self->lock;  // src: GUESS (high)
     UnlockGuard g;
     g.p = lock;
     BSReadWriteLock_LockForRead(lock);
@@ -3940,11 +3738,11 @@ void CombatGroup::UpdateCombatStrength() {
                         entry->playerStrength = playerStrength;
                         entry->combatStrength = ((Actor*)(*(char**)&g_pPlayer))->CalculateCombatStrength(playerStrength);
                     } else {
-                        Struct_14081f4d0_proc* proc = (Struct_14081f4d0_proc*)actor->combatController;
+                        CombatController* proc = actor->combatController;
                         if (proc) {
                             unsigned char res = CombatController_IsFleeing((char*)proc);
-                            entry->playerStrength = ((CombatState*)proc->state)->continuousDamageTaken;
-                            entry->combatStrength = ((CombatState*)proc->state)->confidenceModifier;
+                            entry->playerStrength = proc->state->continuousDamageTaken;
+                            entry->combatStrength = proc->state->confidenceModifier;
                             if (res) {
                                 skipAdd = true;
                             }
@@ -3994,9 +3792,9 @@ void CombatGroup::UpdateCombatStrength() {
                     } else if (actor->IsFleeing()) {
                         doCheck = false;
                     } else {
-                        Struct_14081f4d0_proc* proc = (Struct_14081f4d0_proc*)actor->combatController;
+                        CombatController* proc = actor->combatController;
                         if (proc) {
-                            val = ((CombatState*)proc->state)->confidenceModifier;
+                            val = proc->state->confidenceModifier;
                         } else {
                             val = actor->CalculateCombatStrength(defArg);
                         }
@@ -4026,7 +3824,7 @@ void CombatGroup::UpdateCombatStrength() {
 // return sub_1406e9840(member), else false.
 unsigned char CombatGroup::GetCombatGroupIsAggressor() {
     SKD_FN(14081f790);
-    CombatGroup* self = (CombatGroup*)this;
+    CombatGroup* self = this;
     unsigned char result = 0;  // src: GUESS (high) return value, false by default
     unsigned int handle = *(unsigned int*)self->memberArray.data;  // src: GUESS (high) handle read from self+0x20
     RefPtr_14081f790 ref;  // src: GUESS (medium) holds the resolved ref
@@ -4052,11 +3850,11 @@ float CombatGroup::GetMemberCombatStrength(Actor* target /* src: GUESS (medium) 
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(entry, &ref);
             if (ref) {
                 RefRel refGuard = {(char*)ref};  // src: GUESS (medium)
-                Struct_14081f830_cell* cell = (Struct_14081f830_cell*)ref->cell;  // src: GUESS (low)
+                CombatController* cell = (CombatController*)ref->cell;  // src: GUESS (low)
                 float weight;  // src: GUESS (medium)
                 if (((char*)target) == (char*)ref) {
                     if (cell) {
-                        weight = cell->state->unk74;
+                        weight = cell->state->confidenceModifier;
                         goto have;
                     }
                 } else if (cell && ((unsigned int (*)(void* a))CombatController_IsFleeing)(cell)) {
@@ -4223,7 +4021,7 @@ void CombatGroup::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
         size_t offset = 0;
         size_t rem = count1;
         do {
-            char* elem = *reinterpret_cast<char**>((char*)((Struct_1408201b0_self_2*)self)->targetArray) + offset;
+            char* elem = *reinterpret_cast<char**>((char*)&self->targetArray) + offset;
             stream->LoadFormID_140442b40(reinterpret_cast<unsigned int*>(elem));
             stream->LoadDataEndian(elem + 0x4, 4);
             stream->LoadDataEndian(elem + 0x8, 4);
@@ -4348,11 +4146,11 @@ after_arr2_resize:
         stream->LoadDataEndian(&self->searchRadius, 4);
 
         unsigned int count3 = stream->ReadVarCount();
-        Struct_1408201b0_arr3* arr3 = (Struct_1408201b0_arr3*)&self->searchLocations;
+        clib::BSTArray<void>* arr3 = &self->searchLocations;
         if (count3 != 0) {
-            unsigned int curSize = *(unsigned int*)&arr3->locationCount;
+            unsigned int curSize = *(unsigned int*)&arr3->size;
             if (count3 != curSize) {
-                unsigned int cap = *(unsigned int*)&arr3->locationCapacity;
+                unsigned int cap = *(unsigned int*)&arr3->capacity;
                 if (count3 > cap) {
                     bool ok;
                     if (cap == 0) {
@@ -4363,7 +4161,7 @@ after_arr2_resize:
                     if (!ok) {
                         goto after_arr3_resize;
                     }
-                    unsigned int oldSize = *(unsigned int*)&arr3->locationCount;
+                    unsigned int oldSize = *(unsigned int*)&arr3->size;
                     unsigned int diff = count3 - oldSize;
                     char* p = *reinterpret_cast<char**>(arr3) + (static_cast<size_t>(oldSize) << 5);
                     if (diff != 0) {
@@ -4396,7 +4194,7 @@ after_arr2_resize:
                 }
             }
         }
-        *(unsigned int*)&arr3->locationCount = count3;
+        *(unsigned int*)&arr3->size = count3;
 
     after_arr3_resize:
         if (count3 != 0) {
@@ -4413,11 +4211,11 @@ after_arr2_resize:
         }
 
         unsigned int count4 = stream->ReadVarCount();
-        Struct_1408201b0_arr4* arr4 = (Struct_1408201b0_arr4*)&self->searchTeleportDoors;
+        clib::BSTArray<void>* arr4 = &self->searchTeleportDoors;
         if (count4 != 0) {
-            unsigned int curSize = *(unsigned int*)&arr4->doorCount;
+            unsigned int curSize = *(unsigned int*)&arr4->size;
             if (count4 != curSize) {
-                unsigned int cap = *(unsigned int*)&arr4->doorCapacity;
+                unsigned int cap = *(unsigned int*)&arr4->capacity;
                 if (count4 > cap) {
                     bool ok;
                     if (cap == 0) {
@@ -4428,7 +4226,7 @@ after_arr2_resize:
                     if (!ok) {
                         goto after_arr4_resize;
                     }
-                    unsigned int oldSize = *(unsigned int*)&arr4->doorCount;
+                    unsigned int oldSize = *(unsigned int*)&arr4->size;
                     unsigned int diff = count4 - oldSize;
                     char* p = *reinterpret_cast<char**>(arr4) + oldSize * 0xcULL;
                     if (diff != 0) {
@@ -4457,7 +4255,7 @@ after_arr2_resize:
                 }
             }
         }
-        *(unsigned int*)&arr4->doorCount = count4;
+        *(unsigned int*)&arr4->size = count4;
 
     after_arr4_resize:
         if (count4 != 0) {
@@ -4500,8 +4298,8 @@ after_arr2_resize:
         char hasSub = 0;
         stream->LoadDataEndian(&hasSub, 1);
         if (hasSub != 0) {
-            Struct_1408201b0_newObj* newObj = (Struct_1408201b0_newObj*)(new AllocatedObj());
-            Struct_1408201b0_oldObj* oldObj = (Struct_1408201b0_oldObj*)*(char**)&self->pathingLOSGridMap;
+            BSPathingLOSGridMap* newObj = (BSPathingLOSGridMap*)(new AllocatedObj());
+            BSPathingLOSGridMap* oldObj = self->pathingLOSGridMap;
             if ((char*)newObj != (char*)oldObj) {
                 if (newObj) {
                     _InterlockedIncrement(reinterpret_cast<volatile long*>(&newObj->refCount));
@@ -4588,8 +4386,8 @@ void CombatGroup::FinishLoadGame() {
             TESObjectREFR* ref3 = refOut3;  // src: GUESS (medium) [retyped ref3 -> TESObjectREFR: GUESS (confidence: medium), read off the code]
             thirdGuard.p = (char*)ref3;
             if (ref3 && (char*)ref3 != (*(char**)&g_pPlayer)) {
-                Struct_140820ab0_refHolder* refHolder = (Struct_140820ab0_refHolder*)*(char***)&((Struct_140820ab0_ref3*)ref3)->combatController;  // src: GUESS (medium)
-                if (!refHolder || refHolder->combatGroup != self) {
+                CombatController* refHolder = ((Actor*)ref3)->combatController;  // src: GUESS (medium)
+                if (!refHolder || (void *)refHolder->combatGroup != self) {
                     uint32_t formId;  // src: GUESS (medium)
                     uint32_t formIdVal;  // src: GUESS (medium)
                     if ((ref3->_refCount & 0x3FF) == 0) {
@@ -4714,10 +4512,10 @@ void CombatGroup::FinishLoadGame_140821260(Actor* ctx /* src: GUESS (low) */) {
 bool CombatGroup::IsTargetValid(void* obj__p) {
     SKD_FN(1408217e0);
     CombatGroup* ctx /* src: GUESS (low) */ = this;
-    Struct_1408217e0_obj* obj /* src: GUESS (medium) */ = (Struct_1408217e0_obj*)obj__p;
+    Actor* obj /* src: GUESS (medium) */ = (Actor*)obj__p;
     if (!obj) return false;
     // flags at +0xC8: reject when the masked field equals the excluded pattern
-    if ((obj->actorStateFlags & 0x1e00000) == 0x600000) return false;
+    if ((obj->actorState1.lifeState & 0x1e00000) == 0x600000) return false;
     // flags at +0x10: reject when any blocked bit is set
     if (obj->formFlags & 0x820) return false;
     // virtual slot 0x4C8 (no header available) returns a flag; the result is inverted
@@ -4738,17 +4536,17 @@ int CombatGroup::UpdateCounts() {
         unsigned long long off = 0;
         do {
             unsigned handle = *(unsigned*)(off + (char*)self->memberArray.data);  // src: GUESS (medium) record handle
-            Struct_140821830_obj* obj = 0;  // src: GUESS (medium) resolved object
+            Actor* obj = 0;  // src: GUESS (medium) resolved object
             unsigned char result = ((bool (*)(void* handle /* src: GUESS (high) */, void* out /* src: GUESS (high) */))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &obj);  // src: GUESS (medium) lookup status
             ret = (ret & 0xFFFFFF00u) | result;
             if (obj) {
                 RelGuard g{(char*)obj};  // src: GUESS (medium) releases obj's refcount on scope exit
-                Struct_140821830_target* target = (Struct_140821830_target*)obj->combatController;  // src: GUESS (medium) linked target
+                CombatController* target = obj->combatController;  // src: GUESS (medium) linked target
                 if (target) {
-                    char* inner = (char*)target->combatState;  // src: GUESS (medium) target's inner object
-                    if (!((Struct_140821830_a0*)inner)->isFleeing)
+                    char* inner = (char*)target->state;  // src: GUESS (medium) target's inner object
+                    if (!((CombatState*)inner)->unkA0)
                         ++self->initializedMemberCount;
-                    if (((unsigned int (*)(void* target /* src: GUESS (medium) */))CombatController_IsFleeing)(target) && CombatState_CheckShouldFlee((char*)target->combatState))
+                    if (((unsigned int (*)(void* target /* src: GUESS (medium) */))CombatController_IsFleeing)(target) && CombatState_CheckShouldFlee((char*)target->state))
                         ++self->fleeingMemberCount;
                     else
                         ++self->nonFleeingMemberCount;

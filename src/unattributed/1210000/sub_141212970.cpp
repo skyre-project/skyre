@@ -2,6 +2,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/Struct_141212860.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -40,15 +41,6 @@ struct Struct_141212970_lastChild {
 static_assert(sizeof(Struct_141212970_lastChild) == 0x2C8, "Struct_141212970_lastChild layout");
 }
 
-namespace {
-// Struct_141212970_ownerLockObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141212970_ownerLockObj {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141212970_ownerLockObj) == 0x8, "Struct_141212970_ownerLockObj layout");
-}
-
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void sub_1412486f0();
@@ -62,7 +54,7 @@ extern "C" unsigned int DAT_1420d4320;
 extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_NM_SYSTEM);  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (medium)
-    Struct_141212970_ownerLockObj* ownerLock = 0;  // src: GUESS (medium)
+    clib::BSSpinLock* ownerLock = 0;  // src: GUESS (medium)
     unsigned int result = (unsigned int)(size_t)BSAutoLock_BSSpinLock_ctor((void**)&ownerLock, (volatile unsigned long*)&self->unk04);  // src: GUESS (medium)
     if (self->pendingOperationCount != 0) {
         do {
@@ -103,7 +95,7 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
             }
         } while (self->pendingOperationCount != 0);
     }
-    Struct_141212970_ownerLockObj* ownerLockObj = ownerLock;  // src: GUESS (medium)
+    clib::BSSpinLock* ownerLockObj = ownerLock;  // src: GUESS (medium)
     if (ownerLock) {
         _mm_lfence();
         result = GetCurrentThreadId();

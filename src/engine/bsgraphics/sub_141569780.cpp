@@ -1,14 +1,8 @@
 // name: CompactPointerArrayRemoveInactive  // src: GUESS (confidence: low) (walks a pointer array at +0x10 count, erases entries whose pointee +0x48 is zero, shifts the tail do)
 // Compacts the pointer array at a1 (count at +0x10), erasing entries whose +0x48 field is zero; returns end pointer or 0.
 #include "types/BSShaderLightData.h"
+#include "types/BSLight.h"
 
-namespace {
-// Struct_141569780_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141569780_cur {
-    unsigned char _pad_0[0x48];
-    long long light;  // 48  src: GUESS (low) (field of BSLight)
-};
-}
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" __int64 sub_141569780(BSShaderLightData* array /* src: GUESS (medium) */) {
@@ -24,7 +18,7 @@ extern "C" __int64 sub_141569780(BSShaderLightData* array /* src: GUESS (medium)
         if (cur == end)
             break;
         flag = (unsigned int)flagOr & 0xFFFFFFFEu;
-        if (*(__int64*)cur && ((Struct_141569780_cur*)(*(__int64*)cur))->light) {
+        if (*(__int64*)cur && ((BSLight*)(*(__int64*)cur))->light) {
             count = array->flags;
             cur += 8;
         } else {

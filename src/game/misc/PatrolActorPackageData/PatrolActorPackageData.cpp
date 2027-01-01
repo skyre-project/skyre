@@ -61,15 +61,6 @@ static_assert(sizeof(Struct_1407bc2c0_managed) == 0x2C, "Struct_1407bc2c0_manage
 }
 
 namespace {
-// Struct_1407bce20_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407bce20_entryRef {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1407bce20_entryRef) == 0x78, "Struct_1407bce20_entryRef layout");
-}
-
-namespace {
 // Struct_1407bc2c0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407bc2c0_entry {
     unsigned char _pad_0[0x20];
@@ -611,9 +602,9 @@ bool PatrolActorPackageData::SetCurrentReference(int index /* src: GUESS (medium
             char* entry = nullptr;  // src: GUESS (medium)
             RefGuard entryGuard{nullptr};  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer(&arr[clamped], &entry);
-            Struct_1407bce20_entryRef* entryRef = (Struct_1407bce20_entryRef*)entry;  // src: GUESS (medium)
+            TESObjectREFR* entryRef = (TESObjectREFR*)entry;  // src: GUESS (medium)
             entryGuard.p = (char*)entryRef;
-            if (entryRef && (&entryRef->extraList) != nullptr) {
+            if (entryRef && ((unsigned char(*)[8])&entryRef->extraList) != nullptr) {
                 Actor* targetKey = (Actor*)target;  // src: GUESS (low)
                 if (ExtraDataList_GetPatrolRefCanBeUsedBy((ExtraDataList*)&entryRef->extraList, targetKey)) {
                     PatrolActorPackageData_ClearReservedPatrolRef(this);

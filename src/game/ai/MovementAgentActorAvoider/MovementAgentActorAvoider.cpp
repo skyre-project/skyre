@@ -56,14 +56,6 @@ struct Struct_14121df60_owner {
 }
 
 namespace {
-// Struct_14121e100_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14121e100_a0 {
-    unsigned char _pad_0[0xF8];
-    void* defaultParameters;  // F8  src: GUESS (low) (field of BSPathingRequest)
-};
-}
-
-namespace {
 // Struct_14121e550_vftable_IMovementPathMan_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121e550_vftable_IMovementPathMan_el {
     unsigned char avoidActor[0x40];  // 00  src: GUESS (low)
@@ -94,15 +86,6 @@ struct Struct_14121dd60_movementState {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14121dd60_movementState) == 0x18, "Struct_14121dd60_movementState layout");
-}
-
-namespace {
-// Struct_14121d9a0_subobject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14121d9a0_subobject {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14121d9a0_subobject) == 0x18, "Struct_14121d9a0_subobject layout");
 }
 
 namespace {
@@ -154,9 +137,6 @@ struct Opaque_14121dd60_unusedArg;
 
 // Opaque_14121e670_scrap__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14121e670_scrap__p;
-
-// Opaque_14121df60_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14121df60_owner;
 
 namespace {
 // Struct_14121df60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -345,10 +325,6 @@ extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
 extern "C" void IPipelineStageInterface_dtor(void** a);  // 141215fc0
 extern "C" void MovementAgent_dtor_200c0(void** a);  // 1412200c0
 
-namespace {
-
-}
-
 // sub_14121d9a0  name: MovementAgentActorAvoider::MovementAgentActorAvoider  // src: FO4_PDB (order: between 14121d950 and 14121dba0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 127, here 152)
 // ctor: MovementAgentActorAvoider::MovementAgentActorAvoider  // src: GUESS (confidence: high) (base ctor, vtable stores, member ctors, returns this)
 // MovementAgentActorAvoider ctor: base ctor, vtable stores, member ctors, field init; returns this.
@@ -362,9 +338,9 @@ MovementAgentActorAvoider* MovementAgentActorAvoider::Construct() {
     this->myID = 0;
     this->registerInterface = nullptr;
     this->request = nullptr;
-    Struct_14121d9a0_subobject* subobject = (Struct_14121d9a0_subobject*)&this->avoidActorsA;  // src: GUESS (low) (sub-object at 0x48, built by two member ctors)
+    clib::BSTArray<void>* subobject = &this->avoidActorsA;  // src: GUESS (low) (sub-object at 0x48, built by two member ctors)
     BSTArrayHeapAllocator_ctor((char*)subobject);
-    BSTArrayBase_ctor((char*)&subobject->arraySize);
+    BSTArrayBase_ctor((char*)&subobject->size);
     // 0x60 and 0x64 fall in an untyped gap of the layout; raw stores kept
     this->priorityPriority = -1;
     *(unsigned long long*)&this->priorityTieBreaker = 0;
@@ -511,7 +487,7 @@ void MovementAgentActorAvoider::PathManagerUpdate(float* scale /* src: GUESS (lo
     if (bUseActorAvoidance_Pathfinding) {
         const WholeObject<MovementAgentActorAvoider, 0x20> self(this);  // called through the IMovementPathManagerAgent part at 20
         if ((int)self->state == 0) {
-            Opaque_14121df60_owner* owner = (Opaque_14121df60_owner*)self->request;  // src: GUESS (medium)
+            PathingRequest* owner = self->request;  // src: GUESS (medium)
             if (!owner || (((Struct_14121df60_owner*)(BSPathingRequest_GetMovementActorAvoidanceParametersAddress((char*)owner)))->flags & 3) != 1) {
                 // UpdateAvoidanceTargets
                 MovementAgentActorAvoider_UpdateAvoidActors((char*)self, *scale);
@@ -625,7 +601,7 @@ void MovementAgentActorAvoider::AddRestrictionsForRepath(void** requestPointer /
 
     QueryPair avoidance = {0xFFFFFFFF, 0};
     RefHolder parameters;
-    parameters.p = ((Struct_14121e100_a0*)(*requestPointer))->defaultParameters;  // BSPathingRequest::defaultParameters; src: COMMONLIB
+    parameters.p = ((BSPathingRequest*)(*requestPointer))->defaultParameters;  // BSPathingRequest::defaultParameters; src: COMMONLIB
     if (parameters.p) _InterlockedIncrement((volatile long*)((Struct_14121e100_parameters_p*)parameters.p)->refCount);
     const float maxSpeed = parameters.p ? ((IMovementParameters*)parameters.p)->GetMaxSpeed() : 1.0f;
     const float speed = ((IMovementState*)owner)->DoGetMovementRadius();

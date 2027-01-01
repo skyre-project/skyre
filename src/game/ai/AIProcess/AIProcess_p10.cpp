@@ -260,16 +260,6 @@ static_assert(sizeof(Struct_1402e63f0_childOwner) == 0x128, "Struct_1402e63f0_ch
 extern "C" void IAnimationGraphManagerHolder_SetGraphVariableNiPoint3();  // 1405535c0
 extern "C" void IMovementState_GetDirectionVector(void* a, void* b, int c);  // 1411d5f80
 namespace {
-// Struct_140725400_lVar4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140725400_lVar4 {
-    unsigned char _pad_0[0xD4];
-    unsigned int furniturePointX;                 // D4  src: GUESS (low)
-    unsigned int furniturePointY;                 // D8  src: GUESS (low)
-    unsigned int furniturePointZ;                 // DC  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140725400_lVar4) == 0xE0, "Struct_140725400_lVar4 layout");
-}
-namespace {
 // Struct_140725400_lv1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140725400_lv1 {
     unsigned char _pad_0[0x80];
@@ -418,10 +408,10 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
     if (TESObjectREFR_IsFurniture_ffa60(local_res20) != 0) {
         this->middleHigh->currentFurnitureMarkerID = 0;
         *(long long*)&this->middleHigh->furnitureIdle = 0;
-        Struct_140725400_lVar4* furnitureBase = (Struct_140725400_lVar4*)*(long long*)&this->middleHigh;
-        furnitureBase->furniturePointX = NiPoint3_ZERO;
-        furnitureBase->furniturePointY = g_HighProcessData_ctor_float;
-        furnitureBase->furniturePointZ = g_HighProcessData_ctor_float_2;
+        MiddleHighProcessData* furnitureBase = this->middleHigh;
+        (*(unsigned int*)&furnitureBase->furniturePathPoint.x) = NiPoint3_ZERO;
+        (*(unsigned int*)&furnitureBase->furniturePathPoint.y) = g_HighProcessData_ctor_float;
+        (*(unsigned int*)&furnitureBase->furniturePathPoint.z) = g_HighProcessData_ctor_float_2;
         this->middleHigh->currentFurnitureSubgraphID = 0;
         handled = 1;
         goto rel;

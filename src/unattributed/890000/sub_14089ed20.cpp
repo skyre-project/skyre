@@ -1,19 +1,11 @@
 // name: CombatBehaviorContextFlee::Enter  // src: COMMUNITY (CrashLogger; the code agrees: sets combat flee flag, forces combat area and equipment update)
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/CombatController.h"
+#include "types/CombatState.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct CombatController;
-
-namespace {
-// Struct_14089ed20_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089ed20_state {
-    unsigned char _pad_0[0x4];
-    unsigned char needsUpdate;  // 04  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14089ed20_state) == 0x5, "Struct_14089ed20_state layout");
-}
 
 namespace {
 struct Struct_14089ed20_owner;
@@ -58,7 +50,7 @@ extern "C" void sub_14089ed20() {
     Struct_14089ed20_subsystem* subsystem = owner->subsystem;  // src: GUESS (low) subsystem owned by owner
     CombatController* holder = (CombatController*)subsystem->controller;  // src: GUESS (low) holder whose inner object gets flagged
     // Set the flag byte on the holder's inner object before notifying.
-    ((Struct_14089ed20_state*)holder->state)->needsUpdate = 1;
+    holder->state->unk04 = 1;
     // sub_140562db0 is Actor::UpdateDetectionEntries (comment only).
     CombatController_ForceUpdateCombatArea(holder);
     // sub_140825180 is CombatTargetList::Clear (comment only).

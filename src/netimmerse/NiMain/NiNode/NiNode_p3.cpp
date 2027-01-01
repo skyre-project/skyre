@@ -12,15 +12,6 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_140ee2030_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ee2030_p {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_140ee2030_p) == 0x10, "Struct_140ee2030_p layout");
-}
-
-namespace {
 // Struct_140ee14a0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee14a0_c {
     void* unk00;                        // 00

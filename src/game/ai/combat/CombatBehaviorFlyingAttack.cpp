@@ -1,6 +1,8 @@
 // CombatBehaviorFlyingAttack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFlyingAttack.h
 #include "types/CombatBehaviorFlyingAttack.h"
+#include "types/CombatPath.h"
+#include "types/CombatController.h"
 #include "types/Struct_140898650.h"
 #include "types/Actor.h"
 #include "types/CombatBehaviorContext.h"
@@ -160,28 +162,6 @@ struct Struct_1408ac9f0_mgr {
 static_assert(sizeof(Struct_1408ac9f0_mgr) == 0x160, "Struct_1408ac9f0_mgr layout");
 }
 namespace {
-// Struct_1408ac9f0_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac9f0_sub {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
-    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x98];
-    int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    char* cachedAttacker;                        // D0  src: GUESS (medium)
-    char* cachedTarget;                        // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ac9f0_sub) == 0xE0, "Struct_1408ac9f0_sub layout");
-}
-namespace {
-// Struct_1408ac9f0_p1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac9f0_p1_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ac9f0_p1_2) == 0x10, "Struct_1408ac9f0_p1_2 layout");
-}
-namespace {
 // Struct_1408ac9f0_raw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac9f0_raw {
     unsigned char _pad_0[0xC8];
@@ -317,7 +297,7 @@ void CombatBehaviorFlyingAttack::Enter() {
                 _InterlockedIncrement(&pathObj->rc);
                 secondActor = (Actor*)secondGuard.v;
             }
-            ctrl->path = pathObj;
+            ctrl->path = (CombatPath*)pathObj;
             if (old0) {
                 if (_InterlockedExchangeAdd(&old0->rc, -1) == 1) {
                     ((NiRefObject*)old0)->DeleteThis();
@@ -381,10 +361,10 @@ void CombatBehaviorFlyingAttack::Update() {
         } else if ((unsigned)(state - 1) <= 2) {
             if (AITimer_fTimer - self->checkTargetTimerStartTime > (*(float*)&self->checkTargetTimerTargetTime)) {
                 Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_currentThread;
-                Struct_1408ac9f0_sub* sub = (Struct_1408ac9f0_sub*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
+                CombatController* sub = (CombatController*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
                 RefKey key;
                 if (sub->cacheCount) {
-                    key.ptr = sub->cachedTarget;
+                    key.ptr = (char *)sub->cachedTarget;
                     key.handle = 0;
                 } else {
                     key.handle = sub->targetHandle;
@@ -411,17 +391,17 @@ void CombatBehaviorFlyingAttack::Update() {
         } else if (pathState) {
             (*(Struct_1408ac9f0_p1**)&self->path) = nullptr;
             if (pathState) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ac9f0_p1_2*)pathState)->refCount, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&((CombatPath*)pathState)->_refCount, -1) == 1) {
                     ((NiRefObject*)pathState)->DeleteThis();
                 }
             }
         }
     } else {
         Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_currentThread;
-        Struct_1408ac9f0_sub* sub = (Struct_1408ac9f0_sub*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
+        CombatController* sub = (CombatController*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
         RefKey key;
         if (sub->cacheCount) {
-            key.ptr = sub->cachedAttacker;
+            key.ptr = (char *)sub->cachedAttacker;
             key.handle = 0;
         } else {
             key.handle = sub->attackerHandle;

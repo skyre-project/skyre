@@ -11,21 +11,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14109ae50_body: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14109ae50_body {
-    unsigned char _pad_0[0x170];
-    unsigned char rotationColumnX[0x10];         // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char rotationColumnY[0x10];         // 180  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char rotationColumnZ[0x10];         // 190  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char position[0x8];          // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14109ae50_body) == 0x1A8, "Struct_14109ae50_body layout");
-}
-
-namespace {
-}
-
-namespace {
 // Struct_14109ae50_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109ae50_info {
     unsigned char _pad_0[0x10];
@@ -102,10 +87,10 @@ void bhkCharRigidBodyController::GetPositionImpl(void* outPos__p, bool applyCent
             rb = (char*)this->charRigidBodyCharRigidObject;
             if (rb)
                 body = (hkpEntity*)hkpCharacterRigidBody_getRigidBody(rb);
-            outPosArr[0] = *(__m128*)((Struct_14109ae50_body*)body)->rotationColumnX;
-            outPosArr[1] = *(__m128*)((Struct_14109ae50_body*)body)->rotationColumnY;
-            outPosArr[2] = *(__m128*)((Struct_14109ae50_body*)body)->rotationColumnZ;
-            outPosArr[3] = *(__m128*)((Struct_14109ae50_body*)body)->position;
+            outPosArr[0] = *(__m128*)&body->motion.motionState;
+            outPosArr[1] = *(__m128*)&body->motion.motionState.transform.rotation.col1;
+            outPosArr[2] = *(__m128*)&body->motion.motionState.transform.rotation.col2;
+            outPosArr[3] = *(__m128*)&body->motion.motionState.transform.translation;
         }
         if (applyCenterOffset)
             hkVector4_setRotatedDir(&shift, outPosArr, this->direction);

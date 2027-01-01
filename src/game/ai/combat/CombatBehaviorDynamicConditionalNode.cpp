@@ -61,40 +61,11 @@ struct Struct_140870ce0_ctx2 {
 };
 static_assert(sizeof(Struct_140870ce0_ctx2) == 0x158, "Struct_140870ce0_ctx2 layout");
 }
-namespace {
-// Struct_140870ce0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140870ce0_target {
-    unsigned char _pad_0[0x138];
-    void* currentNode;  // 138  src: GUESS (low) (field of CombatBehaviorThread)
-    unsigned char _pad_140[0x8];
-    unsigned int status;  // 148  src: GUESS (low) (field of CombatBehaviorThread)
-    unsigned char _pad_14C[0x4];
-};
-static_assert(sizeof(Struct_140870ce0_target) == 0x150, "Struct_140870ce0_target layout");
-}
 extern "C" unsigned int _tls_index;
 extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
-namespace {
-// Struct_140870dd0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140870dd0_currentThread {
-    unsigned char _pad_0[0x150];
-    unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_140870dd0_currentThread) == 0x154, "Struct_140870dd0_currentThread layout");
-}
 // CombatBehaviorThread in sub_140870dd0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
-}
-namespace {
-// Struct_140870e80_subsystem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140870e80_subsystem {
-    unsigned char _pad_0[0x138];
-    void* currentNode;  // 138  src: GUESS (low) (field of CombatBehaviorThread)
-    unsigned char _pad_140[0x18];
-    long long controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_140870e80_subsystem) == 0x160, "Struct_140870e80_subsystem layout");
 }
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
 MADE_BY_WITH(CombatBehaviorThread, 0x198, 140872ae0, (void* controller, void* parent), "PEAX0");
@@ -163,9 +134,9 @@ void* CombatBehaviorDynamicConditionalNode::Enter() {
 void CombatBehaviorDynamicConditionalNode::Update() {
     SKD_FN(140870ce0);
     CombatBehaviorDynamicConditionalNode* node /* src: GUESS (low) */ = this;
-    Struct_140870ce0_target* target = (Struct_140870ce0_target*)node->childThread;  // src: GUESS (low) (object pointed to by node)
+    CombatBehaviorThread* target = node->childThread;  // src: GUESS (low) (object pointed to by node)
     if (target->currentNode == nullptr) {
-        unsigned int state = target->status - 1;  // src: GUESS (low) (state code, 0 or 1 is active)
+        unsigned int state = (unsigned int)target->status - 1;  // src: GUESS (low) (state code, 0 or 1 is active)
         Struct_140870ce0_tls* tls = (Struct_140870ce0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local storage block)
         char* ctx = tls->currentThread;  // src: GUESS (medium) (thread context from TLS +0x6a0)
         if (state <= 1) {
@@ -198,12 +169,12 @@ void CombatBehaviorDynamicConditionalNode::Update() {
 void CombatBehaviorDynamicConditionalNode::Abort() {
     SKD_FN(140870dd0);
     CombatBehaviorDynamicConditionalNode* node = this;
-    CombatBehaviorThread* unk00 = (CombatBehaviorThread*)node->childThread;
+    CombatBehaviorThread* unk00 = node->childThread;
     if (unk00->currentNode == nullptr) {
         CombatBehaviorThread_Ascend(tls_currentThread);
     } else {
         CombatBehaviorThread_Abort(unk00);
-        ((Struct_140870dd0_currentThread*)tls_currentThread)->flags |= 1u;
+        (*(unsigned int*)&((CombatBehaviorThread*)tls_currentThread)->flags) |= 1u;
     }
 }
 
@@ -212,9 +183,9 @@ void CombatBehaviorDynamicConditionalNode::Abort() {
 void CombatBehaviorDynamicConditionalNode::LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */) {
     SKD_FN(140870e80);
     AITimer_LoadGame(&this->updateTimer.startTime, ctx);
-    Struct_140870e80_subsystem* subsystem = (Struct_140870e80_subsystem*)tls_currentThread;  // src: GUESS (medium)
+    CombatBehaviorThread* subsystem = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
     void* thread = new made::CombatBehaviorThread((void*)subsystem->controller, subsystem);
-    this->childThread = thread;
+    this->childThread = (CombatBehaviorThread*)thread;
     CombatBehaviorThread_SetCurrentNode((char*)thread, (char*)subsystem->currentNode);
     CombatBehaviorThread::Load(ctx, (CombatBehaviorThread*)this->childThread);
 }

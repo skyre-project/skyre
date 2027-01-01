@@ -59,23 +59,6 @@ struct Struct_vertexNormal_base_h {
 }
 
 namespace {
-// Struct_1402a9170_loadedData_h: the fields this code uses; src: SHAPE (2 accesses, used as LandTextureLayerData by the code it comes from or goes to, field names from there)
-struct Struct_1402a9170_loadedData_h {
-    unsigned char _pad_0[0x4890];
-    unsigned char quadDefaultTextures[0x20];        // 4890
-    unsigned char layerTextures[0x8];         // 48B0  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1402a9170_d40_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402a9170_d40_h {
-    unsigned char _pad_0[0x4890];
-    unsigned char baseTextures[0x8];  // 4890  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_Sec_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_Sec_this {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -226,37 +209,6 @@ static_assert(sizeof(Struct_1402a9170_entry) == 0x8, "Struct_1402a9170_entry lay
 }
 
 namespace {
-// Struct_1402a9170_d40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a9170_d40 {
-    unsigned char _pad_0[0x4888];
-    unsigned int minHeight;               // 4888  src: GUESS (medium)
-    unsigned int maxHeight;               // 488C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a9170_d40) == 0x4890, "Struct_1402a9170_d40 layout");
-}
-
-namespace {
-// Struct_1402a9170_p40: the part of an object this function uses; src: SHAPE (a view, used as LandTextureLayerData by the code it comes from or goes to, field names from there)
-struct Struct_1402a9170_p40 {
-    unsigned char _pad_0[0x4888];
-    float minHeight;                      // 4888
-    float maxHeight;                      // 488C
-    unsigned char _pad_4890[0x130];
-    float baseHeight;  // 49C0
-};
-static_assert(sizeof(Struct_1402a9170_p40) == 0x49C4, "Struct_1402a9170_p40 layout");
-}
-
-namespace {
-// Struct_1402a9170_cur40_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a9170_cur40_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char heights[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a9170_cur40_2) == 0x28, "Struct_1402a9170_cur40_2 layout");
-}
-
-namespace {
 struct Struct_1402ad340_entryObject;
 }
 namespace {
@@ -285,16 +237,6 @@ struct Struct_1402b04b0_data {
     float heights;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b04b0_data) == 0x24, "Struct_1402b04b0_data layout");
-}
-
-namespace {
-// Struct_1402b0850_ld: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402b0850_ld {
-    unsigned char _pad_0[0x4888];
-    float minHeight;                      // 4888  src: GUESS (medium)
-    float maxHeight;                      // 488C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402b0850_ld) == 0x4890, "Struct_1402b0850_ld layout");
 }
 
 namespace {
@@ -343,15 +285,6 @@ struct Struct_1402b2c60_vtbl {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402b2c60_vtbl) == 0x10, "Struct_1402b2c60_vtbl layout");
-}
-
-namespace {
-// Struct_1402b3380_shaderProp: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402b3380_shaderProp {
-    unsigned char _pad_0[0x108];
-    unsigned int landBlendFade;  // 108  src: GUESS (low) (field of BSLightingShaderProperty)
-};
-static_assert(sizeof(Struct_1402b3380_shaderProp) == 0x10C, "Struct_1402b3380_shaderProp layout");
 }
 
 // LandTextureLayerData in sub_1402a9170: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
@@ -746,7 +679,7 @@ __forceinline V3 vertexNormal(char* base, long long q, long long idx) {
 
 __forceinline int originX(char* landArg /* src: GUESS (medium) */) {
     TESObjectLAND* land = (TESObjectLAND*)landArg;
-    LandTextureLayerData* t = (LandTextureLayerData*)land->loadedData;
+    LandTextureLayerData* t = land->loadedData;
     if (t)
         return t->cellX;
     char* p = (char*)land->parentCell;
@@ -755,7 +688,7 @@ __forceinline int originX(char* landArg /* src: GUESS (medium) */) {
 
 __forceinline int originY(char* landArg /* src: GUESS (medium) */) {
     TESObjectLAND* land = (TESObjectLAND*)landArg;
-    LandTextureLayerData* t = (LandTextureLayerData*)land->loadedData;
+    LandTextureLayerData* t = land->loadedData;
     if (t)
         return t->cellY;
     char* p = (char*)land->parentCell;
@@ -909,7 +842,7 @@ bool TESObjectLAND::Load(TESFile* mod) {
                     }
                     unsigned char quad = ((Struct_1402a9170_v88*)(&layerRecord))->quadrant;
                     unsigned short layer = *((unsigned short*)&layerRecord + 3);
-                    ((void**)((Struct_1402a9170_loadedData_h*)this->loadedData)->layerTextures)[(layer + 6ULL * quad)] = landTexture;
+                    ((void**)this->loadedData->quadLayerTextures)[(layer + 6ULL * quad)] = landTexture;
                     if (landTexture) {
                         QueuedFile* layerQueue = this->queuedTextures;
                         if (!layerQueue) {
@@ -934,9 +867,9 @@ bool TESObjectLAND::Load(TESFile* mod) {
                     TESForm* baseForm = TESForm_GetFormByNumericID(baseRecord);
                     Opaque_1402a9170_v78* baseTexture = (Opaque_1402a9170_v78*)RTDynamicCast_a97da(baseForm, 0, desc_1420db9f8, desc_1420e2358, 0);
                     unsigned char quad = ((Struct_1402a9170_v89*)(&baseRecord))->quadrant;
-                    ((void**)((Struct_1402a9170_loadedData_h*)this->loadedData)->quadDefaultTextures)[quad] = baseTexture;
+                    ((void**)this->loadedData->quadDefaultTextures)[quad] = baseTexture;
                     char* loadedBlock = ((char*)this->loadedData);
-                    if (((void**)((Struct_1402a9170_d40_h*)loadedBlock)->baseTextures)[quad]) {
+                    if (((void**)((LandTextureLayerData*)loadedBlock)->quadDefaultTextures)[quad]) {
                         QueuedFile* baseQueue = this->queuedTextures;
                         if (!baseQueue) {
                             void* q = newQueuedTexObj();
@@ -945,7 +878,7 @@ bool TESObjectLAND::Load(TESFile* mod) {
                             baseQueue = this->queuedTextures;
                             quad = ((Struct_1402a9170_v89*)(&baseRecord))->quadrant;
                         }
-                        TESLandTexture_QueueTexture(((void**)((Struct_1402a9170_d40_h*)loadedBlock)->baseTextures)[quad], 5, baseQueue);
+                        TESLandTexture_QueueTexture(((void**)((LandTextureLayerData*)loadedBlock)->quadDefaultTextures)[quad], 5, baseQueue);
                     } else {
                         needsAdjust = true;
                     }
@@ -986,9 +919,9 @@ bool TESObjectLAND::Load(TESFile* mod) {
                 if (*(unsigned char*)&mod->isBigEndian) {
                     *(unsigned*)&vhgt.offset = _byteswap_ulong(*(unsigned*)&vhgt.offset);
                 }
-                Struct_1402a9170_d40* loadedBlock = ((Struct_1402a9170_d40*)this->loadedData);
-                loadedBlock->minHeight = 0x7F7FFFFFu;
-                loadedBlock->maxHeight = 0xFF7FFFFFu;
+                LandTextureLayerData* loadedBlock = (this->loadedData);
+                loadedBlock->minHeight = 340282346638528859811704183484516925440.0f;
+                loadedBlock->maxHeight = -340282346638528859811704183484516925440.0f;
 
                 float cur = vhgt.offset;
                 for (int i = 0; i < 1089; ++i) {
@@ -1005,7 +938,7 @@ bool TESObjectLAND::Load(TESFile* mod) {
                     for (int j = 0; j < 289; ++j) {
                         int idx = base + (j % 17) + 33 * (j / 17);
                         float h = 8 * (int)unpHeights[idx];
-                        Struct_1402a9170_p40* heightBlock = ((Struct_1402a9170_p40*)this->loadedData);
+                        LandTextureLayerData* heightBlock = (this->loadedData);
                         if (h < heightBlock->minHeight) {
                             heightBlock->minHeight = h;
                         } else if (h > heightBlock->maxHeight) {
@@ -1015,13 +948,13 @@ bool TESObjectLAND::Load(TESFile* mod) {
                     }
                 }
 
-                Struct_1402a9170_p40* heightBlock = ((Struct_1402a9170_p40*)this->loadedData);
+                LandTextureLayerData* heightBlock = (this->loadedData);
                 heightBlock->baseHeight = (heightBlock->maxHeight + heightBlock->minHeight) * 0.5f;
 
                 for (int q = 0; q < 4; ++q) {
                     for (int j = 0; j < 289; ++j) {
-                        LandTextureLayerData* cur40 = ((LandTextureLayerData*)this->loadedData);
-                        float* cell = &((float(*)[289])(((Struct_1402a9170_cur40_2*)cur40)->heights))[q][j];
+                        LandTextureLayerData* cur40 = (this->loadedData);
+                        float* cell = &((float(*)[289])(&cur40->unk20))[q][j];
                         *cell -= cur40->baseHeight;
                     }
                 }
@@ -1215,9 +1148,9 @@ void TESObjectLAND::SetQuadrantFloat(float v) {
     SKD_FN(1402ad3a0);
     if (!this->loadedData) return;
     put((NiNode*)((char**)this->loadedData)[0], v);
-    put((NiNode*)((LandTextureLayerData*)this->loadedData)->unk08, v);
-    put((NiNode*)((LandTextureLayerData*)this->loadedData)->unk10, v);
-    put((NiNode*)((LandTextureLayerData*)this->loadedData)->unk18, v);
+    put((NiNode*)this->loadedData->unk08, v);
+    put((NiNode*)this->loadedData->unk10, v);
+    put((NiNode*)this->loadedData->unk18, v);
 }
 
 // sub_1402ad4b0  name: TESObjectLAND::LoadVertices  // src: COMMONLIB (CommonLibSSE-po3)
@@ -1534,14 +1467,6 @@ unsigned int TESObjectLAND::GetVertexLocation(char flagBits /* src: GUESS (mediu
 }
 
 namespace {
-// Struct_1402afb20_loadedData_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_1402afb20_loadedData_a {
-    unsigned char _pad_0[0x4890];
-    void* defaultTextures[1];  // 4890  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1402afb20_e_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1402afb20_e_a {
     unsigned char _pad_0[0x28];
@@ -1569,7 +1494,7 @@ unsigned TESObjectLAND::GetGrassParameters(int quadX /* src: GUESS (high) */, in
     int limit = iMaxGrassTypesPerTexure_Grass;  // src: GUESS (medium) max nodes per list
     unsigned count = 0;  // src: GUESS (high) records written so far
 
-    Opaque_1402afb20_list0* list0 = (Opaque_1402afb20_list0*)*(char**)&((Struct_1402afb20_loadedData_a*)this->loadedData)->defaultTextures[x];  // src: GUESS (medium)
+    Opaque_1402afb20_list0* list0 = (Opaque_1402afb20_list0*)*(char**)&((void **)this->loadedData->quadDefaultTextures)[x];  // src: GUESS (medium)
     if (list0) {
         char** node = (char**)TESLandTexture_GetGrassList((char*)list0);  // src: GUESS (medium)
         int n = 0;  // src: GUESS (medium) nodes visited in this list
@@ -1708,7 +1633,7 @@ float* TESObjectLAND::GetMinMaxBlockHeight(float* out /* src: GUESS (high) */, i
             float v;  // src: GUESS (low)
             LandTextureLayerData* grid = this->loadedData;  // src: GUESS (medium)
             if (grid) {
-                v = ((float*)(((Struct_1402a9170_cur40_2*)grid)->heights))[((long long)n * 0x121 + (long long)cellIdx)] + grid->baseHeight;
+                v = ((float*)(&grid->unk20))[((long long)n * 0x121 + (long long)cellIdx)] + grid->baseHeight;
             } else {
                 v = fallback;
                 TESObjectCELL* obj = this->parentCell;
@@ -1736,11 +1661,11 @@ void* TESObjectLAND::GetMinMaxLandHeight(char* out /* src: GUESS (medium) */) {
                 float pairBuf[2];  // src: GUESS (medium) pair: sub_1402b0780 writes +0 and reads/writes +4
                 for (int i = 0; i < 4; ++i) {  // src: GUESS (high) loop index over four sub-ranges
                     this->GetMinMaxBlockHeight(pairBuf, i);
-                    Struct_1402b0850_ld* ld = (Struct_1402b0850_ld*)this->loadedData;  // src: GUESS (medium)
+                    LandTextureLayerData* ld = this->loadedData;  // src: GUESS (medium)
                     if (pairBuf[0] < ld->minHeight) {
                         ld->minHeight = pairBuf[0];
                     }
-                    ld = (Struct_1402b0850_ld*)this->loadedData;
+                    ld = this->loadedData;
                     if (pairBuf[1] > ld->maxHeight) {
                         ld->maxHeight = pairBuf[1];
                     }
@@ -2219,7 +2144,7 @@ unsigned char TESObjectLAND::InitLandscape() {
                 texOff += 8;
             }
             if (bEnableLandFade_Display)
-                ((Struct_1402b3380_shaderProp*)shaderProp)->landBlendFade = 0;
+                ((BSLightingShaderProperty*)shaderProp)->landBlendFade = 0.0f;
             unsigned char bitValue;  // src: GUESS (low)
             if (TES_GetWorldSpace(g_tes) && ((char* (*)(unsigned long long p))TESWorldSpace_GetTerrainManager)(TES_GetWorldSpace(g_tes)))
                 bitValue = ((Struct_1402b3380_g_tes*)(((char* (*)(unsigned long long p))TESWorldSpace_GetTerrainManager)(TES_GetWorldSpace(g_tes))))->unk36;
@@ -2284,7 +2209,7 @@ void TESObjectLAND::GetVertex(int blockIndex /* src: GUESS (medium) */, int cell
     }
     out[0] = (float)((cellIndex % 0x11) * 0x80) + g_TESObjectLAND_LoadedLandData_vector[blockIndex];
     out[1] = (float)((cellIndex / 0x11) * 0x80) + g_TESObjectLAND_LoadedLandData_vector[blockIndex + 4];
-    float sampleHeight = ((float*)(((Struct_1402a9170_cur40_2*)this->loadedData)->heights))[(long long)(blockIndex * 0x121 + cellIndex)];  // src: GUESS (medium)
+    float sampleHeight = ((float*)(&this->loadedData->unk20))[(long long)(blockIndex * 0x121 + cellIndex)];  // src: GUESS (medium)
     out[2] = sampleHeight;
     out[2] = sampleHeight + this->loadedData->baseHeight;
 }

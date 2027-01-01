@@ -2,6 +2,8 @@
 // Layout: types/CombatNavmeshSearchT.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with CombatNavmeshSearchT.cpp.
 #include "types/CombatNavmeshSearchInstances.h"
+#include "types/CombatPathingRequest.h"
+#include "types/BSNavmeshTriHandle.h"
 #include "types/BSNavmesh.h"
 #include "types/CombatNavmeshSearchParams.h"
 #include "types/NavSearchNodePage.h"
@@ -57,17 +59,6 @@ struct Struct_1408bf010_pathNode {
     Struct_1408bf010_prevRef* parent;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bf010_pathNode) == 0x50, "Struct_1408bf010_pathNode layout");
-}
-
-namespace {
-// Struct_1408bf010_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bf010_entry {
-    unsigned char _pad_0[0x8];
-    unsigned short triangle;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-    unsigned int edge;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408bf010_entry) == 0x14, "Struct_1408bf010_entry layout");
 }
 
 namespace {
@@ -251,15 +242,6 @@ struct NodeCand {
 };
 }
 namespace {
-// Struct_140860940_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140860940_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140860940_obj) == 0x10, "Struct_140860940_obj layout");
-}
-namespace {
 // Struct_140860940_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140860940_self {
     unsigned char _pad_0[0x168];
@@ -332,14 +314,6 @@ struct Struct_1404e9880_node {
     float unk5C;                        // 5C
 };
 static_assert(sizeof(Struct_1404e9880_node) == 0x60, "Struct_1404e9880_node layout");
-}
-namespace {
-// Struct_1404e9880_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404e9880_self {
-    unsigned char _pad_0[0x48];
-    unsigned char nodeMap[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404e9880_self) == 0x50, "Struct_1404e9880_self layout");
 }
 namespace {
 // Struct_1404e9880_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -461,7 +435,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
                             do {
                                 if (foundIdx != 0xFFFFFFFF)
                                     goto skip_candidate;
-                                Struct_1408bf010_entry* entry = (Struct_1408bf010_entry*)((Struct_1408bf010_data_el*)closedSet->data)[j].blockedEdge;  // src: GUESS (medium)
+                                BSNavmeshTriHandle* entry = (BSNavmeshTriHandle*)((Struct_1408bf010_data_el*)closedSet->data)[j].blockedEdge;  // src: GUESS (medium)
                                 bool match = (*(void**)entry == e_mesh && entry->triangle == e_tri && entry->edge == e_edge);
                                 foundIdx = match ? j : 0xFFFFFFFF;
                                 ++j;
@@ -927,8 +901,8 @@ long long CombatNavmeshSearchT::Destruct_140860940() {
     ((void (*)(void* self))BSTArrayBase_dtor_e0ca0)(slot);
 
     // refcounted object at +0x168; the object's first word is its vtable, slot 0 is release
-    Struct_140860940_obj* obj = (Struct_140860940_obj*)self->request;  // src: GUESS (medium)
-    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
+    CombatPathingRequest* obj = self->request;  // src: GUESS (medium)
+    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
     return self->Destruct_1404e91f0();
@@ -1052,7 +1026,7 @@ float* CombatNavmeshSearchT::UpdateOrAddNode(long long key, CombatNavSearchSourc
         float srcC = src->pos.z;  // src: GUESS (low) (float field of src)
         node = (Struct_1404e9880_node*)((NavSearchNodePage * (*)(void* pool)) PagePool_Allocate)(&self->nodeHeap);
         status = 0;
-        ((float*)&((NavSearchNodePage*)node)->costs)[1] = 0.0f;
+        (&((NavSearchNodePage*)node)->totalCost)[1] = 0.0f;
         node->navmesh = srcKey;
         node->flags = srcFlags;
         ((NavSearchNodePage*)node)->pos.x = srcA;
@@ -1067,10 +1041,10 @@ float* CombatNavmeshSearchT::UpdateOrAddNode(long long key, CombatNavSearchSourc
         node->key = key;
         ((float*)node)[0] = prio;
         float* nodeRef = (float*)node;  // src: GUESS (medium) (address passed to map insert)
-        ((bool (*)(void* map, void* key, void* val, void* out))BSTScatterTable_InsertOrAssign_e8cf0)(((Struct_1404e9880_self*)self)->nodeMap, keyArr, &nodeRef, 0);
+        ((bool (*)(void* map, void* key, void* val, void* out))BSTScatterTable_InsertOrAssign_e8cf0)(self->nodeMap, keyArr, &nodeRef, 0);
     }
     if (status == 0) {
-        ((float*)&((NavSearchNodePage*)node)->costs)[1] = extra;
+        (&((NavSearchNodePage*)node)->totalCost)[1] = extra;
         CombatNavmeshSearchT_InsertNodeIntoBucket(&self->searchQueueMaxFitness, node);
     } else if (status != 1) {
         return 0;

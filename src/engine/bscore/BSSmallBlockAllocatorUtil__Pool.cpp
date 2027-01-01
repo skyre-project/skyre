@@ -84,17 +84,6 @@ static_assert(sizeof(Struct_140ce9510_page) == 0x20, "Struct_140ce9510_page layo
 // Blocks are threaded into a singly linked free chain; the page is then pushed at the head of the
 // pool's circular page list and the pool counters updated.
 namespace {
-// Struct_140ce9610_pool: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_140ce9610_pool {
-    unsigned char _pad_0[0x8];
-    unsigned long long tail;  // +08  src: GUESS (medium)
-    unsigned int freeBlockCount;                 // 10  src: GUESS (medium)
-    unsigned int usedBlockCount;                 // 14  src: GUESS (medium)
-    unsigned int pageBytes;                 // 18  src: GUESS (medium)
-    unsigned int blockSize;                 // 1C  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_140ce9610_page: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce9610_page {
     unsigned char _pad_0[0x8];
@@ -252,7 +241,7 @@ bool BSSmallBlockAllocatorUtil__Pool::DeallocateToPage(void* page__p, u64* blk) 
 // pool's circular page list and the pool counters updated.
 u64* BSSmallBlockAllocatorUtil__Pool::AddPage(u64* page /* src: GUESS (medium) */, u64* mem /* src: GUESS (medium) */) {
     SKD_FN(140ce9610);
-    Struct_140ce9610_pool* pool /* src: GUESS (medium) */ = (Struct_140ce9610_pool*)this;
+    BSSmallBlockAllocatorUtil__Pool* pool /* src: GUESS (medium) */ = this;
     unsigned long long bs = pool->blockSize;  // src: GUESS (medium) block size from pool +0x1c
     u64* prev = 0;  // src: GUESS (medium) previously threaded free block
     ((Struct_140ce9610_page*)page)->blockSize = bs;
@@ -285,8 +274,8 @@ u64* BSSmallBlockAllocatorUtil__Pool::AddPage(u64* page /* src: GUESS (medium) *
         ((Struct_140ce9610_page*)page)->next = (u64)page;
         page[0] = (u64)page;
     }
-    bool noTail = pool->tail == 0;  // src: GUESS (medium) pool has no tail page yet
+    bool noTail = pool->currAlloc == 0;  // src: GUESS (medium) pool has no tail page yet
     ((u64*)pool)[0] = (u64)page;
-    if (noTail) pool->tail = (u64)page;
+    if (noTail) pool->currAlloc = (void *)(u64)page;
     return head;
 }

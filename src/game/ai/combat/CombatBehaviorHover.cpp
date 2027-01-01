@@ -180,18 +180,6 @@ struct Struct_1408aa3c0_threadData {
 };
 static_assert(sizeof(Struct_1408aa3c0_threadData) == 0x6A8, "Struct_1408aa3c0_threadData layout");
 }
-namespace {
-// Struct_1408aa3c0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408aa3c0_obj {
-    unsigned char _pad_0[0x28];
-    unsigned int actorHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* actorPointer;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aa3c0_obj) == 0xD8, "Struct_1408aa3c0_obj layout");
-}
 extern "C" void Actor_RequestStopHover(Actor* aw1);  // 1406a4e10
 extern "C" unsigned int _tls_index;
 namespace {
@@ -424,13 +412,13 @@ void CombatBehaviorHover::Exit() {
     if (self->hoverTimer.targetTime != 0.0f) {
         Struct_1408aa3c0_threadData* threadData = (Struct_1408aa3c0_threadData*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) TLS slot for this thread
         Struct_1408aa3c0_ctx* ctx = threadData->currentThread;  // src: GUESS (medium) per-thread context
-        Struct_1408aa3c0_obj* obj = (Struct_1408aa3c0_obj*)ctx->controller->unk20;  // src: GUESS (medium) actor-related object
+        CombatThreadContext* obj = (CombatThreadContext*)ctx->controller->unk20;  // src: GUESS (medium) actor-related object
 
         char* target;  // src: GUESS (medium) pointer to resolved reference
         unsigned int handle;  // src: GUESS (medium) actor handle
         if (obj->useActorPointers != 0) {
             // Object already holds a direct pointer; no handle lookup needed.
-            target = (char*)obj->actorPointer;
+            target = (char*)obj->actor;
             handle = 0;
         } else {
             handle = obj->actorHandle;

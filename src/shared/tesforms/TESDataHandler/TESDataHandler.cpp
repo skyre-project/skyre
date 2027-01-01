@@ -2,6 +2,7 @@
 // Layout: types/TESDataHandler.h
 #include "mem_context.h"
 #include "types/TESTopicInfo.h"
+#include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include "types/BSGameDataSystemUtility.h"
 #include "types/Struct_1401c0c70.h"
@@ -26,15 +27,6 @@
 #include "types/TESWorldSpace.h"
 
 namespace {
-// Struct_1401bdd00_skyrimPlugin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401bdd00_skyrimPlugin {
-    unsigned char _pad_0[0x58];
-    unsigned char fileName[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESFile)
-};
-static_assert(sizeof(Struct_1401bdd00_skyrimPlugin) == 0x60, "Struct_1401bdd00_skyrimPlugin layout");
-}
-
-namespace {
 // Struct_1401bdb30_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401bdb30_data_el {
     unsigned char file[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -42,14 +34,6 @@ struct Struct_1401bdb30_data_el {
 static_assert(sizeof(Struct_1401bdb30_data_el) == 0x8, "Struct_1401bdb30_data_el layout");
 }
 
-namespace {
-// Struct_1401c0c70_grp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401c0c70_grp {
-    unsigned char _pad_0[0xC];
-    unsigned int gtype;  // 0C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401c0c70_grp) == 0x10, "Struct_1401c0c70_grp layout");
-}
 struct BGSSaveLoadGame;
 struct TESTopicInfo;
 
@@ -78,14 +62,6 @@ struct Opaque_1401c9200_arg;
 // Opaque_1401bdd00_updatePlugin: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401bdd00_updatePlugin;
 
-namespace {
-// Struct_1401c0c10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401c0c10_node {
-    void* file;                        // 00  src: GUESS (medium)
-    Struct_1401c0c10_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401c0c10_node) == 0x10, "Struct_1401c0c10_node layout");
-}
 extern "C" void TESWorldSpace_EnumReferencesCloseToPoint(char* ws, void* pos, float r1, void* pos2, float r2, void* cb, void* ud);  // 140312810
 using namespace h11;
 extern "C" void BSFile_ctor_be730(void* file, const char* name, int a, int bufsz, int b);  // 140ebe730
@@ -613,11 +589,11 @@ char TESDataHandler::BuildFileList(const char* pdirectory /* name src: FO4_PDB *
 found_update:
     TESDataHandler_SortFileListByParentage((long long)this);
 
-    Struct_1401bdd00_skyrimPlugin* skyrimPlugin = nullptr;
+    TESFile* skyrimPlugin = nullptr;
     cur = head;
     if (head != nullptr) {
         do {
-            skyrimPlugin = (Struct_1401bdd00_skyrimPlugin*)cur->item;
+            skyrimPlugin = (TESFile*)cur->item;
             if (skyrimPlugin == nullptr)
                 break;
             if (_stricmp("SKYRIM.ESM", (char*)&skyrimPlugin->fileName) == 0)
@@ -665,9 +641,9 @@ found_skyrim:
 // sub_1401c0c10 (SkyrimSE.exe 1.7.104.0): walk list at self+0xd60; f(v, flag); if (flag) g(v)
 void TESDataHandler::CloseAllTES(char flag /* src: GUESS (low) nonzero also frees each entry */) {
     SKD_FN(1401c0c10);
-    Struct_1401c0c10_node* node = (Struct_1401c0c10_node*)&this->files;  // src: GUESS (medium) list cursor over linked nodes
+    clib::BSSimpleList<TESFile *>* node = &this->files;  // src: GUESS (medium) list cursor over linked nodes
     while (node != 0) {
-        TESFile* entry = (TESFile*)(node->file);  // src: GUESS (medium) payload of current node
+        TESFile* entry = node->item;  // src: GUESS (medium) payload of current node
         if (entry == 0) break;
         entry->CloseTES(flag);  // known name: TESFile::CloseTES
         if (flag != 0) entry->DestroyThreadSafeFileMap();  // known name: TESFile::DestroyThreadSafeFileMap
@@ -699,10 +675,10 @@ bool TESDataHandler::TESDataHandler_ConstructObjectList(TESFile* pFile /* name s
         bool doNext = true;
         cont = true;
         if (pFile->GetTESForm() == 2) {
-            Struct_1401c0c70_grp* grp = (Struct_1401c0c70_grp*)&pFile->currentform;
+            clib::FORM* grp = &pFile->currentform;
             if (!grp)
                 goto LABEL_42;
-            unsigned int gtype = grp->gtype;
+            unsigned int gtype = grp->formID;
             if (gtype < 4)
                 goto LABEL_42;
             if (gtype <= 5)

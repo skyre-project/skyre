@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSWin32TaskletManager.h"
+#include "types/InstalledContent.h"
 #include "types/MemoryManager.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "types/BSTEventSink.h"
@@ -128,23 +129,6 @@ struct Struct_1404c8fd0_entry {
     unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c8fd0_entry) == 0x18, "Struct_1404c8fd0_entry layout");
-}
-
-namespace {
-// Struct_140607df0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140607df0_this {
-    unsigned char _pad_0[0x20];
-    char* dataFolderContent;                        // 20  src: GUESS (low) (field of InstalledContent)
-    void* pluginEntries;                        // 28  src: GUESS (low) (field of InstalledContent)
-    unsigned char _pad_30[0x8];
-    int unk38;  // 38
-    unsigned char _pad_3C[0x4];
-    void* registeredPluginEntries;  // 40  src: GUESS (low) (field of InstalledContent)
-    unsigned char _pad_48[0x8];
-    int unk50;  // 50
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_140607df0_this) == 0x58, "Struct_140607df0_this layout");
 }
 
 namespace {
@@ -1051,7 +1035,7 @@ void** BSTEventSink::Destruct_TESLoadGameEvent() {
     (*(void**)this) = InstalledContent_vftable;
     InstalledContent_Reset(this);
     FileStreamRequests_Shutdown();
-    Opaque_140607df0_child* child = (Opaque_140607df0_child*)((Struct_140607df0_this*)this)->dataFolderContent;  // src: GUESS (low)
+    Opaque_140607df0_child* child = (Opaque_140607df0_child*)((InstalledContent*)this)->dataFolderContent;  // src: GUESS (low)
     if (child) {
         sub_14060b680(child);
         operator_delete_sized(child, 0x60);
@@ -1059,18 +1043,18 @@ void** BSTEventSink::Destruct_TESLoadGameEvent() {
     // Singleton lookup; the subobject at +0x688 is unregistered from it.
     Struct_140607df0_holder* holder = (Struct_140607df0_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
     BSTEventSource_UnregisterSink_0b2e0(&holder->unk688, this);
-    if (((Struct_140607df0_this*)this)->registeredPluginEntries) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140607df0_this*)this)->registeredPluginEntries));
-        ((Struct_140607df0_this*)this)->unk50 = 0;
+    if (((InstalledContent*)this)->registeredPluginEntries.data) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((InstalledContent*)this)->registeredPluginEntries.data));
+        ((InstalledContent*)this)->registeredPluginEntries.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&((Struct_140607df0_this*)this)->unk50);
-    BSTArrayHeapAllocator_dtor(&((Struct_140607df0_this*)this)->registeredPluginEntries);
-    if (((Struct_140607df0_this*)this)->pluginEntries) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140607df0_this*)this)->pluginEntries));
-        ((Struct_140607df0_this*)this)->unk38 = 0;
+    BSTArrayBase_dtor_e0ca0(&((InstalledContent*)this)->registeredPluginEntries.size);
+    BSTArrayHeapAllocator_dtor(&((InstalledContent*)this)->registeredPluginEntries.data);
+    if (((InstalledContent*)this)->pluginEntries.data) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((InstalledContent*)this)->pluginEntries.data));
+        ((InstalledContent*)this)->pluginEntries.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&((Struct_140607df0_this*)this)->unk38);
-    BSTArrayHeapAllocator_dtor(&((Struct_140607df0_this*)this)->pluginEntries);
+    BSTArrayBase_dtor_e0ca0(&((InstalledContent*)this)->pluginEntries.size);
+    BSTArrayHeapAllocator_dtor(&((InstalledContent*)this)->pluginEntries.data);
     (*(void**)this) = BSTEventSink_TESLoadGameEvent_vftable;
     g_pInstalledContent = 0;
     return (void**)BSTEventSink_TESLoadGameEvent_vftable;

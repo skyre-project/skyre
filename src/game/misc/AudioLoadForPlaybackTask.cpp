@@ -2,21 +2,13 @@
 // Layout: types/AudioLoadForPlaybackTask.h
 #include "mem_context.h"
 #include "types/AudioLoadForPlaybackTask.h"
+#include "types/BSAudioManager.h"
 #include <windows.h>
 #include <stdint.h>
 #include "types/BSGameSound.h"
 #include "types/QueuedFile.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140cd0e00_DAT_143273930: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140cd0e00_DAT_143273930 {
-    unsigned char _pad_0[0x16C];
-    signed char flags;  // 16C  src: GUESS (low) (field of BSAudioManager)
-};
-static_assert(sizeof(Struct_140cd0e00_DAT_143273930) == 0x16D, "Struct_140cd0e00_DAT_143273930 layout");
-}
 
 struct QueuedFile;
 extern "C" void* DAT_143273930;
@@ -32,7 +24,7 @@ __int64 AudioLoadForPlaybackTask::Execute() {
     SKD_FN(140cd0e00);
     AutoMemContext scope(MC_AUDIO_SOUND);  // src: GUESS (medium)
     __int64 result = (__int64)tManagerInstanceS;  // src: GUESS (low)
-    if ((((Struct_140cd0e00_DAT_143273930*)tManagerInstanceS)->flags & 1) != 0) {
+    if (((*(signed char*)&((BSAudioManager*)tManagerInstanceS)->flags) & 1) != 0) {
         BSGameSound* obj = this->sound;  // src: GUESS (medium)
         result = ((__int64 (*)(void*))(*(const BSGameSound_vtbl**)obj)->SyncOpen)(obj);
     }

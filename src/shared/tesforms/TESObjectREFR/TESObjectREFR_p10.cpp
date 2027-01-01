@@ -81,14 +81,6 @@ struct Struct_1402eb8f0_enchantVisuals {
 }
 
 namespace {
-// Struct_1402ec7b0_Get3D2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402ec7b0_Get3D2 {
-    unsigned char _pad_0[0x78];
-    unsigned int scale;  // 78  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_ExtraModelSwap_modelSwap_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_ExtraModelSwap_modelSwap_el {
     unsigned char unk00[0x8];  // 00
@@ -118,14 +110,6 @@ extern "C" bool BGSSaveLoadGame_GetChange(void*, void*, unsigned int);  // 14061
 extern "C" bool ExtraDataList_GetAction(void*, unsigned int);  // 140170940
 extern "C" long long ExtraDataList_SetExtraFlags(void*, int);  // 140170a50
 extern "C" void ExtraDataList_ClearAction(void*, int);  // 140170ad0
-namespace {
-// Struct_1402e7b60_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402e7b60_ret {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402e7b60_ret) == 0x1B, "Struct_1402e7b60_ret layout");
-}
 namespace {
 // Struct_1402e7b60_itemChanges: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e7b60_itemChanges {
@@ -265,14 +249,6 @@ struct Struct_1402ec7b0_shapeCinfo {
 };
 static_assert(sizeof(Struct_1402ec7b0_shapeCinfo) == 0x68, "Struct_1402ec7b0_shapeCinfo layout");
 }
-namespace {
-// Struct_1402ec7b0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402ec7b0_shape {
-    unsigned char _pad_0[0x10];
-    void* shape;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402ec7b0_shape) == 0x18, "Struct_1402ec7b0_shape layout");
-}
 // module TLS +0x768: the allocation-tag word
 extern "C" void NiAVObject_Update(NiAVObject* o, void* v);  // 140ee0930
 extern "C" void NiMatrix3_FromEulerAnglesXYZ(float* m, float x, float y, float z);  // 140ede280
@@ -379,14 +355,6 @@ __forceinline void* mmAlloc_1402ed6a0(unsigned size) {
 }
 extern "C" bool TESObjectDOOR_TestFlagsBit1(char* a);  // 1402830d0
 extern "C" void BSFixedString_length(void* sub);  // 140eb1380
-namespace {
-// Struct_1402eebe0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402eebe0_entry {
-    unsigned char _pad_0[0x8];
-    unsigned char model[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESModel)
-};
-static_assert(sizeof(Struct_1402eebe0_entry) == 0x10, "Struct_1402eebe0_entry layout");
-}
 extern "C" void* ExtraDataList_GetModelSwap(void* q);  // 14016fbd0
 extern "C" int TESActorBase_GetSex(void* o);  // 1403afeb0
 extern "C" void* TESBipedModelForm_GetFormAsBipedModel(void* o);  // 1401df590
@@ -570,7 +538,7 @@ long long TESObjectREFR::AddReferenceItem(void* itemChanges__p, int count /* src
     unsigned handle;  // src: GUESS (medium)
     long long ret = (long long)this->data.objectReference;  // src: GUESS (low)
     if (ret) {
-        char baseFormType = ((Struct_1402e7b60_ret*)ret)->formType;  // src: GUESS (medium)
+        char baseFormType = ((TESBoundObject*)ret)->formType;  // src: GUESS (medium)
         s64 childOffset;  // src: GUESS (medium)
         if (baseFormType == 0x1c) {
             childOffset = 0x30;
@@ -912,9 +880,9 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
     if (!world)
         return;
     BSXFlags* helper = nullptr;  // src: GUESS (medium)
-    Struct_1402ec7b0_shape* shape = nullptr;  // src: GUESS (medium)
+    bhkShape* shape = nullptr;  // src: GUESS (medium)
     this->SetScale(1.0f);
-    ((Struct_1402ec7b0_Get3D2*)(this->Get3D2()))->scale = 0x3f800000u;
+    this->Get3D2()->local.scale = 1.0f;
     long long zeroRoot = 0;  // src: GUESS (low)
     NiAVObject_Update(this->Get3D2(), &zeroRoot);
 
@@ -1002,10 +970,10 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
                     boxExt[2] = boxZ * kFloat_0p0142875;
                     *(unsigned*)&boxExt[3] = 0;
                     bhkBoxShape* boxMem = (bhkBoxShape*)MemoryManager_Allocate_0b9f0(0x28);  // src: GUESS (medium)
-                    shape = (Struct_1402ec7b0_shape*)(boxMem ? (char*)boxMem->Construct_1402f7b70(boxExt) : nullptr);
+                    shape = (bhkShape*)(boxMem ? (char*)boxMem->Construct_1402f7b70(boxExt) : nullptr);
                 }
             } else if (shapeType == 2 && 0.0f < primBox->halfExtent.x) {
-                shape = (Struct_1402ec7b0_shape*)MemoryManager_Allocate_0b9f0(0x28);
+                shape = (bhkShape*)MemoryManager_Allocate_0b9f0(0x28);
                 if (shape) {
                     float radius = primBox->halfExtent.x;  // src: GUESS (medium)
                     float sphereRad[2];  // src: GUESS (medium)
@@ -1016,7 +984,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
             }
         }
         if (!shape) {
-            shape = (Struct_1402ec7b0_shape*)mmAlloc(0x28);
+            shape = (bhkShape*)mmAlloc(0x28);
             if (shape) {
                 unsigned sphereDef[2];  // src: GUESS (medium)
                 sphereDef[0] = 0;
@@ -1040,7 +1008,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
         ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk30 = 1.0f;
         ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk44 = 1.0f;
         _mm_store_ps((float*)&((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk60[0], _mm_setzero_ps());
-        *(void**)&((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->shape = shape->shape;
+        *(void**)&((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->shape = shape->referencedObject;
         ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk10 = 2;
         *(unsigned*)shapeCinfo = flagsWord;
         bhkPhantom* shapePhantom = (bhkPhantom*)mmAlloc(0x30);  // src: GUESS (medium)
@@ -1394,10 +1362,10 @@ TESModel* TESObjectREFR::GetTESModel() {
             char* npcTable = ((char*)((TESNPC*)obj)->race);  // src: GUESS (medium) (NPC +0x158 table)
             if (npcTable) {
                 int index = TESActorBase_GetSex(obj);  // src: GUESS (medium)
-                Struct_1402eebe0_entry* entry = (Struct_1402eebe0_entry*)&((Struct_ExtraModelSwap_modelSwap_el*)npcTable)[((long long)index * 5 + 0x13)];  // src: GUESS (medium)
-                if (((int (*)(void* q))BSFixedString_length)(&entry->model) == 0)
-                    entry = (Struct_1402eebe0_entry*)&((TESRace*)npcTable)->skeletonModels[0].__vftable;
-                boundEntry = (TESModel*)entry;
+                TESModel* entry = (TESModel*)&((Struct_ExtraModelSwap_modelSwap_el*)npcTable)[((long long)index * 5 + 0x13)];  // src: GUESS (medium)
+                if (((int (*)(void* q))BSFixedString_length)((unsigned char(*)[8])&entry->model) == 0)
+                    entry = (TESModel*)&((TESRace*)npcTable)->skeletonModels[0].__vftable;
+                boundEntry = entry;
             }
         } else {
             boundEntry = (TESModel*)RTDynamicCast_a97da(obj, 0, TESBoundObject_RTTI_Type_Descriptor_1420dba80,  // src: GUESS (low)

@@ -2,6 +2,7 @@
 // Layout: types/TESObjectWEAP.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectWEAP.cpp.
 #include "types/ScriptEventSourceHolder.h"
+#include "types/UI.h"
 #include "mem_context.h"
 #include "types/BGSProjectile.h"
 #include "types/PlayerCharacter.h"
@@ -67,15 +68,6 @@ struct Struct_14028c450_p_2 {
     void* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028c450_p_2) == 0x38, "Struct_14028c450_p_2 layout");
-}
-
-namespace {
-// Struct_14028c450_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14028c450_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_14028c450_DAT_14219e5c0) == 0x164, "Struct_14028c450_DAT_14219e5c0 layout");
 }
 
 namespace {
@@ -756,7 +748,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
             }
         }
     }
-    if (((char*)ref) == TESObjectREFR_pPlayerRefr && ai && AIProcess_GetBothHands(ai) && !((Struct_14028c450_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
+    if (((char*)ref) == TESObjectREFR_pPlayerRefr && ai && AIProcess_GetBothHands(ai) && !((UI*)UI_pInstance)->numPausesGame) {
         Struct_140289810* rd = (Struct_140289810*)*(char**)&this->weaponData.rangedData;  // src: GUESS (low)
         float dur = rd ? rd->rumbleDuration : g_TESObjectWEAP_Fire_float;  // src: GUESS (low)
         if (dur > 0.0f) {

@@ -50,7 +50,7 @@ int BSResource__CompressedArchiveStream::AllocateDecompressBuffer(int baseOffset
         unsigned long long poolCap = Return0x4000000_dbb20();  // src: GUESS (medium) pool capacity
         if (totalSize < poolCap) poolCap = totalSize;
         void* poolBlock = BSResource_ReadBuffer_Allocate(poolCap);  // src: GUESS (medium) pool allocation
-        this->data = poolBlock;
+        this->data = (Lz4DecompressState*)poolBlock;
         if (poolBlock) {
             _m_prefetchw(&this->flags);
             do poolDone = *flags;
@@ -61,7 +61,7 @@ int BSResource__CompressedArchiveStream::AllocateDecompressBuffer(int baseOffset
             if (totalSize < heapCap) heapCap = totalSize;
             ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) scrap heap manager
             void* heapBlock = heap->Allocate(heapCap, 8);  // src: GUESS (medium) heap allocation
-            this->data = heapBlock;
+            this->data = (Lz4DecompressState*)heapBlock;
             if (heapBlock) {
                 _m_prefetchw(&this->flags);
                 do heapDone = *flags;
@@ -72,9 +72,9 @@ int BSResource__CompressedArchiveStream::AllocateDecompressBuffer(int baseOffset
     // no buffer source flagged yet: allocate directly
     if ((*(unsigned char*)&this->flags & 0xC0) == 0) {
         aligned = true;
-        this->data = MemoryManager::Instance().Allocate(totalSize, 8, aligned);
+        this->data = (Lz4DecompressState*)MemoryManager::Instance().Allocate(totalSize, 8, aligned);
     }
-    Lz4DecompressState* ctxBuf = (Lz4DecompressState*)this->data;  // src: GUESS (medium) buffer chosen above
+    Lz4DecompressState* ctxBuf = this->data;  // src: GUESS (medium) buffer chosen above
     LZ4F_createDecompressionContext(ctxBuf, 0x64);
     int bufOffset = baseOffset + (int)this->currentOffset;  // src: GUESS (low) offset into stream state
     ctxBuf->buffer = ((Struct_140ec71d0_ctxBuf*)ctxBuf)->inlineBuffer;

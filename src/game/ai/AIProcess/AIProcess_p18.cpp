@@ -81,18 +81,6 @@ static_assert(sizeof(Struct_1406ec020_obj) == 0x23, "Struct_1406ec020_obj layout
 }
 
 namespace {
-// Struct_1406ec020_h1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406ec020_h1 {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x6];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x1];
-};
-static_assert(sizeof(Struct_1406ec020_h1) == 0x1C, "Struct_1406ec020_h1 layout");
-}
-
-namespace {
 // Struct_1406ec020_r12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ec020_r12 {
     unsigned char _pad_0[0x40];
@@ -104,14 +92,6 @@ struct Struct_1406ec020_r12 {
 static_assert(sizeof(Struct_1406ec020_r12) == 0x58, "Struct_1406ec020_r12 layout");
 }
 struct Pathing;
-namespace {
-// Struct_1406ec020_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406ec020_head {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406ec020_head) == 0x10, "Struct_1406ec020_head layout");
-}
 extern "C" {
 bool AIProcess_CheckforNewPackage(void* self, void* actor, unsigned char force);
 void AIProcess_ClearCurrentDataforProcess(void* self, void* actor);
@@ -333,7 +313,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
     SKD_FN(1406ec020);
     if (!actor) return;
     const float negOne = -1.0f;
-    Struct_1406ec020_h1* targetRef = 0;
+    TESObjectREFR* targetRef = 0;
     char* arrestRef = 0;
     Struct_1406ec020_r12* locRef;
     char buf[0x1c];
@@ -417,7 +397,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
                     if (t == 0x1c) goto doE9b70_1;
                     if (t == 1) {
                         float r = (float)(int)PackageTarget_GetTargValue((char*)obj->packTarg);
-                        float d = actor->GetDistanceSqFromReference((TESObjectREFR*)targetRef, false, false);
+                        float d = actor->GetDistanceSqFromReference(targetRef, false, false);
                         r = r * r;
                         if (d > r) break;
                         goto doE9b70_1;
@@ -429,7 +409,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
                             r = fAIEscortWaitDistanceInterior;
                         else
                             r = fAIEscortWaitDistanceExterior;
-                        float d = actor->GetDistanceSqFromReference((TESObjectREFR*)targetRef, false, false);
+                        float d = actor->GetDistanceSqFromReference(targetRef, false, false);
                         r = r * r;
                         r = r * *(float*)kFloat_0p25;
                         if (d > r) break;
@@ -520,38 +500,38 @@ postSwitch:
             this->acquireObject = 0;
             {
                 // singly-linked list at +0x60: {item, next-node}; free every item and unlink its node
-                Struct_1406ec020_head* head = (Struct_1406ec020_head*)&this->objects;
+                clib::BSSimpleList<ObjectstoAcquire *>* head = &this->objects;
                 for (;;) {
-                    if (head->next == 0 && head->item == 0) break;
-                    long long item = head->item;
+                    if ((*(long long*)&head->next) == 0 && (*(long long*)&head->item) == 0) break;
+                    long long item = (*(long long*)&head->item);
                     if (item == 0) continue;
                     operator_delete_sized((void*)item, 0x28);
                     AIPackageListNode* nxt = (AIPackageListNode*)this->objects.next;
-                    if (nxt == 0 && head->item == 0) continue;
-                    Struct_1406ec020_head* prev = head;
-                    Struct_1406ec020_head* node = head;
+                    if (nxt == 0 && (*(long long*)&head->item) == 0) continue;
+                    clib::BSSimpleList<ObjectstoAcquire *>* prev = head;
+                    clib::BSSimpleList<ObjectstoAcquire *>* node = head;
                     while (node) {
-                        if (node->item == item) {
+                        if ((*(long long*)&node->item) == item) {
                             if (node == head) {
                                 if (nxt == 0) {
-                                    head->item = 0;
+                                    (*(long long*)&head->item) = 0;
                                 } else {
                                     *(long long*)&this->objects.next = (long long)nxt->next;
-                                    head->item = (long long)nxt->item;
+                                    (*(long long*)&head->item) = (long long)nxt->item;
                                     nxt->next = 0;
                                     ClearIntrusiveListNodes(nxt, 0, 0);
                                     operator_delete_sized(nxt, 0x10);
                                 }
                             } else {
-                                prev->next = node->next;
-                                node->next = 0;
+                                (*(long long*)&prev->next) = (*(long long*)&node->next);
+                                (*(long long*)&node->next) = 0;
                                 ClearIntrusiveListNodes(node, 0, 0);
                                 operator_delete_sized(node, 0x10);
                             }
                             break;
                         }
                         prev = node;
-                        node = (Struct_1406ec020_head*)node->next;
+                        node = (clib::BSSimpleList<ObjectstoAcquire *>*)(*(long long*)&node->next);
                     }
                 }
             }

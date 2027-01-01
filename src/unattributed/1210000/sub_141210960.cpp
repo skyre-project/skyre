@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MovementAvoidBoxManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/NiRefObject.h"
@@ -31,15 +32,6 @@ static_assert(sizeof(Struct_141210960_slotArray) == 0x10, "Struct_141210960_slot
 }
 
 namespace {
-// Struct_141210960_recursiveLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141210960_recursiveLock {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141210960_recursiveLock) == 0x8, "Struct_141210960_recursiveLock layout");
-}
-
-namespace {
 // Struct_141210960_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210960_slot {
     int unk00;  // 00
@@ -59,7 +51,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" long long DAT_143230010;
 
 extern "C" long long sub_141210960(MovementAvoidBoxManager* self /* src: GUESS (medium) */) {
-    Struct_141210960_recursiveLock* recursiveLock = (Struct_141210960_recursiveLock*)&self->lockOwnerThread;  // src: GUESS (medium) lock word at +4: owner thread id, then recount
+    clib::BSSpinLock* recursiveLock = (clib::BSSpinLock*)&self->lockOwnerThread;  // src: GUESS (medium) lock word at +4: owner thread id, then recount
     BSRecursiveLock_Lock(recursiveLock, 0);
     unsigned int slotIndex = 0;  // src: GUESS (high) loop index over slot count
     for (; slotIndex < self->pendingOperationCount; ++slotIndex) {

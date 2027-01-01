@@ -42,28 +42,12 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1431ec870[];
 extern "C" char DAT_1418cd8b8[];
 namespace {
-// Struct_140475f10_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140475f10_ref {
-    unsigned char _pad_0[0x34];
-    int unk34;  // 34
-};
-static_assert(sizeof(Struct_140475f10_ref) == 0x38, "Struct_140475f10_ref layout");
-}
-namespace {
 // Struct_140475f10_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140475f10_obj {
     unsigned char _pad_0[0x1A];
     unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140475f10_obj) == 0x1B, "Struct_140475f10_obj layout");
-}
-namespace {
-// Struct_140475f10_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140475f10_refBase {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140475f10_refBase) == 0x14, "Struct_140475f10_refBase layout");
 }
 // Opaque_140475f10_iter_tmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140475f10_iter_tmp;
@@ -117,7 +101,7 @@ bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget /* name src:
     Struct_140462800* holder = (Struct_140462800*)cache->execState;  // src: GUESS (low)
     if (apTarget) {
         BGSProcessParams* cachedRef = cache->params;  // src: GUESS (medium)
-        Actor* candidate = (Actor*)(cachedRef->processingActor);  // src: GUESS (medium)
+        Actor* candidate = cachedRef->processingActor;  // src: GUESS (medium)
         // reject if the candidate is the target itself or the target is disabled/invalid
         if (((char*)candidate) != ((char*)apTarget) && !apTarget->IsDead(false) && (apTarget->actorState1.lifeState & 0x1E00000) != 0x200000 && !Actor_IsKnockedDown((char*)apTarget) && (int)apTarget->boolBits >= 0 && (apTarget->actorState1.lifeState & 0x1E00000) != 0x600000) {
             if (holder->location->IsRefAt(apTarget)) {
@@ -173,11 +157,11 @@ void BGSProcedureKeepAnEyeOn::InitSDM() {
 void BGSProcedureKeepAnEyeOn::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (medium) */) {
     SKD_FN(140475f10);
     BGSProcessParams* ref = ctx->params;  // src: GUESS (medium) (ctx holds the reference being visited)
-    Struct_140475f10_refBase* refBase = (Struct_140475f10_refBase*)ref->processingActor;  // src: GUESS (medium) (base object of ref)
+    Actor* refBase = ref->processingActor;  // src: GUESS (medium) (base object of ref)
     if (((refBase->formFlags >> 11) & 1) != 0) {
         return;
     }
-    if ((uint32_t)(((Struct_140475f10_ref*)ref)->unk34) != 0) {
+    if ((uint32_t)(ref->processLevel) != 0) {
         return;
     }
     char* found = ((char* (*)(char* a1, uint32_t a2, char* a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 0, (char*)ref->packageData);  // src: GUESS (low) (lookup by ref field)

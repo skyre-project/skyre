@@ -1,24 +1,13 @@
 // name: UIElement::Render  // src: GUESS (confidence: low) (builds color matrix, accumulates child offsets into rect, draws nine-slice or quad via renderer vtab)
 // sub_14160a0f0: UI element render pass (color matrix setup, nine-slice / quad draw)
 #include "polymorphic_object.h"
+#include "types/UIDisplayNode.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 
 // Opaque_14160a0f0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14160a0f0_ctx;
-
-namespace {
-// Struct_14160a0f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14160a0f0_node {
-    unsigned char _pad_0[0xC];
-    float offsetX;                        // 0C  src: GUESS (medium)
-    float offsetY;                        // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x1C];
-    void* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14160a0f0_node) == 0x38, "Struct_14160a0f0_node layout");
-}
 
 namespace {
 // Struct_14160a0f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -121,7 +110,7 @@ extern "C" void sub_14160a0f0(Struct_14160a0f0_self* self /* src: GUESS (high) *
         float left = self->left;  // src: GUESS (low)
 
         // walk the child chain and accumulate its offsets into the rect
-        for (Struct_14160a0f0_node* node = (Struct_14160a0f0_node*)self->parent; node; node = (Struct_14160a0f0_node*)node->parent) {  // src: GUESS (medium)
+        for (UIDisplayNode* node = (UIDisplayNode*)self->parent; node; node = node->parent) {  // src: GUESS (medium)
             left += node->offsetX;
             right += node->offsetX;
             top += node->offsetY;

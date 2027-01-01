@@ -246,7 +246,7 @@ TESObjectREFRSync__REFRSyncController* TESObjectREFRSync__REFRSyncController::RE
     *(void**)this = TESObjectREFRSync_REFRSyncController_vftable;
     this->targetHandle = *keyA;
     this->sourceHandle = *flagsB;
-    this->sourceObject = ownerA;
+    this->sourceObject = (NiAVObject*)ownerA;
     if (ownerA)
         _InterlockedIncrement((volatile long*)&ownerA->_refCount);
     this->source = ownerB;

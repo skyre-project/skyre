@@ -1,6 +1,7 @@
 // CombatBehaviorStrafe: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorStrafe.h
 #include "types/CombatBehaviorStrafe.h"
+#include "types/CombatPath.h"
 #include "types/CombatPathT.h"
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
@@ -141,14 +142,6 @@ struct Struct_1408c44d0_tls {
     char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408c44d0_tls) == 0x6A8, "Struct_1408c44d0_tls layout");
-}
-namespace {
-// Struct_1408c44d0_ref_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408c44d0_ref::unk00; class not known)
-struct Struct_1408c44d0_ref_unk00 {
-    unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
-};
-static_assert(sizeof(Struct_1408c44d0_ref_unk00) == 0x18, "Struct_1408c44d0_ref_unk00 layout");
 }
 extern "C" void CombatPath_Update(void* s /* src: GUESS (low) */);  // 1408d8da0
 extern "C" bool CombatBehavior_CheckTargetChanged(void* target /* src: GUESS (medium) passed the ref */);  // 14086d700
@@ -305,8 +298,8 @@ void CombatBehaviorStrafe::Enter() {
 // sub_1408c44d0: dispatch on object type; tail-calls sub_140872fa0 with TLS slot +0x6A0
 char CombatBehaviorStrafe::Update() {
     SKD_FN(1408c44d0);
-    CombatPath_Update((Struct_1408c44d0_ref_unk00*)this->path);
-    unsigned int kind = ((Struct_1408c44d0_ref_unk00*)this->path)->unk14 - 1;  // src: GUESS (low) type field at +0x14, biased by 1
+    CombatPath_Update((CombatPath*)this->path);
+    unsigned int kind = ((CombatPath*)this->path)->state - 1;  // src: GUESS (low) type field at +0x14, biased by 1
     if (kind > 2) {
         Struct_1408c44d0_tls* tls = (Struct_1408c44d0_tls*)((char***)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
         ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->currentThread == 0 ? 0 : tls->currentThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend

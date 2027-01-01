@@ -219,14 +219,6 @@ struct IAnimationStreamRead;
 struct TESForm;
 // Opaque_1405d83b0_v6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405d83b0_v6;
-namespace {
-// Struct_1405d83b0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d83b0_v3 {
-    unsigned char _pad_0[0x18];
-    void* controllers;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d83b0_v3) == 0x20, "Struct_1405d83b0_v3 layout");
-}
 extern "C" char IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160(IAnimationGraphManagerHolder* a, IAnimationStreamRead* b);  // 140553160
 extern "C" char* BGSLoadFormData_ctor(void* a);  // 140637370
 extern "C" BGSLoadGameBuffer* BGSLoadGameBuffer_ctor(void* a);  // 140637820
@@ -710,7 +702,7 @@ void ModelReferenceEffect::Shutdown() {
         visitor[0] = AnimationStreamLoadGame_vftable;
         visitor[1] = loadBuffer;
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160(&static_cast<IAnimationGraphManagerHolder&>(*this), (IAnimationStreamRead*)visitor)) {
-            Struct_1405d83b0_v3* unkC8 = (Struct_1405d83b0_v3*)this->artObject3D;
+            NiAVObject* unkC8 = this->artObject3D;
             if (unkC8) {
                 NiObject* unk18 = (NiObject*)unkC8->controllers;
                 if (unk18) {

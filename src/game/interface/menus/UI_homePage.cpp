@@ -8,14 +8,6 @@
 #include "ui_tween.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1415ffe00_subObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415ffe00_subObject {
-    unsigned char _pad_0[0x10];
-    unsigned char arrayBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415ffe00_subObject) == 0x18, "Struct_1415ffe00_subObject layout");
-}
 extern "C" char DAT_141b5a5a8[];
 extern "C" char DAT_141b5c180[];
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -142,9 +134,9 @@ UI_homePage* UI_homePage::Construct() {
     this->emptyListsBegin = nullptr;
     this->emptyListsEnd = 0;
     this->emptyListsCapacityEnd = 0;
-    Struct_1415ffe00_subObject* subObject = (Struct_1415ffe00_subObject*)&self->scrollingLists;  // src: GUESS (medium) embedded sub-object at +0xE0
+    clib::BSTArray<void>* subObject = &self->scrollingLists;  // src: GUESS (medium) embedded sub-object at +0xE0
     BSTArrayHeapAllocator_ctor(subObject);
-    BSTArrayBase_ctor(&subObject->arrayBase);
+    BSTArrayBase_ctor(&subObject->size);
     return self;
 }
 

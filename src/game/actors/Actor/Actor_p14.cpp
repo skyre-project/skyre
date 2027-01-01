@@ -101,14 +101,6 @@ struct Struct_PkgGuard_p {
 }
 
 namespace {
-// Struct_VATS_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_VATS_target {
-    unsigned char _pad_0[0x38];
-    void* unk38;  // 38
-};
-}
-
-namespace {
 // Struct_1406aff70_IsHeadTurnedAside_interpolator: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406aff70_IsHeadTurnedAside_interpolator {
     unsigned char _pad_0[0x48];
@@ -244,15 +236,6 @@ extern "C" char DAT_14331ec38[];
 extern "C" char DAT_14331ec48[];
 extern "C" void Actor_ComputeCurrentMovementType(char* a, void* b);  // 1406ae5c0
 extern "C" bool AIProcess_GetCachedMovementType(AIProcess* self, Struct_14071cc20* outParam);  // 140701250
-namespace {
-// Struct_1406b5240_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b5240_oldObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406b5240_oldObj) == 0x10, "Struct_1406b5240_oldObj layout");
-}
 extern "C" void sub_140702560(char* a);
 extern "C" char DAT_143350a40[];
 extern "C" char DAT_14191c7f0[];
@@ -1229,8 +1212,8 @@ void Actor::UpdateMovementType() {
                 if (refObj)
                     _InterlockedIncrement(&refObj->_refCount);
                 handler->PostMessage(&holderA);
-                Struct_1406b5240_oldObj* oldObj = (Struct_1406b5240_oldObj*)holderA;  // src: GUESS (medium)
-                if (holderA && _InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1) == 1)
+                MovementMessageMovementTypeChange* oldObj = (MovementMessageMovementTypeChange*)holderA;  // src: GUESS (medium)
+                if (holderA && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
                     ((PolymorphicObject*)oldObj)->DeletingDtor(1);
                 if (refObj) {
                     if (_InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
@@ -1444,7 +1427,7 @@ void Actor::SetupGraphTweener(void* pos__p, float* rot /* src: GUESS (medium) */
     float heading = NormAngle(self->data.angle.z);  // src: GUESS (medium)
     float yawDelta = NormAngle(targetYaw - heading);  // src: GUESS (medium)
     // graph is the animation graph manager holder embedded at +0x38
-    IAnimationGraphManagerHolder* graph = (IAnimationGraphManagerHolder*)&(((Struct_VATS_target*)self)->unk38);  // src: GUESS (high)
+    IAnimationGraphManagerHolder* graph = (IAnimationGraphManagerHolder*)&(static_cast<IAnimationGraphManagerHolder&>(*(self)));  // src: GUESS (high)
     graph->SetGraphVariable(&FixedStrings_GetSingleton()->tweenEntryDirection, yawDelta * 0.15915494f);
     Mat3 m;  // src: GUESS (low)
     MovementUtils_ComputeRotationFromEulerAngles(rot[2], rot[0], rot[1], &m);

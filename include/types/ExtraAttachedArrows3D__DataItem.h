@@ -7,6 +7,7 @@
 #include "skd.h"
 #include "types/_nested.h"
 
+struct NiAVObject;
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BSFadeNode;  // classhdr: method type
@@ -24,7 +25,7 @@ struct ExtraAttachedArrows3D__DataItem {
     SKD_METHOD bool IsFadingOut();                      // sub_14018a930
 
     // members: what the code uses; offsets from the original's code, the end of the class is not known
-    void* arrow3D;                            // 00  // src: FO4_PDB (confidence: high) ExtraAttachedArrows3D::DataItem::spArrow3D (old: unk00)
+    NiAVObject* arrow3D;                      // 00  // src: FO4_PDB (confidence: high) ExtraAttachedArrows3D::DataItem::spArrow3D (old: unk00)  // type src: FO4_PDB
     uint64_t startTime;                       // 08  std::uint64_t  // src: GUESS (confidence: medium) (saved age is turned into a tick time after loading)
     void* source;                             // 10  // src: FO4_PDB (confidence: medium) ExtraAttachedArrows3D::DataItem::pSource (old: unk10)
 };

@@ -38,16 +38,6 @@ struct Struct_1404352c0_unk18 {
 }
 
 namespace {
-// Struct_140435020_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140435020_self {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-    unsigned char _pad_C[0xC];
-    unsigned int unk18;  // 18
-};
-}
-
-namespace {
 // Struct_140434fc0_Obj60_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140434fc0_Obj60_b {
     unsigned char _pad_0[0x18];
@@ -328,11 +318,11 @@ BSFaceGenModel* BSFaceGenModel::Construct_140434f80() {
     SKD_FN(140434f80);
     // base-class vtable is installed first, then overwritten by the derived one
     ((void**)this)[0] = vtbl_1417fffb8;
-    ((BSFaceGenModel*)(this))->_refCount = 0;
+    this->_refCount = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));  // global instance counter
     ((void**)this)[0] = vtbl_1418bfa80;
     this->modelMeshData = nullptr;
-    ((BSFaceGenModel*)(this))->meshProtect = 0;
+    this->meshProtect = 0;
     return this;
 }
 
@@ -342,7 +332,7 @@ BSFaceGenModel* BSFaceGenModel::Construct_140435020(BSFaceGenModel* source /* sr
     BSFaceGenModel* self = this;
     // first vtable, then clear the flag word at +8
     ((void**)self)[0] = vtbl_1417fffb8;
-    ((Struct_140435020_self*)(self))->unk08 = 0;
+    self->_refCount = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
     // final vtable, then store the pointer from source[2] and bump its refcount
     ((void**)self)[0] = vtbl_1418bfa80;
@@ -350,7 +340,7 @@ BSFaceGenModel* BSFaceGenModel::Construct_140435020(BSFaceGenModel* source /* sr
     volatile long* refCount = (volatile long*)source->modelMeshData;  // src: GUESS (medium)
     if (refCount)
         _InterlockedIncrement(refCount);
-    ((Struct_140435020_self*)(self))->unk18 = 0;
+    self->meshProtect = 0;
     return self;
 }
 

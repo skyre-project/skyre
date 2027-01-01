@@ -1,6 +1,7 @@
 // BSLookAtModifierUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLookAtModifierUtils.h
 #include "types/BSLookAtModifierUtils.h"
+#include "types/BSLookAtModifierBoneData.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/HavokError.h"
 #include "types/hkaPose.h"
@@ -49,29 +50,12 @@ struct Struct_140bbeab0_unk18_el {
 static_assert(sizeof(Struct_140bbeab0_unk18_el) == 0x30, "Struct_140bbeab0_unk18_el layout");
 }
 namespace {
-// Struct_140bbeab0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bbeab0_a1 {
-    unsigned char _pad_0[0x90];
-    unsigned char targetLocation[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bbeab0_a1) == 0x98, "Struct_140bbeab0_a1 layout");
-}
-namespace {
 // Struct_140bbeab0_lastElem_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbeab0_lastElem_2 {
     unsigned char _pad_0[0x10];
     unsigned char forwardAxis[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_lastElem_2) == 0x18, "Struct_140bbeab0_lastElem_2 layout");
-}
-namespace {
-// Struct_140bbeab0_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_140bbeab0_p {
-    unsigned char _pad_0[0x2C];
-    unsigned char isEnabled;  // 2C  src: GUESS (medium)
-    unsigned char _pad_2D[0x13];
-};
-static_assert(sizeof(Struct_140bbeab0_p) == 0x40, "Struct_140bbeab0_p layout");
 }
 namespace {
 // Struct_140bbeab0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -302,7 +286,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
 
         __m128 zero = _mm_setzero_ps();
         V4 targetPos;
-        targetPos.v = *(__m128*)((Struct_140bbeab0_a1*)lookAtModifier)->targetLocation;
+        targetPos.v = *(__m128*)lookAtModifier->targetLocation;
         if (lookAtModifier->lookAtCamera) {
             __m128 x = _mm_load_ss(&lookAtModifier->lookAtCameraX);
             __m128 y = _mm_load_ss(&lookAtModifier->lookAtCameraY);
@@ -527,9 +511,9 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
         int activeCount = 0;
         float avgAngle = 0.0f;
         if (bonesCount > 0) {
-            Struct_140bbeab0_p* p = (Struct_140bbeab0_p*)lookAtModifier->bonesData;
+            BSLookAtModifierBoneData* p = (BSLookAtModifierBoneData*)lookAtModifier->bonesData;
             for (int i = 0; i < bonesCount; ++i, ++p) {
-                if (p->isEnabled && *(int16_t*)p < numBones) {
+                if (p->enabled && *(int16_t*)p < numBones) {
                     ++activeCount;
                 }
             }

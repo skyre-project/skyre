@@ -1,6 +1,7 @@
 // BGSAttachTechniquesUtil: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAttachTechniquesUtil.h
 #include "types/BGSAttachTechniquesUtil.h"
+#include "types/TESRace.h"
 #include "types/TESForm.h"
 #include "slot_call.h"
 #include "types/NiObject.h"
@@ -30,13 +31,6 @@ struct Struct_1401f6390_p {
     unsigned int nameCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* names;  // 20  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1401f6390_actorRace: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401f6390_actorRace {
-    unsigned char _pad_0[0x70];
-    unsigned char keywordForm[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 // Opaque_1401f6390_child: an object the code only passes on; src: SHAPE (class not known)
@@ -167,7 +161,7 @@ bool BGSAttachTechniquesUtil::ProcessAttachTechniques(void** visitor /* src: GUE
                 }
                 esc[j] = 0;
                 nameBuf.append(esc);
-                BGSKeywordForm* childList = (BGSKeywordForm*)((Struct_1401f6390_actorRace*)self->actorRace)->keywordForm;  // src: GUESS (low)
+                BGSKeywordForm* childList = &static_cast<BGSKeywordForm&>(*(self->actorRace));  // src: GUESS (low)
                 for (unsigned ki = 0; ki < childList->numKeywords; ++ki) {
                     Opaque_1401f6390_child* child = (Opaque_1401f6390_child*)((void**)childList->keywords)[ki];  // src: GUESS (low)
                     const char* childName = CallSlot<const char*>(&TESForm_vtbl::GetFormEditorID, child);  // src: GUESS (low)

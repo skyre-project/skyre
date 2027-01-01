@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/TESQuestStartStopEvent.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/NiRefObject.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
@@ -358,14 +359,6 @@ struct Struct_1409c7060_a1_2 {
     unsigned char eventProcessedCallbacks[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimScript__QuestCallbackMgr)
 };
 static_assert(sizeof(Struct_1409c7060_a1_2) == 0xA8, "Struct_1409c7060_a1_2 layout");
-}
-namespace {
-// Struct_1409c7060_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c7060_buf {
-    unsigned char _pad_0[0x10];
-    void* writePos;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c7060_buf) == 0x18, "Struct_1409c7060_buf layout");
 }
 namespace {
 
@@ -1066,9 +1059,9 @@ bool SkyrimScript__QuestCallbackMgr::SaveGame(BSMemStorage* memStorage) {
         if ((memStorage->useStreamBuffer) && memStorage->streamBuffer) {
             err = BSStorage_PrepareStreamBuffer(memStorage, 4);
             if (!err) {
-                Struct_1409c7060_buf* buf = (Struct_1409c7060_buf*)*(char**)&memStorage->streamBuffer;
-                *(unsigned int*)buf->writePos = count;
-                *(char**)&buf->writePos += 4;
+                BSStorageDefs__StreamBuffer* buf = memStorage->streamBuffer;
+                *(unsigned int*)buf->head = count;
+                *(char**)&buf->head += 4;
             }
         } else {
             err = memStorage->Write(4, &count);

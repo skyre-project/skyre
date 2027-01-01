@@ -1,6 +1,7 @@
 // sub_140a9a030: zlib deflate_rle (run-length encoding compression)
 // name: deflate_rle  // src: GUESS (confidence: high) (zlib deflate_rle comment in header)
 #include "types/deflate_state.h"
+#include "types/z_stream.h"
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -8,19 +9,6 @@
 namespace {
 struct Struct_140a9a030_ds;
 }
-namespace {
-// Struct_140a9a030_strm: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a9a030_strm {
-    unsigned char _pad_0[0x10];
-    void* nextOut;                        // 10  src: GUESS (medium)
-    unsigned int avail;                 // 18  src: GUESS (low)
-    unsigned int totalOut;                 // 1C  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    Struct_140a9a030_ds* state;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a9a030_strm) == 0x30, "Struct_140a9a030_strm layout");
-}
-
 namespace {
 // Struct_140a9a030_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a9a030_unk00 {
@@ -120,21 +108,21 @@ extern "C" int sub_140a9a030(deflate_state* self, int flush) {
             int32_t block_start = self->blockStart;
             char* buf = (block_start >= 0) ? ((char*)self->window + (u32)block_start) : nullptr;
             crt_tr_flush_block(self, buf, (u32)self->stringStart - (u32)block_start, 0);
-            Struct_140a9a030_strm* strm = (Struct_140a9a030_strm*)self->stream;
+            z_stream* strm = (z_stream*)self->stream;
             self->blockStart = self->stringStart;
-            Struct_140a9a030_ds* ds = strm->state;
+            Struct_140a9a030_ds* ds = (Struct_140a9a030_ds *)strm->state;
             bi_flush_Thunk(ds);
             u32 len = ds->length;
-            u32 avail = strm->avail;
+            u32 avail = strm->avail_out;
             if (len > avail) {
                 len = avail;
             }
             if (len != 0) {
-                memcpy(strm->nextOut, ds->pendingOut, len);
-                *(char**)&strm->nextOut += len;
+                memcpy(strm->next_out, ds->pendingOut, len);
+                *(char**)&strm->next_out += len;
                 *(char**)&ds->pendingOut += len;
-                strm->totalOut += len;
-                strm->avail -= len;
+                strm->total_out += len;
+                strm->avail_out -= len;
                 ds->length -= len;
                 if ((u32)ds->length == 0) {
                     ds->pendingOut = ds->pendingBuffer;

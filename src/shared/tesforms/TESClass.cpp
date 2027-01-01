@@ -45,15 +45,6 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" unsigned int DAT_14369a278;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1403b2890_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403b2890_self_2 {
-    unsigned char _pad_0[0x68];
-    float bleedoutDefault;                        // 68  src: GUESS (medium)
-    unsigned int voicePoints;                 // 6C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403b2890_self_2) == 0x70, "Struct_1403b2890_self_2 layout");
-}
 extern "C" float DAT_1420a13a8;
 extern "C" uint32_t DAT_1420a12a0;
 
@@ -164,15 +155,15 @@ TESClass* TESClass::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) 
 // sub_1403b2890: initializes fields at +0x50..+0x70 of an object
 void TESClass::InitializeData() {
     SKD_FN(1403b2890);
-    TESClass* self = (TESClass*)this;
+    TESClass* self = this;
     (*(unsigned long long*)&self->data.unk00) = 0;
     (*(unsigned long long*)&self->data.skillWeights.archery) = 0;
     (*(unsigned long long*)&self->data.skillWeights.alchemy) = 0;
     (*(unsigned long long*)&self->data.bleedoutDefault) = 0;
     (*(unsigned int*)&self->data.attributeWeights.health) = 0;
     _ReadWriteBarrier();
-    ((Struct_1403b2890_self_2*)self)->bleedoutDefault = fBleedoutDefault;
-    ((Struct_1403b2890_self_2*)self)->voicePoints = iVoicePointsDefault;
+    self->data.bleedoutDefault = fBleedoutDefault;
+    self->data.voicePoints = iVoicePointsDefault;
 }
 
 // sub_1403b2b10  name: TESClass::GetMaximumTrainingLevel  // src: GUESS (confidence: high) (reads the field at that offset; nothing else happens)

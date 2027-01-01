@@ -1,6 +1,7 @@
 // DoorLock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DoorLock.h
 #include "types/DoorLock.h"
+#include "types/TESGlobal.h"
 #include "types/REFR_LOCK.h"
 #include "types/TESForm.h"
 #include "types/TESObjectREFR.h"
@@ -49,27 +50,8 @@ extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
 extern "C" void* TESObjectREFR_GetOwnershipGlobal(TESObjectREFR* self);  // 140300560
 // Opaque_140267920_outPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140267920_outPtr;
-namespace {
-// Struct_140267920_lockData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140267920_lockData {
-    unsigned char lockDataLevel;  // 00  src: GUESS (medium)
-    unsigned char _pad_1[0x7];
-    void* lockDataKey;                        // 08  src: GUESS (medium)
-    unsigned char lockDataFlags;                // 10  src: GUESS (medium)
-    unsigned char _pad_11[0x7];
-};
-static_assert(sizeof(Struct_140267920_lockData) == 0x18, "Struct_140267920_lockData layout");
-}
 struct TESActorBaseData;
 struct TESFaction;
-namespace {
-// Struct_140268000_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140268000_unk40 {
-    unsigned char _pad_0[0x34];
-    float unk34;  // 34
-};
-static_assert(sizeof(Struct_140268000_unk40) == 0x38, "Struct_140268000_unk40 layout");
-}
 namespace {
 // Struct_140268000_otherObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140268000_otherObj {
@@ -81,14 +63,6 @@ static_assert(sizeof(Struct_140268000_otherObj) == 0x38, "Struct_140268000_other
 // Opaque_140268000_otherObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140268000_otherObj;
 extern "C" unsigned char TESActorBaseData_GetFactionRank(TESActorBaseData* rangeOwner /* src: GUESS (low) */, const TESFaction* kindObj /* src: GUESS (low) */, bool flag /* src: GUESS (low) */);  // 1401dd650
-namespace {
-// Struct_1402679c0_candidate: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1402679c0_candidate {
-    unsigned char _pad_0[0x40];
-    signed char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402679c0_candidate) == 0x41, "Struct_1402679c0_candidate layout");
-}
 struct Actor;
 extern "C" unsigned char TESObjectCELL_IsActorCellOwner(TESObjectCELL* cellPtr /* src: GUESS (low) */, TESObjectREFR* refr /* src: GUESS (low) */);  // 1402bb630
 extern "C" unsigned char Actor_IsAlarmed(Actor* actorBase /* src: GUESS (low) */);  // 140681d60
@@ -106,14 +80,6 @@ struct Struct_140267bf0_ownerActor {
 static_assert(sizeof(Struct_140267bf0_ownerActor) == 0x38, "Struct_140267bf0_ownerActor layout");
 }
 struct PlayerCharacter;
-namespace {
-// Struct_140267bf0_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140267bf0_refData {
-    unsigned char _pad_0[0x34];
-    float refValue;  // 34  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140267bf0_refData) == 0x38, "Struct_140267bf0_refData layout");
-}
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" int BGSRelationship_GetRelationshipFavorPointsValue(const TESNPC*, const TESNPC*);  // 1403a4e80
 extern "C" TESActorBase* Actor_GetActorBase(Actor* a);  // 14069dcd0
@@ -156,7 +122,7 @@ extern "C" int REFR_LOCK_GetLockLevel(REFR_LOCK* a, TESObjectREFR* b);  // 14018
 // sub_140267860: builds a 0x48-byte record from a2 via helper calls; returns a1.
 char* DoorLock::Construct_140267860(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(140267860);
-    DoorLock* out /* src: GUESS (medium) */ = (DoorLock*)this;
+    DoorLock* out /* src: GUESS (medium) */ = this;
     // Record fields are written at the offsets below (0x48 bytes total).
     out->lockDataLevel = 0;
     (*(unsigned long long*)&out->lockDataKey) = 0;
@@ -167,7 +133,7 @@ char* DoorLock::Construct_140267860(TESObjectREFR* ref /* src: GUESS (medium) */
     TESForm* handleRef = 0;  // src: GUESS (low)
     if (handle)
         handleRef = (TESForm*)DoorTeleportData_GetTeleportCell(handle);
-    out->teleportDoorCell = handleRef;
+    out->teleportDoorCell = (TESObjectCELL*)handleRef;
     REFR_LOCK* srcRecord = (REFR_LOCK*)ref->GetLock();  // src: GUESS (medium)
     if (srcRecord) {
         (*(unsigned long long*)&out->lockDataKey) = (unsigned long long)srcRecord->key;
@@ -181,7 +147,7 @@ char* DoorLock::Construct_140267860(TESObjectREFR* ref /* src: GUESS (medium) */
     }
     out->ownershipForm = ref->GetOwner();  // src: GUESS (low)
     out->ownershipRank = ref->GetOwnershipRank();  // src: GUESS (low)
-    out->ownershipGlobal = TESObjectREFR_GetOwnershipGlobal(ref);  // src: GUESS (low)
+    out->ownershipGlobal = (TESGlobal*)TESObjectREFR_GetOwnershipGlobal(ref);  // src: GUESS (low)
     return (char*)out;  // src: GUESS (low)
 }
 
@@ -194,8 +160,8 @@ void* DoorLock::SetFromDoorRef(TESObjectREFR* ref /* src: GUESS (medium) */) {
     TESForm* formRef = (TESForm*)TESObjectREFR_GetTeleport(ref);  // src: GUESS (low)
     if (formRef)
         formRef = (TESForm*)DoorTeleportData_GetTeleportCell(formRef);
-    out->teleportDoorCell = formRef;
-    Struct_140267920_lockData* lockData = (Struct_140267920_lockData*)ref->GetLock();  // GetLock; src: GUESS (medium)
+    out->teleportDoorCell = (TESObjectCELL*)formRef;
+    DoorLock* lockData = (DoorLock*)ref->GetLock();  // GetLock; src: GUESS (medium)
     if (lockData) {
         out->lockDataKey = lockData->lockDataKey;
         out->lockDataLevel = lockData->lockDataLevel;
@@ -209,7 +175,7 @@ void* DoorLock::SetFromDoorRef(TESObjectREFR* ref /* src: GUESS (medium) */) {
     out->ownershipForm = ref->GetOwner();  // GetOwner
     out->ownershipRank = ref->GetOwnershipRank();
     Opaque_140267920_outPtr* outPtr = (Opaque_140267920_outPtr*)TESObjectREFR_GetOwnershipGlobal(ref);  // src: GUESS (low)
-    out->ownershipGlobal = outPtr;
+    out->ownershipGlobal = (TESGlobal*)outPtr;
     return outPtr;  // src: GUESS (low)
 }
 
@@ -230,7 +196,7 @@ unsigned long long DoorLock::IsAnOwner(Struct_140268000* expected /* src: GUESS 
             if (this->ownershipGlobal == nullptr) {
                 result = 0;
             } else {
-                float absValue = ((Struct_140268000_unk40*)this->ownershipGlobal)->unk34;  // src: GUESS (low)
+                float absValue = this->ownershipGlobal->value;  // src: GUESS (low)
                 if (absValue < 0.0f) {
                     absValue = -absValue;
                 }
@@ -259,7 +225,7 @@ unsigned char DoorLock::CanActorIgnoreDoorLock(Actor* actor /* src: GUESS (mediu
     TESObjectCELL* cell;  // src: GUESS (medium)
     TESObjectCELL* target;  // src: GUESS (low)
     bool notFlagged;  // src: GUESS (medium)
-    Struct_1402679c0_candidate* candidate;  // src: GUESS (low)
+    TESObjectCELL* candidate;  // src: GUESS (low)
     if (!actor)
         return result;
     if (!((char)this->lockDataFlags & 1) && allowFallback)
@@ -279,19 +245,19 @@ unsigned char DoorLock::CanActorIgnoreDoorLock(Actor* actor /* src: GUESS (mediu
         LABEL_21:
             if (!(g_pPlayer->boolFlags & 0x1000))
                 return result;
-            candidate = (Struct_1402679c0_candidate*)this->teleportDoorCell;
+            candidate = this->teleportDoorCell;
             if (!candidate || this->lockDataLevel == 0x64)
                 return result;
-            if (!(candidate->cellFlags & 1))
+            if (!((*(signed char*)&candidate->cellFlags) & 1))
                 return 1;
-            notFlagged = (candidate->cellFlags & 0x20) == 0;
+            notFlagged = ((*(signed char*)&candidate->cellFlags) & 0x20) == 0;
             goto LABEL_26;
         }
     }
-    target = (TESObjectCELL*)this->teleportDoorCell;
+    target = this->teleportDoorCell;
     if (!target || !target->GetOwner())
         return 1;
-    notFlagged = TESObjectCELL_IsActorCellOwner((TESObjectCELL*)this->teleportDoorCell, actor) == 0;
+    notFlagged = TESObjectCELL_IsActorCellOwner(this->teleportDoorCell, actor) == 0;
 LABEL_26:
     if (!notFlagged)
         return 1;
@@ -324,11 +290,11 @@ bool DoorLock::IsAnOwner_140267bf0(TESObjectREFR* target /* src: GUESS (medium) 
             BGSRelationship_GetRelationshipFavorPointsValue(handle, (const TESNPC*)baseForm);
             result = true;
         } else {
-            Struct_140267bf0_refData* refData = (Struct_140267bf0_refData*)this->ownershipGlobal;  // src: GUESS (medium)
+            TESGlobal* refData = this->ownershipGlobal;  // src: GUESS (medium)
             if (!refData) {
                 result = false;
             } else {
-                float refValue = refData->refValue;  // src: GUESS (low)
+                float refValue = refData->value;  // src: GUESS (low)
                 unsigned absBits = *(unsigned*)&refValue & 0x7fffffffu;  // src: GUESS (low)
                 float absValue = *(float*)&absBits;  // src: GUESS (low)
                 if (!(absValue > 0.0001f))
@@ -368,9 +334,9 @@ bool DoorLock::CanActorIgnoreDoorLock_140267d70(Struct_140268000* handle /* src:
          this->ownershipForm == 0 ||
          this->teleportDoorCell != 0) &&
         TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)this->doorCell, handle->actorBase)) {
-        TESObjectCELL* secondary = (TESObjectCELL*)this->teleportDoorCell;  // src: GUESS (low)
+        TESObjectCELL* secondary = this->teleportDoorCell;  // src: GUESS (low)
         // Secondary is valid unless it is a cell-owned form that fails the cell-target check.
-        if (!secondary || !secondary->GetOwner() || TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)this->teleportDoorCell, handle->actorBase))
+        if (!secondary || !secondary->GetOwner() || TESObjectCELL_IsActorBaseCellOwner(this->teleportDoorCell, handle->actorBase))
             return true;
     } else {
         strict = true;
@@ -390,7 +356,7 @@ char DoorLock::CanActorUnlockDoorLock(Struct_140267e80* target /* src: GUESS (me
     if (!(this->lockDataFlags & 1))
         return 1;
     if ((void*)this->doorCell != 0 && *(unsigned long long*)target != ((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer) && (((void*)this->teleportDoorCell == 0 && DoorLock_IsAnOwner_68000(this, target, true)) || (void*)this->ownershipForm == 0 || (void*)this->teleportDoorCell != 0) && TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)this->doorCell, *(void**)target)) {
-        TESObjectCELL* linked = (TESObjectCELL*)this->teleportDoorCell;  // src: GUESS (medium) second ref slot
+        TESObjectCELL* linked = this->teleportDoorCell;  // src: GUESS (medium) second ref slot
         if (!linked || !linked->GetOwner() || TESObjectCELL_IsActorBaseCellOwner(linked, *(void**)target))
             return 1;
     } else {

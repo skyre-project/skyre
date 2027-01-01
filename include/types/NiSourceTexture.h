@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/NiTexture.h"
 
+struct BSResource__Stream;
 struct BSDynamicTriShape;
 struct BSFadeNode;
 struct BSGeometry;
@@ -97,7 +98,7 @@ struct NiSourceTexture : public NiTexture {
 
     // flat union member was: const NiSourceTexture_vtbl* vtbl;             // classhdr: vtable access
 
-    void* resourceStream;                     // 40  BSResource::Stream*
+    BSResource__Stream* resourceStream;       // 40  BSResource::Stream*  // type src: COMMONLIB
     void* rendererTexture;                    // 48  BSGraphics::Texture*
     uint8_t flags;                            // 50  std::uint8_t
     uint8_t pad51;                            // 51  std::uint8_t

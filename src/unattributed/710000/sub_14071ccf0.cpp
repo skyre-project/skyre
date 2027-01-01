@@ -17,15 +17,6 @@
 #include "singletons.h"
 
 namespace {
-// Struct_14071ccf0_selfCallback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14071ccf0_selfCallback {
-    unsigned char _pad_0[0x28];
-    char* worldLocation;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14071ccf0_selfCallback) == 0x30, "Struct_14071ccf0_selfCallback layout");
-}
-
-namespace {
 // Struct_14071ccf0_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071ccf0_actorRef {
     void* actor;  // 00  src: GUESS (low)
@@ -128,9 +119,9 @@ extern "C" unsigned sub_14071ccf0(Struct_14071ccf0_actorRef* actorRef /* src: GU
         return result;
     }
 
-    Struct_14071ccf0_selfCallback* selfCallback = (Struct_14071ccf0_selfCallback*)selfAI->high;  // src: GUESS (low)
+    HighProcessData* selfCallback = selfAI->high;  // src: GUESS (low)
     if (selfCallback)
-        selfCallback = (Struct_14071ccf0_selfCallback*)selfCallback->worldLocation;
+        selfCallback = (HighProcessData*)selfCallback->sandboxLocation;
 
     float dist = fAISocialRadiusToTriggerConversation;  // src: GUESS (medium)
     if ((*(unsigned char*)&((TESObjectCELL*)actor->parentCell)->cellFlags & 1) != 0)

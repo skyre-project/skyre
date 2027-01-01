@@ -10,28 +10,10 @@
 //   tag: SWF tag code (0x4b = DefineFont3: coordinates in 1/20 units), len: byte length of the shape data
 //   fills / lines: style arrays {data, u64 count} (0x38 / 0x20-byte entries), heap: allocator (default ctx heap)
 #include "types/Struct_140e279d0.h"
+#include "types/GFxMovieDataDef__LoadTaskData.h"
 #include "types/GFxLoadProcess.h"
 #include "types/GFxStream.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e29810_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e29810_unk38 {
-    unsigned char _pad_0[0x30];
-    char* pathAllocator;                        // 30  src: GUESS (medium)
-    void* heap;                        // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e29810_unk38) == 0x40, "Struct_140e29810_unk38 layout");
-}
-
-namespace {
-// Struct_140e29810_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e29810_ctx {
-    unsigned char _pad_0[0x48];
-    unsigned char stream[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e29810_ctx) == 0x50, "Struct_140e29810_ctx layout");
-}
 
 namespace {
 // Struct_140e29810_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -92,23 +74,6 @@ static_assert(sizeof(Struct_140e29810_fills) == 0x10, "Struct_140e29810_fills la
 }
 
 namespace {
-// Struct_140e29810_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e29810_parent {
-    unsigned char _pad_0[0x10];
-    void* file;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x11];
-    unsigned char unusedBits;  // 29  src: GUESS (medium)
-    unsigned char _pad_2A[0x6];
-    unsigned long long fileName;  // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x14];
-    unsigned int bufferPos;                 // 4C  src: GUESS (medium)
-    unsigned int bufferDataSize;                 // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_140e29810_parent) == 0x58, "Struct_140e29810_parent layout");
-}
-
-namespace {
 // Struct_140e29810_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e29810_self {
     Struct_140e29810_unk00* vtbl;      // 00  src: GUESS (medium)
@@ -146,9 +111,9 @@ inline double sc(int v, float s) { return (float)v * s; }
 
 extern "C" void sub_140e29810(Struct_140e29810_self* self, GFxLoadProcess* ctx, int tag, int len, char withStyles, Struct_140e29810_fills* fills, Struct_140e279d0* lines,
                               char* heap) {
-    if (!heap) heap = ((Struct_140e29810_unk38*)ctx->pLoadData)->pathAllocator;
-    Struct_140e29810_parent* parent = (Struct_140e29810_parent*)ctx->pAltStream;
-    if (!parent) parent = (Struct_140e29810_parent*)((Struct_140e29810_ctx*)ctx)->stream;
+    if (!heap) heap = (char *)ctx->pLoadData->pPathAllocator;
+    GFxStream* parent = ctx->pAltStream;
+    if (!parent) parent = (GFxStream*)&ctx->ProcessInfo;
 
     int consumed = 0;
     if (withStyles) {
@@ -161,13 +126,13 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, GFxLoadProcess* ctx, 
             alignas(16) float r[4] = {0, 0, 0, 0};
             GFxStream_ReadRect((char*)parent, r);
             (*(void (**)(char*, void*))(self->vtbl)->unk10)((char*)self, r);
-            unsigned p = parent->bufferPos;
-            parent->unusedBits = 0;
-            if ((int)(parent->bufferDataSize - p) < 1) {
+            unsigned p = parent->Pos;
+            parent->UnusedBits = 0;
+            if ((int)((unsigned int)parent->DataSize - p) < 1) {
                 GFxStream_PopulateBuffer1((char*)parent);
-                p = parent->bufferPos;
+                p = parent->Pos;
             }
-            parent->bufferPos = p + 1;
+            parent->Pos = p + 1;
         }
         GFx_ReadFillStyles((char*)fills, ctx, tag);
         GFx_ReadLineStyles(lines, ctx, tag);
@@ -209,7 +174,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, GFxLoadProcess* ctx, 
         data[1] = (c >> 8) & 0x7f;
         data += 2;
     }
-    parent->unusedBits = 0;
+    parent->UnusedBits = 0;
     GFxStream_ReadToBuffer((char*)parent, data, shapeLen);
 
     float scale = 1.0f;
@@ -217,13 +182,13 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, GFxLoadProcess* ctx, 
         scale = 0.05f;
         self->shapeFlags |= 2;
     }
-    void* file = parent->file;
-    void* heap38 = ((Struct_140e29810_unk38*)ctx->pLoadData)->heap;
+    void* file = parent->pParseControl;
+    void* heap38 = ctx->pLoadData->pHeap;
     void* handle = GFxStream_GetPLog((char*)parent);
     alignas(16) char strm[0x270];  // nested GFx stream over the copied records (one stack object)
     GFxStream_ctor_77e70(strm, data, shapeLen, heap38, handle, file);
     ((Struct_140e29810_strm*)strm)->unusedBits = 0;
-    ctx->pAltStream = strm;
+    ctx->pAltStream = (GFxStream*)strm;
 
     int fillBits = GFxStream_ReadUInt(strm, 4);
     int lineBits = GFxStream_ReadUInt(strm, 4);
@@ -400,7 +365,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, GFxLoadProcess* ctx, 
         for (unsigned i = 0, sh = 0; i < lenBytes; ++i, sh += 8) *h++ = newTotal >> sh;
     } else {
         GFxLogBase_GFxStream_LogWarning(strm, (long long)"Error: Corrupted shape detected in file %s\n",
-                                        (parent->fileName & ~3ull) + 0xc);
+                                        (((unsigned long long)parent->FileName_pData) & ~3ull) + 0xc);
         buf->recordHeader = 0;
         buf->unk04 = 0;
         if (total > 6) GFxPathAllocator_ReallocLastBlock(heap, (long long)buf, total, 6);

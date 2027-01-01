@@ -36,14 +36,6 @@ struct Struct_14055d650_outRef {
 };
 }
 namespace {
-// Struct_14055d650_projectileObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14055d650_projectileObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14055d650_projectileObj) == 0xC, "Struct_14055d650_projectileObj layout");
-}
-namespace {
 struct Struct_14055d650_ctxSettingsAlt;
 }
 namespace {
@@ -61,14 +53,6 @@ struct Struct_14055d650_newRef {
     float fCombatRangedAimVariance;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055d650_newRef) == 0xA4, "Struct_14055d650_newRef layout");
-}
-namespace {
-// Struct_14055d650_itemForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14055d650_itemForm {
-    unsigned char _pad_0[0x90];
-    char* itemModel;  // 90  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14055d650_itemForm) == 0x98, "Struct_14055d650_itemForm layout");
 }
 // Opaque_14055d650_tlsArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14055d650_tlsArray;
@@ -159,25 +143,25 @@ volatile int** CombatBehaviorContextRanged::Construct_14055d650(CombatInventoryI
         resolvedPtr = (Actor*)slotPair[0];
     }
     slotPair[1] = (char*)resolvedPtr;
-    Struct_14055d650_itemForm* itemForm = (Struct_14055d650_itemForm*)*(char**)&invItem->item;  // src: GUESS (medium)
-    TESObjectWEAP* itemFormSaved = (TESObjectWEAP*)itemForm;  // src: GUESS (low)
+    TESObjectWEAP* itemForm = (TESObjectWEAP*)*(char**)&invItem->item;  // src: GUESS (medium)
+    TESObjectWEAP* itemFormSaved = itemForm;  // src: GUESS (low)
     TESAmmo* ammo = (TESAmmo*)CombatInventoryItemRanged_QAmmo((char*)invItem);  // src: GUESS (medium)
-    Struct_14055d650_projectileObj* projectileObj = nullptr;  // src: GUESS (medium)
+    CombatProjectileAimController* projectileObj = nullptr;  // src: GUESS (medium)
     if (ammo && ammo->data_110.projectile) {
         CombatProjectileAimController* allocated = (CombatProjectileAimController*)MemoryManager::Instance().Allocate(0xD0, 0, false);  // src: GUESS (medium)
         if (allocated) {
-            SpellItem* itemModel = (SpellItem*)itemForm->itemModel;  // src: GUESS (low)
+            SpellItem* itemModel = (SpellItem*)itemForm->formEnchanting;  // src: GUESS (low)
             BGSProjectile* projectile = (BGSProjectile*)(*(char**)&ammo->data_110.projectile);  // src: GUESS (low)
             Struct_14055d650_ctxSettingsAlt* ctxSettingsAlt = (mainCtx->combatThread->unk158)->unk20;  // src: GUESS (low)
             float maxRange = invItem->GetMaxRange();  // src: GUESS (low)
             NiNode* helperResult = (NiNode*)Actor_GetFireNode_92260(resolvedPtr, itemFormSaved);  // src: GUESS (low)
-            projectileObj = (Struct_14055d650_projectileObj*)allocated->Construct(ctxSettingsAlt, projectile, itemModel, helperResult, maxRange, 4);
-            itemForm = (Struct_14055d650_itemForm*)itemFormSaved;
+            projectileObj = allocated->Construct(ctxSettingsAlt, projectile, itemModel, helperResult, maxRange, 4);
+            itemForm = itemFormSaved;
         }
         NiRefObject* prevRef = (NiRefObject*)*outRef;  // src: GUESS (low)
         if ((char*)prevRef != (char*)projectileObj) {
             if (projectileObj)
-                _InterlockedIncrement((volatile long*)&projectileObj->refCount);
+                _InterlockedIncrement((volatile long*)&projectileObj->_refCount);
             *outRef = (volatile int*)projectileObj;
             if (prevRef && _InterlockedExchangeAdd((volatile long*)&prevRef->_refCount, -1) == 1)
                 prevRef->DeleteThis();

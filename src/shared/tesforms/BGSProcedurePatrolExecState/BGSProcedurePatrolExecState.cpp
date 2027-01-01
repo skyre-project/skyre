@@ -33,16 +33,6 @@ struct Struct_RefGuard_p {
 }
 
 namespace {
-// Struct_14047bfa0_ref48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047bfa0_ref48 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14047bfa0_ref48) == 0x10, "Struct_14047bfa0_ref48 layout");
-}
-
-namespace {
 // Struct_14047bbc0_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047bbc0_embedded {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -261,15 +251,15 @@ void BGSProcedurePatrolExecState::SaveGame(BGSSaveGameBuffer* stream /* src: GUE
         (*(void (**)(void*, char*, char*))(*(char**)child20 + 0x30))(child20, (char*)stream, (char*)ctx);
     }
     ScopeObj scope((char*)stream);  // src: GUESS (low)
-    Struct_14047bfa0_ref48* ref48 = (Struct_14047bfa0_ref48*)this->pathRequest;  // src: GUESS (medium)
+    PathingRequest* ref48 = this->pathRequest;  // src: GUESS (medium)
     if (ref48)
-        _InterlockedIncrement((volatile long*)&ref48->refCount);  // refcount AddRef
+        _InterlockedIncrement((volatile long*)&ref48->_refCount);  // refcount AddRef
     (*(void (**)(char*, char**))(scope.d[0] + 0x60))((char*)&scope, (char**)&ref48);
     stream->SaveDataEndian(&this->pathThroughMarker, 1);
     stream->SaveDataEndian(&this->completed, 1);
     stream->SaveDataEndian(&this->initInFlight, 1);
     // Release the ref taken above; free via vslot 0 when the count hits zero.
-    if (ref48 && _InterlockedExchangeAdd((volatile long*)&ref48->refCount, -1) == 1)
+    if (ref48 && _InterlockedExchangeAdd((volatile long*)&ref48->_refCount, -1) == 1)
         ((PolymorphicObject*)ref48)->DeletingDtor(1);
 }
 

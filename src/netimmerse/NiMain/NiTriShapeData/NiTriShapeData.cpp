@@ -19,16 +19,6 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 
-namespace {
-// Struct_140f172f0_pkObject: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f172f0_pkObject {
-    unsigned char _pad_0[0x70];
-    int triListLength;  // 70  src: GUESS (low) (field of NiTriShapeData)
-    unsigned char _pad_74[0x4];
-    void* pusTriList;  // 78  src: GUESS (low) (field of NiTriShapeData)
-};
-static_assert(sizeof(Struct_140f172f0_pkObject) == 0x80, "Struct_140f172f0_pkObject layout");
-}
 struct Opaque_140f171e0_triList;
 typedef long long (*SkipFn)(void*, unsigned int);
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
@@ -100,7 +90,7 @@ bool NiTriShapeData::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     bool equal = false;  // src: GUESS (low) (only false-initialised result returned on the fall-through path)
     if (this->NiTriBasedGeomData::IsEqual(pkObject)) {
         int count = this->triListLength;  // src: GUESS (medium)
-        if (count == ((Struct_140f172f0_pkObject*)pkObject)->triListLength && !crt_memcmp(this->pusTriList, ((Struct_140f172f0_pkObject*)pkObject)->pusTriList, (unsigned)(2 * count))) {
+        if (count == ((NiTriShapeData*)pkObject)->triListLength && !crt_memcmp(this->pusTriList, ((NiTriShapeData*)pkObject)->pusTriList, (unsigned)(2 * count))) {
             return true;
         }
     }

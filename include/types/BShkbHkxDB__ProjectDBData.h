@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BShkbHkxDB__DBData.h"
 
+struct hkbSymbolIdMap;
+struct hkbCharacterSetup;
 struct hkbAnimationBindingSet;
 struct hkbProjectData;
 struct BShkbHkxDB__ProjectDBData;
@@ -78,12 +80,12 @@ struct BShkbHkxDB__ProjectDBData : public BShkbHkxDB__DBData {
     clib::BSTArray<void> animationUseCounts;  // 130  BSTArray<void>  // src: GUESS (confidence: medium) (byte per animation, raised on bind, lowered on unbind, released at zero)
     uint64_t identifier;                      // 148  std::uint64_t  // src: FO4_PDB +0x148 (old: unk148)
     hkbAnimationBindingSet* animationBindingSet; // 150  (run time: hkbAnimationBindingSet)  // src: FO4_PDB (confidence: high) ProjectDBData::spAnimationBindingSet (handed out by BeginInit after the identifier; between matching members)
-    void* characterPropertyIdMap;             // 158  // src: FO4_PDB +0x158 (old: unk158)
+    hkbSymbolIdMap* characterPropertyIdMap;   // 158  // src: FO4_PDB +0x158 (old: unk158)  // type src: FO4_PDB
     hkbProjectData* phkbProjectData;          // 160  (run time: hkbProjectData)  // src: FO4_PDB (confidence: high) ProjectDBData::phkbProjectData (between the property id map and the loaded state in both games)
     uint32_t loadedState;                     // 168  std::uint32_t  // src: FO4_PDB +0x168 (old: unk168)
     unsigned char _pad_16C[0x4];
-    void* unconstrainedCharacterSetup;        // 170  // src: GUESS (confidence: medium) (given to the character when ToggleConstraints disables constraints)
-    void* constrainedCharacterSetup;          // 178  // src: GUESS (confidence: medium) (given to the character when ToggleConstraints enables constraints again)
+    hkbCharacterSetup* unconstrainedCharacterSetup;  // 170  // src: GUESS (confidence: medium) (given to the character when ToggleConstraints disables constraints)  // type src: FO4_PDB
+    hkbCharacterSetup* constrainedCharacterSetup;  // 178  // src: GUESS (confidence: medium) (given to the character when ToggleConstraints enables constraints again)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BShkbHkxDB__ProjectDBData* ProjectDBData(); // sub_140bc49c0

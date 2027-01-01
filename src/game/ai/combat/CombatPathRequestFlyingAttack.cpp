@@ -64,7 +64,7 @@ long long CombatPathRequestFlyingAttack::LoadGame(BGSLoadGameBuffer* apLoadGameB
 void CombatPathRequestFlyingAttack::SetupRequest(void* src__p) {
     SKD_FN(1408db740);
     Struct_1408db740_src* src /* src: GUESS (low) */ = (Struct_1408db740_src*)src__p;
-    Struct_1408db740_refObj* refObj = ((Struct_1408db740_unk00*)this->unk00)->unk118;  // src: GUESS (medium)
+    Struct_1408db740_refObj* refObj = ((Struct_1408db740_unk00*)this->request)->unk118;  // src: GUESS (medium)
     if (refObj)
         _InterlockedIncrement((volatile long*)((Struct_1408db740_refObj_2*)refObj)->refCount);
     refObj->actor = src->actor;

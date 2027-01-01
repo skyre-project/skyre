@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/TESForm.h"
 #include "types/BGSRelationship.h"
@@ -19,14 +20,6 @@
 #include "global_names.h"  // global names
 #include "types/BGSAssociationType.h"
 
-namespace {
-// Struct_1403a4f30_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a4f30_buf {
-    unsigned char _pad_0[0x1B];
-    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
-};
-static_assert(sizeof(Struct_1403a4f30_buf) == 0x20, "Struct_1403a4f30_buf layout");
-}
 struct TESDataHandler;
 
 // Opaque_1403a46d0_edid: an object the code only passes on; src: SHAPE (class not known)
@@ -411,7 +404,7 @@ unsigned long long BGSRelationship::SaveGame(BGSSaveGameBuffer* buf /* src: GUES
         ((void (*)(char*, unsigned long long, unsigned))&BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)this->assocType, 0);
     }
     // bit 0 of the shifted buffer byte gates the 4-byte level block
-    unsigned flagBits = *(unsigned*)((Struct_1403a4f30_buf*)buf)->headerChangeFlags >> 1;  // src: GUESS (low)
+    unsigned flagBits = *(unsigned*)&((BGSSaveFormBuffer*)buf)->headerChangeFlags >> 1;  // src: GUESS (low)
     if ((flagBits & 1) != 0) {
         ((void (*)(char*, const void*, unsigned, unsigned, unsigned))&BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->level, 4, 4, 0);
     }

@@ -1,6 +1,8 @@
 // GASTextFormatProto: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GASTextFormatProto.h
 #include "types/GASTextFormatProto.h"
+#include "types/GASGlobalContext.h"
+#include "types/GFxASCharacter.h"
 #include "types/GFxFontManager.h"
 #include "types/GFxTextDocView__DocumentText.h"
 #include "types/Struct_140dc7270.h"
@@ -18,14 +20,6 @@
 #include <stddef.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
-// Struct_140dc7270_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dc7270_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc7270_unkF0) == 0x500, "Struct_140dc7270_unkF0 layout");
-}
-namespace {
 // Struct_140dc7270_thisPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc7270_thisPtr {
     unsigned char _pad_0[0x48];
@@ -35,28 +29,12 @@ struct Struct_140dc7270_thisPtr {
 static_assert(sizeof(Struct_140dc7270_thisPtr) == 0x98, "Struct_140dc7270_thisPtr layout");
 }
 namespace {
-// Struct_140dc7270_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dc7270_unk30 {
-    unsigned char _pad_0[0xF0];
-    char* stringContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc7270_unk30) == 0xF8, "Struct_140dc7270_unk30 layout");
-}
-namespace {
 // Struct_140dc7270_k: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc7270_k {
     unsigned char _pad_0[0x10];
     unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc7270_k) == 0x14, "Struct_140dc7270_k layout");
-}
-namespace {
-// Struct_140dc7270_movieRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc7270_movieRoot {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc7270_movieRoot) == 0xC, "Struct_140dc7270_movieRoot layout");
 }
 namespace {
 // Struct_140dc7270_strHandle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -166,11 +144,11 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
 
     GASEnvironment* env = fnCall->Env;
     Struct_140dc7270_thisPtr* thisPtr = (Struct_140dc7270_thisPtr*)fnCall->ThisPtr;
-    Struct_140dc7270_movieRoot* movieRoot = (Struct_140dc7270_movieRoot*)env->Target;
+    GFxASCharacter* movieRoot = env->Target;
     if (!movieRoot)
         return;
 
-    movieRoot->refCount += 1;
+    (*(unsigned int*)&movieRoot->RefCount) += 1;
 
     char* gstate = *(char**)(((char*)fnCall->Env->StringContext_pContext) + 0x520);
     GASObject* rawObj = (GASObject*)(*(void** (**)(char*, size_t, uint64_t))(*(uint64_t*)gstate + 0x50))(gstate, 0x68, 0);
@@ -252,15 +230,15 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
 
     {
         float tw = GFxTextDocView_GetTextWidth(docView);
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
+        GASEnvironment* e = fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
         val.num = ((double)tw + 80.0) / 20.0;
-        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->stringContext)->stringManager, "textFieldWidth", 14, 0);
+        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode((char *)e->StringContext_pContext->StringManager, "textFieldWidth", 14, 0);
         k->refCount += 1;
         (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
-            (char*)&obj->objectInterfaceVtable, (char*)&e->stringContext, (unsigned long long**)&k, &val, &flags);
+            (char*)&obj->objectInterfaceVtable, (char*)&e->StringContext_pContext, (unsigned long long**)&k, &val, &flags);
         if (--k->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);
@@ -268,15 +246,15 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
 
     {
         float th = GFxTextDocView_GetTextHeight((char*)docView);
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
+        GASEnvironment* e = fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
         val.num = ((double)th + 80.0) / 20.0;
-        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->stringContext)->stringManager, "textFieldHeight", 15, 0);
+        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode((char *)e->StringContext_pContext->StringManager, "textFieldHeight", 15, 0);
         k->refCount += 1;
         (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
-            (char*)&obj->objectInterfaceVtable, (char*)&e->stringContext, (unsigned long long**)&k, &val, &flags);
+            (char*)&obj->objectInterfaceVtable, (char*)&e->StringContext_pContext, (unsigned long long**)&k, &val, &flags);
         if (--k->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);
@@ -284,15 +262,15 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
 
     {
         float w = GFxTextDocView_GetTextWidth(docView);
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
+        GASEnvironment* e = fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
         val.num = (double)w / 20.0;
-        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->stringContext)->stringManager, "width", 5, 0);
+        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode((char *)e->StringContext_pContext->StringManager, "width", 5, 0);
         k->refCount += 1;
         (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
-            (char*)&obj->objectInterfaceVtable, (char*)&e->stringContext, (unsigned long long**)&k, &val, &flags);
+            (char*)&obj->objectInterfaceVtable, (char*)&e->StringContext_pContext, (unsigned long long**)&k, &val, &flags);
         if (--k->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);
@@ -300,15 +278,15 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
 
     {
         float h = GFxTextDocView_GetTextHeight((char*)docView);
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
+        GASEnvironment* e = fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
         val.num = (double)h / 20.0;
-        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->stringContext)->stringManager, "height", 6, 0);
+        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode((char *)e->StringContext_pContext->StringManager, "height", 6, 0);
         k->refCount += 1;
         (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
-            (char*)&obj->objectInterfaceVtable, (char*)&e->stringContext, (unsigned long long**)&k, &val, &flags);
+            (char*)&obj->objectInterfaceVtable, (char*)&e->StringContext_pContext, (unsigned long long**)&k, &val, &flags);
         if (--k->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);
@@ -344,30 +322,30 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
     uint32_t iDescent = scale * descent / 20.0;
 
     {
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
+        GASEnvironment* e = fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
         val.num = iAscent;
-        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->stringContext)->stringManager, "ascent", 6, 0);
+        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode((char *)e->StringContext_pContext->StringManager, "ascent", 6, 0);
         k->refCount += 1;
         (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
-            (char*)&obj->objectInterfaceVtable, (char*)&e->stringContext, (unsigned long long**)&k, &val, &flags);
+            (char*)&obj->objectInterfaceVtable, (char*)&e->StringContext_pContext, (unsigned long long**)&k, &val, &flags);
         if (--k->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);
     }
 
     {
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
+        GASEnvironment* e = fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
         val.num = iDescent;
-        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->stringContext)->stringManager, "descent", 7, 0);
+        Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode((char *)e->StringContext_pContext->StringManager, "descent", 7, 0);
         k->refCount += 1;
         (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
-            (char*)&obj->objectInterfaceVtable, (char*)&e->stringContext, (unsigned long long**)&k, &val, &flags);
+            (char*)&obj->objectInterfaceVtable, (char*)&e->StringContext_pContext, (unsigned long long**)&k, &val, &flags);
         if (--k->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);

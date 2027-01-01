@@ -17,14 +17,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140255320_regionForm: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140255320_regionForm {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESRegion)
-};
-static_assert(sizeof(Struct_140255320_regionForm) == 0x18, "Struct_140255320_regionForm layout");
-}
 // Opaque_140255ed0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140255ed0_context;
 namespace {
@@ -84,14 +76,6 @@ struct Struct_1402556f0_node {
 static_assert(sizeof(Struct_1402556f0_node) == 0x10, "Struct_1402556f0_node layout");
 }
 extern "C" TESRegionData* TESRegionDataList_Find(TESRegionDataList* a, int b);  // 140251400
-namespace {
-// Struct_1402558b0_reg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402558b0_reg {
-    unsigned char _pad_0[0x20];
-    void* dataList;  // 20  src: GUESS (low) (field of TESRegion)
-};
-static_assert(sizeof(Struct_1402558b0_reg) == 0x28, "Struct_1402558b0_reg layout");
-}
 extern "C" char vtbl_14180a1b8[];
 extern "C" char DAT_1431a5390[];
 extern "C" bool TESRegionList_Add(char* self, TESRegion* item);  // 140255270
@@ -208,7 +192,7 @@ bool TESRegionList::RemoveRL(char* regionForm /* src: GUESS (medium) */) {
         }
     } else {
     find_by_id:
-        uint32_t formID = ((Struct_140255320_regionForm*)regionForm)->formID;  // src: GUESS (medium) (form ID at +0x14)
+        uint32_t formID = ((TESRegion*)regionForm)->formID;  // src: GUESS (medium) (form ID at +0x14)
         Node_140255320* scan = this ? head : nullptr;  // src: GUESS (medium) (list cursor)
         if (scan) {
             while (true) {
@@ -452,11 +436,11 @@ void* TESRegionList::GetDerivedData(int typeCode /* src: GUESS (medium) */, floa
         RegionData* bestOverride = nullptr;
         uint16_t maxPrio = 0;
         do {
-            Struct_1402558b0_reg* reg = (Struct_1402558b0_reg*)cur->item;
+            TESRegion* reg = (TESRegion*)cur->item;
             if (!reg) {
                 break;
             }
-            RegionData* rdata = (RegionData*)((TESRegionData * (*)(void* listSelf, int typeCode)) TESRegionDataList_Find)(reg->dataList, typeCode);
+            RegionData* rdata = (RegionData*)((TESRegionData * (*)(void* listSelf, int typeCode)) TESRegionDataList_Find)((void *)reg->dataList, typeCode);
             if (rdata) {
                 if (rdata->bOverride) {
                     hasOverride = true;

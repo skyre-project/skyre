@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSScript__IObjectProcessor.h"
 
+struct BSScript__IVirtualMachine;
 struct SkyrimScript__Logger;
 struct BSScript__LinkerProcessor;
 
@@ -37,7 +38,7 @@ struct BSScript__LinkerProcessor : public BSScript__IObjectProcessor {
 
     // flat union member was: const BSScript__LinkerProcessor_vtbl* vtbl;   // classhdr: vtable access
 
-    void* vm;                                 // 08  IVirtualMachine*
+    BSScript__IVirtualMachine* vm;            // 08  IVirtualMachine*  // type src: FO4_PDB
     SkyrimScript__Logger* errorHandler;       // 10  ErrorLogger*  (retail code: SkyrimScript::Logger)
     void* loader;                             // 18  ILoader*
     bool allowRelinking;                      // 20

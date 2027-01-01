@@ -3,6 +3,7 @@
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
 #include "mem_context.h"
 #include "types/DECAL_CREATION_DATA.h"
+#include "types/TESFullName.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESForm.h"
 #include "types/BGSLightingTemplate.h"
@@ -72,14 +73,6 @@ struct Struct_p_a0_28 {
 }
 
 namespace {
-// Struct_TES_worldSpace: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_TES_worldSpace {
-    unsigned char _pad_0[0x138];
-    void** unk138;  // 138
-};
-}
-
-namespace {
 // Struct_1402c9b90_map: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1402c9b90_map {
     unsigned char _pad_0[0x10];
@@ -121,8 +114,6 @@ struct Struct_1402bc750_a1 {
 static_assert(sizeof(Struct_1402bc750_a1) == 0x140, "Struct_1402bc750_a1 layout");
 }
 extern "C" unsigned int BGSLightingTemplate_GetDataDirectionalAmbientColor(BGSLightingTemplate* a, void* b);  // 140295960
-// Opaque_1402bcb70_v3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402bcb70_v3;
 namespace {
 // Struct_1402bcb70_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402bcb70_v2 {
@@ -199,27 +190,6 @@ static_assert(sizeof(Struct_1402c4a60_unk20) == 0x28, "Struct_1402c4a60_unk20 la
 }
 // Opaque_1402c4a60_boundRefA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c4a60_boundRefA;
-namespace {
-// Struct_1402c4a60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402c4a60_self {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_14[0xC];
-    Struct_1402c4a60_unk20* unk20;  // 20
-    unsigned char _pad_28[0x18];
-    char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0x7];
-    unsigned char extraList[0x28];          // 48  src: GUESS (low) (field of TESObjectCELL)
-    void* linkedObj;                        // 70  src: GUESS (low)
-    float waterHeight;                        // 78  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_7C[0x18];
-    int unk94;                          // 94
-    int unk98;                          // 98
-    unsigned char _pad_9C[0x8C];
-    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402c4a60_self) == 0x130, "Struct_1402c4a60_self layout");
-}
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 extern "C" unsigned char TESForm_GetFormTypeFromFormString(unsigned sig);  // 1401e5c10
 extern "C" unsigned DAT_142078250;
@@ -365,28 +335,8 @@ extern "C" float DAT_14207bb50;
 extern "C" float DAT_14207bb54;
 extern "C" float DAT_14207bb58;
 extern "C" float DAT_14207b9e0;
-namespace {
-// Struct_1402c9140_cell01: the fields this code uses; src: SHAPE (8 accesses, class not known)
-struct Struct_1402c9140_cell01 {
-    unsigned char _pad_0[0x40];
-    signed char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0x7];
-    unsigned char extraList[0x8];  // 48  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402c9140_cell01) == 0x50, "Struct_1402c9140_cell01 layout");
-}
 struct TES;
 struct TESWorldSpace;
-namespace {
-// Struct_1402c9140_cell00: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402c9140_cell00 {
-    unsigned char _pad_0[0x40];
-    char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0x7];
-    unsigned char extraList[0x1];  // 48 only its address is used: extent unknown  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402c9140_cell00) == 0x49, "Struct_1402c9140_cell00 layout");
-}
 extern "C" SeenData* ExtraDataList_GetSeenData(void* self);  // 14016e590
 extern "C" TESWorldSpace* TES_GetWorldSpace(TES* a);  // 1401a2610
 extern "C" bool SeenData_IsSeenBitTrue(SeenData* self, unsigned int x, unsigned int y);  // 140666370
@@ -482,7 +432,7 @@ struct TagScope_1402caf40 {
     unsigned* p;
     unsigned old;
     TagScope_1402caf40() {
-        p = (unsigned*)((char*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index)) + 0x768);
+        p = (unsigned*)((char*)*((char**)__readgsqword(0x58) + (*&g_tls_index)) + 0x768);
         old = *p;
         *p = 0x1a;
     }
@@ -509,18 +459,6 @@ struct Struct_1402cc880_unk00 {
     unsigned char unk190[0x8];  // 190  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402cc880_unk00) == 0x198, "Struct_1402cc880_unk00 layout");
-}
-namespace {
-// Struct_1402cc880_world: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402cc880_world {
-    Struct_1402cc880_unk00* unk00;  // 00
-    unsigned char _pad_8[0xC5C0];
-    void* primaryListener;  // C5C8  src: GUESS (low)
-    unsigned char _pad_C5D0[0x131];
-    unsigned char toggleCollision;  // C701  src: GUESS (low) (field of bhkWorld)
-    unsigned char _pad_C702[0x6];
-};
-static_assert(sizeof(Struct_1402cc880_world) == 0xC708, "Struct_1402cc880_world layout");
 }
 struct RefObj;
 struct V16 {
@@ -1181,14 +1119,14 @@ unsigned int TESObjectCELL::GetDataDirectionalAmbientColor(intptr_t index /* src
 // sub_1402bcb70: returns a float multiplier from +0x68/+0x44 or delegates to sub_140295980 via +0x138
 float TESObjectCELL::GetDataAmbientFresnel() {
     SKD_FN(1402bcb70);
-    TESObjectCELL* object /* src: GUESS (low) */ = (TESObjectCELL*)this;
+    TESObjectCELL* object /* src: GUESS (low) */ = this;
     if (object->cellFlags & 1) {
         Struct_1402bcb70_v2* unk68 = (Struct_1402bcb70_v2*)(*(void**)&object->cellData);
         if (unk68) {
             if (unk68->inheritFlags & 1) {
-                Opaque_1402bcb70_v3* unk138 = (Opaque_1402bcb70_v3*)object->lightingTemplate;
+                BGSLightingTemplate* unk138 = object->lightingTemplate;
                 if (unk138)
-                    return BGSLightingTemplate_GetDataAmbientFresnel((BGSLightingTemplate*)unk138);
+                    return BGSLightingTemplate_GetDataAmbientFresnel(unk138);
             }
             return unk68->fresnelPower;
         }
@@ -1200,7 +1138,7 @@ float TESObjectCELL::GetDataAmbientFresnel() {
 // sub_1402bccc0: if !(a1->flags40 & 1) and a1->ptr70 != a2, swap ptr70 to a2 under TLS tag 0x6C, releasing the old object.
 void TESObjectCELL::SetLand(void* newObj /* src: GUESS (medium) */) {
     SKD_FN(1402bccc0);
-    TESObjectCELL* self /* src: GUESS (medium) */ = (TESObjectCELL*)this;
+    TESObjectCELL* self /* src: GUESS (medium) */ = this;
     if ((self->cellFlags & 1) == 0 && self->cellLand != newObj) {
         unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned __int64)tlsIndex * 8);  // src: GUESS (medium)
@@ -1332,7 +1270,7 @@ void TESObjectCELL::AddDecal(void* src__p, bool force) {
 // to p1->+0x128; else tail-call sub_1401cb700(p2, p1, v).
 void TESObjectCELL::SetTempDataOffset(TESFile* form /* src: GUESS (medium) */, unsigned int value /* src: GUESS (medium) */) {
     SKD_FN(1402c3c00);
-    TESObjectCELL* self /* src: GUESS (low) */ = (TESObjectCELL*)this;
+    TESObjectCELL* self /* src: GUESS (low) */ = this;
     // flag byte at +0x40 gates the whole update
     if (!(self->cellFlags & 1))
         return;
@@ -1343,14 +1281,14 @@ void TESObjectCELL::SetTempDataOffset(TESFile* form /* src: GUESS (medium) */, u
         (*(unsigned int*)&self->worldSpace) = value;
         return;
     }
-    form->SetTempOffsetForCell((const TESObjectCELL*)self, value);
+    form->SetTempOffsetForCell(self, value);
 }
 
 // sub_1402c42d0  name: TESObjectCELL::GetExteriorLocalMapTextureName  // src: FO4_PDB (TESObjectCELL::GetExteriorLocalMapTextureName, string sim 0.93)
 // sub_1402c42d0: builds "<name>.%02i.%02i.dds" from object state and forwards it to sub_1401497e0.
 void TESObjectCELL::GetExteriorLocalMapTextureName(void* aString__p) {
     SKD_FN(1402c42d0);
-    TESObjectCELL* self /* src: GUESS (medium) */ = (TESObjectCELL*)this;
+    TESObjectCELL* self /* src: GUESS (medium) */ = this;
     Opaque_1402c42d0_target* aString /* name src: FO4_PDB */ = (Opaque_1402c42d0_target*)aString__p;
     char Buffer[280];  // src: GUESS (medium) output file name buffer
     unsigned char flags;  // src: GUESS (medium) copy of byte at +0x40
@@ -1366,7 +1304,7 @@ void TESObjectCELL::GetExteriorLocalMapTextureName(void* aString__p) {
         return;
     sub_1402c40c0((TESForm*)self, aString);
     flags = (*(unsigned char*)&self->cellFlags);
-    if ((flags & 1) != 0 || (itemObj = (TESWorldSpace*)self->worldSpace) == 0) {
+    if ((flags & 1) != 0 || (itemObj = self->worldSpace) == 0) {
         name = "NONE";
     } else {
         name = itemObj->GetFormEditorID();
@@ -1394,7 +1332,7 @@ LABEL_12:
 // Tests whether segment endpoints a2/a3 fall in the grid cell at a1+0x68 (4096-unit tiles), else calls sub_140fccc30 for a clipped range check.
 bool TESObjectCELL::LineSegmentIntersectsCell(float* aStartPt /* name src: FO4_PDB */, float* aEndPt /* name src: FO4_PDB */) {
     SKD_FN(1402c4400);
-    TESObjectCELL* self /* src: GUESS (medium) */ = (TESObjectCELL*)this;
+    TESObjectCELL* self /* src: GUESS (medium) */ = this;
     int* cell_data;  // src: GUESS (medium)
     int cell_x;  // src: GUESS (medium)
     int cell_y;  // src: GUESS (medium)
@@ -1532,11 +1470,11 @@ corner_hi:
 // sub_1402c4a60: object validity/eligibility predicate (returns bool).
 bool TESObjectCELL::IsDefault() {
     SKD_FN(1402c4a60);
-    Struct_1402c4a60_self* self /* src: GUESS (medium) */ = (Struct_1402c4a60_self*)this;
+    TESObjectCELL* self /* src: GUESS (medium) */ = this;
     // Reject when the two counters at +0x94/+0x98 differ.
-    if (self->unk94 != self->unk98)
+    if (self->references.capacity != self->references.free)
         return false;
-    char* linkedObj = (char*)self->linkedObj;  // src: GUESS (medium)
+    char* linkedObj = (char*)self->cellLand;  // src: GUESS (medium)
     if (linkedObj) {
         if ((linkedObj[0x28] & 7) != 0)
             return false;
@@ -1556,7 +1494,7 @@ bool TESObjectCELL::IsDefault() {
                 return false;
         }
     }
-    if ((self->cellFlags & 1) != 0) {
+    if (((*(char*)&self->cellFlags) & 1) != 0) {
         if ((self->formFlags & 0x80000) != 0)
             return false;
     } else {
@@ -1566,10 +1504,10 @@ bool TESObjectCELL::IsDefault() {
                 return false;
         }
     }
-    if ((self->cellFlags & 3) == 3)
+    if (((*(char*)&self->cellFlags) & 3) == 3)
         return false;
     // Virtual query on the object at +0x20 must return zero.
-    if ((*(unsigned (**)(char*))(self->unk20)->unk20)((char*)&self->unk20) != 0)
+    if ((*(unsigned (**)(char*))((*(Struct_1402c4a60_unk20 **)&static_cast<TESFullName&>(*self)))->unk20)((char*)&static_cast<TESFullName&>(*self)) != 0)
         return false;
     // Four lookups on the sub-record at +0x48 must all return null.
     if (BaseExtraList_GetExtraByType(&self->extraList, 8ULL) != 0)
@@ -1683,7 +1621,7 @@ char TESObjectCELL::RenderTestPosRot(s64 ctx /* src: GUESS (low) */, int* inStat
     frame.v32 = GetTickCount() - startTick;
     frame.v28 = perfStats->unkBC;
     frame.v29 = perfStats->unkC0;
-    unsigned queuedCount = (unsigned short)ShadowSceneNode_GetActiveLightCount(g_pMainShadowSceneNode);  // src: GUESS (low)
+    unsigned queuedCount = ShadowSceneNode_GetActiveLightCount(g_pMainShadowSceneNode);  // src: GUESS (low)
     frame.v31 = queuedCount;
 
     if (frame.v28 <= budget->unk00 && frame.v29 <= budget->unk04 && frame.v30 <= budget->unk08 && frame.v31 <= budget->maxLights && frame.v33 <= *(unsigned long long*)((unsigned*)budget + 6) && frame.v32 <= *(unsigned long long*)((unsigned*)budget + 4)) {
@@ -1876,7 +1814,7 @@ unsigned int TESObjectCELL::GetSeenValue(float* pos /* src: GUESS (high) */) {
     SKD_FN(1402c9140);
     unsigned int count = 0;
     TES* tes = g_tes;
-    TESObjectCELL* grid = (TESObjectCELL*)(*(void**)&tes->interiorCell);
+    TESObjectCELL* grid = tes->interiorCell;
     if (grid) {
         unsigned int qx = 0;
         unsigned int qy = 0;
@@ -1945,61 +1883,61 @@ unsigned int TESObjectCELL::GetSeenValue(float* pos /* src: GUESS (high) */) {
     unsigned int qy = 0;
     SeenData_GetPosForCoord(pos, false, &qx, &qy);
 
-    Struct_1402c9140_cell00* cell00 = (Struct_1402c9140_cell00*)ws->LookupFormByID(cx, cy);
+    TESObjectCELL* cell00 = (TESObjectCELL*)ws->LookupFormByID(cx, cy);
     SeenData* centerData = nullptr;
     if (cell00) {
         centerData = ExtraDataList_GetSeenData(&cell00->extraList);
-        if ((centerData && SeenData_IsSeenBitTrue(centerData, qx, qy)) || (cell00->cellFlags & 1) != 0)
+        if ((centerData && SeenData_IsSeenBitTrue(centerData, qx, qy)) || ((*(char*)&cell00->cellFlags) & 1) != 0)
             count = 1;
     }
 
     SeenData* northData = nullptr;
-    Struct_1402c9140_cell01* cell01 = (Struct_1402c9140_cell01*)nullptr;
+    TESObjectCELL* cell01 = (TESObjectCELL*)nullptr;
     bool crossY = false;
     if (qy == 15) {
         crossY = true;
-        cell01 = (Struct_1402c9140_cell01*)ws->LookupFormByID(cx, cy + 1);
+        cell01 = (TESObjectCELL*)ws->LookupFormByID(cx, cy + 1);
         if (cell01) {
-            northData = ExtraDataList_GetSeenData(cell01->extraList);
-            if ((northData && SeenData_IsSeenBitTrue(northData, qx, 0)) || (cell01->cellFlags & 1) != 0)
+            northData = ExtraDataList_GetSeenData(&cell01->extraList);
+            if ((northData && SeenData_IsSeenBitTrue(northData, qx, 0)) || ((*(signed char*)&cell01->cellFlags) & 1) != 0)
                 ++count;
         }
-    } else if ((centerData && SeenData_IsSeenBitTrue(centerData, qx, qy + 1)) || (cell00 && (cell00->cellFlags & 1) != 0)) {
+    } else if ((centerData && SeenData_IsSeenBitTrue(centerData, qx, qy + 1)) || (cell00 && ((*(char*)&cell00->cellFlags) & 1) != 0)) {
         ++count;
     }
 
     SeenData* eastData = nullptr;
-    Struct_1402c9140_cell01* cell10 = (Struct_1402c9140_cell01*)nullptr;
+    TESObjectCELL* cell10 = (TESObjectCELL*)nullptr;
     bool crossX = false;
     if (qx == 15) {
         crossX = true;
-        cell10 = (Struct_1402c9140_cell01*)ws->LookupFormByID(cx + 1, cy);
+        cell10 = (TESObjectCELL*)ws->LookupFormByID(cx + 1, cy);
         if (cell10) {
-            eastData = ExtraDataList_GetSeenData(cell10->extraList);
-            if ((eastData && SeenData_IsSeenBitTrue(eastData, 0, qy)) || (cell10->cellFlags & 1) != 0)
+            eastData = ExtraDataList_GetSeenData(&cell10->extraList);
+            if ((eastData && SeenData_IsSeenBitTrue(eastData, 0, qy)) || ((*(signed char*)&cell10->cellFlags) & 1) != 0)
                 ++count;
         }
-    } else if ((centerData && SeenData_IsSeenBitTrue(centerData, qx + 1, qy)) || (cell00 && (cell00->cellFlags & 1) != 0)) {
+    } else if ((centerData && SeenData_IsSeenBitTrue(centerData, qx + 1, qy)) || (cell00 && ((*(char*)&cell00->cellFlags) & 1) != 0)) {
         ++count;
     }
 
     if (crossY) {
         if (crossX) {
-            Struct_1402c9140_cell01* cell11 = (Struct_1402c9140_cell01*)ws->LookupFormByID(cx + 1, cy + 1);
+            TESObjectCELL* cell11 = (TESObjectCELL*)ws->LookupFormByID(cx + 1, cy + 1);
             if (!cell11)
                 return count;
-            SeenData* northEastData = ExtraDataList_GetSeenData(cell11->extraList);
-            if ((northEastData && SeenData_IsSeenBitTrue(northEastData, 0, 0)) || (cell11->cellFlags & 1) != 0)
+            SeenData* northEastData = ExtraDataList_GetSeenData(&cell11->extraList);
+            if ((northEastData && SeenData_IsSeenBitTrue(northEastData, 0, 0)) || ((*(signed char*)&cell11->cellFlags) & 1) != 0)
                 ++count;
         } else {
-            if ((northData && SeenData_IsSeenBitTrue(northData, qx + 1, 0)) || (cell01 && (cell01->cellFlags & 1) != 0))
+            if ((northData && SeenData_IsSeenBitTrue(northData, qx + 1, 0)) || (cell01 && ((*(signed char*)&cell01->cellFlags) & 1) != 0))
                 ++count;
         }
     } else if (crossX) {
-        if ((eastData && SeenData_IsSeenBitTrue(eastData, 0, qy + 1)) || (cell10 && (cell10->cellFlags & 1) != 0))
+        if ((eastData && SeenData_IsSeenBitTrue(eastData, 0, qy + 1)) || (cell10 && ((*(signed char*)&cell10->cellFlags) & 1) != 0))
             ++count;
     } else {
-        if ((centerData && SeenData_IsSeenBitTrue(centerData, qx + 1, qy + 1)) || (cell00 && (cell00->cellFlags & 1) != 0))
+        if ((centerData && SeenData_IsSeenBitTrue(centerData, qx + 1, qy + 1)) || (cell00 && ((*(char*)&cell00->cellFlags) & 1) != 0))
             ++count;
     }
 
@@ -2068,7 +2006,7 @@ bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* objectRef /* src: GUESS
     if (*(char*)&this->cellFlags & 1) {
         map = (void**)((char*)(*(BGSLightingTemplate**)&self_->loadedData) + 0xB0);
     } else {
-        map = ((Struct_TES_worldSpace*)(*(LOADED_CELL_DATA**)&self_->worldSpace))->unk138;
+        map = (void **)self_->worldSpace->multiboundRefMap;
     }
 
     unsigned outBuf[2];
@@ -2290,7 +2228,7 @@ long long TESObjectCELL::AttachObjectToMultibounds(int* formHandle /* src: GUESS
 // sub_1402caf40: TLS-tagged refcounted-holder update at a1+0x130; returns held object pointer.
 long long TESObjectCELL::CreatePortalGraph() {
     SKD_FN(1402caf40);
-    TESObjectCELL* self /* src: GUESS (high) */ = (TESObjectCELL*)this;
+    TESObjectCELL* self /* src: GUESS (high) */ = this;
     TagScope_1402caf40 ts;
     if (!*(void**)self->loadedData) {
         if ((self->cellFlags & 1) != 0) {
@@ -2308,7 +2246,7 @@ long long TESObjectCELL::CreatePortalGraph() {
             }
             *(int*)(*(char**)self->loadedData + 0xc0) = self->formID;
         } else {
-            TESWorldSpace_CreatePortalGraph((TESWorldSpace*)self->worldSpace);
+            TESWorldSpace_CreatePortalGraph(self->worldSpace);
             volatile long** slot = (volatile long**)self->loadedData;  // src: GUESS (medium)
             volatile long* oldHeld = *slot;  // src: GUESS (medium)
             if (*slot) {
@@ -2326,8 +2264,8 @@ long long TESObjectCELL::CreatePortalGraph() {
 // static
 unsigned int TESObjectCELL::KillStatics() {
     SKD_FN(1402cc790);
-    ModuleTlsBlock* blk = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned long*)&g_tls_index)];  // src: GUESS (medium) per-thread TLS block
-    TagScope_1402cc790 ts((unsigned*)&blk->memContext, 0x6A);
+    ModuleTlsBlock* blk = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*&g_tls_index)];  // src: GUESS (medium) per-thread TLS block
+    TagScope_1402cc790 ts(&blk->memContext, 0x6A);
     if (TESObjectCELL_pIslandListener) {
         bhkWorld* owner = (bhkWorld*)*(void**)ExteriorCellSingleton_pInstance;  // src: GUESS (medium) receiver for the virtual query
         ahkpWorld* queryResult = (ahkpWorld*)(((void* (*)(void*))(*(const bhkWorld_vtbl**)owner)->GetWorld1)(owner));  // src: GUESS (low)
@@ -2366,13 +2304,13 @@ bhkWorld* TESObjectCELL::CreateWorld(const float* pos /* src: GUESS (medium) */,
     sub_140b4e300(&cinfo, scale);
     cinfo.fieldD4 = 0;
 
-    Struct_1402cc880_world* world;
+    bhkWorld* world;
     if (flag) {
-        world = (Struct_1402cc880_world*)(new WorldObj1(&cinfo));
+        world = (bhkWorld*)(new WorldObj1(&cinfo));
     } else {
         V16 initA = kVec4_3745p382_3745p382_3745p382_0;  // src: GUESS (low) (copied constant pair)
         V16 initB = kVec4_907p0848_907p0848_907p0848_0;  // src: GUESS (low) (copied constant pair)
-        world = (Struct_1402cc880_world*)(new WorldObj2(&cinfo, &initA, &initB));
+        world = (bhkWorld*)(new WorldObj2(&cinfo, &initA, &initB));
     }
 
     bhkWorld_AddTrapListener(reinterpret_cast<void**>(world), g_pFOCollisionListener);
@@ -2384,7 +2322,7 @@ bhkWorld* TESObjectCELL::CreateWorld(const float* pos /* src: GUESS (medium) */,
 
     Listener50* primaryListener = new Listener50();
     bhkWorld_AddEntity_4a1f0(reinterpret_cast<void**>(world), primaryListener);
-    world->primaryListener = primaryListener;
+    world->acousticSpaceListener = (BGSAcousticSpaceListener *)primaryListener;
 
     Listener40* secondaryListener = new Listener40();
     long long l40_adj = secondaryListener ? (reinterpret_cast<long long>(secondaryListener) + 0x10) : 0;
@@ -2405,10 +2343,10 @@ bhkWorld* TESObjectCELL::CreateWorld(const float* pos /* src: GUESS (medium) */,
     vec[2] = z;
     bhkWorld_SetOrigin(world, vec);
 
-    ((bhkWorld*)world)->Update(0);
+    world->Update(0);
     world->toggleCollision = (TES_bCollisionDisable == 0);
 
-    return (bhkWorld*)world;
+    return world;
 }
 
 // sub_1402cdd80  name: TESObjectCELL::AddObstaclesAndDoors  // src: FO4_PDB (?AddObstaclesAndDoors@TESObjectCELL@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.9, gap 3.1)
@@ -2834,7 +2772,7 @@ void TESObjectCELL::PerformQueuedChildAttaches() {
                     TESObjectREFR* ref = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D((char*)attachNode);  // FindReferenceFor3D
                     RefGuard_1402d8c20 rg((char*)ref);
                     if (ref) {
-                        TESObjectCELL* manager = (TESObjectCELL*)(*(char**)&ref->parentCell);  // src: GUESS (medium) (manager at +0x60)
+                        TESObjectCELL* manager = ref->parentCell;  // src: GUESS (medium) (manager at +0x60)
                         if (manager) {
                             manager->PerformCellNodeAttach(ref, (NiNode*)queued.b.p);
                         }

@@ -2,6 +2,7 @@
 // Layout: types/MovementTweenerAgentNodeFollower.h
 #include "static_fixed_name.h"
 #include "types/MovementControllerAI.h"
+#include "types/ITweenerNodeFollowerSetup.h"
 #include "types/NiRefObject.h"
 #include "types/MovementTweenerAgent.h"
 #include "types/MovementTweenerAgentNodeFollower.h"
@@ -42,16 +43,6 @@ struct LockGuard {
 extern "C" char DAT_141932360[];
 extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1407ab5c0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ab5c0_a1_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char nodeFollowerSetup[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ab5c0_a1_2) == 0x28, "Struct_1407ab5c0_a1_2 layout");
-}
-namespace {
-}
 extern "C" void dtor_14179e220(void);
 extern "C" int DAT_14324feb0;
 extern "C" char DAT_14324fea8[];
@@ -198,7 +189,7 @@ int64_t MovementTweenerAgentNodeFollower::RegisterWithController_1407ab5c0(Movem
     SKD_FN(1407ab5c0);
     MovementTweenerAgentNodeFollower* follower = this;
     follower->registerInterface = registrar;
-    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)registrar)->RegisterInterface)(registrar, ITweenerNodeFollowerSetup_TypeString, ((Struct_1407ab5c0_a1_2*)follower)->nodeFollowerSetup);
+    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)registrar)->RegisterInterface)(registrar, ITweenerNodeFollowerSetup_TypeString, (unsigned char*)&static_cast<ITweenerNodeFollowerSetup&>(*(follower)));
 }
 
 // sub_1407ab640  name: MovementTweenerAgentNodeFollower::GetAgentType  // src: LE_MAP (?GetAgentType@MovementTweenerAgentNodeFollower@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementTweenerAgentNodeFollower)

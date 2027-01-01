@@ -52,15 +52,6 @@ struct ExtraNode1F {
     }
 };
 }
-namespace {
-// Struct_140161dd0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140161dd0_newNode {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // +08
-    unsigned short levItem;  // 10  src: GUESS (low) (field of ExtraLeveledItem)
-};
-static_assert(sizeof(Struct_140161dd0_newNode) == 0x18, "Struct_140161dd0_newNode layout");
-}
 extern "C" char vtbl_1417e9d18[];
 namespace {
 struct AutoLock {
@@ -142,14 +133,6 @@ struct ExtraRefractionProperty {
     }
 };
 }
-namespace {
-// Struct_140164150_alloc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140164150_alloc {
-    unsigned char _pad_0[0x10];
-    int reference;  // 10  src: GUESS (low) (field of ExtraOriginalReference)
-};
-static_assert(sizeof(Struct_140164150_alloc) == 0x14, "Struct_140164150_alloc layout");
-}
 extern "C" char DAT_1417e9ab8[];
 // sub_140160400  name: ExtraDataList::SetGhost  // src: LE_MAP (?SetGhost@ExtraDataList@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140160400: ExtraDataList set/create extra data 0x1F
@@ -197,14 +180,14 @@ void ExtraDataList::SetLevelItemExtra(unsigned short payload /* src: GUESS (medi
     ExtraLeveledItem* node = (ExtraLeveledItem*)((BSExtraData * (*)(void* self, int type)) BaseExtraList_GetExtraByType)(this, 0x2e);
     if (node == 0) {
         void* volatile spill;
-        Struct_140161dd0_newNode* newNode = (Struct_140161dd0_newNode*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
+        ExtraLeveledItem* newNode = (ExtraLeveledItem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         spill = newNode;
         if (newNode == 0) {
             this->Add(0);
         } else {
-            newNode->unk08 = nullptr;
+            newNode->next = nullptr;
             ((void**)newNode)[0] = vtbl_1417e9d18;
-            newNode->levItem = payload;
+            (*(unsigned short*)&newNode->levItem) = payload;
             this->Add((BSExtraData*)newNode);
         }
     } else {
@@ -378,7 +361,7 @@ void* ExtraDataList::SetOriginalReferenceExtra(int* ahRef /* name src: FO4_PDB *
     AutoMemContext tagScope(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     BSExtraData* alloc = (BSExtraData*)((long long* (*)(long long param_1 /* src: GUESS (low) */, unsigned long long param_2 /* src: GUESS (low) */))BaseExtraList_GetExtraByType)((long long)this, 0x20);  // src: GUESS (medium)
     if (alloc) {
-        ((Struct_140164150_alloc*)alloc)->reference = *ahRef;
+        ((ExtraOriginalReference*)alloc)->reference = *ahRef;
     } else {
         ExtraOriginalReference* newAlloc = (ExtraOriginalReference*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (newAlloc) {

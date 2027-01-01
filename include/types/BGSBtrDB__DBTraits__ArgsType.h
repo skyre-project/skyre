@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct BGSTerrainNode;
 struct Struct_140510210;  // classhdr: method type
 struct BGSBtrDB__DBTraits__ArgsType {
     SKD_METHOD void* ArgsType(Struct_140510210* owner /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, short posX /* src: GUESS (low) */, short posY /* src: GUESS (low) */); // sub_140510210
@@ -13,7 +14,7 @@ struct BGSBtrDB__DBTraits__ArgsType {
     SKD_METHOD long long WaitForTextures();             // sub_140510400
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* node;                              // 00  // src: FO4_PDB (confidence: medium) (BGSBtrDB::DBTraits::ArgsType::pNode)
+    BGSTerrainNode* node;                    // 00  // src: FO4_PDB (confidence: medium) (BGSBtrDB::DBTraits::ArgsType::pNode)  // type src: FO4_PDB
     uint32_t cellX;                          // 08  // src: FO4_PDB (confidence: medium) (BGSBtrDB::DBTraits::ArgsType::iCellX)
     uint32_t cellY;                          // 0C  // src: FO4_PDB (confidence: high) ArgsType::iCellY (fourth constructor store after node and cell X)
     int64_t diffuse;                         // 10  // src: FO4_PDB (confidence: medium) (BGSBtrDB::DBTraits::ArgsType::Diffuse)

@@ -1,18 +1,11 @@
 // BNETSystem__ModsChanged_ConfirmResetCallback: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BNETSystem__ModsChanged_ConfirmResetCallback.h
 #include "types/BNETSystem__ModsChanged_ConfirmResetCallback.h"
+#include "types/Main.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_1418eec28[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_140600a30_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140600a30_DAT_143230530 {
-    unsigned char _pad_0[0x11];
-    unsigned char resetGame[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Main)
-};
-static_assert(sizeof(Struct_140600a30_DAT_143230530) == 0x18, "Struct_140600a30_DAT_143230530 layout");
-}
 struct Main;
 extern "C" Main* DAT_143230530;
 
@@ -33,6 +26,6 @@ void BNETSystem__ModsChanged_ConfirmResetCallback::Run_140600a30(bool enable /* 
     void* unusedArg /* src: GUESS (low) */ = (void*)this;
     (void)unusedArg;
     if (!enable) {
-        *(uint16_t*)((Struct_140600a30_DAT_143230530*)appMain)->resetGame = 0x101;
+        *(uint16_t*)&appMain->resetGame = 0x101;
     }
 }

@@ -2,6 +2,7 @@
 // sub_1409cd910: TLS-tagged scope guard; releases entry array refs and a thread-owned lock guard.
 #include "mem_context.h"
 #include "types/Struct_1409cd610.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -25,15 +26,6 @@ struct Struct_1409cd910_entry {
 static_assert(sizeof(Struct_1409cd910_entry) == 0x18, "Struct_1409cd910_entry layout");
 }
 
-namespace {
-// Struct_1409cd910_guardNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409cd910_guardNode {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409cd910_guardNode) == 0x8, "Struct_1409cd910_guardNode layout");
-}
-
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void EmptyFunction_ce440(void*, void*);  // 1409ce440
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -53,7 +45,7 @@ extern "C" unsigned int sub_1409cd910(Struct_1409cd610* self /* src: GUESS (low)
     // Per-thread tag slot; saved and restored by TagScope.
     unsigned* tag /* src: GUESS (medium) */ = &tls_memContext;
     TagScope ts /* src: GUESS (medium) */ (tag);
-    Struct_1409cd910_guardNode* guardStorage /* src: GUESS (low) */;
+    clib::BSSpinLock* guardStorage /* src: GUESS (low) */;
     // Takes the spin lock at holder+0xC (BSAutoLock<BSSpinLock>).
     unsigned int result /* src: GUESS (medium) */ = (unsigned int)(size_t)BSAutoLock_BSSpinLock_ctor(&guardStorage, &self->unk0C[0]);
     Struct_1409cd910_entry* entry /* src: GUESS (medium) */ = (Struct_1409cd910_entry*)*(char**)&self->unk40;
@@ -86,7 +78,7 @@ extern "C" unsigned int sub_1409cd910(Struct_1409cd610* self /* src: GUESS (low)
     }
     self->unk28 = count;
     self->unk2C = count;
-    Struct_1409cd910_guardNode* guardNode /* src: GUESS (medium) */ = guardStorage;
+    clib::BSSpinLock* guardNode /* src: GUESS (medium) */ = guardStorage;
     // Release the lock only if this thread owns it.
     if (guardNode && (_mm_lfence(), result = GetCurrentThreadId(), guardNode->owningThread == result)) {
         if (guardNode->lockCount == 1) {

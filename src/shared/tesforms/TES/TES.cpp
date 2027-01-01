@@ -2,6 +2,7 @@
 // Layout: types/TES.h
 #include "mem_context.h"
 #include "types/TES__SystemEventAdapter.h"
+#include "types/Sun.h"
 #include "types/TESWorldSpace.h"
 #include "types/Sky.h"
 #include "types/PlayerCharacter.h"
@@ -40,23 +41,6 @@
 #include "second_base.h"
 
 namespace {
-// Struct_14019ef60_unk80: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14019ef60_unk80 {
-    unsigned char _pad_0[0x38];
-    void* sunLight;  // 38  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_14019ef60_apSky: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14019ef60_apSky {
-    unsigned char _pad_0[0x80];
-    char* sun;  // 80  src: GUESS (low) (field of Sky)
-};
-static_assert(sizeof(Struct_14019ef60_apSky) == 0x88, "Struct_14019ef60_apSky layout");
-}
-
-namespace {
 // Struct_1401a9df0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a9df0_entry_2 {
     unsigned char _pad_0[0x8];
@@ -89,15 +73,6 @@ static_assert(sizeof(Struct_1401a9df0_node) == 0x18, "Struct_1401a9df0_node layo
 }
 
 namespace {
-// Struct_14019ef60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14019ef60_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14019ef60_self) == 0x10, "Struct_14019ef60_self layout");
-}
-
-namespace {
 // Struct_1401a9df0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a9df0_entry {
     unsigned char _pad_0[0x150];
@@ -123,9 +98,6 @@ struct Struct_1401a9df0_accumNode;
 struct Struct_1401a9df0_owner;
 }
 
-// Opaque_14019ef60_c100: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14019ef60_c100;
-
 // Opaque_14019ef60_oldArr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14019ef60_oldArr;
 
@@ -134,9 +106,6 @@ struct Opaque_14019ef60_res;
 
 // Opaque_1401a19f0_cell: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401a19f0_cell;
-
-// Opaque_1401a6130_world: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401a6130_world;
 
 namespace {
 // Struct_14019ef60_old78: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -302,10 +271,10 @@ extern "C" extern float DAT_142077960, DAT_142077978;
 // system-event adapter, loads the grid-size dependent globals and allocates the cell-grid
 // arrays + temp-node manager + grass/LOD helper objects, restoring the TLS alloc tag after each.
 TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* name src: FO4_PDB */, NiNode* apLODLandRoot /* name src: FO4_PDB */, char* apSkyArg /* name src: FO4_PDB */, void* apLODWaterRoot /* name src: FO4_PDB */) {
-    Struct_14019ef60_apSky* apSky = (Struct_14019ef60_apSky*)apSkyArg;
+    Sky* apSky = (Sky*)apSkyArg;
     SKD_FN(14019ef60);
     TES* self = this;
-    Struct_14019ef60_base* base = (Struct_14019ef60_base*)((Struct_14019ef60_self*)self)->unk08;
+    Struct_14019ef60_base* base = (Struct_14019ef60_base*)&self->__vftable_BSTSingletonExplicit_;
     g_pTES = base ? ((char*)self) : 0;
     BSTArrayHeapAllocator_ctor(base);
     BSTArrayBase_ctor(&base->firstArray);
@@ -462,15 +431,15 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     *(char**)&self->sky = (char*)apSky;
     RefObj* rp = 0;
     if (apSky != 0 && *(char**)&apSky->sun != 0) {
-        rp = *(RefObj**)&((Struct_14019ef60_unk80*)(*(char**)&apSky->sun))->sunLight;
+        rp = *(RefObj**)&apSky->sun->light;
         if (rp) rcAcquire(rp);
     }
     *(RefObj**)&self->objLight = rp;
     if (rp && _InterlockedExchangeAdd(&rp->rc, -1) == 1) ((NiRefObject*)rp)->DeleteThis();  // retail slot 1 (DeleteThis)
 
-    Opaque_14019ef60_c100* skyObject = (Opaque_14019ef60_c100*)(char*)self->sky;
+    Sky* skyObject = self->sky;
     Opaque_14019ef60_res* res = 0;
-    if (skyObject != 0 && (void*)((Sky*)skyObject)->atmosphere != 0) res = (Opaque_14019ef60_res*)Atmosphere_GetFog((void*)((Sky*)skyObject)->atmosphere);
+    if (skyObject != 0 && (void*)skyObject->atmosphere != 0) res = (Opaque_14019ef60_res*)Atmosphere_GetFog((void*)skyObject->atmosphere);
     *(u64*)&self->objFog = (u64)res;
     self->worldSpace = 0;
     self->systemEventAdapter.__vftable = 0;
@@ -735,15 +704,15 @@ probe:
                 unsigned ys = (short)firstY;
                 if ((int)ys < yEnd) {
                     do {
-                        Opaque_1401a6130_world* world = (Opaque_1401a6130_world*)(char*)this->worldSpace;
+                        TESWorldSpace* world = this->worldSpace;
                         unsigned key = (ys & 0xffff) | (xi << 16);
                         TESObjectCELL* found = 0;  // src: GUESS (confidence: medium) (read off the code: found -> TESObjectCELL)
                         {
                             TableLock lk(CellMapLock);
                             unsigned h[4];
                             BSCRC32_CRC_4Bytes(h, key);
-                            if (*(u64*)&((TESWorldSpace*)world)->cellMap.entries != 0) {
-                                Struct_1401a6130_e* e = &((Struct_1401a6130_e*)(((TESWorldSpace*)world)->cellMap.entries))[(u64)(((unsigned)((TESWorldSpace*)world)->cellMap.capacity - 1) & h[0])];
+                            if (*(u64*)&world->cellMap.entries != 0) {
+                                Struct_1401a6130_e* e = &((Struct_1401a6130_e*)(world->cellMap.entries))[(u64)((world->cellMap.capacity - 1) & h[0])];
                                 bool end = (u64)e->next == 0;
                                 while (!end) {
                                     if (e->cellKey == key) {
@@ -751,7 +720,7 @@ probe:
                                         break;
                                     }
                                     e = (Struct_1401a6130_e*)e->next;
-                                    end = &e->cellKey == ((TESWorldSpace*)world)->cellMap.sentinel;
+                                    end = &e->cellKey == world->cellMap.sentinel;
                                 }
                             }
                         }

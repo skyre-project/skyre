@@ -1,6 +1,9 @@
 // MuzzleFlash: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MuzzleFlash.h
 #include "types/MuzzleFlash.h"
+#include "types/VATS.h"
+#include "types/NiPointLight.h"
+#include "types/NiAVObject.h"
 #include "types/NiObject.h"
 #include "types/ShadowSceneNode.h"
 #include "types/NiNode.h"
@@ -15,22 +18,6 @@
 #include <math.h>
 #include "skd_ints.h"
 struct NiNode;
-namespace {
-// Struct_1407f5c70_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f5c70_unk20 {
-    unsigned char _pad_0[0x134];
-    float fade;  // 134  src: GUESS (low) (field of NiPointLight)
-};
-static_assert(sizeof(Struct_1407f5c70_unk20) == 0x138, "Struct_1407f5c70_unk20 layout");
-}
-namespace {
-// Struct_1407f5c70_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f5c70_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    int mode;  // 20  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_1407f5c70_DAT_1431a5720) == 0x24, "Struct_1407f5c70_DAT_1431a5720 layout");
-}
 namespace {
 // Struct_1407f5c70_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f5c70_unk28 {
@@ -74,14 +61,6 @@ struct Struct_1407f5dd0_newParent {
     float worldRotation;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f5dd0_newParent) == 0x80, "Struct_1407f5dd0_newParent layout");
-}
-namespace {
-// Struct_1407f5dd0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f5dd0_unk18 {
-    unsigned char _pad_0[0x7C];
-    unsigned char world[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1407f5dd0_unk18) == 0x80, "Struct_1407f5dd0_unk18 layout");
 }
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL*);  // 1402be360
@@ -139,14 +118,14 @@ void MuzzleFlash::Update(float dt /* src: GUESS (high) */, TESObjectREFR* obj /*
                     lightIntensity = kFloat_1_copy10;
                 else
                     lightIntensity = 0.0f;
-                ((Struct_1407f5c70_unk20*)self->pointLight)->fade = lightIntensity;
+                ((NiPointLight*)self->pointLight)->fade = lightIntensity;
             }
             goto AFTER;
         LABEL_17:
-            ((Struct_1407f5c70_unk20*)self->pointLight)->fade = 0.0f;
+            ((NiPointLight*)self->pointLight)->fade = 0.0f;
         }
     AFTER:
-        if (((Struct_1407f5c70_DAT_1431a5720*)VATS_pInstance)->mode == 4 && g_BSTimer_SetGlobalTimeMultiplier_float > 0.0f)
+        if (((VATS*)VATS_pInstance)->mode == 4 && g_BSTimer_SetGlobalTimeMultiplier_float > 0.0f)
             step = dt / g_BSTimer_SetGlobalTimeMultiplier_float;
         bool stateWasOff = (self->flags == 0);  // src: GUESS (low)
         self->timeRemaining = self->timeRemaining - step;
@@ -200,9 +179,9 @@ void MuzzleFlash::Position3D(TESObjectREFR* obj) {
             inv.t[0] = -((inv.m[1] * ty + inv.m[0] * tx + inv.m[2] * tz) * inv.s);
             cp = inv;
         }
-        res = *(XF*)NiTransform_times(&cp, &inv, ((Struct_1407f5dd0_unk18*)self->projectileNode)->world);
+        res = *(XF*)NiTransform_times(&cp, &inv, &((NiAVObject*)self->projectileNode)->world);
     } else {
-        res = *(XF*)((Struct_1407f5dd0_unk18*)self->projectileNode)->world;
+        res = *(XF*)&((NiAVObject*)self->projectileNode)->world;
         NiNode* objNode = TESObjectCELL_Get3D(obj->parentCell);  // src: GUESS (medium) node of obj's 3D
         if (objNode == 0 || objNode->children.size < 5) goto store;
         newParent = (Struct_1407f5dd0_newParent*)((void**)objNode->children.data)[4];

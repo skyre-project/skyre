@@ -12,8 +12,6 @@
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(void* self, BGSSaveGameBuffer*);  // 1408ddef0
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void*, BGSLoadGameBuffer*);  // 1408ddb60
 namespace {
 struct Struct_1408daf80_held;
@@ -44,16 +42,6 @@ struct Struct_1408daf80_held {
 };
 static_assert(sizeof(Struct_1408daf80_held) == 0x12C, "Struct_1408daf80_held layout");
 }
-namespace {
-// Struct_1408daf80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408daf80_self {
-    Struct_1408daf80_unk00* unk00;      // 00
-    unsigned int orbitRadius;                 // 08  src: GUESS (low) (field of CombatPathRequestOrbit)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408daf80_self) == 0x10, "Struct_1408daf80_self layout");
-}
-
 // sub_1408dafd0  name: CombatPathRequestOrbit::SaveGame  // src: LE_MAP (?SaveGame@CombatPathRequestOrbit@@QBEXPAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 6.2)
 void* CombatPathRequestOrbit::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1408dafd0);
@@ -82,11 +70,11 @@ void CombatPathRequestOrbit::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (m
 // Leaf, from the retail asm (retail only guards the reference increment with the null test, kept).
 void CombatPathRequestOrbit::SetupRequest(CombatPathT* other /* src: GUESS (medium) */) {
     SKD_FN(1408daf80);
-    Struct_1408daf80_self* self /* src: GUESS (medium) */ = (Struct_1408daf80_self*)this;
-    Struct_1408daf80_held* held = (self->unk00)->unk118;  // src: GUESS (medium)
+    CombatPathRequestOrbit* self /* src: GUESS (medium) */ = this;
+    Struct_1408daf80_held* held = (((Struct_1408daf80_unk00 *)self->request))->unk118;  // src: GUESS (medium)
     if (held)
         _InterlockedIncrement((volatile long*)((Struct_1408daf80_held_2*)held)->refCount);
-    held->orbitRadius = self->orbitRadius;
+    held->orbitRadius = (*(unsigned int*)&self->orbitRadius);
     held->actor = other->actor;
     // Drop the temporary reference; the last release runs the object's slot-0 virtual (destructor).
     if (_InterlockedExchangeAdd((volatile long*)((Struct_1408daf80_held_2*)held)->refCount, -1) == 1)

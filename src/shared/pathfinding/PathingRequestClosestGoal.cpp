@@ -12,14 +12,6 @@
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1404f28b0_goalSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f28b0_goalSub {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404f28b0_goalSub) == 0x18, "Struct_1404f28b0_goalSub layout");
-}
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char DAT_1418def58[];
@@ -46,9 +38,9 @@ PathingRequestClosestGoal* PathingRequestClosestGoal::Construct() {
     SKD_FN(1404f28b0);
     this->Construct_1404e3260();
     *(char**)this = PathingRequestClosestGoal_vftable;
-    Struct_1404f28b0_goalSub* goalSub = (Struct_1404f28b0_goalSub*)&this->goals;  // sub-object at +0x100, first of the two embedded members (src: GUESS (low))
+    clib::BSTArray<void>* goalSub = &this->goals;  // sub-object at +0x100, first of the two embedded members (src: GUESS (low))
     BSTArrayHeapAllocator_ctor((char*)goalSub);  // src: GUESS (low)
-    BSTArrayBase_ctor((char*)&goalSub->unk10);  // second embedded member at +0x110 (src: GUESS (low))
+    BSTArrayBase_ctor((char*)&goalSub->size);  // second embedded member at +0x110 (src: GUESS (low))
     this->closestGoal = -1;  // state reset to -1
     return this;
 }

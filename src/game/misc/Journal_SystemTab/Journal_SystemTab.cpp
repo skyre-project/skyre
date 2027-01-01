@@ -136,14 +136,6 @@ struct Pin {
 };
 }
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-namespace {
-// Struct_1409a77c0_DAT_143258da0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409a77c0_DAT_143258da0 {
-    unsigned char _pad_0[0x10];
-    void* view;  // 10  src: GUESS (low) (field of Journal_SystemTab)
-};
-static_assert(sizeof(Struct_1409a77c0_DAT_143258da0) == 0x18, "Struct_1409a77c0_DAT_143258da0 layout");
-}
 // Opaque_1409a77c0_v3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409a77c0_v3;
 struct Provider;
@@ -367,7 +359,7 @@ void Journal_SystemTab::BackOutFromLoadGame() {
     EHVectorConstructorIterator(a.d, 0x18, 1, GFxValue_ctor_75550, GFxValue_Release);
     a.n = 1;
     Opaque_1409a77c0_v3* unusedVal;  // src: GUESS (low)
-    FxValue_AssignAndInvokeCall(((Struct_1409a77c0_DAT_143258da0*)(*(char**)&g_Journal_SystemTab_ptr))->view, str_BackOutFromLoadGame, (Provider*)&a, unusedVal);
+    FxValue_AssignAndInvokeCall(((Journal_SystemTab*)(*(char**)&g_Journal_SystemTab_ptr))->view, str_BackOutFromLoadGame, (Provider*)&a, unusedVal);
     CRT_EHVectorDestructorIterator(a.d, 0x18, 1, GFxValue_Release);
 }
 

@@ -69,14 +69,6 @@ struct SmartPtr {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" unsigned Actor_CalculateFactionFightReaction(void*, void*, int);  // 14069cad0
 BSA33_DEFINE_REFG20()
-namespace {
-// Struct_1407c42d0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407c42d0_item {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of DetectionListener)
-};
-static_assert(sizeof(Struct_1407c42d0_item) == 0x10, "Struct_1407c42d0_item layout");
-}
 // Opaque_1407c42d0_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407c42d0_item;
 extern "C" char DAT_1417e16e8[];
@@ -295,7 +287,7 @@ long long ActorKnowledge::ForceAddDetectionListener(void* item__p) {
         arrData[slot] = item;
         // take a reference on the stored object (refcount at +8)
         if (item)
-            _InterlockedIncrement((volatile long*)((Struct_1407c42d0_item*)item)->_refCount);
+            _InterlockedIncrement((volatile long*)&((DetectionListener*)item)->_refCount);
     }
     return result;
 }

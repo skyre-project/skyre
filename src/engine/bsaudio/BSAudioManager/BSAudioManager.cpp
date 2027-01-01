@@ -1,6 +1,7 @@
 // BSAudioManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAudioManager.h
 #include "types/BSXAudio2Audio.h"
+#include "types/BSGameSound.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "sound_message.h"
 #include "types/BSAudioManager.h"
@@ -29,18 +30,6 @@ static_assert(sizeof(Struct_140ccb290_out) == 0x5, "Struct_140ccb290_out layout"
 // Opaque_140ccb170_tmpSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ccb170_tmpSlot;
 
-namespace {
-// Struct_140ccb170_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ccb170_rec {
-    unsigned char _pad_0[0x4C];
-    int seqId;                          // 4C  src: GUESS (low)
-    int soundType;                          // 50  src: GUESS (low)
-    unsigned char _pad_54[0x54];
-    int unkA8;  // A8
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_140ccb170_rec) == 0xB0, "Struct_140ccb170_rec layout");
-}
 extern "C" volatile long DAT_143273924;
 extern "C" void* DAT_143273938;
 extern "C" char DAT_143273950[];
@@ -59,16 +48,16 @@ void BSAudioManager::GetSoundHandleByFile(int* out, void* initData /* src: GUESS
     out[2] = 0;
     // fresh sequence id for this record
     int seqId /* src: GUESS (high) */ = _InterlockedExchangeAdd(&g_BSAudioManager_int_3, 1) + 1;
-    Struct_140ccb170_rec* rec /* src: GUESS (medium) */ = (Struct_140ccb170_rec*)(char*)((BSXAudio2Audio*)tPlatformInstanceS)->GetGameSound(initData);
+    BSGameSound* rec /* src: GUESS (medium) */ = ((BSXAudio2Audio*)tPlatformInstanceS)->GetGameSound(initData);
     rec->soundType = soundType;
-    rec->seqId = seqId;
-    rec->unkA8 = extra;
+    rec->soundID = seqId;
+    rec->priority = extra;
     out[0] = seqId;
     ((Struct_140ccb170_out*)out)->unk04 = 0;
     out[2] = 0;
     // this+0x58 is stateMap
     SetInitialMapEntry(seqId, soundType, StateMapRWLock, &this->stateMap);
-    sound_message::Post(this, 0x19, rec->seqId, 0, rec);
+    sound_message::Post(this, 0x19, rec->soundID, 0, rec);
 }
 
 // sub_140ccb290  name: BSAudioManager::GetSoundHandleByName  // src: COMMONLIB (CommonLibSSE-po3)

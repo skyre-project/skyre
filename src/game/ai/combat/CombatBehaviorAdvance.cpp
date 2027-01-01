@@ -1,6 +1,7 @@
 // CombatBehaviorAdvance: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAdvance.h
 #include "types/CombatBehaviorAdvance.h"
+#include "types/CombatBehaviorThread.h"
 #include "polymorphic_object.h"
 #include "types/CombatTargetLocation.h"
 #include "types/Struct_140194c20.h"
@@ -20,13 +21,6 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatBehaviorContextCloseMovement.h"
 
-namespace {
-// Struct_140882fb0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140882fb0_self {
-    unsigned char _pad_0[0x14];
-    int state;  // 14  src: GUESS (low) (field of CombatPath)
-};
-}
 namespace {
 struct Struct_140882fb0_p158;
 }
@@ -145,14 +139,6 @@ struct HashEntry {
 #pragma pack(push, 1)
 #pragma pack(pop)
 namespace {
-// Struct_140883250_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140883250_currentThread {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_140883250_currentThread) == 0x130, "Struct_140883250_currentThread layout");
-}
-namespace {
 // Struct_140883250_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140883250_target {
     unsigned char _pad_0[0x3C];
@@ -215,7 +201,7 @@ void CombatBehaviorAdvance::Update() {
         }
     }
 
-    int state = ((Struct_140882fb0_self*)(*(char**)self))->state;  // src: GUESS (medium) CombatPath state
+    int state = ((CombatPath*)(*(char**)self))->state;  // src: GUESS (medium) CombatPath state
     if (state == 5) {
         Struct_140882fb0_pathData* pathData = (Struct_140882fb0_pathData*)*(char**)&self->actor;  // src: GUESS (medium) data block holding float at +0x60
         if (pathData->unk68 != 2) {
@@ -269,7 +255,7 @@ void CombatBehaviorAdvance::Update() {
 // static
 void CombatBehaviorAdvance::Exit() {
     SKD_FN(140883250);
-    Pair128 slot = *(Pair128*)((Struct_140883250_currentThread*)tls_currentThread)->currentContextPtr;  // src: GUESS (medium)
+    Pair128 slot = *(Pair128*)&((CombatBehaviorThread*)tls_currentThread)->currentContextPtr;  // src: GUESS (medium)
     Struct_140883250_target* target;  // src: GUESS (medium)
     if (slot.base) {
         target = (Struct_140883250_target*)*(char**)(*slot.base + slot.offset);

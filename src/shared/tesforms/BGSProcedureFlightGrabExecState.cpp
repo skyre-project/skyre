@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureFlightGrabExecState.h
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "types/PathingRequest.h"
 #include "types/BGSProcedureFlightGrabExecState.h"
 #include <intrin.h>
 #include <windows.h>
@@ -10,36 +11,6 @@
 #include "types/TESForm.h"
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14046e260_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14046e260_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14046e260_obj) == 0x10, "Struct_14046e260_obj layout");
-}
-
-namespace {
-// Struct_14046e2c0_refcounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14046e2c0_refcounted {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14046e2c0_refcounted) == 0x10, "Struct_14046e2c0_refcounted layout");
-}
-
-namespace {
-// Struct_14046e340_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14046e340_refHandle {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14046e340_refHandle) == 0x10, "Struct_14046e340_refHandle layout");
-}
 
 namespace {
 // Struct_14046e460_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -51,16 +22,6 @@ static_assert(sizeof(Struct_14046e460_newObj) == 0xC, "Struct_14046e460_newObj l
 }
 
 namespace {
-// Struct_14046e460_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14046e460_oldObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14046e460_oldObj) == 0x10, "Struct_14046e460_oldObj layout");
-}
-
-namespace {
 // Struct_14046e460_tmpObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046e460_tmpObj {
     char* unk00;                        // 00
@@ -68,16 +29,6 @@ struct Struct_14046e460_tmpObj {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14046e460_tmpObj) == 0x10, "Struct_14046e460_tmpObj layout");
-}
-
-namespace {
-// Struct_14046e780_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14046e780_holder {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14046e780_holder) == 0x10, "Struct_14046e780_holder layout");
 }
 
 namespace {
@@ -135,8 +86,8 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 void** BGSProcedureFlightGrabExecState::Destruct() {
     SKD_FN(14046e260);
     *(void**)this = BGSProcedureFlightGrabExecState_vftable;  // derived vtable is restored first
-    Struct_14046e260_obj* obj = (Struct_14046e260_obj*)this->pathRequest;  // src: GUESS (medium) refcounted member at +0x10
-    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)  // last reference: release object
+    PathingRequest* obj = this->pathRequest;  // src: GUESS (medium) refcounted member at +0x10
+    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)  // last reference: release object
         ((PolymorphicObject*)obj)->DeletingDtor(1);  // slot 0: virtual destructor, delete flag 1
     *(void**)this = IProcedureTreeExecState_vftable;  // final base vtable
     return (void**)IProcedureTreeExecState_vftable;
@@ -152,11 +103,11 @@ void BGSProcedureFlightGrabExecState::CleanUp(void** arContext /* name src: FO4_
             Actor_StartFlight((long long)(*arContext), 2);
         }
     }
-    Struct_14046e2c0_refcounted* refcounted = (Struct_14046e2c0_refcounted*)this->pathRequest;  // src: GUESS (medium)
+    PathingRequest* refcounted = this->pathRequest;  // src: GUESS (medium)
     if (refcounted) {
         this->pathRequest = 0;
         // Drop the reference; the last owner runs the object's slot-0 destructor call.
-        if (_InterlockedExchangeAdd((volatile long*)&refcounted->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refcounted->_refCount, -1) == 1)
             ((PolymorphicObject*)refcounted)->DeletingDtor(1);
     }
 }
@@ -173,14 +124,14 @@ void BGSProcedureFlightGrabExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GU
     if (refObj && ((_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1) & 0x3FF) == 0)
         ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
     Obj9 guard /* src: GUESS (medium) */ ((char*)buf);
-    Struct_14046e340_refHandle* refHandle /* src: GUESS (low) */ = (Struct_14046e340_refHandle*)this->pathRequest;
+    PathingRequest* refHandle /* src: GUESS (low) */ = this->pathRequest;
     if (refHandle)
-        _InterlockedIncrement((volatile long*)&refHandle->refCount);
+        _InterlockedIncrement((volatile long*)&refHandle->_refCount);
     (*(void (**)(void*, void*))(*(char**)&guard + 0x60))(&guard, &refHandle);
     BGSSaveGameBuffer_SaveDataEndian(buf, &this->initInFlight, 1, 1, 0);
     BGSSaveGameBuffer_SaveDataEndian(buf, &this->grabStarted, 1, 1, 0);
     if (refHandle) {
-        long prevCount /* src: GUESS (high) */ = _InterlockedExchangeAdd((volatile long*)&refHandle->refCount, -1);
+        long prevCount /* src: GUESS (high) */ = _InterlockedExchangeAdd((volatile long*)&refHandle->_refCount, -1);
         if (prevCount == 1)
             ((PolymorphicObject*)refHandle)->DeletingDtor(prevCount);
     }
@@ -211,13 +162,13 @@ void BGSProcedureFlightGrabExecState::LoadGame(BGSLoadGameBuffer* src /* src: GU
     cachedObj[0] = 0;
     (*(void (**)(void*, void*))(*(char**)guard.d + 0x68))(guard.d, &cachedObj[0]);
     Struct_14046e460_newObj* newObj = (Struct_14046e460_newObj*)cachedObj[0];  // src: GUESS (low)
-    Struct_14046e460_oldObj* oldObj = (Struct_14046e460_oldObj*)this->pathRequest;  // src: GUESS (low)
+    PathingRequest* oldObj = this->pathRequest;  // src: GUESS (low)
     if ((char*)newObj != (char*)oldObj) {
         // Ref-counted swap: take a reference on the new object, release the old one
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->refCount);
-        this->pathRequest = newObj;
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1) == 1)
+        this->pathRequest = (PathingRequest*)newObj;
+        if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     // BGSLoadGameBuffer::LoadDataEndian reads the two flag bytes
@@ -232,8 +183,8 @@ void BGSProcedureFlightGrabExecState::LoadGame(BGSLoadGameBuffer* src /* src: GU
 BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14046e780);
     (*(void**)this) = BGSProcedureFlightGrabExecState_vftable;
-    Struct_14046e780_holder* holder = (Struct_14046e780_holder*)this->pathRequest;  // src: GUESS (medium) (refcounted holder released below)
-    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
+    PathingRequest* holder = this->pathRequest;  // src: GUESS (medium) (refcounted holder released below)
+    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->_refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     (*(void**)this) = IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)

@@ -8,15 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140127de0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140127de0_self {
-    unsigned char _pad_0[0x20];
-    long long loadID;                    // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140127de0_self) == 0x28, "Struct_140127de0_self layout");
-}
-
-namespace {
 // Struct_140127de0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140127de0_v6 {
     char* unk00;                        // 00
@@ -38,7 +29,7 @@ extern "C" void sub_140127de0(MemoryManager* self, void** payload /* src: GUESS 
         if (r) {
             *(int*)&self->heapsByContext = 2;
             long long v = g_InitStaticBuffer200_ptr;
-            ((Struct_140127de0_self*)self)->loadID = v;
+            self->heapsByContext[1] = (IMemoryHeap *)v;
             g_InitStaticBuffer200_ptr = v + 1;
         }
     }

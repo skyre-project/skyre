@@ -1,6 +1,7 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 #include "types/NiRefObject.h"
+#include "types/Crime.h"
 #include "types/Character.h"
 #include "types/TESFaction.h"
 #include "types/PlayerCharacter.h"
@@ -48,15 +49,6 @@ struct Struct_140776290_DAT_1431a5698 {
     float magnetismPitch;  // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140776290_DAT_1431a5698) == 0x48, "Struct_140776290_DAT_1431a5698 layout");
-}
-
-namespace {
-// Struct_1407568c0_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407568c0_ret {
-    unsigned char _pad_0[0x60];
-    long long crimeFaction;  // 60  // src: FO4_PDB (confidence: high) (Crime::pCrimeFaction)
-};
-static_assert(sizeof(Struct_1407568c0_ret) == 0x68, "Struct_1407568c0_ret layout");
 }
 
 // Opaque_140772a90_obj: an object the code only passes on; src: SHAPE (class not known)
@@ -111,12 +103,12 @@ struct RefGuard {
 // sub_1407568c0: vtable-gated dispatch; a2 -> sub_140755cb0(self,0), else flag/chain -> sub_1403b5520.
 long long PlayerCharacter::YieldRequest(char abYield /* name src: FO4_PDB */) {
     SKD_FN(1407568c0);
-    Struct_1407568c0_ret* ret = (Struct_1407568c0_ret*)((long long (*)(void*))(*(const PlayerCharacter_vtbl**)(this))->IsInCombat)(this);  // src: GUESS (medium) (IsInCombat slot, result tested as byte)
+    Crime* ret = (Crime*)((long long (*)(void*))(*(const PlayerCharacter_vtbl**)(this))->IsInCombat)(this);  // src: GUESS (medium) (IsInCombat slot, result tested as byte)
     if ((char)(long long)ret) {
         if (abYield) {
             return PlayerCharacter_AttemptYield((char*)this, 0);
         } else if ((*(unsigned char*)&this->playerFlags.attemptedYieldInCurrentCombat & 0x40) != 0) {
-            ret = (Struct_1407568c0_ret*)*(long long*)&this->resistArrestCrime;
+            ret = this->resistArrestCrime;
             if (ret) {
                 TESFaction* child = (TESFaction*)ret->crimeFaction;  // src: GUESS (low) (object at +0x60 of ret)
                 if (child) {

@@ -24,13 +24,6 @@
 #include "global_names.h"  // global names
 #include <math.h>
 
-namespace {
-// Struct_1405e7410_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405e7410_this {
-    unsigned char _pad_0[0x68];
-    unsigned int flags;  // 68  src: GUESS (medium)
-};
-}
 extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
 extern "C" int EffectItem_GetDuration(char* a);  // 140148960
 extern "C" char ValueModifierEffect_IsZeroDurationException(ActiveEffect* a);  // 1405e70e0
@@ -440,7 +433,7 @@ bool ValueModifierEffect::IsZeroDurationException() {
 // sub_1405e7410: returns bit 1 of *(uint32*)(sub_1405bb090(a) + 0x68) as bool
 unsigned int ValueModifierEffect::ShouldModifyOnFinish_1405e7410() {
     SKD_FN(1405e7410);
-    return (unsigned int)(bool)((bool)((((Struct_1405e7410_this*)(((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)(this)))->flags >> 1) & 1));
+    return (unsigned int)(bool)((bool)((((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)(this)->data.flags >> 1) & 1));
 }
 
 // sub_1405e7570  name: ValueModifierEffect::Finish  // src: COMMONLIB (vtable slot 0x15: void Finish() override)

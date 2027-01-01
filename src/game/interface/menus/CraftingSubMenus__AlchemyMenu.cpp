@@ -1,6 +1,7 @@
 // CraftingSubMenus__AlchemyMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CraftingSubMenus__AlchemyMenu.h
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
@@ -126,17 +127,6 @@ struct Struct_14091fab0_DAT_1420ad548 {
     char* settingText;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091fab0_DAT_1420ad548) == 0x10, "Struct_14091fab0_DAT_1420ad548 layout");
-}
-
-namespace {
-// Struct_14091fab0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14091fab0_table {
-    char* nodes;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int capacity;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14091fab0_table) == 0x18, "Struct_14091fab0_table layout");
 }
 
 // Opaque_14091fab0_form1: an object the code only passes on; src: SHAPE (class not known)
@@ -313,7 +303,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         return;
 
     EffectArray effects;
-    Struct_14091fab0_table* table = (Struct_14091fab0_table*)&this->potionCreationData;
+    clib::CraftingSubMenus__AlchemyMenu__PotionCreationData* table = &this->potionCreationData;
     CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetCreationEffects(table, &effects, 0, this->playerHasPurityPerk);
     uint32_t effCount = effects.size;
     bool hasEffects = effCount != 0;
@@ -482,11 +472,11 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
     bool anyDiscovered = false;
     if (effCount) {
         uint32_t i = 0;
-        uint32_t numBuckets = table->capacity;
+        uint32_t numBuckets = table->usableEffectsMaps.size;
         uint32_t curBuckets = numBuckets;
         if (numBuckets) {
             do {
-                char* nodes = table->nodes;
+                char* nodes = (char *)table->usableEffectsMaps.data;
                 curBuckets = numBuckets;
                 if (*(uint32_t*)&((Struct_14091fab0_nodes_el*)nodes)[i].nextIndex != 0xFFFFFFFF) {
                     uint32_t nodeIdx = i;
@@ -534,9 +524,9 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                                     anyDiscovered = true;
                                 }
                             }
-                            nodes = table->nodes;
+                            nodes = (char *)table->usableEffectsMaps.data;
                             nodeIdx = ((Struct_14091fab0_nodes*)(&((unsigned int*)nodes)[off]))->nextIndex;
-                            curBuckets = table->capacity;
+                            curBuckets = table->usableEffectsMaps.size;
                         } while (nodeIdx < curBuckets);
                     }
                 }
@@ -557,9 +547,9 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         }
 
         uint32_t bucketIdx = 0;
-        if (table->capacity) {
+        if (table->usableEffectsMaps.size) {
             do {
-                char* nodes = table->nodes;
+                char* nodes = (char *)table->usableEffectsMaps.data;
                 if (*(uint32_t*)&((Struct_14091fab0_nodes_el*)nodes)[bucketIdx].nextIndex != 0xFFFFFFFF) {
                     uint32_t curNode = bucketIdx;
                     while (curNode != 0xFFFFFFFF) {
@@ -582,12 +572,12 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                                 dataPtr[newSlot] = ingrIdx;
                             }
                         }
-                        nodes = table->nodes;
+                        nodes = (char *)table->usableEffectsMaps.data;
                         curNode = ((Struct_14091fab0_nodes*)(&((unsigned int*)nodes)[off]))->nextIndex;
                     }
                 }
                 ++bucketIdx;
-            } while (bucketIdx < table->capacity);
+            } while (bucketIdx < table->usableEffectsMaps.size);
         }
 
         uint32_t selIdx = 0;

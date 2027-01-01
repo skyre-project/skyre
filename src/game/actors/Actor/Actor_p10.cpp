@@ -2,6 +2,8 @@
 // Layout: types/Actor.h
 // Part 10: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/FixedStrings.h"
+#include "types/hkpWorldObject.h"
+#include "types/_nested.h"
 #include "mem_context.h"
 #include "types/PackageTarget.h"
 #include "types/_enums.h"
@@ -548,14 +550,6 @@ extern "C" unsigned char TESAIForm_GetConfidence(char* a);  // 1401dead0
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj_1406885e0* obj, ...);  // 14038cff0
 extern "C" float GetDifficultyMultiplier(unsigned, unsigned, bool);  // 140421cc0
-namespace {
-// Struct_14068a6c0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14068a6c0_head {
-    void* entry;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14068a6c0_head) == 0x10, "Struct_14068a6c0_head layout");
-}
 extern "C" int DAT_14219e55c;
 extern "C" void* DAT_1431a42f8;
 extern "C" void** ExtraDataList_GetInventoryChanges(void*);  // 140164c20
@@ -628,14 +622,6 @@ struct Guard12 {
         PackageTarget_dtor();
     }
 };
-}
-namespace {
-// Struct_140690c40_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140690c40_refObj {
-    unsigned char _pad_0[0x4C];
-    int collisionFilterInfo;  // 4C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140690c40_refObj) == 0x50, "Struct_140690c40_refObj layout");
 }
 struct Node1402fa190;
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
@@ -767,27 +753,11 @@ static_assert(sizeof(Struct_1406b5b80_record) == 0x30, "Struct_1406b5b80_record 
 }
 extern "C" float Actor_UpdateHeight(char* self /* src: GUESS (medium) */);  // 1406a7a80
 extern "C" int TESActorBase_GetSex(void*);  // 1403afeb0
-namespace {
-// Struct_1406859f0_IsBit15Clear_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406859f0_IsBit15Clear_p {
-    unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
-};
-static_assert(sizeof(Struct_1406859f0_IsBit15Clear_p) == 0x30, "Struct_1406859f0_IsBit15Clear_p layout");
-}
-namespace {
-// Struct_1406859f0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406859f0_v2 {
-    unsigned char _pad_0[0xC];
-    float cachedForwardLength;  // 0C  src: GUESS (low) (field of CachedValues)
-};
-static_assert(sizeof(Struct_1406859f0_v2) == 0x10, "Struct_1406859f0_v2 layout");
-}
 extern "C" float Actor_CalculateCachedForwardLength(Actor* self);  // 1406a7b30
 // 1406a7b30
 namespace {
-__forceinline unsigned char IsBit15Clear(Struct_1406859f0_IsBit15Clear_p* p) {
-    return ~(unsigned char)(p->unk2C >> 15);
+__forceinline unsigned char IsBit15Clear(CachedValues* p) {
+    return ~(unsigned char)(p->flags >> 15);
 }
 }
 struct Actor;
@@ -1780,8 +1750,8 @@ void Actor::PutItemInReference(TESBoundObject* item /* src: GUESS (medium) */, B
             InventoryEntryData_dtor(entry);
             operator_delete_sized(entry, 0x18);
         }
-        Struct_14068a6c0_head* head = (Struct_14068a6c0_head*)changes->entryList;  // src: GUESS (low)
-        if (!head->next && !head->entry) BaseExtraList_RemoveExtraByType_0x15(&self->extraList);
+        clib::BSSimpleList<InventoryEntryData *>* head = changes->entryList;  // src: GUESS (low)
+        if (!head->next && !head->item) BaseExtraList_RemoveExtraByType_0x15(&self->extraList);
     }
     InventoryChanges* weightChanges = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&self->extraList);  // src: GUESS (low)
     float weight = 0.0f;  // src: GUESS (medium)
@@ -1991,7 +1961,7 @@ int* Actor::GetCollisionObjectFilter(int* outValue /* src: GUESS (high) */) {
         if (collisionObj) {
             long long refObj = (long long)collisionObj->referencedObject;  // src: GUESS (medium)
             if (refObj && refObj != -0x20) {
-                int value = ((Struct_140690c40_refObj*)refObj)->collisionFilterInfo;  // src: GUESS (low)
+                int value = ((hkpWorldObject*)refObj)->collidable.broadPhaseHandle.collisionFilterInfo;  // src: GUESS (low)
                 *outValue = value;
                 return outValue;  // src: GUESS (low)
             }
@@ -2200,8 +2170,8 @@ float Actor::GetCachedScaledBoundExtent() {
     SKD_FN(1406859f0);
     AIProcess* currentProcess = this->currentProcess;
     if (currentProcess) {
-        Struct_1406859f0_v2* cached = (Struct_1406859f0_v2*)*(char**)&currentProcess->cachedValues;
-        if (cached && !(IsBit15Clear((Struct_1406859f0_IsBit15Clear_p*)cached) & 1)) {
+        CachedValues* cached = currentProcess->cachedValues;
+        if (cached && !(IsBit15Clear(cached) & 1)) {
             return cached->cachedForwardLength;
         }
     }

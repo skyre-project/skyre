@@ -2,6 +2,7 @@
 // Layout: types/BGSEntryPointFunctionDataBooleanGraphVariable.h
 #include "mem_context.h"
 #include "types/IAnimationGraphManagerHolder.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_14038e660.h"
@@ -50,15 +51,6 @@ static_assert(sizeof(Struct_14038e660_target) == 0x40, "Struct_14038e660_target 
 
 // Opaque_14038e660_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14038e660_entry;
-
-namespace {
-// Struct_14038e660_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14038e660_guard {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14038e660_guard) == 0x8, "Struct_14038e660_guard layout");
-}
 
 namespace {
 // Struct_14038e660_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -124,7 +116,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
             int* tlsSlot = &base->memContext;  // src: GUESS (medium)  -- thread-local dispatch flag
             int savedSlot = *tlsSlot;  // src: GUESS (medium)
             *tlsSlot = 0x3A;
-            Struct_14038e660_guard* guard = 0;  // src: GUESS (medium)
+            clib::BSSpinLock* guard = 0;  // src: GUESS (medium)
             BSAutoLock_BSSpinLock_ctor((void**)&guard, &list->lock);  // BSAutoLock<BSSpinLock>
             for (unsigned idx = 0; idx < list->count; ++idx) {
                 char* items = (char*)&list->items;  // src: GUESS (low)
@@ -134,7 +126,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
                 if (entry)
                     BGSEntryPoint_HandleEntryPoint(entryId, (Obj*)target, (void*)entry);
             }
-            Struct_14038e660_guard* guardOwner = guard;  // src: GUESS (medium)
+            clib::BSSpinLock* guardOwner = guard;  // src: GUESS (medium)
             if (guardOwner) {
                 _mm_lfence();
                 if (guardOwner->owningThread == GetCurrentThreadId()) {

@@ -11,14 +11,6 @@
 #include "types/_nested.h"
 
 namespace {
-// Struct_14120b9c0_navEdges_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14120b9c0_navEdges_h {
-    unsigned char _pad_0[0x6];
-    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_BSNavmesh_triangles_data_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_BSNavmesh_triangles_data_el_2 {
     unsigned char _pad_0[0xC];
@@ -206,7 +198,7 @@ extern "C" long long sub_14120b9c0(Struct_14120b9c0_pathIn* pathIn /* src: GUESS
                 long long navEdges = (long long)((BSNavmesh*)st.nav)->triangles.data;  // src: GUESS (medium)
                 int edgeMask = ((Struct_BSNavmesh_triangles_data_el_2*)navEdges)[(unsigned long long)st.tri].unk0C;  // src: GUESS (medium)
                 if ((edgeMask >> curCost) & 1) {
-                    unsigned edgeIdx = ((unsigned short*)((Struct_14120b9c0_navEdges_h*)navEdges)->edgeLinks)[((int)curCost + 8LL * st.tri)];  // src: GUESS (medium)
+                    unsigned edgeIdx = ((unsigned short*)((clib::BSNavmeshTriangle*)navEdges)->triangles)[((int)curCost + 8LL * st.tri)];  // src: GUESS (medium)
                     if (edgeIdx < ((Struct_14120b9c0_nav*)st.nav)->extraEdgeCount)
                         edgeRec = (int*)&((Struct_14120b9c0_unk40_el*)(((Struct_14120b9c0_nav*)st.nav)->extraEdgeInfos))[(unsigned long long)edgeIdx];
                 }
@@ -279,7 +271,7 @@ extern "C" long long sub_14120b9c0(Struct_14120b9c0_pathIn* pathIn /* src: GUESS
 LABEL_47:
     curCost = st.c;
 LABEL_48:
-    *(long long*)&outState->triangle = st.nav;
+    *(long long*)&outState->navmesh = st.nav;
     outState->edgeIndex = curCost;
     outState->triangleIndex = st.tri;
     outState->pos.x = st.pos[0];
@@ -287,7 +279,7 @@ LABEL_48:
     outState->pos.y = st.pos[1];
     if (ok) {
         unsigned tri2 = outState->triangleIndex;  // src: GUESS (medium)
-        BSNavmesh* nav2 = (BSNavmesh*)outState->triangle;  // src: GUESS (medium)
+        BSNavmesh* nav2 = outState->navmesh;  // src: GUESS (medium)
         t = tgt[2];
         outState->edgeIndex = 0xFFFFFFFF;
         BSNavmesh_ComputeTriangleZForLocation(nav2, tri2, tgt, &t);

@@ -1,6 +1,8 @@
 // name: GetPermanentActorValue_Condition  // src: EXE (script command table entry 1420884f0 "GetPermanentActorValue": its condition function)
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/TESObjectREFR.h"
+#include "types/ActorValueOwner.h"
+#include "types/Actor.h"
 #include "types/ConsoleLog.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -12,15 +14,6 @@ struct Struct_140330a00_objectReference {
     unsigned char actorValueOwner[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140330a00_objectReference) == 0xF0, "Struct_140330a00_objectReference layout");
-}
-
-namespace {
-// Struct_140330a00_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140330a00_actor {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140330a00_actor) == 0xC0, "Struct_140330a00_actor layout");
 }
 
 // Opaque_140330a00_unusedArg: an object the code only passes on; src: SHAPE (class not known)
@@ -41,7 +34,7 @@ extern "C" char sub_140330a00(TESObjectREFR* self /* src: GUESS (medium) */, uns
     if (actor->formFlags & 0x800)
         valueOwner = (char*)((Struct_140330a00_objectReference*)actor->data.objectReference)->actorValueOwner;
     else
-        valueOwner = (char*)((Struct_140330a00_actor*)actor)->actorValueOwner;
+        valueOwner = (char*)&static_cast<ActorValueOwner&>(*((Actor*)actor));
     float floatValue = (*(float (**)(void*))(*(char**)valueOwner + 0x10))(valueOwner);  // src: GUESS (medium) (virtual getter result)
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (thread-local storage base)
     double value = floatValue;  // src: GUESS (medium) (widened copy of the float)

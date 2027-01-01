@@ -529,17 +529,6 @@ struct Provider_14095c490 {
 
 }
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-namespace {
-// Struct_140959770_DAT_143258220: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140959770_DAT_143258220 {
-    unsigned char _pad_0[0x10];
-    void* uiMovie;  // 10  src: GUESS (low) (field of MainMenu)
-    unsigned char _pad_18[0x50];
-    int dlcLoadState;  // 68  src: GUESS (low) (field of MainMenu)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140959770_DAT_143258220) == 0x70, "Struct_140959770_DAT_143258220 layout");
-}
 // Opaque_140959770_unusedPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140959770_unusedPtr;
 struct Provider_140959770;
@@ -590,14 +579,6 @@ extern "C" long long BGSSaveLoadManager_QueueSaveLoadTask(BGSSaveLoadManager* a,
 extern "C" void* DAT_1420ac248;
 extern "C" void* DAT_1420abc78;
 struct GFxValue_140958de0;
-namespace {
-// Struct_140958de0_DAT_143258220: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140958de0_DAT_143258220 {
-    unsigned char _pad_0[0x10];
-    void* uiMovie;  // 10  src: GUESS (low) (field of MainMenu)
-};
-static_assert(sizeof(Struct_140958de0_DAT_143258220) == 0x18, "Struct_140958de0_DAT_143258220 layout");
-}
 struct UISaveLoadManager_140958de0;
 struct Provider_140958de0;
 extern "C" void* DAT_1420ae3f0;
@@ -653,14 +634,6 @@ struct FxResponseArgs1 {
 
 }
 struct GFxValue_1409598c0;
-namespace {
-// Struct_1409598c0_DAT_143258220: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409598c0_DAT_143258220 {
-    unsigned char _pad_0[0x10];
-    void* uiMovie;  // 10  src: GUESS (low) (field of MainMenu)
-};
-static_assert(sizeof(Struct_1409598c0_DAT_143258220) == 0x18, "Struct_1409598c0_DAT_143258220 layout");
-}
 struct Provider_1409598c0;
 extern "C" bool BGSSaveLoadManager_HasMostRecentSaveGame(void* a);  // 140624d50
 extern "C" void* vtbl_14196f548[];
@@ -1400,8 +1373,8 @@ void MainMenu::DoLoadDLCPlugins() {
     // Args object for the "DoneLoadingDLC" response; passed by address to the UI send.
     FxArgs0_140959770 responseArgs;  // src: GUESS (medium)
     Opaque_140959770_unusedPtr* unusedPtr;  // src: GUESS (low)
-    ((void (*)(void* ctx /* src: GUESS (low) */, void* val /* src: GUESS (low) */, Provider_140959770* prov /* src: GUESS (medium) */, void* unused /* src: GUESS (low) */))FxValue_AssignAndInvokeCall)(((Struct_140959770_DAT_143258220*)(*(char**)&pMainMenu_G))->uiMovie, str_DoneLoadingDLC, (Provider_140959770*)&responseArgs, unusedPtr);
-    ((Struct_140959770_DAT_143258220*)(*(char**)&pMainMenu_G))->dlcLoadState = 2;
+    ((void (*)(void* ctx /* src: GUESS (low) */, void* val /* src: GUESS (low) */, Provider_140959770* prov /* src: GUESS (medium) */, void* unused /* src: GUESS (low) */))FxValue_AssignAndInvokeCall)(((MainMenu*)(*(char**)&pMainMenu_G))->uiMovie, str_DoneLoadingDLC, (Provider_140959770*)&responseArgs, unusedPtr);
+    ((MainMenu*)(*(char**)&pMainMenu_G))->dlcLoadState = 2;
 }
 
 // sub_1409585b0  name: MainMenu::ProcessEvent  // src: COMMONLIB (BSTEventSink<BSSaveDataEvent>::ProcessEvent, slot 1 of vtable 14197b5d8 by the exe's RTTI)
@@ -1451,7 +1424,7 @@ void MainMenu::CONTINUE() {
                 args.count = 2;
                 ((GFxVal*)args.vals[1])->Assign(tmp);
             }
-            ((long long (*)(void* ctx, int* val, Provider_140958de0* prov))FxValue_AssignAndInvokeCall)(((Struct_140958de0_DAT_143258220*)(*(char**)&pMainMenu_G))->uiMovie, (int*)"ConfirmContinue", (Provider_140958de0*)&args);
+            ((long long (*)(void* ctx, int* val, Provider_140958de0* prov))FxValue_AssignAndInvokeCall)(((MainMenu*)(*(char**)&pMainMenu_G))->uiMovie, (int*)"ConfirmContinue", (Provider_140958de0*)&args);
         }
     }
 }
@@ -1466,7 +1439,7 @@ void MainMenu::DoDeleteSaveUISanityCheck() {
     FxResponseArgs2 args;
     args.Add(GFxTempBool(BGSSaveLoadManager_HasMostRecentSaveGame(pSaveLoadManager)));
     args.Add(GFxTempBool(pSaveLoadManager->saveCount != 0));
-    ((long long (*)(void* ctx, int* val, Provider_1409598c0* prov))FxValue_AssignAndInvokeCall)(((Struct_1409598c0_DAT_143258220*)(*(char**)&pMainMenu_G))->uiMovie, (int*)"OnDeleteSaveUISanityCheck", (Provider_1409598c0*)&args);
+    ((long long (*)(void* ctx, int* val, Provider_1409598c0* prov))FxValue_AssignAndInvokeCall)(((MainMenu*)(*(char**)&pMainMenu_G))->uiMovie, (int*)"OnDeleteSaveUISanityCheck", (Provider_1409598c0*)&args);
 }
 
 // sub_140959af0  name: MainMenu::ChangeUser  // src: EXE (FxDelegate callback "ChangeUser" registered by sub_140958690, vtable slot of that class)

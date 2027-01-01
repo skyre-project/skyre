@@ -2,6 +2,7 @@
 // Layout: types/BarterMenu.h
 #include "mem_context.h"
 #include "types/GFxValue__ObjectInterface.h"
+#include "types/FxDelegate.h"
 #include "types/GFxMovieView.h"
 #include "types/GRefCountImplCore.h"
 #include "types/BSHandleRefObject.h"
@@ -36,15 +37,6 @@ struct Struct_GFxString_p {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_140900580_arrPart: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140900580_arrPart {
-    unsigned char _pad_0[0x10];
-    unsigned char itemCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140900580_arrPart) == 0x18, "Struct_140900580_arrPart layout");
 }
 
 namespace {
@@ -449,13 +441,6 @@ extern "C" char DAT_14196f3b0[];
 extern "C" char DAT_14196f5b8[];
 extern "C" char DAT_141b58020[];
 struct VObj_140905050;
-namespace {
-// Struct_140901360_unk28: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140901360_unk28 {
-    unsigned char _pad_0[0x10];
-    signed char isItemShown;  // 10  src: GUESS (low)
-};
-}
 struct Inventory3DManager;
 struct InventoryEntryData;
 struct ItemList;
@@ -686,9 +671,9 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
             rootField->type = 0;
             itemList->entryList.objectInterface = nullptr;
             itemList->entryList.type = 0;
-            Struct_140900580_arrPart* arrPart = (Struct_140900580_arrPart*)&itemList->items;
+            clib::BSTArray<void *>* arrPart = &itemList->items;
             BSTArrayHeapAllocator_ctor((char*)arrPart);
-            BSTArrayBase_ctor((char*)&arrPart->itemCount);
+            BSTArrayBase_ctor((char*)&arrPart->size);
             itemList->updatePending = 0;
 
             GFxVal tempVal;
@@ -1067,7 +1052,7 @@ long long BarterMenu::SetCategoriesList() {
     if (bit6(args.a.flags))
         ((void (*)(void* unused, void* t, void* p))GFxValue_ObjectInterface_ObjectRelease)(args.a.p, &args.a.p, args.a.extra);
     smartHandle = 0;
-    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&(*(unsigned*)&BarterMenu_hVendorRef), &smartHandle);
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&(*&BarterMenu_hVendorRef), &smartHandle);
     char* handleBase = smartHandle;  // src: GUESS (medium)
     void* fullName = reinterpret_cast<void* (*)(long long)>(TESObjectREFR_GetDisplayFullName)((long long)smartHandle);  // src: GUESS (medium)
     // merchant display name entry
@@ -1164,7 +1149,7 @@ void BarterMenu::UpdateItem3D() {
     Struct_140901360_owner* owner = (Struct_140901360_owner*)(*(void**)&self->depthPriority);  // src: GUESS (low)
     if (owner) {
         char* state = (char*)(*(void**)&self->fxDelegate);  // src: GUESS (low)
-        if (((Struct_140901360_unk28*)state)->isItemShown) {
+        if ((*(signed char*)&((FxDelegate*)state)->stateType)) {
             Struct_140901360* item = (Struct_140901360*)ItemList_GetSelectedItem((ItemList*)owner->itemList);  // src: GUESS (low)
             if (item) {
                 if (item->inventoryEntry)

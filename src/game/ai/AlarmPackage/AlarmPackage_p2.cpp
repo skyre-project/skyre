@@ -26,14 +26,6 @@ struct Node {
     static void operator delete(void*) {}
 };
 }
-namespace {
-// Struct_1407b81c0_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b81c0_listHead {
-    void* crime;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b81c0_listHead) == 0x10, "Struct_1407b81c0_listHead layout");
-}
 extern "C" void BSSimpleList_RemoveAll_7f600(AlarmEntryNode* self, void (*fn)(void*, void*), Opaque_14017f600_arg* arg);
 extern "C" long long operator_delete_sized(void* p, unsigned int size);  // 1415a743c
 
@@ -59,27 +51,27 @@ void AlarmPackage::AddCrime(long long apcrime /* name src: FO4_PDB */) {
 // sub_1407b81c0: find node keyed by a2 in list at a1+0xE0, unlink and free it; if list empty, call sub_140687080(a3,0).
 long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS (medium) */, Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(1407b81c0);
-    Struct_1407b81c0_listHead* listHead = (Struct_1407b81c0_listHead*)&this->crimes;  // list head lives at +0xE0 (src: GUESS (low))
+    AlarmEntryNode* listHead = (AlarmEntryNode*)&this->crimes;  // list head lives at +0xE0 (src: GUESS (low))
     AlarmEntryNode* firstNode;  // src: GUESS (medium)
     AlarmEntryNode* cur;  // src: GUESS (medium)
-    Struct_1407b81c0_listHead* prev;  // src: GUESS (medium)
+    AlarmEntryNode* prev;  // src: GUESS (medium)
     s64 result;  // src: GUESS (low)
     if (!key)
         goto L14;
     firstNode = this->crimesNext;
     if (!firstNode && !listHead->crime)
         goto L14;
-    cur = (AlarmEntryNode*)listHead;
+    cur = listHead;
     prev = listHead;
     if (!listHead)
         goto L14;
     while (cur->crime != key) {
-        prev = (Struct_1407b81c0_listHead*)cur;
+        prev = cur;
         cur = cur->next;
         if (!cur)
             goto L14;
     }
-    if ((Struct_1407b81c0_listHead*)cur == listHead) {
+    if (cur == listHead) {
         if (!firstNode) {
             listHead->crime = 0;
             goto L14;

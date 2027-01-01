@@ -1,6 +1,8 @@
 // CombatBehaviorTree: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTree.h
 #include "types/MemoryManager.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1408742a0.h"
 #include "types/CombatThreadContext.h"
@@ -26,21 +28,6 @@ struct Struct_RelGuard_p {
 };
 }
 
-namespace {
-// Struct_1408742a0_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408742a0_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
-};
-}
-
-namespace {
-// Struct_140874360_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140874360_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
-};
-}
 namespace {
 // Struct_140880fb0_node_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140880fb0_node_b {
@@ -233,13 +220,6 @@ struct Tmp {
         if (ownsName & 1)
             ((void (*)(void* str))BSFixedString_Release)(&nameSlot);
     }
-};
-}
-namespace {
-// Struct_1408742a0_currentThread_1408742a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408742a0_currentThread_1408742a0 {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 }
 namespace {
@@ -452,7 +432,7 @@ CombatBehaviorTreeLinkNode* CombatBehaviorTree::CreateLink(const char* apLinkNam
 char* CombatBehaviorTree::GetAttacker() {
     SKD_FN(1408742a0);
     RelGuard guard;  // src: GUESS (medium) (releases the temporary strong ref on exit)
-    Struct_1408742a0* ctx = (Struct_1408742a0*)((Struct_1408742a0_unk158*)(((Struct_1408742a0_currentThread_1408742a0*)tls_currentThread)->controller))->combatController;  // src: GUESS (low) (per-thread context sub-object)
+    Struct_1408742a0* ctx = (Struct_1408742a0*)((CombatBehaviorThread*)tls_currentThread)->controller->combatController;  // src: GUESS (low) (per-thread context sub-object)
     Handle handle;  // src: GUESS (medium) (handle entry looked up from ctx)
     if (ctx->isAttackerCached) {
         handle.n = 0;
@@ -477,7 +457,7 @@ char* CombatBehaviorTree::GetAttacker() {
 // static
 char* CombatBehaviorTree::GetTarget() {
     SKD_FN(140874360);
-    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140874360_unk158*)(((Struct_1408742a0_currentThread_140874360*)tls_currentThread)->unk158))->combatController;  // src: GUESS (medium)
+    CombatThreadContext* ctx = (CombatThreadContext*)((CombatBehaviorController*)(((Struct_1408742a0_currentThread_140874360*)tls_currentThread)->unk158))->combatController;  // src: GUESS (medium)
     HandlePair_140874360 hp;  // src: GUESS (medium)
     if (ctx->useActorPointers != 0) {
         hp.ptr = (char*)ctx->target;

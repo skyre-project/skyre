@@ -51,17 +51,6 @@ struct Struct_14045ad00_entry {
 static_assert(sizeof(Struct_14045ad00_entry) == 0x10, "Struct_14045ad00_entry layout");
 }
 
-namespace {
-// Struct_14048c280_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14048c280_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned int entryCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14048c280_arr) == 0x14, "Struct_14048c280_arr layout");
-}
-
 // Opaque_140459160_v12: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140459160_v12;
 
@@ -428,13 +417,13 @@ void BGSProcedureTreeSimultaneousExecState::SaveGame(BGSSaveGameBuffer* buf /* s
 void BGSProcedureTreeSimultaneousExecState::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */, CustomActorPackageData* apCustomData /* name src: FO4_PDB */) {
     SKD_FN(14048c280);
     unsigned count = apLoadGameBuffer->ReadVarCount();  // src: GUESS (high)
-    Struct_14048c280_arr* arr = (Struct_14048c280_arr*)&this->childInfoA;
+    clib::BSTArray<void>* arr = &this->childInfoA;
     if (count == 0) {
-        arr->entryCount = count;
+        arr->size = count;
     } else {
-        unsigned curSize = arr->entryCount;  // src: GUESS (high)
+        unsigned curSize = arr->size;  // src: GUESS (high)
         if (count == curSize) {
-            arr->entryCount = count;
+            arr->size = count;
         } else {
             unsigned cap = arr->capacity;  // src: GUESS (medium)
             if (count > cap) {
@@ -444,9 +433,9 @@ void BGSProcedureTreeSimultaneousExecState::LoadGame(BGSLoadGameBuffer* apLoadGa
                 else
                     ok = BSTArrayHeapAllocator_Allocate((void**)arr, count, 0x10);
                 if (ok) {
-                    unsigned oldSz = arr->entryCount;  // src: GUESS (medium)
+                    unsigned oldSz = arr->size;  // src: GUESS (medium)
                     DefaultConstructArrayRange(arr, oldSz, count - oldSz);
-                    arr->entryCount = count;
+                    arr->size = count;
                 }
             } else {
                 if (count >= curSize) {
@@ -462,7 +451,7 @@ void BGSProcedureTreeSimultaneousExecState::LoadGame(BGSLoadGameBuffer* apLoadGa
                         } while (--rem);
                     }
                 }
-                arr->entryCount = count;
+                arr->size = count;
             }
         }
     }

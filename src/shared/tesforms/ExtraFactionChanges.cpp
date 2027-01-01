@@ -14,36 +14,6 @@
 #include "types/_nested.h"
 #include <stdint.h>
 
-namespace {
-// Struct_14017b1f0_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14017b1f0_subobj {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14017b1f0_subobj) == 0x18, "Struct_14017b1f0_subobj layout");
-}
-
-namespace {
-// Struct_14017c8c0_base: the part of an object this function uses; src: SHAPE (a view, used as ExtraFactionChanges by the code it comes from or goes to, field names from there)
-struct Struct_14017c8c0_base {
-    unsigned char _pad_0[0x10];
-    void* factionChanges;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int factionCount;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_14017c8c0_base) == 0x28, "Struct_14017c8c0_base layout");
-}
-
-namespace {
-// Struct_140185a80_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_140185a80_entry {
-    unsigned char _pad_0[0x8];
-    unsigned char rank;  // 08  src: GUESS (medium)
-    unsigned char _pad_9[0x7];
-};
-static_assert(sizeof(Struct_140185a80_entry) == 0x10, "Struct_140185a80_entry layout");
-}
 extern "C" char vtbl_1417ea358[];
 extern "C" char* BSTArrayHeapAllocator_ctor(char* self);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
@@ -127,48 +97,20 @@ struct Struct_140185ce0_dstIt {
 };
 static_assert(sizeof(Struct_140185ce0_dstIt) == 0x18, "Struct_140185ce0_dstIt layout");
 }
-namespace {
-// Struct_140185ce0_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140185ce0_newEntry {
-    long long faction;                    // 00  src: GUESS (medium)
-    unsigned char rank;                // 08  src: GUESS (medium)
-    unsigned char _pad_9[0x7];
-};
-static_assert(sizeof(Struct_140185ce0_newEntry) == 0x10, "Struct_140185ce0_newEntry layout");
-}
 // 140ce0a20
 struct AllocFunctorH {
     void* vtbl;
     void* arr;
 };
 namespace {
-// Struct_140185eb0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140185eb0_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_140185eb0_unk00_el) == 0x10, "Struct_140185eb0_unk00_el layout");
-}
-namespace {
 // Struct_140185eb0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140185eb0_src {
-    Struct_140185eb0_unk00_el* entries;  // 00  src: GUESS (medium)
+    clib::FACTION_RANK* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140185eb0_src) == 0x18, "Struct_140185eb0_src layout");
-}
-namespace {
-// Struct_140185eb0_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140185eb0_hdr {
-    Struct_140185eb0_unk00_el* entries;   // 00  src: GUESS (medium)
-    int capacity;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140185eb0_hdr) == 0x18, "Struct_140185eb0_hdr layout");
 }
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
 namespace {
@@ -221,9 +163,9 @@ ExtraFactionChanges* ExtraFactionChanges::Construct_14017b1f0() {
     SKD_FN(14017b1f0);
     this->next = nullptr;
     *(void**)this = vtbl_1417ea358;
-    Struct_14017b1f0_subobj* subobj = (Struct_14017b1f0_subobj*)&this->factionChanges;  // src: GUESS (medium) first embedded sub-object at +0x10
+    clib::BSTArray<clib::FACTION_RANK>* subobj = &this->factionChanges;  // src: GUESS (medium) first embedded sub-object at +0x10
     BSTArrayHeapAllocator_ctor((char*)subobj);
-    BSTArrayBase_ctor((char*)&subobj->count);  // second embedded sub-object at +0x20
+    BSTArrayBase_ctor((char*)&subobj->size);  // second embedded sub-object at +0x20
     this->crimeFaction = nullptr;
     *(unsigned char*)&this->removeCrimeFaction = 0;
     return this;  // src: GUESS (low)
@@ -236,18 +178,18 @@ ExtraFactionChanges* ExtraFactionChanges::Construct_14017b1f0() {
 void* ExtraFactionChanges::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14017c8c0);
     ExtraFactionChanges* self /* src: GUESS (high) */ = this;
-    Struct_14017c8c0_base* base = (Struct_14017c8c0_base*)self;  // src: GUESS (medium)
+    ExtraFactionChanges* base = self;  // src: GUESS (medium)
     void* innerData;  // src: GUESS (low)
-    if (base->factionChanges) {
+    if (base->factionChanges.data) {
         // holder at +0x10 is a BSTArray buffer (sub_140ce0ed0 = BSTArrayBase::FreeBuffer)
-        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &base->factionChanges);
-        innerData = &base->factionCount;
-        base->factionCount = 0;
+        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &base->factionChanges.data);
+        innerData = &base->factionChanges.size;
+        base->factionChanges.size = 0;
     } else {
-        innerData = &base->factionCount;
+        innerData = &base->factionChanges.size;
     }
     CallNoexcept(BSTArrayBase_dtor_e0ca0, innerData);
-    CallNoexcept(BSTArrayHeapAllocator_dtor, &base->factionChanges);
+    CallNoexcept(BSTArrayHeapAllocator_dtor, &base->factionChanges.data);
     // reset vtable to the base BSExtraData vtable
     *(void**)self = BSExtraData_vftable;
     if ((freeFlag & 1) != 0)
@@ -269,7 +211,7 @@ void* ExtraFactionChanges::Construct_1401856a0(const char* src /* src: GUESS (me
 unsigned ExtraFactionChanges::IsMemberActive(TESFaction* key /* src: GUESS (medium) faction used as the map key */) {
     SKD_FN(140185a80);
     unsigned count = this->factionChanges.size;  // src: GUESS (medium) entry count at +0x20
-    Struct_140185a80_entry* entry = (Struct_140185a80_entry*)(count ? (char*)this->factionChanges.data : 0);  // src: GUESS (medium) current entry in table at +0x10
+    clib::FACTION_RANK* entry = (clib::FACTION_RANK*)(count ? (char*)this->factionChanges.data : 0);  // src: GUESS (medium) current entry in table at +0x10
     char* endEntry = count ? (char*)&((clib::FACTION_RANK*)this->factionChanges.data)[(unsigned long long)count] : 0;  // src: GUESS (medium) one past last entry
     unsigned char val = 0xff;  // src: GUESS (medium) 0xff marks "not found"
     while ((char*)entry != endEntry) {
@@ -289,7 +231,7 @@ unsigned ExtraFactionChanges::IsMemberActive(TESFaction* key /* src: GUESS (medi
 bool ExtraFactionChanges::HasFactionRankNone(TESFaction* key /* src: GUESS (high) */) {
     SKD_FN(140185b20);
     unsigned entryCount = this->factionChanges.size;  // src: GUESS (high) count at +0x20 per header comment
-    Struct_140185a80_entry* entry = (Struct_140185a80_entry*)(entryCount ? (char*)this->factionChanges.data : 0);  // src: GUESS (medium) first entry, table base at +0x10
+    clib::FACTION_RANK* entry = (clib::FACTION_RANK*)(entryCount ? (char*)this->factionChanges.data : 0);  // src: GUESS (medium) first entry, table base at +0x10
     char* entriesEnd = entryCount ? (char*)&((clib::FACTION_RANK*)this->factionChanges.data)[(unsigned long long)entryCount] : 0;  // src: GUESS (medium) one past last 16-byte entry
     bool found = false;  // src: GUESS (high) match flag, stops the scan once set
     unsigned char val = 0xff;  // src: GUESS (medium) value stored in entry
@@ -364,8 +306,8 @@ void ExtraFactionChanges::ExpelFromAllFactions(TESNPC* src /* src: GUESS (medium
                 allocFn.arr = dstBase;
                 unsigned newIndex = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&this->factionChanges.size, &allocFn, this->factionChanges.capacity, 0x10);  // src: GUESS (medium)
                 if (newIndex != 0xffffffff) {
-                    Struct_140185ce0_newEntry* newEntry = (Struct_140185ce0_newEntry*)((unsigned long long)newIndex * 0x10 + *dstBase);  // src: GUESS (medium)
-                    newEntry->faction = key;
+                    clib::FACTION_RANK* newEntry = (clib::FACTION_RANK*)((unsigned long long)newIndex * 0x10 + *dstBase);  // src: GUESS (medium)
+                    newEntry->faction = (TESFaction *)key;
                     newEntry->rank = 0xff;
                 }
             }
@@ -391,33 +333,33 @@ void ExtraFactionChanges::AddFactionChanges(void* src__p) {
         if (src->count == 0)
             end = 0;
         else
-            end = (char*)(src->entries)[(unsigned long long)src->count].unk00;
+            end = (char*)&(src->entries)[(unsigned long long)src->count].faction;
         if (end == cur) break;
         bool found = false;  // src: GUESS (high) -- set when a matching key was seen
-        Struct_140185eb0_hdr* hdr = (Struct_140185eb0_hdr*)&this->factionChanges;  // src: GUESS (medium) -- the destination entry array
-        unsigned n = hdr->count;  // src: GUESS (medium) -- current entry count
+        clib::BSTArray<clib::FACTION_RANK>* hdr = &this->factionChanges;  // src: GUESS (medium) -- the destination entry array
+        unsigned n = hdr->size;  // src: GUESS (medium) -- current entry count
         char* p;  // src: GUESS (medium) -- scan cursor over destination entries
         if (n == 0)
             p = 0;
         else
-            p = (char*)hdr->entries;
+            p = (char*)hdr->data;
         for (;;) {
             char* pe;  // src: GUESS (medium) -- one past the last destination entry
             if (n == 0)
                 pe = 0;
             else
-                pe = (char*)((unsigned long long)n * 16 + (long long)hdr->entries);
+                pe = (char*)((unsigned long long)n * 16 + (long long)hdr->data);
             if (pe == p) break;
             found = *(long long*)p == *(const long long*)cur;
             if (found) {
                 p[8] = cur[8];
-                n = hdr->count;
+                n = hdr->size;
             }
             p += 16;
         }
         if (!found) {
-            unsigned i = BSTArrayBase_AddUninitialized(&hdr->count, AddrOf(RetailAF_140185eb0{BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)(hdr)}), hdr->capacity, 0x10);  // src: GUESS (medium) -- slot index returned by the allocator, 0xffffffff on failure
-            if (i != 0xffffffff) *(V16_140185eb0*)(hdr->entries)[(unsigned long long)i].unk00 = *(const V16_140185eb0*)cur;
+            unsigned i = BSTArrayBase_AddUninitialized(&hdr->size, AddrOf(RetailAF_140185eb0{BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)(hdr)}), hdr->capacity, 0x10);  // src: GUESS (medium) -- slot index returned by the allocator, 0xffffffff on failure
+            if (i != 0xffffffff) *(V16_140185eb0*)&(((clib::FACTION_RANK *)hdr->data))[(unsigned long long)i].faction = *(const V16_140185eb0*)cur;
         }
         cur += 16;
     }

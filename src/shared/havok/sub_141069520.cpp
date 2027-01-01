@@ -1,6 +1,8 @@
 // name: bhkShapeCollector_AddShapeFromAVObject  // src: GUESS (confidence: low) (walks NiAVObject collision→body→shape, checks type 0x1E, inserts into sink's scrap array or slot)
 // sub_141069520: walk a2->+0x40 object chain, validate type 0x1E, then insert into scrap array or set single slot.
 #include "types/hkpShape.h"
+#include "types/hkpWorldObject.h"
+#include "types/bhkShape.h"
 #include "types/hkpCollidable.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkWorldObject.h"
@@ -22,19 +24,6 @@ struct Struct_141069520_shape {
 }
 
 namespace {
-// Struct_141069520_shapeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141069520_shapeData {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141069520_shapeData) == 0x28, "Struct_141069520_shapeData layout");
-}
-
-namespace {
-struct Struct_141069520_headData;
-}
-
-namespace {
 // Struct_141069520_geomData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141069520_geomData {
     unsigned char _pad_0[0x18];
@@ -42,16 +31,6 @@ struct Struct_141069520_geomData {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141069520_geomData) == 0x20, "Struct_141069520_geomData layout");
-}
-
-namespace {
-// Struct_141069520_headData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141069520_headData {
-    unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_141069520_headData) == 0x28, "Struct_141069520_headData layout");
 }
 
 namespace {
@@ -95,20 +74,20 @@ extern "C" __int64 sub_141069520(Struct_141069520_sink* sink /* src: GUESS (low)
     if (!bodyObj) return 0;
     bhkWorldObject* shape = bodyObj->body;  // src: GUESS (low)
     if (!shape) return 0;
-    Struct_141069520_shapeData* shapeData = (Struct_141069520_shapeData*)shape->referencedObject;  // src: GUESS (low)
+    hkpWorldObject* shapeData = (hkpWorldObject*)shape->referencedObject;  // src: GUESS (low)
     char** slotPtr = (char**)&shapeData->collidable;  // src: GUESS (low)
     if (!shapeData) slotPtr = 0;
     if (!slotPtr) return 0;
     hkpShape* head = (hkpShape*)*slotPtr;  // src: GUESS (low)
     if (!head) return 0;
-    Struct_141069520_headData* headData = (Struct_141069520_headData*)head->userData;  // src: GUESS (low)
+    bhkShape* headData = (bhkShape*)head->userData;  // src: GUESS (low)
     if (!headData) return 0;
     hkpCollidable* ext = (hkpCollidable*)&shapeData->collidable;  // src: GUESS (low)
     if (!shapeData) ext = 0;
     unsigned typeBits = 0;  // src: GUESS (medium)
     if (shapeData && ext) typeBits = ext->broadPhaseHandle.collisionFilterInfo;
     if ((typeBits & 0x7f) != 0x1e) return 0;
-    if (headData->unk20 != *(unsigned*)g_bhkCollisionFilter_isCollisionEnabled_7c720_data) {
+    if (headData->materialID != *(unsigned*)g_bhkCollisionFilter_isCollisionEnabled_7c720_data) {
         ScrapFunctor scrapFunctor;  // src: GUESS (medium)
         scrapFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         scrapFunctor.owner = sink;

@@ -1,6 +1,7 @@
 // name: BSTHashMap_ULong64::Erase  // src: GUESS (confidence: medium) (locks table+8, hashes the 64-bit key, unlinks a bucket-chain node, frees its value and bumps a count)
 // Hash-table erase of key *key under recursive lock at table+8 (sub_1409c39a0).
 #include "types/BSLog.h"
+#include "types/_nested.h"
 #include "types/Struct_1409c33f0.h"
 #include <windows.h>
 #include <intrin.h>
@@ -20,15 +21,6 @@ struct Struct_1409c39a0_chainEnd {
 static_assert(sizeof(Struct_1409c39a0_chainEnd) == 0x18, "Struct_1409c39a0_chainEnd layout");
 }
 
-namespace {
-// Struct_1409c39a0_guardLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c39a0_guardLock {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c39a0_guardLock) == 0x8, "Struct_1409c39a0_guardLock layout");
-}
-
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString dtor
@@ -42,7 +34,7 @@ typedef void (*sub_100000000000001a3_fn)(void);
 #define sub_100000000000001a3 ((sub_100000000000001a3_fn) * (void**)import_invalid_parameter_noinfo)
 
 extern "C" void sub_1409c39a0(Struct_1409c33f0* table /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (medium) */) {
-    Struct_1409c39a0_guardLock* lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium)
     unsigned keyHash;  // src: GUESS (medium)
     unsigned keyHash2;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&lockGuard, &table->lock[0]);
@@ -101,7 +93,7 @@ extern "C" void sub_1409c39a0(Struct_1409c33f0* table /* src: GUESS (medium) */,
         }
     }
 done: {
-    Struct_1409c39a0_guardLock* guardLock = lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* guardLock = lockGuard;  // src: GUESS (medium)
     if (guardLock) {
         _mm_lfence();
         if (*(volatile int*)&guardLock->owningThread == (int)GetCurrentThreadId()) {

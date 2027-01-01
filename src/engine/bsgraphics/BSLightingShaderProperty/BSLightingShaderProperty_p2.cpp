@@ -51,14 +51,6 @@ extern "C" char DAT_1420d6c40[];
 extern "C" char DAT_1420d6c58[];
 extern "C" char DAT_1420d6ca0[];
 namespace {
-// Struct_141519430_matBytes: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141519430_matBytes {
-    unsigned char _pad_0[0x38];
-    unsigned char specularColor[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSLightingShaderMaterialBase)
-};
-static_assert(sizeof(Struct_141519430_matBytes) == 0x40, "Struct_141519430_matBytes layout");
-}
-namespace {
 // Struct_141519430_ancestor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141519430_ancestor {
     void* unk00;  // 00
@@ -117,15 +109,6 @@ extern "C" float* DAT_1433d49e8;
 extern "C" int DAT_1433d49f0;
 extern "C" unsigned DAT_1433d49f8;
 struct BSShaderLightData;
-namespace {
-// Struct_14151c3b0_renderPass: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14151c3b0_renderPass {
-    unsigned char _pad_0[0x20];
-    unsigned char shadowLightCount;  // 20  src: GUESS (medium)
-    unsigned char _pad_21[0x7];
-};
-static_assert(sizeof(Struct_14151c3b0_renderPass) == 0x28, "Struct_14151c3b0_renderPass layout");
-}
 extern "C" unsigned int BSShaderLightData_CountShadowLights(BSShaderLightData* a, void* b);  // 141569380
 extern "C" long long BSLightingShaderProperty_AddTechniqueBase(BSLightingShaderProperty* self, int flags);  // 14151d030
 
@@ -276,9 +259,9 @@ void BSLightingShaderProperty::MakeValidForRendering(BSGeometry* geom /* src: GU
         shaderFlags = self->flags;
     }
     if (has(shaderFlags, 1)) {
-        Struct_141519430_matBytes* matBytes = (Struct_141519430_matBytes*)self->material;  // src: GUESS (low)
-        Pt c = *(Pt*)matBytes->specularColor;
-        if (c * ((BSLightingShaderMaterialBase*)matBytes)->specularColorScale == *(Pt*)NiColor_BLACK) self->SetFlags(0, false);
+        BSLightingShaderMaterialBase* matBytes = (BSLightingShaderMaterialBase*)self->material;  // src: GUESS (low)
+        Pt c = *(Pt*)&matBytes->specularColor;
+        if (c * matBytes->specularColorScale == *(Pt*)NiColor_BLACK) self->SetFlags(0, false);
     }
 }
 
@@ -409,7 +392,7 @@ char BSLightingShaderProperty::NeedsLightingUpdate() {
     SKD_FN(14151c3b0);
     BSShaderProperty* self = (BSShaderProperty*)this;
     int lightResult = BSShaderLightData_CountShadowLights((BSShaderLightData*)self->lightData, self);  // src: GUESS (medium)
-    Struct_14151c3b0_renderPass* renderPass = (Struct_14151c3b0_renderPass*)*(char**)&self->renderPassList.head;  // src: GUESS (low) first qword of renderPassList
+    BSRenderPass* renderPass = (BSRenderPass*)*(char**)&self->renderPassList.head;  // src: GUESS (low) first qword of renderPassList
     bool mismatch = false;  // src: GUESS (medium)
     if (renderPass)
         mismatch = (renderPass->shadowLightCount != lightResult);

@@ -2,6 +2,7 @@
 // Layout: types/BSScript.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSScript.cpp.
 #include "types/BSScript.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 #include "types/CompiledScriptObjectTemplate.h"
 #include "types/SkyrimScript__Store.h"
 #include "pex1_common.h"
@@ -30,23 +31,6 @@ struct Struct_1414c91e0_owner {
 static_assert(sizeof(Struct_1414c91e0_owner) == 0x10, "Struct_1414c91e0_owner layout");
 }
 namespace {
-// Struct_1414c91e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c91e0_entry {
-    long _refCount;  // 00  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
-    unsigned char _pad_4[0x4];
-    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
-};
-static_assert(sizeof(Struct_1414c91e0_entry) == 0x10, "Struct_1414c91e0_entry layout");
-}
-namespace {
-// Struct_1414c91e0_held_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c91e0_held_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
-};
-static_assert(sizeof(Struct_1414c91e0_held_ref) == 0x10, "Struct_1414c91e0_held_ref layout");
-}
-namespace {
 // Struct_1414c91e0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c91e0_table {
     unsigned char _pad_0[0x10];
@@ -56,16 +40,6 @@ struct Struct_1414c91e0_table {
     unsigned int count;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c91e0_table) == 0x24, "Struct_1414c91e0_table layout");
-}
-namespace {
-// Struct_1414c91e0_table_release: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c91e0_table_release {
-    long refCount;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned char typeName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c91e0_table_release) == 0x18, "Struct_1414c91e0_table_release layout");
 }
 // Opaque_1414c91e0_node: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414c91e0_node;
@@ -160,16 +134,16 @@ unsigned BSScript::ReadLengthPrefixedString(SkyrimScript__Store* self /* src: GU
 long long BSScript::LookupOrInsertRefCounted(void* owner__p, s64* value /* src: GUESS (low) */, s64* holder /* src: GUESS (low) */) {
     SKD_FN(1414c91e0);
     Struct_1414c91e0_owner* owner /* src: GUESS (low) */ = (Struct_1414c91e0_owner*)owner__p;
-    volatile Struct_1414c91e0_held_ref* held_ref = 0;  // src: GUESS (medium) (refcount pinned for the call)
+    volatile BSScript__ObjectTypeInfo* held_ref = 0;  // src: GUESS (medium) (refcount pinned for the call)
     volatile long* found = 0;  // src: GUESS (medium) (out-param of the lookup)
     long long key_args[6];  // src: GUESS (low) (functor and array args for the index lookup)
     long long inserted = 0;  // src: GUESS (medium) (node created on miss)
     long long ret = *holder;  // src: GUESS (medium) (return value, starts as holder pointer)
-    volatile Struct_1414c91e0_entry* entry = (Struct_1414c91e0_entry*)*(volatile long**)(*holder + 0x10);  // src: GUESS (medium) (entry pinned from holder)
+    volatile BSScript__ObjectTypeInfo* entry = (BSScript__ObjectTypeInfo*)*(volatile long**)(*holder + 0x10);  // src: GUESS (medium) (entry pinned from holder)
 
     if (entry) {
-        _InterlockedIncrement(&entry->_refCount);
-        held_ref = (Struct_1414c91e0_held_ref*)entry;
+        _InterlockedIncrement((long*)&entry->_refCount);
+        held_ref = entry;
         found = 0;
         unsigned char ok = BSTHashMap_GetAt(owner->typeMap, (char*)&entry->name, &found);  // src: GUESS (low)
         if (!ok || found == nullptr) {
@@ -204,13 +178,13 @@ long long BSScript::LookupOrInsertRefCounted(void* owner__p, s64* value /* src: 
             if (*value)
                 _InterlockedIncrement((volatile long*)ret);
         }
-        volatile Struct_1414c91e0_table_release* table_release = (Struct_1414c91e0_table_release*)found;  // src: GUESS (medium) (reference dropped at end of hit path)
+        volatile BSScript__ObjectTypeInfo* table_release = (BSScript__ObjectTypeInfo*)found;  // src: GUESS (medium) (reference dropped at end of hit path)
         if (table_release) {
-            unsigned r = _InterlockedExchangeAdd(&table_release->refCount, -1);  // src: GUESS (medium) (previous refcount)
+            unsigned r = _InterlockedExchangeAdd((long*)&table_release->_refCount, -1);  // src: GUESS (medium) (previous refcount)
             ret = r;
             if (r == 1) {
-                BSTArray_dtor_c6d50((char*)&table_release->entries);
-                BSFixedString_Release((clib::BSFixedString*)(&table_release->typeName));
+                BSTArray_dtor_c6d50((char*)&table_release->parentTypeInfo);
+                BSFixedString_Release((clib::BSFixedString*)(&table_release->name));
                 ((void (*)(void*))operator_delete_sized)((void*)table_release);
             }
         }

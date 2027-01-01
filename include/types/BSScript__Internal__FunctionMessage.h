@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct BSScript__Internal__IFuncCallQuery;
 struct BSMemStorage;  // classhdr: method type
 struct BSScript__IVMSaveLoadInterface;  // classhdr: method type
 struct BSScript__IVirtualMachine;  // classhdr: method type
@@ -17,6 +18,6 @@ struct BSScript__Internal__FunctionMessage {
     unsigned int type;                        // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* stack;                              // 08  src: GUESS (medium)
-    void* funcQuery;                          // 10  // src: FO4_PDB (confidence: medium) (BSScript::Internal::FunctionMessage::pFuncQuery)
+    BSScript__Internal__IFuncCallQuery* funcQuery;  // 10  // src: FO4_PDB (confidence: medium) (BSScript::Internal::FunctionMessage::pFuncQuery)  // type src: FO4_PDB
 };
 static_assert(offsetof(BSScript__Internal__FunctionMessage, funcQuery) == 0x10, "BSScript__Internal__FunctionMessage layout");

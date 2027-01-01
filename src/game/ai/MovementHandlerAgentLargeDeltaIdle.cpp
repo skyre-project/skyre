@@ -1,6 +1,7 @@
 // MovementHandlerAgentLargeDeltaIdle: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentLargeDeltaIdle.h
 #include "types/IMovementSelectIdle.h"
+#include "types/IMovementState.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/MovementHandlerAgent.h"
 #include "types/MovementHandlerAgentLargeDeltaIdle.h"
@@ -32,8 +33,6 @@ struct Struct_14122d010_self {
 static_assert(sizeof(Struct_14122d010_self) == 0x18, "Struct_14122d010_self layout");
 }
 
-// Opaque_14122d010_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14122d010_owner;
 extern "C" char DAT_141ac8be0[];
 extern "C" char DAT_141ac8c50[];
 extern "C" char DAT_143350a30[];
@@ -105,7 +104,7 @@ void MovementHandlerAgentLargeDeltaIdle::UpdateSmallDelta(void** srcRef /* src: 
         offset.y = offset.y * scale;
         offset.z = offset.z * scale;
     }
-    Opaque_14122d010_owner* owner = (Opaque_14122d010_owner*)self->movementState;  // src: GUESS (low) owner object at self-8
+    IMovementState* owner = self->movementState;  // src: GUESS (low) owner object at self-8
     // EvaluateIdleFallback decides whether the follow offset is valid; on success set the result flag
     if (sub_141235090(owner, query, &data->unk50, &offset))
         self->hasTriggeredIdle = 1;  // set result flag

@@ -4,6 +4,7 @@
 #include "default_objects.h"
 #include "mem_context.h"
 #include "types/NiNode.h"
+#include "types/hkpEntity.h"
 #include "types/Struct_1407f3080.h"
 #include "types/MissileProjectile.h"
 #include "types/BGSKeyword.h"
@@ -48,22 +49,6 @@ namespace {
 struct Struct_1407f43a0_pSaveLoadGame {
     unsigned char _pad_0[0x340];
     unsigned int stateFlags;  // 340  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1407f43a0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407f43a0_p {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: GUESS (low) (field of NiAVObject)
-};
-}
-
-namespace {
-// Struct_1407f43a0_VATS_pInstance: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407f43a0_VATS_pInstance {
-    unsigned char _pad_0[0x50];
-    char* lastProjectile;  // 50  src: GUESS (low) (field of VATS)
 };
 }
 
@@ -283,14 +268,6 @@ struct RefGuard {
 };
 }
 namespace {
-// Struct_1407f3080_k0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f3080_k0_2 {
-    unsigned char _pad_0[0x48];
-    unsigned char rotation[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f3080_k0_2) == 0x50, "Struct_1407f3080_k0_2 layout");
-}
-namespace {
 // Struct_1407f3080_pk_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f3080_pk_2 {
     unsigned char _pad_0[0x24];
@@ -309,14 +286,6 @@ struct Struct_1407f3080_rb_3 {
     unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f3080_rb_3) == 0x28, "Struct_1407f3080_rb_3 layout");
-}
-namespace {
-// Struct_1407f3080_rbA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f3080_rbA {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f3080_rbA) == 0x178, "Struct_1407f3080_rbA layout");
 }
 namespace {
 // Struct_1407f3080_rbB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -605,12 +574,12 @@ void MissileProjectile::ProcessStick() {
     nodeP.p = nullptr;
     if (this->impacts.next || this->impacts.item) {
         nodeP.p = ((char* (*)(char*))(*(MissileProjectile_vtbl**)this)->Get3D2)((char*)this);
-        if (nodeP.p) _InterlockedIncrement((volatile long*)&((Struct_1407f43a0_p*)nodeP.p)->_refCount[0]);
+        if (nodeP.p) _InterlockedIncrement((volatile long*)&((unsigned char*)&((NiAVObject*)nodeP.p)->_refCount)[0]);
     }
     char*& node = nodeP.p;  // src: GUESS (high)
     if (!node) return;
 
-    if (((Struct_1407f43a0_VATS_pInstance*)(*(char**)VATS_pInstance))->lastProjectile == (char*)this)
+    if ((char *)((VATS*)(*(char**)VATS_pInstance))->lastProjectile == (char*)this)
         VATS_SetLastProjectile(*(char**)VATS_pInstance, nullptr);
 
     MissileImpactRecord* impact = (MissileImpactRecord*)this->impacts.item;  // src: GUESS (medium)
@@ -1019,7 +988,7 @@ void MissileProjectile::ProcessImpale() {
                 childNode->local.translate.y = ry;
                 childNode->local.translate.z = rz;
                 childNode = (NiAVObject*)*(char**)cn->children.data;
-                memcpy(((Struct_1407f3080_k0_2*)childNode)->rotation, cw, 0x24);
+                memcpy(&childNode->local, cw, 0x24);
                 childNode = (NiAVObject*)*(char**)cn->children.data;
                 childNode->local.scale = fabsf(rs);
             }
@@ -1083,12 +1052,12 @@ void MissileProjectile::ProcessImpale() {
                         ci.bodyB = 0;
                         ci.vt = vtbl_141941550;
                         hkHingeConstraintCinfo_CreateData(&ci);
-                        Struct_1407f3080_rbA* rbA = (Struct_1407f3080_rbA*)*(char**)&body->referencedObject;
+                        hkpEntity* rbA = (hkpEntity*)*(char**)&body->referencedObject;
                         ci.bodyA = rbA;
                         Struct_1407f3080_rbB* rbB = mine->rbB;  // retail reads [0x10] when mine is null
                         ci.bodyB = mine ? (char*)rbB : 0;
                         alignas(16) char xa[0x40], xb[0x40];
-                        memcpy(xa, &rbA->transform, 0x40);
+                        memcpy(xa, &rbA->motion.motionState, 0x40);
                         memcpy(xb, &rbB->transform, 0x40);
                         hkRotation_renormalize(xa);
                         hkRotation_renormalize(xb);

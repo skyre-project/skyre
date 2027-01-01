@@ -221,22 +221,6 @@ struct Table {
 }
 struct Actor;
 namespace {
-// Struct_140864840_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140864840_elem {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of CombatThreat)
-};
-static_assert(sizeof(Struct_140864840_elem) == 0xC, "Struct_140864840_elem layout");
-}
-namespace {
-// Struct_140864840_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140864840_target {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140864840_target) == 0xC0, "Struct_140864840_target layout");
-}
-namespace {
 // Struct_140864840_results: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140864840_results {
     unsigned char _pad_0[0x8];
@@ -579,7 +563,7 @@ float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUES
         unsigned count = results->count;  // src: GUESS (medium)
         if (count) {
             for (uintptr_t i = count; i != 0; --i, ++arr) {  // src: GUESS (low)
-                Struct_140864840_elem* elem = (Struct_140864840_elem*)*arr;  // src: GUESS (medium)
+                CombatThreat* elem = (CombatThreat*)*arr;  // src: GUESS (medium)
                 if (elem && _InterlockedExchangeAdd((volatile long*)&elem->_refCount, -1) == 1) {
                     ((NiRefObject*)elem)->DeleteThis();
                 }
@@ -637,7 +621,7 @@ float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUES
         }
     }
 
-    ActorValueOwner* avOwner = (ActorValueOwner*)((Struct_140864840_target*)target)->actorValueOwner;  // src: GUESS (medium)
+    ActorValueOwner* avOwner = &static_cast<ActorValueOwner&>(*((Actor*)target));  // src: GUESS (medium)
     float div = avOwner->GetActorValue(0x18);  // src: GUESS (low)
     return sum / div;
 }
@@ -730,7 +714,7 @@ void CombatThreatMap::AddThreat_140864fc0(int* key /* src: GUESS (medium) */, fl
                 if (node->key == key_hash) {
                     CombatThreat* rec = (CombatThreat*)node->threat;  // src: GUESS (medium)
                     if (rec) {
-                        found_threat = (CombatThreat*)rec;
+                        found_threat = rec;
                         _InterlockedIncrement((volatile long*)&rec->_refCount);
                         held_ref = (char*)rec;
                     }

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/Struct_1403f6530.h"
+#include "types/hkpWorldObject.h"
 #include "types/Struct_1403f5fe0.h"
 #include "types/Struct_1403f5e10.h"
 #include "types/BSHandleRefObject.h"
@@ -33,45 +34,10 @@ struct Struct_p_p_11 {
 }
 
 namespace {
-// Struct_1403f5e10_x128: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403f5e10_x128 {
-    unsigned char _pad_0[0x10];
-    char* rigidBody;  // 10  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_1403f5e10_next_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403f5e10_next_el {
     unsigned char unk00[0x10];  // 00
 };
-}
-
-namespace {
-// Struct_1403f5d90_rigidEntity: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f5d90_rigidEntity {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f5d90_rigidEntity) == 0x28, "Struct_1403f5d90_rigidEntity layout");
-}
-
-namespace {
-// Struct_1403f5e10_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f5e10_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f5e10_obj) == 0x28, "Struct_1403f5e10_obj layout");
-}
-
-namespace {
-// Struct_1403f5fe0_hkCollidable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f5fe0_hkCollidable {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f5fe0_hkCollidable) == 0x28, "Struct_1403f5fe0_hkCollidable layout");
 }
 
 namespace {
@@ -199,14 +165,6 @@ extern "C" void BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(void*);  /
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14209e020[];
-namespace {
-// Struct_1403f62d0_listener_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f62d0_listener_2 {
-    unsigned char _pad_0[0x2C];
-    unsigned char unk2C[0x4];  // 2C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403f62d0_listener_2) == 0x30, "Struct_1403f62d0_listener_2 layout");
-}
 extern "C" void* DAT_1431e0ab0;
 // sub_1403f5d90  name: BGSAcousticSpaceListener::entityRemovedCallback  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x2 of hkpEntityListener; Havok's name for it; CommonLib: EntityRemovedCallback)
 // sub_1403f5d90: guarded virtual-check dispatch on DAT_143230778; calls sub_1405e9880(0) when the match holds.
@@ -220,7 +178,7 @@ void BGSAcousticSpaceListener::entityRemovedCallback_1403f5d90(hkpEntity* entity
     if (dispatcher->Is3rdPersonVisible()) {
         // Player camera path: compare against the camera's rigid body collidable.
         bhkRigidBody* rigid = PlayerCamera_pInstance->rigidBody;  // src: GUESS (medium) PlayerCamera::rigidBody at 0x128
-        Struct_1403f5d90_rigidEntity* rigidEntity = (Struct_1403f5d90_rigidEntity*)*(char**)&rigid->referencedObject;  // src: GUESS (low) entity pointer stored at +0x10 of the rigid body
+        hkpWorldObject* rigidEntity = (hkpWorldObject*)*(char**)&rigid->referencedObject;  // src: GUESS (low) entity pointer stored at +0x10 of the rigid body
         char* rigidCollidable = (char*)&rigidEntity->collidable;  // src: GUESS (low) collidable subobject of that entity
         if (!rigidEntity)
             rigidCollidable = 0;
@@ -250,7 +208,7 @@ bool BGSAcousticSpaceListener::ContactPointAddedCallback(Struct_1403f5e10* point
     PlayerCharacter* player = g_pPlayer;  // src: GUESS (high) global player reference
     bool match;  // src: GUESS (medium) collidable B is the player
     if (player->Is3rdPersonVisible()) {
-        Struct_1403f5e10_obj* obj = (Struct_1403f5e10_obj*)((Struct_1403f5e10_x128*)(*(char**)&PlayerCamera_pInstance->rigidBody))->rigidBody;  // src: GUESS (medium) object held by camera state
+        hkpWorldObject* obj = (hkpWorldObject*)PlayerCamera_pInstance->rigidBody->referencedObject;  // src: GUESS (medium) object held by camera state
         char* coll = (char*)&obj->collidable;  // src: GUESS (medium) collidable at +0x20 of obj
         if (!obj)
             coll = 0;
@@ -330,7 +288,7 @@ char BGSAcousticSpaceListener::ContactPointRemovedCallback(Struct_1403f5fe0* poi
     SKD_FN(1403f5fe0);
     if (g_pPlayer->Is3rdPersonVisible()) {
         bhkRigidBody* body = PlayerCamera_pInstance->rigidBody;  // src: GUESS (low)
-        Struct_1403f5fe0_hkCollidable* hkCollidable = (Struct_1403f5fe0_hkCollidable*)body->referencedObject;  // src: GUESS (low)
+        hkpWorldObject* hkCollidable = (hkpWorldObject*)body->referencedObject;  // src: GUESS (low)
         char* expectedCollidable = hkCollidable ? (char*)&hkCollidable->collidable : 0;  // src: GUESS (low)
         if ((char*)point->unk30 != expectedCollidable)
             return 0;
@@ -519,7 +477,7 @@ BGSAcousticSpaceListener* BGSAcousticSpaceListener::GetSingleton() {
             listener->unk08 = 0;
             ((char*)listener)[0xc] = 1;
             (*(char**)listener) = BGSAcousticSpaceListener_vftable;
-            *(unsigned long long*)((Struct_1403f62d0_listener_2*)listener)->unk2C = 0;
+            *(unsigned long long*)&listener->pendingRemovals.capacity = 0;
             listener->pendingRemovals.good = 0;
             (*(char**)&listener->pendingRemovals.sentinel) = g_BGSAcousticSpaceListener_data;
             (*(unsigned long long*)&listener->pendingRemovals.entries) = 0;

@@ -81,15 +81,6 @@ struct Opaque_1407fda30_entry;
 struct Opaque_1407fda30_next;
 
 namespace {
-// Struct_1407fda30_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407fda30_listNode {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407fda30_listNode) == 0x10, "Struct_1407fda30_listNode layout");
-}
-
-namespace {
 struct Obj140ccb320;
 typedef char* P;
 typedef uint32_t u32;
@@ -211,14 +202,14 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
 
                 if (self) {
                     Opaque_1407fda30_entry* foundEntry = nullptr;
-                    Struct_1407fda30_listNode* listNode = (Struct_1407fda30_listNode*)&self->impacts;
+                    clib::BSSimpleList<void *>* listNode = &self->impacts;
                     while (listNode) {
                         Opaque_1407fda30_next* next = (Opaque_1407fda30_next*)listNode->next;
                         if (!next && !listNode->item) {
                             break;
                         }
                         Struct_1407fda30_entry* entry = (Struct_1407fda30_entry*)listNode->item;
-                        listNode = (Struct_1407fda30_listNode*)next;
+                        listNode = (clib::BSSimpleList<void *>*)next;
 
                         RefGuard tempGuard;
                         BSPointerHandleManagerInterface_GetSmartPointer(&entry->hitRefHandle, &tempGuard.p);

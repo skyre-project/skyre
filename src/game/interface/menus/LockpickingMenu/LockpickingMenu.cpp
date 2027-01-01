@@ -1,6 +1,8 @@
 // LockpickingMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LockpickingMenu.h
 #include "types/UI3DSceneManager.h"
+#include "types/BSUIMessageData.h"
+#include "types/MouseMoveEvent.h"
 #include "types/InputEvent.h"
 #include "types/GMemoryHeap.h"
 #include "module_tls.h"
@@ -68,15 +70,6 @@ static_assert(sizeof(Struct_14094ce20_cat) == 0x28, "Struct_14094ce20_cat layout
 }
 
 namespace {
-// Struct_14094d350_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14094d350_payload {
-    unsigned char _pad_0[0x18];
-    void* userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14094d350_payload) == 0x20, "Struct_14094d350_payload layout");
-}
-
-namespace {
 // Struct_14094d640_event: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094d640_event {
     unsigned char _pad_0[0xC];
@@ -85,25 +78,6 @@ struct Struct_14094d640_event {
     unsigned int unk28;  // 28
 };
 static_assert(sizeof(Struct_14094d640_event) == 0x2C, "Struct_14094d640_event layout");
-}
-
-namespace {
-// Struct_14094d7d0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14094d7d0_ref {
-    unsigned char _pad_0[0x28];
-    int mouseInputX;  // 28  src: GUESS (low) (field of MouseMoveEvent)
-};
-static_assert(sizeof(Struct_14094d7d0_ref) == 0x2C, "Struct_14094d7d0_ref layout");
-}
-
-namespace {
-// Struct_14094d840_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14094d840_obj {
-    unsigned char _pad_0[0x28];
-    float value;                        // 28  src: GUESS (low) (field of ButtonEvent)
-    float heldDownSecs;                        // 2C  src: GUESS (low) (field of ButtonEvent)
-};
-static_assert(sizeof(Struct_14094d840_obj) == 0x30, "Struct_14094d840_obj layout");
 }
 
 namespace {
@@ -513,8 +487,8 @@ unsigned int LockpickingMenu::ProcessMessage_14094d350(UIMessage* message /* src
             int typeIdx = msgType - 1;  // src: GUESS (medium)
             if (typeIdx) {
                 if (typeIdx == 6) {
-                    Struct_14094d350_payload* payload = (Struct_14094d350_payload*)*(char**)&message->data;  // src: GUESS (low)
-                    if (payload && payload->userEvent == ((void*)g_pUserEvents->cancel.data))
+                    BSUIMessageData* payload = (BSUIMessageData*)*(char**)&message->data;  // src: GUESS (low)
+                    if (payload && (void *)payload->fixedStr.data == ((void*)g_pUserEvents->cancel.data))
                         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->lockpickingMenu, 3, 0);
                 } else {
                     result = this->IMenu::ProcessMessage(message);
@@ -657,7 +631,7 @@ char LockpickingMenu::HandleEvent(char* ref /* src: GUESS (low) */) {
     // Only proceed when the object's first qword is the expected type tag.
     if (*obj != g_strRotatePick)
         return 0;
-    float scale = (float)((Struct_14094d7d0_ref*)ref)->mouseInputX * fPickMouseRotationSpeed_Interface * g_TweenMenuCameraState_Update_float;  // src: GUESS (medium)
+    float scale = (float)((MouseMoveEvent*)ref)->mouseInputX * fPickMouseRotationSpeed_Interface * g_TweenMenuCameraState_Update_float;  // src: GUESS (medium)
     LockpickingMenu_RotateLockpick(self, scale);
     return 1;
 }
@@ -671,37 +645,37 @@ char LockpickingMenu::ProcessButton(char* obj /* src: GUESS (medium) */) {
     float scratch;  // src: GUESS (low)
     ButtonEvent* ev = (ButtonEvent*)obj;  // src: GUESS (confidence: medium) (read off the code: vcall ButtonEvent)
     if (*(void**)(ev->QUserEvent()) == ((void*)g_strRotateLock)) {
-        threshold = ((Struct_14094d840_obj*)obj)->value;
+        threshold = ((ButtonEvent*)obj)->value;
         LockpickingMenu_RotateLockInputHelper(self, threshold);
         return 1;
     }
     if (*(void**)(ev->QUserEvent()) == ((void*)g_strSixaxisEngageLockL) && bRequireSixaxisLockpickingEngageLeft_Controls) {
-        threshold = ((Struct_14094d840_obj*)obj)->value;
+        threshold = ((ButtonEvent*)obj)->value;
         if (threshold == 0.0f)
             goto L9;
-        if (((Struct_14094d840_obj*)obj)->heldDownSecs == 0.0f) {
+        if (((ButtonEvent*)obj)->heldDownSecs == 0.0f) {
             self->isSixaxisLeftEngaged = 1;
             return 0;
         }
         if (threshold == 0.0f) {
         L9:
-            if (((Struct_14094d840_obj*)obj)->heldDownSecs >= 0.0f) {
+            if (((ButtonEvent*)obj)->heldDownSecs >= 0.0f) {
                 self->isSixaxisLeftEngaged = 0;
                 *(unsigned int*)&self->sixaxisPickAnchor = 0;
                 *(unsigned int*)&self->sixaxisStartPickAngle = *(unsigned int*)&self->pickAngle;
             }
         }
     } else if (*(void**)(ev->QUserEvent()) == ((void*)g_strSixaxisEngageLockR)) {
-        threshold = ((Struct_14094d840_obj*)obj)->value;
+        threshold = ((ButtonEvent*)obj)->value;
         if (threshold == 0.0f)
             goto L16;
-        if (((Struct_14094d840_obj*)obj)->heldDownSecs == 0.0f) {
+        if (((ButtonEvent*)obj)->heldDownSecs == 0.0f) {
             self->isSixaxisRightEngaged = 1;
             return 0;
         }
         if (threshold == 0.0f) {
         L16:
-            if (((Struct_14094d840_obj*)obj)->heldDownSecs >= 0.0f) {
+            if (((ButtonEvent*)obj)->heldDownSecs >= 0.0f) {
                 self->isSixaxisRightEngaged = 0;
                 LockpickingMenu_RotateLockInputHelper(self, 0.0f);
                 *(unsigned long long*)&self->sixaxisLockAnchor = 0;

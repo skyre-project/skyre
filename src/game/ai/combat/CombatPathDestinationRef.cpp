@@ -50,14 +50,6 @@ struct RefRel_1408dbeb0 {
     }
 };
 }
-namespace {
-// Struct_1408dbce0_dest_2: the part of an object this function uses; src: SHAPE (a view, used as CombatPathDestinationRef by the code it comes from or goes to, field names from there)
-struct Struct_1408dbce0_dest_2 {
-    unsigned char _pad_0[0x24];
-    unsigned char updateRefTimer[0x4];  // 24  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408dbce0_dest_2) == 0x28, "Struct_1408dbce0_dest_2 layout");
-}
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -180,7 +172,7 @@ char* CombatPathDestinationRef::Construct_1408dbce0(Actor* target /* src: GUESS 
     dest->locationY = g_HighProcessData_ctor_float;
     dest->locationZ = g_HighProcessData_ctor_float_2;
     dest->destinationRadius = radius;
-    *(unsigned long long*)((Struct_1408dbce0_dest_2*)dest)->updateRefTimer = 0;
+    *(unsigned long long*)&dest->updateRefTimer = 0;
     dest->locationSpace = 0;
     dest->refHandle = *target->GetHandle(&outHandle);  // src: GUESS (low)
     pos[0] = 0.0f;
@@ -284,7 +276,7 @@ uint8_t CombatPathDestinationRef::UpdateRef(CombatPathT* srcRec /* src: GUESS (l
 // the handle in a1 and forward its value to sub_1411cbef0 when the object type is 0x3E; releases the lookup ref.
 void CombatPathDestinationRef::SetupRequest(int* owner /* src: GUESS (low) */) {
     SKD_FN(1408dbda0);
-    CombatPathDestinationRef* self /* src: GUESS (low) */ = (CombatPathDestinationRef*)this;
+    CombatPathDestinationRef* self /* src: GUESS (low) */ = this;
     BSPathingRequest* target = (BSPathingRequest*)((CombatPath*)owner)->GetRequest();  // src: GUESS (medium) resolved via vtable+0x28
     {
         Tmp t;  // src: GUESS (low) scratch buffer for lookup

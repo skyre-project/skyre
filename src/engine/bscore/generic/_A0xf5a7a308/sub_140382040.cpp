@@ -21,6 +21,7 @@
 // Written from draft fk05 with the above checked (the draft dropped the delete size and ran the array base
 // destructors twice).
 #include "types/MemoryManager.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 #include "types/BSScript__Object.h"
 #include "types/_A0xf5a7a308__PrintPapyrusObjectsToConsole.h"
 #include <intrin.h>
@@ -29,16 +30,6 @@
 #include "free_global_block.h"
 #include "global_names.h"  // global names
 struct BSScript__ObjectTypeInfo;
-
-namespace {
-// Struct_140382040_typeInfo: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::ObjectTypeInfo, field names from there)
-struct Struct_140382040_typeInfo {
-    long _refCount;  // 00
-    unsigned char _pad_4[0x4];
-    char* name;  // 08
-};
-static_assert(sizeof(Struct_140382040_typeInfo) == 0x10, "Struct_140382040_typeInfo layout");
-}
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void QuickSortFixedStringArray(void* arr, void* cmp, unsigned int lo, unsigned int hi);  // 140382ff0
@@ -78,10 +69,10 @@ struct Variable {
 }  // namespace
 
 extern "C" long long sub_140382040(_A0xf5a7a308__PrintPapyrusObjectsToConsole* visitor /* src: GUESS (medium) */, BSScript__Object* scriptObj /* src: GUESS (medium) */) {
-    volatile Struct_140382040_typeInfo* typeInfo = (Struct_140382040_typeInfo*)*(volatile long**)&scriptObj->type;  // src: GUESS (medium)
+    volatile BSScript__ObjectTypeInfo* typeInfo = scriptObj->type;  // src: GUESS (medium)
     if (typeInfo) {
-        _InterlockedIncrement(&typeInfo->_refCount);
-        ConsoleLog_PrintLine(g_pConsoleLog, "%s:", (const char*)typeInfo->name);
+        _InterlockedIncrement((long*)&typeInfo->_refCount);
+        ConsoleLog_PrintLine(g_pConsoleLog, "%s:", (const char*)typeInfo->name.data);
         ConsoleLog_PrintLine(g_pConsoleLog, "\tScript state = \"%s\"", (const char*)scriptObj->currentState.data);
 
         NameArray names;  // src: GUESS (medium)
@@ -172,7 +163,7 @@ extern "C" long long sub_140382040(_A0xf5a7a308__PrintPapyrusObjectsToConsole* v
         BSTArray_Destroy_83810(&names);
 
         // last reference released: destroy the type info
-        if (_InterlockedExchangeAdd(&typeInfo->_refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((long*)&typeInfo->_refCount, -1) == 1) {
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)typeInfo);
             operator_delete_sized((void*)typeInfo, 0x38);
         }

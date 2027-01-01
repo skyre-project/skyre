@@ -47,34 +47,8 @@ struct Struct_141073a30_v41 {
 static_assert(sizeof(Struct_141073a30_v41) == 0x40, "Struct_141073a30_v41 layout");
 }
 
-namespace {
-// Struct_141073a30_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141073a30_v7 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141073a30_v7) == 0x14, "Struct_141073a30_v7 layout");
-}
-
 // Opaque_141073a30_v46: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141073a30_v46;
-
-namespace {
-// Struct_141073a30_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141073a30_v31 {
-    unsigned char _pad_0[0x18];
-    unsigned char parentIndices[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkaSkeleton)
-    int parentIndexCount;                          // 20  src: GUESS (medium)
-    int parentIndexCapacity;                          // 24  src: GUESS (medium)
-    unsigned char _pad_28[0x10];
-    unsigned char referencePose[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkaSkeleton)
-    int poseCount;                          // 40  src: GUESS (medium)
-    int poseCapacity;                          // 44  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141073a30_v31) == 0x48, "Struct_141073a30_v31 layout");
-}
 
 namespace {
 struct ArrData {
@@ -196,14 +170,14 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
     dummyC8 = &loc;
     bhkRagdollController_CollectBoneNodes((char*)ragdollController, ragdollInstance, &fixedStrings, &dummyC8, &pendingPtrs);
 
-    Struct_141073a30_v7* boneNodes = (Struct_141073a30_v7*)&ragdollController->boneNodes;
+    clib::BSTArray<NiAVObject *>* boneNodes = &ragdollController->boneNodes;
     unsigned unk08 = boneNodes->capacity;
-    unsigned neededTotal = boneNodes->count + pendingPtrs.count;
+    unsigned neededTotal = boneNodes->size + pendingPtrs.count;
     if (neededTotal > unk08) {
         IAllocatorFunctor fn;
         fn.vtbl = vtbl_1417e16e8;
         fn.data = boneNodes;
-        BSTArrayBase_SetAllocSize(&boneNodes->count, (void***)&fn, unk08, neededTotal, 8);
+        BSTArrayBase_SetAllocSize(&boneNodes->size, (void***)&fn, unk08, neededTotal, 8);
     }
 
     u64* writePtr = (u64*)pendingPtrs.writePtr;
@@ -228,7 +202,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
             IAllocatorFunctor fn;
             fn.vtbl = vtbl_1417e16e8;
             fn.data = boneNodes;
-            unsigned idx = BSTArrayBase_AddUninitialized(&boneNodes->count, &fn, boneNodes->capacity, 8);
+            unsigned idx = BSTArrayBase_AddUninitialized(&boneNodes->size, &fn, boneNodes->capacity, 8);
             fn.vtbl = vtbl_1417e1408;
             if (idx != 0xFFFFFFFF)
                 *(*(u64**)boneNodes + idx) = *readPtr;
@@ -268,7 +242,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
         skel->localFrames.data = nullptr;
         skel->localFrames.size = 0;
         skel->localFrames.capacityAndFlags = 0x80000000;
-        ragdollController->shareData->skeleton = (hkaSkeleton*)skel;
+        ragdollController->shareData->skeleton = skel;
 
         int count = fixedStrings.count;
         Struct_140aa0150* unk18 = (Struct_140aa0150*)((char*)ragdollController->shareData->skeleton);
@@ -306,23 +280,23 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
         unk18->entryCount = count;
 
         curRagdollController = ragdollController;
-        Struct_141073a30_v31* animRecord = (Struct_141073a30_v31*)((char*)ragdollController->shareData->skeleton);
-        int v32 = animRecord->parentIndexCapacity & 0x3FFFFFFF;
+        hkaSkeleton* animRecord = ragdollController->shareData->skeleton;
+        int v32 = animRecord->parentIndices.capacityAndFlags & 0x3FFFFFFF;
         if (v32 < count) {
             int twiceAllocated = 2 * v32;
             int targetAllocated = count < twiceAllocated ? twiceAllocated : count;
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&animRecord->parentIndices, targetAllocated, 2);
         }
-        animRecord->parentIndexCount = count;
+        animRecord->parentIndices.size = count;
 
-        Struct_141073a30_v31* animRecordTwo = (Struct_141073a30_v31*)((char*)ragdollController->shareData->skeleton);
-        int trackAllocated = animRecordTwo->poseCapacity & 0x3FFFFFFF;
+        hkaSkeleton* animRecordTwo = ragdollController->shareData->skeleton;
+        int trackAllocated = animRecordTwo->referencePose.capacityAndFlags & 0x3FFFFFFF;
         if (trackAllocated < count) {
             int twiceTrack = 2 * trackAllocated;
             int grownTracks = count < twiceTrack ? twiceTrack : count;
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&animRecordTwo->referencePose, grownTracks, 0x30);
         }
-        animRecordTwo->poseCount = count;
+        animRecordTwo->referencePose.size = count;
 
         u64 reloadedReadPtr = fixedStrings.readPtr;
         u64 reloadedWritePtr = fixedStrings.writePtr;

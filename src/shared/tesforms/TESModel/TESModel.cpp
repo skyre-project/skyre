@@ -150,16 +150,6 @@ struct Struct_14021c5f0_o {
 static_assert(sizeof(Struct_14021c5f0_o) == 0x10, "Struct_14021c5f0_o layout");
 }
 
-namespace {
-// Struct_1401d1510_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d1510_owner {
-    unsigned char _pad_0[0x28];
-    Struct_1401d1510_unk28_el* alternateTextures;   // 28  src: GUESS (low) (field of TESModelTextureSwap)
-    unsigned int count;                 // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_1401d1510_owner) == 0x38, "Struct_1401d1510_owner layout");
-}
 extern "C" void BGSTextureSet_QueueTextureSet(BGSTextureSet*, unsigned, QueuedFile*, int);  // 14032dad0
 extern "C" void sub_1401d1510(TESModel* obj, QueuedFile* src);
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
@@ -458,13 +448,6 @@ typedef unsigned long long u64;
 // 1415a743c
 struct E8;
 struct W4;
-namespace {
-// Struct_1401eb370_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401eb370_found {
-    unsigned char _pad_0[0x8];
-    unsigned char model[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESModel)
-};
-}
 extern "C" char DAT_1420db9f8[];
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" char* TESBipedModelForm_GetWorldTESModel_df810(TESForm* form, TESObjectREFR* ref);  // 1401df810
@@ -504,17 +487,17 @@ extern "C" void BSTextureDB_QueuedHandles_AddRequest_d6a60(void* obj, void* p, i
 void TESModel::sub_1401d1510(QueuedFile* src /* src: GUESS (medium) */) {
     SKD_FN(1401d1510);
     if (this == nullptr) return;
-    Struct_1401d1510_owner* owner = (Struct_1401d1510_owner*)this->GetAsModelTextureSwap();  // src: GUESS (medium) virtual slot 6 returns the owning sub-object
+    TESModelTextureSwap* owner = (TESModelTextureSwap*)this->GetAsModelTextureSwap();  // src: GUESS (medium) virtual slot 6 returns the owning sub-object
     if (owner == 0) return;
     unsigned char flagByte = (src->priority) >> 0x10;  // src: GUESS (low) bits 16-23 of src+0x10
     unsigned int index = 0;  // src: GUESS (high) loop counter
-    unsigned int count = owner->count;  // src: GUESS (medium) entry count
+    unsigned int count = owner->numAlternateTextures;  // src: GUESS (medium) entry count
     if (count != 0) {
         do {
-            BGSTextureSet* entry = (BGSTextureSet*)(owner->alternateTextures[(unsigned long long)index].unk00);  // src: GUESS (medium) entry array, stride 0x18
+            BGSTextureSet* entry = (BGSTextureSet*)(((Struct_1401d1510_unk28_el *)owner->alternateTextures)[(unsigned long long)index].unk00);  // src: GUESS (medium) entry array, stride 0x18
             if (entry != 0) BGSTextureSet_QueueTextureSet(entry, flagByte, src, 0);
             index = index + 1;
-            count = owner->count;
+            count = owner->numAlternateTextures;
         } while (index < count);
     }
 }
@@ -737,11 +720,11 @@ long long TESModel::LoadModelChildDataChunk(TESModelTextureSwap* self_1401eaf00,
 // static
 long long TESModel::GetModelLength(TESForm* self) {
     SKD_FN(1401eb370);
-    Struct_1401eb370_found* found = (Struct_1401eb370_found*)RTDynamicCast_a97da(self, 0, (void*)TESForm_TypeDescriptor, (void*)TESModel_TypeDescriptor, 0);  // src: GUESS (medium)
+    TESModel* found = (TESModel*)RTDynamicCast_a97da(self, 0, (void*)TESForm_TypeDescriptor, (void*)TESModel_TypeDescriptor, 0);  // src: GUESS (medium)
     if (found)
         return BSFixedString_length((char* const*)&found->model);
     TESObjectREFR* castResult = (TESObjectREFR*)RTDynamicCast_a97da(self, 0, (void*)TESForm_TypeDescriptor, (void*)TESObjectREFR_TypeDescriptor, 0);  // src: GUESS (low)
-    found = (Struct_1401eb370_found*)TESBipedModelForm_GetWorldTESModel_df810(self, castResult);
+    found = (TESModel*)TESBipedModelForm_GetWorldTESModel_df810(self, castResult);
     if (!found)
         return (long long)found;
     return BSFixedString_length((char* const*)&found->model);

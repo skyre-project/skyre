@@ -1,6 +1,7 @@
 // AStarSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AStarSearch.h
 #include "types/BSPathSmootherPOVSearch.h"
+#include "types/NavMeshSearchHide.h"
 #include "types/BSNavmeshInfoSearch.h"
 #include "types/AStarSearch.h"
 #include <windows.h>
@@ -11,38 +12,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-}
-
-namespace {
 // Struct_1404e8ee0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e8ee0_this {
     unsigned char _pad_0[0x158];
     unsigned char unk158;               // 158
 };
 static_assert(sizeof(Struct_1404e8ee0_this) == 0x159, "Struct_1404e8ee0_this layout");
-}
-
-namespace {
-// Struct_1411c9180_self_2: the part of an object this function uses; src: SHAPE (a view, used as AStarSearch by the code it comes from or goes to, field names from there)
-struct Struct_1411c9180_self_2 {
-    unsigned char _pad_0[0x4C];
-    unsigned char nodeMapCapacity[0x4];           // 4C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411c9180_self_2) == 0x50, "Struct_1411c9180_self_2 layout");
-}
-
-namespace {
-// Struct_1411c9180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411c9180_self {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char nodeHeap[0x44];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AStarSearch)
-    unsigned char _pad_4C[0x2C];
-    unsigned char openNodeBuckets[0x170];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AStarSearch)
-    unsigned char connectedNodes[0x8];          // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char unk1F0;               // 1F0
-    unsigned char _pad_1F1[0x7];
-};
-static_assert(sizeof(Struct_1411c9180_self) == 0x1F8, "Struct_1411c9180_self layout");
 }
 
 namespace {
@@ -273,8 +248,8 @@ AStarSearch* AStarSearch::DeletingDtor_BSFastNavmeshTriLocation_Void(unsigned in
 // AStarSearch<BSNavmeshInfo const*, BSTSmartPointer<BSPathingDoor>, 22> constructor
 AStarSearch* AStarSearch::Construct_1411c9180() {
     SKD_FN(1411c9180);
-    Struct_1411c9180_self* self /* src: GUESS (high) */ = (Struct_1411c9180_self*)this;
-    self->vtbl = AStarSearch_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_22_vftable;
+    NavMeshSearchHide* self /* src: GUESS (high) */ = (NavMeshSearchHide*)this;
+    (*(void **)self) = AStarSearch_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_22_vftable;
     Struct_1411c9180_sentinel* sentinel = (Struct_1411c9180_sentinel*)&self->nodeHeap;  // src: GUESS (medium) self-linked list head at +8
     sentinel->unk00 = 0;
     sentinel->sentinel = sentinel;
@@ -283,7 +258,7 @@ AStarSearch* AStarSearch::Construct_1411c9180() {
     sentinel->unk20 = 0;
     sentinel->unk28 = 0;
     sentinel->unk30 = 0;
-    *(unsigned long long*)((Struct_1411c9180_self_2*)self)->nodeMapCapacity = 0;
+    *(unsigned long long*)&((AStarSearch*)self)->nodeMapCapacity = 0;
     this->nodeMapGood = 0;
     *(void**)&this->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
     *(void**)&this->nodeMapEntries = 0;
@@ -293,8 +268,8 @@ AStarSearch* AStarSearch::Construct_1411c9180() {
     *(void**)&this->lastSearchedNode = 0;
     *(void**)&this->startAStarNode = 0;
     this->connectedNodesCapacity = 0x80000000u;
-    BSTArrayBase_ctor((char*)&self->connectedNodes);  // src: GUESS (low)
-    self->unk1F0 = 0;
+    BSTArrayBase_ctor((char*)&self->unk1E8);  // src: GUESS (low)
+    (*(unsigned char*)&self->unk1F0) = 0;
     return (AStarSearch*)self;  // src: GUESS (low)
 }
 

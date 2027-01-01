@@ -39,16 +39,6 @@ static_assert(sizeof(Struct_140362ab0_p) == 0x2C, "Struct_140362ab0_p layout");
 }
 
 namespace {
-// Struct_140362ab0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140362ab0_p_2 {
-    unsigned char _pad_0[0x5C];
-    float posZ;                        // 5C  src: GUESS (medium)
-    void* parentCell;                        // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140362ab0_p_2) == 0x68, "Struct_140362ab0_p_2 layout");
-}
-
-namespace {
 // Struct_140362ab0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140362ab0_entry {
     int handleFlags;  // 00  src: GUESS (medium)
@@ -66,15 +56,6 @@ struct Struct_140362ab0_elem {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140362ab0_elem) == 0x10, "Struct_140362ab0_elem layout");
-}
-
-namespace {
-// Struct_140362ab0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140362ab0_t {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140362ab0_t) == 0x68, "Struct_140362ab0_t layout");
 }
 
 namespace {
@@ -291,7 +272,7 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
             do {
                 Struct_140362ab0_elem* elem = (Struct_140362ab0_elem*)(data + (size_t)idx * 0x28);
                 if (elem->form && elem->count > 0) {
-                    Struct_140362ab0_t* t = (Struct_140362ab0_t*)ref2.p;
+                    TESObjectREFR* t = (TESObjectREFR*)ref2.p;
                     do {
                         void* unk60 = t->parentCell;
                         uint64_t mgr = g_pTESDataHandler;
@@ -404,14 +385,14 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
                         pos[2] = ez;
                         pos[1] = ey;
                         pos[0] = ex;
-                        pos[2] = ((Struct_140362ab0_p_2*)ref2.p)->posZ;
+                        pos[2] = ((TESObjectREFR*)ref2.p)->data.location.z;
                     } else {
                         pos[0] = srcPos[0];
                         pos[1] = srcPos[1];
                         pos[2] = srcPos[2];
                     }
 
-                    void* unk60 = ((Struct_140362ab0_p_2*)ref2.p)->parentCell;
+                    void* unk60 = ((TESObjectREFR*)ref2.p)->parentCell;
                     uint64_t mgr = g_pTESDataHandler;
                     void* worldSpace = ((TESObjectREFR*)ref2.p)->GetWorldSpace();
                     unsigned int hTmp;

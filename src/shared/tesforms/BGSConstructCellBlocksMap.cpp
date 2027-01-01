@@ -80,7 +80,7 @@ long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUES
                 } else {
                     cacheEntry = 0;
                 }
-                self->persistentFormsMap = cacheEntry;
+                self->persistentFormsMap = (BGSConstructFormsMap*)cacheEntry;
             }
             return BGSConstructFormsMap_AddForm(cacheEntry, form, extraA, extraB);  // src: GUESS (low)
         }

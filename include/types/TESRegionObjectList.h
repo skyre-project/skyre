@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct TESRegionObject;
 struct TESRegionObjectList;
 
 struct TESRegionObjectList_vtbl {
@@ -23,7 +24,7 @@ struct TESRegionObjectList {
 
     // flat union member was: const TESRegionObjectList_vtbl* vtbl;         // classhdr: vtable access
 
-    void* item;                               // 08  // src: FO4_PDB +0x8 (old: unk08)
+    TESRegionObject* item;                    // 08  // src: FO4_PDB +0x8 (old: unk08)  // type src: FO4_PDB
     void* next;                               // 10  // src: FO4_PDB +0x10 (old: unk10)
     uint8_t ownsTESRegionObjectMemory;        // 18  std::uint8_t  // src: FO4_PDB +0x18 (old: unk18)
     unsigned char _pad_19[0x3];

@@ -2,6 +2,9 @@
 // Layout: types/BGSProcedureSandboxExecState.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureSandboxExecState.cpp.
 #include "types/NiRefObject.h"
+#include "types/BGSIdleMarker.h"
+#include "types/BGSIdleCollection.h"
+#include "types/NiPoint3.h"
 struct TESObjectREFR;
 #include "types/Struct_14047da90.h"
 #include "types/AIProcess.h"
@@ -47,15 +50,6 @@ struct Struct_RefHold_p {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x8];  // 28
 };
-}
-
-namespace {
-// Struct_14047f670_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047f670_refHolder {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14047f670_refHolder) == 0x78, "Struct_14047f670_refHolder layout");
 }
 
 namespace {
@@ -148,20 +142,6 @@ struct RefHold {
         if (p && ((_InterlockedExchangeAdd((volatile long*)&((Struct_RefHold_p*)p)->unk28[0], -1) - 1) & 0x3FF) == 0)
             ((NiRefObject*)&((Struct_Guard_p*)p)->unk20[0])->DeleteThis();
     }
-};
-}
-namespace {
-// Struct_140481120_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140481120_objectReference {
-    unsigned char _pad_0[0x58];
-    unsigned char idleCollection[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_140481120_anchor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140481120_anchor {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -261,7 +241,7 @@ unsigned char BGSProcedureSandboxExecState::MoveToNextLocation() {
         Guard g;
         g.p = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(&this->centerRefHandle, &g.p);
-        Struct_14047f670_refHolder* refHolder = (Struct_14047f670_refHolder*)g.p;  // src: GUESS (medium)
+        TESObjectREFR* refHolder = (TESObjectREFR*)g.p;  // src: GUESS (medium)
         if (refHolder && !((this->nextTimeToChangeLocations - AITimer_fTimer) > 0.0f)) {
             TESObjectREFR* target = ExtraDataList_GetLinkedRef((char*)&refHolder->extraList, 0);  // src: GUESS (medium)
             if (!target || ((char*)target) == (char*)refHolder) {
@@ -493,14 +473,14 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
         return 0;
 
     RefGuard_140481120 guard1((unsigned*)&execState->centerHandle);  // src: GUESS (low)
-    Struct_140481120_anchor* anchor;  // src: GUESS (low) (position block whose float at +8 is compared to self z)
+    NiPoint3* anchor;  // src: GUESS (low) (position block whose float at +8 is compared to self z)
     if (guard1.p) {
-        anchor = (Struct_140481120_anchor*)(guard1.p + 0x54);
+        anchor = (NiPoint3*)(guard1.p + 0x54);
     } else {
         IAIWorldLocation* fallbackObj = (IAIWorldLocation*)execState->sandboxLocation;  // src: GUESS (low)
         if (!fallbackObj)
             return 0;
-        anchor = (Struct_140481120_anchor*)fallbackObj->GetLocationCoord();
+        anchor = fallbackObj->GetLocationCoord();
     }
 
     unsigned handle = 0;  // src: GUESS (medium) (ref handle used as entry key)
@@ -575,7 +555,7 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                     } else if (baseFormType == 0x2f) {
                         if (TestBit(execState->flags, 3)) {
                             if (self_->IsAnOwner((long long*)candidate, 1, 0)) {
-                                if (BGSIdleCollection_HasIdleForActor((char*)((Struct_140481120_objectReference*)self_->data.objectReference)->idleCollection, candidate, self_)) {
+                                if (BGSIdleCollection_HasIdleForActor((char*)&static_cast<BGSIdleCollection&>(*((BGSIdleMarker*)self_->data.objectReference)), candidate, self_)) {
                                     Entry e;
                                     e.h = handle;
                                     e.type = 5;

@@ -13,26 +13,16 @@
 
 struct BSFadeNode;
 
-namespace {
-// Struct_1407f5a50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f5a50_self {
-    unsigned char _pad_0[0x10];
-    char* flashNode;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x8];
-    void* light;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f5a50_self) == 0x28, "Struct_1407f5a50_self layout");
-}
 struct ShadowSceneNode;
 extern "C" void* DAT_143242650;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueNodeDetach(void*, BSFadeNode*);  // 140667ad0
 extern "C" void sub_1407f5a50(MuzzleFlashEntry* self) throw(...) {
-    if (((Struct_1407f5a50_self*)self)->flashNode && *(void**)&((NiAVObject*)(((Struct_1407f5a50_self*)self)->flashNode))->parent) {
+    if (self->flashNode && *(void**)&((NiAVObject*)(self->flashNode))->parent) {
         char useTaskQueue;  // src: GUESS (high)
         useTaskQueue = TaskQueueInterface_ShouldUseTaskQueue();
-        NiAVObject* child = (NiAVObject*)((Struct_1407f5a50_self*)self)->flashNode;  // src: GUESS (medium)
+        NiAVObject* child = (NiAVObject*)self->flashNode;  // src: GUESS (medium)
         if (!useTaskQueue) {
             // no task queue: notify the sub-object directly through its vtable
             NiNode* notifier = child->parent;  // src: GUESS (medium)
@@ -50,8 +40,8 @@ extern "C" void sub_1407f5a50(MuzzleFlashEntry* self) throw(...) {
             }
         }
     }
-    if (((Struct_1407f5a50_self*)self)->light) {
-        g_pMainShadowSceneNode->RemoveLight((NiPointLight*)((Struct_1407f5a50_self*)self)->light);
+    if (self->light) {
+        g_pMainShadowSceneNode->RemoveLight((NiPointLight*)self->light);
         {
             char* q = self->light;
             if (q) {

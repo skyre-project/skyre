@@ -1,6 +1,7 @@
 // BGSCreatedObjectManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSCreatedObjectManager.h
 #include "types/TESDataHandler.h"
+#include "types/AlchemyItem.h"
 #include "types/BGSCreatedObjectManager.h"
 #include "types/Struct_14063e910.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -134,15 +135,6 @@ static_assert(sizeof(Struct_14063efc0_slot) == 0x10, "Struct_14063efc0_slot layo
 extern "C" void TESDataHandler_ReleaseForm(char* dataHandler /* src: GUESS (medium) */, char* form /* src: GUESS (medium) */);  // 1401b6ea0
 extern "C" void EmptyFunction_41130();  // 140641130
 extern "C" char* DAT_14219ded8;
-namespace {
-// Struct_14063f270_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14063f270_self {
-    unsigned char _pad_0[0x38];
-    unsigned char potionArray[0x90];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int lock;                 // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14063f270_self) == 0xCC, "Struct_14063f270_self layout");
-}
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned long MagicItemCreationHelpers_AddCreatedItem(long long a, void* b, long long c, void* d, bool e);  // 1406404d0
 extern "C" TESNPC* MagicItemCreationHelpers_CreateNewPotion(TESForm* a1, unsigned char a2);  // 140640180
@@ -230,17 +222,6 @@ struct LockRel {
 };
 }
 namespace {
-// Struct_14063fa50_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14063fa50_obj_2 {
-    unsigned char _pad_0[0x58];
-    char* effects;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x8];
-    unsigned int effectCount;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_14063fa50_obj_2) == 0x70, "Struct_14063fa50_obj_2 layout");
-}
-namespace {
 // Struct_14063fa50_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063fa50_obj {
     unsigned char _pad_0[0x1A];
@@ -320,28 +301,6 @@ struct Struct_14063e6b0_table2 {
 };
 static_assert(sizeof(Struct_14063e6b0_table2) == 0x10, "Struct_14063e6b0_table2 layout");
 }
-namespace {
-// Struct_14063e6b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14063e6b0_self {
-    unsigned char _pad_0[0x8];
-    void* entries;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned int primaryCount;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-    void* secondaryEntries;  // 20  src: GUESS (low)
-    unsigned char _pad_28[0x8];
-    unsigned int secondaryCount;  // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-    unsigned char primaryMap[0x30];          // 38  src: GUESS (low)
-    unsigned char secondaryMap[0x3C];          // 68  src: GUESS (low)
-    unsigned int count;                 // A4  src: GUESS (low)
-    unsigned char _pad_A8[0x4];
-    unsigned int lastFreeIndex;  // AC  src: GUESS (medium)
-    unsigned char _pad_B0[0x10];
-    unsigned long long table;  // C0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14063e6b0_self) == 0xC8, "Struct_14063e6b0_self layout");
-}
 extern "C" void sub_1406409e0(void* a, void* b);
 namespace {
 // Struct_14063f870_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -381,17 +340,6 @@ static_assert(sizeof(Struct_14063f870_vtbl) == 0x2A8, "Struct_14063f870_vtbl lay
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void BGSCreatedObjectManager_SetEffectItemData(TESForm* a1, void* a2);  // 14063f930
-namespace {
-// Struct_14063fcd0_form_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14063fcd0_form_2 {
-    unsigned char _pad_0[0x58];
-    char* effects;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x8];
-    unsigned int effectCount;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_14063fcd0_form_2) == 0x70, "Struct_14063fcd0_form_2 layout");
-}
 namespace {
 // Struct_14063fcd0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063fcd0_form {
@@ -755,11 +703,11 @@ void BGSCreatedObjectManager::PerformQueuedDeletes() {
 // sub_14063f270: acquire guard at this+0xC8, call sub_1406404d0, then release the guard if owned by the current thread.
 void BGSCreatedObjectManager::AddPotion(long long potionData /* src: GUESS (low) */, Struct_1406404d0* extra /* src: GUESS (low) */) {
     SKD_FN(14063f270);
-    Struct_14063f270_self* self /* src: GUESS (high) */ = (Struct_14063f270_self*)this;
+    BGSCreatedObjectManager* self /* src: GUESS (high) */ = this;
     Rel releaseGuard;  // src: GUESS (high)
     // Guard lives at this+0xC8; the manager object itself is at this+0x38 for the callee.
     BSAutoLock_BSSpinLock_ctor((void**)&releaseGuard.g, (volatile unsigned long*)&self->lock);
-    MagicItemCreationHelpers_AddCreatedItem(potionData, &self->potionArray, (long long)extra, (void*)MagicItemCreationHelpers_CreateNewPotion, false);
+    MagicItemCreationHelpers_AddCreatedItem(potionData, &self->primaryMap, (long long)extra, (void*)MagicItemCreationHelpers_CreateNewPotion, false);
 }
 
 // sub_14063f320  name: BGSCreatedObjectManager::AddPoison  // src: FO4_PDB (order: between 14063f270 and 14063f3d0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 125, here 162)
@@ -775,7 +723,7 @@ void BGSCreatedObjectManager::AddPoison(void* task__p, Struct_1406404d0* context
 // Table entry find/refcount-release under recursive lock (sub_14063f3d0).
 void BGSCreatedObjectManager::DestroyEnchantment(char* target /* src: GUESS (medium) */, bool useAltTable /* src: GUESS (low) */) {
     SKD_FN(14063f3d0);
-    BGSCreatedObjectManager* self /* src: GUESS (high) */ = (BGSCreatedObjectManager*)this;
+    BGSCreatedObjectManager* self /* src: GUESS (high) */ = this;
     if (!target) return;
     void* guard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard, (volatile unsigned long*)&self->lock);
@@ -853,15 +801,15 @@ void BGSCreatedObjectManager::LoadCreatedObject(BGSLoadGameBuffer* buf /* src: G
 
     TESForm* obj = TESForm_GetFormByNumericID(key);  // src: GUESS (medium) looked-up form
     if (obj) {
-        if (obj->formType == 0x15 && arr.sz.size == ((((Struct_14063fa50_obj_2*)obj)->effectCount))) {
+        if (obj->formType == 0x15 && arr.sz.size == ((((EnchantmentItem*)obj)->effects.size))) {
             bool ok = true;  // src: GUESS (medium) all entries match
             unsigned idx = 0;  // src: GUESS (medium) validation index
             if (arr.sz.size) {
                 do {
                     if (!ok)
                         goto mismatch;
-                    Effect* elem = (Effect*)((idx < ((((Struct_14063fa50_obj_2*)obj)->effectCount)))  // src: GUESS (low) matching element
-                                                 ? *(char**)((((Struct_14063fa50_obj_2*)obj)->effects) + 8ull * idx)
+                    Effect* elem = (Effect*)((idx < ((((EnchantmentItem*)obj)->effects.size)))  // src: GUESS (low) matching element
+                                                 ? *(char**)(((char *)((EnchantmentItem*)obj)->effects.data) + 8ull * idx)
                                                  : nullptr);
                     ok = !EffectItem_Compare(arr.alloc.data + 0x28ull * idx, elem);
                     ++idx;
@@ -916,7 +864,7 @@ void BGSCreatedObjectManager::Destruct_14063e5f0() {
 // Teardown of a container object at +0x8/+0x20 (16-byte entries) and +0xC0 table; then two sub-object releases.
 void BGSCreatedObjectManager::ClearAllData() {
     SKD_FN(14063e6b0);
-    Struct_14063e6b0_self* self /* src: GUESS (medium) */ = (Struct_14063e6b0_self*)this;
+    BGSCreatedObjectManager* self /* src: GUESS (medium) */ = this;
     unsigned long long table = self->table;  // src: GUESS (medium)
     unsigned long long* entry = 0;  // src: GUESS (medium)
     unsigned long long tableEnd = 0;  // src: GUESS (medium)
@@ -1079,7 +1027,7 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* loadBuffer /* src: G
     unsigned long long formHolder;
 
     if (form) {
-        if (form->formType == 0x2E && arr.sz.size == ((((Struct_14063fcd0_form_2*)form)->effectCount))) {
+        if (form->formType == 0x2E && arr.sz.size == ((((AlchemyItem*)form)->effects.size))) {
             bool match = true;
             unsigned i = 0;
             if (arr.sz.size) {
@@ -1087,8 +1035,8 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* loadBuffer /* src: G
                     if (!match)
                         goto MISMATCH;
                     Effect* other;  // src: GUESS (confidence: low) (read off the code: other -> Effect)
-                    if (i < ((((Struct_14063fcd0_form_2*)form)->effectCount)))
-                        other = (Effect*)*(char**)((((Struct_14063fcd0_form_2*)form)->effects) + 8ULL * i);
+                    if (i < ((((AlchemyItem*)form)->effects.size)))
+                        other = (Effect*)*(char**)(((char *)((AlchemyItem*)form)->effects.data) + 8ULL * i);
                     else
                         other = nullptr;
                     match = !EffectItem_Compare(arr.data + 0x28ULL * i, other);
@@ -1099,11 +1047,11 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* loadBuffer /* src: G
             }
 
             formHolder = (unsigned long long)form;
-            ((unsigned char (*)(char* self, unsigned long long* loadBuffer))BSTHashMap_Erase_41700)((char*)&((BGSCreatedObjectManager*)this)->unk98, &formHolder);
+            ((unsigned char (*)(char* self, unsigned long long* loadBuffer))BSTHashMap_Erase_41700)((char*)&this->unk98, &formHolder);
             key = form->formID;
             val.ptr = form;
             val.val = unkVal;
-            Map* targetMap = (Map*)(useSecondMap ? (char*)&((BGSCreatedObjectManager*)this)->unk70 : (char*)&((BGSCreatedObjectManager*)this)->unk40);
+            Map* targetMap = (Map*)(useSecondMap ? (char*)&this->unk70 : (char*)&this->unk40);
             BSTHashMap_Insert_40b30(targetMap, &key, &val);
             return;
         }
@@ -1118,10 +1066,10 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* loadBuffer /* src: G
     if (useSecondMap) {
         key = created->formID;
         val.val = unkVal;
-        BSTHashMap_Insert_40b30((Map*)&((BGSCreatedObjectManager*)this)->unk70, &key, &val);
+        BSTHashMap_Insert_40b30((Map*)&this->unk70, &key, &val);
     } else {
         key = created->formID;
         val.val = unkVal;
-        BSTHashMap_Insert_40b30((Map*)&((BGSCreatedObjectManager*)this)->unk40, &key, &val);
+        BSTHashMap_Insert_40b30((Map*)&this->unk40, &key, &val);
     }
 }

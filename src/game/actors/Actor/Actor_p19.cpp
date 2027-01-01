@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 19: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/NiObject.h"
+#include "types/EffectSetting.h"
 #include "types/Crime.h"
 #include "types/BSHandleRefObject.h"
 #include "polymorphic_object.h"
@@ -76,15 +77,6 @@ struct Struct_Actor_boolBits {
 }
 
 namespace {
-// Struct_1406d7770_avEffectRefetch: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406d7770_avEffectRefetch {
-    unsigned char _pad_0[0xE8];
-    void* castingArt;  // E8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406d7770_avEffectRefetch) == 0xF0, "Struct_1406d7770_avEffectRefetch layout");
-}
-
-namespace {
 // Struct_140683550_player: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140683550_player {
     unsigned char _pad_0[0xBEC];
@@ -98,16 +90,6 @@ struct PlayerCharacter;
 struct ProcessLists;
 // Opaque_140683550_victimRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140683550_victimRef;
-namespace {
-// Struct_140683550_criminalRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140683550_criminalRef {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140683550_criminalRef) == 0x18, "Struct_140683550_criminalRef layout");
-}
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_1431df300[];
 extern "C" ProcessLists* DAT_14219e570;
@@ -303,14 +285,6 @@ struct Struct_1406ae9c0_unk00 {
 static_assert(sizeof(Struct_1406ae9c0_unk00) == 0x90, "Struct_1406ae9c0_unk00 layout");
 }
 namespace {
-// Struct_1406ae9c0_unk60: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406ae9c0_unk60 {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-};
-static_assert(sizeof(Struct_1406ae9c0_unk60) == 0x14, "Struct_1406ae9c0_unk60 layout");
-}
-namespace {
 // Struct_1406ae9c0_mounter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ae9c0_mounter {
     unsigned char _pad_0[0x20];
@@ -329,29 +303,6 @@ struct Struct_1406ae9c0_cur {
     unsigned int markerId;  // 24C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ae9c0_cur) == 0x250, "Struct_1406ae9c0_cur layout");
-}
-namespace {
-// Struct_1406ae9c0_movementController: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406ae9c0_movementController {
-    Struct_1406ae9c0_unk00* unk00;  // 00
-};
-static_assert(sizeof(Struct_1406ae9c0_movementController) == 0x8, "Struct_1406ae9c0_movementController layout");
-}
-namespace {
-// Struct_1406ae9c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406ae9c0_self {
-    unsigned char _pad_0[0x50];
-    unsigned int markerExtra;  // 50  src: GUESS (low)
-    unsigned char _pad_54[0xC];
-    Struct_1406ae9c0_unk60* parentCell;  // 60  src: GUESS (low) (field of Actor)
-    unsigned char _pad_68[0x60];
-    unsigned int flags;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x2C];
-    long long currentProcess;  // F8  // src: FO4_PDB (confidence: medium) (Actor::pCurrentProcess)
-    unsigned char _pad_100[0x50];
-    Struct_1406ae9c0_movementController* movementController;  // 150  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406ae9c0_self) == 0x158, "Struct_1406ae9c0_self layout");
 }
 typedef long long (*VF)(...);
 extern "C" void Actor_StartDeferredKill(long long, int);  // 1406cc910
@@ -547,11 +498,11 @@ char Actor::MurderAlarm(TESForm* killer) {
         TESObjectREFR* criminal = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&criminalHandle, (char**)&criminal);
         unsigned checkHandle = crime->criminalHandle;  // src: GUESS (medium)
-        Struct_140683550_criminalRef* criminalRef = nullptr;  // src: GUESS (medium)
+        TESObjectREFR* criminalRef = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&checkHandle, (char**)&criminalRef);
         bool valid = true;  // src: GUESS (medium)
         if (criminalRef) {
-            if ((criminalRef->formFlags & 0x820) != 0 || ((IsDeadFn)((void**)criminalRef->unk00)[0x4c8 / 8])((char*)criminalRef, true))
+            if ((criminalRef->formFlags & 0x820) != 0 || ((IsDeadFn)((void**)(*(void **)criminalRef))[0x4c8 / 8])((char*)criminalRef, true))
                 valid = false;
         }
         RefRelease((char*)criminalRef);
@@ -859,14 +810,14 @@ bool Actor::GetOverrideOrBaseData(void* out__p) {
 // based on the new state, plus the furniture marker refresh (sub_1402f0c30).
 long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
     SKD_FN(1406ae9c0);
-    Struct_1406ae9c0_self* self /* src: GUESS (high) */ = (Struct_1406ae9c0_self*)this;
-    unsigned flags = self->flags;  // src: GUESS (medium) ActorState1 word at +0xc8
+    Actor* self /* src: GUESS (high) */ = this;
+    unsigned flags = self->actorState1.lifeState;  // src: GUESS (medium) ActorState1 word at +0xc8
     unsigned oldState = flags >> 0x12 & 7;  // src: GUESS (medium) occupancy state in bits 0x1c0000
     if (newState == oldState)
         return 1;
 
     flags = (newState << 0x12 ^ flags) & 0x1c0000 ^ flags;
-    self->flags = flags;
+    self->actorState1.lifeState = flags;
     flags &= 0x1c0000;
     int collisionFlag, flag3D;  // src: GUESS (medium) 3D collision/AI flag pair
     if (flags == 0 || flags == 0x140000) {
@@ -877,20 +828,20 @@ long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long lon
         flag3D = 4;
     }
     Struct_1406ae9c0_cur* cur;  // src: GUESS (medium) 3D object pointer
-    if (self->currentProcess != 0 && (cur = (Struct_1406ae9c0_cur*)AIProcess_GetCharController(self->currentProcess), cur != 0)) {
+    if (self->currentProcess != 0 && (cur = (Struct_1406ae9c0_cur*)AIProcess_GetCharController((long long)self->currentProcess), cur != 0)) {
         cur->currentState = flag3D;
         cur->wantState = flag3D;
     }
     {
-        Struct_1406ae9c0_movementController* movementController = self->movementController;  // src: GUESS (medium) MovementControllerNPC
+        MovementControllerNPC* movementController = self->movementController;  // src: GUESS (medium) MovementControllerNPC
         ((VF)(*(const MovementControllerNPC_vtbl**)((long long)movementController))->SetFlying)((long long)movementController, collisionFlag, arg3, arg4);  // class: RECORDED (receiver seen in the original game)
     }
     cur = (Struct_1406ae9c0_cur*)((TESObjectREFR*)self)->GetWorldSpace();
     if (cur != 0) {
         unsigned char isInterior = 0;  // src: GUESS (low) bit 0x2000 of parent cell formFlags
         if (self->parentCell != 0)
-            isInterior = (unsigned char)(self->parentCell->unk10 >> 0xd) & 1;
-        if ((self->flags & 0x1c0000) == 0) {
+            isInterior = (unsigned char)(self->parentCell->formFlags >> 0xd) & 1;
+        if ((self->actorState1.lifeState & 0x1c0000) == 0) {
             if (isInterior != 0) {
                 TESWorldSpace_RemoveFromSky((long long)cur, (long long)self);
                 Struct_1406ae9c0_mounter* mounter = 0;  // src: GUESS (medium) out-param of Actor::GetMountedBy
@@ -916,12 +867,12 @@ long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long lon
             }
         }
     }
-    if ((self->flags & 0x1c0000) == 0x40000 && self->currentProcess != 0 &&
-        (cur = (Struct_1406ae9c0_cur*)AIProcess_GetCharController(self->currentProcess), cur != 0)) {
+    if ((self->actorState1.lifeState & 0x1c0000) == 0x40000 && self->currentProcess != 0 &&
+        (cur = (Struct_1406ae9c0_cur*)AIProcess_GetCharController((long long)self->currentProcess), cur != 0)) {
         // furniture marker: refresh the reference's marker against the 3D node
         unsigned markerId = cur->markerId;  // src: GUESS (medium)
         unsigned markerZero = 0;  // src: GUESS (low)
-        unsigned markerExtra = self->markerExtra;  // src: GUESS (low)
+        unsigned markerExtra = (*(unsigned int*)&self->data.angle.z);  // src: GUESS (low)
         unsigned furnitureMarker[3] = {markerId, markerZero, markerExtra};  // src: GUESS (medium)
         TESObjectREFR_SetAngle((long long)self, furnitureMarker);
     }
@@ -1223,7 +1174,7 @@ void Actor::HandleCastingAudioVisuals(int idx /* src: GUESS (medium) */, unsigne
                         TESForm* avEffect = spell->GetAVEffect();  // src: GUESS (low)
                         if (avEffect) {
                             TESForm* avEffectRefetch = spell->GetAVEffect();  // src: GUESS (low)
-                            ActorMagicCaster_AttachCastingArt_c08b0(caster, ((Struct_1406d7770_avEffectRefetch*)avEffectRefetch)->castingArt);
+                            ActorMagicCaster_AttachCastingArt_c08b0(caster, ((EffectSetting*)avEffectRefetch)->data.castingArt);
                         }
                         MagicCaster_PlaySound(caster, 0);
                     } else {

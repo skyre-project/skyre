@@ -52,15 +52,6 @@ struct Struct_1404a5300_unk20 {
 static_assert(sizeof(Struct_1404a5300_unk20) == 0x10, "Struct_1404a5300_unk20 layout");
 }
 
-namespace {
-// Struct_1404a44f0_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404a44f0_ptr {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1404a44f0_ptr) == 0x41, "Struct_1404a44f0_ptr layout");
-}
-
 // TESWorldSpace in sub_1404a44f0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 // Opaque_1404a3f00_a: an object the code only passes on; src: SHAPE (class not known)
@@ -110,7 +101,7 @@ inline void release(char* o /* src: GUESS (high) */) {
 inline float amount_of(char* a1 /* src: GUESS (high) */) {
     unsigned v = 0;  // src: GUESS (medium)
     if (((unsigned char)(a1[8] + 1) & 0xFD) != 0)
-        v = (unsigned)((PackageLocation*)a1)->rad;
+        v = ((PackageLocation*)a1)->rad;
     return v;
 }
 // sub_140448940(&obj, amount), then drop the reference.
@@ -233,7 +224,7 @@ struct TaggedVal {
         return (((type + 1) & 0xFD) != 0) ? dwordC : 0;
     }
     __forceinline uint32_t GetType0() const {
-        return (type == 0) ? data.u32 : (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
+        return (type == 0) ? data.u32 : (*&BSUntypedPointerHandle_16_10_hNull);
     }
     __forceinline void* GetType1() const {
         return (type == 1) ? data.ptr : nullptr;
@@ -655,15 +646,15 @@ unsigned int PackageLocation::IsRefAtLocation(char** params /* src: GUESS (low) 
                 if (((t + 1) & 0xFD) != 0) {
                     radius = this->rad;
                 }
-                result = sub_140449940((float*)ref, (long long*)targetRef, (float)(unsigned int)radius);
+                result = sub_140449940((float*)ref, (long long*)targetRef, (float)radius);
             }
             break;
         }
         case 1: {
             if (type == 1) {
-                Struct_1404a44f0_ptr* ptr = (Struct_1404a44f0_ptr*)(*(char**)&this->data);
+                TESObjectCELL* ptr = (TESObjectCELL*)(*(char**)&this->data);
                 if (ptr) {
-                    if ((ptr->cellFlags & 1) != 0 && (char*)targetRef->parentCell == (char*)ptr) {
+                    if (((*(unsigned char*)&ptr->cellFlags) & 1) != 0 && (char*)targetRef->parentCell == (char*)ptr) {
                         result = true;
                     } else {
                         result = false;
@@ -716,7 +707,7 @@ unsigned int PackageLocation::IsRefAtLocation(char** params /* src: GUESS (low) 
                 if (((t + 1) & 0xFD) != 0) {
                     radius = this->rad;
                 }
-                result = targetRef->IsAtLocationInRadius(&pos.x, (TESObjectCELL*)cell, world, (float)(unsigned int)radius);
+                result = targetRef->IsAtLocationInRadius(&pos.x, (TESObjectCELL*)cell, world, (float)radius);
             }
             break;
         }

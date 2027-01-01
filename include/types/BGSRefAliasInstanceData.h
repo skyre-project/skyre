@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct BGSRefAlias;
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSRefAliasInstanceData {
@@ -14,7 +15,7 @@ struct BGSRefAliasInstanceData {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* quest;                             // 00  // src: FO4_PDB (confidence: medium) (BGSRefAliasInstanceData::pQuest)
-    void* alias;                             // 08  // src: FO4_PDB (confidence: high) BGSRefAliasInstanceData::pAlias (set from GetAlias with the loaded alias id in LoadGame in both games)
+    BGSRefAlias* alias;                      // 08  // src: FO4_PDB (confidence: high) BGSRefAliasInstanceData::pAlias (set from GetAlias with the loaded alias id in LoadGame in both games)  // type src: FO4_PDB
     void* instancedPackages;                 // 10  // src: FO4_PDB (confidence: high) BGSRefAliasInstanceData::pInstancedPackagesA (alias package array stored after the alias in LoadGame in both games)
 };
 static_assert(offsetof(BGSRefAliasInstanceData, instancedPackages) == 0x10, "BGSRefAliasInstanceData layout");

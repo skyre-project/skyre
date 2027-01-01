@@ -10,6 +10,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct BSNavmesh;
 struct BGSAttackData;
 struct Crime;
 struct DetectionEvent;
@@ -80,7 +81,7 @@ struct HighProcessData {
     float cachedPathingLocationLocationY;     // 1A4  // src: FO4_PDB (confidence: high) HighProcessData::CachedPathingLocation.Location.y (compared with the actor's y before reusing the cached location)
     float cachedPathingLocationLocationZ;     // 1A8  // src: FO4_PDB (confidence: high) HighProcessData::CachedPathingLocation.Location.z (compared with the actor's z, same 8 unit limit, before reusing the cache)
     uint32_t unk1AC;                          // 1AC  std::uint32_t
-    uint64_t cachedPathingLocationNavMesh;    // 1B0  std::uint64_t  // src: FO4_PDB (confidence: high) HighProcessData::CachedPathingLocation.pNavMesh (null check, then its mesh is compared with the saved one, as in Fallout 4)
+    BSNavmesh* cachedPathingLocationNavMesh;  // 1B0  // src: FO4_PDB (confidence: high) HighProcessData::CachedPathingLocation.pNavMesh (null check, then its mesh is compared with the saved one, as in Fallout 4)  // type src: FO4_PDB
     uint64_t unk1B8;                          // 1B8  std::uint64_t
     uint64_t unk1C0;                          // 1C0  std::uint64_t
     uint64_t unk1C8;                          // 1C8  std::uint64_t
@@ -116,12 +117,14 @@ struct HighProcessData {
     float clearTalkToListTimer;               // 29C
     float maxAlpha;                           // 2A0
     float evaluatePackageTimer;               // 2A4  // src: EXE +0x2A4 (old: unk2A4)
-    uint64_t actionDelayTimer;                // 2A8  std::uint64_t  // src: GUESS (confidence: medium) (float counted down in use-item and use-weapon; the next attack waits until it is 0)
+    float actionDelayTimer;                   // 2A8  // src: GUESS (confidence: medium) (float counted down in use-item and use-weapon; the next attack waits until it is 0)
+    float procedureEvalTimer;                 // 2AC  // src: FO4_PDB (confidence: medium) HighProcessData::fProcedureEvalTimer (same place in a run of timers that agree)
     float checkToTalkTimer;                   // 2B0
     uint32_t randomEventID;                   // 2B4  std::uint32_t  // src: FO4_PDB +0x2B4 (old: unk2B4)
     uint64_t unk2B8;                          // 2B8  std::uint64_t
     uint64_t unk2C0;                          // 2C0  std::uint64_t
-    uint64_t unk2C8;                          // 2C8  std::uint64_t
+    uint32_t unk2C8;                          // 2C8
+    float evaluateAcquireTimer;               // 2CC  // src: GUESS (confidence: medium) (timer that the acquire evaluation counts down)
     uint64_t unk2D0;                          // 2D0  std::uint64_t
     uint32_t animAction;                      // 2D8  std::uint32_t
     clib::NiPoint3 leftWeaponLastPos;         // 2DC  NiPoint3
@@ -170,7 +173,7 @@ struct HighProcessData {
     void* detectionListener;                  // 3E0  NiPointer<StandardDetectionListener>
     uint64_t updateDetectionTimer;            // 3E8  std::uint64_t  // src: FO4_PDB +0x3E8 (old: unk3E8)
     PathingRequestFlee* request;              // 3F0  (retail code: PathingRequestFlee)  // src: FO4_PDB +0x3F0 (old: unk3F0)
-    uint64_t replacedItemTypes;               // 3F8  std::uint64_t  // src: GUESS (confidence: high) (16-bit hand item types set by StoreReplacedItemType, read by GetReplacedItemType)
+    int16_t replacedItemTypes[4];             // 3F8  // src: GUESS (confidence: high) (16-bit hand item types set by StoreReplacedItemType, read by GetReplacedItemType)
     clib::BSTSmallArray<8> queuedAnimationActions; // 400  BSTSmallArray<std::uint64_t>  // src: GUESS (confidence: high) (action ids appended here are run and cleared by RunQueuedAnimationActionAndAdjustments)
     clib::NiPoint3 animationDelta;            // 418  NiPoint3
     clib::NiPoint3 animationAngleMod;         // 424  NiPoint3
@@ -178,7 +181,10 @@ struct HighProcessData {
     float absorbTimer;                        // 438
     float tryTalkIdleTimer;                   // 43C  // src: FO4_PDB +0x43C (old: unk43C)
     Crime* crimeToReactTo;                    // 440
-    uint64_t procedureUseCount;               // 448  std::uint64_t  // src: GUESS (confidence: medium) (counts uses or shots in the current procedure; compared with volley size, then zeroed)
+    int16_t procedureUseCount;                // 448  // src: GUESS (confidence: medium) (counts uses or shots in the current procedure; compared with volley size, then zeroed)
+    int16_t shotsToFire;                      // 44A  // src: GUESS (confidence: medium) (the use count is compared with this number)
+    int16_t volleyCount;                      // 44C  // src: GUESS (confidence: medium) (volleys fired in the current procedure)
+    int16_t unk44E;                           // 44E
     bool processGreetSayTo;                   // 450  // src: FO4_PDB +0x450 (old: unk450)
     uint8_t checkDeadTalk;                    // 451  std::uint8_t  // src: FO4_PDB +0x451 (old: unk451)
     uint8_t skippedUpdate;                    // 452  std::uint8_t  // src: FO4_PDB +0x452 (old: unk452)
@@ -315,11 +321,13 @@ static_assert(offsetof(HighProcessData, clearTalkToListTimer) == 0x29C, "HighPro
 static_assert(offsetof(HighProcessData, maxAlpha) == 0x2A0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, evaluatePackageTimer) == 0x2A4, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, actionDelayTimer) == 0x2A8, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, procedureEvalTimer) == 0x2AC, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, checkToTalkTimer) == 0x2B0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, randomEventID) == 0x2B4, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk2B8) == 0x2B8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk2C0) == 0x2C0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk2C8) == 0x2C8, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, evaluateAcquireTimer) == 0x2CC, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk2D0) == 0x2D0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, animAction) == 0x2D8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, leftWeaponLastPos) == 0x2DC, "HighProcessData layout");
@@ -377,6 +385,9 @@ static_assert(offsetof(HighProcessData, absorbTimer) == 0x438, "HighProcessData 
 static_assert(offsetof(HighProcessData, tryTalkIdleTimer) == 0x43C, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, crimeToReactTo) == 0x440, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, procedureUseCount) == 0x448, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, shotsToFire) == 0x44A, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, volleyCount) == 0x44C, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, unk44E) == 0x44E, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, processGreetSayTo) == 0x450, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, checkDeadTalk) == 0x451, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, skippedUpdate) == 0x452, "HighProcessData layout");

@@ -32,14 +32,6 @@ extern "C" char DAT_1432115f0[];
 struct ActiveEffect;
 struct MemoryManager;
 struct TESObjectARMO;
-namespace {
-// Struct_1405d0c20_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d0c20_info {
-    unsigned char _pad_0[0xC0];
-    int archetype;  // C0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d0c20_info) == 0xC4, "Struct_1405d0c20_info layout");
-}
 extern "C" unsigned int ActiveEffect_SetEnchantmentSource(ActiveEffect* p, TESObjectARMO* q, char r);  // 1405bb320
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_143211470[];
@@ -141,15 +133,15 @@ ActiveEffect* ActiveEffectFactory::Activate(TESObjectREFR* ctx /* src: GUESS (lo
     ActiveEffect* result = 0;  // src: GUESS (medium)
     // per-thread TLS block slot for this module; holds the tag word
     AutoMemContext tagGuard(MC_GAME_EFFECTS);  // src: GUESS (low)
-    Struct_1405d0c20_info* info;  // src: GUESS (medium)
+    EffectSetting* info;  // src: GUESS (medium)
     if (source)
-        info = (Struct_1405d0c20_info*)source->baseEffect;
+        info = source->baseEffect;
     else
         info = 0;
     if (info) {
         // Table entry selected by info+0xC0; falls back to allocation when empty.
         void* (*handler)(void*, void*, void*) =  // src: GUESS (medium)
-            (void* (*)(void*, void*, void*))((void**)InstantiateFunctionsA)[info->archetype];
+            (void* (*)(void*, void*, void*))((void**)InstantiateFunctionsA)[((int)info->data.archetype)];
         if (handler) {
             result = (ActiveEffect*)handler(ctx, aux, source);
         } else {

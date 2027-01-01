@@ -2,6 +2,7 @@
 // Layout: types/CombatBehaviorMaintainOptimalRange.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatBehaviorMaintainOptimalRange.cpp.
 #include "types/CombatBehaviorMaintainOptimalRange.h"
+#include "types/CombatPath.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
@@ -33,14 +34,6 @@ struct Struct_1408c48e0_targetRoot {
 static_assert(sizeof(Struct_1408c48e0_targetRoot) == 0x58, "Struct_1408c48e0_targetRoot layout");
 }
 namespace {
-// Struct_1408c48e0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c48e0_actor {
-    unsigned char _pad_0[0x14];
-    unsigned int state;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c48e0_actor) == 0x18, "Struct_1408c48e0_actor layout");
-}
-namespace {
 // Struct_1408c48e0_combat_unk158: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408c48e0_combat::unk158; class not known)
 struct Struct_1408c48e0_combat_unk158 {
     unsigned char _pad_0[0x20];
@@ -55,8 +48,6 @@ struct Struct_1408c48e0_combat {
     Struct_1408c48e0_combat_unk158* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c48e0_combat) == 0x160, "Struct_1408c48e0_combat layout");
-}
-namespace {
 }
 namespace {
 // Struct_1408c48e0_combatData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -104,7 +95,7 @@ char CombatBehaviorMaintainOptimalRange::Update() {
     // Throttle state: +0x8 = last update time, +0xc = interval (0.1s)
     CombatBehaviorMaintainOptimalRange* throttle = refHandle;  // src: GUESS (medium)
     CombatPath_Update((char*)refHandle->path);
-    Struct_1408c48e0_actor* actor = (Struct_1408c48e0_actor*)refHandle->path;  // src: GUESS (low)
+    CombatPath* actor = (CombatPath*)refHandle->path;  // src: GUESS (low)
     if ((unsigned)(actor->state - 1) > 2 || (targetChanged = CombatBehavior_CheckTargetChanged()) != 0) {
         CombatBehaviorThread_Ascend(*(char**)(((char**)__readgsqword(0x58))[*(unsigned*)g_tls_index] + 0x6a0));
     } else if ((*(float*)AITimer_fTimer - throttle->checkPathTimer.startTime) > throttle->checkPathTimer.targetTime) {

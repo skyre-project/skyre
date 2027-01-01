@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct QueuedFile;
 struct DestructibleObjectData {
     SKD_METHOD long long Destruct_1401d25e0();          // sub_1401d25e0
 
@@ -17,7 +18,7 @@ struct DestructibleObjectData {
     void* stagesArray;                        // 08  // src: FO4_PDB (confidence: high) DestructibleObjectData::pStagesArray (one pointer to a stage of 0x28 bytes per entry)
     uint32_t replacementModelRefCount;        // 10  // src: FO4_PDB (confidence: medium) DestructibleObjectData::iReplacementModelRefCount
     unsigned char _pad_14[0x4];
-    void* preloadedReplacementModels;         // 18  // src: FO4_PDB (confidence: high) DestructibleObjectData::spPreloadedReplacementModels (counted reference, released with the data)
+    QueuedFile* preloadedReplacementModels;   // 18  // src: FO4_PDB (confidence: high) DestructibleObjectData::spPreloadedReplacementModels (counted reference, released with the data)  // type src: FO4_PDB
 };
 static_assert(offsetof(DestructibleObjectData, numStages) == 0x04, "DestructibleObjectData layout");
 static_assert(offsetof(DestructibleObjectData, stagesArray) == 0x08, "DestructibleObjectData layout");

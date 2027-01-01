@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include "types/MagicItem.h"
 #include "types/Effect.h"
 #include "types/ActiveEffect.h"
@@ -79,14 +80,6 @@ struct LNode {
     static void operator delete(void* p, size_t n) { operator_delete_sized(p, n); }
 };
 }
-namespace {
-// Struct_1405bca00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405bca00_node {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405bca00_node) == 0x10, "Struct_1405bca00_node layout");
-}
 extern "C" int EffectItem_GetArea(const Effect* p);  // 140148900
 struct Obj;
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
@@ -113,18 +106,6 @@ struct Struct_1405bdb00_unk00 {
     unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405bdb00_unk00) == 0xC0, "Struct_1405bdb00_unk00 layout");
-}
-namespace {
-struct Struct_1405bdb00_baseForm;
-}
-namespace {
-// Struct_1405bdb00_baseForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405bdb00_baseForm {
-    unsigned char _pad_0[0xC0];
-    unsigned int formType;  // C0  src: GUESS (low)
-    unsigned char _pad_C4[0x4];
-};
-static_assert(sizeof(Struct_1405bdb00_baseForm) == 0xC8, "Struct_1405bdb00_baseForm layout");
 }
 // Effect in sub_1405bdb00: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
@@ -158,7 +139,7 @@ void ActiveEffect::Adjust(float scale /* src: GUESS (medium) */, bool gate /* sr
         if (spellType > 0xA || !_bittest((const long*)&typeMask, spellType)) {
             if ((spellType != 6 || ((unsigned (*)(void*))(*(const MagicItem_vtbl**)(this->spell))->GetCastingType)(this->spell)) && (!gate || EffectItem_IsHostile((char*)this->effect))) {
                 Effect* effectItem = this->effect;  // src: GUESS (confidence: medium)
-                unsigned effectFlags = ((EffectSetting*)effectItem->baseEffect)->data.flags;  // src: GUESS (medium)
+                unsigned effectFlags = effectItem->baseEffect->data.flags;  // src: GUESS (medium)
                 if ((effectFlags & 0x600) != 0x600 && scale != 1.0f && scale >= 0.0f) {
                     bool doFmax = false;  // src: GUESS (medium)
                     if ((effectFlags & 0x400) == 0 && ((this->flags & 0x1000) == 0 || (effectFlags & 0x400000) == 0)) {
@@ -166,7 +147,7 @@ void ActiveEffect::Adjust(float scale /* src: GUESS (medium) */, bool gate /* sr
                     } else {
                         this->duration = scale * this->duration;
                         unsigned flagBits = this->flags >> 0xC;  // src: GUESS (low)
-                        if ((flagBits & 1) && (((EffectSetting*)effectItem->baseEffect)->data.flags & 0x200000) != 0)
+                        if ((flagBits & 1) && (effectItem->baseEffect->data.flags & 0x200000) != 0)
                             doFmax = true;
                     }
                     if (doFmax) {
@@ -266,7 +247,7 @@ bool ActiveEffect::ShouldUpdate() {
             // virtual slot 0x298 returns a small enum; table of accepted values is 0..10
             unsigned spellKind = spell->GetSpellType();  // src: GUESS (low)
             if (spellKind <= 10 && ((0x412u >> spellKind) & 1) &&
-                Bit(&((EffectSetting*)this->effect->baseEffect)->data.flags, 0, 1)) {
+                Bit(&this->effect->baseEffect->data.flags, 0, 1)) {
                 if (Bit(&this->flags, 0, 16)) {
                     // blocking flags 7, 18 and a missing displacement spell veto the effect
                     if (!Bit(&this->flags, 0, 7) && this->displacementSpell == 0 && !Bit(&this->flags, 0, 18))
@@ -310,19 +291,19 @@ void ActiveEffect::InstantiateHitEffects() {
 // sub_1405bca00: walk list at this+0x60, invoke visitor vfunc+8 per node while result==1; returns last node.
 void* ActiveEffect::ForEachHitEffect(void* visitor) {
     SKD_FN(1405bca00);
-    Struct_1405bca00_node* node = (Struct_1405bca00_node*)this->hitEffects;  // src: GUESS (medium)
+    clib::BSSimpleList<ReferenceEffect *>* node = this->hitEffects;  // src: GUESS (medium)
     int visitResult = 1;  // src: GUESS (medium)
     if (node) {
         void** nextSlot;  // src: GUESS (medium)
         do {
-            nextSlot = &node->next;
+            nextSlot = (void **)&node->next;
             // end of list: no item and no next node
             if (!node->next && !node->item)
                 break;
             if (visitResult != 1)
                 break;
-            visitResult = (*(int (**)(void*, void*))(*(char**)visitor + 8))(visitor, node->item);
-            node = (Struct_1405bca00_node*)*nextSlot;
+            visitResult = (*(int (**)(void*, void*))(*(char**)visitor + 8))(visitor, (void *)node->item);
+            node = (clib::BSSimpleList<ReferenceEffect *>*)*nextSlot;
         } while (*nextSlot);
     }
     return node;  // src: GUESS (low)
@@ -402,8 +383,8 @@ bool ActiveEffect::CheckSkillUseConditions() {
     SKD_FN(1405bdb00);
     ActiveEffect* self /* src: GUESS (medium) */ = (ActiveEffect*)this;
     Effect* container = self->effect;  // src: GUESS (low)
-    Struct_1405bdb00_baseForm* baseForm = (Struct_1405bdb00_baseForm*)container->baseEffect;  // src: GUESS (low)
-    unsigned long long formType = baseForm->formType;  // src: GUESS (medium)
+    EffectSetting* baseForm = container->baseEffect;  // src: GUESS (low)
+    unsigned long long formType = baseForm->data.archetype;  // src: GUESS (medium)
     // flag bit 7 of the per-type table gates the whole check
     if (((g_EffectSetting_InitItemImpl_data[6 * formType] >> 7) & 1) == 0)
         return 0;

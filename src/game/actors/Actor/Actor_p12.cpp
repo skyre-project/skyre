@@ -3,6 +3,7 @@
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
 #include "types/ActorState.h"
+#include "types/PathingRequestFlyLand.h"
 #include "mem_context.h"
 #include "types/CachedValues.h"
 #include "types/IMovementQueryPathingState.h"
@@ -263,25 +264,6 @@ extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);  // 1411cb160
 extern "C" unsigned PathingRequestFlyHover_GetClassType(void);  // 1404f63c0
 extern "C" char DAT_14324f0b0[];
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* p);  // 140722110
-namespace {
-// Struct_1406a5040_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406a5040_refObj {
-    unsigned char _pad_0[0x138];
-    int landingType;  // 138  src: GUESS (low) (field of PathingRequestFlyLand)
-};
-static_assert(sizeof(Struct_1406a5040_refObj) == 0x13C, "Struct_1406a5040_refObj layout");
-}
-namespace {
-// Struct_1406a5040_held: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406a5040_held {
-    void* unk00;                        // 00
-    long refCount;                         // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x12C];
-    int landingType;  // 138  src: GUESS (medium)
-    unsigned char _pad_13C[0x4];
-};
-static_assert(sizeof(Struct_1406a5040_held) == 0x140, "Struct_1406a5040_held layout");
-}
 extern "C" int PathingRequestFlyLand_GetClassType(void);  // 1404f6ed0
 extern "C" void sub_1406fe770(char* process /* src: GUESS (low) */);
 extern "C" void sub_140723580(char* process /* src: GUESS (low) */);
@@ -293,7 +275,7 @@ struct RefGuard {  // src: GUESS (medium) (scope guard that releases the held li
         if (p) {
             // Subobject at +0x20 owns the refcount at +0x28; drop it and dispose on zero.
             char* c = p + 0x20;  // src: GUESS (medium) (ref-counted subobject)
-            if ((((unsigned)_InterlockedExchangeAdd(&((NiRefObject*)c)->_refCount, -1) - 1u) & 0x3ffu) == 0)
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)c)->_refCount, -1) - 1u) & 0x3ffu) == 0)
                 ((NiRefObject*)c)->DeleteThis();
         }
     }
@@ -964,15 +946,15 @@ long long Actor::SetFlying(bool flag /* src: GUESS (low) */) {
 int Actor::GetFlightLandingRequestType() {
     SKD_FN(1406a5040);
     int result = 0;  // src: GUESS (medium)
-    Struct_1406a5040_refObj* refObj = nullptr;  // src: GUESS (medium)
+    PathingRequestFlyLand* refObj = nullptr;  // src: GUESS (medium)
     // resolve the object and its ref through the callees
     ActorMover* resolved = this->GetCurrentActorMover();  // src: GUESS (medium)
     ((bool (*)(ActorMover* self, void** out))ActorMover_GetCurrentRequest)(resolved, (void**)&refObj);
-    Struct_1406a5040_held* held = (Struct_1406a5040_held*)refObj;  // src: GUESS (medium)
+    PathingRequestFlyLand* held = refObj;  // src: GUESS (medium)
     if (held) {
         int vfuncResult = ((BSPathingRequest*)held)->GetType();  // src: GUESS (medium)
         int expected = PathingRequestFlyLand_GetClassType();  // src: GUESS (medium)
-        held = (Struct_1406a5040_held*)refObj;
+        held = refObj;
         // only read the field when the vfunc result matches the expected value
         if (vfuncResult == expected) {
             if (refObj)
@@ -980,7 +962,7 @@ int Actor::GetFlightLandingRequestType() {
         }
     }
     // release the held reference if we were the last owner
-    if (held && _InterlockedExchangeAdd(&held->refCount, -1) == 1)
+    if (held && _InterlockedExchangeAdd((long*)&held->_refCount, -1) == 1)
         ((PolymorphicObject*)held)->DeletingDtor(1);
     return result;
 }
@@ -1232,7 +1214,7 @@ unsigned int Actor::IsOnWaterTriangle() {
         if (BSPathingLocation_ResolveNavMeshInfo_b70d0(&locResult, &filter) && BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)&locResult, &query.v6)) {  // BSPathingLocation::ResolveTarget, TryAcquireNavmeshRef
             Struct_1406a6a40_entry* entry = (Struct_1406a6a40_entry*)query.v6;  // src: GUESS (medium) matched entry
             char* entries = (char*)entry->entries;  // src: GUESS (low) flags table of the entry
-            matched = ((*(unsigned*)&((Struct_1406a6a40_entries_el*)entries)[(size_t)query.v7].flags) >> 9) & 1;
+            matched = ((*&((Struct_1406a6a40_entries_el*)entries)[(size_t)query.v7].flags) >> 9) & 1;
         }
         filter.vt = FindTriangleForLocationFilter_vftable;
     }

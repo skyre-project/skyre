@@ -1,15 +1,7 @@
 // name: BGSImpactManager::ClearEntries  // src: GUESS (confidence: medium) (zeroes an entry block, then releases a spin lock)
 #include <windows.h>
+#include "types/_nested.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140643b50_lockBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140643b50_lockBase {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140643b50_lockBase) == 0x8, "Struct_140643b50_lockBase layout");
-}
 
 namespace {
 // Struct_140643b50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -32,7 +24,7 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4
 
 extern "C" unsigned sub_140643b50(Struct_140643b50_self* self /* src: GUESS (high) */, char* visitor /* src: GUESS (low) */) {
     // Byte offsets kept: self is indexed with raw offsets (0x18 lock, 0x28/0x29 flags) that the header does not type.
-    Struct_140643b50_lockBase* lockBase = (Struct_140643b50_lockBase*)&self->lock;  // src: GUESS (medium)
+    clib::BSSpinLock* lockBase = (clib::BSSpinLock*)&self->lock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lockBase, 0);
     if (self->isEnabled && self->isDirty) {
         char* buffer = (char*)self->buffer;  // src: GUESS (low)

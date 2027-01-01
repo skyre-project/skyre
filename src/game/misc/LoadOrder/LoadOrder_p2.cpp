@@ -2,6 +2,7 @@
 // Layout: types/LoadOrder.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with LoadOrder.cpp.
 #include "types/Struct_1415eeeb0.h"
+#include "types/UI_bottomBar.h"
 #include "types/LoadOrderBox.h"
 #include "types/LoadOrder.h"
 #include <windows.h>
@@ -25,15 +26,6 @@ struct Struct_1415f6d60_unk00 {
     void* unk30;  // 30
 };
 static_assert(sizeof(Struct_1415f6d60_unk00) == 0x38, "Struct_1415f6d60_unk00 layout");
-}
-
-namespace {
-// Struct_1415f6d60_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415f6d60_unk58 {
-    unsigned char _pad_0[0x70];
-    char* unk70;  // 70
-};
-static_assert(sizeof(Struct_1415f6d60_unk58) == 0x78, "Struct_1415f6d60_unk58 layout");
 }
 
 namespace {
@@ -210,7 +202,7 @@ void LoadOrder::ToggleModEnabled() {
         const char* stateKey = (refreshedData->enabled == 0) ? str_EnableMod : str_DisableMod;  // src: GUESS (medium)
         u64* internedState = StringInternMap_GetOrInsert(stateKey);  // src: GUESS (medium)
         UI_bottomBar_SetButtonText(this->bottomBar, 5u, internedState);
-        char* uiObj = ((Struct_1415f6d60_unk58*)this->bottomBar)->unk70;  // src: GUESS (low)
+        char* uiObj = (char *)((UI_bottomBar*)this->bottomBar)->rootElement;  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)uiObj + 0xb0))(uiObj);
         Struct_1415eeeb0* notifyTarget = (Struct_1415eeeb0*)(this->pageHost);  // src: GUESS (low)
         if (notifyTarget)
@@ -348,7 +340,7 @@ long long LoadOrder::UpdateSelectedEntryInfo() {
     UI_bottomBar_HideButton((char*)this->bottomBar, nullptr);
     UI_bottomBar_HideButton((char*)this->bottomBar, (void*)1);
     UI_bottomBar_HideButton((char*)this->bottomBar, (void*)5);
-    char* obj = ((Struct_1415f6d60_unk58*)this->bottomBar)->unk70;  // src: GUESS (low)
+    char* obj = (char *)((UI_bottomBar*)this->bottomBar)->rootElement;  // src: GUESS (low)
     return (*(long long (**)(void*))(*(char**)obj + 0xb0))(obj);
 }
 

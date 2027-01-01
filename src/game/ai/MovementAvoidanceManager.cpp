@@ -1,6 +1,8 @@
 // MovementAvoidanceManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAvoidanceManager.h
 #include "types/_nested.h"
+#include "types/ActorState.h"
+#include "types/Actor.h"
 #include "types/MovementAvoidanceManager.h"
 #include <intrin.h>
 #include "types/_enums.h"
@@ -68,14 +70,6 @@ struct Struct_140793730_dst {
 static_assert(sizeof(Struct_140793730_dst) == 0x30, "Struct_140793730_dst layout");
 }
 
-namespace {
-// Struct_140793d10_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140793d10_form {
-    unsigned char _pad_0[0xC0];
-    unsigned char actorState[0x8];           // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140793d10_form) == 0xC8, "Struct_140793d10_form layout");
-}
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
@@ -140,13 +134,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 
 extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
-// Struct_1407934c0_self_2: the part of an object this function uses; src: SHAPE (a view, used as IMovementAvoidanceManager by the code it comes from or goes to, field names from there)
-struct Struct_1407934c0_self_2 {
-    unsigned char _pad_0[0xC];
-    unsigned char trackedActorsLock[0x4];           // 0C  src: SHAPE (embedded object: address only)
-};
-}
-namespace {
 // Struct_1407934c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as IMovementAvoidanceManager by the code it comes from or goes to, field names from there)
 struct Struct_1407934c0_self {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -165,14 +152,6 @@ struct Struct_1407935f0_scrapSlot {
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1407935f0_scrapSlot) == 0x8, "Struct_1407935f0_scrapSlot layout");
-}
-namespace {
-// Struct_1407935f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407935f0_owner {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407935f0_owner) == 0x8, "Struct_1407935f0_owner layout");
 }
 struct ScrapArray_1407935f0;
 namespace {
@@ -282,9 +261,9 @@ long long MovementAvoidanceManager::GetAvoidancePriority(unsigned formID /* src:
     TESForm* form = TESForm_GetFormByNumericID(formID);  // src: GUESS (medium)
     if (form && form->formType == FormType::kActorCharacter) {
         // sub-object at +0xC0; vtable slots 5 and 9 are called on it
-        char* obj = (char*)((Struct_140793d10_form*)form)->actorState;  // src: GUESS (medium)
+        char* obj = (char*)&static_cast<ActorState&>(*((Actor*)form));  // src: GUESS (medium)
         float f4 = (*(float (**)(void*))(*(char**)obj + 0x28))(obj);  // src: GUESS (low)
-        char* obj2 = (char*)((Struct_140793d10_form*)form)->actorState;  // src: GUESS (medium)
+        char* obj2 = (char*)&static_cast<ActorState&>(*((Actor*)form));  // src: GUESS (medium)
         float f3 = (*(float (**)(void*))(*(char**)obj2 + 0x48))(obj2);  // src: GUESS (low)
         MovementAvoidanceManager_GetAvoidancePriorityHelper(this, form, formID, f3, f4, out);
         __assume(0);
@@ -454,10 +433,10 @@ void MovementAvoidanceManager::Update() {
     sub_1407945f0(ProcessLists_pInstance, &arrHandle);
     unsigned int flags = hPlayer;  // src: GUESS (low)
     sub_1407948d0(&arrHandle, &flags);
-    Struct_1407935f0_owner* guardOwner = 0;  // src: GUESS (low)
+    clib::BSSpinLock* guardOwner = 0;  // src: GUESS (low)
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guardOwner, &this->trackedActorsLock);
     BSTArray_Assign_94390(scrapArr, &this->trackedActors);
-    Struct_1407935f0_owner* owner = guardOwner;  // src: GUESS (medium)
+    clib::BSSpinLock* owner = guardOwner;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();
         if ((DWORD)owner->owningThread == GetCurrentThreadId()) {

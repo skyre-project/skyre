@@ -95,14 +95,6 @@ struct Struct_1408c69a0_v60 {
 static_assert(sizeof(Struct_1408c69a0_v60) == 0xC, "Struct_1408c69a0_v60 layout");
 }
 namespace {
-// Struct_1408c69a0_v68: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c69a0_v68 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c69a0_v68) == 0xC, "Struct_1408c69a0_v68 layout");
-}
-namespace {
 struct Struct_1408c69a0_searchCtx;
 }
 namespace {
@@ -545,7 +537,7 @@ void CombatBehaviorSearch::Enter() {
             }
 
             PathingLockData* lockHolder = nullptr;
-            Struct_1408c69a0_v68* lockPrimary = nullptr;
+            PathingLockData* lockPrimary = nullptr;
             Struct_1408c69a0_v60* lockSecondary = nullptr;
             Struct_1408c69a0_v58* lockTertiary = nullptr;
             char** lockArg = nullptr;
@@ -573,7 +565,7 @@ void CombatBehaviorSearch::Enter() {
                     _InterlockedIncrement((volatile long*)&lockData->_refCount);
                 }
                 ehFlags |= 1;
-                lockPrimary = (Struct_1408c69a0_v68*)lockData;
+                lockPrimary = lockData;
                 if (lockData != nullptr) {
                     _InterlockedIncrement((volatile long*)&lockData->_refCount);
                 }
@@ -604,7 +596,7 @@ void CombatBehaviorSearch::Enter() {
             if (ehFlags & 2) {
                 ehFlags &= ~2u;
                 if (lockPrimary != nullptr) {
-                    if (_InterlockedExchangeAdd((volatile long*)&lockPrimary->refCount, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&lockPrimary->_refCount, -1) == 1) {
                         ((PolymorphicObject*)lockPrimary)->DeletingDtor(1);
                     }
                 }

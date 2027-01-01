@@ -12,15 +12,6 @@ struct Struct_140d7f260_entriesBase_el {
 }
 
 namespace {
-// Struct_140d7f260_lockedSelf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d7f260_lockedSelf {
-    unsigned char _pad_0[0x138];
-    unsigned char ResourceLock[0x8];  // 138  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMovieDataDef__LoadTaskData)
-};
-static_assert(sizeof(Struct_140d7f260_lockedSelf) == 0x140, "Struct_140d7f260_lockedSelf layout");
-}
-
-namespace {
 // Struct_140d7f260_hashTable_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7f260_hashTable_el {
     unsigned char resourceEntry[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -118,7 +109,7 @@ extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
                               u64* keyPtr /* src: GUESS (medium) */,
                               unsigned char* keyBytes /* src: GUESS (medium) */,
                               Val* value /* src: GUESS (medium) */) {
-    Struct_140d7f260_lockedSelf* lockedSelf = 0;  // src: GUESS (medium) // non-null only if the lock was taken
+    GFxMovieDataDef__LoadTaskData* lockedSelf = 0;  // src: GUESS (medium) // non-null only if the lock was taken
     char** tableSlot = 0;  // src: GUESS (medium)
     Struct_140d7f260_entries* entries = 0;  // src: GUESS (medium)
     Struct_140d7f260_entry* entry = 0;  // src: GUESS (medium)
@@ -140,7 +131,7 @@ extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     void* kvPair[2];  // src: GUESS (medium)
 
     if (*(int32_t*)&self->LoadState < 2) {
-        lockedSelf = (Struct_140d7f260_lockedSelf*)self;
+        lockedSelf = self;
         EnterCriticalSection((LPCRITICAL_SECTION)self->ResourceLock);
     }
     tableSlot = (char**)&self->Exports;

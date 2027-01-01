@@ -195,16 +195,6 @@ struct Struct_1409078c0_p {
 static_assert(sizeof(Struct_1409078c0_p) == 0x28, "Struct_1409078c0_p layout");
 }
 namespace {
-// Struct_1409078c0_textures: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409078c0_textures {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409078c0_textures) == 0x18, "Struct_1409078c0_textures layout");
-}
-namespace {
 struct IAllocatorFunctor {
     void* vftable;
     void* allocator;
@@ -677,11 +667,11 @@ void BookMenu::PrepareBookText(char* text /* src: GUESS (high) */, unsigned int 
                 RefGuard texRef;  // src: GUESS (medium)
                 this->GetIMGTagFilename(text, textLen, charIdx, imgPath);
                 if (imgPath[0]) {
-                    Struct_1409078c0_textures* textures = (Struct_1409078c0_textures*)&this->bookTextures;  // src: GUESS (high) -- bookTextures array
+                    clib::BSTArray<clib::BSScaleformExternalTexture>* textures = &this->bookTextures;  // src: GUESS (high) -- bookTextures array
                     unsigned int newIdx;  // src: GUESS (medium)
                     {
                         AllocFunctorScope func(((char*)textures));  // src: GUESS (medium)
-                        newIdx = BSTArrayBase_AddUninitialized(&textures->count, &func.f, textures->capacity, 0x18);
+                        newIdx = BSTArrayBase_AddUninitialized(&textures->size, &func.f, textures->capacity, 0x18);
                     }
                     if (newIdx != 0xFFFFFFFF) {
                         sub_14116f410(*(char**)textures + 0x18ULL * newIdx);

@@ -1,6 +1,7 @@
 // TESActorBase: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESActorBase.h
 #include "types/TESFullName.h"
+#include "types/BGSSaveFormBuffer.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1406c6cb0.h"
 #include "types/BGSLoadFormBuffer.h"  // sigunify retype: slot parameter type
@@ -39,14 +40,6 @@ struct Struct_1403b0350_vt {
 static_assert(sizeof(Struct_1403b0350_vt) == 0x28, "Struct_1403b0350_vt layout");
 }
 
-namespace {
-// Struct_1403b0550_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403b0550_buf {
-    unsigned char _pad_0[0x1B];
-    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
-};
-static_assert(sizeof(Struct_1403b0550_buf) == 0x20, "Struct_1403b0550_buf layout");
-}
 extern "C" unsigned char sub_1401de960(char* a);
 extern "C" unsigned char sub_1401de9a0(char* a);
 extern "C" unsigned char TESAIForm_GetConfidence(char* a);  // 1401dead0
@@ -214,12 +207,12 @@ void TESActorBase::RemoveChange(uint32_t changeFlags /* src: GUESS (high) */) {
 // sub_1403b0550: dispatches four sub-object calls on a1, then conditionally calls via a1+0xd8 vtable into sub_140639b90 when bit 5 of a2+0x1b is set.
 void TESActorBase::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1403b0550);
-    Struct_1403b0550_buf* buf = (Struct_1403b0550_buf*)apSaveGameBuffer;
-    ((TESForm*)this)->TESForm::SaveGame((BGSSaveFormBuffer*)buf);
+    BGSSaveFormBuffer* buf = apSaveGameBuffer;
+    ((TESForm*)this)->TESForm::SaveGame(buf);
     TESActorBaseData_SaveGame((char*)&static_cast<TESActorBaseData&>(*this), (char*)buf);  // embedded actor base data
     TESSpellList_SaveGame((char*)&static_cast<TESSpellList&>(*this), (char*)buf);  // spell/effect list
     TESAIForm_SaveGame((char*)&static_cast<TESAIForm&>(*this), (char*)buf);  // AI form
-    if ((*(unsigned*)buf->headerChangeFlags >> 5) & 1) {  // save flag bit 5 gates the extra step
+    if ((*(unsigned*)&buf->headerChangeFlags >> 5) & 1) {  // save flag bit 5 gates the extra step
         // virtual slot 5 on the embedded TESFullName sub-object (no header for it)
         const char* text = (const char*)(void*)static_cast<TESFullName&>(*this).GetFullName();  // src: GUESS (medium)
         BGSSaveGameBuffer_SaveString((char*)buf, text, 0);

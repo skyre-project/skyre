@@ -86,7 +86,7 @@ unsigned int PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(cha
         probe.slotFlag = false;
     unsigned char hit = CombatNavmeshSearch_WalkStraightPathWithCost(&probeArgs, &outSlot, &probe, (char*)dst);  // src: GUESS (medium)
     if (hit) {
-        BSNavmeshTriangle* dstSlot = (BSNavmeshTriangle*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)dst->triangle)->triangles.data))[dst->triangleIndex];  // src: GUESS (low)
+        BSNavmeshTriangle* dstSlot = (BSNavmeshTriangle*)&((clib::BSNavmeshTriangle*)(dst->navmesh->triangles.data))[dst->triangleIndex];  // src: GUESS (low)
         if (dstSlot) {
             float dx = dst->pos.x - probe.x;
             float dy = dst->pos.y - probe.y;

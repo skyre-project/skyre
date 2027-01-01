@@ -6,6 +6,8 @@ struct TESObjectREFR;
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/IMovementParameters.h"
+#include "types/ControlMap.h"
+#include "types/DialoguePackage.h"
 #include "types/MemoryManager.h"
 #include "types/MovementParameters.h"
 #include "types/BSHandleRefObject.h"
@@ -174,24 +176,6 @@ static_assert(sizeof(Struct_1406eddf0_rc) == 0x10, "Struct_1406eddf0_rc layout")
 }
 
 namespace {
-// Struct_140711780_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140711780_cell {
-    unsigned char _pad_0[0x30];
-    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140711780_cell) == 0x38, "Struct_140711780_cell layout");
-}
-
-namespace {
-// Struct_1406e9d90_local_40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406e9d90_local_40 {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1406e9d90_local_40) == 0x1B, "Struct_1406e9d90_local_40 layout");
-}
-
-namespace {
 // Struct_1406e9d90_heldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e9d90_heldRef {
     unsigned char _pad_0[0x20];
@@ -236,30 +220,6 @@ static_assert(sizeof(Struct_1406f5b00_existingParams) == 0xC, "Struct_1406f5b00_
 }
 
 namespace {
-// Struct_140704750_mid: the part of an object this function uses; src: SHAPE (a view, used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_140704750_mid {
-    unsigned char _pad_0[0x210];
-    long long currentIdle;  // 210  // src: FO4_PDB (confidence: high) (MiddleHighProcessData::pCurrentIdle)
-    unsigned char _pad_218[0x80];
-    unsigned int packageIdleTimer;  // 298  // src: FO4_PDB (confidence: high) (MiddleHighProcessData::fPackageIdleTimer)
-    unsigned char _pad_29C[0x44];
-    unsigned int packageIdleNumber;  // 2E0
-    unsigned char _pad_2E4[0x4];
-};
-static_assert(sizeof(Struct_140704750_mid) == 0x2E8, "Struct_140704750_mid layout");
-}
-
-namespace {
-// Struct_14070abf0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14070abf0_p {
-    unsigned char _pad_0[0x20];
-    long long info;                    // 20  src: GUESS (low) (field of DialogueItem)
-    unsigned long long topic;           // 28  src: GUESS (low) (field of DialogueItem)
-};
-static_assert(sizeof(Struct_14070abf0_p) == 0x30, "Struct_14070abf0_p layout");
-}
-
-namespace {
 // Struct_140710480_pkgData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140710480_pkgData {
     unsigned char _pad_0[0x8];
@@ -280,20 +240,6 @@ static_assert(sizeof(Struct_140710480_tgtRef) == 0x2C, "Struct_140710480_tgtRef 
 }
 
 namespace {
-// Struct_140710480_hi: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140710480_hi {
-    unsigned char _pad_0[0x2A8];
-    float delayTimer;  // 2A8  src: GUESS (low)
-    unsigned char _pad_2AC[0x19C];
-    short shotsFired;                       // 448  src: GUESS (medium)
-    short shotsToFire;                       // 44A  src: GUESS (medium)
-    short volleyCount;                       // 44C  src: GUESS (medium)
-    unsigned char _pad_44E[0x2];
-};
-static_assert(sizeof(Struct_140710480_hi) == 0x450, "Struct_140710480_hi layout");
-}
-
-namespace {
 // Struct_140710480_pd: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140710480_pd {
     unsigned char _pad_0[0x1B];
@@ -307,16 +253,6 @@ struct Struct_140710480_pd {
     float maxDelay;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140710480_pd) == 0x2C, "Struct_140710480_pd layout");
-}
-
-namespace {
-// Struct_140710480_high: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140710480_high {
-    unsigned char _pad_0[0x44A];
-    short shotsToFire;                       // 44A  src: GUESS (medium)
-    short volleyCount;                       // 44C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140710480_high) == 0x44E, "Struct_140710480_high layout");
 }
 
 namespace {
@@ -339,39 +275,12 @@ static_assert(sizeof(Struct_140710480_w) == 0x19F, "Struct_140710480_w layout");
 }
 
 namespace {
-// Struct_140711780_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140711780_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
-};
-static_assert(sizeof(Struct_140711780_DAT_1431a5690) == 0x124, "Struct_140711780_DAT_1431a5690 layout");
-}
-
-namespace {
-// Struct_140711780_sa: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140711780_sa {
-    unsigned char _pad_0[0xE8];
-    unsigned int boolBits;  // E8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140711780_sa) == 0xEC, "Struct_140711780_sa layout");
-}
-
-namespace {
 // Struct_140711780_pkg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140711780_pkg {
     unsigned char _pad_0[0xE0];
     unsigned char crimeList[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140711780_pkg) == 0xE8, "Struct_140711780_pkg layout");
-}
-
-namespace {
-// Struct_140711cc0_high: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140711cc0_high {
-    unsigned char _pad_0[0x2CC];
-    unsigned int evaluateAcquireTimer;  // 2CC  // src: FO4_PDB (confidence: medium) (HighProcessData::fEvaluateAcquireTimer)
-};
-static_assert(sizeof(Struct_140711cc0_high) == 0x2D0, "Struct_140711cc0_high layout");
 }
 
 namespace {
@@ -384,75 +293,12 @@ static_assert(sizeof(Struct_1407121d0_acquireObject) == 0x10, "Struct_1407121d0_
 }
 
 namespace {
-// Struct_1407121d0_hi: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407121d0_hi {
-    unsigned char _pad_0[0x140];
-    unsigned int firstHeadTarget;                // 140  src: GUESS (low)
-    unsigned int secondHeadTarget;                // 144  src: GUESS (low)
-    unsigned char _pad_148[0x10];
-    unsigned char hasFirstHeadTarget;               // 158  src: GUESS (low)
-    unsigned char hasSecondHeadTarget;               // 159  src: GUESS (low)
-    unsigned char _pad_15A[0x2];
-};
-static_assert(sizeof(Struct_1407121d0_hi) == 0x15C, "Struct_1407121d0_hi layout");
-}
-
-namespace {
 // Struct_1407135d0_acquireObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407135d0_acquireObject {
     unsigned char _pad_0[0x20];
     int type;  // 20  // src: FO4_PDB (confidence: medium) (ObjectstoAcquire::eType)
 };
 static_assert(sizeof(Struct_1407135d0_acquireObject) == 0x24, "Struct_1407135d0_acquireObject layout");
-}
-
-namespace {
-// Struct_1407135d0_hi: the part of an object this function uses; src: SHAPE (a view, used as HighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1407135d0_hi {
-    unsigned char _pad_0[0x31C];
-    int idleTimer;  // 31C
-};
-static_assert(sizeof(Struct_1407135d0_hi) == 0x320, "Struct_1407135d0_hi layout");
-}
-
-namespace {
-// Struct_1407146e0_pkg2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407146e0_pkg2 {
-    unsigned char _pad_0[0xFC];
-    unsigned char sceneGenerated;  // FC  src: GUESS (low) (field of DialoguePackage)
-};
-static_assert(sizeof(Struct_1407146e0_pkg2) == 0xFD, "Struct_1407146e0_pkg2 layout");
-}
-
-namespace {
-// Struct_140717750_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140717750_actor {
-    unsigned char _pad_0[0xC0];
-    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140717750_actor) == 0xC8, "Struct_140717750_actor layout");
-}
-
-namespace {
-// Struct_140717750_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140717750_ref {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x25];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140717750_ref) == 0x48, "Struct_140717750_ref layout");
-}
-
-namespace {
-// Struct_140717750_f: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140717750_f {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0xD1];
-    unsigned int flags;  // EC  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140717750_f) == 0xF0, "Struct_140717750_f layout");
 }
 
 namespace {
@@ -468,24 +314,6 @@ static_assert(sizeof(Struct_1407182a0_item) == 0x48, "Struct_1407182a0_item layo
 }
 
 namespace {
-// Struct_1406ff550_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406ff550_entry {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of ActorKnowledge)
-};
-static_assert(sizeof(Struct_1406ff550_entry) == 0xC, "Struct_1406ff550_entry layout");
-}
-
-namespace {
-// Struct_140709000_packageSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140709000_packageSlot {
-    unsigned char _pad_0[0x24];
-    unsigned int packageFlags;  // 24  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140709000_packageSlot) == 0x28, "Struct_140709000_packageSlot layout");
-}
-
-namespace {
 // Struct_140710480_center: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140710480_center {
     unsigned char _pad_0[0x28];
@@ -496,15 +324,6 @@ struct Struct_140710480_center {
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140710480_center) == 0x58, "Struct_140710480_center layout");
-}
-
-namespace {
-// Struct_140710480_hi2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140710480_hi2 {
-    unsigned char _pad_0[0x44A];
-    short shotsToFire;  // 44A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140710480_hi2) == 0x44C, "Struct_140710480_hi2 layout");
 }
 
 namespace {
@@ -526,25 +345,6 @@ static_assert(sizeof(Struct_140710480_tgtSlot) == 0xC, "Struct_140710480_tgtSlot
 }
 
 namespace {
-// Struct_140711cc0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140711cc0_state {
-    unsigned char _pad_0[0x2CC];
-    float timer;  // 2CC  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140711cc0_state) == 0x2D0, "Struct_140711cc0_state layout");
-}
-
-namespace {
-// Struct_1407121d0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407121d0_base {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x1C];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int packageFlags;                 // 24  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407121d0_base) == 0x28, "Struct_1407121d0_base layout");
-}
-
-namespace {
 // Struct_1407135d0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407135d0_slot {
     unsigned char _pad_0[0x10];
@@ -553,14 +353,6 @@ struct Struct_1407135d0_slot {
 static_assert(sizeof(Struct_1407135d0_slot) == 0x14, "Struct_1407135d0_slot layout");
 }
 
-namespace {
-// Struct_140717750_subData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140717750_subData {
-    unsigned char _pad_0[0x24];
-    unsigned int flags;  // 24  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140717750_subData) == 0x28, "Struct_140717750_subData layout");
-}
 struct QueuedDialogueType;
 #include "global_names.h"  // global names
 #include "ni_point_copy.h"
@@ -601,24 +393,6 @@ struct Opaque_1407121d0_old;
 struct Opaque_1407121d0_owner;
 
 namespace {
-// Struct_1406eddf0_chr_unkF8: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1406eddf0_chr::unkF8; class not known)
-struct Struct_1406eddf0_chr_unkF8 {
-    unsigned char _pad_0[0x13A];
-    char unk13A;  // 13A
-};
-static_assert(sizeof(Struct_1406eddf0_chr_unkF8) == 0x13B, "Struct_1406eddf0_chr_unkF8 layout");
-}
-
-namespace {
-// Struct_1406eddf0_chr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406eddf0_chr {
-    unsigned char _pad_0[0xF8];
-    Struct_1406eddf0_chr_unkF8* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1406eddf0_chr) == 0x100, "Struct_1406eddf0_chr layout");
-}
-
-namespace {
 // Struct_1406eddf0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406eddf0_item {
     unsigned char _pad_0[0x4];
@@ -627,17 +401,6 @@ struct Struct_1406eddf0_item {
     unsigned int crimeOwnerHandle;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406eddf0_item) == 0x10, "Struct_1406eddf0_item layout");
-}
-
-namespace {
-// Struct_1406f4820_pendingList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f4820_pendingList {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f4820_pendingList) == 0x18, "Struct_1406f4820_pendingList layout");
 }
 
 namespace {
@@ -677,16 +440,6 @@ struct Struct_1407135d0_e {
     Struct_1407135d0_e_unk08* reference;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407135d0_e) == 0x10, "Struct_1407135d0_e layout");
-}
-
-namespace {
-// Struct_1407135d0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407135d0_target {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1407135d0_target) == 0x18, "Struct_1407135d0_target layout");
 }
 
 namespace {
@@ -1464,14 +1217,6 @@ struct RequestPtr {
     }
 };
 }
-namespace {
-// Struct_1407121d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407121d0_list {
-    void* headItem;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407121d0_list) == 0x10, "Struct_1407121d0_list layout");
-}
 extern "C" void* DAT_1431df268;
 extern "C" float DAT_141b5be44;
 extern "C" bool TESObjectREFR_HasObjectId(TESObjectREFR* actor, unsigned formId);  // 1402e8440
@@ -1772,7 +1517,7 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
     Struct_1406e9d90_heldRef* acquiredRef = (Struct_1406e9d90_heldRef*)playerRefAddr;  // src: GUESS (medium) (copy of resolved handle target)
     if (playerRefAddr != 0) {
         long long p = 0;
-        if (((Struct_1406e9d90_local_40*)playerRefAddr)->formType == '>')
+        if (((TESObjectREFR*)playerRefAddr)->formType == '>')
             p = playerRefAddr;
         if (p != 0) {
             _InterlockedExchangeAdd((long*)&((Struct_1406e9d90_p*)p)->refCount[0], 1);
@@ -1964,7 +1709,7 @@ void AIProcess::ProcessPursue_Low(Actor* ctx /* src: GUESS (low) */, unsigned up
 // object's +0x40 child via sub_1404a5ba0; finally drop the fetched ref.
 void AIProcess::ProcessFleeNonCombat_Low(Actor* arg /* src: GUESS (low) */) {
     SKD_FN(1406ed520);
-    TESPackage* activePlayer = AIProcess_GetRunOncePackage((AIProcess*)this);  // src: GUESS (medium)
+    TESPackage* activePlayer = AIProcess_GetRunOncePackage(this);  // src: GUESS (medium)
     if (activePlayer == 0) activePlayer = this->currentPackage.package;
     RefG20 cachedRef;  // src: GUESS (medium)
     cachedRef.p = 0;
@@ -2078,8 +1823,8 @@ void AIProcess::ProcessAlarm_Low(Actor* actorArg /* src: GUESS (medium) */) {
     RefPtr_1406eddf0 target;  // src: GUESS (high)
     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&target.p);
     if (target.p) {
-        Struct_1406eddf0_chr* chr = (Struct_1406eddf0_chr*)(((TESObjectREFR*)target.p)->formType == 0x3e ? target.p : 0);  // src: GUESS (medium)
-        if (chr && chr->currentProcess->unk13A != 0) {
+        Actor* chr = (Actor*)(((TESObjectREFR*)target.p)->formType == 0x3e ? target.p : 0);  // src: GUESS (medium)
+        if (chr && chr->currentProcess->endAlarmOnActor != 0) {
             actor->StopAlarmOnActor();
             return;
         }
@@ -2200,15 +1945,15 @@ void AIProcess::QueueDialogueToSay(Actor* actor /* src: GUESS (medium) */, int r
         bool resolveFlag = false;  // src: GUESS (low)
         request->resolved = target->GetMatchingInfo((uint8_t*)&resolveFlag, actor, (Actor*)g_pPlayer);
     }
-    Struct_1406f4820_pendingList* pendingList = (Struct_1406f4820_pendingList*)&this->high->queueofGreetings;  // src: GUESS (medium)
+    clib::BSTArray<void *>* pendingList = &this->high->queueofGreetings;  // src: GUESS (medium)
     unsigned slot;  // src: GUESS (medium)
     {
         Functor allocFunctor;  // src: GUESS (low)
         allocFunctor.vtbl = vtbl_1417e16e8;
         allocFunctor.arr = pendingList;
-        slot = BSTArrayBase_AddUninitialized(&pendingList->count, &allocFunctor, pendingList->capacity, 8);
+        slot = BSTArrayBase_AddUninitialized(&pendingList->size, &allocFunctor, pendingList->capacity, 8);
     }
-    if (slot != 0xffffffff) ((Request**)pendingList->entries)[slot] = request;
+    if (slot != 0xffffffff) ((Request**)pendingList->data)[slot] = request;
 }
 
 // sub_1406f4b40  name: AIProcess::ClearQueueofGreetings  // src: GUESS (confidence: medium) (frees each queued entry of high->queueofGreetings, then releases the array and zeroes its size)
@@ -2448,17 +2193,17 @@ void AIProcess::ClearDialogHeadTrackTarget(unsigned char flag /* src: GUESS (med
 //   insert at the found slot, store the addref'd object, release temp refs, restore tag.
 long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium) */, TESObjectREFR* knownRef /* src: GUESS (medium) */) {
     SKD_FN(1406ff550);
-    HighProcessData* highData = (HighProcessData*)(*(long long*)&this->high);  // src: GUESS (medium)
+    HighProcessData* highData = this->high;  // src: GUESS (medium)
     if (highData == nullptr) return 0;
     if (((long long)refAddr) == (long long)knownRef) return 0;
     int countBefore = highData->knowledgeArray.size;  // src: GUESS (medium)
-    Struct_1406ff550_entry* entry = (Struct_1406ff550_entry*)GetActorKnowledge_Util(highData, knownRef);  // src: GUESS (medium)
+    ActorKnowledge* entry = (ActorKnowledge*)GetActorKnowledge_Util(highData, knownRef);  // src: GUESS (medium)
     if (entry != 0) return (long long*)entry;
 
     long long highLock = (unsigned long long)&this->high->knowledgeLock._writerThread;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite((void*)highLock);
     if (this->high->knowledgeArray.size != countBefore &&
-        (entry = (Struct_1406ff550_entry*)GetActorKnowledge_Util((HighProcessData*)(*(long long*)&this->high), knownRef)) != 0)  // src: GUESS (low)
+        (entry = (ActorKnowledge*)GetActorKnowledge_Util(this->high, knownRef)) != 0)  // src: GUESS (low)
         goto done;
 
     {
@@ -2467,7 +2212,7 @@ long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium)
 
         ActorKnowledge* block = (ActorKnowledge*)MemoryManager_Allocate_0b9f0(0x48);  // src: GUESS (low)
         entry = 0;
-        if (block != nullptr) entry = (Struct_1406ff550_entry*)block->Construct_1407c3b20(refAddr, knownRef);  // src: GUESS (low)
+        if (block != nullptr) entry = (ActorKnowledge*)block->Construct_1407c3b20(refAddr, knownRef);  // src: GUESS (low)
         if (entry != 0) _InterlockedExchangeAdd((long*)&entry->_refCount, 1);
         unsigned refFormID = knownRef->formID;  // src: GUESS (high)
         if (entry != 0) _InterlockedExchangeAdd((long*)&entry->_refCount, 1);
@@ -2486,7 +2231,7 @@ long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium)
                 do {
                     if (insertIdx != 0xffffffff) goto do_insert;
                     unsigned mid = (unsigned)((binHi - binLo) >> 1) + (unsigned)binLo;  // src: GUESS (medium)
-                    unsigned k = *(unsigned*)&((Struct_1406ff550_entryArray_el*)(*entryArray))[(unsigned long long)mid].formID;
+                    unsigned k = *&((Struct_1406ff550_entryArray_el*)(*entryArray))[(unsigned long long)mid].formID;
                     unsigned nextIdx = mid;  // src: GUESS (low)
                     if (k < refFormID) {
                         binLo = (int)mid + 1;
@@ -2838,7 +2583,7 @@ void AIProcess::PickPackageIdles(Actor* actor /* src: GUESS (medium) */) {
     if (pkg && pkg->packData.packType == 0x1c)
         pkg = ExtraDataList_GetPackageExtra(&actor->extraList);
     TESObjectREFR* holder = 0;  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&holder);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &holder);
     if (pkg) {
         BGSIdleCollection* block = pkg->idleCollection;  // src: GUESS (medium)
         if (block && (*(int*)&actor->boolBits >= 0)) {
@@ -2860,49 +2605,49 @@ void AIProcess::PickPackageIdles(Actor* actor /* src: GUESS (medium) */) {
             if (count) {
                 if (selMode == 0) {
                     *(long long*)&this->middleHigh->currentIdle = prevTarget;
-                    Struct_140704750_mid* mid = (Struct_140704750_mid*)this->middleHigh;  // src: GUESS (medium)
+                    MiddleHighProcessData* mid = this->middleHigh;  // src: GUESS (medium)
                     if (prevTarget) {
-                        while (prevTarget == mid->currentIdle) {
+                        while (prevTarget == (long long)mid->currentIdle) {
                             if (count <= 1) break;
                             unsigned pick = (unsigned)rand() % count;  // src: GUESS (medium)
                             *(char**)&this->middleHigh->currentIdle = cands.blk[pick];
                             this->middleHigh->packageIdleNumber = pick;
-                            mid = (Struct_140704750_mid*)this->middleHigh;
+                            mid = this->middleHigh;
                         }
                     } else {
                         unsigned pick = (unsigned)rand() % count;  // src: GUESS (medium)
                         *(char**)&this->middleHigh->currentIdle = cands.blk[pick];
                         this->middleHigh->packageIdleNumber = pick;
-                        mid = (Struct_140704750_mid*)this->middleHigh;
+                        mid = this->middleHigh;
                     }
-                    if ((long long)pkg->onBegin.idle == mid->currentIdle) {
+                    if ((long long)pkg->onBegin.idle == (long long)mid->currentIdle) {
                         mid->currentIdle = 0;
-                        mid = (Struct_140704750_mid*)this->middleHigh;
+                        mid = this->middleHigh;
                     }
                     if (mid->currentIdle) {
-                        mid->packageIdleTimer = 0x3f4ccccd;
+                        mid->sitWaitTimer = 0.8f;
                         if (block->idleFlags & 4) AIProcess_SetPackageIdleDone(this, 1);
                     }
                 } else if (selMode == 1) {
-                    Struct_140704750_mid* mid = (Struct_140704750_mid*)this->middleHigh;  // src: GUESS (medium)
+                    MiddleHighProcessData* mid = this->middleHigh;  // src: GUESS (medium)
                     int curIdx = mid->packageIdleNumber;  // src: GUESS (medium)
                     int nextIdx;  // src: GUESS (medium)
                     if (curIdx == -1 || (nextIdx = curIdx + 1) >= (int)count)
                         mid->packageIdleNumber = 0;
                     else
                         mid->packageIdleNumber = nextIdx;
-                    mid = (Struct_140704750_mid*)this->middleHigh;
+                    mid = this->middleHigh;
                     *(char**)&mid->currentIdle = cands.blk[mid->packageIdleNumber];
-                    mid = (Struct_140704750_mid*)this->middleHigh;
-                    if ((long long)pkg->onBegin.idle == mid->currentIdle) {
+                    mid = this->middleHigh;
+                    if ((long long)pkg->onBegin.idle == (long long)mid->currentIdle) {
                         mid->currentIdle = 0;
-                        mid = (Struct_140704750_mid*)this->middleHigh;
+                        mid = this->middleHigh;
                     }
                     if ((int)(mid->packageIdleNumber + 1) >= (int)count && (block->idleFlags & 4)) {
                         AIProcess_SetPackageIdleDone(this, 1);
-                        mid = (Struct_140704750_mid*)this->middleHigh;
+                        mid = this->middleHigh;
                     }
-                    mid->packageIdleTimer = 0xbf800000;
+                    mid->sitWaitTimer = -1.0f;
                 }
                 TESForm* target = (TESForm*)this->middleHigh->currentIdle;
                 if (target) this->SetupSpecialIdle(actor, 0x40, target, 1, 0, 0);
@@ -2977,17 +2722,17 @@ char AIProcess::ProcessFollowOneHour_High(TESObjectREFR* target /* src: GUESS (m
             this->AddToProcedureIndexRunning((Actor*)target, 1);
         if (((bool (*)(char* a))TESPackage_GetIsCreated)((char*)package)) {
             AIProcess_ClearCurrentPackage((char*)this, (char*)target);
-            AIProcess_CheckforNewPackage((AIProcess*)this, (Actor*)target, 0);
+            AIProcess_CheckforNewPackage(this, (Actor*)target, 0);
             return 0;
         }
     }
 
     Actor* candidateRef = (Actor*)((targetRef->formType == 0x3E) ? targetRef : nullptr);  // src: GUESS (low)
     if (((bool (*)(char* a))TESPackage_GetIsCreated)((char*)package)) {
-        Struct_140709000_packageSlot* packageSlot = (Struct_140709000_packageSlot*)((this->currentPackage.package != nullptr) ? ((char*)&this->currentPackage) : nullptr);  // src: GUESS (low)
+        clib::ActorPackage* packageSlot = (clib::ActorPackage*)((this->currentPackage.package != nullptr) ? ((char*)&this->currentPackage) : nullptr);  // src: GUESS (low)
         if (packageSlot) {
             TESObjectCELL* parentCell = target->parentCell;
-            if ((packageSlot->packageFlags & 0x201) == 0x201 && parentCell && parentCell->IsActorCellOwner(target) && candidateRef &&
+            if ((packageSlot->modifiedPackageFlag & 0x201) == 0x201 && parentCell && parentCell->IsActorCellOwner(target) && candidateRef &&
                 Actor_RequestLOS((char*)target, candidateRef, 3)) {
                 return 0;
             }
@@ -3050,11 +2795,11 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
                     BSFaceGenAnimationData* faceAnim = this->middleHigh->faceAnimationData;
                     PlaySoundFile(this->high, (char*)responseItem, ref, faceAnim);
                 } else if (TestBit32(ref->boolBits, 7)) {
-                    TESTopicInfo* topicInfoPtr = (TESTopicInfo*)((Struct_14070abf0_p*)smartPtr.p)->info;
+                    TESTopicInfo* topicInfoPtr = (TESTopicInfo*)((DialogueItem*)smartPtr.p)->info;
                     if (TestBit16(topicInfoPtr->data.flags, 13)) {
                         payloadKey = BSTHashMap_Find_f2930(topicInfoPtr);
                     }
-                    Actor_SetEditorLocCoord((char*)this, ((Struct_14070abf0_p*)smartPtr.p)->topic);  // src: GUESS (low)
+                    Actor_SetEditorLocCoord((char*)this, (unsigned long long)((DialogueItem*)smartPtr.p)->topic);  // src: GUESS (low)
                     this->high->StartSpeech(responseItem, ref, target, payloadKey, flag);
                 }
 
@@ -3140,7 +2885,7 @@ void AIProcess::ProcessFleeNonCombat_High(Actor* actor) {
         } else if ((*(unsigned char*)((long long)pkg + 0x20) & 6) != 0) {
             AIProcess_SetCurrentActionComplete(this, true);
             this->AddToProcedureIndexRunning(actor, 1);
-            AIProcess_CheckforNewPackage((AIProcess*)this, actor, 0);
+            AIProcess_CheckforNewPackage(this, actor, 0);
         }
     }
 }
@@ -3336,33 +3081,33 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
     {
         char* hi = (char*)self_->high;  // src: GUESS (medium) (high-process data)
         Struct_140710480_pd* pd = (Struct_140710480_pd*)pkgData;  // src: GUESS (medium) (package data)
-        if (!(((Struct_140710480_hi*)hi)->shotsToFire > 0) && weapon) {
-            ((Struct_140710480_hi*)hi)->shotsToFire = 1;
+        if (!(((HighProcessData*)hi)->shotsToFire > 0) && weapon) {
+            ((HighProcessData*)hi)->shotsToFire = 1;
             if (pd && pd->isRandomBurst) {
                 unsigned hiCnt = pd->hiCount;  // src: GUESS (medium) (volley max)
                 unsigned loCnt = pd->loCount;  // src: GUESS (medium) (volley min)
                 int n = BSRandom_UnsignedInt(GetSharedRandomGenerator(), hiCnt - loCnt) + loCnt;  // src: GUESS (low) (rolled volley size)
-                Struct_140710480_hi2* highState = (Struct_140710480_hi2*)self_->high;  // src: GUESS (low) (high-process data)
+                HighProcessData* highState = self_->high;  // src: GUESS (low) (high-process data)
                 if (!(n > 0))
                     n = highState->shotsToFire;
                 highState->shotsToFire = n;
             }
         }
         hi = (char*)self_->high;
-        short shots = ((Struct_140710480_hi*)hi)->shotsToFire;  // src: GUESS (medium) (shots left in volley)
-        if (shots > 0 && ((Struct_140710480_hi*)hi)->shotsFired >= shots) {
-            ++((Struct_140710480_hi*)hi)->volleyCount;
-            ((Struct_140710480_high*)self_->high)->shotsToFire = -1;
-            *(short*)&self_->high->procedureUseCount = 0;
+        short shots = ((HighProcessData*)hi)->shotsToFire;  // src: GUESS (medium) (shots left in volley)
+        if (shots > 0 && ((HighProcessData*)hi)->procedureUseCount >= shots) {
+            ++((HighProcessData*)hi)->volleyCount;
+            self_->high->shotsToFire = -1;
+            *&self_->high->procedureUseCount = 0;
             unsigned char wt;  // src: GUESS (low) (weapon type)
             if (weapon && (wt = ((Struct_140710480_weapon*)weapon)->weaponType, (unsigned char)(wt - 7) <= 2) &&
                 ((unsigned char)(wt - 7) & 0xFD) != 0 && !pd->isRepeating &&
-                ((Struct_140710480_high*)self_->high)->volleyCount >= (int)pd->volleyLimit) {
+                self_->high->volleyCount >= (int)pd->volleyLimit) {
                 ((void (*)(char*, bool))vt((char*)actor)[0x530 / 8])((char*)actor, false);
                 ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, (long long)actor, (long long)weapon, 0, 1, 0, 1, 0, 1, 0, 0);
                 *(int*)&self_->high->actionDelayTimer = 0;
             } else if (pd->isRandomBurst) {
-                *(float*)&self_->high->actionDelayTimer =
+                *&self_->high->actionDelayTimer =
                     BSRandom_Float(pd->minDelay, pd->maxDelay);
             }
         }
@@ -3429,10 +3174,10 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
     // ---- aim / line of fire ----
     {
         char* hi = (char*)self_->high;  // src: GUESS (medium) (high-process data)
-        ok = 0.0f >= ((Struct_140710480_hi*)hi)->delayTimer;
+        ok = 0.0f >= ((HighProcessData*)hi)->actionDelayTimer;
         if (ok) {
             Struct_140710480_pd* pd = (Struct_140710480_pd*)pkgData;  // src: GUESS (medium) (package data)
-            if (!pd->isRepeating && ((Struct_140710480_hi*)hi)->volleyCount >= (int)pd->volleyLimit) {
+            if (!pd->isRepeating && ((HighProcessData*)hi)->volleyCount >= (int)pd->volleyLimit) {
                 ::AIProcess_CleanUpAfterProcessUseWeapon((char*)this, (char*)actor);
                 this->AddToProcedureIndexRunning(actor, 2);
                 ret = true;
@@ -3496,7 +3241,7 @@ check_alive:
             this->AimAtTarget(actor, (TESObjectREFR*)tgtRef, 0, SettingF(Setting_fAIUseWeaponToleranceDegrees) * kFloat_0p01745329);
         if (!PackageCheck((char*)pkg, (char*)actor) && Actor_GetAttackState((char*)actor) == 0xFFFFFFFF)
             this->AddToProcedureIndexRunning(actor, -1);
-        *(float*)&self_->high->actionDelayTimer = *(float*)&self_->high->actionDelayTimer - appTimer_2;
+        *&self_->high->actionDelayTimer = self_->high->actionDelayTimer - appTimer_2;
         goto notify;
     }
 
@@ -3628,7 +3373,7 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
             }
         }
     }
-    if ((char*)target == g_pPlayer && ((((Struct_140711780_DAT_1431a5690*)ControlMap_pInstance)->enabledControls >> 6) & 1) == 0)
+    if ((char*)target == g_pPlayer && ((ControlMap_pInstance->enabledControls >> 6) & 1) == 0)
         ((void (*)(Actor* actor, float f))Actor_StopMoving)(actor, 1.0f);
 
     bool started = false;  // r13b  // src: GUESS (medium)
@@ -3641,7 +3386,7 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
     TESObjectREFR* speaker = nullptr;  // rbp-0x39  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&speakerHandle, (char**)&speaker);
     if (speaker) {
-        Struct_140711780_sa* sa = (Struct_140711780_sa*)(speaker->formType == 0x3E ? (char*)speaker : nullptr);  // src: GUESS (medium)
+        Actor* sa = (Actor*)(speaker->formType == 0x3E ? (char*)speaker : nullptr);  // src: GUESS (medium)
         if ((*(unsigned char*)&MenuTopicManager_pInstance->menuOpen) && sa && ((sa->boolBits >> 0x1E) & 1)) {
             if (char* hi = (char*)this->high)  // src: GUESS (medium)
                 HighProcessData_SetHeadtrackTarget(hi, 0, g_pPlayer);
@@ -3680,11 +3425,11 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
                     if (kind == 1) {
                         playerNear = true;
                     } else {
-                        Struct_140711780_cell* cell = (Struct_140711780_cell*)*(char**)&actor->data.objectReference;  // src: GUESS (medium)
+                        TESFaction* cell = (TESFaction*)*(char**)&actor->data.objectReference;  // src: GUESS (medium)
                         if ((char*)cell == (char*)loc) {
                             playerNear = true;
                         } else if (locForm) {
-                            const char r = TESActorBaseData_GetFactionRank((char*)&cell->actorBaseData, locForm, ((char*)actor) == g_pPlayer);  // src: GUESS (low)
+                            const char r = TESActorBaseData_GetFactionRank((char*)&static_cast<TESReactionForm&>(*cell), locForm, ((char*)actor) == g_pPlayer);  // src: GUESS (low)
                             if ((float)(int)r > -1.0f)
                                 playerNear = true;
                         }
@@ -3784,14 +3529,14 @@ void AIProcess::ProcessAmbushWait_High(Actor* actor /* src: GUESS (high) */) {
     if (pkg->packTarg) {
         unsigned int flags;
         if (!target || ((flags = target->formFlags), ((flags >> 11) & 1) != 0)) {
-            Struct_140711cc0_state* state = (Struct_140711cc0_state*)this->high;
-            float timer = state->timer;
+            HighProcessData* state = this->high;
+            float timer = state->evaluateAcquireTimer;
             if (timer > 0.0f) {
-                state->timer = timer - appTimer_2;
+                state->evaluateAcquireTimer = timer - appTimer_2;
             } else {
                 this->SetTargetForPackage(actor);
                 if (!target) {
-                    ((Struct_140711cc0_high*)this->high)->evaluateAcquireTimer = 0x41200000;
+                    this->high->evaluateAcquireTimer = 10.0f;
                 }
             }
         } else {
@@ -3925,7 +3670,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
         if (target && target->formType == 0x3E)
             tgt = (Actor*)target;
         if (tgt && tgt != actor) {
-            TESPackage* tp = (TESPackage*)(*(char**)&tgt->currentProcess->currentPackage.package);
+            TESPackage* tp = tgt->currentProcess->currentPackage.package;
             if ((char*)tgt != g_pPlayer &&
                 (!tp || (tp->packData.packType != 1 && !((bool (*)(char* pkg))TESPackage_GetIsCreated)((char*)tp)))) {
                 this->SetProcedureIndexRunning(0);
@@ -3933,17 +3678,17 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                     FreeItemEntry((char**)entry);
                 goto done;
             }
-            Struct_1407121d0_hi* hi = (Struct_1407121d0_hi*)this->high;
+            HighProcessData* hi = this->high;
             if (hi) {
-                hi->firstHeadTarget = BSUntypedPointerHandle_16_10_hNull;
-                hi->hasFirstHeadTarget = 0;
+                hi->headTrackTarget[0] = BSUntypedPointerHandle_16_10_hNull;
+                hi->headTracked[0] = 0;
                 HighProcessData_RefreshHeadTrackTarget((char*)hi);
-                hi = (Struct_1407121d0_hi*)this->high;
+                hi = this->high;
                 if (hi) {
                     Opaque_1407121d0_old* old = nullptr;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&hi->secondHeadTarget, (TESObjectREFR**)&old);
-                    hi->secondHeadTarget = BSUntypedPointerHandle_16_10_hNull;
-                    hi->hasSecondHeadTarget = 0;
+                    BSPointerHandleManagerInterface_GetSmartPointer(&hi->headTrackTarget[1], (TESObjectREFR**)&old);
+                    hi->headTrackTarget[1] = BSUntypedPointerHandle_16_10_hNull;
+                    hi->headTracked[1] = 0;
                     HighProcessData_RefreshHeadTrackTarget((char*)hi);
                     if (old)
                         ReleaseRef_1407121d0((char*)old);
@@ -4008,7 +3753,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                     if (((bool (*)(char* pkg))TESPackage_GetIsCreated)((char*)tgt->currentProcess->GetPackageThatIsRunning())) {
                         AIProcess_ClearCurrentPackage((char*)tgt->currentProcess, (char*)tgt);
                         AIProcess_SetCurrentActionComplete(this, true);
-                        AIProcess_CheckforNewPackage((AIProcess*)this, actor, 0);
+                        AIProcess_CheckforNewPackage(this, actor, 0);
                         this->AddToProcedureIndexRunning(actor, 1);
                         goto done;
                     }
@@ -4075,11 +3820,11 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                 if (((int (*)(PackageTargetCriteria* p))PackageTarget_GetTargObjectType)(pkgLoc) == 0xB ||
                     (((int (*)(PackageTargetCriteria* p))PackageTarget_GetTargObjectType)(pkgLoc) >= 0x10 && ((int (*)(PackageTargetCriteria* p))PackageTarget_GetTargObjectType)(pkgLoc) <= 0x14)) {
                     for (;;) {
-                        Struct_1407121d0_list* list = (Struct_1407121d0_list*)&this->objects;
-                        if (!list->next && !list->headItem)
+                        clib::BSSimpleList<ObjectstoAcquire *>* list = &this->objects;
+                        if (!list->next && !list->item)
                             break;
                         void** cur = (void**)&this->acquireObject;
-                        *cur = list->headItem;
+                        *cur = list->item;
                         HighProcessData_RemoveNodeByKey(list, (s64*)cur, nullptr, nullptr);
                         unsigned h = *(unsigned int*)*cur;
                         this->SetTarget(actor, &h);
@@ -4098,9 +3843,9 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                         }
                         FreeItemEntry((char**)e);
                     }
-                    Struct_1407121d0_base* base = (Struct_1407121d0_base*)(this->currentPackage.package ? (char*)&this->currentPackage : nullptr);
+                    clib::ActorPackage* base = (clib::ActorPackage*)(this->currentPackage.package ? (char*)&this->currentPackage : nullptr);
                     bool notFlag = true;
-                    if (base && ((base->packageFlags >> 0x15) & 1))
+                    if (base && ((base->modifiedPackageFlag >> 0x15) & 1))
                         notFlag = false;
                     TESNPC_InitDefaultWorn(actor->data.objectReference, actor, true, notFlag, false, true);
                 }
@@ -4204,8 +3949,8 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
     Struct_140464650* found = (Struct_140464650*)Actor_GetBestFood(actor);
     if (found)
         this->itemBeingUsed = found->item;
-    Struct_1407135d0_target* target = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&target);
+    TESObjectREFR* target = nullptr;
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &target);
 
     if (!found && !this->itemBeingUsed) {
         if (target && !((target->formFlags >> 5) & 1) && !((target->formFlags >> 0xB) & 1)) {
@@ -4252,7 +3997,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                         goto done;
                     }
                 }
-                ((Struct_140711cc0_high*)this->high)->evaluateAcquireTimer = 0x41A00000;  // 20.0f
+                this->high->evaluateAcquireTimer = 20.0f;  // 20.0f
                 this->AddToProcedureIndexRunning(actor, 1);
             }
         } else {
@@ -4261,7 +4006,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
             slot->useState = 1;
             HighProcessData_RemoveNodeByKey(&this->objects, (s64*)&this->acquireObject, nullptr, nullptr);
             TESObjectREFR* ref = nullptr;
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)this->acquireObject, (TESObjectREFR**)&ref);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)this->acquireObject, &ref);
             if (ref && ((Struct_1407135d0_acquireObject*)this->acquireObject)->type == 3) {
                 char* asRef = (ref->formType == 0x3E) ? (char*)ref : nullptr;
                 if (asRef) {
@@ -4405,9 +4150,9 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                     }
                     AIProcess_SetCurrentActionComplete(this, true);
                     ClearCandidates((char*)this);
-                    Struct_1407135d0_hi* hi = (Struct_1407135d0_hi*)this->high;
+                    HighProcessData* hi = this->high;
                     if (hi)
-                        hi->idleTimer = 0;
+                        hi->idleTimer = 0.0f;
                 }
             }
             if (!Actor_DidPathingFail((Character*)actor))
@@ -4417,9 +4162,9 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
             SitSleepIdleHandlerHelper_SetActorSitSleepState(this, actor, 0, &inv, -1);
         }
         {
-            Struct_1407135d0_hi* hi = (Struct_1407135d0_hi*)this->high;
+            HighProcessData* hi = this->high;
             if (hi)
-                hi->idleTimer = 0;
+                hi->idleTimer = 0.0f;
         }
     flags:
         if (((unsigned (*)(void* flags))ActorState_DoGetMoveMode)(&static_cast<ActorState&>(*actor)) & 0x200) {
@@ -4480,7 +4225,7 @@ bool AIProcess::ProcessDialogueActivate_High(char* actor) {
         return false;
     }
 
-    if (!((Struct_1407146e0_pkg2*)pkg2)->sceneGenerated)
+    if (!((DialoguePackage*)pkg2)->sceneGenerated)
         DialoguePackage_SetSceneGenerated(pkg2, 1);
 
     unsigned speakerHandle;
@@ -4614,8 +4359,8 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
                 this->AddToProcedureIndexRunning((Actor*)actor, 1);
                 if (((int (*)(char* loc))PackageTarget_GetTargObjectType)((char*)loc) == 0x10 || ((int (*)(char* loc))PackageTarget_GetTargObjectType)((char*)loc) == 0x11) {
                     bool walk = true;
-                    Struct_140717750_subData* subData = (Struct_140717750_subData*)(this->currentPackage.package ? (char*)&this->currentPackage : nullptr);  // src: GUESS (low) (sub-record of the actor's process data)
-                    if (subData && ((subData->flags >> 0x15) & 1)) walk = false;
+                    clib::ActorPackage* subData = (clib::ActorPackage*)(this->currentPackage.package ? (char*)&this->currentPackage : nullptr);  // src: GUESS (low) (sub-record of the actor's process data)
+                    if (subData && ((subData->modifiedPackageFlag >> 0x15) & 1)) walk = false;
                     ((void (*)(char* base, char* actor, bool a3, bool a4, bool a5, bool a6))TESNPC_InitDefaultWorn)((char*)actor->data.objectReference, (char*)actor, true, walk, false, true);
                 }
             }
@@ -4625,7 +4370,7 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
     }
     if (AIProcess_CheckIfHasObject_High(this, (Actor*)actor, n)) {
         int state;
-        if (AIProcess_GetRunOncePackage((AIProcess*)this)) {
+        if (AIProcess_GetRunOncePackage(this)) {
             state = 1;
         } else if (!((bool (*)(char*, char*, long long, float, bool))(*(const TESPackage_vtbl**)pkg)->IsActorAtLocation)((char*)pkg, (char*)actor, 0, -1.0f, false) &&
                    pkg->packData.packType == 3) {
@@ -4637,9 +4382,9 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
             state = 1;
         }
         if (state) this->AddToProcedureIndexRunning((Actor*)actor, state);
-        if (((unsigned short (*)(char* flags))ActorState_DoGetMoveMode)((char*)((Struct_140717750_actor*)actor)->actorState) == 0x200) {
+        if (((unsigned short (*)(char* flags))ActorState_DoGetMoveMode)((char*)&static_cast<ActorState&>(*((Actor*)actor))) == 0x200) {
             Actor_ResetAIProcessFlags((char*)actor);
-            ((void (*)(char* flags, int bits))ActorState_DoClearMoveModeBits)((char*)((Struct_140717750_actor*)actor)->actorState, 0x200);
+            ((void (*)(char* flags, int bits))ActorState_DoClearMoveModeBits)((char*)&static_cast<ActorState&>(*((Actor*)actor)), 0x200);
         }
         RefRelease_140717750(ref);
         return;
@@ -4654,7 +4399,7 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
             RefRelease_140717750(ref);
             return;
         }
-        int kind = ref ? TESPackage_GetObjectTypeFromForm(((Struct_140717750_ref*)ref)->baseObject) : ((int (*)(char* loc))PackageTarget_GetTargObjectType)((char*)pkg->packTarg);
+        int kind = ref ? TESPackage_GetObjectTypeFromForm((char *)((TESObjectREFR*)ref)->data.objectReference) : ((int (*)(char* loc))PackageTarget_GetTargObjectType)((char*)pkg->packTarg);
         switch (kind) {
         case 1:
         case 4:
@@ -4671,8 +4416,8 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
             RefRelease_140717750(ref);
             return;
         case 7: {
-            Struct_140717750_f* f = (Struct_140717750_f*)((Struct_140717750_ref*)ref)->baseObject;
-            if (f->formType == 0x1f && f && !((f->flags >> 1) & 1))
+            TESObjectLIGH* f = (TESObjectLIGH*)((TESObjectREFR*)ref)->data.objectReference;
+            if (f->formType == 0x1f && f && !((f->data_E0.flags >> 1) & 1))
                 this->AddToProcedureIndexRunning((Actor*)actor, 1);
             this->middleHigh->useItem = kind;
             RefRelease_140717750(ref);
@@ -4689,7 +4434,7 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
         RefRelease_140717750(ref);
         return;
     }
-    char* refActor = ((Struct_140717750_ref*)ref)->formType == 0x3e ? ref : nullptr;
+    char* refActor = ((TESObjectREFR*)ref)->formType == 0x3e ? ref : nullptr;
     if (refActor) {
         Struct_1407135d0_acquireObject* lh = (Struct_1407135d0_acquireObject*)this->acquireObject;
         if (!lh) {
@@ -4702,7 +4447,7 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
             WaitAndMove((char*)this, (char*)actor);
         } else if (t == 6) {
             TESObjectREFR* tgt = nullptr;
-            BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&tgt);
+            BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &tgt);
             if (tgt) {
                 if (((IsDeadFn)(*(void***)tgt)[0x4c8 / 8])((char*)tgt, false)) {
                     this->ProcessActivate_High((Actor*)actor, false);
@@ -4723,7 +4468,7 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
     char* lh = (char*)this->acquireObject;
     if (lh) {
         TESObjectREFR* obj = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)lh, (TESObjectREFR**)&obj);
+        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)lh, &obj);
         HighProcessData* q = this->high;
         if (q) q->SetHeadTrackTarget(1, obj);
         if (((Struct_1407135d0_acquireObject*)this->acquireObject)->type == 4) {
@@ -4839,7 +4584,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
     }
     actor->dialogueItemTarget = hVal;
 
-    AIProcess_ProcessGreet_f45c0((AIProcess*)(*(long long*)&actor->currentProcess), actor, 3, 0x26, ((long long)g_pPlayer), nullptr, 0, 0, 1, 0);
+    AIProcess_ProcessGreet_f45c0(actor->currentProcess, actor, 3, 0x26, ((long long)g_pPlayer), nullptr, 0, 0, 1, 0);
     self_->high->stop = 1;
     TESObjectREFR* pPlayer2 = (TESObjectREFR*)(*(long long*)&g_pPlayer);
     AIProcess_FindSpecialIdletoPlay(self_, actor, 0x37, pPlayer2->data.objectReference, pPlayer2);

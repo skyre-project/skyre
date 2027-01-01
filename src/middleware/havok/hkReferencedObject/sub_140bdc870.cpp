@@ -6,6 +6,6 @@ extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
 
 extern "C" void sub_140bdc870(BSAnimGraphVisit__BShkbVisitor* self, hkReferencedObject* obj) {
     if (self->character) hkReferencedObject_RemoveReference(self->character);
-    self->character = obj;
+    self->character = (hkbCharacter*)obj;
     obj->AddReference();
 }

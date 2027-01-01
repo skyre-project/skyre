@@ -1,6 +1,7 @@
 // UI_Button3: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI_Button3.h
 #include "types/Struct_1415f13a0.h"
+#include "types/UI_element.h"
 #include "types/UI_Text3.h"
 #include "types/UI_Button3.h"
 #include <stdint.h>
@@ -19,28 +20,6 @@ struct Struct_1415f16e0_image3 {
 static_assert(sizeof(Struct_1415f16e0_image3) == 0xAC, "Struct_1415f16e0_image3 layout");
 }
 
-namespace {
-// Struct_1415f15c0_extentObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415f15c0_extentObj {
-    unsigned char _pad_0[0x10];
-    float top;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    float bottom;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1415f15c0_extentObj) == 0x20, "Struct_1415f15c0_extentObj layout");
-}
-
-namespace {
-// Struct_1415f16a0_range: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415f16a0_range {
-    unsigned char _pad_0[0xC];
-    float left;  // 0C  src: GUESS (low)
-    unsigned char _pad_10[0x4];
-    float right;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415f16a0_range) == 0x18, "Struct_1415f16a0_range layout");
-}
 extern "C" void UI_Button3_SetHighlighted(char* self, char flag);  // 1415f2070
 extern "C" char DAT_141b599b8[];
 extern "C" void* DAT_14369ade0;
@@ -139,7 +118,7 @@ float UI_Button3::GetLayoutHeight() {
         }
         height = height + *(float*)&this->unk58;
     }
-    Struct_1415f15c0_extentObj* extentObj = (Struct_1415f15c0_extentObj*)this->image3;  // src: GUESS (medium) optional trailing object
+    UI_element* extentObj = (UI_element*)this->image3;  // src: GUESS (medium) optional trailing object
     if (extentObj)
         return height + (extentObj->bottom - extentObj->top);
     return height;  // src: GUESS (low)
@@ -153,7 +132,7 @@ float UI_Button3::sub_1415f16a0() {
     UI_Text3* target = (UI_Text3*)*(void**)(&this->label);  // src: GUESS (medium) object whose virtual +0x58 is called
     if (target)
         target->vfB();
-    Struct_1415f16a0_range* range = (Struct_1415f16a0_range*)*(char**)(&this->image3);  // src: GUESS (low) sub-object holding two floats
+    UI_element* range = (UI_element*)*(char**)(&this->image3);  // src: GUESS (low) sub-object holding two floats
     if (range)
         return (range->right - range->left) + 0.0f;
     return fallback;  // src: GUESS (low)

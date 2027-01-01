@@ -351,14 +351,6 @@ struct Struct_140f22000_cur {
 static_assert(sizeof(Struct_140f22000_cur) == 0x10, "Struct_140f22000_cur layout");
 }
 struct NiAVObject;
-namespace {
-// Struct_140f22630_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f22630_unk40 {
-    unsigned char _pad_0[0x30];
-    unsigned int propagationMode;  // 30  src: GUESS (low) (field of NiCollisionData)
-};
-static_assert(sizeof(Struct_140f22630_unk40) == 0x34, "Struct_140f22630_unk40 layout");
-}
 extern "C" char NiCollisionUtils_BoundingVolumeTestIntersect(float fTime /* src: GUESS (high) */, NiAVObject* refA /* src: GUESS (low) */, NiAVObject* refB /* src: GUESS (low) */);  // 140f247c0
 extern "C" unsigned int NiCollisionData_TestCollisionProcessing(NiCollisionData* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */, void* c /* src: GUESS (low) */);  // 140f23d90
 struct NiCollisionRecord;
@@ -378,14 +370,6 @@ extern "C" char NiCollisionUtils_TriToBndVolTestIntersect(float, NiCollisionReco
 struct NiCollisionTarget;
 extern "C" void NiCollisionData_CreateWorldVertices(void*);  // 140f23900
 extern "C" long long sub_140f24aa0(float, void*, NiCollisionTarget*, void*);
-namespace {
-// Struct_140f229a0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f229a0_unk40 {
-    unsigned char _pad_0[0x30];
-    unsigned int propagationMode;  // 30  src: GUESS (low) (field of NiCollisionData)
-};
-static_assert(sizeof(Struct_140f229a0_unk40) == 0x34, "Struct_140f229a0_unk40 layout");
-}
 struct NiCollisionContactRecord;
 namespace {
 // Struct_140f22a20_a5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1008,8 +992,8 @@ long long NiCollisionTraversals::Test_NIBOUNDvsNIBOUND(float fTime /* src: GUESS
     *outFlag = 1;
     unsigned int collideResult = NiCollisionData_TestCollisionProcessing(  // src: GUESS (medium)
         (NiCollisionData*)refA->unk40,
-        (char*)(uintptr_t)((Struct_140f22630_unk40*)refA->unk40)->propagationMode,
-        (char*)(uintptr_t)((Struct_140f22630_unk40*)refB->unk40)->propagationMode);
+        (char*)(uintptr_t)(*(unsigned int*)&((NiCollisionData*)refA->unk40)->propagationMode),
+        (char*)(uintptr_t)(*(unsigned int*)&((NiCollisionData*)refB->unk40)->propagationMode));
     if (collideResult != 1)
         return 0;
     return collideResult;  // src: GUESS (low)
@@ -1071,8 +1055,8 @@ long long NiCollisionTraversals::Test_ABVvsABV(float fTime /* src: GUESS (high) 
         return 0;
     *hitFlag = 1;
     unsigned int cmpResult = ((unsigned int (*)(NiCollisionData* a, void* b, void* c))NiCollisionData_TestCollisionProcessing)((NiCollisionData*)objA->unk40,  // src: GUESS (low)
-                                                                                                                               (char*)(uintptr_t)((Struct_140f229a0_unk40*)objA->unk40)->propagationMode,
-                                                                                                                               (char*)(uintptr_t)((Struct_140f229a0_unk40*)objB->unk40)->propagationMode);  // src: GUESS (medium)
+                                                                                                                               (char*)(uintptr_t)(*(unsigned int*)&((NiCollisionData*)objA->unk40)->propagationMode),
+                                                                                                                               (char*)(uintptr_t)(*(unsigned int*)&((NiCollisionData*)objB->unk40)->propagationMode));  // src: GUESS (medium)
     if (cmpResult != 1)
         return 0;
     return cmpResult;  // src: GUESS (low)

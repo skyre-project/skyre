@@ -45,14 +45,6 @@ extern "C" void* RTDynamicCast_a97da(void* obj, long vfd, void* from, void* to, 
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de278[];
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_1404a6380_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404a6380_record_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char value[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PackageTarget)
-};
-static_assert(sizeof(Struct_1404a6380_record_2) == 0x18, "Struct_1404a6380_record_2 layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, const TESForm* other, int flag);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int m, int flag);  // 140639f00
@@ -70,14 +62,6 @@ struct RefHold {
         }
     }
 };
-}
-namespace {
-// Struct_1404a64c0_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404a64c0_record_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char value[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PackageTarget)
-};
-static_assert(sizeof(Struct_1404a64c0_record_2) == 0x18, "Struct_1404a64c0_record_2 layout");
 }
 extern "C" char desc_1420de278[];
 extern "C" char desc_1420db9f8[];
@@ -280,7 +264,7 @@ unsigned long long PackageTarget::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
     PackageTarget* record /* src: GUESS (medium) */ = this;
     unsigned long long tag;  // src: GUESS (medium) (value of record[0], returned)
     BGSSaveGameBuffer_SaveDataEndian(buf, record, 1, 1, 0);
-    BGSSaveGameBuffer_SaveDataEndian(buf, ((Struct_1404a6380_record_2*)record)->value, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &record->value, 4, 4, 0);
     tag = ((unsigned char*)record)[0];
     switch (((unsigned char*)record)[0]) {
     case 0u: {
@@ -316,7 +300,7 @@ void PackageTarget::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
     unsigned formId;  // src: GUESS (medium) raw id read from stream
     int refHandle;  // src: GUESS (low) out value of CreateRefHandle
     stream->LoadDataEndian(record, 1);
-    stream->LoadDataEndian(((Struct_1404a64c0_record_2*)record)->value, 4);
+    stream->LoadDataEndian((unsigned char*)&record->value, 4);
     // tag 0: reference handle; tags 1/3: form pointer; tags 2/4/5: raw payload copied into slot +8
     switch (*(unsigned char*)record) {
     case 0: {
@@ -352,7 +336,7 @@ void PackageTarget::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
 // Copies a tagged variant record (tag byte at +0, payload at +4/+8/+0x10) from a2 into a1 and returns a1.
 PackageTarget* PackageTarget::Construct_1404a5930(PACK_TARG_FILE* src /* src: GUESS (high) */) {
     SKD_FN(1404a5930);
-    PackageTarget* self /* src: GUESS (high) */ = (PackageTarget*)this;
+    PackageTarget* self /* src: GUESS (high) */ = this;
     unsigned int srcTag = *((unsigned char*)src);  // src: GUESS (high)
     int dstTag = self->targType;  // src: GUESS (high)
     PackageTarget* result;  // src: GUESS (medium) [retyped result -> PackageTarget: GUESS (confidence: low), read off the code]
@@ -410,7 +394,7 @@ PackageTarget* PackageTarget::Construct_1404a5930(PACK_TARG_FILE* src /* src: GU
 // sub_1404a5b20: package data ref accessor -- returns the 64-bit payload at +8 when the type tag (+0) is 1, else 0
 TESForm* PackageTarget::GetTargObject() {
     SKD_FN(1404a5b20);
-    PackageTarget* dataRef /* src: GUESS (medium) */ = (PackageTarget*)this;
+    PackageTarget* dataRef /* src: GUESS (medium) */ = this;
     // tag byte at +0; 1 means the payload at +8 is a form pointer
     if ((*(char*)&dataRef->targType) == 1)
         return (TESForm*)((*(uint64_t*)&dataRef->interruptTarg));
@@ -432,7 +416,7 @@ unsigned int PackageTarget::GetTargObjectType() {
 // sub_1404a5bb0: tagged value getter (returns qword at +8 if byte at +0 == 3, else 0)
 uint64_t PackageTarget::GetTargLinkedRefKeyword() {
     SKD_FN(1404a5bb0);
-    const PackageTarget* target = (const PackageTarget*)this;
+    const PackageTarget* target = this;
     if ((const uint8_t)(*(char*)&target->targType) == 3)
         return (const uint64_t)(*(uint64_t*)&target->interruptTarg);
     return 0;
@@ -481,7 +465,7 @@ void PackageTarget::SetTargObjectType(char* b) {
 // sub_1404a5b80: returns uint32 at +8 if byte at +0 is 5, else -1
 unsigned int PackageTarget::GetIdIfTypeTag5() {
     SKD_FN(1404a5b80);
-    const PackageTarget* target = (const PackageTarget*)this;
+    const PackageTarget* target = this;
     if ((const char)target->targType == 5)
         return (const unsigned int)target->interruptTarg;
     return 0xFFFFFFFF;

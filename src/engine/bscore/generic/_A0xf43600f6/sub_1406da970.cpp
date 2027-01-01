@@ -19,7 +19,7 @@ extern "C" int sub_1406da970(_A0xf43600f6__StopStartEquipabilityFunctor* self /*
     if (target) {
         if (self->isStarting) {
             // Flagged path: vcall slot 0x2e0 yields a cleanup object, then release it.
-            MagicCaster* cleanupObj = (MagicCaster*)((void* (*)(void*, int))(*(const Actor_vtbl**)self->actor)->GetMagicCaster)(self->actor, 3);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+            MagicCaster* cleanupObj = (MagicCaster*)((void* (*)(void*, int))(*(const Actor_vtbl**)self->actor)->GetMagicCaster)((void *)self->actor, 3);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
             MagicCaster_CastAbility(cleanupObj, (TESForm*)(source->baseEffect->data).equipAbility, 0);
             return 1;
         }

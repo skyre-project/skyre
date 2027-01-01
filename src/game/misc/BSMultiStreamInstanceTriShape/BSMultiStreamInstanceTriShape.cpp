@@ -2,6 +2,7 @@
 // Layout: types/BSMultiStreamInstanceTriShape.h
 #include "mem_context.h"
 #include "types/IRendererResourceManager.h"
+#include "types/_nested.h"
 #include "types/NiCamera.h"
 #include "types/BSMultiBoundShape.h"
 #include "types/MemoryManager.h"
@@ -37,24 +38,6 @@ struct Struct_140fe3940_instance {
     signed char instanceHit;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe3940_instance) == 0x51, "Struct_140fe3940_instance layout");
-}
-
-namespace {
-// Struct_140fe2380_groupArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe2380_groupArray {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fe2380_groupArray) == 0x18, "Struct_140fe2380_groupArray layout");
-}
-
-namespace {
-// Struct_140fe2570_instanceGroupsArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe2570_instanceGroupsArray {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fe2570_instanceGroupsArray) == 0x18, "Struct_140fe2570_instanceGroupsArray layout");
 }
 
 namespace {
@@ -317,26 +300,6 @@ struct PtrArray {
 
 }
 namespace {
-// Struct_140fe3b80_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe3b80_obj {
-    unsigned char _pad_0[0x160];
-    unsigned char instanceGroups[0x38];         // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSMultiStreamInstanceTriShape)
-    unsigned int activeGroupCount;                // 198  src: GUESS (low) (field of BSMultiStreamInstanceTriShape)
-};
-static_assert(sizeof(Struct_140fe3b80_obj) == 0x19C, "Struct_140fe3b80_obj layout");
-}
-namespace {
-// Struct_140fe3b80_ptrArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe3b80_ptrArray {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int size;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140fe3b80_ptrArray) == 0x18, "Struct_140fe3b80_ptrArray layout");
-}
-namespace {
 // Struct_140fe3b80_indexArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe3b80_indexArray {
     void* indices;                        // 00  src: GUESS (medium)
@@ -471,9 +434,9 @@ char* BSMultiStreamInstanceTriShape::Construct_140fe2380() {
     this->Construct_140ef2250();
     (*(void**)this) = BSMultiStreamInstanceTriShape_vftable;
     // instanceGroups sub-object (BSTArray); sub-calls take the raw address
-    Struct_140fe2380_groupArray* groupArray = (Struct_140fe2380_groupArray*)(&this->instanceGroups);  // src: GUESS (medium)
+    clib::BSTArray<void *>* groupArray = &this->instanceGroups;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)groupArray);
-    BSTArrayBase_ctor((char*)&groupArray->arraySize);
+    BSTArrayBase_ctor((char*)&groupArray->size);
     // 0x178 and 0x190 are cleared as 8-byte pointers; their header types are 4-byte, so keep raw writes
     *(void**)(reinterpret_cast<char*>(this) + 0x178) = 0;
     this->groupAlloc = 0;
@@ -523,9 +486,9 @@ BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape::Construct_140fe257
     this->Construct_140ef2200(arg2, arg3, arg4, arg5);
     (*(void**)this) = BSMultiStreamInstanceTriShape_vftable;
     // instanceGroups array sub-object at +0x160; sub-calls take raw char*
-    Struct_140fe2570_instanceGroupsArray* instanceGroupsArray = (Struct_140fe2570_instanceGroupsArray*)&this->instanceGroups;  // src: GUESS (medium)
+    clib::BSTArray<void *>* instanceGroupsArray = &this->instanceGroups;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)instanceGroupsArray);
-    BSTArrayBase_ctor((char*)&instanceGroupsArray->arraySize);
+    BSTArrayBase_ctor((char*)&instanceGroupsArray->size);
     // renderDistance (float at +0x180) is zeroed with an integer store
     *(unsigned int*)&this->renderDistance = 0;
     this->groupAlloc = nullptr;
@@ -887,8 +850,8 @@ unsigned BSMultiStreamInstanceTriShape::ProcessGroupAttachQueue() {
     unsigned result = g_BSMultiStreamInstanceTriShape_BSTArrayBase;  // src: GUESS (low) running record count
     while (i < g_BSMultiStreamInstanceTriShape_BSTArrayBase) {
         Struct_140fe3b80_rec* rec = (Struct_140fe3b80_rec*)&((Struct_BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue_el*)BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue)[i];  // src: GUESS (medium) current 24-byte record
-        Struct_140fe3b80_obj* obj = (Struct_140fe3b80_obj*)rec->shape;  // src: GUESS (medium) registration target object
-        Struct_140fe3b80_ptrArray* ptrArray = (Struct_140fe3b80_ptrArray*)&obj->instanceGroups;  // src: GUESS (medium) pointer array header inside obj
+        BSMultiStreamInstanceTriShape* obj = (BSMultiStreamInstanceTriShape*)rec->shape;  // src: GUESS (medium) registration target object
+        clib::BSTArray<void *>* ptrArray = &obj->instanceGroups;  // src: GUESS (medium) pointer array header inside obj
         unsigned slot = 0xFFFFFFFFu;  // src: GUESS (medium) free slot index, -1 if none
         unsigned size = ptrArray->size;  // src: GUESS (medium) element count of the array
         unsigned j = 0;  // src: GUESS (low) scan index

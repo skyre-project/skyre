@@ -32,16 +32,6 @@ struct ScrapArray_1409c5200 {
 };
 extern "C" void BSScript_Variable_Cleanup(Variant* v);
 // Releases scrap-array entries at +0x8/+0x18, runs cleanup, zeroes count, tail-calls nullsub.
-namespace {
-// Struct_14116c380_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14116c380_self {
-    unsigned char _pad_0[0x8];
-    void* entries;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned char size[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14116c380_self) == 0x20, "Struct_14116c380_self layout");
-}
 extern "C" void RefCountImpl_Release(void* p);
 namespace {
 // Struct_141226870_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -93,7 +83,7 @@ void ScrapArray::Destroy() {
 // Releases scrap-array entries at +0x8/+0x18, runs cleanup, zeroes count, tail-calls nullsub.
 void ScrapArray::Clear_14116c380() {
     SKD_FN(14116c380);
-    Struct_14116c380_self* self = (Struct_14116c380_self*)this;  // src: GUESS (high)
+    ScrapArray* self = this;  // src: GUESS (high)
     void** entries = (void**)self->entries;  // src: GUESS (medium)
     unsigned int* countPtr = (unsigned int*)&self->size;  // src: GUESS (medium)
     if (entries) {

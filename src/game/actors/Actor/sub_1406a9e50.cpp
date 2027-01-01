@@ -13,6 +13,7 @@
 // Parameters: (victim, killer, damage (unused), sendEvent, ragdollInstant).
 #include "mem_context.h"
 #include "types/BGSDefaultObjectManager.h"
+#include "types/BGSLocation.h"
 #include "types/NiObject.h"
 #include "types/TESFullName.h"
 #include "types/TESObjectREFR.h"
@@ -188,15 +189,6 @@ struct Struct_1406a9e50_DAT_1420a8fe8 {
     unsigned int settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_DAT_1420a8fe8) == 0xC, "Struct_1406a9e50_DAT_1420a8fe8 layout");
-}
-
-namespace {
-// Struct_1406a9e50_loc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406a9e50_loc {
-    unsigned char _pad_0[0xEC];
-    unsigned char isCleared;  // EC  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406a9e50_loc) == 0xED, "Struct_1406a9e50_loc layout");
 }
 
 namespace {
@@ -992,8 +984,8 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         }
         if (TESObjectREFR_GetLocationRefType((char*)self)) {
             BGSLocation_SetRefMetaDataFlag(self->formID, 0, true);
-            Struct_1406a9e50_loc* loc = (Struct_1406a9e50_loc*)*(char**)&self->editorLocation;
-            if (loc && !loc->isCleared) {
+            BGSLocation* loc = self->editorLocation;
+            if (loc && !loc->cleared) {
                 Struct_1406a9e50_g* g = (Struct_1406a9e50_g*)BGSDefaultObjectManager_func();
                 char* cur = ((BGSDefaultObjectManager*)g)->objectInit[34] ? (char*)((BGSDefaultObjectManager*)g)->objects[34] : nullptr;
                 if (TESObjectREFR_GetLocationRefType((char*)self) == cur) BGSLocation_CheckLocationCleared((char*)self->editorLocation, 0, true);

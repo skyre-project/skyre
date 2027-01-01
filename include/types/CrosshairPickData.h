@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct bhkSimpleShapePhantom;
 struct bhkRigidBody;
 
 struct bhkWorld;  // classhdr: method type
@@ -22,7 +23,7 @@ struct CrosshairPickData {
     clib::NiPoint3 collisionPoint;            // 10  NiPoint3
     uint32_t pad1C;                           // 1C  std::uint32_t
     bhkRigidBody* targetCollider;             // 20
-    void* pickCollider;                       // 28  NiPointer<bhkSimpleShapePhantom>
+    bhkSimpleShapePhantom* pickCollider;      // 28  NiPointer<bhkSimpleShapePhantom>  // type src: COMMONLIB
     uint32_t collisionInfo;                   // 30  std::uint32_t
     uint8_t isCollisionPointOnNavmesh;        // 34  std::uint8_t  // src: GUESS (confidence: medium) (result of finding a navmesh point near the collision point)
     uint8_t unk35;                            // 35  std::uint8_t

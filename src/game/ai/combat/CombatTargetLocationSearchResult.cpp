@@ -14,26 +14,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14085d380_lockOwner: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14085d380_lockOwner {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x58];
-    unsigned char resultLock[0x8];  // 70  src: GUESS (low) (field of CombatTargetLocationSearch)
-};
-static_assert(sizeof(Struct_14085d380_lockOwner) == 0x78, "Struct_14085d380_lockOwner layout");
-}
-
-namespace {
-// Struct_14085a7c0_owner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14085a7c0_owner_2 {
-    unsigned char _pad_0[0x70];
-    unsigned char resultLock[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085a7c0_owner_2) == 0x78, "Struct_14085a7c0_owner_2 layout");
-}
-
-namespace {
 // Struct_14085a7c0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085a7c0_owner {
     unsigned char _pad_0[0x10];
@@ -99,7 +79,7 @@ void** CombatTargetLocationSearchResult::Destruct() {
     (*(void**)this) = CombatTargetLocationSearchResult_vftable;
     Struct_14085a7c0_owner* owner = (Struct_14085a7c0_owner*)this->targetLocationSearch;  // src: GUESS (medium)
     Struct_14085a7c0_spinLock* lockGuard;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)((Struct_14085a7c0_owner_2*)owner)->resultLock);
+    BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&((CombatTargetLocationSearch*)owner)->resultLock);
     owner->searchResult = 0;
     Struct_14085a7c0_spinLock* spinLock = lockGuard;  // src: GUESS (medium)
     if (spinLock) {
@@ -164,10 +144,10 @@ void CombatTargetLocationSearchResult::LoadGame(BGSLoadGameBuffer* stream /* src
 CombatTargetLocationSearchResult* CombatTargetLocationSearchResult::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14085d380);
     *((void**)this) = CombatTargetLocationSearchResult_vftable;
-    Struct_14085d380_lockOwner* lockOwner = (Struct_14085d380_lockOwner*)this->targetLocationSearch;  // src: GUESS (low)
+    CombatTargetLocationSearch* lockOwner = (CombatTargetLocationSearch*)this->targetLocationSearch;  // src: GUESS (low)
     void* guardLock = 0;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&guardLock, (volatile unsigned long*)lockOwner->resultLock);
-    lockOwner->unk10 = nullptr;
+    BSAutoLock_BSSpinLock_ctor(&guardLock, (volatile unsigned long*)&lockOwner->resultLock);
+    lockOwner->targetLocationSearchResult = nullptr;
     {
         LockRel guard = {guardLock};  // src: GUESS (medium)
     }

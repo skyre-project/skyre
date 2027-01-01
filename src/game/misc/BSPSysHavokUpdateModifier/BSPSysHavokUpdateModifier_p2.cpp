@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiPSysRotationModifier.h"
+#include "types/NiObject.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "types/BSPSysHavokUpdateModifier.h"
@@ -15,14 +16,6 @@
 struct NiCloningProcess;
 struct NiPSysMeshUpdateModifier;
 
-namespace {
-// Struct_140f9d8e0_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f9d8e0_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f9d8e0_newRef) == 0x10, "Struct_140f9d8e0_newRef layout");
-}
 extern "C" void NiPSysMeshUpdateModifier_CopyMembers(NiPSysMeshUpdateModifier*, NiPSysMeshUpdateModifier*, NiCloningProcess*);  // 140fa1510
 struct MemoryManager;
 extern "C" int DAT_14369a278;
@@ -41,7 +34,7 @@ long long BSPSysHavokUpdateModifier::CopyMembers(BSPSysHavokUpdateModifier* dest
         oldRef = dest->rotationModifier;
         if ((void*)oldRef != (void*)newRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)((Struct_140f9d8e0_newRef*)newRef)->refCount);
+                _InterlockedIncrement((volatile long*)&((NiObject*)newRef)->_refCount);
             dest->rotationModifier = (NiPSysRotationModifier*)(newRef);
             if (oldRef) {
                 newRef = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1);

@@ -12,15 +12,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1407636f0_fallbackRefPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407636f0_fallbackRefPtr {
-    unsigned char _pad_0[0xC8];
-    unsigned int lifeState;  // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407636f0_fallbackRefPtr) == 0xCC, "Struct_1407636f0_fallbackRefPtr layout");
-}
-
-namespace {
 // Struct_1407636f0_packagePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407636f0_packagePtr {
     unsigned char _pad_0[0x58];
@@ -278,7 +269,7 @@ extern "C" void sub_1407636f0(float deltaTime /* src: GUESS (medium) */) {
             if (fallbackRefPtr) {
                 void* worldSpace1 = ((TESObjectREFR*)g_pPlayer)->GetWorldSpace();  // src: GUESS (medium)
                 if (fallbackRefPtr->GetWorldSpace() == worldSpace1) {
-                    unsigned int fallbackFlags = ((Struct_1407636f0_fallbackRefPtr*)fallbackRefPtr)->lifeState & 0x1C0000;  // src: GUESS (medium)
+                    unsigned int fallbackFlags = ((Actor*)fallbackRefPtr)->actorState1.lifeState & 0x1C0000;  // src: GUESS (medium)
                     if (fallbackFlags == 0 || fallbackFlags == 0x140000) {
                         targetX = fallbackRefPtr->data.location.x;
                         targetY = fallbackRefPtr->data.location.y;

@@ -10,14 +10,6 @@
 #include "types/_nested.h"
 
 namespace {
-// Struct_1411c2fa0_navData_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411c2fa0_navData_h {
-    unsigned char _pad_0[0x6];
-    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_BSNavmesh_triangles_data_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_BSNavmesh_triangles_data_el_2 {
     unsigned char _pad_0[0xC];
@@ -187,7 +179,7 @@ extern "C" long long sub_1411c2fa0(Struct_1411c2fa0_ctx* ctx /* src: GUESS (medi
                     long long navData = (long long)((BSNavmesh*)S.nav)->triangles.data;  // src: GUESS (medium)
                     int mask = ((Struct_BSNavmesh_triangles_data_el_2*)navData)[(unsigned long long)S.tri].unk0C;
                     if ((mask >> edge) & 1) {
-                        unsigned edgeIdx = ((unsigned short*)((Struct_1411c2fa0_navData_h*)navData)->edgeLinks)[((int)edge + 8LL * S.tri)];  // src: GUESS (medium)
+                        unsigned edgeIdx = ((unsigned short*)((clib::BSNavmeshTriangle*)navData)->triangles)[((int)edge + 8LL * S.tri)];  // src: GUESS (medium)
                         if (edgeIdx < ((Struct_1411c2fa0_nav*)S.nav)->extraEdgeInfoCount)
                             edgeRec = (int*)&((Struct_1411c2fa0_a3_el*)(((Struct_1411c2fa0_nav*)S.nav)->extraEdgeInfo))[(unsigned long long)edgeIdx];
                     }

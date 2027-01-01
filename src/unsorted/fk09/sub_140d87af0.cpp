@@ -1,6 +1,7 @@
 // name: LoadVars_Load  // src: GUESS (confidence: medium) (type-check 0x1B, string arguments, then invokes an "onLoad" callback on the result)
 // sub_140d87af0: GFx LoadVars.load method handler
 #include "types/Struct_140da1da0.h"
+#include "types/GASEnvironment.h"
 #include "types/GASStringManager.h"
 #include "types/GASPagedStack_GASValue_32.h"
 #include "types/Struct_140d5f5e0.h"
@@ -17,15 +18,6 @@ struct Struct_140d87af0_baseObj {
     unsigned char objectPart[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d87af0_baseObj) == 0x28, "Struct_140d87af0_baseObj layout");
-}
-
-namespace {
-// Struct_140d87af0_env: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d87af0_env {
-    unsigned char _pad_0[0x10];
-    unsigned char stack[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d87af0_env) == 0x18, "Struct_140d87af0_env layout");
 }
 
 // Opaque_140d87af0_buf1: an object the code only passes on; src: SHAPE (class not known)
@@ -115,7 +107,7 @@ extern "C" void sub_140d87af0(GASFnCall* call /* src: GUESS (medium) */) {
     unsigned char ok = GASLoadVarsProto_LoadVariables((char*)(*(void**)&call->Env), target, &buf2);
 
     Struct_140d5f5e0* env = (Struct_140d5f5e0*)(*(void**)&call->Env);
-    GASPagedStack_GASValue_32* stack = (GASPagedStack_GASValue_32*)((Struct_140d87af0_env*)env)->stack;
+    GASPagedStack_GASValue_32* stack = (GASPagedStack_GASValue_32*)&((GASEnvironment*)env)->Stack;
     stack->pCurrent += 0x20;
     if (static_cast<unsigned long long>((long long)stack->pCurrent) >= static_cast<unsigned long long>((long long)stack->pPageEnd))
         GASPagedStack_GASValue_32_PushPage(stack);

@@ -17,24 +17,6 @@
 #include "global_names.h"  // global names
 #include "types/PackageTarget.h"
 
-namespace {
-// Struct_1407bbb50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407bbb50_self {
-    unsigned char _pad_0[0x30];
-    signed char unk30;  // 30
-};
-static_assert(sizeof(Struct_1407bbb50_self) == 0x31, "Struct_1407bbb50_self layout");
-}
-
-namespace {
-// Struct_1407bbbf0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407bbbf0_this {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407bbbf0_this) == 0x38, "Struct_1407bbbf0_this layout");
-}
-
 // Opaque_1407bbb90_ownedData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407bbb90_ownedData;
 
@@ -90,7 +72,7 @@ GuardActorPackageData* GuardActorPackageData::Construct() {
     self->warningCount = 0;
     self->guardTimer = fWarningTimer;
     self->suspiciousOf = 0;
-    ((Struct_1407bbb50_self*)self)->unk30 = 0;
+    self->unk30[0] = 0;
     return self;
 }
 
@@ -128,7 +110,7 @@ void* GuardActorPackageData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medi
     buf->SaveDataEndian(&this->warnOnlyRadius, 4u);
     buf->SaveDataEndian(&this->warnAndAttackRadius, 4u);
     buf->SaveDataEndian(&this->attackImmediatelyRadius, 4u);
-    buf->SaveDataEndian(((Struct_1407bbbf0_this*)this)->unk30, 1u);
+    buf->SaveDataEndian(this->unk30, 1u);
     buf->SaveDataEndian(&hasTail, 1u);
     if (hasTail)
         return PackageTarget_SaveGame((unsigned char*)this->suspiciousOf, buf);
@@ -160,14 +142,14 @@ void* GuardActorPackageData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (m
     stream->LoadDataEndian(&this->warnOnlyRadius, 4u);
     stream->LoadDataEndian(&this->warnAndAttackRadius, 4u);
     stream->LoadDataEndian(&this->attackImmediatelyRadius, 4u);
-    stream->LoadDataEndian(((Struct_1407bbbf0_this*)this)->unk30, 1u);
+    stream->LoadDataEndian(this->unk30, 1u);
     stream->LoadDataEndian(&bspecificSuspicions, 1u);
     if (bspecificSuspicions) {  // sub-object is only built when the record's flag byte is set
         Opaque_1407bbd60_allocated* allocated = (Opaque_1407bbd60_allocated*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         keyOrAddr = (unsigned)(uintptr_t)allocated;
         if (allocated)
             subObject = PackageTarget_ctor((char*)allocated);
-        this->suspiciousOf = subObject;
+        this->suspiciousOf = (PackageTarget*)subObject;
         PackageTarget_LoadGame(subObject, stream);
         return 0;
     }
@@ -186,7 +168,7 @@ void GuardActorPackageData::SetSuspiciousOf(PackageTarget* src /* src: GUESS (me
             obj = (char*)MemoryManager::Instance().Allocate(0x18, 0, 0);
             if (obj)
                 obj = ((char* (*)(void* a))PackageTarget_ctor)(obj);
-            this->suspiciousOf = obj;
+            this->suspiciousOf = (PackageTarget*)obj;
         }
         PackageTarget_Copy(obj, src);
     } else {

@@ -304,14 +304,6 @@ struct Struct_GetParent_this {
 };
 }
 namespace {
-// Struct_14030e0c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14030e0c0_a1 {
-    unsigned char _pad_0[0x188];
-    unsigned char worldMapData[0x8];  // 188  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESWorldSpace)
-};
-static_assert(sizeof(Struct_14030e0c0_a1) == 0x190, "Struct_14030e0c0_a1 layout");
-}
-namespace {
 struct Obj {
     __forceinline Obj* GetParent() const {
         Obj* p = *(Obj**)&((Struct_GetParent_this*)this)->unk158;
@@ -916,7 +908,7 @@ void* TESWorldSpace::GetWorldMapData() {
     while (chainTop->GetParent()) {
         chainTop = chainTop->GetParent();
     }
-    return ((Struct_14030e0c0_a1*)chainTop)->worldMapData;
+    return &((TESWorldSpace*)chainTop)->worldMapData;
 }
 
 // sub_14030e320  name: TESWorldSpace::TESObject  // src: GUESS (confidence: low) (constructor-style init zeroing fields, embedded TESModel at +0x30, default float values)

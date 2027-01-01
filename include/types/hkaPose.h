@@ -8,6 +8,7 @@
 #include "types/_nested.h"
 #include "types/_hk.h"
 
+struct hkaSkeleton;
 struct Struct_140a9f000;  // classhdr: method type
 struct hkaPose {
     SKD_METHOD char* accessBoneLocalSpace(int bone /* src: GUESS (high) */); // sub_140a9f6c0
@@ -22,7 +23,7 @@ struct hkaPose {
     SKD_METHOD void setToReferencePose();               // sub_140aa0150
 
     // members: what the code uses; offsets from the original's code, the end of the class is not known
-    uint64_t skeleton;                        // 00  // src: GUESS (confidence: medium) (holds the parent indices of the bones)
+    hkaSkeleton* skeleton;                    // 00  // src: GUESS (confidence: medium) (holds the parent indices of the bones)  // type src: FO4_PDB
     uint64_t localPose;                       // 08  // src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t localPoseSize;                   // 10  src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t localPoseCapacity;               // 14  src: GUESS (confidence: low) (the name its methods used for it)

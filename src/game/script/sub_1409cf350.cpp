@@ -2,20 +2,12 @@
 // Serializes a count-prefixed array of 16-byte entries (key dword + refcounted ptr) to a stream, with optional byteswap.
 #include "polymorphic_object.h"
 #include "types/BSScript__IVirtualMachine.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/SkyrimVM.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/BSStorage.h"
-
-namespace {
-// Struct_1409cf350_w: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409cf350_w {
-    unsigned char _pad_0[0x10];
-    char* cursor;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409cf350_w) == 0x18, "Struct_1409cf350_w layout");
-}
 
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00: BufferedWriter::EnsureWriteSpace
@@ -48,10 +40,10 @@ extern "C" bool sub_1409cf350(Stream* stream /* src: GUESS (medium) */, Arr* arr
         success = status == 0;
         if (status)
             return success;  // src: GUESS (low)
-        Struct_1409cf350_w* w = (Struct_1409cf350_w*)(*(unsigned long long*)&s->streamBuffer);  // src: GUESS (medium) (buffered writer)
-        char* p = w->cursor;  // src: GUESS (medium) (write cursor)
+        BSStorageDefs__StreamBuffer* w = s->streamBuffer;  // src: GUESS (medium) (buffered writer)
+        char* p = (char *)w->head;  // src: GUESS (medium) (write cursor)
         *(unsigned int*)p = count;
-        w->cursor = p + 4;
+        w->head = (void *)(p + 4);
     } else {
         status = (*(int (**)(void*, unsigned long long, unsigned int*))(*(char**)s + 0x28))(stream, 4, &count);
     }
@@ -82,10 +74,10 @@ extern "C" bool sub_1409cf350(Stream* stream /* src: GUESS (medium) */, Arr* arr
                 }
                 if (s->useStreamBuffer && (*(unsigned long long*)&s->streamBuffer)) {
                     if (!BSStorage_PrepareStreamBuffer(stream, 4)) {
-                        Struct_1409cf350_w* w = (Struct_1409cf350_w*)(*(unsigned long long*)&s->streamBuffer);  // src: GUESS (medium) (buffered writer)
-                        char* p = w->cursor;  // src: GUESS (medium) (write cursor)
+                        BSStorageDefs__StreamBuffer* w = s->streamBuffer;  // src: GUESS (medium) (buffered writer)
+                        char* p = (char *)w->head;  // src: GUESS (medium) (write cursor)
                         *(unsigned int*)p = key;
-                        w->cursor = p + 4;
+                        w->head = (void *)(p + 4);
                         wrote = true;
                         goto LABEL_24;
                     }

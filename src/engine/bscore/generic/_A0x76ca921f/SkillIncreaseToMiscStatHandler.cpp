@@ -1,6 +1,7 @@
 // SkillIncreaseToMiscStatHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkillIncreaseToMiscStatHandler.h
 #include "types/SkillIncreaseToMiscStatHandler.h"
+#include "types/PlayerCharacter.h"
 #include "types/ActorValueOwner.h"
 #include "types/SkillIncrease__Event.h"
 #include "types/ScriptEventSourceHolder.h"
@@ -15,14 +16,6 @@ struct Struct_14066d520_holder {
     unsigned char unkF20[0x8];  // F20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14066d520_holder) == 0xF28, "Struct_14066d520_holder layout");
-}
-namespace {
-// Struct_14066d520_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14066d520_owner {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14066d520_owner) == 0xC0, "Struct_14066d520_owner layout");
 }
 // Opaque_14066d520_holder: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14066d520_holder;
@@ -50,12 +43,12 @@ struct Tmp16 {
 // sub_14066d520: guarded vcall (+0xB8 vtbl slot 3) result stored in a temp, forwarded to sub_14024aa30(this+0xF20, &tmp).
 BSEventNotifyControl SkillIncreaseToMiscStatHandler::ProcessEvent(SkillIncrease__Event* args /* src: GUESS (medium) (indexed as key and count) */) {
     SKD_FN(14066d520);
-    Struct_14066d520_owner* owner = (Struct_14066d520_owner*)args->player;  // src: GUESS (medium) (first qword of args, compared to a global)
+    PlayerCharacter* owner = args->player;  // src: GUESS (medium) (first qword of args, compared to a global)
     if (owner && (long long)owner == TESObjectREFR_pPlayerRefr) {
         MiscStatManager_Increment(&TESTrackedEvents_strSkillIncreases, 0);
         Tmp8 tmpKey;  // src: GUESS (low) (temp copy of the key)
         BSFixedString_ctor_b1040(&tmpKey, &TESTrackedEvents_strSkillIncreases);  // copy key into temp
-        ActorValueOwner* vcallObj = (ActorValueOwner*)&owner->actorValueOwner;  // src: GUESS (medium) (object at +0xB8 of owner)
+        ActorValueOwner* vcallObj = (ActorValueOwner*)&static_cast<ActorValueOwner&>(*owner);  // src: GUESS (medium) (object at +0xB8 of owner)
         int score = vcallObj->GetBaseActorValue((args->actorValue));  // src: GUESS (medium) (vcall result)
         Opaque_14066d520_holder* holder = (Opaque_14066d520_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high) (returned by ScriptEventSourceHolder::GetSingleton)
         Tmp16 tmpOut;  // src: GUESS (low) (event payload: key + score)

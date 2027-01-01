@@ -14,6 +14,7 @@
 #include "skd.h"
 #include "types/NiPSysModifier.h"
 
+struct NiBound;
 struct BSDynamicTriShape;
 struct BSFadeNode;
 struct BSGeometry;
@@ -106,7 +107,7 @@ struct NiPSysBoundUpdateModifier : public NiPSysModifier {
     uint16_t updateSkip;                      // 30  std::uint16_t  // src: GAMEBRYO_SRC +0x30 (old: unk30)
     uint16_t updateCount;                     // 32  std::uint16_t  // src: FNV_XBOX_PDB +0x32 (old: unk32)
     unsigned char _pad_34[0x4];
-    void* skipBounds;                         // 38  // src: FNV_XBOX_PDB +0x38 (old: unk38)
+    NiBound* skipBounds;                      // 38  // src: FNV_XBOX_PDB +0x38 (old: unk38)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiPSysBoundUpdateModifier* Construct_140fa7fe0(const char* str /* src: GUESS (medium) */, unsigned short w /* src: GUESS (low) */); // sub_140fa7fe0

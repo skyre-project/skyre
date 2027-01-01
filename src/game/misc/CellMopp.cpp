@@ -281,8 +281,6 @@ __forceinline void AddQuarter(CellMopp* cell, const HeightFields& fields, unsign
 }
 
 }
-// Opaque_1403faf70_childField: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403faf70_childField;
 // Opaque_1403faf70_unusedA4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403faf70_unusedA4;
 namespace {
@@ -479,7 +477,7 @@ unsigned char CellMopp::Make(bhkWorld* callbackArg /* src: GUESS (low) */, float
             do {
                 bhkRefObject* childObj = (bhkRefObject*)((char**)this->rigidBodyEntries)[childIndex];  // src: GUESS (medium)
                 if (childObj) ((void (*)(char*, char*))(*(const bhkRigidBody_vtbl**)((char*)childObj))->MoveToWorld)((char*)childObj, (char*)callbackArg);  // class: GUESS (confidence: medium) (read, not recorded)
-                Opaque_1403faf70_childField* childField = (Opaque_1403faf70_childField*)*(char**)&childObj->referencedObject;  // src: GUESS (medium)
+                hkReferencedObject* childField = childObj->referencedObject;  // src: GUESS (medium)
                 unsigned colour = hkColor_rgbFromChars((void*)0xdc, (void*)0x96, (void*)0x28, (void*)0xff);  // src: GUESS (medium)
                 EmptyFunction_824a0(childField, colour);
                 childIndex = (unsigned)(childIndex + 1);

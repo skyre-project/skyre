@@ -14,6 +14,7 @@
 #include "types/_hk.h"
 #include "types/hkReferencedObject.h"
 
+struct bhkShape;
 struct hkpShape;
 
 struct hkpShape_vtbl {
@@ -45,7 +46,7 @@ struct hkpShape : public hkReferencedObject {
 
     // flat union member was: const hkpShape_vtbl* vtbl;                    // classhdr: vtable access
 
-    uint64_t userData;                        // 10
+    bhkShape* userData;                       // 10  // type src: COMMONLIB
     uint32_t type;                            // 18
     unsigned char _pad_1C[0x4];
 };

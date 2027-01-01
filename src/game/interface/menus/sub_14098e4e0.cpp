@@ -3,22 +3,13 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/UIMessageQueue.h"
+#include "types/BSUIMessageData.h"
 #include "types/IUIMessageData.h"
 #include <intrin.h>
 #include <windows.h>
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
 struct IUIMessageData;
-
-namespace {
-// Struct_14098e4e0_msg: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14098e4e0_msg {
-    unsigned char _pad_0[0x18];
-    char* eventName;                        // 18  src: GUESS (medium)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14098e4e0_msg) == 0x28, "Struct_14098e4e0_msg layout");
-}
 
 extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key);  // 14062e6a0
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
@@ -44,7 +35,7 @@ extern "C" void sub_14098e4e0(char flag /* src: GUESS (low) */) {
     *tagSlot = MC_UI_SYSTEM;
     // allocate and initialise the message, then queue it
     IUIMessageData* msg = BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
-    BSFixedString_assign_b11e0(&((Struct_14098e4e0_msg*)msg)->eventName, &g_pInterfaceStrings->showList);
-    *((char*)((Struct_14098e4e0_msg*)msg)->unk20) = flag;
+    BSFixedString_assign_b11e0(&((BSUIMessageData*)msg)->fixedStr.data, &g_pInterfaceStrings->showList);
+    *((char*)((BSUIMessageData*)msg)->data) = flag;
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->dialogueMenu, 0, msg);
 }

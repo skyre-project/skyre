@@ -275,7 +275,7 @@ void MovementPathManagerArbiter::ClearPath(char flag /* src: GUESS (medium) */) 
             } else {
                 newObj = nullptr;
             }
-            volatile Struct_1411d31c0* oldObj = this->messageQueue;  // src: GUESS (medium) previous object at +0x60
+            volatile Struct_1411d31c0* oldObj = (volatile Struct_1411d31c0 *)this->messageQueue;  // src: GUESS (medium) previous object at +0x60
             if (&newObj->refCount != &oldObj->unk00) {
                 if (newObj) INCR(newObj);
                 *(volatile int**)&this->messageQueue = &newObj->refCount;

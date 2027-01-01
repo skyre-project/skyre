@@ -15,19 +15,6 @@
 struct BGSStoryEventManager;
 struct TESObjectREFR;
 
-// Opaque_14037aa00_table2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14037aa00_table2;
-
-namespace {
-// Struct_14037aa00_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14037aa00_table {
-    unsigned char _pad_0[0x10];
-    unsigned int eventCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14037aa00_table) == 0x18, "Struct_14037aa00_table layout");
-}
-
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" char* sub_140532f30(void* a);
@@ -54,14 +41,14 @@ extern "C" char sub_14037aa00(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     if (peventNameA[0]) {
         unsigned int i = 0;  // src: GUESS (medium)
         do {
-            Struct_14037aa00_table* table = (Struct_14037aa00_table*)QInstance<BGSStoryEventManager>();  // src: GUESS (medium)
-            if (i >= table->eventCount) {
+            BGSStoryEventManager* table = QInstance<BGSStoryEventManager>();  // src: GUESS (medium)
+            if (i >= table->registeredEvents.size) {
                 if (eventIndex == 0xFFFFFFFF)
                     return 0;
                 break;
             }
-            Opaque_14037aa00_table2* table2 = (Opaque_14037aa00_table2*)QInstance<BGSStoryEventManager>();  // src: GUESS (medium)
-            char* entry = BGSStoryEventManager_GetEventData((BGSStoryEventManager*)table2, (char*)(uintptr_t)i);  // src: GUESS (medium)
+            BGSStoryEventManager* table2 = QInstance<BGSStoryEventManager>();  // src: GUESS (medium)
+            char* entry = BGSStoryEventManager_GetEventData(table2, (char*)(uintptr_t)i);  // src: GUESS (medium)
             size_t nameLen = strlen(peventNameA);  // src: GUESS (medium)
             const char* name = sub_140532f30(entry);  // src: GUESS (medium)
             if (!_strnicmp(peventNameA, name, nameLen)) {

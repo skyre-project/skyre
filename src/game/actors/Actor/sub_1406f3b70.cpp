@@ -1,6 +1,7 @@
 // name: Actor::WearingObject  // src: GUESS (confidence: low) (takes BSAutoLock on list+0x48, converts key, linear-scans array for a match, releases lock)
 // sub_1406f3b70: lock-guarded array-membership test with owner-thread lock release
 #include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -29,15 +30,6 @@ struct Struct_1406f3b70_arr {
 static_assert(sizeof(Struct_1406f3b70_arr) == 0x48, "Struct_1406f3b70_arr layout");
 }
 
-namespace {
-// Struct_1406f3b70_lockState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406f3b70_lockState {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f3b70_lockState) == 0x8, "Struct_1406f3b70_lockState layout");
-}
-
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 
 // sub_140199fa0 is BSAutoLock<BSSpinLock>::BSAutoLock (comment only).
@@ -45,7 +37,7 @@ extern "C" bool sub_1406f3b70(Struct_1406f3b70_holder* holder /* src: GUESS (low
     char* list = (char*)holder->list;  // src: GUESS (medium) (holder's list pointer)
     if (!list || !key)
         return 0;
-    Struct_1406f3b70_lockState* guard;  // src: GUESS (medium) (BSAutoLock output)
+    clib::BSSpinLock* guard;  // src: GUESS (medium) (BSAutoLock output)
     unsigned keyBuf;  // src: GUESS (medium) (scratch for key conversion)
     BSAutoLock_BSSpinLock_ctor(&guard, list + 0x48);
     unsigned* keyPtr = key->GetHandle(&keyBuf);  // src: GUESS (medium)
@@ -63,7 +55,7 @@ extern "C" bool sub_1406f3b70(Struct_1406f3b70_holder* holder /* src: GUESS (low
         } while (++i < count);
     }
     bool found = (matchIndex != 0xFFFFFFFF);  // src: GUESS (medium)
-    Struct_1406f3b70_lockState* lockState = guard;  // src: GUESS (medium) (lock owner record)
+    clib::BSSpinLock* lockState = guard;  // src: GUESS (medium) (lock owner record)
     if (!lockState)
         return found;  // src: GUESS (low)
     _mm_lfence();

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 struct BSPathingRequest;
 #include "types/_nested.h"
+#include "types/BSPathingRequest.h"
 #include "types/BSPathingSolution.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
@@ -551,14 +552,6 @@ struct Struct_1411f4b40_cursorEntry {
 static_assert(sizeof(Struct_1411f4b40_cursorEntry) == 0x20, "Struct_1411f4b40_cursorEntry layout");
 }
 namespace {
-// Struct_1411f4b40_newOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f4b40_newOwner {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f4b40_newOwner) == 0xC, "Struct_1411f4b40_newOwner layout");
-}
-namespace {
 // Struct_1411f4b40_oldOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f4b40_oldOwner {
     void* unk00;                        // 00
@@ -607,14 +600,6 @@ struct Struct_1411f4e90_rec_2 {
     unsigned char path[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f4e90_rec_2) == 0x10, "Struct_1411f4e90_rec_2 layout");
-}
-namespace {
-// Struct_1411f4e90_newOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f4e90_newOwner {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f4e90_newOwner) == 0xC, "Struct_1411f4e90_newOwner layout");
 }
 namespace {
 // Struct_1411f4e90_oldOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -870,10 +855,10 @@ not_found:
     }
     {
         // Swap the owner refcount from the old owner to the new one.
-        Struct_1411f4b40_newOwner* newOwner = (Struct_1411f4b40_newOwner*)*(void***)&this->request;  // src: GUESS (medium)
+        BSPathingRequest* newOwner = (BSPathingRequest*)*(void***)&this->request;  // src: GUESS (medium)
         Struct_1411f4b40_oldOwner* oldOwner = (Struct_1411f4b40_oldOwner*)entry->unk08;  // src: GUESS (medium)
         if ((void**)newOwner != (void**)oldOwner) {
-            if (newOwner) _InterlockedIncrement((volatile long*)&newOwner->refCount);
+            if (newOwner) _InterlockedIncrement((volatile long*)&newOwner->_refCount);
             *(void***)&entry->unk08 = (void**)newOwner;
             if (oldOwner && _InterlockedExchangeAdd((volatile long*)&oldOwner->refCount, -1) == 1)
                 ((PolymorphicObject*)oldOwner)->DeletingDtor(1);
@@ -965,10 +950,10 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
             memset(mem, 0, 0x88);
             entry = (Struct_1411f4e90_entry*)((int* (*)(PathingCacheEntry* p))PathingCacheEntry_ctor)(mem);
         }
-        Struct_1411f4e90_newOwner* newOwner = (Struct_1411f4e90_newOwner*)*(char**)&this->request;  // src: GUESS (medium)
+        BSPathingRequest* newOwner = (BSPathingRequest*)*(char**)&this->request;  // src: GUESS (medium)
         Struct_1411f4e90_oldOwner* oldOwner = (Struct_1411f4e90_oldOwner*)entry->request;  // src: GUESS (medium)
         if ((char*)newOwner != (char*)oldOwner) {
-            if (newOwner) _InterlockedIncrement((volatile long*)&newOwner->refCount);
+            if (newOwner) _InterlockedIncrement((volatile long*)&newOwner->_refCount);
             entry->request = (char*)newOwner;
             if (oldOwner && _InterlockedExchangeAdd((volatile long*)&oldOwner->refCount, -1) == 1)
                 ((PolymorphicObject*)oldOwner)->DeletingDtor(1);

@@ -2,6 +2,7 @@
 // Layout: types/BSPathSmootherPOVSearch.h
 #include "array_element.h"
 #include "types/AStarSearch.h"
+#include "types/NavMeshSearchNode.h"
 #include "types/_nested.h"
 #include "engine_slots.h"
 #include "polymorphic_object.h"
@@ -112,14 +113,6 @@ struct Struct_14123a350_unk08_el {
 }
 
 namespace {
-// Struct_14123b640_x1A8: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14123b640_x1A8 {
-    unsigned char _pad_0[0xC0];
-    float radius;  // C0  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14123d240_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14123d240_unk10_el {
     unsigned char entryPair[0x10];          // 00  src: GUESS (low)
@@ -132,14 +125,6 @@ namespace {
 struct Struct_14123d240_a3 {
     unsigned char _pad_0[0x8];
     unsigned long long nodeKey;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14123e800_bestNodeSoFar: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14123e800_bestNodeSoFar {
-    unsigned char _pad_0[0x4];
-    float heuristic;  // 04  src: GUESS (low)
 };
 }
 
@@ -257,15 +242,6 @@ struct Struct_141238fb0_rec {
     unsigned int link;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141238fb0_rec) == 0x34, "Struct_141238fb0_rec layout");
-}
-
-namespace {
-// Struct_14123b930_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14123b930_a2 {
-    unsigned char _pad_0[0x18];
-    unsigned char currentLocation[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14123b930_a2) == 0x20, "Struct_14123b930_a2 layout");
 }
 
 namespace {
@@ -1753,7 +1729,7 @@ bool BSPathSmootherPOVSearch::RemoveShortOrBlockedEdges() {
                         float startDy = startPt.y - by;  // src: GUESS (medium)
                         float startDz = startPt.z - bz;  // src: GUESS (medium)
 
-                        float r = ((Struct_14123b640_x1A8*)(*(char**)&this->request))->radius + b->r + 5.0f;  // src: GUESS (medium)
+                        float r = this->request->actorAttributes.radius + b->r + 5.0f;  // src: GUESS (medium)
                         float rSq = r * r;  // src: GUESS (medium)
 
                         if ((startDy * startDy + startDx * startDx) + startDz * startDz < rSq) {
@@ -1790,7 +1766,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
     PathSmootherPovSearchState* povSearchState = (PathSmootherPovSearchState*)a2__p;
     SKD_FN(14123b930);
     Struct_14123f6f0* searchState = (Struct_14123f6f0*)&povSearchState->currentNode;
-    Struct_14123b930_v7* unk18 = (Struct_14123b930_v7*)((Struct_14123b930_a2*)povSearchState)->currentLocation;
+    Struct_14123b930_v7* unk18 = (Struct_14123b930_v7*)&povSearchState->unk18;
     int32_t* unk08 = (int32_t*)povSearchState->currentNode;
     Struct_14123b930_v9* unk80 = (Struct_14123b930_v9*)povSearchState->unk80;
     if (unk80)
@@ -2430,7 +2406,7 @@ bool BSPathSmootherPOVSearch::Update() {
             *nextLink = (char*)insertPos;
             node->bucketSlot = bucketSlot;
             *bucketSlot = node;
-            if (endTime < ((Struct_14123e800_bestNodeSoFar*)(*(void**)&this->bestNodeSoFar))->heuristic)
+            if (endTime < ((NavMeshSearchNode*)(*(void**)&this->bestNodeSoFar))->heuristicCost)
                 *(void**)&this->bestNodeSoFar = node;
             if (++index >= this->connectedNodeCount)
                 goto LABEL_32;
@@ -2528,7 +2504,7 @@ void* BSPathSmootherPOVSearch::AddStartPOV() {
 // the point at a1+0x1c0 (or a1+0x1e0) more than 0.01 away, spawn an extra node pushed to the array at a1+0x2c0.
 void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
     SKD_FN(141239d30);
-    Struct_1407bb190* object = (Struct_1407bb190*)((PathingRequest*)this->request)->restrictions.avoidNodeArray;
+    Struct_1407bb190* object = (Struct_1407bb190*)this->request->restrictions.avoidNodeArray;
     if (object) {
         _InterlockedIncrement((volatile long*)&object->refCount);
         for (u32 i = 0; i < (u32)object->avoidNodeCount; ++i) {
@@ -2538,7 +2514,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             *(u32*)&avoidNode->positionX = e->positionX;
             *(u32*)&avoidNode->positionY = e->positionY;
             *(u32*)&avoidNode->positionZ = e->positionZ;
-            avoidNode->avoidRadius = (((PathingRequest*)this->request)->actorAttributes.radius + e->radius) + 5.0f;
+            avoidNode->avoidRadius = (this->request->actorAttributes.radius + e->radius) + 5.0f;
             PushPtr_141239d30((char*)&this->avoidNodePOVs, (char*)avoidNode);
             void* lst = this->tracker;
             if (lst)

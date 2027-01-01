@@ -11,15 +11,6 @@
 #include "types/_nested.h"
 struct TESObjectCELL;
 
-namespace {
-// Struct_140516750_firstEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140516750_firstEntry {
-    unsigned char _pad_0[0x40];
-    unsigned int nodeState;  // 40  src: GUESS (low) (field of BGSTerrainNode)
-};
-static_assert(sizeof(Struct_140516750_firstEntry) == 0x44, "Struct_140516750_firstEntry layout");
-}
-
 extern "C" void TESObjectCELL_GetWorldXandY(TESObjectCELL* obj, void* x, void* y);  // 1402bc6d0
 extern "C" unsigned int TESObjectCELL_GetDataXandY(TESObjectCELL* obj, void* gx, void* gy);  // 1402bc660
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int z);  // 1401b4d80
@@ -67,7 +58,7 @@ void BGSTerrainManager::RegisterCellGridEntries(TESObjectCELL* cellObj /* src: G
     ((int*)pos0)[2] = 0;
     BGSTerrainNode* grid = this->rootNode;  // src: GUESS (medium) root node used for grid lookups
     if (!grid) return;
-    Struct_140516750_firstEntry* firstEntry = (Struct_140516750_firstEntry*)grid->GetNodeForPoint((long long)pos0, this->treeLevel);  // src: GUESS (low) grid entry for first cell
+    BGSTerrainNode* firstEntry = (BGSTerrainNode*)grid->GetNodeForPoint((long long)pos0, this->treeLevel);  // src: GUESS (low) grid entry for first cell
     if (!firstEntry) return;
     firstEntry->nodeState |= 0x2000;
     int gx, gy;  // src: GUESS (medium) grid coordinates of the cell
@@ -79,7 +70,7 @@ void BGSTerrainManager::RegisterCellGridEntries(TESObjectCELL* cellObj /* src: G
     ((int*)pos1)[2] = 0;
     grid = this->rootNode;
     if (!grid) return;
-    Struct_140516750_firstEntry* secondEntry = (Struct_140516750_firstEntry*)grid->GetNodeForPoint((long long)pos1, this->maxLevel);  // src: GUESS (low) grid entry for second cell
+    BGSTerrainNode* secondEntry = (BGSTerrainNode*)grid->GetNodeForPoint((long long)pos1, this->maxLevel);  // src: GUESS (low) grid entry for second cell
     if (!secondEntry) return;
     unsigned* lock = (unsigned*)&this->immediateUpdateLock;  // src: GUESS (medium) recursive lock at +0x98
     BSRecursiveLock_Lock(lock, 0);

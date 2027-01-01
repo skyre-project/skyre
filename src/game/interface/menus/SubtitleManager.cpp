@@ -110,14 +110,6 @@ extern "C" void SubtitleManager_ApplyDistanceCheck(SubtitleManager* self);  // 1
 extern "C" void QuickSortEntries_84aa0(char* self, char* base, int zero, unsigned n);  // 140984aa0
 extern "C" unsigned char SubtitleManager_DisplayNextSubtitle(SubtitleManager* self);  // 140984530
 namespace {
-// Struct_140984530_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140984530_ref {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140984530_ref) == 0x78, "Struct_140984530_ref layout");
-}
-namespace {
 // Struct_140984530_asChar2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140984530_asChar2 {
     unsigned char _pad_0[0x40];
@@ -486,7 +478,7 @@ bool SubtitleManager::DisplayNextSubtitle() {
                 if (bShowSubtitleSpeakerName_Interface != 0) {
                     const char* speakerName = nullptr;  // src: GUESS (medium)
                     TESForm* asChar = ((ref->formType == FormType::kActorCharacter) ? (ref) : nullptr);  // src: GUESS (low)
-                    if (!asChar || ExtraDataList_GetTextData(((Struct_140984530_ref*)ref)->extraList) != nullptr) {
+                    if (!asChar || ExtraDataList_GetTextData(&((TESObjectREFR*)ref)->extraList) != nullptr) {
                         speakerName = (const char*)TESObjectREFR_GetDisplayFullName((long long)ref);
                     } else {
                         Struct_140984530_asChar2* asChar2 = (Struct_140984530_asChar2*)((ref->formType == FormType::kActorCharacter) ? ((char*)ref) : nullptr);  // src: GUESS (low)

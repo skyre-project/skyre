@@ -25,16 +25,6 @@ static_assert(sizeof(Struct_140d7a450_unk00) == 0x10, "Struct_140d7a450_unk00 la
 }
 
 namespace {
-// Struct_140d7a450_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d7a450_result {
-    unsigned int refTag;  // 00  src: GUESS (low)
-    unsigned char _pad_4[0x4];
-    long long resource;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7a450_result) == 0x10, "Struct_140d7a450_result layout");
-}
-
-namespace {
 struct Struct_140d7a450_buckets;
 }
 
@@ -93,15 +83,15 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
     char* buckets = (char*)map->entries;  // src: GUESS (medium)
     Struct_140d7a450_probeSlot* slot = (Struct_140d7a450_probeSlot*)&((Struct_140d7a450_buckets_el*)buckets)[bucketIdx];  // src: GUESS (medium)
     __int64 slotKey = slot->chainNext;  // src: GUESS (medium)
-    Struct_140d7a450_result* result;  // src: GUESS (medium)
+    GFxObjectMapEntry* result;  // src: GUESS (medium)
     if (slotKey == -2) {
         // Empty slot: fill it directly.
         slot->chainNext = -1;
         slot->hashVal = *(unsigned int*)value->resourceId;
-        result = (Struct_140d7a450_result*)value->resourceHandle;
-        unsigned int kind = result->refTag;  // src: GUESS (medium)
+        result = value->resourceHandle;
+        unsigned int kind = result->key;  // src: GUESS (medium)
         slot->refTag = kind;
-        __int64 ptr = result->resource;  // src: GUESS (medium)
+        __int64 ptr = (long long)result->value;  // src: GUESS (medium)
         slot->resource = ptr;
         if (!kind) {
             if (ptr)
@@ -125,7 +115,7 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
             probeSlot->resource = ptr;
             if (!kind && ptr)
                 GFxResource_AddRef_077d0(ptr);
-            result = (Struct_140d7a450_result*)GHashNode_assign_7ca20(&slot->hashVal, value);
+            result = (GFxObjectMapEntry*)GHashNode_assign_7ca20(&slot->hashVal, value);
             slot->chainNext = probe;
         } else {
             s64* prevLink = (s64*)&((Struct_140d7a450_buckets_el*)buckets)[homeIdx].chainNext;  // src: GUESS (medium)
@@ -156,7 +146,7 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
                     GFxResource_Release_07fb0(ptr3);
             }
             slot->refTag = newValue->key;
-            result = (Struct_140d7a450_result*)newValue->value;
+            result = (GFxObjectMapEntry*)newValue->value;
             slot->resource = (__int64)result;
             slot->chainNext = -1;
         }

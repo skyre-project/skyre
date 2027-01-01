@@ -25,15 +25,6 @@ static_assert(sizeof(Struct_140a68070_extra) == 0x10, "Struct_140a68070_extra la
 }
 
 namespace {
-// Struct_140a68070_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a68070_entry_2 {
-    unsigned char _pad_0[0x80];
-    unsigned char versionText[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140a68070_entry_2) == 0x88, "Struct_140a68070_entry_2 layout");
-}
-
-namespace {
 // Struct_140a68070_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a68070_entry {
     unsigned char _pad_0[0x70];
@@ -103,7 +94,7 @@ extern "C" long long sub_140a68070(char* self /* src: GUESS (low) */, const Rec*
                 entry->unk78 = *(int*)extra;
                 if (((Struct_140a68070_extra*)extra)->versionText)
                     fallback = ((Struct_140a68070_extra*)extra)->versionText;
-                BSString_Set_0d710(((Struct_140a68070_entry_2*)entry)->versionText, fallback, 0);  // src: GUESS (low)
+                BSString_Set_0d710(&entry->unk80, fallback, 0);  // src: GUESS (low)
                 BSTArray_BSFixedString_Assign(entry, info);  // src: GUESS (low)
                 *(long long*)&entry->unk70 = value;
                 entry->active = flags;

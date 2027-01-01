@@ -62,7 +62,7 @@ struct LoadOrderEntry : public UI_element {
     UI_image* previewImage;                   // 78  (retail code: UI_image)  // src: GUESS (confidence: medium) (large picture at the left with the content's texture)
     UI_image* enabledIcon;                    // 80  (retail code: UI_image)  // src: GUESS (confidence: medium) (picture switched between two textures by the enabled state)
     void* statusIcon;                         // 88  // src: GUESS (confidence: low) (small picture before the size, shown by a content flag)
-    void* highlightImage;                     // 90  // src: GUESS (confidence: medium) (picture shown only while the entry is highlighted)
+    UI_image* highlightImage;                 // 90  // src: GUESS (confidence: medium) (picture shown only while the entry is highlighted)  // type src: EXE (the code stores or reads this class here)
     uint8_t isHighlighted;                    // 98  std::uint8_t  // src: GUESS (confidence: medium) (copied to the visibility of the highlight, cleared on focus loss)
     unsigned char _pad_99[0x7];
     Struct_1415fff20* content;                // A0  (retail code: Struct_1415fff20)  // src: GUESS (confidence: medium) (marketplace content the texts and pictures are taken from)

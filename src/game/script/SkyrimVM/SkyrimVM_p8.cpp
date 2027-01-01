@@ -1,6 +1,7 @@
 // SkyrimVM: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimVM.h
 #include "types/SkyrimScript__DelayFunctor.h"
+#include "types/_nested.h"
 #include "types/SkyrimScript__Store.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
@@ -38,23 +39,6 @@ struct Struct_1409e7bb0_node {
 static_assert(sizeof(Struct_1409e7bb0_node) == 0x10, "Struct_1409e7bb0_node layout");
 }
 
-namespace {
-// Struct_1409e3770_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e3770_lock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e3770_lock) == 0x8, "Struct_1409e3770_lock layout");
-}
-
-namespace {
-// Struct_1409e7bb0_writer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e7bb0_writer {
-    unsigned char _pad_0[0x10];
-    void* cursor;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e7bb0_writer) == 0x18, "Struct_1409e7bb0_writer layout");
-}
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 struct Stream;
@@ -261,15 +245,15 @@ unsigned int SkyrimVM::GetTimeOutsideMenus() {
 unsigned int SkyrimVM::GetTimeIncludingMenus() {
     SKD_FN(1409e3770);
     // header names 0x694 currentVMGameTime; here it is used as the lock word
-    Struct_1409e3770_lock* lock = (Struct_1409e3770_lock*)&this->currentVMTimeLock;  // src: GUESS (medium) recursive owner-tagged lock
-    BSRecursiveLock_Lock(&lock->ownerThread, 0);
+    clib::BSSpinLock* lock = &this->currentVMTimeLock;  // src: GUESS (medium) recursive owner-tagged lock
+    BSRecursiveLock_Lock(&lock->owningThread, 0);
     unsigned int result = this->currentVMGameTime;  // src: GUESS (low) value returned to the caller
     if (lock) {
         _mm_lfence();
-        if (lock->ownerThread == GetCurrentThreadId()) {
+        if (lock->owningThread == GetCurrentThreadId()) {
             long* lockCount = (long*)&lock->lockCount;  // src: GUESS (medium) recursion count at lock+4
             if (*lockCount == 1) {
-                lock->ownerThread = 0;
+                lock->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange(lockCount, 0, 1);
                 return result;
@@ -544,9 +528,9 @@ bool SkyrimVM::sub_1409e7bb0(void* stream__p, BSTCommonLLMessageQueue* list /* s
         ok = result == 0;
         if (result)
             return ok;  // src: GUESS (low)
-        Struct_1409e7bb0_writer* writer = (Struct_1409e7bb0_writer*)(*(unsigned long long*)&streamBase->streamBuffer);  // src: GUESS (medium)
-        *(unsigned int*)writer->cursor = count;
-        *(unsigned long long*)&writer->cursor += 4;
+        BSStorageDefs__StreamBuffer* writer = streamBase->streamBuffer;  // src: GUESS (medium)
+        *(unsigned int*)writer->head = count;
+        *(unsigned long long*)&writer->head += 4;
     } else {
         result = (*(int (**)(Stream*, int, unsigned int*))(*(char**)streamBase + 0x28))(stream, 4, &count);
         ok = result == 0;

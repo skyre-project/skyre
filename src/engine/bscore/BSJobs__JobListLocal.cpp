@@ -11,14 +11,6 @@
 #include "types/BSJobs__JobThread.h"
 
 namespace {
-// Struct_140ebc170_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ebc170_self_h {
-    unsigned char _pad_0[0x70];
-    unsigned char activeCounts[0x8];  // 70  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140ebbc60_entry: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140ebbc60_entry {
     unsigned char _pad_0[0x8];
@@ -116,13 +108,6 @@ struct ArrSize {
 };
 }
 extern "C" void BSTArray_Assign_bcb40(void*, void*);  // 140ebcb40
-namespace {
-// Struct_140ebbe30_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ebbe30_self_h {
-    unsigned char _pad_0[0x70];
-    unsigned char activeCounts[0x8];  // 70  src: GUESS (medium)
-};
-}
 namespace {
 // Struct_140ebbe30_sibling: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebbe30_sibling {
@@ -283,7 +268,7 @@ unsigned BSJobs__JobListLocal::RunJobsInternal(unsigned unused2 /* src: GUESS (h
                 if (eventPtr)
                     SetEvent(*eventPtr);
                 done = 1;
-                _InterlockedDecrement64(&((volatile long long*)((Struct_140ebc170_self_h*)self)->activeCounts)[self->activeCountIndex]);
+                _InterlockedDecrement64(&((volatile long long*)&((BSJobs__JobListLocal*)self)->activeCounts)[self->activeCountIndex]);
                 result |= 2u;
             }
         }
@@ -396,7 +381,7 @@ void* BSJobs__JobListLocal::JobListLocal(void* internName /* src: GUESS (medium)
 // word and sets the idle bits (flags = (flags & ~4) | 3).
 unsigned BSJobs__JobListLocal::Reset() {
     SKD_FN(140ebe4f0);
-    BSJobs__JobListLocal* self = (BSJobs__JobListLocal*)this;
+    BSJobs__JobListLocal* self = this;
     if ((unsigned char)(self->flags >> 4) & 1) {
         BSTArray_Assign_bcb40(&self->signalJobCountAStaticBuffer[0], &(*(uint64_t*)&self->signalJobCountsBuffer));
         unsigned slotCount = (*(uint32_t*)&self->stalledJobCountsSize);  // src: GUESS (medium) element count of slot array
@@ -472,7 +457,7 @@ void BSJobs__JobListLocal::Kick(void* sibling__p, char wait /* src: GUESS (mediu
             *(void**)&self->unkA8 = 0;
         unsigned ringIndex = (self->activeCountIndex + 1) & 3;  // src: GUESS (medium)
         self->activeCountIndex = ringIndex;
-        ((unsigned long long*)((Struct_140ebbe30_self_h*)self)->activeCounts)[ringIndex] = 1;
+        ((unsigned long long*)&((BSJobs__JobListLocal*)self)->activeCounts)[ringIndex] = 1;
         if (!wait) {
             BSResource_WorkerGroup_Run(self);
             return;
@@ -503,7 +488,7 @@ void BSJobs__JobListLocal::Kick(void* sibling__p, char wait /* src: GUESS (mediu
 // until the pending count (+0x98) clears and run the completion routine sub_140ebe4f0. Finally mark finished.
 void BSJobs__JobListLocal::Wait() {
     SKD_FN(140ebc070);
-    BSJobs__JobListLocal* self = (BSJobs__JobListLocal*)this;
+    BSJobs__JobListLocal* self = this;
     if (self->jobs.size != 0) {
         if ((self->flags & 2) != 0 || (*(uint32_t*)&self->signalJobCountsSize) == 0) return;
         unsigned int tid = BSJobs_GetThreadIndexForId(GetCurrentThreadId());  // src: GUESS (medium) thread index from TLS id

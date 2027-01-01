@@ -76,23 +76,7 @@ struct Struct_1401f03b0_cur {
 };
 static_assert(sizeof(Struct_1401f03b0_cur) == 0x10, "Struct_1401f03b0_cur layout");
 }
-namespace {
-// Struct_1401f03b0_tail: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f03b0_tail {
-    void* reaction;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f03b0_tail) == 0x10, "Struct_1401f03b0_tail layout");
-}
 extern "C" unsigned int DAT_14369a278;
-namespace {
-// Struct_1401f0510_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f0510_node {
-    void* reaction;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f0510_node) == 0x10, "Struct_1401f0510_node layout");
-}
 extern "C" unsigned int BGSSaveGameBuffer_StartVariableSizedValue(void*);  // 140639c70
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(void*, unsigned long long, int);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void*, void*, int, int, int);  // 140639f00
@@ -176,7 +160,7 @@ void* TESReactionForm::SetFightReaction(TESFaction* key /* src: GUESS (medium) *
     void** slot;  // src: GUESS (medium) (list cursor, also the return value)
     int* tagSlot;  // src: GUESS (medium) (per-thread tag word)
     int savedTag;  // src: GUESS (high) (restored at exit)
-    Struct_1401f03b0_tail* tail;  // src: GUESS (medium) (list head link, advanced to last node)
+    clib::BSSimpleList<GROUP_REACTION *>* tail;  // src: GUESS (medium) (list head link, advanced to last node)
     void** newNode;  // src: GUESS (medium) (node allocated for the new entry)
     void** node;  // src: GUESS (medium) (walk cursor over the tail chain)
     slot = (void**)__readgsqword(0x58);
@@ -184,7 +168,7 @@ void* TESReactionForm::SetFightReaction(TESFaction* key /* src: GUESS (medium) *
     savedTag = *tagSlot;
     *tagSlot = 0x65;
     if (key) {
-        tail = (Struct_1401f03b0_tail*)&this->reactions;
+        tail = &this->reactions;
         slot = (void**)&this->reactions;
         if ((char*)this != (char*)0xFFFFFFFFFFFFFFF8ULL) {
             do {
@@ -195,7 +179,7 @@ void* TESReactionForm::SetFightReaction(TESFaction* key /* src: GUESS (medium) *
                     cur->fightReaction = value;
                     goto LABEL_19;
                 }
-                slot = (void**)((Struct_1401f03b0_tail*)slot)->next;
+                slot = (void**)(*(void **)&((clib::BSSimpleList<GROUP_REACTION *>*)slot)->next);
             } while (slot);
         }
         if (value) {
@@ -204,20 +188,20 @@ void* TESReactionForm::SetFightReaction(TESFaction* key /* src: GUESS (medium) *
             *slot = key;
             ((Struct_1401f03b0_cur*)slot)->unk08 = 0;
             ((Struct_1401f03b0_cur*)slot)->fightReaction = value;
-            for (node = (void**)tail->next; node; node = (void**)((Struct_1401f03b0_unk08*)node)->next)
-                tail = (Struct_1401f03b0_tail*)node;
-            if (tail->reaction) {
+            for (node = (void**)(*(void **)&tail->next); node; node = (void**)((Struct_1401f03b0_unk08*)node)->next)
+                tail = (clib::BSSimpleList<GROUP_REACTION *>*)node;
+            if ((*(void **)&tail->item)) {
                 slot = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
                 if (slot) {
                     *slot = newNode;
-                    ((Struct_1401f03b0_tail*)slot)->next = 0;
-                    tail->next = slot;
+                    (*(void **)&((clib::BSSimpleList<GROUP_REACTION *>*)slot)->next) = 0;
+                    (*(void **)&tail->next) = slot;
                 } else {
                     slot = 0;
-                    tail->next = 0;
+                    (*(void **)&tail->next) = 0;
                 }
             } else {
-                tail->reaction = slot;
+                (*(void **)&tail->item) = slot;
             }
         }
     }
@@ -234,9 +218,9 @@ void TESReactionForm::SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */) {
     if (((*(unsigned int*)((Struct_1401f0510_apSaveGameBuffer*)apSaveGameBuffer)->unk1B) >> 2 & 1) != 0) {
         int recordCount = 0;  // src: GUESS (medium)
         unsigned int flags = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);  // src: GUESS (low)
-        Struct_1401f0510_node* node = (Struct_1401f0510_node*)&this->reactions;  // src: GUESS (medium)
-        for (; node != 0; node = (Struct_1401f0510_node*)node->next) {
-            Struct_1401f0510_record* record = (Struct_1401f0510_record*)node->reaction;  // src: GUESS (medium)
+        clib::BSSimpleList<GROUP_REACTION *>* node = &this->reactions;  // src: GUESS (medium)
+        for (; node != 0; node = (clib::BSSimpleList<GROUP_REACTION *>*)(*(void **)&node->next)) {
+            Struct_1401f0510_record* record = (Struct_1401f0510_record*)(*(void **)&node->item);  // src: GUESS (medium)
             if (record != 0) {
                 BGSSaveGameBuffer_SaveFormID_39b00(apSaveGameBuffer, ((unsigned long long*)record)[0], 0);
                 BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, (unsigned long long*)record + 1, 4, 4, 0);

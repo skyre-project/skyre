@@ -1,6 +1,7 @@
 // BSScript__UnlinkedTypes__InstructionBuilder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__UnlinkedTypes__InstructionBuilder.h
 #include "types/BSScript__UnlinkedTypes__InstructionBuilder.h"
+#include "types/BSScript__UnlinkedTypes__InstructionStream.h"
 #include "types/Struct_1414d8fc0.h"
 #include "pex7_common.h"
 #include <string.h>
@@ -83,14 +84,6 @@ struct Struct_1414d92b0_block {
 static_assert(sizeof(Struct_1414d92b0_block) == 0x20, "Struct_1414d92b0_block layout");
 }
 // sub_1414d8f30: init record (ptr, id, flag, zeroed fields, two sub-inits, bump counter at *(*self)+0x28 by 12).
-namespace {
-// Struct_1414d8f30_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414d8f30_owner {
-    unsigned char _pad_0[0x28];
-    void* writeCursor;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414d8f30_owner) == 0x30, "Struct_1414d8f30_owner layout");
-}
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
 
@@ -205,7 +198,7 @@ void BSScript__UnlinkedTypes__InstructionBuilder::RevertAllArguments() {
 char* BSScript__UnlinkedTypes__InstructionBuilder::InstructionBuilder(void* owner__p, unsigned id /* src: GUESS (medium) */, bool allowMatch /* src: GUESS (low) */) {
     SKD_FN(1414d8f30);
     BSScript__UnlinkedTypes__InstructionBuilder* self = (BSScript__UnlinkedTypes__InstructionBuilder*)this;
-    Struct_1414d8f30_owner* owner /* src: GUESS (low) */ = (Struct_1414d8f30_owner*)owner__p;
+    BSScript__UnlinkedTypes__InstructionStream* owner /* src: GUESS (low) */ = (BSScript__UnlinkedTypes__InstructionStream*)owner__p;
     self->pool = owner;
     self->opcode = id;
     self->isVarargCall = allowMatch && id == 0x17;
@@ -214,9 +207,9 @@ char* BSScript__UnlinkedTypes__InstructionBuilder::InstructionBuilder(void* owne
     self->unk20 = true;
     BSTArrayHeapAllocator_ctor(&self->argumentArray);
     BSTArrayBase_ctor(&self->argumentCount);
-    Struct_1414d8f30_owner* pool = (Struct_1414d8f30_owner*)self->pool;  // src: GUESS (low)
+    BSScript__UnlinkedTypes__InstructionStream* pool = (BSScript__UnlinkedTypes__InstructionStream*)self->pool;  // src: GUESS (low)
     // bump the owner's pool counter by one 12-byte slot, and link this record to the previous head
-    self->streamOffset = pool->writeCursor;
-    *(unsigned long long*)&pool->writeCursor += 12;
+    self->streamOffset = pool->currentInstruction;
+    *(unsigned long long*)&pool->currentInstruction += 12;
     return (char*)self;
 }

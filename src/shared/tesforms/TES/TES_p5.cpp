@@ -26,22 +26,11 @@
 #include "types/bhkWorld.h"
 #include "types/Struct_TES_exteriorBuffer_el.h"
 
-namespace {
-// Struct_1401a30a0_sky: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401a30a0_sky {
-    unsigned char _pad_0[0x1BC];
-    int mode;  // 1BC  src: GUESS (low) (field of Sky)
-};
-static_assert(sizeof(Struct_1401a30a0_sky) == 0x1C0, "Struct_1401a30a0_sky layout");
-}
-
 struct BGSSaveLoadGame;
 struct PlayerCharacter;
 struct ProcessLists;
 struct TESWaterSystem;
 
-// Opaque_1401a30a0_sky: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401a30a0_sky;
 extern "C" void* TESForm_LookupFormByID(void*, int, int);  // 1401b4b50
 extern "C" float TESObjectLAND_GetFadeAmount(void*);  // 1402ad340
 extern "C" unsigned DAT_142079eb0;
@@ -140,14 +129,6 @@ static __forceinline void cellRelease(TESObjectREFR* c) {
     int prevRefs = _InterlockedExchangeAdd((volatile long*)&c->_refCount, -1);  // src: GUESS (medium)
     if (((unsigned)(prevRefs - 1) & 0x3ff) == 0)
         ((void (*)(void*))(*(const BSHandleRefObject_vtbl**)(&static_cast<BSHandleRefObject&>(*c)))->DeleteThis)(&static_cast<BSHandleRefObject&>(*c));  // class: GUESS (confidence: medium) (read, not recorded)
-}
-namespace {
-// Struct_1401a4a30_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401a4a30_cur {
-    void* countEntry;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a4a30_cur) == 0x10, "Struct_1401a4a30_cur layout");
 }
 struct LNode {
     u64 key;
@@ -396,8 +377,8 @@ void TES::LeaveInterior(float* pos) {
         if (skyCell != 0 && *(char*)&((TESObjectCELL*)skyCell)->cellState == 7) TESObjectCELL_AttachLights(skyCell, 1);
     }
     sub_14150f340(g_pMainShadowSceneNode, true, true);  // retail 0x1401a3692: r8b = 1, edx = r8b
-    Opaque_1401a30a0_sky* sky = (Opaque_1401a30a0_sky*)(*(char**)&self->sky);  // src: GUESS (low) (TES+0x100 sky)
-    if (((Struct_1401a30a0_sky*)sky)->mode != 0) {
+    Sky* sky = self->sky;  // src: GUESS (low) (TES+0x100 sky)
+    if (sky->mode != 0) {
         char isWet = 0;  // src: GUESS (low)
         int lodMode = 3;  // src: GUESS (low)
         u64 waterPlane = zeroValue;  // src: GUESS (low)
@@ -406,11 +387,11 @@ void TES::LeaveInterior(float* pos) {
             waterPlane = *(u64*)&((TESWorldSpace*)(*(char**)&self->worldSpace))->lightingTemplate;
             if (waterPlane != 0) lodMode = 2 - (isWet != 0);
         }
-        unsigned playerFlags = *(unsigned*)&((Sky*)(*(char**)&self->sky))->flags;  // src: GUESS (low)
+        unsigned playerFlags = *(unsigned*)&self->sky->flags;  // src: GUESS (low)
         unsigned newPlayerFlags = playerFlags | 0x80;  // src: GUESS (low)
         if (isWet == 0) newPlayerFlags = playerFlags & 0xffffff7f;
-        *(unsigned*)&((Sky*)(*(char**)&self->sky))->flags = newPlayerFlags;
-        *(u64*)&((Sky*)(*(char**)&self->sky))->extLightingOverride = waterPlane;
+        *(unsigned*)&self->sky->flags = newPlayerFlags;
+        *(u64*)&self->sky->extLightingOverride = waterPlane;
         Sky_SetMode(*(void**)&self->sky, lodMode);
     }
     if (*(char*)&self->runningCellTests != 0 || *(char*)&self->runningCellTests2 != 0) TES_ShowLoadingMenu(0, 0, 0, 1);
@@ -476,9 +457,9 @@ void TES::RunReferenceMovement() {
 void TES::AdjustKeyedCounter(unsigned long long key /* src: GUESS (medium) lookup key */, unsigned long long delta /* src: GUESS (medium) counter adjustment */) {
     SKD_FN(1401a4a30);
     AutoMemContext tag(MC_GAME_MISC);
-    Struct_1401a4a30_cur* listHead = (Struct_1401a4a30_cur*)&this->deadCount;  // src: GUESS (high) list head slot at +0x150
-    for (Struct_1401a4a30_cur* cur = listHead; cur != 0 && cur->countEntry != 0; cur = (Struct_1401a4a30_cur*)cur->next) {  // src: GUESS (medium) walk the list
-        LNode* entry = (LNode*)cur->countEntry;  // src: GUESS (medium) node payload
+    clib::BSSimpleList<void *>* listHead = &this->deadCount;  // src: GUESS (high) list head slot at +0x150
+    for (clib::BSSimpleList<void *>* cur = listHead; cur != 0 && cur->item != 0; cur = cur->next) {  // src: GUESS (medium) walk the list
+        LNode* entry = (LNode*)cur->item;  // src: GUESS (medium) node payload
         if (entry->key == key) {
             // existing key: bump its counter and stop
             entry->cnt = entry->cnt + (short)delta;
@@ -488,17 +469,17 @@ void TES::AdjustKeyedCounter(unsigned long long key /* src: GUESS (medium) looku
     LNode* newEntry = (LNode*)MMAlloc(0x10);  // src: GUESS (medium) new {key, count} node
     newEntry->key = key;
     newEntry->cnt = delta;
-    if (listHead->countEntry != 0) {
+    if (listHead->item != 0) {
         // non-empty list: chain the old head behind a link node kept at +0x158
         LLink* link = (LLink*)MMAlloc(0x10);  // src: GUESS (medium) link node
         if (link != 0) {
-            link->item = listHead->countEntry;
+            link->item = listHead->item;
             link->next = 0;
         }
         link->next = this->deadCount.next;
         *(void**)&this->deadCount.next = link;
     }
-    listHead->countEntry = newEntry;
+    listHead->item = newEntry;
 }
 
 // sub_1401a5510  name: TES::GetLandNormal  // src: FO4_PDB (TES::GetLandNormal, obj order: same position between paired neighbours, sim 0.68)

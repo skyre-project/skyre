@@ -89,18 +89,6 @@ struct Struct_1403db930_node {
 static_assert(sizeof(Struct_1403db930_node) == 0x18, "Struct_1403db930_node layout");
 }
 
-namespace {
-// Struct_1403db930_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403db930_entry {
-    Struct_1403db930_unk00* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    Struct_1403db930_owner* owningQuest;      // 10  src: GUESS (low) (field of BGSBaseAlias)
-    unsigned int formId;                 // 18  src: GUESS (low)
-    unsigned int flags;                 // 1C  src: GUESS (low) (field of BGSBaseAlias)
-};
-static_assert(sizeof(Struct_1403db930_entry) == 0x20, "Struct_1403db930_entry layout");
-}
-
 extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(void* self);  // 140162e90
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void sub_140189840(ExtraTextDisplayData* self);
@@ -141,9 +129,9 @@ extern "C" long long sub_1403db930(Struct_1403db930_list* list /* src: GUESS (lo
         char** last = p + count;  // src: GUESS (medium)
         if (p != last) {
             do {
-                Struct_1403db930_entry* entry = (Struct_1403db930_entry*)*p;  // src: GUESS (medium)
+                BGSBaseAlias* entry = (BGSBaseAlias*)*p;  // src: GUESS (medium)
                 if (entry) {
-                    Struct_1403db930_refHandle* refHandle = (Struct_1403db930_refHandle*)((BGSBaseAlias*)entry)->QType();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
+                    Struct_1403db930_refHandle* refHandle = (Struct_1403db930_refHandle*)entry->QType();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
                     if (refHandle->typeName == g_strRef) {
                         bool hasFlag = ((entry->flags >> 14) & 1) != 0;  // src: GUESS (low)
                         if (!hasFlag) {
@@ -166,8 +154,8 @@ extern "C" long long sub_1403db930(Struct_1403db930_list* list /* src: GUESS (lo
                             }
                         }
                         if (hasFlag) {
-                            unsigned formId = entry->formId;  // src: GUESS (low)
-                            Struct_1403db930_owner* owner = entry->owningQuest;  // src: GUESS (low)
+                            unsigned formId = entry->aliasID;  // src: GUESS (low)
+                            Struct_1403db930_owner* owner = (Struct_1403db930_owner *)entry->owningQuest;  // src: GUESS (low)
                             char* lock = (char*)&owner->lock;  // src: GUESS (medium)
                             BSReadWriteLock_LockForRead((unsigned*)lock);
                             LockRel lg;

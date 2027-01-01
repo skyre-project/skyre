@@ -9,14 +9,6 @@
 #include <float.h>
 #include "skd_ints.h"
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
-namespace {
-// Struct_141246f40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141246f40_self {
-    unsigned char _pad_0[0x18];
-    unsigned char points[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141246f40_self) == 0x20, "Struct_141246f40_self layout");
-}
 // Opaque_141246f40_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141246f40_target;
 namespace {
@@ -133,7 +125,7 @@ unsigned* VelocityObstacle__Polygon::Polygon() {
 void VelocityObstacle__Polygon::Destruct_141246f40() {
     SKD_FN(141246f40);
     VelocityObstacle__Polygon* self /* src: GUESS (low) */ = this;
-    Struct_141246f40_recordBase* recordBase = (Struct_141246f40_recordBase*)((Struct_141246f40_self*)self)->points;  // src: GUESS (medium) (self+0x18 sub-record)
+    Struct_141246f40_recordBase* recordBase = (Struct_141246f40_recordBase*)&self->vertices;  // src: GUESS (medium) (self+0x18 sub-record)
     Opaque_141246f40_target* target = (Opaque_141246f40_target*)((recordBase->capacityFlags >= 0) ? recordBase->storage : (void*)&recordBase->storage);  // src: GUESS (medium) (resolved pointer or inline slot)
     if (target) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(recordBase);

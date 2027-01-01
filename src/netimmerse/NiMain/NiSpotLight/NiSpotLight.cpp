@@ -14,16 +14,6 @@
 #include "types/NiObject.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140f16370_pObject: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f16370_pObject {
-    unsigned char _pad_0[0x15C];
-    float outerSpotAngle;                       // 15C  src: GUESS (medium)
-    float innerSpotAngle;                       // 160  src: GUESS (medium)
-    float spotExponent;                       // 164  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f16370_pObject) == 0x168, "Struct_140f16370_pObject layout");
-}
 extern "C" void* vtbl_141a4e6d8[];
 extern "C" unsigned int NiPointLight_CopyMembers(NiPointLight* self, char* pDest, void* kCloning);  // 140efe1a0
 extern "C" NiPointLight* NiPointLight_ctor(char* self);  // 140efe4e0
@@ -102,11 +92,11 @@ bool NiSpotLight::IsEqual(NiObject* pObject /* name src: FO4_PDB */) {
     SKD_FN(140f16370);
     if (!this->NiPointLight::IsEqual(pObject))
         return false;
-    if (((Struct_140f16370_pObject*)pObject)->outerSpotAngle != this->outerSpotAngle)
+    if (((NiSpotLight*)pObject)->outerSpotAngle != this->outerSpotAngle)
         return false;
-    if (((Struct_140f16370_pObject*)pObject)->spotExponent != this->spotExponent)
+    if (((NiSpotLight*)pObject)->spotExponent != this->spotExponent)
         return false;
-    if (((Struct_140f16370_pObject*)pObject)->innerSpotAngle != this->innerSpotAngle)
+    if (((NiSpotLight*)pObject)->innerSpotAngle != this->innerSpotAngle)
         return false;
     return true;
 }

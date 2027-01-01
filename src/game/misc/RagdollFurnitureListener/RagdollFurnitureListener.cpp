@@ -16,16 +16,6 @@ struct Struct_140403a50_unk30 {
 };
 }
 
-namespace {
-// Struct_140403a50_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140403a50_candidate {
-    unsigned char _pad_0[0x230];
-    float linearVelocity;  // 230  src: GUESS (medium)
-    unsigned char _pad_234[0xC];
-    float angularVelocity;  // 240  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140403a50_candidate) == 0x244, "Struct_140403a50_candidate layout");
-}
 extern "C" __m128 DAT_1419ba670;
 extern "C" __m128 DAT_1417f3db0;
 extern "C" __m128 DAT_141867590;
@@ -50,7 +40,7 @@ void RagdollFurnitureListener::contactPointCallback(Struct_140403a50* ctx /* src
     hkpRigidBody* rootEntity = (hkpRigidBody*)(ctx->unk08);  // src: GUESS (low)
     if (!rootEntity)
         return;
-    Struct_140403a50_candidate* candidate = (Struct_140403a50_candidate*)ctx->unk10;  // src: GUESS (low)
+    hkpRigidBody* candidate = (hkpRigidBody*)ctx->unk10;  // src: GUESS (low)
     if (!candidate)
         return;
     if (!ctx->unk30)
@@ -79,12 +69,12 @@ void RagdollFurnitureListener::contactPointCallback(Struct_140403a50* ctx /* src
     }
 
     if (idx == 0xFFFFFFFF)
-        candidate = (Struct_140403a50_candidate*)rootEntity;
+        candidate = rootEntity;
 
     char temp;  // src: GUESS (low)
     if (!*hkpEntity_isActive((hkpEntity*)candidate, &temp) ||
-        ((_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&candidate->linearVelocity), kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_0p1)) & 7) == 7 &&
-         (_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&candidate->angularVelocity), kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_2)) & 7) == 7)) {
+        ((_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&candidate->motion.linearVelocity.x), kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_0p1)) & 7) == 7 &&
+         (_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&candidate->motion.angularVelocity.x), kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_2)) & 7) == 7)) {
         ((Struct_140403a50_unk30*)ctx->unk30)->flags |= 8u;
     }
 }

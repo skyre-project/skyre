@@ -2,6 +2,7 @@
 // Layout: types/MovementPathManagerAgentAvoidBox.h
 #include "static_fixed_name.h"
 #include "types/IMovementState.h"
+#include "types/BSPathingDoor.h"
 #include "types/IMovementParameters.h"
 #include "polymorphic_object.h"
 #include "types/IMovementPathManagerAgent.h"
@@ -31,16 +32,6 @@ struct Struct_14122f740_agentPtr {
 }
 
 namespace {
-// Struct_14122f5f0_lockRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14122f5f0_lockRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14122f5f0_lockRef) == 0x10, "Struct_14122f5f0_lockRef layout");
-}
-
-namespace {
 // Struct_14122f740_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122f740_v8 {
     unsigned char _pad_0[0x8];
@@ -60,16 +51,6 @@ static_assert(sizeof(Struct_14122f740_v9) == 0x10, "Struct_14122f740_v9 layout")
 }
 
 namespace {
-// Struct_14122f8f0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14122f8f0_slot {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14122f8f0_slot) == 0x10, "Struct_14122f8f0_slot layout");
-}
-
-namespace {
 // Struct_14122f840_outResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122f840_outResult {
     unsigned char _pad_0[0x8];
@@ -86,16 +67,6 @@ struct Struct_14122f8f0_v4 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14122f8f0_v4) == 0x10, "Struct_14122f8f0_v4 layout");
-}
-
-namespace {
-// Struct_14122f430_unk80Ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14122f430_unk80Ref {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14122f430_unk80Ref) == 0x10, "Struct_14122f430_unk80Ref layout");
 }
 
 namespace {
@@ -324,9 +295,9 @@ void MovementPathManagerAgentAvoidBox::Destruct() {
     CombatSearchLockData* unk98Tail = (CombatSearchLockData*)this->lastDoor;  // src: GUESS (low) (second read of unk98) [retyped unk98Tail -> CombatSearchLockData: GUESS (confidence: medium), read off the code]
     if (unk98Tail && _InterlockedExchangeAdd((volatile long*)&unk98Tail->_refCount, -1) == 1)
         ((PolymorphicObject*)unk98Tail)->DeletingDtor(1);
-    Struct_14122f430_unk80Ref* unk80Ref = (Struct_14122f430_unk80Ref*)this->avoidBoxResultDoor;  // src: GUESS (low) (refcounted copy of avoidBoxResultDoor)
+    BSPathingDoor* unk80Ref = (BSPathingDoor*)this->avoidBoxResultDoor;  // src: GUESS (low) (refcounted copy of avoidBoxResultDoor)
     if (unk80Ref) {
-        int prevCount = _InterlockedExchangeAdd((volatile long*)&unk80Ref->refCount, -1);  // src: GUESS (high) (value returned by InterlockedExchangeAdd)
+        int prevCount = _InterlockedExchangeAdd((volatile long*)&unk80Ref->_refCount, -1);  // src: GUESS (high) (value returned by InterlockedExchangeAdd)
         if (prevCount == 1)
             ((PolymorphicObject*)unk80Ref)->DeletingDtor(prevCount);
     }
@@ -341,10 +312,10 @@ __int64 MovementPathManagerAgentAvoidBox::ReleaseLock() {
     char* provider = (char*)this->movementState;  // src: GUESS (low) object at +0x10, called via vslot 1
     value = ((long long (*)(void*))(*(const IMovementState_vtbl**)provider)->DoGetNumericID)(provider);
     this->operationId = (int)value;
-    Struct_14122f5f0_lockRef* lockRef = (Struct_14122f5f0_lockRef*)this->lastDoor;  // src: GUESS (medium) refcounted object at +0x98
+    BSPathingDoor* lockRef = (BSPathingDoor*)this->lastDoor;  // src: GUESS (medium) refcounted object at +0x98
     if (lockRef) {
         this->lastDoor = 0;
-        value = (unsigned int)_InterlockedExchangeAdd((volatile long*)&lockRef->refCount, -1);
+        value = (unsigned int)_InterlockedExchangeAdd((volatile long*)&lockRef->_refCount, -1);
         if ((unsigned int)value == 1)
             return (long long)((PolymorphicObject*)lockRef)->DeletingDtor(1);
     }
@@ -431,10 +402,10 @@ void MovementPathManagerAgentAvoidBox::ClearPath() {
             }
         }
         self->state = 0;
-        Struct_14122f8f0_slot* slot = (Struct_14122f8f0_slot*)self->lastDoor;  // src: GUESS (medium)
+        BSPathingDoor* slot = (BSPathingDoor*)self->lastDoor;  // src: GUESS (medium)
         if (slot) {
             self->lastDoor = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&slot->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&slot->_refCount, -1) == 1)
                 ((PolymorphicObject*)slot)->DeletingDtor(1);
         }
     }

@@ -1,6 +1,7 @@
 // name: PlayerCamera::ComputeCameraCastOrigin  // src: GUESS (confidence: low) (reads owner node position, offsets by scaled rotation axis, then calls ApplyCameraCaster)
 // Reads a 3-float origin from the owner node (or the cached node), offsets it by a scaled rotation axis, and returns whether the result is the zero sentinel.
 #include "types/NiRefObject.h"
+#include "types/NiAVObject.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include <windows.h>
@@ -28,18 +29,6 @@ static_assert(sizeof(Struct_1408f4530_DAT_14331c458) == 0xC, "Struct_1408f4530_D
 }
 
 namespace {
-// Struct_1408f4530_cachedNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408f4530_cachedNode {
-    unsigned char _pad_0[0xA0];
-    float posX;                        // A0  src: GUESS (medium)
-    float posY;                        // A4  src: GUESS (medium)
-    float posZ;                        // A8  src: GUESS (medium)
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_1408f4530_cachedNode) == 0xB0, "Struct_1408f4530_cachedNode layout");
-}
-
-namespace {
 // Struct_1408f4530_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408f4530_owner {
     void* unk00;  // 00
@@ -58,7 +47,7 @@ struct Struct_1408f4530_self {
     unsigned char _pad_18[0xF4];
     float distance;  // 10C  src: GUESS (low)
     unsigned char _pad_110[0x10];
-    Struct_1408f4530_cachedNode* targetNode;  // 120  src: GUESS (low)
+    NiAVObject* targetNode;  // 120  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408f4530_self) == 0x128, "Struct_1408f4530_self layout");
 }
@@ -71,17 +60,17 @@ extern "C" char DAT_14331c458[];
 extern "C" bool sub_1408f4530(Struct_1408f4530_self* self /* src: GUESS (high) */, float* outVec /* src: GUESS (medium) */, float* rotation /* src: GUESS (low) */) {
     Struct_1408f4530_owner* owner = 0;  // src: GUESS (medium)
     if (((bool (*)(char*, void**))&PlayerCamera_GetCameraTarget)((char*)self->camera, (void**)&owner)) {
-        Struct_1408f4530_cachedNode* cachedNode = self->targetNode;  // src: GUESS (medium)
+        NiAVObject* cachedNode = self->targetNode;  // src: GUESS (medium)
         if (cachedNode) {
-            outVec[0] = cachedNode->posX;
-            outVec[1] = cachedNode->posY;
-            outVec[2] = cachedNode->posZ;
+            outVec[0] = cachedNode->world.translate.x;
+            outVec[1] = cachedNode->world.translate.y;
+            outVec[2] = cachedNode->world.translate.z;
         } else {
             // Owner has no cached node: query it through vfunc 0x378, then lift Z by the owner offset.
-            Struct_1408f4530_cachedNode* node = (Struct_1408f4530_cachedNode*)((TESObjectREFR*)owner)->Get3D1(0);  // src: GUESS (medium)
-            outVec[0] = node->posX;
-            outVec[1] = node->posY;
-            outVec[2] = node->posZ;
+            NiAVObject* node = ((TESObjectREFR*)owner)->Get3D1(0);  // src: GUESS (medium)
+            outVec[0] = node->world.translate.x;
+            outVec[1] = node->world.translate.y;
+            outVec[2] = node->world.translate.z;
             float offsetZ = Actor_GetEyeLevel((Actor*)owner);  // src: GUESS (medium)
             outVec[2] = offsetZ + outVec[2];
         }

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BGSMaterialObject.h"
+#include "types/LOADED_REF_DATA.h"
 #include "types/TESObjectSTAT.h"
 #include "types/BSTObjectArena.h"
 #include "types/TESObject.h"
@@ -26,15 +27,6 @@
 #include "types/TESModel.h"
 #include <stdint.h>
 #include <math.h>
-
-namespace {
-// Struct_140275b60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140275b60_base {
-    unsigned char _pad_0[0x30];
-    unsigned char releaseQueue[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140275b60_base) == 0x38, "Struct_140275b60_base layout");
-}
 
 namespace {
 // Struct_140276430_transform: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -184,10 +176,10 @@ void TESObject::UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
     AutoMemContext tag(MC_GAME_REF);  // src: GUESS (medium) (RAII guard that sets the allocation tag)
     if (!ref)
         return;
-    Struct_140275b60_base* base = (Struct_140275b60_base*)ref->loadedData;  // src: GUESS (medium)
+    LOADED_REF_DATA* base = ref->loadedData;  // src: GUESS (medium)
     if (!base)
         return;
-    BSTObjectArena* listHdr = (BSTObjectArena*)&base->releaseQueue;  // list header: {+0 head, +8 self, +0x10 mark, +0x18 free, ...}  // src: GUESS (medium)
+    BSTObjectArena* listHdr = (BSTObjectArena*)&base->handleList;  // list header: {+0 head, +8 self, +0x10 mark, +0x18 free, ...}  // src: GUESS (medium)
     Struct_140218000* cur;  // src: GUESS (low) [retyped cur -> Struct_140218000: GUESS (confidence: low), read off the code]
     if ((*(uint32_t*)&listHdr->size) != 0) {
         do {

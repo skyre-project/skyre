@@ -1,6 +1,7 @@
 // name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorOrbit>::Update  // src: LE_MAP (?Update@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorOrbit@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x4 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorOrbit@@ +1 more)
 // sub_1408b2900: dispatch on a state field, TLS-resolved callbacks, and a refcount release
 #include "types/NiRefObject.h"
+#include "types/CombatPath.h"
 #include "types/Actor.h"
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
@@ -36,15 +37,6 @@ static_assert(sizeof(Struct_1408b2900_unk6A0) == 0x160, "Struct_1408b2900_unk6A0
 }
 
 namespace {
-// Struct_1408b2900_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b2900_target {
-    unsigned char _pad_0[0x14];
-    int state;  // 14  src: GUESS (low) (field of CombatPath)
-};
-static_assert(sizeof(Struct_1408b2900_target) == 0x18, "Struct_1408b2900_target layout");
-}
-
-namespace {
 // Struct_1408b2900_thread: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b2900_thread {
     unsigned char _pad_0[0x6A0];
@@ -69,7 +61,7 @@ static_assert(sizeof(Struct_1408b2900_behavior) == 0xD8, "Struct_1408b2900_behav
 namespace {
 // Struct_1408b2900_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b2900_slot {
-    Struct_1408b2900_target* combatPath;     // 00  src: GUESS (medium)
+    CombatPath* combatPath;     // 00  src: GUESS (medium)
     float timerStartTime;                        // 08  src: GUESS (medium)
     float timerDuration;                        // 0C  src: GUESS (medium)
 };
@@ -98,9 +90,9 @@ struct RelGuard {
 extern "C" int sub_1408b2900(CombatBehaviorTreeNodeObjectBase* ctx /* src: GUESS (low) */, CombatBehaviorThread* apThread /* name src: FO4_PDB */) {
     Struct_1408b2900_slot* slot = (Struct_1408b2900_slot*)(*(char**)apThread + apThread->stackPos);  // src: GUESS (medium)
     CombatPath_Update(slot->combatPath);
-    Struct_1408b2900_target* target = slot->combatPath;  // src: GUESS (medium)
+    CombatPath* target = slot->combatPath;  // src: GUESS (medium)
     // Out-of-range state: ascend the behavior thread and bail out
-    if ((unsigned int)(target->state - 1) > 2) {
+    if ((unsigned int)((int)target->state - 1) > 2) {
         char** tls0 = (char**)__readgsqword(0x58);
         Struct_1408b2900_thread* thread0 = (Struct_1408b2900_thread*)tls0[g_tls_index];  // src: GUESS (medium)
         return ((char (*)(char*))CombatBehaviorThread_Ascend)((char*)thread0->currentThread);

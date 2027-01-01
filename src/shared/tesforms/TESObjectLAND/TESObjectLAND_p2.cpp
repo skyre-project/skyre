@@ -2,6 +2,7 @@
 // Layout: types/TESObjectLAND.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectLAND.cpp.
 #include "types/FORM_GROUP.h"
+#include "types/FORM.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/TESObjectCELL.h"
@@ -12,14 +13,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1402aa390_out: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402aa390_out {
-    unsigned char _pad_0[0xC];
-    unsigned char groupType[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402aa390_out) == 0x10, "Struct_1402aa390_out layout");
-}
 extern "C" char DAT_142078250[];
 extern "C" int TESObjectCELL_GetGroupSubBlockKey(TESObjectCELL* obj);  // 1402b96b0
 namespace {
@@ -160,7 +153,7 @@ void TESObjectLAND::CreateGroupData(FORM* apOutGroupFORM /* name src: FO4_PDB */
         if ((int)query->groupData.flags != id)
             return;
         *out = *(unsigned int*)g_TESObjectCELL_CreateGroupData_int;
-        *(unsigned long long*)((Struct_1402aa390_out*)out)->groupType = 6;
+        *(unsigned long long*)&((FORM*)out)->formID = 6;
         out[2] = objId;
     } else {
         if (kind != 6)

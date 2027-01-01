@@ -1,6 +1,7 @@
 // name: PathBuilderLOS::BuildLOSPath  // src: LE_MAP (?BuildLOSPath@PathBuilderLOS@@YA_NABV?$BSTSmartPointer@VPathingRequestLOS@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140503230: navmesh triangle centroid query, request allocation, and fallback handling
 #include "types/MemoryManager.h"
+#include "types/BSPathingSolution.h"
 #include "types/HandleRefRecord.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -27,12 +28,9 @@ static_assert(sizeof(Struct_140503230_obj) == 0x60, "Struct_140503230_obj layout
 }
 
 namespace {
-struct Struct_140503230_v27;
-}
-namespace {
 // Struct_140503230_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140503230_a2 {
-    Struct_140503230_v27* solutionState;  // 00  src: GUESS (low)
+    BSPathingSolution* solutionState;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140503230_a2) == 0x8, "Struct_140503230_a2 layout");
 }
@@ -45,21 +43,6 @@ struct Struct_140503230_v30 {
     char* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140503230_v30) == 0x10, "Struct_140503230_v30 layout");
-}
-
-namespace {
-// Struct_140503230_v27: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140503230_v27 {
-    unsigned char _pad_0[0x8];
-    int virtualNodeCapacity;  // 08  src: GUESS (low) (field of BSPathingSolution)
-    unsigned char _pad_C[0x4];
-    void* virtualNodes;  // 10  src: GUESS (low) (field of BSPathingSolution)
-    unsigned char _pad_18[0x68];
-    unsigned int virtualPathingNodesSize;  // 80  src: GUESS (low) (field of BSPathingSolution)
-    unsigned char _pad_84[0x8];
-    unsigned int nodeIndex;  // 8C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140503230_v27) == 0x90, "Struct_140503230_v27 layout");
 }
 
 namespace {
@@ -346,8 +329,8 @@ extern "C" unsigned char sub_140503230(void** pathRequestRef /* src: GUESS (low)
         SmartPtr unseenRef;
         unsigned short triOut = 0;
         if (losSearch.v72 && BSPathingLOSMap_GetUnseenNavMeshAndTriangle(losSearch.v72, (void**)&unseenRef.p, &triOut)) {
-            Struct_140503230_v27* solutionState = outSolution->solutionState;
-            uint32_t nodeIndex = solutionState->nodeIndex;
+            BSPathingSolution* solutionState = outSolution->solutionState;
+            uint32_t nodeIndex = solutionState->lastLoadedVirtualNodeIndex;
             if (nodeIndex == 0xFFFFFFFF || solutionState->virtualPathingNodesSize == 0) {
                 unsigned long long navHandle = BSNavmesh_QNavmeshInfo((char*)qin.navmesh);
                 Struct_140503230_v30* virtualNodeList = (Struct_140503230_v30*)&solutionState->virtualNodeCapacity;

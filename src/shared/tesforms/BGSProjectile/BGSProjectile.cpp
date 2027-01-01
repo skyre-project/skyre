@@ -2,6 +2,7 @@
 // Layout: types/BGSProjectile.h
 #include "mem_context.h"
 #include "types/InventoryEntryData.h"
+#include "types/BGSCollisionLayer.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BSFadeNode.h"
 #include "types/Struct_1401a83d0.h"
@@ -266,15 +267,6 @@ extern "C" void* BSAutoQueuedResourceCollection_arrow_b3120(void* p);  // 1401b3
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Maps the flag bits at +0x80 (& 0x7F0000) to a type code (0x3F..0x45, or 0).
-namespace {
-// Struct_1402660b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402660b0_p {
-    unsigned char _pad_0[0x30];
-    unsigned int collisionIdx;  // 30  src: GUESS (low) (field of BGSCollisionLayer)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_1402660b0_p) == 0x38, "Struct_1402660b0_p layout");
-}
 // sub_1402655e0  name: BGSProjectile::~BGSProjectile  // src: LE_MAP (order: between 140264d80 and 1402656c0, callees or strings agree)
 // Ctor/dtor-style teardown: sets vtables, destroys members at +0x108/+0x70/+0x40/+0x38, tail-calls base dtor.
 void* BGSProjectile::Destruct() {
@@ -709,7 +701,7 @@ unsigned int BGSProjectile::GetProjectileRefFormType() {
 unsigned int BGSProjectile::GetCollisionLayer() {
     SKD_FN(1402660b0);
     const BGSProjectile* self = (const BGSProjectile*)this;
-    const Struct_1402660b0_p* p = (Struct_1402660b0_p*)(*(unsigned long long*)&self->data_80.collisionLayer);
+    const BGSCollisionLayer* p = (BGSCollisionLayer*)(*(unsigned long long*)&self->data_80.collisionLayer);
     if (p)
         return p->collisionIdx;
 

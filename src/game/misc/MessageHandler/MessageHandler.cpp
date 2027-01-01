@@ -7,14 +7,6 @@
 #include "global_names.h"  // global names
 struct BSCoreMessage;
 
-namespace {
-// Struct_140fdc660_subobject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fdc660_subobject {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fdc660_subobject) == 0x18, "Struct_140fdc660_subobject layout");
-}
 struct Opaque_140fdc970_cur;
 extern "C" char DAT_141a6bdc8[];
 extern "C" char* DAT_14332ded0;
@@ -84,9 +76,9 @@ MessageHandler* MessageHandler::Construct(char flag /* src: GUESS (medium) */) {
     SKD_FN(140fdc660);
     BSCoreMessage_ctor(this /* src: GUESS (low) */);
     *(char**)this = MessageHandler_vftable;
-    Struct_140fdc660_subobject* subobject = (Struct_140fdc660_subobject*)&this->handlers;  // src: GUESS (medium) // member at +8
+    clib::BSTArray<void>* subobject = &this->handlers;  // src: GUESS (medium) // member at +8
     BSTArrayHeapAllocator_ctor(subobject);
-    BSTArrayBase_ctor(&subobject->arraySize);
+    BSTArrayBase_ctor(&subobject->size);
     ((char*)this)[0x20] = flag;  // +0x20 flag
     g_pCondDelObj = (char*)this;  // publish singleton
     return this;  // src: GUESS (low)

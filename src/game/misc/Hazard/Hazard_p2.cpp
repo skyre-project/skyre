@@ -2,6 +2,7 @@
 // Layout: types/Hazard.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Hazard.cpp.
 #include "types/ShadowSceneNode.h"
+#include "types/BSResourceEntry.h"
 #include "types/TES.h"
 #include "types/NiRefObject.h"
 #include "types/BGSSoundDescriptorForm.h"
@@ -56,15 +57,6 @@ struct ShadowSceneNode;
 
 // Opaque_1407eec90_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407eec90_arg;
-
-namespace {
-// Struct_1407eec90_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407eec90_owner {
-    unsigned char _pad_0[0xC];
-    unsigned int flags;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407eec90_owner) == 0x10, "Struct_1407eec90_owner layout");
-}
 
 namespace {
 // Struct_1407eec90_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -349,8 +341,8 @@ char Hazard::CheckInit3D() {
     if (this->hazardDBHandle.entry) {
         void* (*fn380)(char*) = ((void* (*)(char*))(*(const Hazard_vtbl**)this)->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
         if (!fn380((char*)this)) {
-            Struct_1407eec90_owner* owner = (Struct_1407eec90_owner*)*(char**)&this->hazardDBHandle.entry;  // src: GUESS (low)
-            if (!owner || (((owner->flags & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) != 0)
+            BSResourceEntry* owner = (BSResourceEntry*)*(char**)&this->hazardDBHandle.entry;  // src: GUESS (low)
+            if (!owner || (((owner->refCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) != 0)
                 return 0;
             void (*fn350)(char*, uint64_t) = ((void (*)(char*, uint64_t))(*(const Hazard_vtbl**)this)->Load3D);  // class: GUESS (confidence: medium) (read, not recorded)
             fn350((char*)this, 0);

@@ -28,15 +28,6 @@
 #include "second_base.h"
 
 namespace {
-// Struct_1404c5190_apNavMeshInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404c5190_apNavMeshInfo {
-    unsigned char _pad_0[0x38];
-    char* cell;  // 38  src: GUESS (low) (field of BSNavmeshInfo)
-};
-static_assert(sizeof(Struct_1404c5190_apNavMeshInfo) == 0x40, "Struct_1404c5190_apNavMeshInfo layout");
-}
-
-namespace {
 // Struct_1404c5190_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5190_cur {
     unsigned char _pad_0[0x10];
@@ -762,9 +753,9 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
     ArrayObj* results = (ArrayObj*)a3__p;
     LockGuard_1404c5190 lock((unsigned int*)&self->mapLock);
 
-    PathingCell* s = (PathingCell*)((Struct_1404c5190_apNavMeshInfo*)apNavMeshInfo)->cell;
+    PathingCell* s = (PathingCell*)((BSNavmeshInfo*)apNavMeshInfo)->cell;
     TESForm* sub = (TESForm*)PathingCell_GetWorldSpace((char*)s);
-    s = (PathingCell*)((Struct_1404c5190_apNavMeshInfo*)apNavMeshInfo)->cell;
+    s = (PathingCell*)((BSNavmeshInfo*)apNavMeshInfo)->cell;
     if (!sub) {
         TESObjectCELL* rec = (TESObjectCELL*)PathingCell_GetCell((char*)s);
         ArrayObj* list = (ArrayObj*)NavMeshInfoMap_FindNavMeshInfoForInteriorCell((char*)self, rec);

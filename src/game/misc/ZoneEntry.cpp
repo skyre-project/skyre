@@ -2,6 +2,7 @@
 // Layout: types/ZoneEntry.h
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "types/TargetEntry.h"
 #include "types/ZoneEntry.h"
 #include <intrin.h>
 
@@ -34,27 +35,6 @@ struct Struct_1403f6d60_result {
 static_assert(sizeof(Struct_1403f6d60_result) == 0x18, "Struct_1403f6d60_result layout");
 }
 
-namespace {
-// Struct_1403f6d00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403f6d00_node {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    void* next;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403f6d00_node) == 0x18, "Struct_1403f6d00_node layout");
-}
-
-namespace {
-// Struct_1403f6d60_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403f6d60_found {
-    unsigned char _pad_0[0x10];
-    void* next;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    int targetHandle;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1403f6d60_found) == 0x28, "Struct_1403f6d60_found layout");
-}
 extern "C" char DAT_141863ee8[];
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -63,14 +43,6 @@ extern "C" char DAT_141863eb8[];
 extern "C" char DAT_141863ec8[];
 extern "C" void operator_delete_sized(void**);  // 1415a743c
 extern "C" char vtbl_141863ee8[];
-namespace {
-// Struct_1403f6f90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f6f90_node {
-    unsigned char _pad_0[0x10];
-    void* next;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403f6f90_node) == 0x18, "Struct_1403f6f90_node layout");
-}
 // Opaque_1403f6f90_next: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403f6f90_next;
 // sub_1403f6d00  name: ZoneEntry::~ZoneEntry  // src: FO4_PDB (ZoneEntry::~ZoneEntry, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.843), agrees with candidate rank 1)
@@ -78,12 +50,12 @@ struct Opaque_1403f6f90_next;
 void** ZoneEntry::Destruct() {
     SKD_FN(1403f6d00);
     *((void**)this) = ZoneEntry_vftable;
-    Struct_1403f6d00_node* node = (Struct_1403f6d00_node*)((void**)this)[5];  // src: GUESS (medium) list head at +0x28
+    TargetEntry* node = (TargetEntry*)((void**)this)[5];  // src: GUESS (medium) list head at +0x28
     if (node) {
         do {
             char* next = (char*)node->next;  // src: GUESS (medium) next link at +0x10
             ((PolymorphicObject*)node)->DeletingDtor(1);
-            node = (Struct_1403f6d00_node*)next;
+            node = (TargetEntry*)next;
         } while (node);
     }
     ((void**)this)[5] = 0;
@@ -96,8 +68,8 @@ void** ZoneEntry::Destruct() {
 void* ZoneEntry::FindOrAddEntry(int* key /* src: GUESS (medium) */, long long entryData /* src: GUESS (low) */, unsigned flagBits /* src: GUESS (low) */, bool* isNew /* src: GUESS (medium) */) {
     SKD_FN(1403f6d60);
     int keyValue = *key;  // src: GUESS (medium)
-    Struct_1403f6d60_found* found = (Struct_1403f6d60_found*)this->targets;  // src: GUESS (medium) list head
-    for (; found; found = (Struct_1403f6d60_found*)found->next) {
+    TargetEntry* found = this->targets;  // src: GUESS (medium) list head
+    for (; found; found = (TargetEntry*)found->next) {
         if (found->targetHandle == keyValue)
             break;
     }
@@ -131,12 +103,12 @@ ZoneEntry* ZoneEntry::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
     SKD_FN(1403f7a10);
     char* next;  // src: GUESS (medium)
     (*(void**)this) = ZoneEntry_vftable;
-    Struct_1403f6d00_node* node = (Struct_1403f6d00_node*)this->targets;  // src: GUESS (medium)
+    TargetEntry* node = this->targets;  // src: GUESS (medium)
     if (node) {
         do {
             next = (char*)node->next;
             ((PolymorphicObject*)node)->DeletingDtor(1);
-            node = (Struct_1403f6d00_node*)next;
+            node = (TargetEntry*)next;
         } while (next);
     }
     this->targets = 0;
@@ -165,13 +137,13 @@ ZoneEntry* ZoneEntry::Construct_1403f6cd0(const uint32_t* handleSource /* src: G
 void ZoneEntry::EmptyList() {
     SKD_FN(1403f6f90);
     ZoneEntry* self = this;
-    Struct_1403f6f90_node* node = (Struct_1403f6f90_node*)self->targets;  // src: GUESS (medium)
+    TargetEntry* node = self->targets;  // src: GUESS (medium)
     if (node) {
         Opaque_1403f6f90_next* next;  // src: GUESS (medium)
         do {
             next = (Opaque_1403f6f90_next*)node->next;
             ((PolymorphicObject*)node)->DeletingDtor(1);
-            node = (Struct_1403f6f90_node*)next;
+            node = (TargetEntry*)next;
         } while (next);
     }
     self->targets = 0;

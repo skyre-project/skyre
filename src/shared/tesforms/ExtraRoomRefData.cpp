@@ -7,15 +7,6 @@
 struct ExtraRoomRefDataBlock;
 
 namespace {
-// Struct_1401864f0_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401864f0_rhs {
-    unsigned char _pad_0[0x10];
-    char* data;  // 10  src: GUESS (low) (field of ExtraRoomRefData)
-};
-static_assert(sizeof(Struct_1401864f0_rhs) == 0x18, "Struct_1401864f0_rhs layout");
-}
-
-namespace {
 // Struct_1401864f0_lhsNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401864f0_lhsNode {
     unsigned int room;  // 00  src: GUESS (medium)
@@ -23,19 +14,6 @@ struct Struct_1401864f0_lhsNode {
     char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401864f0_lhsNode) == 0x10, "Struct_1401864f0_lhsNode layout");
-}
-
-namespace {
-// Struct_1401864f0_rhsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401864f0_rhsData {
-    unsigned char _pad_0[0x10];
-    unsigned char linkedRooms[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraRoomRefDataBlock)
-    unsigned char isMasterRoom;                // 20  src: GUESS (low) (field of ExtraRoomRefDataBlock)
-    unsigned char _pad_21[0x7];
-    void* lightingTemplate;                        // 28  src: GUESS (low) (field of ExtraRoomRefDataBlock)
-    void* imageSpace;                        // 30  src: GUESS (low) (field of ExtraRoomRefDataBlock)
-};
-static_assert(sizeof(Struct_1401864f0_rhsData) == 0x38, "Struct_1401864f0_rhsData layout");
 }
 
 namespace {
@@ -87,7 +65,7 @@ bool ExtraRoomRefData::IsNotEqual(BSExtraData* rhs /* src: GUESS (high) */) {
     SKD_FN(1401864f0);
     ExtraRoomRefDataBlock* lhsData = (ExtraRoomRefDataBlock*)this->data;  // src: GUESS (medium)
     bool differs = false;  // src: GUESS (medium)
-    Struct_1401864f0_rhsData* rhsData = (Struct_1401864f0_rhsData*)((Struct_1401864f0_rhs*)rhs)->data;  // src: GUESS (medium)
+    ExtraRoomRefDataBlock* rhsData = (ExtraRoomRefDataBlock*)((ExtraRoomRefData*)rhs)->data;  // src: GUESS (medium)
     if (!lhsData) {
         if (!rhsData)
             return differs;  // src: GUESS (low)

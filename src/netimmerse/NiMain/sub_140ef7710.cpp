@@ -4,16 +4,8 @@
 // (+0x0/+4/+8/+0xc = side/top ratios, +0x10/+0x14 = near/far, +0x18 = orthographic flag).
 // Perspective planes pass through the camera position; orthographic ones through the offset points.
 #include <xmmintrin.h>
+#include "types/NiFrustum.h"
 struct NiPoint3;
-
-namespace {
-// Struct_140ef7710_ext: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ef7710_ext {
-    unsigned char _pad_0[0x18];
-    char bOrtho;  // 18  src: GUESS (low) (field of NiFrustum)
-};
-static_assert(sizeof(Struct_140ef7710_ext) == 0x19, "Struct_140ef7710_ext layout");
-}
 
 extern "C" void* NiPlane_ctor_f74a0(void* out, const NiPoint3* normal, const NiPoint3* point);  // 140ef74a0
 
@@ -80,7 +72,7 @@ extern "C" float* sub_140ef7710(float* out /* src: GUESS (high) */,
     put(out + 4, r);
 
     float extentA = ext[0];  // src: GUESS (medium) side ratio 0
-    if (((Struct_140ef7710_ext*)ext)->bOrtho) {
+    if (((NiFrustum*)ext)->bOrtho) {
         pt.x = (R.x * extentA) + O.x;
         pt.y = (R.y * extentA) + O.y;
         pt.z = (R.z * extentA) + O.z;

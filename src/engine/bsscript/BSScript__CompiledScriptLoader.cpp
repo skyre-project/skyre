@@ -34,16 +34,6 @@ static_assert(sizeof(Struct_1414a4970_out_v) == 0x38, "Struct_1414a4970_out_v la
 }
 
 namespace {
-// Struct_1414a4970_self: the fields this code uses; src: SHAPE (12 accesses, class not known)
-struct Struct_1414a4970_self {
-    unsigned char _pad_0[0x18];
-    unsigned char stringTable[0x1A];          // 18  src: GUESS (medium)
-    signed char loaderFlags;                  // 32  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414a4970_self) == 0x33, "Struct_1414a4970_self layout");
-}
-
-namespace {
 // Struct_1414a4970_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a4970_out {
     unsigned char _pad_0[0x28];
@@ -320,7 +310,7 @@ bool BSScript__CompiledScriptLoader::ReadDebugInfo(char* outArg) {
     char dbgFlag;  // src: GUESS (medium)
     if (!((int (*)(char*, unsigned int, void*))(*(const BSStorage_vtbl**)((char*)self_->scriptStore))->Read)((char*)self_->scriptStore, 1, &b)) {
         hasDbg = b;
-        if (hasDbg && (((Struct_1414a4970_self*)self)->loaderFlags & 1)) {
+        if (hasDbg && (((BSScript__CompiledScriptLoader*)self)->loadDebugInfo & 1)) {
             dbgFlag = 1;
             goto L7;
         }
@@ -363,7 +353,7 @@ L7:
                 ok = false;
             }
         }
-        if (((Struct_1414a4970_self*)self)->loaderFlags & 1) {
+        if (((BSScript__CompiledScriptLoader*)self)->loadDebugInfo & 1) {
             void* fn[2];
             fn[0] = vtbl_1417efb40;
             fn[1] = dbgArr;
@@ -380,22 +370,22 @@ L7:
                 unsigned short cnt16;
                 unsigned char ftype;
                 const char* msg;
-                if (((Struct_1414a4970_self*)self)->loaderFlags & 1) {
-                    if (!BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore, &rec.obj)) {
+                if (((BSScript__CompiledScriptLoader*)self)->loadDebugInfo & 1) {
+                    if (!BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((BSScript__CompiledScriptLoader*)self)->readableStringTable, self_->scriptStore, &rec.obj)) {
                         LOG("Error reading debug function object name from store.");
                         ok = false;
                     }
-                    if (ok && !BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore, &rec.state)) {
+                    if (ok && !BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((BSScript__CompiledScriptLoader*)self)->readableStringTable, self_->scriptStore, &rec.state)) {
                         LOG("Error reading debug function state name from store.");
                         ok = false;
                     }
-                    if (ok && !BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore, &rec.fn)) {
+                    if (ok && !BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)((BSScript__CompiledScriptLoader*)self)->readableStringTable, self_->scriptStore, &rec.fn)) {
                         LOG("Error reading debug function name from store.");
                         ok = false;
                     }
                     if (!ok) goto L41;
-                } else if (!(CompiledScriptLoader_SkipDocString(((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore) && CompiledScriptLoader_SkipDocString(((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore) &&
-                             CompiledScriptLoader_SkipDocString(((Struct_1414a4970_self*)self)->stringTable, self_->scriptStore))) {
+                } else if (!(CompiledScriptLoader_SkipDocString(((BSScript__CompiledScriptLoader*)self)->readableStringTable, self_->scriptStore) && CompiledScriptLoader_SkipDocString(((BSScript__CompiledScriptLoader*)self)->readableStringTable, self_->scriptStore) &&
+                             CompiledScriptLoader_SkipDocString(((BSScript__CompiledScriptLoader*)self)->readableStringTable, self_->scriptStore))) {
                     ok = false;
                     msg = "Error skipping debug information.";
                     goto Llog;
@@ -428,7 +418,7 @@ L7:
                 w = 0;
             L46:
                 lineCount = cnt16;
-                if (((Struct_1414a4970_self*)self)->loaderFlags & 1) {
+                if (((BSScript__CompiledScriptLoader*)self)->loadDebugInfo & 1) {
                     if (!lineCount || lineCount == rec.size || lineCount <= rec.cap ||
                         (rec.cap ? BSScrapArrayAllocator_Reallocate(&rec.a20, lineCount, rec.size, 0, 0, 4) : BSScrapArrayAllocator_Allocate(&rec.a20, lineCount, 4)))
                         rec.size = lineCount;
@@ -452,13 +442,13 @@ L7:
                                 LOG("Error reading debug instruction line number from store.");
                                 ok = false;
                             }
-                            if (((Struct_1414a4970_self*)self)->loaderFlags & 1) rec.lines[j] = lines16;
+                            if (((BSScript__CompiledScriptLoader*)self)->loadDebugInfo & 1) rec.lines[j] = lines16;
                             ++j;
                         } while (ok);
                         dbgArr = (Struct_1414a4970_dbgArr*)out->dbgArr;
                     }
                 }
-                if (((Struct_1414a4970_self*)self)->loaderFlags & 1) {
+                if (((BSScript__CompiledScriptLoader*)self)->loadDebugInfo & 1) {
                     HRec* h = new HRec;
                     {
                         unsigned t = h->type;

@@ -10,18 +10,6 @@
 struct MemoryManager;
 
 namespace {
-// Struct_1409555c0_self_2: the part of an object this function uses; src: SHAPE (a view, used as MagicMenuAddActiveEffectVisitor by the code it comes from or goes to, field names from there)
-struct Struct_1409555c0_self_2 {
-    unsigned char _pad_0[0x8];
-    char* effectDescription;  // 08
-    unsigned char _pad_10[0x1C];
-    unsigned char cardsBySpellCapacity[0x30];          // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MagicMenuAddActiveEffectVisitor)
-    unsigned char unk5C[0x4];           // 5C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409555c0_self_2) == 0x60, "Struct_1409555c0_self_2 layout");
-}
-
-namespace {
 // Struct_1409555c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409555c0_self {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -47,11 +35,11 @@ MagicMenuAddActiveEffectVisitor* MagicMenuAddActiveEffectVisitor::Construct(void
     *(void**)&this->effectDescription = 0;
     self->unk10 = 0;
     *(void**)&this->itemCard = owner;
-    *(uint64_t*)((Struct_1409555c0_self_2*)self)->cardsBySpellCapacity = 0;
+    *(uint64_t*)&((MagicMenuAddActiveEffectVisitor*)self)->cardsBySpellCapacity = 0;
     this->unk34 = 0;
     *(void**)&this->cardsBySpellSentinel = g_MagicMenuAddActiveEffectVisitor_ctor_data_2;
     this->cardsBySpellEntries = 0;
-    *(uint64_t*)((Struct_1409555c0_self_2*)self)->unk5C = 0;
+    *(uint64_t*)&((MagicMenuAddActiveEffectVisitor*)self)->effectsByCard.capacity = 0;
     this->effectsByCard.good = 0;
     this->effectsByCard.sentinel = g_MagicMenuAddActiveEffectVisitor_ctor_data;
     this->effectsByCard.entries = nullptr;

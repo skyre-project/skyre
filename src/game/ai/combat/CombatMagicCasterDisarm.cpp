@@ -67,18 +67,6 @@ extern "C" char DAT_141953718[];
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-// Struct_140835d50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140835d50_this {
-    unsigned char _pad_0[0x2C];
-    unsigned int targetHandle;  // 2C  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    char* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
-    char* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
-};
-}
-namespace {
 // Struct_140835d50_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140835d50_item {
     unsigned char _pad_0[0x1B0];
@@ -283,16 +271,16 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
             MagicItem* /* src: FO4_PDB */ target = owner->GetMagic();  // src: GUESS (low)
             HSrc src1;  // src: GUESS (medium)
             if (target->GetDelivery()) {
-                if (((Struct_140835d50_this*)self)->cacheCount) {
-                    src1.p = ((Struct_140835d50_this*)self)->cachedTarget;
+                if (((CombatController*)self)->cacheCount) {
+                    src1.p = (char *)((CombatController*)self)->cachedTarget;
                     src1.h = 0;
                 } else {
-                    src1.h = ((Struct_140835d50_this*)self)->targetHandle;
+                    src1.h = ((CombatController*)self)->targetHandle;
                     src1.p = 0;
                 }
             } else {
-                if (((Struct_140835d50_this*)self)->cacheCount) {
-                    src1.p = ((Struct_140835d50_this*)self)->cachedAttacker;
+                if (((CombatController*)self)->cacheCount) {
+                    src1.p = (char *)((CombatController*)self)->cachedAttacker;
                     src1.h = 0;
                 } else {
                     src1.h = self->itemSlot.unk08;
@@ -310,8 +298,8 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
             }
             if (handle && handle->GetDisarmableWeapon()) {
                 HSrc src2;  // src: GUESS (medium)
-                if (((Struct_140835d50_this*)self)->cacheCount) {
-                    src2.p = ((Struct_140835d50_this*)self)->cachedAttacker;
+                if (((CombatController*)self)->cacheCount) {
+                    src2.p = (char *)((CombatController*)self)->cachedAttacker;
                     src2.h = 0;
                 } else {
                     src2.h = self->itemSlot.unk08;

@@ -25,28 +25,8 @@ extern "C" TESGlobal* ContainerItemExtra_InitItem(void* a, TESForm* b);  // 1401
 extern "C" char DAT_1421a3788;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dba80[];
-namespace {
-// Struct_1401dfe60_lhs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401dfe60_lhs {
-    unsigned int count;  // 00  src: GUESS (low) (field of ContainerObject)
-    unsigned char _pad_4[0x4];
-    unsigned long long object;           // 08  src: GUESS (low) (field of ContainerObject)
-    void* itemExtra;                    // 10  // src: FO4_PDB (confidence: high) (ContainerObject::pItemExtra)
-};
-static_assert(sizeof(Struct_1401dfe60_lhs) == 0x18, "Struct_1401dfe60_lhs layout");
-}
 extern "C" bool ContainerItemExtra_IsDefault(const void* p);  // 140155ef0
 struct MemoryManager;
-namespace {
-// Struct_1401dff00_srcRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401dff00_srcRec {
-    unsigned int count;  // 00  src: GUESS (low) (field of ContainerObject)
-    unsigned char _pad_4[0x4];
-    unsigned long long object;           // 08  src: GUESS (low) (field of ContainerObject)
-    void* itemExtra;                        // 10  src: GUESS (low) (field of ContainerObject)
-};
-static_assert(sizeof(Struct_1401dff00_srcRec) == 0x18, "Struct_1401dff00_srcRec layout");
-}
 extern "C" char DAT_14369a278[];
 extern "C" char* ContainerItemExtra_ctor(void* a);  // 140155d10
 extern "C" void ContainerItemExtra_Copy(void* a, void* b);  // 140155ed0
@@ -86,12 +66,12 @@ TESBoundObject* ContainerObject::InitItem(TESForm* targetForm /* src: GUESS (med
 // sub_1401dfe60  name: ContainerObject::Compare  // src: FO4_PDB (?Compare@ContainerObject@@QEAA_NPEAV1@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 8.7 above the next one)
 bool ContainerObject::Compare(void* rhs__p) {
     SKD_FN(1401dfe60);
-    Struct_1401dfe60_lhs* rhs /* src: GUESS (medium) */ = (Struct_1401dfe60_lhs*)rhs__p;
+    ContainerObject* rhs /* src: GUESS (medium) */ = (ContainerObject*)rhs__p;
     if (!rhs)
         return true;
     if ((unsigned int)this->count != rhs->count)
         return true;
-    if ((unsigned long long)this->object != rhs->object)
+    if ((unsigned long long)this->object != (unsigned long long)rhs->object)
         return true;
     Struct_140155ef0* lhsSub = (Struct_140155ef0*)this->itemExtra;  // src: GUESS (low)
     if (lhsSub && !ContainerItemExtra_IsDefault(lhsSub) && !rhs->itemExtra)
@@ -117,14 +97,14 @@ bool ContainerObject::Compare(void* rhs__p) {
 char ContainerObject::Copy(void* apCopy__p) {
     SKD_FN(1401dff00);
     ContainerObject* dst /* src: GUESS (medium) */ = this;
-    Struct_1401dff00_srcRec* apCopy /* name src: FO4_PDB */ = (Struct_1401dff00_srcRec*)apCopy__p;
+    ContainerObject* apCopy /* name src: FO4_PDB */ = (ContainerObject*)apCopy__p;
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array via gs:0x58)
     unsigned tlsIndex = *(unsigned*)g_tls_index;  // src: GUESS (medium)
     int* tagSlot = (int*)&tlsArray[tlsIndex]->memContext;  // src: GUESS (medium)
     TagScope g(tagSlot, 0x65);
     char result = (char)(uintptr_t)tlsArray[tlsIndex];  // src: GUESS (low)
     if (apCopy) {
-        dst->object = (void*)apCopy->object;
+        dst->object = apCopy->object;
         unsigned word = apCopy->count;  // src: GUESS (low)
         dst->count = word;
         result = word;

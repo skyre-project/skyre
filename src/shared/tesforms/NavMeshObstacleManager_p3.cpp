@@ -100,14 +100,6 @@ struct Struct_1404cbce0_ent {
 static_assert(sizeof(Struct_1404cbce0_ent) == 0x18, "Struct_1404cbce0_ent layout");
 }
 namespace {
-// Struct_1404cbce0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404cbce0_data_el {
-    unsigned char triangle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_1404cbce0_data_el) == 0x10, "Struct_1404cbce0_data_el layout");
-}
-namespace {
 // Struct_1404cbce0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cbce0_e {
     unsigned char _pad_0[0x8];
@@ -706,7 +698,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                     break;
             }
             if (!found) {
-                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((Struct_1404cbce0_data_el*)navA->triangles.data)[(unsigned long long)tri0].triangle;
+                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((clib::BSNavmeshTriangle*)navA->triangles.data)[(unsigned long long)tri0].vertices;
                 if (t) {
                     t->edgeFlags &= ~(1u << (int)edge0);
                     ((unsigned short*)((Struct_1404cbce0_t_h*)t)->edgeLinks)[(long long)(int)edge0] = 0xffff;
@@ -788,7 +780,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                     break;
             }
             if (!found) {
-                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((Struct_1404cbce0_data_el*)navJ->triangles.data)[(unsigned long long)triJ].triangle;
+                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((clib::BSNavmeshTriangle*)navJ->triangles.data)[(unsigned long long)triJ].vertices;
                 t->edgeFlags &= ~(1u << (int)edgeJ);
                 ((unsigned short*)((Struct_1404cbce0_t_h*)t)->edgeLinks)[(long long)(int)edgeJ] = 0xffff;
                 pushEdge((char*)this, first, triJ, edgeJ);

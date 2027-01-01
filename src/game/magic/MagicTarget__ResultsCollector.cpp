@@ -5,13 +5,6 @@
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 #include "types/TESFullName.h"
-namespace {
-// Struct_ResultsCollector_target: the fields this code uses; src: SHAPE (class not known)
-struct Struct_ResultsCollector_target {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[8];  // 30
-};
-}
 struct Actor;
 struct MagicTarget;
 struct TESForm;
@@ -31,16 +24,6 @@ struct Struct_1405d1ae0_unk10 {
 };
 static_assert(sizeof(Struct_1405d1ae0_unk10) == 0x38, "Struct_1405d1ae0_unk10 layout");
 }
-namespace {
-// Struct_1405d1ae0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d1ae0_obj {
-    unsigned char _pad_0[0x30];
-    void* fullName;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d1ae0_obj) == 0x38, "Struct_1405d1ae0_obj layout");
-}
-namespace {
-}
 extern "C" void* DAT_1431df300;
 extern "C" const char* DAT_1420af908;
 extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget*);  // 1405d26e0
@@ -56,9 +39,9 @@ void MagicTarget__ResultsCollector::ReportResults() {
     MagicTarget__ResultsCollector* args /* src: GUESS (low) (opaque context array of pointers and a short tag) */ = this;
     // Gate: all three pointers set, and args[1] matches the expected global
     if (args->caster != 0 && args->target != 0 && args->spell != 0 && (void*)args->caster == TESObjectREFR_pPlayerRefr) {
-        Struct_1405d1ae0_obj* obj = (Struct_1405d1ae0_obj*)args->spell;  // src: GUESS (low) (target object for the vtable calls)
-        if (((int (*)(void*))(*(const TESFullName_vtbl**)&obj->fullName)->GetFullNameLength)(&obj->fullName) != 0) {
-            if (((MagicItem*)args->spell)->GetSpellType() != 0 ||
+        MagicItem* obj = args->spell;  // src: GUESS (low) (target object for the vtable calls)
+        if (((int (*)(void*))(*(const TESFullName_vtbl**)&static_cast<TESFullName&>(*obj))->GetFullNameLength)((void **)&static_cast<TESFullName&>(*obj)) != 0) {
+            if (args->spell->GetSpellType() != 0 ||
                 ((int (*)(void*))(*(const MagicItem_vtbl**)((void*)args->spell))->GetDelivery)((void*)args->spell) != 1) {  // class: GUESS (confidence: medium) (read, not recorded)
                 if ((short)args->immunities != 0 && (short)args->immunities == ((Struct_1405d1ae0_args_2*)args)->testedCount) {
                     Actor* magicItem = MagicTarget_GetTargetAsActor((MagicTarget*)args->target);  // src: GUESS (medium) (lookup result, passed on)
@@ -66,7 +49,7 @@ void MagicTarget__ResultsCollector::ReportResults() {
                         char buf[0x400];
                         const char* fmt = sMagicEffectNotApplied;  // src: GUESS (medium) (message format string)
                         buf[0] = 0;
-                        const char* actorName = ((const char* (*)(void*))(*(const TESFullName_vtbl**)((void*)((Struct_ResultsCollector_target*)args->spell)->unk30))->GetFullName)((void*)((Struct_ResultsCollector_target*)args->spell)->unk30);  // src: GUESS (low) (name from target's sub-object); class: GUESS (confidence: medium) (read, not recorded)
+                        const char* actorName = ((const char* (*)(void*))(*(const TESFullName_vtbl**)((void*)&static_cast<TESFullName&>(*(args->spell))))->GetFullName)((void*)&static_cast<TESFullName&>(*(args->spell)));  // src: GUESS (low) (name from target's sub-object); class: GUESS (confidence: medium) (read, not recorded)
                         const char* spellName = (const char*)TESObjectREFR_GetBaseFullName(magicItem);  // src: GUESS (low) (name of the magic item)
                         crt_sprintf_s_18990(buf, 0x400, fmt, spellName, actorName);
                         if (buf[0] != 0) SendHUDMessage_ShowHUDMessage(buf, 0, true);  // post the HUD message

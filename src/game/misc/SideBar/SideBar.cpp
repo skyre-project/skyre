@@ -1,6 +1,7 @@
 // SideBar: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SideBar.h
 #include "types/Struct_1415faf70.h"
+#include "types/UI_bottomBar.h"
 #include "types/Struct_1415fae50.h"
 #include "types/Struct_1415fad30.h"
 #include "types/UI_element.h"
@@ -42,17 +43,6 @@ struct Struct_1415fad30_focused {
     int elementType;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415fad30_focused) == 0x54, "Struct_1415fad30_focused layout");
-}
-
-namespace {
-// Struct_1415fb300_bar: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415fb300_bar {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x30];
-    void* childrenBegin;                        // 38  src: GUESS (medium)
-    void* childrenEnd;                        // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415fb300_bar) == 0x48, "Struct_1415fb300_bar layout");
 }
 
 // Opaque_1415fb300_child: an object the code only passes on; src: SHAPE (class not known)
@@ -621,9 +611,9 @@ void SideBar::Render() {
     draw_scroller((char*)this->upArrow);
     draw_scroller((char*)this->downArrow);
 
-    Struct_1415fb300_bar* bar = (Struct_1415fb300_bar*)this->bottomBar;  // src: GUESS (medium)
-    void (*bar_fn)(void*) = *(void (**)(void*))(bar->unk00 + 0x10);  // src: GUESS (medium)
-    if (bar->unk00 == vtbl_141b59790) {
+    UI_bottomBar* bar = (UI_bottomBar*)this->bottomBar;  // src: GUESS (medium)
+    void (*bar_fn)(void*) = *(void (**)(void*))((*(char **)bar) + 0x10);  // src: GUESS (medium)
+    if ((*(char **)bar) == vtbl_141b59790) {
         // one-time init flag at +0x68
         if (!((char*)bar)[0x68]) {
             I_bottomBar_UpdateLayout((char*)bar);  // I_bottomBar::UpdateLayout

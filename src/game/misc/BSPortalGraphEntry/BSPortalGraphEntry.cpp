@@ -31,15 +31,6 @@ static_assert(sizeof(Struct_140fd9370_entries) == 0x18, "Struct_140fd9370_entrie
 }
 
 namespace {
-// Struct_140fd92c0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fd92c0_self_2 {
-    unsigned char _pad_0[0x44];
-    unsigned char unk44[0x4];           // 44  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140fd92c0_self_2) == 0x48, "Struct_140fd92c0_self_2 layout");
-}
-
-namespace {
 // Struct_140fd96a0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd96a0_entries {
     unsigned char _pad_0[0x10];
@@ -444,7 +435,7 @@ long long BSPortalGraphEntry::SetPortalGraph(BSPortalGraph* portalGraph /* src: 
 // Looks up key in the locked hash table at self, unlinks its node, and frees the removed value outside the lock.
 void BSPortalGraphEntry::RemoveVisibilityFromMap(unsigned long long key /* src: GUESS (medium) */) {
     SKD_FN(140fd99a0);
-    BSPortalGraphEntry* self /* src: GUESS (medium) */ = (BSPortalGraphEntry*)this;
+    BSPortalGraphEntry* self /* src: GUESS (medium) */ = this;
     Opaque_140fd99a0_removedValue* removedValue = 0;  // src: GUESS (high) value unlinked from the table, freed after unlock
     {
         HashLock guard(VisMapLock);  // src: GUESS (high) RAII lock held for the lookup

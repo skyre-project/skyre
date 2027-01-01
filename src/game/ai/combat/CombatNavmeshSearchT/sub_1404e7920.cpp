@@ -157,26 +157,6 @@ static_assert(sizeof(Struct_1404e7920_self) == 0x1C8, "Struct_1404e7920_self lay
 }
 
 namespace {
-// Struct_1404e7920_v34: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404e7920_v34 {
-    float pathCost;                        // 00  src: GUESS (medium)
-    float preferredCost;                        // 04  src: GUESS (low)
-    unsigned long long navMesh;           // 08  src: GUESS (low)
-    unsigned short nodeRef;               // 10  src: GUESS (low)
-    unsigned char _pad_12[0x6];
-    float centroidX;                        // 18  src: GUESS (low)
-    float centroidY;                        // 1C  src: GUESS (low)
-    float centroidZ;                        // 20  src: GUESS (low)
-    unsigned char _pad_24[0x1C];
-    unsigned long long navKey;           // 40  src: GUESS (low)
-    unsigned long long parent;           // 48  src: GUESS (medium)
-    void* prevLink;                        // 50  src: GUESS (medium)
-    unsigned long long nextLink;           // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404e7920_v34) == 0x60, "Struct_1404e7920_v34 layout");
-}
-
-namespace {
 struct ScrapArray {
     void* data0;
     void* data1;
@@ -359,26 +339,26 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hashVal, navKey);  // CRC32Calculator::SizeOf64 (hash of mesh/tri key)
 
         int64_t bucketTable = self->bucketTable;
-        Struct_1404e7920_v34* openNode = 0;
+        NavSearchNodePage* openNode = 0;
         int insertState = 0;
         if (bucketTable) {
             Struct_1404e7920_v32* bucketEntry = &((Struct_1404e7920_v32*)bucketTable)[(hashVal & (uint32_t)(self->nodeMapCapacity - 1))];
             if ((int64_t)bucketEntry->next != 0) {
                 do {
                     if ((uint64_t)bucketEntry->key == navKey) {
-                        openNode = (Struct_1404e7920_v34*)bucketEntry->openNode;
+                        openNode = (NavSearchNodePage*)bucketEntry->openNode;
                         nodeRef = (int64_t)openNode;
-                        if (openNode->pathCost > 0.0f) {
+                        if (openNode->totalCost > 0.0f) {
                             int64_t* prevLinkPtr = (int64_t*)openNode->prevLink;
                             if (prevLinkPtr) {
-                                *prevLinkPtr = openNode->nextLink;
+                                *prevLinkPtr = openNode->nextNode;
                             }
-                            NavSearchNodePage* nextNode = (NavSearchNodePage*)openNode->nextLink;
+                            NavSearchNodePage* nextNode = (NavSearchNodePage*)openNode->nextNode;
                             if (nextNode) {
                                 nextNode->prevLink = (int64_t)openNode->prevLink;
                             }
                             openNode->prevLink = 0;
-                            openNode->nextLink = 0;
+                            openNode->nextNode = 0;
                             *(uint32_t*)openNode = 0;
                             insertState = 1;
                         } else {
@@ -391,25 +371,25 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
             }
         }
 
-        openNode = (Struct_1404e7920_v34*)PagePool_Allocate((char*)&self->nodeHeap[0]);
-        *(uint32_t*)&openNode->preferredCost = 0;
+        openNode = PagePool_Allocate((char*)&self->nodeHeap[0]);
+        *(uint32_t*)&openNode->heuristicCost = 0;
         openNode->navMesh = (int64_t)navMesh;
-        openNode->nodeRef = nodeRef;
-        openNode->centroidX = centroidX;
-        openNode->centroidY = centroidY;
-        openNode->centroidZ = centroidZ;
-        openNode->parent = 0;
+        openNode->triangle = nodeRef;
+        openNode->pos.x = centroidX;
+        openNode->pos.y = centroidY;
+        openNode->pos.z = centroidZ;
+        openNode->unk48 = 0;
         openNode->prevLink = 0;
-        openNode->nextLink = 0;
+        openNode->nextNode = 0;
         nodeRef = (int64_t)openNode;
-        openNode->navKey = navKey;
+        openNode->nodeKey = navKey;
         *(uint32_t*)openNode = 0;
         BSTScatterTable_InsertOrAssign_e8cf0((unsigned long long)&self->nodeMap[0], &keySlot, &nodeRef);
         insertState = 0;
 
     found_node:
         if (insertState == 0) {
-            openNode->preferredCost = preferredCost;
+            openNode->heuristicCost = preferredCost;
             CombatNavmeshSearchT_InsertNodeIntoBucket((void*)&self->searchQueue[0], openNode);
         } else if (insertState != 1) {
             openNode = 0;

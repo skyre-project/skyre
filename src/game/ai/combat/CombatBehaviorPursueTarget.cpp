@@ -1,6 +1,8 @@
 // CombatBehaviorPursueTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorPursueTarget.h
 #include "types/CombatBehaviorPursueTarget.h"
+#include "types/CombatPath.h"
+#include "types/CombatPathT.h"
 #include <intrin.h>
 #include <windows.h>
 #include "skd_ints.h"
@@ -8,14 +10,6 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 struct Actor;
 struct CombatPathT;
-namespace {
-// Struct_1408b2f60_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b2f60_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b2f60_newRef) == 0xC, "Struct_1408b2f60_newRef layout");
-}
 namespace {
 struct Struct_1408b2f60_ctx;
 }
@@ -62,27 +56,8 @@ extern "C" float DAT_1419675c0;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" void CombatPath_Start(void* p);  // 1408d9000
 extern "C" CombatPathT* CombatPathUtilities_CreatePath_ecc80(Actor* a1, Actor* a2, float a3, int a4);  // 1408ecc80
-namespace {
-struct Struct_1408ad0f0_obj;
-}
-namespace {
-// Struct_1408ad0f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ad0f0_obj {
-    unsigned char _pad_0[0x14];
-    unsigned int state;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ad0f0_obj) == 0x18, "Struct_1408ad0f0_obj layout");
-}
 extern "C" void CombatBehaviorThread_Ascend(void* a);
 extern "C" void CombatPath_Update(void* s);
-namespace {
-// Struct_1408b3100_object_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b3100_object_2 {
-    unsigned char _pad_0[0x14];
-    int state;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b3100_object_2) == 0x18, "Struct_1408b3100_object_2 layout");
-}
 namespace {
 struct Struct_1408b3100_object;
 }
@@ -138,11 +113,11 @@ long long CombatBehaviorPursueTarget::Enter() {
         handleB = tempRefB[0];
     }
     tempRefB[1] = handleB;
-    Struct_1408b2f60_newRef* newRef = (Struct_1408b2f60_newRef*)CombatPathUtilities_CreatePath_ecc80((Actor*)refA, (Actor*)handleB, kFloat_Neg1_copy2, 3);  // src: GUESS (medium)
+    CombatPathT* newRef = CombatPathUtilities_CreatePath_ecc80((Actor*)refA, (Actor*)handleB, kFloat_Neg1_copy2, 3);  // src: GUESS (medium)
     volatile signed __int32* oldRef = (volatile signed __int32*)(*slot);  // src: GUESS (medium)
     if (*slot != (long long)newRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->refCount);
+            _InterlockedIncrement((volatile long*)&newRef->_refCount);
         *slot = (long long)newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)oldRef + 2, 0xFFFFFFFF) == 1)
             (*(void(__fastcall**)(volatile signed __int32*))(*(long long*)oldRef + 8))(oldRef);
@@ -168,8 +143,8 @@ long long CombatBehaviorPursueTarget::Enter() {
 void CombatBehaviorPursueTarget::Update() {
     SKD_FN(1408ad0f0);
     // sub_1408d8da0 is CombatBehaviorTreeNodeObjectBase::Update; it runs before the state check.
-    CombatPath_Update((Struct_1408ad0f0_obj*)this->path);
-    Struct_1408ad0f0_obj* obj = (Struct_1408ad0f0_obj*)this->path;  // src: GUESS (medium)
+    CombatPath_Update((CombatPath*)this->path);
+    CombatPath* obj = (CombatPath*)this->path;  // src: GUESS (medium)
     // Tail-call to CombatBehaviorThread::Ascend for state values outside 1..3.
     if ((unsigned int)(obj->state - 1) > 2) {
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
@@ -183,8 +158,8 @@ char* CombatBehaviorPursueTarget::Update_1408b3100() {
     SKD_FN(1408b3100);
     CombatBehaviorPursueTarget* slot /* src: GUESS (low) */ = (CombatBehaviorPursueTarget*)this;
     CombatPath_Update(slot->path);
-    Struct_1408b3100_object_2* object = (Struct_1408b3100_object_2*)slot->path;  // src: GUESS (medium) object returned to caller
-    if ((unsigned)(object->state - 1) > 2) {
+    CombatPath* object = (CombatPath*)slot->path;  // src: GUESS (medium) object returned to caller
+    if ((unsigned)((int)object->state - 1) > 2) {
         unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) thread-local block
         CombatBehaviorThread_Ascend(tlsBlock->currentThread);

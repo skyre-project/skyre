@@ -244,14 +244,6 @@ struct Struct_1407b60f0_base {
 static_assert(sizeof(Struct_1407b60f0_base) == 0x18, "Struct_1407b60f0_base layout");
 }
 namespace {
-// Struct_1407b60f0_guardObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b60f0_guardObj {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b60f0_guardObj) == 0x8, "Struct_1407b60f0_guardObj layout");
-}
-namespace {
 // Struct_1407b60f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b60f0_self {
     unsigned char _pad_0[0x24];
@@ -564,7 +556,7 @@ bool StaticAvoidNodeManager::IsLocationInAvoidNode(const float* point /* src: GU
 int StaticAvoidNodeManager::Clear() {
     SKD_FN(1407b60f0);
     Struct_1407b60f0_self* self /* src: GUESS (high) */ = (Struct_1407b60f0_self*)this;
-    Struct_1407b60f0_guardObj* lockObj = 0;  // src: GUESS (medium) (BSAutoLock target, owner-thread lock)
+    clib::BSSpinLock* lockObj = 0;  // src: GUESS (medium) (BSAutoLock target, owner-thread lock)
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockObj, &self->lock);
     unsigned long long cursor = 0, slotsEnd = 0;  // src: GUESS (medium) (scan range over slots)
     unsigned long long slotBase = self->entries;  // src: GUESS (medium)
@@ -634,7 +626,7 @@ int StaticAvoidNodeManager::Clear() {
     }
     self->count = 0;
     self->unk28 = 0;
-    Struct_1407b60f0_guardObj* guardObj = lockObj;  // src: GUESS (medium) (guard lock to release)
+    clib::BSSpinLock* guardObj = lockObj;  // src: GUESS (medium) (guard lock to release)
     if (guardObj) {
         _mm_lfence();
         endTag = GetCurrentThreadId();  // owner check: current thread id vs lock owner

@@ -12,14 +12,6 @@
 #include "skd_ints.h"
 #include <stddef.h>
 
-namespace {
-// Struct_1407b7ee0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b7ee0_node {
-    unsigned char _pad_0[0x8];
-    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b7ee0_node) == 0x10, "Struct_1407b7ee0_node layout");
-}
 struct ProcessLists;
 
 namespace {
@@ -162,12 +154,12 @@ void** AlarmPackage::Destruct() {
     try {
         // reset vtable pointer to the AlarmPackage vtable before tearing down members
         *((void**)this) = AlarmPackage_vftable;
-        Struct_1407b7ee0_node* node;  // src: GUESS (medium) list node being freed
+        AlarmEntryNode* node;  // src: GUESS (medium) list node being freed
         AlarmEntryNode* head;  // src: GUESS (medium) current list head reloaded each pass
         void** nextPtr;  // src: GUESS (medium) link field inside the node
-        for (node = (Struct_1407b7ee0_node*)(*(void**)&this->crimesNext); node; *(void**)& this->crimesNext = node) {
+        for (node = this->crimesNext; node; *(void**)& this->crimesNext = node) {
             nextPtr = (void**)&node->next;
-            node = (Struct_1407b7ee0_node*)*nextPtr;
+            node = (AlarmEntryNode*)*nextPtr;
             *nextPtr = 0;
             head = this->crimesNext;
             if (head) {

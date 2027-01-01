@@ -136,16 +136,6 @@ struct CombatBehaviorResource_140871650 : NiRefObjectBase {
 
 }
 struct CombatBehaviorResource;
-namespace {
-// Struct_140871950_active: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140871950_active {
-    unsigned char _pad_0[0x148];
-    int status;  // 148  src: GUESS (low) (field of CombatBehaviorThread)
-    unsigned char _pad_14C[0x14];
-    void* parent;  // 160  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_140871950_active) == 0x168, "Struct_140871950_active layout");
-}
 extern "C" void CombatBehaviorResource_ClearOwner(CombatBehaviorResource* self, void* expectedKey);  // 140871ab0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
@@ -379,7 +369,7 @@ void CombatBehaviorResource::ReleaseResource(char* target /* src: GUESS (high) *
             }
         }
     }
-    Struct_140871950_active* active = (Struct_140871950_active*)self->f20;  // src: GUESS (medium)
+    CombatBehaviorThread* active = (CombatBehaviorThread*)self->f20;  // src: GUESS (medium)
     if (active && self->size != 0) {
         if ((char*)active->parent == target) {
             // CombatBehaviorTreeNodeObjectBase::PopActiveNode

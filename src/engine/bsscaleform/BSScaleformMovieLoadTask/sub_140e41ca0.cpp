@@ -4,6 +4,7 @@
 // builder (sub_140e405e0) on the offset, resolves the match through the cursor's run table and returns the
 // resolved value pair via a2/a3 (defaults a1+0x38 / a1+0x30 when nothing matched). Returns true if a node matched.
 #include "types/Struct_140e42450.h"
+#include "types/GFxStyledText.h"
 #include "types/GMemoryHeap.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -51,14 +52,6 @@ static_assert(sizeof(Struct_140e41ca0_run) == 0x18, "Struct_140e41ca0_run layout
 namespace {
 // Struct_140e41ca0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxStyledText at the same offsets
-struct Struct_140e41ca0_table {
-    unsigned char _pad_0[0x20];
-    unsigned long long Paragraphs_Size;  // 20
-    unsigned char _pad_28[0x8];
-    unsigned long long pDefaultParagraphFormat;           // 30
-    unsigned long long pDefaultTextFormat;           // 38
-};
-static_assert(sizeof(Struct_140e41ca0_table) == 0x40, "Struct_140e41ca0_table layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;  // Scaleform memory-heap object (vtable +0x60 = Free)
 
@@ -83,9 +76,9 @@ __forceinline void FreeRc(void* p) {
 }
 }
 
-extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUESS (medium) */, u64* outValue /* src: GUESS (medium) */, u64* outPtr /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_140e41ca0(GFxStyledText* table /* src: GUESS (medium) */, u64* outValue /* src: GUESS (medium) */, u64* outPtr /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     int* rcOut = 0;
-    long long count = table->Paragraphs_Size;
+    long long count = (long long)table->Paragraphs_Size;
     unsigned long long* arr = (unsigned long long*)table + 3;
     u64* valueOut = outValue;  // src: GUESS (medium) (alias of outValue)
     long long matchIdx = -1;  // src: GUESS (medium) (node index on match, -1 = none)
@@ -106,7 +99,7 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
     }
     unsigned long long offset;
     bool have = false;
-    if (idx < table->Paragraphs_Size) {
+    if (idx < ((unsigned long long)table->Paragraphs_Size)) {
         Struct_140e41ca0_node* node = (Struct_140e41ca0_node*)((unsigned long long*)arr[0])[idx];
         unsigned long long base = node->paraStart;
         if ((key >= base && key < base + node->Text_Size) || (int)base == (int)key)
@@ -172,7 +165,7 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
             goto finish;
     }
 defaults:
-    resultVal = table->pDefaultTextFormat;
+    resultVal = (long long)table->pDefaultTextFormat;
 finish:
     if (!rcOut)
         rcOut = (int*)table->pDefaultParagraphFormat;

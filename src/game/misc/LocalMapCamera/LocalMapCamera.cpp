@@ -19,14 +19,6 @@ struct Struct_assignNi_assignNi {
 };
 }
 
-namespace {
-// Struct_140247d20_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140247d20_old {
-    char* unk00;                        // 00
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140247d20_old) == 0x10, "Struct_140247d20_old layout");
-}
 typedef unsigned long long u64;
 extern "C" {
 #include <stdint.h>
@@ -58,14 +50,6 @@ __forceinline void assignNi(char** slot /* src: GUESS (high) */, char* p /* src:
 extern "C" char DAT_1418064b0[];
 extern "C" void LocalMapCamera_dtor_48060(LocalMapCamera* p);  // 140248060
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140248100_defaultState: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140248100_defaultState {
-    unsigned char _pad_0[0x20];
-    float initialPosition;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140248100_defaultState) == 0x24, "Struct_140248100_defaultState layout");
-}
 extern "C" float DAT_142079f58;
 // sub_140248130: offset +0x2c of the record +0x50 = position minus its +0x20 vector
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
@@ -143,12 +127,12 @@ LocalMapCamera* LocalMapCamera::Ctor() {
         *(unsigned int*)&st->minFrustumHalfHeight = 0;
     }
     // BSTSmartPointer assignment; the last release is the deleting destructor: +0x318 mov edx,edi (= 1); call [rax]
-    Struct_140247d20_old* old = (Struct_140247d20_old*)this->defaultState;  // src: GUESS (high)
+    LocalMapCamera__DefaultState* old = (LocalMapCamera__DefaultState*)this->defaultState;  // src: GUESS (high)
     if ((char*)st != (char*)old) {
         if (st)
             _InterlockedIncrement((volatile long*)&st->_refCount);
         this->defaultState = st;
-        if (old && _InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
+        if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
             ((PolymorphicObject*)old)->DeletingDtor(1);
     }
     this->SetState((TESCameraState*)this->defaultState);
@@ -193,7 +177,7 @@ void LocalMapCamera::Reset() {
 void LocalMapCamera::SetInitialPosition(const float* pos /* src: GUESS (high) */) {
     SKD_FN(140248100);
     float z = fMapLocalHeight_MapMenu + pos[2];
-    float* p = &((Struct_140248100_defaultState*)this->defaultState)->initialPosition;  // src: GUESS (medium)
+    float* p = &((LocalMapCamera__DefaultState*)this->defaultState)->initialPosition.x;  // src: GUESS (medium)
     float x = pos[0];
     float y = pos[1];
     p[2] = z;

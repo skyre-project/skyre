@@ -22,19 +22,6 @@ struct Struct_Release_a0_12 {
 };
 }
 
-namespace {
-// Struct_14093d1c0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14093d1c0_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x40];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14093d1c0_ref) == 0x60, "Struct_14093d1c0_ref layout");
-}
-
 // Opaque_14093d1c0_proc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14093d1c0_proc;
 
@@ -107,12 +94,12 @@ extern "C" void sub_14093d1c0(CompassMarkers* tracker /* src: GUESS (medium) */)
         bool sameCell = false;  // src: GUESS (medium) ref is in the player's cell
         unsigned idx = *cur;
         if (idx < arr.size) {
-            Struct_14093d1c0_ref* ref = 0;
+            TESObjectREFR* ref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(&arr.data[idx], (char**)&ref);
             if (ref) {
-                float dx = ref->positionX - playerX;
-                float dy = ref->positionY - playerY;
-                float dz = ref->positionZ - playerZ;
+                float dx = ref->data.location.x - playerX;
+                float dy = ref->data.location.y - playerY;
+                float dz = ref->data.location.z - playerZ;
                 distSq = ((dx * dx) + (dy * dy)) + (dz * dz);
                 sameCell = (playerCell == TESObjectREFR_GetWorldSpace(ref));
                 Release((char*)ref);
@@ -207,7 +194,7 @@ extern "C" void sub_14093d1c0(CompassMarkers* tracker /* src: GUESS (medium) */)
         if ((unsigned)i >= 0xf || tracker->markerCount >= CompassMarkers::kMaxMarkers)
             break;
         unsigned* handlePtr = &arr.data[(*trackedRefs)[i]];  // src: GUESS (medium) handle of sorted entry
-        Struct_14093d1c0_ref* ref = 0;
+        TESObjectREFR* ref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(handlePtr, (char**)&ref);
         if (ref) {
             if ((ref->formFlags & 0x800) == 0) {

@@ -9,16 +9,6 @@
 struct MapCameraStates__World;
 struct TransitionState;
 
-namespace {
-// Struct_140997330_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140997330_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140997330_refObj) == 0x10, "Struct_140997330_refObj layout");
-}
-
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141806460[];
 extern "C" int TransitionState_Begin(TransitionState* self);  // 140559570
@@ -31,9 +21,9 @@ extern "C" void WorldCameraMode_UndoCameraMoveTransition(void);  // 1409a0600
 // TESCameraState scalar-deleting-style dtor: release +0x70 refcount, set vptr, optional free(0x88), return this.
 MapCameraStates__Transition* MapCameraStates__Transition::Destruct_140997330(char freeFlag /* src: GUESS (high) */) {
     SKD_FN(140997330);
-    Struct_140997330_refObj* refObj = (Struct_140997330_refObj*)this->worldState;  // src: GUESS (medium) refcounted member at +0x70
+    MapCameraStates__World* refObj = (MapCameraStates__World*)this->worldState;  // src: GUESS (medium) refcounted member at +0x70
     // Drop one reference; when it was the last, call the object's slot-0 destructor.
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     *(void**)this = TESCameraState_vftable;  // reset vptr to this class's vtable
     if ((freeFlag & 1) != 0)  // scalar-deleting flag: free the 0x88-byte object

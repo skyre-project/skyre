@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/PathingRequestFly.h"
 
+struct TESIdleForm;
 struct BSPathingRequest;
 struct BSPathingStreamRead;
 struct BSPathingStreamWrite;
@@ -45,9 +46,9 @@ struct PathingRequestFlyAction : public PathingRequestFly {
     uint32_t targetHandle;                    // 12C  std::uint32_t  // src: FO4_PDB +0x12C (old: unk12C)
     clib::NiPoint3 targetLocation;            // 130  NiPoint3  // src: FO4_PDB +0x130 (old: unk130, unk134, unk138)
     unsigned char _pad_13C[0x4];
-    void* formEntry;                          // 140  // src: FO4_PDB +0x140 (old: unk140)
-    void* formAction;                         // 148  // src: FO4_PDB +0x148 (old: unk148)
-    void* formActionFailed;                   // 150  // src: FO4_PDB +0x150 (old: unk150)
+    TESIdleForm* formEntry;                   // 140  // src: FO4_PDB +0x140 (old: unk140)  // type src: FO4_PDB
+    TESIdleForm* formAction;                  // 148  // src: FO4_PDB +0x148 (old: unk148)  // type src: FO4_PDB
+    TESIdleForm* formActionFailed;            // 150  // src: FO4_PDB +0x150 (old: unk150)  // type src: FO4_PDB
     uint8_t disableCollisionChecks;           // 158  std::uint8_t  // src: FO4_PDB +0x158 (old: unk158)
     unsigned char _pad_159[0x3];
     uint32_t targetCollisionGroup;            // 15C  std::uint32_t  // src: FO4_PDB +0x15C (old: unk15C)

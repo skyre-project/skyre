@@ -2,6 +2,8 @@
 // Layout: types/SitSleepIdleHandlerHelper.h
 #include "mem_context.h"
 #include "types/SitSleepIdleHandlerHelper.h"
+#include "types/ControlMap.h"
+#include "types/hkpLinkedCollidable.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "polymorphic_object.h"
 #include "types/TESFurniture.h"
@@ -89,14 +91,6 @@ struct Struct_ReleaseN_a0 {
 }
 
 namespace {
-// Struct_1407246a0_collidable: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407246a0_collidable {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilter;  // 2C  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1407246a0_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407246a0_a1_el {
     unsigned char graph[0x8];  // 00  src: GUESS (medium)
@@ -119,25 +113,11 @@ struct Struct_1407246a0_stateRef {
 };
 }
 namespace {
-// Struct_1407246a0_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407246a0_v16 {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-}
-namespace {
 // Struct_1407246a0_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407246a0_q {
     unsigned char _pad_0[0x58];
     unsigned char unk58[0x4D0];         // 58  src: SHAPE (embedded object: address only)
     unsigned char unk528[0x8];          // 528  src: SHAPE (embedded object: address only)
-};
-}
-namespace {
-// Struct_1407246a0_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407246a0_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
 };
 }
 struct ControlMap;
@@ -160,19 +140,6 @@ struct Struct_1407246a0_v36 {
     void* furnitureKeyword;  // 758  src: GUESS (medium)
     unsigned char _pad_760[0x547];
     char hasFurnitureKeyword;  // CA7  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1407246a0_v54: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407246a0_v54 {
-    unsigned char _pad_0[0x40];
-    int capacityFlags;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-    void* slotBase;                        // 48  src: GUESS (low)
-    unsigned int graphCount;                 // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4C];
-    unsigned lockOwnerThread;                     // A0  src: GUESS (medium)
-    unsigned int lockCount;                 // A4  src: GUESS (medium)
 };
 }
 extern "C" char* DAT_1431df300;
@@ -289,8 +256,8 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
     const bool newInRange = (((unsigned)newState - 3u) & 0xFFFFFFFBu) == 0;  // src: GUESS (low)
 
     bool handleSuppressed = false;  // src: GUESS (low)
-    Struct_1407246a0_v16* furnitureObj = 0;
-    if (handleRef && handleRef->formType == 0x3E) furnitureObj = (Struct_1407246a0_v16*)handleRef;
+    Actor* furnitureObj = 0;
+    if (handleRef && handleRef->formType == 0x3E) furnitureObj = (Actor*)handleRef;
     if (furnitureObj) handleSuppressed = (furnitureObj->boolFlags & 2) != 0;
     bool actorBusy = false;  // src: GUESS (low)
     if (!handleSuppressed && handleRef && Actor_IsHandleValid(actor)) actorBusy = true;
@@ -413,7 +380,7 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                         if (bodyRef) {
                             hkpWorldObject* worldObject = (hkpWorldObject*)bodyRef->referencedObject;
                             unsigned collisionInfo = 0;
-                            if (worldObject) collisionInfo = ((Struct_1407246a0_collidable*)(&worldObject->collidable))->collisionFilter;
+                            if (worldObject) collisionInfo = (&worldObject->collidable)->broadPhaseHandle.collisionFilterInfo;
                             unsigned filterInfo = collisionInfo;
                             if ((collisionInfo & 0x7F) == 0x1E) filterInfo = collisionInfo & 0xFFFF7FFFu;
                             TaskQueueInterface_QueueHavokCollisionFilterChange(TaskQueueInterface_pInstance, (long long)bodyRef, filterInfo);
@@ -433,27 +400,27 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                         unsigned char outFlag = 0;
                         BSAnimationGraphManager* graphManager = 0;
                         if (Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*actor), &graphManager)) {
-                            Struct_1407246a0_v54* graphState = (Struct_1407246a0_v54*)graphManager;
+                            BSAnimationGraphManager* graphState = graphManager;
                             AutoMemContext tag(MC_HAVOK_BEHAVIOR);
-                            unsigned* graphLock = &graphState->lockOwnerThread;
+                            unsigned* graphLock = &graphState->updateLock.owningThread;
                             BSRecursiveLock_Lock(graphLock, 0);
                             int found = 1;
-                            for (unsigned i = 0; i < graphState->graphCount;) {
+                            for (unsigned i = 0; i < graphState->graphs.size;) {
                                 if (found != 1) break;
-                                char* slotBase = (char*)&graphState->slotBase;
-                                if (graphState->capacityFlags >= 0) slotBase = (char*)graphState->slotBase;
+                                char* slotBase = (char*)&graphState->graphs.data;
+                                if (((int)graphState->graphs.capacity) >= 0) slotBase = (char*)graphState->graphs.data;
                                 found = sub_140556050(&outFlag, (char*)&((Struct_1407246a0_a1_el*)slotBase)[i]);
                                 ++i;
                             }
                             if (graphLock) {
                                 _mm_lfence();
                                 if (*graphLock == GetCurrentThreadId()) {
-                                    if (graphState->lockCount == 1) {
+                                    if (graphState->updateLock.lockCount == 1) {
                                         *graphLock = 0;
                                         _mm_mfence();
-                                        _InterlockedCompareExchange((volatile long*)&graphState->lockCount, 0, 1);
+                                        _InterlockedCompareExchange((volatile long*)&graphState->updateLock.lockCount, 0, 1);
                                     } else {
-                                        _InterlockedDecrement((volatile long*)&graphState->lockCount);
+                                        _InterlockedDecrement((volatile long*)&graphState->updateLock.lockCount);
                                     }
                                 }
                             }
@@ -482,7 +449,7 @@ L154:
         actor->UpdateAwakeSound(fadeNode);
     }
     if (newInRange && !oldInRange &&
-        (((char*)actor) != TESObjectREFR_pPlayerRefr || (((PlayerCharacter*)g_pPlayer)->playerFlags.aiControlledFromPos & 8) != 0 || (((Struct_1407246a0_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 4) == 0) &&
+        (((char*)actor) != TESObjectREFR_pPlayerRefr || (((PlayerCharacter*)g_pPlayer)->playerFlags.aiControlledFromPos & 8) != 0 || (ControlMap_pInstance->enabledControls & 4) == 0) &&
         !handleSuppressed && !actorBusy) {
         char* resolvedRef = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(handle, &resolvedRef);

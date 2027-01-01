@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/MagicItemTraversalFunctor.h"
 
+struct Actor;
 struct CombatMagicItemSkillChecker;
 
 struct Effect;  // classhdr: method type
@@ -31,7 +32,7 @@ struct CombatMagicItemSkillChecker : public MagicItemTraversalFunctor {
 
     // flat union member was: const CombatMagicItemSkillChecker_vtbl* vtbl; // classhdr: vtable access
 
-    void* caster;                             // 10  // src: FO4_PDB +0x10 (old: unk10)
+    Actor* caster;                            // 10  // src: FO4_PDB +0x10 (old: unk10)  // type src: FO4_PDB
     void* magic;                              // 18  // src: FO4_PDB (confidence: medium) (CombatMagicItemSkillChecker::pMagic)
     uint8_t valid;                            // 20  std::uint8_t  // src: FO4_PDB +0x20 (old: unk20)
     unsigned char _pad_21[0x7];

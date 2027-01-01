@@ -2,17 +2,9 @@
 // Takes the recursive spin lock (+0x48), appends pending registrations, calls vslot 1 (sink, event, source) on
 // every sink not queued for removal until one returns non-zero, removes pending unregistrations, releases the lock.
 #include "types/BSTEventSource.h"
+#include "types/_nested.h"
 #include "ref_ptr_recursive_lock_release.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412120f0_lk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412120f0_lk {
-    unsigned char _pad_0[0x4];
-    int lockCount;  // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412120f0_lk) == 0x8, "Struct_1412120f0_lk layout");
-}
 
 // Opaque_1412120f0_event: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412120f0_event;
@@ -44,7 +36,7 @@ extern "C" char DAT_1417e1408[];  // BSTArrayBase::IAllocatorFunctor vftable
     }
 
 extern "C" void sub_1412120f0(BSTEventSource* self, Opaque_1412120f0_event* event /* src: GUESS (medium) */) {
-    Struct_1412120f0_lk* lk = (Struct_1412120f0_lk*)&self->lock;  // src: GUESS (medium)
+    clib::BSSpinLock* lk = &self->lock;  // src: GUESS (medium)
     unsigned tid = GetCurrentThreadId();  // src: GUESS (medium)
     _mm_lfence();
     if (F_(unsigned, lk, 0) == tid) {

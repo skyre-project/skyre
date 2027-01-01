@@ -44,16 +44,6 @@ struct Struct_1403212d0_data_el {
 static_assert(sizeof(Struct_1403212d0_data_el) == 0x10, "Struct_1403212d0_data_el layout");
 }
 
-namespace {
-// Struct_140321200_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140321200_arr {
-    void* refs;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140321200_arr) == 0x18, "Struct_140321200_arr layout");
-}
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
 extern "C" void BSTArray_Clear(clib::BSTArray<void>* arr, bool freeHolder);  // 140321e60
 extern "C" void BSMaterialObject_dtor_34110(void* self);  // 141534110
@@ -236,10 +226,10 @@ void BGSMaterialObject::ClearData() {
     SKD_FN(140321200);
     AutoMemContext tag(MC_GAME_FORMS);
     BSTArray_Clear(&this->fileData, true);
-    Struct_140321200_arr* arr = (Struct_140321200_arr*)&this->properties;  // src: GUESS (medium) pointer array field
-    volatile long** refs = (volatile long**)arr->refs;  // src: GUESS (medium) array of refcounted pointers
+    clib::BSTArray<NiProperty *>* arr = &this->properties;  // src: GUESS (medium) pointer array field
+    volatile long** refs = (volatile long**)arr->data;  // src: GUESS (medium) array of refcounted pointers
     if (refs) {
-        unsigned n = arr->count;  // src: GUESS (medium) element count
+        unsigned n = arr->size;  // src: GUESS (medium) element count
         if (n) {
             u64 remaining = n;  // src: GUESS (low) loop counter
             do {
@@ -251,7 +241,7 @@ void BGSMaterialObject::ClearData() {
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)arr);
-        arr->count = 0;
+        arr->size = 0;
     }
 }
 

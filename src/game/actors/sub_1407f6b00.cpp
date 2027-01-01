@@ -1,20 +1,12 @@
 // name: Actor::GetLOSPosition  // src: GUESS (confidence: medium) (calls CalculateLOSLocation, reads handle-managed ref)
 // Reads a 3-float vector via sub_14017ed00 and sub_1406a24c0/a30c0, with a refcounted release guard.
 #include "types/NiRefObject.h"
+#include "types/NiAVObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1407f6b00_loc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f6b00_loc {
-    unsigned char _pad_0[0xE4];
-    unsigned char worldBound[0x4];  // E4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1407f6b00_loc) == 0xE8, "Struct_1407f6b00_loc layout");
-}
 
 namespace {
 // Struct_1407f6b00_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -71,7 +63,7 @@ extern "C" int sub_1407f6b00(unsigned* handle /* src: GUESS (medium) */, Actor* 
             }
         }
         if (NiPoint3_ZERO == outPos[0] && g_HighProcessData_ctor_float == outPos[1] && g_HighProcessData_ctor_float_2 == outPos[2] && ref) {
-            Struct_1407f6b00_loc* loc = (Struct_1407f6b00_loc*)((TESObjectREFR*)ref)->Get3D2();  // src: GUESS (low)
+            NiAVObject* loc = ((TESObjectREFR*)ref)->Get3D2();  // src: GUESS (low)
             unsigned* srcPos = (unsigned*)(loc ? (char*)&loc->worldBound : (char*)&ref->position);  // src: GUESS (medium)
             unsigned* dst = (unsigned*)outPos;  // src: GUESS (medium)
             dst[0] = srcPos[0];

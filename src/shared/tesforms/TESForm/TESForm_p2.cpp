@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESForm.cpp.
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/TESFileArray.h"
 #include "types/TESWorldSpace.h"
 #include "types/Struct_14036efb0.h"
 #include "types/TESWorldSpace.h"
@@ -430,14 +431,6 @@ __forceinline void FreeOld(char* oldData) noexcept {
     FreeGameBlock(oldData);
 }
 }
-namespace {
-// Struct_1402ef690_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402ef690_self {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1402ef690_self) == 0x78, "Struct_1402ef690_self layout");
-}
 extern "C" Struct_1401806a0* ExtraDataList_AddDismembermentExtra(char* list);  // 140171280
 extern "C" void ExtraDismemberedLimbs_Dismember(Struct_1401806a0* self, long long* param_2, unsigned long long sinkId, unsigned long long flagByte);
 namespace {
@@ -476,14 +469,6 @@ struct Struct_1403ad770_table {
 };
 static_assert(sizeof(Struct_1403ad770_table) == 0xB8, "Struct_1403ad770_table layout");
 }
-namespace {
-// Struct_1403c6570_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c6570_self {
-    unsigned char _pad_0[0x158];
-    char* race;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c6570_self) == 0x160, "Struct_1403c6570_self layout");
-}
 extern "C" unsigned int TESActorBase_GetSex(void* self);  // 1403afeb0
 extern "C" float DAT_141b5be28;
 struct IAllocatorFunctor;
@@ -503,21 +488,6 @@ struct Struct_14046c370_link {
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14046c370_link) == 0x10, "Struct_14046c370_link layout");
-}
-namespace {
-// Struct_14046c370_cand: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14046c370_cand {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
-    unsigned char _pad_14[0x48];
-    float threshold;                        // 5C  src: GUESS (low)
-    long long parentCell;                    // 60  src: GUESS (low) (field of Actor)
-    unsigned char _pad_68[0x80];
-    unsigned int boolBits;  // E8  src: GUESS (low) (field of Actor)
-    unsigned char _pad_EC[0x4];
-};
-static_assert(sizeof(Struct_14046c370_cand) == 0xF0, "Struct_14046c370_cand layout");
 }
 extern "C" unsigned char CombatController_IsTarget(char* a);  // 1405610d0
 extern "C" unsigned char Actor_SwimsOnly(char* a);  // 140673ac0
@@ -676,15 +646,6 @@ struct Rd {
 };
 }
 #pragma optimize("t", on)
-namespace {
-// Struct_1401e5ae0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401e5ae0_list {
-    void* files;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1401e5ae0_list) == 0x10, "Struct_1401e5ae0_list layout");
-}
 extern "C" unsigned DAT_142078220[];
 extern "C" unsigned DAT_1421a3ca8;
 extern "C" unsigned DAT_1421a3cac;
@@ -1334,7 +1295,7 @@ void TESForm::BuildMapTexturePath(void* outPath__p) {
 // sub_1402ef690: allocate record via sub_140171280, optionally init it from sub_1401806a0, store fields, tail-call vtable slot 0x50.
 long long TESForm::AddChangeRecord(int slot /* src: GUESS (low) */, long long value /* src: GUESS (low) */, int a4 /* src: GUESS (low) */, int fallback /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(1402ef690);
-    Struct_1401806a0* record = ExtraDataList_AddDismembermentExtra((char*)((Struct_1402ef690_self*)this)->extraList);  // src: GUESS (low)
+    Struct_1401806a0* record = ExtraDataList_AddDismembermentExtra((char*)&((TESObjectREFR*)this)->extraList);  // src: GUESS (low)
     if (slot != -1)
         ExtraDismemberedLimbs_Dismember(record, (long long*)this, (unsigned long long)(unsigned int)slot, (unsigned long long)(unsigned char)flag);
     record->unk14 = a4;
@@ -1392,7 +1353,7 @@ void* TESForm::MarkFormSlotDirty() {
 // sub_1403c6570: returns a1->[0x158][idx] float (idx from sub_1403afeb0; 0.0 if idx>1; DAT_141b5be28 if no array).
 float TESForm::GetIndexedFloatValue() {
     SKD_FN(1403c6570);
-    char* floatArray = ((Struct_1403c6570_self*)this)->race;  // src: GUESS (medium)
+    char* floatArray = (char *)((TESNPC*)this)->race;  // src: GUESS (medium)
     if (floatArray) {
         unsigned int idx = TESActorBase_GetSex(this);  // src: GUESS (medium)
         if (idx > 1)
@@ -1443,7 +1404,7 @@ char TESForm::ValidateStealTarget(void* link__p) {
     SKD_FN(14046c370);
     Struct_14046c370_link* link /* src: GUESS (low) */ = (Struct_14046c370_link*)link__p;
     Actor* target;  // src: GUESS (medium) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
-    Struct_14046c370_cand* cand;  // src: GUESS (medium)
+    Actor* cand;  // src: GUESS (medium)
     unsigned char isOwned;  // src: GUESS (low)
     float threshold;  // src: GUESS (low)
     if (!this || !link)
@@ -1460,11 +1421,11 @@ char TESForm::ValidateStealTarget(void* link__p) {
     cand = 0;
     // only form type 0x3E is a valid candidate
     if (this->formType == 0x3E)
-        cand = (Struct_14046c370_cand*)this;
+        cand = (Actor*)this;
     isOwned = 0;
     if (!cand)
         return 0;
-    if (((Actor*)cand)->IsInCombat()) {
+    if (cand->IsInCombat()) {
         isOwned = 1;
     } else if (target->IsInCombat()) {
         isOwned = ((unsigned char (*)(char*, char*))CombatController_IsTarget)((char*)target->combatController, (char*)cand) != 0;
@@ -1476,7 +1437,7 @@ char TESForm::ValidateStealTarget(void* link__p) {
         (cand->formFlags & 0x20) ||
         !(cand->boolBits & 0x40000000))
         return 0;
-    threshold = cand->threshold;
+    threshold = cand->data.location.z;
     // distance test: reject when too far (or too close, on the other branch)
     if (Actor_DoesSwim((char*)target) && Actor_IsAllowedToSwim((long long*)target)) {
         if (Actor_SwimsOnly((char*)target)) {
@@ -1973,10 +1934,10 @@ bool TESForm::QHasCurrents() {
 // an out-of-range or negative index yields the last entry; empty/absent list -> null.
 TESFile* TESForm::GetFile(int n /* src: GUESS (medium) */) {
     SKD_FN(1401e5ae0);
-    Struct_1401e5ae0_list* list = (Struct_1401e5ae0_list*)*(char**)&this->sourceFiles.array;  // src: GUESS (medium) -- entry list header
+    TESFileArray* list = this->sourceFiles.array;  // src: GUESS (medium) -- entry list header
     if (!list)
         return nullptr;
-    int count = list->count;  // src: GUESS (medium) -- entry count at +8
+    int count = list->numElements;  // src: GUESS (medium) -- entry count at +8
     if (count <= 0)
         return nullptr;
     if (n < 0 || n >= count)

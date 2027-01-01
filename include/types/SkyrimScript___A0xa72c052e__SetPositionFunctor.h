@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct SkyrimScript___A0xa72c052e__SetPositionFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SkyrimScript___A0xa72c052e__SetPositionFunctor(); // slot 000 (no vtable struct)
@@ -18,7 +19,7 @@ struct SkyrimScript___A0xa72c052e__SetPositionFunctor {
     uint32_t stackID;                         // 0C  VMStackID
     uint8_t targetHandle[4];                  // 10  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved by GetSmartPointer to the reference that operator moves)
     clib::NiPoint3 position;                  // 14  NiPoint3  // src: GUESS (confidence: high) (x: passed with the next two floats as the position to MoveTo_Impl; saved and loaded; y: second float of the position given to MoveTo_Impl, saved between X and Z; z: third float of the position given to MoveTo_Impl, saved and loaded last)
-    void* virtualMachine;                     // 20  // src: GUESS (confidence: high) (logs errors through it as the script VM; Load swaps in the VM, refcounted)
+    BSScript__IVirtualMachine* virtualMachine;  // 20  // src: GUESS (confidence: high) (logs errors through it as the script VM; Load swaps in the VM, refcounted)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* MoveTo_Delayed(unsigned long long* out /* src: GUESS (medium) */); // sub_140a42f60

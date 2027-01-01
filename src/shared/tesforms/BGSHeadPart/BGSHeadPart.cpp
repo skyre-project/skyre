@@ -26,25 +26,6 @@ struct Struct_140390280_morphs_el {
 }
 
 namespace {
-// Struct_140390760_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140390760_resolved {
-    unsigned char _pad_0[0x68];
-    unsigned char flags[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSHeadPart)
-};
-static_assert(sizeof(Struct_140390760_resolved) == 0x70, "Struct_140390760_resolved layout");
-}
-
-namespace {
-// Struct_14096a860_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14096a860_this {
-    unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x28];          // B8  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14096a860_this) == 0xE8, "Struct_14096a860_this layout");
-}
-
-namespace {
 // Struct_1403ca230_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ca230_args {
     void* unk00;                        // 00
@@ -534,10 +515,10 @@ long long BGSHeadPart::InitItemImpl_140390760() {
         if ((char*)entry == end)
             break;
         formID = *entry;
-        Struct_140390760_resolved* resolved = (Struct_140390760_resolved*)ResolveAs((char*)this, &formID, desc_1420e9480);  // src: GUESS (medium)
+        BGSHeadPart* resolved = (BGSHeadPart*)ResolveAs((char*)this, &formID, desc_1420e9480);  // src: GUESS (medium)
         bool keep = false;  // src: GUESS (medium)
         if (resolved) {
-            char resolvedFlags = *((char*)resolved->flags);  // src: GUESS (medium)
+            char resolvedFlags = *((char*)&resolved->flags);  // src: GUESS (medium)
             if (resolvedFlags & 8) {
                 char selfFlags = this->flags;  // src: GUESS (medium)
                 if (selfFlags & 4)
@@ -659,11 +640,11 @@ void BGSHeadPart::PrecacheHeadPartData() {
     if (r == 0 || r == 6)
         pushMorph(&morph.h);
 
-    r = BSFaceGenDB_TRI_Request((char*)modelName((char*)((Struct_14096a860_this*)this)->unkE0), &morph.h, (long long)&opts, 1);
+    r = BSFaceGenDB_TRI_Request((char*)modelName((char*)&this->morphs[80]), &morph.h, (long long)&opts, 1);
     if (r == 0 || r == 6)
         pushMorph(&morph.h);
 
-    r = BSFaceGenDB_TRI_Request((char*)modelName((char*)((Struct_14096a860_this*)this)->unkB8), &morph.h, (long long)&opts, 1);
+    r = BSFaceGenDB_TRI_Request((char*)modelName((char*)&this->morphs[40]), &morph.h, (long long)&opts, 1);
     if (r == 0 || r == 6)
         pushMorph(&morph.h);
     // morph released (if still held), then the model handle (destructors, reverse order)

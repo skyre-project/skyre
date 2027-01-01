@@ -5,6 +5,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSRandom.h"
+#include "types/BGSSaveLoadGame.h"
 #include "slot_call.h"
 #include "types/bhkWorldObject.h"
 #include "types/NiBinaryStream.h"
@@ -114,35 +115,6 @@ static_assert(sizeof(Struct_1402dec90_abase) == 0x38, "Struct_1402dec90_abase la
 }
 
 namespace {
-// Struct_1402dd930_DAT_143223e18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402dd930_DAT_143223e18 {
-    unsigned char _pad_0[0x340];
-    unsigned int globalFlags;  // 340  src: GUESS (low) (field of BGSSaveLoadGame)
-};
-static_assert(sizeof(Struct_1402dd930_DAT_143223e18) == 0x344, "Struct_1402dd930_DAT_143223e18 layout");
-}
-
-namespace {
-// Struct_1402dec90_oc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402dec90_oc {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0xE7];
-    char* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402dec90_oc) == 0x130, "Struct_1402dec90_oc layout");
-}
-
-namespace {
-// Struct_1402dec90_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402dec90_actor {
-    unsigned char _pad_0[0x40];
-    char* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402dec90_actor) == 0x48, "Struct_1402dec90_actor layout");
-}
-
-namespace {
 // Struct_1402e1430_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e1430_this {
     unsigned char _pad_0[0x13];
@@ -191,32 +163,11 @@ static_assert(sizeof(Struct_1402fd930_list) == 0x60, "Struct_1402fd930_list layo
 }
 struct ShadowSceneNode;
 
-namespace {
-struct Struct_1402ddd00_p;
-}
-
 // Opaque_1402dec90_ex: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402dec90_ex;
 
 // Opaque_1402dec90_x: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402dec90_x;
-
-namespace {
-// Struct_1402ddd00_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402ddd00_p {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1402ddd00_p) == 0x8, "Struct_1402ddd00_p layout");
-}
-
-namespace {
-// Struct_1402ddd00_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402ddd00_r {
-    unsigned char _pad_0[0x40];
-    Struct_1402ddd00_p* collisionObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402ddd00_r) == 0x48, "Struct_1402ddd00_r layout");
-}
 
 namespace {
 // Struct_1402dec90_act: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1119,7 +1070,7 @@ void TESObjectREFR::Predestroy() {
     RefrInteraction_ClearInteraction((char*)this);
     if (g_pTESDataHandler && (this->formFlags & 0x400) == 0 && !TESDataHandler_GetClearingData(g_pTESDataHandler) &&
         TESDataHandler_IsFormIDCreated(g_pTESDataHandler, this->formID) && (this->formFlags & 0x4000) == 0 &&
-        (((Struct_1402dd930_DAT_143223e18*)pSaveLoadGame)->globalFlags & 2) == 0) {
+        (((BGSSaveLoadGame*)pSaveLoadGame)->globalFlags & 2) == 0) {
         BGSSaveLoadGame_RemoveChanges(pSaveLoadGame, (char*)this);
     }
     TESForm_SetDelete((char*)this, true);
@@ -1189,8 +1140,8 @@ void TESObjectREFR::ClearData() {
         if (specialExtra6d)
             ExtraDataList_RemoveExtra((char*)&this->extraList, specialExtra6d, false);
         if ((*threadFlags >> 2) & 1) {
-            Struct_1402ddd00_r* r = (Struct_1402ddd00_r*)(char*)this->Get3D2();  // src: GUESS (low)
-            Struct_1402ddd00_p* p = r->collisionObject;  // src: GUESS (low) (base form of r)
+            NiAVObject* r = this->Get3D2();  // src: GUESS (low)
+            NiCollisionObject* p = r->collisionObject;  // src: GUESS (low) (base form of r)
             if (p && ((char* (*)(char*))(*(const NiObject_vtbl**)((char*)p))->AsBhkAttachmentCollisionObject)((char*)p))  // class: GUESS (confidence: medium) (read, not recorded)
                 TESObjectREFR_TrySet3D(this, 0, true);
         }
@@ -1330,9 +1281,9 @@ void TESObjectREFR::InitItemImpl() {
             }
             this->SetScale(1.0f);
         }
-        Struct_1402dec90_oc* oc = (Struct_1402dec90_oc*)ownerCell(this);
-        if (oc && (oc->cellFlags & 1) == 0) {
-            char* ws = oc->worldSpace;
+        TESObjectCELL* oc = (TESObjectCELL*)ownerCell(this);
+        if (oc && ((*(unsigned char*)&oc->cellFlags) & 1) == 0) {
+            char* ws = (char *)oc->worldSpace;
             if (ws)
                 TESWorldSpace_AddMultiBoundRef(ws, (char*)this);
         }
@@ -1367,7 +1318,7 @@ void TESObjectREFR::InitItemImpl() {
         if (Actor_GetActorBase(actor) && ((((Struct_1402dec90_actor_b*)(Actor_GetActorBase(actor)))->actorFlags >> 6) & 1))
             dl = true;
         Actor_SetNotShowOnStealthMeter(actor, dl);
-        Struct_1402dec90_abase* abase = (Struct_1402dec90_abase*)((Struct_1402dec90_actor*)actor)->baseForm;
+        Struct_1402dec90_abase* abase = (Struct_1402dec90_abase*)((TESObjectREFR*)actor)->data.objectReference;
         if (TESActorBaseData_IsLeveledBase((char*)&abase->actorBaseData) && !TESObjectREFR_HasLeveledCreatureCalced((char*)this) &&
             !BGSSaveLoadGame_IsFormUnloaded(pSaveLoadGame, this->formID))
             TESActorBaseData_CalcTemplateForRef((char*)&abase->actorBaseData, (char*)this, true);
@@ -1437,9 +1388,9 @@ void TESObjectREFR::InitItemImpl() {
 
     base = this->data.objectReference;
     if (base && ((base->formFlags & 0x40) || base->formType == 0x26)) {
-        Struct_1402dec90_oc* oc = (Struct_1402dec90_oc*)ownerCell(this);
-        if (oc && (oc->cellFlags & 1) == 0) {
-            char* ws = (char*)((TESObjectCELL*)oc)->worldSpace;
+        TESObjectCELL* oc = (TESObjectCELL*)ownerCell(this);
+        if (oc && ((*(unsigned char*)&oc->cellFlags) & 1) == 0) {
+            char* ws = (char*)oc->worldSpace;
             if (ws)
                 BGSTerrainManager_RegisterReferenceCell(TESWorldSpace_GetTerrainManager(ws), (char*)this);
         }
@@ -1448,9 +1399,9 @@ void TESObjectREFR::InitItemImpl() {
     if (BGSLargeRefData::IsLargeRef(this)) {
         if (TESForm_GetFile((char*)this, -1)) {
             if (!TESFile_GetMaster(TESForm_GetFile((char*)this, -1))) {
-                Struct_1402dec90_oc* oc = (Struct_1402dec90_oc*)ownerCell(this);
-                if (oc && (oc->cellFlags & 1) == 0) {
-                    char* ws = oc->worldSpace;
+                TESObjectCELL* oc = (TESObjectCELL*)ownerCell(this);
+                if (oc && ((*(unsigned char*)&oc->cellFlags) & 1) == 0) {
+                    char* ws = (char *)oc->worldSpace;
                     if (ws) {
                         sub_140290ae0((char*)&((TESWorldSpace*)ws)->largeRefData, this->formID);
                         BGSLargeRefData_AddOverlapDataForRef((char*)&((TESWorldSpace*)ws)->largeRefData, (char*)this);
@@ -1539,7 +1490,7 @@ void TESObjectREFR::FinishLoadGame(BGSLoadFormBuffer* changeBuf__p /* src: GUESS
         owner->AddActivatingRef(&id);
     }
 
-    if (((((Struct_1402dd930_DAT_143223e18*)pSaveLoadGame)->globalFlags >> 1) & 1) == 0) {
+    if (((((BGSSaveLoadGame*)pSaveLoadGame)->globalFlags >> 1) & 1) == 0) {
         if (this->formFlags & 0x820) {
             TESObjectREFR_TrySet3D(this, 0, false);
         } else if (!this->Get3D2()) {
@@ -1552,7 +1503,7 @@ void TESObjectREFR::FinishLoadGame(BGSLoadFormBuffer* changeBuf__p /* src: GUESS
         }
     }
 
-    if ((((Struct_1402dd930_DAT_143223e18*)pSaveLoadGame)->globalFlags >> 1) & 1) {
+    if ((((BGSSaveLoadGame*)pSaveLoadGame)->globalFlags >> 1) & 1) {
         if (IAnimationGraphManagerHolder_HasAnimationGraphManager((char*)&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)))) {
             if (((changeBuf->changeFlags >> 0x1c) & 1) == 0) {
                 TESForm_ForceChange((char*)this, 0x10000000u);
@@ -1908,7 +1859,7 @@ bool TESObjectREFR::QBoundInsideMultibound(void* ctx__p) {
 // sub_140407af0 -- if the object at +0x40 has type byte 0x18 and resolves, dispatch vtbl[0x240](arg, resolved); else return true.
 char TESObjectREFR::VisitRef(Projectile* obj /* src: GUESS (low) (callback context passed through to vtbl slot 0x240) */) {
     SKD_FN(140407af0);
-    TESBoundObject* target = (TESBoundObject*)(*(char**)&this->data.objectReference);  // src: GUESS (medium) (object referenced from this+0x40)
+    TESBoundObject* target = this->data.objectReference;  // src: GUESS (medium) (object referenced from this+0x40)
     if (((char*)target)[0x1a] == 0x18) {  // type byte at +0x1A, 0x18 = accepted form type
         BGSKeyword* resolved = target->LookupByID();  // src: GUESS (medium) (result of TESForm::LookupByID)
         if (resolved) return ((TESObjectREFR*)obj)->HasKeywordHelper(resolved);

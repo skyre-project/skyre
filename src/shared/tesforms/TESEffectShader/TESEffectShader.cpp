@@ -4,6 +4,7 @@
 // TESEffectShader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESEffectShader.h
 #include "types/MemoryManager.h"
+#include "types/BSGeometry.h"
 #include "array_element.h"
 #include "types/NiAVObject.h"
 #include "ref_release.h"
@@ -47,15 +48,6 @@ struct Struct_14026b820_vftable_2 {
     unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14026b820_vftable_2) == 0x140, "Struct_14026b820_vftable_2 layout");
-}
-
-namespace {
-// Struct_14026c600_root: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14026c600_root {
-    unsigned char _pad_0[0x128];
-    char* shaderProperty;  // 128  src: GUESS (low) (field of BSGeometry)
-};
-static_assert(sizeof(Struct_14026c600_root) == 0x130, "Struct_14026c600_root layout");
 }
 
 namespace {
@@ -723,7 +715,7 @@ unsigned int TESEffectShader::StartEffectShader(void* root /* src: GUESS (medium
     unsigned int count = 0;  // src: GUESS (medium)
     if (root) {
         if (((NiObject*)root)->AsGeometry()) {
-            BSShaderProperty* shaderProp = (BSShaderProperty*)((Struct_14026c600_root*)root)->shaderProperty;  // src: GUESS (medium)
+            BSShaderProperty* shaderProp = (BSShaderProperty*)((BSGeometry*)root)->shaderProperty;  // src: GUESS (medium)
             if (shaderProp) {
                 if (shaderProp->AcceptsEffectData()) {
                     unsigned long long flagBits;  // src: GUESS (low)

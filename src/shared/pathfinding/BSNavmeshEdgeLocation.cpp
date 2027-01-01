@@ -3,29 +3,6 @@
 #include "types/BSNavmeshEdgeLocation.h"
 #include <intrin.h>
 #include <stdint.h>
-namespace {
-// Struct_141237e80_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141237e80_dst_2 {
-    unsigned char _pad_0[0x1C];
-    unsigned int y;  // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141237e80_dst_2) == 0x20, "Struct_141237e80_dst_2 layout");
-}
-namespace {
-// Struct_141237e80_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141237e80_src {
-    void* navmesh;                        // 00  src: GUESS (medium)
-    unsigned short triangle;               // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-    unsigned int edgeIndex;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned int x;                 // 18  src: GUESS (medium)
-    unsigned int y;                 // 1C  src: GUESS (medium)
-    unsigned int z;                 // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_141237e80_src) == 0x28, "Struct_141237e80_src layout");
-}
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 
@@ -33,18 +10,18 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 // Initializes a 0x24-byte record at a1 from source record a2 (calls sub_1411deea0 on *a2); returns a1.
 char* BSNavmeshEdgeLocation::Construct_141237e80(void* src__p) {
     SKD_FN(141237e80);
-    BSNavmeshEdgeLocation* dst /* src: GUESS (medium) */ = (BSNavmeshEdgeLocation*)this;
-    Struct_141237e80_src* src /* src: GUESS (medium) */ = (Struct_141237e80_src*)src__p;
-    (*(unsigned long long*)&dst->navMesh) = BSNavmesh_QNavmeshInfo((char*)src->navmesh);  // src: GUESS (low)
+    BSNavmeshEdgeLocation* dst /* src: GUESS (medium) */ = this;
+    BSNavmeshEdgeLocation* src /* src: GUESS (medium) */ = (BSNavmeshEdgeLocation*)src__p;
+    (*(unsigned long long*)&dst->navMesh) = BSNavmesh_QNavmeshInfo((char*)src->navMesh);  // src: GUESS (low)
     dst->triangle = src->triangle;
     (*(unsigned int*)&dst->edgeIndex) = src->edgeIndex;
     // Zero the tail fields first, then fill them; the barrier keeps the zeroing from being optimized away.
     (*(unsigned long long*)&dst->location.x) = 0;
     (*(unsigned int*)&dst->location.z) = 0;
     _ReadWriteBarrier();
-    *(unsigned int*)&(*(unsigned long long*)&dst->location.x) = src->x;
-    ((Struct_141237e80_dst_2*)dst)->y = src->y;
-    (*(unsigned int*)&dst->location.z) = src->z;
+    *(unsigned int*)&(*(unsigned long long*)&dst->location.x) = (*(unsigned int*)&src->location.x);
+    (*(unsigned int*)&dst->location.y) = (*(unsigned int*)&src->location.y);
+    (*(unsigned int*)&dst->location.z) = (*(unsigned int*)&src->location.z);
     return (char*)dst;  // src: GUESS (low)
 }
 

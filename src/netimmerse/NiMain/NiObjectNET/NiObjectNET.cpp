@@ -1,6 +1,8 @@
 // NiObjectNET: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiObjectNET.h
 #include "types/TESObjectREFR.h"
+#include "types/NiControllerManager.h"
+#include "types/BSBehaviorGraphExtraData.h"
 #include "types/NiIntegerExtraData.h"
 #include "types/NiExtraData.h"
 #include "types/NiAVObjectPalette.h"
@@ -38,41 +40,12 @@ struct Struct_o_a0 {
 }
 
 namespace {
-// Struct_1410194e0_listNode: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1410194e0_listNode {
-    unsigned char _pad_0[0x40];
-    void* next;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x78];
-    void* objectPalette;  // C0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410194e0_listNode) == 0xC8, "Struct_1410194e0_listNode layout");
-}
-
-namespace {
-// Struct_140549600_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140549600_record {
-    unsigned char _pad_0[0x18];
-    unsigned char graphPath[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSBehaviorGraphExtraData)
-};
-static_assert(sizeof(Struct_140549600_record) == 0x20, "Struct_140549600_record layout");
-}
-
-namespace {
 // Struct_140eea3e0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eea3e0_c2 {
     unsigned char _pad_0[0x8];
     int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eea3e0_c2) == 0xC, "Struct_140eea3e0_c2 layout");
-}
-
-namespace {
-// Struct_140eea3e0_nw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eea3e0_nw {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiTimeController)
-};
-static_assert(sizeof(Struct_140eea3e0_nw) == 0xC, "Struct_140eea3e0_nw layout");
 }
 
 namespace {
@@ -120,15 +93,6 @@ struct Struct_14021ca40_entry {
     char unk1A;  // 1A
 };
 static_assert(sizeof(Struct_14021ca40_entry) == 0x1B, "Struct_14021ca40_entry layout");
-}
-
-namespace {
-// Struct_140eeb3a0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eeb3a0_cur {
-    unsigned char _pad_0[0x40];
-    Struct_140eeb3a0_cur* next;  // 40  src: GUESS (low) (field of NiTimeController)
-};
-static_assert(sizeof(Struct_140eeb3a0_cur) == 0x48, "Struct_140eeb3a0_cur layout");
 }
 
 namespace {
@@ -422,7 +386,7 @@ int NiObjectNET::RemoveControllerByType() {
 char NiObjectNET::RetrieveBehaviorGraphDataFrom3D(void* unused /* src: GUESS (low) */, clib::BSFixedString* dest /* src: GUESS (medium) */) {
     SKD_FN(140549600);
     NiNode* self /* src: GUESS (low) */ = (NiNode*)this;
-    Struct_140549600_record* record = (Struct_140549600_record*)self->GetExtraData((long long*)BSBehaviorGraphExtraData_TagS);  // src: GUESS (medium) record found in table
+    BSBehaviorGraphExtraData* record = (BSBehaviorGraphExtraData*)self->GetExtraData((long long*)BSBehaviorGraphExtraData_TagS);  // src: GUESS (medium) record found in table
     if (record != 0) {
         BSFixedString_assign_b11e0((char**)dest, (char**)&record->graphPath);
         return 1;
@@ -507,7 +471,7 @@ void NiObjectNET::CopyMembers(NiObjectNET* dst /* src: GUESS (medium) */, char* 
 
     NiTimeController* extra = self_->controllers;  // src: GUESS (medium)
     if (extra) {
-        Struct_140eea3e0_nw* nw = (Struct_140eea3e0_nw*)((VF)(*(const NiObject_vtbl**)extra)->CreateClone)(extra, (char*)ctx);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+        NiTimeController* nw = (NiTimeController*)((VF)(*(const NiObject_vtbl**)extra)->CreateClone)(extra, (char*)ctx);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
         NiTimeController* old = dst->controllers;  // src: GUESS (medium)
         if ((char*)old != (char*)nw) {
             if (nw) _InterlockedIncrement((volatile long*)&nw->_refCount);
@@ -664,7 +628,7 @@ bool NiObjectNET::IsEqual(NiObject* object) {
         }
         if (allEqual) {
             NiTimeController* selfLink = this->controllers;  // src: GUESS (medium)
-            NiTimeController* objLink = (NiTimeController*)((NiObjectNET*)object)->controllers;  // src: GUESS (medium)
+            NiTimeController* objLink = ((NiObjectNET*)object)->controllers;  // src: GUESS (medium)
             unsigned selfLen = selfLink ? NiTimeController_ItemsInList(selfLink) : 0;  // src: GUESS (medium)
             unsigned objLen = 0;  // src: GUESS (medium)
             if (objLink) objLen = NiTimeController_ItemsInList(objLink);
@@ -708,11 +672,11 @@ void NiObjectNET::RemoveController(NiTransformController* ctrlArg /* src: GUESS 
             release_obj((char*)detachedNext);
         }
     } else {
-        Struct_140eeb3a0_cur* cur = (Struct_140eeb3a0_cur*)head->next;  // src: GUESS (high) list walk cursor
+        NiTimeController* cur = head->next;  // src: GUESS (high) list walk cursor
         if (!cur) return;
         NiTimeController* prev = head;  // src: GUESS (high) node before cur
         while ((char*)cur != (char*)ctrl) {
-            prev = (NiTimeController*)cur;
+            prev = cur;
             cur = cur->next;
             if (!cur) return;
         }
@@ -814,7 +778,7 @@ void NiObjectNET::sub_1410194e0(char flag /* src: GUESS (low) */) {
                     if (walk)
                         break;
                 LABEL_13:
-                    listNode = (NiObject*)((Struct_1410194e0_listNode*)listNode)->next;
+                    listNode = (NiObject*)((NiControllerManager*)listNode)->next;
                     if (!listNode)
                         goto LABEL_16;
                 }
@@ -824,7 +788,7 @@ void NiObjectNET::sub_1410194e0(char flag /* src: GUESS (low) */) {
                         goto LABEL_13;
                 }
             }
-            payload = (NiAVObjectPalette*)((Struct_1410194e0_listNode*)listNode)->objectPalette;
+            payload = (NiAVObjectPalette*)((NiControllerManager*)listNode)->objectPalette;
         LABEL_16:
             sub_14101a9e0(self, scratchBuf, &outCount);
             node->ConvertChildGeometryToBSGeometry(scratchBuf, outCount, payload, flag);

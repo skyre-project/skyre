@@ -27,14 +27,6 @@
 #include "types/InputEvent.h"
 
 namespace {
-// Struct_1407b1fb0_procMgr_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407b1fb0_procMgr_h {
-    unsigned char _pad_0[0x1C8];
-    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (low) (field of PlayerCharacter)
-};
-}
-
-namespace {
 // Struct_1407b24e0_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b24e0_vt {
     unsigned char _pad_0[0x2E0];
@@ -566,12 +558,12 @@ long long AttackBlockHandler::CastSpell(MagicCaster* caster /* src: GUESS (high)
     PlayerCharacter* procMgr = g_pPlayer;  // src: GUESS (low)
     // slot index comes from the caster's virtual GetCastingSource (stored as a raw slot, not a typed fn ptr)
     int slot = ((int (*)(void*))(*(MagicCaster_vtbl**)(caster))->GetCastingSource)(caster);  // src: GUESS (medium)
-    SpellItem* castObj = (SpellItem*)(((char**)((Struct_1407b1fb0_procMgr_h*)procMgr)->selectedSpells)[(long long)slot]);  // src: GUESS (low)
+    SpellItem* castObj = (SpellItem*)(((char**)procMgr->selectedSpells)[(long long)slot]);  // src: GUESS (low)
     bool casterValid = castObj->IsSelfTargetedOnly();  // src: GUESS (low)
     Actor* refObj = 0;  // src: GUESS (medium)
     Actor* outRef = 0;  // src: GUESS (medium)
     // only resolve the extra reference when the flag bit is set and the caster is not valid
-    if ((((PlayerCharacter*)g_pPlayer)->playerFlags.dragonRideTargetLocked & 4) && !casterValid) {
+    if ((g_pPlayer->playerFlags.dragonRideTargetLocked & 4) && !casterValid) {
         unsigned handle = g_pPlayer->lockedTargetHandle;  // src: GUESS (high)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &outRef);
         refObj = outRef;

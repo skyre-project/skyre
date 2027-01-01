@@ -48,15 +48,6 @@ struct Struct_140fb68d0_this {
 static_assert(sizeof(Struct_140fb68d0_this) == 0xB0, "Struct_140fb68d0_this layout");
 }
 
-namespace {
-// Struct_140fb68d0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fb68d0_node {
-    unsigned char _pad_0[0x7C];
-    unsigned char worldTransform[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb68d0_node) == 0x80, "Struct_140fb68d0_node layout");
-}
-
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
@@ -169,7 +160,7 @@ void NiPSysPlanarCollider::LinkObject(NiStream* arg /* src: GUESS (low) */) {
     this->LinkObject_140fc1c50(arg);
     NiAVObject* colliderObj = (NiAVObject*)NiStream_GetObjectFromLinkID(arg);  // src: GUESS (medium)
     this->pkColliderObj = colliderObj;
-    return (void)((NiAVObject*)colliderObj);  // src: GUESS (low)
+    return (void)(colliderObj);  // src: GUESS (low)
 }
 
 // sub_140fb5be0  name: NiPSysPlanarCollider::SaveBinary  // src: FO4_PDB (NiPSysPlanarCollider::SaveBinary, Diaphora partial match (Local affinity, ratio 0.728), agrees with candidate rank 1)
@@ -406,16 +397,16 @@ void NiPSysPlanarCollider::UpdatePlane() {
             norm.z = 0.0f;
         }
 
-        Struct_140fb68d0_node* node = (Struct_140fb68d0_node*)this->pkColliderObj;
+        NiAVObject* node = this->pkColliderObj;
         float extX = this->width;
         float extY = this->height;
 
         if (node) {
-            NiTransform nodeTrans = *(const NiTransform*)node->worldTransform;
+            NiTransform nodeTrans = *(const NiTransform*)&node->world;
             NiPSysColliderManager* sub30 = this->manager;
-            Struct_140fb68d0_node* parent = (Struct_140fb68d0_node*)(*(char**)&sub30->target);
+            NiAVObject* parent = (NiAVObject*)(*(char**)&sub30->target);
 
-            NiTransform parentTrans = *(const NiTransform*)parent->worldTransform;
+            NiTransform parentTrans = *(const NiTransform*)&parent->world;
             float invScale = 1.0f / parentTrans.m_fScale;
 
             NiTransform invParent;

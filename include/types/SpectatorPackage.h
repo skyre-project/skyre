@@ -14,6 +14,7 @@
 #include "skd.h"
 #include "types/TESPackage.h"
 
+struct NiAVObject;
 struct Actor;
 struct BGSIdleCollection;
 struct BaseFormComponent;
@@ -118,7 +119,7 @@ struct SpectatorPackage : public TESPackage {
     uint32_t eventCenterY;                    // F8  std::uint32_t  // src: FNV_XBOX_PDB +0xF8 (old: unkF8)
     uint32_t eventCenterZ;                    // FC  std::uint32_t  // src: FNV_XBOX_PDB +0xFC (old: unkFC)
     clib::BSTArray<void> threatInfoList;      // 100  BSTArray<void>  // src: FNV_XBOX_PDB +0x100 (old: unk100)
-    Struct_1407c0990* debugGeometry;          // 118  (retail code: Struct_1407c0990)  // src: FNV_XBOX_PDB +0x118 (old: unk118)
+    NiAVObject* debugGeometry;                // 118  (retail code: Struct_1407c0990)  // src: FNV_XBOX_PDB +0x118 (old: unk118)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) SpectatorPackage* Construct();           // sub_1407c08a0

@@ -2,15 +2,6 @@
 // Walks a pointer array at a1[0] (count at +0x10), releases non-null entries, clears the count, then runs cleanup and tail-calls sub_140ce0f30.
 #include "types/_nested.h"
 
-namespace {
-// Struct_14116c400_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14116c400_array {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14116c400_array) == 0x18, "Struct_14116c400_array layout");
-}
-
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
@@ -18,7 +9,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" void sub_14116c400(clib::BSTArray<void>* array /* src: GUESS (medium) */) throw(...) {
     void** entries = (void**)array->data;  // src: GUESS (medium) array data pointer
-    unsigned* count = (unsigned*)((Struct_14116c400_array*)array)->count;  // src: GUESS (medium) element count at +0x10
+    unsigned* count = (unsigned*)&array->size;  // src: GUESS (medium) element count at +0x10
     if (entries) {
         if (*count) {
             unsigned long long remaining = *count;  // src: GUESS (medium) loop counter

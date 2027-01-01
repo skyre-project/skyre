@@ -16,14 +16,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14109e070_pair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14109e070_pair {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14109e070_pair) == 0x18, "Struct_14109e070_pair layout");
-}
 extern "C" char vtbl_141941550[];
 extern "C" char vtbl_141a7db48[];
 extern "C" char vtbl_141a82c08[];
@@ -326,12 +318,12 @@ bhkRagdollTemplateData* bhkRagdollTemplateData::Construct_14109e070() {
     NiObject_ctor(this);
     *(char**)this = bhkRagdollTemplateData_vftable;
     this->name.data = nullptr;
-    Struct_14109e070_pair* pair = (Struct_14109e070_pair*)&this->constraintCinfos;  // src: GUESS (low) first member pair at +0x18
+    clib::BSTArray<void>* pair = &this->constraintCinfos;  // src: GUESS (low) first member pair at +0x18
     BSTArrayHeapAllocator_ctor((char*)pair);
-    BSTArrayBase_ctor((char*)&pair->unk10);
-    pair = (Struct_14109e070_pair*)&this->constraintTypes;  // second member pair at +0x30
+    BSTArrayBase_ctor((char*)&pair->size);
+    pair = &this->constraintTypes;  // second member pair at +0x30
     BSTArrayHeapAllocator_ctor((char*)pair);
-    BSTArrayBase_ctor((char*)&pair->unk10);
+    BSTArrayBase_ctor((char*)&pair->size);
     return this;
 }
 

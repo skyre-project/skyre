@@ -506,27 +506,6 @@ struct ListNode {
     }
 };
 }
-namespace {
-// Struct_1403d0780_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403d0780_unk00 {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403d0780_unk00) == 0x20, "Struct_1403d0780_unk00 layout");
-}
-// Opaque_1403d0780_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403d0780_entry;
-namespace {
-// Struct_1403d0780_alias: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403d0780_alias {
-    Struct_1403d0780_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    unsigned short fillType;  // 20  src: GUESS (medium)
-    unsigned char _pad_22[0x1E];
-    void* conditions;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d0780_alias) == 0x48, "Struct_1403d0780_alias layout");
-}
 struct IAllocatorFunctor;
 struct ScrapArray_1403d0780;
 extern "C" char DAT_1417efb40[];
@@ -1145,14 +1124,6 @@ struct Struct_1403d58d0_entry {
 };
 static_assert(sizeof(Struct_1403d58d0_entry) == 0x10, "Struct_1403d58d0_entry layout");
 }
-namespace {
-// Struct_1403d8790_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403d8790_newObj {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d8790_newObj) == 0x2C, "Struct_1403d8790_newObj layout");
-}
 // Opaque_1403d8790_unusedArg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403d8790_unusedArg3;
 namespace {
@@ -1679,7 +1650,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
     // ---- fill type 0: find matching reference (incremental, possibly time-sliced) ----
     char* f = timerPair ? g_ConditionCheckParams : g_ConditionCheckParams_2;
     if ((this->data.flags & 0x1000) && aliasDef->conditions && timerPair && !((Struct_1403d5ef0_f_b*)f)->needsCaching) {
-        TESCondition* cond = (TESCondition*)(*(char**)&aliasDef->conditions);
+        TESCondition* cond = aliasDef->conditions;
         Struct_1403d5ef0_hit* hit = 0;
         unsigned cnt = *(unsigned*)g_ShutdownStaticEntryTable_BSTArrayBase;
         unsigned i = 0;
@@ -1738,7 +1709,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         if (!((Struct_1403d5ef0_f_v*)f)->isWideSearch) {
             TES* tes = g_tes;
             char* ctx = f;
-            TESObjectCELL* interior = (TESObjectCELL*)(*(char**)&tes->interiorCell);
+            TESObjectCELL* interior = tes->interiorCell;
             if (interior) {
                 TESObjectCELL_VisitReferences_db3d0(&ctx, interior);
             } else if (sub_1403dbcf0((char*)tes->gridCells, &ctx, cell) == 1) {
@@ -1987,8 +1958,8 @@ void TESQuest::CheckForRepeatConditions() {
         u64 aliasOffset = 0;  // src: GUESS (medium) byte offset into alias array
         while (!bailOut) {
             char* aliasArray = (char*)this->aliases.data;  // src: GUESS (medium) alias pointer array
-            Struct_1403d0780_alias* alias = (Struct_1403d0780_alias*)*(char**)(aliasArray + aliasOffset);  // src: GUESS (medium) current alias
-            if (alias && *(void**)((*(void* (**)(void*))(alias->vtbl)->unk18)(alias)) == g_strRef && alias->fillType == 0 && alias->conditions) {
+            BGSRefAlias* alias = (BGSRefAlias*)*(char**)(aliasArray + aliasOffset);  // src: GUESS (medium) current alias
+            if (alias && *(void**)((*(void* (**)(void*))&((*(BGSRefAlias **)alias))->aliasID)(alias)) == g_strRef && alias->fillType == 0 && alias->conditions) {
                 unsigned matchIdx = 0;  // src: GUESS (low) index into collected entries
                 if (collectedCount) {
                     u64 scanOffset = 0;  // src: GUESS (low) byte offset into scrap head
@@ -2004,7 +1975,7 @@ void TESQuest::CheckForRepeatConditions() {
                     }
                 } else {
                 LABEL_13:
-                    Opaque_1403d0780_entry* entry = (Opaque_1403d0780_entry*)alias->conditions;  // src: GUESS (medium) entry to store
+                    TESCondition* entry = alias->conditions;  // src: GUESS (medium) entry to store
                     allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     allocArgs[1] = scrapHead;
                     unsigned slot = BSTArrayBase_AddUninitialized(scrapSize, allocArgs, scrapCap, 8);  // src: GUESS (medium) slot index from allocator
@@ -2875,7 +2846,7 @@ bool TESQuest::IsFormReserved(unsigned formId /* src: GUESS (medium) */) {
     if (!storyTeller->startUpQuestsInitialized)
         return 0;
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low) (TLS slot array)
-    Struct_1403d5810_threadState* threadState = (Struct_1403d5810_threadState*)tlsBlock[(*(unsigned*)&g_tls_index)];  // src: GUESS (low) (per-thread state)
+    Struct_1403d5810_threadState* threadState = (Struct_1403d5810_threadState*)tlsBlock[(*&g_tls_index)];  // src: GUESS (low) (per-thread state)
     if (threadState->unk5D9)
         return 0;
     if (formId == 0x14)
@@ -2939,22 +2910,22 @@ void** TESQuest::GetGoodLocationsTestCharacter(void* outRef__p) {
     TESObjectREFR* cachedObj = (TESObjectREFR*)TESQuest_pLocationsTestCharacter;  // src: GUESS (medium)
     if (!cachedObj) {
         // Lazy init: create the object once, publish it, then release any previous one.
-        Struct_1403d8790_newObj* newObj = (Struct_1403d8790_newObj*)MemoryManager::Instance().Allocate(0xA0ULL, 0u, false);  // src: GUESS (medium)
+        TESObjectREFR* newObj = (TESObjectREFR*)MemoryManager::Instance().Allocate(0xA0ULL, 0u, false);  // src: GUESS (medium)
         if (newObj) {
             Struct_1407e16e0* unusedArg1;  // src: GUESS (low)
             Struct_1402cdb80* unusedArg2;  // src: GUESS (low)
             Opaque_1403d8790_unusedArg3* unusedArg3;  // src: GUESS (low)
-            newObj = (Struct_1403d8790_newObj*)((TESObjectREFR * (*)(void* param_1, void* param_2, void* param_3, void* param_4)) TESObjectREFR_ctor)(newObj, unusedArg1, unusedArg2, unusedArg3);
+            newObj = ((TESObjectREFR * (*)(void* param_1, void* param_2, void* param_3, void* param_4)) TESObjectREFR_ctor)(newObj, unusedArg1, unusedArg2, unusedArg3);
         }
         TESObjectREFR* curObj = (TESObjectREFR*)TESQuest_pLocationsTestCharacter;  // src: GUESS (low) [retyped curObj -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-        if (curObj != (TESObjectREFR*)newObj) {
+        if (curObj != newObj) {
             TESObjectREFR* oldObj = (TESObjectREFR*)TESQuest_pLocationsTestCharacter;  // src: GUESS (medium)
             if (newObj)
-                _InterlockedIncrement((volatile long*)&newObj->refCount);  // refcount at +0x28
-            curObj = (TESObjectREFR*)newObj;
+                _InterlockedIncrement((volatile long*)&newObj->_refCount);  // refcount at +0x28
+            curObj = newObj;
             TESQuest_pLocationsTestCharacter = (char*)newObj;
             if (oldObj) {
-                if ((((unsigned)_InterlockedExchangeAdd(&oldObj->_refCount, -1) - 1) & 0x3FFu) == 0)
+                if (((_InterlockedExchangeAdd(&oldObj->_refCount, -1) - 1) & 0x3FFu) == 0)
                     static_cast<BSHandleRefObject&>(*oldObj).DeleteThis();
                 curObj = (TESObjectREFR*)TESQuest_pLocationsTestCharacter;
             }

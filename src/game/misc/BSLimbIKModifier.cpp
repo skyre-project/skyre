@@ -296,26 +296,6 @@ struct Obj;
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-namespace {
-// Struct_140bb9aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb9aa0_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x40];
-    unsigned char enable;  // 48  src: GUESS (medium)
-    unsigned char _pad_49[0x7];
-    unsigned int limitAngleDegrees;                 // 50  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned int currentAngle;                 // 54  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned short startBoneIndex;               // 58  src: GUESS (medium)
-    unsigned short endBoneIndex;               // 5A  src: GUESS (medium)
-    unsigned int gain;                 // 5C  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned int boneRadius;                 // 60  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned int castOffset;                 // 64  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned int timeStep;                 // 68  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned char _pad_6C[0x4];
-    unsigned long long skeletonMemory;  // 70  // src: FO4_PDB (confidence: medium) (BSLimbIKModifier::m_pSkeletonMemory)
-};
-static_assert(sizeof(Struct_140bb9aa0_self) == 0x78, "Struct_140bb9aa0_self layout");
-}
 extern "C" hkbNode* hkbNode_ctor(hkbNode* self, const hkbNode* src);  // 140adbd30
 extern "C" char DAT_1419de6c8[];
 // BSLimbIKModifier ctor: init hkbNode base fields, sub-object at +0x38, then BSLimbIKModifier fields/vtable.
@@ -679,19 +659,19 @@ BSLimbIKModifier* BSLimbIKModifier::DeletingDtor(int flags /* src: GUESS (low) *
 // BSLimbIKModifier copy constructor: base copy, vtables, field copies, zero +0x70; returns this.
 void* BSLimbIKModifier::Construct_140bb9aa0(BSLimbIKModifier* mod /* name src: FO4_PDB */) {
     SKD_FN(140bb9aa0);
-    Struct_140bb9aa0_self* self /* src: GUESS (high) */ = (Struct_140bb9aa0_self*)this;
+    BSLimbIKModifier* self /* src: GUESS (high) */ = this;
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)mod);
-    self->vtbl = hkbModifier_vftable;
+    (*(void **)self) = hkbModifier_vftable;
     self->enable = mod->enable;
-    self->vtbl = BSLimbIKModifier_vftable;
-    self->limitAngleDegrees = *(uint32_t*)&mod->limitAngleDegrees;
-    self->currentAngle = *(uint32_t*)&mod->currentAngle;
+    (*(void **)self) = BSLimbIKModifier_vftable;
+    (*(unsigned int*)&self->limitAngleDegrees) = *(uint32_t*)&mod->limitAngleDegrees;
+    (*(unsigned int*)&self->currentAngle) = *(uint32_t*)&mod->currentAngle;
     self->startBoneIndex = mod->startBoneIndex;
     self->endBoneIndex = mod->endBoneIndex;
-    self->gain = *(uint32_t*)&mod->gain;
-    self->boneRadius = *(uint32_t*)&mod->boneRadius;
-    self->castOffset = *(uint32_t*)&mod->castOffset;
-    self->timeStep = *(uint32_t*)&mod->timeStep;
+    (*(unsigned int*)&self->gain) = *(uint32_t*)&mod->gain;
+    (*(unsigned int*)&self->boneRadius) = *(uint32_t*)&mod->boneRadius;
+    (*(unsigned int*)&self->castOffset) = *(uint32_t*)&mod->castOffset;
+    (*(unsigned int*)&self->timeStep) = *(uint32_t*)&mod->timeStep;
     self->skeletonMemory = 0;
     return self;
 }

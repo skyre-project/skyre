@@ -1,6 +1,7 @@
 // name: SetRace_Execute  // src: EXE (script command table entry 142092c70 "SetRace": its execute function)
 // sub_140378070: SetRace console command handler (resolves actor and race form, applies race or reports error).
 #include "types/TESRace.h"
+#include "types/Actor.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/ScriptLocals.h"
@@ -10,15 +11,6 @@
 #include "global_names.h"  // global names
 struct Actor;
 struct TESObjectREFR;
-
-namespace {
-// Struct_140378070_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140378070_actor {
-    unsigned char _pad_0[0x40];
-    long long raceData;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140378070_actor) == 0x48, "Struct_140378070_actor layout");
-}
 
 namespace {
 // Struct_140378070_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -44,7 +36,7 @@ extern "C" char sub_140378070(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     TESForm* ref;  // src: GUESS (medium) (default reference, falls back to DAT_143230778) [retyped ref -> TESForm: GUESS (confidence: low), read off the code]
     long long actorBase;  // src: GUESS (low) (actor+0x40, race lives at +0x158)
     long long currentRace;  // src: GUESS (medium) (race currently set on the actor base)
-    Struct_140378070_actor* actor;  // src: GUESS (medium) (actor the command applies to; type 0x3E is ACHR)
+    Actor* actor;  // src: GUESS (medium) (actor the command applies to; type 0x3E is ACHR)
     TESRace* raceForm;  // src: GUESS (medium) (resolved race form) [retyped raceForm -> TESRace: GUESS (confidence: low), read off the code]
     char parsed;  // src: GUESS (high) (return value of ParseParameters)
     ref = apRefObject;
@@ -58,9 +50,9 @@ extern "C" char sub_140378070(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         currentRace = 0;
         actor = 0;
         if (ref->formType == 0x3e)
-            actor = (Struct_140378070_actor*)ref;
+            actor = (Actor*)ref;
         if (actor) {
-            Struct_140378070_v12* raceData = (Struct_140378070_v12*)actor->raceData;
+            Struct_140378070_v12* raceData = (Struct_140378070_v12*)actor->data.objectReference;
             long long raceFormId;
             if (raceData)
                 currentRace = raceData->currentRace;
@@ -74,7 +66,7 @@ extern "C" char sub_140378070(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 if (((TESForm*)raceForm)->formType == 0xe) {
                     if (currentRace != (long long)raceForm) {
                         unsigned char isPlayer = (long long)actor == TESObjectREFR_pPlayerRefr;  // src: GUESS (medium) (compares against player ref global)
-                        Actor_SwitchRace((Actor*)actor, raceForm, isPlayer);
+                        Actor_SwitchRace(actor, raceForm, isPlayer);
                         Actor_DoReset3D(actor, false);
                     }
                 } else {

@@ -4,19 +4,11 @@
 // override) is multiplied by the caller's float and pushed through sub_140b4cdd0 / vt[3]. Children are folded
 // recursively (early out on 1). Partial: transcribed from the decompiled control flow.
 #include "types/hkpMotion.h"
+#include "types/hkpEntity.h"
 #include "skd_ints.h"
 #include "types/bhkCollisionObject.h"
 #include "types/bhkRefObject.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141054670_ref_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141054670_ref_target {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141054670_ref_target) == 0x158, "Struct_141054670_ref_target layout");
-}
 
 namespace {
 struct Struct_141054670_entry;
@@ -82,13 +74,13 @@ extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src
             // sub_1402fa190 is bhkCollisionObject::func
             bhkRefObject* coll_obj = (bhkRefObject*)bhkCollisionObject_func(matched);  // src: GUESS (medium) collision object
             if (coll_obj != 0 && coll_obj->referencedObject != nullptr) {
-                Struct_141054670_ref_target* ref_target = (Struct_141054670_ref_target*)*(char**)&coll_obj->referencedObject;  // src: GUESS (medium) referenced object
+                hkpEntity* ref_target = (hkpEntity*)*(char**)&coll_obj->referencedObject;  // src: GUESS (medium) referenced object
                 hkpMotion* override_obj = hkpRigidBody_getStoredDynamicMotion(ref_target);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11) (src: GUESS (low))
                 hkpMotion* payload_owner = (hkpMotion*)((override_obj == 0) ? (char*)&ref_target->motion : (char*)override_obj);  // src: GUESS (medium) payload owner
                 float payload_scalar = bhkRigidBody_GetInverseMass(payload_owner);  // src: GUESS (medium) payload scalar
                 if (payload_scalar > 0.0f) {
                     float scale = *scale_ptr;  // src: GUESS (medium) caller-supplied multiplier
-                    ref_target = (Struct_141054670_ref_target*)*(char**)&coll_obj->referencedObject;
+                    ref_target = (hkpEntity*)*(char**)&coll_obj->referencedObject;
                     void* motion = (ref_target == 0) ? (void*)0 : hkpRigidBody_getStoredDynamicMotion(ref_target);  // src: GUESS (low) override object
                     if (ref_target == 0 || motion == 0) {
                         if (ref_target != 0) hkpRigidBody_setMass(ref_target, payload_scalar * scale);

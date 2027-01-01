@@ -133,18 +133,6 @@ struct Struct_140150e80_x108 {
 }
 
 namespace {
-// Struct_140150e80_eff: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140150e80_eff {
-    unsigned char _pad_0[0x68];
-    unsigned int flags;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-    char* associatedForm;  // 70  src: GUESS (low)
-    unsigned char _pad_78[0x48];
-    int archetype;  // C0  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140150e80_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140150e80_base {
     unsigned char _pad_0[0x1A];
@@ -853,9 +841,9 @@ void MagicItem::ForAllPreloadables(char* visitor /* src: GUESS (medium) */) {
         unsigned i = 0;
         do {
             Opaque_140150e80_eff* eff = (Opaque_140150e80_eff*)((Struct_140150e80_i*)((*(char***)&this->effects.data)[i]))->baseEffect;  // src: GUESS (medium) effect base record
-            if (FLD<int>(g_EffectItem_GetScript_data, ((Struct_140150e80_eff*)eff)->archetype * 0x18) != 0) {
-                Struct_140150e80_base* base = (Struct_140150e80_base*)((Struct_140150e80_eff*)eff)->associatedForm;
-                if (base != 0 && ((((Struct_140150e80_eff*)eff)->flags >> 0x12) & 1) != 0 &&
+            if (FLD<int>(g_EffectItem_GetScript_data, ((int)((EffectSetting*)eff)->data.archetype) * 0x18) != 0) {
+                Struct_140150e80_base* base = (Struct_140150e80_base*)((EffectSetting*)eff)->data.associatedForm;
+                if (base != 0 && ((((EffectSetting*)eff)->data.flags >> 0x12) & 1) != 0 &&
                     base->formType == ')' && BSFixedString_length(&base->model) != 0)
                     Visit1(visitor, base);
             }

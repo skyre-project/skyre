@@ -61,15 +61,6 @@ static_assert(sizeof(Struct_140f824c0_handle58) == 0xC, "Struct_140f824c0_handle
 }
 
 namespace {
-// Struct_140f82760_sub58Reload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f82760_sub58Reload {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f82760_sub58Reload) == 0x14, "Struct_140f82760_sub58Reload layout");
-}
-
-namespace {
 // Struct_140f847a0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f847a0_rtti {
     unsigned char _pad_0[0x8];
@@ -383,10 +374,10 @@ char NiPathController::IsEqual(NiPathController* pkObject /* name src: FO4_PDB *
     if (buf68) {
         if (!rhsBuf68)
             return 0;
-        Struct_140f82760_sub58Reload* sub58Reload = (Struct_140f82760_sub58Reload*)this->pathData;  // src: GUESS (low)  re-read after vcalls, kept as-is
+        NiPosData* sub58Reload = (NiPosData*)this->pathData;  // src: GUESS (low)  re-read after vcalls, kept as-is
         unsigned int count = 0;  // src: GUESS (medium)
         if (sub58Reload)
-            count = sub58Reload->count;
+            count = sub58Reload->numKeys;
         eq = crt_memcmp(buf68, rhsBuf68, 4u * count) == 0;
     } else {
         eq = rhsBuf68 == 0;

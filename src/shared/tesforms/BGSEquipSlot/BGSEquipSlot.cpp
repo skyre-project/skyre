@@ -13,15 +13,6 @@
 #include <windows.h>
 #include <intrin.h>
 
-namespace {
-// Struct_14038f490_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14038f490_holder {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-};
-static_assert(sizeof(Struct_14038f490_holder) == 0x14, "Struct_14038f490_holder layout");
-}
-
 // Opaque_14038f510_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14038f510_p;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -142,10 +133,10 @@ void BGSEquipSlot::ClearData() {
     SKD_FN(14038f490);
     AutoMemContext t(MC_GAME_FORMS);  // src: GUESS (low) (RAII tag guard for the scope)
     // parentSlots (BSTArray) lives at +0x20; its first word is the data pointer
-    Struct_14038f490_holder* holder = (Struct_14038f490_holder*)&this->parentSlots;  // src: GUESS (medium) (address of parentSlots)
+    clib::BSTArray<BGSEquipSlot *>* holder = &this->parentSlots;  // src: GUESS (medium) (address of parentSlots)
     if (*(void**)holder) {
         BSTArrayHeapAllocator_Deallocate((void**)holder);
-        holder->unk10 = 0;  // clears the array word at +0x30
+        holder->size = 0;  // clears the array word at +0x30
     }
 }
 

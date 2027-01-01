@@ -6,13 +6,14 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct BSScript__BoundScript;
 struct BSScript__MergedBoundScript {
     SKD_METHOD int GetDiffType();                       // sub_141498c10
     SKD_METHOD unsigned GetMaxPropertyCount();          // sub_141498f90
     SKD_METHOD uint32_t GetPropertyCount();             // sub_141498c90
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* primaryScript;                      // 00  // src: GUESS (confidence: low) (the name its methods used for it)
-    void* fallbackScript;                     // 08  // src: GUESS (confidence: low) (the name its methods used for it)
+    BSScript__BoundScript* primaryScript;     // 00  // src: GUESS (confidence: low) (the name its methods used for it)  // type src: FO4_PDB
+    BSScript__BoundScript* fallbackScript;    // 08  // src: GUESS (confidence: low) (the name its methods used for it)  // type src: FO4_PDB
 };
 static_assert(offsetof(BSScript__MergedBoundScript, fallbackScript) == 0x08, "BSScript__MergedBoundScript layout");

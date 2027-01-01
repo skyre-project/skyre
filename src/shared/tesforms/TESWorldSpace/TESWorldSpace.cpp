@@ -4,6 +4,7 @@
 #include "record_of.h"
 #include "engine_slots.h"
 #include "types/BaseFormComponent.h"
+#include "types/ShadowSceneNode.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
 #include <float.h>
@@ -99,37 +100,12 @@ static_assert(sizeof(Struct_14030acd0_vftable) == 0x10, "Struct_14030acd0_vftabl
 }
 
 namespace {
-// Struct_14030ba10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14030ba10_p {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
-    unsigned short unk0C;               // 0C
-    unsigned short unk0E;               // 0E
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int fileOffset;                 // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14030ba10_p) == 0x1C, "Struct_14030ba10_p layout");
-}
-
-namespace {
 // Struct_14030e1b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14030e1b0_this {
     unsigned char _pad_0[0xA6];
     short fixedCenterY;  // A6  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14030e1b0_this) == 0xA8, "Struct_14030e1b0_this layout");
-}
-
-namespace {
-// Struct_14030fa00_DAT_1420d68b0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14030fa00_DAT_1420d68b0 {
-    unsigned char _pad_0[0x228];
-    void* portalGraph;  // 228  src: GUESS (low) (field of ShadowSceneNode)
-};
-static_assert(sizeof(Struct_14030fa00_DAT_1420d68b0) == 0x230, "Struct_14030fa00_DAT_1420d68b0 layout");
 }
 
 namespace {
@@ -167,15 +143,6 @@ struct Struct_140310ff0_fallback {
     long long location;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140310ff0_fallback) == 0x30, "Struct_140310ff0_fallback layout");
-}
-
-namespace {
-// Struct_1404e08c0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404e08c0_found {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESForm)
-};
-static_assert(sizeof(Struct_1404e08c0_found) == 0x14, "Struct_1404e08c0_found layout");
 }
 
 namespace {
@@ -988,18 +955,6 @@ struct TagScope_140310230 {
     }
 };
 }
-namespace {
-// Struct_140310ea0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140310ea0_node {
-    unsigned char _pad_0[0x88];
-    void* attachedRoot;  // 88  src: GUESS (low)
-    unsigned char _pad_90[0x12];
-    char parentUseFlags;  // A2  src: GUESS (low) (field of TESWorldSpace)
-    unsigned char _pad_A3[0xB5];
-    long long parentWorld;  // 158  src: GUESS (low) (field of TESWorldSpace)
-};
-static_assert(sizeof(Struct_140310ea0_node) == 0x160, "Struct_140310ea0_node layout");
-}
 extern "C" unsigned int TESObjectCELL_AddMapMarkersToList(void* a, void* b);  // 1402c1800
 extern "C" void TESObjectCELL_AssignPersistentRefsToCell(TESForm* form /* src: GUESS (medium) TESForm::FlushScrapRefs target */, TESObjectCELL* skyCell /* src: GUESS (medium) sky cell paired with form */);  // 1402c2730
 namespace {
@@ -1268,8 +1223,8 @@ bool TESWorldSpace::Load(TESFile* mod) {
         return false;
 
     if (TESFile_GetMaster((char*)mod)) {
-        Struct_14030ba10_p* p = (Struct_14030ba10_p*)this->CreateOffsetData(mod);
-        p->fileOffset = mod->fileOffset;
+        clib::WORLD_MAP_DATA* p = (clib::WORLD_MAP_DATA*)this->CreateOffsetData(mod);
+        (*(unsigned int*)&p->cameraData.initialPitch) = mod->fileOffset;
     }
 
     TESForm_LoadForm((char*)this, (char*)mod);
@@ -1390,29 +1345,29 @@ bool TESWorldSpace::Load(TESFile* mod) {
             break;
         }
         case 0x4D414E4D: {  // 'MNAM'
-            Struct_14030ba10_p* p = (Struct_14030ba10_p*)&this->worldMapData;
+            clib::WORLD_MAP_DATA* p = &this->worldMapData;
             if (*(unsigned char*)&mod->isBigEndian) {
-                p->unk00 = _byteswap_ulong(p->unk00);
-                p->unk04 = _byteswap_ulong(p->unk04);
-                p->unk08 = _rotr16(p->unk08, 8);
-                p->unk0A = _rotr16(p->unk0A, 8);
-                p->unk0C = _rotr16(p->unk0C, 8);
-                p->unk0E = _rotr16(p->unk0E, 8);
-                p->unk10 = _byteswap_ulong(p->unk10);
-                p->unk14 = _byteswap_ulong(p->unk14);
-                p->fileOffset = _byteswap_ulong(p->fileOffset);
+                p->usableWidth = _byteswap_ulong(p->usableWidth);
+                p->usableHeight = _byteswap_ulong(p->usableHeight);
+                p->nwCellX = _rotr16(p->nwCellX, 8);
+                p->nwCellY = _rotr16(p->nwCellY, 8);
+                p->seCellX = _rotr16(p->seCellX, 8);
+                p->seCellY = _rotr16(p->seCellY, 8);
+                (*(unsigned int*)&p->cameraData.minHeight) = _byteswap_ulong((*(unsigned int*)&p->cameraData.minHeight));
+                (*(unsigned int*)&p->cameraData.maxHeight) = _byteswap_ulong((*(unsigned int*)&p->cameraData.maxHeight));
+                (*(unsigned int*)&p->cameraData.initialPitch) = _byteswap_ulong((*(unsigned int*)&p->cameraData.initialPitch));
             }
             mod->ReadData(p, 0x1Cu);
             if (*(unsigned char*)&mod->isBigEndian) {
-                p->unk00 = _byteswap_ulong(p->unk00);
-                p->unk04 = _byteswap_ulong(p->unk04);
-                p->unk08 = _rotr16(p->unk08, 8);
-                p->unk0A = _rotr16(p->unk0A, 8);
-                p->unk0C = _rotr16(p->unk0C, 8);
-                p->unk0E = _rotr16(p->unk0E, 8);
-                p->unk10 = _byteswap_ulong(p->unk10);
-                p->unk14 = _byteswap_ulong(p->unk14);
-                p->fileOffset = _byteswap_ulong(p->fileOffset);
+                p->usableWidth = _byteswap_ulong(p->usableWidth);
+                p->usableHeight = _byteswap_ulong(p->usableHeight);
+                p->nwCellX = _rotr16(p->nwCellX, 8);
+                p->nwCellY = _rotr16(p->nwCellY, 8);
+                p->seCellX = _rotr16(p->seCellX, 8);
+                p->seCellY = _rotr16(p->seCellY, 8);
+                (*(unsigned int*)&p->cameraData.minHeight) = _byteswap_ulong((*(unsigned int*)&p->cameraData.minHeight));
+                (*(unsigned int*)&p->cameraData.maxHeight) = _byteswap_ulong((*(unsigned int*)&p->cameraData.maxHeight));
+                (*(unsigned int*)&p->cameraData.initialPitch) = _byteswap_ulong((*(unsigned int*)&p->cameraData.initialPitch));
             }
             break;
         }
@@ -1437,8 +1392,8 @@ bool TESWorldSpace::Load(TESFile* mod) {
             this->minimumCoords.x = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(this->minimumCoords.x), _mm_set_ss(fp.fa)));
             this->minimumCoords.y = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(this->minimumCoords.y), _mm_set_ss(fp.fb)));
             if (TESFile_GetMaster((char*)mod)) {
-                Struct_14030ba10_p* p = (Struct_14030ba10_p*)this->CreateOffsetData(mod);
-                *(double*)&p->unk08 = fp.d;
+                clib::WORLD_MAP_DATA* p = (clib::WORLD_MAP_DATA*)this->CreateOffsetData(mod);
+                *(double*)&p->nwCellX = fp.d;
             }
             break;
         }
@@ -1452,8 +1407,8 @@ bool TESWorldSpace::Load(TESFile* mod) {
             this->maximumCoords.x = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(this->maximumCoords.x), _mm_set_ss(fp.fa)));
             this->maximumCoords.y = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(this->maximumCoords.y), _mm_set_ss(fp.fb)));
             if (TESFile_GetMaster((char*)mod)) {
-                Struct_14030ba10_p* p = (Struct_14030ba10_p*)this->CreateOffsetData(mod);
-                *(double*)&p->unk10 = fp.d;
+                clib::WORLD_MAP_DATA* p = (clib::WORLD_MAP_DATA*)this->CreateOffsetData(mod);
+                *(double*)&p->cameraData = fp.d;
             }
             break;
         }
@@ -1584,7 +1539,7 @@ bool TESWorldSpace::FindInFileFast(TESFile* mod /* src: GUESS (medium) */) {
                 uint32_t offset = found->offset;  // src: GUESS (medium) -- offset stored in the found entry
                 if (offset) {
                     // sub_1401cd860 is TESFile::Seek, sub_1401cd7d0 is TESFile::GetTESForm
-                    if (mod->Seek(offset) && (unsigned)mod->GetTESForm() == (unsigned)g_TESWorldSpace_FindInFileFast_flag && mod->currentform.formID == this->formID) {
+                    if (mod->Seek(offset) && mod->GetTESForm() == (unsigned)g_TESWorldSpace_FindInFileFast_flag && mod->currentform.formID == this->formID) {
                         return true;
                     }
                 }
@@ -1726,7 +1681,7 @@ void TESWorldSpace::ClearPortalGraph() {
     SKD_FN(14030fa00);
     RefObj* ld = (RefObj*)this->portalGraph;
     if (!ld || ld->rc != 1) return;
-    if (((Struct_14030fa00_DAT_1420d68b0*)g_pMainShadowSceneNode)->portalGraph == ld) ShadowSceneNode_SetPortalGraph(g_pMainShadowSceneNode, 0);
+    if ((void *)((ShadowSceneNode*)g_pMainShadowSceneNode)->portalGraph == ld) ShadowSceneNode_SetPortalGraph(g_pMainShadowSceneNode, 0);
     Clear((RefObj**)&this->portalGraph);
     ((NiNode*)g_pMainShadowSceneNode)->DetachChild2(this->multiBoundNode);
     ((NiNode*)g_pMainShadowSceneNode)->DetachChild2(this->portalSharedNode);
@@ -2238,7 +2193,7 @@ __int64 TESWorldSpace::ForEachFixedPersistentRef(Opaque_1403dbec0_filter* filter
 // (TLS +0x5d8) is set.
 char* TESWorldSpace::LookupFormByID_e08c0(unsigned id /* src: GUESS (high) */) {
     SKD_FN(1404e08c0);
-    Struct_1404e08c0_found* found = 0;  // src: GUESS (medium) -- matched form, returned to caller
+    TESForm* found = 0;  // src: GUESS (medium) -- matched form, returned to caller
     {
         LockG g(CellMapLock);  // src: GUESS (low) -- RAII guard for the global lock
         unsigned hash;  // src: GUESS (medium) -- hash of id, selects bucket
@@ -2249,7 +2204,7 @@ char* TESWorldSpace::LookupFormByID_e08c0(unsigned id /* src: GUESS (high) */) {
             bool chainDone = node->next == 0;  // src: GUESS (medium) -- chain exhausted
             while (!chainDone) {
                 if (node->key == id) {
-                    found = (Struct_1404e08c0_found*)node->form;
+                    found = (TESForm*)node->form;
                     break;
                 }
                 node = node->next;
@@ -2781,18 +2736,18 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
 // sub_140310ea0: walk a1 parent chain (bit 0x4 of +0xA2), call sub_1402c1800 on a1 and on matching entries of global list.
 __int64 TESWorldSpace::BuildMapMarkerList(char* other /* src: GUESS (medium) */, unsigned char stopAtSelf /* src: GUESS (low) */) {
     SKD_FN(140310ea0);
-    Struct_140310ea0_node* node /* src: GUESS (medium) */ = (Struct_140310ea0_node*)this;
+    TESWorldSpace* node /* src: GUESS (medium) */ = this;
     __int64 result;  // src: GUESS (medium) (returned value)
     TESObjectCELL* attachedRoot;  // src: GUESS (medium) (+0x88 child, passed to sub_1402c1800)
     // Climb parents while the parent link is flagged (bit 0x4 of +0xA2), unless stopped at self.
     while (1) {
-        result = node->parentWorld;
-        if (!result || (node->parentUseFlags & 4) == 0 || stopAtSelf)
+        result = (long long)node->parentWorld;
+        if (!result || ((*(char*)&node->parentUseFlags) & 4) == 0 || stopAtSelf)
             break;
-        node = (Struct_140310ea0_node*)result;
+        node = (TESWorldSpace*)result;
         stopAtSelf = 0;
     }
-    attachedRoot = (TESObjectCELL*)node->attachedRoot;
+    attachedRoot = node->persistentCell;
     if (attachedRoot)
         result = TESObjectCELL_AddMapMarkersToList(attachedRoot, other);
     if (!stopAtSelf) {

@@ -1,5 +1,6 @@
 // name: CombatBehaviorState::Load  // src: GUESS (confidence: low) (reads two ints and a float from stream into self, allocates a 0x198-byte object, then streams into i)
 #include "types/MemoryManager.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/BGSLoadGameBuffer.h"
 #include <intrin.h>
 
@@ -15,16 +16,6 @@ struct Struct_1408b1790_self {
 static_assert(sizeof(Struct_1408b1790_self) == 0x20, "Struct_1408b1790_self layout");
 }
 
-namespace {
-// Struct_1408b1790_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b1790_threadCtx {
-    unsigned char _pad_0[0x138];
-    void* currentNode;  // 138  src: GUESS (low) (field of CombatBehaviorThread)
-    unsigned char _pad_140[0x18];
-    long long controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408b1790_threadCtx) == 0x160, "Struct_1408b1790_threadCtx layout");
-}
 // sub_1408b1790: serialize two 4-byte fields and a float to a stream, then bind a TLS-cached 0x198-byte object to self+8.
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
@@ -42,10 +33,10 @@ extern "C" long long sub_1408b1790(Struct_1408b1790_self* self /* src: GUESS (me
     AITimer_LoadGame(&self->timer, stream);
     unsigned slot = g_tls_index;  // src: GUESS (medium) TLS slot index
     char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (high) TLS array from gs:0x58
-    Struct_1408b1790_threadCtx* threadCtx = (Struct_1408b1790_threadCtx*)*(long long*)(*(char**)(tlsArray + (unsigned long long)slot * 8) + 0x6a0);  // src: GUESS (low) per-thread context
+    CombatBehaviorThread* threadCtx = (CombatBehaviorThread*)*(long long*)(*(char**)(tlsArray + (unsigned long long)slot * 8) + 0x6a0);  // src: GUESS (low) per-thread context
     void* obj = MemoryManager::Instance().Allocate(0x198, 0, 0);  // src: GUESS (medium) 0x198-byte object
     if (obj)
-        obj = CombatBehaviorThread_ctor((void**)obj, threadCtx->controller, threadCtx);
+        obj = CombatBehaviorThread_ctor((void**)obj, (long long)threadCtx->controller, threadCtx);
     self->childThread = obj;
     CombatBehaviorThread_SetCurrentNode(obj, threadCtx->currentNode);
     return CombatBehaviorThread_Load(stream, (long long)self->childThread);

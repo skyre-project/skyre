@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/CombatObject.h"
 
+struct CombatPathingRequest;
 struct BGSLoadGameBuffer;
 struct BGSSaveGameBuffer;
 struct CombatPathingDebugData;
@@ -38,7 +39,7 @@ struct CombatPathingDebugData : public CombatObject {
     clib::BSTArray<void> pathSegments;        // 10  BSTArray<void>  // src: GUESS (confidence: low) (entries with two navmesh locations each)
     clib::BSTArray<void> pathPoints;          // 28  BSTArray<void>  // src: GUESS (confidence: low) (entries with one navmesh location each)
     clib::BSTArray<void> pathDataArray;       // 40  BSTArray<void>  // src: FO4_PDB +0x40 (old: unk40)
-    void* request;                            // 58  // src: FO4_PDB +0x58 (old: unk58)
+    CombatPathingRequest* request;            // 58  // src: FO4_PDB +0x58 (old: unk58)  // type src: FO4_PDB
     uint32_t flags;                           // 60  std::uint32_t  // src: FO4_PDB +0x60 (old: unk60)
     unsigned char _pad_64[0x4];
 

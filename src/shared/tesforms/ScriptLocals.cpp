@@ -74,14 +74,6 @@ struct Struct_1403424e0_entry_unk00 {
 };
 static_assert(sizeof(Struct_1403424e0_entry_unk00) == 0x1C, "Struct_1403424e0_entry_unk00 layout");
 }
-namespace {
-// Struct_1403424e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403424e0_entry {
-    Struct_1403424e0_entry_unk00* entryRecord;  // 00  src: GUESS (low)
-    void* next;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403424e0_entry) == 0x10, "Struct_1403424e0_entry layout");
-}
 struct Owner;
 extern "C" bool ScriptLocals_CheckActionFlag(Owner* self /* src: GUESS (medium) */, long long key /* src: GUESS (low) */, unsigned mask /* src: GUESS (low) */);  // 140341cb0
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* self /* src: GUESS (medium) */, unsigned a /* src: GUESS (medium) */, unsigned b /* src: GUESS (medium) */);  // 140639a80
@@ -358,24 +350,24 @@ void ScriptLocals::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1403424e0);
     unsigned entryCount = 0;  // src: GUESS (medium) written back as the entry count
     unsigned countPos = buf->StartVariableSizedValue();  // src: GUESS (medium) stream position of the count
-    Struct_1403424e0_entry* entry = (Struct_1403424e0_entry*)this->localList;  // src: GUESS (medium) walks owner's entry list
+    clib::BSSimpleList<SCRIPT_LOCAL*>* entry = this->localList;  // src: GUESS (medium) walks owner's entry list
     while (entry) {
-        Struct_1403424e0_entryRecord* entryRecord = (Struct_1403424e0_entryRecord*)entry->entryRecord;  // src: GUESS (medium)
+        Struct_1403424e0_entryRecord* entryRecord = (Struct_1403424e0_entryRecord*)entry->item;  // src: GUESS (medium)
         if (entryRecord) {
             unsigned* entryValue = (unsigned int*)&entryRecord->variableValue;  // src: GUESS (medium)
             if (entryRecord->variableValue != 0.0) {
                 if (this->masterScript) {
-                    Struct_1403424e0_entry* listNode = (Struct_1403424e0_entry*)&this->masterScript->refObjects;  // src: GUESS (low)
+                    clib::BSSimpleList<SCRIPT_REFERENCED_OBJECT *>* listNode = &this->masterScript->refObjects;  // src: GUESS (low)
                     if ((unsigned long long)this->masterScript != 0xFFFFFFFFFFFFFFA0ULL) {
-                        while (listNode->entryRecord) {
-                            if (listNode->entryRecord->unk18 == entryRecord->variableId) {
+                        while (listNode->item) {
+                            if (((Struct_1403424e0_entry_unk00 *)listNode->item)->unk18 == entryRecord->variableId) {
                                 unsigned value = *entryValue;  // src: GUESS (low)
                                 unsigned taggedId = entryRecord->variableId | 0x80000000u;  // src: GUESS (low) flagged id
                                 put5((char*)buf, &taggedId, 4, 4);
                                 BGSSaveGameBuffer_SaveFormID_39a80(buf, value, 0);
                                 goto LABEL_10;
                             }
-                            listNode = (Struct_1403424e0_entry*)listNode->next;
+                            listNode = listNode->next;
                             if (!listNode) break;
                         }
                     }
@@ -386,7 +378,7 @@ void ScriptLocals::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 ++entryCount;
             }
         }
-        entry = (Struct_1403424e0_entry*)entry->next;
+        entry = entry->next;
     }
     buf->WriteVariableSizedInt(entryCount, countPos);
     bool hasExtra = this->scriptEffectData != nullptr;  // src: GUESS (medium)

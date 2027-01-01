@@ -3,6 +3,7 @@
 // Part 20: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
 #include "mem_context.h"
 #include "types/BGSEncounterZone.h"
+#include "types/TESWorldSpace.h"
 #include "mem_context.h"
 #include "types/TESObjectCELL.h"
 #include <stdint.h>
@@ -30,14 +31,6 @@
 struct BGSLightingTemplate;
 extern "C" unsigned int BGSLightingTemplate_GetDirectionalZ(BGSLightingTemplate* a);
 struct BGSEncounterZone;
-namespace {
-// Struct_1402be760_linkedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402be760_linkedObj {
-    unsigned char _pad_0[0x220];
-    void* encounterZone;  // 220  src: GUESS (low) (field of TESWorldSpace)
-};
-static_assert(sizeof(Struct_1402be760_linkedObj) == 0x228, "Struct_1402be760_linkedObj layout");
-}
 extern "C" BGSEncounterZone* ExtraDataList_GetEncounterZone(void* self);
 struct TESWorldSpace;
 extern "C" void* DAT_1431df450;
@@ -125,14 +118,6 @@ __forceinline void UnlockSpinLock(SpinLock* lock) {
         }
     }
 }
-}
-namespace {
-// Struct_1402c1ed0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c1ed0_lock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c1ed0_lock) == 0x8, "Struct_1402c1ed0_lock layout");
 }
 // Opaque_1402c1ed0_zeroRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c1ed0_zeroRef;
@@ -275,27 +260,10 @@ struct Target {
     Node* head;
 };
 }
-namespace {
-// Struct_1402da100_self_unk130: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402da100_self::unk130; class not known)
-struct Struct_1402da100_self_unk130 {
-    unsigned char _pad_0[0x130];
-    unsigned char unk130[0x8];  // 130  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402da100_self_unk130) == 0x138, "Struct_1402da100_self_unk130 layout");
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" void BSTArray_unsigned_int_Add(void* self, void* val);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);
 // 14017ebe0
-namespace {
-// Struct_1402da3b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402da3b0_p {
-    unsigned char _pad_0[0x100];
-    unsigned char waterRefs[0x8];  // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402da3b0_p) == 0x108, "Struct_1402da3b0_p layout");
-}
-
 // sub_1402bc050  name: TESObjectCELL::GetCurrentWeather  // src: GUESS (confidence: medium) (returns u32 at +0x18 of sub-object, defers to override object at +0x138 when flag set; Sun::Update c)
 // sub_1402bc050: sky weather getter, u32 at +0x18 unless the override object at +0x138 supplies it
 uint32_t TESObjectCELL::GetCurrentWeather() {
@@ -320,7 +288,7 @@ void* TESObjectCELL::HasLoadedCombinedObjects() {
     TESObjectCELL* self /* src: GUESS (medium) */ = (TESObjectCELL*)this;
     BGSEncounterZone* innerPtr = ExtraDataList_GetEncounterZone(&self->extraList);  // src: GUESS (medium) first-stage lookup on embedded member at +0x48
     if (!innerPtr && !(self->cellFlags & 1)) {
-        Struct_1402be760_linkedObj* linkedObj = (Struct_1402be760_linkedObj*)self->worldSpace;  // src: GUESS (low) pointer stored at +0x128; falls back here when the lookup misses
+        TESWorldSpace* linkedObj = self->worldSpace;  // src: GUESS (low) pointer stored at +0x128; falls back here when the lookup misses
         if (linkedObj)
             return linkedObj->encounterZone;
     }
@@ -334,7 +302,7 @@ void TESObjectCELL::SetWaterType(void* value /* src: GUESS (medium) */) {
     TESObjectCELL* self /* src: GUESS (medium) */ = (TESObjectCELL*)this;
     TESWaterForm* expected = (TESWaterForm*)pDefaultWater;  // src: GUESS (medium) default compare value
     if (!(self->cellFlags & 1) && self->worldSpace)
-        expected = (TESWaterForm*)TESWorldSpace_GetWaterType((TESWorldSpace*)self->worldSpace);
+        expected = (TESWaterForm*)TESWorldSpace_GetWaterType(self->worldSpace);
     // A value equal to the default is stored as null (no water type override).
     if (value == expected)
         value = 0;
@@ -499,7 +467,7 @@ void TESObjectCELL::AddMapMarkersToList(long long val) {
 // sub_1402c1ed0: wait-on/acquire sub_1401b4d80 on this+0x120, then recursive-unlock (owner-tid check, count dec or owner clear + cmpxchg).
 unsigned long TESObjectCELL::Unlock_1402c1ed0() {
     SKD_FN(1402c1ed0);
-    Struct_1402c1ed0_lock* lock = (Struct_1402c1ed0_lock*)&this->spinLock;  // src: GUESS (high) lock word at +0x120, owner tid at +0, count at +4
+    clib::BSSpinLock* lock = &this->spinLock;  // src: GUESS (high) lock word at +0x120, owner tid at +0, count at +4
     BSRecursiveLock_Lock(lock, 0);
     char zero = 0;  // src: GUESS (low) zero byte passed by address
     Opaque_1402c1ed0_zeroRef* zeroRef = (Opaque_1402c1ed0_zeroRef*)&zero;  // src: GUESS (low) pointer to the zero byte
@@ -507,9 +475,9 @@ unsigned long TESObjectCELL::Unlock_1402c1ed0() {
     _mm_lfence();
     DWORD threadId = GetCurrentThreadId();  // src: GUESS (medium) current thread id
     // Only the owning thread may release; recursion count is at lock+4.
-    if ((DWORD)lock->ownerThread == threadId) {
+    if ((DWORD)lock->owningThread == threadId) {
         if ((DWORD)lock->lockCount == 1) {
-            lock->ownerThread = 0;
+            lock->owningThread = 0;
             _mm_mfence();
             return _InterlockedCompareExchange(&lock->lockCount, 0, 1);
         } else {
@@ -619,7 +587,7 @@ void* TESObjectCELL::GetActiveDataPtr() {
     if ((*(char*)&this->cellFlags & 1) != 0)
         return (char*)(*(BGSLightingTemplate**)&this->loadedData) + 0xD0;
     else
-        return *(void**)&((LOADED_CELL_DATA*)(*(LOADED_CELL_DATA**)&this->worldSpace))->decalRefs.size;
+        return *(void**)&(*(LOADED_CELL_DATA**)&this->worldSpace)->decalRefs.size;
 }
 
 // sub_1402d9f10  name: TESObjectCELL::AddWaterRef  // src: FO4_PDB (?AddWaterRef@TESObjectCELL@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 3.1 above the next one)
@@ -653,7 +621,7 @@ bool TESObjectCELL::AddDecalRef(int* handle /* src: GUESS (low) */) {
         result->Get3D2()) {
         handled = true;
         // Insert the handle into the forwarded target's array (BSTArray::InsertUnique).
-        BSTArray_unsigned_int_Add(&((Struct_1402da100_self_unk130*)this->loadedData)->unk130, handle);
+        BSTArray_unsigned_int_Add(&this->loadedData->decalRefs, handle);
     } else {
         handled = false;
     }
@@ -669,9 +637,9 @@ bool TESObjectCELL::AddDecalRef(int* handle /* src: GUESS (low) */) {
 HandleListNode* TESObjectCELL::GetWaterRefList() {
     SKD_FN(1402da3b0);
     TESObjectCELL* cell = this;
-    Struct_1402da3b0_p* p = (Struct_1402da3b0_p*)cell->loadedData;
+    LOADED_CELL_DATA* p = cell->loadedData;
     if (p)
-        return (HandleListNode*)&p->waterRefs;
+        return (HandleListNode*)&p->unk100;
     return nullptr;
 }
 

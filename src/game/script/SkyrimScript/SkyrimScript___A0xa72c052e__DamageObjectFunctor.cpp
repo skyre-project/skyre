@@ -24,16 +24,6 @@ struct Struct_140a426f0_newRef {
 static_assert(sizeof(Struct_140a426f0_newRef) == 0xC, "Struct_140a426f0_newRef layout");
 }
 
-namespace {
-// Struct_140a426f0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a426f0_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a426f0_oldRef) == 0x10, "Struct_140a426f0_oldRef layout");
-}
-
 // Opaque_140a42590_srcObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a42590_srcObj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -75,7 +65,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__DamageObjectFunctor::DamageObjec
         }
     } else {
         // Handle resolved to None: log the error through the owner's message slot.
-        BSScript__IVirtualMachine* target = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)
+        BSScript__IVirtualMachine* target = this->vm;  // src: GUESS (medium)
         target->PostErrorToLogger_2("Cannot damage a None object", this->stackID, 2);
     }
     Opaque_140a42590_srcObj* srcObj = (Opaque_140a42590_srcObj*)BSScript_GetNoneVariable();  // src: GUESS (low)
@@ -116,13 +106,13 @@ unsigned int SkyrimScript___A0xa72c052e__DamageObjectFunctor::Load(void* reader_
     } else {
         ok = false;
     }
-    Struct_140a426f0_oldRef* oldRef = (Struct_140a426f0_oldRef*)this->vm;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* oldRef = this->vm;  // src: GUESS (medium)
     Struct_140a426f0_newRef* newRef = (Struct_140a426f0_newRef*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->refCount);
-        this->vm = newRef;
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
+        this->vm = (BSScript__IVirtualMachine*)newRef;
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     return (unsigned int)(bool)(ok);
@@ -131,7 +121,7 @@ unsigned int SkyrimScript___A0xa72c052e__DamageObjectFunctor::Load(void* reader_
 // sub_140a50160  name: SkyrimScript::`anonymous namespace'::DamageObjectFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 SkyrimScript___A0xa72c052e__DamageObjectFunctor* SkyrimScript___A0xa72c052e__DamageObjectFunctor::Destruct_140a50160(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a50160);
-    BSScript__IVirtualMachine* held = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) held object at +0x18
+    BSScript__IVirtualMachine* held = this->vm;  // src: GUESS (medium) held object at +0x18
     // Drop the reference; release the object's vtable slot 0 when this was the last one.
     if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)held)->__vecDelDtor)(held, 1);

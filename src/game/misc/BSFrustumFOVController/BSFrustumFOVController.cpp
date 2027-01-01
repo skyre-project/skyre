@@ -2,6 +2,7 @@
 // Layout: types/BSFrustumFOVController.h
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
+#include "types/NiCamera.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/BSFrustumFOVController.h"
@@ -23,15 +24,6 @@ struct BSFrustumFOVController : NiFloatInterpController {
 };
 }
 }  // namespace made
-
-namespace {
-// Struct_140f8d6f0_targetBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f8d6f0_targetBase_2 {
-    unsigned char _pad_0[0x150];
-    float viewFrustum;  // 150  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f8d6f0_targetBase_2) == 0x154, "Struct_140f8d6f0_targetBase_2 layout");
-}
 
 namespace {
 // Struct_140f8d6f0_targetBase: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -150,7 +142,7 @@ do_update:
 
     Struct_140f8d6f0_targetBase* targetBase = (Struct_140f8d6f0_targetBase*)this->target;  // src: GUESS (medium)
     StackTransform xform;  // src: GUESS (medium)
-    _mm_storeu_ps(&xform.f0, _mm_loadu_ps(&((Struct_140f8d6f0_targetBase_2*)targetBase)->viewFrustum));
+    _mm_storeu_ps(&xform.f0, _mm_loadu_ps(&((NiCamera*)targetBase)->viewFrustum.fLeft));
     xform.q10 = targetBase->frustumDepth;
     xform.d18 = targetBase->frustumFlags;
 

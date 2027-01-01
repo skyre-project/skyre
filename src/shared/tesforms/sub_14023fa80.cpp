@@ -4,6 +4,8 @@
 // 0x20-byte helper attached through sub_14022c310 unless the owner already has a matching one.
 // request = {request*, owner*, ..., count at +0x10}.
 #include "types/_nested.h"
+#include "types/InventoryChanges.h"
+#include "types/BGSOutfit.h"
 #include "types/MemoryManager.h"
 #include "types/TESForm.h"
 #include "types/BaseExtraList.h"
@@ -11,23 +13,8 @@
 #include "types/InventoryEntryData.h"
 
 namespace {
-// Struct_14023fa80___vftable: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14023fa80___vftable {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (low) (field of BGSOutfit)
-};
-}
-
-namespace {
 // Struct_14023fa80_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of InventoryChanges at the same offsets
-struct Struct_14023fa80_entries {
-    long long entryList;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int totalWeight;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14023fa80_entries) == 0x18, "Struct_14023fa80_entries layout");
 }
 extern "C" void InventoryEntryData_dtor(void*);  // 140228110
 extern "C" void* InventoryChanges_GetInventoryItem(InventoryChanges*, TESBoundObject*, int);  // 14023cb30
@@ -73,8 +60,8 @@ struct ScrapArray {
 static_assert(sizeof(ScrapArray) == 0x20, "BSScrapArray");
 }
 
-extern "C" int sub_14023fa80(Struct_14023fa80_entries* entries /* src: GUESS (medium) */, clib::NiTArray<void>* request /* src: GUESS (medium) */) {
-    unsigned n = entries->totalWeight;  // src: GUESS (high) entry count
+extern "C" int sub_14023fa80(InventoryChanges* entries /* src: GUESS (medium) */, clib::NiTArray<void>* request /* src: GUESS (medium) */) {
+    unsigned n = (*(unsigned int*)&entries->totalWeight);  // src: GUESS (high) entry count
     if (n) {
         long long* it = (long long*)entries->entryList;  // src: GUESS (high) cursor over entry pointers
         long long* end = it + n;  // src: GUESS (high) one past last entry
@@ -98,7 +85,7 @@ extern "C" int sub_14023fa80(Struct_14023fa80_entries* entries /* src: GUESS (me
                     InventoryEntryData* obj = (InventoryEntryData*)InventoryChanges_GetInventoryItem((InventoryChanges*)request->data, (TESBoundObject*)entry, 0);  // src: GUESS (medium) existing matching helper
                     int want;  // src: GUESS (low) expected value from request
                     if (!obj || !obj->extraLists || !InventoryEntryData_HasExtra(obj, 0x8e) ||
-                        (want = ((Struct_14023fa80___vftable*)request->__vftable)->formID, sub_140228760(obj) != (unsigned)want)) {
+                        (want = ((BGSOutfit*)request->__vftable)->formID, sub_140228760(obj) != (unsigned)want)) {
                         BaseExtraList* m = (BaseExtraList*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte block
                         BaseExtraList* h = m ? ((ExtraDataList*)m)->Construct() : 0;  // src: GUESS (medium) new helper
                         ExtraDataList_SetOutfitItemExtra(h, (BGSOutfit*)request->__vftable);

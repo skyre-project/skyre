@@ -39,15 +39,6 @@ struct Struct_RefRelease_obj {
 }
 
 namespace {
-// Struct_1405e4b40_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e4b40_subObj {
-    unsigned char _pad_0[0x30];
-    unsigned char model[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e4b40_subObj) == 0x38, "Struct_1405e4b40_subObj layout");
-}
-
-namespace {
 // Struct_1405e4c60_params: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e4c60_params {
     unsigned char _pad_0[0x8];
@@ -172,7 +163,7 @@ SummonPlacementEffect* SummonPlacementEffect::Construct_1405e46a0(int* arLocatio
     this->loadedDataSubBuffer.buffer.buffer = nullptr;
     this->cloneTask = nullptr;
     this->animationComplete = false;
-    this->artObject = (BGSArtObject*)(((ActiveEffectReferenceEffectController*)arController)->GetHitEffectArt());
+    this->artObject = ((ActiveEffectReferenceEffectController*)arController)->GetHitEffectArt();
     return this;
 }
 
@@ -303,9 +294,9 @@ void SummonPlacementEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high)
     BGSLoadGameSubBuffer_LoadGame(&this->loadedDataSubBuffer, buf);
     ReferenceEffectController* controllerObj = this->controller;  // src: GUESS (medium)
     if (controllerObj) {
-        Struct_1405e4b40_subObj* subObj = (Struct_1405e4b40_subObj*)controllerObj->GetHitEffectArt();  // src: GUESS (low)
+        BGSArtObject* subObj = controllerObj->GetHitEffectArt();  // src: GUESS (low)
         if (subObj) {
-            char* subObjField = (char*)&subObj->model;  // src: GUESS (low)
+            char* subObjField = (char*)&static_cast<TESModelTextureSwap&>(*subObj);  // src: GUESS (low)
             if ((*(void* (**)(void*))(*(char**)subObjField + 0x20))(subObjField)) {
                 formKey = 0;
                 Hold h = {&formKey};  // src: GUESS (low)

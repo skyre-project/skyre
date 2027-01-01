@@ -19,15 +19,6 @@
 #include "temp_effect_factory.h"
 
 namespace {
-// Struct_1404b6940_part: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b6940_part {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404b6940_part) == 0x18, "Struct_1404b6940_part layout");
-}
-
-namespace {
 // Struct_1404a9500_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404a9500_self {
     unsigned char _pad_0[0x10];
@@ -331,12 +322,12 @@ BSTerrainEffect* ConcreteTempEffectFactory::Create_BSTerrainEffect() {
         p->location.x = NiPoint3_INFINITY_POINT3;
         p->location.y = g_ConstructElem34Range_float;
         p->location.z = g_ConstructElem34Range_float_2;
-        Struct_1404b6940_part* part = (Struct_1404b6940_part*)&p->terrainAdjustments;  // src: GUESS (low)
+        clib::BSTArray<void>* part = &p->terrainAdjustments;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor((char*)part);
-        BSTArrayBase_ctor((char*)&part->arraySize);
-        part = (Struct_1404b6940_part*)&p->dynamicAdjustments;
+        BSTArrayBase_ctor((char*)&part->size);
+        part = &p->dynamicAdjustments;
         BSTArrayHeapAllocator_ctor((char*)part);
-        BSTArrayBase_ctor((char*)&part->arraySize);
+        BSTArrayBase_ctor((char*)&part->size);
         p->model = 0;
         *(unsigned long long*)&p->modelID.fileCRC = 0;
         *(unsigned long long*)&p->modelID.dirCRC = 0;

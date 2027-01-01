@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "module_tls.h"
 #include "types/DoorTeleportData.h"
+#include "types/NiCamera.h"
 #include "ref_handle.h"
 #include "types/AIProcess.h"
 #include "types/ActorValueOwner.h"
@@ -82,17 +83,6 @@ struct Struct_140285080_otherObjRef {
     unsigned char doorFlags;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140285080_otherObjRef) == 0xB1, "Struct_140285080_otherObjRef layout");
-}
-
-namespace {
-// Struct_140285820_tnamHandles: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140285820_tnamHandles {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140285820_tnamHandles) == 0x18, "Struct_140285820_tnamHandles layout");
 }
 
 // Opaque_140282ae0_buf: an object the code only passes on; src: SHAPE (class not known)
@@ -419,14 +409,6 @@ struct Form2828f0 {
 struct Actor;
 struct TESObjectCELL;
 struct TESWorldSpace;
-namespace {
-// Struct_140284040_camera: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140284040_camera {
-    unsigned char _pad_0[0xA0];
-    unsigned char position[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140284040_camera) == 0xA8, "Struct_140284040_camera layout");
-}
 namespace {
 // Struct_140284040_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140284040_ret {
@@ -1211,18 +1193,18 @@ TESObjectDOOR* TESObjectDOOR::DeletingDtor(unsigned int flags /* src: GUESS (med
     unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsSlot;  // src: GUESS (low)
     *tlsSlot = MC_GAME_FORMS;
-    Struct_140285820_tnamHandles* tnamHandles = (Struct_140285820_tnamHandles*)&this->randomTeleports;  // src: GUESS (medium) (TNAM handle array per header comment)
-    if (tnamHandles->entries) {
+    clib::BSTArray<TESForm *>* tnamHandles = &this->randomTeleports;  // src: GUESS (medium) (TNAM handle array per header comment)
+    if (tnamHandles->data) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)tnamHandles);
-        tnamHandles->count = 0;
+        tnamHandles->size = 0;
     }
     *tlsSlot = savedTag;
 
-    if (tnamHandles->entries) {
+    if (tnamHandles->data) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)tnamHandles);
-        tnamHandles->count = 0;
+        tnamHandles->size = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&tnamHandles->count);
+        BSTArrayBase_dtor_e0ca0(&tnamHandles->size);
     }
     BSTArrayHeapAllocator_dtor(tnamHandles);
 
@@ -1384,10 +1366,10 @@ long long TESObjectDOOR::DoorTeleportPlayerArrivalCallback(void* ctx__p) {
             if (ret) {
                 TESObjectCELL_SkipVisibleDistantFadeForLoadedCells();
                 updateFlag = 1;
-                Struct_140284040_camera* camera = (Struct_140284040_camera*)*(char**)&Main_spWorldRoot->camera;
+                NiCamera* camera = Main_spWorldRoot->camera;
                 TESWorldSpace* worldSpaceRef = g_pPlayer->GetWorldSpace();  // src: GUESS (low)
                 BGSTerrainManager* handle = TESWorldSpace_GetTerrainManager(worldSpaceRef);  // src: GUESS (low)
-                ret = BGSTerrainManager_Update(handle, &camera->position, &updateFlag);  // src: GUESS (low)
+                ret = BGSTerrainManager_Update(handle, &camera->world.translate, &updateFlag);  // src: GUESS (low)
                 goto LABEL_11;
             }
             if ((((char*)cell)[0x40] & 1) == 0)

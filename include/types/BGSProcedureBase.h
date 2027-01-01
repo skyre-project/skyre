@@ -14,6 +14,7 @@
 #include "skd_ints.h"
 #include "types/IProcedure.h"
 
+struct BGSPackageFlagOverrides;
 struct BGSProcedureBase;
 
 struct TESFile;  // classhdr: method type
@@ -92,7 +93,7 @@ struct BGSProcedureBase : public IProcedure {
     unsigned char _pad_21[0x7];
     uint32_t flags;                           // 28  std::uint32_t  // src: FO4_PDB +0x28 (old: unk28)
     unsigned char _pad_2C[0x4];
-    void* flagOverrides;                      // 30  // src: FO4_PDB +0x30 (old: unk30)
+    BGSPackageFlagOverrides* flagOverrides;   // 30  // src: FO4_PDB +0x30 (old: unk30)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Load(TESFile* apFile /* name src: FO4_PDB */);     // sub_14045ba80

@@ -21,15 +21,6 @@ static_assert(sizeof(Struct_14030e510_regionEntry_2) == 0x18, "Struct_14030e510_
 }
 
 namespace {
-// Struct_14030e510_listObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14030e510_listObj {
-    unsigned char _pad_0[0x8];
-    unsigned char regions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14030e510_listObj) == 0x10, "Struct_14030e510_listObj layout");
-}
-
-namespace {
 // Struct_14030e510_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14030e510_vtbl {
     unsigned char _pad_0[0x28];
@@ -140,8 +131,8 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                 BSFixedString_assign_b11e0(&lastMapName.data, (char**)&cell->fullName);
             }
         } else {
-            Struct_14030e510_listObj* listObj = (Struct_14030e510_listObj*)(*(char**)&g_pTESDataHandler->regionList);
-            Struct_14030e510_cur* node = (Struct_14030e510_cur*)&listObj->regions;
+            TESRegionList* listObj = g_pTESDataHandler->regionList;
+            Struct_14030e510_cur* node = (Struct_14030e510_cur*)&listObj->_listHead;
             if (!listObj) {
                 node = nullptr;
             }

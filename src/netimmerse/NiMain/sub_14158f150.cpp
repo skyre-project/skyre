@@ -13,16 +13,6 @@ struct Struct_14158f150_service {
 static_assert(sizeof(Struct_14158f150_service) == 0xC, "Struct_14158f150_service layout");
 }
 
-namespace {
-// Struct_14158f150_oldCache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14158f150_oldCache {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int _refCount;  // 08  src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_14158f150_oldCache) == 0xC, "Struct_14158f150_oldCache layout");
-}
-
 // Opaque_141573600_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141573600_self;
 // sub_14158f150: resolve a[0x100] service object, call its 0x138 vfunc, and swap the refcounted cache at +0x128.
@@ -37,7 +27,7 @@ extern "C" void* sub_14158f150(Opaque_141573600_self* owner /* src: GUESS (mediu
         ret = (Struct_14158ed40*)service;
         if (service)
             ret = (Struct_14158ed40*)(*(void* (**)(void*, void*))(*(char**)service + 0x138))(service, resolved);
-        volatile Struct_14158f150_oldCache* oldCache = (Struct_14158f150_oldCache*)(*(char**)&resolved->shaderProperty);  // src: GUESS (medium)
+        volatile NiRefObject* oldCache = (NiRefObject*)(*(char**)&resolved->shaderProperty);  // src: GUESS (medium)
         if ((char*)oldCache != (char*)service) {
             if (service)
                 _InterlockedIncrement((volatile long*)&service->refCount);

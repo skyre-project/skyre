@@ -172,16 +172,6 @@ extern "C" void crt_NiFree(char* a) throw(...);  // 140eaca30
 extern "C" void NiNode_dtor_e19d0(Node* self) throw(...);  // 140ee19d0
 extern "C" void operator_delete_sized(char*, unsigned long long) throw(...);  // 1415a743c
 namespace {
-// Struct_140eee080_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140eee080_p_2 {
-    unsigned char _pad_0[0x128];
-    unsigned char switchFlags;  // 128  src: GUESS (medium)
-    unsigned char _pad_129[0x3];
-    int index;  // 12C  src: GUESS (low) (field of NiSwitchNode)
-};
-static_assert(sizeof(Struct_140eee080_p_2) == 0x130, "Struct_140eee080_p_2 layout");
-}
-namespace {
 // Struct_140eee080_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eee080_p {
     unsigned char _pad_0[0xE4];
@@ -484,7 +474,7 @@ void NiSwitchNode::UpdateDownwardPass(NiUpdateData* ctx__p, unsigned flags) {
     ((void (*)(char*, char*, unsigned))(*(const NiSwitchNode_vtbl**)this)->UpdateWorldData)((char*)this, (char*)ctx, flags);
     int childIndex = this->index;  // src: GUESS (medium)
     if (childIndex >= 0) {
-        NiAVObject** childArray = (NiAVObject**)this->children.data;  // src: GUESS (medium)
+        NiAVObject** childArray = this->children.data;  // src: GUESS (medium)
         NiAVObject* child = (NiAVObject*)((char**)childArray)[(long long)childIndex];  // src: GUESS (medium)
         if (child) {
             child->UpdateDownwardPass(ctx, flags);
@@ -616,10 +606,10 @@ void NiSwitchNode::OnVisible(NiCullingProcess* process /* src: GUESS (high) */, 
     SKD_FN(140eee100);
     unsigned int idx = this->index;  // src: GUESS (medium)
     if ((int)idx >= 0) {
-        NiAVObject* child = ((NiAVObject**)this->children.data)[(unsigned long long)idx];  // src: GUESS (medium)
+        NiAVObject* child = this->children.data[(unsigned long long)idx];  // src: GUESS (medium)
         if (child) {
             // Refresh the cached entry only when its revision is stale.
-            if (((unsigned int*)this->childRevID.data)[(unsigned long long)idx] != this->revID) {
+            if (this->childRevID.data[(unsigned long long)idx] != this->revID) {
                 NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(&this->childRevID, idx, (int*)&this->revID);
                 unsigned int flagBit = (this->flags_128 >> 1) & 1;  // src: GUESS (low)
                 struct {
@@ -671,8 +661,8 @@ void NiSwitchNode::UpdateWorldBound() {
     SKD_FN(140eee080);
     NiNode* self = (NiNode*)this;
     NiNode* p = self;
-    if (((((Struct_140eee080_p_2*)p)->switchFlags)) & 1) {
-        int idx = (((Struct_140eee080_p_2*)p)->index);
+    if ((((*(unsigned char*)&((NiSwitchNode*)p)->flags_128))) & 1) {
+        int idx = (((NiSwitchNode*)p)->index);
         Struct_140eee080_child* child;
         if (idx >= 0 && (child = (Struct_140eee080_child*)((char**)(*(void**)&p->children.data))[(unsigned int)idx]) != nullptr) {
             float r = child->boundRadius;

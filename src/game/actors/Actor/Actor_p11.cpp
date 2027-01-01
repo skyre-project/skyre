@@ -2,6 +2,8 @@
 // Layout: types/Actor.h
 // Part 11: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/ActorValueOwner.h"
+#include "types/ActorState.h"
+#include "types/BSGeometry.h"
 #include "types/BSHandleRefObject.h"
 #include "types/IMovementState.h"
 #include "slot_call.h"
@@ -108,14 +110,6 @@ struct Struct_140692100_entryOff {
 }
 
 namespace {
-// Struct_140693c70_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140693c70_this {
-    unsigned char _pad_0[0x40];
-    void* baseObject;  // 40  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140693c70_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140693c70_data_el {
     unsigned char unk00[0x24];  // 00
@@ -138,15 +132,6 @@ struct Struct_140691cc0_AD_m {
     int unk30;  // 30
 };
 static_assert(sizeof(Struct_140691cc0_AD_m) == 0x34, "Struct_140691cc0_AD_m layout");
-}
-
-namespace {
-// Struct_140691cc0_setReqFlags_race: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140691cc0_setReqFlags_race {
-    unsigned char _pad_0[0x108];
-    unsigned int unk108;  // 108
-};
-static_assert(sizeof(Struct_140691cc0_setReqFlags_race) == 0x10C, "Struct_140691cc0_setReqFlags_race layout");
 }
 
 namespace {
@@ -213,14 +198,6 @@ extern "C" bool ActorState_DoGetMoveModeBits(char* a, char* b);  // 1406e1530
 extern "C" char* TESRace_GetBaseMovementType(char* a, char* b);  // 1403e64a0
 extern "C" char sub_1403e6390(TESRace* a, BGSMovementType* b, char* c);
 extern "C" float sub_1404208a0(float x, unsigned char y);
-namespace {
-// Struct_140692920_other: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140692920_other {
-    unsigned char _pad_0[0xC0];
-    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140692920_other) == 0xC8, "Struct_140692920_other layout");
-}
 extern "C" float DAT_1420a0ce8;
 extern "C" float DAT_1420a0d00;
 extern "C" float DAT_1420a0d18;
@@ -228,7 +205,6 @@ extern "C" float DAT_1420a0d30;
 extern "C" float DAT_1420a0da8;
 extern "C" unsigned short ActorState_DoGetMoveMode(char* a);  // 1406e14f0
 struct TES;
-struct Opaque_140693c70_lk;
 // Opaque_140693c70_a: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140693c70_a;
 // Opaque_140693c70_b: an object the code only passes on; src: SHAPE (class not known)
@@ -415,11 +391,11 @@ __forceinline float sqdist(const Pt& a /* src: GUESS (medium) */, const Loc& b /
 }
 __forceinline void setReqFlags(CloseReq& r /* src: GUESS (medium) */, char* selfArg /* src: GUESS (medium) */, bool c /* src: GUESS (medium) */) {
     Actor* self = (Actor*)selfArg;
-    if (bit(((Struct_140691cc0_setReqFlags_race*)self->race)->unk108, 8))
+    if (bit(self->race->data.flags, 8))
         r.flags |= 0x10;
     else
         r.flags &= ~0x10u;
-    if (!bit(((Struct_140691cc0_setReqFlags_race*)self->race)->unk108, 8) && c)
+    if (!bit(self->race->data.flags, 8) && c)
         r.flags |= 0x20;
     else
         r.flags &= ~0x20u;
@@ -476,16 +452,6 @@ struct Struct_140697510_xform {
     float position;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140697510_xform) == 0x28, "Struct_140697510_xform layout");
-}
-namespace {
-// Struct_140697510_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140697510_item {
-    unsigned char _pad_0[0x28];
-    unsigned char model[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char fixedName[0xBC];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    float scale;                        // EC  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140697510_item) == 0xF0, "Struct_140697510_item layout");
 }
 namespace {
 // Struct_140697510_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -723,15 +689,6 @@ static_assert(offsetof(CloningProc, m2) == 0x38, "CloningProc layout");
 static_assert(offsetof(CloningProc, f60) == 0x60, "CloningProc layout");
 static_assert(offsetof(CloningProc, f68) == 0x68, "CloningProc layout");
 
-}
-namespace {
-// Struct_140698490_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140698490_node {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x128];
-    void* skinInstance;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140698490_node) == 0x138, "Struct_140698490_node layout");
 }
 namespace {
 // Struct_140698490_rec_unk90: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140698490_rec::unk90; class not known)
@@ -1515,14 +1472,14 @@ void Actor::AdjustSpeedForFollowing(TESObjectREFR* other /* src: GUESS (medium) 
     }
     if (!sameOwner) return;
     float windowCenter = (windowMin + windowMax) * 0.5f;  // src: GUESS (medium)
-    void* embeddedObj = ((Struct_140692920_other*)other)->actorState;  // retail: lea rcx,[rsi+0xc0]; mov rax,[rcx]; call [rax+0x28] (embedded object)  // src: GUESS (medium)
+    void* embeddedObj = &static_cast<ActorState&>(*((Actor*)other));  // retail: lea rcx,[rsi+0xc0]; mov rax,[rcx]; call [rax+0x28] (embedded object)  // src: GUESS (medium)
     float speedScale = ((IMovementState*)embeddedObj)->DoGetMovementSpeed();  // src: GUESS (low)
     float otherScale = other->GetScale();  // src: GUESS (low)
     float selfScale = self->GetScale();  // src: GUESS (low)
     speedScale = speedScale * (otherScale / selfScale);
     float value = *outValue;  // src: GUESS (low)
     if (*outValue <= speedScale) value = speedScale;
-    unsigned int flags = ActorState_DoGetMoveMode((char*)((Struct_140692920_other*)self)->actorState);  // src: GUESS (medium)
+    unsigned int flags = ActorState_DoGetMoveMode((char*)&static_cast<ActorState&>(*((Actor*)self)));  // src: GUESS (medium)
     float lowMul = fFollowWalkMaxSpeedupMultiplier;  // src: GUESS (low)
     float highMul = fFollowWalkMinSlowdownMultiplier;  // src: GUESS (low)
     if ((flags & 0x8f) == 0x8f) {
@@ -1598,7 +1555,7 @@ bool Actor::MoveToSafePoint(bool force /* src: GUESS (high) */) {
     if (proc && proc->packLoc &&
         ((bool (*)(void*, void*, void*, float, bool))(*(const TESPackage_vtbl**)(proc))->IsActorAtLocation)(proc, this, 0, -1.0f, false)) {
         if (proc->packData.packType == 6 && proc->GetLocationReference(this) &&
-            ((Struct_140693c70_this*)(proc->GetLocationReference(this)))->baseObject == pXMarkerHeading)
+            (void *)proc->GetLocationReference(this)->data.objectReference == pXMarkerHeading)
             return false;
         if (PackageLocation_GetLocType(proc->packLoc) == 3 && (int)proc->TESPackage::GetLocationRadius(this) == 0) return false;
     }
@@ -1613,7 +1570,7 @@ bool Actor::MoveToSafePoint(bool force /* src: GUESS (high) */) {
     bool done = false;  // src: GUESS (medium)
     if (proc) {
         unsigned char type = proc->packData.packType;  // src: GUESS (medium)
-        Opaque_140693c70_lk* lk = (Opaque_140693c70_lk*)(AIProcess_GetActorPackage(this->currentProcess));  // src: GUESS (medium)
+        PackageProcedureNodeState* lk = AIProcess_GetActorPackage(this->currentProcess);  // src: GUESS (medium)
         {
             RecLockGuard g(lk);
             if (lk && type == 0x12) {
@@ -1996,13 +1953,13 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
                         }
                     }
                 }
-                if ((uint32_t)BSFixedString_length((char* const*)((Struct_140697510_item*)item)->fixedName) && src) {
+                if ((uint32_t)BSFixedString_length((char* const*)item->modelPath) && src) {
                     SmartPtr sp;
                     uint32_t loadArgs[6];
                     loadArgs[0] = 0;
                     loadArgs[1] = 3;
                     loadArgs[2] = 0x1010001;
-                    char* vfObj = (char*)((Struct_140697510_item*)item)->model;
+                    char* vfObj = (char*)&item->explosionSpecialDebris;
                     void* path = (*(void* (**)(char*))(*(uintptr_t*)vfObj + 0x20))(vfObj);
                     int err = BSModelDB_Demand_c92c0(path, (char**)&sp.ptr, loadArgs);
                     if (!err && sp.ptr) {
@@ -2055,7 +2012,7 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
                         _mm_storeu_ps(&effectNode->local.rotate.entry[1][1], rotationMid);
                         *(uint32_t*)&effectNode->local.rotate.entry[2][2] = rotationTail;
 
-                        __m128 v = _mm_load_ss(&((Struct_140697510_item*)item)->scale);
+                        __m128 v = _mm_load_ss(&item->unkEC);
                         v = _mm_and_ps(v, kMask_AllA);
                         _mm_store_ss(&effectNode->local.scale, v);
                     }
@@ -2289,10 +2246,10 @@ void Actor::DismemberHead(bool staysThere /* src: GUESS (medium) */) {
 void Actor::HideDecapitateParts(NiAVObject* obj /* src: GUESS (medium) */, char lowBand /* src: GUESS (low) */, char skipInBand /* src: GUESS (low) */) {
     SKD_FN(140698490);
     if (obj == 0) return;
-    Struct_140698490_node* node = (Struct_140698490_node*)obj;  // src: GUESS (medium)
-    Struct_140698490_rec* rec = (Struct_140698490_rec*)((void* (*)(void*))((void**)node->unk00)[3])(node);  // src: GUESS (low)
+    BSGeometry* node = (BSGeometry*)obj;  // src: GUESS (medium)
+    Struct_140698490_rec* rec = (Struct_140698490_rec*)((void* (*)(void*))((void**)(*(void **)node))[3])(node);  // src: GUESS (low)
     if (rec == 0) {
-        rec = (Struct_140698490_rec*)((void* (*)(void*))((void**)node->unk00)[9])(node);
+        rec = (Struct_140698490_rec*)((void* (*)(void*))((void**)(*(void **)node))[9])(node);
         NiSkinInstance* subObj = (NiSkinInstance*)node->skinInstance;  // src: GUESS (medium)
         if (rec != 0 && subObj != 0 && subObj->skinPartition != nullptr) {
             rec = (Struct_140698490_rec*)NiDynamicCast(BSDismemberSkinInstance_ms_RTTI, (char*)subObj);

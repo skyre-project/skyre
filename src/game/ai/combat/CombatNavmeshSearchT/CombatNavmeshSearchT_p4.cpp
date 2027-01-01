@@ -3,18 +3,11 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with CombatNavmeshSearchT.cpp.
 #include <stddef.h>
 #include "types/CombatNavmeshSearchT.h"
+#include "types/BSPathingSolution.h"
 #include "types/CombatPathingRequest.h"
 #include "types/MovementAgentPathFollowerStandard.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408dd390_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408dd390_unk10 {
-    unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90
-};
-}
 
 namespace {
 // Struct_1404f0a60_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -252,7 +245,7 @@ void CombatNavmeshSearchT::RebuildPathSegments() {
     using namespace begin_with_path;
     CombatPathingRequest* const request = (CombatPathingRequest*)this->request;
     if (!request->updatingPath) return;
-    const Nodes& nodes = *(const Nodes*)&((Struct_1408dd390_unk10*)request->updatingPath)->unk90[0];
+    const Nodes& nodes = *(const Nodes*)&((unsigned char*)&((BSPathingSolution*)request->updatingPath)->currentPathingNodes)[0];
     float passed = 0.0f;  // how many nodes, and a part of one
     clib::NiPoint3 place = {NiPoint3_ZERO, g_HighProcessData_ctor_float, g_HighProcessData_ctor_float_2};
     BSPathingSolution_FindClosestPointOnPath((MovementAgentPathFollowerStandard*)request->updatingPath, &request->start, 0.0f, &passed, &place.x);

@@ -92,18 +92,6 @@ static_assert(sizeof(Struct_140ef6820_p) == 0x10, "Struct_140ef6820_p layout");
 }
 
 namespace {
-// Struct_140ef6820_kids: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ef6820_kids {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140ef6820_kids) == 0x128, "Struct_140ef6820_kids layout");
-}
-
-namespace {
 // Struct_140ef6820_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef6820_o {
     void* unk00;  // 00
@@ -382,15 +370,6 @@ extern "C" float DAT_1433d3c5c;
 extern "C" float DAT_1434869a8;
 extern "C" float crt_logf(float);  // 1415a993c
 extern "C" float crt_powf(float, float);  // 1415a98ca
-namespace {
-// Struct_1414e6c10_alphaProp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414e6c10_alphaProp {
-    unsigned char _pad_0[0x30];
-    unsigned short alphaFlags;  // 30  src: GUESS (low) (field of NiAlphaProperty)
-    unsigned char _pad_32[0x6];
-};
-static_assert(sizeof(Struct_1414e6c10_alphaProp) == 0x38, "Struct_1414e6c10_alphaProp layout");
-}
 extern "C" char vtbl_1417ff478[];
 extern "C" void* DAT_1433d3c98;
 struct BSFadeNode;
@@ -505,15 +484,15 @@ void BSFadeNode::EnableAllParts(const char* name /* src: GUESS (medium) */) {
         do { n++; } while (name[n] != 0);
         if (_strnicmp((const char*)nm, name, n) == 0) return;
     }
-    Struct_140ef6820_kids* kids = (Struct_140ef6820_kids*)this->AsNode();  // src: GUESS (medium) child node list
+    NiNode* kids = this->AsNode();  // src: GUESS (medium) child node list
     if (kids) {
         unsigned i = 0;  // src: GUESS (high) loop index
         // kids+0x118: child pointer array, kids+0x122: child count (ushort)
-        if (kids->childCount != 0) {
+        if (kids->children.freeIdx != 0) {
             do {
-                ::BSDismemberSkinInstance_EnableAllParts((BSFadeNode*)(((void***)kids->children)[(unsigned long long)i]), name);
+                ::BSDismemberSkinInstance_EnableAllParts((BSFadeNode*)(((void***)kids->children.data)[(unsigned long long)i]), name);
                 i++;
-            } while (i < kids->childCount);
+            } while (i < kids->children.freeIdx);
             return;
         }
     } else {
@@ -853,7 +832,7 @@ unsigned BSFadeNode::InitSDM() {
     AutoMemContext tagScope(MC_RENDER_SYSTEM);  // src: GUESS (high) (saves/restores alloc tag)
 
     char* alpha = (char*)new AlphaProp();  // src: GUESS (medium) (freshly allocated NiAlphaProperty)
-    Struct_1414e6c10_alphaProp* alphaProp = (Struct_1414e6c10_alphaProp*)AssignRef(&NiPointer_NiAlphaProperty_BSFadeNode_spFadeAlpha, alpha);  // src: GUESS (medium) (ref-counted NiAlphaProperty global)
+    NiAlphaProperty* alphaProp = (NiAlphaProperty*)AssignRef(&NiPointer_NiAlphaProperty_BSFadeNode_spFadeAlpha, alpha);  // src: GUESS (medium) (ref-counted NiAlphaProperty global)
     alphaProp->alphaFlags |= 1;
 
     BSFadeNode_pFadeNodeAnimName = new NameHolder();

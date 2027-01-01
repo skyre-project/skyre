@@ -1,18 +1,10 @@
 // name: GetNoBleedoutRecovery_Condition  // src: EXE (script command table entry 14208c370 "GetNoBleedoutRecovery": its condition function)
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/TESObjectREFR.h"
+#include "types/Actor.h"
 #include "types/ConsoleLog.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140332b20_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140332b20_actor {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140332b20_actor) == 0x208, "Struct_140332b20_actor layout");
-}
 
 // Opaque_140332b20_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140332b20_unused2;
@@ -31,10 +23,10 @@ extern "C" char sub_140332b20(TESObjectREFR* self /* src: GUESS (medium) (actor 
                               Opaque_140332b20_unused2* unused2 /* src: GUESS (low) (never read) */,
                               Opaque_140332b20_unused3* unused3 /* src: GUESS (low) (never read) */,
                               double* bleedoutOut /* src: GUESS (high) (receives the 1.0/0.0 result) */) {
-    Struct_140332b20_actor* actor = 0;  // src: GUESS (medium) (candidate actor, type byte 0x3e at +0x1a)
+    Actor* actor = 0;  // src: GUESS (medium) (candidate actor, type byte 0x3e at +0x1a)
     *(unsigned long long*)bleedoutOut = 0;
     if (self && self->formType == 0x3e)
-        actor = (Struct_140332b20_actor*)self;
+        actor = (Actor*)self;
     double bleedoutValue;  // src: GUESS (medium) (1.0 or 0.0 based on flag 0x20 at +0x204)
     if (actor && ((actor->boolFlags & 0x20) != 0))
         bleedoutValue = kDouble_1;

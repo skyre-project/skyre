@@ -59,16 +59,6 @@ struct Struct_p_p_2 {
 }
 
 namespace {
-// Struct_140679a70_140679a70: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140679a70_140679a70 {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x90];
-    void* actorValueOwner;  // B8  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_InteractionHolder_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_InteractionHolder_p {
     unsigned char _pad_0[0x8];
@@ -664,7 +654,7 @@ float Actor::GetStaminaPercentage() {
     float r;  // src: GUESS (medium) (result: 1.0 or 0.0)
     if (this->GetControllingActor(&h)) {
         float oneValue = kFloat_1_copy10;  // src: GUESS (medium) (1.0 constant)
-        ActorValueOwner* sub = (ActorValueOwner*)&(((Struct_140679a70_140679a70*)h)->actorValueOwner);  // src: GUESS (medium) (ActorValueOwner interface at +0xB8)
+        ActorValueOwner* sub = (ActorValueOwner*)&(static_cast<ActorValueOwner&>(*(h)));  // src: GUESS (medium) (ActorValueOwner interface at +0xB8)
         float a = sub->GetPermanentActorValue(0x1a);  // src: GUESS (low) (stamina max)
         float ratio;  // src: GUESS (low) (current / max)
         if (a == 0.0f)
@@ -677,7 +667,7 @@ float Actor::GetStaminaPercentage() {
     if (h) {
         // release the handle reference; destroy the handle when the count hits zero
         if (((_InterlockedExchangeAdd((long*)&h->_refCount, -1) - 1) & 0x3ff) == 0) {
-            BSHandleRefObject* o = (BSHandleRefObject*)&(((Struct_140679a70_140679a70*)h)->handleRefObject);  // src: GUESS (medium) (BSHandleRefObject base of h)
+            BSHandleRefObject* o = (BSHandleRefObject*)&(static_cast<BSHandleRefObject&>(*(h)));  // src: GUESS (medium) (BSHandleRefObject base of h)
             o->DeleteThis();
         }
     }
@@ -1042,14 +1032,14 @@ long long Actor::ConstructorInitialize(bool registerActor /* src: GUESS (medium)
 void Actor::StopAttack() {
     SKD_FN(1406c8830);
     if (!this->currentProcess) return;
-    unsigned attackState = ((Actor*)((void**)this))->actorState1.lifeState;  // src: GUESS (medium) (attack state word, top nibble = state)
+    unsigned attackState = this->actorState1.lifeState;  // src: GUESS (medium) (attack state word, top nibble = state)
     if ((attackState >> 28) == 0) return;
     if ((attackState >> 28) - 9 <= 1) {
         if ((char*)this == ((char*)TESObjectREFR_pPlayerRefr)) {
             PlayerControls_pInstance->DoAction(0x34, 2);
-            attackState = ((Actor*)((void**)this))->actorState1.lifeState;
+            attackState = this->actorState1.lifeState;
         }
-        ((Actor*)((void**)this))->actorState1.lifeState = attackState & 0xfffffff;
+        this->actorState1.lifeState = attackState & 0xfffffff;
         if (!this->currentProcess) return;
         void** pk = (void**)this->currentProcess->GetCurrentWeapon(0);  // src: GUESS (medium) (process current package)
         if (!pk || !*pk) return;
@@ -1065,7 +1055,7 @@ void Actor::StopAttack() {
         ActionData d(1, (void**)this, BGSDefaultObjectManager_GetDefaultObject(0x40), 0);  // src: GUESS (medium) (stack attackStop action data)
         BSFixedString_assign_b11e0(&d.s, (char*)&attackStopName.data);
         TESActionData_Process(&d);
-        ((Actor*)((void**)this))->actorState1.lifeState &= 0xfffffff;
+        this->actorState1.lifeState &= 0xfffffff;
     }
 }
 
@@ -1197,7 +1187,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
     ActorPtr aggrP(h->aggressorHandle);  // src: GUESS (medium) (aggressor handle at hit+0x18)
     Struct_1406ca640_form* form = (Struct_1406ca640_form*)h->form;  // src: GUESS (medium) (source weapon/form at hit+0x30)
     if (!(char*)form) form = (Struct_1406ca640_form*)pUnarmed;
-    unsigned srcId = *(unsigned*)&form->formID;  // src: GUESS (medium) (form ID of source)
+    unsigned srcId = form->formID;  // src: GUESS (medium) (form ID of source)
     char selfHandle[4];  // src: GUESS (low) (scratch buffer for ref lookup)
     RefPtr tgt(this->GetHandle((unsigned*)selfHandle), 0);  // src: GUESS (medium) (target ref)
     Struct_1406ca640* aggr = (Struct_1406ca640*)aggrP.p;
@@ -1408,7 +1398,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
             if (((char*)this) != ((char*)TESObjectREFR_pPlayerRefr) && (this->visibilityFlags & 7) == 7) {
                 Struct_1407dbc80* det = (Struct_1407dbc80*)g_BGSAnimationSystemUtils_InitSDM_ptr;  // src: GUESS (low) (detection manager)
                 char selfHandleBuf[4];  // src: GUESS (low) (scratch buffer)
-                BSPhysicsHitHandler_Hit(det, ((Actor*)this)->GetActorHandle((unsigned*)selfHandleBuf), arData);
+                BSPhysicsHitHandler_Hit(det, this->GetActorHandle((unsigned*)selfHandleBuf), arData);
             }
         }
         unsigned fl = Actor_CalcRestrictions(this, appTimer_2);  // src: GUESS (low) (reaction flags)

@@ -15,6 +15,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/IMemoryHeap.h"
 
+struct bhkThreadMemorySource__Row;
 struct HeapBlock;
 struct HeapBlockFreeHead;
 struct bhkThreadMemorySource;
@@ -50,7 +51,7 @@ struct bhkThreadMemorySource : public hkMemoryAllocator, public IMemoryHeap {
     // flat union member was: const bhkThreadMemorySource_vtbl* vtbl;       // classhdr: vtable access
 
     clib::BSCriticalSection lock;             // 10  BSCriticalSection
-    void* rows;                               // 38  Row*
+    bhkThreadMemorySource__Row* rows;         // 38  Row*  // type src: FO4_PDB
     void* smallRowIndexes;                    // 40  std::uint16_t*
     void* largeRowIndexes;                    // 48  std::uint16_t*
     HeapBlock** lists;                        // 50

@@ -47,7 +47,7 @@ struct GuardActorPackageData : public ActorPackageData {
     float warnOnlyRadius;                     // 18  // src: FO4_PDB +0x18 (old: unk18)
     float warnAndAttackRadius;                // 1C  // src: FO4_PDB +0x1C (old: unk1C)
     float attackImmediatelyRadius;            // 20  // src: FO4_PDB +0x20 (old: unk20)
-    void* suspiciousOf;                       // 28  // src: FO4_PDB +0x28 (old: unk28)
+    PackageTarget* suspiciousOf;              // 28  // src: FO4_PDB +0x28 (old: unk28)  // type src: FO4_PDB
     unsigned char unk30[0x8];                 // 30  src: SHAPE (as its methods read it)
 
     // ---- class methods (classhdr.py) ----

@@ -10,10 +10,10 @@ extern "C" __int64 sub_140f89d60(NiUVData* self, char* data /* src: GUESS (mediu
     s64 index64 = index;  // src: GUESS (medium) widened index, kept for the table lookup
     unsigned char flag;  // src: GUESS (medium) value stored at +0x67
     if (self->vTilingKeys)
-        ((void (**)(void*))NiAnimationKey_ms_deletes)[self->vTilingType](self->vTilingKeys);
+        ((void (**)(void*))NiAnimationKey_ms_deletes)[self->vTilingType]((void *)self->vTilingKeys);
     if (data && count) {
         self->numVTilingKeys = count;
-        self->vTilingKeys = data;
+        self->vTilingKeys = (NiFloatKey*)data;
         self->vTilingType = index64;
         flag = NiAnimationKey_ms_keysizes[index64];
     } else {

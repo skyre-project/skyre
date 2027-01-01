@@ -31,17 +31,6 @@ struct Struct_140439ea0_ret {
 static_assert(sizeof(Struct_140439ea0_ret) == 0x30, "Struct_140439ea0_ret layout");
 }
 
-namespace {
-// Struct_14043a060_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14043a060_cursor {
-    unsigned char _pad_0[0x150];
-    long long phonemeWeights;                   // 150  src: GUESS (medium)
-    unsigned int phonemeCount;                // 158  src: GUESS (medium)
-    unsigned char _pad_15C[0x4];
-};
-static_assert(sizeof(Struct_14043a060_cursor) == 0x160, "Struct_14043a060_cursor layout");
-}
-
 // Opaque_14043aac0_r8Arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14043aac0_r8Arg;
 
@@ -194,11 +183,11 @@ long long BSFaceGenNiNode::ApplyFacialPhonemes(void** params /* src: GUESS (medi
     SKD_FN(14043a060);
     int slotIndex = 0;  // src: GUESS (medium)
     long long offset = 0;  // src: GUESS (medium)
-    Struct_14043a060_cursor* cursor;  // src: GUESS (low)
+    BSFaceGenAnimationData* cursor;  // src: GUESS (low)
     do {
-        cursor = (Struct_14043a060_cursor*)this->animationData;
-        if ((unsigned)slotIndex < cursor->phonemeCount) {
-            cursor = (Struct_14043a060_cursor*)cursor->phonemeWeights;  // weight array pointer
+        cursor = this->animationData;
+        if ((unsigned)slotIndex < cursor->phoneme3.count) {
+            cursor = (BSFaceGenAnimationData*)cursor->phoneme3.values;  // weight array pointer
             float slotValue = *(float*)(offset + (long long)cursor);  // src: GUESS (medium)
             if (slotValue > 0.0f && slotValue <= 1.0f)
                 BSFaceGenMorphDataHead_ApplyMorph_38370((char*)params[4], 0, slotIndex, params[0], *(float*)(offset + (long long)cursor));  // src: GUESS (low)

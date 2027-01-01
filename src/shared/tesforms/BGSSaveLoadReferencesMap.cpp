@@ -260,7 +260,6 @@ __forceinline void LoadReference(FormID id, Struct_1401fb790* loaded) {
 struct TESForm;
 struct TESObjectCELL;
 struct TESObjectREFR;
-struct Opaque_140632000_changeCtx;
 extern "C" char DAT_14190b4c0[];
 extern "C" char DAT_14190b520[];
 extern "C" char DAT_14190b580[];
@@ -584,7 +583,7 @@ void BGSSaveLoadReferencesMap::LoadChangedReference(unsigned int formId /* src: 
     TESObjectCELL* pcell /* name src: FO4_PDB */;  // name was: outFormA (GUESS low)
     Blob b;
     unsigned int cellKey = formId;  // src: GUESS (medium)
-    (void)((Opaque_140632000_changeCtx*)this);
+    (void)(this);
 
     if (((char (*)(void* self, int key, void* arg))BGSSaveLoadChangesMap_GetChanges)(pSaveLoadGame->changesMap, formId, &lookupValue)) {
         int dispatchType = BGSSaveLoadInitialData_GetInitialDataType(cellKey, 0x3d, lookupValue);  // src: GUESS (low)

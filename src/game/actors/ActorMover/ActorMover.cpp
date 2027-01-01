@@ -1,6 +1,7 @@
 // ActorMover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorMover.h
 #include "types/MovementControllerAI.h"
+#include "types/MovementControllerNPC.h"
 #include "types/BSPathingLocation.h"
 #include "types/MovementMessage.h"
 #include "types/IMovementSetState.h"
@@ -92,15 +93,6 @@ struct Struct_14078fca0_Holder_x {
     unsigned char unk08[0x8];  // 08
 };
 static_assert(sizeof(Struct_14078fca0_Holder_x) == 0x10, "Struct_14078fca0_Holder_x layout");
-}
-
-namespace {
-// Struct_140790310_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140790310_obj {
-    char* unk00;                        // 00
-    unsigned char _refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementControllerNPC)
-};
-static_assert(sizeof(Struct_140790310_obj) == 0x10, "Struct_140790310_obj layout");
 }
 
 namespace {
@@ -449,7 +441,7 @@ __int64 ActorMover::SetStaticPath(char* pathData /* src: GUESS (low) */, char** 
     unsigned char result = 0;  // src: GUESS (medium) returned success flag
     RefHold holdRef;  // src: GUESS (medium) releases the counted reference on scope exit
     // Take a counted reference to the object reached through holder+8.
-    Struct_140790310_obj* obj = (Struct_140790310_obj*)*(char**)((char* (*)(char* a))Actor_QMovementControllerNPC)((char*)this->actor);  // src: GUESS (medium) object reached via holder+8
+    MovementControllerNPC* obj = (MovementControllerNPC*)*(char**)((char* (*)(char* a))Actor_QMovementControllerNPC)((char*)this->actor);  // src: GUESS (medium) object reached via holder+8
     holdRef.p = (char*)obj;
     if (obj)
         _InterlockedIncrement((volatile long*)&obj->_refCount);

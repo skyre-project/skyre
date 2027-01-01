@@ -71,17 +71,6 @@ static_assert(sizeof(Struct_1406297f0_cur) == 0x48, "Struct_1406297f0_cur layout
 }
 
 namespace {
-// Struct_1406220c0_eventQueue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406220c0_eventQueue {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1406220c0_eventQueue) == 0x18, "Struct_1406220c0_eventQueue layout");
-}
-
-namespace {
 // Struct_140626380_cmd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140626380_cmd {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -225,19 +214,6 @@ struct Struct_140624650_bucket {
 };
 static_assert(sizeof(Struct_140624650_bucket) == 0x18, "Struct_140624650_bucket layout");
 }
-namespace {
-// Struct_140624650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140624650_self {
-    unsigned char _pad_0[0x7C];
-    int capacity;                          // 7C  src: GUESS (medium)
-    int freeCount;                          // 80  src: GUESS (medium)
-    unsigned char _pad_84[0x4];
-    void* sentinel;  // 88  src: GUESS (low)
-    unsigned char _pad_90[0x8];
-    void* buckets;  // 98  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140624650_self) == 0xA0, "Struct_140624650_self layout");
-}
 // 140632c40
 struct BSStringPool__Entry;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
@@ -372,12 +348,12 @@ void** BGSSaveLoadManager::Destruct() {
     BSTArray_BSFixedString_dtor((char**)&this->contentNamesToApply);
     if (this->lastFileName.data)
         this->lastFileName.data = nullptr;
-    Struct_1406220c0_eventQueue* eventQueue = (Struct_1406220c0_eventQueue*)&this->saveGameList;  // src: GUESS (low)
-    if (eventQueue->entries) {
+    clib::BSTArray<BGSSaveLoadFileEntry *>* eventQueue = &this->saveGameList;  // src: GUESS (low)
+    if (eventQueue->data) {
         BSTArrayHeapAllocator_Deallocate((void**)eventQueue);
-        eventQueue->entryCount = 0;
+        eventQueue->size = 0;
     }
-    ((void (*)(void*)) reinterpret_cast<void*>(BSTArrayBase_dtor_e0ca0))(&eventQueue->entryCount);
+    ((void (*)(void*)) reinterpret_cast<void*>(BSTArrayBase_dtor_e0ca0))((int*)&eventQueue->size);
     ((void (*)(void*)) reinterpret_cast<void*>(BSTArrayHeapAllocator_dtor))(eventQueue);
     sub_14062bb20(&this->loadedEntries);
     BSTScatterTable_BSFixedString_BSFixedString_dtor(&this->unk0A8);
@@ -647,23 +623,23 @@ bool BGSSaveLoadManager::IsWin32SaveDataSystemReady() {
 // Hash-bucket chain lookup; unlink matching node, recycle it, bump counter at +0x80.
 void BGSSaveLoadManager::RemoveEntry(u64* key /* src: GUESS (medium) */) {
     SKD_FN(140624650);
-    Struct_140624650_self* self /* src: GUESS (medium) */ = (Struct_140624650_self*)this;
+    BGSSaveLoadManager* self /* src: GUESS (medium) */ = this;
     unsigned hash;  // src: GUESS (medium) CRC32 of the key, via sub_140ce25f0
     BSCRC32_CRC_8Bytes(&hash, *key);
-    char* buckets = (char*)self->buckets;  // src: GUESS (low) bucket array
+    char* buckets = (char*)self->characterIDNameMap.unk20;  // src: GUESS (low) bucket array
     if (!buckets)
         return;
-    Struct_140624650_bucket* bucket = (Struct_140624650_bucket*)(buckets + 0x18ULL * (hash & (unsigned)(self->capacity - 1)));  // src: GUESS (medium) head bucket
+    Struct_140624650_bucket* bucket = (Struct_140624650_bucket*)(buckets + 0x18ULL * (hash & (unsigned)((int)self->characterIDNameMap.unk04 - 1)));  // src: GUESS (medium) head bucket
     if (!bucket->next)
         return;
     Struct_140624650_bucket* prev = 0;  // src: GUESS (medium) node preceding the match
     while (!((unsigned char (*)(void* a, void* b))SaveCharacterID_Equal)(bucket, key)) {
         prev = bucket;
         bucket = (Struct_140624650_bucket*)bucket->next;
-        if (bucket == self->sentinel)
+        if (bucket == self->characterIDNameMap.unk10)
             return;
     }
-    Struct_140624650_bucket* sentinel = (Struct_140624650_bucket*)self->sentinel;  // src: GUESS (medium) end-of-chain marker
+    Struct_140624650_bucket* sentinel = (Struct_140624650_bucket*)self->characterIDNameMap.unk10;  // src: GUESS (medium) end-of-chain marker
     Struct_140624650_bucket* next = (Struct_140624650_bucket*)bucket->next;  // src: GUESS (medium) node after the match
     if (next == sentinel) {
         if (prev)
@@ -685,7 +661,7 @@ void BGSSaveLoadManager::RemoveEntry(u64* key /* src: GUESS (medium) */) {
         }
         next->next = 0;
     }
-    ++self->freeCount;
+    ++self->characterIDNameMap.unk08;
 }
 
 // sub_140624780  name: BGSSaveLoadManager::TestSize  // src: GUESS (confidence: medium) (reads the field at that offset; nothing else happens)

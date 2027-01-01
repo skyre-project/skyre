@@ -211,13 +211,6 @@ struct TagScope_14100dcc0 {
 }
 extern "C" unsigned int LoadDDSFromStream(void* obj, NiBinaryStream* stream, void* out, void* buf, unsigned int x, int y);  // 14101ee90
 namespace {
-// Struct_14100f7e0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14100f7e0_self_h {
-    unsigned char _pad_0[0xA70];
-    unsigned char renderTargets[0x8];  // A70  src: GUESS (low) (field of BSGraphics__Renderer)
-};
-}
-namespace {
 // Struct_14100f7e0_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100f7e0_self_el {
     unsigned long long resourceView;           // 00  src: GUESS (medium)
@@ -302,7 +295,7 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long BSGraphics__Renderer::CreateCubeMapRenderTargetSlot(unsigned int index /* src: GUESS (medium) */, long long a3, unsigned int* params /* src: GUESS (medium) */) {
     SKD_FN(14100ad40);
-    BSGraphics__Renderer* self /* src: GUESS (high) */ = (BSGraphics__Renderer*)this;
+    BSGraphics__Renderer* self /* src: GUESS (high) */ = this;
     char* manager = (char*)self->device;  // src: GUESS (medium)
     RecA texDesc;
     texDesc.x0 = params[0];
@@ -404,7 +397,7 @@ long long BSGraphics__Renderer::CleanupDynamicTriShapeData(BSResourceNiBinaryStr
 void BSGraphics__Renderer::SetCSTextureRenderTarget(unsigned idx /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */) {
     SKD_FN(14100f7e0);
     char* self /* src: GUESS (medium) */ = (char*)this;
-    unsigned long long value = ((Struct_14100f7e0_self_el*)((Struct_14100f7e0_self_h*)self)->renderTargets)[(long long)slot].resourceView;  // src: GUESS (medium)
+    unsigned long long value = ((Struct_14100f7e0_self_el*)((BSGraphics__Renderer*)self)->renderTargets)[(long long)slot].resourceView;  // src: GUESS (medium)
     u64* renderState = (unsigned long long*)(g_BSGraphics_RenderLocalMap_pStateCache + 0x240) + idx;  // src: GUESS (medium)
     if (*renderState != value) {
         *renderState = value;

@@ -2,18 +2,11 @@
 // Layout: types/Calendar.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Calendar.cpp.
 #include "types/Calendar.h"
+#include "types/TESGlobal.h"
 #include "types/Calendar.h"
 #include <math.h>
 #include "types/_nested.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140646020_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140646020_inner {
-    unsigned char _pad_0[0x34];
-    float value;  // 34  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_140646020_inner) == 0x38, "Struct_140646020_inner layout");
-}
 extern "C" char DAT_141b5be28[];
 extern "C" clib::BSFixedString DAT_143230300;
 extern "C" clib::BSFixedString DAT_143230308;
@@ -134,37 +127,12 @@ __forceinline void SetTimer(clib::BSString* result, float hours) {
         FormatString_27190(result, "%.0f %s", hours * kMinutesPerHour, sTimeMinutes);
 }
 }
-namespace {
-// Struct_140645fc0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140645fc0_node {
-    unsigned char _pad_0[0x34];
-    float value;  // 34  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_140645fc0_node) == 0x38, "Struct_140645fc0_node layout");
-}
 extern "C" char DAT_14190d8a8[];
-namespace {
-// Struct_140646000_ext: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140646000_ext {
-    unsigned char _pad_0[0x34];
-    float value;  // 34  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_140646000_ext) == 0x38, "Struct_140646000_ext layout");
-}
-namespace {
-// Struct_1406460b0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406460b0_owner {
-    unsigned char _pad_0[0x34];
-    float value;  // 34  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_1406460b0_owner) == 0x38, "Struct_1406460b0_owner layout");
-}
-
 // sub_140646020  name: Calendar::GetDaysPassedExact  // src: FO4_PDB (order: between 140646000 and 140646040; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 24, here 24)
 float Calendar::GetDaysPassedExact() {
     SKD_FN(140646020);
     Calendar* self /* src: GUESS (medium) */ = (Calendar*)this;
-    Struct_140646020_inner* inner = (Struct_140646020_inner*)self->gameDaysPassed;  // src: GUESS (low) (pointer at +0x28, float read at +0x34)
+    TESGlobal* inner = self->gameDaysPassed;  // src: GUESS (low) (pointer at +0x28, float read at +0x34)
     if (inner) return inner->value;
     return *(float*)kFloat_1_copy10;
 }
@@ -203,7 +171,7 @@ void Calendar::GetTimeDateStringForValue(const clib::BSFixedString* part /* src:
 int Calendar::GetDay() {
     SKD_FN(140645fc0);
     Calendar* owner /* src: GUESS (low) */ = (Calendar*)this;
-    Struct_140645fc0_node* node = (Struct_140645fc0_node*)owner->gameDay;  // src: GUESS (low)
+    TESGlobal* node = owner->gameDay;  // src: GUESS (low)
     // Fall back to the global float when the sub-object is absent.
     if (node) return node->value;
     return *(float*)kFloat_17;
@@ -213,7 +181,7 @@ int Calendar::GetDay() {
 long long Calendar::GetDaysPassed() {
     SKD_FN(140646000);
     Calendar* self /* src: GUESS (low) */ = (Calendar*)this;
-    Struct_140646000_ext* ext = (Struct_140646000_ext*)self->gameDaysPassed;  // src: GUESS (low)
+    TESGlobal* ext = self->gameDaysPassed;  // src: GUESS (low)
     if (ext) return ext->value;
     return *(float*)kFloat_1_copy10;
 }
@@ -222,7 +190,7 @@ long long Calendar::GetDaysPassed() {
 int Calendar::GetDayOfTheWeek() {
     SKD_FN(1406460b0);
     Calendar* self /* src: GUESS (high) */ = (Calendar*)this;
-    Struct_1406460b0_owner* owner = (Struct_1406460b0_owner*)self->gameDaysPassed;  // src: GUESS (medium)
+    TESGlobal* owner = self->gameDaysPassed;  // src: GUESS (medium)
     // Falls back to the global float when there is no owner.
     float value = owner ? owner->value : *(float*)kFloat_1_copy10;  // src: GUESS (medium)
     return (unsigned)(long long)value % 7u;

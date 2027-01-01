@@ -23,15 +23,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140961a90_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140961a90_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_140961a90_DAT_14219e5c0) == 0x164, "Struct_140961a90_DAT_14219e5c0 layout");
-}
-
-namespace {
 // Struct_140961a90_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140961a90_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
@@ -290,7 +281,7 @@ unsigned long long MenuOpenHandler::ProcessKinect(Opaque_140961a90_event* event 
     SKD_FN(140961a90);
     unsigned char handled = 0;  // src: GUESS (high) ; written back to the event at +0x28
     if (!UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->faderMenu) || UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->statsMenu)) {
-        int menuCount = ((Struct_140961a90_DAT_14219e5c0*)UI_pInstance)->numPausesGame;  // src: GUESS (medium)
+        int menuCount = ((UI*)UI_pInstance)->numPausesGame;  // src: GUESS (medium)
         PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
         bool sitting = (((player->actorState1.lifeState & 0x1E00000) - 0x200000) & 0xFFDFFFFF) == 0;  // src: GUESS (low) ; furniture state bits
         bool allowed;  // src: GUESS (medium) ; player controls flags check

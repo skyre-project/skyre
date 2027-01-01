@@ -21,16 +21,6 @@ struct Struct_14034e5e0_actor {
 static_assert(sizeof(Struct_14034e5e0_actor) == 0xC0, "Struct_14034e5e0_actor layout");
 }
 
-namespace {
-// Struct_14034e5e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14034e5e0_entry {
-    unsigned char _pad_0[0x60];
-    unsigned int flags;  // 60  src: GUESS (low) (field of ActorValueInfo)
-    unsigned char _pad_64[0x4];
-};
-static_assert(sizeof(Struct_14034e5e0_entry) == 0x68, "Struct_14034e5e0_entry layout");
-}
-
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
 extern "C" unsigned long long ActorValueList_GetActorValueEditorName(void* a);  // 1404430e0
 extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int a);  // 1404432f0
@@ -61,7 +51,7 @@ extern "C" bool sub_14034e5e0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     if (actor) {
         int64_t avIdx = (int)avIndex;  // src: GUESS (medium)
         ActorValueInfo* avInfo = ActorValueList_GetActorValueInfo(avIdx);  // src: GUESS (medium)
-        Struct_14034e5e0_entry* entry = (Struct_14034e5e0_entry*)*(char**)(g_ActorValueList_ctor_pTable + avIdx * 8 + 8);  // src: GUESS (low)
+        ActorValueInfo* entry = (ActorValueInfo*)*(char**)(g_ActorValueList_ctor_pTable + avIdx * 8 + 8);  // src: GUESS (low)
         if ((entry->flags & 0x100) == 0 ||
             (avValue == (float)(int64_t)avValue && avValue < (float)*(int32_t*)&avInfo->enumValueCount)) {
             ActorValueOwner* avOwner = (ActorValueOwner*)&actor->actorValueOwner;  // src: GUESS (medium)

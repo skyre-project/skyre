@@ -1,6 +1,7 @@
 // CombatBehaviorSearchCenter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSearchCenter.h
 #include "types/CombatBehaviorSearchCenter.h"
+#include "types/CombatThreadContext.h"
 #include "types/CombatSearchLocation.h"
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
@@ -20,13 +21,10 @@ struct Struct_1408c7f50_unk158_2 {
 static_assert(sizeof(Struct_1408c7f50_unk158_2) == 0x28, "Struct_1408c7f50_unk158_2 layout");
 }
 namespace {
-struct Struct_1408c7f50_procObj;
-}
-namespace {
 // Struct_1408c7f50_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7f50_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_1408c7f50_procObj* unk20;  // 20
+    CombatThreadContext* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408c7f50_unk158) == 0x28, "Struct_1408c7f50_unk158 layout");
 }
@@ -47,19 +45,6 @@ struct Struct_1408c7f50_threadCtx {
     Struct_1408c7f50_unk158* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7f50_threadCtx) == 0x160, "Struct_1408c7f50_threadCtx layout");
-}
-namespace {
-// Struct_1408c7f50_procObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408c7f50_procObj {
-    void* searchLocation;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x20];
-    unsigned int actorHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* actor;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408c7f50_procObj) == 0xD8, "Struct_1408c7f50_procObj layout");
 }
 namespace {
 // Struct_1408c7f50_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -135,7 +120,7 @@ void CombatBehaviorSearchCenter::Enter() {
     volatile long** out /* src: GUESS (medium) */ = (volatile long**)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block
     Struct_1408c7f50_threadCtx* threadCtx = (Struct_1408c7f50_threadCtx*)tls->currentThread;  // src: GUESS (medium) per-thread context
-    Struct_1408c7f50_procObj* procObj = (threadCtx->controller)->unk20;  // src: GUESS (low) owner object
+    CombatThreadContext* procObj = (threadCtx->controller)->unk20;  // src: GUESS (low) owner object
 
     Actor* actor;  // src: GUESS (medium) actor being resolved
     unsigned int handle;  // src: GUESS (medium) handle of actor

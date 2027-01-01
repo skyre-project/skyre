@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/UI_page.h"
 
+struct UI_element;
 struct UI_homePage;
 
 struct Opaque_1415fd270_hit__p;  // classhdr: method type
@@ -72,10 +73,10 @@ struct UI_homePage : public UI_page {
     void* emptyListsBegin;                    // 98  // src: GUESS (confidence: medium) (start of the vector with the indices of empty lists)
     uint64_t emptyListsEnd;                   // A0  std::uint64_t  // src: GUESS (confidence: medium) (end of the vector with the indices of empty lists)
     uint64_t emptyListsCapacityEnd;           // A8  std::uint64_t  // src: GUESS (confidence: medium) (third pointer of the vector of empty list indices)
-    void* scrollDownButton;                   // B0  // src: GUESS (confidence: medium) (button hidden when the last list is selected)
+    UI_element* scrollDownButton;             // B0  // src: GUESS (confidence: medium) (button hidden when the last list is selected)  // type src: EXE (the code stores or reads this class here)
     uint8_t isDownButtonHovered;              // B8  std::uint8_t  // src: GUESS (confidence: medium) (set when the point hits the button, shifts it a little)
     unsigned char _pad_B9[0x7];
-    void* scrollUpButton;                     // C0  // src: GUESS (confidence: medium) (button at the top edge, shown after moving down)
+    UI_element* scrollUpButton;               // C0  // src: GUESS (confidence: medium) (button at the top edge, shown after moving down)  // type src: EXE (the code stores or reads this class here)
     uint8_t isUpButtonHovered;                // C8  std::uint8_t  // src: GUESS (confidence: medium) (set when the point hits the upper button, shifts it)
     unsigned char _pad_C9[0x7];
     void* leftEdgeImage;                      // D0  // src: GUESS (confidence: medium) (image placed at the left edge of the page)

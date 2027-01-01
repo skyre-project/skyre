@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkRagdollPenetrationUtil.cpp.
 #include "mem_context.h"
 #include "types/ahkpWorld.h"
+#include "types/hkpLinkedCollidable.h"
+#include "types/hkpWorldObject.h"
 #include "types/hkpMotion.h"
 #include "types/bhkRigidBody.h"
 #include "types/hkLifoAllocator.h"
@@ -150,15 +152,6 @@ static_assert(sizeof(Struct_14105e870_FreePoseArr_DAT_1420bce08) == 0x28, "Struc
 }
 
 namespace {
-// Struct_14105f590_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14105f590_inner {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14105f590_inner) == 0x28, "Struct_14105f590_inner layout");
-}
-
-namespace {
 // Struct_14105f590_targets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105f590_targets {
     short unk00;  // 00
@@ -253,17 +246,6 @@ static_assert(sizeof(Struct_14105f590_unk150) == 0xA8, "Struct_14105f590_unk150 
 }
 
 namespace {
-// Struct_14105e8f0_sh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14105e8f0_sh {
-    unsigned char _pad_0[0x20];
-    long long shape;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x1C];
-    unsigned char broadPhaseHandle[0x4];  // 44  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14105e8f0_sh) == 0x48, "Struct_14105e8f0_sh layout");
-}
-
-namespace {
 // Struct_14105f590_curE: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105f590_curE {
     unsigned char _pad_0[0x18];
@@ -271,15 +253,6 @@ struct Struct_14105f590_curE {
     unsigned char penetrations[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105f590_curE) == 0x28, "Struct_14105f590_curE layout");
-}
-
-namespace {
-// Struct_14105f590_inner20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14105f590_inner20 {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105f590_inner20) == 0x30, "Struct_14105f590_inner20 layout");
 }
 
 namespace {
@@ -918,14 +891,14 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                         if (sA.count > 0) {
                             unsigned long long k = 0;  // src: GUESS (low)
                             do {
-                                Struct_14105e8f0_sh* sh = (Struct_14105e8f0_sh*)((long long*)sA.ptr)[k];  // src: GUESS (low) -- shape
-                                if (sh->shape != 0) {
+                                hkpWorldObject* sh = (hkpWorldObject*)((long long*)sA.ptr)[k];  // src: GUESS (low) -- shape
+                                if (sh->collidable.shape != 0) {
                                     Struct_14105e8f0_rb* rb = 0;  // src: GUESS (low)
                                     if (*(long long*)((Struct_14105e8f0_lVar7*)newSystem->instanceRef)->unk10 != 0)
                                         rb = (Struct_14105e8f0_rb*)((Struct_14105e8f0_unk10_c*)(*(long long*)((Struct_14105e8f0_lVar7*)newSystem->instanceRef)->unk10))->unk10;
                                     if (rb != 0 && rb->ownerWorld != 0) bhkWorld_LockForRead(rb->ownerWorld);  // retail 0x14105ef89
                                     float obb[8];  // src: GUESS (low) -- shape bounds
-                                    ((hkpBroadPhase*)shapeIt->broadPhase)->getAabb(&sh->broadPhaseHandle, obb);
+                                    ((hkpBroadPhase*)shapeIt->broadPhase)->getAabb((unsigned char(*)[4])&sh->collidable.broadPhaseHandle, obb);
                                     mx = _mm_max_ps(mx, _mm_loadu_ps(obb + 4));
                                     mn = _mm_min_ps(mn, _mm_loadu_ps(obb));
                                     if (rb != 0) {
@@ -1258,12 +1231,12 @@ void bhkRagdollPenetrationUtil::Update() {
                     continue;
 
                 int* boneFlags = (int*)flagArrPtr->items;
-                Struct_14105f590_inner* inner = (Struct_14105f590_inner*)*(char**)&wrapper->referencedObject;
-                Struct_14105f590_inner20* inner20 = (Struct_14105f590_inner20*)(inner ? (char*)&inner->collidable : nullptr);
+                hkpWorldObject* inner = (hkpWorldObject*)*(char**)&wrapper->referencedObject;
+                hkpLinkedCollidable* inner20 = (hkpLinkedCollidable*)(inner ? (char*)&inner->collidable : nullptr);
                 uint32_t curBits = 0;
                 if (boneFlags[bIdx] != 0) {
                     if (inner && inner20)
-                        curBits = inner20->collisionFilterInfo;
+                        curBits = inner20->broadPhaseHandle.collisionFilterInfo;
                     if ((curBits & 0x4000) == 0) {
                         curBits |= 0x4000;
                         HavokCollidableRecord* p = bhkWorldObject_GetCollidable(wrapper);
@@ -1281,7 +1254,7 @@ void bhkRagdollPenetrationUtil::Update() {
                     int numTargets = curE2->numTargets;
                     for (int t = 0; t < numTargets; ++t) {
                         Struct_14105f590_targets* targets = (Struct_14105f590_targets*)&((Struct_14105f590_x20_el*)(((Struct_bhkRagdollPenetrationUtil_p2_system*)((char**)this->activeSystems.data)[i])->unk20))[t];
-                        if (bIdx == (int16_t)targets->unk00) {
+                        if (bIdx == targets->unk00) {
                             pos = _mm_loadu_ps(&targets->unk10);
                             curE2 = (Struct_14105f590_curE2*)((char**)this->activeSystems.data)[i];
                             dir = _mm_loadu_ps((const float*)&ARRAY_ELEMENT(Struct_14105f590_unk20_el, curE2->penetrations, t)->direction[0]);
@@ -1339,7 +1312,7 @@ void bhkRagdollPenetrationUtil::Update() {
                     }
                 } else {
                     if (inner && inner20)
-                        curBits = inner20->collisionFilterInfo;
+                        curBits = inner20->broadPhaseHandle.collisionFilterInfo;
                     if ((curBits & 0x4000) != 0) {
                         curBits &= ~0x4000u;
                         HavokCollidableRecord* p = bhkWorldObject_GetCollidable(wrapper);

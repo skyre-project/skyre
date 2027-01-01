@@ -6,17 +6,10 @@
 // 1000 steps.  The final state is written to a4 (nav, tri, edge, pos) with the end position clamped by sub_1411e3a50.
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411c1820_triArray_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411c1820_triArray_h {
-    unsigned char _pad_0[0x6];
-    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_cent_unk28_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -209,7 +202,7 @@ extern "C" long long sub_1411c1820(Struct_1411c1820_walk* walk /* src: GUESS (me
                 long long triArray = (long long)((BSNavmesh*)S.nav)->triangles.data;  // src: GUESS (medium)
                 int mask = ((Struct_BSNavmesh_triangles_data_el_2*)triArray)[(unsigned long long)S.tri].unk0C;
                 if ((mask >> edge) & 1) {
-                    unsigned neighbourIdx = ((unsigned short*)((Struct_1411c1820_triArray_h*)triArray)->edgeLinks)[((int)edge + 8LL * S.tri)];  // src: GUESS (medium)
+                    unsigned neighbourIdx = ((unsigned short*)((clib::BSNavmeshTriangle*)triArray)->triangles)[((int)edge + 8LL * S.tri)];  // src: GUESS (medium)
                     if (neighbourIdx < ((Struct_1411c1820_nav*)S.nav)->extraEdgeInfoCount)
                         edgeRec = ((Struct_1411c1820_nav*)S.nav)->extraEdgeInfo + 0xCLL * (unsigned short)neighbourIdx;
                 }

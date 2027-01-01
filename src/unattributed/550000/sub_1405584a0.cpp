@@ -8,15 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1405584a0_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405584a0_guard {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_1405584a0_guard) == 0x10, "Struct_1405584a0_guard layout");
-}
-
-namespace {
 // Struct_1405584a0_DAT_143204868: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405584a0_DAT_143204868 {
     unsigned char _pad_0[0x10];
@@ -49,7 +40,7 @@ extern "C" float DAT_1420aa220;
 
 extern "C" unsigned long long sub_1405584a0(float intensity /* src: GUESS (low) */, float* origin /* src: GUESS (medium) */, float duration /* src: GUESS (low) */) throw(...) {
     unsigned long long retval = (unsigned long long)g_ShakeData_ctor_ptr;  // src: GUESS (low) return value, holds last target pointer
-    Struct_1405584a0_guard* guard = (Struct_1405584a0_guard*)((Struct_1405584a0_DAT_143204868*)g_ShakeData_ctor_ptr)->heldRef;  // src: GUESS (medium) refcounted holder, released at end
+    NiRefObject* guard = (NiRefObject*)((Struct_1405584a0_DAT_143204868*)g_ShakeData_ctor_ptr)->heldRef;  // src: GUESS (medium) refcounted holder, released at end
     {
         if (guard) {
             _InterlockedIncrement((volatile long*)&guard->_refCount);

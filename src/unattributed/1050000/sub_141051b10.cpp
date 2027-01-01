@@ -31,7 +31,7 @@ extern "C" __int64 sub_141051b10(hkpCdBody* self /* src: GUESS (medium) */) {
         int formType = holder->type;  // src: GUESS (medium)
         // The mask makes this test true only when formType is not 8 or 10.
         if (((unsigned)(formType - 8) & 0xFFFFFFFDu) != 0) {
-            if (holder && formType == 9) return holder->userData;
+            if (holder && formType == 9) return (long long)holder->userData;
         } else {
             // Types 8 and 10 take the virtual-call path; others read a field directly.
             __int64 result = (__int64)holder->getContainer();  // src: GUESS (medium)

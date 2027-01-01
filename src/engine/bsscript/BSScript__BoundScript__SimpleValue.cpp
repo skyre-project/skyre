@@ -108,13 +108,6 @@ extern "C" void MemoryManager_Free_0bac0(void* p);
 namespace {
 // Struct_141497660_variant: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::BoundScript::SimpleValue at the same offsets
-struct Struct_141497660_variant {
-    unsigned short type;  // 00
-    unsigned char _pad_2[0x6];
-    int data;  // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141497660_variant) == 0x10, "Struct_141497660_variant layout");
 }
 namespace {
 // Struct_141497700_srcData_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -130,16 +123,6 @@ struct Struct_141497700_dstElemObj {
     unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141497700_dstElemObj) == 0x10, "Struct_141497700_dstElemObj layout");
-}
-namespace {
-// Struct_141497700_srcArray: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141497700_srcArray {
-    unsigned char _pad_0[0x8];
-    unsigned int count;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    long long elements;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141497700_srcArray) == 0x18, "Struct_141497700_srcArray layout");
 }
 // Opaque_141497700_srcElemPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141497700_srcElemPtr;
@@ -541,10 +524,10 @@ void BSScript__BoundScript__SimpleValue::DestructValue(VariantBufferDescriptor* 
 // sub_141497660: variant of type 3 -> out = dword at +8, else 0.
 void BSScript__BoundScript__SimpleValue::AsInt(int* out /* src: GUESS (medium) */) {
     SKD_FN(141497660);
-    Struct_141497660_variant* variant /* src: GUESS (medium) */ = (Struct_141497660_variant*)this;
+    BSScript__BoundScript__SimpleValue* variant /* src: GUESS (medium) */ = this;
     // Tag word at +0; only type 3 carries the int payload at +8.
     if (variant->type == 3)
-        *out = variant->data;
+        *out = (*(int*)&variant->data);
     else
         *out = 0;
 }
@@ -555,7 +538,7 @@ void BSScript__BoundScript__SimpleValue::AsInt(int* out /* src: GUESS (medium) *
 // contents, resizes to the source count, then writes each element as a tagged variant (1=int64/ref, 2=object, 3=int, 4=float, 5=bool).
 char BSScript__BoundScript__SimpleValue::AsArray(ScriptVariableRange* dstArray /* src: GUESS (medium) */) {
     SKD_FN(141497700);
-    Struct_141497700_srcArray* srcArray /* src: GUESS (medium) */ = (Struct_141497700_srcArray*)this;
+    BSScript__BoundScript__SimpleValue* srcArray /* src: GUESS (medium) */ = this;
     char* dstElem = (char*)dstArray->data;  // src: GUESS (medium)
     unsigned elemIndex = 0;  // src: GUESS (medium)
     if (dstElem) {
@@ -574,7 +557,7 @@ char BSScript__BoundScript__SimpleValue::AsArray(ScriptVariableRange* dstArray /
     unsigned result = *(unsigned short*)srcArray - 0xB;  // src: GUESS (medium)
     if (result > 4)
         return result;
-    unsigned srcCount = srcArray->count;  // src: GUESS (medium)
+    unsigned srcCount = (*(unsigned int*)&srcArray->data);  // src: GUESS (medium)
     if (!srcCount) {
         char* dstElemCursor = (char*)dstArray->data;  // src: GUESS (medium)
         if (dstElemCursor) {

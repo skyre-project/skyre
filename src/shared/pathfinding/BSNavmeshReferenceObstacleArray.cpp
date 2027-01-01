@@ -5,14 +5,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1404d2980_member: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d2980_member {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404d2980_member) == 0x18, "Struct_1404d2980_member layout");
-}
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char DAT_1417fffb8[];
@@ -30,9 +22,9 @@ BSNavmeshReferenceObstacleArray* BSNavmeshReferenceObstacleArray::Construct() {
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *(void**)this = BSNavmeshReferenceObstacleArray_vftable;
-    Struct_1404d2980_member* member = (Struct_1404d2980_member*)&this->obstacles;  // src: GUESS (medium) embedded member at +0x18
+    clib::BSTArray<void>* member = &this->obstacles;  // src: GUESS (medium) embedded member at +0x18
     BSTArrayHeapAllocator_ctor(member);
-    BSTArrayBase_ctor(&member->unk10);
+    BSTArrayBase_ctor(&member->size);
     this->sourceFormID = 0;
     return this;
 }

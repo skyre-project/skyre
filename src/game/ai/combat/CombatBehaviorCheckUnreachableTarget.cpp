@@ -1,6 +1,7 @@
 // CombatBehaviorCheckUnreachableTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorCheckUnreachableTarget.h
 #include "types/CombatBehaviorCheckUnreachableTarget.h"
+#include "types/CombatBlackboard.h"
 #include "types/CombatSearchLocation.h"
 #include "polymorphic_object.h"
 #include "types/CombatController.h"
@@ -35,21 +36,6 @@ struct Struct_1408bbb40_arr_el {
 }
 
 namespace {
-// Struct_1408bbb40_x20: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408bbb40_x20 {
-    unsigned char _pad_0[0x18];
-    char* blackboard;  // 18  src: GUESS (low) (field of CombatController)
-};
-}
-namespace {
-// Struct_1408bbb40_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bbb40_unk20 {
-    unsigned char _pad_0[0x18];
-    char* blackboard;  // 18  src: GUESS (low) (field of CombatController)
-};
-static_assert(sizeof(Struct_1408bbb40_unk20) == 0x20, "Struct_1408bbb40_unk20 layout");
-}
-namespace {
 // Struct_1408bbb40_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bbb40_unk158 {
     unsigned char _pad_0[0x20];
@@ -83,19 +69,6 @@ struct Struct_1408bbb40_subObj {
 static_assert(sizeof(Struct_1408bbb40_subObj) == 0xC0, "Struct_1408bbb40_subObj layout");
 }
 namespace {
-// Struct_1408bbb40_tbl2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bbb40_tbl2 {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* entries;                        // 28  src: GUESS (medium)
-    void* storage;                        // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408bbb40_tbl2) == 0x38, "Struct_1408bbb40_tbl2 layout");
-}
-namespace {
 // Struct_1408bbb40_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bbb40_tls {
     unsigned char _pad_0[0x6A0];
@@ -112,20 +85,6 @@ struct Struct_1408bbb40_entry {
     void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bbb40_entry) == 0x18, "Struct_1408bbb40_entry layout");
-}
-namespace {
-// Struct_1408bbb40_sub20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408bbb40_sub20 {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;                 // 28  src: GUESS (low) (field of CombatController)
-    unsigned int targetHandle;                 // 2C  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
-    void* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
-};
-static_assert(sizeof(Struct_1408bbb40_sub20) == 0xE0, "Struct_1408bbb40_sub20 layout");
 }
 extern "C" unsigned int _tls_index;
 extern "C" float DAT_1420a1660;
@@ -202,22 +161,22 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
     Struct_1408bbb40_tls* tls = (Struct_1408bbb40_tls*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408bbb40_tls* tlsSave = tls;
     Struct_1408bbb40_c* ctx = (Struct_1408bbb40_c*)tls->currentThread;
-    Struct_1408bbb40_tbl2* table = (Struct_1408bbb40_tbl2*)((Struct_1408bbb40_unk20*)ctx->behaviorContext->unk20)->blackboard;
+    CombatBlackboard* table = ((CombatController*)ctx->behaviorContext->unk20)->blackboard;
 
     unsigned int hash = 0;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)TargetUnreachableDistanceKey);
 
     float val = 0.0f;
-    char* entries = (char*)table->entries;
+    char* entries = (char*)table->mapEntries;
     if (entries) {
-        unsigned int mask = table->capacity - 1;
+        unsigned int mask = table->mapCapacity - 1;
         Struct_1408bbb40_entry* entry = &((Struct_1408bbb40_entry*)entries)[(hash & mask)];
         if (entry->next != nullptr) {
-            char* sentinel = (char*)table->sentinel;
+            char* sentinel = (char*)table->mapSentinel;
             do {
                 if ((char*)entry->key == TargetUnreachableDistanceKey) {
                     unsigned int off = entry->off;
-                    val = *(float*)((char*)table->storage + off);
+                    val = *(float*)((char*)table->stackBuffer + off);
                     goto found_val;
                 }
                 entry = (Struct_1408bbb40_entry*)entry->next;
@@ -248,7 +207,7 @@ found_val:
 
         if (state == 4) {
             if (CombatPathManager_GetPath_dcdd0(CombatPathManager_pInstance, (unsigned long long)cur2, &obj28, &obj20)) {
-                Struct_1408bbb40_sub20* sub20 = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->currentThread)->behaviorContext))->combatController;
+                CombatController* sub20 = (CombatController*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->currentThread)->behaviorContext))->combatController;
                 char* pathActor;
                 unsigned int pathActorId;
                 if (sub20->cacheCount != 0) {
@@ -285,7 +244,7 @@ found_val:
                         float dx = obj28->x - pt[0];
                         float distSq = dx * dx + dy * dy;
 
-                        Struct_1408bbb40_sub20* sub20_b = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->currentThread)->behaviorContext))->combatController;
+                        CombatController* sub20_b = (CombatController*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->currentThread)->behaviorContext))->combatController;
                         char* otherActor;
                         unsigned int otherActorId;
                         if (sub20_b->cacheCount != 0) {
@@ -315,7 +274,7 @@ found_val:
                         float sum = otherRadius + pathRadius;
                         float threshSq = sum * sum;
 
-                        Struct_1408bbb40_tbl2* tbl2 = (Struct_1408bbb40_tbl2*)((Struct_1408bbb40_x20*)(((Struct_1408bbb40_unk158_c*)(((Struct_1408bbb40_unk6A0*)tls->currentThread)->behaviorContext))->combatController))->blackboard;
+                        CombatBlackboard* tbl2 = ((CombatController*)(((Struct_1408bbb40_unk158_c*)(((Struct_1408bbb40_unk6A0*)tls->currentThread)->behaviorContext))->combatController))->blackboard;
                         if (distSq > threshSq) {
                             float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
                             BSTHashMap_InsertOrUpdate_64360((char*)tbl2, (unsigned long long)TargetUnreachableDistanceKey, (unsigned int*)&d);
@@ -362,7 +321,7 @@ found_val:
     } else {
         if ((AITimer_fTimer - this->waitTimer.startTime) > this->waitTimer.targetTime) {
             Struct_1408bbb40_c* tlsCurrent = (Struct_1408bbb40_c*)tls->currentThread;
-            Struct_1408bbb40_sub20* sub20_c = (Struct_1408bbb40_sub20*)(tlsCurrent->behaviorContext)->unk20;
+            CombatController* sub20_c = (CombatController*)(tlsCurrent->behaviorContext)->unk20;
             char* waitActor;
             unsigned int waitActorId;
             if (sub20_c->cacheCount != 0) {
@@ -388,7 +347,7 @@ found_val:
                 waitActorRef.p1 = waitActor;
             }
 
-            Struct_1408bbb40_sub20* sub20_d = (Struct_1408bbb40_sub20*)(tlsCurrent->behaviorContext)->unk20;
+            CombatController* sub20_d = (CombatController*)(tlsCurrent->behaviorContext)->unk20;
             char* moveTarget;
             unsigned int moveTargetId;
             if (sub20_d->cacheCount != 0) {

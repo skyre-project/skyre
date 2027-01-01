@@ -1,29 +1,10 @@
 // name: ScatterTable_FindRefByBaseFormType  // src: GUESS (confidence: low) (walks 16-byte scatter slots, refcounts matches, stores first ref whose base form type matches)
 // sub_1402dbd40: scatter-table visitor finding a matching reference by form type
 #include "types/NiRefObject.h"
+#include "types/TESBoundObject.h"
+#include "types/TESObjectREFR.h"
 #include <stdint.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1402dbd40_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402dbd40_baseForm {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402dbd40_baseForm) == 0x1B, "Struct_1402dbd40_baseForm layout");
-}
-
-namespace {
-// Struct_1402dbd40_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402dbd40_refObj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x14];
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* baseForm;                        // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402dbd40_refObj) == 0x48, "Struct_1402dbd40_refObj layout");
-}
 
 namespace {
 struct Struct_1402dbd40_oldRef;
@@ -108,16 +89,16 @@ extern "C" int sub_1402dbd40(Table* table /* src: GUESS (medium) */, Visitor** v
             RefPtr* volatile holdRef = &ref;  // src: GUESS (low) (keeps ref alive across the visit)
             (void)holdRef;
             Visitor* visitor = *visitorSlot;  // src: GUESS (medium) (visitor state read from slot)
-            Struct_1402dbd40_refObj* refObj = (Struct_1402dbd40_refObj*)ref.p;  // src: GUESS (medium) (object held by the ref)
+            TESObjectREFR* refObj = (TESObjectREFR*)ref.p;  // src: GUESS (medium) (object held by the ref)
             if (refObj) {
-                Struct_1402dbd40_baseForm* baseForm = (Struct_1402dbd40_baseForm*)refObj->baseForm;  // src: GUESS (medium) (base form of the object)
+                TESBoundObject* baseForm = refObj->data.objectReference;  // src: GUESS (medium) (base form of the object)
                 if (baseForm) {
                     if (!*visitor->checkFlag || ((refObj->formFlags >> 5) & 1) == 0) {
                         if (baseForm->formType == *visitor->formType) {
                             Struct_1402dbd40_outPtr* outPtr = (Struct_1402dbd40_outPtr*)visitor->outPtr;  // src: GUESS (medium) (destination slot)
                             char* oldRef = (char*)outPtr->ref;  // src: GUESS (medium) (previously stored ref)
                             if (oldRef != (char*)refObj) {
-                                _InterlockedIncrement((volatile long*)&refObj->refCount);
+                                _InterlockedIncrement((volatile long*)&refObj->_refCount);
                                 *(char**)&outPtr->ref = (char*)refObj;
                                 if (oldRef) {
                                     ReleaseRef(oldRef);

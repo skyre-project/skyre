@@ -237,14 +237,6 @@ static_assert(sizeof(Struct_140cf03e0_block) == 0x18, "Struct_140cf03e0_block la
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void sub_140cf2550(void*);
-namespace {
-// Struct_140cf0a60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cf0a60_self {
-    unsigned char _pad_0[0xF0];
-    unsigned char linkedMappings[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cf0a60_self) == 0xF8, "Struct_140cf0a60_self layout");
-}
 extern "C" void* std_string_assign_0d1b0(void* self, const char* src, unsigned long long n);  // 14010d1b0
 extern "C" __declspec(noreturn) void std_String_base_Xran();
 extern "C" int sscanf_d6b20(const char* s, const char* fmt, ...) noexcept;  // 1402d6b20
@@ -799,7 +791,7 @@ void* ControlMap::ClearControlMap() {
 // std::string (MSVC SSO layout) temporaries are modelled inline; assign/_Xran/delete are retail calls.
 void ControlMap::AddToLinkedMappings(void* order__p, void* keyStr__p, int recA /* src: GUESS (low) */, int recB /* src: GUESS (low) */, const char* text /* src: GUESS (high) */) {
     SKD_FN(140cf0a60);
-    Struct_140cf0a60_self* self = (Struct_140cf0a60_self*)this;
+    ControlMap* self = this;
     U32Array* order /* src: GUESS (high) */ = (U32Array*)order__p;
     const FixedStr* keyStr /* src: GUESS (high) */ = (const FixedStr*)keyStr__p;
     Str rest(text);  // src: GUESS (high) remaining input
@@ -835,7 +827,7 @@ void ControlMap::AddToLinkedMappings(void* order__p, void* keyStr__p, int recA /
             sscanf_d6b20(name.data(), str_D_2, &rec.num);
             rec.value = FixedStr(value.data());
 
-            RecArray* recs = (RecArray*)&self->linkedMappings;  // src: GUESS (high) record array at +0xF0
+            RecArray* recs = (RecArray*)&self->linkedMappings.capacity;  // src: GUESS (high) record array at +0xF0
             {
                 AllocFunctor f(recs);  // src: GUESS (medium) allocator functor for the array
                 unsigned i = ((unsigned (*)(void* sizeField, void* allocFunctor, unsigned cap, unsigned elemSize))BSTArrayBase_AddUninitialized)(&recs->size, &f, recs->cap, 0x20u);  // src: GUESS (medium) new slot index
@@ -884,7 +876,7 @@ char ControlMap::GetMappingFromEventName(u64* key /* src: GUESS (medium) */, int
 // Copies up to a4 bytes of 0x18-byte entry records into a3 (5 bytes per flagged entry), then writes a 3-byte header; returns the final write cursor.
 unsigned short ControlMap::GetMappings(int index /* src: GUESS (medium) */, unsigned char* out /* src: GUESS (medium) */, unsigned int capacity /* src: GUESS (medium) */) {
     SKD_FN(140cf1200);
-    ControlMap* self /* src: GUESS (low) */ = (ControlMap*)this;
+    ControlMap* self /* src: GUESS (low) */ = this;
     unsigned short cursor = 3;  // starts after the 3-byte header (src: GUESS (low))
     *out = 2;
     Struct_140cf1200_entry* entry = &(*(Struct_140cf1200_entry**)&self->controlMap)[index];  // src: GUESS (medium)

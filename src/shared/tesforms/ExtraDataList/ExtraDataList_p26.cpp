@@ -18,16 +18,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1401672e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401672e0_base {
-    void* unk00;                        // 00
-    int _refCount;                          // 08  src: GUESS (low) (field of NiRefObject)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1401672e0_base) == 0x10, "Struct_1401672e0_base layout");
-}
-
-namespace {
 // Struct_1401672e0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401672e0_holder {
     unsigned char _pad_0[0x10];
@@ -118,11 +108,11 @@ void ExtraDataList::SetAshPileRef(unsigned int* valueIn /* src: GUESS (low) */) 
 
     // Drop the reference taken from valueIn; destroy the object when the count hits zero.
     if (ref != 0) {
-        Struct_1401672e0_base* base = (Struct_1401672e0_base*)(ref + 0x20);  // src: GUESS (medium)
+        NiRefObject* base = (NiRefObject*)(ref + 0x20);  // src: GUESS (medium)
         long old = _InterlockedExchangeAdd((long*)&base->_refCount, -1);  // src: GUESS (medium)
         if (((old - 1) & 0x3ff) == 0) {
-            void** vt = (void**)base->unk00;  // src: GUESS (medium)
-            ((NiRefObject*)base)->DeleteThis();
+            void** vt = (void**)(*(void **)base);  // src: GUESS (medium)
+            base->DeleteThis();
         }
     }
 }

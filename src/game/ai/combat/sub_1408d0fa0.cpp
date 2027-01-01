@@ -1,6 +1,7 @@
 // name: Actor::GetCombatSpeedScale  // src: GUESS (confidence: low) (returns 1.0f default or sub_1408b4c00actor; resolves handle via BSPointerHandle::get and tests flag )
 // sub_1408d0fa0: returns 1.0f or sub_1408b4c00(a1) depending on flags at +0xC8 of TLS context object
 #include "types/CombatController.h"
+#include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -21,15 +22,6 @@ struct Struct_1408d0fa0_currentThread {
     char* threadContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d0fa0_currentThread) == 0x160, "Struct_1408d0fa0_currentThread layout");
-}
-
-namespace {
-// Struct_1408d0fa0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d0fa0_target {
-    unsigned char _pad_0[0xC8];
-    unsigned int actorState;  // C8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408d0fa0_target) == 0xCC, "Struct_1408d0fa0_target layout");
 }
 
 namespace {
@@ -71,11 +63,11 @@ struct RefGuard {
 
 extern "C" float sub_1408d0fa0(Struct_1408d0fa0_actor* actor /* src: GUESS (low) */) {
     CombatController* ctx = (CombatController*)((Struct_1408d0fa0_unk158*)(((Struct_1408d0fa0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) TLS context object
-    Struct_1408d0fa0_target* target;  // src: GUESS (medium) object whose flags are tested
+    Actor* target;  // src: GUESS (medium) object whose flags are tested
     unsigned int formHandle;  // src: GUESS (medium) handle taken from ctx
     // Use the direct pointer when set, otherwise fall back to the handle
     if (ctx->cacheCount != 0) {
-        target = (Struct_1408d0fa0_target*)ctx->cachedAttacker;
+        target = ctx->cachedAttacker;
         formHandle = 0;
     } else {
         formHandle = ctx->attackerHandle;
@@ -90,13 +82,13 @@ extern "C" float sub_1408d0fa0(Struct_1408d0fa0_actor* actor /* src: GUESS (low)
     refGuard.ref = nullptr;
     if (formHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handlePair.handle, &refGuard.ref);
-        target = (Struct_1408d0fa0_target*)refGuard.ref;
+        target = (Actor*)refGuard.ref;
         refGuard.ptr = refGuard.ref;
     } else {
         refGuard.ptr = (char*)target;
     }
 
-    unsigned int flags = target->actorState & 0x1C0000u;  // src: GUESS (medium) flag bits tested at +0xC8
+    unsigned int flags = target->actorState1.lifeState & 0x1C0000u;  // src: GUESS (medium) flag bits tested at +0xC8
     float result;  // src: GUESS (medium) return value
     if (flags != 0 && flags != 0x140000u) {
         result = kFloat_1_copy10;

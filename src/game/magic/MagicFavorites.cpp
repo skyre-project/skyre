@@ -18,17 +18,6 @@
 // Opaque_140951050_midForm: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140951050_midForm;
 
-namespace {
-// Struct_140951050_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140951050_arr {
-    void* forms;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140951050_arr) == 0x18, "Struct_140951050_arr layout");
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
@@ -146,18 +135,6 @@ struct Struct_1408b5770_item0 {
 };
 static_assert(sizeof(Struct_1408b5770_item0) == 0x40, "Struct_1408b5770_item0 layout");
 }
-namespace {
-// Struct_1408b5770_magicCaster: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408b5770_magicCaster {
-    unsigned char _pad_0[0x28];
-    unsigned long long currentSpell;           // 28  src: GUESS (low) (field of MagicCaster)
-    unsigned int state;                 // 30  src: GUESS (low) (field of MagicCaster)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_1408b5770_magicCaster) == 0x38, "Struct_1408b5770_magicCaster layout");
-}
-namespace {
-}
 extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float MagicItem_CalculateTotalGoldValue(MagicItem* self, Actor* p);  // 140151780
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -261,12 +238,12 @@ MagicFavorites* MagicFavorites::DeletingDtor(unsigned int flags /* src: GUESS (m
 // Retail 0x140951050 (241 B). Callers: the magic menu update (sub_140952080) and sub_140954710 with DAT_143223e50.
 void MagicFavorites::SortedFormSet_AddSpellOrScroll(char* form /* src: GUESS (medium) */) {
     SKD_FN(140951050);
-    Struct_140951050_arr* arr = (Struct_140951050_arr*)&this->spells;  // src: GUESS (medium) {T** data, u32 cap +8, u32 size +0x10}
+    clib::BSTArray<TESForm *>* arr = &this->spells;  // src: GUESS (medium) {T** data, u32 cap +8, u32 size +0x10}
     if (SortedFormSet_Contains(arr, &form)) return;
     unsigned char formType = ((SpellItem*)form)->formType;  // src: GUESS (medium) form type byte [retyped member SpellItem: GUESS (confidence: medium), read off the code]
     if (formType != 0x16 && formType != 0x77) return;
     int insertIdx = -1;  // src: GUESS (medium) binary search result
-    int count = arr->count;  // src: GUESS (high) array size
+    int count = arr->size;  // src: GUESS (high) array size
     int searchLo = 0;  // src: GUESS (low)
     if (count == 0) {
         insertIdx = 0;
@@ -276,7 +253,7 @@ void MagicFavorites::SortedFormSet_AddSpellOrScroll(char* form /* src: GUESS (me
             for (;;) {
                 if (insertIdx != -1) break;
                 int mid = searchLo + ((searchHi - searchLo) >> 1);  // src: GUESS (low)
-                Opaque_140951050_midForm* midForm = (Opaque_140951050_midForm*)(((char**)arr->forms))[(unsigned)mid];  // src: GUESS (medium)
+                Opaque_140951050_midForm* midForm = (Opaque_140951050_midForm*)(((char**)arr->data))[(unsigned)mid];  // src: GUESS (medium)
                 if ((unsigned long long)form > (unsigned long long)midForm)
                     searchLo = mid + 1;
                 else if ((unsigned long long)form >= (unsigned long long)midForm)
@@ -294,8 +271,8 @@ void MagicFavorites::SortedFormSet_AddSpellOrScroll(char* form /* src: GUESS (me
     Functor functor;  // src: GUESS (low) grow functor for the array
     functor.vtbl = vtbl_1417e16e8;
     functor.array = arr;
-    if (BSTArrayBase_InsertUninitialized(&arr->count, &functor, arr->forms, arr->capacity, insertIdx, 8))
-        (((char**)arr->forms))[(unsigned)insertIdx] = form;
+    if (BSTArrayBase_InsertUninitialized(&arr->size, &functor, arr->data, arr->capacity, insertIdx, 8))
+        (((char**)arr->data))[(unsigned)insertIdx] = form;
 }
 
 // sub_1409513d0  name: MagicFavorites::ValidateFavorites  // src: LE_MAP (?ValidateFavorites@MagicFavorites@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 8.8 above the next one)
@@ -385,7 +362,7 @@ void MagicFavorites::ValidateFavoriteEntry() {
                     HandlePair castTargetHandle = GetTargetHandle((Struct_1408b5770_GetTargetHandle_tlsObj*)tls_currentThread);
                     ActorRefGuard guard2(castTargetHandle);
                     Actor* actor2 = (Actor*)guard2.ptr;
-                    Struct_1408b5770_magicCaster* magicCaster = (Struct_1408b5770_magicCaster*)((char* (*)(char*, unsigned int))(*(const Actor_vtbl**)actor2)->GetMagicCaster)((char*)actor2, 1);
+                    MagicCaster* magicCaster = (MagicCaster*)((char* (*)(char*, unsigned int))(*(const Actor_vtbl**)actor2)->GetMagicCaster)((char*)actor2, 1);
                     if ((uintptr_t)magicCaster->currentSpell != 0) {
                         if (magicCaster->state != 6) {
                             stateOk = false;

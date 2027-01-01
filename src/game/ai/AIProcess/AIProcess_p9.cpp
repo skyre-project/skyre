@@ -2,6 +2,7 @@
 // Layout: types/AIProcess.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "types/TESPackage.h"
+#include "types/PlayerCharacter.h"
 #include "types/bhkCharacterState.h"
 #include "types/Actor.h"
 #include "types/AIProcess.h"
@@ -40,13 +41,6 @@ struct Struct_140721400_handleRef {
 };
 }
 
-namespace {
-// Struct_140723b60_g_pPlayer: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140723b60_g_pPlayer {
-    unsigned char _pad_0[0x8D8];
-    unsigned int grabbedObject;  // 8D8  src: GUESS (low) (field of PlayerCharacter)
-};
-}
 extern "C" void AIProcess_AddToProcedureIndexRunning(AIProcess*, Actor*, int);  // 1406e9b70
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 extern "C" NiNode* BSUtilities_GetObjectByName(void*, void*, bool);  // 140fddac0
@@ -398,7 +392,7 @@ void AIProcess::UpdateKnockState(Actor* actor /* src: GUESS (medium) */) {
     LABEL_26: {
         if (actor->IsDead(0) ||
             *(int*)&actor->boolBits < 0) goto sub_timer;
-        unsigned playerHandle = ((Struct_140723b60_g_pPlayer*)(*(char**)g_pPlayer))->grabbedObject;  // src: GUESS (confidence: medium)
+        unsigned playerHandle = ((PlayerCharacter*)(*(char**)g_pPlayer))->grabbedObject;  // src: GUESS (confidence: medium)
         if (*actor->GetHandle((unsigned*)handle) == playerHandle) goto sub_timer;
         if (!Actor_IsRagdollAtRest(actor) && ((MiddleHighProcessData*)this->middleHigh)->explosionKnockStateExplodeDownTime > 0.0f) goto sub_timer;
         if (TaskQueueInterface_ShouldUseTaskQueue())

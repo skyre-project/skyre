@@ -209,21 +209,11 @@ struct Struct_1411d7a50_vtbl {
 static_assert(sizeof(Struct_1411d7a50_vtbl) == 0x58, "Struct_1411d7a50_vtbl layout");
 }
 namespace {
-struct Struct_1411d7a50_obj;
-}
-namespace {
 // Struct_1411d7a50_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d7a50_holder {
-    Struct_1411d7a50_obj* cell;  // 00  src: GUESS (medium)
+    BSPathingCell* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d7a50_holder) == 0x8, "Struct_1411d7a50_holder layout");
-}
-namespace {
-// Struct_1411d7a50_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d7a50_obj {
-    void* _refCount;  // 00  src: GUESS (low) (field of BSPathingCell)
-};
-static_assert(sizeof(Struct_1411d7a50_obj) == 0x8, "Struct_1411d7a50_obj layout");
 }
 // Opaque_1411d7a50_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d7a50_other;
@@ -304,16 +294,6 @@ struct Opaque_1411d9b70_r2p;
 namespace {
 // Struct_1411d9b70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSPathingSolution at the same offsets
-struct Struct_1411d9b70_self {
-    unsigned char _pad_0[0x8];
-    int virtualNodeCapacity;  // 08
-    unsigned char _pad_C[0x4];
-    void* virtualNodes;  // 10
-    unsigned char _pad_18[0x68];
-    int virtualPathingNodesSize;  // 80
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_1411d9b70_self) == 0x88, "Struct_1411d9b70_self layout");
 }
 extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* self, void* point, void* param_3, long long param_4);  // 1411b6950
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
@@ -330,20 +310,6 @@ struct Ref {
             ((PolymorphicObject*)p)->DeletingDtor(1);
     }
 };
-}
-namespace {
-// Struct_1411d9f40_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411d9f40_dst {
-    unsigned char _pad_0[0x8];
-    unsigned char virtualNodeCapacity[0x80];          // 08  src: GUESS (low) (field of BSPathingSolution)
-    unsigned int firstLoadedVirtualNodeIndex;                 // 88  src: GUESS (medium)
-    unsigned int lastLoadedVirtualNodeIndex;                 // 8C  src: GUESS (medium)
-    unsigned char currentPathingNodes[0x18];          // 90  src: GUESS (low) (field of BSPathingSolution)
-    unsigned char incompletePath;                // A8  src: GUESS (medium)
-    unsigned char requestGoalUnused;                // A9  src: GUESS (low) (field of BSPathingSolution)
-    unsigned char _pad_AA[0x6];
-};
-static_assert(sizeof(Struct_1411d9f40_dst) == 0xB0, "Struct_1411d9f40_dst layout");
 }
 extern "C" void BSTSmallArray_PathFollowerRecord_Assign(void* dst, void* src);  // 1411da590
 extern "C" long long MovementAgentPathFollowerStandard_CopyRecArray(void* dst, void* src) throw(...);  // 1411da3c0
@@ -494,8 +460,8 @@ bool BSPathingSolution::IsValid() {
                 unsigned long long nextIdx = (unsigned)idx + 1;  // src: GUESS (medium)
                 if (*BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + nextIdx * 0x38) != 0) {
                     Struct_1411d7a50_holder* holder = (Struct_1411d7a50_holder*)BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + idx * 0x38);  // src: GUESS (low)
-                    Struct_1411d7a50_obj* obj = holder->cell;  // src: GUESS (low)
-                    Struct_1411d7a50_vtbl* vtbl = (Struct_1411d7a50_vtbl*)obj->_refCount;  // src: GUESS (medium)
+                    BSPathingCell* obj = holder->cell;  // src: GUESS (low)
+                    Struct_1411d7a50_vtbl* vtbl = (Struct_1411d7a50_vtbl*)(*(void **)obj);  // src: GUESS (medium)
                     Opaque_1411d7a50_other* other = (Opaque_1411d7a50_other*)BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + nextIdx * 0x38);  // src: GUESS (low)
                     if (((char (*)(void*, void*))((const BSPathingCell_vtbl*)vtbl)->IsInSameSpace)(obj, other) != 0) {  // class: GUESS (confidence: medium) (read, not recorded)
                         ok = true;
@@ -582,7 +548,7 @@ int BSPathingSolution::FindPointOnPath(float sampleParam /* src: GUESS (medium) 
 // Segments are only used when the vfunc +0x50 of their ref objects (record+0x20) accepts the other one.
 bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (medium) */, float budget /* src: GUESS (medium) */, unsigned char forward /* src: GUESS (medium) */, float* outParam /* src: GUESS (medium) */, void* outPoint__p) {
     SKD_FN(1411d9b70);
-    Struct_1411d9b70_self* self /* src: GUESS (medium) */ = (Struct_1411d9b70_self*)this;
+    BSPathingSolution* self /* src: GUESS (medium) */ = this;
     Opaque_1411d9b70_outPoint* outPoint /* src: GUESS (medium) */ = (Opaque_1411d9b70_outPoint*)outPoint__p;
     int count = self->virtualPathingNodesSize;  // src: GUESS (medium)
     unsigned int startIdx;  // index of the segment start (r14d) // src: GUESS (medium)
@@ -609,7 +575,7 @@ bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (mediu
     bool done = false;
     do {
         if (forward) {
-            if (endIdx >= self->virtualPathingNodesSize)
+            if (endIdx >= ((int)self->virtualPathingNodesSize))
                 return done;
         } else if (endIdx <= 0) {
             return done;
@@ -678,8 +644,8 @@ bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (mediu
 // Copies fields src->dst (0x88,0x8C,0xA8,0xA9) and delegates sub-copies, under TLS tag 0x4E scope.
 long long BSPathingSolution::CopyTo(void* dst__p) {
     SKD_FN(1411d9f40);
-    BSPathingSolution* src /* src: GUESS (medium) */ = (BSPathingSolution*)this;
-    Struct_1411d9f40_dst* dst /* src: GUESS (medium) */ = (Struct_1411d9f40_dst*)dst__p;
+    BSPathingSolution* src /* src: GUESS (medium) */ = this;
+    BSPathingSolution* dst /* src: GUESS (medium) */ = (BSPathingSolution*)dst__p;
     AutoMemContext tag(MC_NM_PATH);
     // fields at 0x88..0xA9 are not covered by the inferred header yet, so access by raw offset
     dst->firstLoadedVirtualNodeIndex = src->firstLoadedVirtualNodeIndex;

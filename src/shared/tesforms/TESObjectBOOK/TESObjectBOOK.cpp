@@ -3,6 +3,7 @@
 #include "default_objects.h"
 #include "mem_context.h"
 #include "types/Actor.h"
+#include "types/_nested.h"
 #include "types/BSTEventSource.h"
 #include "types/TESFullName.h"
 #include "types/MagicItem.h"
@@ -180,14 +181,6 @@ extern "C" char DAT_141b58020[];
 extern "C" long long TESValueForm_SaveGame(void* a, void* b);  // 1401f3660
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_14027fed0_flag: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14027fed0_flag {
-    unsigned char bookFlags;  // 00  src: GUESS (medium)
-    unsigned char _pad_1[0x7];
-};
-static_assert(sizeof(Struct_14027fed0_flag) == 0x8, "Struct_14027fed0_flag layout");
-}
 struct SpellItem;
 // Returns the pointer at +0x118 if bit 2 at +0x110 is set, otherwise null.
 // sub_14027f520  name: TESObjectBOOK::TESObjectBOOK  // src: LE_MAP (??0TESObjectBOOK@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -670,10 +663,10 @@ TESObjectBOOK* TESObjectBOOK::DeletingDtor(unsigned int freeFlags /* src: GUESS 
 // else if ((p->[0x110]&1) && v==-1) { p->[0x118]=-1; p->[0x110] &= ~1; }
 void TESObjectBOOK::SetActorValueToAdvance(int cachedValue /* src: GUESS (low) */) {
     SKD_FN(14027fed0);
-    Struct_14027fed0_flag* flag = ((Struct_14027fed0_flag*)&this->data_110);  // src: GUESS (medium) -- flag byte at 0x110
+    clib::OBJ_BOOK* flag = (&this->data_110);  // src: GUESS (medium) -- flag byte at 0x110
     if ((unsigned int)(cachedValue - 6) < 0x13u) {
         (*(int*)&this->data_110.teaches) = cachedValue;  // no typed member at 0x118
-        flag->bookFlags = flag->bookFlags | 1;
+        flag->flags = flag->flags | 1;
         int i = 0;  // src: GUESS (low) -- loop counter
         do {
             if (i == 2) {
@@ -683,9 +676,9 @@ void TESObjectBOOK::SetActorValueToAdvance(int cachedValue /* src: GUESS (low) *
         } while (i < 4);
         return;
     }
-    if ((flag->bookFlags & 1) != 0 && cachedValue == -1) {
+    if ((flag->flags & 1) != 0 && cachedValue == -1) {
         (*(int*)&this->data_110.teaches) = -1;
-        flag->bookFlags = flag->bookFlags & 0xfe;
+        flag->flags = flag->flags & 0xfe;
     }
 }
 

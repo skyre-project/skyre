@@ -125,7 +125,7 @@ long long BGSPackageDataPointerTemplate::Assign(BGSPackageDataTargetSelector* ob
             Opaque_14044f630_allocated* allocated = (Opaque_14044f630_allocated*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             if (allocated)
                 newRecord = (Struct_14044e470*)PackageTarget_ctor((char*)allocated);
-            self->target = newRecord;
+            self->target = (PackageTarget*)newRecord;
             return ((long long (*)(unsigned char*, unsigned char*))PackageTarget_Copy)((unsigned char*)newRecord, (unsigned char*)srcData);
         }
     }

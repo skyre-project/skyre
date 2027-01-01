@@ -4,15 +4,6 @@
 #include "types/NiObject.h"
 #include "types/BSFadeNode.h"
 
-namespace {
-// Struct_141533fc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141533fc0_node {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x28];
-    void* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141533fc0_node) == 0x38, "Struct_141533fc0_node layout");
-}
 extern "C" long long ApplyEffectShaderDataToNodeTree_34900(BSFadeNode* self, void* data);  // 141534900
 
 namespace {
@@ -24,11 +15,11 @@ struct Pack33fc0 {
 }
 
 extern "C" long long sub_141533fc0(BSFadeNode* self /* src: GUESS (medium) */, BSMaterialObject* value /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
-    Struct_141533fc0_node* node;  // src: GUESS (medium)
+    BSFadeNode* node;  // src: GUESS (medium)
     long long vcallResult;  // src: GUESS (medium)
     Pack33fc0 pack;  // src: GUESS (medium)
     // Walk the +0x30 link until the vcall at +0x28 reports success; node ends on the last one visited.
-    for (node = (Struct_141533fc0_node*)self; node; node = (Struct_141533fc0_node*)node->parent) {
+    for (node = self; node; node = (BSFadeNode*)node->parent) {
         if (((NiObject*)node)->AsFadeNode())
             break;
     }

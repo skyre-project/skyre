@@ -12,14 +12,6 @@ struct BSPathingStreamRead;
 struct BSPathingStreamWrite;
 struct PathingRequest;
 
-namespace {
-// Struct_1404f7ca0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404f7ca0_dst {
-    unsigned char _pad_0[0x130];
-    unsigned int minHideDistance;  // 130  src: GUESS (low) (field of PathingRequestHide)
-};
-static_assert(sizeof(Struct_1404f7ca0_dst) == 0x134, "Struct_1404f7ca0_dst layout");
-}
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" char DAT_1418dfca0[];
 struct Rec;
@@ -66,12 +58,12 @@ PathingRequestHide* PathingRequestHide::Construct_1404f7be0(void* src /* src: GU
 // sub_1404f7ca0: call cbb10(a1,a2); b6ae0(a2+0x100,a1+0x100); copy dword +0x130 from a1 to a2; return it.
 void PathingRequestHide::CopyTo(BSPathingRequest* dst__p /* src: GUESS (medium) */) {
     SKD_FN(1404f7ca0);
-    Struct_1404f7ca0_dst* dst = (Struct_1404f7ca0_dst*)dst__p;
+    PathingRequestHide* dst = (PathingRequestHide*)dst__p;
     // CopyTo first, then the 0x100 sub-object, then the dword at 0x130
     this->BSPathingRequest::CopyTo((BSPathingRequest*)dst);
     BSPathingLocation_assign((Rec*)((long long)dst + 0x100), (const Rec*)((long long)this + 0x100));
     unsigned int unk130Bits = *(unsigned int*)((long long)this + 0x130);  // this: GUESS (low)
-    dst->minHideDistance = unk130Bits;
+    (*(unsigned int*)&dst->minHideDistance) = unk130Bits;
     return;  // this: GUESS (low)
 }
 

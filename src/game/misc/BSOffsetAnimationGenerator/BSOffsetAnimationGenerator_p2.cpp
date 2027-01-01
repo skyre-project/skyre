@@ -117,7 +117,7 @@ __forceinline void MakeRoomForBones(BSOffsetAnimationGenerator* self, int trackC
         boneIndices[i] = kNoBone;
     self->boneIndexASize = trackCount;
 
-    Reserve(&self->boneOffsetAData, self->boneOffsetACapacityAndFlags, trackCount, kBoneOffsetSize);
+    Reserve((uint64_t*)&self->boneOffsetAData, self->boneOffsetACapacityAndFlags, trackCount, kBoneOffsetSize);
     self->boneOffsetASize = trackCount;
 }
 

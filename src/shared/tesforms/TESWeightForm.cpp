@@ -1,6 +1,7 @@
 // TESWeightForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWeightForm.h
 #include "types/TESWeightForm.h"
+#include "types/TESNPC.h"
 #include "types/BaseFormComponent.h"
 #include "global_names.h"  // global names
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -14,15 +15,6 @@
 #include <string.h>
 #include <math.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_1401f37b0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401f37b0_self {
-    unsigned char _pad_0[0x1FC];
-    float weight;  // 1FC  src: GUESS (low) (field of TESNPC)
-};
-static_assert(sizeof(Struct_1401f37b0_self) == 0x200, "Struct_1401f37b0_self layout");
-}
 
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420db9a8[];
@@ -91,7 +83,7 @@ float TESWeightForm::GetFormWeight(TESForm* self) {
             subOffset = 0xb0;
             break;
         case 0x29: subOffset = 0xb0; break;
-        case 0x2b: return ((Struct_1401f37b0_self*)self)->weight;
+        case 0x2b: return ((TESNPC*)self)->weight;
         case 0x2e: subOffset = 0xf0; break;
         default: return weight;
         }

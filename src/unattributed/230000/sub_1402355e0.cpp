@@ -7,6 +7,7 @@
 // usable when its flag byte +0x118 bit 2 matches the weapon type byte +0x19d (set: 7, clear: 9).
 #include "mem_context.h"
 #include "types/Struct_140230bf0.h"
+#include "types/_nested.h"
 #include "types/ActorAmmoRecord.h"
 #include "types/ContainerObject.h"
 #include "types/TESContainer.h"
@@ -25,15 +26,6 @@ struct Struct_1402355e0_ammo {
     signed char ammoFlags;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402355e0_ammo) == 0x119, "Struct_1402355e0_ammo layout");
-}
-
-namespace {
-// Struct_1402355e0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402355e0_node {
-    unsigned char _pad_0[0x8];
-    char* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402355e0_node) == 0x10, "Struct_1402355e0_node layout");
 }
 
 namespace {
@@ -118,7 +110,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                         unsigned char t = weapon->weaponData.animationType;
                         if (bit ? t == 7 : t == 9) {
                             bool eval = true;
-                            Struct_1402355e0_node* node = (Struct_1402355e0_node*)inventory->entryList;
+                            clib::BSSimpleList<InventoryEntryData *>* node = inventory->entryList;
                             if (node) {
                                 bool dl = true;
                                 while (dl) {
@@ -126,7 +118,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                                     if (d && *(char**)d == (char*)ammo)
                                         dl = false;
                                     else
-                                        node = (Struct_1402355e0_node*)node->next;
+                                        node = node->next;
                                     if (!node)
                                         break;
                                 }
@@ -155,7 +147,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
             } while (remaining);
         }
         candidate = nullptr;
-        for (Struct_1402355e0_node* node = (Struct_1402355e0_node*)inventory->entryList; node; node = (Struct_1402355e0_node*)node->next) {
+        for (clib::BSSimpleList<InventoryEntryData *>* node = inventory->entryList; node; node = node->next) {
             Struct_1402355e0_e* e = (Struct_1402355e0_e*)*(char**)node;
             if (!e)
                 continue;
@@ -202,7 +194,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
         }
 
         // find the list entry for the winner
-        Struct_1402355e0_node* node = (Struct_1402355e0_node*)inventory->entryList;
+        clib::BSSimpleList<InventoryEntryData *>* node = inventory->entryList;
         Struct_1402355e0_entry* entry = nullptr;
         if (node) {
             bool dl = true;
@@ -211,7 +203,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                 if (d && *(char**)d == (char*)bestAmmo)
                     dl = false;
                 else
-                    node = (Struct_1402355e0_node*)node->next;
+                    node = node->next;
                 if (!node)
                     break;
             }

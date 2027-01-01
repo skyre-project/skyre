@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESDataHandler.cpp.
 #include "mem_context.h"
 #include "types/BSSystemFile.h"
+#include "types/GridCellArray.h"
 #include "polymorphic_object.h"
 #include "types/TESQuest.h"
 #include "types/TESObjectLIGH.h"
@@ -60,32 +61,6 @@ struct Struct_1401be1b0_item {
     unsigned char lastWriteTime[0x8];  // 300  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401be1b0_item) == 0x308, "Struct_1401be1b0_item layout");
-}
-
-namespace {
-// Struct_1401c3a00_grid: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401c3a00_grid {
-    unsigned char _pad_0[0x10];
-    unsigned int dim;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x18];
-    unsigned char isLandAttached;  // 2C  src: GUESS (low)
-    unsigned char _pad_2D[0x3];
-};
-static_assert(sizeof(Struct_1401c3a00_grid) == 0x30, "Struct_1401c3a00_grid layout");
-}
-
-namespace {
-// Struct_1401c3a00_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401c3a00_cell {
-    unsigned char _pad_0[0x44];
-    unsigned char cellState;  // 44  src: GUESS (medium)
-    unsigned char _pad_45[0xAB];
-    void* cellRefs;  // F0  src: GUESS (low)
-    unsigned char _pad_F8[0x8];
-    unsigned int arrCount;  // 100  src: GUESS (low)
-    unsigned char _pad_104[0x4];
-};
-static_assert(sizeof(Struct_1401c3a00_cell) == 0x108, "Struct_1401c3a00_cell layout");
 }
 
 namespace {
@@ -393,14 +368,6 @@ __forceinline void ScrapPushUncheckedU32(ScrapArray_1401c3a00& arr, unsigned int
 }
 struct IFormFactory;
 extern "C" IFormFactory* IFormFactory_GetFormFactory(unsigned char idx);  // 1401e2d80
-namespace {
-// Struct_1401b7200_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401b7200_owner {
-    unsigned char _pad_0[0x20];
-    unsigned char formCounts[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401b7200_owner) == 0x28, "Struct_1401b7200_owner layout");
-}
 extern "C" void TESNPC_InitValues(void* p, int flag);  // 1403c28e0
 // Opaque_1401ba750_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401ba750_arg4;
@@ -416,16 +383,6 @@ extern "C" char DAT_141b58020[];
 extern "C" long long DAT_1431df238;
 extern "C" long long DAT_1431df288;
 extern "C" unsigned int DAT_14369a278;
-// Opaque_1401c21e0_node: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401c21e0_node;
-namespace {
-// Struct_1401c21e0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401c21e0_slot {
-    void* file;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401c21e0_slot) == 0x10, "Struct_1401c21e0_slot layout");
-}
 extern "C" void sub_1401cfed0(char* a);
 // module TLS +0x768
 namespace {
@@ -459,14 +416,6 @@ struct Struct_1403d9f50_base {
     void* form;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d9f50_base) == 0x8, "Struct_1403d9f50_base layout");
-}
-namespace {
-// Struct_1403d9f50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403d9f50_node {
-    void* file;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403d9f50_node) == 0x10, "Struct_1403d9f50_node layout");
 }
 struct ScrapArray_1403d9f50;
 extern "C" void sub_1403da250(char* self, ScrapArray_1403d9f50* a2);
@@ -527,14 +476,6 @@ struct TESObjectREFR;
 struct Opaque_1401ba610_cb;
 struct QNode;
 struct TESFile;
-namespace {
-// Struct_1401beaf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401beaf0_node {
-    void* file;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401beaf0_node) == 0x10, "Struct_1401beaf0_node layout");
-}
 extern "C" bool TESFile_GetChecked(TESFile* entry /* src: GUESS (medium) */);  // 1401ce510
 // module TLS +0x768
 namespace {
@@ -601,14 +542,6 @@ struct Struct_1401c3030_val {
     int flags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c3030_val) == 0x14, "Struct_1401c3030_val layout");
-}
-namespace {
-// Struct_1401c3030_curVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401c3030_curVal {
-    unsigned char _pad_0[0x10];
-    unsigned char flags;  // 10  src: GUESS (low) (field of BSResource__StreamBase)
-};
-static_assert(sizeof(Struct_1401c3030_curVal) == 0x11, "Struct_1401c3030_curVal layout");
 }
 extern "C" void* BSFixedString_assign_b11e0(void* self, const void* other);  // 140eb11e0
 extern "C" unsigned int DAT_142077e44;
@@ -741,20 +674,6 @@ struct Struct_1401c3690_b {
 };
 static_assert(sizeof(Struct_1401c3690_b) == 0x28, "Struct_1401c3690_b layout");
 }
-namespace {
-// Struct_1401c3690_dataHandler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401c3690_dataHandler {
-    unsigned char _pad_0[0x160];
-    unsigned char races[0x10];         // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int size;                // 170  src: GUESS (low)
-    unsigned char _pad_174[0xB9C];
-    char* interiorCells;  // D10  src: GUESS (medium)
-    unsigned char _pad_D18[0x2];
-    unsigned short entryCount;  // D1A  src: GUESS (low)
-    unsigned char _pad_D1C[0x4];
-};
-static_assert(sizeof(Struct_1401c3690_dataHandler) == 0xD20, "Struct_1401c3690_dataHandler layout");
-}
 struct TES;
 // Opaque_1401c3690_e: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401c3690_e;
@@ -874,14 +793,6 @@ struct Struct_14031edf0_bucketEntry {
     long long entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031edf0_bucketEntry) == 0x30, "Struct_14031edf0_bucketEntry layout");
-}
-namespace {
-// Struct_14031edf0_chainNode: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14031edf0_chainNode {
-    unsigned char _pad_0[0x20];
-    long long parentType;  // 20  src: GUESS (low) (field of BGSMaterialType)
-};
-static_assert(sizeof(Struct_14031edf0_chainNode) == 0x28, "Struct_14031edf0_chainNode layout");
 }
 namespace {
 // Struct_14031edf0_ctxHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1484,25 +1395,25 @@ void TESDataHandler::HotLoadPlugin(const char* pluginName /* src: GUESS (high) *
     }
 
     TES* tes = g_tes;
-    TESObjectCELL* worldOrCell = (TESObjectCELL*)(*(char**)&tes->interiorCell);
+    TESObjectCELL* worldOrCell = tes->interiorCell;
     if (worldOrCell) {
         worldOrCell->RemoveObstaclesAndDoors();
     } else {
-        Struct_1401c3a00_grid* grid = (Struct_1401c3a00_grid*)*(char**)&tes->gridCells;
+        GridCellArray* grid = tes->gridCells;
         unsigned int y = 0;
-        unsigned int dim = grid->dim;
+        unsigned int dim = grid->length;
         if (dim) {
             do {
                 unsigned int x = 0;
-                for (unsigned int curDim = dim; x < curDim; curDim = grid->dim) {
-                    Struct_1401c3a00_cell* cell = (Struct_1401c3a00_cell*)*(char**)GridCellArray_Get((char*)grid, y, x);
+                for (unsigned int curDim = dim; x < curDim; curDim = grid->length) {
+                    TESObjectCELL* cell = (TESObjectCELL*)*(char**)GridCellArray_Get((char*)grid, y, x);
                     if (cell && cell->cellState == 7) {
-                        ((TESObjectCELL*)cell)->RemoveObstaclesAndDoors();
+                        cell->RemoveObstaclesAndDoors();
                     }
                     ++x;
                 }
                 ++y;
-                dim = grid->dim;
+                dim = grid->length;
             } while (y < dim);
         }
         char* ext = (char*)tes->worldSpace;
@@ -1763,17 +1674,17 @@ found_file:
             lookup2_done:
                 if (lastForm) {
                     if ((*(void*(__fastcall**)(char*))(*(char**)lastForm + 0x160))((char*)lastForm)) {
-                        Struct_1401c3a00_cell* cell = (Struct_1401c3a00_cell*)lastForm->cell;
+                        TESObjectCELL* cell = (TESObjectCELL*)lastForm->cell;
                         if ((*(bool(__fastcall**)(char*))(*(char**)lastForm + 0x150))((char*)lastForm)) {
                             if (cell) {
                                 Opaque_1401c3a00_extraRef* extraRef = (Opaque_1401c3a00_extraRef*)sub_140173d00(&lastForm->extraList);
                                 if (extraRef) {
                                     unsigned int foundIdx = 0xFFFFFFFF;
-                                    unsigned int arrCount = cell->arrCount;
+                                    unsigned int arrCount = cell->waterObjects.size;
                                     unsigned int idx = 0;
                                     if (arrCount) {
                                         while (foundIdx == 0xFFFFFFFF) {
-                                            void** cellRefs = (void**)cell->cellRefs;
+                                            void** cellRefs = (void**)cell->waterObjects.data;
                                             if (cellRefs[idx] == extraRef)
                                                 foundIdx = idx;
                                             if (++idx >= arrCount)
@@ -1781,7 +1692,7 @@ found_file:
                                         }
                                         if (foundIdx != 0xFFFFFFFF) {
                                             if (arrCount == 1) {
-                                                RefObj** cellRefs = (RefObj**)cell->cellRefs;
+                                                RefObj** cellRefs = (RefObj**)cell->waterObjects.data;
                                                 if (cellRefs) {
                                                     uint64_t rem = arrCount;
                                                     do {
@@ -1790,16 +1701,16 @@ found_file:
                                                         *cellRefs++ = nullptr;
                                                         --rem;
                                                     } while (rem);
-                                                    cell->arrCount = 0;
+                                                    cell->waterObjects.size = 0;
                                                 }
                                             } else {
-                                                RefObj** slot = (RefObj**)cell->cellRefs + foundIdx;
+                                                RefObj** slot = (RefObj**)cell->waterObjects.data + foundIdx;
                                                 if (*slot)
                                                     hkReferencedObject_RemoveReference(*slot);
                                                 *slot = nullptr;
-                                                unsigned int moveCount = cell->arrCount - foundIdx - 1;
-                                                BSTArrayBase_MoveItems(&cell->arrCount, (char*)cell->cellRefs, foundIdx, foundIdx + 1, moveCount, 8);
-                                                --cell->arrCount;
+                                                unsigned int moveCount = cell->waterObjects.size - foundIdx - 1;
+                                                BSTArrayBase_MoveItems(&cell->waterObjects.size, (char*)cell->waterObjects.data, foundIdx, foundIdx + 1, moveCount, 8);
+                                                --cell->waterObjects.size;
                                             }
                                         }
                                     }
@@ -2030,14 +1941,14 @@ found_file:
                 if (!form)
                     goto next_iter5;
                 if ((*(void*(__fastcall**)(char*))(*(char**)form + 0x160))((char*)form)) {
-                    Struct_1401c3a00_cell* cell = (Struct_1401c3a00_cell*)form->cell;
+                    TESObjectCELL* cell = (TESObjectCELL*)form->cell;
                     Actor* argForm = (Actor*)((form->formType == 0x3e) ? (char*)form : nullptr);
                     if (argForm) {
                         ProcessLists_AddActorToTempChangeList(ProcessLists_pInstance, argForm);
                     }
                     if ((form->formFlags & 0x820) != 0) {
                         if (cell &&
-                            TES_IsCellLoaded((long long)g_tes, (TESObjectCELL*)cell, 0) &&
+                            TES_IsCellLoaded((long long)g_tes, cell, 0) &&
                             (*(void*(__fastcall**)(char*))(*(char**)form + 0x380))((char*)form)) {
                             DWORD tid = GetCurrentThreadId();
                             _mm_lfence();
@@ -2066,13 +1977,13 @@ found_file:
                         }
                     } else {
                         if (cell &&
-                            TES_IsCellLoaded((long long)g_tes, (TESObjectCELL*)cell, 0) &&
+                            TES_IsCellLoaded((long long)g_tes, cell, 0) &&
                             !(*(void*(__fastcall**)(char*))(*(char**)form + 0x380))((char*)form) &&
                             !ModelLoader_IsReferenceQueued(ModelLoader_pInstance, (char*)form) &&
                             cell->cellState == 7) {
                             TESObjectREFR_AttachSound((char*)form, 1);
                             ModelLoader* mgr = (ModelLoader*)ModelLoader_pInstance;
-                            int queuePriority = g_tes->GetCellPriority((TESObjectCELL*)cell, nullptr);
+                            int queuePriority = g_tes->GetCellPriority(cell, nullptr);
                             ModelLoader_QueueReference((long long)mgr, (long long*)form, queuePriority, 0);
                             if ((*(void*(__fastcall**)(char*))(*(char**)form + 0x380))((char*)form)) {
                                 char* baseObj = form->baseObj;
@@ -2129,26 +2040,26 @@ found_file:
     if (worldOrCell2) {
         TESObjectCELL_AddObstaclesAndDoors_c0450((char*)worldOrCell2);
     } else {
-        Struct_1401c3a00_grid* grid = (Struct_1401c3a00_grid*)*(char**)&tes2->gridCells;
+        GridCellArray* grid = tes2->gridCells;
         unsigned int y = 0;
-        unsigned int dim = grid->dim;
+        unsigned int dim = grid->length;
         if (dim) {
             do {
                 unsigned int x = 0;
-                for (unsigned int curDim = dim; x < curDim; curDim = grid->dim) {
-                    Struct_1401c3a00_cell* cell = (Struct_1401c3a00_cell*)*(char**)GridCellArray_Get((char*)grid, y, x);
+                for (unsigned int curDim = dim; x < curDim; curDim = grid->length) {
+                    TESObjectCELL* cell = (TESObjectCELL*)*(char**)GridCellArray_Get((char*)grid, y, x);
                     if (cell && cell->cellState == 7) {
                         TESObjectCELL_AddObstaclesAndDoors_c0450((char*)cell);
                     }
                     ++x;
                 }
                 ++y;
-                dim = grid->dim;
+                dim = grid->length;
             } while (y < dim);
         }
         char* ext = (char*)tes2->worldSpace;
         if (ext) {
-            Struct_1401c3a00_cell* cell = (Struct_1401c3a00_cell*)TESWorldSpace_GetSkyCell(ext);
+            TESObjectCELL* cell = TESWorldSpace_GetSkyCell(ext);
             if (cell && cell->cellState == 7) {
                 TESObjectCELL_AddObstaclesAndDoors_c0450((char*)cell);
             }
@@ -2157,8 +2068,8 @@ found_file:
 
     NavMeshObstacleManager_ForceUpdateAllObstacles(NavMeshObstacleManager_pInstance);
     if (*guard5da.p) {
-        Struct_1401c3a00_grid* grid = (Struct_1401c3a00_grid*)*(char**)&g_tes->gridCells;
-        grid->isLandAttached = 0;
+        GridCellArray* grid = g_tes->gridCells;
+        grid->land3DAttached = 0;
         GridCellArray_AttachAllLand3D((char*)g_tes->gridCells);
     }
     pIOManager->LoadQueuedPriority(2);
@@ -2181,9 +2092,9 @@ void TESDataHandler::GetFormName(unsigned char b /* src: GUESS (low) (key passed
 // sub_1401b7200: iterate 0x8A table entries at a1+0x20 (stride 0x18); for live entries call sub_1401e2d80(i) and dispatch vfunc +0x28 on the result.
 __int64 TESDataHandler::GetObjectCounts() {
     SKD_FN(1401b7200);
-    Struct_1401b7200_owner* owner /* src: GUESS (low) */ = (Struct_1401b7200_owner*)this;
+    TESDataHandler* owner /* src: GUESS (low) */ = this;
     unsigned char entryIndex = 0;  // src: GUESS (high) loop counter, 0..0x89
-    char* entry = (char*)&owner->formCounts;  // src: GUESS (medium) first table entry
+    char* entry = (char*)&owner->formArrays[0].size;  // src: GUESS (medium) first table entry
     __int64 result = 0;  // src: GUESS (medium) last value returned
     do {
         result = (__int64)(entry - 0x10);
@@ -2329,17 +2240,17 @@ void* TESDataHandler::SetMasterFileLargeBuffer(unsigned int updateFlags /* src: 
     SKD_FN(1401c21e0);
     TagScope_1401c21e0 tagScope;  // src: GUESS (medium) RAII restore of TLS tag around the walk
     void* lastResult = 0;  // src: GUESS (medium) last callee return value
-    Struct_1401c21e0_slot* slot = (Struct_1401c21e0_slot*)&this->files;  // src: GUESS (medium) list head slot inside this
+    clib::BSSimpleList<TESFile *>* slot = &this->files;  // src: GUESS (medium) list head slot inside this
     if (slot) {
-        Opaque_1401c21e0_node* node = (Opaque_1401c21e0_node*)slot->file;  // src: GUESS (medium) current list node
+        TESFile* node = slot->item;  // src: GUESS (medium) current list node
         if (node) {
             for (;;) {
-                node = (Opaque_1401c21e0_node*)slot->file;
+                node = slot->item;
                 if (!node) break;
                 lastResult = (void*)(intptr_t)((bool (*)(char* a))TESFile_GetMaster)((char*)node);  // src: GUESS (low)
                 if ((char)(intptr_t)lastResult)
                     ((void (*)(char*, unsigned int))sub_1401cfed0)((char*)node, updateFlags);
-                slot = (Struct_1401c21e0_slot*)slot->next;  // next link
+                slot = slot->next;  // next link
                 if (!slot) break;
             }
         }
@@ -2417,15 +2328,15 @@ void TESDataHandler::DispatchSortedMatchingForms() {
 
     // Walk the linked node list at mgr+0xD60 and dispatch each valid element.
     TESDataHandler* mgr2 = g_pTESDataHandler;  // src: GUESS (medium)
-    Struct_1403d9f50_node* node = (Struct_1403d9f50_node*)&mgr2->files;  // src: GUESS (medium)
+    clib::BSSimpleList<TESFile *>* node = &mgr2->files;  // src: GUESS (medium)
     if (node != nullptr) {
         do {
             char* next = (char*)node->next;  // src: GUESS (medium)
-            if (!next && !node->file)
+            if (!next && !node->item)
                 break;
-            TESFile* elem = (TESFile*)node->file;  // src: GUESS (medium) [retyped elem -> TESFile: GUESS (confidence: medium), read off the code]
-            node = (Struct_1403d9f50_node*)next;
-            if (TESFile_IsCompiledFile((char*)elem) && elem != (TESFile*)mgr2->activeFile) {
+            TESFile* elem = node->item;  // src: GUESS (medium) [retyped elem -> TESFile: GUESS (confidence: medium), read off the code]
+            node = (clib::BSSimpleList<TESFile *>*)next;
+            if (TESFile_IsCompiledFile((char*)elem) && elem != mgr2->activeFile) {
                 for (unsigned int i = 0; i < arr.size; ++i)  // src: GUESS (medium)
                     TESTopic_RefreshFromSourceFiles(arr.data[i], elem);
             }
@@ -2479,14 +2390,14 @@ unsigned long long TESDataHandler::VisitRefsAroundPoint(float* from /* src: GUES
 // Walks the list at obj+0xD60 under a TLS tag scope (0x64), calling ce510 and then ce7e0(node, 0x4000) on each entry whose check passes.
 void* TESDataHandler::CreateThreadSafeFiles() {
     SKD_FN(1401beaf0);
-    TESDataHandler* self /* src: GUESS (medium) */ = (TESDataHandler*)this;
+    TESDataHandler* self /* src: GUESS (medium) */ = this;
     // Tag scope restored on return via destructor.
     AutoMemContext guard(MC_GAME_MASTERFILE);
-    Struct_1401beaf0_node* node;  // src: GUESS (medium) list cursor; node[0] = entry, node[1] = next
-    for (node = (Struct_1401beaf0_node*)&self->files; node; node = (Struct_1401beaf0_node*)node->next) {
-        if (!node->next && !node->file)
+    clib::BSSimpleList<TESFile *>* node;  // src: GUESS (medium) list cursor; node[0] = entry, node[1] = next
+    for (node = &self->files; node; node = node->next) {
+        if (!node->next && !node->item)
             break;
-        TESFile* entry = (TESFile*)(node->file);  // src: GUESS (medium) list element
+        TESFile* entry = node->item;  // src: GUESS (medium) list element
         if (TESFile_GetChecked(entry))
             entry->GetThreadSafeFile(0x4000);
     }
@@ -2540,7 +2451,7 @@ void TESDataHandler::CloseAllRegisteredArchives() {
     SKD_FN(1401c3030);
     SpinLockGuard lock(&g_ClearArchiveRegistrationListener_ProcessEvent_data_2);
     PtrGuard cur;
-    Struct_1401c3030_curVal* curVal = nullptr;  // src: GUESS (medium) value currently held by the loop
+    BSResource__StreamBase* curVal = nullptr;  // src: GUESS (medium) value currently held by the loop
 
     Entry_1401c3030* cursor = nullptr;  // src: GUESS (medium) walks the scatter table
     Entry_1401c3030* tableEnd = nullptr;  // src: GUESS (medium) one past the last slot
@@ -2568,7 +2479,7 @@ void TESDataHandler::CloseAllRegisteredArchives() {
             Struct_1401c3030_val* val = (Struct_1401c3030_val*)cursor->val;  // src: GUESS (medium) candidate value from the slot
             if ((char*)val != (char*)curVal) {
                 char* prevVal = (char*)curVal;  // src: GUESS (medium) previously held value
-                curVal = (Struct_1401c3030_curVal*)val;
+                curVal = (BSResource__StreamBase*)val;
                 if (val) {
                     volatile long* rc = (volatile long*)&val->flags;
                     long old = *rc;
@@ -2581,20 +2492,20 @@ void TESDataHandler::CloseAllRegisteredArchives() {
                 cur.p = (char*)curVal;
                 if (prevVal) {
                     ReleaseRef(prevVal);
-                    curVal = (Struct_1401c3030_curVal*)cur.p;
+                    curVal = (BSResource__StreamBase*)cur.p;
                 }
             }
         }
 
-        if ((curVal->flags & 8) != 0) {
+        if (((*(unsigned char*)&curVal->flags) & 8) != 0) {
             _m_prefetchw(&curVal->flags);
             volatile long* rc = (volatile long*)&curVal->flags;
             long old;
             do {
                 old = *rc;
             } while (old != _InterlockedCompareExchange(rc, old & ~0xE, old));
-            curVal = (Struct_1401c3030_curVal*)cur.p;
-            ((BSResource__StreamBase*)curVal)->DoClose();  // class: RECORDED (receiver seen in the original game)
+            curVal = (BSResource__StreamBase*)cur.p;
+            curVal->DoClose();  // class: RECORDED (receiver seen in the original game)
         }
 
         if (cursor) {
@@ -2621,7 +2532,7 @@ void TESDataHandler::CloseAllRegisteredArchives() {
                 next->next = nullptr;
                 if (next->val) {
                     ReleaseRef(next->val);
-                    curVal = (Struct_1401c3030_curVal*)cur.p;
+                    curVal = (BSResource__StreamBase*)cur.p;
                 }
                 ((void (*)(void* self))BSFixedString_Release)(next);
                 ++g_TESDataHandler_count;
@@ -2761,7 +2672,7 @@ void* TESDataHandler::GetCompiledFile(unsigned int idx) {
 // frees that buffer's scrap storage and finally sorts the list at +0x160 with comparator sub_1401c50d0.
 void TESDataHandler::InitAllForms() {
     SKD_FN(1401c3690);
-    Struct_1401c3690_dataHandler* dataHandler /* src: GUESS (medium) */ = (Struct_1401c3690_dataHandler*)this;
+    TESDataHandler* dataHandler /* src: GUESS (medium) */ = this;
     CallVirt98(BGSDefaultObjectManager_func());
     ForEach((char*)dataHandler, offsetof(TESDataHandler, formArrays[91].data), offsetof(TESDataHandler, formArrays[91].size), [](void* o) { CallVirt98(o); });
 
@@ -2786,7 +2697,7 @@ void TESDataHandler::InitAllForms() {
         ((TESActorBaseData*)sub)->CopyFromTemplateForms(nullptr);
         TESNPC_ClearTintLayers(e);
     });
-    ForEach((char*)&dataHandler->races, 0, 0x10, [](void* e /* src: GUESS (medium) */) { TESRace_PreloadDecapitateArmor(e); });
+    ForEach((char*)&dataHandler->formArrays[14].data, 0, 0x10, [](void* e /* src: GUESS (medium) */) { TESRace_PreloadDecapitateArmor(e); });
 
     if (g_tes->GetNavMeshInfoMap())
         CallVirt98(g_tes->GetNavMeshInfoMap());
@@ -2801,11 +2712,11 @@ void TESDataHandler::InitAllForms() {
     BGSLoadGameBuffer_ctor(buf.b);
     BGSLoadFormData_ctor(buf.b + 0x28);
     *(void**)buf.b = vtbl_1417f63c0;
-    unsigned short entryCount = dataHandler->entryCount;  // src: GUESS (medium) entry count
+    unsigned short entryCount = dataHandler->interiorCells.freeIdx;  // src: GUESS (medium) entry count
     if (entryCount) {
         unsigned long long i = 0;  // src: GUESS (medium) loop index
         do {
-            Opaque_1401c3690_e* e = (Opaque_1401c3690_e*)((char**)dataHandler->interiorCells)[i];  // src: GUESS (medium)
+            Opaque_1401c3690_e* e = (Opaque_1401c3690_e*)((char**)dataHandler->interiorCells.data)[i];  // src: GUESS (medium)
             if (e)
                 TESObjectCELL_InitItem((char*)e, buf.b);
             ++i;
@@ -2823,9 +2734,9 @@ void TESDataHandler::InitAllForms() {
     BGSCameraPathManager_InitLoadedPaths(pCameraPathManager);
     EffectSettingCollection_InitItems();
     TESFaction_CheckFactionReactions();
-    unsigned sz = dataHandler->size;  // src: GUESS (medium) list size
+    unsigned sz = dataHandler->formArrays[14].size;  // src: GUESS (medium) list size
     if (sz > 1)
-        QuickSortPointerArray_c5400((char*)&dataHandler->races, SortRaceArray, 0, sz - 1);
+        QuickSortPointerArray_c5400((char*)&dataHandler->formArrays[14].data, SortRaceArray, 0, sz - 1);
     pLastLoadedCell = 0;
     BGSLoadGameBuffer_dtor(buf.b);
 }
@@ -2926,7 +2837,7 @@ LABEL_4:
                             break;
                     }
                 LABEL_17:
-                    chainNode = ((Struct_14031edf0_chainNode*)chainNode)->parentType;
+                    chainNode = (long long)((BGSMaterialType*)chainNode)->parentType;
                     if (!chainNode) {
                         ++cursor;
                         goto LABEL_4;
@@ -2949,7 +2860,7 @@ LABEL_4:
                             if (matchHead == chainNode)
                                 break;
                             BSTScatterTable_Insert_1ef90((void*)(*ctx + 8), &nodeKey, &valTmp, &flag);
-                            matchHead = ((Struct_14031edf0_chainNode*)nodeNext)->parentType;
+                            matchHead = (long long)((BGSMaterialType*)nodeNext)->parentType;
                             nodeKey = matchHead;
                             nodeNext = matchHead;
                         } while (matchHead);
@@ -3053,7 +2964,7 @@ long long TESDataHandler::MatchContainerEntries(unsigned char entryIndex /* src:
     else
         cursor = 0;
     for (;;) {
-        endCursor = entryCount ? (char*)&((unsigned long long*)tableEntry->entries)[(unsigned)entryCount] : 0;
+        endCursor = entryCount ? (char*)&((unsigned long long*)tableEntry->entries)[entryCount] : 0;
         if (cursor == endCursor)
             break;
         formRecord = (Struct_1403dc700_formRecord*)*(char**)cursor;

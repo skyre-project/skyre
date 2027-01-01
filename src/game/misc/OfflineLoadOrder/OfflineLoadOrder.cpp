@@ -29,15 +29,6 @@ static_assert(sizeof(Struct_1415e0550_entryArray) == 0x10, "Struct_1415e0550_ent
 }
 
 namespace {
-// Struct_1415df0c0_hudState_2: the part of an object this function uses; src: SHAPE (a view, used as DescriptionBox by the code it comes from or goes to, field names from there)
-struct Struct_1415df0c0_hudState_2 {
-    unsigned char _pad_0[0xE4];
-    unsigned char brightnessElapsed[0x4];  // E4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415df0c0_hudState_2) == 0xE8, "Struct_1415df0c0_hudState_2 layout");
-}
-
-namespace {
 // Struct_1415df400_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415df400_vt {
     unsigned char _pad_0[0x10];
@@ -73,16 +64,6 @@ static_assert(sizeof(Struct_1415df490_sub90) == 0x10, "Struct_1415df490_sub90 la
 namespace {
 // Struct_1415df0c0_hudState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of DescriptionBox at the same offsets
-struct Struct_1415df0c0_hudState {
-    unsigned char _pad_0[0xD0];
-    float targetLevel;                        // D0  src: GUESS (low)
-    float startLevel;                        // D4  src: GUESS (medium)
-    unsigned int brightnessTo;                 // D8  src: GUESS (medium)
-    unsigned int brightnessCurve;                 // DC  src: GUESS (medium)
-    float fadeAmount;                        // E0  src: GUESS (low)
-    unsigned char _pad_E4[0x4];
-};
-static_assert(sizeof(Struct_1415df0c0_hudState) == 0xE8, "Struct_1415df0c0_hudState layout");
 }
 extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
@@ -368,20 +349,20 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
             char** arr = ((char**)listData->entries.data);
             *(unsigned char*)(arr[idx] + 0x98) = 0;
 
-            Struct_1415df0c0_hudState* hudState = (Struct_1415df0c0_hudState*)this->descriptionBox;  // src: GUESS (low)
+            DescriptionBox* hudState = this->descriptionBox;  // src: GUESS (low)
             this->focusedPart = 1;
-            float curValue = hudState->targetLevel;  // src: GUESS (low)
+            float curValue = hudState->brightness;  // src: GUESS (low)
             if (curValue == targetLevel)
                 fadeAmount = 0.0f;
             else
                 targetLevel = curValue;
 
-            hudState->targetLevel = targetLevel;
-            hudState->startLevel = curValue;
-            hudState->fadeAmount = fadeAmount;
+            hudState->brightness = targetLevel;
+            hudState->brightnessFrom = curValue;
+            (*(float*)&hudState->unkE0) = fadeAmount;
             hudState->brightnessTo = 0x3F800000;
             hudState->brightnessCurve = 5;
-            *(unsigned long long*)((Struct_1415df0c0_hudState_2*)hudState)->brightnessElapsed = 0;
+            *(unsigned long long*)&hudState->brightnessElapsed = 0;
         }
 
         unsigned char flagD8 = inputState->unkD8;  // src: GUESS (low)

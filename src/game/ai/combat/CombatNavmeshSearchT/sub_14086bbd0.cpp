@@ -9,43 +9,10 @@
 #include "types/_nested.h"
 
 namespace {
-// Struct_14086bbd0_unk28_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14086bbd0_unk28_h {
-    unsigned char _pad_0[0x6];
-    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14086bbd0_unk28_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14086bbd0_unk28_el {
     unsigned char vertexIndices[0xC];           // 00  src: GUESS (low)
     unsigned int flags;                 // 0C  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_toward_verts_el: the fields this code uses; src: SHAPE (9 accesses, class not known)
-struct Struct_toward_verts_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-};
-}
-
-namespace {
-// Struct_14086bbd0_unk40_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14086bbd0_unk40_el {
-    unsigned char edgeInfo[0xC];  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_BSNavmesh_vertices_items_el: the fields this code uses; src: SHAPE (9 accesses, class not known)
-struct Struct_BSNavmesh_vertices_items_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
 };
 }
 
@@ -102,9 +69,9 @@ static __forceinline void toward(float* p /* src: GUESS (high) */, BSNavmesh* me
     unsigned long long a = tri[0];  // src: GUESS (medium)
     unsigned long long b = tri[1];  // src: GUESS (medium)
     unsigned long long c = tri[2];  // src: GUESS (medium)
-    p[0] = p[0] + ((((Struct_toward_verts_el*)verts)[a].unk00 + ((Struct_toward_verts_el*)verts)[b].unk00 + ((Struct_toward_verts_el*)verts)[c].unk00) * 0.333333f - p[0]) * 0.01f;
-    p[1] = p[1] + ((((Struct_toward_verts_el*)verts)[b].unk04 + ((Struct_toward_verts_el*)verts)[a].unk04 + ((Struct_toward_verts_el*)verts)[c].unk04) * 0.333333f - p[1]) * 0.01f;
-    p[2] = p[2] + ((((Struct_toward_verts_el*)verts)[b].unk08 + ((Struct_toward_verts_el*)verts)[a].unk08 + ((Struct_toward_verts_el*)verts)[c].unk08) * 0.333333f - p[2]) * 0.01f;
+    p[0] = p[0] + ((((clib::BSNavmeshVertex*)verts)[a].location.x + ((clib::BSNavmeshVertex*)verts)[b].location.x + ((clib::BSNavmeshVertex*)verts)[c].location.x) * 0.333333f - p[0]) * 0.01f;
+    p[1] = p[1] + ((((clib::BSNavmeshVertex*)verts)[b].location.y + ((clib::BSNavmeshVertex*)verts)[a].location.y + ((clib::BSNavmeshVertex*)verts)[c].location.y) * 0.333333f - p[1]) * 0.01f;
+    p[2] = p[2] + ((((clib::BSNavmeshVertex*)verts)[b].location.z + ((clib::BSNavmeshVertex*)verts)[a].location.z + ((clib::BSNavmeshVertex*)verts)[c].location.z) * 0.333333f - p[2]) * 0.01f;
 }
 
 extern "C" char sub_14086bbd0(Struct_14086bbd0_in* in, void*, void*, Struct_14086bbd0_out* out) {
@@ -169,8 +136,8 @@ extern "C" char sub_14086bbd0(Struct_14086bbd0_in* in, void*, void*, Struct_1408
                 int* portal = 0;  // src: GUESS (medium)
                 if (edge < 3) {
                     if ((((Struct_14086bbd0_unk28_el*)((*(long long*)&((BSNavmesh*)mesh)->triangles.data)))[(unsigned long long)poly].flags >> (edge & 0x1f) & 1) != 0) {
-                        unsigned short link = ((unsigned short*)((Struct_14086bbd0_unk28_h*)((*(long long*)&((BSNavmesh*)mesh)->triangles.data)))->edgeLinks)[((long long)(int)edge + (unsigned long long)poly * 8)];  // src: GUESS (medium)
-                        if ((unsigned int)link < ((BSNavmesh*)mesh)->extraEdgeInfo.size) portal = (int*)&((Struct_14086bbd0_unk40_el*)((*(long long*)&((BSNavmesh*)mesh)->extraEdgeInfo.data)))[(unsigned long long)link];
+                        unsigned short link = ((unsigned short*)((clib::BSNavmeshTriangle*)((*(long long*)&((BSNavmesh*)mesh)->triangles.data)))->triangles)[((long long)(int)edge + (unsigned long long)poly * 8)];  // src: GUESS (medium)
+                        if ((unsigned int)link < ((BSNavmesh*)mesh)->extraEdgeInfo.size) portal = (int*)&((clib::BSNavmeshEdgeExtraInfo*)((*(long long*)&((BSNavmesh*)mesh)->extraEdgeInfo.data)))[(unsigned long long)link];
                     }
                 }
                 ok = BSNavmesh_GetMatchingEdge_e0100(&cur.mesh, &next.mesh);
@@ -199,13 +166,13 @@ extern "C" char sub_14086bbd0(Struct_14086bbd0_in* in, void*, void*, Struct_1408
                     pos[1] = (f[1] - e[1]) * t + e[1];
                     pos[2] = (f[2] - e[2]) * t + e[2];
                     long long verts = (long long)nextMesh->vertices.items;  // src: GUESS (medium)
-                    unsigned short* tri = (unsigned short*)&((clib::BSNavmeshTriangle*)nextMesh->triangles.items)[np];  // src: GUESS (medium)
+                    unsigned short* tri = (unsigned short*)&nextMesh->triangles.items[np];  // src: GUESS (medium)
                     unsigned long long a = tri[0];  // src: GUESS (medium)
                     unsigned long long b = tri[1];  // src: GUESS (medium)
                     unsigned long long c = tri[2];  // src: GUESS (medium)
-                    pos[1] = ((((Struct_BSNavmesh_vertices_items_el*)verts)[a].unk04 + ((Struct_BSNavmesh_vertices_items_el*)verts)[b].unk04 + ((Struct_BSNavmesh_vertices_items_el*)verts)[c].unk04) * 0.333333f - pos[1]) * 0.01f + pos[1];
-                    pos[0] = ((((Struct_BSNavmesh_vertices_items_el*)verts)[b].unk00 + ((Struct_BSNavmesh_vertices_items_el*)verts)[a].unk00 + ((Struct_BSNavmesh_vertices_items_el*)verts)[c].unk00) * 0.333333f - pos[0]) * 0.01f + pos[0];
-                    pos[2] = ((((Struct_BSNavmesh_vertices_items_el*)verts)[a].unk08 + ((Struct_BSNavmesh_vertices_items_el*)verts)[b].unk08 + ((Struct_BSNavmesh_vertices_items_el*)verts)[c].unk08) * 0.333333f - pos[2]) * 0.01f + pos[2];
+                    pos[1] = ((((clib::BSNavmeshVertex*)verts)[a].location.y + ((clib::BSNavmeshVertex*)verts)[b].location.y + ((clib::BSNavmeshVertex*)verts)[c].location.y) * 0.333333f - pos[1]) * 0.01f + pos[1];
+                    pos[0] = ((((clib::BSNavmeshVertex*)verts)[b].location.x + ((clib::BSNavmeshVertex*)verts)[a].location.x + ((clib::BSNavmeshVertex*)verts)[c].location.x) * 0.333333f - pos[0]) * 0.01f + pos[0];
+                    pos[2] = ((((clib::BSNavmeshVertex*)verts)[a].location.z + ((clib::BSNavmeshVertex*)verts)[b].location.z + ((clib::BSNavmeshVertex*)verts)[c].location.z) * 0.333333f - pos[2]) * 0.01f + pos[2];
                     // target is replaced by the snapped position when the portal segment is crossed the wrong way
                     if ((tgt[1] - pos[1]) * (f[0] - e[0]) - (tgt[0] - pos[0]) * (f[1] - e[1]) <= 0.0f) {
                         tgt[0] = pos[0];

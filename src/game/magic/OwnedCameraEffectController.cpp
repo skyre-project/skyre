@@ -56,7 +56,7 @@ static void* body(char* selfArg, void* owner /* src: GUESS (medium) stored at se
     self->shader = nullptr;
     self->art = owner;
     self->facingTargetHandle = BSUntypedPointerHandle_16_10_hNull;
-    self->attachRootOverride = target;
+    self->attachRootOverride = (NiAVObject*)target;
     // take a reference on the target (refcount lives at +8)
     if (target) _InterlockedIncrement((long*)target->unk08);
     CreateRefHandle(&handle, 0);

@@ -454,11 +454,11 @@ extern "C" bool sub_141493850(BSScript__ObjectTypeInfo* self, const LinkedType* 
     auto* unbound = static_cast<UnboundFunction*>(self->data);
     self->data = nullptr;
 
-    volatile long* oldParent = static_cast<volatile long*>(self->parentTypeInfo);
+    volatile long* oldParent = static_cast<volatile long*>((*(void **)&self->parentTypeInfo));
     if (linkedData->parentType != oldParent) {
         if (linkedData->parentType)
             _InterlockedIncrement(linkedData->parentType);
-        self->parentTypeInfo = const_cast<long*>(linkedData->parentType);
+        (*(void **)&self->parentTypeInfo) = const_cast<long*>(linkedData->parentType);
         BSScript_DecRefAndFree(oldParent);
     }
 

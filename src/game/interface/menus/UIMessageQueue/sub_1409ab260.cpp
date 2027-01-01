@@ -1,6 +1,8 @@
 // name: UIMessageQueue::SettingChangeCallback  // src: GUESS (confidence: medium) (Scaleform callback reads args[0] as an id and switches to set per-setting globals and call hooks)
 // sub_1409ab260: Scaleform menu setting change callback dispatcher
 #include "types/HUDData.h"
+#include "types/BSISoundCategory.h"
+#include "types/BGSSoundCategory.h"
 #include "types/TESForm.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -11,15 +13,6 @@ struct Struct_1409ab260_ret {
     unsigned char _pad_0[0x8];
     float volume;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1409ab260_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409ab260_p_2 {
-    unsigned char _pad_0[0x30];
-    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409ab260_p_2) == 0x38, "Struct_1409ab260_p_2 layout");
 }
 
 namespace {
@@ -235,7 +228,7 @@ extern "C" void sub_1409ab260(CallbackArgs* cb /* src: GUESS (medium) */) {
         Struct_1409ab260_p* p = (Struct_1409ab260_p*)TESForm_GetFormByNumericID(settingId);
         if (p && p->formType == 0x82) {
             long long tmp;
-            InitPointerHolder((char*)&tmp, (char*)((Struct_1409ab260_p_2*)p)->soundCategory);
+            InitPointerHolder((char*)&tmp, (char*)&static_cast<BSISoundCategory&>(*((BGSSoundCategory*)p)));
             typedef void (*Fn)(long long*, float);
             ((Fn)UIMessageQueue_ReleaseMenuSound)(&tmp, cb->args[1].val);
         }

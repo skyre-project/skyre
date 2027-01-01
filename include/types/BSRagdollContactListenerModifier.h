@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct hkbBoneIndexArray;
 struct BSRagdollContactListenerModifier;
 
 struct Struct_140bb2370;  // classhdr: method type
@@ -93,7 +94,7 @@ struct BSRagdollContactListenerModifier {
     int32_t contactEventId;                   // 58  std::int32_t  // src: EXE +0x58 (old: unk58)
     unsigned char _pad_5C[0x4];
     uint64_t contactEventPayload;             // 60  std::uint64_t  // src: EXE +0x60 (old: unk60)
-    void* bones;                              // 68  // src: EXE +0x68 (old: unk68)
+    hkbBoneIndexArray* bones;                 // 68  // src: EXE +0x68 (old: unk68)  // type src: FO4_PDB
     uint8_t throwEvent;                       // 70  std::uint8_t  // src: EXE +0x70 (old: unk70)
     unsigned char _pad_71[0x7];
     uint64_t ragdollRigidBodiesData;          // 78  std::uint64_t  // src: EXE +0x78 (old: unk78)

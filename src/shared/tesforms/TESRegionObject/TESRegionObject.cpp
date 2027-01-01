@@ -132,33 +132,6 @@ static_assert(sizeof(Struct_1402573b0_rec) == 0x38, "Struct_1402573b0_rec layout
 // TESForm in sub_1402573b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 // TESRegionObjectList in sub_1402573b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
-// Struct_1402573b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402573b0_node {
-    unsigned char _pad_0[0x8];
-    void* info;                        // 08  src: GUESS (low)
-    unsigned int data;                 // 10  src: GUESS (low) (field of TESRegionObject)
-    char unk14;                         // 14
-    char unk15;                         // 15
-    char unk16;                         // 16
-    char unk17;                         // 17
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned short unk30;               // 30
-    unsigned short unk32;               // 32
-    unsigned short unk34;               // 34
-    unsigned char _pad_36[0x2];
-    unsigned int unk38;  // 38
-    unsigned char _pad_3C[0x4];
-    TESRegionObjectList* children;  // 40  src: GUESS (low) (field of TESRegionObject)
-};
-static_assert(sizeof(Struct_1402573b0_node) == 0x48, "Struct_1402573b0_node layout");
-}
-namespace {
 // Struct_1402573b0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402573b0_table {
     void* records;                        // 00  src: GUESS (medium)
@@ -177,7 +150,7 @@ struct Struct_1402573b0_child {
 };
 static_assert(sizeof(Struct_1402573b0_child) == 0x10, "Struct_1402573b0_child layout");
 }
-extern "C" void TESRegionObject_AddToSaveArray(Struct_1402573b0_node* node, Struct_1402573b0_table* apData, unsigned short aiParentIndex);
+extern "C" void TESRegionObject_AddToSaveArray(TESRegionObject* node, Struct_1402573b0_table* apData, unsigned short aiParentIndex);
 namespace {
 // Struct_140257ca0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140257ca0_node {
@@ -193,14 +166,6 @@ struct Struct_140257d50_node {
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140257d50_node) == 0x10, "Struct_140257d50_node layout");
-}
-namespace {
-// Struct_140258110_ch: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140258110_ch {
-    unsigned char _pad_0[0x8];
-    unsigned char item[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRegionObjectList)
-};
-static_assert(sizeof(Struct_140258110_ch) == 0x10, "Struct_140258110_ch layout");
 }
 extern "C" TESRegionObject* TESRegionObject_ctor_57590(char* self, char* parent, char* form, short a4);
 extern "C" TESRegionObjectList* TESRegionObjectList_Copy(char* self, char* apCopyInto);
@@ -595,7 +560,7 @@ TESRegionObject* TESRegionObject::DeletingDtor(unsigned int flags /* src: GUESS 
 // full via pool alloc + memcpy + free), then recurse over node's child list at +0x40 with the new index.
 void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentIndex /* name src: FO4_PDB */) {
     SKD_FN(1402573b0);
-    Struct_1402573b0_node* node /* src: GUESS (medium) (source record, child list at +0x40) */ = (Struct_1402573b0_node*)this;
+    TESRegionObject* node /* src: GUESS (medium) (source record, child list at +0x40) */ = this;
     Struct_1402573b0_table* apData /* name src: FO4_PDB */ = (Struct_1402573b0_table*)apData__p;
     if (apData == nullptr) {
         return;
@@ -617,25 +582,25 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
     int recordIndex = apData->recordIndex;  // src: GUESS (medium) (index of the new record)
     long long byteOffset = (long long)recordIndex * 0x34;  // src: GUESS (medium) (byte offset of the new record)
     Struct_1402573b0_rec* rec = (Struct_1402573b0_rec*)((char*)apData->records + byteOffset);  // src: GUESS (medium) (new record)
-    TESForm* sourceInfo = (TESForm*)node->info;  // src: GUESS (low) (source info block)
+    TESForm* sourceInfo = (TESForm*)node->form;  // src: GUESS (low) (source info block)
     rec->aiParentIndex = aiParentIndex;
     rec->formID = sourceInfo->formID;
-    rec->unk08 = node->data;
-    rec->unk0C = node->unk14;
-    rec->unk0D = node->unk15;
-    rec->unk0E = node->unk16;
-    rec->unk0F = node->unk17;
-    rec->unk10 = node->unk18;
-    rec->unk12 = node->unk1A;
-    rec->unk14 = node->unk1C;
-    rec->unk18 = node->unk20;
-    rec->unk1C = node->unk24;
-    rec->unk20 = node->unk28;
-    rec->unk24 = node->unk2C;
-    rec->unk30 = node->unk38;
-    rec->unk28 = node->unk30;
-    rec->unk2A = node->unk32;
-    rec->unk2C = node->unk34;
+    rec->unk08 = (*(unsigned int*)&node->data.density);
+    rec->unk0C = node->data.cluster;
+    rec->unk0D = node->data.minSlopeDegrees;
+    rec->unk0E = node->data.maxSlopeDegrees;
+    rec->unk0F = node->data.objectFlags;
+    rec->unk10 = node->data.parentRadius;
+    rec->unk12 = node->data.generateNearRadius;
+    rec->unk14 = (*(unsigned int*)&node->data.minimumZ);
+    rec->unk18 = (*(unsigned int*)&node->data.maximumZ);
+    rec->unk1C = (*(unsigned int*)&node->data.sinkBase);
+    rec->unk20 = (*(unsigned int*)&node->data.sinkVariance);
+    rec->unk24 = (*(unsigned int*)&node->data.scaleVariance);
+    rec->unk30 = node->data.vertexColor;
+    rec->unk28 = node->data.xAngleVariance;
+    rec->unk2A = node->data.yAngleVariance;
+    rec->unk2C = node->data.zAngleVariance;
     apData->recordIndex = apData->recordIndex + 1;
     // Recurse over the child list (singly linked, first link at +8 of the head node).
     Struct_1402573b0_child* child = (Struct_1402573b0_child*)&node->children->item;  // src: GUESS (medium) (current child link)
@@ -644,7 +609,7 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
     }
     for (; child != nullptr; child = (Struct_1402573b0_child*)child->next) {
         if (child->regionObject != nullptr) {
-            TESRegionObject_AddToSaveArray((Struct_1402573b0_node*)child->regionObject, apData, recordIndex);
+            TESRegionObject_AddToSaveArray((TESRegionObject*)child->regionObject, apData, recordIndex);
         }
     }
 }
@@ -868,7 +833,7 @@ void* TESRegionObject::Copy(bool copyChildren /* src: GUESS (medium) */, void* d
         TESRegionObjectList_Copy(((Node50*)this)->children, dst->children);
     }
 
-    Struct_140258110_ch* ch = (Struct_140258110_ch*)dst->children;
+    TESRegionObjectList* ch = (TESRegionObjectList*)dst->children;
     ListNode* cur = ch ? (ListNode*)&ch->item : nullptr;
     for (; cur; cur = cur->next) {
         Node50* child = (Node50*)cur->item;

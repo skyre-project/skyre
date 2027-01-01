@@ -2,6 +2,8 @@
 // Layout: types/BGSSaveLoadGlobalData.h
 #include "mem_context.h"
 #include "types/BGSSaveLoadGlobalData.h"
+#include "types/_nested.h"
+#include "types/TESGlobal.h"
 #include "types/NiFile.h"
 #include <stdio.h>
 #include "types/NiBinaryStream.h"
@@ -97,17 +99,6 @@ struct Struct_14061b9a0_item {
     float unk34;  // 34
 };
 static_assert(sizeof(Struct_14061b9a0_item) == 0x38, "Struct_14061b9a0_item layout");
-}
-namespace {
-struct Struct_14061b9a0_node;
-}
-namespace {
-// Struct_14061b9a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14061b9a0_node {
-    void* modifier;                        // 00  src: GUESS (medium)
-    Struct_14061b9a0_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14061b9a0_node) == 0x10, "Struct_14061b9a0_node layout");
 }
 namespace {
 // Struct_14061b9a0_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -585,14 +576,6 @@ static __forceinline void MoveToStart(NiPoint3* position) {
     if (!marker || !MoveToReference(marker))
         MoveToMiddleOfTamriel(position);
 }
-namespace {
-// Struct_14061de80_global: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14061de80_global {
-    unsigned char _pad_0[0x34];
-    float value;  // 34  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_14061de80_global) == 0x38, "Struct_14061de80_global layout");
-}
 // Opaque_14061de80_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14061de80_item;
 typedef uint64_t u64;
@@ -669,14 +652,6 @@ struct TESForm;
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dc138[];
 struct NiNode;
-namespace {
-// Struct_14061e5d0_DAT_1432303b8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14061e5d0_DAT_1432303b8 {
-    unsigned char _pad_0[0x108];
-    unsigned char activeImageSpaceModifiers[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TES)
-};
-static_assert(sizeof(Struct_14061e5d0_DAT_1432303b8) == 0x110, "Struct_14061e5d0_DAT_1432303b8 layout");
-}
 struct TES;
 namespace {
 // Struct_14061e5d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -689,15 +664,6 @@ struct Struct_14061e5d0_entry {
 };
 static_assert(sizeof(Struct_14061e5d0_entry) == 0x18, "Struct_14061e5d0_entry layout");
 }
-namespace {
-// Struct_14061e5d0_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14061e5d0_listNode {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14061e5d0_listNode) == 0x10, "Struct_14061e5d0_listNode layout");
-}
-
 // sub_14061c1a0  name: BGSSaveLoadGlobalData::LoadGlobalData  // src: FO4_PDB (?LoadGlobalData@BGSSaveLoadGlobalData@@SAXPEAVBGSSaveLoadFile@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // static
 void BGSSaveLoadGlobalData::LoadGlobalData(NiFile* self, unsigned int recordCount /* src: GUESS (high) */) {
@@ -840,10 +806,10 @@ bool BGSSaveLoadGlobalData::SaveGlobalData(unsigned int auiGlobalDataType /* nam
     case 5: {
         unsigned count = 0;  // src: GUESS (medium)
         unsigned countOffset = apSaveGameBuffer->StartVariableSizedValue();  // src: GUESS (low)
-        Struct_14061b9a0_node* node = (Struct_14061b9a0_node*)&g_tes->activeImageSpaceModifiers;  // src: GUESS (low)
+        clib::BSSimpleList<ImageSpaceModifierInstance *>* node = &g_tes->activeImageSpaceModifiers;  // src: GUESS (low)
         if (node) {
             do {
-                char* item = (char*)node->modifier;  // src: GUESS (low)
+                char* item = (char*)node->item;  // src: GUESS (low)
                 if (item && (item[0x24] & 1) == 0) {
                     Struct_14061b9a0_info* info = (Struct_14061b9a0_info*)(*(char* (**)(char*))(*(char**)item + 0x138))(item);  // src: GUESS (low)
                     if (info) {
@@ -1434,7 +1400,7 @@ void BGSSaveLoadGlobalData::LoadGlobals(BGSLoadGameBuffer* self /* src: GUESS (m
             if (global) {
                 // flag bit 6 of formFlags marks constant globals, which keep their value
                 if (((global->formFlags >> 6) & 1) == 0) {
-                    ((Struct_14061de80_global*)global)->value = savedValue;
+                    ((TESGlobal*)global)->value = savedValue;
                 }
                 unsigned int idx = map.hash(global);
                 MapEntry* e = map.buckets[idx];
@@ -1551,15 +1517,15 @@ void BGSSaveLoadGlobalData::LoadEffects(BGSLoadGameBuffer* self /* src: GUESS (m
 long long BGSSaveLoadGlobalData::RevertEffects() {
     SKD_FN(14061e5d0);
     long long status;  // src: GUESS (low) last helper return / refcount result, also the function's return value
-    Struct_14061e5d0_listNode* listNode;  // src: GUESS (medium) list node slot at list head + 0x108
+    clib::BSSimpleList<ImageSpaceModifierInstance *>* listNode;  // src: GUESS (medium) list node slot at list head + 0x108
     volatile Struct_14061e5d0_entry* entry;  // src: GUESS (medium) refcounted entry held by the node
-    Struct_14061e5d0_listNode* nextItem;  // src: GUESS (low) successor of the matched item
-    Struct_14061e5d0_listNode* cur;  // src: GUESS (low) list walk cursor
-    Struct_14061e5d0_listNode* prev;  // src: GUESS (low) previous cursor during unlink
+    clib::BSSimpleList<ImageSpaceModifierInstance *>* nextItem;  // src: GUESS (low) successor of the matched item
+    clib::BSSimpleList<ImageSpaceModifierInstance *>* cur;  // src: GUESS (low) list walk cursor
+    clib::BSSimpleList<ImageSpaceModifierInstance *>* prev;  // src: GUESS (low) previous cursor during unlink
     NiRefObject* owned;  // src: GUESS (low) item whose last reference is dropped
     ((void (*)(void* p))ScreenSplatter_Clear)((*(void**)&g_ScreenSplatter_Init_pScreenSplatter));
     status = ((long long (*)(NiNode* p))BSParticleSystemManager_ClearAllParticles)((NiNode*)NiPointer_BSParticleSystemManager_BSParticleSystemManager_spInstance);  // src: GUESS (low)
-    listNode = (Struct_14061e5d0_listNode*)((Struct_14061e5d0_DAT_1432303b8*)g_tes)->activeImageSpaceModifiers;
+    listNode = &g_tes->activeImageSpaceModifiers;
     if (listNode) {
         do {
             entry = (Struct_14061e5d0_entry*)listNode->item;
@@ -1567,13 +1533,13 @@ long long BGSSaveLoadGlobalData::RevertEffects() {
                 if (!(*((volatile unsigned char*)entry + 0x24) & 1)) {
                     // pin the entry with an extra reference while the list is edited
                     _InterlockedIncrement((volatile long*)&entry->refCount);
-                    nextItem = (Struct_14061e5d0_listNode*)listNode->next;
+                    nextItem = listNode->next;
                     if (nextItem || listNode->item) {
                         cur = listNode;
                         prev = listNode;
-                        while (cur->item != (void*)entry) {
+                        while ((void *)cur->item != (void*)entry) {
                             prev = cur;
-                            cur = (Struct_14061e5d0_listNode*)cur->next;
+                            cur = cur->next;
                             if (!cur)
                                 goto LABEL_18;
                         }
@@ -1607,7 +1573,7 @@ long long BGSSaveLoadGlobalData::RevertEffects() {
                 }
                 entry->unk14 = 0;
             }
-            listNode = (Struct_14061e5d0_listNode*)listNode->next;
+            listNode = listNode->next;
         } while (listNode);
     }
     return status;  // src: GUESS (low)

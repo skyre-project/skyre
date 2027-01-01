@@ -2,6 +2,7 @@
 // Layout: types/BGSEntryPointPerkEntry.h
 #include "polymorphic_object.h"
 #include "types/BSHandleRefObject.h"
+#include "types/_nested.h"
 #include "types/TESBoundObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -20,21 +21,6 @@
 #include "global_names.h"  // global names
 #include "types/TESCondition.h"
 #include "array_element.h"
-
-namespace {
-// Struct_140398120_conditionData: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140398120_conditionData {
-    unsigned long long count;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140398120_entryData: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140398120_entryData {
-    unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
-};
-}
 
 namespace {
 // Struct_1403960d0_created: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -384,14 +370,14 @@ BGSEntryPointPerkEntry* BGSEntryPointPerkEntry::DeletingDtor(unsigned int flags 
     char* conditionData = *(char**)(&this->conditions);  // src: GUESS (medium)
     if (conditionData) {
         unsigned long long* header = (unsigned long long*)(conditionData - 8);  // src: GUESS (medium)
-        CRT_EHVectorDestructorIterator(conditionData, 8, ((Struct_140398120_conditionData*)conditionData)[-1].count, (void (*)(void*))TESCondition_dtor);
+        CRT_EHVectorDestructorIterator(conditionData, 8, (unsigned long long)((TESCondition*)conditionData)[-1].head, (void (*)(void*))TESCondition_dtor);
         operator_delete_array_sized(header, 8 * *header + 8);
     }
     BGSEntryPointFunctionData* functionData = this->functionData;
     if (functionData)
         ((void (*)(void*, int))(*(BGSEntryPointFunctionData_vtbl**)(functionData))->__vecDelDtor)(functionData, 1);
     *(unsigned short*)(&this->entryData) = 0;
-    ((Struct_140398120_entryData*)(&this->entryData))->unk02 = 0;
+    (&this->entryData)->numArgs = 0;
     *(void**)(&this->conditions) = 0;
     this->functionData = 0;
     // Restore the base vtable so the dtor chain sees a consistent object.

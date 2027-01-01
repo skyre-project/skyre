@@ -339,7 +339,7 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
         return (long long)this->request;
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!oldRequest)
         return (long long)request;
     if (_InterlockedExchangeAdd((volatile long*)&((PathingRequest*)oldRequest)->_refCount, -1) == 1)
@@ -382,7 +382,7 @@ void* CombatPathT_Generic_Flank_Flank_Ref::CloneRequest_140894f20() {
         return this->request;
     if (newRequest)
         _InterlockedIncrement((volatile long*)&newRequest->refCount);
-    this->request = newRequest;
+    this->request = (CombatPathingRequest*)newRequest;
     if (!oldRequest)
         return newRequest;  // src: GUESS (low)
     // Drop the old request's reference; destroy it when the count hits zero.
@@ -415,7 +415,7 @@ void* CombatPathT_Generic_Flank_Flank_Ref::Destruct_1408950c0(unsigned int delet
     {
         // declared base first, so it is destroyed last: the member, then CombatPath's destructor
         CombatPathBase1408950c0 base{(CombatPath*)this};
-        RequestMember1408950c0 request{&this->request};
+        RequestMember1408950c0 request{(void **)&this->request};
     }
     if (deleteFlags & 1)
         operator_delete_sized(this, 0x108);

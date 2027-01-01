@@ -1,6 +1,7 @@
 // PathingSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathingSpace.h
 #include "types/PathingSpace.h"
+#include "types/TESObjectCELL.h"
 #include "types/TESWorldSpace.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -11,16 +12,6 @@ extern "C" bool TESWorldSpace_GetMaxHeightAtPoint_123c0(void* self, void* center
 extern "C" char DAT_1418dda28[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct Opaque_1404e3890_v4;
-namespace {
-// Struct_1404e3890_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404e3890_a3 {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0xE7];
-    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1404e3890_a3) == 0x130, "Struct_1404e3890_a3 layout");
-}
 extern "C" char vtbl_1418dda50[];
 namespace {
 // Struct_1404e3970_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -74,7 +65,7 @@ PathingSpace* PathingSpace::DeletingDtor(unsigned int flags /* src: GUESS (mediu
 // sub_1404e3890: PathingSpace constructor
 PathingSpace* PathingSpace::Construct_1404e3890(TESWorldSpace* worldSpace, void* object__p) {
     SKD_FN(1404e3890);
-    Struct_1404e3890_a3* object /* src: GUESS (low) */ = (Struct_1404e3890_a3*)object__p;
+    TESObjectCELL* object /* src: GUESS (low) */ = (TESObjectCELL*)object__p;
     this->_refCount = 0;
     *(void**)this = vtbl_1418dda50;
     this->type = -1;
@@ -85,7 +76,7 @@ PathingSpace* PathingSpace::Construct_1404e3890(TESWorldSpace* worldSpace, void*
         return this;
     }
 
-    if ((object->cellFlags & 1) == 0) {
+    if (((*(unsigned char*)&object->cellFlags) & 1) == 0) {
         Opaque_1404e3890_v4* unk128 = (Opaque_1404e3890_v4*)(object->worldSpace);
         if (unk128) {
             this->type = 1;

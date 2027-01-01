@@ -183,14 +183,6 @@ extern "C" char DAT_141a4c3f0[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
-namespace {
-// Struct_140f0e240_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f0e240_self {
-    unsigned char _pad_0[0x58];
-    unsigned int bones;  // 58  src: GUESS (low) (field of NiSkinData)
-};
-static_assert(sizeof(Struct_140f0e240_self) == 0x5C, "Struct_140f0e240_self layout");
-}
 // Opaque_140f0e240_boneBuffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f0e240_boneBuffer;
 // Opaque_140f0e720_ptr: an object the code only passes on; src: SHAPE (class not known)
@@ -472,7 +464,7 @@ void** NiSkinData::Destruct_140f0e240() {
     *(void**)self = NiSkinData_vftable;
     if (*(void**)((char*)self + offsetof(MemoryManager, heapsByContext[7]))) {
         // per-bone entries are 0x58 bytes; each holds a buffer pointer at +0x48
-        for (unsigned index = 0; index < ((Struct_140f0e240_self*)self)->bones; ++index) {  // src: GUESS (high)
+        for (unsigned index = 0; index < ((NiSkinData*)self)->bones; ++index) {  // src: GUESS (high)
             s64 entryOffset = 0x58LL * index;  // src: GUESS (medium)
             Opaque_140f0e240_boneBuffer* boneBuffer = (Opaque_140f0e240_boneBuffer*)*(void**)(((char*)self->heapsByContext[7]) + entryOffset + 0x48);  // src: GUESS (medium)
             MemoryManager::Instance().Deallocate(boneBuffer, 0);

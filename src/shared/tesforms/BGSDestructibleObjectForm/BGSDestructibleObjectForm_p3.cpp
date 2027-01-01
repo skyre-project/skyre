@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSDestructibleObjectForm.cpp.
 #include "singletons.h"
 #include "types/BGSDestructibleObjectForm.h"
+#include "types/Actor.h"
 #include "types/_nested.h"
 #include "ref_release.h"
 #include "types/NiObject.h"
@@ -70,13 +71,6 @@ struct Struct_1401d35c0_fileArray {
     unsigned char count;  // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
     void* entries;  // 08  src: GUESS (low)
-};
-}
-namespace {
-// Struct_1401d36e0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401d36e0_ref {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
@@ -375,13 +369,6 @@ static_assert(sizeof(Struct_1401d5ec0_outEntry) == 0x8, "Struct_1401d5ec0_outEnt
 namespace {
 // Struct_1401d5ec0_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of DestructibleObjectData at the same offsets
-struct Struct_1401d5ec0_entries {
-    int health;                          // 00
-    unsigned char numStages;                // 04
-    unsigned char _pad_5[0x3];
-    void* stagesArray;  // 08
-};
-static_assert(sizeof(Struct_1401d5ec0_entries) == 0x10, "Struct_1401d5ec0_entries layout");
 }
 namespace {
 // Struct_1401d5ec0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -446,7 +433,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
             unsigned char curPct = (unsigned char)(int)FloatCeil((health / maxF) * 100.0f);
             float newHealth = health - dmg;
             if ((char)ref->formType == 0x3e) {
-                char* av = (char*)((Struct_1401d36e0_ref*)ref)->actorValueOwner;
+                char* av = (char*)&static_cast<ActorValueOwner&>(*((Actor*)ref));
                 newHealth = ((float (*)(void*, int))(*(const ActorValueOwner_vtbl**)av)->GetActorValue)(av, 0x18);  // class: GUESS (confidence: medium) (read, not recorded)
             }
             float newHealthClamped = newHealth > 0.0f ? newHealth : 0.0f;
@@ -922,12 +909,12 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
     BGSDestructibleObjectForm* self /* src: GUESS (high) */ = this;
     Struct_1401d5ec0_outEntry* outEntry /* src: GUESS (medium) */ = (Struct_1401d5ec0_outEntry*)outEntry__p;
     int levelInt = level;  // src: GUESS (medium)
-    Struct_1401d5ec0_entries* entries = (Struct_1401d5ec0_entries*)self->data;  // src: GUESS (medium)
+    DestructibleObjectData* entries = self->data;  // src: GUESS (medium)
     float accum = 0.0f;  // src: GUESS (medium)
     int prevWeight = 0;  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (medium)
     Struct_1401d5ec0_found* found = 0;  // src: GUESS (medium)
-    float prevValue = (float)((float)entries->health * (float)levelInt) * 0.0099999998f;  // src: GUESS (medium)
+    float prevValue = (float)((float)(*(int*)&entries->health) * (float)levelInt) * 0.0099999998f;  // src: GUESS (medium)
     if (entries->numStages) {
         for (;;) {
             Struct_1401d5ec0_entry* entry = (Struct_1401d5ec0_entry*)((char**)entries->stagesArray)[(size_t)index];  // src: GUESS (medium)
@@ -937,8 +924,8 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
                     return -1.0f;
                 int entryLevelInt = entryLevel;  // src: GUESS (medium)
                 BGSExplosion* entryForm = (BGSExplosion*)entry->entryForm;  // src: GUESS (medium)
-                accum = accum + (prevValue - (float)((float)((float)entries->health * (float)entryLevelInt) * 0.0099999998f)) / (float)prevWeight;
-                prevValue = (float)((float)entries->health * (float)entryLevelInt) * 0.0099999998f;
+                accum = accum + (prevValue - (float)((float)((float)(*(int*)&entries->health) * (float)entryLevelInt) * 0.0099999998f)) / (float)prevWeight;
+                prevValue = (float)((float)(*(int*)&entries->health) * (float)entryLevelInt) * 0.0099999998f;
                 if (entryForm) {
                     if (((float (*)(BGSExplosion* p))BGSExplosion_GetOuterRadius)(entryForm) >= threshold) {
                         found = (Struct_1401d5ec0_found*)entry->entryForm;
@@ -947,7 +934,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
                     }
                 }
             }
-            entries = (Struct_1401d5ec0_entries*)self->data;
+            entries = self->data;
             ++index;
             prevWeight = entry->weight;
             if (index >= entries->numStages)

@@ -31,18 +31,6 @@ extern "C" void* BSLightingShaderMaterialBase_dtor_23680(void* self);  // 141523
 
 MADE_BY(BSLightingShaderMaterialEye, 0xD0, 1415250e0);
 
-namespace {
-// Struct_1415250e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415250e0_this {
-    unsigned char _pad_0[0xB8];
-    unsigned char leftEyeY[0x4];           // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    float leftEyeZ;                        // BC  src: GUESS (low)
-    unsigned char rightEyeX[0x4];           // C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    float rightEyeY;                        // C4  src: GUESS (low)
-    unsigned int rightEyeZ;                 // C8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415250e0_this) == 0xCC, "Struct_1415250e0_this layout");
-}
 static inline void release_ref(char* obj) {
     volatile long* rc = (volatile long*)(obj + 8);
     if (_InterlockedExchangeAdd(rc, -1) == 1)
@@ -80,9 +68,9 @@ BSLightingShaderMaterialEye* BSLightingShaderMaterialEye::Construct() {
     this->envTexture = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
     this->envMaskTexture = 0;
     *(unsigned long long*)&this->envMapScale = 0x3F800000;
-    *(unsigned long long*)((Struct_1415250e0_this*)this)->leftEyeY = 0;
-    *(unsigned long long*)((Struct_1415250e0_this*)this)->rightEyeX = 0;
-    ((Struct_1415250e0_this*)this)->rightEyeZ = 0;
+    *(unsigned long long*)&this->eyeCenter[0].y = 0;
+    *(unsigned long long*)&this->eyeCenter[1].x = 0;
+    this->eyeCenter[1].z = 0.0f;
     this->eyeCenter[0].x = NiPoint3_ZERO;
     this->eyeCenter[0].y = g_HighProcessData_ctor_float;
     this->eyeCenter[0].z = g_HighProcessData_ctor_float_2;

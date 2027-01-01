@@ -1,18 +1,10 @@
 // name: IsBeingRidden_Condition  // src: EXE (script command table entry 14208c9b0 "IsBeingRidden": its condition function)
 // sub_140338420: if a1 (or a1-0x70 sibling) has type byte 0x3E and flag bit 1 set, call helpers and write 1.0 to *a4 on success; returns 1.
 #include "types/ExtraDataList.h"
+#include "types/Actor.h"
 #include "types/TESObjectREFR.h"
 #include "types/BaseExtraList.h"
 struct BaseExtraList;
-
-namespace {
-// Struct_140338420_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140338420_target_2 {
-    unsigned char _pad_0[0x204];
-    unsigned int stateFlags;  // 204  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140338420_target_2) == 0x208, "Struct_140338420_target_2 layout");
-}
 
 namespace {
 // Struct_140338420_target: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -39,7 +31,7 @@ extern "C" char sub_140338420(TESObjectREFR* self /* src: GUESS (medium) */, Opa
         // type byte 0x1A must be 0x3E for the object to qualify
         if (self->formType == 0x3E)
             target = self;
-        if (target && ((((((Struct_140338420_target_2*)target)->stateFlags)) >> 1) & 1)) {
+        if (target && ((((((Actor*)target)->boolFlags)) >> 1) & 1)) {
             BaseExtraList* sub = (BaseExtraList*)&target->extraList;  // src: GUESS (medium)
             char* lock = (char*)&((ExtraDataList*)sub)->_lock;  // src: GUESS (medium)
             BSReadWriteLock_LockForRead(lock);

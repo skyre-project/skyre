@@ -13,7 +13,7 @@ extern "C" unsigned char sub_140f89bc0(NiUVData* self, Opaque_140f89bc0_data* da
         ((void (*)(void))NiAnimationKey_ms_deletes[self->vOffsetType])();
     if (data && count) {
         self->numVOffsetKeys = count;
-        self->vOffsetKeys = data;
+        self->vOffsetKeys = (NiFloatKey*)data;
         self->vOffsetType = index;
         result = NiAnimationKey_ms_keysizes[index];
     } else {

@@ -8,16 +8,6 @@
 #include "mem_tag_handle_ref_spin_guard.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_140983e80_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140983e80_records {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // +08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140983e80_records) == 0x18, "Struct_140983e80_records layout");
-}
 extern "C" char IsStringBlank(const void*);
 extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);
 extern "C" bool BSString_Set_0d710(void*, const char*, unsigned int);
@@ -89,11 +79,11 @@ void SubtitleManager::ShowSubtitle(Actor* ref /* src: GUESS (medium) referenced 
             handle = refHandle;
         }
         Rec rec(handle, (const char*)name, flag);  // src: GUESS (medium) record built before append
-        Struct_140983e80_records* records = (Struct_140983e80_records*)&self->subtitlePriorityArray;  // src: GUESS (medium) BSTArray header of the record list
+        clib::BSTArray<void>* records = &self->subtitlePriorityArray;  // src: GUESS (medium) BSTArray header of the record list
         u32 slot;  // src: GUESS (medium) index returned by AddUninitialized, or 0xffffffff
         {
             Functor f(((char*)records));  // src: GUESS (low) allocator functor for the array
-            slot = BSTArrayBase_AddUninitialized(&records->count, &f, records->capacity, 0x20);
+            slot = BSTArrayBase_AddUninitialized(&records->size, &f, records->capacity, 0x20);
         }
         if (slot != 0xffffffff) rec.CopyTo(*(Rec**)records + slot);
     }

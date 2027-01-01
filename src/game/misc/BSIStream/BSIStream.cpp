@@ -20,15 +20,6 @@ struct Struct_140fe47a0_obj_b {
 }
 
 namespace {
-// Struct_140fe47a0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fe47a0_obj {
-    unsigned char _pad_0[0x10];
-    unsigned int flags;  // 10  src: GUESS (low) (field of BSResource__Stream)
-};
-static_assert(sizeof(Struct_140fe47a0_obj) == 0x14, "Struct_140fe47a0_obj layout");
-}
-
-namespace {
 // Struct_140fe4e10_owned: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe4e10_owned {
     unsigned char _pad_0[0x10];
@@ -131,10 +122,10 @@ BSIStream* BSIStream::Construct_140fe47a0(void** objRef /* src: GUESS (medium) *
             if (!again) break;
         } while (true);
     }
-    if (obj != 0 && (*(unsigned char*)&((Struct_140fe47a0_obj*)obj)->flags & 1) == 0) {
+    if (obj != 0 && (*(unsigned char*)&((BSResource__Stream*)obj)->flags & 1) == 0) {
         unsigned u;  // src: GUESS (medium)
         for (;;) {
-            u = ((Struct_140fe47a0_obj*)obj)->flags;
+            u = ((BSResource__Stream*)obj)->flags;
             if (_InterlockedCompareExchange((volatile long*)&((BSResource__Stream*)obj)->flags, u | 10, u) == (long)u) break;
         }
         // retail: rax = vtable; call [rax+8] with rcx = obj (was one deref too many -- vtable[0]+8 -- and no `this`)
@@ -149,7 +140,7 @@ L1:
     ((TIStream*)this)->Construct((char*)&rec);
     BSFixedString_Release((clib::BSFixedString*)&h);
     if (obj != 0) {
-        unsigned u = ((Struct_140fe47a0_obj*)obj)->flags;  // src: GUESS (medium)
+        unsigned u = ((BSResource__Stream*)obj)->flags;  // src: GUESS (medium)
         unsigned nu;  // src: GUESS (medium)
         for (;;) {
             nu = u - 0x1000;

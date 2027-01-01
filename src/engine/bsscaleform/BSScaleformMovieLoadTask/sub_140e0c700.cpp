@@ -3,6 +3,7 @@
 // stream, then for each import reads {id, name}, resolves it, appends it to a new import record, registers the record
 // (sub_140df8650) and pushes an import-node (vtbl_141a3cdd8) on the loader's array at +0x3d0.
 #include "types/GMemoryHeap.h"
+#include "types/GFxMovieDataDef__LoadTaskData.h"
 #include "types/GFxStream.h"
 #include "types/GFxDataAllocator.h"
 #include "types/GFxLoadProcess.h"
@@ -17,16 +18,6 @@ struct Struct_ReleaseStr_xFFFFFFFFFFFFFFFCll {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_140e0c700_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e0c700_unk38 {
-    unsigned char _pad_0[0x10];
-    unsigned char dataAllocator[0xC8];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int unkD8;                 // D8
-};
-static_assert(sizeof(Struct_140e0c700_unk38) == 0xDC, "Struct_140e0c700_unk38 layout");
 }
 
 namespace {
@@ -140,7 +131,7 @@ extern "C" void sub_140e0c700(GFxLoadProcess* loader /* src: GUESS (medium) */, 
     if (*tagPtr == 0x47)
         GFxLoadProcess_ReadU16(loader);
 
-    GFxDataAllocator* recPool = (GFxDataAllocator*)((Struct_140e0c700_unk38*)loader->pLoadData)->dataAllocator;  // src: GUESS (medium) allocator for import records
+    GFxDataAllocator* recPool = (GFxDataAllocator*)loader->pLoadData->TagMemAllocator;  // src: GUESS (medium) allocator for import records
     unsigned long long recPoolLeft = recPool->BytesLeft;  // src: GUESS (medium) free bytes in pool
     unsigned long long* importRec;  // src: GUESS (medium) new import record
     if (recPoolLeft < 0x30) {
@@ -156,7 +147,7 @@ extern "C" void sub_140e0c700(GFxLoadProcess* loader /* src: GUESS (medium) */, 
     GStringLH_ctor_fd1b0(importRec + 3);
     ((Struct_140e0c700*)importRec)->unk20 = 0;
     ((Struct_140e0c700*)importRec)->unk28 = 0;
-    ((Struct_140e0c700_importRec*)importRec)->unk20 = ((Struct_140e0c700_unk38*)loader->pLoadData)->unkD8;
+    ((Struct_140e0c700_importRec*)importRec)->unk20 = loader->pLoadData->LoadingFrame;
     GString_assign_fd1f0(importRec + 3, &sourceUrl);
 
     if (importCount) {
@@ -212,7 +203,7 @@ extern "C" void sub_140e0c700(GFxLoadProcess* loader /* src: GUESS (medium) */, 
     }
     GFxLoadProcess_AddImportData(loader, importRec);
 
-    GFxDataAllocator* nodePool = (GFxDataAllocator*)((Struct_140e0c700_unk38*)loader->pLoadData)->dataAllocator;  // src: GUESS (medium) allocator for import nodes
+    GFxDataAllocator* nodePool = (GFxDataAllocator*)loader->pLoadData->TagMemAllocator;  // src: GUESS (medium) allocator for import nodes
     unsigned long long nodePoolLeft = nodePool->BytesLeft;  // src: GUESS (medium) free bytes in node pool
     Struct_140e0c700_importNode* importNode;  // src: GUESS (medium) new import-node
     if (nodePoolLeft < 0x10) {

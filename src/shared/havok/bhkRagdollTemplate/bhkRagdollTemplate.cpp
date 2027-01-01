@@ -17,15 +17,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14109dc90_member18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14109dc90_member18 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14109dc90_member18) == 0x18, "Struct_14109dc90_member18 layout");
-}
-
-namespace {
 // Struct_14109d9f0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109d9f0_newObj {
     unsigned char _pad_0[0x8];
@@ -51,14 +42,6 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 struct NiExtraData;
-namespace {
-// Struct_14109dbb0_field18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14109dbb0_field18 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14109dbb0_field18) == 0x18, "Struct_14109dbb0_field18 layout");
-}
 extern "C" char DAT_14331d820[];
 extern "C" void* NiExtraData_SetName(NiExtraData* object /* src: GUESS (low) */, void* table /* src: GUESS (low) */);
 // 140ef9b50
@@ -175,9 +158,9 @@ bhkRagdollTemplate* bhkRagdollTemplate::Construct() {
     SKD_FN(14109dc90);
     this->Construct_140ef9a70();
     *(void**)this = bhkRagdollTemplate_vftable;
-    Struct_14109dc90_member18* member18 = (Struct_14109dc90_member18*)&this->ragdollTemplateA;  // src: GUESS (medium) (field at 0x18, constructed first)
+    clib::BSTArray<void>* member18 = &this->ragdollTemplateA;  // src: GUESS (medium) (field at 0x18, constructed first)
     BSTArrayHeapAllocator_ctor((char*)member18);
-    BSTArrayBase_ctor((char*)&member18->unk10);
+    BSTArrayBase_ctor((char*)&member18->size);
     return this;
 }
 
@@ -251,9 +234,9 @@ bhkRagdollTemplate* bhkRagdollTemplate::Create_14109dbb0() {
     if (obj) {
         obj->Construct_140ef9a70();
         (*(void**)obj) = bhkRagdollTemplate_vftable;
-        Struct_14109dbb0_field18* templateSlots = (Struct_14109dbb0_field18*)&obj->ragdollTemplateA;  // src: GUESS (low)
+        clib::BSTArray<void>* templateSlots = &obj->ragdollTemplateA;  // src: GUESS (low)
         ((char* (*)(void* field /* src: GUESS (low) */))BSTArrayHeapAllocator_ctor)(templateSlots);
-        ((char* (*)(void* field /* src: GUESS (low) */))BSTArrayBase_ctor)(&templateSlots->unk10);
+        ((char* (*)(void* field /* src: GUESS (low) */))BSTArrayBase_ctor)((unsigned char(*)[8])&templateSlots->size);
         object = obj;
     } else {
         object = 0;

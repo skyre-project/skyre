@@ -283,14 +283,6 @@ static_assert(offsetof(WaterSystem, f128) == 0x128, "WaterSystem layout");
 
 }
 struct NiUpdateData;
-namespace {
-// Struct_14052a890_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14052a890_sub {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_14052a890_sub) == 0xF8, "Struct_14052a890_sub layout");
-}
 struct PlayerCharacter;
 struct TES;
 namespace {
@@ -694,7 +686,7 @@ void TESWaterSystem::UpdateWaterDisplacementGeometry() {
     for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high) (loop index)
         Struct_14052a890_item* item = (Struct_14052a890_item*)((char**)this->waterDisplacement.data)[i];  // src: GUESS (low) (array entry)
         if (10.0f > this->timeSinceLastRipplePlaced && (item->itemFlags & 1) != 0) {
-            Struct_14052a890_sub* sub = (Struct_14052a890_sub*)item->waterObject;  // src: GUESS (low) (entry's object)
+            NiAVObject* sub = (NiAVObject*)item->waterObject;  // src: GUESS (low) (entry's object)
             sub->flags &= ~1u;
             item->itemFlags &= ~1u;
         }

@@ -121,14 +121,6 @@ extern "C" void AIProcess_InitiateCombatInterruptOverridePackage_MiddleHigh(AIPr
 extern "C" unsigned short ActorState_DoGetMoveMode(long long);  // 1406e14f0
 extern "C" unsigned short ActorState_GetMoveModeForMaxSpeed(long long, unsigned char);  // 1406e1410
 extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess*);  // 1407220d0
-namespace {
-// Struct_1406f5e80_high: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f5e80_high {
-    unsigned char _pad_0[0x2AC];
-    float procedureEvalTimer;  // 2AC  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f5e80_high) == 0x2B0, "Struct_1406f5e80_high layout");
-}
 extern "C" NiNode* TESObjectREFR_Get3D2(char* ref);  // 1402ebce0
 extern "C" unsigned char bhkWorld_IsActive(NiNode* a, bool b, unsigned int c);  // 14104ce70
 extern "C" float Calendar_GetHour(void* a);  // 140645fe0
@@ -382,14 +374,6 @@ inline unsigned arraySize(char* obj, unsigned long long off) {
 
 }
 namespace {
-// Struct_1406fc370_charTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406fc370_charTarget {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1406fc370_charTarget) == 0x208, "Struct_1406fc370_charTarget layout");
-}
-namespace {
 // Struct_1406fc370_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406fc370_entry {
     unsigned char _pad_0[0x8];
@@ -603,14 +587,6 @@ struct RefGuard {
         }
     }
 };
-}
-namespace {
-// Struct_1406ffef0_highData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406ffef0_highData_2 {
-    unsigned char _pad_0[0x3FA];
-    unsigned short secondReplacedItemType;  // 3FA  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406ffef0_highData_2) == 0x3FC, "Struct_1406ffef0_highData_2 layout");
 }
 namespace {
 // Struct_1406ffef0_highData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -964,7 +940,7 @@ unsigned int AIProcess::CalculateMoveMode(Actor* ref /* src: GUESS (low) */, flo
 float AIProcess::GetProcedureEvalTimer() {
     SKD_FN(1406f5e80);
     HighProcessData* high = this->high;
-    return high ? ((Struct_1406f5e80_high*)high)->procedureEvalTimer : 0.0f;
+    return high ? high->procedureEvalTimer : 0.0f;
 }
 
 // sub_1406f5ec0  name: AIProcess::FinishDying  // src: FO4_PDB (AIProcess::FinishDying, exact hash of the masked bytes, unique on both sides)
@@ -1202,7 +1178,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* loadBuffer /* src: GUESS (medi
                 if (!targetForm)
                     goto do_2b7b0;
                 {
-                    Struct_1406fc370_charTarget* charTarget = (Struct_1406fc370_charTarget*)((targetForm->formType == FormType::kActorCharacter) ? ((char*)targetForm) : nullptr);  // src: GUESS (medium)
+                    Actor* charTarget = (Actor*)((targetForm->formType == FormType::kActorCharacter) ? ((char*)targetForm) : nullptr);  // src: GUESS (medium)
                     if (!charTarget || ((charTarget->boolFlags >> 1) & 1) == 0) {
                         unsigned int hval = actor->cartHandle;
                         unsigned int idx = hval & 0xFFFFF;
@@ -1248,7 +1224,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* loadBuffer /* src: GUESS (medi
                 self_->middleHigh->loadedRightHandEquipType = BGSEquipType_GetEquipTypeID((char*)nameB);
 
                 MiddleHighProcessData* mhData = self_->middleHigh;  // src: GUESS (medium)
-                IAnimationSetCallbackFunctor* slotPair = (IAnimationSetCallbackFunctor*)(*(long long*)&mhData->weaponAnimationCallback);  // src: GUESS (low)
+                IAnimationSetCallbackFunctor* slotPair = mhData->weaponAnimationCallback;  // src: GUESS (low)
                 unsigned short mhShort306 = mhData->loadedRightHandEquipType;  // src: GUESS (low)
                 unsigned int actorFlagsE0 = refNode->actorState2.weaponState & 0xE0;  // src: GUESS (low)
                 if (slotPair) {
@@ -1486,7 +1462,7 @@ bool AIProcess::FadeUpdate(Actor* apActor /* name src: FO4_PDB */, float afFadeD
         float cur = state->fadeAlpha;  // src: GUESS (medium)
         if (cur > 0.0f) {
             state->fadeAlpha = cur - step;
-            HighProcessData* s = (HighProcessData*)this->high;  // src: GUESS (low)
+            HighProcessData* s = this->high;  // src: GUESS (low)
             if (0.0f > s->fadeAlpha) {
                 *(int*)&s->fadeAlpha = 0;
                 this->high->fadeTrigger = nullptr;
@@ -1495,8 +1471,8 @@ bool AIProcess::FadeUpdate(Actor* apActor /* name src: FO4_PDB */, float afFadeD
     } else if (mode == 4) {
         if (((char*)apActor) == (char*)g_pPlayer) {
             state->fadeAlpha = 1.0f;
-            HighProcessData* s = (HighProcessData*)this->high;  // src: GUESS (low)
-            TESObjectREFR* extra = (TESObjectREFR*)s->fadeTrigger;  // src: GUESS (medium) [retyped extra -> TESObjectREFR: GUESS (confidence: medium), read off the code]
+            HighProcessData* s = this->high;  // src: GUESS (low)
+            TESObjectREFR* extra = s->fadeTrigger;  // src: GUESS (medium) [retyped extra -> TESObjectREFR: GUESS (confidence: medium), read off the code]
             s->fadeTrigger = nullptr;
             if (extra)
                 extra->ActivateRef((char*)apActor, (unsigned char)nullptr, (long long)nullptr, 1, false);
@@ -1505,7 +1481,7 @@ bool AIProcess::FadeUpdate(Actor* apActor /* name src: FO4_PDB */, float afFadeD
         }
 
         state->fadeAlpha = state->fadeAlpha - step;
-        HighProcessData* s = (HighProcessData*)this->high;  // src: GUESS (low)
+        HighProcessData* s = this->high;  // src: GUESS (low)
         if (0.0f > s->fadeAlpha) {
             *(int*)&s->fadeAlpha = 0;
             HighProcessData* processState = this->high;  // src: GUESS (low)
@@ -1543,7 +1519,7 @@ bool AIProcess::FadeUpdate(Actor* apActor /* name src: FO4_PDB */, float afFadeD
         }
     } else if (mode == 5) {
         state->fadeAlpha = state->fadeAlpha - step;
-        HighProcessData* s = (HighProcessData*)this->high;  // src: GUESS (low)
+        HighProcessData* s = this->high;  // src: GUESS (low)
         if (0.0f > s->fadeAlpha) {
             *(int*)&s->fadeAlpha = 0;
             Script_AddPendingDisabledReference((long long)apActor, 0);
@@ -1697,7 +1673,7 @@ HighProcessData* AIProcess::ResetEquippedHandIndices() {
     if (!highData) return nullptr;
     *(unsigned short*)&highData->replacedItemTypes = 0xffff;
     highData = this->high;
-    (((Struct_1406ffef0_highData_2*)highData)->secondReplacedItemType) = 0xffff;
+    ((*(unsigned short*)&highData->replacedItemTypes[1])) = 0xffff;
     return highData;
 }
 
@@ -1883,7 +1859,7 @@ void AIProcess::ProcessGuard(Actor* actor /* src: GUESS (high) */) {
     }
     if (this->high) this->high->detectAlert = false;
     TESPackage* const package = this->GetPackageThatIsRunning();
-    TESObjectREFR* guarded = (TESObjectREFR*)package->ComputeInitialTarget(actor);
+    TESObjectREFR* guarded = package->ComputeInitialTarget(actor);
     if (!guarded) guarded = actor;
     unsigned handle;
     ReferencePointer container;  // that it is in
@@ -1990,7 +1966,7 @@ __forceinline void SetDestination(PathingRequestFlyLand* request, Actor* actor, 
 }
 __forceinline void SetDestination(PathingRequestFlyLand* request, Actor* actor, Location* location) {
     RequestPointer passed(request);
-    TESObjectCELL* const cell = *(TESObjectCELL**)&actor->parentCell;
+    TESObjectCELL* const cell = actor->parentCell;
     actor->BuildRequest(&passed.request, location, cell, (TESForm*)actor->GetWorldSpace(), -1.0f, nullptr);
 }
 __forceinline void SetHeading(PathingRequestFlyLand* request, float angle) {

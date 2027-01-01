@@ -48,24 +48,6 @@ struct Struct_14046a120_object {
 }
 
 namespace {
-// Struct_140469ee0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140469ee0_subObj {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140469ee0_subObj) == 0x18, "Struct_140469ee0_subObj layout");
-}
-
-namespace {
-// Struct_14046d190_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14046d190_refHolder {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14046d190_refHolder) == 0xC, "Struct_14046d190_refHolder layout");
-}
-
-namespace {
 // Struct_14046acf0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046acf0_this {
     unsigned char _pad_0[0x3C];
@@ -293,15 +275,6 @@ __forceinline bool Call6a6920(char* s) {
 struct TESObjectCELL;
 struct TESObjectREFR;
 namespace {
-// Struct_14046b650_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14046b650_target {
-    unsigned char _pad_0[0x54];
-    unsigned char location[0xC];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long parentCell;                    // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14046b650_target) == 0x68, "Struct_14046b650_target layout");
-}
-namespace {
 // Struct_14046b650_pendingObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046b650_pendingObj {
     unsigned char _pad_0[0x54];
@@ -310,17 +283,6 @@ struct Struct_14046b650_pendingObj {
     float unk5C;                        // 5C
 };
 static_assert(sizeof(Struct_14046b650_pendingObj) == 0x60, "Struct_14046b650_pendingObj layout");
-}
-namespace {
-// Struct_14046b650_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSProcedureFleeExecState by the code it comes from or goes to, field names from there)
-struct Struct_14046b650_self {
-    unsigned char _pad_0[0x60];
-    unsigned int teleportDoorHandle;  // 60
-    unsigned char _pad_64[0x5];
-    char useDynamicGoalLocation;  // 69  // src: FO4_PDB (confidence: medium) (BGSProcedureFleeExecState::bUseDynamicGoalLocation)
-    unsigned char _pad_6A[0x6];
-};
-static_assert(sizeof(Struct_14046b650_self) == 0x70, "Struct_14046b650_self layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -454,33 +416,6 @@ struct Struct_14046c5d0_moveCtx {
 static_assert(sizeof(Struct_14046c5d0_moveCtx) == 0x70, "Struct_14046c5d0_moveCtx layout");
 }
 namespace {
-// Struct_14046c5d0_v58: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14046c5d0_v58 {
-    unsigned char _pad_0[0x8];
-    long refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char startLocation[0x2B];          // 10  src: GUESS (medium)
-    char clientData;                         // 3B  src: GUESS (medium)
-    unsigned char _pad_3C[0x4];
-    float startHeading;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x3E];
-    char goalFlags;  // 82  src: GUESS (low)
-    unsigned char _pad_83[0x9];
-    float maxDistance;  // 8C  src: GUESS (low)
-    unsigned char _pad_90[0x8];
-    void* avoidArray;  // 98  src: GUESS (low)
-    unsigned char _pad_A0[0x1A];
-    unsigned short searchFlags;  // BA  src: GUESS (medium)
-    unsigned char _pad_BC[0x14];
-    unsigned int actorFlags;  // D0  src: GUESS (medium)
-    unsigned char _pad_D4[0x24];
-    void* moveParams;                        // F8  src: GUESS (low)
-    float moveSpeed;                       // 100  src: GUESS (low)
-    unsigned char _pad_104[0x4];
-};
-static_assert(sizeof(Struct_14046c5d0_v58) == 0x108, "Struct_14046c5d0_v58 layout");
-}
-namespace {
 struct Self;
 struct T {
     char data[0x30];
@@ -572,13 +507,13 @@ BGSProcedureFleeExecState* BGSProcedureFleeExecState::Construct() {
     this->idleElapsedTime = 0xBF800000u;
     this->avoidRadius = 0x43800000ULL;
     this->maxDistRemaining = 0;
-    Struct_140469ee0_subObj* subObj = (Struct_140469ee0_subObj*)&this->avoidRefsA;  // src: GUESS (medium) (embedded sub-object at 0x48)
+    clib::BSTArray<void>* subObj = &this->avoidRefsA;  // src: GUESS (medium) (embedded sub-object at 0x48)
     BSTArrayHeapAllocator_ctor((char*)subObj);
-    BSTArrayBase_ctor((char*)&subObj->unk10);
+    BSTArrayBase_ctor((char*)&subObj->size);
     void* args[4];  // src: GUESS (low) (argument array for sub_140ce09f0)
     args[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     args[1] = subObj;
-    BSTArrayBase_InitialReserve(&subObj->unk10, (void***)args, 4, 4);
+    BSTArrayBase_InitialReserve(&subObj->size, (void***)args, 4, 4);
     this->teleportDoorHandle = BSUntypedPointerHandle_16_10_hNull;
     this->refFleeToHandle = BSUntypedPointerHandle_16_10_hNull;
     this->fleeSucceeded = false;
@@ -780,8 +715,8 @@ BGSProcedureFleeExecState* BGSProcedureFleeExecState::DeletingDtor(unsigned int 
     }
     ((void (*)(char*))BSTArrayBase_dtor_e0ca0)((char*)&this->avoidRefsA.size);
     BSTArrayHeapAllocator_dtor();
-    Struct_14046d190_refHolder* refHolder = (Struct_14046d190_refHolder*)this->request;  // src: GUESS (low)
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
+    PathingRequest* refHolder = (PathingRequest*)this->request;  // src: GUESS (low)
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     *(void**)this = IProcedureTreeExecState_vftable;
     if (freeMemory & 1)
@@ -1024,13 +959,13 @@ LABEL_20:
 // Guarded global-object update: arm DAT_1431ec7c0, optional init call, refresh this->[0x60], release DAT_1431ec7b0.
 bool BGSProcedureFleeExecState::FindTeleportDoor(void* target__p, void* pendingObj__p) {
     SKD_FN(14046b650);
-    Struct_14046b650_self* self = (Struct_14046b650_self*)this;
-    Struct_14046b650_target* target /* src: GUESS (medium) */ = (Struct_14046b650_target*)target__p;
+    BGSProcedureFleeExecState* self = this;
+    TESObjectREFR* target /* src: GUESS (medium) */ = (TESObjectREFR*)target__p;
     Struct_14046b650_pendingObj* pendingObj /* src: GUESS (medium) */ = (Struct_14046b650_pendingObj*)pendingObj__p;
-    if (self->useDynamicGoalLocation == 0 || pendingObj == 0) return false;
+    if (self->unk69 == 0 || pendingObj == 0) return false;
     (*(void**)&pcombatActor) = pendingObj;
-    if (((bool (*)(TESObjectREFR* target /* src: GUESS (low) */))TESObjectREFR_GetRefPersists)((TESObjectREFR*)target)) {
-        ((unsigned char (*)(TESDataHandler*, TESObjectCELL*, void*, float, void*, float, void*, void*))TESDataHandler_EnumReferencesCloseToPoint)(g_pTESDataHandler, (TESObjectCELL*)target->parentCell, &target->location, kFloat_4000, &target->location,
+    if (((bool (*)(TESObjectREFR* target /* src: GUESS (low) */))TESObjectREFR_GetRefPersists)(target)) {
+        ((unsigned char (*)(TESDataHandler*, TESObjectCELL*, void*, float, void*, float, void*, void*))TESDataHandler_EnumReferencesCloseToPoint)(g_pTESDataHandler, (TESObjectCELL*)target->parentCell, (unsigned char(*)[12])&target->data.location, kFloat_4000, (unsigned char(*)[12])&target->data.location,
                                                                                                                                                   kFloat_4000, (void*)BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor, target);
     }
     TESObjectREFR* cached = (TESObjectREFR*)spstaticTeleportDoor;  // src: GUESS (medium) (global read once, reused below)
@@ -1399,58 +1334,58 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         AutoMemContext tag(MC_NM_PATH);
         char* mem = (char*)MemoryManager_Allocate_0b9f0(0x108);
         PathingRequestFlee* obj = (PathingRequestFlee*)(mem ? PathingRequestFlee_ctor_f4e80(mem) : nullptr);
-        Struct_14046c5d0_v58* request = (Struct_14046c5d0_v58*)obj;
+        PathingRequestFlee* request = obj;
         if (obj)
             _InterlockedIncrement((volatile long*)&obj->_refCount);
 
         T tmp75;
         const Rec* r = (const Rec*)Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &tmp75, actor);  // src: GUESS (confidence: medium) (read off the code: r -> Rec)
-        BSPathingLocation_assign((Rec*)&request->startLocation, r);
+        BSPathingLocation_assign((Rec*)&request->start, r);
         BSPathingLocation_dtor_b6ab0(&tmp75);
 
         unsigned f = *(unsigned*)((char*)actor->race + 0x108);
         unsigned bits = (((~(f >> 20)) & 1) * 4) + 8;
-        request->actorFlags = (request->actorFlags & 0xFFFFFFF3u) | bits;
+        request->actorAttributes.data = (request->actorAttributes.data & 0xFFFFFFF3u) | bits;
 
         float maxDistance = ((Struct_14046c5d0_moveCtx*)this)->maxDistance;
         if (maxDistance <= 0.0f)
             maxDistance = kFloat_Max;
-        request->maxDistance = maxDistance;
+        request->goal.goalRadius = maxDistance;
 
         int* avoidArray = BGSProcedureFleeExecState_CreateAvoidNodeArray((char*)((Struct_14046c5d0_moveCtx*)this));
         if (avoidArray)
             _InterlockedIncrement((volatile long*)avoidArray + 6);
-        int* oldAvoidArray = (int*)request->avoidArray;
+        int* oldAvoidArray = (int*)request->restrictions.avoidNodeArray;
         if (oldAvoidArray != avoidArray) {
             if (avoidArray)
                 _InterlockedIncrement((volatile long*)avoidArray + 6);
-            request->avoidArray = avoidArray;
+            request->restrictions.avoidNodeArray = avoidArray;
             ReleaseObj18(oldAvoidArray);
         }
         ReleaseObj18(avoidArray);
 
-        request->moveSpeed = moveSpeed;
-        request->startHeading = actor->GetHeading(false);
-        request->clientData = 1;
-        request->searchFlags |= 1u;
-        request->goalFlags |= 2u;
+        request->minFleeDistance = moveSpeed;
+        request->start.tangent = actor->GetHeading(false);
+        request->start.location.clientData = 1;
+        request->searchParameters.flags |= 1u;
+        (*(char*)&request->goal.location.flags) |= 2u;
 
         MoveParams* moveParams = nullptr;
         actor->MakeMovementParametersRun((Opaque_1406a6750_outParams__p*)&moveParams);
-        MoveParams* oldMoveParams = (MoveParams*)request->moveParams;
+        MoveParams* oldMoveParams = (MoveParams*)request->defaultParameters;
         if (moveParams != oldMoveParams) {
             if (moveParams)
                 _InterlockedIncrement((volatile long*)((Struct_14046c5d0_v63*)moveParams)->refCount);
-            request->moveParams = moveParams;
+            request->defaultParameters = (IMovementParameters *)moveParams;
             ReleaseObj08(oldMoveParams);
         }
 
         BSPathingRequest_SetActorAvoidanceParametersAllActors((char*)request);
         Actor_SetPathfindingFlee(actor, &request);
 
-        Struct_14046c5d0_v58* oldRequest = (Struct_14046c5d0_v58*)this->request;
+        PathingRequestFlee* oldRequest = (PathingRequestFlee*)this->request;
         if (request)
-            _InterlockedIncrement(&request->refCount);
+            _InterlockedIncrement((long*)&request->_refCount);
         this->request = request;
         ReleaseObj08(oldRequest);
         ReleaseObj08(moveParams);
@@ -1557,7 +1492,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         Actor_SetPathfindingGoal_a56b0(actor, (char**)&goalRequest);
         ReleaseObj08(goalRequest);
 
-        Struct_14046c5d0_v58* previousRequest = (Struct_14046c5d0_v58*)this->request;
+        PathingRequestFlee* previousRequest = (PathingRequestFlee*)this->request;
         _InterlockedIncrement((volatile long*)&newPathRequest->_refCount);
         this->request = newPathRequest;
         ReleaseObj08(previousRequest);
@@ -1570,7 +1505,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
 // sub_14046bc90: dispatches sub_1401ba750 with a captured context, then latches a result into a1+0x64.
 unsigned int BGSProcedureFleeExecState::FindNearestValidTarget(TESObjectREFR* target /* src: GUESS (medium) */, long long reserved /* src: GUESS (low) - never read */) {
     SKD_FN(14046bc90);
-    BGSProcedureFleeExecState* self /* src: GUESS (medium) */ = (BGSProcedureFleeExecState*)this;
+    BGSProcedureFleeExecState* self /* src: GUESS (medium) */ = this;
     Ctx ctx;  // src: GUESS (medium) - context passed to the callback
     unsigned int foundHandle;  // src: GUESS (medium) - handle written to self+0x64
     unsigned floatBits = 0x45FA0000;  // 8000.0f (src: GUESS (low))

@@ -36,13 +36,6 @@ struct Struct_TESIdleForm_childIdles_el {
 struct NiFormArray;
 struct TESForm;
 namespace {
-// Struct_1403b88c0_bucket_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403b88c0_bucket_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1403b88c0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b88c0_it {
     unsigned char _pad_0[0x8];
@@ -156,16 +149,6 @@ struct Struct_1403b85a0_key {
 };
 static_assert(sizeof(Struct_1403b85a0_key) == 0x30, "Struct_1403b85a0_key layout");
 }
-namespace {
-// Struct_1403b8620_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403b8620_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESIdleForm)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403b8620_obj) == 0x18, "Struct_1403b8620_obj layout");
-}
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool TESIdleForm_InitParents(void* p);  // 1403b7390
 struct Opaque_1403b8780_unusedArg;
@@ -198,14 +181,6 @@ struct Str19 {
 struct Actor;
 struct BGSActionData;
 struct TESIdleForm;
-namespace {
-// Struct_1403b9040_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403b9040_handle {
-    unsigned char _pad_0[0x28];
-    unsigned int index;  // 28  src: GUESS (low) (field of BGSAction)
-};
-static_assert(sizeof(Struct_1403b9040_handle) == 0x2C, "Struct_1403b9040_handle layout");
-}
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int size);  // 140154440
 extern "C" long long TESIdleManager_GetIdleForSequence(void* a, BGSActionData* b, void* c, Actor* d);  // 1403ba100
 extern "C" NiFormArray* TESIdleManager_GetIdleAnimRoot_b8e80(void* a, TESForm* b);  // 1403b8e80
@@ -341,7 +316,7 @@ void TESIdleManager::DestroyRootIdleArrays() {
             do {
                 --n;
                 if (bucket->next) {
-                    EmptyFunction_bb1d0(bucket, ((Struct_1403b88c0_bucket_2*)bucket)->entryValue);
+                    EmptyFunction_bb1d0(bucket, &((NiFormArray*)bucket)->_data);
                     bucket->next = 0;
                     BSFixedString_Release(bucket);
                 }
@@ -490,7 +465,7 @@ long long TESIdleManager::InitLoadedIdles() {
         endPtr = count ? (long long)container->loadedIdleArrayBuffer + 8ULL * count : 0;
         if ((long long)cursor == endPtr)
             break;
-        Struct_1403b8620_obj* obj = (Struct_1403b8620_obj*)*cursor;  // src: GUESS (medium)
+        TESIdleForm* obj = (TESIdleForm*)*cursor;  // src: GUESS (medium)
         if (!obj || ((obj->formFlags >> 3) & 1)) {
             // null or flagged entry: remove it by shifting the tail down
             char* base = (char*)container->loadedIdleArrayBuffer;  // src: GUESS (medium)
@@ -631,8 +606,8 @@ long long TESIdleManager::GetIdleToPlay(BGSActionData* actionData /* src: GUESS 
         Actor* target = (Actor*)(*(void**)&actionData->target);  // src: GUESS (high)
         TESIdleForm* result = 0;  // src: GUESS (medium)
         if (actionData->sequence == nullptr) {
-            Struct_1403b9040_handle* handle = (Struct_1403b9040_handle*)*(long long*)&actionData->action;  // src: GUESS (medium)
-            if (handle == 0) handle = (Struct_1403b9040_handle*)BGSDefaultObjectManager_GetDefaultObject(0x40);
+            BGSAction* handle = actionData->action;  // src: GUESS (medium)
+            if (handle == 0) handle = (BGSAction*)BGSDefaultObjectManager_GetDefaultObject(0x40);
             char keyBuf[64];  // src: GUESS (low)
             result = 0;
             if (handle != 0) {

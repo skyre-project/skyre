@@ -210,21 +210,6 @@ struct QueryBlock {
 }
 // Opaque_14045e000_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14045e000_mgr;
-namespace {
-// Struct_14045e000_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14045e000_state {
-    unsigned char _pad_0[0x8];
-    unsigned int budget;                 // 08  src: GUESS (low)
-    unsigned int acquireRefHandle;                 // 0C  src: GUESS (low) (field of BGSProcedureAcquireExecState)
-    unsigned int acquireType;                 // 10  src: GUESS (low) (field of BGSProcedureAcquireExecState)
-    unsigned char _pad_14[0x4];
-    unsigned long long acquireObject;           // 18  src: GUESS (low) (field of BGSProcedureAcquireExecState)
-    void* handler;                        // 20  src: GUESS (low)
-    unsigned char _pad_28[0x18];
-    void* list;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14045e000_state) == 0x48, "Struct_14045e000_state layout");
-}
 extern "C" void PackageTarget_SetTargType(char* a, unsigned int z);  // 1404a5bd0
 extern "C" void PackageTarget_SetTargReferenceHandle(char* a, char* b);  // 1404a5c90
 extern "C" unsigned int DAT_14219e55c;
@@ -512,7 +497,7 @@ void BGSProcedureAcquire::SubProcessActivate(Struct_14045df30* args /* src: GUES
 // sub_14045e000: dispatch via vtable on looked-up object, update counters at a2/a1 record, reset fields
 void BGSProcedureAcquire::SubProcedureComplete(u64* arContext /* name src: FO4_PDB */, bool abAcquired /* name src: FO4_PDB */) {
     SKD_FN(14045e000);
-    Struct_14045e000_state* state;  // src: GUESS (medium)
+    BGSProcedureAcquireExecState* state;  // src: GUESS (medium)
     char* found;  // src: GUESS (medium)
     IAITarget* obj;  // src: GUESS (medium)
     unsigned int cost;  // src: GUESS (medium)
@@ -524,21 +509,21 @@ void BGSProcedureAcquire::SubProcedureComplete(u64* arContext /* name src: FO4_P
     PackageTarget* list;  // src: GUESS (low)
     unsigned int stamp;  // src: GUESS (low)
 
-    state = (Struct_14045e000_state*)((Struct_14045e000_a1*)arContext)->execState;
+    state = (BGSProcedureAcquireExecState*)((Struct_14045e000_a1*)arContext)->execState;
     found = ((char* (*)(char* self, unsigned int z, u64 key))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 0, ((Struct_14045e000_arContext*)(*arContext))->packageData);
     obj = (IAITarget*)(found - 8);
     if (!found)
         obj = 0;
     cost = obj->GetCount_A();
     if (abAcquired) {
-        budget = state->budget;
+        budget = state->acquireCount;
         if (cost >= budget) {
             // budget exhausted: clear it and drop the record
-            state->budget = 0;
+            state->acquireCount = 0;
             ((void (*)(void* a))BGSProcessContext_SetNodeSucceeded)(arContext);
             goto LABEL_10;
         }
-        state->budget = budget - cost;
+        state->acquireCount = budget - cost;
     }
     if (obj->GetHasFurtherTargets())  // class: GUESS (confidence: medium) (read, not recorded)
         ((IAITarget*)obj)->GetCount();  // class: GUESS (confidence: medium) (read, not recorded)
@@ -546,7 +531,7 @@ void BGSProcedureAcquire::SubProcedureComplete(u64* arContext /* name src: FO4_P
         BGSProcessContext_SetNodeFailed((char*)arContext);
 LABEL_10:
     // shared tail: detach the handler and reset the record state
-    handler = (char*)state->handler;
+    handler = (char*)state->activateExecState;
     if (handler) {
         keyOut = ((char* (*)(char*))(*(const IProcedureTreeExecState_vtbl**)handler)->QType)(handler);  // class: GUESS (confidence: medium) (read, not recorded)
         mgr = (Opaque_14045e000_mgr*)BGSProcedureTreeExecStateFactory_QInstance();
@@ -555,10 +540,10 @@ LABEL_10:
             ((void (*)(char*, char*))(*(const AutoRegisterCreator_vtbl**)entry)->Destroy)((char*)entry, handler);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     state->acquireRefHandle = BSUntypedPointerHandle_16_10_hNull;
-    list = (PackageTarget*)state->list;
+    list = (PackageTarget*)state->targetWrapperPointer;
     state->acquireObject = 0;
     state->acquireType = 0;
-    state->handler = 0;
+    state->activateExecState = 0;
     PackageTarget_SetTargType((char*)list, 0);
     stamp = BSUntypedPointerHandle_16_10_hNull;
     PackageTarget_SetTargReferenceHandle((char*)list, (char*)&stamp);

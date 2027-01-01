@@ -25,23 +25,6 @@ struct Struct_140fe9e20_process {
 static_assert(sizeof(Struct_140fe9e20_process) == 0x301A8, "Struct_140fe9e20_process layout");
 }
 
-namespace {
-// Struct_140fe9d90_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe9d90_holder {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fe9d90_holder) == 0x14, "Struct_140fe9d90_holder layout");
-}
-
-namespace {
-// Struct_140fea050_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fea050_arr {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-};
-static_assert(sizeof(Struct_140fea050_arr) == 0x14, "Struct_140fea050_arr layout");
-}
 extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" char vtbl_141a6dfd8[];
@@ -177,17 +160,17 @@ void BSPortalSharedNode::Destruct() {
     BSPortalSharedNode* obj = (BSPortalSharedNode*)self;  // src: GUESS (medium) same object as self, byte view for offsets
     // reset the vtable pointer to the base class before releasing members
     *(char**)obj = BSPortalSharedNode_vftable;
-    Struct_140fe9d90_holder* holder = (Struct_140fe9d90_holder*)&obj->lights;  // src: GUESS (medium) holder field at +0x128
+    clib::BSTArray<BSLight *>* holder = &obj->lights;  // src: GUESS (medium) holder field at +0x128
     if (*(void**)holder) {
         BSTArrayHeapAllocator_Deallocate((void**)holder);
-        holder->count = 0;
+        holder->size = 0;
     }
     obj->portal = 0;
     if (*(void**)holder) {
         BSTArrayHeapAllocator_Deallocate((void**)holder);
-        holder->count = 0;
+        holder->size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&holder->count);
+    BSTArrayBase_dtor_e0ca0(&holder->size);
     BSTArrayHeapAllocator_dtor(holder);
     NiNode_dtor_e19d0(self);
 }
@@ -236,10 +219,10 @@ BSPortalSharedNode* BSPortalSharedNode::DeletingDtor(unsigned int flags) {
         ArrGuard ag{(void**)&this->lights};  // src: GUESS (medium)
 
         *(void**)this = vtbl_141a6dfd8;
-        Struct_140fea050_arr* arr = (Struct_140fea050_arr*)&this->lights;  // src: GUESS (medium)
+        clib::BSTArray<BSLight *>* arr = &this->lights;  // src: GUESS (medium)
         if (*(void**)arr) {
             BSTArrayHeapAllocator_Deallocate((void**)arr);
-            arr->unk10 = 0;
+            arr->size = 0;
         }
         this->portal = nullptr;
     }

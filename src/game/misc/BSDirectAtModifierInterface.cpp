@@ -42,14 +42,6 @@ struct Struct_1407db5e0_target {
 static_assert(sizeof(Struct_1407db5e0_target) == 0x218, "Struct_1407db5e0_target layout");
 }
 
-namespace {
-// Struct_1407db5e0_smartRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407db5e0_smartRef {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1407db5e0_smartRef) == 0x1B, "Struct_1407db5e0_smartRef layout");
-}
 extern "C" void** BSIDirectAtModifierSingleton_ctor(void** a);  // 140bb1b70
 extern "C" void* DAT_143252690;
 extern "C" char DAT_14193bb38[];
@@ -115,7 +107,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(void** actorRef /* src: GUES
         if (!link) return;
         unsigned handleBuf;  // src: GUESS (low)
         unsigned* handle = link->GetHeadtrackTarget(&handleBuf);  // src: GUESS (low)
-        Struct_1407db5e0_smartRef* smartRef = 0;  // src: GUESS (medium)
+        TESObjectREFR* smartRef = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, (char**)&smartRef);
         if (!smartRef) return;
         char* cmpTarget = 0;  // src: GUESS (medium)

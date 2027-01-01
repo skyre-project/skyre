@@ -1,6 +1,7 @@
 // BGSProcedureTreeStacked: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTreeStacked.h
 #include "types/BGSProcedureTreeProcedure.h"
+#include "types/Actor.h"
 #include "types/IProcedureTreeItem.h"
 #include "placeholder_slots.h"
 #include "types/PackageProcedureNodeState.h"
@@ -12,14 +13,6 @@ namespace {
 struct Struct_14048b6a0_14048b6a0 {
     unsigned char _pad_0[0x18];
     unsigned long long owningQuest;  // 18  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_14048b6a0_arContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14048b6a0_arContext {
-    unsigned char _pad_0[0xF8];
-    unsigned long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 }
 
@@ -112,7 +105,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
     Struct_14048b6a0_state* state = (Struct_14048b6a0_state*)arContext[1];  // src: GUESS (low)
     BGSProcedureTreeProcedure* item = nullptr;  // src: GUESS (medium)
 
-    PackageProcedureNodeState* targetObj = AIProcess_GetActorPackage((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->currentProcess);  // src: GUESS (low)
+    PackageProcedureNodeState* targetObj = AIProcess_GetActorPackage((AIProcess*)((Actor*)(**arContext))->currentProcess);  // src: GUESS (low)
     u64 targetVal = targetObj ? (u64)targetObj->package : 0;  // src: GUESS (low)
 
     if ((u64)state->subData != 0 && ((Struct_14048b6a0_arContext_b*)(*arContext))->isReevaluating == 0) {
@@ -179,7 +172,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
         actionParam.f10 = 0;
         ((void(__fastcall*)(char*, ActionParam*))(*(const IProcedureTreeItem_vtbl**)item)->Process)((char*)item, &actionParam);  // class: GUESS (confidence: medium) (read, not recorded)
 
-        PackageProcedureNodeState* obj2 = AIProcess_GetActorPackage((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->currentProcess);  // src: GUESS (low)
+        PackageProcedureNodeState* obj2 = AIProcess_GetActorPackage((AIProcess*)((Actor*)(**arContext))->currentProcess);  // src: GUESS (low)
         u64 val2 = obj2 ? (u64)obj2->package : 0;  // src: GUESS (low)
 
         if (obj2 == targetObj && val2 == targetVal && (char)actionParam.f10 != 0) {

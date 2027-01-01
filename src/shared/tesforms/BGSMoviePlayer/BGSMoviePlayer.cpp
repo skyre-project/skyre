@@ -2,6 +2,8 @@
 // Layout: types/BGSMoviePlayer.h
 #include "mem_context.h"
 #include "types/InputEvent.h"
+#include "types/ButtonEvent.h"
+#include "types/BSAudioManager.h"
 #include "types/NiObject.h"
 #include "types/UserEvents.h"
 #include "types/BGSMoviePlayer.h"
@@ -16,14 +18,6 @@
 #include "global_names.h"  // global names
 #include "skd_ints.h"
 #include "second_base.h"
-
-namespace {
-// Struct_1406444f0_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1406444f0_BSAudioManager_GetSingleton_ca610 {
-    unsigned char _pad_0[0x16C];
-    unsigned int flags;  // 16C  src: GUESS (low) (field of BSAudioManager)
-};
-}
 
 namespace {
 // Struct_1406447f0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -52,19 +46,6 @@ struct Struct_1406449d0_unk00 {
 static_assert(sizeof(Struct_1406449d0_unk00) == 0x18, "Struct_1406449d0_unk00 layout");
 }
 
-namespace {
-// Struct_1406449d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406449d0_node {
-    Struct_1406449d0_unk00* unk00;  // 00
-    unsigned char _pad_8[0x4];
-    int eventType;                          // 0C  src: GUESS (low) (field of InputEvent)
-    void* next;                        // 10  src: GUESS (low) (field of InputEvent)
-    unsigned char _pad_18[0x10];
-    float pressValue;                        // 28  src: GUESS (medium)
-    float heldDuration;                        // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406449d0_node) == 0x30, "Struct_1406449d0_node layout");
-}
 extern "C" void BSTEventSource_RegisterSink_44f40(void* self, void* entry);  // 140644f40
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -249,13 +230,13 @@ char BGSMoviePlayer::CheckContinuePlaying(char forceStop /* src: GUESS (medium) 
 BSEventNotifyControl BGSMoviePlayer::ProcessEvent(void** head /* src: GUESS (medium) list head */) {
     SKD_FN(1406449d0);
     const WholeObject<BGSMoviePlayer, 0x58> self(this);  // called through the BSTEventSink<InputEvent *> part at 58
-    Struct_1406449d0_node* node;  // src: GUESS (medium) current list entry
+    ButtonEvent* node;  // src: GUESS (medium) current list entry
     self->isActivatePressed = 0;  // flag cleared before scanning the list
-    for (node = (Struct_1406449d0_node*)*head; node; node = (Struct_1406449d0_node*)node->next) {
+    for (node = (ButtonEvent*)*head; node; node = (ButtonEvent*)node->next) {
         if (node->eventType == 0) {
             UserEvents* globalData = g_pUserEvents;  // src: GUESS (low) global whose +0x38 is compared
             if (*(long long*)((char*)((InputEvent*)node)->QUserEvent()) == (long long)globalData->activate.data  // class: RECORDED (receiver seen in the original game)
-                && node->pressValue != 0.0f && node->heldDuration == 0.0f) {
+                && node->value != 0.0f && node->heldDownSecs == 0.0f) {
                 self->isActivatePressed = 1;
             }
         }
@@ -322,8 +303,8 @@ long long BGSMoviePlayer::CreateInstance() {
         ((BGSMoviePlayer*)moviePlayer)->__vftable_BSTEventSink_ = BGSMoviePlayer_vftable_BSTEventSink;
         moviePlayer->isActivatePressed = 0;
         bool useAltPath = false;  // src: GUESS (low) flag from bits 0 and 5 of the audio manager field 0x16C
-        if (*(unsigned char*)&((Struct_1406444f0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->flags & 1) {
-            if (((((Struct_1406444f0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->flags) >> 5) & 1) {
+        if (*(unsigned char*)&((BSAudioManager*)(BSAudioManager_GetSingleton_ca610()))->flags & 1) {
+            if (((((BSAudioManager*)(BSAudioManager_GetSingleton_ca610()))->flags) >> 5) & 1) {
             } else {
                 useAltPath = true;
             }

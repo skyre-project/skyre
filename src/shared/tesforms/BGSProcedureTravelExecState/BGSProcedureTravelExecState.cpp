@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 #include "types/NiPoint3.h"
 #include "types/Struct_140463800.h"
 #include "types/TESForm.h"
@@ -35,24 +37,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140488980_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140488980_p {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140488980_p) == 0x14, "Struct_140488980_p layout");
-}
-
-namespace {
-// Struct_140488980_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140488980_p_2 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140488980_p_2) == 0x1B, "Struct_140488980_p_2 layout");
-}
-
-namespace {
 // Struct_140488760_newHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140488760_newHandle {
     unsigned char _pad_0[0x8];
@@ -61,24 +45,6 @@ struct Struct_140488760_newHandle {
 static_assert(sizeof(Struct_140488760_newHandle) == 0xC, "Struct_140488760_newHandle layout");
 }
 
-namespace {
-// Struct_140488760_oldHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140488760_oldHandle {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140488760_oldHandle) == 0x10, "Struct_140488760_oldHandle layout");
-}
-
-namespace {
-// Struct_140488980_pkgRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140488980_pkgRef {
-    unsigned char _pad_0[0x24];
-    unsigned int packFlags;  // 24  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140488980_pkgRef) == 0x28, "Struct_140488980_pkgRef layout");
-}
 struct Pathing;
 
 // Opaque_1404883c0_key: an object the code only passes on; src: SHAPE (class not known)
@@ -424,12 +390,12 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
     handle[0] = 0;
     (*(void (**)(void*, void*))(*(char**)tmpPtr + 0x68))(tmpPtr, handle);
     Struct_140488760_newHandle* newHandle = (Struct_140488760_newHandle*)handle[0];  // src: GUESS (medium) new handle
-    Struct_140488760_oldHandle* oldHandle = (Struct_140488760_oldHandle*)*(unsigned long long*)&this->request;  // src: GUESS (medium) previous handle
+    PathingRequest* oldHandle = this->request;  // src: GUESS (medium) previous handle
     if ((unsigned long long)newHandle != (unsigned long long)oldHandle) {
         if (newHandle)
             _InterlockedIncrement((volatile long*)&newHandle->refCount);
         *(unsigned long long*)&this->request = (unsigned long long)newHandle;
-        if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->refCount, -1) == 1)
+        if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->_refCount, -1) == 1)
             ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
     }
     char* handleObj = (char*)handle[0];  // src: GUESS (medium) handle object
@@ -506,8 +472,8 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
         if ((curPackage->packData.packFlags & 2) != 0 && !TESPackage_GetOncePerDay((char*)curPackage))
             AIProcess_SetHigh_EvaluatePackageTimer((char*)aiProcess, 0.0f);
 
-        Struct_140488980_pkgRef* pkgRef = (Struct_140488980_pkgRef*)(aiProcess->currentPackage.package ? ((char*)&aiProcess->currentPackage) : nullptr);  // src: GUESS (medium)
-        if (!this->doneClothesChange && pkgRef && (pkgRef->packFlags & 0x200000) != 0) {
+        clib::ActorPackage* pkgRef = (clib::ActorPackage*)(aiProcess->currentPackage.package ? ((char*)&aiProcess->currentPackage) : nullptr);  // src: GUESS (medium)
+        if (!this->doneClothesChange && pkgRef && (pkgRef->modifiedPackageFlag & 0x200000) != 0) {
             this->doneClothesChange = 1;
             InventoryEntryData* mainWeapon = aiProcess->GetCurrentWeapon(false);
             if (mainWeapon) {
@@ -547,7 +513,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                 HandlePtr fallbackRef;
                 BSPointerHandleManagerInterface_GetSmartPointer(&targetHandleValue, &fallbackRef.p);
                 if (fallbackRef.p) {
-                    if ((((Struct_140488980_p*)fallbackRef.p)->formFlags & 0x2000) == 0) {
+                    if ((((TESObjectREFR*)fallbackRef.p)->formFlags & 0x2000) == 0) {
                         if ((actor->actorState1.lifeState & 0x1C0000) == 0x80000)
                             actor->InitiateLandingPackage((TESObjectREFR*)fallbackRef.p, false, false);
                         else
@@ -640,7 +606,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &lastSeenRef.p);
                     bool isTargetActor = false;
                     if (lastSeenRef.p) {
-                        Opaque_140488980_v52* targetCharacter = (Opaque_140488980_v52*)((((Struct_140488980_p_2*)lastSeenRef.p)->formType == 0x3E) ? lastSeenRef.p : nullptr);
+                        Opaque_140488980_v52* targetCharacter = (Opaque_140488980_v52*)((((TESObjectREFR*)lastSeenRef.p)->formType == 0x3E) ? lastSeenRef.p : nullptr);
                         if (targetCharacter)
                             isTargetActor = true;
                     }

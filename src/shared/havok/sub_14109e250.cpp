@@ -2,6 +2,7 @@
 // sub_14109e250: populates and appends a 0x60-byte node from a scene graph node and its children
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/hkpWorldObject.h"
 #include "types/bhkCollisionObject.h"
 #include "types/bhkRigidBody.h"
 #include <intrin.h>
@@ -22,15 +23,6 @@ struct Struct_14109e250_entry_2 {
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14109e250_entry_2) == 0x48, "Struct_14109e250_entry_2 layout");
-}
-
-namespace {
-// Struct_14109e250_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14109e250_refObj {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14109e250_refObj) == 0x28, "Struct_14109e250_refObj layout");
 }
 
 namespace {
@@ -221,7 +213,7 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (
     char xformOut;  // src: GUESS (low) (out buffer for Unk_2F)
     Struct_14109e250_xform* xform = (Struct_14109e250_xform*)rigidBody->CreateCinfo((bool*)&xformOut);  // src: GUESS (medium) (transform from rigid body)
 
-    Struct_14109e250_refObj* refObj = (Struct_14109e250_refObj*)*(char**)&rigidBody->referencedObject;  // src: GUESS (medium) (referenced object)
+    hkpWorldObject* refObj = (hkpWorldObject*)*(char**)&rigidBody->referencedObject;  // src: GUESS (medium) (referenced object)
     char* refInfo = refObj ? (char*)&refObj->collidable : nullptr;  // src: GUESS (medium) (ref info block)
     Struct_14109e250_refChild_2* refChild = nullptr;  // src: GUESS (medium) (child of ref info)
     Struct_14109e250_refChild* refMatch = nullptr;  // src: GUESS (medium) (RTTI-matched child)

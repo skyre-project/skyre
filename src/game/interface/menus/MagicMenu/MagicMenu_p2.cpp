@@ -2,6 +2,7 @@
 // Layout: types/MagicMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MagicMenu.cpp.
 #include "types/MagicMenu.h"
+#include "types/GFxValue.h"
 #include "types/MagicItemList.h"
 #include "types/SpellItem.h"
 #include "types/TESObjectREFR.h"
@@ -294,22 +295,6 @@ extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
 extern "C" char DAT_141971bc8[];
 extern "C" void* DAT_143223e50;
 namespace {
-// Struct_140953010_viewState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140953010_viewState {
-    unsigned char _pad_0[0x10];
-    unsigned char shouldShow[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140953010_viewState) == 0x18, "Struct_140953010_viewState layout");
-}
-namespace {
-// Struct_140953010_record: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140953010_record {
-    unsigned char _pad_0[0x30];
-    void* itemList;  // 30  src: GUESS (low) (field of MagicMenu)
-};
-static_assert(sizeof(Struct_140953010_record) == 0x38, "Struct_140953010_record layout");
-}
-namespace {
 // Struct_140953010_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140953010_item {
     unsigned char _pad_0[0x18];
@@ -318,14 +303,6 @@ struct Struct_140953010_item {
 static_assert(sizeof(Struct_140953010_item) == 0x20, "Struct_140953010_item layout");
 }
 extern "C" Inventory3DManager* DAT_1432309f8;
-namespace {
-// Struct_1409536f0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409536f0_node {
-    unsigned char _pad_0[0x30];
-    void* itemList;  // 30  src: GUESS (low) (field of MagicMenu)
-};
-static_assert(sizeof(Struct_1409536f0_node) == 0x38, "Struct_1409536f0_node layout");
-}
 namespace {
 // Struct_1409536f0_ownerRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409536f0_ownerRecord {
@@ -605,10 +582,10 @@ void MagicMenu::ToggleFavorite() {
 void MagicMenu::UpdateItem3D() {
     SKD_FN(140953010);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
-    Struct_140953010_record* record = (Struct_140953010_record*)*(void**)&self->_handler;  // src: GUESS (medium)
+    MagicMenu* record = (MagicMenu*)*(void**)&self->_handler;  // src: GUESS (medium)
     if (record) {
-        Struct_140953010_viewState* viewState = (Struct_140953010_viewState*)*(char**)&self->_args;  // src: GUESS (low)
-        if (*(char*)&viewState->shouldShow) {
+        GFxValue* viewState = self->_args;  // src: GUESS (low)
+        if (*(char*)&viewState->Value) {
             Struct_140953010_item* item = (Struct_140953010_item*)MagicItemList_GetSelectedItem(record->itemList);  // src: GUESS (low)
             if (item) {
                 TESForm* itemData = (TESForm*)item->itemData;  // src: GUESS (low)
@@ -626,7 +603,7 @@ void MagicMenu::UpdateItem3D() {
 void MagicMenu::ShowShoutFail() {
     SKD_FN(1409536f0);
     FxDelegateArgs* self /* src: GUESS (high) */ = (FxDelegateArgs*)this;
-    Struct_1409536f0_node* node = (Struct_1409536f0_node*)*(char**)&self->_handler;  // src: GUESS (medium) chain entry at +0x18
+    MagicMenu* node = (MagicMenu*)*(char**)&self->_handler;  // src: GUESS (medium) chain entry at +0x18
     if (node) {
         Struct_140953010* owner = (Struct_140953010*)MagicItemList_GetSelectedItem(node->itemList);  // src: GUESS (medium)
         Struct_1409536f0_ownerRecord* target = 0;  // src: GUESS (medium)

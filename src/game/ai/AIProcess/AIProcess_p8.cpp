@@ -2,6 +2,10 @@
 // Layout: types/AIProcess.h
 // Part 8: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "types/AIProcess.h"
+#include "types/BSLightingShaderProperty.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/bhkCharacterController.h"
+#include "types/QueuedItem.h"
 #include "field_vcall_array_lock_bit_helpers.h"
 #include "types/Actor.h"
 #include "types/NiNode.h"
@@ -69,15 +73,6 @@
 #include "types/NiAVObject.h"
 
 namespace {
-// Struct_140721270_node: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
-struct Struct_140721270_node {
-    unsigned char _pad_0[0x8];
-    void* item;                        // 08  src: GUESS (medium)
-    void* extraList;                        // 10  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1407214c0_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407214c0_ref {
     unsigned char _pad_0[0x8];
@@ -86,40 +81,10 @@ struct Struct_1407214c0_ref {
 }
 
 namespace {
-// Struct_140726250_sky: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140726250_sky {
-    unsigned char _pad_0[0xA0];
-    unsigned char flags;  // A0  src: GUESS (low) (field of TESWorldSpace)
-};
-}
-
-namespace {
-// Struct_140726250_unk178: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140726250_unk178 {
-    unsigned char _pad_0[0x70];
-    char* unk70;  // 70
-};
-}
-
-namespace {
 // Struct_1406f1190_x1b8: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1406f1190_x1b8 {
     unsigned char _pad_0[0x60];
     void* animationRequest;  // 60  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14070d050_P: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_14070d050_P {
-    unsigned char _pad_0[0x28];
-    long long sandBoxLocation;  // 28  // src: FO4_PDB (confidence: medium) (HighProcessData::pSandBoxLocation)
-    unsigned char _pad_30[0x274];
-    float packageEvalTimer;  // 2A4  // src: FO4_PDB (confidence: medium) (HighProcessData::fPackageEvalTimer)
-    unsigned char _pad_2A8[0x4];
-    float greetTimer;  // 2AC  src: GUESS (low)
-    unsigned char _pad_2B0[0x1A9];
-    signed char inCommandState;  // 459  src: GUESS (low) (field of HighProcessData)
 };
 }
 
@@ -179,16 +144,6 @@ struct Opaque_140720440_subPackage;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
 extern "C" unsigned DAT_14219e55c;
 struct Actor;
-namespace {
-// Struct_140726250_array: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140726250_array {
-    unsigned char _pad_0[0x178];
-    void* lightingProperty;  // 178  src: GUESS (low) (field of MiddleHighProcessData)
-    unsigned char _pad_180[0x1A8];
-    unsigned char calcLight;  // 328  // src: FO4_PDB (confidence: medium) (MiddleHighProcessData::bCalcLight)
-    unsigned char _pad_329[0x7];
-};
-}
 // Opaque_140726250_cellData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140726250_cellData;
 namespace {
@@ -267,14 +222,6 @@ static_assert(sizeof(Struct_14070d050_subAfter) == 0x28, "Struct_14070d050_subAf
 struct AIProcess;
 struct InventoryEntryData;
 struct TESPackage;
-namespace {
-// Struct_14070d050_stateObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14070d050_stateObj {
-    unsigned char _pad_0[0x2A4];
-    float packageEvalTimer;  // 2A4  // src: FO4_PDB (confidence: medium) (HighProcessData::fPackageEvalTimer)
-};
-static_assert(sizeof(Struct_14070d050_stateObj) == 0x2A8, "Struct_14070d050_stateObj layout");
-}
 extern "C" void* DAT_1421a05d0;
 extern "C" void* DAT_1431a42f8;
 extern "C" float DAT_1420a0eb0;
@@ -291,15 +238,6 @@ extern "C" void ActorEquipManager_EquipObject_dc220(void*, Actor*, void*, unsign
 extern "C" void InventoryEntryData_dtor(void*);  // 140228110
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 #define KMASK 0x28004000000ULL
-namespace {
-// Struct_140721c50_carriedItem: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140721c50_carriedItem {
-    unsigned char _pad_0[0x1E0];
-    long long idleSound;  // 1E0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140721c50_carriedItem) == 0x1E8, "Struct_140721c50_carriedItem layout");
-}
-
 struct BaseExtraList;
 struct NiAVObject;
 namespace {
@@ -312,14 +250,6 @@ struct Struct_140721c50_comp {
     unsigned char arrowNodeName[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140721c50_comp) == 0x248, "Struct_140721c50_comp layout");
-}
-namespace {
-// Struct_140721c50_itemData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140721c50_itemData {
-    unsigned char _pad_0[0x20];
-    unsigned char descriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140721c50_itemData) == 0x28, "Struct_140721c50_itemData layout");
 }
 namespace {
 // Struct_140721c50_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -344,42 +274,10 @@ extern "C" void ExtraDataList_SetWeaponIdleSound(void*, void*);  // 140161160
 namespace {
 // Struct_140728ae0_physics: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of bhkCharacterController at the same offsets
-struct Struct_140728ae0_physics {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x88];
-    unsigned char outVelocity[0x10];          // 90  src: GUESS (low) (field of bhkCharacterController)
-    unsigned char initialVelocity[0x70];          // A0  src: GUESS (low) (field of bhkCharacterController)
-    long long supportNorm;                   // 110  src: GUESS (low) (field of bhkCharacterController)
-    long long unk118;                   // 118
-    unsigned char _pad_120[0x60];
-    unsigned char cachedLinearVelocityX[0x80];         // 180  src: GUESS (low) (field of bhkCharacterController)
-    unsigned int stateByte;                // 200  src: GUESS (low)
-    unsigned char _pad_204[0x14];
-    unsigned int flags;                // 218
-    unsigned int wantState;                // 21C
-    unsigned char _pad_220[0x1C];
-    unsigned int jumpHeight;                // 23C
-    unsigned int fallStartHeight;                // 240
-    unsigned int fallTime;                // 244
-    unsigned int gravity;                // 248
-    unsigned int pitchAngle;                // 24C
-    unsigned int rollAngle;                // 250
-    unsigned int pitchMult;                // 254
-};
-static_assert(sizeof(Struct_140728ae0_physics) == 0x258, "Struct_140728ae0_physics layout");
 }
 extern "C" char DAT_1419ba670[];
 extern "C" Actor* BGSLoadFormData_GetActor(void*);  // 140637520
 extern "C" void bhkCharacterController_SetBumperEnabled(bhkCharacterController*, unsigned char);  // 141064810
-namespace {
-// Struct_14072ef10_ownerList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14072ef10_ownerList {
-    unsigned char _pad_0[0x58];
-    unsigned char runOncePackage[0x8];  // 58  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (MiddleHighProcessData::RunOncePackage)
-    long long runOncePackageForm;                    // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14072ef10_ownerList) == 0x68, "Struct_14072ef10_ownerList layout");
-}
 namespace {
 // Struct_14072ef10_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14072ef10_head {
@@ -428,9 +326,9 @@ void AIProcess::RemoveQueuedItemWithDeletedExtra(Actor* actor, void* extra__p) {
     if (this->middleHigh == nullptr || actor == 0) return;
     // Each queued node holds a pending extra at +0x10; clear matches and warn.
     for (void** node = *(void***)&this->middleHigh->itemstoEquipUnequip; node != 0; node = (void**)*node) {  // src: GUESS (medium)
-        if (((Struct_140721270_node*)node)->extraList == extra) {
-            ((Struct_140721270_node*)node)->extraList = 0;
-            void* itemName = ((void* (*)(void*))(*(const TESForm_vtbl**)(((Struct_140721270_node*)node)->item))->GetFormEditorID)(((Struct_140721270_node*)node)->item);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
+        if ((void *)((QueuedItem*)node)->extraList == extra) {
+            ((QueuedItem*)node)->extraList = 0;
+            void* itemName = ((void* (*)(void*))(*(const TESForm_vtbl**)(((QueuedItem*)node)->baseForm))->GetFormEditorID)(((QueuedItem*)node)->baseForm);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
             void* actorName = (void*)actor->GetFormEditorID();  // src: GUESS (medium)
             crt_sprintf_s_18990(buf, 0x104, str_DeletingAnExtraThatIsCurrentlyQueuedToBe, actorName, itemName);
         }
@@ -501,7 +399,7 @@ void AIProcess::CalculateLightValue(TESObjectREFR* actor /* src: GUESS (high) */
     if ((AITimer_fTimer - *prevTime) <= threshold)
         return;
 
-    if (((Struct_140726250_array*)self->sourceFiles.array)->lightingProperty) {
+    if (((MiddleHighProcessData*)self->sourceFiles.array)->lightingProperty) {
         DummyGuard guard;
         timeOut = 0.0f;
         float extraTerm = 0.0f;  // src: GUESS (low)
@@ -556,12 +454,12 @@ void AIProcess::CalculateLightValue(TESObjectREFR* actor /* src: GUESS (high) */
 
                 long long shadowDirLight = (long long)shadowNode->sunShadowDirLight;
                 TES* sky = g_tes;  // src: GUESS (low)
-                if (!sky->interiorCell && (((Struct_140726250_sky*)(TES_GetWorldSpace((char*)sky)))->flags & 0x40) == 0 && shadowDirLight && !DetectionManager_CheckLightVisibility(pDetectionManager, (BSLight*)shadowDirLight, actor, pos)) {
+                if (!sky->interiorCell && (((TESWorldSpace*)(TES_GetWorldSpace((char*)sky)))->flags & 0x40) == 0 && shadowDirLight && !DetectionManager_CheckLightVisibility(pDetectionManager, (BSLight*)shadowDirLight, actor, pos)) {
                     sunLight = nullptr;
                 }
                 sunTerm = timeOut;
             } else {
-                Opaque_140726250_cellData* cellData = (Opaque_140726250_cellData*)((Struct_140726250_unk178*)(((Struct_140726250_array*)self->sourceFiles.array)->lightingProperty))->unk70;
+                Opaque_140726250_cellData* cellData = (Opaque_140726250_cellData*)((MiddleHighProcessData*)self->sourceFiles.array)->lightingProperty->lightData;
                 baseLight = sub_141569070((char*)cellData, pos, ptrValue, 0);
                 if (sunLight) {
                     NiLight* nodeA = sunLight->light;  // src: GUESS (low)
@@ -595,7 +493,7 @@ void AIProcess::CalculateLightValue(TESObjectREFR* actor /* src: GUESS (high) */
     AIProcess_SetHigh_LightLevel((char*)self, lightLevel);
     typedef void (*SetTimeFn)(char*, uint32_t);
     ((SetTimeFn)&AIProcess_SetHigh_PCapVoiceFailsafeTimer)((char*)self, *(uint32_t*)&AITimer_fTimer);
-    ((Struct_140726250_array*)self->sourceFiles.array)->calcLight = 0;
+    ((MiddleHighProcessData*)self->sourceFiles.array)->calcLight = 0;
 }
 
 // sub_140727b20  name: AIProcess::CheckCachedValueFlags  // src: LE_MAP (?CheckCachedValueFlags@AIProcess@@QAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -698,7 +596,7 @@ bool AIProcess::CheckforNewPackage_High(Actor* actor /* src: GUESS (medium) */, 
     unsigned char subFlagBit21 = 0;  // src: GUESS (medium) (bit 21 of sub-object flags)
     if (subObj != 0) subFlagBit21 = (subObj->flags >> 0x15) & 1;
     unsigned char recomputed = 0;  // src: GUESS (high) (returned from sub_1406ece20)
-    if ((*(long long*)&((AIProcess*)P)->high == 0 || ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->inCommandState == 0) && actor != 0) {
+    if ((*(long long*)&((AIProcess*)P)->high == 0 || ((AIProcess*)P)->high->inCommandState == 0) && actor != 0) {
         unsigned targetFlags = actor->actorState1.lifeState;  // src: GUESS (high) (target +0xc8 mode bits)
         if (((targetFlags & 0x3c000) != 0 && (targetFlags & 0x3c000) != 0xc000 && (targetFlags & 0x3c000) != 0x1c000) ||
             (AIProcess_GetRunOncePackage(P) != 0 && force == 0) || sub_140727080(P) != 0)
@@ -710,16 +608,16 @@ bool AIProcess::CheckforNewPackage_High(Actor* actor /* src: GUESS (medium) */, 
                 AIProcess_ClearRunOncePackage((AIProcess*)P, actor);
         }
         float timeKey = Calendar_GetHour(Calendar_pInstance);  // src: GUESS (medium)
-        Struct_14070d050_stateObj* stateObj;  // src: GUESS (medium)
-        if (force != 0 || *(long long*)&((AIProcess*)P)->currentPackage.package == 0 || (stateObj = (Struct_14070d050_stateObj*)*(long long*)&((AIProcess*)P)->high, stateObj->packageEvalTimer <= 0.0f) ||
+        HighProcessData* stateObj;  // src: GUESS (medium)
+        if (force != 0 || *(long long*)&((AIProcess*)P)->currentPackage.package == 0 || (stateObj = ((AIProcess*)P)->high, stateObj->evaluatePackageTimer <= 0.0f) ||
             *(int*)P[0] != (int)timeKey) {
             recomputed = AIProcess_CheckforNewPackage_Priv(P, actor, force);
             *(int*)P[0] = timeKey;
-            ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->packageEvalTimer = fEvaluatePackageTimer;
-            stateObj = (Struct_14070d050_stateObj*)*(long long*)&((AIProcess*)P)->high;
+            ((AIProcess*)P)->high->evaluatePackageTimer = fEvaluatePackageTimer;
+            stateObj = ((AIProcess*)P)->high;
         }
-        stateObj->packageEvalTimer = stateObj->packageEvalTimer - appTimer_2;
-        ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->greetTimer = ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->greetTimer - appTimer_2;
+        stateObj->evaluatePackageTimer = stateObj->evaluatePackageTimer - appTimer_2;
+        ((AIProcess*)P)->high->procedureEvalTimer = ((AIProcess*)P)->high->procedureEvalTimer - appTimer_2;
         if (recomputed != 0) {
             TESPackage* pkgSub = AIProcess_GetRunOncePackage(P);  // src: GUESS (low)
             if (pkgSub != 0) {
@@ -729,7 +627,7 @@ bool AIProcess::CheckforNewPackage_High(Actor* actor /* src: GUESS (medium) */, 
             }
             MiddleHighUtil_ClearShootingAction((void*)*(long long*)&((AIProcess*)P)->middleHigh, actor);
             actor->RememberPackageStartLocation();
-            ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->sandBoxLocation = 0;
+            ((AIProcess*)P)->high->sandboxLocation = 0;
             Struct_14070d050_subAfter* subAfter = (Struct_14070d050_subAfter*)&((AIProcess*)P)->currentPackage.packageLock.owningThread;  // src: GUESS (low)
             if (*(long long*)&((AIProcess*)P)->currentPackage.package == 0) subAfter = 0;
             if (subFlagBit21 != 0 && subAfter != 0 && ((subAfter->flags >> 0x15) & 1) == 0) {
@@ -771,7 +669,7 @@ void AIProcess::ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, 
     if (component != 0) {
         // retail: rax = [[node+0x118]] (children[0]), and [rax+0xf4] -- one load fewer than the old **(long long**)
         if ((short)component->children.freeIdx != 0 && *(long long*)component->children.data != 0 && flag != 0) {
-            unsigned* flagWord = (unsigned*)&((NiAVObject*)(*(long long*)component->children.data))->flags;  // src: GUESS (medium)
+            unsigned* flagWord = &((NiAVObject*)(*(long long*)component->children.data))->flags;  // src: GUESS (medium)
             *flagWord = *flagWord & 0xfffffffe;
         }
         MiddleHighProcessData* owner = this->middleHigh;  // src: GUESS (medium)
@@ -807,7 +705,7 @@ void AIProcess::ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, 
         if ((char)carried->formType == 0x29) carriedItem = carried;
     }
     if (actor != 0 && actor->IsDead(false) == 0 && carriedItem != 0 &&
-        ((Struct_140721c50_carriedItem*)carriedItem)->idleSound != 0) {
+        ((TESObjectWEAP*)carriedItem)->idleSound != 0) {
         // sound/effect handle record: id = -1 (invalid) until BSSoundHandle setup
         struct {
             unsigned id;
@@ -821,9 +719,9 @@ void AIProcess::ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, 
         if (BSSoundHandle_IsValid(&soundHandle) == 0) {
             if ((long long*)actor == (*(long long**)&g_pPlayer) && ((long long)PlayerCamera_pInstance->currentState) == ((long long)PlayerCamera_pInstance->cameraStates[0]))
                 refTarget = 0x400;
-            Struct_140721c50_itemData* itemData = (Struct_140721c50_itemData*)((char*)((Struct_140721c50_carriedItem*)carriedItem)->idleSound);  // src: GUESS (medium)
+            BGSSoundDescriptorForm* itemData = ((TESObjectWEAP*)carriedItem)->idleSound;  // src: GUESS (medium)
             BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-            BSAudioManager_GetSoundHandle(audioMgr, &soundHandle, &itemData->descriptor, refTarget);
+            BSAudioManager_GetSoundHandle(audioMgr, &soundHandle, &static_cast<BSISoundDescriptor&>(*itemData), refTarget);
             soundHandle.b = 1;
             NiNode* followObj = (NiNode*)(actor->Get3D2());  // src: GUESS (medium)
             BSSoundHandle_SetObjectToFollow(&soundHandle, followObj);
@@ -853,11 +751,11 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
     AIProcess* self = this;
     Actor* refObj = BGSLoadFormData_GetActor(&static_cast<BGSLoadFormBuffer*>(stream)->formID);  // src: GUESS (medium) (reader result used as ref)
     if (self->middleHigh == nullptr) return;
-    Struct_140728ae0_physics* physics = (Struct_140728ae0_physics*)(F_(char*, F_(char*, self, 8), 0x250));  // src: GUESS (medium) (block at +0x250)
+    bhkCharacterController* physics = (bhkCharacterController*)(F_(char*, F_(char*, self, 8), 0x250));  // src: GUESS (medium) (block at +0x250)
     if (physics == 0) return;
     unsigned char stateByte = 0;  // src: GUESS (low) (first widened byte)
     stream->LoadDataEndian(&stateByte, 1);
-    physics->stateByte = stateByte;
+    physics->context.unk20 = stateByte;
     unsigned char modeByte = 0;  // src: GUESS (low) (second widened byte)
     stream->LoadDataEndian(&modeByte, 1);
     physics->wantState = modeByte;
@@ -876,9 +774,9 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
     }
     if (refObj != 0 && (refObj->actorState1.lifeState & 0x3c000) == 0)
         refObj->SetChaseBip(0);
-    stream->LoadDataEndian(&physics->outVelocity, 0x10);
+    stream->LoadDataEndian((unsigned char(*)[16])&physics->outVelocity, 0x10);
     stream->LoadDataEndian(&physics->initialVelocity, 0x10);
-    stream->LoadDataEndian(&physics->cachedLinearVelocityX, 0xc);
+    stream->LoadDataEndian((unsigned char(*)[128])&physics->cachedLinearVelocityX, 0xc);
     float rawVec2[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) (second raw vector from stream)
     stream->LoadDataEndian(rawVec2, 0xc);
     scaledVec[0] = rawVec2[0] * 0.0142875f;
@@ -889,28 +787,28 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
     unsigned t;  // src: GUESS (low) (scratch dword reused for each field)
     stream->LoadDataEndian(&t, 4);
     if (refObj == 0) {
-        physics->gravity = t;
+        (*(unsigned int*)&physics->gravity) = t;
     } else {
-        physics->jumpHeight = t;
+        (*(unsigned int*)&physics->jumpHeight) = t;
         stream->LoadDataEndian(&t, 4);
-        physics->fallStartHeight = t;
+        (*(unsigned int*)&physics->fallStartHeight) = t;
     }
     stream->LoadDataEndian(&t, 4);
-    physics->fallTime = t;
+    (*(unsigned int*)&physics->fallTime) = t;
     stream->LoadDataEndian(&t, 4);
-    physics->pitchAngle = t;
+    (*(unsigned int*)&physics->pitchAngle) = t;
     stream->LoadDataEndian(&t, 4);
-    physics->pitchMult = t;
+    (*(unsigned int*)&physics->pitchMult) = t;
     stream->LoadDataEndian(&t, 4);
-    physics->rollAngle = t;
+    (*(unsigned int*)&physics->rollAngle) = t;
     unsigned char last;  // src: GUESS (low) (trailing flag byte)
     stream->LoadDataEndian(&last, 1);
-    bhkCharacterController_SetBumperEnabled((bhkCharacterController*)physics, last);
+    bhkCharacterController_SetBumperEnabled(physics, last);
     if (refObj != 0 && ((refObj->actorState1.lifeState & 0x3c000) == 0xc000 || (refObj->actorState1.lifeState & 0x3c000) == 0x1c000)) {
-        physics->stateByte = 0;
+        physics->context.unk20 = 0;
         VF_(void (*)(void*, void*), physics, 0x38)(physics, kVec4_Zero_copy2);
-        physics->supportNorm = 0;
-        physics->unk118 = 0x3f800000;
+        physics->supportNorm.unk00 = 0;
+        physics->supportNorm.unk08 = 0x3f800000;
     }
 }
 
@@ -930,8 +828,8 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
     unsigned modeBits = obj->actorState1.lifeState & 0x3c000;  // src: GUESS (medium) (+0xc8 mode field)
     if (modeBits != 0 && modeBits != 0xc000 && modeBits != 0x1c000)
         return false;
-    Struct_14072ef10_ownerList* ownerList = (Struct_14072ef10_ownerList*)(long long)((AIProcess*)P)->middleHigh;  // src: GUESS (medium) (P+0x08 owner object)
-    if (ownerList != 0 && ownerList->runOncePackageForm != 0) {
+    MiddleHighProcessData* ownerList = ((AIProcess*)P)->middleHigh;  // src: GUESS (medium) (P+0x08 owner object)
+    if (ownerList != 0 && ownerList->runOncePackage.package != 0) {
         ActorPackage_Clear(&ownerList->runOncePackage, obj);
         AIProcess_SetupNewPackage((AIProcess*)P);
     }
@@ -948,7 +846,7 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
     *(int*)((long long*)P)[0] = timeKey;
     if (ok != 0) {
         // Success path: mark state word and run the four resets.
-        *(unsigned short*)&((MiddleHighProcessData*)(((AIProcess*)P)->middleHigh))->animActionSuccess = 2;
+        *(unsigned short*)&((AIProcess*)P)->middleHigh->animActionSuccess = 2;
         sub_1406f71b0(P, 0);
         AIProcess_SetCurrentActionComplete((AIProcess*)P, 0);
         AIProcess_SetPackageIdleDone((AIProcess*)P, 0);
