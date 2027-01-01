@@ -14,7 +14,9 @@ extern "C" void TESFormPtrArray_Clear(void* self);  // 1401fd5b0
 
 extern "C" void sub_1401f9670(Struct_1401f9670_owner* owner /* src: GUESS (medium) */) noexcept {
     char* self = (char*)&owner->formArray;  // src: GUESS (medium) (subobject at +8 passed to both callees)
-    char buf;  // src: GUESS (low) (out-buffer passed by address)
-    BSTScatterTableBase_ClearEachImpl(self, &buf, true);
+    {
+        char buf;  // src: GUESS (low) (out-buffer passed by address)
+        BSTScatterTableBase_ClearEachImpl(self, &buf, true);
+    }
     TESFormPtrArray_Clear(self);
 }
