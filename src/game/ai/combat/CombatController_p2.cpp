@@ -1823,7 +1823,7 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
             unsigned keyIndex = slotOffset;  // src: GUESS (low)
             Opaque_140563320_keyPtr* keyPtr = (Opaque_140563320_keyPtr*)TargetUnreachableDistanceKey;  // src: GUESS (low)
             char keyOut;  // src: GUESS (low)
-            BSTHashMap_Insert_644c0((char*)&(*(unsigned char(*)[4])table->map), (void**)&keyPtr, &keyIndex, &keyOut);
+            BSTHashMap_Insert_644c0((char*)&table->map, (void**)&keyPtr, &keyIndex, &keyOut);
         }
     LABEL_24:
         *(float*)((char*)table->stackBuffer + slotOffset) = slotValue;

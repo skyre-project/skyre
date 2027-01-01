@@ -265,7 +265,7 @@ void CombatBehaviorFindCover::Update() {
                             *(uint32_t*)((char*)owner->valueBuffer + offset) = 0xFF7FFFFFu;
                             found24 = offset;
                             u64 k = key;  // src: GUESS (low)
-                            BSTHashMap_Insert_644c0(((CombatBlackboard*)owner)->map, &k, &found24);
+                            BSTHashMap_Insert_644c0(&((CombatBlackboard*)owner)->map, &k, &found24);
                         }
 
                     found:

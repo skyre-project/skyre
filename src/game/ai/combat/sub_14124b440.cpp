@@ -695,9 +695,9 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
             NavMeshKeyTable* map = ((BSNavmesh*)cutBuilder->navmesh)->triangleToObstacleMap;
             unsigned hash1 = 0;
             BSCRC32_CRC_4Bytes(&hash1, key);
-            uint64_t table = (unsigned long long)map->entries;
+            uint64_t table = (unsigned long long)map->map.entries;
             if (table) {
-                Struct_14124b440_entry* entry = &((Struct_14124b440_entry*)table)[(hash1 & (map->count - 1))];
+                Struct_14124b440_entry* entry = &((Struct_14124b440_entry*)table)[(hash1 & (map->map.capacity - 1))];
                 if (entry->next != 0) {
                     while (true) {
                         if (entry->key == key) {
@@ -712,19 +712,19 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
                             NavMeshKeyTable* map2 = ((BSNavmesh*)cutBuilder->navmesh)->triangleToObstacleMap;
                             unsigned hash2 = 0;
                             BSCRC32_CRC_4Bytes(&hash2, key);
-                            uint64_t table2 = (unsigned long long)map2->entries;
+                            uint64_t table2 = (unsigned long long)map2->map.entries;
                             if (table2) {
-                                Struct_14124b440_cur* cur = &((Struct_14124b440_cur*)table2)[(hash2 & (map2->count - 1))];
+                                Struct_14124b440_cur* cur = &((Struct_14124b440_cur*)table2)[(hash2 & (map2->map.capacity - 1))];
                                 if (cur->next != 0) {
                                     Struct_14124b440_prev* prev = 0;
                                     while (cur->key != key) {
                                         prev = (Struct_14124b440_prev*)cur;
                                         cur = (Struct_14124b440_cur*)cur->next;
-                                        if ((uint64_t)cur == (unsigned long long)map2->data)
+                                        if ((uint64_t)cur == (unsigned long long)map2->map.sentinel)
                                             goto after_remove;
                                     }
                                     Struct_14124b440_next* next = (Struct_14124b440_next*)cur->next;
-                                    uint64_t sentinel = (unsigned long long)map2->data;
+                                    uint64_t sentinel = (unsigned long long)map2->map.sentinel;
                                     if ((uint64_t)next == sentinel) {
                                         if (prev)
                                             prev->sentinel = sentinel;
@@ -745,13 +745,13 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
                                         }
                                         next->next = 0;
                                     }
-                                    ++(map2->freeCount);
+                                    ++(map2->map.free);
                                 }
                             }
                             break;
                         }
                         entry = entry->next;
-                        if ((uint64_t)entry == (unsigned long long)map->data)
+                        if ((uint64_t)entry == (unsigned long long)map->map.sentinel)
                             break;
                     }
                 }

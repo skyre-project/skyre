@@ -167,12 +167,12 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)TargetUnreachableDistanceKey);
 
     float val = 0.0f;
-    char* entries = (char*)table->mapEntries;
+    char* entries = (char*)table->map.entries;
     if (entries) {
-        unsigned int mask = table->mapCapacity - 1;
+        unsigned int mask = table->map.capacity - 1;
         Struct_1408bbb40_entry* entry = &((Struct_1408bbb40_entry*)entries)[(hash & mask)];
         if (entry->next != nullptr) {
-            char* sentinel = (char*)table->mapSentinel;
+            char* sentinel = (char*)table->map.sentinel;
             do {
                 if ((char*)entry->key == TargetUnreachableDistanceKey) {
                     unsigned int off = entry->off;
