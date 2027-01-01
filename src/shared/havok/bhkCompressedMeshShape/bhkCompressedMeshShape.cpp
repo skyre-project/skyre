@@ -267,28 +267,21 @@ struct TagScope_1410aa340 {
 }
 
 // sub_1410a9040  name: bhkCompressedMeshShape::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_1410a9040: vfunc query, sub_141082cf0 call, two counted callbacks on a2->+0x298, then sub_140ee50f0(a2).
 void bhkCompressedMeshShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410a9040);
     char scratch;  // src: GUESS (low) out-param for Unk_2F
-    int count2;  // src: GUESS (low) byte count for second callback
-    // Unk_2F fills a buffer whose +0x10 and +0x20 fields are read by the callbacks below
     Struct_1410a9040_dataBlock* dataBlock = (Struct_1410a9040_dataBlock*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
     this->bhkShape::LoadBinary(stream);
     NiStreamLoadBinary(*stream, (unsigned int*)(&dataBlock->unk10), 1);
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (medium)
-    count2 = 4;
-    int readCount2 = ((int (*)(void*, char*, unsigned, int*, int))binStream2->_readFn)(binStream2, (char*)&dataBlock->unk20, 0x10, &count2, 1);  // src: GUESS (low)
-    *(int*)&binStream2->_absoluteCurrentPos += readCount2;
+    unsigned componentSize = 4;  // four floats
+    NiStreamRead(*stream, &dataBlock->unk20, 0x10, &componentSize, 1);
     NiStream_ReadLinkID((char*)stream);
 }
 
 // sub_1410a90e0  name: bhkCompressedMeshShape::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
-// sub_1410a90e0: swap refcounted ref at slot+8 (from vfunc +0x178 on a1) with sub_140ee5390(a2), then tail-call sub_141082d50(a1,a2)
 void bhkCompressedMeshShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410a90e0);
     char scratch;  // src: GUESS (low)
-    // vfunc at +0x178 (slot 0x2F) returns the holder whose ref slot is swapped below
     Struct_1410a90e0* holder = (Struct_1410a90e0*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
     NiRefObject* newRef = (NiRefObject*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
     NiRefObject* oldRef = (NiRefObject*)holder->unk08;  // src: GUESS (medium)
@@ -314,26 +307,17 @@ __int64 bhkCompressedMeshShape::RegisterStreamables_1410a9160(NiStream* stream) 
 }
 
 // sub_1410a91a0  name: bhkCompressedMeshShape::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_1410a91a0: virtual-dispatch stream writer (float + 16-byte block) with trailing vcall
+// a float and a 16-byte value, then the link to the data
 void bhkCompressedMeshShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410a91a0);
     unsigned char savedFlags;  // src: GUESS (low)
-    int byteCount;  // src: GUESS (medium)
-    float value;  // src: GUESS (low)
-    Struct_1410a91a0_refObj* refObj;  // src: GUESS (medium)
-    NiBinaryStream* binStreamReload;  // src: GUESS (medium)
-
     this->CreateCinfo((bool*)&savedFlags);
-    refObj = (Struct_1410a91a0_refObj*)this->referencedObject;
+    Struct_1410a91a0_refObj* refObj = (Struct_1410a91a0_refObj*)this->referencedObject;  // src: GUESS (medium)
     this->bhkShape::SaveBinary(stream);
-    value = refObj->unk40;
-    byteCount = 4;
-    NiStreamSaveBinary(*stream, value);
-    byteCount = 0x10;
-    binStreamReload = stream->oStr;
-    *(int*)&binStreamReload->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))binStreamReload->_writeFn))(binStreamReload, ((Struct_1410a91a0_refObj_2*)refObj)->unk120, 0x10, &byteCount, 1);
+    NiStreamSaveBinary(*stream, refObj->unk40);
+    NiStreamSaveBinary(*stream, *(const NiStreamBlock<16>*)((Struct_1410a91a0_refObj_2*)refObj)->unk120);
     stream->SaveLinkID(this->data);
-    return (void)(((__int64 (*)(void*, unsigned char))(*(const bhkCompressedMeshShape_vtbl**)this)->KillCinfo)(this, savedFlags));
+    ((__int64 (*)(void*, unsigned char))(*(const bhkCompressedMeshShape_vtbl**)this)->KillCinfo)(this, savedFlags);
 }
 
 // sub_1410a9270  name: bhkCompressedMeshShape::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

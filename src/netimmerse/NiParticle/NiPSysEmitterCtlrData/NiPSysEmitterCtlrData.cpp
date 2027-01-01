@@ -58,11 +58,10 @@ static_assert(sizeof(Struct_140fada60_p) == 0x40, "Struct_140fada60_p layout");
 
 // sub_140fad5e0  name: NiPSysEmitterCtlrData::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
 // sub_140fad5e0: serialize-style pass; vcall-counted reads and table-dispatched callbacks over self fields.
-unsigned long long NiPSysEmitterCtlrData::LoadBinary_140fad5e0(char* stream__p /* src: GUESS (medium) */) {
+void NiPSysEmitterCtlrData::SaveBinary_140fad5e0(char* stream__p /* src: GUESS (medium) */) {
     NiStream* stream = (NiStream*)stream__p;
     SKD_FN(140fad5e0);
     NiObject_SaveBinary();
-    // stream object lives at stream+0x2A0; its +0x18 slot is the read callback
     NiStreamSaveBinary(*stream, this->numBirthRateKeys);
     if (this->numBirthRateKeys) {
         NiStreamSaveBinary(*stream, this->birthRateKeyType);
@@ -86,7 +85,6 @@ unsigned long long NiPSysEmitterCtlrData::LoadBinary_140fad5e0(char* stream__p /
             numActive = keyCount;
         } while (keyIndex < keyCount);
     }
-    return numActive;  // src: GUESS (low)
 }
 
 // sub_140fad740  name: NiPSysEmitterCtlrData::IsEqual  // src: LE_MAP (?IsEqual@NiPSysEmitterCtlrData@@UAE_NPAVNiObject@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

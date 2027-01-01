@@ -27,44 +27,30 @@ extern "C" unsigned DAT_14369a278;
 // 140cde250
 
 // sub_140fea960  name: BSBodyMorphOffsetsExtraData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_140fea960: fills a1+0x18 element count buffer via a2->0x298 callback (4-byte then 2-byte stride), allocates a1+0x20 buffer
-long long BSBodyMorphOffsetsExtraData::LoadBinary_140fea960(NiStream* stream /* src: GUESS (medium) */) {
+// the count, then three 16-bit offsets for each entry
+void BSBodyMorphOffsetsExtraData::LoadBinary_140fea960(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fea960);
     this->NiExtraData::LoadBinary(stream);
-    int elemSize = 4;  // stride passed to the read callback (src: GUESS (low))
     NiStreamLoadBinary(*stream, this->morphOffsetCount);
-    unsigned count = this->morphOffsetCount;  // src: GUESS (low)
+    const unsigned count = this->morphOffsetCount;  // src: GUESS (low)
     if (count) {
         unsigned long long hi;  // high half of the 128-bit product (src: GUESS (medium))
         unsigned long long lo = _umul128(2ULL, 3u * count, &hi);  // src: GUESS (medium)
         u64 bufSize = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // saturate on overflow (src: GUESS (medium))
         Opaque_140fea960_buffer* buffer = (Opaque_140fea960_buffer*)MemoryManager::Instance().Allocate(bufSize, 0, false);  // src: GUESS (medium)
         this->morphOffsets = buffer;
-        NiBinaryStream* readStream = stream->iStr;  // src: GUESS (low)
-        elemSize = 2;
-        unsigned bytesRead2 = ((unsigned (*)(char*, void*, unsigned, int*, int))(readStream->_readFn))((char*)readStream, buffer, 6u * this->morphOffsetCount, &elemSize, 1);  // src: GUESS (low)
-        readStream->_absoluteCurrentPos += bytesRead2;
-        return bytesRead2;
+        NiStreamLoadBinary(*stream, (unsigned short*)buffer, 3 * this->morphOffsetCount);
+        return;
     }
     this->morphOffsets = 0;
-    return 0;
 }
 
 // sub_140feaa80  name: BSBodyMorphOffsetsExtraData::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_140feaa80: calls sub_140ef9920, then two indirect fn-ptr calls on a2->+0x2a0 (accumulating return into obj+8).
 void BSBodyMorphOffsetsExtraData::SaveBinary(NiStream* context /* src: GUESS (low) */) {
     SKD_FN(140feaa80);
-    NiStream* ctx = context;  // src: GUESS (low)
     this->NiExtraData::SaveBinary(context);
-    int mode = 4;  // src: GUESS (low)
-    NiStreamSaveBinary(*ctx, this->morphOffsetCount);  // src: GUESS (low)
-    mode = 2;
-    NiBinaryStream* obj2 = ctx->oStr;  // src: GUESS (low)
-    unsigned int byteCount = 6u * (unsigned int)(int)this->morphOffsetCount;  // src: GUESS (low)
-    int res = (((int (*)(void*, void*, unsigned int, int*, int))obj2->_writeFn))(  // src: GUESS (low)
-        obj2, this->morphOffsets, byteCount, &mode, 1);
-    *(int*)&obj2->_absoluteCurrentPos += res;
-    return;
+    NiStreamSaveBinary(*context, this->morphOffsetCount);
+    NiStreamSaveBinary(*context, (const unsigned short*)this->morphOffsets, 3 * this->morphOffsetCount);
 }
 
 // sub_140feac00  name: BSBodyMorphOffsetsExtraData::BSBodyMorphOffsetsExtraData  // src: EXE (RTTI BSBodyMorphOffsetsExtraData; stores vtbl_141a6e358 as its own vptr)

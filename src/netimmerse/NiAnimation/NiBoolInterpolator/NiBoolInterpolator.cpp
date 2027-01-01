@@ -133,7 +133,7 @@ NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) *
 }
 
 // sub_140f757d0  name: NiBoolInterpolator::LoadBinary  // src: FO4_PDB (NiBoolInterpolator::LoadBinary, vttail_end sim 0.86)
-long long NiBoolInterpolator::LoadBinary_140f757d0(NiStream* kStream /* name src: FO4_PDB */) {
+void NiBoolInterpolator::LoadBinary_140f757d0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f757d0);
     NiKeyBasedInterpolator_LoadBinary();
     typedef int (*Fn)(void*, void*, int, int*, int);
@@ -148,10 +148,9 @@ long long NiBoolInterpolator::LoadBinary_140f757d0(NiStream* kStream /* name src
         if (oldData) {
             long prevRefCount = _InterlockedExchangeAdd((volatile long*)&*(volatile int*)&oldData->_refCount, -1);  // src: GUESS (medium)
             if (prevRefCount == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&(*(volatile long*)oldData))->DeleteThis)(&(*(volatile long*)oldData));
+                ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&(*(volatile long*)oldData))->DeleteThis)(&(*(volatile long*)oldData));
         }
     }
-    return (long long)newData;
 }
 
 // sub_140f75880  name: NiBoolInterpolator::RegisterStreamables  // src: FO4_PDB (NiBoolInterpolator::RegisterStreamables, vttail_end sim 0.96)

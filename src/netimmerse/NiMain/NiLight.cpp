@@ -8,7 +8,7 @@
 #include "types/NiObject.h"
 #include "field_vcall_fixed_strings_ref.h"
 
-extern "C" long long NiColor_LoadBinary(void*, NiStream*);  // 140ef2f10
+extern "C" void NiColor_LoadBinary(void*, NiStream*);  // 140ef2f10
 extern "C" void NiColor_SaveBinary(void*, NiStream*);  // 140ef2fd0
 extern "C" char NiAVObject_IsEqual(NiAVObject*, NiObject*);  // 140ee0810
 extern "C" char vtbl_141a47ce0[];

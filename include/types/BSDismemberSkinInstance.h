@@ -110,8 +110,8 @@ struct BSDismemberSkinInstance : public NiSkinInstance {
     uint32_t pad9C;                           // 9C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char LoadBinary_140ef6000(NiStream* stream /* src: GUESS (medium) */); // sub_140ef6000
-    SKD_METHOD short SaveBinary_140ef61a0(NiStream* stream /* src: GUESS (high) */); // sub_140ef61a0
+    SKD_METHOD void LoadBinary_140ef6000(NiStream* stream /* src: GUESS (medium) */); // sub_140ef6000
+    SKD_METHOD void SaveBinary_140ef61a0(NiStream* stream /* src: GUESS (high) */); // sub_140ef61a0
     SKD_METHOD void* Construct(BSDismemberSkinInstance* src, char* cloneProcess);           // sub_140ef64b0
     SKD_METHOD void RenderImmediate(Opaque_140ef6970_context* context /* src: GUESS (low) */);  // sub_140ef6970
     SKD_METHOD void* Destruct();                        // sub_140ef6e20

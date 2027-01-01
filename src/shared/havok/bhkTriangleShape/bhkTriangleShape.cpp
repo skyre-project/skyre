@@ -98,7 +98,7 @@ extern "C" float DAT_1420c288c;
 extern "C" void* vtbl_1419ea130[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 // hkReferencedObject::RemoveReference
-extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* shape /* src: GUESS (medium) */, BSStream* stream /* src: GUESS (low) */);  // 141083c10
+extern "C" void bhkConvexShape_LoadBinary(bhkConvexShape* shape /* src: GUESS (medium) */, BSStream* stream /* src: GUESS (low) */);  // 141083c10
 extern "C" char DAT_141867590[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* shape, void* record);  // 141083d00
@@ -236,13 +236,12 @@ __int64 bhkTriangleShape::Init(uint32_t* srcData /* src: GUESS (low) */) {
 }
 
 // sub_1410b21a0  name: bhkTriangleShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_1410b21a0: conditional endian-swap of a 64-byte record (via vtbl+0x178), then scale rows 1..3 by constant when version < 0x2f
-void* bhkTriangleShape::LoadBinary(BSStream* stream /* src: GUESS (low) */) {
+void bhkTriangleShape::LoadBinary(BSStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410b21a0);
-    void* ret = bhkConvexShape_LoadBinary(this, stream);  // src: GUESS (low)
+    bhkConvexShape_LoadBinary(this, stream);
+    void* ret;  // src: GUESS (low)
     char outA;  // src: GUESS (low)
     char outB;  // src: GUESS (low)
-    // flag at +0x20d != 1 means the stream needs its record byte-swapped
     if (stream->sourceIsLittleEndian != 1) {
         // record words are stored in the opposite byte order; swap them to host order
         unsigned int* record = (unsigned int*)this->CreateCinfo((bool*)&outA);  // src: GUESS (medium)
@@ -270,7 +269,6 @@ void* bhkTriangleShape::LoadBinary(BSStream* stream /* src: GUESS (low) */) {
         rows[2] = _mm_mul_ps(rows[2], scale);
         rows[3] = _mm_mul_ps(rows[3], scale);
     }
-    return ret;  // src: GUESS (low)
 }
 
 namespace {

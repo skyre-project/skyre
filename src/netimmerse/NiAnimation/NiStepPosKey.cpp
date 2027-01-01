@@ -52,9 +52,8 @@ extern "C" void NiPosKey_GenInterpDefault(void* out, float a, char* p, int mode,
 
 // sub_140f93120  name: NiStepPosKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiStepPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 6.4)
 // static
-long long NiStepPosKey::SaveToStream(NiStream* self /* src: GUESS (low) */, ptrdiff_t items /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
+void NiStepPosKey::SaveToStream(NiStream* self /* src: GUESS (low) */, ptrdiff_t items /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f93120);
-    s64 lastResult;  // src: GUESS (low) (never assigned; returned as-is)
     if (count) {
         s64 remaining = count;  // src: GUESS (medium) (loop counter)
         do {
@@ -63,7 +62,6 @@ long long NiStepPosKey::SaveToStream(NiStream* self /* src: GUESS (low) */, ptrd
             --remaining;
         } while (remaining);
     }
-    return lastResult;  // src: GUESS (low)
 }
 
 // sub_140f931a0  name: NiStepPosKey::CreateArray  // src: FO4_PDB (?CreateArray@NiStepPosKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 5.5 above the next one)

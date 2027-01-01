@@ -10,7 +10,7 @@
 #include "types/_nested.h"
 extern "C" void NiBoundingVolume_LoadBinary();  // 140f25b30
 extern "C" void NiSphere_LoadBinary(void* a, NiStream* b);  // 140f49c80
-extern "C" int NiSphere_SaveBinary(char* self, NiStream* nifStream);  // 140f49ce0
+extern "C" void NiSphere_SaveBinary(char* self, NiStream* nifStream);  // 140f49ce0
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -87,11 +87,10 @@ void NiSphereBV::Update(NiStream* kStream /* name src: FO4_PDB */) {
 }
 
 // sub_140f3be80  name: NiSphereBV::SaveBinary  // src: FO4_PDB (NiSphereBV::SaveBinary, vtable sim 1.00)
-// sub_140f3be80: calls sub_140f25b40((NiBoundingVolume*)a1, a2), then tail-returns sub_140f49ce0(a1 + 8, a2).
-int NiSphereBV::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
+void NiSphereBV::SaveBinary_140f3be80(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f3be80);
     this->NiBoundingVolume::SaveBinary(kStream);
-    return NiSphere_SaveBinary((char*)(&this->sphereCenterX), kStream);
+    NiSphere_SaveBinary((char*)(&this->sphereCenterX), kStream);
 }
 
 // sub_140f3c1c0  name: NiSphereBV::Clone  // src: FO4_PDB (NiSphereBV::Clone, vtable sim 0.99)

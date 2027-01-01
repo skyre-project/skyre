@@ -170,15 +170,14 @@ void bhkBreakableConstraint::KillCinfo(bool releaseSerial /* src: GUESS (medium)
 }
 
 // sub_1410bc5d0  name: bhkBreakableConstraint::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 112 of 116 other sourced functions in this slot have the name)
-// sub_1410bc5d0: vtable-dispatched init of self via out-slot, then helper calls on a2 (returns sub_140ee5390 result)
-void* bhkBreakableConstraint::LinkObject(BSStream* stream /* src: GUESS (low) */) {
+void bhkBreakableConstraint::LinkObject(BSStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410bc5d0);
     char outFlag;  // src: GUESS (low) -- out-param filled by vtable slot 2F
     this->CreateCinfo((bool*)&outFlag);
     this->bhkConstraint::LinkObject(stream);
     NiStream_GetNumberOfLinkIDs(stream);
     NiStream_GetObjectFromLinkID(stream);
-    return NiStream_GetObjectFromLinkID(stream);
+    NiStream_GetObjectFromLinkID(stream);
 }
 
 namespace {

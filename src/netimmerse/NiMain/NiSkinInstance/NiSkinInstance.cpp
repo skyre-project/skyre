@@ -116,7 +116,7 @@ extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
 typedef void* (*alloc_fn_t)(long long);
 extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
-extern "C" __int64 NiSkinInstance_SaveBinary(NiSkinInstance* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 140f098d0
+extern "C" void NiSkinInstance_SaveBinary(NiSkinInstance* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 140f098d0
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_141a495e0[];
 extern "C" char DAT_1417fffb8[];
@@ -275,7 +275,7 @@ void NiSkinInstance::LoadBinary(NiStream* stream) {
 }
 
 // sub_140f096e0  name: NiSkinInstance::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
-void* NiSkinInstance::LinkObject_140f096e0(NiStream* kStream /* name src: FO4_PDB */) {
+void NiSkinInstance::LinkObject_140f096e0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f096e0);
     NiObject_LinkObject();
     NiSkinData* newSkinData = (NiSkinData*)NiStream_GetObjectFromLinkID(kStream);  // src: GUESS (medium) read from stream
@@ -324,7 +324,6 @@ void* NiSkinInstance::LinkObject_140f096e0(NiStream* kStream /* name src: FO4_PD
             --numBones;
         } while (numBones);
     }
-    return worldTransformArray;  // src: GUESS (low)
 }
 
 // sub_140f09820  name: NiSkinInstance::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -358,7 +357,6 @@ bool NiSkinInstance::RegisterStreamables(NiStream* stream) {
 }
 
 // sub_140f098d0  name: NiSkinInstance::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140f098d0: calls sub_140edc7d0, three vfunc-0x60 dispatches on a2 (a1[2..4]), a counted call via a2[0x2a0], then a per-element vfunc-0x60 loop over a1[5][0..n).
 void NiSkinInstance::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f098d0);
     NiObject_SaveBinary();

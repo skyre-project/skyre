@@ -110,7 +110,7 @@ struct HkCylShape {
 };
 
 }
-extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* self, BSStream* stream);  // 141083c10
+extern "C" void bhkConvexShape_LoadBinary(bhkConvexShape* self, BSStream* stream);  // 141083c10
 extern "C" char DAT_141867590[];
 extern "C" char DAT_141b5bde4[];
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -229,9 +229,10 @@ int bhkCylinderShape::Init(float* shapeData /* src: GUESS (low) */) {
 }
 
 // sub_1410afcc0  name: bhkCylinderShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-void* bhkCylinderShape::LoadBinary(BSStream* buffer /* src: GUESS (medium) */) {
+void bhkCylinderShape::LoadBinary(BSStream* buffer /* src: GUESS (medium) */) {
     SKD_FN(1410afcc0);
-    __m128* block = (__m128*)bhkConvexShape_LoadBinary(this, buffer);  // src: GUESS (low)
+    bhkConvexShape_LoadBinary(this, buffer);
+    __m128* block;  // src: GUESS (low)
     if (((char*)buffer)[0x20d] != 1) {
         char scratch;  // src: GUESS (low)
         unsigned* data = (unsigned*)((void* (*)(void*, char*))(*(const bhkCylinderShape_vtbl**)(this))->CreateCinfo)(this, &scratch);  // src: GUESS (medium)
@@ -254,7 +255,6 @@ void* bhkCylinderShape::LoadBinary(BSStream* buffer /* src: GUESS (medium) */) {
         block[2] = _mm_mul_ps(block[2], *(__m128*)kVec4_0p1);
         ((Struct_1410afcc0_block*)block)->radius = ((Struct_1410afcc0_block*)block)->radius * *(float*)kFloat_0p1;
     }
-    return block;  // src: GUESS (low)
 }
 
 // sub_1410afda0  name: bhkCylinderShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkCylinderShape, by order between named slots)
@@ -264,7 +264,6 @@ void bhkCylinderShape::SaveBinary_1410afda0(NiStream* stream /* src: GUESS (low)
     SKD_FN(1410afda0);
     char scratch;  // src: GUESS (low) out-parameter passed to the virtual getter
     unsigned int* buffer = (unsigned int*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
-    // Swap to big-endian before saving, unless the stream flag at +0x20c is set to 1.
     if (stream->saveLittleEndian != 1) {
         buffer[4] = _byteswap_ulong(buffer[4]);
         buffer[5] = _byteswap_ulong(buffer[5]);

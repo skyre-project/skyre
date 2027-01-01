@@ -125,20 +125,15 @@ NiObject* NiPSysVortexFieldModifier::CreateClone(void* kCloning /* name src: FO4
 }
 
 // sub_140fbc050  name: NiPSysVortexFieldModifier::LoadBinary  // src: FO4_PDB (NiPSysVortexFieldModifier::LoadBinary, vttail_end sim 1.00)
-// sub_140fbc050: call sub_140fc0e10((NiPSysFieldModifier*)this), then tail-call sub_140edbfb0(this+0x50, ctx)
 void NiPSysVortexFieldModifier::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fbc050);
     this->NiPSysFieldModifier::LoadBinary(kStream);
-    // tail call passes the address of the field at 0x50, not its value
-    // callee is ReadNiPoint3 (sub_140edbfb0), reading a 3-float vector into the field
     return ReadNiPoint3((char*)&this->direction, kStream);
 }
 
 // sub_140fbc0b0  name: NiPSysVortexFieldModifier::SaveBinary  // src: FO4_PDB (NiPSysVortexFieldModifier::SaveBinary, Diaphora partial match (Local affinity, ratio 0.736), agrees with candidate rank 1)
-// sub_140fbc0b0: calls sub_140fc0f70((NiPSysFieldModifier*)self, ctx), then passes self+0x50 to sub_140edc070 with ctx.
-void NiPSysVortexFieldModifier::LoadBinary_140fbc0b0(NiStream* kStream /* name src: FO4_PDB */) {
+void NiPSysVortexFieldModifier::SaveBinary_140fbc0b0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fbc0b0);
-    // Base-class part first, then the vortex sub-block at +0x50.
     this->NiPSysFieldModifier::SaveBinary(kStream);
     NiPoint3_SaveBinary((char*)&this->direction, kStream);
 }

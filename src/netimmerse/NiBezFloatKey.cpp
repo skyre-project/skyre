@@ -109,7 +109,6 @@ void* NiBezFloatKey::CreateFromStream(NiStream* self, unsigned int count /* src:
 }
 
 // sub_140f8dc70  name: NiBezFloatKey::LoadBinary  // src: FO4_PDB (?LoadBinary@NiBezFloatKey@@IEAAXAEAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 3.2)
-// sub_140f8dc70: calls sub_140f6eb80, then two vtable+0x10 writes into a2->+0x298 object's counter at +8.
 void NiBezFloatKey::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f8dc70);
     char* buffer /* src: GUESS (low) */ = (char*)this;
@@ -142,9 +141,8 @@ void NiBezFloatKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void*
 }
 
 // sub_140f8ddc0  name: NiBezFloatKey::SaveBinary  // src: FO4_PDB (?SaveBinary@NiBezFloatKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 9.6)
-// sub_140f8ddc0: calls sub_140f6ebf0, then two stream-style calls via obj+0x18 accumulating into obj+8.
 // static
-int NiBezFloatKey::SaveBinary(NiStream* self /* src: GUESS (high) */, char* src /* src: GUESS (low) */) {
+void NiBezFloatKey::SaveBinary(NiStream* self /* src: GUESS (high) */, char* src /* src: GUESS (low) */) {
     SKD_FN(140f8ddc0);
     NiFloatKey_SaveBinary(self, src);
     Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) (object at +0x2A0 used as stream)
@@ -155,7 +153,6 @@ int NiBezFloatKey::SaveBinary(NiStream* self /* src: GUESS (high) */, char* src 
     Struct_140f6ebf0* stream2 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) (same stream reloaded for second call)
     int result = (((int (*)(void*, void*, int, int*, int))stream2->writeFunction))(stream2, src + 0xC, 4, &count, 1);  // src: GUESS (medium) (second read result)
     stream2->position += result;
-    return result;
 }
 
 // sub_140f8df80  name: NiBezFloatKey::Insert  // src: LE_MAP (?Insert@NiBezFloatKey@@KA_NMAAPAVNiAnimationKey@@AAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

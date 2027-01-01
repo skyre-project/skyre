@@ -48,8 +48,8 @@ namespace {
 typedef volatile __int32 vint32;
 }
 extern "C" void* BSTableCurve_ctor_07630(void* p);  // 141007630
-extern "C" int BSTableCurve_LoadBinary(BSTableCurve* self, NiStream* niStream);  // 141007790
-extern "C" long long BSTableCurve_SaveBinary(BSTableCurve* obj, NiStream* a2);  // 141007880
+extern "C" void BSTableCurve_LoadBinary(BSTableCurve* self, NiStream* niStream);  // 141007790
+extern "C" void BSTableCurve_SaveBinary(BSTableCurve* obj, NiStream* a2);  // 141007880
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void NiPSysModifier_ctor_a12f0(void* self, void* p, unsigned int n);  // 140fa12f0
@@ -135,7 +135,6 @@ BSPSysScaleModifier* BSPSysScaleModifier::Clone(NiCloningProcess* cloneCtx /* sr
 }
 
 // sub_1410038c0  name: BSPSysScaleModifier::LoadBinary  // src: FO4_PDB (BSPSysScaleModifier::LoadBinary, vttail_end sim 0.84)
-// sub_1410038c0: lazy-init a singleton, swap the refcounted pointer at a1+0x30, then tail-call sub_141007790.
 void BSPSysScaleModifier::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410038c0);
     this->NiPSysModifier::LoadBinary(stream);
@@ -154,7 +153,6 @@ void BSPSysScaleModifier::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
 }
 
 // sub_141003990  name: BSPSysScaleModifier::SaveBinary  // src: FO4_PDB (BSPSysScaleModifier::SaveBinary, exact hash of the masked bytes, unique on both sides)
-// sub_141003990: forward a2 to sub_140fa1090, then tail-call sub_141007880 on a1->[+0x30].
 void BSPSysScaleModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(141003990);
     this->NiPSysModifier::SaveBinary(kStream);

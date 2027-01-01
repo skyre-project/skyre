@@ -70,7 +70,7 @@ NiColorInterpolator* NiColorInterpolator::CreateClone(void* cloning__p /* src: C
 }
 
 // sub_140f62470  name: NiColorInterpolator::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-__int64 NiColorInterpolator::LoadBinary_140f62470(NiStream* stream) {
+void NiColorInterpolator::LoadBinary_140f62470(NiStream* stream) {
     SKD_FN(140f62470);
     NiKeyBasedInterpolator_LoadBinary();
     NiColorA_LoadBinary_f31c0(&this->colorValue, stream);
@@ -85,10 +85,9 @@ __int64 NiColorInterpolator::LoadBinary_140f62470(NiStream* stream) {
             // release the previous reference; delete when it was the last one
             result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldColorData->_refCount, -1);
             if ((int)result == 1)
-                return ((__int64 (*)(void*))(*(const NiColorData_vtbl**)(oldColorData))->DeleteThis)(oldColorData);
+                ((__int64 (*)(void*))(*(const NiColorData_vtbl**)(oldColorData))->DeleteThis)(oldColorData);
         }
     }
-    return result;
 }
 
 // sub_140f624f0  name: NiColorInterpolator::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -105,11 +104,9 @@ bool NiColorInterpolator::RegisterStreamables(NiStream* stream) {
 }
 
 // sub_140f62540  name: NiColorInterpolator::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140f62540: call nullsub, forward (a1+0x18, a2) to sub_140ef32b0, then tail-dispatch a2->vfunc[0x60](a2, a1->[0x28]).
 void NiColorInterpolator::SaveBinary(NiStream* stream) {
     SKD_FN(140f62540);
     NiKeyBasedInterpolator_SaveBinary();
-    // colorValue sits at +0x18; the callee takes it as a raw pointer
     NiColorA_SaveBinary_f32b0(&this->colorValue, stream);
     stream->SaveLinkID((NiObject*)(*(__int64*)&this->colorData));
 }

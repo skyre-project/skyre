@@ -325,7 +325,6 @@ NiObject* BSLightingShaderProperty::CreateClone(NiCloningProcess* cloning__p /* 
 }
 
 // sub_141518860  name: BSLightingShaderProperty::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_141518860: stores a vtable-driven counter, builds a state record and returns a vcall result on a1/a2.
 void BSLightingShaderProperty::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141518860);
     BSResourceNiBinaryStream* binStream = (BSResourceNiBinaryStream*)stream->iStr;  // src: GUESS (medium) (read through the stream's binary stream)
@@ -353,7 +352,7 @@ void BSLightingShaderProperty::LoadBinary(NiStream* stream /* src: GUESS (high) 
 }
 
 // sub_141518970  name: BSLightingShaderProperty::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
-unsigned int BSLightingShaderProperty::LinkObject_141518970(NiStream* kStream /* name src: FO4_PDB */) {
+void BSLightingShaderProperty::LinkObject_141518970(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(141518970);
     unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope_141518970 g(tagSlot);  // src: GUESS (low)
@@ -392,7 +391,6 @@ unsigned int BSLightingShaderProperty::LinkObject_141518970(NiStream* kStream /*
         BSLightingShaderMaterialBase* curMaterial = (BSLightingShaderMaterialBase*)this->material;  // src: GUESS (medium)
         ((void (*)(void*, void*, unsigned long long, bool))(*(const BSLightingShaderMaterialBase_vtbl**)curMaterial)->OnLoadTextureSet)(curMaterial, kStream->inputFilePath, 0, flag);
     }
-    return g.old;
 }
 
 // sub_141518b80  name: BSLightingShaderProperty::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -413,7 +411,6 @@ bool BSLightingShaderProperty::RegisterStreamables(NiStream* kStream /* name src
 }
 
 // sub_141518bd0  name: BSLightingShaderProperty::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_141518bd0: emits sized-buffer writes via a2+0x2a0 sink, dispatches a1 sub-objects, tail-jumps vfunc 0x60
 void BSLightingShaderProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(141518bd0);
     BSShaderMaterial* material = this->material;  // src: GUESS (medium)

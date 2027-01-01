@@ -113,7 +113,7 @@ struct NiPSysCollider : public NiObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void CopyMembers(char* dst /* src: GUESS (medium) */, char* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fc1ae0
-    SKD_METHOD __int64 LinkObject_140fc1c50(NiStream* stream /* src: GUESS (medium) */); // sub_140fc1c50
+    SKD_METHOD void LinkObject_140fc1c50(NiStream* stream /* src: GUESS (medium) */); // sub_140fc1c50
     SKD_METHOD long long Update(void* ctx /* src: GUESS (low) */, NiPSysData* particleData /* src: GUESS (low) */, unsigned short index /* src: GUESS (medium) */, int* records /* src: GUESS (medium) */, int extra /* src: GUESS (low) */, void* callArg /* src: GUESS (low) */);                // sub_140fc1f30
     SKD_METHOD uint64_t ProcessClone(char* cloneMap__p /* src: GUESS (medium) */);           // sub_140fc1fe0
     SKD_METHOD NiPSysCollider* Construct_140fc2130(float unk10Value /* src: GUESS (low) */, char unk14Value /* src: GUESS (low) */, char unk15Value /* src: GUESS (low) */, NiPSysSpawnModifier* spawnModifier /* src: GUESS (medium) */); // sub_140fc2130

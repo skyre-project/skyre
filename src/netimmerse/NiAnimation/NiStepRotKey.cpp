@@ -16,7 +16,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void NiRotKey_LoadBinary(void* elem, BSStream* stream);  // 140f6f530
 extern "C" void NiStepRotKey_ctor(void* p);  // 140f93c20
 extern "C" void EmptyFunction_93c50(void* p);  // 140f93c50
-extern "C" long long NiRotKey_SaveBinary(long long a1, long long a2);  // 140f6f580
+extern "C" void NiRotKey_SaveBinary(long long a1, long long a2);  // 140f6f580
 namespace {
 // Struct_140f93a00_newArr_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f93a00_newArr_el {
@@ -90,18 +90,16 @@ unsigned long long* NiStepRotKey::CreateFromStream(BSStream* initCtx /* src: GUE
 
 // sub_140f93870  name: NiStepRotKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiStepRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 10.1)
 // static
-long long NiStepRotKey::SaveToStream(NiStream* ctx /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
+void NiStepRotKey::SaveToStream(NiStream* ctx /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f93870);
-    long long lastResult;  // src: GUESS (medium)
     if (count) {
         s64 remaining = count;  // src: GUESS (medium)
         do {
-            lastResult = NiRotKey_SaveBinary((long long)ctx, entries);  // src: GUESS (low)
+            NiRotKey_SaveBinary((long long)ctx, entries);  // src: GUESS (low)
             entries += 0x14;  // entry stride is 20 bytes
             --remaining;
         } while (remaining);
     }
-    return lastResult;  // src: GUESS (low)
 }
 
 // sub_140f938f0  name: NiStepRotKey::CreateArray  // src: FO4_PDB (?CreateArray@NiStepRotKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)

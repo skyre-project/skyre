@@ -142,7 +142,7 @@ struct BSTreeNode : public BSLeafAnimNode {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long UpdateParticleOrientations(float* params /* src: GUESS (medium) */, char* particles /* src: GUESS (medium) */, char* matrixTable /* src: GUESS (medium) */, float timeScale /* src: GUESS (medium) */); // sub_140440330
-    SKD_METHOD void* LinkObject(BSStream* arStream /* name src: FO4_PDB */);           // sub_1414e8e30
+    SKD_METHOD void LinkObject(BSStream* arStream /* name src: FO4_PDB */);           // sub_1414e8e30
     SKD_METHOD bool RegisterStreamables_1414e8ed0(NiStream* arStream /* name src: FO4_PDB */); // sub_1414e8ed0
     SKD_METHOD BSTreeNode* Construct();                 // sub_1414e9100
     SKD_METHOD void Destruct();                         // sub_1414e9310

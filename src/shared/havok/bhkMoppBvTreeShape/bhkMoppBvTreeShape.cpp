@@ -350,22 +350,19 @@ struct TagScope_1410b32d0 {
 }
 
 // sub_1410b2610  name: bhkMoppBvTreeShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 195 of 200 other functions with a known name in this slot have it)
-// sub_1410b2610: calls sub_141089f30, dispatches vslot 0x178 on a1, stores sub_141094b10's out-value into the returned object's +0x10.
 // body: MUDCRAB (unmapped/support/Obj10b2610.cpp)
-long long bhkMoppBvTreeShape::LoadBinary(BSStream* input /* src: GUESS (low) */) {
+void bhkMoppBvTreeShape::LoadBinary(BSStream* input /* src: GUESS (low) */) {
     SKD_FN(1410b2610);
     bool vtblOut;  // src: GUESS (low) out-param of the vslot call, value unused here
     this->bhkBvTreeShape::LoadBinary(input);
     // vslot 0x178 (Unk_2F in the header, not yet named)
     Struct_1410b2610_target* target = (Struct_1410b2610_target*)this->CreateCinfo(&vtblOut);  // src: GUESS (medium) object returned by vslot 0x178
     Opaque_1410b2610_outValue* outValue = nullptr;  // src: GUESS (medium) out-value of sub_141094b10, stored into target+0x10
-    long long callResult = hkpMoppCode_Load(input, (void**)&outValue);  // src: GUESS (medium) return value passed through
+    hkpMoppCode_Load(input, (void**)&outValue);
     target->moppCode = outValue;
-    return callResult;  // src: GUESS (low)
 }
 
 // sub_1410b2670  name: bhkMoppBvTreeShape::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 103 of 107 other functions with a known name in this slot have it)
-// sub_1410b2670: forwards to sub_141089f80, then if a1->[0x10]->[0x58] has type 0x10/kind 6, calls sub_140b37940, clears flag at +0xf0 of ->[0x28], and tail-calls sub_1410a9c00.
 void bhkMoppBvTreeShape::LinkObject(BSStream* param2 /* src: GUESS (low) */) {
     SKD_FN(1410b2670);
     bhkBvTreeShape_LinkObject(this, param2);

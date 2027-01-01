@@ -87,7 +87,6 @@ NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::Clone(void
 }
 
 // sub_140f7ce70  name: NiFloatsExtraDataPoint3Controller::LoadBinary  // src: FO4_PDB (NiFloatsExtraDataPoint3Controller::LoadBinary, vttail_end sim 0.89)
-// sub_140f7ce70: calls sub_140f96df0, then the fn ptr at obj+0x10 (obj = a2->[0x298]) with (obj, a1+0x60, 4, &v, 1); adds result to obj->[+8].
 void NiFloatsExtraDataPoint3Controller::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f7ce70);
     this->NiExtraDataController::LoadBinary(kStream);
@@ -96,10 +95,9 @@ void NiFloatsExtraDataPoint3Controller::LoadBinary(NiStream* kStream /* name src
 }
 
 // sub_140f7cef0  name: NiFloatsExtraDataPoint3Controller::SaveBinary  // src: FO4_PDB (order: between 140f7ce70 and 140f7cf50; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 62, here 79)
-// sub_140f7cef0: calls sub_140f96e90, then vfunc+0x18 on a2->[0x2a0] with (a1+0x60, 4, &v, 1) and adds the result into obj->[+8].
-void NiFloatsExtraDataPoint3Controller::LoadBinary_140f7cef0(NiStream* ctx /* src: GUESS (low) */) {
+void NiFloatsExtraDataPoint3Controller::SaveBinary_140f7cef0(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(140f7cef0);
-    this->LoadBinary_140f96e90(ctx);
+    this->SaveBinary_140f96e90(ctx);
     NiStreamSaveBinary(*ctx, this->floatsExtraDataIndex);
 }
 

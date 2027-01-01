@@ -105,8 +105,8 @@ struct NiPSysMeshUpdateModifier : public NiPSysModifier {
     clib::NiTArray<void> meshes;              // 30  NiTArray<void>  // src: GAMEBRYO_SRC +0x30 (old: unk30)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LinkObject_140fa1710(NiStream* stream /* src: GUESS (high) */); // sub_140fa1710
-    SKD_METHOD int SaveBinary_140fa1930(NiStream* stream /* src: GUESS (high) */); // sub_140fa1930
+    SKD_METHOD void LinkObject_140fa1710(NiStream* stream /* src: GUESS (high) */); // sub_140fa1710
+    SKD_METHOD void SaveBinary_140fa1930(NiStream* stream /* src: GUESS (high) */); // sub_140fa1930
     SKD_METHOD __int64 Initialize(char* owner /* src: GUESS (low) */, uint16_t index /* src: GUESS (medium) */);       // sub_140fa1eb0
     SKD_METHOD __int64 PostLinkObject();                // sub_140fa20e0
     SKD_METHOD NiPSysMeshUpdateModifier* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fa2290

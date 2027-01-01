@@ -111,7 +111,7 @@ struct bhkEntity : public bhkWorldObject {
     SKD_METHOD bhkEntity* DeletingDtor_1402f9380(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1402f9380
     SKD_METHOD void* DeletingDtor_141082fd0(long long flags /* src: GUESS (low) */); // sub_141082fd0
     SKD_METHOD void Kill(__int64 unused /* src: GUESS (low) */);             // sub_1410830c0
-    SKD_METHOD void* LoadBinary_141083110(NiStream* stream /* src: GUESS (high) */); // sub_141083110
+    SKD_METHOD void LoadBinary_141083110(NiStream* stream /* src: GUESS (high) */); // sub_141083110
     SKD_METHOD char RemoveFromCurrentWorld_1410831e0(); // sub_1410831e0
 };
 

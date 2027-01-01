@@ -1,5 +1,6 @@
 // NiControllerSequence: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiControllerSequence.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiTimeController.h"
@@ -288,18 +289,6 @@ struct RefObj_140f544d0 {
     volatile long refCount;
 };
 
-struct StreamBuf {
-    void** vtbl;
-    int pos;
-};
-
-__forceinline void StreamRead(char* stream, void* dst, unsigned int count, int sizeVal) {
-    StreamBuf* sb = (StreamBuf*)((NiStream*)stream)->iStr;
-    int sz = sizeVal;
-    typedef int(__fastcall * ReadFn)(StreamBuf*, void*, unsigned int, int*, int);
-    sb->pos += ((ReadFn)(((NiBinaryStream*)sb)->_readFn))(sb, dst, count, &sz, 1);
-}
-
 __forceinline void AssignSmartPtr(RefObj_140f544d0** slot, RefObj_140f544d0* next) {
     RefObj_140f544d0* old = *slot;
     if (old != next) {
@@ -553,8 +542,8 @@ void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */
     NiObject_LoadBinary();
     stream->LoadFixedString((long long*)&this->name);
 
-    StreamRead((char*)stream, &this->arraySize, 4, 4);
-    StreamRead((char*)stream, &this->arrayGrowBy, 4, 4);
+    NiStreamLoadBinary(*stream, this->arraySize);
+    NiStreamLoadBinary(*stream, this->arrayGrowBy);
 
     // interpArray: element count is arraySize, element size 0x20
     this->interpArray.unk00 = MMAllocArray(
@@ -580,7 +569,7 @@ void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */
             NiObject* blendLink = NiStream_ResolveLinkID(stream);  // src: GUESS (low)
             AssignSmartPtr((RefObj_140f544d0**)&elem20->unk08, (RefObj_140f544d0*)blendLink);
 
-            StreamRead((char*)stream, &elem20->priority, 1, 1);
+            NiStreamLoadBinary(*stream, elem20->priority[0]);
 
             long long* elem28 = (long long*)((Struct_140f544d0_unk00_el_2*)this->idTagArray.unk00)[(unsigned long long)i].unk00;  // src: GUESS (medium) (idTag array element)
             stream->LoadFixedString(elem28);
@@ -592,16 +581,16 @@ void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */
         } while (i < this->arraySize);
     }
 
-    StreamRead((char*)stream, &this->seqWeight, 4, 4);
+    NiStreamLoadBinary(*stream, this->seqWeight);
     NiStream_ReadLinkID((char*)stream);
 
-    int temp40;  // src: GUESS (medium) (staging for cycleType, read as raw 32-bit)
-    StreamRead((char*)stream, &temp40, 4, 4);
-    this->cycleType = temp40;
+    int cycle;
+    NiStreamLoadBinary(*stream, cycle);
+    this->cycleType = cycle;
 
-    StreamRead((char*)stream, &this->frequency, 4, 4);
-    StreamRead((char*)stream, &this->beginKeyTime, 4, 4);
-    StreamRead((char*)stream, &this->endKeyTime, 4, 4);
+    NiStreamLoadBinary(*stream, this->frequency);
+    NiStreamLoadBinary(*stream, this->beginKeyTime);
+    NiStreamLoadBinary(*stream, this->endKeyTime);
 
     NiStream_ReadLinkID((char*)stream);
     stream->LoadFixedString((long long*)&this->accumRootName);
@@ -622,7 +611,7 @@ void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */
         ver = stream->header.version;
     }
     if (ver > 0x1C) {
-        StreamRead((char*)stream, &this->numNotes, 2, 2);
+        NiStreamLoadBinary(*stream, this->numNotes);
         uint16_t countB0 = this->numNotes;  // src: GUESS (medium) (anim note count)
         if (countB0) {
             // animNotes: element size 8

@@ -85,7 +85,6 @@ void NiControllerSequence__InterpArrayItem::LoadBinary(NiStream* stream /* src: 
         if (oldRef1 && _InterlockedExchangeAdd((volatile long*)&oldRef1->_refCount, -1) == 1)
             oldRef1->DeleteThis();
     }
-    // call the stream's binary-stream vtable slot 2 (+0x10) on iStr
     NiStreamLoadBinary(*stream, (unsigned char*)(((char*)((Struct_140f599e0_refPair*)refPair)->unk19)), 1);
 }
 
@@ -105,8 +104,7 @@ long long NiControllerSequence__InterpArrayItem::RegisterStreamables(long long a
 }
 
 // sub_140f59970  name: NiControllerSequence::InterpArrayItem::SaveBinary  // src: FO4_PDB (order: between 140f58fb0 and 140f5a030; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 82, here 99)
-// sub_140f59970: dispatch two vfunc calls on a2, then call obj+0x18 fn ptr and accumulate its result into obj+8.
-int NiControllerSequence__InterpArrayItem::SaveBinary(void* target__p) {
+void NiControllerSequence__InterpArrayItem::SaveBinary(void* target__p) {
     SKD_FN(140f59970);
     NiControllerSequence__InterpArrayItem* pair /* src: GUESS (low) */ = (NiControllerSequence__InterpArrayItem*)this;
     Struct_140f59970_target* target /* src: GUESS (low) */ = (Struct_140f59970_target*)target__p;
@@ -115,8 +113,7 @@ int NiControllerSequence__InterpArrayItem::SaveBinary(void* target__p) {
     Struct_140f59970_sub* sub = (Struct_140f59970_sub*)target->oStr;  // src: GUESS (low) -- sub-object at +0x2a0, owner of the +0x18 callback
     int one = 1;  // src: GUESS (medium) -- passed by pointer as a single-element count
     int result = (((int (*)(void*, void*, int, int*, int))sub->writeFn))(sub, &pair->priority, 1, &one, 1);  // src: GUESS (medium)
-    sub->currentPos += result;  // accumulate callback result into sub->+8
-    return result;
+    sub->currentPos += result;
 }
 
 // sub_140f59ab0  name: NiControllerSequence::InterpArrayItem::IsEqual  // src: FO4_PDB (order: between 140f58fb0 and 140f5a030; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 149, here 123)

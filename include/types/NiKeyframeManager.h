@@ -108,7 +108,7 @@ struct NiKeyframeManager : public NiTimeController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long LoadNameTable(NiStream* stream /* src: GUESS (high) */); // sub_140f7d690
-    SKD_METHOD long long LinkObject_140f7d890(NiStream* stream /* src: GUESS (medium) */); // sub_140f7d890
+    SKD_METHOD void LinkObject_140f7d890(NiStream* stream /* src: GUESS (medium) */); // sub_140f7d890
     SKD_METHOD NiKeyframeManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f7dfa0
     SKD_METHOD char Add(NiSequence* refObj /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_140f7dc10
     SKD_METHOD unsigned char Add_140f7db10(long long id /* src: GUESS (low) */, const char* name /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */); // sub_140f7db10

@@ -41,8 +41,7 @@ struct MemoryManager;
 struct NiObject;
 // module TLS +0x768
 // sub_140f8af40  name: BSGrabIKNote::LoadBinary  // src: FO4_PDB (BSGrabIKNote::LoadBinary, vttail_end sim 0.69)
-// sub_140f8af40: calls sub_140f8a600, then three stream writes (4-byte fields at a1+0x18/0x1C/0x20) accumulating counts into stream+8.
-void BSGrabIKNote::SaveBinary_140f8af40(NiStream* stream /* src: GUESS (high) */) {
+void BSGrabIKNote::LoadBinary_140f8af40(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f8af40);
     this->BSAnimNote::LoadBinary(stream);
     NiStreamLoadBinary(*stream, this->arm);  // src: GUESS (medium)
@@ -62,7 +61,6 @@ void BSGrabIKNote::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f8b030);
     NiStream* streamObj = stream;  // src: GUESS (medium)
     this->BSAnimNote::SaveBinary(stream);
-    // Each field is written through the stream's write slot (+0x18), then the stream's counter at +8 is advanced.
     NiStreamSaveBinary(*streamObj, this->arm);  // src: GUESS (low)
     NiStreamSaveBinary(*streamObj, this->gain);  // src: GUESS (low)
     NiStreamSaveBinary(*streamObj, this->state);

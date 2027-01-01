@@ -92,8 +92,8 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char* hkpMouseSpringAction_ctor_99a40(char* a, void* b, void* c, float d, int e, int f, void* g, void* h);  // 140b99a40
 extern "C" void hkpMouseSpringAction_SetMaxRelativeForce(char* a, float b);  // 140b99e10
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" long long bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
-extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 141090af0
+extern "C" void bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
+extern "C" void bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 141090af0
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 // sub_1407695f0  name: bhkMouseSpringAction::~bhkMouseSpringAction  // src: COMMONLIB (vtable slot 0x0: ~bhkMouseSpringAction() override)
@@ -255,17 +255,16 @@ void bhkMouseSpringAction::LoadBinary_14109f6a0(NiStream* stream) {
 }
 
 // sub_14109f750  name: bhkMouseSpringAction::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-long long bhkMouseSpringAction::SaveBinary_14109f750(NiStream* stream /* src: GUESS (high) */) {
+void bhkMouseSpringAction::SaveBinary_14109f750(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14109f750);
     bool scratch;  // src: GUESS (low) (out-parameter of Unk_2F, value unused)
     MouseSpringSettings* settings = (MouseSpringSettings*)this->CreateCinfo(&scratch);  // src: GUESS (medium)
     // For a big-endian file the settings are swapped while they are written, and then swapped back.
     if (stream->saveLittleEndian != 1)
         SwapBytes(settings);
-    const long long result = bhkUnaryAction_SaveBinary(this, stream);
+    bhkUnaryAction_SaveBinary(this, stream);
     if (stream->saveLittleEndian != 1)
         SwapBytes(settings);
-    return result;
 }
 
 // sub_14109f1a0  name: bhkMouseSpringAction::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes, runs bhkRefObject ctor, sets vtables, returns object or null)

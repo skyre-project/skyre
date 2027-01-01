@@ -164,7 +164,7 @@ typedef void (*VoidArg)(void*);
 // sub_140ff0fd0  name: BSFurnitureMarkerNode::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reads a count via stream vtable, resizes the 0x14-byte record array, and fills each record from two stream reads.
-long long BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: GUESS (high) */) {
+void BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140ff0fd0);
     unsigned count;  // src: GUESS (medium)
     unsigned ret;  // src: GUESS (medium)
@@ -172,7 +172,7 @@ long long BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: G
     NiStreamLoadBinary(*stream, count);
     ret = count;
     if (!count)
-        return ret;  // src: GUESS (low)
+        return;
     unsigned oldCount = this->markersSize;  // src: GUESS (medium)
     Struct_140ff1660* markersBase = (Struct_140ff1660*)&this->markers;  // src: GUESS (medium)
     unsigned newCount = count;  // src: GUESS (medium)
@@ -217,7 +217,6 @@ long long BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: G
             ret = fieldI;
         } while (i < count);
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_140ff11c0  name: BSFurnitureMarkerNode::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)

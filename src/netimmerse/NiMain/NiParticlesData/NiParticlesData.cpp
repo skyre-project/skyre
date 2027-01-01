@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_140f14060_this) == 0x8A, "Struct_140f14060_this layo
 extern "C" void NiObject_LoadBinary(char* a1, char* a2);  // 140edc790
 extern "C" void* crt_NiMalloc(unsigned long long size);  // 140eac790
 extern "C" void NiStream_GetGroupFromID(char* self, int v);  // 140ee54b0
-extern "C" int NiBound_LoadBinary(char* self, NiStream* kStream);  // 140eff4a0
+extern "C" void NiBound_LoadBinary(char* self, NiStream* kStream);  // 140eff4a0
 extern "C" void NiStream_ReadLinkID(NiStream* self);  // 140ee50f0
-extern "C" int NiQuaternion_LoadBinary(char* self, NiStream* stream);  // 140ef9490
+extern "C" void NiQuaternion_LoadBinary(char* self, NiStream* stream);  // 140ef9490
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void NiColorA_LoadBinary_f31c0(char* self, NiStream* stream);  // 140ef31c0
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);  // 1415a97f8
@@ -55,8 +55,8 @@ __forceinline unsigned long long Mul(unsigned long long count, unsigned long lon
 }
 }
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
-extern "C" int NiColorA_SaveBinary_f32b0(char* self, NiStream* niStream);  // 140ef32b0
-extern "C" int NiBound_SaveBinary(char* self, NiStream* kStream);  // 140eff500
+extern "C" void NiColorA_SaveBinary_f32b0(char* self, NiStream* niStream);  // 140ef32b0
+extern "C" void NiBound_SaveBinary(char* self, NiStream* kStream);  // 140eff500
 namespace {
 
 struct OutputStream {

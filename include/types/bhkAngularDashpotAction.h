@@ -120,7 +120,7 @@ struct bhkAngularDashpotAction : public bhkBinaryAction {
     SKD_METHOD void KillCinfo(bool doFree /* src: GUESS (medium) */);       // sub_1410bcbf0
     SKD_METHOD void CreateHavokObject(char* cinfo /* src: GUESS (low) */); // sub_1410bcca0
     SKD_METHOD void SwapEndianness(NiStream* info /* src: GUESS (low) */); // sub_1410bcda0
-    SKD_METHOD __int64 SwapEndianAndProcess(NiStream* context /* src: GUESS (low) (flag read at +0x20C) */); // sub_1410bce20
+    SKD_METHOD void SaveBinary_1410bce20(NiStream* context /* src: GUESS (low) (flag read at +0x20C) */); // sub_1410bce20
     SKD_METHOD bhkAngularDashpotAction* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;       // sub_1410bd0c0
     SKD_METHOD bhkAngularDashpotAction* Construct_1410bc8a0(); // sub_1410bc8a0
 };

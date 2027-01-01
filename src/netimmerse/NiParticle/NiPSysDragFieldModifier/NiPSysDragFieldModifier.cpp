@@ -182,7 +182,7 @@ void NiPSysDragFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (medium)
 }
 
 // sub_140fab8e0  name: NiPSysDragFieldModifier::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysDragFieldModifier@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-void NiPSysDragFieldModifier::LoadBinary_140fab8e0(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysDragFieldModifier::SaveBinary_140fab8e0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fab8e0);
     this->NiPSysFieldModifier::SaveBinary(stream);
     char flag = this->useDirection;  // src: GUESS (medium) (unk50 byte written to the stream)

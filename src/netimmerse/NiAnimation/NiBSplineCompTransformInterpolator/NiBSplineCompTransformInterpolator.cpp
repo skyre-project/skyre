@@ -1,5 +1,6 @@
 // NiBSplineCompTransformInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineCompTransformInterpolator.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiBSplineTransformInterpolator.h"
@@ -107,15 +108,11 @@ void* NiBSplineCompTransformInterpolator::CreateClone(__int64 cloningProcess /* 
 }
 
 // sub_140f79a80  name: NiBSplineCompTransformInterpolator::LoadBinary  // src: FO4_PDB (NiBSplineCompTransformInterpolator::LoadBinary, vttail_end sim 0.89)
-int NiBSplineCompTransformInterpolator::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
+// the offsets and half ranges of the compact control points
+void NiBSplineCompTransformInterpolator::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f79a80);
     NiBSplineTransformInterpolator_LoadBinary((NiBSplineTransformInterpolator*)this, stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) iStr's read slot is called below
-    int size = 4;  // src: GUESS (low) passed by address as a count
-    typedef int (*Fn)(char*, char*, int, int*, int);
-    int bytesRead = ((Fn)binStream->_readFn)((char*)binStream, (char*)&this->compScalarPositionOffset, 0x18, &size, 1);  // src: GUESS (medium) stream read slot 2 fills the 0x18-byte block at unk60
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
-    return bytesRead;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, &this->compScalarPositionOffset, 6);
 }
 
 // sub_140f79af0  name: NiBSplineCompTransformInterpolator::RegisterStreamables  // src: FO4_PDB (NiBSplineCompTransformInterpolator::RegisterStreamables, Diaphora partial match (Local affinity, ratio 0.835), agrees with candidate rank 1)
@@ -127,15 +124,10 @@ bool NiBSplineCompTransformInterpolator::RegisterStreamables_140f79af0(NiStream*
 }
 
 // sub_140f79b10  name: NiBSplineCompTransformInterpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplineCompTransformInterpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-int NiBSplineCompTransformInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
+void NiBSplineCompTransformInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f79b10);
     NiBSplineTransformInterpolator_SaveBinary((NiBSplineTransformInterpolator*)this, kStream);
-    // oStr's _writeFn (raw function pointer at +0x18, not a vtable slot) writes the control-point block
-    NiBinaryStream* oStr = kStream->oStr;
-    int count = 4;  // src: GUESS (low)
-    int written = ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->compScalarPositionOffset, 0x18, &count, 1);  // src: GUESS (low)
-    *(int*)&oStr->_absoluteCurrentPos += written;
-    return written;  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, &this->compScalarPositionOffset, 6);
 }
 
 // sub_140f79b70  name: NiBSplineCompTransformInterpolator::IsEqual  // src: FO4_PDB (NiBSplineCompTransformInterpolator::IsEqual, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.913), agrees with candidate rank 1)

@@ -126,7 +126,6 @@ void NiTCBFloatKey::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
     SKD_FN(140f93fc0);
     char* self /* src: GUESS (medium) */ = (char*)this;
     ((void (*)(void* a, NiStream* b))NiFloatKey_LoadBinary)(self, niStream);
-    // _readFn is a raw function pointer stored in the stream object, not a vtable slot
     NiStreamLoadBinary(*niStream, (unsigned int*)(self + 8), 1);  // src: GUESS (medium)
     NiStreamLoadBinary(*niStream, (unsigned int*)(self + 0xC), 1);  // src: GUESS (medium)
     NiStreamLoadBinary(*niStream, (unsigned int*)(self + 0x10), 1);
@@ -161,9 +160,8 @@ void NiTCBFloatKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void*
 }
 
 // sub_140f94180  name: NiTCBFloatKey::SaveBinary  // src: LE_MAP (?SaveBinary@NiTCBFloatKey@@KAXAAVNiStream@@PAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140f94180: init call, then three virtual calls (vtbl+0x18) on this->+0x2a0, accumulating results into obj+8.
 // static
-int NiTCBFloatKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
+void NiTCBFloatKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
     SKD_FN(140f94180);
     NiFloatKey_SaveBinary(self, data);  // base init: NiAnimation::LoadBinary
     Struct_140f6ebf0* child1 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
@@ -178,7 +176,6 @@ int NiTCBFloatKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* da
     Struct_140f6ebf0* child3 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
     int res3 = (((int (*)(void*, void*, int, int*, int))child3->writeFunction))(child3, data + 0x10, 4, &size, 1);  // src: GUESS (medium)
     child3->position += res3;
-    return res3;  // src: GUESS (low)
 }
 
 // sub_140f94380  name: NiTCBFloatKey::Insert  // src: FO4_PDB (?Insert@NiTCBFloatKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

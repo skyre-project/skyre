@@ -1,5 +1,6 @@
 // BSLODTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLODTriShape.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
@@ -76,27 +77,18 @@ NiObject* BSLODTriShape::CreateClone(void* cloning__p /* src: GUESS (high) */) {
 }
 
 // sub_140f1b330  name: BSLODTriShape::LoadBinary  // src: FO4_PDB (BSLODTriShape::LoadBinary, vttail_end sim 0.89)
-// sub_140f1b330: forwards to sub_140f17b90, then calls obj->vt[+0x10](obj, a1+0x138, 0xC, &flag(=4), 1) and adds the result to obj+8.
-int BSLODTriShape::SaveBinary_140f1b330(NiStream* kStream /* name src: FO4_PDB */) {
+// the three level-of-detail triangle counts
+void BSLODTriShape::LoadBinary_140f1b330(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f1b330);
     NiTriShape_LoadBinary(this, kStream);
-    NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (medium) iStr is the NiBinaryStream the write goes to
-    int flag = 4;  // src: GUESS (medium) passed by pointer as an in/out option value
-    int bytesWritten = ((int (*)(void*, void*, unsigned, int*, int))binStream->_readFn)(binStream, &this->lod0TriangleCount, 0xC, &flag, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += bytesWritten;  // accumulate the byte count into the stream's running total
-    return bytesWritten;  // src: GUESS (low)
+    NiStreamLoadBinary(*kStream, (int*)&this->lod0TriangleCount, 3);
 }
 
 // sub_140f1b3b0  name: BSLODTriShape::SaveBinary  // src: LE_MAP (?SaveBinary@BSLODTriShape@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// Calls sub_140f17bc0, dispatches through the object at a2+0x2a0's +0x18 slot, and accumulates the result at +8.
-int BSLODTriShape::RenderGeometry(NiStream* kStream /* name src: FO4_PDB */) {
+void BSLODTriShape::SaveBinary_140f1b3b0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f1b3b0);
     NiTriShape_SaveBinary(this, kStream);
-    NiBinaryStream* subobject = kStream->oStr;  // src: GUESS (low)
-    int elemCount = 4;  // src: GUESS (low)
-    int result = ((int (*)(char*, char*, unsigned int, int*, int))subobject->_writeFn)((char*)subobject, (char*)&this->lod0TriangleCount, 0xc, &elemCount, 1);  // src: GUESS (low)
-    *(int*)&subobject->_absoluteCurrentPos += result;
-    return result;
+    NiStreamSaveBinary(*kStream, (const int*)&this->lod0TriangleCount, 3);
 }
 
 // sub_140f1b4e0  name: BSLODTriShape::BSLODTriShape  // src: FO4_PDB (order: between 140f1b3b0 and 140f1b540; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 71, here 78)

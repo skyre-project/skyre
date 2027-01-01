@@ -50,8 +50,7 @@ extern "C" char DAT_14331e700[];
 extern "C" long DAT_14331c620;
 
 // sub_140f707d0  name: NiTransformData::SaveBinary  // src: FO4_PDB (NiTransformData::SaveBinary, Diaphora partial match (Same rare KOKA hash, ratio 0.739), agrees with candidate rank 1)
-// sub_140f707d0: serialize a 5-field record (u16 counts/ids, optional sub-payloads) via a stream object at a2+0x2A0 and a per-type dispatch table.
-long long NiTransformData::SaveBinary(void* context /* src: GUESS (low) save context passed through to dispatch */) {
+void NiTransformData::SaveBinary(void* context /* src: GUESS (low) save context passed through to dispatch */) {
     SKD_FN(140f707d0);
     Struct_140f707d0_ctx* ctx = (Struct_140f707d0_ctx*)context;  // src: GUESS (low) context object; stream lives at +0x2A0
     unsigned val;  // src: GUESS (low) scratch value written to the stream
@@ -107,10 +106,10 @@ long long NiTransformData::SaveBinary(void* context /* src: GUESS (low) save con
         {
             long long idx = this->scaleType;
             val = this->numScaleKeys;
-            return ((TabFnR)dispatch[idx])(ctx, this->scaleKeys, this->numScaleKeys);
+            ((TabFnR)dispatch[idx])(ctx, this->scaleKeys, this->numScaleKeys);
+            return;
         }
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_140f709b0  name: NiTransformData::IsEqual  // src: LE_MAP (?IsEqual@NiTransformData@@UAE_NPAVNiObject@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

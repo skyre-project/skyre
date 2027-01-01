@@ -93,16 +93,14 @@ BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::Cr
 }
 
 // sub_14157c370  name: BSEffectShaderPropertyColorController::LoadBinary  // src: FO4_PDB (BSEffectShaderPropertyColorController::LoadBinary, vttail_end sim 0.89)
-// sub_14157c370: forwards to sub_140f97bd0, then calls obj->vfunc[+0x10](obj, a1+0x50, 4, &v, 1) and adds the result into obj->+8.
-void BSEffectShaderPropertyColorController::SaveBinary_14157c370(NiStream* kStream /* name src: FO4_PDB */) {
+void BSEffectShaderPropertyColorController::LoadBinary_14157c370(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157c370);
     ((void (*)(char*, char*))NiPoint3InterpController_LoadBinary)((char*)this, (char*)kStream);
     NiStreamLoadBinary(*kStream, this->type);
 }
 
 // sub_14157c3f0  name: BSEffectShaderPropertyColorController::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_14157c3f0: calls sub_140f97c00, then invokes obj->fn(obj, a1+0x50, 4, &len, 1) and accumulates the result into obj->+8.
-void BSEffectShaderPropertyColorController::LoadBinary_14157c3f0(NiStream* ctx /* src: GUESS (low) */) {
+void BSEffectShaderPropertyColorController::SaveBinary_14157c3f0(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(14157c3f0);
     NiPoint3InterpController_SaveBinary((char*)this, (char*)ctx);
     NiStreamSaveBinary(*ctx, this->type);  // accumulate into owner

@@ -15,7 +15,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void NiColorKey_LoadBinary(void* elem, NiStream* a1);  // 140f6f050
 extern "C" void EmptyFunction_a8ba0(void* p);  // 1402a8ba0
 extern "C" void NiLinColorKey_ctor(void* p);  // 1402a8ae0
-extern "C" __int64 NiColorKey_SaveBinary(__int64 a1, __int64 a2);  // 140f6f0a0
+extern "C" void NiColorKey_SaveBinary(__int64 a1, __int64 a2);  // 140f6f0a0
 extern "C" char NiAnimationKey_OkayToInsert(float a1, char* arr, unsigned count, unsigned* out, unsigned sz);  // 140f60810
 extern "C" void NiColorKey_GenInterpDefault(void* out, float x, char* arr, int flag, unsigned n, unsigned char sz);  // 140f6f310
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -74,19 +74,17 @@ void* NiLinColorKey::CreateFromStream(NiStream* initArg /* src: GUESS (low) */, 
 
 // sub_140f902e0  name: NiLinColorKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiLinColorKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // static
-__int64 NiLinColorKey::SaveToStream(__int64 self /* src: GUESS (low) */, __int64 entry /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
+void NiLinColorKey::SaveToStream(__int64 self /* src: GUESS (low) */, __int64 entry /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f902e0);
     ptrdiff_t remaining;  // src: GUESS (high)
-    __int64 result;  // src: GUESS (medium) last callee return value
     if (count) {
         remaining = count;
         do {
-            result = NiColorKey_SaveBinary(self, entry);
+            NiColorKey_SaveBinary(self, entry);
             entry += 0x14;
             --remaining;
         } while (remaining);
     }
-    return result;
 }
 
 // sub_140f90360  name: NiLinColorKey::CreateArray  // src: FO4_PDB (?CreateArray@NiLinColorKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)

@@ -135,7 +135,6 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::CreateField(void* 
 void NiPSysTurbulenceFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fbb110);
     this->NiPSysFieldModifier::LoadBinary(stream);
-    // Binary stream vtable is called directly; its type is not in the shown headers.
     NiStreamLoadBinary(*stream, this->frequency);
     float freq = this->frequency;  // src: GUESS (high)
     float updateTime;  // src: GUESS (medium)
@@ -148,7 +147,7 @@ void NiPSysTurbulenceFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (h
 }
 
 // sub_140fbb1c0  name: NiPSysTurbulenceFieldModifier::SaveBinary  // src: FO4_PDB (order: between 140fbb110 and 140fbb220; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 62, here 79)
-void NiPSysTurbulenceFieldModifier::LoadBinary_140fbb1c0(NiStream* stream /* src: GUESS (high) */) {
+void NiPSysTurbulenceFieldModifier::SaveBinary_140fbb1c0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fbb1c0);
     this->NiPSysFieldModifier::SaveBinary(stream);
     NiStreamSaveBinary(*stream, this->frequency);

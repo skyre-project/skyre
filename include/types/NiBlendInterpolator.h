@@ -153,7 +153,7 @@ struct NiBlendInterpolator : public NiInterpolator {
     SKD_METHOD long long Construct_140f5cba0(char flag /* src: GUESS (low) */, float value /* src: GUESS (low) */, unsigned char count /* src: GUESS (medium) */); // sub_140f5cba0
     SKD_METHOD NiBlendInterpolator* Construct_140f5ccf0(); // sub_140f5ccf0
     SKD_METHOD NiBlendInterpolator* ScalarDeletingDtor(unsigned int flags /* src: GUESS (high) */); // sub_140f68630
-    SKD_METHOD void* LoadBinary(BSStream* stream /* src: GUESS (medium) */);           // sub_140f5b9c0
+    SKD_METHOD void LoadBinary(BSStream* stream /* src: GUESS (medium) */);           // sub_140f5b9c0
     SKD_METHOD long long Destruct();                    // sub_140f5c300
     SKD_METHOD NiBlendInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f5d540
     SKD_METHOD uint8_t GetHighestWeightedIndex();       // sub_140f5c9a0

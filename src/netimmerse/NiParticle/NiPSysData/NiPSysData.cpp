@@ -106,8 +106,7 @@ NiObject* NiPSysData::CreateClone(void* cloning /* src: GUESS (medium) */) {
 }
 
 // sub_140faadf0  name: NiPSysData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140faadf0: rebuild per-slot arrays on a1 (count at +0x12), then alloc/memset tail via a2 version gate.
-long long NiPSysData::LoadBinary_140faadf0(NiStream* stream /* src: GUESS (high) */) {
+void NiPSysData::LoadBinary_140faadf0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140faadf0);
     unsigned long long vertexCount;  // src: GUESS (medium)
     unsigned long long count;  // src: GUESS (medium)
@@ -172,7 +171,8 @@ long long NiPSysData::LoadBinary_140faadf0(NiStream* stream /* src: GUESS (high)
         if (this->rotationAngles) {
             void* speeds = alloc4(4LL * this->maxNumVertices);  // src: GUESS (low)
             this->rotationSpeeds = speeds;
-            return (long long)crt_memset(speeds, 0, 4ULL * this->maxNumVertices);  // src: GUESS (low)
+            crt_memset(speeds, 0, 4ULL * this->maxNumVertices);
+            return;  // src: GUESS (low)
         }
     } else {
         *(unsigned*)&readCount = 1;
@@ -182,11 +182,9 @@ long long NiPSysData::LoadBinary_140faadf0(NiStream* stream /* src: GUESS (high)
             *(long long*)&this->rotationSpeeds = retval;
         }
     }
-    return retval;  // src: GUESS (low)
 }
 
 // sub_140fab060  name: NiPSysData::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140fab060: calls sub_140f14060, then invokes object's fn-ptr at +0x18 with a bool flag and accumulates result into obj+8.
 void NiPSysData::SaveBinary(NiStream* stream) {
     SKD_FN(140fab060);
     this->NiParticlesData::SaveBinary(stream);

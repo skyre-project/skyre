@@ -1,4 +1,5 @@
 // name: hkHingeConstraintCinfo::LoadBinary  // src: LE_MAP (?LoadBinary@hkHingeConstraintCinfo@@UAEXAAVNiStream@@@Z, matched by vtable slot 0x2 of hkHingeConstraintCinfo)
+#include "ni_stream_binary.h"
 #include "types/hkHingeConstraintCinfo.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
@@ -23,20 +24,15 @@ extern "C" void hkConstraintCinfo_LoadBinary(void* a, NiStream* b);  // 14109111
 extern "C" unsigned int* SwapTransformBytes(void* p);  // 14108fe70
 extern "C" __declspec(align(16)) char DAT_141867590[];
 
-typedef unsigned int (*AccumFn)(void*, void*, unsigned int, unsigned int, unsigned int);
 
-extern "C" unsigned int* sub_14109fc00(hkHingeConstraintCinfo* self /* src: GUESS (medium) */, NiStream* stream) {
+extern "C" void sub_14109fc00(hkHingeConstraintCinfo* self /* src: GUESS (medium) */, NiStream* stream) {
     hkConstraintCinfo_LoadBinary(self, stream);
     Struct_14109fc00_v4* unk08 = (Struct_14109fc00_v4*)self->constraintData;
-    NiBinaryStream* text = stream->iStr;
-    text->_absoluteCurrentPos += ((AccumFn)(text->_readFn))(text, &unk08->firstTransform, 0x40, 0, 0);
-    NiBinaryStream* reloadedText = stream->iStr;
-    unsigned int r = ((AccumFn)(reloadedText->_readFn))(reloadedText, &unk08->secondTransform, 0x40, 0, 0);
-    unsigned int* result = (unsigned int*)(unsigned long long)r;
-    reloadedText->_absoluteCurrentPos += r;
+    NiStreamRead(*stream, &unk08->firstTransform, 0x40, nullptr, 0);
+    NiStreamRead(*stream, &unk08->secondTransform, 0x40, nullptr, 0);
     if (stream->sourceIsLittleEndian != 1) {
         SwapTransformBytes(&unk08->firstTransform);
-        result = SwapTransformBytes(&unk08->secondTransform);
+        SwapTransformBytes(&unk08->secondTransform);
     }
     if (stream->header.version < 0x2F) {
         if (unk08) {
@@ -45,5 +41,4 @@ extern "C" unsigned int* sub_14109fc00(hkHingeConstraintCinfo* self /* src: GUES
             _mm_storeu_ps(&unk08->secondPivot, _mm_mul_ps(c, _mm_loadu_ps(&unk08->secondPivot)));
         }
     }
-    return result;
 }

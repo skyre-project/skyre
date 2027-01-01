@@ -113,7 +113,6 @@ NiColorData* NiColorData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
 }
 
 // sub_140f61c00  name: NiColorData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140f61c00: calls nullsub, queries stream at a2+0x298 twice, dispatches through DAT_14331de90 table, then sub_140f61f60.
 void NiColorData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f61c00);
     NiObject_LoadBinary();
@@ -129,24 +128,15 @@ void NiColorData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     return;
 }
 
-namespace {
-// writes one value through the binary stream's write function and counts the bytes
-template <class T>
-__forceinline void WriteStreamValue(NiBinaryStream* out, T& value) {
-    int size = sizeof(T);
-    *(int*)&out->_absoluteCurrentPos += ((int (*)(void*, const void*, int, int*, int))out->_writeFn)(out, &value, sizeof(T), &size, 1);
-}
-}
-
 // sub_140f61ce0  name: NiColorData::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
 // Calls sub_140edc7d0, then two vtable-slot writes of the 4-byte count fields (+0x10/+0x20) with [a2+0x2a0] as the stream, then dispatches through DAT_14331e9d0[type].
 // body: MUDCRAB (unmapped/support/Function_f61ce0.cpp)
 void NiColorData::SaveBinary_140f61ce0(NiStream* stream /* src: COMMONLIB (vtable slot 0x1b parameter name) */) {
     SKD_FN(140f61ce0);
     ((void (*)(NiColorData*, NiStream*))NiObject_SaveBinary)(this, stream);  // the callee takes both
-    WriteStreamValue(stream->oStr, this->numKeys);
+    NiStreamSaveBinary(*stream, this->numKeys);
     if (this->numKeys > 0) {
-        WriteStreamValue(stream->oStr, this->type);
+        NiStreamSaveBinary(*stream, this->type);
         // dispatch to the saver of this key type
         ((void (*)(void*, void*, unsigned int))g_NiColorData_SaveBinary_data[*(int*)&this->type])(stream, this->keys, this->numKeys);
     }

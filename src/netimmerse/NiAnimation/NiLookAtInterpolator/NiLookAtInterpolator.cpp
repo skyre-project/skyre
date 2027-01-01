@@ -266,15 +266,13 @@ NiObject* NiLookAtInterpolator::CreateClone(void* cloning /* src: GUESS (medium)
 }
 
 // sub_140f7ff50  name: NiLookAtInterpolator::LoadBinary  // src: FO4_PDB (NiLookAtInterpolator::LoadBinary, vttail_end sim 0.86)
-// sub_140f7ff50: vtable-dispatched refcount add, then refresh of 3 cached ref-counted pointers at +0x50.
-long long NiLookAtInterpolator::LoadBinary_140f7ff50(NiStream* stream /* src: GUESS (low) */) {
+void NiLookAtInterpolator::LoadBinary_140f7ff50(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(140f7ff50);
     NiInterpolator_LoadBinary();
     NiStreamLoadBinary(*stream, this->flags);
     this->pkLookAt = (NiAVObject*)NiStream_ResolveLinkID(stream);  // src: GUESS (low)
     stream->LoadFixedString((long long*)&this->lookAtName);  // src: GUESS (low)
     NiQuatTransform_LoadBinary(&this->transformValueTranslate, stream);  // src: GUESS (low)
-    // Refresh the three cached ref-counted pointers at +0x50 (one per iteration).
     volatile long** cachedPtrs = (volatile long**)&this->interpolators[0];  // src: GUESS (medium) (array of three ref-counted slots)
     long long remaining = 3;  // src: GUESS (high) (loop count of 3)
     long long newRef;  // src: GUESS (medium) (value returned by sub_140ee5310, returned at end)
@@ -294,7 +292,6 @@ long long NiLookAtInterpolator::LoadBinary_140f7ff50(NiStream* stream /* src: GU
         ++cachedPtrs;
         --remaining;
     } while (remaining);
-    return newRef;  // src: GUESS (low)
 }
 
 // sub_140f80030  name: NiLookAtInterpolator::RegisterStreamables  // src: FO4_PDB (NiLookAtInterpolator::RegisterStreamables, Diaphora partial match (Local affinity, ratio 0.725), agrees with candidate rank 1)

@@ -18,7 +18,7 @@ struct NiMatrix3 {
     static SKD_METHOD void TransformVerticesAndNormals(float* matrix /* src: GUESS (medium) */, float* bias /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, long long base /* src: GUESS (medium) */, long long dst0 /* src: GUESS (medium) */, long long dst1 /* src: GUESS (medium) */, long long dst2 /* src: GUESS (medium) */); // sub_140edf460
     SKD_METHOD bool ToEulerAnglesZXY(float* a, float* b, float* rfYAngle /* name src: FO4_PDB */); // sub_140edf800
     SKD_METHOD void LoadBinary(NiStream& owner /* src: GUESS (high) */); // sub_140edfae0
-    SKD_METHOD unsigned SaveBinary(NiStream* owner /* src: GUESS (medium) */); // sub_140edfb70
+    SKD_METHOD void SaveBinary(NiStream* owner /* src: GUESS (medium) */); // sub_140edfb70
     SKD_METHOD bool QLAlgorithm(float* diagonal /* src: GUESS (high) */, float* offDiagonal /* src: GUESS (high) */); // sub_140edfda0
     SKD_METHOD void FromEulerAnglesZXY(float angleZ /* src: GUESS (medium) */, float angleX /* src: GUESS (medium) */, float angleY /* src: GUESS (medium) */); // sub_140edf900
     SKD_METHOD char ToEulerAngles(float* outFirst /* src: GUESS (low) */, float* outAngle /* src: GUESS (low) */, float* outSecond /* src: GUESS (low) */); // sub_140eddf60

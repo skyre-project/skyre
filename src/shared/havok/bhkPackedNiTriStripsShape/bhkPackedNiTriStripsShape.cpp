@@ -224,17 +224,13 @@ static_assert(sizeof(Struct_14108c600_p2) == 0x40, "Struct_14108c600_p2 layout")
 }
 
 // sub_14108bbd0  name: bhkPackedNiTriStripsShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_14108bbd0: virtual-dispatch buffer fill, accumulate counters at a2->0x298, conditional float store.
 void bhkPackedNiTriStripsShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14108bbd0);
     char outFlag;  // src: GUESS (low)
     Struct_14108bbd0_buf* buf = (Struct_14108bbd0_buf*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low)
     this->bhkShape::LoadBinary(stream);
-    // iStr sits at 0x298 in NiStream; the binary stream vtable is called through it
     NiStreamLoadBinary(*stream, buf->radius);
-    NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (low)
-    int bytes2 = 4;  // src: GUESS (low)
-    *(int*)&binStream2->_absoluteCurrentPos += (*(int (**)(char*, char*, int, int*, int))(&binStream2->_readFn))((char*)binStream2, (char*)&buf->scale, 0x10, &bytes2, 1);
+    NiStreamLoadBinary(*stream, (float*)&buf->scale, 4);
     NiStream_ReadLinkID((char*)stream);
     if (stream->header.version < 0x31u) {
         unsigned int bits = 0x3BA3D70Au;  // float bit pattern (0.005f) (src: GUESS (low))
@@ -272,23 +268,17 @@ long long bhkPackedNiTriStripsShape::Reset(NiStream* extra /* src: GUESS (low) *
 }
 
 // sub_14108bd50  name: bhkPackedNiTriStripsShape::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_14108bd50: query a1 for a byte, call sub_141082d70, feed float and 16-byte blobs to a2's writer object, then dispatch the byte back through a1.
+// a float and a 16-byte value, then the link to the data
 void bhkPackedNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(14108bd50);
     unsigned char flag;  // src: GUESS (medium)
-    int blobSize;  // src: GUESS (medium)
-    float floatValue;  // src: GUESS (low)
     this->CreateCinfo((bool*)&flag);
     Struct_14108bd50_refData* refData = (Struct_14108bd50_refData*)this->referencedObject;  // src: GUESS (low)
     this->bhkShape::SaveBinary(stream);
-    floatValue = refData->floatValue;
-    blobSize = 4;
-    NiStreamSaveBinary(*stream, floatValue);  // src: GUESS (medium)
-    blobSize = 0x10;
-    NiBinaryStream* outStream2 = stream->oStr;  // src: GUESS (medium)
-    *(int*)&outStream2->_absoluteCurrentPos += (*(int (**)(void*, void*, unsigned, int*, int))(&outStream2->_writeFn))(outStream2, ((Struct_14108bd50_refData_2*)refData)->unkA0, 0x10, &blobSize, 1);
+    NiStreamSaveBinary(*stream, refData->floatValue);
+    NiStreamSaveBinary(*stream, *(const NiStreamBlock<16>*)((Struct_14108bd50_refData_2*)refData)->unkA0);
     stream->SaveLinkID((NiObject*)(refData->unk98));
-    return (void)(((long long (*)(void*, unsigned char))(*(const bhkPackedNiTriStripsShape_vtbl**)this)->KillCinfo)(this, flag));
+    ((long long (*)(void*, unsigned char))(*(const bhkPackedNiTriStripsShape_vtbl**)this)->KillCinfo)(this, flag);
 }
 
 // sub_14108be80  name: bhkPackedNiTriStripsShape::~bhkPackedNiTriStripsShape  // src: GUESS (confidence: high) (stores vtable, calls base dtor sub_141082b90, decrements global counter, tail-calls deleter)
@@ -388,9 +378,7 @@ int bhkPackedNiTriStripsShape::LoadCInfo(char* owner__p /* src: GUESS (low) */) 
     int bufSize = ((int (*)(void*))(*(const bhkPackedNiTriStripsShape_vtbl**)this)->QCinfoSize)(this);  // src: GUESS (medium)
     unsigned long long sz = (long long)bufSize;  // src: GUESS (medium)
     Opaque_14108c400_buf* buf = (Opaque_14108c400_buf*)MemoryManager::Instance().Allocate(sz, 0, false);  // src: GUESS (medium)
-    NiBinaryStream* stream = owner->iStr;  // src: GUESS (low)
-    int res = (((int (*)(void*, void*, unsigned int, unsigned int, int))stream->_readFn))(stream, buf, sz, 0, 0);  // src: GUESS (low)
-    *(int*)&stream->_absoluteCurrentPos += res;
+    NiStreamRead(*owner, buf, (unsigned)sz, nullptr, 0);
     MemoryManager::Instance().Deallocate(buf, false);
     return (unsigned int)sz;
 }

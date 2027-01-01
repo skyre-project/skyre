@@ -89,8 +89,8 @@ struct TagScope_1410bd440 {
     }
 };
 }
-extern "C" long long bhkBinaryAction_LoadBinary(bhkBinaryAction*, NiStream*);  // 1410ed830
-extern "C" long long bhkBinaryAction_SaveBinary(bhkBinaryAction* self /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (low) */);  // 1410ed970
+extern "C" void bhkBinaryAction_LoadBinary(bhkBinaryAction*, NiStream*);  // 1410ed830
+extern "C" void bhkBinaryAction_SaveBinary(bhkBinaryAction* self /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (low) */);  // 1410ed970
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 // Struct_1410bd5b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -277,16 +277,14 @@ void bhkDashpotAction::SwapEndian(NiStream* ctx /* src: GUESS (low) */) {
 }
 
 // sub_1410bd770  name: bhkDashpotAction::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-long long bhkDashpotAction::ConvertEndianness(NiStream* ctx /* src: GUESS (low) */) {
+void bhkDashpotAction::SaveBinary_1410bd770(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(1410bd770);
     unsigned int* record;  // src: GUESS (medium) record returned by vslot 0x2F
     unsigned int* recordAfter;  // src: GUESS (medium) same record, reused after the call
-    long long result;  // src: GUESS (medium)
     char scratch;  // src: GUESS (low) out-parameter for the vcall
     // vslot 0x2F (Unk_2F) is unnamed in the header; called through a cast
     record = (unsigned int*)this->CreateCinfo((bool*)&scratch);
     recordAfter = record;
-    // swap only when ctx+0x20C is not 1 (flag selects foreign byte order)
     if (ctx->saveLittleEndian != 1) {
         record[8] = _byteswap_ulong(record[8]);
         record[9] = _byteswap_ulong(record[9]);
@@ -299,7 +297,7 @@ long long bhkDashpotAction::ConvertEndianness(NiStream* ctx /* src: GUESS (low) 
         record[0x10] = _byteswap_ulong(record[0x10]);
         record[0x11] = _byteswap_ulong(record[0x11]);
     }
-    result = bhkBinaryAction_SaveBinary(this, ctx);
+    bhkBinaryAction_SaveBinary(this, ctx);
     // undo the swap after the base-class call, same gate
     if (ctx->saveLittleEndian != 1) {
         recordAfter[8] = _byteswap_ulong(recordAfter[8]);
@@ -311,10 +309,8 @@ long long bhkDashpotAction::ConvertEndianness(NiStream* ctx /* src: GUESS (low) 
         recordAfter[0xE] = _byteswap_ulong(recordAfter[0xE]);
         recordAfter[0xF] = _byteswap_ulong(recordAfter[0xF]);
         recordAfter[0x10] = _byteswap_ulong(recordAfter[0x10]);
-        result = _byteswap_ulong(recordAfter[0x11]);
-        recordAfter[0x11] = result;
+        recordAfter[0x11] = _byteswap_ulong(recordAfter[0x11]);
     }
-    return result;
 }
 
 namespace {

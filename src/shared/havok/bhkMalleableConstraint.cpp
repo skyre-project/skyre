@@ -178,7 +178,7 @@ void bhkMalleableConstraint::ReleaseSerializable(char release /* src: GUESS (med
 }
 
 // sub_1410906e0  name: bhkMalleableConstraint::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 112 of 116 other sourced functions in this slot have the name)
-void* bhkMalleableConstraint::LinkObject_1410906e0(NiStream* stream /* src: GUESS (medium) */) {
+void bhkMalleableConstraint::LinkObject_1410906e0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410906e0);
     char flag;  // src: GUESS (low)
     // virtual slot 0x2F is read here before the base-class load runs
@@ -186,7 +186,7 @@ void* bhkMalleableConstraint::LinkObject_1410906e0(NiStream* stream /* src: GUES
     this->bhkConstraint::LinkObject(stream);
     NiStream_GetNumberOfLinkIDs(stream);
     NiStream_GetObjectFromLinkID(stream);
-    return NiStream_GetObjectFromLinkID(stream);
+    NiStream_GetObjectFromLinkID(stream);
 }
 
 namespace {

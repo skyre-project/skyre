@@ -171,17 +171,14 @@ void* BSPSysMultiTargetEmitterCtlr::Clone(void* cloning /* src: GUESS (low) */) 
 }
 
 // sub_140ff4f80  name: BSPSysMultiTargetEmitterCtlr::LoadBinary  // src: FO4_PDB (BSPSysMultiTargetEmitterCtlr::LoadBinary, vttail_end sim 0.77)
-// sub_140ff4f80: init-style routine; calls helpers, indirect vfn-slot update, stores result at self+0x90
-long long BSPSysMultiTargetEmitterCtlr::LoadBinary_140ff4f80(NiStream* stream /* src: GUESS (medium) */) {
+void BSPSysMultiTargetEmitterCtlr::LoadBinary_140ff4f80(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140ff4f80);
     this->NiPSysEmitterCtlr::LinkObject((BSStream*)stream);
-    // iStr at NiStream+0x298 is a NiBinaryStream*; its layout is not in the shown headers, so it stays char*
     NiStreamLoadBinary(*stream, this->maxFullEmitters);
     if (!this->maxFullEmitters)
         this->maxFullEmitters = 1;
     long long loaded = NiStream_ResolveLinkID(stream);  // src: GUESS (low)
     *(long long*)&this->masterParticleSystem = loaded;
-    return loaded;  // src: GUESS (low)
 }
 
 // sub_140ff5020  name: BSPSysMultiTargetEmitterCtlr::RegisterStreamables  // src: FO4_PDB (BSPSysMultiTargetEmitterCtlr::RegisterStreamables, Diaphora partial match (Local affinity, ratio 0.835), agrees with candidate rank 1)
@@ -206,7 +203,6 @@ void BSPSysMultiTargetEmitterCtlr::SaveBinary_140ff5040(NiStream* kStream /* nam
     // base emitter-controller update runs first
     this->ForwardToHandler(kStream);
     SaveWord_ff5040(kStream->oStr, &this->maxFullEmitters);
-    // tail call: ctx vfunc 0x60 receives the multi-target particle system
     kStream->SaveLinkID((NiObject*)this->masterParticleSystem);
 }
 

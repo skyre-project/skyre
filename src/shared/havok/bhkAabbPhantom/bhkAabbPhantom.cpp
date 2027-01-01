@@ -81,7 +81,7 @@ extern "C" char DAT_141827460[];
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkWorldObject_CopyMembers(bhkSerializable* a, bhkSerializable* b, void* c);  // 141047be0
-extern "C" long long bhkWorldObject_SaveBinary(bhkWorldObject* self, NiStream* stream);  // 141047980
+extern "C" void bhkWorldObject_SaveBinary(bhkWorldObject* self, NiStream* stream);  // 141047980
 struct MemoryManager;
 extern "C" __m128 DAT_1419ba670;
 extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
@@ -162,7 +162,6 @@ void* bhkAabbPhantom::Create(void* extra /* src: GUESS (low) */) {
 }
 
 // sub_1410834a0  name: bhkAabbPhantom::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_1410834a0: call base init, fetch record via vtable+0x178, byte-swap fields if a2->flag20D != 1
 // body: MUDCRAB (unmapped/support/Obj10834a0.cpp)
 void bhkAabbPhantom::LoadBinary_1410834a0(NiStream* data /* src: GUESS (low) */) {
     SKD_FN(1410834a0);
@@ -170,10 +169,8 @@ void bhkAabbPhantom::LoadBinary_1410834a0(NiStream* data /* src: GUESS (low) */)
     unsigned int* fields;  // src: GUESS (medium)
     char flag;  // src: GUESS (low)
     this->bhkWorldObject::LoadBinary(data);
-    // vtable slot 0x2F (Unk_2F) returns the record block for this object
     record = (unsigned int*)this->CreateCinfo((bool*)&flag);
     fields = record;
-    // data+0x20D is a byte-order flag; only swap when it is not 1
     if (data->sourceIsLittleEndian != 1) {
         record[0x10] = _byteswap_ulong(record[0x10]);
         record[0x11] = _byteswap_ulong(record[0x11]);
@@ -187,15 +184,12 @@ void bhkAabbPhantom::LoadBinary_1410834a0(NiStream* data /* src: GUESS (low) */)
 }
 
 // sub_141083530  name: bhkAabbPhantom::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkAabbPhantom, by order between named slots)
-// sub_141083530: vfunc(+0x178) fetch, conditional byte-swap of header dwords around sub_141047980
 // body: MUDCRAB (unmapped/support/Function_1083530.cpp)
 void bhkAabbPhantom::SaveBinary_141083530(NiStream* saveInfo /* src: GUESS (low) */) {
     SKD_FN(141083530);
     char scratch;  // src: GUESS (low)  // out-param for the vfunc, value unused
-    // vfunc +0x178 returns a pointer to the dword header block
     unsigned int* hdr = (unsigned int*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
     unsigned int* hdrAfter = hdr;  // src: GUESS (medium)
-    // flag byte at +0x20C: byte-swap header only when it is not 1 (non-native order)
     if (((unsigned char*)saveInfo)[0x20C] != 1) {
         hdr[0x10] = _byteswap_ulong(hdr[0x10]);
         hdr[0x11] = _byteswap_ulong(hdr[0x11]);

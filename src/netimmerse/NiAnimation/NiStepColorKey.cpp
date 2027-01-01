@@ -15,7 +15,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void NiColorKey_LoadBinary(void* p, NiStream* ctx);
 extern "C" void sub_140f92770(void* p);
 extern "C" void EmptyFunction_92780(void* p);
-extern "C" __int64 NiColorKey_SaveBinary(__int64 context /* src: GUESS (medium) */, __int64 record /* src: GUESS (medium) */);
+extern "C" void NiColorKey_SaveBinary(__int64 context /* src: GUESS (medium) */, __int64 record /* src: GUESS (medium) */);
 namespace {
 // Struct_140f92580_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f92580_block {
@@ -70,19 +70,17 @@ void* NiStepColorKey::CreateFromStream(NiStream* ctx /* src: GUESS (low) */, uns
 
 // sub_140f923f0  name: NiStepColorKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiStepColorKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 9.8)
 // static
-__int64 NiStepColorKey::SaveToStream(__int64 context /* src: GUESS (low) */, __int64 records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+void NiStepColorKey::SaveToStream(__int64 context /* src: GUESS (low) */, __int64 records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f923f0);
-    __int64 lastResult;  // src: GUESS (medium)
     if (count) {
         ptrdiff_t remaining = count;  // src: GUESS (medium)
         do {
             // each record is 0x14 bytes
-            lastResult = NiColorKey_SaveBinary(context, records);  // src: GUESS (low)
+            NiColorKey_SaveBinary(context, records);  // src: GUESS (low)
             records += 0x14;
             --remaining;
         } while (remaining);
     }
-    return lastResult;  // src: GUESS (low)
 }
 
 // sub_140f92580  name: NiStepColorKey::Insert  // src: FO4_PDB (?Insert@NiStepColorKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

@@ -1,5 +1,6 @@
 // NiTriShapeData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTriShapeData.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiBinaryStream.h"
@@ -29,12 +30,8 @@ struct Struct_140f172f0_pkObject {
 static_assert(sizeof(Struct_140f172f0_pkObject) == 0x80, "Struct_140f172f0_pkObject layout");
 }
 struct Opaque_140f171e0_triList;
-typedef long long (*RdFn)(void*, void*, unsigned int, int*, int);
 typedef long long (*SkipFn)(void*, unsigned int);
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
-namespace {
-typedef int (*StreamWriteFn)(void*, void*, unsigned, int*, int);
-}
 extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long n);  // 1415a9804
 extern "C" char DAT_141a4eb30[];
 extern "C" void crt_NiFree(char* str);  // 140eaca30
@@ -48,73 +45,53 @@ struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
 // 140cde250
 
-namespace {
-// reads count elements of width bytes into dst and advances the stream position by the bytes read
-inline long long ReadElements_140f17050(NiBinaryStream* reader, void* dst, unsigned int width, unsigned int count = 1) {
-    int componentSize = width;
-    long long bytesRead = (((RdFn)reader->_readFn))(reader, dst, width * count, &componentSize, 1);
-    *(int*)&reader->_absoluteCurrentPos += (int)bytesRead;
-    return bytesRead;
-}
-}
 // sub_140f17050  name: NiTriShapeData::LoadBinary  // src: FO4_PDB (NiTriShapeData::LoadBinary, vttail_end sim 0.82)
-// sub_140f17050: stream-read header/records into a1 buffers via a2+0x298 stream vtable.
+// the triangle list, then the match groups, which are skipped
 // body: MUDCRAB (unmapped/support/NiTriShapeData_f17050.cpp)
 void NiTriShapeData::LoadBinary_140f17050(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f17050);
     this->NiTriBasedGeomData::LoadBinary(stream);
-    ReadElements_140f17050(stream->iStr, &this->triListLength, 4);
-    char hasTriList;  // src: GUESS (medium) flag gating the tri list read
-    ReadElements_140f17050(stream->iStr, &hasTriList, 1);
+    NiStreamLoadBinary(*stream, this->triListLength);
+    unsigned char hasTriList;  // src: GUESS (medium) flag gating the tri list read
+    NiStreamLoadBinary(*stream, hasTriList);
     if (hasTriList) {
         unsigned int triCount = this->triListLength;  // src: GUESS (medium) number of tri-list entries
         if (triCount) {
             long long triList = crt_NiMalloc((long long)triCount * 2);  // src: GUESS (medium) allocated tri-list buffer
             int triListLen = this->triListLength;  // src: GUESS (medium) tri-list length in entries
             *(long long*)&this->pusTriList = triList;
-            ReadElements_140f17050(stream->iStr, (void*)triList, 2, triListLen);
+            NiStreamLoadBinary(*stream, (unsigned short*)triList, triListLen);
         }
     }
     unsigned short recordCount;  // src: GUESS (medium) number of records that follow
-    ReadElements_140f17050(stream->iStr, &recordCount, 2);
+    NiStreamLoadBinary(*stream, recordCount);
     if (recordCount) for (unsigned short i = 0; i < recordCount; ++i) {
         unsigned short count;  // src: GUESS (medium) payload size of the record
-        ReadElements_140f17050(stream->iStr, &count, 2);
+        NiStreamLoadBinary(*stream, count);
         if (count)
             stream->iStr->seek(2 * (unsigned int)count);
     }
 }
 
-namespace {
-// writes count elements of T to the stream; the element size is passed to the write function by reference
-template <typename T>
-void SaveBinaryValue_140f171e0(NiBinaryStream* o, const T* data, unsigned int count = 1) {
-    int elemSize = (int)sizeof(T);
-    int written = (((StreamWriteFn)o->_writeFn))(o, (void*)data, count * (unsigned int)sizeof(T), &elemSize, 1);
-    o->_absoluteCurrentPos += (uint32_t)written;
-}
-}
-
 // sub_140f171e0  name: NiTriShapeData::SaveBinary  // src: FO4_PDB (NiTriShapeData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.712), agrees with candidate rank 1)
-// Stream-write sequence: writes count/flag/optional payload/zero word via vtable stream at a2+0x2A0.
+// the triangle list and an empty list of match groups
 // body: MUDCRAB (unmapped/support/NiTriShapeData_f171e0.cpp)
 void NiTriShapeData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f171e0);
-    NiStream* streamBytes = stream;  // src: GUESS (medium)
     this->NiTriBasedGeomData::SaveBinary(stream);
 
-    SaveBinaryValue_140f171e0(streamBytes->oStr, &this->triListLength);
+    NiStreamSaveBinary(*stream, this->triListLength);
 
     bool hasTriList = this->pusTriList != nullptr;  // src: GUESS (medium)
-    SaveBinaryValue_140f171e0(streamBytes->oStr, &hasTriList);
+    NiStreamSaveBinary(*stream, hasTriList);
 
     if (hasTriList) {
         const unsigned short* triList = (const unsigned short*)this->pusTriList;  // src: GUESS (low)
-        SaveBinaryValue_140f171e0(streamBytes->oStr, triList, this->triListLength);
+        NiStreamSaveBinary(*stream, triList, this->triListLength);
     }
 
     unsigned short zeroWord = 0;  // src: GUESS (low)
-    SaveBinaryValue_140f171e0(streamBytes->oStr, &zeroWord);
+    NiStreamSaveBinary(*stream, zeroWord);
 }
 
 // sub_140f172f0  name: NiTriShapeData::IsEqual  // src: FO4_PDB (NiTriShapeData::IsEqual, vttail_end sim 0.60)

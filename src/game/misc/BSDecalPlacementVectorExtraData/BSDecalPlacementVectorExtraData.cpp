@@ -16,8 +16,6 @@ struct NiAVObject;
 #include "types/NiObject.h"
 #include "types/NiNode.h"
 
-// Opaque_141000e60_elemTable: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141000e60_elemTable;
 
 namespace {
 // Struct_141000e60_elem_unk28: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141000e60_elem::unk28; class not known)
@@ -49,7 +47,7 @@ struct Struct_1410016e0_cur {
 static_assert(sizeof(Struct_1410016e0_cur) == 0x18, "Struct_1410016e0_cur layout");
 }
 extern "C" char DAT_141a72758[];
-extern "C" unsigned NiIntegerExtraData_LoadBinary(NiExtraData* self, NiStream* stream);  // 140f12100
+extern "C" void NiIntegerExtraData_LoadBinary(NiExtraData* self, NiStream* stream);  // 140f12100
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -60,12 +58,6 @@ struct NiPoint3 {
     __forceinline NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
 };
 
-struct StreamReader {
-    char pad0[0x8];
-    uint32_t totalRead;
-    uint32_t padC;
-    uint32_t (*read)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t);
-};
 
 struct Entry {
     uint16_t count;
@@ -149,34 +141,24 @@ void* BSDecalPlacementVectorExtraData::CreateClone(NiCloningProcess* ctx /* src:
 }
 
 // sub_141000bc0  name: BSDecalPlacementVectorExtraData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_141000bc0: deserializes an array of dual-8xNiPoint3 entries from a stream
+// the groups: for each a count, then that many points and that many directions
 void BSDecalPlacementVectorExtraData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(141000bc0);
     // parent LoadBinary runs first (NiIntegerExtraData-level base read)
     NiIntegerExtraData_LoadBinary(this, stream);
 
-    NiBinaryStream* rdr = stream->iStr;  // src: GUESS (medium)
-    uint32_t elemSize = 2;  // src: GUESS (medium)
     NiStreamLoadBinary(*stream, this->groupCount);
 
     for (uint16_t i = 0; i < this->groupCount; ++i) {  // src: GUESS (high)
         Entry* e = new Entry();  // src: GUESS (medium)
-        elemSize = 2;
         ((Entry**)(&this->groups))[(size_t)i] = e;
-        rdr = stream->iStr;
-        NiStreamLoadBinary(*stream, (unsigned short*)e, 1);
+        NiStreamLoadBinary(*stream, e->count);
 
         Entry* cur = ((Entry**)(&this->groups))[(size_t)i];  // src: GUESS (low)
         if (cur->count) {
-            rdr = stream->iStr;
-            elemSize = 4;
-            uint32_t n = ((uint32_t (*)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t))rdr->_readFn)((StreamReader*)rdr, cur->a, (uint32_t)cur->count * 12, &elemSize, 1);  // src: GUESS (low)
-            elemSize = 4;
-            rdr->_absoluteCurrentPos += n;
-
+            NiStreamLoadBinary(*stream, (float*)cur->a, 3 * cur->count);
             cur = ((Entry**)(&this->groups))[(size_t)i];
-            rdr = stream->iStr;
-            rdr->_absoluteCurrentPos += ((uint32_t (*)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t))rdr->_readFn)((StreamReader*)rdr, cur->b, (uint32_t)cur->count * 12, &elemSize, 1);
+            NiStreamLoadBinary(*stream, (float*)cur->b, 3 * cur->count);
         }
     }
 }
@@ -189,31 +171,17 @@ bool BSDecalPlacementVectorExtraData::IsNotEqual(NiStream* other /* src: GUESS (
 }
 
 // sub_141000e60  name: BSDecalPlacementVectorExtraData::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// Calls sub_140f12180, then a vtable-dispatched batch-update loop over a1's element table, accumulating counts into obj+8.
+// as LoadBinary reads it
 void BSDecalPlacementVectorExtraData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141000e60);
     this->NiIntegerExtraData::SaveBinary(stream);
-    NiBinaryStream* oStr = stream->oStr;  // src: GUESS (high) output stream of the NiStream
-    int kind = 2;  // src: GUESS (low) passed by pointer to the batch call
-    int written;  // src: GUESS (low) passed by pointer to the batch call
     NiStreamSaveBinary(*stream, this->groupCount);
     for (unsigned short i = 0; i < this->groupCount; ++i) {  // src: GUESS (high) loop index over element table
-        Opaque_141000e60_elemTable* elemTable = (Opaque_141000e60_elemTable*)*(char**)((char*)this + 8 * i + 0x28);  // src: GUESS (low)
-        Struct_141000e60_elem* elem = (Struct_141000e60_elem*)(&((unsigned long long*)this)[i]);  // src: GUESS (medium)
-        kind = 2;
-        NiStreamSaveBinary(*stream, (const unsigned short*)elemTable, 1);  // src: GUESS (medium)
-        kind = 4;
-        NiBinaryStream* streamB = stream->oStr;  // src: GUESS (low)
-        unsigned byteCount1 = 0xC * (unsigned)*(unsigned short*)elem->vectors;  // src: GUESS (low)
-        int written2 = (((int (*)(void*, void*, unsigned int, int*, int))streamB->_writeFn))(streamB, &elem->vectors->unk04, byteCount1, &kind, 1);  // src: GUESS (medium)
-        kind = 4;
-        *(int*)&streamB->_absoluteCurrentPos += written2;
-        NiBinaryStream* streamC = stream->oStr;  // src: GUESS (low)
-        unsigned byteCount2 = 0xC * (unsigned)*(unsigned short*)elem->vectors;  // src: GUESS (low)
-        written = (((int (*)(void*, void*, unsigned int, int*, int))streamC->_writeFn))(streamC, &elem->vectors->unk64, byteCount2, &kind, 1);
-        *(int*)&streamC->_absoluteCurrentPos += written;
+        const Entry* e = ((Entry**)(&this->groups))[i];
+        NiStreamSaveBinary(*stream, e->count);
+        NiStreamSaveBinary(*stream, (const float*)e->a, 3 * e->count);
+        NiStreamSaveBinary(*stream, (const float*)e->b, 3 * e->count);
     }
-    return;  // src: GUESS (low)
 }
 
 // sub_141001070  name: BSDecalPlacementVectorExtraData::BSDecalPlacementVectorExtraData  // src: GUESS (confidence: high) (calls base ctor, stores int at +0x18, sets vtable, zeroes member fields)

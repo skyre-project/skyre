@@ -83,9 +83,8 @@ unsigned long long* NiStepFloatKey::CreateFromStream(NiStream* ctx /* src: GUESS
 
 // sub_140f92a80  name: NiStepFloatKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiStepFloatKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 10.0)
 // static
-__int64 NiStepFloatKey::SaveToStream(NiStream* target /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+void NiStepFloatKey::SaveToStream(NiStream* target /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f92a80);
-    s64 returnValue;  // src: GUESS (low) // never assigned on the count == 0 path, kept as-is
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
         do {
@@ -94,7 +93,6 @@ __int64 NiStepFloatKey::SaveToStream(NiStream* target /* src: GUESS (low) */, pt
             --remaining;
         } while (remaining);
     }
-    return returnValue;  // src: GUESS (low)
 }
 
 // sub_140f92b00  name: NiStepFloatKey::CreateArray  // src: FO4_PDB (?CreateArray@NiStepFloatKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 5.4 above the next one)

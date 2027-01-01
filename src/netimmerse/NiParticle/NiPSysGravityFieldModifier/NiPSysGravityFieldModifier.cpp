@@ -79,14 +79,12 @@ char* NiPSysGravityFieldModifier::CreateClone(__int64 kCloning /* name src: FO4_
 void NiPSysGravityFieldModifier::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fb0500);
     this->NiPSysFieldModifier::LoadBinary(kStream);
-    // sub-object at +0x50 of the modifier; passed as both target and secondary arg below
     ReadNiPoint3((char*)&this->direction, kStream);
     return (void)(this->SetDirection((unsigned int*)&this->direction.x));
 }
 
 // sub_140fb0570  name: NiPSysGravityFieldModifier::SaveBinary  // src: FO4_PDB (NiPSysGravityFieldModifier::SaveBinary, Diaphora partial match (Local affinity, ratio 0.736), agrees with candidate rank 1)
-// sub_140fb0570: calls sub_140fc0f70((NiPSysFieldModifier*)()), then tail-calls sub_140edc070(a1 + 0x50, a2).
-void NiPSysGravityFieldModifier::LoadBinary_140fb0570(NiStream* kStream /* name src: FO4_PDB */) {
+void NiPSysGravityFieldModifier::SaveBinary_140fb0570(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fb0570);
     this->NiPSysFieldModifier::SaveBinary(kStream);
     NiPoint3_SaveBinary((char*)&this->direction, kStream);

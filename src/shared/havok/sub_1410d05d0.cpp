@@ -13,7 +13,7 @@ struct Struct_1410d05d0_obj {
 };
 static_assert(sizeof(Struct_1410d05d0_obj) == 0x28, "Struct_1410d05d0_obj layout");
 }
-extern "C" int bhkLimitedForceConstraintMotor_SaveBinary(HavokSerializeContext*, void*);  // 1411040e0
+extern "C" void bhkLimitedForceConstraintMotor_SaveBinary(HavokSerializeContext*, void*);  // 1411040e0
 
 extern "C" int sub_1410d05d0(Struct_1410d05d0_obj* obj /* src: GUESS (medium) */, HavokSerializeContext* ctx /* src: GUESS (medium) */) {
     bhkLimitedForceConstraintMotor_SaveBinary(ctx, obj);

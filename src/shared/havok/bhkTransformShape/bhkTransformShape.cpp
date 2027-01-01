@@ -287,7 +287,7 @@ extern "C" float DAT_141b5be28;
 extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
 extern "C" void bhkShape_LinkObject();  // 141082d50
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
-extern "C" __int64 bhkShape_SaveBinary(bhkShape* base /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
+extern "C" void bhkShape_SaveBinary(bhkShape* base /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
 extern "C" void** bhkShape_dtor_82e30(bhkShape* self) throw(...);  // 141082e30
 extern "C" char DAT_141a8dd58[];
 extern "C" int DAT_143338920;
@@ -432,7 +432,6 @@ void bhkTransformShape::LoadBinary(NiStream* record /* src: GUESS (low) */) {
     unsigned sizeField = record->header.version;  // src: GUESS (low)
     char* tail = (char*)&base->unk10;  // src: GUESS (low)
     if (sizeField < 0x2F) {
-        // small record: rescale the vec at +0x40 by the constant at DAT_141867590
         Struct_1410b35e0_scaled* scaled = (Struct_1410b35e0_scaled*)this->CreateCinfo((bool*)scratch1);  // src: GUESS (low)
         *(__m128*)scaled->translation = _mm_mul_ps(*(__m128*)kVec4_0p1, *(__m128*)scaled->translation);
         sizeField = record->header.version;
@@ -443,7 +442,6 @@ void bhkTransformShape::LoadBinary(NiStream* record /* src: GUESS (low) */) {
 }
 
 // sub_1410b3730  name: bhkTransformShape::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 103 of 107 other functions with a known name in this slot have it)
-// sub_1410b3730: fetch shape from vcall +0x178, reuse or allocate a bhkSphereShape, link it into *(v4+8), tail-call sub_141082d50.
 void bhkTransformShape::LinkObject(BSStream* key /* src: GUESS (low) */) {
     SKD_FN(1410b3730);
     struct {
@@ -496,8 +494,7 @@ long long bhkTransformShape::DetachChildShape(NiStream* extra /* src: GUESS (low
 }
 
 // sub_1410b38a0  name: bhkTransformShape::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_1410b38a0: fetch record via vtbl+0x178, byteswap fields (if a2[0x20C]!=1), call sub_141082d70, byteswap again
-__int64 bhkTransformShape::SaveBinary_1410b38a0(NiStream* stream /* src: GUESS (high) (SaveBinary callee takes stream) */) {
+void bhkTransformShape::SaveBinary_1410b38a0(NiStream* stream /* src: GUESS (high) (SaveBinary callee takes stream) */) {
     SKD_FN(1410b38a0);
     bhkShape* selfBytes = this;  // src: GUESS (low)
     NiStream* streamBytes = stream;  // src: GUESS (medium)
@@ -532,7 +529,7 @@ __int64 bhkTransformShape::SaveBinary_1410b38a0(NiStream* stream /* src: GUESS (
         record->columnZz = _byteswap_ulong(record->columnZz);
         record->columnZw = _byteswap_ulong(record->columnZw);
     }
-    __int64 ret = bhkShape_SaveBinary(selfBytes, streamBytes);  // src: GUESS (medium)
+    bhkShape_SaveBinary(selfBytes, streamBytes);
     recordCopy->unk08 = 0;
     // Swap back after the save call.
     if ((unsigned char)((char*)streamBytes)[0x20C] != 1) {
@@ -551,10 +548,8 @@ __int64 bhkTransformShape::SaveBinary_1410b38a0(NiStream* stream /* src: GUESS (
         recordCopy->columnZx = _byteswap_ulong(recordCopy->columnZx);
         recordCopy->columnZy = _byteswap_ulong(recordCopy->columnZy);
         recordCopy->columnZz = _byteswap_ulong(recordCopy->columnZz);
-        ret = _byteswap_ulong(recordCopy->columnZw);
-        recordCopy->columnZw = ret;
+        recordCopy->columnZw = _byteswap_ulong(recordCopy->columnZw);
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_1410b3b20  name: bhkTransformShape::~bhkTransformShape  // src: GUESS (confidence: high) (vptr store, base dtor call, tail-jump to sub_141082e30)

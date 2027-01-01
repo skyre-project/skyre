@@ -119,8 +119,8 @@ struct NiPSysSphericalCollider : public NiPSysCollider {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* CreateClone(char* ctx /* src: GUESS (low) */); // sub_140fba140
-    SKD_METHOD void SaveBinary_140fba260(NiStream* kStream /* name src: FO4_PDB */); // sub_140fba260
-    SKD_METHOD void* LinkObject_140fba2d0(NiStream* kStream /* name src: FO4_PDB */); // sub_140fba2d0
+    SKD_METHOD void LoadBinary_140fba260(NiStream* kStream /* name src: FO4_PDB */); // sub_140fba260
+    SKD_METHOD void LinkObject_140fba2d0(NiStream* kStream /* name src: FO4_PDB */); // sub_140fba2d0
     SKD_METHOD bool IsEqual(NiPSysSphericalCollider* pkObject /* name src: FO4_PDB */); // sub_140fba390
     SKD_METHOD NiPSysSphericalCollider* Construct(float bounce /* src: GUESS (low) */, int spawnOnCollide /* src: GUESS (low) */, int dieOnCollide /* src: GUESS (low) */, long long spawnModifier /* src: GUESS (low) */, long long colliderNode /* src: GUESS (low) */, float radius /* src: GUESS (medium) */); // sub_140fba4c0
     SKD_METHOD void* Resolve(float dt, float* fCollisionTime /* name src: FO4_PDB */, NiPSysData* pkData /* name src: FO4_PDB */, unsigned short usCurParticle /* name src: FO4_PDB */, float* arPosition /* name src: FO4_PDB */);         // sub_140fba5f0

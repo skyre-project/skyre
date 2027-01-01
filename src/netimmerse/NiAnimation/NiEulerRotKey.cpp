@@ -179,7 +179,7 @@ struct Opaque_140f6e540_slotObject;
 // sub_140f6dd00  name: NiEulerRotKey::SaveBinary  // src: FO4_PDB (?SaveBinary@NiEulerRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 3.0 above the next one)
 // sub_140f6dd00: 3-iteration stream read loop with per-entry table dispatch
 // static
-long long NiEulerRotKey::SaveBinary(void* self__p, void* channels__p) {
+void NiEulerRotKey::SaveBinary(void* self__p, void* channels__p) {
     SKD_FN(140f6dd00);
     Struct_140f6dd00_self* self /* src: GUESS (medium) */ = (Struct_140f6dd00_self*)self__p;
     Struct_140f6dd00_channels* channels /* src: GUESS (low) */ = (Struct_140f6dd00_channels*)channels__p;
@@ -187,7 +187,6 @@ long long NiEulerRotKey::SaveBinary(void* self__p, void* channels__p) {
     unsigned* blockCounts = &channels->keyCounts;  // src: GUESS (low)
     int remaining = 3;  // src: GUESS (high)
     char* streamPos = (char*)&channels->keyTypes;  // src: GUESS (low)
-    long long result;  // src: GUESS (low)
     do {
         Struct_140f6dd00_stream* stream = (Struct_140f6dd00_stream*)self->stream;  // src: GUESS (medium)
         int readSize = 4;  // src: GUESS (medium)
@@ -197,13 +196,12 @@ long long NiEulerRotKey::SaveBinary(void* self__p, void* channels__p) {
             Struct_140f6dd00_stream* stream2 = (Struct_140f6dd00_stream*)self->stream;  // src: GUESS (medium)
             readSize = 4;
             stream2->currentPos += ((StreamFn)(stream2->readFn))(stream2, streamPos, 4, &readSize, 1);
-            result = ((long long (*)(char*, unsigned long long, unsigned))((void* const*)NiAnimationKey_ms_saves)[(int)blockCounts[3]])((char*)self, *dataPtrs, *blockCounts);
+            ((long long (*)(char*, unsigned long long, unsigned))((void* const*)NiAnimationKey_ms_saves)[(int)blockCounts[3]])((char*)self, *dataPtrs, *blockCounts);
         }
         streamPos += 4;
         ++blockCounts;
         ++dataPtrs;
     } while (--remaining);
-    return result;
 }
 
 // sub_140f6ddf0  name: NiEulerRotKey::Copy  // src: LE_MAP (?Copy@NiEulerRotKey@@KAXPAVNiAnimationKey@@PBV2@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

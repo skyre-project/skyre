@@ -87,7 +87,6 @@ BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::Cr
 }
 
 // sub_14157bcb0  name: BSEffectShaderPropertyFloatController::LoadBinary  // src: FO4_PDB (BSEffectShaderPropertyFloatController::LoadBinary, vttail_end sim 0.89)
-// sub_14157bcb0: calls sub_140f97ee0, then dispatches a function pointer at (a2->0x298)+0x10 and accumulates its result into +8.
 void BSEffectShaderPropertyFloatController::LoadBinary_14157bcb0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157bcb0);
     NiFloatInterpController_LoadBinary((char*)this, (char*)kStream);
@@ -112,8 +111,7 @@ void BSEffectShaderPropertyFloatController::LinkObject(BSStream* kStream /* name
 }
 
 // sub_14157bd80  name: BSEffectShaderPropertyFloatController::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_14157bd80: calls sub_140f97f10, dispatches via *(a2+0x2a0)+0x18 with (a1+0x50,4,&v,1), adds result into obj+8, returns it.
-void BSEffectShaderPropertyFloatController::LoadBinary_14157bd80(NiStream* stream /* src: GUESS (medium) */) {
+void BSEffectShaderPropertyFloatController::SaveBinary_14157bd80(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(14157bd80);
     NiFloatInterpController_SaveBinary((char*)this, (char*)stream);
     NiStreamSaveBinary(*stream, this->type);

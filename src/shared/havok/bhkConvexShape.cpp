@@ -32,9 +32,9 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141827fe0[];
 extern "C" int DAT_1433378e0;
 extern "C" void** bhkSphereRepShape_dtor_83b90(bhkSphereRepShape* self);  // 141083b90
-extern "C" void* bhkShape_LoadBinary(void* self, NiStream* stream);  // 141082cf0
+extern "C" void bhkShape_LoadBinary(void* self, NiStream* stream);  // 141082cf0
 extern "C" float DAT_141b5bde4;
-extern "C" long long bhkShape_SaveBinary(bhkShape* shape /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
+extern "C" void bhkShape_SaveBinary(bhkShape* shape /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
 
 // sub_1402f9340  name: bhkConvexShape::~bhkConvexShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkConvexShape, by order between named slots)
 // sub_1402f9340: calls sub_141083bd0((bhkConvexShape*)a1, deleteFlags); if (deleteFlags&1) sub_1415a743c(a1,0x28) (sized delete-like); returns a1.
@@ -57,9 +57,10 @@ void** bhkConvexShape::Destruct(__int64 extraArg /* src: GUESS (low) */) {
 }
 
 // sub_141083c10  name: bhkConvexShape::LoadBinary  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; bhkConvexShape::LoadBinary: in the exe before SaveBinary as in the .obj; calls bhkShape::LoadBinary and reads the convex radius)
-unsigned int* bhkConvexShape::LoadBinary(BSStream* stream /* src: GUESS (medium) */) {
+void bhkConvexShape::LoadBinary(BSStream* stream /* src: GUESS (medium) */) {
     SKD_FN(141083c10);
-    unsigned int* loaded = (unsigned int*)bhkShape_LoadBinary(this, stream);  // src: GUESS (medium)
+    bhkShape_LoadBinary(this, stream);
+    unsigned int* loaded;  // src: GUESS (medium)
     if (stream->sourceIsLittleEndian != 1) {
         char swapOut;  // src: GUESS (low)
         Opaque_141083c10_swapTarget* swapTarget = (Opaque_141083c10_swapTarget*)this->CreateCinfo((bool*)&swapOut);  // src: GUESS (low)
@@ -72,11 +73,10 @@ unsigned int* bhkConvexShape::LoadBinary(BSStream* stream /* src: GUESS (medium)
         loaded = (unsigned int*)scaleTarget;
         ((float*)loaded)[1] = ((float*)loaded)[1] * kFloat_0p1;
     }
-    return loaded;  // src: GUESS (low)
 }
 
 // sub_141083c90  name: bhkConvexShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkConvexShape, by order between named slots)
-long long bhkConvexShape::SaveBinary_141083c90(NiStream* stream /* src: GUESS (medium) */) {
+void bhkConvexShape::SaveBinary_141083c90(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(141083c90);
     char outBuf;  // src: GUESS (low)
     Opaque_141083c90_slotPtr* slotPtr = (Opaque_141083c90_slotPtr*)this->CreateCinfo((bool*)&outBuf);  // src: GUESS (low)
@@ -84,11 +84,9 @@ long long bhkConvexShape::SaveBinary_141083c90(NiStream* stream /* src: GUESS (m
     // stream flag at 0x20c != 1 means the stream needs byte-swapped data
     if (stream->saveLittleEndian != 1)
         *value = _byteswap_ulong(*value);
-    long long ret = bhkShape_SaveBinary(this, stream);  // src: GUESS (low)
+    bhkShape_SaveBinary(this, stream);
     if (stream->saveLittleEndian != 1) {
         unsigned int swapped = _byteswap_ulong(*value);  // src: GUESS (low)
         *value = swapped;
-        ret = swapped;
     }
-    return ret;  // src: GUESS (low)
 }

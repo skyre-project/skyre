@@ -99,7 +99,7 @@ struct BSFurnitureMarkerNode : public NiExtraData {
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LoadBinary_140ff0fd0(NiStream* stream /* src: GUESS (high) */); // sub_140ff0fd0
+    SKD_METHOD void LoadBinary_140ff0fd0(NiStream* stream /* src: GUESS (high) */); // sub_140ff0fd0
     SKD_METHOD BSFurnitureMarkerNode* FindBSFurnitureMarkerNode(); // sub_140ff13d0
     SKD_METHOD BSFurnitureMarkerNode* DeletingDtor(unsigned flags /* src: GUESS (high) deleting-dtor flag: bit 0 = free storage */);       // sub_140ff1500
     SKD_METHOD void CopyMembers(NiExtraData* self /* src: GUESS (medium) */, NiCloningProcess* cloningProcess /* src: GUESS (low) */); // sub_140ff0ec0

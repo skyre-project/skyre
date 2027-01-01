@@ -58,8 +58,7 @@ unsigned char BSRangeNode::CopyMembers(BSRangeNode* node /* src: GUESS (medium) 
 }
 
 // sub_140fdd4d0  name: BSRangeNode::LoadBinary  // src: FO4_PDB (BSRangeNode::LoadBinary, vttail_end sim 0.79)
-// sub_140fdd4d0: read two bytes from a2->stream into a1+0x12A/+0x12B, third read, then tail-call sub_140fdd820.
-unsigned int BSRangeNode::LoadBinary_140fdd4d0(NiStream* stream /* src: GUESS (high) */) {
+void BSRangeNode::LoadBinary_140fdd4d0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fdd4d0);
     unsigned char cval /* name src: FO4_PDB */;  // name was: readByte (GUESS medium)
     this->NiNode::LoadBinary(stream);
@@ -68,7 +67,7 @@ unsigned int BSRangeNode::LoadBinary_140fdd4d0(NiStream* stream /* src: GUESS (h
     NiStreamLoadBinary(*stream, cval);  // src: GUESS (low)
     this->max = cval;
     NiStreamLoadBinary(*stream, cval);
-    return (unsigned int)(unsigned char)(this->SetCurrent(cval));
+    this->SetCurrent(cval);
 }
 
 // sub_140fdd5d0  name: BSRangeNode::RegisterStreamables  // src: FO4_PDB (BSRangeNode::RegisterStreamables, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)

@@ -93,8 +93,8 @@ struct OrientHingedBodyAction {
 };
 }
 typedef unsigned long long u64;
-extern "C" __int64 bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
-extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (low) */);  // 141090af0
+extern "C" void bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
+extern "C" void bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (low) */);  // 141090af0
 extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
@@ -226,14 +226,11 @@ void bhkOrientHingedBodyAction::LoadBinary_1410c0710(NiStream* stream /* src: GU
 }
 
 // sub_1410c07b0  name: bhkOrientHingedBodyAction::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkOrientHingedBodyAction, by order between named slots)
-// sub_1410c07b0: vfunc+0x178 fetch, conditional bswap of dwords 4..13 around sub_141090af0.
-long long bhkOrientHingedBodyAction::SaveBinary_1410c07b0(NiStream* ctx /* src: GUESS (low) */) {
+void bhkOrientHingedBodyAction::SaveBinary_1410c07b0(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(1410c07b0);
     char outFlag;  // src: GUESS (low)  // out-param of the vfunc at slot 0x2F
     unsigned int* words = (unsigned int*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low)
     unsigned int* wordsCopy = words;  // src: GUESS (medium)  // same buffer, kept for the post-call swap
-    long long ret;  // src: GUESS (medium)
-    // byte-swap only when the flag at ctx+0x20C is not 1
     if (*(unsigned char*)((long long)ctx + 0x20C) != 1) {
         words[4] = _byteswap_ulong(words[4]);
         words[5] = _byteswap_ulong(words[5]);
@@ -246,7 +243,7 @@ long long bhkOrientHingedBodyAction::SaveBinary_1410c07b0(NiStream* ctx /* src: 
         words[0xC] = _byteswap_ulong(words[0xC]);
         words[0xD] = _byteswap_ulong(words[0xD]);
     }
-    ret = bhkUnaryAction_SaveBinary(this, ctx);  // src: GUESS (low)
+    bhkUnaryAction_SaveBinary(this, ctx);
     // undo the swap on the same dwords after the base SaveBinary
     if (*(unsigned char*)((long long)ctx + 0x20C) != 1) {
         wordsCopy[4] = _byteswap_ulong(wordsCopy[4]);
@@ -258,10 +255,8 @@ long long bhkOrientHingedBodyAction::SaveBinary_1410c07b0(NiStream* ctx /* src: 
         wordsCopy[0xA] = _byteswap_ulong(wordsCopy[0xA]);
         wordsCopy[0xB] = _byteswap_ulong(wordsCopy[0xB]);
         wordsCopy[0xC] = _byteswap_ulong(wordsCopy[0xC]);
-        ret = _byteswap_ulong(wordsCopy[0xD]);
-        wordsCopy[0xD] = ret;
+        wordsCopy[0xD] = _byteswap_ulong(wordsCopy[0xD]);
     }
-    return ret;  // src: GUESS (low)
 }
 
 namespace {

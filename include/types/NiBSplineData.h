@@ -95,7 +95,7 @@ struct NiBSplineData : public NiObject {
     uint32_t compactControlPointCount;        // 24  std::uint32_t  // src: FNV_XBOX_PDB
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int LoadBinary(char* owner__p /* src: GUESS (low) */);           // sub_140f76b40
+    SKD_METHOD void LoadBinary(char* owner__p /* src: GUESS (low) */);           // sub_140f76b40
     SKD_METHOD NiBSplineData* Construct();              // sub_140f76eb0
     SKD_METHOD NiBSplineData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f77810
     SKD_METHOD void** Destruct();                       // sub_140f76ef0

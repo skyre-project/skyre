@@ -212,7 +212,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 struct MemoryManager;
 // 140cde250
 // sub_1410ac950  name: bhkConvexTransformShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-void* bhkConvexTransformShape::LoadBinary(BSStream* stream /* src: GUESS (medium) */) {
+void bhkConvexTransformShape::LoadBinary(BSStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410ac950);
     char outA;  // src: GUESS (low)
     char outB;  // src: GUESS (low)
@@ -247,7 +247,6 @@ void* bhkConvexTransformShape::LoadBinary(BSStream* stream /* src: GUESS (medium
         __m128* scaledVec = (__m128*)&((Struct_1410ac950_transform*)transform)->translateX[0];  // src: GUESS (low)
         *scaledVec = _mm_mul_ps(scaleFactors, *scaledVec);
     }
-    return transform;
 }
 
 // sub_1410aca70  name: bhkConvexTransformShape::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 103 of 107 other functions with a known name in this slot have it)
@@ -285,7 +284,7 @@ long long bhkConvexTransformShape::UpdateChildShape(NiStream* param2 /* src: GUE
 
 // sub_1410acb20  name: bhkConvexTransformShape::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
 // Byte-swaps a 16-dword record returned by a1's vtable+0x178 around a sub_141083c90 call (big-endian fixup).
-long long bhkConvexTransformShape::SaveBinary_1410acb20(NiStream* stream /* src: GUESS (medium) */) {
+void bhkConvexTransformShape::SaveBinary_1410acb20(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410acb20);
     NiStream* streamBytes = stream;  // src: GUESS (low) (byte view of stream flags)
     NiObject* refObj = 0;  // src: GUESS (low) (object passed to stream vfunc+0x60)
@@ -317,7 +316,7 @@ long long bhkConvexTransformShape::SaveBinary_1410acb20(NiStream* stream /* src:
         record[0xE] = _byteswap_ulong(record[0xE]);
         record[0xF] = _byteswap_ulong(record[0xF]);
     }
-    long long saveResult = this->SaveBinary_141083c90(stream);  // src: GUESS (medium) (returned status)
+    this->SaveBinary_141083c90(stream);
     if ((char)streamBytes->saveLittleEndian != 1) {
         recordCopy[0x10] = _byteswap_ulong(recordCopy[0x10]);
         recordCopy[0x11] = _byteswap_ulong(recordCopy[0x11]);
@@ -334,10 +333,8 @@ long long bhkConvexTransformShape::SaveBinary_1410acb20(NiStream* stream /* src:
         recordCopy[0xC] = _byteswap_ulong(recordCopy[0xC]);
         recordCopy[0xD] = _byteswap_ulong(recordCopy[0xD]);
         recordCopy[0xE] = _byteswap_ulong(recordCopy[0xE]);
-        saveResult = _byteswap_ulong(recordCopy[0xF]);
-        recordCopy[0xF] = saveResult;
+        recordCopy[0xF] = _byteswap_ulong(recordCopy[0xF]);
     }
-    return saveResult;  // src: GUESS (low)
 }
 
 // sub_1410acd50  name: bhkConvexTransformShape::~bhkConvexTransformShape  // src: GUESS (confidence: medium) (stores vtable, calls base dtor, decrements global counter)

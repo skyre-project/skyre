@@ -276,8 +276,7 @@ bool bhkRagdollTemplateData::RegisterStreamables(NiStream* stream /* src: GUESS 
 }
 
 // sub_14109ca40  name: bhkRagdollTemplateData::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_14109ca40: serialize fields a1+0x28/0x10..0x58 via stream vtable (+0x18), then iterate child list calling vfunc +0x18.
-long long bhkRagdollTemplateData::SaveBinary_14109ca40(NiStream* stream /* src: GUESS (high) */) {
+void bhkRagdollTemplateData::SaveBinary_14109ca40(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14109ca40);
     unsigned int childCount;  // src: GUESS (medium)
     int id;  // src: GUESS (low)
@@ -318,7 +317,6 @@ long long bhkRagdollTemplateData::SaveBinary_14109ca40(NiStream* stream /* src: 
             childIdx = (unsigned int)(childIdx + 1);
         } while ((unsigned int)childIdx < childCount);
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_14109ccd0  name: bhkRagdollTemplateData::bhkRagdollTemplateData  // src: GUESS (confidence: high) (placement-new into self, sets vtable, assigns BSFixedString name from src)

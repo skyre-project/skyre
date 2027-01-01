@@ -129,7 +129,7 @@ struct NiGeometryData : public NiObject {
     uint8_t ignoreKeepFlags;                  // 67  std::uint8_t  // src: FO4_PDB +0x67 (old: unk67)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 LinkObject_140efa110(NiStream* stream); // sub_140efa110
+    SKD_METHOD void LinkObject_140efa110(NiStream* stream); // sub_140efa110
     SKD_METHOD void** Destruct();                       // sub_140efa800
     SKD_METHOD void CreateColors(bool zeroFill /* src: GUESS (medium) */);  // sub_140efadb0
     SKD_METHOD void AllocateBuffer(const void* src /* src: GUESS (medium) */); // sub_140efae50

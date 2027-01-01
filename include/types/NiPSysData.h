@@ -111,7 +111,7 @@ struct NiPSysData : public NiParticlesData {
     uint32_t padA4;                           // A4  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LoadBinary_140faadf0(NiStream* stream /* src: GUESS (high) */); // sub_140faadf0
+    SKD_METHOD void LoadBinary_140faadf0(NiStream* stream /* src: GUESS (high) */); // sub_140faadf0
     SKD_METHOD void** Destruct();                       // sub_140fab280
     SKD_METHOD __int64 RemoveParticle_140fab3c0(unsigned short usParticle /* name src: FO4_PDB */);           // sub_140fab3c0
     SKD_METHOD NiPSysData* Construct();                 // sub_140fab530

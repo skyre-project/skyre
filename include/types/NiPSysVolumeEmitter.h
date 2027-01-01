@@ -108,7 +108,7 @@ struct NiPSysVolumeEmitter : public NiPSysEmitter {
     NiNode* emitterObj;                       // 70  (run time: NiNode)  // src: GAMEBRYO_SRC +0x70 (old: unk70)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiNode* LinkObject_140fc0340(NiStream* stream /* src: GUESS (medium) */); // sub_140fc0340
+    SKD_METHOD void LinkObject_140fc0340(NiStream* stream /* src: GUESS (medium) */); // sub_140fc0340
     SKD_METHOD long long ProcessClone(char* map__p /* src: GUESS (medium) */);           // sub_140fc0420
     SKD_METHOD unsigned long long* Construct_140fc0500(const char* name /* src: GUESS (medium) */, NiNode* node /* src: GUESS (medium) */, float speed /* src: GUESS (low) */, float speedVariation /* src: GUESS (low) */, float declination /* src: GUESS (low) */, float declinationVariation /* src: GUESS (low) */, float planarAngle /* src: GUESS (low) */, float planarAngleVariation /* src: GUESS (low) */, void* vec__p, float f11 /* src: GUESS (low) */, float f12 /* src: GUESS (low) */, float f13 /* src: GUESS (low) */, float f14 /* src: GUESS (low) */); // sub_140fc0500
     SKD_METHOD NiPSysVolumeEmitter* Construct_140fc05f0(); // sub_140fc05f0

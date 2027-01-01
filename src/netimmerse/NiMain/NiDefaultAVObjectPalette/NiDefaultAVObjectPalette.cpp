@@ -195,8 +195,7 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream* stream /* src: GUESS (high) 
 }
 
 // sub_140effcf0  name: NiDefaultAVObjectPalette::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary([[maybe_unused]] NiStream& a_stream) override)
-// sub_140effcf0: emits entry-array records via a2 vtable (+0x60), dispatching per-entry helpers.
-long long NiDefaultAVObjectPalette::SaveBinary(long long* stream__p /* src: GUESS (medium) */) {
+void NiDefaultAVObjectPalette::SaveBinary(long long* stream__p /* src: GUESS (medium) */) {
     NiStream* stream = (NiStream*)stream__p;
     SKD_FN(140effcf0);
     long long written;  // src: GUESS (medium)
@@ -243,7 +242,6 @@ long long NiDefaultAVObjectPalette::SaveBinary(long long* stream__p /* src: GUES
             while ((unsigned long long)entry < entryEnd && !entry->nextInChain);
         }
     }
-    return written;  // src: GUESS (low)
 }
 
 // sub_140effe40  name: NiDefaultAVObjectPalette::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

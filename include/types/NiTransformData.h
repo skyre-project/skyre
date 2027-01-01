@@ -106,7 +106,7 @@ struct NiTransformData : public NiObject {
     void* scaleKeys;                          // 38  // src: GAMEBRYO_SRC +0x38 (old: unk38)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long SaveBinary(void* context /* src: GUESS (low) save context passed through to dispatch */);           // sub_140f707d0
+    SKD_METHOD void SaveBinary(void* context /* src: GUESS (low) save context passed through to dispatch */);           // sub_140f707d0
     SKD_METHOD NiTransformData* Construct();            // sub_140f70c10
     SKD_METHOD NiTransformData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f713e0
     SKD_METHOD void** Destruct();                       // sub_140f70c60

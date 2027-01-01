@@ -147,7 +147,7 @@ struct NiPoint3Interpolator : public NiKeyBasedInterpolator {
     unsigned char _pad_34[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LoadBinary(BSStream* ctx /* src: GUESS (low) */); // sub_140f849c0
+    SKD_METHOD void LoadBinary(BSStream* ctx /* src: GUESS (low) */); // sub_140f849c0
     SKD_METHOD char RegisterStreamables_140f84a40(NiStream* stream /* src: GUESS (medium) */); // sub_140f84a40
     SKD_METHOD char IsEqual(NiPoint3Interpolator* other /* src: GUESS (medium) */); // sub_140f84ad0
     SKD_METHOD NiPoint3Interpolator* Construct_140f84c30(NiPosData* posData /* src: GUESS (medium) */); // sub_140f84c30

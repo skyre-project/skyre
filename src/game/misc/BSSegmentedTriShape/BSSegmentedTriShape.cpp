@@ -125,8 +125,7 @@ NiObject* BSSegmentedTriShape::CreateClone(void* cloningProcess__p) {
 }
 
 // sub_140f1da70  name: BSSegmentedTriShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_140f1da70: rebuild 20-byte record table at a1+0x138 (count a1+0x140), stream via loadStream+0x298 vtbl
-char* BSSegmentedTriShape::LoadBinary_140f1da70(NiStream* loadStream /* src: GUESS (high) */) {
+void BSSegmentedTriShape::LoadBinary_140f1da70(NiStream* loadStream /* src: GUESS (high) */) {
     SKD_FN(140f1da70);
     NiTriShape_LoadBinary((char*)this, (char*)loadStream);
     Opaque_140f1da70_oldTable* oldTable = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (medium) previous record table, freed below
@@ -158,11 +157,9 @@ char* BSSegmentedTriShape::LoadBinary_140f1da70(NiStream* loadStream /* src: GUE
         }
     }
     *(char*)&this->unk148 = 1;
-    return ret;  // src: GUESS (low)
 }
 
 // sub_140f1dcb0  name: BSSegmentedTriShape::SaveBinary  // src: LE_MAP (?SaveBinary@BSSegmentedTriShape@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
-// sub_140f1dcb0: writes a count header then per-record size/payload fields through the stream object's +0x18 function slot
 void BSSegmentedTriShape::SaveBinary(NiStream* streamCtx /* src: GUESS (medium) */) {
     SKD_FN(140f1dcb0);
     NiTriShape_SaveBinary(this, streamCtx);

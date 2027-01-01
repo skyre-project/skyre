@@ -17,7 +17,7 @@ struct Struct_1410cfe30_self {
 static_assert(sizeof(Struct_1410cfe30_self) == 0x30, "Struct_1410cfe30_self layout");
 }
 
-extern "C" int bhkLimitedForceConstraintMotor_SaveBinary(HavokSerializeContext* target /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */);  // 1411040e0
+extern "C" void bhkLimitedForceConstraintMotor_SaveBinary(HavokSerializeContext* target /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */);  // 1411040e0
 
 namespace {
 // reads one 4-byte value through the stream's read slot and adds the byte count to the stream counter

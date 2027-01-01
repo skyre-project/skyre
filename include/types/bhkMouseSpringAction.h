@@ -114,7 +114,7 @@ struct bhkMouseSpringAction : public bhkUnaryAction {
     SKD_METHOD bhkMouseSpringAction* DeletingDtor_1407695f0(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1407695f0
     SKD_METHOD long long DeletingDtor_14109f160(long long flags /* src: GUESS (low) */); // sub_14109f160
     SKD_METHOD void LoadBinary_14109f6a0(NiStream* stream); // sub_14109f6a0
-    SKD_METHOD long long SaveBinary_14109f750(NiStream* stream /* src: GUESS (high) */); // sub_14109f750
+    SKD_METHOD void SaveBinary_14109f750(NiStream* stream /* src: GUESS (high) */); // sub_14109f750
     static SKD_METHOD bhkMouseSpringAction* Create_14109f1a0(); // sub_14109f1a0
 };
 

@@ -21,27 +21,20 @@ extern "C" int DAT_1420ced58;
 extern "C" long long NiHalfSpaceBV_ctor(NiHalfSpaceBV* self, void* a, void* b);  // 140f3bb80
 
 // sub_140f39d50  name: NiHalfSpaceBV::LoadBinary  // src: FO4_PDB (NiHalfSpaceBV::LoadBinary, vtable sim 1.00)
-// sub_140f39d50: calls nullsub, initialises sub-object at +8, tail-calls sub_140edbfb0 on +0x18.
 void NiHalfSpaceBV::LoadBinary_140f39d50(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f39d50);
-    // sub_140f25b30 is a nullsub; kept for its call slot.
     NiBoundingVolume_LoadBinary();
-    // Sub-object at +0x08 (sub_140ef7640 = NiStream_ReadUInt32Field per known names).
     NiPlane_LoadBinary((char*)&this->planeNormal, kStream);
-    // Sub-object at +0x18 (sub_140edbfb0 = ReadNiPoint3 per known names); result is tail-returned.
     return ReadNiPoint3((char*)&this->centerX, kStream);
 }
 
 // sub_140f39d90  name: NiHalfSpaceBV::SaveBinary  // src: FO4_PDB (NiHalfSpaceBV::SaveBinary, vtable sim 1.00)
-// sub_140f39d90: calls sub_140f25b40((NiBoundingVolume*)this, ctx), sub_140ef76a0(this+8,ctx), then tail-calls sub_140edc070(this+0x18,ctx)
-void NiHalfSpaceBV::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
+void NiHalfSpaceBV::SaveBinary_140f39d90(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f39d90);
     // base class routine (NiBoundingVolume::SaveBinary) runs first
     this->NiBoundingVolume::SaveBinary(kStream);
-    // +0x8 sub-object (unk08 block), processed by NiBSPNode::SaveBinaryFields
     NiPlane_SaveBinary((char*)&this->planeNormal, kStream);
-    // +0x18 sub-object (unk18 block), tail call to NiStream::ReadPoint3
-    return NiPoint3_SaveBinary((char*)&this->centerX, kStream);
+    NiPoint3_SaveBinary((char*)&this->centerX, kStream);
 }
 
 // sub_140f39e70  name: NiHalfSpaceBV::UpdateWorldData  // src: FO4_PDB (NiHalfSpaceBV::UpdateWorldData, vtable sim 0.77)

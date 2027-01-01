@@ -341,7 +341,6 @@ extern "C" char DAT_1420bce08[];
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" void sub_14105b160(bhkRigidBodyCinfo* cinfo, BSStream* reader);
 extern "C" unsigned int bhkRigidBody_ReadCInfo(havok::OldRigidBodyCinfo* cinfo, char* reader);  // 14105a9b0
-typedef int (*StreamRead)(void* s, void* dst, int n, void* p4, int p5);
 typedef void (*LogFn)(void* self, int a, unsigned id, const char* msg, const char* file, int line);
 namespace {
 
@@ -453,10 +452,6 @@ struct ReadCinfo : Cinfo {
     }
 };
 
-__forceinline void readRaw(char* a2, char* B) {
-    NiBinaryStream* s = (NiBinaryStream*)((BSStream*)a2)->iStr;
-    s->_absoluteCurrentPos += (*(StreamRead*)&s->_readFn)(s, B, 0x100, 0, 0);
-}
 
 __forceinline void warnOld(char* a2) {
     Struct_1402f7c40_warnOld_B text;
@@ -661,7 +656,6 @@ bhkRigidBody* bhkRigidBody::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
 }
 
 // sub_1410568d0  name: bhkRigidBody::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_1410568d0: vtable-dispatched record init with float clamps, 16-bit state write, and conditional tail call.
 void bhkRigidBody::LoadBinary_1410568d0(NiStream* stream) {
     SKD_FN(1410568d0);
     char slotFlag;  // src: GUESS (low) out-param of vtbl slot 0x2F
@@ -711,11 +705,10 @@ void bhkRigidBody::LoadBinary_1410568d0(NiStream* stream) {
 
 // sub_141056a60  name: bhkRigidBody::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
 // Iterates a[2]-sourced list calling sub_141059220 per entry, then conditionally scales a1+0x10 subobject via sub_140b4cdd0.
-long long bhkRigidBody::LinkObject_141056a60(NiStream* stream) {
+void bhkRigidBody::LinkObject_141056a60(NiStream* stream) {
     SKD_FN(141056a60);
     this->bhkWorldObject::LinkObject(stream);
     unsigned entryCount = NiStream_GetNumberOfLinkIDs(stream);  // src: GUESS (medium) number of linked entries
-    s64 result = entryCount;  // src: GUESS (low)
     if (entryCount) {
         u64 remaining = entryCount;  // src: GUESS (low)
         do {
@@ -739,13 +732,13 @@ long long bhkRigidBody::LinkObject_141056a60(NiStream* stream) {
                         float scale = bhkRigidBody_GetInverseMass((hkpMotion*)((Struct_141056a60_refObj_2*)refObj)->motion);  // src: GUESS (low)
                         int total = ((hkpShapeContainer*)sub)->getNumChildShapes();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                         scale = scale / (float)total;
-                        return ((long long (*)(char*, float))hkpRigidBody_setMass)((char*)refObj, scale);
+                        ((long long (*)(char*, float))hkpRigidBody_setMass)((char*)refObj, scale);
+                        return;
                     }
                 }
             }
         }
     }
-    return result;
 }
 
 // sub_141056b40  name: bhkRigidBody::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -842,7 +835,7 @@ unsigned int bhkRigidBody::LoadCInfo(NiStream* inStream__p /* src: GUESS (low) *
     bool isOld = true;
     if (version < 0x23) {
         ReadCinfo<VeryOldRigidBodyCinfo> read;
-        readRaw((char*)inStream, (char*)&read);
+        NiStreamRead(*inStream, &read, 0x100, nullptr, 0);
         cinfo->hk.localFrame = nullptr;
         cinfo->collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
         cinfo->hk.collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
@@ -861,7 +854,7 @@ unsigned int bhkRigidBody::LoadCInfo(NiStream* inStream__p /* src: GUESS (low) *
         SetEnum(cinfo->hk.qualityType, GetEnum(read.qualityType));
     } else if (version < 0x25) {
         ReadCinfo<VeryOldRigidBodyCinfo> read;
-        readRaw((char*)inStream, (char*)&read);
+        NiStreamRead(*inStream, &read, 0x100, nullptr, 0);
         cinfo->hk.gravityFactor = 1.0f;
         cinfo->hk.localFrame = read.localFrame;
         cinfo->collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
@@ -881,7 +874,7 @@ unsigned int bhkRigidBody::LoadCInfo(NiStream* inStream__p /* src: GUESS (low) *
         SetEnum(cinfo->hk.qualityType, GetEnum(read.qualityType));
     } else if (version < 0x3b) {
         ReadCinfo<havok::OldRigidBodyCinfo> read;
-        readRaw((char*)inStream, (char*)&read);
+        NiStreamRead(*inStream, &read, 0x100, nullptr, 0);
         cinfo->collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
         cinfo->hk.collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
         cinfo->hk.shape = read.shape;
@@ -915,7 +908,7 @@ unsigned int bhkRigidBody::LoadCInfo(NiStream* inStream__p /* src: GUESS (low) *
         read.autoRemoveLevel = 0;
         read.responseModifierFlags = 0;
         read.numShapeKeysInContactPointProperties = 0;
-        readRaw((char*)inStream, (char*)&read);
+        NiStreamRead(*inStream, &read, 0x100, nullptr, 0);
         cinfo->collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
         cinfo->hk.collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
         cinfo->hk.shape = read.shape;

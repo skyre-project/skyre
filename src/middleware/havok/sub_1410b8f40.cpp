@@ -39,7 +39,7 @@ extern "C" void hkRotation_renormalize(void* p);  // 140aa4160
 extern "C" void sub_140b657f0(char* a, char* b);
 extern "C" void sub_140b65810(char* a, char* b);
 extern "C" void sub_140b65840(char* a, char* b);
-extern "C" int hkConstraintCinfo_LoadBinary(char* self, NiStream* stream);  // 141091110
+extern "C" void hkConstraintCinfo_LoadBinary(char* self, NiStream* stream);  // 141091110
 extern "C" void* hkConstraintCinfo_LoadMotor(void* a1, NiStream* stream);  // 1410912f0
 
 extern "C" __m128 DAT_141867590;

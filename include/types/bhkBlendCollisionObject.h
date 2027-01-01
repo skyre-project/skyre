@@ -122,8 +122,8 @@ struct bhkBlendCollisionObject : public bhkCollisionObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int InitWithBody(unsigned int flags /* src: GUESS (low) */, void* ctxA /* src: GUESS (low) */, NiNode* ctxB /* src: GUESS (low) */, char* source /* src: GUESS (medium) */, bool updateFlag /* src: GUESS (low) */); // sub_1410809a0
     SKD_METHOD void* CreateClone(NiCloningProcess* cloning /* src: GUESS (low) */); // sub_14108c8e0
-    SKD_METHOD void SaveBinary_14108ca40(NiStream* stream /* src: GUESS (high) */); // sub_14108ca40
-    SKD_METHOD unsigned int LinkObject(BSStream* initArg /* src: GUESS (low) */); // sub_14108cad0
+    SKD_METHOD void LoadBinary_14108ca40(NiStream* stream /* src: GUESS (high) */); // sub_14108ca40
+    SKD_METHOD void LinkObject(BSStream* initArg /* src: GUESS (low) */); // sub_14108cad0
     SKD_METHOD void Save(NiStream* ctx /* src: GUESS (low) */); // sub_14108cb40
     SKD_METHOD char IsEqual(bhkBlendCollisionObject* other /* src: GUESS (medium) */);           // sub_14108cbd0
     SKD_METHOD bhkBlendCollisionObject* Construct_14108cd60(NiNode* ctorArg /* src: GUESS (low) */); // sub_14108cd60

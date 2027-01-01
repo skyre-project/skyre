@@ -1,5 +1,6 @@
 // NiCamera: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiCamera.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiBinaryStream.h"
@@ -142,16 +143,6 @@ struct Obj {
 }
 extern "C" void NiStream_ReadLinkID(void*);  // 140ee50f0
 extern "C" void NiStream_ReadMultipleLinkIDs(void*);  // 140ee51a0
-namespace {
-typedef int (*RdFn)(char*, void*, int, int*, int);
-}
-#define RD(dst, n) \
-    do { \
-        char* r_ = ((Struct_140224660_RD_stream*)stream)->unk298; /* src: GUESS (low) */ \
-        sz = (n); \
-        int got_ = (*(RdFn*)&((NiBinaryStream*)r_)->_readFn)(r_, (dst), (n), &sz, 1); /* src: GUESS (low) */ \
-        ((NiBinaryStream*)r_)->_absoluteCurrentPos += got_; \
-    } while (0)
 extern "C" void NiAVObject_LinkObject(NiAVObject*, NiStream*);  // 140ee0680
 extern "C" void* NiStream_GetObjectFromLinkID(void*);  // 140ee5390
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream*);  // 140ee53f0
@@ -173,16 +164,6 @@ struct Ref {
     }
 };
 }
-namespace {
-typedef int (*WrFn)(char*, void*, int, int*, int);
-}
-#define WR(src, n) \
-    do { \
-        char* r_ = *(char**)(stream + 0x2a0); \
-        sz = (n); \
-        int got_ = (*(WrFn*)(r_ + 0x18))(r_, (src), (n), &sz, 1); \
-        *(int*)(r_ + 8) += got_; \
-    } while (0)
 extern "C" char NiAVObject_IsEqual(NiAVObject*, NiObject*);  // 140ee0810
 extern "C" void NiFrustum_ctor_f89d0(void*, int);  // 140ef89d0
 extern "C" char vtbl_141a485b8[];
@@ -390,31 +371,26 @@ NiObject* NiCamera::CreateClone(void* arg /* src: GUESS (low) */) {
 }
 
 // sub_140eef130  name: NiCamera::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140eef130 -- NiSpotLight-family stream load: base load sub_140ee05a0, then a sequence of reads through the
-// stream's read callback (stream->+0x298 object, fn at +0x10, accumulates byte count into its +8): a 2-byte
-// discarded field, floats/dwords at +0x150..+0x164, a bool byte -> +0x168, dwords +0x174..+0x184;
-// finally the stream fix-up steps sub_140ee50f0 and sub_140ee51a0 x2.
-void NiCamera::LoadBinary(NiStream* stream__p /* src: GUESS (medium) */) {
+// the frustum, the viewport and the level-of-detail factor, then the links of the scene and the two lists of polygons
+void NiCamera::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140eef130);
-    char* stream = (char*)stream__p;
-    short skip;  // src: GUESS (medium) (2-byte field read and discarded)
-    char flag;  // src: GUESS (medium) (bool byte stored to +0x168)
-    int sz;  // src: GUESS (low) (byte count passed to the read callback)
-    this->NiAVObject::LoadBinary((NiStream*)stream);
-    RD(&skip, 2);
-    RD((char*)&this->viewFrustum, 4);
-    RD((char*)&this->viewFrustum.fRight, 4);
-    RD((char*)&this->viewFrustum.fTop, 4);
-    RD((char*)&this->viewFrustum.fBottom, 4);
-    RD((char*)&this->viewFrustum.fNear, 4);
-    RD((char*)&this->viewFrustum.fFar, 4);
-    RD(&flag, 1);
-    this->viewFrustum.bOrtho = flag != 0;
-    RD((char*)&this->port, 4);
-    RD((char*)&((NiCamera*)this)->port[1], 4);
-    RD((char*)&((NiCamera*)this)->port[2], 4);
-    RD((char*)&((NiCamera*)this)->port[3], 4);
-    RD((char*)&this->lodAdjust, 4);
+    unsigned short unused;  // src: GUESS (medium) (2-byte field read and discarded)
+    unsigned char ortho;
+    this->NiAVObject::LoadBinary(stream);
+    NiStreamLoadBinary(*stream, unused);
+    NiStreamLoadBinary(*stream, this->viewFrustum.fLeft);
+    NiStreamLoadBinary(*stream, this->viewFrustum.fRight);
+    NiStreamLoadBinary(*stream, this->viewFrustum.fTop);
+    NiStreamLoadBinary(*stream, this->viewFrustum.fBottom);
+    NiStreamLoadBinary(*stream, this->viewFrustum.fNear);
+    NiStreamLoadBinary(*stream, this->viewFrustum.fFar);
+    NiStreamLoadBinary(*stream, ortho);
+    this->viewFrustum.bOrtho = ortho != 0;
+    NiStreamLoadBinary(*stream, this->port[0]);
+    NiStreamLoadBinary(*stream, this->port[1]);
+    NiStreamLoadBinary(*stream, this->port[2]);
+    NiStreamLoadBinary(*stream, this->port[3]);
+    NiStreamLoadBinary(*stream, this->lodAdjust);
     NiStream_ReadLinkID(stream);
     NiStream_ReadMultipleLinkIDs(stream);
     NiStream_ReadMultipleLinkIDs(stream);
@@ -458,38 +434,29 @@ void NiCamera::LinkObject(NiStream* stream) {
 }
 
 // sub_140eef4f0  name: NiCamera::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140eef4f0 -- NiSpotLight-family stream save: base save sub_140ee0750, then a sequence of writes through the
-// stream's write callback (stream->+0x2a0 object, fn at +0x18, accumulates byte count into its +8): a 2-byte
-// zero field, dwords at +0x150..+0x164, the bool byte at +0x168, dwords +0x174..+0x184; then stream vtable
-// slot 0x60 (arg 0) and two zero dwords.
-void NiCamera::SaveBinary(NiStream* stream__p /* src: GUESS (medium) */) {
+// as LoadBinary reads it; no linked scene, and both polygon lists are written empty
+void NiCamera::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140eef4f0);
-    char* stream = (char*)stream__p;
-    char flag;  // src: GUESS (medium) -- bool byte written from +0x168
-    short zero;  // src: GUESS (medium) -- 2-byte zero field
-    int sz;  // src: GUESS (medium) -- byte-count argument for the write callback
-    int zero2;  // src: GUESS (medium) -- zero dword written at the end
-    this->NiAVObject::SaveBinary((NiStream*)stream);
-    sz = 2;
-    zero = 0;
-    WR(&zero, 2);
-    WR((char*)&this->viewFrustum, 4);
-    WR((char*)&this->viewFrustum.fRight, 4);
-    WR((char*)&this->viewFrustum.fTop, 4);
-    WR((char*)&this->viewFrustum.fBottom, 4);
-    WR((char*)&this->viewFrustum.fNear, 4);
-    WR((char*)&this->viewFrustum.fFar, 4);
-    flag = this->viewFrustum.bOrtho;
-    WR(&flag, 1);
-    WR((char*)&this->port, 4);
-    WR((char*)&((NiCamera*)this)->port[1], 4);
-    WR((char*)&((NiCamera*)this)->port[2], 4);
-    WR((char*)&((NiCamera*)this)->port[3], 4);
-    WR((char*)&this->lodAdjust, 4);
-    (*(void (**)(char*, int))(*(char***)stream + 0x60 / 8))(stream, 0);
-    zero2 = 0;
-    WR(&zero2, 4);
-    WR(&zero2, 4);
+    this->NiAVObject::SaveBinary(stream);
+    const unsigned short unused = 0;
+    NiStreamSaveBinary(*stream, unused);
+    NiStreamSaveBinary(*stream, this->viewFrustum.fLeft);
+    NiStreamSaveBinary(*stream, this->viewFrustum.fRight);
+    NiStreamSaveBinary(*stream, this->viewFrustum.fTop);
+    NiStreamSaveBinary(*stream, this->viewFrustum.fBottom);
+    NiStreamSaveBinary(*stream, this->viewFrustum.fNear);
+    NiStreamSaveBinary(*stream, this->viewFrustum.fFar);
+    const bool ortho = this->viewFrustum.bOrtho;
+    NiStreamSaveBinary(*stream, ortho);
+    NiStreamSaveBinary(*stream, this->port[0]);
+    NiStreamSaveBinary(*stream, this->port[1]);
+    NiStreamSaveBinary(*stream, this->port[2]);
+    NiStreamSaveBinary(*stream, this->port[3]);
+    NiStreamSaveBinary(*stream, this->lodAdjust);
+    stream->SaveLinkID(nullptr);
+    const unsigned int noPolygons = 0;
+    NiStreamSaveBinary(*stream, noPolygons);
+    NiStreamSaveBinary(*stream, noPolygons);
 }
 
 // sub_140eef7f0  name: NiCamera::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

@@ -122,7 +122,7 @@ struct bhkCapsuleShape : public bhkConvexShape {
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* out); // sub_1410885f0
     __declspec(noinline) void KillCinfo(bool releaseSerializable /* src: GUESS (low) */);           // sub_1410886e0
     SKD_METHOD long long Init(float* capsuleDesc /* src: GUESS (medium) */);           // sub_141088790
-    SKD_METHOD void* LoadBinary(BSStream* loadCtx /* src: GUESS (low) */);           // sub_1410888c0
+    SKD_METHOD void LoadBinary(BSStream* loadCtx /* src: GUESS (low) */);           // sub_1410888c0
     SKD_METHOD void SaveBinary_141088990(NiStream* stream /* src: GUESS (medium) */); // sub_141088990
     __declspec(noinline) bhkCapsuleShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_141089140
     SKD_METHOD bhkCapsuleShape* Construct_141088a70(const float* startPoint /* src: GUESS (high) */, const float* endPoint /* src: GUESS (high) */, float radius /* src: GUESS (high) */); // sub_141088a70

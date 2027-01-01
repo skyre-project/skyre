@@ -68,26 +68,20 @@ bhkBlendController* bhkBlendController::CreateClone(void* cloning /* src: GUESS 
 }
 
 // sub_1410c1540  name: bhkBlendController::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_1410c1540: set TLS tag 0x3f, call sub_140ef7e30, read a count via vtable, then read 12-byte records in a loop.
+// the 12-byte records are read and thrown away
 void bhkBlendController::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410c1540);
     AutoMemContext tag(MC_GB_ANIMATION);
     this->NiTimeController::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) (stream's input stream field)
     unsigned recordCount = 0;  // src: GUESS (medium) (out count for first read)
-    int readResult;  // src: GUESS (medium) (in/out size for first read)
     NiStreamLoadBinary(*stream, recordCount);
     for (unsigned recordIndex = 0; recordIndex < recordCount; ++recordIndex) {  // src: GUESS (medium) (record loop index)
-        binStream = stream->iStr;
-        char recordBuf[64];  // src: GUESS (low) (scratch for a 12-byte record)
-        readResult = (*(int (**)(void*, void*, unsigned, void*, int))(&binStream->_readFn))(binStream, recordBuf, 0xCu, nullptr, 0);
-        *(int*)&binStream->_absoluteCurrentPos += readResult;
+        unsigned char record[0xC];  // src: GUESS (low) (scratch for a 12-byte record)
+        NiStreamRead(*stream, record, 0xC, nullptr, 0);
     }
-    return;  // src: GUESS (low)
 }
 
 // sub_1410c1650  name: bhkBlendController::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_1410c1650: calls sub_140ef8040, then invokes obj->fn18(obj, &zero, 4, &four, 1) and accumulates the result into obj->+8.
 void bhkBlendController::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410c1650);
     this->NiTimeController::SaveBinary(stream);

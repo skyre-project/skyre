@@ -100,7 +100,7 @@ struct TagScope_141089540 {
     ~TagScope_141089540() { *slot = old; }
 };
 }
-extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* a, BSStream* b);  // 141083c10
+extern "C" void bhkConvexShape_LoadBinary(bhkConvexShape* a, BSStream* b);  // 141083c10
 extern "C" char DAT_141867590[];
 
 // sub_1402f7b70  name: bhkBoxShape::bhkBoxShape  // src: LE_MAP (??0bhkBoxShape@@QAE@ABVhkVector4@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 10.1, 2.5 above the next one)
@@ -223,29 +223,24 @@ void bhkBoxShape::KillCinfo_141089540(char release /* src: GUESS (medium) */) {
 }
 
 // sub_1410896e0  name: bhkBoxShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_1410896e0: optional byteswap of 4 dwords from vfunc+0x178 record, then scale result[1] by constant if a2->+8 < 0x2f.
-void* bhkBoxShape::LoadBinary(BSStream* stream /* src: GUESS (low) */) {
+void bhkBoxShape::LoadBinary(BSStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410896e0);
     char scratchA;  // src: GUESS (low) -- scratch out-buffer for the vfunc call
     char scratchB;  // src: GUESS (low) -- scratch out-buffer for the vfunc call
-    Opaque_1410896e0_ret* ret = (Opaque_1410896e0_ret*)(bhkConvexShape_LoadBinary(this, stream));  // src: GUESS (low)
+    bhkConvexShape_LoadBinary(this, stream);
     if (stream->sourceIsLittleEndian != 1) {
-        // Record at vfunc slot 0x2F is big-endian on this path; swap its dwords in place.
         unsigned int* record = (unsigned int*)this->CreateCinfo((bool*)&scratchA);  // src: GUESS (medium)
         record[4] = _byteswap_ulong(record[4]);
         record[5] = _byteswap_ulong(record[5]);
         record[6] = _byteswap_ulong(record[6]);
         unsigned int lastDword = _byteswap_ulong(record[7]);  // src: GUESS (low)
         record[7] = lastDword;
-        ret = (Opaque_1410896e0_ret*)((void*)(uintptr_t)lastDword);
     }
     if (*(unsigned int*)(&stream->header) < 0x2Fu) {
         // Scale the second vector of the record by a constant.
         __m128* vec = (__m128*)this->CreateCinfo((bool*)&scratchB);  // src: GUESS (medium)
         vec[1] = _mm_mul_ps(_mm_load_ps((const float*)kVec4_0p1), vec[1]);
-        ret = (Opaque_1410896e0_ret*)vec;
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_141089770  name: bhkBoxShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkBoxShape, by order between named slots)

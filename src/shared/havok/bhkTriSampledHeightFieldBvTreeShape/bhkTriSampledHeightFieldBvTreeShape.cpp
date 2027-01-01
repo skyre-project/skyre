@@ -177,8 +177,8 @@ struct ShapeBuf {
     ~ShapeBuf() { hkBaseObject_dtor_46df0((void**)this); }
 };
 }
-extern "C" long long bhkBvTreeShape_LoadBinary(bhkBvTreeShape* self /* src: GUESS (medium) */, BSStream* inRecord /* src: GUESS (medium) */);  // 141089f30
-extern "C" __int64 bhkBvTreeShape_SaveBinary(bhkBvTreeShape* self, NiStream* stream);  // 14108a040
+extern "C" void bhkBvTreeShape_LoadBinary(bhkBvTreeShape* self /* src: GUESS (medium) */, BSStream* inRecord /* src: GUESS (medium) */);  // 141089f30
+extern "C" void bhkBvTreeShape_SaveBinary(bhkBvTreeShape* self, NiStream* stream);  // 14108a040
 struct MemoryManager;
 struct Opaque_141093470_a2;
 struct bhkRefObject;
@@ -348,10 +348,11 @@ struct CinfoFlag_1410939e0 {};
 
 // sub_1410939e0  name: bhkTriSampledHeightFieldBvTreeShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // body: MUDCRAB (unmapped/support/Obj10939e0.cpp)
-unsigned int bhkTriSampledHeightFieldBvTreeShape::LoadBinary(BSStream* inRecord /* src: GUESS (low) */) {
+void bhkTriSampledHeightFieldBvTreeShape::LoadBinary(BSStream* inRecord /* src: GUESS (low) */) {
     SKD_FN(1410939e0);
     CinfoFlag_1410939e0 flag;
-    unsigned int ret = (unsigned int)bhkBvTreeShape_LoadBinary(this, inRecord);  // src: GUESS (low)
+    bhkBvTreeShape_LoadBinary(this, inRecord);
+    unsigned int ret;  // src: GUESS (low)
     if (((char*)inRecord)[0x20d] != 1) {
         Struct_1410939e0_record* record = (Struct_1410939e0_record*)this->CreateCinfo((bool*)&flag);  // src: GUESS (medium)
         record->unk10 = _byteswap_ulong(record->unk10);
@@ -365,7 +366,6 @@ unsigned int bhkTriSampledHeightFieldBvTreeShape::LoadBinary(BSStream* inRecord 
         record->unk2C = ret;
         record->unk40 = 0;
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_141093a70  name: bhkTriSampledHeightFieldBvTreeShape::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)

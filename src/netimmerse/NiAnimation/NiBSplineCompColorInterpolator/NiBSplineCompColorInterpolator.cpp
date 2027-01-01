@@ -1,5 +1,6 @@
 // NiBSplineCompColorInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineCompColorInterpolator.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiBSplineColorInterpolator.h"
@@ -62,15 +63,11 @@ NiObject* NiBSplineCompColorInterpolator::CreateClone(void* cloningProcess /* sr
 }
 
 // sub_140f78680  name: NiBSplineCompColorInterpolator::LoadBinary  // src: FO4_PDB (NiBSplineCompColorInterpolator::LoadBinary, vttail_end sim 0.89)
+// the offsets and half ranges of the compact control points
 void NiBSplineCompColorInterpolator::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f78680);
     this->NiBSplineColorInterpolator::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int elemSize /* src: GUESS (low) */ = 4;
-    int readResult /* src: GUESS (low) */ = ((int (*)(void*, char*, unsigned int, int*, int))binStream->_readFn)(
-        binStream, (char*)&this->compactOffset, 8, &elemSize, 1);
-    *(int*)&binStream->_absoluteCurrentPos += readResult;
-    return;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, &this->compactOffset, 2);
 }
 
 // sub_140f786f0  name: NiBSplineCompColorInterpolator::RegisterStreamables  // src: FO4_PDB (NiBSplineCompColorInterpolator::RegisterStreamables, Diaphora partial match (Local affinity, ratio 0.835), agrees with candidate rank 1)
@@ -81,17 +78,10 @@ bool NiBSplineCompColorInterpolator::IsChannelValid(NiStream* extra /* src: GUES
 }
 
 // sub_140f78710  name: NiBSplineCompColorInterpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplineCompColorInterpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140f78710: calls sub_140f77ff0, then vtbl[+0x18] on a2->[+0x2a0] with (a1+0x48, 8, &4, 1); adds result to its +8 field.
 void NiBSplineCompColorInterpolator::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f78710);
-    this->LoadBinary_140f77ff0(stream);
-    // oStr is the output binary stream; its vtable slot 3 performs the write
-    NiBinaryStream* oStream = stream->oStr;  // src: GUESS (medium)
-    int size = 4;  // src: GUESS (low)
-    int delta = ((int (*)(void*, void*, unsigned, int*, int))oStream->_writeFn)(  // src: GUESS (low)
-        oStream, &this->compactOffset, 8, &size, 1);
-    *(int*)&oStream->_absoluteCurrentPos += delta;
-    return;  // src: GUESS (low)
+    this->SaveBinary_140f77ff0(stream);
+    NiStreamSaveBinary(*stream, &this->compactOffset, 2);
 }
 
 // sub_140f78770  name: NiBSplineCompColorInterpolator::IsEqual  // src: FO4_PDB (NiBSplineCompColorInterpolator::IsEqual, Diaphora partial match (Local affinity, ratio 0.891), agrees with candidate rank 1)

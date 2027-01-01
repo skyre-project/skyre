@@ -129,7 +129,7 @@ NiObject* NiFloatInterpolator::CreateClone(void* cloning) {
 }
 
 // sub_140f61340  name: NiFloatInterpolator::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-__int64 NiFloatInterpolator::LoadBinary_140f61340(NiStream* stream) {
+void NiFloatInterpolator::LoadBinary_140f61340(NiStream* stream) {
     SKD_FN(140f61340);
     NiKeyBasedInterpolator_LoadBinary();
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) stream's read-buffer object behind iStr
@@ -146,10 +146,9 @@ __int64 NiFloatInterpolator::LoadBinary_140f61340(NiStream* stream) {
         if (oldFloatData) {
             newFloatData = (unsigned)_InterlockedExchangeAdd((volatile long*)oldFloatData + 2, -1);
             if ((int)newFloatData == 1)
-                return ((__int64 (*)(volatile long*))(*(const NiFloatData_vtbl**)(oldFloatData))->DeleteThis)((volatile long*)oldFloatData);
+                ((__int64 (*)(volatile long*))(*(const NiFloatData_vtbl**)(oldFloatData))->DeleteThis)((volatile long*)oldFloatData);
         }
     }
-    return newFloatData;  // src: GUESS (low)
 }
 
 // sub_140f613f0  name: NiFloatInterpolator::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -167,13 +166,10 @@ bool NiFloatInterpolator::RegisterStreamables(NiStream* stream) {
 }
 
 // sub_140f61440  name: NiFloatInterpolator::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140f61440: call helper, accumulate vfunc+0x18 result into obj+8, tail-dispatch vfunc+0x60.
 void NiFloatInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f61440);
     NiKeyBasedInterpolator_SaveBinary();
-    // stream->oStr (offset 0x2A0) is the output binary stream whose vfunc+0x18 does the write
     NiStreamSaveBinary(*kStream, this->floatValue);
-    // tail call: stream vtbl slot 0x0C (SaveLinkID position) with the float data pointer
     return (void)(kStream->SaveLinkID((NiObject*)(*(__int64*)&this->floatData)));
 }
 

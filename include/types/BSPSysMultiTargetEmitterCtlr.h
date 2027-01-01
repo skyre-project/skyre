@@ -133,7 +133,7 @@ struct BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Clone(void* cloning /* src: GUESS (low) */); // sub_140ff4e50
-    SKD_METHOD long long LoadBinary_140ff4f80(NiStream* stream /* src: GUESS (medium) */); // sub_140ff4f80
+    SKD_METHOD void LoadBinary_140ff4f80(NiStream* stream /* src: GUESS (medium) */); // sub_140ff4f80
     SKD_METHOD bool RegisterStreamables_140ff5020(NiStream* kStream /* name src: FO4_PDB */); // sub_140ff5020
     SKD_METHOD void SaveBinary_140ff5040(NiStream* kStream /* name src: FO4_PDB */); // sub_140ff5040
     SKD_METHOD bool IsEqual(BSPSysMultiTargetEmitterCtlr* pkObject /* name src: FO4_PDB */);           // sub_140ff50c0

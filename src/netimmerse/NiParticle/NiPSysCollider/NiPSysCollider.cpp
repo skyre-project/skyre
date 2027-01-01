@@ -103,7 +103,6 @@ void NiPSysCollider::CopyMembers(char* dst /* src: GUESS (medium) */, char* kClo
 
 // sub_140fc1b70  name: NiPSysCollider::LoadBinary  // src: FO4_PDB (NiPSysCollider::LoadBinary, vttail_end sim 0.73)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140fc1b70: stream-read helper; reads an int and two bools via stream vtable, accumulates counters, then calls sub_140ee50f0 three times.
 void NiPSysCollider::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fc1b70);
     NiObject_LoadBinary();
@@ -120,7 +119,7 @@ void NiPSysCollider::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 }
 
 // sub_140fc1c50  name: NiPSysCollider::LinkObject  // src: FO4_PDB (NiPSysCollider::LinkObject, vttail_end sim 0.94)
-__int64 NiPSysCollider::LinkObject_140fc1c50(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysCollider::LinkObject_140fc1c50(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fc1c50);
     NiObject_LinkObject();
     this->spawnModifier = (NiPSysSpawnModifier*)(NiStream_GetObjectFromLinkID(stream));
@@ -134,10 +133,9 @@ __int64 NiPSysCollider::LinkObject_140fc1c50(NiStream* stream /* src: GUESS (med
         if (oldCollider) {
             newObj = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldCollider->_refCount, 0xFFFFFFFF);
             if ((int)newObj == 1)
-                return ((__int64 (*)(volatile long*))(*(NiPSysPlanarCollider_vtbl**)(oldCollider))->DeleteThis)((volatile long*)oldCollider);
+                ((__int64 (*)(volatile long*))(*(NiPSysPlanarCollider_vtbl**)(oldCollider))->DeleteThis)((volatile long*)oldCollider);
         }
     }
-    return newObj;  // src: GUESS (low)
 }
 
 // sub_140fc1cd0  name: NiPSysCollider::RegisterStreamables  // src: FO4_PDB (NiPSysCollider::RegisterStreamables, vttail_end sim 0.96)

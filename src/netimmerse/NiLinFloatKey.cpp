@@ -13,7 +13,7 @@
 #include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int NiFloatKey_LoadBinary(void* self, NiStream* stream);  // 140f6eb80
+extern "C" void NiFloatKey_LoadBinary(void* self, NiStream* stream);  // 140f6eb80
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiLinFloatKey_ctor(void* p);  // 1402a8af0
 extern "C" void EmptyFunction_a8bb0(void* p);  // 1402a8bb0
@@ -72,9 +72,8 @@ unsigned long long* NiLinFloatKey::CreateFromStream(BSStream* self /* src: GUESS
 
 // sub_140f90960  name: NiLinFloatKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiLinFloatKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // static
-long long NiLinFloatKey::SaveToStream(NiStream* context /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+void NiLinFloatKey::SaveToStream(NiStream* context /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f90960);
-    s64 retval;  // src: GUESS (low) (uninitialised return value, kept as-is)
     if (count) {
         // each entry is one 8-byte pointer-sized slot, so advance by 8 per call
         s64 remaining = count;  // src: GUESS (high) (counts down to zero)
@@ -84,7 +83,6 @@ long long NiLinFloatKey::SaveToStream(NiStream* context /* src: GUESS (low) */, 
             --remaining;
         } while (remaining);
     }
-    return retval;  // src: GUESS (low)
 }
 
 // sub_140f909e0  name: NiLinFloatKey::CreateArray  // src: FO4_PDB (?CreateArray@NiLinFloatKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 5.4 above the next one)

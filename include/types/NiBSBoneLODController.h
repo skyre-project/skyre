@@ -115,7 +115,7 @@ struct NiBSBoneLODController : public NiTimeController {
     clib::NiTArray<void> lodBoneArrays;       // 50  NiTArray<void>  // src: GUESS (confidence: medium) (LoadBinary fills one inner array of bones per entry; SetBoneLOD walks them)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 LinkObject_140feb730(NiStream* stream /* src: GUESS (medium) */); // sub_140feb730
+    SKD_METHOD void LinkObject_140feb730(NiStream* stream /* src: GUESS (medium) */); // sub_140feb730
     SKD_METHOD char BuildBoneMap(void* node__p /* src: GUESS (low) */, void** table /* src: GUESS (low) */, unsigned int* maxValue /* src: GUESS (medium) */);  // sub_140fec690
     SKD_METHOD unsigned int PostLinkObject();           // sub_140fecbd0
     __declspec(noinline) NiBSBoneLODController* Construct();           // sub_140fecc60

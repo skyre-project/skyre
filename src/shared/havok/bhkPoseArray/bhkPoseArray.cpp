@@ -295,10 +295,8 @@ unsigned int bhkPoseArray::RegisterStreamables_1410c2a70(NiStream* stream /* src
 }
 
 // sub_1410c2af0  name: bhkPoseArray::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_1410c2af0: enqueue two counted arrays of records via a2+0x2A0 dispatcher and per-item callees
-long long bhkPoseArray::SaveBinary_1410c2af0(NiStream* stream /* src: GUESS (high) */) {
+void bhkPoseArray::SaveBinary_1410c2af0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410c2af0);
-    long long result;  // src: GUESS (medium)  last write call's return value
     unsigned int i;  // src: GUESS (high)  bone loop index
     unsigned int j;  // src: GUESS (high)  pose loop index
     unsigned int k;  // src: GUESS (high)  record loop index
@@ -317,9 +315,8 @@ long long bhkPoseArray::SaveBinary_1410c2af0(NiStream* stream /* src: GUESS (hig
         recordCount = poseEntry->recordCount;
         NiStreamSaveBinary(*stream, recordCount);
         for (k = 0; k < (unsigned int)poseEntry->recordCount; k++)
-            result = sub_141094d30(stream, (char*)poseEntry->transforms + 0x30 * k);
+            sub_141094d30(stream, (char*)poseEntry->transforms + 0x30 * k);
     }
-    return result;
 }
 
 // sub_1410c2ef0  name: bhkPoseArray::bhkPoseArray  // src: GUESS (confidence: high) (base ctor call, vtable store, field zeroing)

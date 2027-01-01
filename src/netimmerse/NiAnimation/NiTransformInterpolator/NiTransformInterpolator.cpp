@@ -214,7 +214,7 @@ NiTransformInterpolator* NiTransformInterpolator::CreateClone(char* extra /* src
 }
 
 // sub_140f63410  name: NiTransformInterpolator::LoadBinary  // src: FO4_PDB (NiTransformInterpolator::LoadBinary, vttail_end sim 0.94)
-long long NiTransformInterpolator::LoadBinary(BSStream* source /* src: GUESS (low) */) {
+void NiTransformInterpolator::LoadBinary(BSStream* source /* src: GUESS (low) */) {
     SKD_FN(140f63410);
     long long retVal;  // src: GUESS (medium) (new handle, later reused for decref result)
     volatile NiTransformData* oldHandle;  // src: GUESS (high) (previous this->unk38 value)
@@ -234,7 +234,6 @@ long long NiTransformInterpolator::LoadBinary(BSStream* source /* src: GUESS (lo
         }
     }
     this->pose = !this->data && (this->transformValueScale != kFloat_NegMax || this->transformValueRotateX != kFloat_NegMax || this->transformValueTranslate.x != kFloat_NegMax);
-    return retVal;  // src: GUESS (low)
 }
 
 // sub_140f634d0  name: NiTransformInterpolator::RegisterStreamables  // src: FO4_PDB (NiTransformInterpolator::RegisterStreamables, vttail_end sim 0.96)
@@ -257,7 +256,6 @@ void NiTransformInterpolator::SaveBinary(NiStream* stream /* src: GUESS (medium)
     SKD_FN(140f63520);
     NiKeyBasedInterpolator_SaveBinary();
     NiQuatTransform_SaveBinary(&this->transformValueTranslate.x, stream);
-    // The vtable slot is typed for void; the cast keeps the original __int64 return shape.
     stream->SaveLinkID((NiObject*)(*(__int64*)&this->data));
 }
 

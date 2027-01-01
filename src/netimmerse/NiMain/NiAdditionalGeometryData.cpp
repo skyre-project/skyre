@@ -60,7 +60,7 @@ struct Struct_140f1bc80_entry {
 static_assert(sizeof(Struct_140f1bc80_entry) == 0x8, "Struct_140f1bc80_entry layout");
 }
 extern "C" void NiObject_LoadBinary();  // 140edc790
-extern "C" long long NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary(char* a, char* b, void* c, unsigned char d, unsigned short e);  // 140f1cba0
+extern "C" void NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary(char* a, char* b, void* c, unsigned char d, unsigned short e);  // 140f1cba0
 namespace {
 typedef long long (*RdFn)(void*, void*, unsigned, unsigned*, int);
 __forceinline long long rdl(void* s, void* buf, unsigned n, unsigned* sz) {

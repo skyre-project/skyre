@@ -41,28 +41,17 @@ extern "C" float DAT_141b5be80;
 extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* cinfo /* src: GUESS (medium) */, BSStream* stream /* src: GUESS (medium) */) {
     Struct_14108f3e0_rdi* rdi;
     BSStream* rsi = stream;
-    int r;
-    NiBinaryStream* obj;
 
     hkConstraintCinfo_LoadBinary(cinfo, (NiStream*)stream);
     // retail loads cinfo->+8 AFTER sub_141091110 (which creates/sets it); reading it first used a stale/null pointer
     rdi = (Struct_14108f3e0_rdi*)cinfo->unk08;
+    NiStreamRead(*rsi, &rdi->transformA, 0x40, nullptr, 0);
+    NiStreamRead(*rsi, &rdi->transformB, 0x40, nullptr, 0);
 
-    obj = rsi->iStr;
-    r = (((int (*)(void*, void*, int, void*, int))obj->_readFn))(obj, (char*)&rdi->transformA, 0x40, 0, 0);
-    *(int*)&obj->_absoluteCurrentPos += r;
-
-    obj = rsi->iStr;
-    r = (((int (*)(void*, void*, int, void*, int))obj->_readFn))(obj, (char*)&rdi->transformB, 0x40, 0, 0);
-    *(int*)&obj->_absoluteCurrentPos += r;
-
-    obj = rsi->iStr;
     NiStreamLoadBinary(*rsi, rdi->minAngle);
 
-    obj = rsi->iStr;
     NiStreamLoadBinary(*rsi, rdi->maxAngle);
 
-    obj = rsi->iStr;
     NiStreamLoadBinary(*rsi, rdi->unkE0);
 
     if (rsi->sourceIsLittleEndian != 1) {
@@ -74,7 +63,6 @@ extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* cinfo /* src: GUESS
         void* motor = hkConstraintCinfo_LoadMotor(cinfo, (NiStream*)stream);
         hkpLimitedHingeConstraintData_setMotor(rdi, motor);
         if (motor) {
-            obj = rsi->iStr;
             NiStreamLoadBinary(*rsi, (unsigned char*)(&rdi->isMotorEnabled), 1);
             hkReferencedObject_RemoveReference((RefObj*)motor);
         }

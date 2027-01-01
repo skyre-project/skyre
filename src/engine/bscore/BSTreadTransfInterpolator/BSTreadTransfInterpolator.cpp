@@ -119,15 +119,12 @@ struct LinkInfo {
 }
 
 // sub_140f8c820  name: BSTreadTransfInterpolator::LoadBinary  // src: FO4_PDB (BSTreadTransfInterpolator::LoadBinary, vttail_end sim 0.72)
-// sub_140f8c820: init per-entry 0x48-byte record table from a1->count and refresh shared-ptr at a1+0x30.
 // locals: src: GUESS (confidence: medium) (named from their use)
 // body: MUDCRAB (unmapped/support/BSTreadTransfInterpolator_f8c820.cpp)
 void BSTreadTransfInterpolator::LoadBinary_140f8c820(NiStream* stream) {
     SKD_FN(140f8c820);
     NiKeyBasedInterpolator_LoadBinary();
-    NiBinaryStream* obj = stream->iStr;
-    const int componentSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, const int*, int))obj->_readFn))(obj, &this->numLinks, componentSize, &componentSize, 1);
+    NiStreamLoadBinary(*stream, this->numLinks);
     this->links = new LinkInfo[this->numLinks];
     for (unsigned int i = 0; i < this->numLinks; ++i) {
         stream->LoadFixedString((long long*)&((LinkInfo*)this->links)[i].name);
@@ -162,12 +159,10 @@ unsigned int BSTreadTransfInterpolator::Accept(NiStream* visitor /* src: GUESS (
 }
 
 // sub_140f8ca60  name: BSTreadTransfInterpolator::SaveBinary  // src: FO4_PDB (BSTreadTransfInterpolator::SaveBinary, Diaphora partial match (Local affinity, ratio 0.780), agrees with candidate rank 1)
-// sub_140f8ca60: init-pass over a 0x48-stride record array (indirect call, per-record helpers, vtable tail-call)
 void BSTreadTransfInterpolator::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f8ca60);
     NiKeyBasedInterpolator_SaveBinary();
     NiStreamSaveBinary(*stream, this->numLinks);
-    // Per record: NiStream::SaveFixedString on the +0x40 field, then NiAnimation::SaveBinary on two sub-objects.
     for (unsigned i = 0; i < this->numLinks; i++) {
         stream->SaveFixedString((long long*)((char*)((Struct_140f8ca60_links*)this->links)->name + 0x48 * (size_t)i));
         NiQuatTransform_SaveBinary(((Struct_140f8ca60_links_el*)this->links)[(size_t)i].transform, stream);

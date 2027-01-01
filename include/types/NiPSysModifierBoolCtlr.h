@@ -130,7 +130,7 @@ struct NiPSysModifierBoolCtlr : public NiPSysModifierCtlr {
     // flat union member was: const NiPSysModifierBoolCtlr_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiBoolTimelineInterpolator* LinkObject_140fc1690(NiStream* stream /* src: GUESS (medium) */); // sub_140fc1690
+    SKD_METHOD void LinkObject_140fc1690(NiStream* stream /* src: GUESS (medium) */); // sub_140fc1690
     SKD_METHOD char Update(float* time /* src: GUESS (medium) */);           // sub_140fc1790
     SKD_METHOD __int64 CreatePoseInterpolator();           // sub_140fc1870
     SKD_METHOD NiPSysModifierBoolCtlr* Construct_140fc1a00(const char* str /* src: GUESS (medium) */); // sub_140fc1a00

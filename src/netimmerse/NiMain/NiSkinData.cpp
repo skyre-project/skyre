@@ -1,5 +1,6 @@
 // NiSkinData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSkinData.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "types/NiSkinPartition.h"
 #include "types/NiBinaryStream.h"
@@ -166,11 +167,6 @@ namespace {
 __forceinline void* Alloc(unsigned long long size) {
     return MemoryManager::Instance().Allocate(size, 0, 0);
 }
-__forceinline void ReadN(char* strm, void* dst, int n, unsigned long long* info) {
-    NiBinaryStream* s = (NiBinaryStream*)((NiStream*)strm)->iStr;
-    *(int*)info = n;
-    s->_absoluteCurrentPos += (*(StreamReadFn*)&s->_readFn)(s, dst, n, info, 1);
-}
 }
 extern "C" unsigned char NiObject_RegisterStreamables(NiObject*, NiStream*);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
@@ -263,18 +259,15 @@ struct TagScope_140f0eab0 {
 // sub_140f0d710  name: NiSkinData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 void NiSkinData::LoadBinary(NiStream* strm /* src: GUESS (high) */) {
     SKD_FN(140f0d710);
-    unsigned long long info;  // src: GUESS (low) stream read byte-count out-param
-    char hasVertexWeights;  // src: GUESS (high) header comment name
+    unsigned char hasVertexWeights;  // src: GUESS (high) header comment name
     char errMsg[0x238];  // src: GUESS (medium) old-skin report buffer
 
     NiObject_LoadBinary(this, strm);
     NiTransform_LoadBinary_f5d50(&this->rootParentToSkin, strm);
-    ReadN((char*)strm, &this->bones, 4, &info);
+    NiStreamLoadBinary(*strm, this->bones);
 
     u64 numBones = this->bones;  // src: GUESS (high) count read from +0x58
-    info = numBones;
     char* boneArray = (char*)Alloc(numBones * 0x58);  // src: GUESS (high) BoneData[numBones]
-    info = (unsigned long long)boneArray;
     if (boneArray) {
         for (Struct_140f0d710_bone* bone = (Struct_140f0d710_bone*)boneArray; numBones; --numBones, ++bone) {
             *(unsigned long long*)&bone->translateX = 0;
@@ -296,7 +289,7 @@ void NiSkinData::LoadBinary(NiStream* strm /* src: GUESS (high) */) {
     }
     this->boneData = (BoneData*)boneArray;
 
-    ReadN((char*)strm, &hasVertexWeights, 1, &info);
+    NiStreamLoadBinary(*strm, hasVertexWeights);
 
     if (strm->nifMaxUserDefinedVersion < 0xb && strm->lastError == 0 && this->bones &&
         NiStricmp(strm->inputFilePath, "Meshes\\Creatures\\Rat\\mange.NIF")) {
@@ -313,12 +306,10 @@ void NiSkinData::LoadBinary(NiStream* strm /* src: GUESS (high) */) {
         Struct_140f0d710_bone* bone = (Struct_140f0d710_bone*)((Struct_140f0d710_boneData_el*)this->boneData)[(unsigned long long)boneIdx].skinToBone;  // src: GUESS (low)
         NiTransform_LoadBinary_f5d50(bone, strm);  // src: GUESS (low)
         NiBound_LoadBinary(&bone->boundX, strm);  // src: GUESS (low)
-        ReadN((char*)strm, &bone->numVerts, 2, &info);
+        NiStreamLoadBinary(*strm, bone->numVerts);
         if (hasVertexWeights) {
             unsigned long long numVerts = bone->numVerts;  // src: GUESS (high) numVertices at E+0x50
-            info = numVerts;
             char* weights = (char*)Alloc(numVerts * 8);  // src: GUESS (high) VertexWeight[numVertices]
-            info = (unsigned long long)weights;
             if (weights) {
                 for (Struct_140f0d710_vw* vw = (Struct_140f0d710_vw*)weights; numVerts; --numVerts, ++vw) {
                     *(unsigned short*)vw = 0;
@@ -328,8 +319,8 @@ void NiSkinData::LoadBinary(NiStream* strm /* src: GUESS (high) */) {
             *(char**)&bone->weights = weights;
             for (unsigned wIdx = 0; wIdx < bone->numVerts; ++wIdx) {
                 Struct_140f0d710_vw* vw = &((Struct_140f0d710_vw*)bone->weights)[(unsigned long long)wIdx];  // src: GUESS (low)
-                ReadN((char*)strm, vw, 2, &info);
-                ReadN((char*)strm, &vw->weight, 4, &info);
+                NiStreamLoadBinary(*strm, *(unsigned short*)vw);
+                NiStreamLoadBinary(*strm, vw->weight);
             }
         } else {
             bone->weights = 0;
@@ -345,8 +336,7 @@ bool NiSkinData::RegisterStreamables(NiStream* stream) {
 }
 
 // sub_140f0db80  name: NiSkinData::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140f0db80: serialize a1's header, then per-entry records (0x58 stride) through archive a2+0x2a0.
-long long NiSkinData::SaveBinary_140f0db80(NiStream* stream) {
+void NiSkinData::SaveBinary_140f0db80(NiStream* stream) {
     SKD_FN(140f0db80);
     NiSkinData* self = this;  // src: GUESS (high)
     long long result;  // src: GUESS (medium)
@@ -397,7 +387,6 @@ long long NiSkinData::SaveBinary_140f0db80(NiStream* stream) {
             ++boneIndex;
         } while (boneIndex < *boneCount);
     }
-    return result;
 }
 
 // sub_140f0dd70  name: NiSkinData::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

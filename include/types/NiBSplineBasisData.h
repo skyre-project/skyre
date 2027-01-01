@@ -99,7 +99,7 @@ struct NiBSplineBasisData : public NiObject {
     uint32_t basisDegree3Max;                 // 2C  std::uint32_t  // src: FO4_PDB (confidence: high) NiBSplineBasisData::m_kBasisDegree3.m_iMax (constructor sets it to 3 in both games)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void SaveBinary_140f76670(void* owner__p /* src: GUESS (low) */); // sub_140f76670
+    SKD_METHOD void LoadBinary_140f76670(void* owner__p /* src: GUESS (low) */); // sub_140f76670
     SKD_METHOD NiBSplineBasisData* Construct();           // sub_140f769a0
     SKD_METHOD NiBSplineBasisData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f76af0
     static SKD_METHOD void* CreateObject();             // sub_140f76790

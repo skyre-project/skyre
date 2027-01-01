@@ -131,8 +131,8 @@ struct NiPSysModifierFloatCtlr : public NiPSysModifierCtlr {
     // flat union member was: const NiPSysModifierFloatCtlr_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* LoadBinary_140fc0930(NiStream* stream /* src: GUESS (high) */); // sub_140fc0930
-    SKD_METHOD NiFloatInterpolator* LinkObject_140fc0970(NiStream* stream /* src: GUESS (medium) */); // sub_140fc0970
+    SKD_METHOD void LoadBinary_140fc0930(NiStream* stream /* src: GUESS (high) */); // sub_140fc0930
+    SKD_METHOD void LinkObject_140fc0970(NiStream* stream /* src: GUESS (medium) */); // sub_140fc0970
     SKD_METHOD char Update(float* time /* src: GUESS (medium) */);           // sub_140fc0a70
     __declspec(noinline) long long CreatePoseInterpolator();           // sub_140fc0b50
     SKD_METHOD void* SynchronizePoseInterpolator(void* object /* src: GUESS (low) */);           // sub_140fc0bd0

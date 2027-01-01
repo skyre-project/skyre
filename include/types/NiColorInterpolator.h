@@ -144,7 +144,7 @@ struct NiColorInterpolator : public NiKeyBasedInterpolator {
     uint32_t pad34;                           // 34  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 LoadBinary_140f62470(NiStream* stream); // sub_140f62470
+    SKD_METHOD void LoadBinary_140f62470(NiStream* stream); // sub_140f62470
     SKD_METHOD NiColorInterpolator* Construct_140f626e0(NiColorData* colorData /* src: GUESS (medium) */); // sub_140f626e0
     SKD_METHOD NiColorInterpolator* Construct_140f62740(void* colorValue__p); // sub_140f62740
     SKD_METHOD NiColorInterpolator* DeletingDtor(unsigned int flags);       // sub_140f62d10

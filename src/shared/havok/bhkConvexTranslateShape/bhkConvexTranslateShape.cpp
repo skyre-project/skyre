@@ -264,7 +264,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 
 // sub_1410ad640  name: bhkConvexTranslateShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // Reconstructs sub_1410ad640: fills a 16-byte record via vtable slot 0x178, optional BE dword swap, optional mulps scale.
-void* bhkConvexTranslateShape::LoadBinary(BSStream* src /* src: GUESS (low) */) {
+void bhkConvexTranslateShape::LoadBinary(BSStream* src /* src: GUESS (low) */) {
     SKD_FN(1410ad640);
     BSStream* srcBytes = src;  // src: GUESS (low)
     Opaque_1410ad640_scratchA* scratchA;  // src: GUESS (low)  out-param slot for vtbl call
@@ -287,13 +287,11 @@ void* bhkConvexTranslateShape::LoadBinary(BSStream* src /* src: GUESS (low) */) 
         // Older format: rescale the second vector by a constant factor.
         __m128* scaled = (__m128*)((void* (*)(void*, void**, __m128*))(*(const bhkConvexTranslateShape_vtbl**)(this))->CreateCinfo)(this, (void**)&scratchB, recordCopy);  // src: GUESS (medium)
         scaled[1] = _mm_mul_ps(*(__m128*)kVec4_0p1, scaled[1]);
-        return scaled;  // src: GUESS (low)
+        return;
     }
-    return record;  // src: GUESS (low)
 }
 
 // sub_1410ad6e0  name: bhkConvexTranslateShape::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 112 of 116 other sourced functions in this slot have the name)
-// sub_1410ad6e0: vtable+0x178 slot ptr, store 64-bit field from sub_140ee5390(a2)->+0x10 (or 0), tail-call sub_141082d50
 void bhkConvexTranslateShape::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410ad6e0);
     Opaque_1410ad6e0_slot* slot;  // src: GUESS (medium) out-param filled by the slot-0x2F call
@@ -305,7 +303,7 @@ void bhkConvexTranslateShape::LoadBinary(NiStream* stream /* src: GUESS (medium)
     else
         value = 0;
     target->dataPtr = value;
-    ((void (*)(void*, void*))bhkShape_LinkObject)(this, stream);  // tail call
+    ((void (*)(void*, void*))bhkShape_LinkObject)(this, stream);
 }
 
 // sub_1410ad740  name: bhkConvexTranslateShape::RegisterStreamables  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1a of NiObject; 107 of 109 other sourced functions in this slot have the name)
@@ -327,8 +325,7 @@ long long bhkConvexTranslateShape::ReleaseReferencedShape(NiStream* arg /* src: 
 }
 
 // sub_1410ad790  name: bhkConvexTranslateShape::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_1410ad790: virtual-dispatch read into a 0x20-byte record, then sub_141083c90 with endian swap of fields when a2[0x20c] != 1.
-long long bhkConvexTranslateShape::SaveBinary_1410ad790(NiStream* stream /* src: GUESS (low) */) {
+void bhkConvexTranslateShape::SaveBinary_1410ad790(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410ad790);
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
     NiObject* dataPtr = 0;  // src: GUESS (low)
@@ -348,15 +345,13 @@ long long bhkConvexTranslateShape::SaveBinary_1410ad790(NiStream* stream /* src:
         record[6] = _byteswap_ulong(record[6]);
         record[7] = _byteswap_ulong(record[7]);
     }
-    long long result = this->SaveBinary_141083c90(stream);  // src: GUESS (medium)
+    this->SaveBinary_141083c90(stream);
     if (stream->saveLittleEndian != 1) {
         recordAlias[4] = _byteswap_ulong(recordAlias[4]);
         recordAlias[5] = _byteswap_ulong(recordAlias[5]);
         recordAlias[6] = _byteswap_ulong(recordAlias[6]);
-        result = _byteswap_ulong(recordAlias[7]);
-        recordAlias[7] = result;
+        recordAlias[7] = _byteswap_ulong(recordAlias[7]);
     }
-    return result;
 }
 
 // sub_1410ad8f0  name: bhkConvexTranslateShape::~bhkConvexTranslateShape  // src: GUESS (confidence: medium) (vptr store, base dtor call, global dec)

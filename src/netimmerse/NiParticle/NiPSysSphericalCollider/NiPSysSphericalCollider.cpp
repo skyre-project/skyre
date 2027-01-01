@@ -168,30 +168,25 @@ char* NiPSysSphericalCollider::CreateClone(char* ctx /* src: GUESS (low) */) {
 }
 
 // sub_140fba260  name: NiPSysSphericalCollider::LoadBinary  // src: FO4_PDB (NiPSysSphericalCollider::LoadBinary, vttail_end sim 0.91)
-// sub_140fba260: calls two helpers, then if obj->+0x100 >= 0xA000113 forwards a 4-byte record through obj->+0x298 and accumulates the result into that object's +8.
-void NiPSysSphericalCollider::SaveBinary_140fba260(NiStream* kStream /* name src: FO4_PDB */) {
+void NiPSysSphericalCollider::LoadBinary_140fba260(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fba260);
     this->NiPSysCollider::LoadBinary(kStream);
     NiStream_ReadLinkID((char*)kStream);
     if (kStream->nifMaxVersion >= 0xA000113u) {
-        // iStr is a NiBinaryStream*; its vtable slot 0x10 does the write
         NiStreamLoadBinary(*kStream, this->radius);
         return;  // src: GUESS (low)
     }
 }
 
 // sub_140fba2d0  name: NiPSysSphericalCollider::LinkObject  // src: FO4_PDB (NiPSysSphericalCollider::LinkObject, vttail_end sim 1.00)
-// sub_140fba2d0: calls sub_140fc1c50((NiPSysCollider*)this), then stores sub_140ee5390(s) into this->+0x40 and returns it.
-void* NiPSysSphericalCollider::LinkObject_140fba2d0(NiStream* kStream /* name src: FO4_PDB */) {
+void NiPSysSphericalCollider::LinkObject_140fba2d0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fba2d0);
     this->LinkObject_140fc1c50(kStream);
     Opaque_140fba2d0_value* value = (Opaque_140fba2d0_value*)(NiStream_GetObjectFromLinkID(kStream));  // src: GUESS (low) (returned value kept in +0x40)
     this->colliderObj = value;
-    return value;  // src: GUESS (low)
 }
 
 // sub_140fba320  name: NiPSysSphericalCollider::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysSphericalCollider@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 1)
-// sub_140fba320: calls sub_140fc1d20, vcall a2+0x60, then vcall (a2->[0x2a0])+0x18 and accumulates result into +8
 void NiPSysSphericalCollider::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fba320);
     this->NiPSysCollider::SaveBinary(kStream);

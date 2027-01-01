@@ -99,20 +99,18 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::CreateClone(void* kClo
 }
 
 // sub_140f7c5f0  name: NiFloatsExtraDataController::LoadBinary  // src: FO4_PDB (NiFloatsExtraDataController::LoadBinary, vttail_end sim 0.89)
-// sub_140f7c5f0: call helper, indirect call via obj+0x10 on a2->[0x298], accumulate result into obj+8
 void NiFloatsExtraDataController::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f7c5f0);
     this->NiExtraDataController::LoadBinary(kStream);
-    // inStream is the NiStream's binary input (iStr); its vtable slot 2 performs the read
     NiStreamLoadBinary(*kStream, this->floatsExtraDataIndex);
     return;  // src: GUESS (low)
 }
 
 // sub_140f7c670  name: NiFloatsExtraDataController::SaveBinary  // src: FO4_PDB (order: between 140f7c5f0 and 140f7c880; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 62, here 79)
 // Dispatches a 4-byte-record call via *(a2+0x2A0)+0x18 and accumulates the result into its +8 counter.
-void NiFloatsExtraDataController::LoadBinary_140f7c670(NiStream* ctx /* src: GUESS (low) */) {
+void NiFloatsExtraDataController::SaveBinary_140f7c670(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(140f7c670);
-    this->LoadBinary_140f96e90(ctx);
+    this->SaveBinary_140f96e90(ctx);
     typedef int (*Fn)(void*, void*, int, int*, int);
     NiStreamSaveBinary(*ctx, this->floatsExtraDataIndex);  // +8 accumulates the returned count
 }

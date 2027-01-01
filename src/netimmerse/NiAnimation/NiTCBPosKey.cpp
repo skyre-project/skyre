@@ -142,7 +142,6 @@ void* NiTCBPosKey::CreateFromStream(NiStream* self /* src: GUESS (low) */, unsig
 }
 
 // sub_140f94ba0  name: NiTCBPosKey::LoadBinary  // src: LE_MAP (?LoadBinary@NiTCBPosKey@@IAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140f94ba0: serialize three 4-byte fields (a1+0x10/+0x14/+0x18) via a2->stream vfunc+0x10, accumulating byte counts at stream+8.
 void NiTCBPosKey::LoadBinary(BSStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(140f94ba0);
     void* record /* src: GUESS (medium) */ = (void*)this;
@@ -150,7 +149,6 @@ void NiTCBPosKey::LoadBinary(BSStream* ctx /* src: GUESS (medium) */) {
     char* self = (char*)record;  // src: GUESS (medium)
     BSStream* obj = ctx;  // src: GUESS (medium)
 
-    // each write goes through the stream's vfunc at +0x10 and adds its byte count to stream+8
     NiStreamLoadBinary(*obj, (unsigned int*)(self + 0x10), 1);
 
     NiStreamLoadBinary(*obj, (unsigned int*)(self + 0x14), 1);
@@ -168,7 +166,6 @@ void NiTCBPosKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void* r
         unsigned int remaining = count;  // src: GUESS (high)
         do {
             NiPosKey_SaveBinary(self, cursor - 0x14);
-            // stream is at self+0x2A0; its +0x18 slot is a read call and +0x8 is a running byte count
             Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (low)
             int size = 4;  // src: GUESS (medium)
             int bytesRead = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor - 4, 4, &size, 1);  // src: GUESS (low)
@@ -189,12 +186,11 @@ void NiTCBPosKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void* r
 // sub_140f94d60  name: NiTCBPosKey::SaveBinary  // src: FO4_PDB (?SaveBinary@NiTCBPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 5.8)
 // Stream-read three 32-bit values via a1+0x2a0 vtable (+0x18), accumulating counts into obj+8.
 // static
-int NiTCBPosKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
+void NiTCBPosKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
     SKD_FN(140f94d60);
     ((void (*)(char* a1, char* a2))NiPosKey_SaveBinary)((char*)self, data);
     Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
     int readSize = 4;  // src: GUESS (medium)
-    // Vtable +0x18 is the stream read call; readSize is passed in and reset to 4 before each reuse.
     int count0 = (*(int (**)(void*, void*, int, int*, int))(stream->unk00 == nullptr ? 0 : (char*)&stream->writeFunction))(stream, data + 0x10, 4, &readSize, 1);  // src: GUESS (medium)
     readSize = 4;
     stream->position += count0;
@@ -205,7 +201,6 @@ int NiTCBPosKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data
     Struct_140f6ebf0* stream3 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
     int count2 = (((int (*)(void*, void*, int, int*, int))stream3->writeFunction))(stream3, data + 0x18, 4, &readSize, 1);  // src: GUESS (medium)
     stream3->position += count2;
-    return count2;  // src: GUESS (low)
 }
 
 // sub_140f94e20  name: NiTCBPosKey::Copy  // src: FO4_PDB (NiTCBPosKey::Copy, exact hash of the masked bytes, unique on both sides)

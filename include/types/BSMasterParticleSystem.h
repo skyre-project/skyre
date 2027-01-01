@@ -141,7 +141,7 @@ struct BSMasterParticleSystem : public NiNode {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int GetChildParticleCount();    // sub_140ff0b10
-    SKD_METHOD char LinkObject_140ffb260(NiStream* kStream /* name src: FO4_PDB */); // sub_140ffb260
+    SKD_METHOD void LinkObject_140ffb260(NiStream* kStream /* name src: FO4_PDB */); // sub_140ffb260
     SKD_METHOD BSMasterParticleSystem* Construct();           // sub_140ffb520
     SKD_METHOD void Destruct();                         // sub_140ffb5d0
     SKD_METHOD BSMasterParticleSystem* DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */);       // sub_140ffc390

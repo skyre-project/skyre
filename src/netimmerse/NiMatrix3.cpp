@@ -562,7 +562,7 @@ void NiMatrix3::LoadBinary(NiStream& owner /* src: GUESS (high) */) {
 // sub_140edfb70 -- write a 3x3 float matrix to the owner's output stream (+0x2a0). Every element whose
 // magnitude is at most 1e-8 (but non-zero) is snapped to 0.0 first, then the 9 values are written one by one
 // (stream->vt[+0x18]).
-unsigned NiMatrix3::SaveBinary(NiStream* owner /* src: GUESS (medium) */) {
+void NiMatrix3::SaveBinary(NiStream* owner /* src: GUESS (medium) */) {
     SKD_FN(140edfb70);
     float* matrix /* src: GUESS (medium) */ = (float*)this;
     float* cursor = matrix + 2;  // src: GUESS (medium) walks the matrix in rows of 3, starting at element 2
@@ -584,7 +584,6 @@ unsigned NiMatrix3::SaveBinary(NiStream* owner /* src: GUESS (medium) */) {
             matrix += 1;
         }
     }
-    return written;  // src: GUESS (low)
 }
 
 // sub_140edfda0  name: NiMatrix3::QLAlgorithm  // src: FO4_PDB (?QLAlgorithm@NiMatrix3@@IEAA_NQEAM0@Z, matched within its source file (tools: small pool), confidence: medium: score 14.4, gap 9.3)

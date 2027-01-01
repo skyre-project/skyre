@@ -9,15 +9,13 @@
 #include <intrin.h>
 struct NiStream;
 extern "C" void ReadNiPoint3(void* dst, NiStream* ctx);
-extern "C" int NiQuaternion_LoadBinary(void* p, NiStream* q);
+extern "C" void NiQuaternion_LoadBinary(void* p, NiStream* q);
 extern "C" void NiPoint3_SaveBinary(void* dst, NiStream* ctx);
-extern "C" int NiQuaternion_SaveBinary(void* dst, NiStream* ctx);
+extern "C" void NiQuaternion_SaveBinary(void* dst, NiStream* ctx);
 struct NiQuaternion;
 extern "C" NiQuaternion* NiQuaternion_UnitInverse(void*, void*);
 
 // sub_140f60100  name: NiQuatTransform::LoadBinary  // src: FO4_PDB (NiQuatTransform::LoadBinary, grow rv6 G1)
-// sub_140f60100: calls sub_140edbfb0 and sub_140ef9490, then dispatches through the fn ptr at (a2->0x298)+0x10 and accumulates the result into +8.
-// Known callee names: sub_140edbfb0 = ReadNiPoint3, sub_140ef9490 = NiQuaternion::LoadBinary.
 void NiQuatTransform::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f60100);
     char* base /* src: GUESS (low) */ = (char*)this;

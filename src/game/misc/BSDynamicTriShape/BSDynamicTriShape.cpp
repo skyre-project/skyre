@@ -51,7 +51,7 @@ struct DynTriShape {
 struct BSTriShape;
 struct NiStream;
 struct Opaque_140efd2d0_buffer;
-extern "C" unsigned long long BSTriShape_LoadBinary(BSTriShape* a, NiStream* b);  // 140ef1c30
+extern "C" void BSTriShape_LoadBinary(BSTriShape* a, NiStream* b);  // 140ef1c30
 extern "C" void BSTriShape_SaveBinary(BSTriShape* base /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 140ef1e50
 struct Opaque_140efd540_a2;
 extern "C" void dtor_140ef22f0(void* a1);
@@ -174,7 +174,6 @@ BSDynamicTriShape* BSDynamicTriShape::CreateClone(NiCloningProcess* cloningProce
 }
 
 // sub_140efd2d0  name: BSDynamicTriShape::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140efd2d0: refresh id-keyed resource at a1+0x160 from stream at a2+0x298, accumulate counts
 void BSDynamicTriShape::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140efd2d0);
     BSTriShape_LoadBinary((BSTriShape*)this, kStream);

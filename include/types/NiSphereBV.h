@@ -54,7 +54,7 @@ struct NiSphereBV : public NiBoundingVolume {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Update(NiStream* kStream /* name src: FO4_PDB */); // sub_140f3be40
-    SKD_METHOD int LoadBinary(NiStream* kStream /* name src: FO4_PDB */); // sub_140f3be80
+    SKD_METHOD void SaveBinary_140f3be80(NiStream* kStream /* name src: FO4_PDB */); // sub_140f3be80
     SKD_METHOD NiSphereBV* Clone_140f3c1c0();           // sub_140f3c1c0
     SKD_METHOD bool operator==(NiBoundingVolume* kABV /* src: FO4_PDB */ /* name src: FO4_PDB */);    // sub_140f3c270
     SKD_METHOD bool operator!=(void* other /* src: GUESS (medium) */); // sub_140f3c2c0

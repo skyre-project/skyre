@@ -120,7 +120,7 @@ struct bhkMoppBvTreeShape : public bhkBvTreeShape {
     // flat union member was: const bhkMoppBvTreeShape_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LoadBinary(BSStream* input /* src: GUESS (low) */); // sub_1410b2610
+    SKD_METHOD void LoadBinary(BSStream* input /* src: GUESS (low) */); // sub_1410b2610
     SKD_METHOD void LinkObject(BSStream* param2 /* src: GUESS (low) */);             // sub_1410b2670
     SKD_METHOD void LoadWithEndianSwap(NiStream* ctx /* src: GUESS (low) */); // sub_1410b26f0
     __declspec(noinline) void* DeletingDtor_1410b29a0(long long flags /* src: GUESS (medium) */); // sub_1410b29a0

@@ -100,7 +100,7 @@ extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
 extern "C" void bhkShape_LinkObject();  // 141082d50
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
-extern "C" long long bhkShape_SaveBinary(bhkShape* self, NiStream* stream);  // 141082d70
+extern "C" void bhkShape_SaveBinary(bhkShape* self, NiStream* stream);  // 141082d70
 extern "C" void bhkSerializable_Kill(void** self);  // 141082b90
 extern "C" void** bhkShape_dtor_82e30(bhkShape* self);  // 141082e30
 extern "C" char DAT_141865eb0[];
@@ -139,13 +139,11 @@ void* bhkBvTreeShape::GetChildShape() {
 }
 
 // sub_141089f30  name: bhkBvTreeShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_141089f30: calls two helpers, then vfunc+0x178 into a stack out-buffer and zeroes result+8.
 void bhkBvTreeShape::LoadBinary(NiStream* arg /* src: GUESS (low) */) {
     SKD_FN(141089f30);
     bool owned;  // out flag of CreateCinfo
     NiStream_ReadLinkID((char*)arg);
     this->bhkShape::LoadBinary(arg);  // bhkShape::LoadBinary
-    // vfunc slot 0x2F (+0x178) fills the flag and returns the object to post-process
     Struct_141089f30_result* result = (Struct_141089f30_result*)this->CreateCinfo(&owned);  // src: GUESS (medium) vfunc return value
     // clear the field at +8 of the returned object
     result->unk08 = 0;
@@ -153,7 +151,6 @@ void bhkBvTreeShape::LoadBinary(NiStream* arg /* src: GUESS (low) */) {
 }
 
 // sub_141089f80  name: bhkBvTreeShape::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 112 of 116 other sourced functions in this slot have the name)
-// sub_141089f80: vcall slot 0x178 on a1, conditionally copy [lookup(a2)+0x10] into [v4+8], then tail-call sub_141082d50(a1,a2).
 void bhkBvTreeShape::LinkObject(BSStream* handle /* src: GUESS (low) */) {
     SKD_FN(141089f80);
     char outByte;  // src: GUESS (low)  out-param buffer passed to slot 0x2F
@@ -185,7 +182,6 @@ void bhkBvTreeShape::PropagateToChildShape(NiStream* context /* src: GUESS (low)
 }
 
 // sub_14108a040  name: bhkBvTreeShape::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_14108a040: fetch a1->+0x10 child's (vcall+0x20) sub-field, notify a2 via vtbl+0x60, then tail-call sub_141082d70((bhkShape*)a1, a2).
 void bhkBvTreeShape::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(14108a040);
     char* refObj = (char*)this->referencedObject;  // src: GUESS (medium)

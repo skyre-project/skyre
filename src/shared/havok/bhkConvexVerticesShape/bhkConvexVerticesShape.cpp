@@ -1,5 +1,6 @@
 // bhkConvexVerticesShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConvexVerticesShape.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/MemoryManager.h"
@@ -359,18 +360,6 @@ __int64 bhkConvexVerticesShape::InitFromGeometryCache(char* geomCache /* src: GU
     return ((__int64 (*)(char*, char*))(*(const bhkConvexVerticesShape_vtbl**)this)->PostInit)((char*)this, geomCache);
 }
 
-namespace {
-// reads numBytes into target and adds the number of bytes read to the stream position
-inline void ReadWords_1410ae7f0(NiBinaryStream* input, void* target, uint32_t numBytes) {
-    uint32_t elementSize = numBytes;
-    input->_absoluteCurrentPos += ((uint32_t (*)(NiBinaryStream*, void*, uint32_t, uint32_t*, uint32_t))input->_readFn)(input, target, numBytes, &elementSize, 1);
-}
-// reads a block from the stream's input into target
-inline void ReadBlock_1410ae7f0(NiStream* stream, void* target, uint32_t numBytes) {
-    ReadWords_1410ae7f0(stream->iStr, target, numBytes);  // src: GUESS (medium)
-}
-}
-
 // sub_1410ae7f0  name: bhkConvexVerticesShape::LoadCInfo  // src: GUESS (confidence: high) (by vtable slot: slot 0x2d of bhkSerializable; 2 of 2 other sourced functions in this slot have the name)
 // sub_1410ae7f0: reads counts via vfuncs on a2->+0x298, calls sub_1410af390 twice, returns delta of count vfunc.
 // body: MUDCRAB (bshavok/bhkConvexVerticesShape_10ae7f0.cpp)
@@ -380,8 +369,8 @@ int bhkConvexVerticesShape::Load(NiStream* stream /* src: GUESS (medium) */) {
     int posBefore = binStream->tell();  // src: GUESS (medium)
     char scratch;  // src: GUESS (low)
     char* buffer = (char*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
-    ReadBlock_1410ae7f0(stream, buffer, 4);
-    ReadBlock_1410ae7f0(stream, buffer + 4, 4);
+    NiStreamLoadBinary(*stream, (unsigned int*)buffer, 1);
+    NiStreamLoadBinary(*stream, (unsigned int*)(buffer + 4), 1);
     sub_1410af390(stream, buffer + 8);
     sub_1410af390(stream, buffer + 0x18);
     NiBinaryStream* tailStream = stream->iStr;  // src: GUESS (medium)
@@ -389,14 +378,12 @@ int bhkConvexVerticesShape::Load(NiStream* stream /* src: GUESS (medium) */) {
 }
 
 // sub_1410ae8c0  name: bhkConvexVerticesShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_1410ae8c0: conditional blend of object at a2 via vtable getters, then tail-scaled call when a2->+8 < 0x2f.
 void bhkConvexVerticesShape::LoadBinary(NiStream* ctx__p /* src: GUESS (low) */) {
     SKD_FN(1410ae8c0);
     BSStream* ctx = (BSStream*)ctx__p;
     char scratch;  // src: GUESS (medium) out-parameter for the Unk_2F getter
     bhkConvexShape_LoadBinary(this, ctx);  // base bhkConvexShape::LoadBinary runs first
     Struct_1410ae8c0_blend* blend = (Struct_1410ae8c0_blend*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
-    // byte at ctx+0x20D is the high byte of BSStream::unk20C; checked against 1 as a flag
     if (ctx->sourceIsLittleEndian != 1) {
         int scale = ((int (*)(void*))(*(const bhkConvexVerticesShape_vtbl**)this)->QCinfoSize)(this);  // src: GUESS (low)
         ByteSwapDWordArray((long long)blend, scale, (__m128i*)&blend->vertices);
@@ -404,7 +391,6 @@ void bhkConvexVerticesShape::LoadBinary(NiStream* ctx__p /* src: GUESS (low) */)
     }
     ReadVector4ArrayEndianAware(ctx, &blend->vertices);
     long long result = ReadVector4ArrayEndianAware(ctx, &blend->planeEquations);  // src: GUESS (low)
-    // ctx+8 is BSStream::header[0]; version-gated tail path below 0x2F
     if (*((unsigned int*)(&ctx->header)) < 0x2Fu) {
         Opaque_1410ae8c0_tail* tail = (Opaque_1410ae8c0_tail*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
         return (void)(bhkConvexVerticesShape_ScaleVertices(tail, kFloat_0p1));
@@ -413,7 +399,6 @@ void bhkConvexVerticesShape::LoadBinary(NiStream* ctx__p /* src: GUESS (low) */)
 }
 
 // sub_1410ae9a0  name: bhkConvexVerticesShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkConvexVerticesShape, by order between named slots)
-// sub_1410ae9a0: swaps two hkArray buffers out of vfunc +0x178 object, serializes via sub_141083c90/sub_1410944a0, and frees the temporaries.
 void bhkConvexVerticesShape::SaveBinary(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410ae9a0);
     unsigned char flag;  // src: GUESS (low) out flag from vfunc 0x2F

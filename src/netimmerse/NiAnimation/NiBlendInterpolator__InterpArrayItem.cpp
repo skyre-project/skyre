@@ -68,7 +68,7 @@ void NiBlendInterpolator__InterpArrayItem::LoadBinary(NiStream* stream /* src: G
 
 // sub_140f5d220  name: NiBlendInterpolator::InterpArrayItem::SaveBinary  // src: FO4_PDB (?SaveBinary@InterpArrayItem@NiBlendInterpolator@@QEAAXAEAVNiStream@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 5.1 above the next one)
 // Serializes four fields of a1 (4/4/1/4-byte writes) via the stream at a2+0x2a0; accumulates bytes-written into stream+8.
-int NiBlendInterpolator__InterpArrayItem::SaveBinary(void* ctx__p) {
+void NiBlendInterpolator__InterpArrayItem::SaveBinary(void* ctx__p) {
     SKD_FN(140f5d220);
     NiBlendInterpolator__InterpArrayItem* record /* src: GUESS (low) */ = this;
     Struct_140f5d220_ctx* ctx /* src: GUESS (low) */ = (Struct_140f5d220_ctx*)ctx__p;
@@ -89,7 +89,6 @@ int NiBlendInterpolator__InterpArrayItem::SaveBinary(void* ctx__p) {
     stream = (Struct_140f5d220_stream*)ctx->stream;
     bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->writeProc))(stream, &record->easeSpinner, 4, &itemSize, 1);
     stream->bytesWritten += bytesWritten;
-    return bytesWritten;  // src: GUESS (low)
 }
 
 // sub_140f5d340  name: NiBlendInterpolator::InterpArrayItem::IsEqual  // src: FO4_PDB (?IsEqual@InterpArrayItem@NiBlendInterpolator@@QEAA_NAEAU12@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 2.3 above the next one)

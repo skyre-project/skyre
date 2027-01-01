@@ -60,7 +60,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned int NiPSysEmitter_CopyMembers(void*, void*, void*);  // 140f9fdc0
 
 // sub_140fc0310  name: NiPSysVolumeEmitter::LoadBinary  // src: FO4_PDB (NiPSysVolumeEmitter::LoadBinary, vttail_end sim 1.00)
-// sub_140fc0310: calls sub_140f9fe30((NiPSysEmitter*)a1, a2) then tail-calls sub_140ee50f0(a2)
 void NiPSysVolumeEmitter::LoadBinary(NiStream* other /* src: GUESS (low) */) {
     SKD_FN(140fc0310);
     this->NiPSysEmitter::LoadBinary(other);
@@ -68,16 +67,14 @@ void NiPSysVolumeEmitter::LoadBinary(NiStream* other /* src: GUESS (low) */) {
 }
 
 // sub_140fc0340  name: NiPSysVolumeEmitter::LinkObject  // src: FO4_PDB (NiPSysVolumeEmitter::LinkObject, vttail_end sim 1.00)
-NiNode* NiPSysVolumeEmitter::LinkObject_140fc0340(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysVolumeEmitter::LinkObject_140fc0340(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fc0340);
     NiPSysEmitter_LinkObject(0, stream);
     NiNode* node = (NiNode*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
     this->emitterObj = node;
-    return node;  // src: GUESS (low)
 }
 
 // sub_140fc0390  name: NiPSysVolumeEmitter::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysVolumeEmitter@@UAEXAAVNiStream@@@Z, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))
-// sub_140fc0390: calls sub_140fa0070((NiPSysEmitter*)self, (NiStream*)obj), then tail-dispatches obj->vfunc[0x60](obj, self->field70).
 void NiPSysVolumeEmitter::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fc0390);
     // Base-class emitter setup runs first; SaveLinkID (slot 0x0C) is then dispatched on the stream.

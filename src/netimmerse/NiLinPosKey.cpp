@@ -100,9 +100,8 @@ void* NiLinPosKey::CreateFromStream(BSStream* self /* src: GUESS (low) */, unsig
 // sub_140f90f50  name: NiLinPosKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiLinPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_140f90f50: call sub_140f6fd10(a1, a2) a3 times, stepping a2 by 0x10; returns last call's result.
 // static
-long long NiLinPosKey::SaveToStream(NiStream* target /* src: GUESS (low) */, long long elementPtr /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
+void NiLinPosKey::SaveToStream(NiStream* target /* src: GUESS (low) */, long long elementPtr /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f90f50);
-    s64 returnValue = 0;  // never assigned in this body, so it stays 0  // src: GUESS (high)
     if (count) {
         s64 remaining = count;  // src: GUESS (high)
         do {
@@ -111,7 +110,6 @@ long long NiLinPosKey::SaveToStream(NiStream* target /* src: GUESS (low) */, lon
             --remaining;
         } while (remaining);
     }
-    return returnValue;  // src: GUESS (low)
 }
 
 // sub_140f90fd0  name: NiLinPosKey::CreateArray  // src: FO4_PDB (?CreateArray@NiLinPosKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 5.5 above the next one)

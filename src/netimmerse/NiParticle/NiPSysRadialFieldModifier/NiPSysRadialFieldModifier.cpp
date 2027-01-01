@@ -103,7 +103,6 @@ NiObject* NiPSysRadialFieldModifier::CreateClone(void* kCloning /* name src: FO4
 }
 
 // sub_140fb77a0  name: NiPSysRadialFieldModifier::LoadBinary  // src: FO4_PDB (NiPSysRadialFieldModifier::LoadBinary, vttail_end sim 0.89)
-// sub_140fb77a0: calls sub_140fc0e10, then dispatches via (a2->0x298)->fn(+0x10) on a1+0x50 and accumulates the result into obj+8.
 void NiPSysRadialFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fb77a0);
     this->NiPSysFieldModifier::LoadBinary(stream);
@@ -112,8 +111,7 @@ void NiPSysRadialFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (high)
 }
 
 // sub_140fb7820  name: NiPSysRadialFieldModifier::SaveBinary  // src: FO4_PDB (order: between 140fb77a0 and 140fb7880; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 62, here 79)
-// sub_140fb7820: calls sub_140fc0f70, then obj=*(a2+0x2A0); r=obj->fn18(obj,a1+0x50,4,&v,1); obj->+8 += r; return r
-void NiPSysRadialFieldModifier::LoadBinary_140fb7820(NiStream* stream /* src: GUESS (medium) */) {
+void NiPSysRadialFieldModifier::SaveBinary_140fb7820(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fb7820);
     this->NiPSysFieldModifier::SaveBinary(stream);
     NiStreamSaveBinary(*stream, this->radialType);

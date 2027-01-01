@@ -28,7 +28,6 @@ typedef __int64 (*fn_t_140f606c0)(float, __int64*, int*);
 extern "C" __int64 NiAnimationKey_GuaranteeKeyAtStartAndEnd(s64 tableRow, int kind, s64* ctx, int* state, float valA, float valB);  // 140f606c0
 
 // sub_140f601e0  name: NiAnimationKey::LoadBinary  // src: LE_MAP (?LoadBinary@NiAnimationKey@@IAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140f601e0: forwards dst to the object at self->[0x298] via fnptr +0x10, accumulates result into obj+8.
 void NiAnimationKey::LoadBinary(NiStream* self /* src: GUESS (high) */) {
     SKD_FN(140f601e0);
     void* dst /* src: GUESS (medium) */ = (void*)this;
@@ -36,16 +35,14 @@ void NiAnimationKey::LoadBinary(NiStream* self /* src: GUESS (high) */) {
 }
 
 // sub_140f60230  name: NiAnimationKey::SaveBinary  // src: FO4_PDB (?SaveBinary@NiAnimationKey@@KAXAEAVNiStream@@PEAV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 11.3)
-// sub_140f60230: forwards a2 to the function pointer at (*(a1+0x2a0))+0x18 with count 4, accumulates result into obj+8, returns it.
 // static
-int NiAnimationKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, void* input__p) {
+void NiAnimationKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, void* input__p) {
     SKD_FN(140f60230);
     Opaque_140f60230_input* input /* src: GUESS (low) */ = (Opaque_140f60230_input*)input__p;
     Struct_140f6ebf0* obj = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
     int count = 4;  // src: GUESS (medium)
     int result = ((int (*)(void*, void*, int, int*, int))(obj->writeFunction))(obj, input, 4, &count, 1);  // src: GUESS (medium)
     obj->position += result;
-    return result;
 }
 
 // sub_140f606c0  name: NiAnimationKey::GuaranteeKeyAtStartAndEnd  // src: FO4_PDB (NiAnimationKey::GuaranteeKeyAtStartAndEnd, grow rv6 G1)

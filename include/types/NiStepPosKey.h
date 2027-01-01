@@ -9,7 +9,7 @@
 
 struct NiStream;
 struct NiStepPosKey {
-    static SKD_METHOD long long SaveToStream(NiStream* self /* src: GUESS (low) */, ptrdiff_t items /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */); // sub_140f93120
+    static SKD_METHOD void SaveToStream(NiStream* self /* src: GUESS (low) */, ptrdiff_t items /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */); // sub_140f93120
     static __declspec(noinline) void* CreateArray(unsigned int count /* src: GUESS (high) */); // sub_140f931a0
     static SKD_METHOD char Insert(float head /* src: GUESS (medium) */, long long* arrayRef /* src: GUESS (medium) */, unsigned int* count /* src: GUESS (medium) */); // sub_140f932b0
     static SKD_METHOD void Interpolate(float t /* src: GUESS (medium) */, const float* startKey /* src: GUESS (low) */, const float* endKey /* src: GUESS (low) */, float* out /* src: GUESS (medium) */); // sub_140f934a0

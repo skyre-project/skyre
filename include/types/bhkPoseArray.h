@@ -100,7 +100,7 @@ struct bhkPoseArray : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Load(NiStream* loadStream /* src: GUESS (medium) */);                 // sub_1410c2700
     SKD_METHOD unsigned int RegisterStreamables_1410c2a70(NiStream* stream /* src: GUESS (high) */); // sub_1410c2a70
-    SKD_METHOD long long SaveBinary_1410c2af0(NiStream* stream /* src: GUESS (high) */); // sub_1410c2af0
+    SKD_METHOD void SaveBinary_1410c2af0(NiStream* stream /* src: GUESS (high) */); // sub_1410c2af0
     SKD_METHOD bhkPoseArray* Construct();               // sub_1410c2ef0
     SKD_METHOD void Destruct();                         // sub_1410c2fa0
     SKD_METHOD bool BoneMatch(Struct_140bf2450* nameList /* src: GUESS (low) (only the a2 shape is known: count at +0x30, entries at +0x28) */);         // sub_1410c3100

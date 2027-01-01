@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1410d0240_self) == 0x30, "Struct_1410d0240_self layo
 
 // Opaque_1410cfe30_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410cfe30_self;
-extern "C" int bhkLimitedForceConstraintMotor_SaveBinary(HavokSerializeContext* ctx /* src: GUESS (medium) */, void* self /* src: GUESS (medium) */);  // 1411040e0
+extern "C" void bhkLimitedForceConstraintMotor_SaveBinary(HavokSerializeContext* ctx /* src: GUESS (medium) */, void* self /* src: GUESS (medium) */);  // 1411040e0
 
 extern "C" int sub_1410d0240(Opaque_1410cfe30_self* self /* src: GUESS (medium) */, HavokSerializeContext* ctx /* src: GUESS (medium) */) {
     bhkLimitedForceConstraintMotor_SaveBinary(ctx, self);

@@ -49,7 +49,6 @@ long long bhkSerializable::DeletingDtor(unsigned int deleteFlags /* src: GUESS (
 }
 
 // sub_141082740  name: bhkSerializable::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_141082740: calls nullsub_422 (sub_140edc790), then tail-dispatches vtable slot +0x168 with (a1, a2).
 void bhkSerializable::LoadBinary(NiStream* stream) {
     SKD_FN(141082740);
     NiObject_LoadBinary();
@@ -66,7 +65,6 @@ void bhkSerializable::LinkObject(NiStream* stream) {
 }
 
 // sub_1410827d0  name: bhkSerializable::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_1410827d0: vcall(a1,+0x178) -> sub_140edc7d0(a1,a2) -> count via a2->0x2A0 callback -> vcall(a1,+0x158)
 void bhkSerializable::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410827d0);
     unsigned char flag;  // src: GUESS (low)
@@ -163,11 +161,8 @@ unsigned int bhkSerializable::LoadCInfo(NiStream* stream /* src: GUESS (medium) 
     char probe;  // src: GUESS (low)
     Opaque_141082b10_data* data = (Opaque_141082b10_data*)this->CreateCinfo((bool*)&probe);  // src: GUESS (low)
     unsigned int dataSize = ((unsigned int (*)(void*))(*(const bhkSerializable_vtbl**)this)->QCinfoSize)(this);  // src: GUESS (medium)
-    NiBinaryStream* target = stream->iStr;  // src: GUESS (medium)
-    unsigned int count = dataSize;  // src: GUESS (medium)
-    // Hand the data to the stream object's callback at +0x10 and add its result to the counter at +8.
-    target->_absoluteCurrentPos += ((unsigned int (*)(void*, void*, unsigned int, int, int))target->_readFn)(target, data, dataSize, 0, 0);
-    return count;  // src: GUESS (low)
+    NiStreamRead(*stream, data, dataSize, nullptr, 0);
+    return dataSize;
 }
 
 // sub_141082b90  name: bhkSerializable::Kill  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x30 of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)

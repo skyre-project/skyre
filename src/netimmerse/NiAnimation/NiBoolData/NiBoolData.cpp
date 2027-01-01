@@ -74,23 +74,14 @@ void NiBoolData::LoadBinary_140f74e40(NiStream* stream /* src: GUESS (high) */) 
     }
 }
 
-namespace {
-// one counted write through the stream's write function; the byte count goes into the stream position
-template <class T>
-void BinaryWrite_140f74f60(NiBinaryStream* writer, const T* value) {
-    unsigned int size = sizeof(T);
-    writer->_absoluteCurrentPos += ((unsigned int (*)(NiBinaryStream*, const void*, unsigned int, unsigned int*, int))writer->_writeFn)(writer, value, size, &size, 1);
-}
-}
-
 // sub_140f74f60  name: NiBoolData::SaveBinary  // src: FO4_PDB (NiBoolData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.743), agrees with candidate rank 1)
 // body: MUDCRAB (unmapped/support/Function_f74f60.cpp)
-void NiBoolData::LoadBinary_140f74f60(NiStream* stream /* name src: FO4_PDB */) {
+void NiBoolData::SaveBinary_140f74f60(NiStream* stream /* name src: FO4_PDB */) {
     SKD_FN(140f74f60);
     NiObject_SaveBinary(this, stream);
-    BinaryWrite_140f74f60(stream->oStr, &this->numKeys);
+    NiStreamSaveBinary(*stream, this->numKeys);
     if (this->numKeys > 0) {
-        BinaryWrite_140f74f60(stream->oStr, &this->type);
+        NiStreamSaveBinary(*stream, this->type);
         ((void (*)(NiStream*, void*, unsigned int))((void**)g_NiBoolData_SaveBinary_data)[this->type])(stream, this->pkKeys, this->numKeys);
     }
 }

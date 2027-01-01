@@ -33,9 +33,9 @@ MADE_BY(NiFogProperty, 0x50, 140f11f20);
 extern "C" long long NiCloningProcess_AddCloneMapping(long long self, long long value, char* owner);  // 140edc750
 extern "C" void NiProperty_CopyMembers();  // 140ef2650
 extern "C" void NiProperty_LoadBinary(__int64, __int64);  // 140ef2660
-extern "C" __int64 NiColor_LoadBinary(__int64, NiStream*);  // 140ef2f10
+extern "C" void NiColor_LoadBinary(__int64, NiStream*);  // 140ef2f10
 extern "C" void NiProperty_SaveBinary(char*, char*);  // 140ef2690
-extern "C" int NiColor_SaveBinary(char* self, NiStream* stream);  // 140ef2fd0
+extern "C" void NiColor_SaveBinary(char* self, NiStream* stream);  // 140ef2fd0
 extern "C" char DAT_141a4d850[];
 extern "C" double DAT_14331d6f0;
 extern "C" unsigned int DAT_14331d6f8;
@@ -74,7 +74,6 @@ NiObject* NiFogProperty::CreateClone(NiCloningProcess* cloning /* src: GUESS (lo
 }
 
 // sub_140f11b10  name: NiFogProperty::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_140f11b10: calls sub_140ef2660, two indirect submits via *(a2+0x298)+0x10 accumulating into +8, tail-calls sub_140ef2f10.
 void NiFogProperty::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f11b10);
     NiProperty_LoadBinary((__int64)this, (__int64)kStream);
@@ -85,15 +84,14 @@ void NiFogProperty::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
 }
 
 // sub_140f11bd0  name: NiFogProperty::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_140f11bd0: calls sub_140ef2690, two vtable-slot writes into a2[0x54] object, then tail-calls sub_140ef2fd0(a1+0x38, (NiStream*)a2).
-long long NiFogProperty::SaveBinary_140f11bd0(NiStream* kStream /* name src: FO4_PDB */) {
+void NiFogProperty::SaveBinary_140f11bd0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f11bd0);
 
     NiProperty_SaveBinary((char*)this, (char*)kStream);
     NiStreamSaveBinary(*kStream, this->flags);
     // reload the stream and write unk34 as a 4-byte float
     NiStreamSaveBinary(*kStream, this->depth);
-    return NiColor_SaveBinary((char*)&this->nearColor, kStream);
+    NiColor_SaveBinary((char*)&this->nearColor, kStream);
 }
 
 // sub_140f11f20  name: NiFogProperty::NiFogProperty  // src: FO4_PDB (NiFogProperty::NiFogProperty, vtref sim 0.74)

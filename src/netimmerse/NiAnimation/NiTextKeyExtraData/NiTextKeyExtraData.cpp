@@ -127,8 +127,7 @@ NiTextKeyExtraData* NiTextKeyExtraData::CreateClone(char* cloneCtx /* src: GUESS
 }
 
 // sub_140f88ad0  name: NiTextKeyExtraData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_140f88ad0: query a count via a2+0x298 vtable, allocate a 16-byte-record array, construct each via sub_140f98660, store array/count to a1.
-unsigned long long NiTextKeyExtraData::LoadBinary_140f88ad0(NiStream* stream /* src: GUESS (high) */) {
+void NiTextKeyExtraData::LoadBinary_140f88ad0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f88ad0);
     this->NiExtraData::LoadBinary(stream);
     uint32_t keyCount;  // src: GUESS (medium) count read from the stream
@@ -166,7 +165,6 @@ unsigned long long NiTextKeyExtraData::LoadBinary_140f88ad0(NiStream* stream /* 
         this->numKeys = returnValue;
         this->keys = keys;
     }
-    return returnValue;  // src: GUESS (low)
 }
 
 // sub_140f88c20  name: NiTextKeyExtraData::RegisterStreamables  // src: FO4_PDB (NiTextKeyExtraData::RegisterStreamables, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.922), agrees with candidate rank 1)
@@ -184,7 +182,6 @@ bool NiTextKeyExtraData::RegisterStreamables_140f88c20(NiStream* stream /* name 
 }
 
 // sub_140f88c90  name: NiTextKeyExtraData::SaveBinary  // src: FO4_PDB (NiTextKeyExtraData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.802), agrees with candidate rank 1)
-// sub_140f88c90: init a1 via sub_140ef9920, call a2->[0x2A0] fn-ptr accumulating count, then visit each 16-byte entry of a1 array.
 void NiTextKeyExtraData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f88c90);
     this->NiExtraData::SaveBinary(stream);

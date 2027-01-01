@@ -349,8 +349,7 @@ void* bhkBlendCollisionObject::CreateClone(NiCloningProcess* cloning /* src: GUE
 }
 
 // sub_14108ca40  name: bhkBlendCollisionObject::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_14108ca40: call sub_14105cd60, then two indirect writes via *(a2+0x298) accumulating into +8; returns second result
-void bhkBlendCollisionObject::SaveBinary_14108ca40(NiStream* stream /* src: GUESS (high) */) {
+void bhkBlendCollisionObject::LoadBinary_14108ca40(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14108ca40);
     bhkCollisionObject_LoadBinary((char*)this, (char*)stream);
     NiStreamLoadBinary(*stream, this->heirGain);  // src: GUESS (medium)
@@ -358,7 +357,7 @@ void bhkBlendCollisionObject::SaveBinary_14108ca40(NiStream* stream /* src: GUES
 }
 
 // sub_14108cad0  name: bhkBlendCollisionObject::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 103 of 107 other functions with a known name in this slot have it)
-unsigned int bhkBlendCollisionObject::LinkObject(BSStream* initArg /* src: GUESS (low) */) {
+void bhkBlendCollisionObject::LinkObject(BSStream* initArg /* src: GUESS (low) */) {
     SKD_FN(14108cad0);
     bhkCollisionObject_LinkObject((char*)this, initArg);
     bhkWorldObject* bodyRef = this->body;  // src: GUESS (medium)
@@ -371,7 +370,6 @@ unsigned int bhkBlendCollisionObject::LinkObject(BSStream* initArg /* src: GUESS
     *(unsigned int*)&this->heirGain = ((Struct_14108cad0_DAT_1420d2260_el*)g_bhkBlendCollisionObject_LinkObject_data)[(unsigned long long)index].heirGain;
     unsigned int tableHi = ((Struct_14108cad0_DAT_1420d2260_el*)g_bhkBlendCollisionObject_LinkObject_data)[(unsigned long long)index].velGain;  // src: GUESS (low)
     *(unsigned int*)&this->velGain = tableHi;
-    return tableHi;  // src: GUESS (low)
 }
 
 // sub_14108cb40  name: bhkBlendCollisionObject::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)

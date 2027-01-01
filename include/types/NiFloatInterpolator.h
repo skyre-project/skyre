@@ -145,7 +145,7 @@ struct NiFloatInterpolator : public NiKeyBasedInterpolator {
     uint32_t pad2C;                           // 2C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 LoadBinary_140f61340(NiStream* stream); // sub_140f61340
+    SKD_METHOD void LoadBinary_140f61340(NiStream* stream); // sub_140f61340
     SKD_METHOD NiFloatInterpolator* Construct_140f615f0(NiFloatData* pkFloatData /* name src: FO4_PDB */); // sub_140f615f0
     SKD_METHOD NiFloatInterpolator* Construct_140f61650(float fPoseValue /* name src: FO4_PDB */); // sub_140f61650
     SKD_METHOD NiFloatInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f61b30

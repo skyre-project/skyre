@@ -155,7 +155,7 @@ struct NiTransformInterpolator : public NiKeyBasedInterpolator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiTransformInterpolator* CreateClone(char* extra /* src: GUESS (low) */); // sub_140f631d0
-    SKD_METHOD long long LoadBinary(BSStream* source /* src: GUESS (low) */); // sub_140f63410
+    SKD_METHOD void LoadBinary(BSStream* source /* src: GUESS (low) */); // sub_140f63410
     SKD_METHOD NiTransformInterpolator* Construct_140f63730(NiTransformData* data /* src: GUESS (medium) */); // sub_140f63730
     SKD_METHOD NiTransformInterpolator* Construct_140f637d0(void* src /* src: GUESS (medium) */); // sub_140f637d0
     SKD_METHOD unsigned int Update1(float time /* src: GUESS (medium) */, NiNode* ctx /* src: GUESS (low) */, char* outRec /* src: GUESS (medium) */);  // sub_140f63840

@@ -107,7 +107,7 @@ struct NiDefaultAVObjectPalette : public NiAVObjectPalette {
     BSFadeNode* scene;                        // 40  (run time: BSFadeNode)  // src: FO4_PDB +0x40 (old: fadeNode)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long SaveBinary(long long* stream__p /* src: GUESS (medium) */);           // sub_140effcf0
+    SKD_METHOD void SaveBinary(long long* stream__p /* src: GUESS (medium) */);           // sub_140effcf0
     SKD_METHOD char IsEqual_140effe40(NiObject* object); // sub_140effe40
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 = free the object */);       // sub_140f00a10
     SKD_METHOD unsigned int SetAVObject(unsigned long long* name /* src: GUESS (medium) */, NiAVObject* object);           // sub_140f01190

@@ -5,10 +5,6 @@
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include <windows.h>
-typedef int (*sub_140ef31c0_fn)(char*, char*, long long, int*, int);
-typedef int(__fastcall* StreamRW_t)(void*, void*, unsigned int, int*, int);
-// Opaque_140ef33a0_buffer: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ef33a0_buffer;
 
 namespace {
 // one four-byte value read from a binary stream, the position moved by what the read function returns
@@ -18,7 +14,6 @@ inline void BinaryRead_140ef31c0(NiBinaryStream* stream, float* value) {
 }
 
 // sub_140ef31c0  name: NiColorA::LoadBinary  // src: FO4_PDB (NiColorA::LoadBinary, grow rv6 G1)
-// Four indirect 4-byte transfers via obj->fn(+0x10) on a1+{0,4,8,0xC}; accumulate results into obj+8.
 // body: MUDCRAB (unmapped/support/Function_ef31c0.cpp)
 void NiColorA::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140ef31c0);
@@ -30,12 +25,11 @@ void NiColorA::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
 }
 
 // sub_140ef32b0  name: NiColorA::SaveBinary  // src: LE_MAP (?SaveBinary@NiColorA@@QAEXAAVNiStream@@@Z, grow rv6 G1)
-// sub_140ef32b0: four 4-byte stream reads from a1 via a2->stream vfunc+0x18, accumulating counts into stream+8.
+// the four components
 void NiColorA::SaveBinary(NiStream* niStream /* src: GUESS (medium) */) {
     SKD_FN(140ef32b0);
     char* buffer /* src: GUESS (medium) */ = (char*)this;
 
-    // oStr is read fresh before each call; the read vfunc may change the stream state
     NiStreamSaveBinary(*niStream, (const unsigned int*)buffer, 1);
 
     NiStreamSaveBinary(*niStream, (const unsigned int*)(buffer + 4), 1);
@@ -46,29 +40,17 @@ void NiColorA::SaveBinary(NiStream* niStream /* src: GUESS (medium) */) {
 }
 
 // sub_140ef33a0  name: NiColorA::LoadBinary  // src: LE_MAP (?LoadBinary@NiColorA@@SAXAAVNiStream@@PAV1@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140ef33a0: forwards a call through obj->fn(+0x10) with size (a3<<4) and accumulates the result into obj+0x8
+// reads count colours
 // static
-int NiColorA::LoadBinary_140ef33a0(NiStream* self, void* buffer__p, int count /* src: GUESS (medium) */) {
+void NiColorA::LoadBinary_140ef33a0(NiStream* self, void* buffer__p, int count /* src: GUESS (medium) */) {
     SKD_FN(140ef33a0);
-    Opaque_140ef33a0_buffer* buffer /* src: GUESS (low) */ = (Opaque_140ef33a0_buffer*)buffer__p;
-    NiBinaryStream* stream = self->iStr;  // src: GUESS (low)
-    // in/out value passed by pointer to the read callee; starts at 4
-    int ioValue = 4;  // src: GUESS (low)
-    int readResult = ((int (*)(NiBinaryStream*, void*, unsigned int, int*, int))stream->_readFn)(stream, buffer, (unsigned int)count << 4, &ioValue, 1);  // src: GUESS (low)
-    stream->_absoluteCurrentPos += readResult;
-    return readResult;  // src: GUESS (low)
+    NiStreamLoadBinary(*self, (float*)buffer__p, count * 4);
 }
 
 // sub_140ef33e0  name: NiColorA::SaveBinary  // src: LE_MAP (?SaveBinary@NiColorA@@SAXAAVNiStream@@PAV1@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140ef33e0: obj = this->+0x2a0; v=4; r = obj->fn18(obj,a2,a3<<4,&v,1); obj->+8 += r; return r
+// writes count colours
 // static
-int NiColorA::SaveBinary_140ef33e0(NiStream* self, void* buffer__p, int count /* src: GUESS (low) */) {
+void NiColorA::SaveBinary_140ef33e0(NiStream* self, void* buffer__p, int count /* src: GUESS (low) */) {
     SKD_FN(140ef33e0);
-    Opaque_140ef33a0_buffer* buffer /* src: GUESS (medium) */ = (Opaque_140ef33a0_buffer*)buffer__p;
-    NiBinaryStream* stream = self->oStr;  // src: GUESS (low)
-    int size = 4;  // src: GUESS (low) element size passed by pointer
-    int written = ((int (*)(NiBinaryStream*, void*, unsigned, int*, int))stream->_writeFn)(stream, buffer, 0x10 * count, &size, 1);  // src: GUESS (medium)
-    // keep the original signed add on the 32-bit position counter
-    *(int*)&stream->_absoluteCurrentPos += written;
-    return written;  // src: GUESS (low)
+    NiStreamSaveBinary(*self, (const float*)buffer__p, count * 4);
 }

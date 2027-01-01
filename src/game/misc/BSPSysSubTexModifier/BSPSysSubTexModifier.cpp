@@ -100,10 +100,9 @@ NiObject* BSPSysSubTexModifier::CreateClone(void* cloning__p /* src: GUESS (medi
 
 // sub_141002f20  name: BSPSysSubTexModifier::LoadBinary  // src: FO4_PDB (BSPSysSubTexModifier::LoadBinary, vttail_end sim 0.66)
 // Calls sub_140fa0f40((NiPSysModifier*)self, ctx), then issues 7 stream writes of 4-byte fields at self+0x30..+0x48, accumulating counts into stream+8.
-void BSPSysSubTexModifier::SaveBinary_141002f20(NiStream* ctx /* src: GUESS (medium) */) {
+void BSPSysSubTexModifier::LoadBinary_141002f20(NiStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(141002f20);
     this->NiPSysModifier::LoadBinary(ctx);
-    // each write goes through the stream's virtual write slot (+0x10); the byte count is accumulated at stream+8
     NiStreamLoadBinary(*ctx, this->startFrame);
     NiStreamLoadBinary(*ctx, this->startFrameFudge);
     NiStreamLoadBinary(*ctx, this->endFrame);

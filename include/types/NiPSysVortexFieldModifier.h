@@ -104,7 +104,7 @@ struct NiPSysVortexFieldModifier : public NiPSysFieldModifier {
     unsigned char _pad_5C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void LoadBinary_140fbc0b0(NiStream* kStream /* name src: FO4_PDB */); // sub_140fbc0b0
+    SKD_METHOD void SaveBinary_140fbc0b0(NiStream* kStream /* name src: FO4_PDB */); // sub_140fbc0b0
     SKD_METHOD NiPSysVortexFieldModifier* Construct_140fbc230(const char* name /* src: GUESS (low) */, void* owner /* src: GUESS (low) */, float scale /* src: GUESS (low) */, float radius /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, float weight /* src: GUESS (low) */, int* vortexParams /* src: GUESS (medium) */); // sub_140fbc230
     SKD_METHOD NiPSysVortexFieldModifier* Construct_140fbc780(); // sub_140fbc780
     SKD_METHOD NiPSysVortexFieldModifier* DeletingDtor(unsigned int flag);       // sub_140fbcfc0

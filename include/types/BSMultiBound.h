@@ -103,7 +103,7 @@ struct BSMultiBound : public NiObject {
     BSMultiBoundShape* data;                  // 18  NiPointer<BSMultiBoundShape>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 LinkObject_140fcd6e0(NiStream* stream); // sub_140fcd6e0
+    SKD_METHOD void LinkObject_140fcd6e0(NiStream* stream); // sub_140fcd6e0
     SKD_METHOD unsigned int IsEqual_140fcd7d0(NiObject* object); // sub_140fcd7d0
     SKD_METHOD BSMultiBound* Construct();               // sub_140fcd890
     SKD_METHOD BSMultiBound* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fcda50

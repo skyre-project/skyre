@@ -83,7 +83,7 @@ static_assert(sizeof(Struct_1410df200_p) == 0x88, "Struct_1410df200_p layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
-extern "C" long long bhkSerializable_LoadBinary(bhkSerializable* a, NiStream* b);  // 141082740
+extern "C" void bhkSerializable_LoadBinary(bhkSerializable* a, NiStream* b);  // 141082740
 extern "C" void* DAT_141a89b10;
 extern "C" char DAT_141a899d8[];
 extern "C" int DAT_1433399a8;
@@ -166,7 +166,6 @@ bhkCharacterRigidBody* bhkCharacterRigidBody::DeletingDtor(unsigned int deleteFl
 }
 
 // sub_1410def60  name: bhkCharacterRigidBody::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_1410def60: call sub_140ee50f0(a2), then tail-jump to sub_141082740((bhkSerializable*)a1, (NiStream*)a2).
 void bhkCharacterRigidBody::LoadBinary(NiStream* stream) {
     SKD_FN(1410def60);
     NiStream_ReadLinkID((char*)stream);

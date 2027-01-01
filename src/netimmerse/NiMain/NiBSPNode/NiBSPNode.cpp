@@ -40,7 +40,7 @@ struct CloneObj148 {
     }
 };
 }
-extern "C" long long NiPlane_LoadBinary(void* self, NiStream* s);  // 140ef7640
+extern "C" void NiPlane_LoadBinary(void* self, NiStream* s);  // 140ef7640
 extern "C" void NiPlane_SaveBinary(void* self, NiStream* stream);  // 140ef76a0
 extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int bucketIndex);  // 140ee0f30
 // NiBSPNode constructor: base init, vtable store, member sub-inits, clears word at +0x126.
@@ -70,7 +70,6 @@ NiObject* NiBSPNode::CreateClone(void* cloningProcess /* src: GUESS (medium) */)
 }
 
 // sub_140f102a0  name: NiBSPNode::LoadBinary  // src: FO4_PDB (NiBSPNode::LoadBinary, vttail_end sim 1.00)
-// sub_140f102a0: init step on self, then tail-call sub_140ef7640 on the self+0x128 subobject
 void NiBSPNode::LoadBinary(NiStream* stream /* name src: FO4_PDB */) {
     SKD_FN(140f102a0);
     this->NiNode::LoadBinary(stream);

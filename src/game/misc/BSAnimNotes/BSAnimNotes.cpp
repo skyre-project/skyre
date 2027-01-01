@@ -44,8 +44,7 @@ struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
 
 // sub_140f8a820  name: BSAnimNotes::LoadBinary  // src: FO4_PDB (BSAnimNotes::LoadBinary, vttail_end sim 0.94)
-// sub_140f8a820: refresh a counter via vtable call, then (if count != 0) allocate count*8 bytes into a1+0x10 and call sub_140ee50f0 once per element.
-void* BSAnimNotes::LoadBinary_140f8a820(NiStream* arStream /* name src: FO4_PDB */) {
+void BSAnimNotes::LoadBinary_140f8a820(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(140f8a820);
     unsigned long long size;  // src: GUESS (medium) (count*8, clamped)
     int i;  // src: GUESS (high) (loop index over numNotes)
@@ -68,11 +67,9 @@ void* BSAnimNotes::LoadBinary_140f8a820(NiStream* arStream /* name src: FO4_PDB 
             ++i;
         } while (i < (int)(unsigned short)(unsigned long long)retval);
     }
-    return retval;  // src: GUESS (low)
 }
 
 // sub_140f8a900  name: BSAnimNotes::LinkObject  // src: FO4_PDB (BSAnimNotes::LinkObject, vttail_end sim 1.00)
-// sub_140f8a900: call sub_140edc7a0, then for each of the count entries store sub_140ee5390(a2) into the array at +0x10 and InterlockedIncrement its +8 refcount.
 void BSAnimNotes::LinkObject_140f8a900(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(140f8a900);
     NiObject_LinkObject();
@@ -112,8 +109,7 @@ long long BSAnimNotes::ProcessNotes(NiStream* arStream /* name src: FO4_PDB */) 
 }
 
 // sub_140f8aa00  name: BSAnimNotes::SaveBinary  // src: FO4_PDB (BSAnimNotes::SaveBinary, Diaphora partial match (Local affinity, ratio 0.770), agrees with candidate rank 1)
-// sub_140f8aa00: calls sub_140edc7d0, adds a vtable result into a2[0x54]+8, then dispatches each entry of a1's pointer array through a2's vtable slot 0x60.
-unsigned long long BSAnimNotes::SaveBinary(void** arStream /* name src: FO4_PDB */) {
+void BSAnimNotes::SaveBinary(void** arStream /* name src: FO4_PDB */) {
     SKD_FN(140f8aa00);
     NiObject_SaveBinary();
     Struct_140f8aa00_obj* obj = (Struct_140f8aa00_obj*)((void**)arStream)[0x54];  // src: GUESS (low)
@@ -128,7 +124,6 @@ unsigned long long BSAnimNotes::SaveBinary(void** arStream /* name src: FO4_PDB 
             noteIdx = noteIdx + 1;
         } while (noteIdx < hits);
     }
-    return hits;  // src: GUESS (low)
 }
 
 // sub_140f8ab90  name: BSAnimNotes::BSAnimNotes  // src: FO4_PDB (BSAnimNotes::BSAnimNotes, exact hash of the masked bytes, unique on both sides)

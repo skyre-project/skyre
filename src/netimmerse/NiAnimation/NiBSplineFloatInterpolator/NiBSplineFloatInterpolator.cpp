@@ -83,8 +83,7 @@ NiObject* NiBSplineFloatInterpolator::CreateClone(void* kCloning /* name src: FO
 }
 
 // sub_140f7a460  name: NiBSplineFloatInterpolator::LoadBinary  // src: FO4_PDB (NiBSplineFloatInterpolator::LoadBinary, vttail_end sim 0.71)
-// sub_140f7a460: calls sub_140f97510, then two indirect writes via obj+0x298 accumulating into obj+8.
-void NiBSplineFloatInterpolator::SaveBinary_140f7a460(NiStream* stream /* src: GUESS (medium) */) {
+void NiBSplineFloatInterpolator::LoadBinary_140f7a460(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f7a460);
     this->NiBSplineInterpolator::LoadBinary(stream);
     NiStreamLoadBinary(*stream, this->floatValue);  // src: GUESS (medium)
@@ -99,7 +98,6 @@ bool NiBSplineFloatInterpolator::RegisterStreamables_140f7a500(NiStream* context
 }
 
 // sub_140f7a520  name: NiBSplineFloatInterpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplineFloatInterpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140f7a520: calls sub_140f97690, then two vtable writes at a1+0x30/a1+0x34 accumulating into obj+8.
 void NiBSplineFloatInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f7a520);
     this->NiBSplineInterpolator::SaveBinary(kStream);

@@ -81,10 +81,10 @@ struct NiBSplineTransformInterpolator_140f7b1c0 {
 }
 struct NiStream;
 extern "C" void NiBSplineInterpolator_LoadBinary(NiBSplineInterpolator*, NiStream*);
-extern "C" int NiQuatTransform_LoadBinary(void*, NiStream*);
+extern "C" void NiQuatTransform_LoadBinary(void*, NiStream*);
 extern "C" char NiBSplineInterpolator_RegisterStreamables(NiBSplineInterpolator*, NiStream*);
 extern "C" void NiBSplineInterpolator_SaveBinary(NiBSplineInterpolator*, NiStream*);
-extern "C" long long NiQuatTransform_SaveBinary(void* a, NiStream* b);
+extern "C" void NiQuatTransform_SaveBinary(void* a, NiStream* b);
 struct NiObject;
 extern "C" bool NiBSplineInterpolator_IsEqual(NiBSplineInterpolator* p, NiObject*);
 extern "C" char DAT_141a58a80[];
@@ -169,7 +169,6 @@ unsigned int NiBSplineTransformInterpolator::CopyMembers(NiBSplineTransformInter
 }
 
 // sub_140f7b380  name: NiBSplineTransformInterpolator::LoadBinary  // src: FO4_PDB (NiBSplineTransformInterpolator::LoadBinary, vttail_end sim 0.72)
-// sub_140f7b380: calls two helpers, then three vtable calls on a2+0x298 accumulating results into obj+8; returns last result.
 void NiBSplineTransformInterpolator::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f7b380);
     NiBSplineInterpolator_LoadBinary((NiBSplineInterpolator*)this, stream);
@@ -187,7 +186,6 @@ bool NiBSplineTransformInterpolator::RegisterStreamables(NiStream* extra /* src:
 }
 
 // sub_140f7b480  name: NiBSplineTransformInterpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplineTransformInterpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140f7b480: calls two helpers, then three vtable+0x18 stream reads at a1+0x50/0x54/0x58 accumulating into the stream's +8 counter.
 void NiBSplineTransformInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f7b480);
     NiBSplineInterpolator_SaveBinary((NiBSplineInterpolator*)this, kStream);

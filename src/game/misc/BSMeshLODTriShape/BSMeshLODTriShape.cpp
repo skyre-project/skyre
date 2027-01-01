@@ -1,5 +1,6 @@
 // BSMeshLODTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSMeshLODTriShape.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSFadeNode.h"
@@ -63,28 +64,18 @@ NiObject* BSMeshLODTriShape::CreateClone(void* cloningProcess /* src: GUESS (med
 }
 
 // sub_14156fae0  name: BSMeshLODTriShape::LoadBinary  // src: FO4_PDB (BSMeshLODTriShape::LoadBinary, vttail_end sim 0.89)
-// sub_14156fae0: calls sub_140ef1c30, then dispatches obj->fn+0x10 on a1+0x160 and accumulates into obj+8.
+// the three level-of-detail triangle counts
 void BSMeshLODTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14156fae0);
     this->LoadBinary_140ef1c30(stream);
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) (the stream's binary stream pointer)
-    int bufferCount = 4;  // src: GUESS (low) (in/out count passed by pointer)
-    int bytesRead = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->lod0TriangleCount, 0xC, &bufferCount, 1);  // src: GUESS (medium) (return value added to stream counter)
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
-    return;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, (int*)&this->lod0TriangleCount, 3);
 }
 
 // sub_14156fb60  name: BSMeshLODTriShape::SaveBinary  // src: FO4_PDB (?SaveBinary@BSMeshLODTriShape@@UEAAXAEAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.9, gap 11.6)
-// sub_14156fb60: calls sub_140ef1e50, then vtable dispatch on a2+0x2a0 and accumulates result into obj+8.
 void BSMeshLODTriShape::SaveBinary(NiStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(14156fb60);
     this->BSTriShape::SaveBinary(ctx);
-    NiBinaryStream* target = ctx->oStr;  // src: GUESS (low) object at ctx+0x2A0 (oStr)
-    int version = 4;  // src: GUESS (low) value passed by address to the callee
-    // target+0x18 is a raw function pointer slot in the stream object, not a vtable entry
-    int written = (*(int (**)(void*, void*, int, int*, int))(&target->_writeFn))(target, &this->lod0TriangleCount, 0xC, &version, 1);  // src: GUESS (low)
-    *(int*)&target->_absoluteCurrentPos += written;  // accumulate written count into the stream's counter
-    return;  // src: GUESS (low)
+    NiStreamSaveBinary(*ctx, (const int*)&this->lod0TriangleCount, 3);
 }
 
 // sub_14156fc90  name: BSMeshLODTriShape::BSMeshLODTriShape  // src: FO4_PDB (order: between 14156fae0 and 14156fe50; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 66, here 47)

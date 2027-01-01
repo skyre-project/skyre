@@ -73,25 +73,21 @@ BSShaderTextureSet* BSShaderTextureSet::DeletingDtor(unsigned int flags /* src: 
 }
 
 // sub_14153b1b0  name: BSShaderTextureSet::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-// sub_14153b1b0: call nullsub, query virtual size via object+0x10, then dispatch each a1 slot through sub_140ee4af0.
-long long BSShaderTextureSet::LoadBinary_14153b1b0(NiStream* stream /* src: GUESS (high) */) {
+void BSShaderTextureSet::LoadBinary_14153b1b0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14153b1b0);
     NiObject_LoadBinary();
     int i = 0;  // src: GUESS (low)
     int count = 0;  // src: GUESS (medium) (output of binary stream query, bounds the loop)
-    long long result;  // src: GUESS (medium) (output of binary stream query, bounds the loop)
     NiStreamLoadBinary(*stream, count);
     if (count > 0) {
         do {
-            result = NiStream_LoadCStringAsFixedString(stream, &((void**)this->textureNames)[i]);  // src: GUESS (low)
+            NiStream_LoadCStringAsFixedString(stream, &((void**)this->textureNames)[i]);
             i++;
         } while (i < count);
     }
-    return result;
 }
 
 // sub_14153b250  name: BSShaderTextureSet::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
-// sub_14153b250: notify object at a2+0x2a0 (counter += callback), then dispatch 9 entries of a1+0x10 through sub_140ee48e0.
 void BSShaderTextureSet::SaveBinary(NiStream* stream) {
     SKD_FN(14153b250);
     NiObject_SaveBinary();

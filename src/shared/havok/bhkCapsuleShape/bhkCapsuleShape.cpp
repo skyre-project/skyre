@@ -72,7 +72,7 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkpCapsuleShape_ctor_3b6e0(void* obj, void* a, void* b, float radius);  // 140b3b6e0
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* self, BSStream* stream);  // 141083c10
+extern "C" void bhkConvexShape_LoadBinary(bhkConvexShape* self, BSStream* stream);  // 141083c10
 extern "C" char DAT_141867590[];
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
@@ -206,10 +206,9 @@ long long bhkCapsuleShape::Init(float* capsuleDesc /* src: GUESS (medium) */) {
 }
 
 // sub_1410888c0  name: bhkCapsuleShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_1410888c0: conditional byteswap of a vtable record, then conditional vec4 scale by a constant.
-void* bhkCapsuleShape::LoadBinary(BSStream* loadCtx /* src: GUESS (low) */) {
+void bhkCapsuleShape::LoadBinary(BSStream* loadCtx /* src: GUESS (low) */) {
     SKD_FN(1410888c0);
-    Opaque_1410888c0_baseResult* baseResult = (Opaque_1410888c0_baseResult*)(bhkConvexShape_LoadBinary(this, loadCtx));  // src: GUESS (low)
+    bhkConvexShape_LoadBinary(this, loadCtx);
     // Byteswap the record only when the load context is not flagged as native-endian (byte 0x20D, inside unk20C; no named member).
     if (loadCtx->sourceIsLittleEndian != 1) {
         char scratch;  // src: GUESS (low)
@@ -230,9 +229,7 @@ void* bhkCapsuleShape::LoadBinary(BSStream* loadCtx /* src: GUESS (low) */) {
         __m128* vec4s = (__m128*)scaledRecord;  // src: GUESS (medium)
         vec4s[1] = _mm_mul_ps(*(__m128*)kVec4_0p1, vec4s[1]);
         vec4s[2] = _mm_mul_ps(vec4s[2], *(__m128*)kVec4_0p1);
-        baseResult = (Opaque_1410888c0_baseResult*)(scaledRecord);
     }
-    return baseResult;  // src: GUESS (low)
 }
 
 // sub_141088990  name: bhkCapsuleShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkCapsuleShape, by order between named slots)

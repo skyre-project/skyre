@@ -166,7 +166,6 @@ void* NiTCBRotKey::CreateFromStream(NiStream* self /* src: GUESS (medium) */, un
 }
 
 // sub_140f95e50  name: NiTCBRotKey::LoadBinary  // src: FO4_PDB (?LoadBinary@NiTCBRotKey@@IEAAXAEAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 10.0)
-// sub_140f95e50: calls sub_140f6f530, then three obj->[+0x10] writes at a1+0x14/0x18/0x1C with byte-count accumulation into obj+8
 void NiTCBRotKey::LoadBinary(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(140f95e50);
     char* self /* src: GUESS (medium) */ = (char*)this;
@@ -207,7 +206,7 @@ void NiTCBRotKey::SaveToStream(NiStream* self /* src: GUESS (high) */, void* rec
 
 // sub_140f96010  name: NiTCBRotKey::SaveBinary  // src: LE_MAP (?SaveBinary@NiTCBRotKey@@KAXAAVNiStream@@PAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
-int NiTCBRotKey::SaveBinary(NiStream* selfPtr /* src: GUESS (medium) */, void* input /* src: GUESS (low) */) {
+void NiTCBRotKey::SaveBinary(NiStream* selfPtr /* src: GUESS (medium) */, void* input /* src: GUESS (low) */) {
     SKD_FN(140f96010);
     NiStream* self = selfPtr;  // src: GUESS (medium)
     char* p = (char*)input;  // src: GUESS (low)
@@ -226,7 +225,6 @@ int NiTCBRotKey::SaveBinary(NiStream* selfPtr /* src: GUESS (medium) */, void* i
     obj = (Struct_140f6ebf0*)self->oStr;
     r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x1c, 4, &v, 1);
     obj->position += r;
-    return r;
 }
 
 // sub_140f96110  name: NiTCBRotKey::CreateArray  // src: FO4_PDB (?CreateArray@NiTCBRotKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)

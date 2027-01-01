@@ -16,7 +16,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void NiRotKey_LoadBinary(void* element /* src: GUESS (low) */, BSStream* context /* src: GUESS (low) */);  // 140f6f530
 extern "C" void NiLinRotKey_ctor(void* element /* src: GUESS (low) */);  // 140f91a50
 extern "C" void EmptyFunction_91a80(void* element /* src: GUESS (low) */);  // 140f91a80
-extern "C" __int64 NiRotKey_SaveBinary(__int64, __int64);  // 140f6f580
+extern "C" void NiRotKey_SaveBinary(__int64, __int64);  // 140f6f580
 namespace {
 // Struct_140f91840_newArr_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f91840_newArr_el {
@@ -84,21 +84,17 @@ unsigned long long* NiLinRotKey::CreateFromStream(BSStream* self /* src: GUESS (
 
 // sub_140f916b0  name: NiLinRotKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiLinRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // static
-__int64 NiLinRotKey::SaveToStream(NiStream* context /* src: GUESS (low) */, __int64 records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */) {
+void NiLinRotKey::SaveToStream(NiStream* context /* src: GUESS (low) */, __int64 records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f916b0);
     ptrdiff_t remaining;  // src: GUESS (high)
-    __int64 callResult;  // src: GUESS (medium)
     if (count) {
         remaining = count;
         do {
-            // each record is 0x14 bytes
-            // sub_140f6f580 is NiAnimation::ProcessTimeAndApply
-            callResult = NiRotKey_SaveBinary((__int64)context, records);  // src: GUESS (low)
+            NiRotKey_SaveBinary((__int64)context, records);  // src: GUESS (low)
             records += 0x14;
             --remaining;
         } while (remaining);
     }
-    return callResult;  // src: GUESS (low)
 }
 
 // sub_140f91730  name: NiLinRotKey::CreateArray  // src: FO4_PDB (?CreateArray@NiLinRotKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.1 above the next one)

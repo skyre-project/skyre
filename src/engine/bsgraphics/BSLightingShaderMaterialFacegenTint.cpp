@@ -20,8 +20,8 @@ extern "C" char vtbl_141b40130[];
 extern "C" char DAT_141b40130[];
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(BSLightingShaderMaterialBase* self, const BSShaderMaterial* src);  // 1415237e0
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* data, unsigned int len);  // 140ce2510
-extern "C" int NiColor_SaveBinary(void* field, NiStream* stream);  // 140ef2fd0
-extern "C" int NiColor_LoadBinary(void* field, NiStream* stream);  // 140ef2f10
+extern "C" void NiColor_SaveBinary(void* field, NiStream* stream);  // 140ef2fd0
+extern "C" void NiColor_LoadBinary(void* field, NiStream* stream);  // 140ef2f10
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c
 
 // sub_141526e30  name: BSLightingShaderMaterialFacegenTint::Ctor  // src: COMMONLIB (CommonLibSSE-po3)

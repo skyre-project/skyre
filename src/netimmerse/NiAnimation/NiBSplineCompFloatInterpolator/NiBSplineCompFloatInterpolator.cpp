@@ -1,5 +1,6 @@
 // NiBSplineCompFloatInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineCompFloatInterpolator.h
+#include "ni_stream_binary.h"
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -61,16 +62,11 @@ NiObject* NiBSplineCompFloatInterpolator::CreateClone(void* kCloning /* name src
 }
 
 // sub_140f78d00  name: NiBSplineCompFloatInterpolator::LoadBinary  // src: FO4_PDB (NiBSplineCompFloatInterpolator::LoadBinary, vttail_end sim 0.89)
-// Calls sub_140f7a460, then dispatches through obj->fn(+0x10) on a2->[0x298] and accumulates the result into obj+8.
-int NiBSplineCompFloatInterpolator::SaveBinary_140f78d00(NiStream* stream /* src: GUESS (medium) */) {
+// the offsets and half ranges of the compact control points
+void NiBSplineCompFloatInterpolator::LoadBinary_140f78d00(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f78d00);
-    this->SaveBinary_140f7a460(stream);
-    // iStr (+0x298) is the binary stream whose function slot at +0x10 is called
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
-    int version = 4;  // src: GUESS (low)
-    int written = (((int (*)(char*, char*, unsigned int, int*, int))binStream->_readFn))((char*)binStream, (char*)&this->compactOffset, 8, &version, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    return written;  // src: GUESS (low)
+    this->LoadBinary_140f7a460(stream);
+    NiStreamLoadBinary(*stream, &this->compactOffset, 2);
 }
 
 // sub_140f78d70  name: NiBSplineCompFloatInterpolator::RegisterStreamables  // src: FO4_PDB (NiBSplineCompFloatInterpolator::RegisterStreamables, Diaphora partial match (Local affinity, ratio 0.835), agrees with candidate rank 1)
@@ -81,15 +77,10 @@ bool NiBSplineCompFloatInterpolator::ResolveSplineChannel(NiStream* value /* src
 }
 
 // sub_140f78d90  name: NiBSplineCompFloatInterpolator::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplineCompFloatInterpolator@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140f78d90: calls sub_140f7a520, then virtual +0x18 on a2->[0x2A0] with (a1+0x38, 8, &4, 1) and accumulates the result into that object's [+8].
 void NiBSplineCompFloatInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f78d90);
     this->NiBSplineFloatInterpolator::SaveBinary(kStream);
-    NiBinaryStream* oStream = kStream->oStr;  // src: GUESS (medium) stream's oStr at +0x2A0
-    int argValue = 4;  // src: GUESS (low) passed by pointer as the 3rd argument
-    int count = ((int (*)(void*, void*, unsigned int, int*, int))oStream->_writeFn)(oStream, &this->compactOffset, 8, &argValue, 1);  // src: GUESS (low)
-    oStream->_absoluteCurrentPos += count;
-    return;  // src: GUESS (low)
+    NiStreamSaveBinary(*kStream, &this->compactOffset, 2);
 }
 
 // sub_140f78df0  name: NiBSplineCompFloatInterpolator::IsEqual  // src: FO4_PDB (NiBSplineCompFloatInterpolator::IsEqual, Diaphora partial match (Local affinity, ratio 0.891), agrees with candidate rank 1)

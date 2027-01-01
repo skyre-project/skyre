@@ -53,7 +53,7 @@ struct NiColorExtraDataObj {
 };
 }
 extern "C" void NiColorA_LoadBinary_f31c0(void*, NiStream*);  // 140ef31c0
-extern "C" int NiColorA_SaveBinary_f32b0(void* self, NiStream* niStream);  // 140ef32b0
+extern "C" void NiColorA_SaveBinary_f32b0(void* self, NiStream* niStream);  // 140ef32b0
 extern "C" char DAT_141a4d288[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
@@ -77,7 +77,6 @@ NiObject* NiColorExtraData::CreateClone(void* cloning__p /* src: GUESS (medium) 
 }
 
 // sub_140f10a10  name: NiColorExtraData::LoadBinary  // src: FO4_PDB (NiColorExtraData::LoadBinary, vttail_end sim 1.00)
-// sub_140f10a10: calls sub_140ef9880((NiExtraData*)a1, a2), then tail-calls sub_140ef31c0(a1+0x18,a2).
 void NiColorExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f10a10);
     this->NiExtraData::LoadBinary(stream);
@@ -85,10 +84,8 @@ void NiColorExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 }
 
 // sub_140f10a70  name: NiColorExtraData::SaveBinary  // src: FO4_PDB (NiColorExtraData::SaveBinary, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.753), agrees with candidate rank 1)
-// sub_140f10a70: calls sub_140ef9920((NiExtraData*)a1, a2), then tail-calls sub_140ef32b0(a1+0x18,a2).
 void NiColorExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f10a70);
-    // Base class serialisation first; the color fields follow at +0x18.
     this->NiExtraData::SaveBinary(kStream);
     return (void)(NiColorA_SaveBinary_f32b0(&this->colorAR, kStream));
 }

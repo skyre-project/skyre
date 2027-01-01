@@ -396,8 +396,8 @@ struct Block20 {
 };
 }
 typedef unsigned long long u64;
-extern "C" void* bhkUnaryAction_LoadBinary(bhkUnaryAction* self /* src: GUESS (high) */, NiStream* ctx /* src: GUESS (medium) */);  // 141090a30
-extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141090af0
+extern "C" void bhkUnaryAction_LoadBinary(bhkUnaryAction* self /* src: GUESS (high) */, NiStream* ctx /* src: GUESS (medium) */);  // 141090a30
+extern "C" void bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141090af0
 namespace {
 // Struct_1410bddf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bddf0_node {
@@ -674,7 +674,7 @@ void bhkLiquidAction::KillCinfo(bool doFree /* src: GUESS (high) */) {
 // sub_1410becd0  name: bhkLiquidAction::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // Reads the object from a file and turns its four float settings around if the file has the other byte order.
 // body: MUDCRAB (unmapped/support/Obj10becd0.cpp)
-unsigned int* bhkLiquidAction::LoadBinary_1410becd0(NiStream* ctx /* src: GUESS (low) */) {
+void bhkLiquidAction::LoadBinary_1410becd0(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(1410becd0);
     struct LiquidSettings {
         unsigned int unk00[4];          // 00
@@ -682,26 +682,23 @@ unsigned int* bhkLiquidAction::LoadBinary_1410becd0(NiStream* ctx /* src: GUESS 
     };
 
     NiStream* stream = ctx;
-    void* unused = bhkUnaryAction_LoadBinary(this, stream);
+    bhkUnaryAction_LoadBinary(this, stream);
     if (stream->sourceIsLittleEndian == 1)
-        return (unsigned int*)unused;
+        return;
     bool isNull;
     LiquidSettings* settings = (LiquidSettings*)CreateCinfo(&isNull);
     settings->values[0] = _byteswap_ulong(settings->values[0]);
     settings->values[1] = _byteswap_ulong(settings->values[1]);
     settings->values[2] = _byteswap_ulong(settings->values[2]);
     settings->values[3] = _byteswap_ulong(settings->values[3]);
-    return settings->unk00;
 }
 
 // sub_1410bed30  name: bhkLiquidAction::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkLiquidAction, by order between named slots)
-// sub_1410bed30: virtual fetch at vtbl+0x178, conditional bswap of 4 dwords, call sub_141090af0, bswap again.
 // body: MUDCRAB (unmapped/support/Obj10bed30.cpp)
 void bhkLiquidAction::SaveBinary_1410bed30(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410bed30);
     char flag;  // src: GUESS (low)  -- out-param for the virtual fetch
     unsigned int* fields = (unsigned int*)this->CreateCinfo((bool*)&flag);  // src: GUESS (medium)
-    // Byte-swap only when the stream is not in the native-endian mode (flag at +0x20C == 1).
     if (stream->saveLittleEndian != 1) {
         fields[4] = _byteswap_ulong(fields[4]);
         fields[5] = _byteswap_ulong(fields[5]);

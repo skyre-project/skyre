@@ -44,8 +44,7 @@ extern "C" long long NiAnimationKey_GuaranteeKeyAtStartAndEnd(long long, int, vo
 extern "C" int DAT_14369a278;
 
 // sub_140f866e0  name: NiRotData::SaveBinary  // src: FO4_PDB (NiRotData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.743), agrees with candidate rank 1)
-// sub_140f866e0: read count+index via stream vtable (v+0x18), then optional dispatch through DAT_14331e9a0[index].
-void NiRotData::LoadBinary_140f866e0(char* kStream /* name src: FO4_PDB */) {
+void NiRotData::SaveBinary_140f866e0(char* kStream /* name src: FO4_PDB */) {
     NiStream* ctx = (NiStream*)kStream;
     SKD_FN(140f866e0);
     NiObject_SaveBinary();
@@ -116,7 +115,6 @@ NiRotData* NiRotData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 }
 
 // sub_140f865c0  name: NiRotData::LoadBinary  // src: FO4_PDB (NiRotData::LoadBinary, vttail_end sim 0.83)
-// sub_140f865c0: deserializes a typed array/block from stream at loadStream+0x298 and attaches it via sub_140f869a0
 void NiRotData::LoadBinary(NiStream* loadStream /* src: GUESS (medium) */) {
     SKD_FN(140f865c0);
     unsigned int count;

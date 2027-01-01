@@ -115,7 +115,7 @@ struct Obj_140f76a30 {
 }
 
 // sub_140f76670  name: NiBSplineBasisData::LoadBinary  // src: FO4_PDB (NiBSplineBasisData::LoadBinary, vttail_end sim 0.89)
-void NiBSplineBasisData::SaveBinary_140f76670(void* owner__p /* src: GUESS (low) */) {
+void NiBSplineBasisData::LoadBinary_140f76670(void* owner__p /* src: GUESS (low) */) {
     NiStream* owner = (NiStream*)owner__p;
     SKD_FN(140f76670);
     NiObject_LoadBinary();
@@ -123,7 +123,6 @@ void NiBSplineBasisData::SaveBinary_140f76670(void* owner__p /* src: GUESS (low)
 }
 
 // sub_140f766f0  name: NiBSplineBasisData::SaveBinary  // src: LE_MAP (?SaveBinary@NiBSplineBasisData@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140f766f0: calls nullsub, invokes fn-ptr at obj+0x18 on (a1+0x10, 4, &flag=4, 1), accumulates result into obj+8
 void NiBSplineBasisData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f766f0);
     NiStream* ctx = kStream;

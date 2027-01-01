@@ -58,9 +58,9 @@ struct TagScope_1410b1540 {
     ~TagScope_1410b1540() { tls_memContext = old; }
 };
 }
-extern "C" void* bhkShape_LoadBinary(void* self, NiStream* stream);  // 141082cf0
+extern "C" void bhkShape_LoadBinary(void* self, NiStream* stream);  // 141082cf0
 extern "C" char DAT_141867590[];
-extern "C" __int64 bhkShape_SaveBinary(bhkShape* self /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
+extern "C" void bhkShape_SaveBinary(bhkShape* self /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 struct bhkRefObject;
@@ -219,15 +219,13 @@ void bhkPlaneShape::KillCinfo(bool freeSerializable /* src: GUESS (medium) */) {
 }
 
 // sub_1410b1730  name: bhkPlaneShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_1410b1730: conditional byte-swap of a 0x40-byte record via vfunc 0x178, then *DAT_141867590 scale of two __m128 slots when a2->+8 < 0x2F.
-void* bhkPlaneShape::LoadBinary_1410b1730(NiStream* record /* src: GUESS (low) */) {
+void bhkPlaneShape::LoadBinary_1410b1730(NiStream* record /* src: GUESS (low) */) {
     SKD_FN(1410b1730);
     __m128* retval;  // src: GUESS (low)
     unsigned int* words;  // src: GUESS (medium)
     char slot0;  // src: GUESS (low)
     char slot1;  // src: GUESS (low)
-    retval = (__m128*)bhkShape_LoadBinary(this, record);  // src: GUESS (low)
-    // Byte-swap the record when the flag at +0x20D is not 1 (non-native data).
+    bhkShape_LoadBinary(this, record);  // src: GUESS (low)
     if (record->sourceIsLittleEndian != 1) {
         words = (unsigned int*)this->CreateCinfo((bool*)&slot0);
         words[4] = _byteswap_ulong(words[4]);
@@ -249,11 +247,9 @@ void* bhkPlaneShape::LoadBinary_1410b1730(NiStream* record /* src: GUESS (low) *
         retval[2] = _mm_mul_ps(retval[2], *(__m128*)kVec4_0p1);
         retval[3] = _mm_mul_ps(retval[3], *(__m128*)kVec4_0p1);
     }
-    return retval;  // src: GUESS (low)
 }
 
 // sub_1410b1820  name: bhkPlaneShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkPlaneShape, by order between named slots)
-// sub_1410b1820: vfunc+0x178 fetch, conditional BSWAP of 12 dwords, call sub_141082d70, conditional BSWAP again.
 // body: MUDCRAB (bshavok/bhkPlaneShape_10b1820.cpp)
 void bhkPlaneShape::SaveBinary_1410b1820(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410b1820);
@@ -262,7 +258,6 @@ void bhkPlaneShape::SaveBinary_1410b1820(NiStream* stream /* src: GUESS (medium)
     char fetchFlag;  // src: GUESS (low)  out-parameter of the vfunc, unused here
     data = (unsigned int*)this->CreateCinfo((bool*)&fetchFlag);
     savedData = data;
-    // stream flag at +0x20C: when not 1, the 12 dwords are byte-swapped before saving
     if (*((char*)stream + 0x20C) != 1) {
         data[4] = _byteswap_ulong(data[4]);
         data[5] = _byteswap_ulong(data[5]);

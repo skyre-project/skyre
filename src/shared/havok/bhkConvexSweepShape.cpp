@@ -28,7 +28,7 @@ struct Struct_1410ac640_record {
 static_assert(sizeof(Struct_1410ac640_record) == 0x18, "Struct_1410ac640_record layout");
 }
 extern "C" long long NiStream_ResolveLinkID(NiStream*);  // 140ee5310
-extern "C" unsigned int* bhkConvexShape_LoadBinary(bhkConvexShape*, NiStream*);  // 141083c10
+extern "C" void bhkConvexShape_LoadBinary(bhkConvexShape*, NiStream*);  // 141083c10
 extern "C" char DAT_141a8bb98[];
 extern "C" void bhkSerializable_Kill(bhkSerializable* self);  // 141082b90
 extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self) throw(...);  // 141083bd0
@@ -61,7 +61,6 @@ extern "C" char DAT_141827e28[];
 extern "C" char DAT_141827fe0[];
 // 140cde250
 // sub_1410ac480  name: bhkConvexSweepShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_1410ac480: call helpers on (a1,a2), then tail-dispatch a2's vtable slot 0x50 with (a2, helper result).
 void bhkConvexSweepShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410ac480);
     // Helper result is passed on to the stream's ChangeObject slot (0x50 = slot 0x0A).
