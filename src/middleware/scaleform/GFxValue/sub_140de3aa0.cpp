@@ -1,16 +1,12 @@
-// The constructor function of ActionScript's class BevelFilter. The name of the class here is a wrong guess: src: GUESS (confidence: low).
+// name: GASBevelFilterCtorFunction::GlobalCtor  // src: LE_MAP (?GlobalCtor@GASBevelFilterCtorFunction@@SAXABVGASFnCall@@@Z, matched by reading the code, confidence: high: makes a GASBevelFilterObject and fills it from the arguments)
+// The constructor function of ActionScript's class BevelFilter.
 #include <string.h>
-#include "skd.h"
-#include "types/GASGradientBevelFilter.h"
 #include "gfx_filter_object.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" char vtbl_141a3aaa8[], vtbl_141a3aaf0[];  // GASBevelFilterObject
 
-// sub_140de3aa0  name: GASGradientBevelFilter::GASGradientBevelFilter  // src: GUESS (confidence: high) (Header comment names it the GradientBevelFilter ctor; allocates the filter object, sets defaults, pa)
-void GASGradientBevelFilter::Construct_140de3aa0() {
-    SKD_FN(140de3aa0);
-    const auto* const call = (const gfx::FunctionCall*)this;
+extern "C" void sub_140de3aa0(const gfx::FunctionCall* call) {
     const gfx::LocalObject<gfx::FilterObject> filter = {gfx::FilterOfCall(call, gfx::kBevelFilterObject, gfx::kBevel, gfx::kFilterShadow | gfx::kFilterHighlight, vtbl_141a3aaa8, vtbl_141a3aaf0)};
     GASValue_SetAsObject(call->result, filter.object);
     gfx::BlurFilterParams& blur = filter->Filter.Blur;

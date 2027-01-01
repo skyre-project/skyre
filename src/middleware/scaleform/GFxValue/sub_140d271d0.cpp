@@ -30,7 +30,7 @@ extern "C" void* vtbl_141a292a8[];
 
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" void GFxLogBase_LogParseAction(void* a1, const char* a2, ...);  // 140d2b8d0
-extern "C" long long sub_140d2d340(char* actionBuffer, char* loadProcess);
+extern "C" long long GASDoAction_Read(char* actionBuffer, char* loadProcess);  // 140d2d340
 extern "C" void GArrayDataBase_unsigned_char_Reserve_2d810(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140d2d810
 extern "C" bool GFxStream_PopulateBuffer(GFxStream* self, int need);  // 140d78540
 extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* self, unsigned long long bytes);  // 140d818b0
@@ -65,7 +65,7 @@ extern "C" void sub_140d271d0(Struct_140d271d0_a1* loadProcess /* src: GUESS (me
     }
     current[1] = 0;
     *current = vtbl_141a292a8;
-    sub_140d2d340((char*)current, (char*)loadProcess);
+    GASDoAction_Read((char*)current, (char*)loadProcess);
     Struct_140d271d0_vec* vec = (Struct_140d271d0_vec*)((unsigned long long*)loadProcess + 0x7A);
     unsigned long long unk08 = (unsigned long long)vec->count;
     unsigned long long unk10 = (unsigned long long)vec->capacity;

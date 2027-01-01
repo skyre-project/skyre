@@ -15,7 +15,7 @@ extern "C" float DAT_1420b80c8;
 extern "C" float DAT_1420b80e0;
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* array);  // 140ce2900
-extern "C" void sub_1407a5390(ControllerInputTimedBuffer* buffer, ControllerInputTimedBuffer::OutputFrameData* output, ControllerInputTimedBuffer::Sample* sample) throw(...);
+extern "C" void ControllerInputTimedBuffer_SendEventsOfSample(ControllerInputTimedBuffer* buffer, ControllerInputTimedBuffer::OutputFrameData* output, ControllerInputTimedBuffer::Sample* sample) throw(...);  // 1407a5390
 
 namespace {
 __forceinline float LimitPerSecond(float limit, float threshold) {
@@ -112,5 +112,5 @@ extern "C" void sub_1407a4e50(ControllerInputTimedBuffer* self, const Controller
 
     output->direction = self->samples[self->firstSample].input.direction;
     output->speed = self->samples[self->firstSample].input.speed;
-    sub_1407a5390(self, output, &self->samples[self->firstSample]);
+    ControllerInputTimedBuffer_SendEventsOfSample(self, output, &self->samples[self->firstSample]);
 }

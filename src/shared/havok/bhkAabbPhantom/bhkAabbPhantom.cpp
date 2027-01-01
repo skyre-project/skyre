@@ -85,7 +85,7 @@ extern "C" void bhkWorldObject_CopyMembers(bhkSerializable* a, bhkSerializable* 
 extern "C" void bhkWorldObject_SaveBinary(bhkWorldObject* self, NiStream* stream);  // 141047980
 struct MemoryManager;
 extern "C" __m128 DAT_1419ba670;
-extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
+extern "C" unsigned long long bhkWorldObject_CopyCinfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 namespace {
@@ -247,7 +247,7 @@ bhkSerializable* bhkAabbPhantom::GetOrCreateCinfo(bool* created /* src: GUESS (h
         }
         *(char**)&this->serializable = (char*)ci;
         if (this->referencedObject != nullptr) {
-            bhkWorldObject_GetCollisionFilterInfo(this, (hkWorldObjectCinfo*)ci);
+            bhkWorldObject_CopyCinfo(this, (hkWorldObjectCinfo*)ci);
             Struct_141083610_phantom* phantom = (Struct_141083610_phantom*)this->referencedObject;  // src: GUESS (medium)
             __m128 mn, mx;  // src: GUESS (medium)
             if (phantom) {

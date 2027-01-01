@@ -198,7 +198,7 @@ extern "C" void* BSPathingLocation_assign(void* dst, void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" char* BSPathingLocation_GetCell(void* a);  // 1411b7070
 extern "C" void* BSPathingLocation_ctor_b6810(void* out, void* pos, void* space);  // 1411b6810
-extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" BSPathingLocation* BSPathingNode_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" BSPathingLocation* BSVirtualPathingNode_ctor_03710(void* self, void* a2);  // 141203710
 extern "C" void NavMeshSearchFitSphere_ctor(void* q);  // 1404ea8a0
 extern "C" void NavMeshSearchFitSphere_dtor_ea9e0(void* q);  // 1404ea9e0
@@ -264,7 +264,7 @@ __forceinline void PushHeapPoint(char* path, void* loc) {
         LocInfo c2;
         BSPathingLocation_ctor_b6600(&c2, &copy);
         float v[3] = {zx, zy, zz};
-        BSPathBuilder_ctor_03cd0(*(char**)pa + (unsigned long long)idx * 0x48, &c2, (unsigned*)v);
+        BSPathingNode_ctor_03cd0(*(char**)pa + (unsigned long long)idx * 0x48, &c2, (unsigned*)v);
         BSPathingLocation_dtor_b6ab0(&c2);
     }
     BSPathingLocation_dtor_b6ab0(&copy);

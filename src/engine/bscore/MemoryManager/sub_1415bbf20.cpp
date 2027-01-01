@@ -85,7 +85,7 @@ void* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEn
 void SharedPtrControlBlock_Decref(void* p);
 void sub_1415e1dd0();
 void* UI_Manager_ctor(void* self, unsigned a);
-void UIManager_Refresh();
+void UIManager_InitPages();
 void Marketplace_RegisterEventHandlers();
 void sub_1415e18d0();
 unsigned BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned a, int b);
@@ -354,7 +354,7 @@ extern "C" void sub_1415bbf20(Cfg* cfg) {
     }
 
     g_MemoryManager_Shutdown_bb9b0_pGlobalMgr = new Big(cfg->dw24);
-    if (cfg->dw24 == 2) UIManager_Refresh();
+    if (cfg->dw24 == 2) UIManager_InitPages();
     Marketplace_RegisterEventHandlers();
     sub_1415e18d0();
 
@@ -402,7 +402,7 @@ extern "C" void sub_1415bbf20(Cfg* cfg) {
                     UIManager_DispatchMessageToTarget(beg, ((char**)beg)[partIdx], obj);
                 }
             }
-            UIManager_Refresh();
+            UIManager_InitPages();
         }
         sub_1415c1f70();
     }

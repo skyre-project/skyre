@@ -45,7 +45,7 @@ extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(void* a);  //
 extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* self);  // 141203bc0
 extern "C" long long BSPathingLocation_ctor_b6600(char* out, char* src);  // 1411b6600
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
-extern "C" void* BSPathBuilder_ctor_03cd0(void* a, void* b, const NiPoint3* c);  // 141203cd0
+extern "C" void* BSPathingNode_ctor_03cd0(void* a, void* b, const NiPoint3* c);  // 141203cd0
 extern "C" void BSPathingNode_SetActionAtNode(void* a, void* b);  // 141204030
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
@@ -99,7 +99,7 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
                 vec[0] = vecX;
                 vec[1] = vecY;
                 vec[2] = vecZ;
-                BSPathBuilder_ctor_03cd0(((Struct_141207430_unk90_el*)store->pathNodes)[slotIdx].pathNode, (void*)payload, (const NiPoint3*)vec);
+                BSPathingNode_ctor_03cd0(((Struct_141207430_unk90_el*)store->pathNodes)[slotIdx].pathNode, (void*)payload, (const NiPoint3*)vec);
                 BSPathingLocation_dtor_b6ab0((char*)payload);
             }
             BSPathingLocation_dtor_b6ab0((char*)insertedEntry);

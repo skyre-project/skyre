@@ -175,7 +175,7 @@ extern "C" void BSPathingLocation_ctor_b6600(void* dst, void* src);  // 1411b660
 extern "C" void* BSPathingLocation_assign(void* dst, void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" BSPathingLocation* BSVirtualPathingNode_ctor_03710(void* self, void* a2);  // 141203710
-extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" BSPathingLocation* BSPathingNode_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(float* a, void* b);  // 14120e4f0
 extern "C" float MovementUtils_ComputeHeadingFromVector(float* v);  // 14120e4a0
 extern "C" float MovementUtils_ComputePitchFromVector(float* v);  // 14120e4c0
@@ -538,7 +538,7 @@ extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, BSPathingSolution** p
                 LocInfo secondCopy;
                 BSPathingLocation_ctor_b6600(&secondCopy, &copy);
                 float v[3] = {zx, zy, zz};  // src: GUESS (medium) zero vector used as the element's extra data
-                BSPathBuilder_ctor_03cd0(*(char**)pa + (unsigned long long)idx * 0x48, &secondCopy, (unsigned*)v);
+                BSPathingNode_ctor_03cd0(*(char**)pa + (unsigned long long)idx * 0x48, &secondCopy, (unsigned*)v);
                 BSPathingLocation_dtor_b6ab0(&secondCopy);
             }
             BSPathingLocation_dtor_b6ab0(&copy);

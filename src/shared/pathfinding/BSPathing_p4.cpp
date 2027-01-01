@@ -60,15 +60,15 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 }
-extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, void* src);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" Struct_1404f9830* BSPathingSolution_ctor(char* self);
-extern "C" void BSPathingSolution_dtor(char* self);
-extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);
-extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);
-extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;
-extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
+extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, void* src);  // 1404f3a10
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" Struct_1404f9830* BSPathingSolution_ctor(char* self);  // 1411d7270
+extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
+extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);  // 1411d7bc0
+extern "C" BSPathingLocation* BSPathingNode_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
+extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
+extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 // 1411b6ab0
 namespace {
 
@@ -102,7 +102,7 @@ struct NodeTemp {
 struct Elem72 {
     char data[0x48];
     __forceinline Elem72(void* node, unsigned int* vec) {
-        BSPathBuilder_ctor_03cd0(this, node, vec);
+        BSPathingNode_ctor_03cd0(this, node, vec);
     }
 };
 

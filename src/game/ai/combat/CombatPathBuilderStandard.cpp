@@ -471,10 +471,10 @@ extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" char BSTArray_CopyTo_f3240(void* src, void* dst);  // 1404f3240
 extern "C" bool CombatRayCastPath_BuildPath(char* self, const Rec_1408e0760* rec1, const Rec_1408e0760* rec2);  // 1408de1d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);
+extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b7080
 extern "C" unsigned int BSPathManager_GetRayCastPath(long long* ownerPtr, unsigned long long* keyPtr, long long a3, long long a4, long long a5);  // 1411f3580
-extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, BSPathingLocation* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" BSPathingLocation* BSPathingNode_ctor_03cd0(void* self, BSPathingLocation* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" float DAT_1420a3cb8;
@@ -625,7 +625,7 @@ __forceinline void PushEntry(char* mgr, Obj48 val) {
         v.x = x;
         v.y = y;
         v.z = z;
-        ((void* (*)(void* a1, void* a2, const NiPoint3* a3))BSPathBuilder_ctor_03cd0)((char*)&((Struct_PushEntry_data_el*)(((clib::BSTArray<void*>*)arr)->data))[idx], &copy, (const NiPoint3*)&v);
+        ((void* (*)(void* a1, void* a2, const NiPoint3* a3))BSPathingNode_ctor_03cd0)((char*)&((Struct_PushEntry_data_el*)(((clib::BSTArray<void*>*)arr)->data))[idx], &copy, (const NiPoint3*)&v);
     }
 }
 
@@ -1045,7 +1045,7 @@ void CombatPathBuilderStandard::BuildStraightRaycastPath() {
                     vec[0] = vecX;
                     vec[1] = vecY;
                     vec[2] = vecZ;
-                    BSPathBuilder_ctor_03cd0((char*)&((Struct_1408e0760_arrBase_el*)(*(char**)arrBase))[idx], goalLoc, (unsigned int*)vec);
+                    BSPathingNode_ctor_03cd0((char*)&((Struct_1408e0760_arrBase_el*)(*(char**)arrBase))[idx], goalLoc, (unsigned int*)vec);
                     ((void (*)(BSPathingLocation* self))BSPathingLocation_dtor_b6ab0)(goalLoc);
                 }
                 ((void (*)(BSPathingLocation* self))BSPathingLocation_dtor_b6ab0)(startLoc);
@@ -1271,7 +1271,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                             vec[0] = vecX;
                             vec[1] = vecY;
                             vec[2] = vecZ;
-                            ((BSPathingLocation * (*)(void* a1, void* a2, unsigned int* a3)) BSPathBuilder_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], nodeLocCopy, (unsigned int*)vec);
+                            ((BSPathingLocation * (*)(void* a1, void* a2, unsigned int* a3)) BSPathingNode_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], nodeLocCopy, (unsigned int*)vec);
                             BSPathingLocation_dtor_b6ab0(nodeLocCopy);
                         }
                         BSPathingLocation_dtor_b6ab0(nodeLoc);
@@ -1302,7 +1302,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                                     vec[0] = vecX;
                                     vec[1] = vecY;
                                     vec[2] = vecZ;
-                                    ((BSPathingLocation * (*)(void* a1, void* a2, unsigned int* a3)) BSPathBuilder_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], nodeLocCopy, (unsigned int*)vec);
+                                    ((BSPathingLocation * (*)(void* a1, void* a2, unsigned int* a3)) BSPathingNode_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], nodeLocCopy, (unsigned int*)vec);
                                     BSPathingLocation_dtor_b6ab0(nodeLocCopy);
                                 }
                                 BSPathingLocation_dtor_b6ab0(nodeLoc);

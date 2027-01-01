@@ -1,4 +1,4 @@
-// name: AIPackageTarget::AIPackageTarget  // src: GUESS (confidence: low) (returns self after base init, allocates a pooled block stored at +0x30 with addref, copies 3-dword r)
+// name: BSPathingNode::BSPathingNode  // src: LE_MAP (??0BSPathingNode@@QAE@ABVBSPathingLocation@@ABV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@ABVNiPoint3@@@Z, matched by reading the code, confidence: high: the action at the node is a new MovementMessageActivateDoor for the door)
 #include "types/Struct_1412040c0.h"
 #include "types/MovementMessageActivateDoor.h"
 #include "types/BSPathingNode.h"

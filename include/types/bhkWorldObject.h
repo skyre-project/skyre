@@ -128,7 +128,7 @@ struct bhkWorldObject : public bhkSerializable {
     SKD_METHOD HavokCollidableRecord* GetCollidable();  // sub_141047b20
     SKD_METHOD void UpdateCFilter();                    // sub_141047ba0
     SKD_METHOD unsigned ReleaseReferencedObject();      // sub_141048570
-    SKD_METHOD unsigned long long GetCollisionFilterInfo(hkWorldObjectCinfo* out /* src: GUESS (medium) */); // sub_1410484b0
+    SKD_METHOD void CopyCinfo(hkWorldObjectCinfo* out /* src: GUESS (medium) */); // sub_1410484b0
     SKD_METHOD __int64 CopyMembers_47be0(bhkSerializable* context /* src: GUESS (low) */, NiCloningProcess* other /* src: GUESS (low) */); // sub_141047be0
     SKD_METHOD long long SetCollisionGroup(int highBits /* src: GUESS (low) */); // sub_141048300
     SKD_METHOD void SetUnderwater(bool increment /* src: GUESS (high) */); // sub_141048380

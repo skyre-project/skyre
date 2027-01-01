@@ -18,6 +18,7 @@
 #include "types/ahkpWorld.h"
 #include "types/bhkConstraint.h"
 #include "types/hkMemoryAllocator.h"
+#include "collision_filter.h"
 #include "global_names.h"  // global names
 #include "types/ahkpCharacterRigidBody.h"
 #include "types/NiCloningProcess.h"
@@ -510,31 +511,16 @@ void bhkWorldObject::SaveBinary(NiStream* stream) {
     this->KillCinfo(flag);
 }
 
-// sub_1410484b0  name: bhkWorldObject::GetCollisionFilterInfo  // src: GUESS (confidence: medium) (reads referencedObject's +0x20 entry and +0x4C value into an output struct, tags allocations 0x30)
-// sub_1410484b0: fills `out` from the entry at (*(self + 0x10) + 0x20) under alloc tag 0x30.
-unsigned long long bhkWorldObject::GetCollisionFilterInfo(hkWorldObjectCinfo* out /* src: GUESS (medium) */) {
+// sub_1410484b0  name: bhkWorldObject::CopyCinfo  // src: LE_MAP (?CopyCinfo@bhkWorldObject@@IAEXAAVhkWorldObjectCinfo@@@Z, matched by reading the code, confidence: high: writes the members of the description from the object; the CopyCinfo of bhkAabbPhantom calls it)
+void bhkWorldObject::CopyCinfo(hkWorldObjectCinfo* out /* src: GUESS (medium) */) {
     SKD_FN(1410484b0);
-    bhkRefObject* self /* src: GUESS (high) */ = (bhkRefObject*)this;
-    unsigned saved = tls_memContext;  // src: GUESS (medium) saved TLS alloc tag
-    tls_memContext = MC_HAVOK_WORLD;
-    long long obj = (long long)self->referencedObject;  // src: GUESS (medium) referenced object address
-    hkpLinkedCollidable* collidable = obj ? &((hkpWorldObject*)obj)->collidable : nullptr;
-    if (collidable) {
+    AutoMemContext context(MC_HAVOK_WORLD);
+    if (const hkpLinkedCollidable* collidable = CollidableOf(this)) {
         out->shape = collidable->shape;
         out->broadPhaseType = collidable->broadPhaseHandle.type;
     }
     out->properties.size = 0;
-    obj = (long long)self->referencedObject;
-    unsigned long long result = obj;  // src: GUESS (low) return value
-    if (!obj || obj == -0x20LL) {
-        out->collisionFilterInfo = 0;
-        tls_memContext = saved;
-    } else {
-        result = ((hkpWorldObject*)obj)->collidable.broadPhaseHandle.collisionFilterInfo;
-        out->collisionFilterInfo = result;
-        tls_memContext = saved;
-    }
-    return result;
+    out->collisionFilterInfo = CollisionFilterOf(this).filter;
 }
 
 // sub_141047be0  name: bhkWorldObject::CopyMembers  // src: GUESS (confidence: high) (clone override that also carries the world object's own data over; LE map)

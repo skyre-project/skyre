@@ -32,9 +32,9 @@ struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 
-extern "C" void* BSPathingLocation_ctor_b6600(void* buf, const void* a);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
-extern "C" void* BSPathBuilder_ctor_03cd0(void* dst, void* src, const NiPoint3* v);  // 141203cd0
+extern "C" void* BSPathingLocation_ctor_b6600(void* buf, const void* a);  // 1411b6600
+extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
+extern "C" void* BSPathingNode_ctor_03cd0(void* dst, void* src, const NiPoint3* v);  // 141203cd0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
 extern "C" unsigned sub_1404f9830(BSPathingSolution* self /* src: GUESS (medium) */, BSPathingLocation* arg /* src: GUESS (low) */, float* vec3 /* src: GUESS (medium) */) {
@@ -56,7 +56,7 @@ extern "C" unsigned sub_1404f9830(BSPathingSolution* self /* src: GUESS (medium)
         tmp[0] = fx;
         tmp[1] = fy;
         tmp[2] = fz;
-        BSPathBuilder_ctor_03cd0((char*)&((Struct_1404f9830_arr_el*)(*(void**)arr))[((size_t)index * 9)], dstRef, (const NiPoint3*)tmp);  // src: GUESS (low)
+        BSPathingNode_ctor_03cd0((char*)&((Struct_1404f9830_arr_el*)(*(void**)arr))[((size_t)index * 9)], dstRef, (const NiPoint3*)tmp);  // src: GUESS (low)
         BSPathingLocation_dtor_b6ab0(dstRef);
     }
     BSPathingLocation_dtor_b6ab0(srcRef);

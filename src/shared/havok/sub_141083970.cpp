@@ -40,14 +40,14 @@ struct Struct_141083970_owner {
 static_assert(sizeof(Struct_141083970_owner) == 0x438, "Struct_141083970_owner layout");
 }
 
-extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* a, hkWorldObjectCinfo* b);  // 1410484b0
+extern "C" unsigned long long bhkWorldObject_CopyCinfo(bhkRefObject* a, hkWorldObjectCinfo* b);  // 1410484b0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" char DAT_1419ba670[];
 
 // Copies a 32-byte block from self->field(+0x10) (or a constant) into dst+0x30/+0x40, calling the +0x430 hooks.
 extern "C" void sub_141083970(bhkRefObject* self /* src: GUESS (high) */, Struct_141083970_dst* dst /* src: GUESS (medium) */) throw(...) {
-    bhkWorldObject_GetCollisionFilterInfo(self, (hkWorldObjectCinfo*)dst);
+    bhkWorldObject_CopyCinfo(self, (hkWorldObjectCinfo*)dst);
     Struct_141083970_data* data = (Struct_141083970_data*)self->referencedObject;  // src: GUESS (medium)
     if (data) {
         Struct_141083970_owner* owner = (Struct_141083970_owner*)(*(void* (**)(char*))(*(char**)self + 0x140))((char*)self);  // src: GUESS (medium)

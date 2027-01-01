@@ -662,7 +662,7 @@ extern "C" void sub_140bf1210(char* a);
 extern "C" long long hkaSkeletonUtils_transformModelPoseToLocalPose(int numTransforms, long long parentIndices, long long poseWorld, long long poseLocalOut);  // 140bf1410
 extern "C" void hkaRagdollInstance_setPoseModelSpace(void* ragdoll, char* pose, void* parent);  // 140bf4310
 extern "C" void bhkRagdollController_SetMotorTargets(void* self, char* pose);  // 141077590
-extern "C" void bhkRagdollController_ResetConstraintMotors(hkaRagdollInstance* ragdoll);  // 1410778d0
+extern "C" void bhkRagdollController_DisableMotors(hkaRagdollInstance* ragdoll);  // 1410778d0
 // 1410778d0
 namespace {
 struct LifoBuf48 {
@@ -1192,7 +1192,7 @@ rtti_done:
     return topTag.iOldMemContext;
 }
 
-// sub_1410778d0  name: bhkRagdollController::ResetConstraintMotors  // src: GUESS (confidence: medium) (iterates the controller's constraint list, dispatches per motor type 2 and 7 to reset helpers; calle)
+// sub_1410778d0  name: bhkRagdollController::DisableMotors  // src: GUESS (confidence: medium) (switches the motors of all hinge and ragdoll constraints of a ragdoll off)
 // sub_1410778d0: switches the motors of all constraints of a ragdoll off
 extern "C" void sub_1410778d0(hkaRagdollInstance* ragdoll) {
     const int boneCount = ragdoll->skeleton->bones.size;  // src: GUESS (high)
@@ -1836,7 +1836,7 @@ void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium
         this->driveMode = 1;
 
     if (this->isMotorResetPending) {
-        bhkRagdollController_ResetConstraintMotors(this->ragdollInstance);
+        bhkRagdollController_DisableMotors(this->ragdollInstance);
         this->isMotorResetPending = 0;
     }
 

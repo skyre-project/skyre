@@ -1,4 +1,4 @@
-// name: bhkRagdollController::ApplyBoneTransformWithUndo  // src: GUESS (confidence: low) (looks up a node by key, pushes its old transform into a paged queue, then writes new transform value)
+// name: `anonymous namespace'::CopyPoseFunctor::operator()  // src: LE_MAP (??RCopyPoseFunctor@?A0x466e8b8c@@QAE?AW4BSVisitControl@BSVisit@@PAVNiAVObject@@@Z, matched by reading the code, confidence: high: gives a bone the pose of the node with its name and keeps the old one)
 // Reconstructs sub_14107ae80 (RVA 0x107ae80): records previous node transform state into a paged undo/command list and applies new transform values.
 #include "types/NiAVObject.h"
 #include "types/NiNode.h"
@@ -177,7 +177,7 @@ struct PagedQueue {
     uint32_t count;
 };
 
-struct Context {
+struct CopyPoseFunctor {
     void* target;
     PagedQueue* queue;
     void* specialKey;
@@ -185,7 +185,7 @@ struct Context {
 
 }  // namespace
 
-extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */, NiAVObject* request /* src: GUESS (high) */) {
+extern "C" __int64 __fastcall sub_14107ae80(CopyPoseFunctor* ctx /* src: GUESS (high) */, NiAVObject* request /* src: GUESS (high) */) {
     const NiAVObject* srcState = request;  // src: GUESS (high)
     StringGuard key((void* const*)&request->name);
     if (key.ptr == ctx->specialKey) {

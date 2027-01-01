@@ -36,7 +36,7 @@ extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(unsigned* self, long
 extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* self);  // 1411c1260
 extern "C" void ReleasePathingReadLock(void);  // 1411c1290
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);  // 1411d7bc0
-extern "C" void* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" void* BSPathingNode_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
@@ -150,7 +150,7 @@ __forceinline void AddKnownPlaces(CombatPathBuilderOpen* builder) {
         if (index != 0xFFFFFFFF) {
             PathLocation copy(place);
             clib::NiPoint3 to = direction;
-            BSPathBuilder_ctor_03cd0(&nodes.data[index], &copy, (unsigned int*)&to);
+            BSPathingNode_ctor_03cd0(&nodes.data[index], &copy, (unsigned int*)&to);
         }
     }
 }

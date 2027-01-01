@@ -271,7 +271,7 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSPathingLocation_ctor_b6600(char* out, char* src);  // 1411b6600
 extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
-extern "C" void* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" void* BSPathingNode_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" void* vtbl_1417efb40[];
@@ -938,7 +938,7 @@ void AddPoint(BSPathingSolution* solution, const PathPoint* point) {
     }
     if (index == 0xFFFFFFFF) return;
     PathingLocation argument(copy.made);
-    BSPathBuilder_ctor_03cd0((char*)nodes->data + (size_t)kPathNodeSize * index, argument.made, (unsigned*)direction);
+    BSPathingNode_ctor_03cd0((char*)nodes->data + (size_t)kPathNodeSize * index, argument.made, (unsigned*)direction);
 }
 
 }  // namespace

@@ -518,27 +518,7 @@ __forceinline unsigned int FindInArray(const FormArray* arr /* src: GUESS (high)
     return idx;
 }
 }
-namespace {
-// Struct_14045e9d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14045e9d0_node {
-    unsigned long long procedureName;           // 00  src: GUESS (medium)
-    void* procedure;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14045e9d0_node) == 0x18, "Struct_14045e9d0_node layout");
-}
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
-extern "C" FactoryKey DAT_1431ec680;
-namespace {
-// Struct_140490db0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140490db0_entry {
-    unsigned long long procedureName;           // 00  src: GUESS (medium)
-    unsigned long long entryObj;           // 08  src: GUESS (low)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140490db0_entry) == 0x18, "Struct_140490db0_entry layout");
-}
-extern "C" FactoryKey DAT_1431ec9e8;
 extern "C" bool TESFile_GetActive(void*);  // 1401ce5b0
 extern "C" void TESForm_SetMaster(void*, bool);  // 1401e6050
 struct TESObjectCELL;
@@ -2457,20 +2437,6 @@ void TESDataHandler::DispatchSortedMatchingForms() {
         for (unsigned int j = 0; j < arr.size; ++j)  // src: GUESS (medium)
             TESTopic_RefreshFromSourceFiles(arr.data[j], special);
     }
-}
-
-// sub_14045e9d0  name: UnitTestBGSProcedureAcquire  // src: FO4_PDB (order: between 14045e970 and 14045eb50; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 156, here 141)
-// static
-void TESDataHandler::FindAddRefedByHashedKey() {
-    SKD_FN(14045e9d0);
-    delete ((ProcedureFactory*)ProcedureFactory_GetSingleton())->Create(BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName);
-}
-
-// sub_140490db0  name: TESDataHandler::GetCachedFormByKey  // src: GUESS (confidence: low) (hashes a fixed global key with CRC32, probes a bucketed table at singleton+0x1820, then calls virtua)
-// static
-void TESDataHandler::GetCachedFormByKey() {
-    SKD_FN(140490db0);
-    delete ((ProcedureFactory*)ProcedureFactory_GetSingleton())->Create(BGSProcedureTyped_kProcedureUseMagicParamTypes_ProcedureTypeName);
 }
 
 // sub_1401b67a0  name: TESDataHandler::LoadForm  // src: FO4_PDB (TESDataHandler::LoadForm, tufill sim 0.91)

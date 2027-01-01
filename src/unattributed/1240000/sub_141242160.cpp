@@ -23,9 +23,9 @@ extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */);  // 140ce0a20
-extern "C" void* BSPathingLocation_ctor_b6600(void* buf /* src: GUESS (low) */, const void* srcObj /* src: GUESS (low) */);
+extern "C" void* BSPathingLocation_ctor_b6600(void* buf /* src: GUESS (low) */, const void* srcObj /* src: GUESS (low) */);  // 1411b6600
 extern "C" void BSPathingLocation_dtor_b6ab0(void* obj /* src: GUESS (low) */);  // 1411b6ab0
-extern "C" void* BSPathBuilder_ctor_03cd0(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */, const NiPoint3* v /* src: GUESS (low) */);  // 141203cd0
+extern "C" void* BSPathingNode_ctor_03cd0(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */, const NiPoint3* v /* src: GUESS (low) */);  // 141203cd0
 
 extern "C" unsigned sub_141242160(clib::BSScrapArray<void>* scrapOwner /* src: GUESS (low) */, BSPathingLocation* aP0 /* name src: FO4_PDB */, float* aP1 /* name src: FO4_PDB */) {
     void* allocFunctor[2];  // src: GUESS (medium)
@@ -43,7 +43,7 @@ extern "C" unsigned sub_141242160(clib::BSScrapArray<void>* scrapOwner /* src: G
         valueCopy[0] = aP1[0];
         valueCopy[1] = aP1[1];
         valueCopy[2] = aP1[2];
-        BSPathBuilder_ctor_03cd0(((Struct_141242160_data_el*)scrapOwner->data)[(uintptr_t)slotIndex].builder, tempObj, (const NiPoint3*)valueCopy);  // src: GUESS (low)
+        BSPathingNode_ctor_03cd0(((Struct_141242160_data_el*)scrapOwner->data)[(uintptr_t)slotIndex].builder, tempObj, (const NiPoint3*)valueCopy);  // src: GUESS (low)
         BSPathingLocation_dtor_b6ab0(tempObj);
     }
     BSPathingLocation_dtor_b6ab0(aP0);

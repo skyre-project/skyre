@@ -369,15 +369,15 @@ extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);
+extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
 extern "C" unsigned* BSPathingLocation_ctor_b6810(unsigned* self, unsigned* key, char** ref);  // 1411b6810
-extern "C" void BSPathingLocation_dtor_b6ab0(BSPathingLocation* self);
+extern "C" void BSPathingLocation_dtor_b6ab0(BSPathingLocation* self);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);  // 1411cb160
 extern "C" void IMovementState_GetDirectionAngles(void** self, float* outAngles);  // 1411d6040
 extern "C" BSPathingLocation* BSVirtualPathingNode_ctor_03710(void* self, BSPathingLocation* a2);  // 141203710
-extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, BSPathingLocation* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" BSPathingLocation* BSPathingNode_ctor_03cd0(void* self, BSPathingLocation* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 
@@ -639,7 +639,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                         col[0] = originX;
                         col[1] = originY;
                         col[2] = originZ;
-                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * newIndex, locationCopy, (unsigned int*)col);
+                        BSPathingNode_ctor_03cd0(*(char**)unk90 + 0x48ULL * newIndex, locationCopy, (unsigned int*)col);
                         BSPathingLocation_dtor_b6ab0(locationCopy);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);
@@ -668,7 +668,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                         col[0] = originX;
                         col[1] = originY;
                         col[2] = originZ;
-                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * targetIndex, pointLocation, (unsigned int*)col);
+                        BSPathingNode_ctor_03cd0(*(char**)unk90 + 0x48ULL * targetIndex, pointLocation, (unsigned int*)col);
                         BSPathingLocation_dtor_b6ab0(pointLocation);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);
@@ -695,7 +695,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                         col[0] = originX;
                         col[1] = originY;
                         col[2] = originZ;
-                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * finalIndex, finalLocation, (unsigned int*)col);
+                        BSPathingNode_ctor_03cd0(*(char**)unk90 + 0x48ULL * finalIndex, finalLocation, (unsigned int*)col);
                         BSPathingLocation_dtor_b6ab0(finalLocation);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);

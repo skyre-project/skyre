@@ -8,7 +8,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
+extern "C" unsigned long long bhkWorldObject_CopyCinfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
 extern "C" void hkpRigidBody_getCinfo(const hkReferencedObject* body, hkpRigidBodyCinfo* cinfo);  // 140b4cbd0
 extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(const void* a);  // 140b4d460
 extern "C" float bhkRigidBody_GetInverseMass(hkpMotion* a);  // 140b4f4b0
@@ -17,7 +17,7 @@ extern "C" float bhkRigidBody_GetMaxAngularVelocity(bhkRefObject* a);  // 14105c
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14105a8a0(bhkRefObject* self, bhkRigidBodyCinfo* dest /* src: GUESS (medium) */) {
-    bhkWorldObject_GetCollisionFilterInfo(self, dest);
+    bhkWorldObject_CopyCinfo(self, dest);
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium) (held referencedObject)
     if (refObj) {
         hkpRigidBody_getCinfo(refObj, &dest->hk);

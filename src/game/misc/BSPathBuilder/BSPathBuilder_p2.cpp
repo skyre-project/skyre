@@ -130,7 +130,7 @@ extern "C" void IPathSmootherRayCast_dtor_0aaa0(void* a);  // 14120aaa0
 extern "C" unsigned char BSPathing_PiecewiseSmoothPath(long long a1, long long a2, long long a3, long long a4, long long a5,
                                                        long long a6, long long a7, long long a8, long long a9);
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" void* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" void* BSPathingNode_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void BSTArray_RemoveRange_0a650(char* self, unsigned int idx, unsigned int count);  // 14120a650
 namespace {
 
@@ -460,7 +460,7 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
                             pt[0] = zx;
                             pt[1] = zy;
                             pt[2] = zz;
-                            BSPathBuilder_ctor_03cd0((char*)&((Struct_141206750_arr_el*)(*(char**)arr))[(unsigned long long)idx], q, (unsigned int*)pt);
+                            BSPathingNode_ctor_03cd0((char*)&((Struct_141206750_arr_el*)(*(char**)arr))[(unsigned long long)idx], q, (unsigned int*)pt);
                             BSPathingLocation_dtor_b6ab0(q);
                         }
                         BSPathingLocation_dtor_b6ab0(p);

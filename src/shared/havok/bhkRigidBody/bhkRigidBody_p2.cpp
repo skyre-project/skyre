@@ -186,7 +186,7 @@ __forceinline bool bit(unsigned v, int n) { return ((unsigned char)(v >> n) & 1)
 struct MemoryManager;
 using u64 = uint64_t;
 extern "C" hkpRigidBodyCinfo* hkpRigidBodyCinfo_ctor(hkpRigidBodyCinfo* self);  // 140b69bd0
-extern "C" void bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
+extern "C" void bhkWorldObject_CopyCinfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
 extern "C" void hkpRigidBody_getCinfo(const hkReferencedObject* body, hkpRigidBodyCinfo* cinfo);  // 140b4cbd0
 extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(void* self);  // 140b4d460
 extern "C" float bhkRigidBody_GetInverseMass(char* self);  // 140b4f4b0
@@ -345,7 +345,7 @@ long long bhkRigidBody::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
         bhkRigidBodyCinfo* state = new StateObj();  // src: GUESS (medium)
         this->serializable = (bhkSerializable*)state;
         if (this->referencedObject) {
-            bhkWorldObject_GetCollisionFilterInfo(this, state);
+            bhkWorldObject_CopyCinfo(this, state);
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
             if (refObj) {
                 hkpRigidBody_getCinfo(refObj, &state->hk);
