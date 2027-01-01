@@ -664,7 +664,6 @@ extern "C" float DAT_14331c460;
 extern "C" float DAT_1420ced88;
 extern "C" float DAT_1420ced8c;
 extern "C" float DAT_1420ced90;
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
 extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
 extern "C" void IPipelineStageInterface_dtor(void** a);  // 141215fc0

@@ -2,6 +2,7 @@
 // the vtables of their creators (src: EXE).
 #pragma once
 #include "auto_register_creator.h"
+#include "skd.h"
 #include "global_names.h"
 
 extern "C" char DAT_14207e308[];
@@ -20,7 +21,7 @@ extern "C" char DAT_1420b0f10[];
 extern "C" void BSTScatterTable_Insert_502c0(void* map, const void* key, void* creator, void* result) throw(...);  // 1404502c0
 extern "C" void BSTHashMap_Clear_4d210(void* map);  // 14044d210
 extern "C" char DAT_1420b10b8[];
-extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* map, const void* key, void* creator, void* result) throw(...);  // 14045c9f0
+extern "C" void SKD_BY_ADDRESS(14045c9f0)(void* map, const void* key, void* creator, void* result) throw(...);  // 14045c9f0
 extern "C" void sub_14045cbf0(void* map);
 extern "C" char DAT_1420b32ac[];
 extern "C" void BSTHashMap_u32_u64_insert_or_assign_e05d0(void* map, const void* key, void* creator, void* result) throw(...);  // 1404e05d0
@@ -53,7 +54,7 @@ extern "C" char DAT_1420b96b0[];
 extern "C" void BSScatterTable_Insert_0d6f0(void* map, const void* key, void* creator, void* result) throw(...);  // 14080d6f0
 extern "C" void sub_14080d8e0(void* map);
 extern "C" char DAT_1420cc30c[];
-extern "C" void BucketHashTable_Insert(void* map, const void* key, void* creator, void* result) throw(...);  // 140cd6440
+extern "C" void SKD_BY_ADDRESS(140cd6440)(void* map, const void* key, void* creator, void* result) throw(...);  // 140cd6440
 extern "C" void BSAudio_ClearEntryArray(void* map);  // 140cd2660
 extern "C" char DAT_1420b10ac[];
 extern "C" void sub_140456e90(void* map);
@@ -85,7 +86,7 @@ typedef auto_register::Manager<auto_register::StaticHashMap<0x300, CreateFactory
 // BSTCreateFactoryManager<BSFixedString, IPackageData, 256>
 typedef auto_register::Manager<auto_register::StaticHashMap<0x1800, BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_data, BSTHashMap_Clear_4d210, BSTScatterTable_Insert_502c0>> PackageData;
 // BSTCreateFactoryManager<BSFixedString, IProcedure, 256>
-typedef auto_register::Manager<auto_register::StaticHashMap<0x1800, BGSProcedurePatrol_InitSDM_static_data, sub_14045cbf0, BSTScatterTable_InsertOrAssign_5c9f0>> Procedures;
+typedef auto_register::Manager<auto_register::StaticHashMap<0x1800, BGSProcedurePatrol_InitSDM_static_data, sub_14045cbf0, SKD_BY_ADDRESS(14045c9f0)>> Procedures;
 // BSTSmartPointerPathingFactoryManager<BSPathingCell, 64>
 typedef auto_register::Manager<auto_register::StaticHashMap<0x600, BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_data, PathingFactoryManager_ClearCreatorTable, BSTHashMap_u32_u64_insert_or_assign_e05d0>> PathingCells;
 // BSTSmartPointerPathingFactoryManager<BSPathingDoor, 64>
@@ -107,7 +108,7 @@ typedef auto_register::Manager<auto_register::StaticHashMap<0x600, ResolveFactor
 // BSTCreateFactoryManager<unsigned int, CombatObject, 256>
 typedef auto_register::Manager<auto_register::StaticHashMap<0x1800, AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data, sub_14080d8e0, BSScatterTable_Insert_0d6f0>> CombatObjects;
 // BSTCreateFactoryManager<BSFixedStringCI, BSIAudio, 4>
-typedef auto_register::Manager<auto_register::StaticHashMap<0xc0, BSXAudio2Audio_InitSDM_static_data, BSAudio_ClearEntryArray, BucketHashTable_Insert>> AudioImplementations;
+typedef auto_register::Manager<auto_register::StaticHashMap<0xc0, BSXAudio2Audio_InitSDM_static_data, BSAudio_ClearEntryArray, SKD_BY_ADDRESS(140cd6440)>> AudioImplementations;
 // BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>
 typedef auto_register::Manager<auto_register::StaticHashMap<0x300, BSTCreateFactoryManager_Create_static_data, sub_140456e90, nullptr>> ProcedureTreeItems;
 // 256 creators by BSFixedString, used by BSResource::EntryDB; src: GUESS (confidence: low)

@@ -153,7 +153,6 @@ struct ScrapArray {
 };
 }
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" bool FindAgentByType_23fe0(void* a, void* b);  // 141223fe0
 extern "C" bool BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(BSPathingStreamSimpleBufferRead* a, ScrapArray* out);  // 1412242e0
 #define CALL(x) do { try { x; } catch (...) { throw; } } while (0)

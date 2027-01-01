@@ -741,7 +741,7 @@ struct CallbackStorage {
 };
 struct RequestBase {
     unsigned char unk00[0x48];
-    ~RequestBase() { ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090(); }
+    ~RequestBase() { BSPlatform_BSAsyncRequestBase_dtor_b2090((BSPlatform__BSAsyncRequestBase*)this); }
 };
 struct ResultRequest : RequestBase {
     CallbackStorage callback;  // 48
