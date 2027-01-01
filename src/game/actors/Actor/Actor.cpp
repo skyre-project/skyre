@@ -11199,7 +11199,7 @@ void Actor::LoadGame(BGSLoadFormBuffer* a2__p) {
 void Actor::InitLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     SKD_FN(14069a240);
     BGSLoadFormBuffer* buf = buf__p;
-    this->TESObjectREFR::InitLoadGame(buf);
+    this->TESObjectREFR::InitLoadGame((char*)buf);
     if (this->Get3D2()) {
         NiAVObject* obj3D = this->Get3D2();  // src: GUESS (medium)
         if (TESHavokUtilities_Should3DRagDoll(this, obj3D))

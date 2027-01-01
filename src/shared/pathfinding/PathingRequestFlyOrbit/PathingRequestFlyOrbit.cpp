@@ -73,7 +73,7 @@ int PathingRequestFlyOrbit::GetTypeId() {
 // Calls sub_1404f5440, then a chain of vtable calls on the second argument using float/uint fields of the first; last call is a tail call.
 void PathingRequestFlyOrbit::Save(BSPathingStreamWrite* writer /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1404f7570);
-    this->PathingRequestFly::Write(writer);
+    this->PathingRequestFly::Write((char*)writer);
     writer->DoWrite_1(this->radius);
     writer->DoWrite_4(this->direction);
     writer->DoWrite_1(this->unk130);

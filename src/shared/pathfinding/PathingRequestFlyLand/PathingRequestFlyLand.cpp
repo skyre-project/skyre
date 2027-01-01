@@ -113,7 +113,7 @@ unsigned int PathingRequestFlyLand::GetRuntimeTypeID() {
 // sub_1404f6f10  name: PathingRequestFlyLand::Write  // src: LE_MAP (?Write@PathingRequestFlyLand@@UBEXAAVBSPathingStreamWrite@@@Z, matched by vtable slot 0x3 of PathingRequestFlyLand)
 __int64 PathingRequestFlyLand::Visit(BSPathingStreamWrite* visitor /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(1404f6f10);
-    this->PathingRequestFly::Write(visitor);
+    this->PathingRequestFly::Write((char*)visitor);
     void** visObj = (void**)visitor;  // src: GUESS (medium) visitor object, dispatched through its vtable
     (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->groundLocation.x);
     (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->groundLocation.y);
@@ -145,7 +145,7 @@ int PathingRequestFlyLand::Load(BSPathingStreamRead* visitor /* src: FO4_PDB */ 
     unsigned int fieldValue;  // src: GUESS (low)
     unsigned int refHandle;  // src: GUESS (low)
     // Base load first, then the Land-specific fields are read through the visitor.
-    this->PathingRequestFly::Read(visitor);
+    this->PathingRequestFly::Read((long long*)visitor);
     visitor->DoRead_1(&this->groundLocation.x);
     visitor->DoRead_1(&this->groundLocation.y);
     visitor->DoRead_1(&this->groundLocation.z);
