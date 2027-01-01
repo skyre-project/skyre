@@ -19,6 +19,9 @@
 #include <string.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "new_object.h"
+
+MADE_BY(NiPSysRotationModifier, 0x50, 140fb8f90);
 
 namespace {
 // Struct_NiPSysData_particleInfo_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -367,26 +370,19 @@ unsigned long long NiPSysRotationModifier::CopyMembers_140fb8710(NiPSysRotationM
 }
 
 // sub_140fb8b10  name: NiPSysRotationModifier::CreateObject  // src: FO4_PDB (NiPSysRotationModifier::CreateObject, obj order: same position between paired neighbours, sim 0.61)
-// sub_140fb8b10: set TLS tag 0x42, lazy-init MM, allocate 0x50 bytes, construct via sub_140fb8f90, restore tag.
+// Makes one NiPSysRotationModifier.
 // static
 NiPSysRotationModifier* NiPSysRotationModifier::CreateObject() {
     SKD_FN(140fb8b10);
-    AutoMemContext tag(MC_GB_PARTICLES);
-    // 0x50-byte block allocated from the memory manager, sized for the modifier object
-    NiPSysRotationModifier* object = (NiPSysRotationModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    if (object)
-        object = object->Construct_140fb8f90();  // src: GUESS (low)
-    return object;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysRotationModifier*)new made::NiPSysRotationModifier;
 }
 
 // sub_140fb8ff0  name: NiPSysRotationModifier::Create  // src: GUESS (confidence: medium) (allocates 0x50 bytes via MemoryManager, passes the result to a constructor-like call, returns the ob)
-// sub_140fb8ff0: set TLS+0x768 tag to 0x42 for the scope, lazily init MM, allocate 0x50 bytes, post-process non-null result.
+// Makes one NiPSysRotationModifier.
 // static
 NiPSysRotationModifier* NiPSysRotationModifier::Create() {
     SKD_FN(140fb8ff0);
-    AutoMemContext tagScope(MC_GB_PARTICLES);  // src: GUESS (medium) restores old tag on exit
-    NiPSysRotationModifier* block = (NiPSysRotationModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) 0x50-byte allocation
-    if (block)
-        block = block->Construct_140fb8f90();  // src: GUESS (medium) constructor-like init, returns this
-    return block;  // src: GUESS (medium) new NiPSysRotationModifier or null
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysRotationModifier*)new made::NiPSysRotationModifier;
 }

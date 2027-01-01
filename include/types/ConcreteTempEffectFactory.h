@@ -58,7 +58,7 @@ struct ConcreteTempEffectFactory : public ITempEffectFactory {
     SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9390(unsigned int flags /* src: GUESS (medium) */); // sub_1404a9390
     SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9590(unsigned int flags /* src: GUESS (medium) */); // sub_1404a9590
     SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9690(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_1404a9690
-    SKD_METHOD void* Create_SummonPlacementEffect();    // sub_1405e2e20
+    __declspec(noinline) void* Create_SummonPlacementEffect();    // sub_1405e2e20
 };
 
 static_assert(sizeof(ConcreteTempEffectFactory) == 0x8, "ConcreteTempEffectFactory layout");

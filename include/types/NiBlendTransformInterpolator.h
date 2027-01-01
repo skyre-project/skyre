@@ -136,8 +136,8 @@ struct NiBlendTransformInterpolator : public NiBlendInterpolator {
     SKD_METHOD NiBlendTransformInterpolator* Construct_140f67ce0(char flag /* src: GUESS (low) */, float value /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */); // sub_140f67ce0
     SKD_METHOD bool Update1(float time /* src: GUESS (medium) */, NiNode* target /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */); // sub_140f67d10
     SKD_METHOD NiBlendTransformInterpolator* Construct_140f67ea0(); // sub_140f67ea0
-    static SKD_METHOD NiBlendTransformInterpolator* CreateObject(); // sub_140f67c30
-    static SKD_METHOD void** Create();                  // sub_140f68580
+    static __declspec(noinline) NiBlendTransformInterpolator* CreateObject(); // sub_140f67c30
+    static __declspec(noinline) void** Create();                  // sub_140f68580
 };
 
 static_assert(sizeof(NiBlendTransformInterpolator) == 0x48, "NiBlendTransformInterpolator layout");

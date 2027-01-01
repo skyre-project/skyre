@@ -131,8 +131,8 @@ struct BSDamageStage : public BSRangeNode {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSDamageStage* CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */);   // sub_140fdfeb0
     SKD_METHOD BSDamageStage* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fe0120
-    static SKD_METHOD BSDamageStage* Create();          // sub_140fdffc0
-    static SKD_METHOD BSDamageStage* Create_140fe00a0(); // sub_140fe00a0
+    static __declspec(noinline) BSDamageStage* Create();          // sub_140fdffc0
+    static __declspec(noinline) BSDamageStage* Create_140fe00a0(); // sub_140fe00a0
 };
 
 static_assert(sizeof(BSDamageStage) == 0x130, "BSDamageStage layout");

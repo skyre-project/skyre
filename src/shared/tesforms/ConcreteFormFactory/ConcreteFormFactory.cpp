@@ -341,6 +341,25 @@ extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 #include "form_factory_dtor.h"
+#include "new_object.h"
+
+MADE_BY(BGSBodyPartData, 0x88, 14038b110);
+MADE_BY(BGSFootstepSet, 0x98, 14031cc70);
+MADE_BY(BGSImpactDataSet, 0x58, 14031e120);
+MADE_BY(BGSShaderParticleGeometryData, 0x48, 14029ef40);
+MADE_BY(BGSTextureSet, 0x130, 14032ce50);
+MADE_BY(Script, 0x80, 140342a40);
+MADE_BY(TESCombatStyle, 0xA0, 140269bd0);
+MADE_BY(TESImageSpaceModifier, 0x2E0, 1402a6bc0);
+MADE_BY(TESNPC, 0x268, 1403bb820);
+MADE_BY(TESObjectARMO, 0x228, 14027d710);
+MADE_BY(TESObjectCELL, 0x148, 1402b7ce0);
+MADE_BY(TESObjectWEAP, 0x220, 140288f40);
+MADE_BY(TESQuest, 0x268, 1403cdf70);
+MADE_BY(TESRace, 0x4B8, 1403e3050);
+MADE_BY(TESWaterForm, 0x260, 1403060e0);
+MADE_BY(TESWeather, 0x8D8, 140307dc0);
+MADE_BY(TESWorldSpace, 0x358, 14030acd0);
 extern "C" char DAT_1417e5820[];
 struct TESIcon;
 struct TESModelTextureSwap;
@@ -1223,7 +1242,6 @@ extern "C" unsigned char DAT_1431dee78;
 extern "C" int DAT_1431dee7c;
 extern "C" char DAT_14181fe98[];
 extern "C" char DAT_141820e78[];
-extern "C" void** TESObjectCELL_ctor(void** self);  // 1402b7ce0
 extern "C" char DAT_141821570[];
 extern "C" char DAT_14182a8f0[];
 extern "C" char DAT_14182aeb8[];
@@ -1485,12 +1503,8 @@ extern "C" void TESReactionForm_ctor(void* self);  // 1401ef940
 extern "C" char DAT_14185bab0[];
 extern "C" char DAT_14185c1a0[];
 // Lazy-inits the MM singleton, allocates 0x268 bytes, and constructs an NPC via sub_1403bb820 if non-null.
-struct NPC;
-extern "C" NPC* TESNPC_ctor(NPC* self);  // 1403bb820
 extern "C" char DAT_14185d4b8[];
-extern "C" void* TESQuest_ctor(void* p /* src: GUESS (low) */);  // 1403cdf70
 extern "C" char DAT_14185fc38[];
-extern "C" void* TESRace_ctor(Struct_1403e3050* p);
 extern "C" char DAT_1418610e8[];
 extern "C" char DAT_141862678[];
 extern "C" char DAT_141863438[];
@@ -2129,18 +2143,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESAmmo(unsigned int flag
 }
 
 // sub_1402697f0  name: ConcreteFormFactory<TESCombatStyle,80>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1402697f0: lazy-init MM singleton, allocate 0xA0 bytes, pass to sub_140269bd0 (NULL if alloc fails)
+// Makes one TESCombatStyle.
 TESForm* ConcreteFormFactory::CreateImpl_TESCombatStyle() {
     SKD_FN(1402697f0);
-    try {
-        // Run the one-time MM init unless the guard already reads 2.
-        TESCombatStyle* allocated = (TESCombatStyle*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium) (raw allocation result)
-        if (allocated)
-            return (TESForm*)allocated->Construct();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::TESCombatStyle;
 }
 
 // sub_140269870  name: ConcreteFormFactory<TESCombatStyle,80>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -2622,18 +2628,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectARMA(unsigned in
 }
 
 // sub_14027d5a0  name: ConcreteFormFactory<TESObjectARMO,26>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14027d5a0: lazily initialises the MM singleton once, allocates 0x228 bytes and passes the block to sub_14027d710 (returns 0 on alloc failure).
+// Makes one TESObjectARMO.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectARMO() {
     SKD_FN(14027d5a0);
-    try {
-        // one-time MM init, skipped once the once-flag reaches 2
-        TESObjectARMO* block = (TESObjectARMO*)MemoryManager::Instance().Allocate(0x228, 0, false);  // src: GUESS (medium)
-        if (block)
-            return (TESForm*)(block->Construct());
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::TESObjectARMO;
 }
 
 // sub_14027d620  name: ConcreteFormFactory<TESObjectARMO,26>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<TESObjectARMO,26> -> IFormFactory into its object in this order (RTTI))
@@ -2880,16 +2878,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectTREE(unsigned in
 }
 
 // sub_140288670  name: ConcreteFormFactory<TESObjectWEAP,41>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
+// Makes one TESObjectWEAP.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectWEAP() {
     SKD_FN(140288670);
-    try {
-        TESObjectWEAP* mem = (TESObjectWEAP*)MemoryManager::Instance().Allocate(0x220, 0, false);  // src: GUESS (medium) raw allocation, passed to ctor
-        if (mem)
-            return mem->Construct();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::TESObjectWEAP;
 }
 
 // sub_1402886f0  name: ConcreteFormFactory<TESObjectWEAP,41>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -3138,18 +3130,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSReferenceEffect(unsign
 }
 
 // sub_14029edd0  name: ConcreteFormFactory<BGSShaderParticleGeometryData,56>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MM singleton, allocate 0x48 bytes, and run sub_14029ef40 (BGSShaderParticleGeometryData ctor) on the result; null if allocation failed.
+// Makes one BGSShaderParticleGeometryData.
 TESForm* ConcreteFormFactory::CreateImpl_BGSShaderParticleGeometryData() {
     SKD_FN(14029edd0);
-    try {
-        BGSShaderParticleGeometryData* block = (BGSShaderParticleGeometryData*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium) raw allocation of 0x48 bytes
-        if (block)
-            return (TESForm*)block->Construct();
-        else
-            return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::BGSShaderParticleGeometryData;
 }
 
 // sub_14029ee50  name: ConcreteFormFactory<BGSShaderParticleGeometryData,56>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -3240,15 +3224,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESImageSpace(unsigned in
 }
 
 // sub_1402a6840  name: ConcreteFormFactory<TESImageSpaceModifier,90>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1402a6840: lazy-init MM singleton, allocate 0x2E0 bytes, pass to sub_1402a6bc0 or return null.
+// Makes one TESImageSpaceModifier.
 TESForm* ConcreteFormFactory::CreateImpl_TESImageSpaceModifier() {
     SKD_FN(1402a6840);
-    // Run the MM init once; the 2 sentinel marks it as already initialised.
-    TESImageSpaceModifier* block = (TESImageSpaceModifier*)MemoryManager::Instance().Allocate(0x2E0, 0, false);  // src: GUESS (medium)
-    if (block)
-        // Hand the raw block to the TESImageSpaceModifier constructor (sub_1402a6bc0).
-        return (TESForm*)(block->Construct());
-    return 0;
+    return (TESForm*)new made::TESImageSpaceModifier;
 }
 
 // sub_1402a68c0  name: ConcreteFormFactory<TESImageSpaceModifier,90>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<TESImageSpaceModifier,90> -> IFormFactory into its object in this order (RTTI))
@@ -3355,18 +3334,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESLandTexture(unsigned i
 }
 
 // sub_1402b7650  name: ConcreteFormFactory<TESObjectCELL,60>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
+// Makes one TESObjectCELL.
 void** ConcreteFormFactory::CreateImpl_TESObjectCELL() {
     SKD_FN(1402b7650);
-    try {
-        // Run the MemoryManager one-time init unless the once-flag already reads 2.
-        // 0x148-byte cell object; the allocation is handed to the TESObjectCELL constructor wrapper.
-        TESObjectCELL* allocation = (TESObjectCELL*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
-        if (allocation)
-            return TESObjectCELL_ctor((void**)allocation);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::TESObjectCELL;
 }
 
 // sub_1402b76d0  name: ConcreteFormFactory<TESObjectCELL,60>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -3399,17 +3370,10 @@ void* ConcreteFormFactory::Destruct_TESObjectCELL() {
 }
 
 // sub_140305db0  name: ConcreteFormFactory<TESWaterForm,84>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MM allocate of 0x260 bytes, then forward the block to sub_1403060e0 (else return 0).
+// Makes one TESWaterForm.
 TESForm* ConcreteFormFactory::CreateImpl_TESWaterForm() {
     SKD_FN(140305db0);
-    try {
-        TESWaterForm* block = (TESWaterForm*)(MemoryManager::Instance().Allocate(0x260, 0, false));  // src: GUESS (medium) (raw allocation from MemoryManager)
-        if (block)
-            return block->Construct();
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::TESWaterForm;
 }
 
 // sub_140305e30  name: ConcreteFormFactory<TESWaterForm,84>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -3429,17 +3393,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESWaterForm(unsigned int
 }
 
 // sub_140307b90  name: ConcreteFormFactory<TESWeather,54>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140307b90: lazy-init MM singleton, allocate 0x8d8 bytes, pass to sub_140307dc0 if non-null.
+// Makes one TESWeather.
 TESForm* ConcreteFormFactory::CreateImpl_TESWeather() {
     SKD_FN(140307b90);
-    try {
-        TESWeather* allocation = (TESWeather*)MemoryManager::Instance().Allocate(0x8d8, 0, false);  // src: GUESS (medium)
-        if (allocation)
-            return allocation->Construct();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::TESWeather;
 }
 
 // sub_140307c10  name: ConcreteFormFactory<TESWeather,54>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -3472,20 +3429,10 @@ void** ConcreteFormFactory::Destruct_TESWeather() {
 }
 
 // sub_14030abf0  name: ConcreteFormFactory<TESWorldSpace,71>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14030abf0: lazy-init MM singleton, allocate 0x358 bytes, pass to sub_14030acd0 if non-null.
+// Makes one TESWorldSpace.
 TESForm* ConcreteFormFactory::CreateImpl_TESWorldSpace() {
     SKD_FN(14030abf0);
-    try {
-        TESWorldSpace* block;  // src: GUESS (medium) raw allocation from the memory manager
-        // Run the one-time MM init unless the once-flag already reads 2.
-        // sub_140cde250 is MemoryManager::GetThreadScrapHeap (alloc 0x358 bytes, unaligned).
-        block = (TESWorldSpace*)MemoryManager::Instance().Allocate(0x358, 0, false);
-        if (block)
-            return block->Construct_14030acd0();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::TESWorldSpace;
 }
 
 // sub_14030ac70  name: ConcreteFormFactory<TESWorldSpace,71>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -3723,17 +3670,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSFootstep(unsigned int 
 }
 
 // sub_14031cb00  name: ConcreteFormFactory<BGSFootstepSet,111>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init a 0x98-byte MM allocation and pass it to sub_14031cc70 (returns 0 on failure).
+// Makes one BGSFootstepSet.
 TESForm* ConcreteFormFactory::CreateImpl_BGSFootstepSet() {
     SKD_FN(14031cb00);
-    try {
-        BGSFootstepSet* alloc = (BGSFootstepSet*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (high)
-        if (alloc)
-            return (TESForm*)alloc->Construct();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::BGSFootstepSet;
 }
 
 // sub_14031cb80  name: ConcreteFormFactory<BGSFootstepSet,111>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -3799,17 +3739,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSImpactData(unsigned in
 }
 
 // sub_14031dfb0  name: ConcreteFormFactory<BGSImpactDataSet,101>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14031dfb0: lazy-init MM singleton once, allocate 0x58 bytes, run sub_14031e120 on the result (else return 0).
+// Makes one BGSImpactDataSet.
 TESForm* ConcreteFormFactory::CreateImpl_BGSImpactDataSet() {
     SKD_FN(14031dfb0);
-    try {
-        BGSImpactDataSet* allocated = (BGSImpactDataSet*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium) raw 0x58-byte block from MM
-        if (allocated)
-            return allocated->Construct();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::BGSImpactDataSet;
 }
 
 // sub_14031e030  name: ConcreteFormFactory<BGSImpactDataSet,101>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -4174,18 +4107,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSSoundOutput(unsigned i
 }
 
 // sub_14032cce0  name: ConcreteFormFactory<BGSTextureSet,7>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14032cce0: lazy-init the MM singleton, allocate 0x130 bytes, and construct via sub_14032ce50 (NULL -> 0).
+// Makes one BGSTextureSet.
 TESForm* ConcreteFormFactory::CreateImpl_BGSTextureSet() {
     SKD_FN(14032cce0);
-    try {
-        // 0x130 matches sizeof(BGSTextureSet) in types/BGSTextureSet.h
-        BGSTextureSet* allocated = (BGSTextureSet*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
-        if (allocated)
-            return allocated->Construct();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::BGSTextureSet;
 }
 
 // sub_14032cd60  name: ConcreteFormFactory<BGSTextureSet,7>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteFormFactory@VBGSTextureSet@@$06@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteFormFactory@VBGSTextureSet@@$06)
@@ -4252,18 +4177,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESLoadScreen(unsigned in
 }
 
 // sub_140341880  name: ConcreteFormFactory<Script,19>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140341880: lazy-init MM singleton, allocate 0x80 bytes, pass block to sub_140342a40 if non-null.
+// Makes one Script.
 TESForm* ConcreteFormFactory::CreateImpl_Script() {
     SKD_FN(140341880);
-    try {
-        // 0x80-byte Script block from the MM heap; null means allocation failed
-        Script* scriptBlock = (Script*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
-        if (scriptBlock)
-            return (TESForm*)scriptBlock->Construct();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::Script;
 }
 
 // sub_140341900  name: ConcreteFormFactory<Script,19>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -4384,17 +4301,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSAssociationType(unsign
 }
 
 // sub_14038afa0  name: ConcreteFormFactory<BGSBodyPartData,93>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14038afa0: lazy-init MM singleton, allocate 0x88 bytes, construct via sub_14038b110 (else return 0)
+// Makes one BGSBodyPartData.
 TESForm* ConcreteFormFactory::CreateImpl_BGSBodyPartData() {
     SKD_FN(14038afa0);
-    try {
-        BGSBodyPartData* block = (BGSBodyPartData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte allocation
-        if (block)
-            return block->Construct();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::BGSBodyPartData;
 }
 
 // sub_14038b020  name: ConcreteFormFactory<BGSBodyPartData,93>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<BGSBodyPartData,93> -> IFormFactory into its object in this order (RTTI))
@@ -4861,17 +4771,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESIdleForm(unsigned int 
 }
 
 // sub_1403bb570  name: ConcreteFormFactory<TESNPC,43>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Lazy-inits the MM singleton, allocates 0x268 bytes, and constructs an NPC via sub_1403bb820 if non-null.
+// Makes one TESNPC.
 TESForm* ConcreteFormFactory::CreateImpl_TESNPC() {
     SKD_FN(1403bb570);
-    try {
-        NPC* allocated = (NPC*)MemoryManager::Instance().Allocate(0x268, 0, false);  // src: GUESS (medium) (raw block from MemoryManager)
-        if (allocated)
-            return (TESForm*)(TESNPC_ctor(allocated));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::TESNPC;
 }
 
 // sub_1403bb5f0  name: ConcreteFormFactory<TESNPC,43>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -4901,18 +4804,10 @@ void** ConcreteFormFactory::Destruct_TESNPC() {
 }
 
 // sub_1403cdd40  name: ConcreteFormFactory<TESQuest,77>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1403cdd40: lazy-init MM singleton, allocate 0x268 bytes, pass result to sub_1403cdf70 (else return 0).
+// Makes one TESQuest.
 TESForm* ConcreteFormFactory::CreateImpl_TESQuest() {
     SKD_FN(1403cdd40);
-    try {
-        // Init the memory manager once; state 2 means already initialised.
-        Struct_1403cdf70* allocation = (Struct_1403cdf70*)MemoryManager::Instance().Allocate(0x268, 0, false);  // src: GUESS (medium)
-        if (allocation)
-            return (TESForm*)(TESQuest_ctor(allocation));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::TESQuest;
 }
 
 // sub_1403cddc0  name: ConcreteFormFactory<TESQuest,77>::~ConcreteFormFactory  // src: GUESS (confidence: medium) (flag bit0 frees self via sub_1415a743c, so it is a scalar deleting dtor; vtable writes are ambiguous)
@@ -4947,18 +4842,10 @@ void* ConcreteFormFactory::Destruct_TESQuest() {
 }
 
 // sub_1403e2e80  name: ConcreteFormFactory<TESRace,14>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1403e2e80: lazy-init MM singleton, allocate 0x4B8 bytes, pass result to sub_1403e3050 (null if alloc failed)
+// Makes one TESRace.
 TESForm* ConcreteFormFactory::CreateImpl_TESRace() {
     SKD_FN(1403e2e80);
-    try {
-        // init guard: state 2 means the MemoryManager is already initialised
-        Struct_1403e3050* block = (Struct_1403e3050*)MemoryManager::Instance().Allocate(0x4B8, 0, false);  // src: GUESS (medium) (raw 0x4B8-byte allocation from MM)
-        if (block)
-            return (TESForm*)(TESRace_ctor(block));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::TESRace;
 }
 
 // sub_1403e2f00  name: ConcreteFormFactory<TESRace,14>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)

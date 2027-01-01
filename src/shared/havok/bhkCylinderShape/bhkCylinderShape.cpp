@@ -20,6 +20,9 @@
 #include "types/NiStream.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(bhkCylinderShape, 0x28, 1410b04e0);
 
 namespace {
 // Struct_1410af940_instance: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -113,13 +116,6 @@ extern "C" char DAT_141b5bde4[];
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_1410b0450 {
-    unsigned* slot;
-    unsigned old;
-    ~TagScope_1410b0450() { *slot = old; }
-};
-}
 
 // sub_1410af790  name: bhkCylinderShape::~bhkCylinderShape  // src: GUESS (confidence: medium) (vtable store, base call, global counter decrement)
 void** bhkCylinderShape::DeletingDtor_1410af790(long long unusedArg /* src: GUESS (low) */) {
@@ -324,29 +320,19 @@ bhkCylinderShape* bhkCylinderShape::DeletingDtor_1410b05a0(unsigned int flags) n
 }
 
 // sub_1410af7d0  name: bhkCylinderShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, then passes the block to an init routine)
-// Sets TLS tag 0x35 over a once-guarded allocation (0x28 bytes) passed to sub_1410b04e0; restores tag on exit.
+// Makes one bhkCylinderShape.
 // static
 bhkCylinderShape* bhkCylinderShape::Create_1410af7d0() {
     SKD_FN(1410af7d0);
-    AutoMemContext tag(MC_HAVOK_SHAPE);
-    // Allocation is 0x28 bytes, matching the bhkCylinderShape known prefix size.
-    bhkCylinderShape* allocation = (bhkCylinderShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (allocation)
-        allocation = allocation->Construct();  // src: GUESS (low)
-    return allocation;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkCylinderShape*)new made::bhkCylinderShape;
 }
 
 // sub_1410b0450  name: bhkCylinderShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes from the MemoryManager, runs an init callee on it, returns the object)
+// Makes one bhkCylinderShape.
 // static
 bhkCylinderShape* bhkCylinderShape::Create_1410b0450() {
     SKD_FN(1410b0450);
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    TagScope_1410b0450 tagGuard;  // src: GUESS (medium)
-    tagGuard.slot = tagSlot;
-    tagGuard.old = *tagSlot;
-    *tagSlot = MC_HAVOK_SHAPE;
-    bhkCylinderShape* obj = (bhkCylinderShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    if (obj)
-        obj = obj->Construct();  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkCylinderShape*)new made::bhkCylinderShape;
 }

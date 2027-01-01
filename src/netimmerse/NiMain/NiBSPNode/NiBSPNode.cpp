@@ -15,6 +15,9 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiBSPNode, 0x148, 140f10830);
 extern "C" NiBSPNode* NiBSPNode_ctor(char* obj /* src: GUESS (medium) */);  // 140f10830
 namespace {
 
@@ -49,26 +52,6 @@ extern "C" char DAT_141a4d018[];
 extern "C" char DAT_14369a278[];
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140f103c0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f103c0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f103c0() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_140f107a0 {
-    int* slot;  // src: GUESS (medium) (TLS tag slot address)
-    int old;  // src: GUESS (medium) (saved tag value)
-    __forceinline TagScope_140f107a0() {
-        slot = (int*)(*((char**)__readgsqword(0x58) + (*(unsigned int*)&g_tls_index)) + 0x768);
-        old = *slot;
-        *slot = 0x3D;
-    }
-    __forceinline ~TagScope_140f107a0() { *slot = old; }
-};
-}
 
 // sub_140f10140  name: NiBSPNode::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // NiCollisionObject/Plane effect CreateClone (size 0x148)
@@ -204,28 +187,19 @@ NiBSPNode* NiBSPNode::Construct() {
 }
 
 // sub_140f103c0  name: NiBSPNode::Create  // src: GUESS (confidence: medium) (0x148 allocation matches sizeof(NiBSPNode))
-// sub_140f103c0: TLS-tagged (0x3D) MemoryManager alloc of 0x148 bytes, then post-init via sub_140f10830
+// Makes one NiBSPNode.
 // static
 NiBSPNode* NiBSPNode::Create() {
     SKD_FN(140f103c0);
-    // Per-thread table; the TLS slot holds the allocation tag for the duration of the call.
-    ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned tlsIndex = *(unsigned*)g_tls_index;  // src: GUESS (medium)
-    TagScope_140f103c0 tag((unsigned*)&threadLocals[tlsIndex]->memContext, 0x3D);  // src: GUESS (medium)
-    NiBSPNode* allocated = (NiBSPNode*)MemoryManager::Instance().Allocate(0x148u, 0, false);  // src: GUESS (high)
-    if (allocated)
-        allocated = allocated->Construct();  // src: GUESS (low)
-    return allocated;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiBSPNode*)new made::NiBSPNode;
 }
 
 // sub_140f107a0  name: NiBSPNode::Create  // src: GUESS (confidence: medium) (0x148 matches sizeof(NiBSPNode); allocates then runs a post-init helper)
-// sub_140f107a0: sets TLS tag 0x3d at +0x768, allocates 0x148 bytes from the MM singleton (after the once-guard), runs sub_140f10830 on the result, restores the tag.
+// Makes one NiBSPNode.
 // static
 NiBSPNode* NiBSPNode::Create_140f107a0() {
     SKD_FN(140f107a0);
-    TagScope_140f107a0 tag;  // src: GUESS (medium) (RAII scope for the allocation tag)
-    NiBSPNode* allocated = (NiBSPNode*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium) (allocated object)
-    if (allocated)
-        allocated = allocated->Construct();  // post-init on the new object (src: GUESS (low))
-    return allocated;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiBSPNode*)new made::NiBSPNode;
 }

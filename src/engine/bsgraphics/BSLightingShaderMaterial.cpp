@@ -9,6 +9,15 @@
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418d7ba8[];
+MADE_BY(BSLightingShaderMaterialBase, 0xA0, 1415235f0);
+namespace made {
+struct BSLightingShaderMaterial : BSLightingShaderMaterialBase {
+    BSLightingShaderMaterial() { vtable = BSLightingShaderMaterial_vftable; }
+};
+}  // namespace made
 struct MemoryManager;
 extern "C" char DAT_1418d7ba8[];
 struct BSLightingShaderMaterialBase;
@@ -57,14 +66,10 @@ void* BSLightingShaderMaterial::DeletingDtor(int flags) {
 }
 
 // sub_1415248c0  name: BSLightingShaderMaterial::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
+// Makes one BSLightingShaderMaterial.
 void* BSLightingShaderMaterial::Create() {
     SKD_FN(1415248c0);
-    BSLightingShaderMaterial* mem = (BSLightingShaderMaterial*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (high) raw allocation from MemoryManager
-    if (!mem)
-        return 0;
-    mem->Construct();
-    *(void**)mem = BSLightingShaderMaterial_vftable;  // final vtable
-    return mem;  // src: GUESS (low)
+    return new made::BSLightingShaderMaterial;
 }
 
 // sub_141524950  name: BSLightingShaderMaterial::CreateDefault  // src: FO4_PDB (?CreateDefault@BSLightingShaderMaterial@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.9, gap 12.2)

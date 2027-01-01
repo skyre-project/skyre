@@ -65,7 +65,7 @@ struct OpenEffect : public ActiveEffect {
     SKD_METHOD OpenEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */);           // sub_1405d9910
     SKD_METHOD long long Start_1405d9a20();             // sub_1405d9a20
     SKD_METHOD OpenEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405d9b10
-    static SKD_METHOD OpenEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */); // sub_1405d9940
+    static __declspec(noinline) OpenEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */); // sub_1405d9940
 };
 
 static_assert(sizeof(OpenEffect) == 0x90, "OpenEffect layout");

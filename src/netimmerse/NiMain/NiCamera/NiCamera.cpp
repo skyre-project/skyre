@@ -21,6 +21,9 @@
 #include "global_names.h"  // global names
 #include "types/NiCloningProcess.h"
 #include "types/NiFrustum.h"
+#include "new_object.h"
+
+MADE_BY(NiCamera, 0x188, 140eef9a0);
 
 namespace {
 // Struct_140224660_RD_stream: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -216,19 +219,6 @@ static_assert(sizeof(Struct_140eefae0_self) == 0x178, "Struct_140eefae0_self lay
 using namespace ni_math;
 struct NiCamera;
 // 140eef9a0
-namespace {
-
-struct Obj188 {
-    char data[0x188];
-    __forceinline Obj188() {
-        NiCamera_ctor(this);
-    }
-    static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
-    static void operator delete(void*, size_t) noexcept {}
-};
-}
 struct NiAVObject;
 struct NiCloningProcess;
 namespace {
@@ -610,15 +600,12 @@ NiCamera* NiCamera::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium)
 }
 
 // sub_140eef900  name: NiCamera::CreateObject  // src: FO4_PDB (NiCamera::CreateObject, obj order: same position between paired neighbours, sim 0.72)
-// sub_140eef900: allocate a 0x188 byte object from the MemoryManager (alloc tag 0x3d) and run its ctor sub_140eef9a0.
+// Makes one NiCamera.
 // static
 NiCamera* NiCamera::CreateObject() {
     SKD_FN(140eef900);
-    AutoMemContext g(MC_GB_SYSTEM);
-    NiCamera* camera = static_cast<NiCamera*>(MemoryManager::Instance().Allocate(0x188, 0, 0));  // src: GUESS (medium) (raw allocation typed as the object it becomes)
-    if (camera)
-        camera = camera->Construct();  // src: GUESS (low)
-    return camera;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiCamera*)new made::NiCamera;
 }
 
 // sub_140eefae0  name: NiCamera::SetViewFrustum  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; NiCamera::SetViewFrustum: copies an NiFrustum into the camera and limits the near plane by the far plane and the smallest distance; callers build a frustum)
@@ -666,13 +653,12 @@ void NiCamera::ViewPointToRay(float x, float y, void* origin__p, void* direction
 }
 
 // sub_140ef1980  name: NiCamera::Create  // src: GUESS (confidence: medium) (Allocates a 0x188-byte object under tag 0x3D and returns it after NiCamera::NiCamera construction)
-// Allocates and constructs a 0x188-byte camera/scene object under alloc tag 0x3D.
-// sub_140cde250 is MemoryManager::GetThreadScrapHeap (the allocator called from Obj188::operator new).
+// Makes one NiCamera.
 // static
 void* NiCamera::Create() {
     SKD_FN(140ef1980);
-    AutoMemContext scope(MC_GB_SYSTEM);
-    return new Obj188();
+    AutoMemContext context(MC_GB_SYSTEM);
+    return new made::NiCamera;
 }
 
 // sub_140eef050  name: NiCamera::CopyMembers  // src: FO4_PDB (order: between 140eeeed0 and 140eef130; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 264, here 216)

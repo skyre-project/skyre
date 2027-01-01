@@ -69,6 +69,15 @@ static_assert(sizeof(Struct_140fade20_item) == 0x18, "Struct_140fade20_item layo
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a63050[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysEmitterDeclinationCtlr : NiPSysModifierFloatCtlr {
+    NiPSysEmitterDeclinationCtlr() { vtable = NiPSysEmitterDeclinationCtlr_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_141a63050[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
@@ -164,21 +173,10 @@ NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::DeletingDtor(unsigne
 }
 
 // sub_140fadd10  name: NiPSysEmitterDeclinationCtlr::CreateObject  // src: FO4_PDB (order: between 140fadbe0 and 140fade20; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140fadd10: TLS-tagged (0x42) allocation of 0x60-byte NiPSysEmitterDeclinationCtlr; returns object or null
+// Makes one NiPSysEmitterDeclinationCtlr.
 // static
 NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::CreateObject() {
     SKD_FN(140fadd10);
-    // per-thread block selected by the TLS index
-    // restores the previous tag when the scope ends
-    AutoMemContext tagGuard(MC_GB_PARTICLES);  // src: GUESS (medium)
-    NiPSysEmitterDeclinationCtlr* result;  // src: GUESS (medium) [retyped result -> NiPSysEmitterDeclinationCtlr: GUESS (confidence: low), read off the code]
-    NiPSysEmitterDeclinationCtlr* mem = (NiPSysEmitterDeclinationCtlr*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (high)
-    result = mem;
-    if (mem) {
-        mem->Construct();
-        *(void**)result = NiPSysEmitterDeclinationCtlr_vftable;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysEmitterDeclinationCtlr*)new made::NiPSysEmitterDeclinationCtlr;
 }

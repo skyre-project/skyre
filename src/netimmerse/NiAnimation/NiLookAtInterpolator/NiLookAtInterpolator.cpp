@@ -22,6 +22,9 @@
 #include "types/BSGeometry.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY_WITH(NiLookAtInterpolator, 0x68, 140f80330, (int, int, int), "HHH");
 
 namespace {
 // Struct_140f80f90_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -209,18 +212,6 @@ struct Struct_140f7fe50_dest {
 static_assert(sizeof(Struct_140f7fe50_dest) == 0x58, "Struct_140f7fe50_dest layout");
 }
 struct MemoryManager;
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope() {
-        slot = (unsigned*)(((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)] + 0x768);
-        old = *slot;
-        *slot = 0x3f;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 // 140cde250
 // sub_140f7fcc0  name: NiLookAtInterpolator::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_140f7fcc0: TLS-tag-guarded clone of a 0x68-byte object (alloc, copy header/fields, ref-copy 3 slots)
@@ -684,25 +675,19 @@ void NiLookAtInterpolator::CopyMembers(void* pkDest__p, __int64 kCloning /* name
 }
 
 // sub_140f80290  name: NiLookAtInterpolator::CreateObject  // src: FO4_PDB (order: between 140f80170 and 140f80330; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 142, here 149)
-// Saves TLS tag word at +0x768, sets 0x3f, lazily inits pool, allocates 0x68 bytes, runs post-init on result, restores tag.
+// Makes one NiLookAtInterpolator.
 // static
 NiLookAtInterpolator* NiLookAtInterpolator::CreateObject() {
     SKD_FN(140f80290);
-    TagScope tag;  // src: GUESS (medium)
-    NiLookAtInterpolator* instance = (NiLookAtInterpolator*)MemoryManager::Instance().Allocate(0x68ull, 0u, false);  // src: GUESS (medium)
-    if (instance)
-        instance = (NiLookAtInterpolator*)instance->Construct_140f80330(0u, 0u, false);  // src: GUESS (low)
-    return instance;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiLookAtInterpolator*)new made::NiLookAtInterpolator(0, 0, 0);
 }
 
 // sub_140f81070  name: NiLookAtInterpolator::CreateObject  // src: LE_MAP (?CreateObject@NiLookAtInterpolator@@SAPAVNiObject@@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 3.7 above the next one)
-// sub_140f81070: set TLS+0x768 tag to 0x3F, lazily init MM, alloc 0x68 bytes, init if non-null, restore tag.
+// Makes one NiLookAtInterpolator.
 // static
 NiLookAtInterpolator* NiLookAtInterpolator::CreateObject_140f81070() {
     SKD_FN(140f81070);
-    AutoMemContext scope(MC_GB_ANIMATION);
-    NiLookAtInterpolator* interp = (NiLookAtInterpolator*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
-    if (interp)
-        return (NiLookAtInterpolator*)interp->Construct_140f80330(0, 0, false);
-    return interp;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiLookAtInterpolator*)new made::NiLookAtInterpolator(0, 0, 0);
 }

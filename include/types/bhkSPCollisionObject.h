@@ -107,8 +107,8 @@ struct bhkSPCollisionObject : public bhkPCollisionObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkSPCollisionObject* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407dfcf0
-    static SKD_METHOD bhkNiCollisionObject* Create();   // sub_14109ed70
-    static SKD_METHOD bhkNiCollisionObject* Create_14109efc0(); // sub_14109efc0
+    static __declspec(noinline) bhkNiCollisionObject* Create();   // sub_14109ed70
+    static __declspec(noinline) bhkNiCollisionObject* Create_14109efc0(); // sub_14109efc0
 };
 
 static_assert(sizeof(bhkSPCollisionObject) == 0x28, "bhkSPCollisionObject layout");

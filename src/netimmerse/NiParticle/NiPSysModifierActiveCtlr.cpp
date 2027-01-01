@@ -38,6 +38,15 @@ static_assert(sizeof(Struct_140fb5740_node) == 0x18, "Struct_140fb5740_node layo
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a65f80[];
+MADE_BY(NiPSysModifierBoolCtlr, 0x60, 140fc1a50);
+namespace made {
+struct NiPSysModifierActiveCtlr : NiPSysModifierBoolCtlr {
+    NiPSysModifierActiveCtlr() { vtable = NiPSysModifierActiveCtlr_vftable; }
+};
+}  // namespace made
 struct MemoryManager;
 struct NiPSysModifierActiveCtlr;
 namespace {
@@ -62,18 +71,6 @@ struct TagScope {
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // 140cde250
 // 140cde250
-namespace {
-struct TagScope_140fb57f0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140fb57f0(unsigned v) {
-        slot = (unsigned*)(((char**)__readgsqword(0x58))[(unsigned)(*(int*)&g_tls_index)] + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagScope_140fb57f0() { *slot = old; }
-};
-}
 
 // sub_140fb5500  name: NiPSysModifierActiveCtlr::CreateClone  // src: FO4_PDB (NiPSysModifierActiveCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fb5500: TLS-tagged once-init + pool alloc of 0x60 bytes, vtable set, then sub_140fc1640(a1, obj, a2). (src: GUESS (low))
@@ -142,20 +139,12 @@ NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::DeletingDtor(unsigned int de
 }
 
 // sub_140fb5630  name: NiPSysModifierActiveCtlr::CreateObject  // src: FO4_PDB (order: between 140fb5500 and 140fb56e0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140fb5630: TLS-tagged scope around a lazy-MM allocation; on success constructs object with vtable 0x141a65f80.
+// Makes one NiPSysModifierActiveCtlr.
 // static
 NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::CreateObject() {
     SKD_FN(140fb5630);
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) per-thread tag field
-    AutoMemContext scope(MC_GB_PARTICLES);
-    NiPSysModifierBoolCtlr* obj = (NiPSysModifierBoolCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) allocated object
-    if (obj) {
-        obj->Construct_140fc1a50();  // src: GUESS (low)
-        *(void**)obj = NiPSysModifierActiveCtlr_vftable;
-    } else {
-        obj = nullptr;
-    }
-    return (NiPSysModifierActiveCtlr*)obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysModifierActiveCtlr*)new made::NiPSysModifierActiveCtlr;
 }
 
 // sub_140fb57d0  name: NiPSysModifierActiveCtlr::SetTargetBoolValue  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x3f of NiPSysModifierBoolCtlr; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
@@ -174,18 +163,10 @@ void NiPSysModifierActiveCtlr::SetTargetBoolValue_140fb57d0(char* b) {
 }
 
 // sub_140fb57f0  name: NiPSysModifierActiveCtlr::Create  // src: GUESS (confidence: medium) (0x60-byte alloc, vtable store)
-// Allocates a 0x60-byte NiPSysModifierActiveCtlr under the TLS tag 0x42 scope; returns it or null.
+// Makes one NiPSysModifierActiveCtlr.
 // static
 NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::Create() {
     SKD_FN(140fb57f0);
-    TagScope_140fb57f0 tagScope(0x42);  // src: GUESS (low)
-    NiPSysModifierActiveCtlr* mem = (NiPSysModifierActiveCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    NiPSysModifierActiveCtlr* obj = mem;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140fc1a50();
-        *(char**)obj = NiPSysModifierActiveCtlr_vftable;  // install vtable
-    } else {
-        obj = nullptr;
-    }
-    return obj;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysModifierActiveCtlr*)new made::NiPSysModifierActiveCtlr;
 }

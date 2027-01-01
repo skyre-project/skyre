@@ -151,12 +151,12 @@ struct NiBlendAccumTransformInterpolator : public NiBlendInterpolator {
     SKD_METHOD NiBlendAccumTransformInterpolator* Construct();           // sub_140f6cb30
     SKD_METHOD unsigned int ReallocateArrays_140f6bf60(); // sub_140f6bf60
     SKD_METHOD void CalculateSingleValue(float time /* src: GUESS (high) */, NiObjectNET* interpTarget /* src: GUESS (medium) */);     // sub_140f6c1c0
-    static SKD_METHOD NiBlendAccumTransformInterpolator* CreateObject(); // sub_140f6af70
+    static __declspec(noinline) NiBlendAccumTransformInterpolator* CreateObject(); // sub_140f6af70
     SKD_METHOD char StoreSingleValue(float time /* src: GUESS (medium) */, NiObjectNET* interpTarget /* src: GUESS (low) */, void* result__p); // sub_140f6b530
     SKD_METHOD void CopyMembers_140f6a9e0(NiBlendAccumTransformInterpolator* clone /* src: GUESS (high) */, void* cloningProcess /* src: GUESS (high) */); // sub_140f6a9e0
     SKD_METHOD bool BlendValues_140f6b930(float /* not used */, NiObjectNET* /* not used */, void* value__p); // sub_140f6b930
     SKD_METHOD void CalculateValue(unsigned char index /* src: GUESS (high) */, float time /* src: GUESS (high) */, NiObjectNET* target /* src: GUESS (high) */); // sub_140f6c410
-    static SKD_METHOD NiBlendAccumTransformInterpolator* Create(); // sub_140f6caa0
+    static __declspec(noinline) NiBlendAccumTransformInterpolator* Create(); // sub_140f6caa0
 };
 
 static_assert(sizeof(NiBlendAccumTransformInterpolator) == 0x78, "NiBlendAccumTransformInterpolator layout");

@@ -55,6 +55,15 @@ static_assert(sizeof(Struct_140fb1e20_entry) == 0x18, "Struct_140fb1e20_entry la
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a64f98[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysInitialRotAngleCtlr : NiPSysModifierFloatCtlr {
+    NiPSysInitialRotAngleCtlr() { vtable = NiPSysInitialRotAngleCtlr_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_141a64f98[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
@@ -63,14 +72,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" int DAT_14369a278;
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-namespace {
-struct TagScope_140fb1d10 {
-    int* slot;
-    int old;
-    __forceinline TagScope_140fb1d10(int* s) : slot(s), old(*s) { *s = 0x42; }
-    __forceinline ~TagScope_140fb1d10() { *slot = old; }
-};
-}
 
 // sub_140fb1be0  name: NiPSysInitialRotAngleCtlr::CreateClone  // src: FO4_PDB (NiPSysInitialRotAngleCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fb1be0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
@@ -157,19 +158,10 @@ NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::DeletingDtor(unsigned int 
 }
 
 // sub_140fb1d10  name: NiPSysInitialRotAngleCtlr::CreateObject  // src: FO4_PDB (order: between 140fb1be0 and 140fb1e20; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140fb1d10: TLS-tagged MM allocate of 0x60 bytes + NiPSysInitialRotAngleCtlr ctor/vtable.
+// Makes one NiPSysInitialRotAngleCtlr.
 // static
 NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::CreateObject() {
     SKD_FN(140fb1d10);
-    TagScope_140fb1d10 tag((int*)&tls_memContext);  // src: GUESS (low) RAII thread-slot tag restorer
-    void** ctlr;  // src: GUESS (medium) result object, returned to caller
-    void** mem = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) raw 0x60-byte allocation
-    ctlr = mem;
-    if (mem) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)mem);
-        *ctlr = NiPSysInitialRotAngleCtlr_vftable;  // installs vtable pointer
-    } else {
-        ctlr = nullptr;
-    }
-    return (NiPSysInitialRotAngleCtlr*)ctlr;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysInitialRotAngleCtlr*)new made::NiPSysInitialRotAngleCtlr;
 }

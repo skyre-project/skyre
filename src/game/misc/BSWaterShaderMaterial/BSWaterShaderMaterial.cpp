@@ -12,6 +12,9 @@
 #include <windows.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSWaterShaderMaterial, 0x180, 14155a3a0);
 
 namespace {
 // Struct_14155a3a0_Mat_this_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -297,17 +300,10 @@ unsigned int BSWaterShaderMaterial::ComputeCRC32(int seed /* src: GUESS (low) */
 }
 
 // sub_14155adb0  name: BSWaterShaderMaterial::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
-// sub_14155adb0: lazy-init MM singleton, allocate 0x180 bytes (sizeof BSWaterShaderMaterial), and pass the block to sub_14155a3a0 (or return null).
+// Makes one BSWaterShaderMaterial.
 void* BSWaterShaderMaterial::Create() {
     SKD_FN(14155adb0);
-    try {
-        BSWaterShaderMaterial* material = (BSWaterShaderMaterial*)MemoryManager::Instance().Allocate(0x180, 0, 0);  // src: GUESS (medium)
-        if (material)
-            return BSWaterShaderMaterial_ctor((Mat_14155adb0*)material);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::BSWaterShaderMaterial;
 }
 
 // sub_14155ae30  name: BSWaterShaderMaterial::CreateDefault  // src: FO4_PDB (?CreateDefault@BSWaterShaderMaterial@@SAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 6.1 above the next one)

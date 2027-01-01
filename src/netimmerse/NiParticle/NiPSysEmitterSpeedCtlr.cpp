@@ -13,6 +13,15 @@
 #include <stddef.h>
 #include "types/NiPSysModifierCtlr.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a63f50[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysEmitterSpeedCtlr : NiPSysModifierFloatCtlr {
+    NiPSysEmitterSpeedCtlr() { vtable = NiPSysEmitterSpeedCtlr_vftable; }
+};
+}  // namespace made
 
 namespace {
 // Struct_140faf620_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -71,7 +80,6 @@ extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 // sub_140faf3e0  name: NiPSysEmitterSpeedCtlr::CreateClone  // src: FO4_PDB (NiPSysEmitterSpeedCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140faf3e0: allocate 0x60-byte NiPSysEmitterSpeedCtlr, construct it, call sub_140fc0920 with it, restore TLS tag.
 void** NiPSysEmitterSpeedCtlr::CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */) {
@@ -80,7 +88,6 @@ void** NiPSysEmitterSpeedCtlr::CreateClone(NiCloningProcess* cloning /* src: FO4
     g.slot = &tls_memContext;
     g.old = tls_memContext;
     tls_memContext = MC_GB_PARTICLES;
-
 
     void** newCtlr;  // src: GUESS (medium)
     NiPSysEmitterSpeedCtlr* mem = (NiPSysEmitterSpeedCtlr*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (low)
@@ -164,17 +171,10 @@ NiPSysEmitterSpeedCtlr* NiPSysEmitterSpeedCtlr::DeletingDtor(unsigned int delete
 }
 
 // sub_140faf510  name: NiPSysEmitterSpeedCtlr::CreateObject  // src: FO4_PDB (order: between 140faf3e0 and 140faf620; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140faf510: TLS-tagged lazy MM allocation of 0x60 bytes, construct + set vtable, else null.
+// Makes one NiPSysEmitterSpeedCtlr.
 // static
 NiPSysEmitterSpeedCtlr* NiPSysEmitterSpeedCtlr::CreateObject() {
     SKD_FN(140faf510);
-    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (medium) RAII tag around the allocation
-    // one-time MemoryManager init; the guard value 2 means already initialised
-    void** particle = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (low)
-    if (particle) {
-        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)particle);  // src: GUESS (low)
-        *particle = NiPSysEmitterSpeedCtlr_vftable;  // vtable pointer for the new object
-        return (NiPSysEmitterSpeedCtlr*)particle;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysEmitterSpeedCtlr*)new made::NiPSysEmitterSpeedCtlr;
 }

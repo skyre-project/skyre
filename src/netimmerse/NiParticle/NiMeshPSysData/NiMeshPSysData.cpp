@@ -17,6 +17,9 @@
 #include "types/NiObject.h"
 #include "types/Struct_140fa2320.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiMeshPSysData, 0xD0, 140fa3b50);
 
 namespace {
 // Struct_140fa34f0_meshToRelease: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -380,14 +383,6 @@ struct ObjArray {
 }
 // 140cde250: MemoryManager::GetThreadScrapHeap
 // 140cde250
-namespace {
-struct TagScope_140fa3370 {
-    int* p;  // src: GUESS (low)
-    int old;  // src: GUESS (low)
-    TagScope_140fa3370(int* s /* src: GUESS (low) */) : p(s), old(*s) { *s = 0x42; }
-    ~TagScope_140fa3370() { *p = old; }
-};
-}
 namespace {
 // Struct_140fa3700_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa3700_a1 {
@@ -873,34 +868,21 @@ void NiMeshPSysData::SetNumGenerations(unsigned int newCount /* src: GUESS (medi
 }
 
 // sub_140fa3bc0  name: NiMeshPSysData::CreateObject  // src: LE_MAP (?CreateObject@NiMeshPSysData@@SAPAVNiObject@@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 3.7 above the next one)
-// Allocates a 0xd0-byte object under TLS alloc-tag scope 0x42 and runs its constructor (which returns the object).
+// Makes one NiMeshPSysData.
 // static
 NiMeshPSysData* NiMeshPSysData::CreateObject_140fa3bc0() {
     SKD_FN(140fa3bc0);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium)
-        NiMeshPSysData* obj = (NiMeshPSysData*)MemoryManager::Instance().Allocate(0xd0, 0, false);  // src: GUESS (medium)
-        if (obj)
-            obj = obj->Construct();  // src: GUESS (low)
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiMeshPSysData*)new made::NiMeshPSysData;
 }
 
 // sub_140fa3370  name: NiMeshPSysData::Create  // src: GUESS (confidence: medium) (allocates 0xD0 bytes via MemoryManager, runs the class constructor on it, returns the object or null)
-// sub_140fa3370: TLS-tagged once-guarded 0xD0 allocation + init (returns object or null)
+// Makes one NiMeshPSysData.
 // static
 NiMeshPSysData* NiMeshPSysData::Create() {
     SKD_FN(140fa3370);
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    int* slot = (int*)(*(char**)(tls + (unsigned long long)(*(unsigned*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium)
-    TagScope_140fa3370 tag(slot);  // src: GUESS (low)
-    // 0xD0 bytes is sizeof(NiMeshPSysData) for the known prefix
-    NiMeshPSysData* obj = (NiMeshPSysData*)MemoryManager::Instance().Allocate(0xd0, 0, 0);  // src: GUESS (medium)
-    if (obj)
-        obj = obj->Construct();  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiMeshPSysData*)new made::NiMeshPSysData;
 }
 
 // sub_140fa3700  name: NiMeshPSysData::GetPool  // src: FO4_PDB (order: between 140fa3310 and 140fa3730; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 28, here 28)

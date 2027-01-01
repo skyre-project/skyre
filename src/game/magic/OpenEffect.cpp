@@ -12,6 +12,15 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418f9e18[];
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAXPEAXPEAX");
+namespace made {
+struct OpenEffect : ActiveEffect {
+    OpenEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = OpenEffect_vftable; }
+};
+}  // namespace made
 struct TESObjectREFR;
 extern "C" char DAT_1418f9e18[];
 extern "C" int sub_140180dc0(int v);
@@ -69,17 +78,10 @@ OpenEffect* OpenEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
 }
 
 // sub_1405d9940  name: OpenEffect::Instantiate  // src: FO4_PDB (OpenEffect::Instantiate, obj order: same position between paired neighbours, sim 0.71)
-// sub_1405d9940: allocate and construct OpenEffect (0x90 bytes) under TLS tag 0x5F; returns object or null.
+// Makes one OpenEffect.
 // static
 OpenEffect* OpenEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405d9940);
-    AutoMemContext tag(MC_GAME_EFFECTS);
-    // MemoryManager::GetThreadScrapHeap allocates the 0x90-byte OpenEffect block
-    ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
-    if (effect) {
-        effect->Construct(apCaster, apSpell, (void*)apEffect);  // src: GUESS (low)
-        *(void**)effect = OpenEffect_vftable;
-        return (OpenEffect*)effect;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (OpenEffect*)new made::OpenEffect(apCaster, apSpell, (void*)apEffect);
 }

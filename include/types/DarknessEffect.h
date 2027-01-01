@@ -74,7 +74,7 @@ struct DarknessEffect : public ValueModifierEffect {
     SKD_METHOD DarknessEffect* Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */);           // sub_1405c55f0
     SKD_METHOD void* Finish_1405c57b0();                // sub_1405c57b0
     SKD_METHOD DarknessEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1405c5850
-    static SKD_METHOD DarknessEffect* Instantiate_1405c5620(Actor* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, Effect* initC /* src: GUESS (low) */); // sub_1405c5620
+    static __declspec(noinline) DarknessEffect* Instantiate_1405c5620(Actor* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, Effect* initC /* src: GUESS (low) */); // sub_1405c5620
 };
 
 static_assert(sizeof(DarknessEffect) == 0x98, "DarknessEffect layout");

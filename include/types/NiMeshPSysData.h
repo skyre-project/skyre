@@ -123,8 +123,8 @@ struct NiMeshPSysData : public NiPSysData {
     SKD_METHOD __int64 CopyMembers(NiMeshPSysData* dst /* src: GUESS (medium) */, NiCloningProcess* cloneContext /* src: GUESS (low) */); // sub_140fa2c80
     SKD_METHOD long long FillPool(unsigned int slot /* src: GUESS (medium) */, NiObject* owner /* src: GUESS (low) */); // sub_140fa2320
     SKD_METHOD void SetNumGenerations(unsigned int newCount /* src: GUESS (medium) */); // sub_140fa3800
-    static SKD_METHOD NiMeshPSysData* CreateObject_140fa3bc0(); // sub_140fa3bc0
-    static SKD_METHOD NiMeshPSysData* Create();         // sub_140fa3370
+    static __declspec(noinline) NiMeshPSysData* CreateObject_140fa3bc0(); // sub_140fa3bc0
+    static __declspec(noinline) NiMeshPSysData* Create();         // sub_140fa3370
     SKD_METHOD void* GetPool(uint32_t index /* src: GUESS (medium) */);              // sub_140fa3700
 };
 

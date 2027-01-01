@@ -13,6 +13,15 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a63a50[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysEmitterPlanarAngleCtlr : NiPSysModifierFloatCtlr {
+    NiPSysEmitterPlanarAngleCtlr() { vtable = NiPSysEmitterPlanarAngleCtlr_vftable; }
+};
+}  // namespace made
 
 namespace {
 // Struct_140faee20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -74,15 +83,6 @@ extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
-namespace {
-struct TagScope_140faed10 {
-    int* slot;
-    int old;
-    TagScope_140faed10(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140faed10() { *slot = old; }
-};
-}
 
 // sub_140faebe0  name: NiPSysEmitterPlanarAngleCtlr::CreateClone  // src: FO4_PDB (NiPSysEmitterPlanarAngleCtlr::CreateClone, vttail_end sim 0.67)
 void** NiPSysEmitterPlanarAngleCtlr::CreateClone(NiCloningProcess* hookArg /* src: FO4_PDB */ /* src: GUESS (low) */) {
@@ -156,22 +156,10 @@ NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr::DeletingDtor(unsigne
 }
 
 // sub_140faed10  name: NiPSysEmitterPlanarAngleCtlr::CreateObject  // src: FO4_PDB (order: between 140faebe0 and 140faee20; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140faed10: TLS-tagged allocate-and-construct NiPSysEmitterPlanarAngleCtlr (0x60 bytes); returns object or null.
+// Makes one NiPSysEmitterPlanarAngleCtlr.
 // static
 NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr::CreateObject() {
     SKD_FN(140faed10);
-    unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (high) (TLS slot index global)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium) (thread-local block)
-    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium) (tag word inside TLS block)
-    TagScope_140faed10 tagScope(tagSlot, 0x42);  // src: GUESS (medium) (restores previous tag on exit)
-    void** result;  // src: GUESS (medium) (returned object or null)
-    void** alloc = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (high) (raw 0x60-byte allocation)
-    result = alloc;
-    if (alloc) {
-        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)alloc);
-        *result = NiPSysEmitterPlanarAngleCtlr_vftable;
-    } else {
-        result = nullptr;
-    }
-    return (NiPSysEmitterPlanarAngleCtlr*)result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysEmitterPlanarAngleCtlr*)new made::NiPSysEmitterPlanarAngleCtlr;
 }

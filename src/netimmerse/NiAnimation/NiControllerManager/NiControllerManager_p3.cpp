@@ -27,6 +27,10 @@
 #include "types/NiTimeControllerState.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
+#include "new_object.h"
+#include "mem_context.h"
+
+MADE_BY(NiControllerManager, 0xC8, 140f52a70);
 
 namespace {
 // Struct_140f507a0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -326,16 +330,7 @@ struct Struct_140f4f9e0_base {
 };
 static_assert(sizeof(Struct_140f4f9e0_base) == 0x76C, "Struct_140f4f9e0_base layout");
 }
-extern "C" NiControllerManager* NiControllerManager_ctor_52a70(NiControllerManager* p);  // 140f52a70
 // 140f52a70
-namespace {
-struct TagScope {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope(int* s) : slot(s), old(*s) { *s = 0x3F; }
-    ~TagScope() { *slot = old; }
-};
-}
 using SequencePointer = ni::Pointer<NiRefObject>;
 extern "C" void* NiTObjectArray_RemoveAt(void* array, void* removed, unsigned int index);  // 140f53ca0
 // 140f57cb0: detaches its interpolators
@@ -1284,18 +1279,12 @@ bool NiControllerManager::IsEqual(NiObject* object) {
 }
 
 // sub_140f4f9e0  name: NiControllerManager::CreateObject  // src: FO4_PDB (NiControllerManager::CreateObject, obj order: same position between paired neighbours, sim 0.78)
-// sub_140f4f9e0: cloned from sub_140f52d70 (same instruction shape; address references re-pointed by shapeclone.py)
-// Sets TLS tag 0x3F, lazily inits MM singleton, allocates 0xC8 bytes and passes it to sub_140f52a70; restores tag.
+// Makes one NiControllerManager.
 // static
 NiControllerManager* NiControllerManager::CreateObject() {
     SKD_FN(140f4f9e0);
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high) (TEB thread-local storage pointer)
-    Struct_140f4f9e0_base* base = (Struct_140f4f9e0_base*)*(char**)(tls + (unsigned)g_tls_index * 8);  // src: GUESS (medium) (this thread's TLS block)
-    TagScope scope(&base->memContext);  // src: GUESS (high) (RAII restore of tag at +0x768)
-    NiControllerManager* result = (NiControllerManager*)MemoryManager::Instance().Allocate(0xC8u, 0, false);  // src: GUESS (medium) (allocated object pointer) [retyped result -> NiControllerManager: GUESS (confidence: low), read off the code]
-    if (result)
-        result = NiControllerManager_ctor_52a70(result);
-    return result;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiControllerManager*)new made::NiControllerManager;
 }
 
 // sub_140f50460  name: NiControllerManager::RemoveSequence  // src: FO4_PDB (order: between 140f4fe10 and 140f507a0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 776, here 824)

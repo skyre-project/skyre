@@ -23,6 +23,9 @@
 #include <new>
 #include "types/bhkShape.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(bhkConvexTransformShape, 0x28, 1410ad500);
 
 namespace {
 // Struct_1410ace60_refBase2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -521,14 +524,10 @@ bhkConvexTransformShape* bhkConvexTransformShape::DeletingDtor(int flags /* src:
 }
 
 // sub_1410ad470  name: bhkConvexTransformShape::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte bhk wrapper and constructs it in place)
-// sub_1410ad470 -- allocating create for a 0x28-byte havok wrapper (bhk*): under alloc tag 0x35, MemoryManager
-// allocate(0x28) and, when non-null, construct it in place via sub_1410ad500. Returns the object (or null).
+// Makes one bhkConvexTransformShape.
 // static
 bhkConvexTransformShape* bhkConvexTransformShape::Create_1410ad470() {
     SKD_FN(1410ad470);
-    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) -- RAII scope that sets the alloc tag and restores it on exit
-    bhkConvexTransformShape* wrapper = (bhkConvexTransformShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (wrapper)
-        wrapper = wrapper->Construct();  // src: GUESS (low)
-    return wrapper;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkConvexTransformShape*)new made::bhkConvexTransformShape;
 }

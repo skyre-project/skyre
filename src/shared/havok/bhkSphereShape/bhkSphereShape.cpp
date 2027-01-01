@@ -18,6 +18,9 @@
 #include "types/bhkRefObject.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(bhkSphereShape, 0x28, 141089e70);
 
 namespace {
 // Struct_141089b20_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -98,22 +101,6 @@ struct Out {
 };
 }
 struct MemoryManager;
-namespace {
-// Sets the per-thread tag on construction and restores the previous value on scope exit.
-struct TagScope_1410899b0 {
-    int* slot;
-    int old;
-    TagScope_1410899b0() {
-        unsigned idx = (*(unsigned*)&g_tls_index);
-        char* tls = (char*)__readgsqword(0x58);
-        char* blk = *(char**)(tls + (unsigned long long)idx * 8);
-        slot = (int*)(blk + 0x768);
-        old = *slot;
-        *slot = 0x35;
-    }
-    ~TagScope_1410899b0() { *slot = old; }
-};
-}
 
 // sub_1402f9660  name: bhkSphereShape::~bhkSphereShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkSphereShape, by order between named slots)
 // sub_1402f9660: call sub_141089970; if (flag & 1) release this via sub_1415a743c(this, 0x28); return this.
@@ -274,13 +261,10 @@ bhkRefObject* bhkSphereShape::Construct_140804730(float value /* src: GUESS (low
 }
 
 // sub_1410899b0  name: bhkSphereShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes from MemoryManager then runs a constructor-like callee on it)
-// sub_1410899b0: sets TLS tag 0x35 at +0x768, allocates 0x28 bytes from MM singleton, runs sub_141089e70 on it, restores tag.
+// Makes one bhkSphereShape.
 // static
 bhkSphereShape* bhkSphereShape::Create_1410899b0() {
     SKD_FN(1410899b0);
-    TagScope_1410899b0 g;
-    bhkSphereShape* object = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28u, 0, 0);  // src: GUESS (medium) (raw allocation later handed to the constructor)
-    if (object)
-        object = object->Construct();  // src: GUESS (low)
-    return object;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkSphereShape*)new made::bhkSphereShape;
 }

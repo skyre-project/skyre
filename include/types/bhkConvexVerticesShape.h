@@ -126,8 +126,8 @@ struct bhkConvexVerticesShape : public bhkConvexShape {
     SKD_METHOD bhkConvexVerticesShape* Construct_1410af580(); // sub_1410af580
     SKD_METHOD bhkConvexVerticesShape* DeletingDtor(int flags /* src: GUESS (high) */) noexcept;       // sub_1410af6e0
     SKD_METHOD bhkConvexVerticesShape* Construct_1410af440(char* shapeInfo /* src: GUESS (medium) */); // sub_1410af440
-    static SKD_METHOD bhkConvexVerticesShape* Create(); // sub_1410ae290
-    static SKD_METHOD bhkConvexVerticesShape* Create_1410af300(); // sub_1410af300
+    static __declspec(noinline) bhkConvexVerticesShape* Create(); // sub_1410ae290
+    static __declspec(noinline) bhkConvexVerticesShape* Create_1410af300(); // sub_1410af300
 };
 
 static_assert(sizeof(bhkConvexVerticesShape) == 0x28, "bhkConvexVerticesShape layout");

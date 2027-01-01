@@ -134,8 +134,8 @@ struct NiFloatExtraDataController : public NiExtraDataController {
     SKD_METHOD void* CreateBlendInterpolator(void* index /* src: GUESS (low) */, bool managerControlled, void* accumulateAnimations, float weightThreshold, unsigned char arraySize);           // sub_140f69370
     SKD_METHOD NiFloatExtraDataController* Construct_140f693f0(); // sub_140f693f0
     SKD_METHOD NiFloatExtraDataController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f694f0
-    static SKD_METHOD NiFloatExtraDataController* CreateObject(); // sub_140f690c0
-    static SKD_METHOD void* CreateClone_140f69440();    // sub_140f69440
+    static __declspec(noinline) NiFloatExtraDataController* CreateObject(); // sub_140f690c0
+    static __declspec(noinline) void* CreateClone_140f69440();    // sub_140f69440
 };
 
 static_assert(sizeof(NiFloatExtraDataController) == 0x60, "NiFloatExtraDataController layout");

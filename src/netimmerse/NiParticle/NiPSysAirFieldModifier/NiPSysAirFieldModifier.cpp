@@ -33,6 +33,9 @@ static_assert(sizeof(Struct_140fa5670_node) == 0x18, "Struct_140fa5670_node layo
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiPSysAirFieldModifier, 0x88, 140fa5750);
 namespace {
 
 struct CloneObj {
@@ -309,13 +312,10 @@ NiPSysAirFieldModifier* NiPSysAirFieldModifier::DeletingDtor(unsigned int flags 
 }
 
 // sub_140fa4e50  name: NiPSysAirFieldModifier::CreateObject  // src: FO4_PDB (NiPSysAirFieldModifier::CreateObject, grow rv6 G3)
-// Scoped TLS tag (0x42) around a lazy-init MM allocation of 0x88 bytes, then sub_140fa5750 on the result.
+// Makes one NiPSysAirFieldModifier.
 // static
 NiPSysAirFieldModifier* NiPSysAirFieldModifier::CreateObject() {
     SKD_FN(140fa4e50);
-    AutoMemContext tagGuard(MC_GB_PARTICLES);  // src: GUESS (medium) RAII restore of the TLS tag
-    NiPSysAirFieldModifier* allocated = (NiPSysAirFieldModifier*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte block
-    if (allocated)
-        allocated = allocated->Construct_140fa5750();  // src: GUESS (low)
-    return allocated;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysAirFieldModifier*)new made::NiPSysAirFieldModifier;
 }

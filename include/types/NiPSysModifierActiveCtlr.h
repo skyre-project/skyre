@@ -132,9 +132,9 @@ struct NiPSysModifierActiveCtlr : public NiPSysModifierBoolCtlr {
     SKD_METHOD NiPSysModifierActiveCtlr* Construct_140fb5710(); // sub_140fb5710
     SKD_METHOD char InterpTargetIsCorrectType(char* owner /* src: GUESS (low) */);           // sub_140fb5740
     SKD_METHOD NiPSysModifierActiveCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fb58a0
-    static SKD_METHOD NiPSysModifierActiveCtlr* CreateObject(); // sub_140fb5630
+    static __declspec(noinline) NiPSysModifierActiveCtlr* CreateObject(); // sub_140fb5630
     SKD_METHOD void SetTargetBoolValue_140fb57d0(char* b); // sub_140fb57d0
-    static SKD_METHOD NiPSysModifierActiveCtlr* Create(); // sub_140fb57f0
+    static __declspec(noinline) NiPSysModifierActiveCtlr* Create(); // sub_140fb57f0
 };
 
 static_assert(sizeof(NiPSysModifierActiveCtlr) == 0x60, "NiPSysModifierActiveCtlr layout");

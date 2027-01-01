@@ -130,8 +130,8 @@ struct NiPSysInitialRotSpeedVarCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysInitialRotSpeedVarCtlr* Construct_140fb29f0(); // sub_140fb29f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fb2a20
     SKD_METHOD NiPSysInitialRotSpeedVarCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fb2b90
-    static SKD_METHOD NiPSysInitialRotSpeedVarCtlr* CreateObject(); // sub_140fb2910
-    static SKD_METHOD NiPSysInitialRotSpeedVarCtlr* Create(); // sub_140fb2ae0
+    static __declspec(noinline) NiPSysInitialRotSpeedVarCtlr* CreateObject(); // sub_140fb2910
+    static __declspec(noinline) NiPSysInitialRotSpeedVarCtlr* Create(); // sub_140fb2ae0
 };
 
 static_assert(sizeof(NiPSysInitialRotSpeedVarCtlr) == 0x60, "NiPSysInitialRotSpeedVarCtlr layout");

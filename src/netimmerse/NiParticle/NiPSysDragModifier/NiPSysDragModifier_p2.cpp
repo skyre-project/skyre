@@ -8,6 +8,9 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiPSysDragModifier, 0x50, 140fad1e0);
 
 struct MemoryManager;
 // module TLS +0x768: the allocation-tag word
@@ -27,13 +30,10 @@ unsigned int NiPSysDragModifier::CopyFrom(NiPSysDragModifier* pkDest /* name src
 }
 
 // sub_140fad250  name: NiPSysDragModifier::Create  // src: GUESS (confidence: medium) (0x50-byte alloc, folder name)
-// Sets TLS tag 0x42 (RAII restore), lazy-inits MM, allocates 0x50 bytes and runs sub_140fad1e0 on success.
+// Makes one NiPSysDragModifier.
 // static
 NiPSysDragModifier* NiPSysDragModifier::Create() {
     SKD_FN(140fad250);
-    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (high)
-    NiPSysDragModifier* obj = static_cast<NiPSysDragModifier*>(MemoryManager::Instance().Allocate(0x50, 0, 0));  // src: GUESS (medium)
-    if (obj)
-        obj = obj->Construct_140fad1e0();  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysDragModifier*)new made::NiPSysDragModifier;
 }

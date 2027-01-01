@@ -129,8 +129,8 @@ struct NiBSBoneLODController : public NiTimeController {
     SKD_METHOD void ClearBoneLODEntries();              // sub_140fec2d0
     SKD_METHOD long long ResizeBoneArray(unsigned int count /* src: GUESS (medium) */); // sub_140fed580
     SKD_METHOD void CollectMarkedBones(Struct_140fec380* node /* src: GUESS (high) */, void* boneLodTable__p, void* lodMap__p); // sub_140fec380
-    static SKD_METHOD NiBSBoneLODController* CreateObject(); // sub_140fecc00
-    static SKD_METHOD NiBSBoneLODController* Create();  // sub_140feba70
+    static __declspec(noinline) NiBSBoneLODController* CreateObject(); // sub_140fecc00
+    static __declspec(noinline) NiBSBoneLODController* Create();  // sub_140feba70
 };
 
 static_assert(sizeof(NiBSBoneLODController) == 0x68, "NiBSBoneLODController layout");

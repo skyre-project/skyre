@@ -16,6 +16,9 @@
 #include "global_names.h"  // global names
 #include "types/NiExtraData.h"
 #include "types/NiObjectNET.h"
+#include "new_object.h"
+
+MADE_BY(BSPSysArrayEmitter, 0x98, 140fe1390);
 
 // Opaque_140fe0960_srcRecord: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fe0960_srcRecord;
@@ -409,18 +412,11 @@ __int64 BSPSysArrayEmitter::Construct_140fe1390() {
 }
 
 // sub_140fe0d60  name: BSPSysArrayEmitter::Create  // src: GUESS (confidence: medium) (lazy-inits memory manager, allocates 0x98 bytes, passes block to sub_140fe1390 likely constructor)
-// sub_140fe0d60: lazy-init MM singleton, allocate 0x98 bytes, pass non-null result to sub_140fe1390 (else 0).
+// Makes one BSPSysArrayEmitter.
 // static
 void* BSPSysArrayEmitter::Create() {
     SKD_FN(140fe0d60);
-    try {
-        BSPSysArrayEmitter* block = (BSPSysArrayEmitter*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium) 0x98 == sizeof(BSPSysArrayEmitter)
-        if (block)
-            return BSPSysArrayEmitter_ctor_e1390(block);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::BSPSysArrayEmitter;
 }
 
 // sub_140fe1440  name: BSPSysArrayEmitter::CollectHeldSceneChildren  // src: GUESS (confidence: low) (conditionally inserts child into a1+0x80 container with refcount hold, then recurses over parent's c)

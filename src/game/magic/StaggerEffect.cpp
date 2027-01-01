@@ -13,6 +13,15 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418fbb70[];
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAXPEAXPEAX");
+namespace made {
+struct StaggerEffect : ActiveEffect {
+    StaggerEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = StaggerEffect_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_1418fbb70[];
 struct Obj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -75,19 +84,12 @@ StaggerEffect* StaggerEffect::DeletingDtor(unsigned int flags /* src: GUESS (hig
 }
 
 // sub_1405e2bf0  name: StaggerEffect::Instantiate  // src: FO4_PDB (StaggerEffect::Instantiate, grow rv6 G3)
-// sub_1405e2bf0: TLS-tagged pool allocation of a 0x90-byte StaggerEffect, ctor + vtable set; returns object or null.
+// Makes one StaggerEffect.
 // static
 StaggerEffect* StaggerEffect::Instantiate(TESObjectREFR* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, long long initC /* src: GUESS (low) */) {
     SKD_FN(1405e2bf0);
-    AutoMemContext tagScope(MC_GAME_EFFECTS);  // src: GUESS (low)
-    // One-time init of the memory manager's pool before first use.
-    ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
-    if (effect) {
-        effect->Construct(initA, initB, (void*)initC);  // src: GUESS (low)
-        // Install the StaggerEffect vtable after construction.
-        *(void**)effect = StaggerEffect_vftable;
-    }
-    return (StaggerEffect*)effect;  // src: GUESS (low)
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (StaggerEffect*)new made::StaggerEffect(initA, initB, (void*)initC);
 }
 
 // sub_1405e2cd0  name: StaggerEffect::CheckTarget  // src: FO4_PDB (StaggerEffect::CheckTarget, loose hash (mnemonics + operand kinds), unique on both sides)

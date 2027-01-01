@@ -131,8 +131,8 @@ struct BSFrustumFOVController : public NiFloatInterpController {
     SKD_METHOD char InterpTargetIsCorrectType(void* pkTarget /* name src: FO4_PDB */);           // sub_140f8d840
     SKD_METHOD void GetTargetFloatValue(float* fValue /* name src: FO4_PDB */);           // sub_140f8d890
     SKD_METHOD BSFrustumFOVController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f8d970
-    static SKD_METHOD BSFrustumFOVController* CreateObject(); // sub_140f8d610
-    static SKD_METHOD BSFrustumFOVController* Create(); // sub_140f8d8c0
+    static __declspec(noinline) BSFrustumFOVController* CreateObject(); // sub_140f8d610
+    static __declspec(noinline) BSFrustumFOVController* Create(); // sub_140f8d8c0
 };
 
 static_assert(sizeof(BSFrustumFOVController) == 0x50, "BSFrustumFOVController layout");

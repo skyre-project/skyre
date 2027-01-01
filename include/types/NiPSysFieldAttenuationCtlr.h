@@ -130,8 +130,8 @@ struct NiPSysFieldAttenuationCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysFieldAttenuationCtlr* Construct_140faf9f0(); // sub_140faf9f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fafa20
     SKD_METHOD NiPSysFieldAttenuationCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fafb90
-    static SKD_METHOD NiPSysFieldAttenuationCtlr* CreateObject(); // sub_140faf910
-    static SKD_METHOD void* CreateClone_140fafae0();    // sub_140fafae0
+    static __declspec(noinline) NiPSysFieldAttenuationCtlr* CreateObject(); // sub_140faf910
+    static __declspec(noinline) void* CreateClone_140fafae0();    // sub_140fafae0
 };
 
 static_assert(sizeof(NiPSysFieldAttenuationCtlr) == 0x60, "NiPSysFieldAttenuationCtlr layout");

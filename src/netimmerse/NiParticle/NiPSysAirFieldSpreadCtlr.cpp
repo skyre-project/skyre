@@ -54,6 +54,15 @@ static_assert(sizeof(Struct_140fa61f0_owner) == 0x170, "Struct_140fa61f0_owner l
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a618f8[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysAirFieldSpreadCtlr : NiPSysModifierFloatCtlr {
+    NiPSysAirFieldSpreadCtlr() { vtable = NiPSysAirFieldSpreadCtlr_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_141a618f8[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
@@ -69,19 +78,7 @@ struct Struct_140fa60e0_threadBlock {
 };
 static_assert(sizeof(Struct_140fa60e0_threadBlock) == 0x76C, "Struct_140fa60e0_threadBlock layout");
 }
-struct Opaque_140fa60e0_tlsArray;
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope_140fa60e0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140fa60e0(unsigned* s, unsigned v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope_140fa60e0() { *slot = old; }
-};
-}
 
 // sub_140fa5fb0  name: NiPSysAirFieldSpreadCtlr::CreateClone  // src: FO4_PDB (NiPSysAirFieldSpreadCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fa5fb0: cloned from sub_140fb1be0 (same instruction shape; address references re-pointed by shapeclone.py)
@@ -168,21 +165,12 @@ NiPSysAirFieldSpreadCtlr* NiPSysAirFieldSpreadCtlr::DeletingDtor(unsigned int f)
 }
 
 // sub_140fa60e0  name: NiPSysAirFieldSpreadCtlr::CreateObject  // src: FO4_PDB (order: between 140fa5fb0 and 140fa61f0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// Sets TLS tag 0x42, allocates 0x60-byte NiPSysAirFieldSpreadCtlr via MM, constructs it, restores tag.
+// Makes one NiPSysAirFieldSpreadCtlr.
 // static
 NiPSysAirFieldSpreadCtlr* NiPSysAirFieldSpreadCtlr::CreateObject() {
     SKD_FN(140fa60e0);
-    Opaque_140fa60e0_tlsArray* tlsArray = (Opaque_140fa60e0_tlsArray*)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    Struct_140fa60e0_threadBlock* threadBlock = (Struct_140fa60e0_threadBlock*)((char**)tlsArray)[tlsIndex];  // src: GUESS (medium)
-    TagScope_140fa60e0 tag((unsigned*)&threadBlock->memoryTag, 0x42);  // src: GUESS (medium)
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
-    if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
-        *ctlr = NiPSysAirFieldSpreadCtlr_vftable;
-        return (NiPSysAirFieldSpreadCtlr*)ctlr;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysAirFieldSpreadCtlr*)new made::NiPSysAirFieldSpreadCtlr;
 }
 
 // sub_140fa62b0  name: NiPSysAirFieldSpreadCtlr::SetTargetFloatValue  // src: FO4_PDB (?SetTargetFloatValue@NiPSysAirFieldSpreadCtlr@@MEAAXM@Z, matching code)

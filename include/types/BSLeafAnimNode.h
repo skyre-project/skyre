@@ -141,8 +141,8 @@ struct BSLeafAnimNode : public BSFadeNode {
     SKD_METHOD BSLeafAnimNode* Construct_1414e88f0();   // sub_1414e88f0
     SKD_METHOD BSLeafAnimNode* Construct_1414e8950(volatile signed int* ctorArg /* src: GUESS (low) */); // sub_1414e8950
     SKD_METHOD BSLeafAnimNode* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 selects free) */);       // sub_1414e8af0
-    static SKD_METHOD BSLeafAnimNode* Create();         // sub_1414e8880
-    static SKD_METHOD void* Create_1414e8a90();         // sub_1414e8a90
+    static __declspec(noinline) BSLeafAnimNode* Create();         // sub_1414e8880
+    static __declspec(noinline) void* Create_1414e8a90();         // sub_1414e8a90
 };
 
 static_assert(sizeof(BSLeafAnimNode) == 0x170, "BSLeafAnimNode layout");

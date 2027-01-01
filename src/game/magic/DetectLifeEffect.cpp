@@ -34,6 +34,15 @@
 #include "skd_ints.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418f6d90[];
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAXPEAXPEAX");
+namespace made {
+struct DetectLifeEffect : ActiveEffect {
+    DetectLifeEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = DetectLifeEffect_vftable; }
+};
+}  // namespace made
 
 namespace {
 // Struct_RefRel_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -183,17 +192,10 @@ bool DetectLifeEffect::CheckTarget(void* arArgs__p) {
 }
 
 // sub_1405c5940  name: DetectLifeEffect::Instantiate  // src: FO4_PDB (?Instantiate@DetectLifeEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 8.8 above the next one)
-// sub_1405c5940: allocate and construct DetectLifeEffect (0x90 bytes) under TLS tag 0x5F; returns object or null.
+// Makes one DetectLifeEffect.
 // static
 DetectLifeEffect* DetectLifeEffect::Instantiate(TESObjectREFR* ctxA /* src: GUESS (low) */, MagicItem* ctxB /* src: GUESS (low) */, long long ctxC /* src: GUESS (low) */) {
     SKD_FN(1405c5940);
-    AutoMemContext tagScope(MC_GAME_EFFECTS);  // src: GUESS (low)
-    ActiveEffect* obj = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct(ctxA, ctxB, (void*)ctxC);  // src: GUESS (low)
-        *(void**)obj = DetectLifeEffect_vftable;  // vtable pointer
-    } else {
-        obj = nullptr;
-    }
-    return (DetectLifeEffect*)obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (DetectLifeEffect*)new made::DetectLifeEffect(ctxA, ctxB, (void*)ctxC);
 }

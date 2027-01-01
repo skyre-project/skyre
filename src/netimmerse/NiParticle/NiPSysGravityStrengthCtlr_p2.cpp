@@ -8,23 +8,22 @@
 #include "types/NiPSysGravityStrengthCtlr.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a64b20[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysGravityStrengthCtlr : NiPSysModifierFloatCtlr {
+    NiPSysGravityStrengthCtlr() { vtable = NiPSysGravityStrengthCtlr_vftable; }
+};
+}  // namespace made
 struct MemoryManager;
 extern "C" char DAT_141a64b20[];
 // sub_140fb1320  name: NiPSysGravityStrengthCtlr::Create  // src: GUESS (confidence: medium) (allocates 0x60-byte ctlr under TLS tag 0x42)
-// Allocate and construct NiPSysGravityStrengthCtlr (0x60 bytes) under TLS tag 0x42; returns object or null.
+// Makes one NiPSysGravityStrengthCtlr.
 // static
 NiPSysModifierFloatCtlr* NiPSysGravityStrengthCtlr::Create() {
     SKD_FN(140fb1320);
-    AutoMemContext g(MC_GB_PARTICLES);
-    NiPSysGravityStrengthCtlr* result;  // src: GUESS (high)
-    NiPSysGravityStrengthCtlr* ctlr = (NiPSysGravityStrengthCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    if (ctlr) {
-        ctlr->Construct();
-        // install the class vtable pointer after the base constructor runs
-        *(void**)ctlr = NiPSysGravityStrengthCtlr_vftable;
-        result = ctlr;
-    } else {
-        result = 0;
-    }
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysModifierFloatCtlr*)new made::NiPSysGravityStrengthCtlr;
 }

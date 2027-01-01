@@ -9,6 +9,9 @@
 #include "types/NiBinaryStream.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSParentVelocityModifier, 0x58, 141001a30);
 
 namespace {
 // Struct_141001970_apObject: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -158,17 +161,9 @@ unsigned int BSParentVelocityModifier::CopyMembers_141001860(BSParentVelocityMod
 }
 
 // sub_1410019c0  name: BSParentVelocityModifier::CreateObject  // src: FO4_PDB (BSParentVelocityModifier::CreateObject, obj order: same position between paired neighbours, sim 0.73)
-// sub_1410019c0: lazily init the MM singleton, allocate 0x58 bytes, pass the block to sub_141001a30 (else return 0).
+// Makes one BSParentVelocityModifier.
 // static
 BSParentVelocityModifier* BSParentVelocityModifier::CreateObject() {
     SKD_FN(1410019c0);
-    try {
-        // 0x58 == sizeof(BSParentVelocityModifier) from the header prefix
-        BSParentVelocityModifier* block = (BSParentVelocityModifier*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (high)
-        if (block)
-            return block->Construct_141001a30();
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (BSParentVelocityModifier*)new made::BSParentVelocityModifier;
 }

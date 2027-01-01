@@ -16,6 +16,11 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "new_object.h"
+#include "mem_context.h"
+
+MADE_BY(NiControllerManager, 0xC8, 140f52a70);
+MADE_BY(NiControllerSequence, 0xB8, 140f593e0);
 
 namespace {
 // Struct_140f573e0_unk20: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -262,25 +267,8 @@ struct Struct_140f52d70_threadCtx {
 };
 static_assert(sizeof(Struct_140f52d70_threadCtx) == 0x76C, "Struct_140f52d70_threadCtx layout");
 }
-extern "C" long long NiControllerManager_ctor_52a70(void* p /* src: GUESS (low) */);
 // 140f52a70
-namespace {
-struct TagScope {
-    int* slot;  // src: GUESS (medium) tag slot pointer
-    int old;  // src: GUESS (medium) saved tag value
-    TagScope(int* s /* src: GUESS (medium) */) : slot(s), old(*s) { *s = 0x3F; }
-    ~TagScope() { *slot = old; }
-};
-}
 // 140cde250
-namespace {
-struct TagScope_140f5add0 {  // src: GUESS (medium) (RAII guard that saves and restores a TLS tag slot)
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140f5add0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }  // src: GUESS (medium)
-    ~TagScope_140f5add0() { *slot = old; }
-};
-}
 
 // sub_140f55200  name: NiControllerSequence::NiControllerSequence  // src: FO4_PDB (order: between 140f54f40 and 140f55d90; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 560, here 585)
 // NiControllerSequence-style ctor: base init, field defaults, two counted array allocs (sub_140f55200)
@@ -592,28 +580,19 @@ void NiControllerSequence::SortByBlendInterpolator() {
 }
 
 // sub_140f52d70  name: NiControllerSequence::Create  // src: GUESS (confidence: medium) (allocates a 0xC8-byte object via MemoryManager, passes it to a constructor-like helper, and is calle)
-// Sets TLS tag 0x3F, lazily inits MM singleton, allocates 0xC8 bytes and passes it to sub_140f52a70; restores tag.
+// Makes one NiControllerManager.
 // static
 long long NiControllerSequence::Create() {
     SKD_FN(140f52d70);
-    char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB thread-local block
-    Struct_140f52d70_threadCtx* threadCtx = (Struct_140f52d70_threadCtx*)*ARRAY_ELEMENT(char*, tlsBlock, (unsigned)g_tls_index);  // src: GUESS (medium) per-thread context
-    TagScope scope((int*)&threadCtx->memContext);  // src: GUESS (medium) tag slot restored on return
-    long long allocated = (long long)MemoryManager::Instance().Allocate(0xC8u, 0, false);  // src: GUESS (medium) 0xC8-byte object
-    if (allocated)
-        allocated = NiControllerManager_ctor_52a70((void*)allocated);  // src: GUESS (low)
-    return allocated;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (long long)new made::NiControllerManager;
 }
 
 // sub_140f5add0  name: NiControllerSequence::AllocateAndConstruct  // src: GUESS (confidence: medium) (allocates 0xB8 via MemoryManager, then runs the constructor helper sub_140f593e0 on it)
-// sub_140f5add0: sets TLS tag 0x3F, allocates 0xB8 bytes from MM singleton, constructs via sub_140f593e0, restores tag.
+// Makes one NiControllerSequence.
 // static
 NiControllerSequence* NiControllerSequence::AllocateAndConstruct() {
     SKD_FN(140f5add0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium) (per-thread block base)
-    TagScope_140f5add0 g((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (medium) (tag guard for the duration of the allocation)
-    NiControllerSequence* sequence = (NiControllerSequence*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium)
-    if (sequence)
-        sequence = sequence->Construct_140f593e0();  // src: GUESS (low)
-    return sequence;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiControllerSequence*)new made::NiControllerSequence;
 }

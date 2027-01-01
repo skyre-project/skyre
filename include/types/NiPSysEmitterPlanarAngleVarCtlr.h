@@ -131,7 +131,7 @@ struct NiPSysEmitterPlanarAngleVarCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysEmitterPlanarAngleVarCtlr* Construct_140faf1f0(); // sub_140faf1f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140faf220
     SKD_METHOD NiPSysEmitterPlanarAngleVarCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140faf390
-    static SKD_METHOD NiPSysEmitterPlanarAngleVarCtlr* CreateObject(); // sub_140faf110
+    static __declspec(noinline) NiPSysEmitterPlanarAngleVarCtlr* CreateObject(); // sub_140faf110
 };
 
 static_assert(sizeof(NiPSysEmitterPlanarAngleVarCtlr) == 0x60, "NiPSysEmitterPlanarAngleVarCtlr layout");

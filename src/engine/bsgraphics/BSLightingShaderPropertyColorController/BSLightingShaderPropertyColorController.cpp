@@ -62,6 +62,15 @@ static_assert(sizeof(Struct_14157b890_slotPtr) == 0x10, "Struct_14157b890_slotPt
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141b4d330[];
+MADE_BY(NiPoint3InterpController, 0x58, 140f97e10);
+namespace made {
+struct BSLightingShaderPropertyColorController : NiPoint3InterpController {
+    BSLightingShaderPropertyColorController() { vtable = BSLightingShaderPropertyColorController_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_141b4d330[];
 extern "C" void NiPoint3InterpController_CopyMembers(char* src /* src: GUESS (high) */, char* dst /* src: GUESS (high) */, char* arg2 /* src: GUESS (low) */);  // 140f97bc0
 extern "C" void NiPoint3InterpController_LoadBinary(char*, char*);  // 140f97bd0
@@ -252,24 +261,12 @@ BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController
 }
 
 // sub_14157b7b0  name: BSLightingShaderPropertyColorController::CreateObject  // src: FO4_PDB (order: between 14157b6c0 and 14157b860; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 172, here 170)
-// sub_14157b7b0: allocate 0x58-byte BSLightingShaderPropertyColorController under TLS tag 0x3D guard.
+// Makes one BSLightingShaderPropertyColorController.
 // static
 BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController::CreateObject() {
     SKD_FN(14157b7b0);
-    unsigned* tag = &tls_memContext;  // src: GUESS (medium)
-    AutoMemContext guard(MC_GB_SYSTEM);
-    // allocate the 0x58-byte object from the memory manager
-    BSLightingShaderPropertyColorController* obj =  // src: GUESS (low)
-        (BSLightingShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high)
-    BSLightingShaderPropertyColorController* r = obj;  // src: GUESS (high)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        // install the class vtable
-        (*(const BSLightingShaderPropertyColorController_vtbl**)(obj)) = (const BSLightingShaderPropertyColorController_vtbl*)BSLightingShaderPropertyColorController_vftable;
-    } else {
-        r = nullptr;
-    }
-    return r;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSLightingShaderPropertyColorController*)new made::BSLightingShaderPropertyColorController;
 }
 
 // sub_14157ba30  name: BSLightingShaderPropertyColorController::GetTargetPoint3Value  // src: FO4_PDB (order: between 14157b860 and 14157bba0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 42, here 42)

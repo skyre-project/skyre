@@ -263,6 +263,256 @@
 #include "types/CombatPathingRequestAdapter.h"
 #include "types/BGSPackageDataRef.h"
 #include "types/BGSProcedureTreeSimultaneous.h"
+#include "new_object.h"
+
+extern "C" char DAT_1418c6ca8[];
+extern "C" char DAT_1418c6e88[];
+extern "C" char DAT_1418c92c8[];
+extern "C" char DAT_1418c97a8[];
+extern "C" char DAT_1418c9c28[];
+extern "C" char DAT_1418ca140[];
+extern "C" char DAT_1418ca588[];
+extern "C" char DAT_1418cab40[];
+extern "C" char DAT_1418caff8[];
+extern "C" char DAT_1418cb608[];
+extern "C" void* BGSProcedureFlightGrab_vftable[];
+extern "C" void* BGSProcedureFollow_vftable[];
+extern "C" char DAT_1418cc820[];
+extern "C" char DAT_1418ccbf8[];
+extern "C" char DAT_1418ccf38[];
+extern "C" char DAT_1418cd320[];
+extern "C" char DAT_1418cd758[];
+extern "C" char DAT_1418cdb78[];
+extern "C" char DAT_1418cddb8[];
+extern "C" char DAT_1418ce3d8[];
+extern "C" char DAT_1418cebe0[];
+extern "C" char DAT_1418cf000[];
+extern "C" char DAT_1418cf7c0[];
+extern "C" char DAT_1418cfb80[];
+extern "C" char DAT_1418d0110[];
+extern "C" char DAT_1418d0668[];
+extern "C" char DAT_1418d08a8[];
+extern "C" char DAT_1418d0db0[];
+extern "C" char DAT_1418d1650[];
+extern "C" char DAT_1418d1bf0[];
+extern "C" char DAT_1418d2420[];
+extern "C" char DAT_1418d27d8[];
+extern "C" char DAT_1418d2c08[];
+extern "C" char DAT_1418dd9d8[];
+extern "C" char DAT_1418dfb20[];
+extern "C" char DAT_141964b18[];
+MADE_BY(BGSAIWorldLocationInteriorCell, 0x20, 140449260);
+MADE_BY(BGSAIWorldLocationPointRadius, 0x38, 140448bc0);
+MADE_BY(BGSAIWorldLocationRefRadius, 0x20, 140447c90);
+MADE_BY(BGSProcedureAcquireExecState, 0x48, 14045e110);
+MADE_BY(BGSProcedureActivateExecState, 0x38, 14045f240);
+MADE_BY(BGSProcedureBase, 0x38, 14045eaa0);
+MADE_BY(BGSProcedureDialogueActivateExecState, 0x48, 140462e00);
+MADE_BY(BGSProcedureEscortExecState, 0x40, 140467130);
+MADE_BY(BGSProcedureFleeExecState, 0x70, 140469ee0);
+MADE_BY(BGSProcedureFlightGrabExecState, 0x20, 14046e230);
+MADE_BY(BGSProcedureFollowExecState, 0x48, 14046f7f0);
+MADE_BY(BGSProcedureHoverExecState, 0x20, 140475600);
+MADE_BY(BGSProcedureLockUnlockExecState, 0x18, 140476e90);
+MADE_BY(BGSProcedureOrbitExecState, 0x20, 140478a90);
+MADE_BY(BGSProcedurePatrolExecState, 0x58, 14047bbc0);
+MADE_BY(BGSProcedureSandboxExecState, 0xB8, 14047dd90);
+MADE_BY(BGSProcedureShoutExecState, 0x48, 1404848a0);
+MADE_BY(BGSProcedureSitSleepExecState, 0x28, 1404867e0);
+MADE_BY(BGSProcedureTravelExecState, 0x28, 140488390);
+MADE_BY(BGSProcedureTreeBranch, 0x30, 140456a90);
+MADE_BY(BGSProcedureTreeProcedure, 0x18, 14048a3f0);
+MADE_BY(BGSProcedureUseIdleMarkerExecState, 0x30, 14048d840);
+MADE_BY(BGSProcedureUseMagicExecState, 0x60, 140490420);
+MADE_BY(BGSProcedureUseWeaponExecState, 0x40, 140493770);
+MADE_BY(BGSProcedureWanderExecState, 0x28, 140494db0);
+MADE_BY(BSPathingRequest, 0x100, 1411cb830);
+MADE_BY(MovementAgentPathFollowerStandard, 0x168, 1411cca00);
+MADE_BY(MovementPathManagerArbiter, 0x80, 1411d31c0);
+MADE_BY(MovementPlannerAgentNavmeshBounds, 0x318, 14122d340);
+MADE_BY(MovementPlannerAgentWarp, 0xC0, 1407a8fe0);
+MADE_BY(PathingLockData, 0x48, 1404e2430);
+MADE_BY(PathingRequestFly, 0x128, 1404f5230);
+namespace made {
+struct BGSProcedureAcquire : BGSProcedureBase {
+    BGSProcedureAcquire() { vtable = BGSProcedureAcquire_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureActivate : BGSProcedureBase {
+    BGSProcedureActivate() { vtable = BGSProcedureActivate_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureDialogue : BGSProcedureBase {
+    BGSProcedureDialogue() { vtable = BGSProcedureDialogue_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureDialogueActivate : BGSProcedureBase {
+    BGSProcedureDialogueActivate() { vtable = BGSProcedureDialogueActivate_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureEat : BGSProcedureBase {
+    BGSProcedureEat() { vtable = BGSProcedureEat_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureEscort : BGSProcedureBase {
+    BGSProcedureEscort() { vtable = BGSProcedureEscort_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureFind : BGSProcedureBase {
+    BGSProcedureFind() { vtable = BGSProcedureFind_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureFlee : BGSProcedureBase {
+    BGSProcedureFlee() { vtable = BGSProcedureFlee_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureFlightGrab : BGSProcedureBase {
+    BGSProcedureFlightGrab() { vtable = BGSProcedureFlightGrab_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureFollow : BGSProcedureBase {
+    BGSProcedureFollow() { vtable = BGSProcedureFollow_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureForceGreet : BGSProcedureBase {
+    BGSProcedureForceGreet() { vtable = BGSProcedureForceGreet_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureGuard : BGSProcedureBase {
+    BGSProcedureGuard() { vtable = BGSProcedureGuard_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureHoldPosition : BGSProcedureBase {
+    BGSProcedureHoldPosition() { vtable = BGSProcedureHoldPosition_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureHover : BGSProcedureBase {
+    BGSProcedureHover() { vtable = BGSProcedureHover_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureKeepAnEyeOn : BGSProcedureBase {
+    BGSProcedureKeepAnEyeOn() { vtable = BGSProcedureKeepAnEyeOn_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureLock : BGSProcedureBase {
+    BGSProcedureLock() { vtable = BGSProcedureLock_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureOrbit : BGSProcedureBase {
+    BGSProcedureOrbit() { vtable = BGSProcedureOrbit_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedurePatrol : BGSProcedureBase {
+    BGSProcedurePatrol() { vtable = BGSProcedurePatrol_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedurePursue : BGSProcedureBase {
+    BGSProcedurePursue() { vtable = BGSProcedurePursue_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureSandbox : BGSProcedureBase {
+    BGSProcedureSandbox() { vtable = BGSProcedureSandbox_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureSay : BGSProcedureBase {
+    BGSProcedureSay() { vtable = BGSProcedureSay_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureShout : BGSProcedureBase {
+    BGSProcedureShout() { vtable = BGSProcedureShout_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureSit : BGSProcedureBase {
+    BGSProcedureSit() { vtable = BGSProcedureSit_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureSleep : BGSProcedureBase {
+    BGSProcedureSleep() { vtable = BGSProcedureSleep_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureTravel : BGSProcedureBase {
+    BGSProcedureTravel() { vtable = BGSProcedureTravel_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureTreeSequence : BGSProcedureTreeBranch {
+    BGSProcedureTreeSequence() { vtable = BGSProcedureTreeSequence_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureTreeStacked : BGSProcedureTreeBranch {
+    BGSProcedureTreeStacked() { vtable = BGSProcedureTreeStacked_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureUnlock : BGSProcedureBase {
+    BGSProcedureUnlock() { vtable = BGSProcedureUnlock_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureUseIdleMarker : BGSProcedureBase {
+    BGSProcedureUseIdleMarker() { vtable = BGSProcedureUseIdleMarker_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureUseMagic : BGSProcedureBase {
+    BGSProcedureUseMagic() { vtable = BGSProcedureUseMagic_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureUseWeapon : BGSProcedureBase {
+    BGSProcedureUseWeapon() { vtable = BGSProcedureUseWeapon_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureWait : BGSProcedureBase {
+    BGSProcedureWait() { vtable = BGSProcedureWait_vftable; }
+};
+}  // namespace made
+namespace made {
+struct BGSProcedureWander : BGSProcedureBase {
+    BGSProcedureWander() { vtable = BGSProcedureWander_vftable; }
+};
+}  // namespace made
+namespace made {
+struct CombatSearchLockData : PathingLockData {
+    CombatSearchLockData() { vtable = CombatSearchLockData_vftable; }
+};
+}  // namespace made
+namespace made {
+struct PathingRequest : BSPathingRequest {
+    PathingRequest() { vtable = PathingRequest_vftable; }
+};
+}  // namespace made
+namespace made {
+struct PathingRequestFlyTakeOff : PathingRequestFly {
+    PathingRequestFlyTakeOff() { vtable = PathingRequestFlyTakeOff_vftable; }
+};
+}  // namespace made
 namespace {
 // Struct_BSTDerivedCreator_scaleformData: the fields this code uses; src: SHAPE (class not known)
 struct Struct_BSTDerivedCreator_scaleformData {
@@ -767,28 +1017,20 @@ struct Opaque_14044fa70_innerObj;
 struct Opaque_1404541b0_innerRaw;
 
 // Opaque_140459640_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140459640_mem;
 
 // Opaque_140459a50_block: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140459a50_block;
 
 // Opaque_140459be0_allocated: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140459be0_allocated;
 
 // Opaque_140459d10_allocation: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140459d10_allocation;
 
 // Opaque_14045a5f0_block: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14045a5f0_block;
 
 // Opaque_140472790_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140472790_mem;
 
 // Opaque_1404731a0_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404731a0_mem;
 
 // Opaque_140485510_raw: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140485510_raw;
 
 namespace {
 // Struct_14044fa70_selector: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -976,25 +1218,13 @@ extern "C" char* BGSTopicSubtypeUnion_ctor(char* subobject /* src: GUESS (low) *
 extern "C" char DAT_1418c7880[];
 extern "C" char DAT_1418c7bc0[];
 extern "C" char DAT_1418c79c0[];
-extern "C" void* BGSAIWorldLocationInteriorCell_ctor(BGSAIWorldLocationPointRadius* p);  // 140449260
-extern "C" void* BGSAIWorldLocationPointRadius_ctor(void* p);  // 140448bc0
-extern "C" void* BGSAIWorldLocationRefRadius_ctor_47c90(void* p);  // 140447c90
-extern "C" void* BGSProcedureActivateExecState_ctor(void* p);  // 14045f240
 extern "C" char DAT_1418c6a40[];
 extern "C" char DAT_1418c7470[];
-extern "C" void* BGSProcedureEscortExecState_ctor(BGSProcedureEscortExecState* p);  // 140467130
 extern "C" char DAT_1418c7510[];
-extern "C" char* BGSProcedureFlightGrabExecState_ctor(char* obj /* src: GUESS (low) */);  // 14046e230
-extern "C" void* BGSProcedureFollowExecState_ctor(Struct_14046f7f0* p);
 extern "C" char DAT_1418c75b0[];
 extern "C" char DAT_1418c7650[];
-extern "C" char* BGSProcedureHoverExecState_ctor(char* a);  // 140475600
 extern "C" char DAT_1418c76f0[];
-extern "C" void* BGSProcedureLockUnlockExecState_ctor(Struct_140476e90* p);
-extern "C" char* BGSProcedureOrbitExecState_ctor(char* a);  // 140478a90
 extern "C" char DAT_1418c7790[];
-extern "C" void* BGSProcedureSitSleepExecState_ctor(void* p);  // 1404867e0
-extern "C" void* BGSProcedureTravelExecState_ctor(BGSProcedureTravelExecState* p);
 struct BGSProcedureTreeBranch;
 struct MovementHandlerAgent;
 extern "C" char DAT_1418c7238[];
@@ -1007,25 +1237,12 @@ struct ArrFunctor {
 };
 }
 extern "C" char DAT_1418c6ca8[];
-namespace {
-struct BGSProcedureTreeSequenceObj {
-    void** vt;
-    char data[0x28];
-    BGSProcedureTreeSequenceObj() {
-        BGSProcedureTreeBranch_ctor((BGSProcedureTreeBranch*)this);
-        vt = (void**)BGSProcedureTreeSequence_vftable;
-    }
-};
-}
 extern "C" char DAT_1418c6d98[];
 extern "C" char DAT_1418c7068[];
 extern "C" char DAT_1418c7150[];
 extern "C" char DAT_1418c6e88[];
 extern "C" char DAT_1418c6f78[];
-extern "C" void* BGSProcedureUseIdleMarkerExecState_ctor(void* p);  // 14048d840
-extern "C" char* BGSProcedureUseWeaponExecState_ctor(char* a);  // 140493770
 extern "C" char DAT_1418c7830[];
-extern "C" char* BGSProcedureWanderExecState_ctor(char* a);  // 140494db0
 extern "C" char DAT_1418c8e50[];
 extern "C" void* vtbl_1418c8af8[];
 extern "C" void* vtbl_1418c8d30[];
@@ -1072,7 +1289,6 @@ struct BGSProcedureDone : BGSProcedureBase_14045cf50 {
     }
 };
 }
-extern "C" BGSProcedureBase* BGSProcedureBase_ctor(BGSProcedureBase* self);  // 14045eaa0
 extern "C" char DAT_1418c92c8[];
 extern "C" char DAT_1418c97a8[];
 extern "C" char DAT_1418c9c28[];
@@ -1081,8 +1297,6 @@ extern "C" char DAT_1418ca588[];
 extern "C" char DAT_1418cab40[];
 extern "C" char DAT_1418caff8[];
 extern "C" char DAT_1418cb608[];
-extern "C" char vtbl_1418cbab0[];
-extern "C" char vtbl_1418cc0d8[];
 extern "C" char DAT_1418cc318[];
 extern "C" char DAT_1418cc820[];
 extern "C" char DAT_1418ccbf8[];
@@ -1105,11 +1319,6 @@ extern "C" char DAT_1418d1bf0[];
 extern "C" char DAT_1418d2420[];
 extern "C" char DAT_1418d27d8[];
 extern "C" char DAT_1418d2c08[];
-namespace {
-struct ScopeGuard {  // src: GUESS (low) scope-exit guard, no body
-    ~ScopeGuard() {}
-};
-}
 extern "C" char DAT_1418dd108[];
 extern "C" char DAT_1418dcf88[];
 extern "C" char DAT_1418dd530[];
@@ -1118,9 +1327,7 @@ extern "C" char DAT_1418dd198[];
 extern "C" char DAT_1418dd818[];
 extern "C" char* ActorLockData_ctor_68110(char* a);  // 140268110
 extern "C" char DAT_1418dd5f8[];
-struct Request;
 extern "C" char DAT_1418dd9d8[];
-extern "C" Request* BSPathingRequest_ctor(Request* self);  // 1411cb830
 extern "C" char DAT_1418dd898[];
 extern "C" char DAT_1418debc8[];
 extern "C" void* vtbl_1418def58[];
@@ -1699,7 +1906,6 @@ extern "C" char DAT_141abd0d0[];
 extern "C" float DAT_1420ced88;
 extern "C" float DAT_1420ced8c;
 extern "C" float DAT_1420ced90;
-extern "C" void* MovementAgentPathFollowerStandard_ctor_cca00(void* p);  // 1411cca00
 extern "C" char DAT_141abe520[];
 extern "C" char DAT_141abef50[];
 extern "C" char DAT_141ac4538[];
@@ -2880,87 +3086,45 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWanderExecState(u
 }
 
 // sub_140459580  name: BSTDerivedCreator<BGSAIWorldLocationInteriorCell,IAIWorldLocation>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSAIWorldLocationInteriorCell@@VIAIWorldLocation@@@@UBEPAVIAIWorldLocation@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSAIWorldLocationInteriorCell,IAIWorldLocation>::CreateImpl)
+// Makes one BGSAIWorldLocationInteriorCell.
 long long BSTDerivedCreator::Create_BGSAIWorldLocationInteriorCell() {
     SKD_FN(140459580);
-    try {
-        BGSAIWorldLocationInteriorCell* block = (BGSAIWorldLocationInteriorCell*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (block)
-            return (long long)BGSAIWorldLocationInteriorCell_ctor((BGSAIWorldLocationPointRadius*)block);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::BGSAIWorldLocationInteriorCell;
 }
 
 // sub_1404595e0  name: BSTDerivedCreator<BGSAIWorldLocationPointRadius,IAIWorldLocation>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSAIWorldLocationPointRadius@@VIAIWorldLocation@@@@UBEPAVIAIWorldLocation@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSAIWorldLocationPointRadius,IAIWorldLocation>::CreateImpl)
-// sub_1404595e0: lazy-init MM singleton, allocate 0x38 bytes, pass non-null result to sub_140448bc0, else return 0.
+// Makes one BGSAIWorldLocationPointRadius.
 IAIWorldLocation* BSTDerivedCreator::Create_BGSAIWorldLocationPointRadius() {
     SKD_FN(1404595e0);
-    try {
-        // Run MM singleton init once; state 2 means already initialised.
-        BGSAIWorldLocationPointRadius* block = (BGSAIWorldLocationPointRadius*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) 0x38-byte allocation
-        if (block)
-            return (IAIWorldLocation*)(BGSAIWorldLocationPointRadius_ctor(block));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IAIWorldLocation*)new made::BGSAIWorldLocationPointRadius;
 }
 
 // sub_140459640  name: BSTDerivedCreator<BGSAIWorldLocationRefRadius,IAIWorldLocation>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSAIWorldLocationRefRadius@@VIAIWorldLocation@@@@UBEPAVIAIWorldLocation@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSAIWorldLocationRefRadius,IAIWorldLocation>::CreateImpl)
-// sub_140459640: lazy-init MM singleton, allocate 0x20 bytes, construct via sub_140447c90 if non-null.
+// Makes one BGSAIWorldLocationRefRadius.
 IAIWorldLocation* BSTDerivedCreator::Create_BGSAIWorldLocationRefRadius() {
     SKD_FN(140459640);
-    try {
-        Opaque_140459640_mem* mem = (Opaque_140459640_mem*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte allocation
-        if (mem)
-            return (IAIWorldLocation*)(BGSAIWorldLocationRefRadius_ctor_47c90(mem));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IAIWorldLocation*)new made::BGSAIWorldLocationRefRadius;
 }
 
 // sub_1404596a0  name: BSTDerivedCreator<BGSProcedureAcquireExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureAcquireExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureAcquireExecState,IProcedureTreeExecState>::CreateImpl)
+// Makes one BGSProcedureAcquireExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureAcquireExecState() {
     SKD_FN(1404596a0);
-    try {
-        // Run the one-time MemoryManager init unless the once-flag already reads 2.
-        BGSProcedureAcquireExecState* allocation = (BGSProcedureAcquireExecState*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
-        if (allocation)
-            return (IProcedureTreeExecState*)(allocation->Construct());
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureAcquireExecState;
 }
 
 // sub_140459700  name: BSTDerivedCreator<BGSProcedureActivateExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureActivateExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureActivateExecState,IProcedureTreeExecState>::CreateImpl)
-// Lazy-init MM allocate 0x38 bytes and construct via sub_14045f240; returns object or null.
+// Makes one BGSProcedureActivateExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureActivateExecState() {
     SKD_FN(140459700);
-    try {
-        BGSProcedureActivateExecState* mem = (BGSProcedureActivateExecState*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) allocated BSTDerivedCreator storage
-        if (mem)
-            return (IProcedureTreeExecState*)(BGSProcedureActivateExecState_ctor(mem));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureActivateExecState;
 }
 
 // sub_140459760  name: BSTDerivedCreator<BGSProcedureDialogueActivateExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureDialogueActivateExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureDialogueActivateExecState,IProcedureTreeExecState>::CreateImpl)
-// sub_140459760: lazy-init MM singleton, allocate 0x48 bytes, pass to sub_140462e00 (else null).
+// Makes one BGSProcedureDialogueActivateExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureDialogueActivateExecState() {
     SKD_FN(140459760);
-    try {
-        BGSProcedureDialogueActivateExecState* block = (BGSProcedureDialogueActivateExecState*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) 0x48-byte allocation
-        if (block)
-            return (IProcedureTreeExecState*)(block->Construct());
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureDialogueActivateExecState;
 }
 
 // sub_140459850  name: BSTDerivedCreator<BGSProcedureDoneExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureDoneExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureDoneExecState,IProcedureTreeExecState>::CreateImpl)
@@ -2989,13 +3153,10 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureEatExecState() {
 }
 
 // sub_140459920  name: BSTDerivedCreator<BGSProcedureEscortExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureEscortExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureEscortExecState,IProcedureTreeExecState>::CreateImpl)
-// sub_140459920: lazy-init MM singleton, allocate 0x40 bytes, pass result to sub_140467130 (else null)
+// Makes one BGSProcedureEscortExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureEscortExecState() {
     SKD_FN(140459920);
-    BGSProcedureEscortExecState* block = (BGSProcedureEscortExecState*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium) raw 0x40-byte allocation from MM
-    if (block)
-        return (IProcedureTreeExecState*)(BGSProcedureEscortExecState_ctor(block));
-    return 0;
+    return (IProcedureTreeExecState*)new made::BGSProcedureEscortExecState;
 }
 
 // sub_140459980  name: BSTDerivedCreator<BGSProcedureFindExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFindExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFindExecState,IProcedureTreeExecState>::CreateImpl)
@@ -3012,41 +3173,24 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFindExecState() {
 }
 
 // sub_1404599f0  name: BSTDerivedCreator<BGSProcedureFleeExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFleeExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFleeExecState,IProcedureTreeExecState>::CreateImpl)
+// Makes one BGSProcedureFleeExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFleeExecState() {
     SKD_FN(1404599f0);
-    try {
-        BGSProcedureFleeExecState* allocated = (BGSProcedureFleeExecState*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (high)
-        if (allocated)
-            return (IProcedureTreeExecState*)(allocated->Construct());
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureFleeExecState;
 }
 
 // sub_140459a50  name: BSTDerivedCreator<BGSProcedureFlightGrabExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFlightGrabExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFlightGrabExecState,IProcedureTreeExecState>::CreateImpl)
-// sub_140459a50: lazy-init MM singleton, allocate 0x20 bytes, pass to sub_14046e230 if non-null.
+// Makes one BGSProcedureFlightGrabExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFlightGrabExecState() {
     SKD_FN(140459a50);
-    // Init the memory manager once; state 2 means already initialised.
-    Opaque_140459a50_block* block = (Opaque_140459a50_block*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) 32-byte allocation
-    if (block)
-        return (IProcedureTreeExecState*)(BGSProcedureFlightGrabExecState_ctor((char*)block));
-    return 0;
+    return (IProcedureTreeExecState*)new made::BGSProcedureFlightGrabExecState;
 }
 
 // sub_140459ab0  name: BSTDerivedCreator<BGSProcedureFollowExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFollowExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFollowExecState,IProcedureTreeExecState>::CreateImpl)
-// sub_140459ab0: MemoryManager once-guard, alloc 0x48 bytes, construct via sub_14046f7f0 if non-null.
+// Makes one BGSProcedureFollowExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFollowExecState() {
     SKD_FN(140459ab0);
-    try {
-        Struct_14046f7f0* block = (Struct_14046f7f0*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium) 0x48-byte allocation
-        if (block)
-            return (IProcedureTreeExecState*)(BGSProcedureFollowExecState_ctor(block));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureFollowExecState;
 }
 
 // sub_140459b10  name: BSTDerivedCreator<BGSProcedureGuardExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureGuardExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureGuardExecState,IProcedureTreeExecState>::CreateImpl)
@@ -3078,17 +3222,10 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureHoldPositionExecS
 }
 
 // sub_140459be0  name: BSTDerivedCreator<BGSProcedureHoverExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureHoverExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureHoverExecState,IProcedureTreeExecState>::CreateImpl)
-// sub_140459be0: lazy-init MM singleton, allocate 0x20 bytes, post-process via sub_140475600 (else null).
+// Makes one BGSProcedureHoverExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureHoverExecState() {
     SKD_FN(140459be0);
-    try {
-        Opaque_140459be0_allocated* allocated = (Opaque_140459be0_allocated*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte block from MM
-        if (allocated)
-            return (IProcedureTreeExecState*)(BGSProcedureHoverExecState_ctor((char*)allocated));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureHoverExecState;
 }
 
 // sub_140459c40  name: BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureKeepAnEyeOnExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState,IProcedureTreeExecState>::CreateImpl)
@@ -3106,60 +3243,31 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureKeepAnEyeOnExecSt
 }
 
 // sub_140459cb0  name: BSTDerivedCreator<BGSProcedureLockUnlockExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureLockUnlockExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureLockUnlockExecState,IProcedureTreeExecState>::CreateImpl)
-// sub_140459cb0: lazy-init MM singleton, allocate 0x18 bytes, wrap via sub_140476e90 (else NULL).
+// Makes one BGSProcedureLockUnlockExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureLockUnlockExecState() {
     SKD_FN(140459cb0);
-    try {
-        Struct_140476e90* block = (Struct_140476e90*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation
-        if (block)
-            return (IProcedureTreeExecState*)(BGSProcedureLockUnlockExecState_ctor(block));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureLockUnlockExecState;
 }
 
 // sub_140459d10  name: BSTDerivedCreator<BGSProcedureOrbitExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureOrbitExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureOrbitExecState,IProcedureTreeExecState>::CreateImpl)
-// sub_140459d10: once-init MM singleton, allocate 0x20 bytes, pass result to sub_140478a90 (else return 0).
+// Makes one BGSProcedureOrbitExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureOrbitExecState() {
     SKD_FN(140459d10);
-    try {
-        Opaque_140459d10_allocation* allocation = (Opaque_140459d10_allocation*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20-byte block from MM)
-        if (allocation)
-            return (IProcedureTreeExecState*)(BGSProcedureOrbitExecState_ctor((char*)allocation));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureOrbitExecState;
 }
 
 // sub_140459d70  name: BSTDerivedCreator<BGSProcedurePatrolExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedurePatrolExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedurePatrolExecState,IProcedureTreeExecState>::CreateImpl)
-// Lazy-init MM singleton, allocate 0x58 bytes, pass non-null result to sub_14047bbc0.
+// Makes one BGSProcedurePatrolExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedurePatrolExecState() {
     SKD_FN(140459d70);
-    try {
-        BGSProcedurePatrolExecState* alloc = (BGSProcedurePatrolExecState*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (high)
-        if (alloc)
-            return (IProcedureTreeExecState*)(alloc->Construct());
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedurePatrolExecState;
 }
 
 // sub_140459dd0  name: BSTDerivedCreator<BGSProcedureSandboxExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureSandboxExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureSandboxExecState,IProcedureTreeExecState>::CreateImpl)
-// sub_140459dd0: lazy-init MM singleton, allocate 0xB8 bytes, then construct via sub_14047dd90 (or return null).
+// Makes one BGSProcedureSandboxExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureSandboxExecState() {
     SKD_FN(140459dd0);
-    try {
-        BGSProcedureSandboxExecState* block = (BGSProcedureSandboxExecState*)MemoryManager::Instance().Allocate(0xB8, 0, 0);  // src: GUESS (medium)
-        if (block)
-            return (IProcedureTreeExecState*)(block->Construct());
-        else
-            return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureSandboxExecState;
 }
 
 // sub_140459e30  name: BSTDerivedCreator<BGSProcedureSayExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureSayExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureSayExecState,IProcedureTreeExecState>::CreateImpl)
@@ -3177,57 +3285,31 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureSayExecState() {
 }
 
 // sub_140459e90  name: BSTDerivedCreator<BGSProcedureShoutExecState,IProcedureTreeExecState>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IProcedureTreeExecState>; the name our header has for it from CommonLib; LE: Create)
+// Makes one BGSProcedureShoutExecState.
 IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureShoutExecState() {
     SKD_FN(140459e90);
-    try {
-        BGSProcedureShoutExecState* block = (BGSProcedureShoutExecState*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
-        if (block)
-            return (IProcedureTreeExecState*)(block->Construct());
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureShoutExecState;
 }
 
 // sub_140459ef0  name: BSTDerivedCreator<BGSProcedureSitSleepExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureSitSleepExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureSitSleepExecState,IProcedureTreeExecState>::CreateImpl)
-// sub_140459ef0: lazy-init MM singleton, allocate 0x28 bytes, forward to sub_1404867e0 (NULL if alloc fails)
+// Makes one BGSProcedureSitSleepExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureSitSleepExecState() {
     SKD_FN(140459ef0);
-    // Run the MM singleton's one-time init unless the once-flag is already set to 2.
-    Struct_1404867e0* block = (Struct_1404867e0*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (block)
-        return (IProcedureTreeExecState*)(BGSProcedureSitSleepExecState_ctor(block));
-    return 0;
+    return (IProcedureTreeExecState*)new made::BGSProcedureSitSleepExecState;
 }
 
 // sub_140459f50  name: BSTDerivedCreator<BGSProcedureTravelExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTravelExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTravelExecState,IProcedureTreeExecState>::CreateImpl)
-// Guarded one-time init of mm singleton, allocate 0x28 bytes, pass result to sub_140488390 (else return 0).
+// Makes one BGSProcedureTravelExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTravelExecState() {
     SKD_FN(140459f50);
-    try {
-        // Run the one-time init unless the guard has already reached 2.
-        BGSProcedureTravelExecState* block = (BGSProcedureTravelExecState*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        if (block)
-            return (IProcedureTreeExecState*)(BGSProcedureTravelExecState_ctor(block));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureTravelExecState;
 }
 
 // sub_140459fb0  name: BSTDerivedCreator<BGSProcedureTreeProcedure,IProcedureTreeItem>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTreeProcedure@@VIProcedureTreeItem@@@@UBEPAVIProcedureTreeItem@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTreeProcedure,IProcedureTreeItem>::CreateImpl)
-// sub_140459fb0: lazy MM-singleton init, allocate 0x18 bytes, wrap the result via sub_14048a3f0 (or return 0).
+// Makes one BGSProcedureTreeProcedure.
 IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeProcedure() {
     SKD_FN(140459fb0);
-    try {
-        // MemoryManager::GetThreadScrapHeap: allocate the 0x18-byte block
-        BGSProcedureTreeProcedure* allocated = (BGSProcedureTreeProcedure*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
-        if (allocated)
-            return (IProcedureTreeItem*)(allocated->Construct());
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeItem*)new made::BGSProcedureTreeProcedure;
 }
 
 // sub_14045a010  name: BSTDerivedCreator<BGSProcedureTreeRandom,IProcedureTreeItem>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTreeRandom@@VIProcedureTreeItem@@@@UBEPAVIProcedureTreeItem@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTreeRandom,IProcedureTreeItem>::CreateImpl)
@@ -3276,14 +3358,10 @@ IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureTreeRandomExe
 }
 
 // sub_14045a170  name: BSTDerivedCreator<BGSProcedureTreeSequence,IProcedureTreeItem>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTreeSequence@@VIProcedureTreeItem@@@@UBEPAVIProcedureTreeItem@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTreeSequence,IProcedureTreeItem>::CreateImpl)
-// sub_14045a170: guarded allocate of 0x30-byte BGSProcedureTreeSequence, init, set vtable; null on alloc failure.
+// Makes one BGSProcedureTreeSequence.
 IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeSequence() {
     SKD_FN(14045a170);
-    void* mem = MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) raw block from MemoryManager
-    if (!mem)
-        return nullptr;
-    BGSProcedureTreeSequenceObj* seq = new (mem) BGSProcedureTreeSequenceObj();  // src: GUESS (medium) placement-new target
-    return (IProcedureTreeItem*)(seq);  // src: GUESS (low)
+    return (IProcedureTreeItem*)new made::BGSProcedureTreeSequence;
 }
 
 // sub_14045a1f0  name: BSTDerivedCreator<BGSProcedureTreeSequenceExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTreeSequenceExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTreeSequenceExecState,IProcedureTreeExecState>::CreateImpl)
@@ -3336,20 +3414,10 @@ IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureTreeSimultane
 }
 
 // sub_14045a380  name: BSTDerivedCreator<BGSProcedureTreeStacked,IProcedureTreeItem>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTreeStacked@@VIProcedureTreeItem@@@@UBEPAVIProcedureTreeItem@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTreeStacked,IProcedureTreeItem>::CreateImpl)
-// Allocates a 0x30-byte BGSProcedureTreeStacked (lazy MM init), runs its ctor, sets vtable; returns it or null.
+// Makes one BGSProcedureTreeStacked.
 IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeStacked() {
     SKD_FN(14045a380);
-    try {
-        void* tree = MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-        if (!tree)
-            return nullptr;
-        ((BGSProcedureTreeBranch*)tree)->Construct();  // src: GUESS (low)
-        // Install the vtable pointer after the constructor has run.
-        *(char**)tree = BGSProcedureTreeStacked_vftable;
-        return (IProcedureTreeItem*)(tree);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeItem*)new made::BGSProcedureTreeStacked;
 }
 
 // sub_14045a400  name: BSTDerivedCreator<BGSProcedureTreeStackedExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTreeStackedExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTreeStackedExecState,IProcedureTreeExecState>::CreateImpl)
@@ -3366,44 +3434,24 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTreeStackedExecSt
 }
 
 // sub_14045a470  name: BSTDerivedCreator<BGSProcedureUseIdleMarkerExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureUseIdleMarkerExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureUseIdleMarkerExecState,IProcedureTreeExecState>::CreateImpl)
-// sub_14045a470: lazy-init MM singleton, allocate 0x30 bytes, pass non-null result to sub_14048d840.
+// Makes one BGSProcedureUseIdleMarkerExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureUseIdleMarkerExecState() {
     SKD_FN(14045a470);
-    try {
-        BGSProcedureUseIdleMarkerExecState* block = (BGSProcedureUseIdleMarkerExecState*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) raw 0x30-byte allocation
-        if (block)
-            return (IProcedureTreeExecState*)(BGSProcedureUseIdleMarkerExecState_ctor(block));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureUseIdleMarkerExecState;
 }
 
 // sub_14045a4d0  name: BSTDerivedCreator<BGSProcedureUseMagicExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureUseMagicExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureUseMagicExecState,IProcedureTreeExecState>::CreateImpl)
-// Lazy-inits the MM singleton, allocates 0x60 bytes from it, and passes the block to sub_140490420 (null if allocation fails).
+// Makes one BGSProcedureUseMagicExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureUseMagicExecState() {
     SKD_FN(14045a4d0);
-    try {
-        BGSProcedureUseMagicExecState* block = (BGSProcedureUseMagicExecState*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-        if (block)
-            return (IProcedureTreeExecState*)(block->Construct());
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureUseMagicExecState;
 }
 
 // sub_14045a530  name: BSTDerivedCreator<BGSProcedureUseWeaponExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureUseWeaponExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureUseWeaponExecState,IProcedureTreeExecState>::CreateImpl)
+// Makes one BGSProcedureUseWeaponExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureUseWeaponExecState() {
     SKD_FN(14045a530);
-    try {
-        BGSProcedureUseWeaponExecState* alloc = (BGSProcedureUseWeaponExecState*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
-        if (alloc)
-            return (IProcedureTreeExecState*)(BGSProcedureUseWeaponExecState_ctor((char*)alloc));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureUseWeaponExecState;
 }
 
 // sub_14045a590  name: BSTDerivedCreator<BGSProcedureWaitExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureWaitExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureWaitExecState,IProcedureTreeExecState>::CreateImpl)
@@ -3420,16 +3468,10 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureWaitExecState() {
 }
 
 // sub_14045a5f0  name: BSTDerivedCreator<BGSProcedureWanderExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureWanderExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureWanderExecState,IProcedureTreeExecState>::CreateImpl)
+// Makes one BGSProcedureWanderExecState.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureWanderExecState() {
     SKD_FN(14045a5f0);
-    try {
-        Opaque_14045a5f0_block* block = (Opaque_14045a5f0_block*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        if (block)
-            return (IProcedureTreeExecState*)(BGSProcedureWanderExecState_ctor((char*)block));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeExecState*)new made::BGSProcedureWanderExecState;
 }
 
 // sub_14045ce00  name: BSTDerivedCreator<BGSProcedureDone,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureDone,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3462,15 +3504,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureAcquire(unsigned 
 }
 
 // sub_14045ed50  name: BSTDerivedCreator<BGSProcedureAcquire,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureAcquire@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureAcquire,IProcedure>::CreateImpl)
-// sub_14045ed50: lazy-init MM singleton, allocate 0x38-byte BGSProcedureAcquire, run ctor, set vtable.
+// Makes one BGSProcedureAcquire.
 void** BSTDerivedCreator::Create_BGSProcedureAcquire() {
     SKD_FN(14045ed50);
-    BGSProcedureAcquire* acquire = (BGSProcedureAcquire*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (0x38-byte allocation, BGSProcedureAcquire)
-    if (!acquire)
-        return 0;
-    acquire->Construct_14045eaa0();  // base ctor, src: GUESS (low)
-    *(void**)acquire = BGSProcedureAcquire_vftable;  // vtable pointer
-    return (void**)acquire;  // src: GUESS (low)
+    return (void**)new made::BGSProcedureAcquire;
 }
 
 // sub_140461880  name: BSTDerivedCreator<BGSProcedureActivate,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureActivate,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3486,21 +3523,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureActivate(unsigned
 }
 
 // sub_1404619d0  name: BSTDerivedCreator<BGSProcedureActivate,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureActivate@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureActivate,IProcedure>::CreateImpl)
-// Lazy-init MM allocate (0x38 bytes) + construct + set vtable; returns object or null.
+// Makes one BGSProcedureActivate.
 IProcedure* BSTDerivedCreator::Create_BGSProcedureActivate() {
     SKD_FN(1404619d0);
-    try {
-        // Initialise the memory manager once (state 2 means ready)
-        BGSProcedureActivate* object = (BGSProcedureActivate*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        if (!object)
-            return nullptr;
-        object->Construct_14045eaa0();
-        // Base constructor has run; install the derived vtable pointer
-        (*(void**)object) = BGSProcedureActivate_vftable;
-        return object;
-    } catch (...) {
-        throw;
-    }
+    return (IProcedure*)new made::BGSProcedureActivate;
 }
 
 // sub_140462580  name: BSTDerivedCreator<BGSProcedureDialogue,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureDialogue,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3514,20 +3540,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogue(unsigned
 }
 
 // sub_1404625f0  name: BSTDerivedCreator<BGSProcedureDialogue,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureDialogue@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureDialogue,IProcedure>::CreateImpl)
-// Allocates a 0x38-byte BGSProcedureDialogue via the MM, runs its ctor, sets vtable; null on failure.
+// Makes one BGSProcedureDialogue.
 void** BSTDerivedCreator::Create_BGSProcedureDialogue() {
     SKD_FN(1404625f0);
-    try {
-        // MemoryManager::GetThreadScrapHeap allocates the 0x38-byte object
-        BGSProcedureDialogue* dialogue = (BGSProcedureDialogue*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-        if (!dialogue)
-            return nullptr;
-        dialogue->Construct_14045eaa0();  // src: GUESS (low)
-        *(void**)dialogue = BGSProcedureDialogue_vftable;
-        return (void**)dialogue;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureDialogue;
 }
 
 // sub_1404643a0  name: BSTDerivedCreator<BGSProcedureDialogueActivate,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureDialogueActivate,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3540,20 +3556,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogueActivate(
 }
 
 // sub_1404644a0  name: BSTDerivedCreator<BGSProcedureDialogueActivate,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureDialogueActivate@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureDialogueActivate,IProcedure>::CreateImpl)
-// sub_1404644a0: lazily-initialised MM allocate of 0x38-byte object; ctor sub_14045eaa0; set vftable; return it or null
+// Makes one BGSProcedureDialogueActivate.
 IProcedure* BSTDerivedCreator::Create_BGSProcedureDialogueActivate() {
     SKD_FN(1404644a0);
-    try {
-        BGSProcedureDialogueActivate* obj = (BGSProcedureDialogueActivate*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-        if (!obj)
-            return nullptr;
-        obj->Construct_14045eaa0();  // src: GUESS (low)
-        // install the vftable pointer after the constructor has run
-        (*(void**)obj) = BGSProcedureDialogueActivate_vftable;
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedure*)new made::BGSProcedureDialogueActivate;
 }
 
 // sub_1404651f0  name: BSTDerivedCreator<BGSProcedureEat,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureEat,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3567,20 +3573,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEat(unsigned int 
 }
 
 // sub_140465260  name: BSTDerivedCreator<BGSProcedureEat,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureEat@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureEat,IProcedure>::CreateImpl)
-// Allocates a 0x38-byte object, runs its base ctor, sets the vtable, and returns it (or null on alloc failure).
+// Makes one BGSProcedureEat.
 void** BSTDerivedCreator::Create_BGSProcedureEat() {
     SKD_FN(140465260);
-    try {
-        BGSProcedureEat* obj = (BGSProcedureEat*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-        if (!obj)
-            return nullptr;
-        obj->Construct_14045eaa0();  // src: GUESS (low)
-        // vtable pointer lives at offset 0 of the object
-        *(void**)obj = BGSProcedureEat_vftable;
-        return (void**)obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureEat;
 }
 
 // sub_140467d00  name: BSTDerivedCreator<BGSProcedureEscort,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureEscort,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3595,16 +3591,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEscort(unsigned i
 }
 
 // sub_140467f10  name: BSTDerivedCreator<BGSProcedureEscort,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureEscort@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureEscort,IProcedure>::CreateImpl)
-// sub_140467f10: lazy-init MM allocate 0x38 bytes, construct BGSProcedureEscort (null on failure).
+// Makes one BGSProcedureEscort.
 void** BSTDerivedCreator::Create_BGSProcedureEscort() {
     SKD_FN(140467f10);
-    BGSProcedureEscort* escort = (BGSProcedureEscort*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-    if (!escort)
-        return nullptr;
-    escort->Construct_14045eaa0();  // src: GUESS (low)
-    // install the BGSProcedureEscort vtable pointer
-    *(void**)escort = BGSProcedureEscort_vftable;
-    return (void**)escort;  // src: GUESS (low)
+    return (void**)new made::BGSProcedureEscort;
 }
 
 // sub_140469520  name: BSTDerivedCreator<BGSProcedureFind,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFind,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3618,15 +3608,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFind(unsigned int
 }
 
 // sub_140469590  name: BSTDerivedCreator<BGSProcedureFind,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFind@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFind,IProcedure>::CreateImpl)
+// Makes one BGSProcedureFind.
 IProcedure* BSTDerivedCreator::Create_BGSProcedureFind() {
     SKD_FN(140469590);
-    BSTDerivedCreator* mem = (BSTDerivedCreator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-    BSTDerivedCreator* obj = mem;  // src: GUESS (medium)
-    if (!mem)
-        return nullptr;
-    BGSProcedureBase_ctor((BGSProcedureBase*)obj);  // src: GUESS (low)
-    (*(void**)obj) = BGSProcedureFind_vftable;  // stores the vtable pointer
-    return (IProcedure*)obj;  // src: GUESS (low)
+    return (IProcedure*)new made::BGSProcedureFind;
 }
 
 // sub_14046d120  name: BSTDerivedCreator<BGSProcedureFlee,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFlee,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3640,20 +3625,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFlee(unsigned int
 }
 
 // sub_14046d330  name: BSTDerivedCreator<BGSProcedureFlee,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFlee@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFlee,IProcedure>::CreateImpl)
-// BGSProcedureFlee allocating factory: lazy MM init, alloc 0x38, base ctor, set vptr.
+// Makes one BGSProcedureFlee.
 void** BSTDerivedCreator::Create_BGSProcedureFlee() {
     SKD_FN(14046d330);
-    try {
-        // One-time MemoryManager init; the once-flag value 2 means already initialised.
-        BGSProcedureFlee* procedure = (BGSProcedureFlee*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-        if (!procedure)
-            return nullptr;
-        procedure->Construct_14045eaa0();  // src: GUESS (low)
-        *(void**)procedure = BGSProcedureFlee_vftable;
-        return (void**)procedure;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureFlee;
 }
 
 // sub_14046e710  name: BSTDerivedCreator<BGSProcedureFlightGrab,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFlightGrab,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3667,19 +3642,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFlightGrab(unsign
 }
 
 // sub_14046e7f0  name: BSTDerivedCreator<BGSProcedureFlightGrab,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFlightGrab@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFlightGrab,IProcedure>::CreateImpl)
-// sub_14046e7f0: lazy-init MM singleton, allocate 0x38-byte BGSProcedureFlightGrab, construct it, set vtable, return it (or null).
+// Makes one BGSProcedureFlightGrab.
 void** BSTDerivedCreator::Create_BGSProcedureFlightGrab() {
     SKD_FN(14046e7f0);
-    try {
-        BGSProcedureFlightGrab* grab = (BGSProcedureFlightGrab*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-        if (!grab)
-            return nullptr;
-        grab->Construct_14045eaa0();  // src: GUESS (low)
-        *(void**)grab = vtbl_1418cbab0;
-        return (void**)grab;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureFlightGrab;
 }
 
 // sub_140472460  name: BSTDerivedCreator<BGSProcedureFollow,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFollow,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3703,21 +3669,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFollowTo(unsigned
 }
 
 // sub_140472790  name: BSTDerivedCreator<BGSProcedureFollow,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFollow@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFollow,IProcedure>::CreateImpl)
-// BGSProcedureFollow factory: lazy MM init, alloc 0x38, ctor, set vtable (sub_140472790)
+// Makes one BGSProcedureFollow.
 void** BSTDerivedCreator::Create_BGSProcedureFollow() {
     SKD_FN(140472790);
-    void** follow;  // src: GUESS (medium)
-    try {
-        Opaque_140472790_mem* mem = (Opaque_140472790_mem*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        follow = (void**)mem;
-        if (!mem)
-            return nullptr;
-        ((BGSProcedureBase*)follow)->Construct_14045eaa0();  // src: GUESS (low)
-        *follow = vtbl_1418cc0d8;
-        return follow;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureFollow;
 }
 
 // sub_140472810  name: BSTDerivedCreator<BGSProcedureFollowTo,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFollowTo@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFollowTo,IProcedure>::CreateImpl)
@@ -3749,22 +3704,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureForceGreet(unsign
 }
 
 // sub_1404731a0  name: BSTDerivedCreator<BGSProcedureForceGreet,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureForceGreet@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureForceGreet,IProcedure>::CreateImpl)
-// sub_1404731a0: lazy MM-singleton guard, allocate 0x38-byte BGSProcedureForceGreet, run ctor, set vtable
+// Makes one BGSProcedureForceGreet.
 void** BSTDerivedCreator::Create_BGSProcedureForceGreet() {
     SKD_FN(1404731a0);
-    void** procedure;  // src: GUESS (medium)
-    try {
-        Opaque_1404731a0_mem* mem = (Opaque_1404731a0_mem*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-        procedure = (void**)mem;
-        if (!mem)
-            return nullptr;
-        ((BGSProcedureBase*)procedure)->Construct_14045eaa0();  // src: GUESS (low)
-        // install the vtable of the new object
-        *procedure = BGSProcedureForceGreet_vftable;
-        return procedure;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureForceGreet;
 }
 
 // sub_140473ef0  name: BSTDerivedCreator<BGSProcedureGuard,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureGuard,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3777,19 +3720,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureGuard(unsigned in
 }
 
 // sub_140473f60  name: BSTDerivedCreator<BGSProcedureGuard,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureGuard@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureGuard,IProcedure>::CreateImpl)
-// BGSProcedureGuard factory: lazy-init MM, allocate 0x38 bytes, construct, set vftable.
+// Makes one BGSProcedureGuard.
 void** BSTDerivedCreator::Create_BGSProcedureGuard() {
     SKD_FN(140473f60);
-    try {
-        BGSProcedureGuard* guard = (BGSProcedureGuard*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        if (!guard)
-            return nullptr;
-        guard->Construct_14045eaa0();  // BGSProcedureBase base ctor  // src: GUESS (low)
-        *(void**)guard = BGSProcedureGuard_vftable;  // vftable pointer
-        return (void**)guard;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureGuard;
 }
 
 // sub_140474660  name: BSTDerivedCreator<BGSProcedureHoldPosition,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureHoldPosition,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3802,19 +3736,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHoldPosition(unsi
 }
 
 // sub_1404746d0  name: BSTDerivedCreator<BGSProcedureHoldPosition,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureHoldPosition@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureHoldPosition,IProcedure>::CreateImpl)
-// Allocates and constructs a 0x38-byte BGSProcedureHoldPosition; returns null on allocation failure.
+// Makes one BGSProcedureHoldPosition.
 void** BSTDerivedCreator::Create_BGSProcedureHoldPosition() {
     SKD_FN(1404746d0);
-    try {
-        BGSProcedureHoldPosition* proc = (BGSProcedureHoldPosition*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-        if (!proc)
-            return nullptr;
-        proc->Construct_14045eaa0();  // src: GUESS (low)
-        *(void**)proc = BGSProcedureHoldPosition_vftable;  // installs the vtable pointer
-        return (void**)proc;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureHoldPosition;
 }
 
 // sub_140475af0  name: BSTDerivedCreator<BGSProcedureHover,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureHover,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3828,20 +3753,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHover(unsigned in
 }
 
 // sub_140475c30  name: BSTDerivedCreator<BGSProcedureHover,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureHover@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureHover,IProcedure>::CreateImpl)
-// sub_140475c30: lazy-init guard, allocate 0x38-byte object, run base ctor, set vtable; returns it or null.
+// Makes one BGSProcedureHover.
 IProcedure* BSTDerivedCreator::Create_BGSProcedureHover() {
     SKD_FN(140475c30);
-    try {
-        // allocate via MemoryManager (sub_140cde250), 0x38 bytes
-        BGSProcedureHover* obj = (BGSProcedureHover*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        if (!obj)
-            return nullptr;
-        obj->Construct_14045eaa0();  // src: GUESS (low)
-        (*(void**)obj) = BGSProcedureHover_vftable;
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedure*)new made::BGSProcedureHover;
 }
 
 // sub_140476840  name: BSTDerivedCreator<BGSProcedureKeepAnEyeOn,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureKeepAnEyeOn,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3856,15 +3771,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureKeepAnEyeOn(unsig
 }
 
 // sub_1404768b0  name: BSTDerivedCreator<BGSProcedureKeepAnEyeOn,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureKeepAnEyeOn@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureKeepAnEyeOn,IProcedure>::CreateImpl)
-// BGSProcedureKeepAnEyeOn allocating factory: lazy-init MM, alloc 0x38, ctor, set vtable.
+// Makes one BGSProcedureKeepAnEyeOn.
 void** BSTDerivedCreator::Create_BGSProcedureKeepAnEyeOn() {
     SKD_FN(1404768b0);
-    BGSProcedureKeepAnEyeOn* obj = (BGSProcedureKeepAnEyeOn*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) allocated object
-    if (!obj)
-        return nullptr;
-    obj->Construct_14045eaa0();  // BGSProcedureBase ctor, src: GUESS (low)
-    *(void**)obj = BGSProcedureKeepAnEyeOn_vftable;  // vtable store, src: GUESS (low)
-    return (void**)obj;  // src: GUESS (low)
+    return (void**)new made::BGSProcedureKeepAnEyeOn;
 }
 
 // sub_1404778a0  name: BSTDerivedCreator<BGSProcedureLock,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureLock,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3888,35 +3798,17 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUnlock(unsigned i
 }
 
 // sub_140477a30  name: BSTDerivedCreator<BGSProcedureLock,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureLock@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureLock,IProcedure>::CreateImpl)
-// sub_140477a30: lazy-init MM singleton, allocate 0x38-byte BGSProcedureLock, run ctor, set vtable, return it (or null).
+// Makes one BGSProcedureLock.
 void** BSTDerivedCreator::Create_BGSProcedureLock() {
     SKD_FN(140477a30);
-    try {
-        BGSProcedureLock* lock = (BGSProcedureLock*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) BGSProcedureLock allocation
-        if (!lock)
-            return nullptr;
-        lock->Construct_14045eaa0();  // src: GUESS (low)
-        *(void**)lock = BGSProcedureLock_vftable;  // vtable pointer
-        return (void**)lock;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureLock;
 }
 
 // sub_140477ab0  name: BSTDerivedCreator<BGSProcedureUnlock,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureUnlock@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureUnlock,IProcedure>::CreateImpl)
-// Allocates and constructs a 0x38-byte BGSProcedureUnlock object via the MemoryManager; returns null on failure.
+// Makes one BGSProcedureUnlock.
 IProcedure* BSTDerivedCreator::Create_BGSProcedureUnlock() {
     SKD_FN(140477ab0);
-    try {
-        BGSProcedureUnlock* unlock = (BGSProcedureUnlock*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (allocated BGSProcedureUnlock)
-        if (!unlock)
-            return nullptr;
-        unlock->Construct_14045eaa0();  // src: GUESS (low)
-        *(void**)unlock = BGSProcedureUnlock_vftable;
-        return unlock;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedure*)new made::BGSProcedureUnlock;
 }
 
 // sub_140479030  name: BSTDerivedCreator<BGSProcedureOrbit,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureOrbit,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3932,19 +3824,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureOrbit(unsigned in
 }
 
 // sub_140479170  name: BSTDerivedCreator<BGSProcedureOrbit,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureOrbit@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureOrbit,IProcedure>::CreateImpl)
-// Allocates a 0x38-byte BGSProcedureOrbit after one-time MM init; returns null on failure.
+// Makes one BGSProcedureOrbit.
 IProcedure* BSTDerivedCreator::Create_BGSProcedureOrbit() {
     SKD_FN(140479170);
-    try {
-        BGSProcedureOrbit* orbit = (BGSProcedureOrbit*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (allocated object, 0x38 bytes)
-        if (!orbit)
-            return nullptr;
-        orbit->Construct_14045eaa0();  // src: GUESS (low)
-        *(void**)orbit = BGSProcedureOrbit_vftable;
-        return orbit;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedure*)new made::BGSProcedureOrbit;
 }
 
 // sub_14047c940  name: BSTDerivedCreator<BGSProcedurePatrol,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedurePatrol,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3956,21 +3839,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedurePatrol(unsigned i
 }
 
 // sub_14047cb30  name: BSTDerivedCreator<BGSProcedurePatrol,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedurePatrol@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedurePatrol,IProcedure>::CreateImpl)
-// sub_14047cb30: lazy-init MM singleton, allocate 0x38 bytes, run ctor, set BGSProcedurePatrol vtable, return object (or null).
+// Makes one BGSProcedurePatrol.
 IProcedure* BSTDerivedCreator::Create_BGSProcedurePatrol() {
     SKD_FN(14047cb30);
-    try {
-        BGSProcedurePatrol* object;  // src: GUESS (medium) freshly allocated 0x38-byte object
-        // Run the MM singleton's one-time init unless the once-flag is already set to 2.
-        object = (BGSProcedurePatrol*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
-        if (!object)
-            return nullptr;
-        object->Construct_14045eaa0();  // src: GUESS (low)
-        (*(void**)object) = BGSProcedurePatrol_vftable;
-        return object;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedure*)new made::BGSProcedurePatrol;
 }
 
 // sub_14047d300  name: BSTDerivedCreator<BGSProcedurePursue,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedurePursue,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -3984,19 +3856,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedurePursue(unsigned i
 }
 
 // sub_14047d370  name: BSTDerivedCreator<BGSProcedurePursue,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedurePursue@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedurePursue,IProcedure>::CreateImpl)
-// Allocates a BGSProcedurePursue (0x38 bytes) via the MM singleton, runs its ctor, sets vtable; returns null on failure.
+// Makes one BGSProcedurePursue.
 void** BSTDerivedCreator::Create_BGSProcedurePursue() {
     SKD_FN(14047d370);
-    try {
-        BGSProcedurePursue* pursue = (BGSProcedurePursue*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        if (!pursue)
-            return nullptr;
-        pursue->Construct_14045eaa0();  // src: GUESS (low)
-        *(void**)pursue = BGSProcedurePursue_vftable;
-        return (void**)pursue;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedurePursue;
 }
 
 // sub_140482b50  name: BSTDerivedCreator<BGSProcedureSandbox,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureSandbox,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -4010,20 +3873,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSandbox(unsigned 
 }
 
 // sub_140482d70  name: BSTDerivedCreator<BGSProcedureSandbox,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureSandbox@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureSandbox,IProcedure>::CreateImpl)
-// sub_140482d70: lazy-init MM singleton, allocate 0x38 bytes, run ctor helper, store vtable; returns object or null.
+// Makes one BGSProcedureSandbox.
 IProcedure* BSTDerivedCreator::Create_BGSProcedureSandbox() {
     SKD_FN(140482d70);
-    BGSProcedureSandbox* obj;  // src: GUESS (medium) new 0x38-byte object allocated from the MM singleton
-    try {
-        obj = (BGSProcedureSandbox*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (low)
-        if (!obj)
-            return nullptr;
-        obj->Construct_14045eaa0();  // src: GUESS (low)
-        (*(void**)obj) = BGSProcedureSandbox_vftable;  // store vtable pointer
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedure*)new made::BGSProcedureSandbox;
 }
 
 // sub_140483640  name: BSTDerivedCreator<BGSProcedureSay,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureSay,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -4037,19 +3890,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSay(unsigned int 
 }
 
 // sub_1404836b0  name: BSTDerivedCreator<BGSProcedureSay,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureSay@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureSay,IProcedure>::CreateImpl)
-// sub_1404836b0: lazy-init MM singleton, allocate 0x38-byte BGSProcedureSay, run base ctor, set vtable; returns it or null.
+// Makes one BGSProcedureSay.
 void** BSTDerivedCreator::Create_BGSProcedureSay() {
     SKD_FN(1404836b0);
-    try {
-        BGSProcedureSay* proc = (BGSProcedureSay*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) new BGSProcedureSay object
-        if (!proc)
-            return nullptr;
-        proc->Construct_14045eaa0();  // src: GUESS (low)
-        *(void**)proc = BGSProcedureSay_vftable;
-        return (void**)proc;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureSay;
 }
 
 // sub_140485290  name: BSTDerivedCreator<BGSProcedureShout,IProcedure>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IProcedure>; the LE vtable of the class has the same number of slots and this function there; 97 of 97 other sourced functions in this slot have the name)
@@ -4063,21 +3907,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureShout(unsigned in
 }
 
 // sub_140485510  name: BSTDerivedCreator<BGSProcedureShout,IProcedure>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IProcedure>; the name our header has for it from CommonLib; LE: Create)
-// sub_140485510: lazy-init MM singleton, allocate 0x38 bytes, construct BGSProcedureShout, set vtable; returns obj or null.
+// Makes one BGSProcedureShout.
 void** BSTDerivedCreator::CreateImpl_BGSProcedureShout() {
     SKD_FN(140485510);
-    void** shout;  // src: GUESS (medium) (BGSProcedureShout instance, returned to caller)
-    try {
-        Opaque_140485510_raw* raw = (Opaque_140485510_raw*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) (MemoryManager allocation of 0x38 bytes)
-        shout = (void**)raw;
-        if (!raw)
-            return nullptr;
-        ((BGSProcedureBase*)shout)->Construct_14045eaa0();  // src: GUESS (low)
-        *shout = BGSProcedureShout_vftable;
-        return shout;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureShout;
 }
 
 // sub_140487b70  name: BSTDerivedCreator<BGSProcedureSit,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureSit,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -4101,35 +3934,17 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSleep(unsigned in
 }
 
 // sub_140487d30  name: BSTDerivedCreator<BGSProcedureSit,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureSit@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureSit,IProcedure>::CreateImpl)
-// Allocates and constructs a 0x38-byte BGSProcedureSit via the MM allocator; returns null on failure.
+// Makes one BGSProcedureSit.
 void** BSTDerivedCreator::Create_BGSProcedureSit() {
     SKD_FN(140487d30);
-    try {
-        BGSProcedureSit* obj = (BGSProcedureSit*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (new instance of 0x38-byte object)
-        if (!obj)
-            return nullptr;
-        obj->Construct_14045eaa0();  // src: GUESS (low) (base-class constructor, BGSProcedureBase)
-        *(void**)obj = BGSProcedureSit_vftable;  // installs the BGSProcedureSit vtable
-        return (void**)obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureSit;
 }
 
 // sub_140487db0  name: BSTDerivedCreator<BGSProcedureSleep,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureSleep@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureSleep,IProcedure>::CreateImpl)
-// Allocate and construct BGSProcedureSleep (0x38 bytes) via MemoryManager; null on failure.
+// Makes one BGSProcedureSleep.
 void** BSTDerivedCreator::Create_BGSProcedureSleep() {
     SKD_FN(140487db0);
-    try {
-        BGSProcedureSleep* mem = (BGSProcedureSleep*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (raw allocation from MemoryManager)
-        if (!mem)
-            return nullptr;
-        mem->Construct_14045eaa0();  // BGSProcedureBase constructor on the new block
-        *(void**)mem = BGSProcedureSleep_vftable;
-        return (void**)mem;
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureSleep;
 }
 
 // sub_140489f70  name: BSTDerivedCreator<BGSProcedureTravel,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTravel,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -4142,15 +3957,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTravel(unsigned i
 }
 
 // sub_14048a0b0  name: BSTDerivedCreator<BGSProcedureTravel,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTravel@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTravel,IProcedure>::CreateImpl)
-// Allocate 0x38-byte BGSProcedureTravel from MM singleton, construct, set vtable; null on failure.
+// Makes one BGSProcedureTravel.
 void** BSTDerivedCreator::Create_BGSProcedureTravel() {
     SKD_FN(14048a0b0);
-    BGSProcedureTravel* travel = (BGSProcedureTravel*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-    if (!travel)
-        return 0;
-    travel->Construct_14045eaa0();  // src: GUESS (low)
-    *(void**)travel = BGSProcedureTravel_vftable;  // vtable pointer for the new object
-    return (void**)travel;  // src: GUESS (low)
+    return (void**)new made::BGSProcedureTravel;
 }
 
 // sub_14048ebc0  name: BSTDerivedCreator<BGSProcedureUseIdleMarker,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureUseIdleMarker,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -4165,19 +3975,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseIdleMarker(uns
 }
 
 // sub_14048eca0  name: BSTDerivedCreator<BGSProcedureUseIdleMarker,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureUseIdleMarker@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureUseIdleMarker,IProcedure>::CreateImpl)
-// Allocates a 0x38-byte object from the MM singleton, runs its ctor, sets the vftable, and returns it (or null).
+// Makes one BGSProcedureUseIdleMarker.
 IProcedure* BSTDerivedCreator::Create_BGSProcedureUseIdleMarker() {
     SKD_FN(14048eca0);
-    try {
-        BGSProcedureUseIdleMarker* obj = (BGSProcedureUseIdleMarker*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) newly allocated instance
-        if (!obj)
-            return nullptr;
-        obj->Construct_14045eaa0();  // src: GUESS (low)
-        (*(void**)obj) = BGSProcedureUseIdleMarker_vftable;
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedure*)new made::BGSProcedureUseIdleMarker;
 }
 
 // sub_140490fb0  name: BSTDerivedCreator<BGSProcedureUseMagic,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureUseMagic,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -4192,20 +3993,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseMagic(unsigned
 }
 
 // sub_140491190  name: BSTDerivedCreator<BGSProcedureUseMagic,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureUseMagic@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureUseMagic,IProcedure>::CreateImpl)
-// sub_140491190: lazy-init MM guard, allocate 0x38 bytes, run base ctor, set BGSProcedureUseMagic vtable; returns object or null.
+// Makes one BGSProcedureUseMagic.
 void** BSTDerivedCreator::Create_BGSProcedureUseMagic() {
     SKD_FN(140491190);
-    try {
-        // sub_140cde250 is MemoryManager::GetThreadScrapHeap: allocates the 0x38-byte object
-        void** useMagicProc = (void**)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        if (!useMagicProc)
-            return nullptr;
-        ((BGSProcedureBase*)useMagicProc)->Construct_14045eaa0();  // src: GUESS (low)
-        useMagicProc[0] = BGSProcedureUseMagic_vftable;
-        return useMagicProc;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::BGSProcedureUseMagic;
 }
 
 // sub_1404941c0  name: BSTDerivedCreator<BGSProcedureUseWeapon,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureUseWeapon,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -4218,21 +4009,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseWeapon(unsigne
 }
 
 // sub_1404943b0  name: BSTDerivedCreator<BGSProcedureUseWeapon,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureUseWeapon@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureUseWeapon,IProcedure>::CreateImpl)
-// sub_1404943b0: lazy-init MM guard, allocate 0x38 bytes, construct, set vtable, return object or null.
+// Makes one BGSProcedureUseWeapon.
 IProcedure* BSTDerivedCreator::Create_BGSProcedureUseWeapon() {
     SKD_FN(1404943b0);
-    try {
-        // Run the MM init guard once; the state value 2 means already initialised.
-        BSTDerivedCreator* mem = (BSTDerivedCreator*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) raw 0x38-byte allocation
-        BSTDerivedCreator* obj = mem;  // src: GUESS (medium) object built in the allocation
-        if (!mem)
-            return nullptr;
-        BGSProcedureBase_ctor((BGSProcedureBase*)obj);  // src: GUESS (low)
-        (*(void**)obj) = BGSProcedureUseWeapon_vftable;  // vtable pointer for the new object
-        return (IProcedure*)obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedure*)new made::BGSProcedureUseWeapon;
 }
 
 // sub_1404948e0  name: BSTDerivedCreator<BGSProcedureWait,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureWait,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -4246,15 +4026,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWait(unsigned int
 }
 
 // sub_140494950  name: BSTDerivedCreator<BGSProcedureWait,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureWait@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureWait,IProcedure>::CreateImpl)
-// sub_140494950: lazy-init MM allocate 0x38 bytes, run base ctor, set BGSProcedureWait vtable, return object (or null).
+// Makes one BGSProcedureWait.
 void** BSTDerivedCreator::Create_BGSProcedureWait() {
     SKD_FN(140494950);
-    void** waitObj = (void**)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-    if (!waitObj)
-        return nullptr;
-    ((BGSProcedureBase*)waitObj)->Construct_14045eaa0();  // src: GUESS (low)
-    *waitObj = BGSProcedureWait_vftable;  // BGSProcedureWait vtable
-    return waitObj;  // src: GUESS (low)
+    return (void**)new made::BGSProcedureWait;
 }
 
 // sub_140496140  name: BSTDerivedCreator<BGSProcedureWander,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureWander,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -4269,16 +4044,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWander(unsigned i
 }
 
 // sub_1404962a0  name: BSTDerivedCreator<BGSProcedureWander,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureWander@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureWander,IProcedure>::CreateImpl)
-// BGSProcedureWander factory: lazy-init MM guard, allocate 0x38, construct, set vtable, return (or null).
+// Makes one BGSProcedureWander.
 void** BSTDerivedCreator::Create_BGSProcedureWander() {
     SKD_FN(1404962a0);
-    ScopeGuard g;  // src: GUESS (low) unused RAII guard
-    BGSProcedureWander* wander = (BGSProcedureWander*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) newly allocated object, MemoryManager::GetThreadScrapHeap
-    if (!wander)
-        return nullptr;
-    wander->Construct_14045eaa0();  // BGSProcedureBase::BGSProcedureBase  // src: GUESS (low)
-    *(void**)wander = BGSProcedureWander_vftable;
-    return (void**)wander;  // src: GUESS (low)
+    return (void**)new made::BGSProcedureWander;
 }
 
 // sub_1404dfe60  name: BSTDerivedCreator<PathingCell,BSPathingCell>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingCell@@VBSPathingCell@@@@UBEPAVBSPathingCell@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingCell,BSPathingCell>::CreateImpl)
@@ -4367,20 +4136,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingLockData(unsigned int 
 }
 
 // sub_1404e3100  name: BSTDerivedCreator<PathingRequest,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingRequest@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingRequest,BSPathingRequest>::CreateImpl)
-// Allocates a 0x100-byte PathingRequest, runs the Request ctor, and sets its vtable; returns null on alloc failure.
+// Makes one PathingRequest.
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequest() {
     SKD_FN(1404e3100);
-    try {
-        // One-time init of the allocator; the state word is 2 once it has run.
-        PathingRequest* request = (PathingRequest*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (medium)
-        if (!request)
-            return nullptr;
-        BSPathingRequest_ctor((Request*)request);
-        *(void**)request = PathingRequest_vftable;
-        return request;
-    } catch (...) {
-        throw;
-    }
+    return (BSPathingRequest*)new made::PathingRequest;
 }
 
 // sub_1404e31a0  name: BSTDerivedCreator<PathingRequest,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequest,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4671,19 +4430,10 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlyOrbit() {
 }
 
 // sub_1404f7720  name: BSTDerivedCreator<PathingRequestFlyTakeOff,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingRequestFlyTakeOff@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingRequestFlyTakeOff,BSPathingRequest>::CreateImpl)
-// sub_1404f7720: lazy-init MM guard, allocate 0x128 bytes, run base ctor, set PathingRequestFlyTakeOff vtable, return object (nullptr on alloc failure).
+// Makes one PathingRequestFlyTakeOff.
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlyTakeOff() {
     SKD_FN(1404f7720);
-    try {
-        PathingRequestFlyTakeOff* object = (PathingRequestFlyTakeOff*)MemoryManager::Instance().Allocate(0x128, 0, 0);  // src: GUESS (medium)
-        if (!object)
-            return nullptr;
-        object->Construct_1404f5230();  // src: GUESS (low)
-        *(void**)object = PathingRequestFlyTakeOff_vftable;
-        return object;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSPathingRequest*)new made::PathingRequestFlyTakeOff;
 }
 
 // sub_1404f77c0  name: BSTDerivedCreator<PathingRequestFlyTakeOff,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestFlyTakeOff,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -5282,17 +5032,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentKeepOffse
 }
 
 // sub_1407a8e80  name: BSTDerivedCreator<MovementPlannerAgentWarp,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MM singleton, allocate 0xC0 bytes, and pass the block to sub_1407a8fe0 (or return null).
+// Makes one MovementPlannerAgentWarp.
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentWarp() {
     SKD_FN(1407a8e80);
-    try {
-        MovementPlannerAgentWarp* block = (MovementPlannerAgentWarp*)MemoryManager::Instance().Allocate(0xC0, 0, false);  // src: GUESS (medium)
-        if (block)
-            return (MovementAgent*)(block->Construct_1407a8fe0());
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (MovementAgent*)new made::MovementPlannerAgentWarp;
 }
 
 // sub_1407a8f00  name: BSTDerivedCreator<MovementPlannerAgentWarp,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPlannerAgentWarp,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -9283,14 +9026,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatDisableActionController
 }
 
 // sub_1408cbfa0  name: BSTDerivedCreator<CombatSearchLockData,BSPathingLockData>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VCombatSearchLockData@@VBSPathingLockData@@@@UBEPAVBSPathingLockData@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<CombatSearchLockData,BSPathingLockData>::CreateImpl)
+// Makes one CombatSearchLockData.
 BSPathingLockData* BSTDerivedCreator::Create_CombatSearchLockData() {
     SKD_FN(1408cbfa0);
-    PathingLockData* lockData = (PathingLockData*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (high) (allocated object is returned)
-    if (!lockData)
-        return 0;
-    lockData->Construct_1404e2430();  // base init (PathingLockData ctor per known names)
-    *(void**)lockData = CombatSearchLockData_vftable;  // install the vtable at offset 0
-    return lockData;  // src: GUESS (low)
+    return (BSPathingLockData*)new made::CombatSearchLockData;
 }
 
 // sub_1408cc040  name: BSTDerivedCreator<CombatSearchLockData,BSPathingLockData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatSearchLockData,BSPathingLockData>::`scalar deleting destructor', vtable sim 0.73)
@@ -9882,17 +9621,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSPathingRequest(unsigned int
 }
 
 // sub_1411cc460  name: BSTDerivedCreator<MovementAgentPathFollowerStandard,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MM singleton, allocate 0x168 bytes, pass the block to sub_1411cca00 (0 on failure).
+// Makes one MovementAgentPathFollowerStandard.
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerStandard() {
     SKD_FN(1411cc460);
-    try {
-        MovementAgentPathFollowerStandard* block = (MovementAgentPathFollowerStandard*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium) raw allocation from the MM
-        if (block)
-            return (MovementAgent*)(MovementAgentPathFollowerStandard_ctor_cca00(block));
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (MovementAgent*)new made::MovementAgentPathFollowerStandard;
 }
 
 // sub_1411cc4e0  name: BSTDerivedCreator<MovementAgentPathFollowerStandard,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementAgentPathFollowerStandard,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -9906,17 +9638,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentPathFollowerStan
 }
 
 // sub_1411d2f90  name: BSTDerivedCreator<MovementPathManagerArbiter,MovementArbiter>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementArbiter>; the name our header has for it from CommonLib; LE: Create)
-// sub_1411d2f90: lazy-init MM singleton, allocate 0x80 bytes, pass to sub_1411d31c0 (else return 0).
+// Makes one MovementPathManagerArbiter.
 long long BSTDerivedCreator::Create_1411d2f90() {
     SKD_FN(1411d2f90);
-    try {
-        MovementPathManagerArbiter* block = (MovementPathManagerArbiter*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium) 0x80-byte allocation from MM
-        if (block)
-            return (long long)block->Construct();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (long long)new made::MovementPathManagerArbiter;
 }
 
 // sub_1411d3010  name: BSTDerivedCreator<MovementPathManagerArbiter,MovementArbiter>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPathManagerArbiter,MovementArbiter>::`scalar deleting destructor', vtable sim 0.73)
@@ -10724,17 +10449,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentLargeDelt
 }
 
 // sub_14122d200  name: BSTDerivedCreator<MovementPlannerAgentNavmeshBounds,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
+// Makes one MovementPlannerAgentNavmeshBounds.
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentNavmeshBounds() {
     SKD_FN(14122d200);
-    MovementPlannerAgentNavmeshBounds* block;  // src: GUESS (medium)
-    try {
-        block = (MovementPlannerAgentNavmeshBounds*)MemoryManager::Instance().Allocate(0x318, 0, false);
-        if (block)
-            return block->Construct();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (MovementAgent*)new made::MovementPlannerAgentNavmeshBounds;
 }
 
 // sub_14122d280  name: BSTDerivedCreator<MovementPlannerAgentNavmeshBounds,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPlannerAgentNavmeshBounds,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)

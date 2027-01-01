@@ -14,6 +14,15 @@
 #include "types/NiObjectNET.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141b4d888[];
+MADE_BY(NiPoint3InterpController, 0x58, 140f97e10);
+namespace made {
+struct BSEffectShaderPropertyColorController : NiPoint3InterpController {
+    BSEffectShaderPropertyColorController() { vtable = BSEffectShaderPropertyColorController_vftable; }
+};
+}  // namespace made
 
 namespace {
 // Struct_BSShaderProperty_material: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -62,14 +71,6 @@ struct Struct_14157c460_base {
 static_assert(sizeof(Struct_14157c460_base) == 0x76C, "Struct_14157c460_base layout");
 }
 extern "C" int DAT_14369a278;
-namespace {
-struct TagScope_14157c460 {
-    int* p;
-    int old;
-    explicit TagScope_14157c460(int* q) : p(q), old(*q) { *q = 0x3d; }
-    ~TagScope_14157c460() { *p = old; }
-};
-}
 
 // sub_14157c260  name: BSEffectShaderPropertyColorController::CreateClone  // src: FO4_PDB (BSEffectShaderPropertyColorController::CreateClone, vttail_end sim 0.69)
 // sub_14157c260: Clone for BSEffectShaderPropertyColorController. Allocates 0x58 bytes under TLS alloc tag 0x3D,
@@ -226,24 +227,12 @@ BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::De
 }
 
 // sub_14157c460  name: BSEffectShaderPropertyColorController::CreateObject  // src: FO4_PDB (order: between 14157c340 and 14157c510; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 172, here 170)
-// Allocates a BSEffectShaderPropertyColorController (0x58 bytes) under a TLS tag scope; returns it or null.
+// Makes one BSEffectShaderPropertyColorController.
 // static
 BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::CreateObject() {
     SKD_FN(14157c460);
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    int idx = g_tls_index;  // src: GUESS (medium)
-    Struct_14157c460_base* base = (Struct_14157c460_base*)*(char**)(tls + (long long)idx * 8);  // src: GUESS (medium)
-    int* p = &base->allocTag;  // src: GUESS (medium)
-    TagScope_14157c460 scope(p);  // src: GUESS (medium)
-    BSEffectShaderPropertyColorController* mem = (BSEffectShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
-    BSEffectShaderPropertyColorController* obj = mem;  // src: GUESS (medium)
-    if (mem) {
-        mem->Construct();
-        (*(void**)obj) = BSEffectShaderPropertyColorController_vftable;  // vtable pointer is the first qword
-    } else {
-        obj = nullptr;
-    }
-    return obj;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSEffectShaderPropertyColorController*)new made::BSEffectShaderPropertyColorController;
 }
 
 // sub_14157c700  name: BSEffectShaderPropertyColorController::GetTargetPoint3Value  // src: FO4_PDB (BSEffectShaderPropertyColorController::GetTargetPoint3Value, exact hash of the masked bytes, unique on both sides)

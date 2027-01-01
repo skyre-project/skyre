@@ -12,6 +12,15 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a917c0[];
+MADE_BY(NiTimeController, 0x48, 140ef8230);
+namespace made {
+struct bhkBlendController : NiTimeController {
+    bhkBlendController() { vtable = bhkBlendController_vftable; }
+};
+}  // namespace made
 struct MemoryManager;
 
 namespace {
@@ -35,23 +44,7 @@ struct TagScope {
 extern "C" char DAT_14331c4a8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // 140cde250
-namespace {
-struct TagScope_1410c16c0 {
-    volatile int* p;
-    int old;
-    __forceinline TagScope_1410c16c0(volatile int* q) : p(q), old(*q) { *q = 0x3f; }
-    ~TagScope_1410c16c0() { *p = old; }
-};
-}
 // 140cde250
-namespace {
-struct TagScope_1410c1820 {
-    volatile int* p;
-    int old;
-    __forceinline TagScope_1410c1820(volatile int* q /* src: GUESS (low) */) : p(q), old(*q) { *q = 0x3f; }
-    ~TagScope_1410c1820() { *p = old; }
-};
-}
 
 // sub_1410c1400  name: bhkBlendController::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // Allocates a bhkBlendController (0x48 bytes) under the TLS tag guard, runs sub_140ef7cf0 on it, and returns it.
@@ -139,35 +132,19 @@ bhkBlendController* bhkBlendController::DeletingDtor(unsigned int deleteFlags /*
 }
 
 // sub_1410c16c0  name: bhkBlendController::CreateInstance  // src: GUESS (confidence: medium) (allocates 0x48-byte block, runs NiTimeController ctor, installs bhkBlendController vtable; clone of )
-// sub_1410c16c0: cloned from sub_1410c1820 (same instruction shape; address references re-pointed by shapeclone.py)
+// Makes one bhkBlendController.
 // static
 bhkBlendController* bhkBlendController::CreateInstance() {
     SKD_FN(1410c16c0);
-    volatile int* tagFlags = (volatile int*)&tls_memContext;  // src: GUESS (low) per-thread tag slot
-    TagScope_1410c16c0 tagScope(tagFlags);  // src: GUESS (high) RAII restore of tag slot
-    bhkBlendController* block = (bhkBlendController*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high) 0x48 == sizeof(bhkBlendController)
-    if (block) {
-        block->NiTimeController::Construct();  // src: GUESS (low)
-        (*(void**)block) = bhkBlendController_vftable;  // install the bhkBlendController vtable
-    } else {
-        block = 0;
-    }
-    return block;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (bhkBlendController*)new made::bhkBlendController;
 }
 
 // sub_1410c1820  name: bhkBlendController::Create  // src: GUESS (confidence: medium) (allocates 0x48-byte bhkBlendController, sets vtable)
+// Makes one bhkBlendController.
 // static
 bhkBlendController* bhkBlendController::Create() {
     SKD_FN(1410c1820);
-    volatile int* tagSlot = (volatile int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope_1410c1820 g(tagSlot);  // src: GUESS (low)
-    bhkBlendController* alloc = (bhkBlendController*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
-    bhkBlendController* result = alloc;  // src: GUESS (high)
-    if (alloc) {
-        alloc->NiTimeController::Construct();
-        (*(void**)result) = bhkBlendController_vftable;  // installs the bhkBlendController vtable
-    } else {
-        result = 0;
-    }
-    return result;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (bhkBlendController*)new made::bhkBlendController;
 }

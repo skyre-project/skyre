@@ -21,6 +21,9 @@
 #include <intrin.h>
 #include "types/BSMultiBoundNode.h"
 #include "types/Struct_140f09490_unk10_el.h"
+#include "new_object.h"
+
+MADE_BY(BSTreeNode, 0x1B8, 1414e9100);
 
 namespace {
 // Struct_140440330_particles_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -582,20 +585,11 @@ BSTreeNode* BSTreeNode::DeletingDtor(unsigned int flag) noexcept {
 }
 
 // sub_1414e9090  name: BSTreeNode::CreateObject  // src: FO4_PDB (order: between 1414e8f80 and 1414e9650; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 80, here 95)
-// sub_1414e9090: lazy-init MemoryManager singleton, allocate 0x1B8 bytes, post-process via sub_1414e9100 if non-null.
+// Makes one BSTreeNode.
 // static
 BSTreeNode* BSTreeNode::CreateObject() {
     SKD_FN(1414e9090);
-    try {
-        // 0x1B8 is sizeof(BSTreeNode); the allocation is typed as a node
-        BSTreeNode* node = (BSTreeNode*)MemoryManager::Instance().Allocate(0x1B8u, 0, false);  // src: GUESS (medium)
-        if (node)
-            return node->Construct();
-        else
-            return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (BSTreeNode*)new made::BSTreeNode;
 }
 
 // sub_1414e9450  name: BSTreeNode::KillSkinnedTreeData  // src: LE_MAP (?KillSkinnedTreeData@BSTreeNode@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.7, gap 9.2)

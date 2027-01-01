@@ -166,7 +166,7 @@ struct NiControllerSequence : public NiObject {
     SKD_METHOD bool VerifyMatchingMorphKeys(NiControllerSequence* other /* src: GUESS (medium) */);   // sub_140f5a060
     SKD_METHOD void SetState(int newState /* src: GUESS (medium) */); // sub_140f5b6e0
     SKD_METHOD char FindIDTagIndex(const char* name /* src: GUESS (high) */, uint32_t* outIndex /* src: GUESS (medium) */); // sub_140220ad0
-    static SKD_METHOD NiControllerSequence* CreateObject(); // sub_140f55160
+    static __declspec(noinline) NiControllerSequence* CreateObject(); // sub_140f55160
     static SKD_METHOD void CreateSequenceFromFile(const char* path /* src: GUESS (high) */, unsigned int mode /* src: GUESS (low) */, volatile long** out /* src: GUESS (medium) */); // sub_140f55640
     static SKD_METHOD __int64 CreateSequenceFromFile_140f55750(NiStream* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (high) */, volatile long** smartPtr /* src: GUESS (medium) */); // sub_140f55750
     static SKD_METHOD unsigned char CreateAllSequencesFromFile(const char* path /* src: GUESS (high) */, long long extra /* src: GUESS (low) */); // sub_140f55880
@@ -185,8 +185,8 @@ struct NiControllerSequence : public NiObject {
     SKD_METHOD void SetArraySize(unsigned int newCount /* src: GUESS (high) */); // sub_140f56640
     SKD_METHOD void SortByBlendInterpolator();          // sub_140f594b0
     SKD_METHOD char ReallocateArrays();                 // sub_140f5a200
-    static SKD_METHOD long long Create();               // sub_140f52d70
-    static SKD_METHOD NiControllerSequence* AllocateAndConstruct(); // sub_140f5add0
+    static __declspec(noinline) long long Create();               // sub_140f52d70
+    static __declspec(noinline) NiControllerSequence* AllocateAndConstruct(); // sub_140f5add0
     SKD_METHOD char TransitionTo(NiControllerSequence* seq /* src: GUESS (medium) */, float easeOutTime /* src: GUESS (medium) */, float destTime /* src: GUESS (low) */, int priority /* src: GUESS (low) */, float startOffset /* src: GUESS (low) */, float c /* src: GUESS (low) */, NiControllerSequence* e /* src: GUESS (low) */); // sub_140f581b0
 };
 

@@ -131,9 +131,9 @@ struct NiPSysAirFieldSpreadCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysAirFieldSpreadCtlr* Construct_140fa61c0(); // sub_140fa61c0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fa61f0
     SKD_METHOD NiPSysAirFieldSpreadCtlr* DeletingDtor(unsigned int f);       // sub_140fa6390
-    static SKD_METHOD NiPSysAirFieldSpreadCtlr* CreateObject(); // sub_140fa60e0
+    static __declspec(noinline) NiPSysAirFieldSpreadCtlr* CreateObject(); // sub_140fa60e0
     SKD_METHOD void SetTargetFloatValue_140fa62b0(float value); // sub_140fa62b0
-    static SKD_METHOD NiPSysAirFieldSpreadCtlr* CreateObject_140fa62e0(); // sub_140fa62e0
+    static __declspec(noinline) NiPSysAirFieldSpreadCtlr* CreateObject_140fa62e0(); // sub_140fa62e0
 };
 
 static_assert(sizeof(NiPSysAirFieldSpreadCtlr) == 0x60, "NiPSysAirFieldSpreadCtlr layout");

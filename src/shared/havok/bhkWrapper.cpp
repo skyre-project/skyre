@@ -7,32 +7,27 @@
 #include <stdint.h>
 #include "types/bhkBoxShape.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(bhkBoxShape, 0x28, 141089910);
+MADE_BY(bhkCapsuleShape, 0x28, 141089080);
 struct MemoryManager;
 // 140cde250
 // 140cde250
 // sub_141088ff0  name: bhkWrapper::Create  // src: GUESS (confidence: medium) (0x28 alloc + in-place ctor)
-// sub_141088ff0 -- allocating create for a 0x28-byte havok wrapper (bhk*): under alloc tag 0x35, MemoryManager
-// allocate(0x28) and, when non-null, construct it in place via sub_141089080. Returns the object (or null).
+// Makes one bhkCapsuleShape.
 // static
 bhkCapsuleShape* bhkWrapper::Create() {
     SKD_FN(141088ff0);
-    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (low)
-    bhkCapsuleShape* obj = (bhkCapsuleShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (obj)
-        obj = obj->Construct_141089080();  // src: GUESS (medium)
-    return obj;  // src: GUESS (medium)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkCapsuleShape*)new made::bhkCapsuleShape;
 }
 
 // sub_141089220  name: bhkWrapper::Create  // src: GUESS (confidence: medium) (clone of sub_141088ff0, 0x28-byte havok wrapper)
-// sub_141089220: cloned from sub_141088ff0 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_141089220 -- allocating create for a 0x28-byte havok wrapper (bhk*): under alloc tag 0x35, MemoryManager
-// allocate(0x28) and, when non-null, construct it in place via sub_141089910. Returns the object (or null).
+// Makes one bhkBoxShape.
 // static
 bhkBoxShape* bhkWrapper::Create_141089220() {
     SKD_FN(141089220);
-    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (high) (RAII alloc-tag restore)
-    bhkBoxShape* obj = (bhkBoxShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (allocated wrapper object)
-    if (obj)
-        obj = obj->Construct_141089910();  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkBoxShape*)new made::bhkBoxShape;
 }

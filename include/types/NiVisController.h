@@ -129,7 +129,7 @@ struct NiVisController : public NiBoolInterpController {
     SKD_METHOD char Update(char* timeAndFlags /* src: GUESS (low) */);           // sub_140f8a340
     SKD_METHOD char InterpTargetIsCorrectType(char* pkTarget /* name src: FO4_PDB */);           // sub_140f8a460
     __declspec(noinline) NiVisController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept;       // sub_140f8a580
-    static SKD_METHOD NiVisController* CreateObject();  // sub_140f8a260
+    static __declspec(noinline) NiVisController* CreateObject();  // sub_140f8a260
 };
 
 static_assert(sizeof(NiVisController) == 0x50, "NiVisController layout");

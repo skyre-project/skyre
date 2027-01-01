@@ -128,8 +128,8 @@ struct bhkCylinderShape : public bhkConvexShape {
     SKD_METHOD bhkCylinderShape* DeletingDtor_1410b05a0(unsigned int flags) noexcept; // sub_1410b05a0
     SKD_METHOD void Init(void* dataA /* src: GUESS (low) */, void* dataB /* src: GUESS (low) */, float scale /* src: GUESS (low) */);           // sub_1410b0020
     SKD_METHOD bhkCylinderShape* Construct();           // sub_1410b04e0
-    static SKD_METHOD bhkCylinderShape* Create_1410af7d0(); // sub_1410af7d0
-    static SKD_METHOD bhkCylinderShape* Create_1410b0450(); // sub_1410b0450
+    static __declspec(noinline) bhkCylinderShape* Create_1410af7d0(); // sub_1410af7d0
+    static __declspec(noinline) bhkCylinderShape* Create_1410b0450(); // sub_1410b0450
 };
 
 static_assert(sizeof(bhkCylinderShape) == 0x28, "bhkCylinderShape layout");

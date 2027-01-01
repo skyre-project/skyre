@@ -108,8 +108,8 @@ struct BSPSysStripUpdateModifier : public NiPSysModifier {
     SKD_METHOD BSPSysStripUpdateModifier* Construct_141002b50(const char* str /* src: GUESS (high) */, float f /* src: GUESS (low) */); // sub_141002b50
     SKD_METHOD BSPSysStripUpdateModifier* Construct_141002ca0(); // sub_141002ca0
     SKD_METHOD BSPSysStripUpdateModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141002d80
-    static SKD_METHOD BSPSysStripUpdateModifier* CreateObject(); // sub_141002aa0
-    static SKD_METHOD BSPSysStripUpdateModifier* CreateClone_141002cd0(); // sub_141002cd0
+    static __declspec(noinline) BSPSysStripUpdateModifier* CreateObject(); // sub_141002aa0
+    static __declspec(noinline) BSPSysStripUpdateModifier* CreateClone_141002cd0(); // sub_141002cd0
 };
 
 static_assert(sizeof(BSPSysStripUpdateModifier) == 0x38, "BSPSysStripUpdateModifier layout");

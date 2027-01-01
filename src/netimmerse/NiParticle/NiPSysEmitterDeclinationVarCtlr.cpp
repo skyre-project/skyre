@@ -53,6 +53,15 @@ static_assert(sizeof(Struct_140fae220_entry) == 0x18, "Struct_140fae220_entry la
 extern "C" unsigned DAT_14369a278;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a632d0[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysEmitterDeclinationVarCtlr : NiPSysModifierFloatCtlr {
+    NiPSysEmitterDeclinationVarCtlr() { vtable = NiPSysEmitterDeclinationVarCtlr_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_141a632d0[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 namespace {
@@ -66,15 +75,6 @@ struct TagScope {
 extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-namespace {
-// Sets a thread-local tag for the duration of the allocation and restores it on exit.
-struct TagScope_140fae110 {
-    int* slot;
-    int old;
-    TagScope_140fae110(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fae110() { *slot = old; }
-};
-}
 
 // sub_140fadfe0  name: NiPSysEmitterDeclinationVarCtlr::CreateClone  // src: FO4_PDB (NiPSysEmitterDeclinationVarCtlr::CreateClone, vttail_end sim 0.67)
 // Allocates a 0x60-byte NiPSysEmitterDeclinationVarCtlr under a TLS tag scope and hands it to sub_140fc0920.
@@ -156,19 +156,10 @@ NiPSysEmitterDeclinationVarCtlr* NiPSysEmitterDeclinationVarCtlr::DeletingDtor(u
 }
 
 // sub_140fae110  name: NiPSysEmitterDeclinationVarCtlr::CreateObject  // src: FO4_PDB (order: between 140fadfe0 and 140fae220; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140fae110: TLS-tagged MM allocation of NiPSysEmitterDeclinationVarCtlr (0x60 bytes) + ctor + vtable store.
+// Makes one NiPSysEmitterDeclinationVarCtlr.
 // static
 void** NiPSysEmitterDeclinationVarCtlr::CreateObject() {
     SKD_FN(140fae110);
-    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TEB->ThreadLocalStoragePointer)
-    int* slot = (int*)(*(char**)(tlsBase + (unsigned long long)(*(unsigned int*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium) (per-thread tag slot)
-    TagScope_140fae110 tag(slot, 0x42);  // src: GUESS (medium) (RAII tag restore)
-    NiPSysEmitterDeclinationVarCtlr* memory = (NiPSysEmitterDeclinationVarCtlr*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (high) (raw 0x60-byte allocation)
-    void** result = nullptr;  // src: GUESS (high) (returned object or null)
-    if (memory) {
-        memory->Construct();  // constructor
-        *(void**)memory = NiPSysEmitterDeclinationVarCtlr_vftable;  // store vtable pointer
-        result = (void**)memory;
-    }
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (void**)new made::NiPSysEmitterDeclinationVarCtlr;
 }

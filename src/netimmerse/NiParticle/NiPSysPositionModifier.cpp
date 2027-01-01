@@ -38,6 +38,15 @@ struct Struct_140fb74c0_position {
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a66460[];
+MADE_BY(NiPSysModifier, 0x30, 140fa12b0);
+namespace made {
+struct NiPSysPositionModifier : NiPSysModifier {
+    NiPSysPositionModifier() { vtable = NiPSysPositionModifier_vftable; }
+};
+}  // namespace made
 struct MemoryManager;
 struct NiPSysModifier;
 extern "C" char vtbl_141a66460[];
@@ -129,16 +138,10 @@ NiPSysPositionModifier* NiPSysPositionModifier::DeletingDtor(unsigned int freeFl
 }
 
 // sub_140fb73b0  name: NiPSysPositionModifier::CreateObject  // src: FO4_PDB (order: between 140fb7280 and 140fb74c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// Allocates a 0x30-byte NiPSysPositionModifier under the TLS alloc-tag guard; returns it or null.
+// Makes one NiPSysPositionModifier.
 // static
 NiPSysPositionModifier* NiPSysPositionModifier::CreateObject() {
     SKD_FN(140fb73b0);
-    AutoMemContext allocTag(MC_GB_PARTICLES);  // src: GUESS (medium) (alloc-tag guard, restored on scope exit)
-    void** node = (void**)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation)
-    if (node) {
-        NiPSysModifier_ctor_a12b0((NiPSysModifier*)node);  // src: GUESS (low)
-        *node = NiPSysPositionModifier_vftable;
-        return (NiPSysPositionModifier*)node;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysPositionModifier*)new made::NiPSysPositionModifier;
 }

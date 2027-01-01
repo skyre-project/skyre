@@ -26,6 +26,9 @@ static_assert(sizeof(Struct_140f119c0_clone) == 0x50, "Struct_140f119c0_clone la
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiFogProperty, 0x50, 140f11f20);
 extern "C" long long NiCloningProcess_AddCloneMapping(long long self, long long value, char* owner);  // 140edc750
 extern "C" void NiProperty_CopyMembers();  // 140ef2650
 extern "C" void NiProperty_LoadBinary(__int64, __int64);  // 140ef2660
@@ -140,16 +143,12 @@ NiFogProperty* NiFogProperty::DeletingDtor(unsigned int flag) {
 }
 
 // sub_140f11d10  name: NiFogProperty::CreateObject  // src: FO4_PDB (order: between 140f11c70 and 140f11db0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 134, here 141)
-// Lazy-inits MM singleton, sets TLS tag +0x768 to 0x3D for the scope, allocates 0x50 bytes and post-processes the result.
+// Makes one NiFogProperty.
 // static
 NiFogProperty* NiFogProperty::CreateObject() {
     SKD_FN(140f11d10);
-    unsigned* tag = &tls_memContext;
-    AutoMemContext scope(MC_GB_SYSTEM);
-    NiFogProperty* fogProperty = (NiFogProperty*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    if (fogProperty)
-        fogProperty = fogProperty->Construct();  // src: GUESS (low)
-    return fogProperty;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiFogProperty*)new made::NiFogProperty;
 }
 
 // sub_140f11db0  name: NiFogProperty::_SDMInit  // src: FO4_PDB (order: between 140f11c70 and 140f11f20; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 122, here 146)

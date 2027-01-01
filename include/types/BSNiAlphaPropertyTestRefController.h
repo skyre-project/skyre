@@ -129,9 +129,9 @@ struct BSNiAlphaPropertyTestRefController : public NiFloatInterpController {
     SKD_METHOD void Update(float* time /* src: GUESS (medium) */);      // sub_14157ca50
     SKD_METHOD char InterpTargetIsCorrectType(void* source /* src: GUESS (low) */); // sub_14157cb60
     SKD_METHOD BSNiAlphaPropertyTestRefController* DeletingDtor(unsigned int deleteThis /* src: GUESS (medium) */) noexcept;       // sub_14157cc90
-    static SKD_METHOD NiSingleInterpController* CreateObject(); // sub_14157c9a0
+    static __declspec(noinline) NiSingleInterpController* CreateObject(); // sub_14157c9a0
     SKD_METHOD void GetTargetFloatValue_14157cbb0(float* out /* src: GUESS (medium) */); // sub_14157cbb0
-    static SKD_METHOD BSNiAlphaPropertyTestRefController* Create(); // sub_14157cbe0
+    static __declspec(noinline) BSNiAlphaPropertyTestRefController* Create(); // sub_14157cbe0
 };
 
 static_assert(sizeof(BSNiAlphaPropertyTestRefController) == 0x50, "BSNiAlphaPropertyTestRefController layout");

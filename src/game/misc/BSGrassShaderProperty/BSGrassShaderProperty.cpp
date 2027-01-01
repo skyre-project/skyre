@@ -18,6 +18,9 @@
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSGrassShaderProperty, 0x1D0, 14151d790);
 
 namespace {
 // Struct_14151d790_fadeAlphas: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -74,20 +77,6 @@ typedef void (*FnArg2)(void*, int);
 struct MemoryManager;
 struct BSGrassShaderProperty;
 // 14151d790
-namespace {
-
-struct Obj1D0 {
-    char pad[0x1d0];
-    static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
-    static void operator delete(void*, size_t) noexcept {}
-    __forceinline Obj1D0() {
-        // Constructor body is the BSGrassShaderProperty ctor (sub_14151d790).
-        ((BSGrassShaderProperty * (*)(BSGrassShaderProperty * a1)) BSGrassShaderProperty_ctor)((BSGrassShaderProperty*)this);
-    }
-};
-}
 
 // sub_14151d570  name: BSGrassShaderProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // Clones a 0x1D0-byte object under TLS alloc tag 0x1E and copies fields at +0x180/+0x184.
@@ -271,7 +260,6 @@ __forceinline BSGrassShaderProperty* NewGrassShaderProperty() {
 }
 }
 
-
 // sub_14151d6e0  name: BSGrassShaderProperty::CreateObject  // src: FO4_PDB (order: between 14151d570 and 14151d790; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 135, here 142)
 // sub_14151d6e0: allocate a 0x1d0 byte object from the MemoryManager (alloc tag 0x3d) and run its ctor sub_14151d790.
 // static
@@ -302,11 +290,10 @@ void* BSGrassShaderProperty::GetRenderPasses_ShadowMapOrMask_14151db90(void* b, 
 }
 
 // sub_14151dcd0  name: BSGrassShaderProperty::Create  // src: GUESS (confidence: medium) (0x1D0 alloc size matches BSGrassShaderProperty; ctor call)
-// Allocates and constructs a 0x1D0-byte object under TLS alloc tag 0x3D.
-// 0x1D0 matches sizeof(BSGrassShaderProperty), so the placeholder below is that object.
+// Makes one BSGrassShaderProperty.
 // static
 void* BSGrassShaderProperty::Create_14151dcd0() {
     SKD_FN(14151dcd0);
-    AutoMemContext scope(MC_GB_SYSTEM);
-    return new Obj1D0();
+    AutoMemContext context(MC_GB_SYSTEM);
+    return new made::BSGrassShaderProperty;
 }

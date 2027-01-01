@@ -123,7 +123,7 @@ struct bhkSphereShape : public bhkConvexShape {
     SKD_METHOD void Init_141089d10(char* cinfo /* src: GUESS (medium) */); // sub_141089d10
     SKD_METHOD bhkSphereShape* Construct();             // sub_141089e70
     SKD_METHOD bhkRefObject* Construct_140804730(float value /* src: GUESS (low) */, bool scaled /* src: GUESS (medium) */); // sub_140804730
-    static SKD_METHOD bhkSphereShape* Create_1410899b0(); // sub_1410899b0
+    static __declspec(noinline) bhkSphereShape* Create_1410899b0(); // sub_1410899b0
 };
 
 static_assert(sizeof(bhkSphereShape) == 0x28, "bhkSphereShape layout");

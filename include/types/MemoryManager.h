@@ -83,7 +83,7 @@ struct MemoryManager {
     SKD_METHOD void* Allocate(size_t size /* src: GUESS (medium) */, unsigned align /* src: GUESS (medium) */, bool aligned /* src: GUESS (medium) */); // sub_140cde250
     static SKD_METHOD long long Shutdown();             // sub_1405982f0
     SKD_METHOD void Destruct_140cdeaa0();               // sub_140cdeaa0
-    static SKD_METHOD bhkSphereShape* AllocTaggedObject0x28(); // sub_141089de0
+    static __declspec(noinline) bhkSphereShape* AllocTaggedObject0x28(); // sub_141089de0
     static SKD_METHOD void Shutdown_1415bb9b0();        // sub_1415bb9b0
     static SKD_METHOD __int64 Shutdown_1415c21e0();     // sub_1415c21e0
     static SKD_METHOD void ShutdownGlobalObjects();     // sub_1415e34c0

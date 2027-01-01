@@ -18,6 +18,9 @@
 #include "types/Struct_140fb3780.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiPSysMeshEmitter, 0xB8, 140fb3780);
 
 namespace {
 // Struct_140fb2e30_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -147,14 +150,6 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope_140fb32b0 {
-    int* p;
-    int old;
-    TagScope_140fb32b0(int* slot /* src: GUESS (medium) */) : p(slot), old(*slot) { *p = 0x42; }
-    ~TagScope_140fb32b0() { *p = old; }
-};
-}
 
 // sub_140fb2be0  name: NiPSysMeshEmitter::CreateClone  // src: FO4_PDB (NiPSysMeshEmitter::CreateClone, vttail_end sim 0.63)
 // sub_140fb2be0: allocates and clones a 0xB8-byte NiObject derivative under TLS alloc tag 0x42.
@@ -468,14 +463,10 @@ NiPSysMeshEmitter* NiPSysMeshEmitter::DeletingDtor(unsigned int flags /* src: GU
 }
 
 // sub_140fb32b0  name: NiPSysMeshEmitter::CreateObject  // src: FO4_PDB (order: between 140fb31b0 and 140fb3670; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 138, here 142)
-// sub_140fb32b0: TLS-tagged (0x42) once-guarded MM allocate of 0xB8 bytes + construct via sub_140fb3780.
+// Makes one NiPSysMeshEmitter.
 // static
 NiPSysMeshEmitter* NiPSysMeshEmitter::CreateObject() {
     SKD_FN(140fb32b0);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope_140fb32b0 tagScope(tagSlot);  // src: GUESS (medium)
-    NiPSysMeshEmitter* obj = (NiPSysMeshEmitter*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (low)
-    if (obj)
-        obj = obj->Construct();  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysMeshEmitter*)new made::NiPSysMeshEmitter;
 }

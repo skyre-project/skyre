@@ -12,6 +12,9 @@
 #include "skd_ints.h"
 #include "ref_release.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSLightingShaderMaterialLandscape, 0x158, 141527270);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl sub_141528c50(void* p);
 extern "C" void __cdecl ReleaseRefCountedSlot_b29a0(void* p);  // 1401b29a0
@@ -139,14 +142,10 @@ void BSLightingShaderMaterialLandscape::Destruct() {
 }
 
 // sub_141527560  name: BSLightingShaderMaterialLandscape::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
-// Lazy-init MemoryManager guard, allocate 0x158 bytes, and pass the block to sub_141527270 (returns 0 on alloc failure).
+// Makes one BSLightingShaderMaterialLandscape.
 void* BSLightingShaderMaterialLandscape::Create() {
     SKD_FN(141527560);
-    BSLightingShaderMaterialLandscape* block;  // src: GUESS (medium) raw allocation returned by MemoryManager
-    block = (BSLightingShaderMaterialLandscape*)MemoryManager::Instance().Allocate(0x158u, 0, false);
-    if (block)
-        return block->Ctor();
-    return nullptr;
+    return new made::BSLightingShaderMaterialLandscape;
 }
 
 // Assigns one NiPointer to another.

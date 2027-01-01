@@ -137,9 +137,9 @@ struct BSEffectShaderPropertyColorController : public NiPoint3InterpController {
     SKD_METHOD char InterpTargetIsCorrectType(char* list /* src: GUESS (medium) */); // sub_14157c6b0
     SKD_METHOD BSEffectShaderPropertyColorController* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14157c7e0
     SKD_METHOD __int64 CopyMembers(BSEffectShaderPropertyColorController* pkDest /* name src: FO4_PDB */, __int64 kCloning /* name src: FO4_PDB */); // sub_14157c340
-    static SKD_METHOD BSEffectShaderPropertyColorController* CreateObject(); // sub_14157c460
+    static __declspec(noinline) BSEffectShaderPropertyColorController* CreateObject(); // sub_14157c460
     SKD_METHOD void GetTargetPoint3Value_14157c700(uint32_t* out); // sub_14157c700
-    static SKD_METHOD BSEffectShaderPropertyColorController* Create(); // sub_14157c730
+    static __declspec(noinline) BSEffectShaderPropertyColorController* Create(); // sub_14157c730
 };
 
 static_assert(sizeof(BSEffectShaderPropertyColorController) == 0x58, "BSEffectShaderPropertyColorController layout");

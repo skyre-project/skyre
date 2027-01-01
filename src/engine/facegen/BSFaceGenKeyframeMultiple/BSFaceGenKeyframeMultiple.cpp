@@ -14,6 +14,9 @@
 #include <windows.h>
 #include <math.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY_WITH(BSFaceGenKeyframeMultiple, 0x20, 140431230, (void*), "PEAX");
 
 namespace {
 // Struct_140431080_values: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -327,14 +330,11 @@ long long BSFaceGenKeyframeMultiple::Reset(unsigned char initToZero /* src: GUES
 }
 
 // sub_140431b20  name: BSFaceGenKeyframeMultiple::Clone  // src: COMMONLIB (vtable slot 0x5: BSFaceGenKeyframe* Clone() override)
-// sub_140431b20: TLS-tagged scope; allocate 0x20 bytes from the MM singleton and, if non-null, call sub_140431230(ptr, (BSFaceGenKeyframeMultiple*)a1).
+// Makes one BSFaceGenKeyframeMultiple.
 void* BSFaceGenKeyframeMultiple::Clone() {
     SKD_FN(140431b20);
-    AutoMemContext scope(MC_FG_ANIM);  // src: GUESS (low) -- RAII guard that sets the allocation tag for this call
-    BSFaceGenKeyframeMultiple* clone = (BSFaceGenKeyframeMultiple*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (clone)
-        clone = clone->Construct_140431230(this);  // src: GUESS (low)
-    return clone;  // src: GUESS (low)
+    AutoMemContext context(MC_FG_ANIM);
+    return new made::BSFaceGenKeyframeMultiple(this);
 }
 
 // sub_140431bd0  name: BSFaceGenKeyframeMultiple::Copy  // src: COMMONLIB (vtable slot 0x6: void Copy(BSFaceGenKeyframe* a_keyframe) override)

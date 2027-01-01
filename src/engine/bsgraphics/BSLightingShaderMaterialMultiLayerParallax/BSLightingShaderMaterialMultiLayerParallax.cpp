@@ -18,6 +18,9 @@ struct Opaque_1415285a0_unusedArg;
 extern "C" char DAT_141b40388[];
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSLightingShaderMaterialMultiLayerParallax, 0xD0, 1415281a0);
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 namespace {
 // Swaps a refcounted NiPointer at self+off with the one at src+off, adjusting refcounts.
@@ -100,18 +103,10 @@ void BSLightingShaderMaterialMultiLayerParallax::Destruct() {
 }
 
 // sub_141528330  name: BSLightingShaderMaterialMultiLayerParallax::Create  // src: COMMONLIB (vtable slot 0x1: virtual BSShaderMaterial* Create() override)
-// sub_141528330: lazily init MM singleton once, allocate 0xD0 bytes and run sub_1415281a0 on it (else return 0).
+// Makes one BSLightingShaderMaterialMultiLayerParallax.
 void* BSLightingShaderMaterialMultiLayerParallax::Create() {
     SKD_FN(141528330);
-    try {
-        // 0xD0 bytes = sizeof the MultiLayerParallax material (ends at CC + 4)
-        BSLightingShaderMaterialMultiLayerParallax* material = (BSLightingShaderMaterialMultiLayerParallax*)MemoryManager::Instance().Allocate(0xD0, 0, false);  // src: GUESS (medium)
-        if (material)
-            return material->Ctor();
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return new made::BSLightingShaderMaterialMultiLayerParallax;
 }
 
 // sub_1415283a0  name: BSLightingShaderMaterialMultiLayerParallax::CopyMembers  // src: COMMONLIB (vtable slot 0x2: void CopyMembers(BSShaderMaterial* a_src) override)

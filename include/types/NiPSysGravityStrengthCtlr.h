@@ -134,8 +134,8 @@ struct NiPSysGravityStrengthCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysGravityStrengthCtlr* NiParticle(); // sub_140fb1230
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* targetObj /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fb1260
     SKD_METHOD NiPSysGravityStrengthCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fb13d0
-    static SKD_METHOD NiPSysGravityStrengthCtlr* CreateObject(); // sub_140fb1150
-    static SKD_METHOD NiPSysModifierFloatCtlr* Create(); // sub_140fb1320
+    static __declspec(noinline) NiPSysGravityStrengthCtlr* CreateObject(); // sub_140fb1150
+    static __declspec(noinline) NiPSysModifierFloatCtlr* Create(); // sub_140fb1320
 };
 
 static_assert(sizeof(NiPSysGravityStrengthCtlr) == 0x60, "NiPSysGravityStrengthCtlr layout");

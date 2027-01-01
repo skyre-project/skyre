@@ -10,20 +10,23 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141b4db20[];
+MADE_BY(NiFloatInterpController, 0x50, 140f980c0);
+namespace made {
+struct BSNiAlphaPropertyTestRefController : NiFloatInterpController {
+    BSNiAlphaPropertyTestRefController() { vtable = BSNiAlphaPropertyTestRefController_vftable; }
+};
+}  // namespace made
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141b4db20[];
 // sub_14157cbe0  name: BSNiAlphaPropertyTestRefController::Create  // src: GUESS (confidence: medium) (allocates 0x50 bytes, runs base constructor, installs vtable, returns object or null)
-// Allocates and constructs a BSNiAlphaPropertyTestRefController under a TLS scope tag; returns it or null.
+// Makes one BSNiAlphaPropertyTestRefController.
 // static
 BSNiAlphaPropertyTestRefController* BSNiAlphaPropertyTestRefController::Create() {
     SKD_FN(14157cbe0);
-    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium) RAII guard that sets the scope tag for this call
-    NiFloatInterpController* obj = (NiFloatInterpController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) allocated object before construction
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        *(void**)obj = BSNiAlphaPropertyTestRefController_vftable;  // installs the object's vtable pointer
-        return (BSNiAlphaPropertyTestRefController*)obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSNiAlphaPropertyTestRefController*)new made::BSNiAlphaPropertyTestRefController;
 }

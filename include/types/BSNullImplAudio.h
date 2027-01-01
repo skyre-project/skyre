@@ -47,7 +47,7 @@ struct BSNullImplAudio : public BSAudio {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char Init();                             // sub_140cd60c0
-    SKD_METHOD BSNullImplGameSound* GetGameSound(Opaque_140cd6180_initArg* initArg /* src: GUESS (low) */);  // sub_140cd6180
+    __declspec(noinline) BSNullImplGameSound* GetGameSound(Opaque_140cd6180_initArg* initArg /* src: GUESS (low) */);  // sub_140cd6180
     SKD_METHOD void* ReleaseGameSound(void* obj /* src: GUESS (low) */); // sub_140cd6230
     SKD_METHOD BSNullImplAudio* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140cd62b0
 };

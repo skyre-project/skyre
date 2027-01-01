@@ -10,6 +10,15 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141b4d5f0[];
+MADE_BY(NiFloatInterpController, 0x58, 140f980c0);
+namespace made {
+struct BSEffectShaderPropertyFloatController : NiFloatInterpController {
+    BSEffectShaderPropertyFloatController() { vtable = BSEffectShaderPropertyFloatController_vftable; }
+};
+}  // namespace made
 struct NiFloatInterpController;
 extern "C" long long NiFloatInterpController_CopyMembers(NiFloatInterpController*, NiFloatInterpController*, void*);  // 140f97ed0
 struct MemoryManager;
@@ -27,17 +36,10 @@ unsigned int BSEffectShaderPropertyFloatController::CopyMembers(BSEffectShaderPr
 }
 
 // sub_14157c120  name: BSEffectShaderPropertyFloatController::Create  // src: GUESS (confidence: medium) (allocates 0x58-byte object, stores vtable)
-// Allocates and constructs a BSEffectShaderPropertyFloatController (0x58 bytes) under a TLS tag scope.
+// Makes one BSEffectShaderPropertyFloatController.
 // static
 BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::Create() {
     SKD_FN(14157c120);
-    unsigned* tag = &tls_memContext;  // src: GUESS (medium)
-    AutoMemContext g(MC_GB_SYSTEM);  // src: GUESS (low)
-    BSEffectShaderPropertyFloatController* obj = (BSEffectShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->NiFloatInterpController::Construct();  // src: GUESS (low)
-        (*(void**)obj) = BSEffectShaderPropertyFloatController_vftable;  // vtable store
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSEffectShaderPropertyFloatController*)new made::BSEffectShaderPropertyFloatController;
 }

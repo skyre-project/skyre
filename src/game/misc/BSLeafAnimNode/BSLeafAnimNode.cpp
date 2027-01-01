@@ -11,6 +11,9 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSLeafAnimNode, 0x170, 1414e88f0);
 struct BSFadeNode;
 struct MemoryManager;
 struct NiCloningProcess;
@@ -24,18 +27,7 @@ extern "C" char vtbl_141b2f5d0[];
 extern "C" void BSFadeNode_dtor_e5e90(void* self);  // 1414e5e90
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c
 struct BSLeafAnimNode;
-extern "C" BSLeafAnimNode* BSLeafAnimNode_ctor_e88f0(BSLeafAnimNode* self);
 // 1414e88f0
-namespace {
-struct Node {
-    char d[0x170];
-    static void* operator new(size_t n) throw() {
-        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
-    }
-    static void operator delete(void*) {}
-    Node() { BSLeafAnimNode_ctor_e88f0((BSLeafAnimNode*)this); }
-};
-}
 
 // sub_1414e8770  name: BSLeafAnimNode::CreateClone  // src: FO4_PDB (BSLeafAnimNode::CreateClone, vttail_end sim 0.73)
 // sub_1414e8770: lazy-init MM singleton, alloc 0x170 + construct, run sub_1414e58d0/sub_1414e7f80, return object.
@@ -131,27 +123,17 @@ BSLeafAnimNode* BSLeafAnimNode::DeletingDtor(unsigned int flags /* src: GUESS (m
 }
 
 // sub_1414e8880  name: BSLeafAnimNode::Create  // src: GUESS (confidence: medium) (allocates 0x170-byte node via MemoryManager, then passes it to a constructor-style helper, returns i)
-// Lazy-init MM singleton, allocate 0x170 bytes, and pass the block to sub_1414e88f0 (returns 0 on alloc failure).
+// Makes one BSLeafAnimNode.
 // static
 BSLeafAnimNode* BSLeafAnimNode::Create() {
     SKD_FN(1414e8880);
-    try {
-        // 0x170 matches sizeof(BSLeafAnimNode)
-        BSLeafAnimNode* node = (BSLeafAnimNode*)MemoryManager::Instance().Allocate(0x170, 0, false);  // src: GUESS (medium)
-        if (node)
-            return node->Construct_1414e88f0();
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (BSLeafAnimNode*)new made::BSLeafAnimNode;
 }
 
 // sub_1414e8a90  name: BSLeafAnimNode::Create  // src: GUESS (confidence: high) (allocates 0x170 bytes, runs the BSLeafAnimNode ctor chain)
-// sub_1414e8a90 -- BSLeafAnimNode create fn (size 0x170): allocates and runs the full constructor chain.
-// Modelled as a class-scope MemoryManager operator new + user ctor (null-checked placement) so the -2 EH
-// frame / allocator spill of retail is reproduced.
+// Makes one BSLeafAnimNode.
 // static
 void* BSLeafAnimNode::Create_1414e8a90() {
     SKD_FN(1414e8a90);
-    return new Node();
+    return new made::BSLeafAnimNode;
 }

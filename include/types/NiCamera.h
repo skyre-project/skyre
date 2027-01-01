@@ -137,11 +137,11 @@ struct NiCamera : public NiAVObject {
     SKD_METHOD void SetPerspectiveFrustum(float fov /* src: GUESS (high) */, float n /* src: GUESS (medium) */, float f /* src: GUESS (medium) */, unsigned int w /* src: GUESS (medium) */, unsigned int h /* src: GUESS (medium) */, bool keepAspect /* src: GUESS (medium) */, bool setLod /* src: GUESS (medium) */, float lodRef /* src: GUESS (medium) */); // sub_140ef17a0
     SKD_METHOD void ScreenSpaceBoundBound(const float* kSBound /* name src: FO4_PDB */, float* kMinBound /* name src: FO4_PDB */, float* kMaxBound /* name src: FO4_PDB */, float fZeroTolerance /* name src: FO4_PDB */);            // sub_140ef04b0
     SKD_METHOD unsigned ComputeScreenSpaceLightLoc();                // sub_14152e220
-    static SKD_METHOD NiCamera* CreateObject();         // sub_140eef900
+    static __declspec(noinline) NiCamera* CreateObject();         // sub_140eef900
     SKD_METHOD void SetViewFrustum(void* src__p);       // sub_140eefae0
     SKD_METHOD void ViewPointToRay(float x, float y, void* origin__p, void* direction__p); // sub_140ef0300
     SKD_METHOD char LookAtWorldPoint(float* target /* src: GUESS (medium) */, float* up /* src: GUESS (medium) */); // sub_140eefcd0
-    static SKD_METHOD void* Create();                   // sub_140ef1980
+    static __declspec(noinline) void* Create();                   // sub_140ef1980
     SKD_METHOD unsigned int CopyMembers_140eef050(void* dst__p, NiCloningProcess* ctx /* src: GUESS (medium) */); // sub_140eef050
     SKD_METHOD char FitNearAndFarToBound(float* pos /* src: GUESS (medium) */); // sub_140eefc00
     SKD_METHOD bool WorldPtToScreenPt(float* pt /* src: GUESS (high) */, float* outX /* src: GUESS (high) */, float* outY /* src: GUESS (high) */, float minW /* src: GUESS (medium) */); // sub_140ef0df0

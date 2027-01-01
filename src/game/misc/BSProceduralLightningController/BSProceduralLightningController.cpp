@@ -82,7 +82,6 @@ static_assert(sizeof(Struct_140ffd9f0_entry) == 0x18, "Struct_140ffd9f0_entry la
 }
 
 extern "C" void* NiObject_CreateSharedClone(unsigned long long a, char* b);  // 140edc970
-extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
     unsigned* p;
@@ -110,6 +109,9 @@ extern "C" void* BSTArrayBase_ctor(void* self);  // 140ce0970
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "new_object.h"
+
+MADE_BY(BSProceduralLightningController, 0x190, 140ffcc50);
 namespace {
 // Struct_BSProceduralLightningController_taskGroup: the fields this code uses; src: SHAPE (class not known)
 struct Struct_BSProceduralLightningController_taskGroup {
@@ -340,27 +342,12 @@ extern "C" char DAT_14331ebb8[];
 extern "C" char DAT_14331edb8[];
 struct MemoryManager;
 namespace {
-struct TagScope_140ffcbb0 {
-    int* p;
-    int old;
-    ~TagScope_140ffcbb0() { *p = old; }
-};
-}
-namespace {
 struct RefObject {
     void** vtbl;
     volatile long refCount;
 };
 }
 // 140cde250
-namespace {
-struct TagScope_140ffdf50 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140ffdf50(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140ffdf50() { *slot = old; }
-};
-}
 struct NiCloningProcess;
 struct NiObject;
 // Opaque_140ffc740_ctx: an object the code only passes on; src: SHAPE (class not known)
@@ -987,19 +974,12 @@ bool BSProceduralLightningController::InterpolatorIsCorrectType(NiInterpolator* 
 }
 
 // sub_140ffcbb0  name: BSProceduralLightningController::CreateObject  // src: FO4_PDB (order: between 140ffca50 and 140ffcec0; position, no other candidate close, 2 direct neighbours paired; FO4 size 135, here 142)
-// sub_140ffcbb0: sets TLS tag word +0x768 to 0x3F, lazy-inits MM, allocates 0x190 bytes, post-processes, restores tag.
+// Makes one BSProceduralLightningController.
 // static
 BSProceduralLightningController* BSProceduralLightningController::CreateObject() {
     SKD_FN(140ffcbb0);
-    TagScope_140ffcbb0 g;
-    g.p = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8) + 0x768);
-    g.old = *g.p;
-    *g.p = 0x3F;
-    // 0x190 bytes is the size of BSProceduralLightningController
-    BSProceduralLightningController* result = (BSProceduralLightningController*)MemoryManager::Instance().Allocate(0x190, 0, false);
-    if (result)
-        result = result->Construct();
-    return result;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSProceduralLightningController*)new made::BSProceduralLightningController;
 }
 
 // sub_140ffd7d0  name: BSProceduralLightningController::GetInterpolatorID  // src: COMMONLIB (vtable slot 0x30: const char* GetInterpolatorID(std::uint16_t a_index = 0) override)
@@ -1053,18 +1033,12 @@ BSGeometry* BSProceduralLightningController::GetPropertyHolder() {
 }
 
 // sub_140ffdf50  name: BSProceduralLightningController::CreateObject  // src: LE_MAP (?CreateObject@BSProceduralLightningController@@SAPAVNiObject@@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 2.3 above the next one)
-// sub_140ffdf50: sets TLS tag 0x3f around a once-init and 0x190-byte allocation, then calls sub_140ffcc50 on the result.
+// Makes one BSProceduralLightningController.
 // static
 BSProceduralLightningController* BSProceduralLightningController::CreateObject_140ffdf50() {
     SKD_FN(140ffdf50);
-    // per-thread TLS block; the slot index comes from (*(unsigned*)&DAT_14369a278)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium)
-    // temporarily tag this thread's TLS word at +0x768, restored on scope exit
-    TagScope_140ffdf50 tlsTag((unsigned*)&tlsBase->memContext, 0x3F);  // src: GUESS (medium)
-    BSProceduralLightningController* obj = (BSProceduralLightningController*)MemoryManager::Instance().Allocate(0x190, 0, 0);  // src: GUESS (low)
-    if (obj)
-        obj = obj->Construct();  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSProceduralLightningController*)new made::BSProceduralLightningController;
 }
 
 // sub_140ffe0c0  name: BSProceduralLightningController::~BSProceduralLightningController  // src: GUESS (confidence: high) (Releases owned array, destroys member at +0x10, then tail-calls base teardown; the class's construct)

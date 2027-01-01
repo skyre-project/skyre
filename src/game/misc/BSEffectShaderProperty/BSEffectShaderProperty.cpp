@@ -29,6 +29,9 @@
 #include "skd_ints.h"
 #include "types/NiCloningProcess.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSEffectShaderProperty, 0xA0, 141529a00);
 
 namespace {
 // Struct_14152a2b0_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -230,14 +233,6 @@ struct TagScope_141529390 {
 };
 }
 // 140cde250
-namespace {
-struct TagScope_14152a910 {
-    int* slot;
-    int old;
-    TagScope_14152a910(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14152a910() { *slot = old; }
-};
-}
 extern "C" __int64 sub_14152aa80(__int64 self, void* p);
 namespace {
 // Struct_14152aa00_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -761,15 +756,12 @@ BSEffectShaderProperty* BSEffectShaderProperty::DeletingDtor(unsigned int delete
 }
 
 // sub_141529900  name: BSEffectShaderProperty::CreateObject  // src: FO4_PDB (order: between 141529790 and 1415299a0; position, no other candidate close, 1 direct neighbour paired; FO4 size 135, here 142)
-// sub_141529900: set TLS tag 0x3d, lazy-init MM, allocate 0xA0 bytes, run sub_141529a00 on success, restore tag.
+// Makes one BSEffectShaderProperty.
 // static
 BSEffectShaderProperty* BSEffectShaderProperty::CreateObject() {
     SKD_FN(141529900);
-    AutoMemContext ts(MC_GB_SYSTEM);
-    BSEffectShaderProperty* result = static_cast<BSEffectShaderProperty*>(MemoryManager::Instance().Allocate(0xa0, 0, false));  // src: GUESS (medium) raw allocation, typed as the new object
-    if (result)
-        result = result->Construct_141529a00();
-    return result;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSEffectShaderProperty*)new made::BSEffectShaderProperty;
 }
 
 // sub_14152a290  name: BSEffectShaderProperty::SetBaseColorAlphaRecurse  // src: FO4_PDB (BSEffectShaderProperty::SetBaseColorAlphaRecurse, exact hash of the masked bytes, unique on both sides)
@@ -886,19 +878,12 @@ void* BSEffectShaderProperty::CopyMembers_141529390(BSEffectShaderProperty* dest
 }
 
 // sub_14152a910  name: BSEffectShaderProperty::Create  // src: GUESS (confidence: medium) (allocates 0xA0 bytes, the struct size, then inits)
-// TLS-tagged scope: save word at module-TLS +0x768, set 0x3d, allocate 0xA0 bytes, call init on result, restore tag.
+// Makes one BSEffectShaderProperty.
 // static
 BSEffectShaderProperty* BSEffectShaderProperty::Create() {
     SKD_FN(14152a910);
-    unsigned long long tlsIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium)
-    char* tebTls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)(*(char**)(tebTls + tlsIndex * 8) + 0x768);  // src: GUESS (medium)
-    TagScope_14152a910 scope(tagSlot, 0x3d);  // src: GUESS (low)
-    // 0xA0 == sizeof(BSEffectShaderProperty)
-    BSEffectShaderProperty* effect = (BSEffectShaderProperty*)MemoryManager::Instance().Allocate(0xa0, 0, false);  // src: GUESS (medium)
-    if (effect)
-        effect = effect->Construct_141529a00();  // src: GUESS (low)
-    return effect;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSEffectShaderProperty*)new made::BSEffectShaderProperty;
 }
 
 // sub_14152a270  name: BSEffectShaderProperty::SetBaseColorRecurse  // src: FO4_PDB (order: between 14152a210 and 14152a290; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 24, here 24)

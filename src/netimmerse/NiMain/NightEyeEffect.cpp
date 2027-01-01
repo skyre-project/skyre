@@ -14,12 +14,20 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418f98e0[];
+MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAXPEAXPEAX");
+namespace made {
+struct NightEyeEffect : ValueModifierEffect {
+    NightEyeEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = NightEyeEffect_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_1418f98e0[];
 extern "C" void ValueModifierEffect_Finish(ValueModifierEffect* self);  // 1405e7570
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
-extern "C" char vtbl_1418f98e0[];
 // 140cde250
 // sub_1405d8b30  name: NightEyeEffect::NightEyeEffect  // src: FO4_PDB (NightEyeEffect::NightEyeEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
 // sub_1405d8b30: NightEyeEffect constructor (base ctor call, set vptr, return this)
@@ -68,19 +76,10 @@ NightEyeEffect* NightEyeEffect::DeletingDtor(unsigned int deleteFlags /* src: GU
 }
 
 // sub_1405d8b60  name: NightEyeEffect::Instantiate  // src: FO4_PDB (order: between 1405d8b30 and 1405d8c60; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 185, here 208)
-// sub_1405d8b60: TLS-tag-guarded MM allocate (0x98) + init + NightEyeEffect vtable store; returns object or null.
+// Makes one NightEyeEffect.
 // static
 ValueModifierEffect* NightEyeEffect::Instantiate_1405d8b60(Actor* initArg0 /* src: GUESS (low) */, MagicItem* initArg1 /* src: GUESS (low) */, Effect* initArg2 /* src: GUESS (low) */) {
     SKD_FN(1405d8b60);
-    AutoMemContext tg(MC_GAME_EFFECTS);  // src: GUESS (low)
-    NightEyeEffect* result;  // src: GUESS (high)
-    NightEyeEffect* obj = (NightEyeEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->ValueModifierEffect::Construct(initArg0, initArg1, (long long)initArg2);
-        *(void**)obj = vtbl_1418f98e0;
-        result = obj;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (ValueModifierEffect*)new made::NightEyeEffect(initArg0, initArg1, initArg2);
 }

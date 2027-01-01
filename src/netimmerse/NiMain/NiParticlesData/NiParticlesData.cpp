@@ -13,6 +13,9 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/Struct_NiParticlesData_color_el.h"
+#include "new_object.h"
+
+MADE_BY(NiParticlesData, 0x90, 140f145f0);
 
 namespace {
 // Struct_NiParticlesData_rotations_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -139,14 +142,6 @@ __forceinline void LoadRotations(NiParticlesData* particles, NiStream& file) {
 extern "C" int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    explicit TagScope(int* q) : p(q), old(*q) { *q = 0x3d; }
-    ~TagScope() { *p = old; }
-};
-}
 
 // sub_140f137b0  name: NiParticlesData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // Reads the particles of a model file. The file says how many there can be and what each of them has. What they are at the start is in old files only (up to
@@ -393,17 +388,12 @@ NiParticlesData* NiParticlesData::DeletingDtor(unsigned int flags /* src: GUESS 
 }
 
 // sub_140f14550  name: NiParticlesData::CreateObject  // src: FO4_PDB (order: between 140f14060 and 140f145f0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 135, here 142)
-// Scoped TLS tag (0x768) around a lazy MemoryManager 0x90-byte alloc + placement init.
+// Makes one NiParticlesData.
 // static
 NiParticlesData* NiParticlesData::CreateObject() {
     SKD_FN(140f14550);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) (TLS tag word at 0x768)
-    TagScope tagGuard(tagSlot);  // src: GUESS (medium) (RAII restore of the tag word)
-    NiParticlesData* alloc = (NiParticlesData*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium) (raw 0x90-byte block from MemoryManager)
-    if (alloc) {
-        alloc = alloc->Construct();  // src: GUESS (low)
-    }
-    return alloc;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiParticlesData*)new made::NiParticlesData;
 }
 
 // sub_140f14f80  name: NiParticlesData::CreateOldRotatingParticlesObject  // src: FO4_PDB (?CreateOldRotatingParticlesObject@NiParticlesData@@SAPEAVNiObject@@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.4, gap 3.0)
@@ -429,17 +419,10 @@ unsigned short NiParticlesData::GetActiveVertexCount() {
 }
 
 // sub_140f15010  name: NiParticlesData::Create  // src: GUESS (confidence: medium) (0x90-byte alloc matches sizeof(NiParticlesData), then placement init)
-// sub_140f15010: cloned from sub_140f14550 (same instruction shape; address references re-pointed by shapeclone.py)
-// Scoped TLS tag (0x768) around a lazy MemoryManager 0x90-byte alloc + placement init.
+// Makes one NiParticlesData.
 // static
 NiParticlesData* NiParticlesData::Create() {
     SKD_FN(140f15010);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope guard(tagSlot);
-    // Raw allocation is reinterpreted as the particle-data object it will be constructed into.
-    NiParticlesData* particles = (NiParticlesData*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
-    if (particles) {
-        particles = particles->Construct();  // src: GUESS (low)
-    }
-    return particles;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiParticlesData*)new made::NiParticlesData;
 }

@@ -12,20 +12,21 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418f8250[];
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAXPEAXPEAX");
+namespace made {
+struct LockEffect : ActiveEffect {
+    LockEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = LockEffect_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_1418f8250[];
 extern "C" unsigned char REFR_LOCK_SetLocked(char* self, char on);  // 140180d30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x5F; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_1405c9d00  name: LockEffect::LockEffect  // src: FO4_PDB (LockEffect::LockEffect, name bridge: our GUESS name, sim 1.00, call graph consistent)
 // LockEffect ctor: base ctor call, set vftable, return this.
@@ -74,16 +75,10 @@ LockEffect* LockEffect::DeletingDtor(unsigned int flags) {
 }
 
 // sub_1405c9d30  name: LockEffect::Instantiate  // src: FO4_PDB (LockEffect::Instantiate, obj order: same position between paired neighbours, sim 0.71)
-// LockEffect factory: TLS tag scope, allocate 0x90, construct, set vtable.
+// Makes one LockEffect.
 // static
 LockEffect* LockEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */ /* src: GUESS (low) */, MagicItem* apSpell /* name src: FO4_PDB */ /* src: GUESS (low) */, long long apEffect /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1405c9d30);
-    TagScope tag((unsigned*)&tls_memContext);  // sets thread tag 0x5F for the scope
-    ActiveEffect* obj = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90ULL, 0u, false);  // src: GUESS (medium) (LockEffect instance)
-    if (obj) {
-        obj->Construct(apCaster, apSpell, (void*)apEffect);  // construct the effect in place
-        *(void**)obj = LockEffect_vftable;  // set vtable
-        return (LockEffect*)obj;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (LockEffect*)new made::LockEffect(apCaster, apSpell, (void*)apEffect);
 }

@@ -157,7 +157,7 @@ struct NiSwitchNode : public NiNode {
     SKD_METHOD NiSwitchNode* Construct();               // sub_140eed630
     static SKD_METHOD bool IsEqual(NiSwitchNode* self, NiObject* object); // sub_140eed530
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5050
-    static SKD_METHOD NiSwitchNode* Create();           // sub_140eee1b0
+    static __declspec(noinline) NiSwitchNode* Create();           // sub_140eee1b0
 };
 
 static_assert(sizeof(NiSwitchNode) == 0x150, "NiSwitchNode layout");

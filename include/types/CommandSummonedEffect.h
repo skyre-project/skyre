@@ -64,7 +64,7 @@ struct CommandSummonedEffect : public ActiveEffect {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CommandSummonedEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */);           // sub_1405c4ea0
     SKD_METHOD CommandSummonedEffect* DeletingDtor(unsigned int flags);       // sub_1405c5100
-    static SKD_METHOD CommandSummonedEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */); // sub_1405c4ed0
+    static __declspec(noinline) CommandSummonedEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */); // sub_1405c4ed0
 };
 
 static_assert(sizeof(CommandSummonedEffect) == 0x90, "CommandSummonedEffect layout");

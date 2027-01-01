@@ -128,8 +128,8 @@ struct BSBlastNode : public BSRangeNode {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSBlastNode* CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */);     // sub_140fdf9f0
     SKD_METHOD BSBlastNode* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fdfc00
-    static SKD_METHOD BSBlastNode* Create();            // sub_140fdfb00
-    static SKD_METHOD BSBlastNode* Create_140fdfb80();  // sub_140fdfb80
+    static __declspec(noinline) BSBlastNode* Create();            // sub_140fdfb00
+    static __declspec(noinline) BSBlastNode* Create_140fdfb80();  // sub_140fdfb80
 };
 
 static_assert(sizeof(BSBlastNode) == 0x130, "BSBlastNode layout");

@@ -15,6 +15,15 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418f6ef0[];
+MADE_BY_WITH(StaggerEffect, 0x90, 1405e2bc0, (void*, void*, void*), "PEAXPEAXPEAX");
+namespace made {
+struct DisarmEffect : StaggerEffect {
+    DisarmEffect(void* a0, void* a1, void* a2) : StaggerEffect(a0, a1, a2) { vtable = DisarmEffect_vftable; }
+};
+}  // namespace made
 struct Obj;
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
 extern "C" void* Actor_CanBeDisarmed(char* self);  // 14068b6b0
@@ -32,14 +41,6 @@ extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 extern "C" char DAT_1418f6ef0[];
 // 140cde250
-namespace {
-struct TagScope {
-    volatile unsigned* slot;
-    unsigned old;
-    TagScope(volatile unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_1405c5a10  name: DisarmEffect::Start  // src: COMMONLIB (vtable slot 0x14: virtual void Start() override)
 // sub_1405c5a10: set flag 0x40 at +0x7c, resolve chain via +0x50, set floats at +0x78/+0x74, return callee result.
@@ -114,17 +115,10 @@ bool DisarmEffect::CheckTarget_1405c5b10(MagicTargetRefHandle* holder /* src: GU
 }
 
 // sub_1405c5b90  name: DisarmEffect::Instantiate  // src: FO4_PDB (?Instantiate@DisarmEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 8.8 above the next one)
-// sub_1405c5b90: TLS-tagged (0x5F) MM allocate of 0x90 bytes, construct DisarmEffect in place, set vtable; returns object or null.
+// Makes one DisarmEffect.
 // static
 DisarmEffect* DisarmEffect::Instantiate_1405c5b90(TESObjectREFR* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Effect* ctorArg3 /* src: GUESS (low) */) {
     SKD_FN(1405c5b90);
-    volatile unsigned* tag = &tls_memContext;  // src: GUESS (medium) TLS tag slot
-    TagScope ts(tag, 0x5F);  // src: GUESS (medium) RAII restore of tag
-    StaggerEffect* effect = (StaggerEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium) allocated DisarmEffect
-    if (effect) {
-        effect->Construct(ctorArg1, ctorArg2, (long long)ctorArg3);  // src: GUESS (low)
-        *(char**)effect = DisarmEffect_vftable;
-        return (DisarmEffect*)effect;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (DisarmEffect*)new made::DisarmEffect(ctorArg1, ctorArg2, ctorArg3);
 }

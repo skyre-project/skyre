@@ -70,6 +70,15 @@ static_assert(sizeof(Struct_140faea20_entry) == 0x18, "Struct_140faea20_entry la
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a637d0[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysEmitterLifeSpanCtlr : NiPSysModifierFloatCtlr {
+    NiPSysEmitterLifeSpanCtlr() { vtable = NiPSysEmitterLifeSpanCtlr_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_141a637d0[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
@@ -78,14 +87,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140faeae0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140faeae0(unsigned* s) : slot(s), old(*s) { *s = 0x42; }
-    ~TagScope_140faeae0() { *slot = old; }
-};
-}
 struct NiPSysModifierFloatCtlr;
 
 // sub_140fae7e0  name: NiPSysEmitterLifeSpanCtlr::CreateClone  // src: FO4_PDB (NiPSysEmitterLifeSpanCtlr::CreateClone, vttail_end sim 0.67)
@@ -169,35 +170,19 @@ NiPSysEmitterLifeSpanCtlr* NiPSysEmitterLifeSpanCtlr::DeletingDtor(unsigned int 
 }
 
 // sub_140fae910  name: NiPSysEmitterLifeSpanCtlr::CreateObject  // src: FO4_PDB (order: between 140fae7e0 and 140faea20; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// Allocates and constructs NiPSysEmitterLifeSpanCtlr (0x60 bytes) under TLS tag 0x42; returns null on failure.
+// Makes one NiPSysEmitterLifeSpanCtlr.
 // static
 NiPSysModifierFloatCtlr* NiPSysEmitterLifeSpanCtlr::CreateObject() {
     SKD_FN(140fae910);
-    AutoMemContext tagScope(MC_GB_PARTICLES);  // src: GUESS (medium) RAII restore of the thread tag
-
-
-    NiPSysEmitterLifeSpanCtlr* obj = (NiPSysEmitterLifeSpanCtlr*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) raw allocation before construction
-    if (obj) {
-        obj->Construct();
-        *(void**)obj = NiPSysEmitterLifeSpanCtlr_vftable;
-        return obj;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysModifierFloatCtlr*)new made::NiPSysEmitterLifeSpanCtlr;
 }
 
 // sub_140faeae0  name: NiPSysEmitterLifeSpanCtlr::Create  // src: GUESS (confidence: medium) (allocates 0x60-byte object via MM, runs ctor, sets vtable, returns it; a static factory)
-// sub_140faeae0: sets TLS tag 0x42, allocates a 0x60-byte NiPSysEmitterLifeSpanCtlr via MM, runs its ctor, sets vtable, restores tag.
+// Makes one NiPSysEmitterLifeSpanCtlr.
 // static
 void** NiPSysEmitterLifeSpanCtlr::Create() {
     SKD_FN(140faeae0);
-    TagScope_140faeae0 tg(&tls_memContext);
-    // allocate the 0x60-byte controller object from the memory manager (MemoryManager::GetThreadScrapHeap)
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    void** result = nullptr;  // src: GUESS (medium)
-    if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);
-        *ctlr = NiPSysEmitterLifeSpanCtlr_vftable;
-        result = ctlr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (void**)new made::NiPSysEmitterLifeSpanCtlr;
 }

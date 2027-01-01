@@ -53,6 +53,15 @@ static_assert(sizeof(Struct_140fb2220_entry) == 0x18, "Struct_140fb2220_entry la
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a65218[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysInitialRotAngleVarCtlr : NiPSysModifierFloatCtlr {
+    NiPSysInitialRotAngleVarCtlr() { vtable = NiPSysInitialRotAngleVarCtlr_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_141a65218[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" char DAT_14331f478[];
@@ -67,16 +76,7 @@ struct Struct_140fb2110_base {
 };
 static_assert(sizeof(Struct_140fb2110_base) == 0x76C, "Struct_140fb2110_base layout");
 }
-extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 extern "C" int DAT_14369a278;
-namespace {
-struct TagScope_140fb2110 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_140fb2110(unsigned* slot, unsigned v) : p(slot), old(*slot) { *slot = v; }
-    __forceinline ~TagScope_140fb2110() { *p = old; }
-};
-}
 
 // sub_140fb1fe0  name: NiPSysInitialRotAngleVarCtlr::CreateClone  // src: FO4_PDB (NiPSysInitialRotAngleVarCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fb1fe0: cloned from sub_140fb1be0 (same instruction shape; address references re-pointed by shapeclone.py)
@@ -157,21 +157,10 @@ NiPSysInitialRotAngleVarCtlr* NiPSysInitialRotAngleVarCtlr::DeletingDtor(unsigne
 }
 
 // sub_140fb2110  name: NiPSysInitialRotAngleVarCtlr::CreateObject  // src: FO4_PDB (order: between 140fb1fe0 and 140fb2220; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140fb2110: save/set TLS tag 0x42 at module-TLS+0x768, allocate 0x60-byte NiPSysInitialRotAngleVarCtlr, construct it, set vtable, restore tag.
+// Makes one NiPSysInitialRotAngleVarCtlr.
 // static
 void** NiPSysInitialRotAngleVarCtlr::CreateObject() {
     SKD_FN(140fb2110);
-    ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array from gs:[0x58])
-    Struct_140fb2110_base* base = (Struct_140fb2110_base*)tlsArr[g_tls_index];  // src: GUESS (medium) (module's TLS block)
-    TagScope_140fb2110 tag((unsigned*)&base->memContext, 0x42);  // restores old tag on scope exit
-    void** obj = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (high) (0x60-byte allocation)
-    void** res;  // src: GUESS (medium) (return value: obj or null)
-    if (obj) {
-        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)obj);
-        *obj = &NiPSysInitialRotAngleVarCtlr_vftable;
-        res = obj;
-    } else {
-        res = nullptr;
-    }
-    return res;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (void**)new made::NiPSysInitialRotAngleVarCtlr;
 }

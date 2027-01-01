@@ -51,6 +51,15 @@ static_assert(sizeof(Struct_140fb1260_entry) == 0x18, "Struct_140fb1260_entry la
 extern "C" unsigned int DAT_14369a278;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a64b20[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysGravityStrengthCtlr : NiPSysModifierFloatCtlr {
+    NiPSysGravityStrengthCtlr() { vtable = NiPSysGravityStrengthCtlr_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_141a64b20[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void fc0920_3(void* a, void* b, void* c);
@@ -67,7 +76,6 @@ extern "C" char DAT_14331f140[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 // module TLS +0x768
 // sub_140fb1020  name: NiPSysGravityStrengthCtlr::CreateClone  // src: FO4_PDB (NiPSysGravityStrengthCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fb1020: sets TLS tag 0x42 around MM-allocate+construct of a 0x60-byte object, then calls sub_140fc0920(a1, obj, a2). (src: GUESS (low))
@@ -152,16 +160,10 @@ NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::DeletingDtor(unsigned int 
 }
 
 // sub_140fb1150  name: NiPSysGravityStrengthCtlr::CreateObject  // src: FO4_PDB (order: between 140fb1020 and 140fb1260; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140fb1150: TLS-tagged (0x42) MM allocate of 0x60 bytes + ctor + vtable store; returns object or null.
+// Makes one NiPSysGravityStrengthCtlr.
 // static
 NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::CreateObject() {
     SKD_FN(140fb1150);
-    AutoMemContext tagScope(MC_GB_PARTICLES);  // src: GUESS (low) (RAII restore of TLS alloc tag)
-    void** object = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (allocated block, stored and returned)
-    if (object) {
-        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)object);  // src: GUESS (low)
-        *object = NiPSysGravityStrengthCtlr_vftable;
-        return (NiPSysGravityStrengthCtlr*)object;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysGravityStrengthCtlr*)new made::NiPSysGravityStrengthCtlr;
 }

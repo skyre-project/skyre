@@ -13,6 +13,15 @@
 #include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418f5270[];
+MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAXPEAXPEAX");
+namespace made {
+struct AbsorbEffect : ValueModifierEffect {
+    AbsorbEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = AbsorbEffect_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_1418f5270[];
 extern "C" __m128 DAT_141b5c730;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -46,17 +55,6 @@ struct HandleRelease {
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s) {
-        old = *s;
-        *s = 0x5F;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_1405b9d60  name: AbsorbEffect::AbsorbEffect  // src: FO4_PDB (AbsorbEffect::AbsorbEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
 // sub_1405b9d60: AbsorbEffect constructor -- base ctor call, set vftable, return this.
@@ -126,17 +124,10 @@ AbsorbEffect* AbsorbEffect::DeletingDtor(unsigned flags /* src: GUESS (medium) *
 }
 
 // sub_1405b9d90  name: AbsorbEffect::Instantiate  // src: FO4_PDB (AbsorbEffect::Instantiate, grow rv6 G3)
-// AbsorbEffect factory: TLS-tagged MM alloc of 0x98 bytes, in-place ctor, sets vptr; returns object or null.
+// Makes one AbsorbEffect.
 // static
 AbsorbEffect* AbsorbEffect::Instantiate_1405b9d90(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Effect* ctorArg3 /* src: GUESS (low) */) {
     SKD_FN(1405b9d90);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
-    TagScope tag(slot);
-    ValueModifierEffect* obj = (ValueModifierEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct(ctorArg1, ctorArg2, (long long)ctorArg3);
-        *(void**)obj = AbsorbEffect_vftable;
-        return (AbsorbEffect*)obj;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (AbsorbEffect*)new made::AbsorbEffect(ctorArg1, ctorArg2, ctorArg3);
 }

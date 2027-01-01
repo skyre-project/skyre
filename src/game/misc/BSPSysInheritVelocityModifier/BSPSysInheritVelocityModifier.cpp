@@ -16,6 +16,9 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(BSPSysInheritVelocityModifier, 0x60, 140fbfec0);
 
 namespace {
 // Struct_NiPSysData_particleInfo_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -90,26 +93,6 @@ struct NiCloningProcess;
 struct NiPSysModifier;
 extern "C" void NiPSysModifier_CopyMembers(NiPSysModifier* src, NiPSysModifier* dst, NiCloningProcess*);
 struct MemoryManager;
-namespace {
-struct Obj {
-    char d[0x60];
-    Obj() { ((BSPSysInheritVelocityModifier * (*)(void* p)) BSPSysInheritVelocityModifier_ctor)(this); }
-    static void operator delete(void*) {}
-    static void* operator new(size_t n) {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
-};
-}
-namespace {
-struct Obj_140fc0220 {
-    char d[0x60];
-    Obj_140fc0220() { ((BSPSysInheritVelocityModifier * (*)(void* p)) BSPSysInheritVelocityModifier_ctor)(this); }
-    static void operator delete(void*) {}
-    static void* operator new(size_t n) {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
-};
-}
 
 // sub_140fbfa40  name: BSPSysInheritVelocityModifier::CreateClone  // src: FO4_PDB (BSPSysInheritVelocityModifier::CreateClone, vttail_end sim 0.77)
 // locals: src: GUESS (confidence: high) (named from their use)
@@ -351,20 +334,19 @@ unsigned int BSPSysInheritVelocityModifier::CopyMembers_140fbfb20(void* apDest__
 }
 
 // sub_140fbfe20  name: BSPSysInheritVelocityModifier::CreateObject  // src: FO4_PDB (BSPSysInheritVelocityModifier::CreateObject, grow rv6 G3)
-// sub_140fbfe20: cloned from sub_140fc0220 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_140fbfe20: under alloc-tag scope 0x42, allocate 0x60 bytes from the MM pool and run the constructor routine on it.
+// Makes one BSPSysInheritVelocityModifier.
 // static
 void* BSPSysInheritVelocityModifier::CreateObject() {
     SKD_FN(140fbfe20);
-    AutoMemContext g(MC_GB_PARTICLES);
-    return new Obj;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return new made::BSPSysInheritVelocityModifier;
 }
 
 // sub_140fc0220  name: BSPSysInheritVelocityModifier::Create  // src: GUESS (confidence: medium) (allocates 0x60-byte object under tag 0x42, runs its constructor, returns it; factory pattern)
-// sub_140fc0220: under alloc-tag scope 0x42, allocate 0x60 bytes from the MM pool and run the constructor routine on it.
+// Makes one BSPSysInheritVelocityModifier.
 // static
 void* BSPSysInheritVelocityModifier::Create() {
     SKD_FN(140fc0220);
-    AutoMemContext g(MC_GB_PARTICLES);
-    return new Obj_140fc0220;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return new made::BSPSysInheritVelocityModifier;
 }

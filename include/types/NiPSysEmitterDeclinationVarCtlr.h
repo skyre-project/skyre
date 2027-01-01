@@ -131,7 +131,7 @@ struct NiPSysEmitterDeclinationVarCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysEmitterDeclinationVarCtlr* Construct_140fae1f0(); // sub_140fae1f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* listOwner__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fae220
     SKD_METHOD NiPSysEmitterDeclinationVarCtlr* DeletingDtor(unsigned int f);       // sub_140fae390
-    static SKD_METHOD void** CreateObject();            // sub_140fae110
+    static __declspec(noinline) void** CreateObject();            // sub_140fae110
 };
 
 static_assert(sizeof(NiPSysEmitterDeclinationVarCtlr) == 0x60, "NiPSysEmitterDeclinationVarCtlr layout");

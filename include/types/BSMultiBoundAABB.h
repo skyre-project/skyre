@@ -132,8 +132,8 @@ struct BSMultiBoundAABB : public BSMultiBoundShape {
     SKD_METHOD BSMultiBoundAABB* Construct_140fe8120(unsigned* arCenter /* name src: FO4_PDB */, unsigned* arHalfExtents /* name src: FO4_PDB */); // sub_140fe8120
     SKD_METHOD unsigned int CopyTo(BSMultiBoundOBB* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fce820
     SKD_METHOD void GetVertices(float* corners /* src: GUESS (low) */); // sub_140fcead0
-    static SKD_METHOD BSMultiBoundAABB* CreateObject(); // sub_140fce9b0
-    static SKD_METHOD void* Create();                   // sub_140fcf4c0
+    static __declspec(noinline) BSMultiBoundAABB* CreateObject(); // sub_140fce9b0
+    static __declspec(noinline) void* Create();                   // sub_140fcf4c0
     SKD_METHOD unsigned int CompletelyWithinFrustum_140fcf0a0(void* aPlanes__p); // sub_140fcf0a0
 };
 

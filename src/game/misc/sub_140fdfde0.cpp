@@ -1,24 +1,17 @@
 // name: BSDebrisNode_Create  // src: GUESS (confidence: medium) (allocates 0x130 bytes from the MemoryManager, runs BSRangeNode ctor, then sets the vtable)
-// BSDebrisNode factory: lazy-init MM singleton, allocate 0x130 bytes, init, set vtable.
-#include "types/BSRangeNode.h"
-#include "types/BSDebrisNode.h"
-#include "types/MemoryManager.h"
-#include <stdint.h>
+#include "new_object.h"
 #include "global_names.h"  // global names
-struct MemoryManager;
-extern "C" char DAT_141a6c3b0[];
 
-extern "C" BSDebrisNode* sub_140fdfde0() {
-    try {
-        // Lazy-init the MemoryManager singleton; state 2 means already initialised.
-        BSRangeNode* node = (BSRangeNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
-        if (!node)
-            return nullptr;
-        node->Construct();  // src: GUESS (low)
-        // First qword of the object is its vtable pointer.
-        *(char**)node = BSDebrisNode_vftable;
-        return (BSDebrisNode*)node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" char DAT_141a6c3b0[];
+MADE_BY(BSRangeNode, 0x130, 140fdd7e0);
+namespace made {
+struct BSDebrisNode : BSRangeNode {
+    BSDebrisNode() { vtable = BSDebrisNode_vftable; }
+};
+}  // namespace made
+
+struct BSDebrisNode;
+// Makes one BSDebrisNode.
+extern "C" BSDebrisNode* sub_140fdfde0() throw(...) {
+    return (BSDebrisNode*)new made::BSDebrisNode;
 }

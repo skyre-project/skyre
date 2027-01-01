@@ -127,7 +127,7 @@ struct BSPSysArrayEmitter : public NiPSysVolumeEmitter {
     SKD_METHOD __int64 Add(volatile long* apObject /* name src: FO4_PDB */);              // sub_140fe1270
     SKD_METHOD void* SetupArray();                      // sub_140fe11c0
     SKD_METHOD __int64 Construct_140fe1390();           // sub_140fe1390
-    static SKD_METHOD void* Create();                   // sub_140fe0d60
+    static __declspec(noinline) void* Create();                   // sub_140fe0d60
     SKD_METHOD void CollectHeldSceneChildren(NiObjectNET* child /* src: GUESS (medium) */); // sub_140fe1440
 };
 

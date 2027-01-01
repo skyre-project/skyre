@@ -20,6 +20,9 @@
 #include "types/CollisionBvhNode.h"
 #include "types/NiCollisionTarget.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiCollisionData, 0x78, 140f242c0);
 
 namespace {
 // Struct_140f23a20_src: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -105,16 +108,6 @@ struct ClonedObj {
     }
 };
 
-}
-namespace {
-struct Obj {
-    char d[0x78];
-    Obj() { NiCollisionData_ctor_242c0(this); }
-    static void operator delete(void*) {}
-    static void* operator new(size_t n) {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
-};
 }
 namespace {
 // Struct_140f239b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -483,12 +476,12 @@ void* NiCollisionData::CreateClone_140f23290(__int64 cloneContext /* src: GUESS 
 }
 
 // sub_140f236a0  name: NiCollisionData::CreateObject  // src: FO4_PDB (order: between 140f235e0 and 140f23740; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 134, here 141)
-// sub_140f236a0: under alloc-tag scope 0x3d, allocate 0x78 bytes from the MM pool and run the constructor routine on it.
+// Makes one NiCollisionData.
 // static
 void* NiCollisionData::CreateObject() {
     SKD_FN(140f236a0);
-    AutoMemContext g(MC_GB_SYSTEM);
-    return new Obj;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return new made::NiCollisionData;
 }
 
 // sub_140f23920  name: NiCollisionData::DestroyWorldVertices  // src: FO4_PDB (NiCollisionData::DestroyWorldVertices, grow rv6 G1)

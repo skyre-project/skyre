@@ -129,8 +129,8 @@ struct NiColorExtraDataController : public NiExtraDataController {
     SKD_METHOD NiColorExtraDataController* Construct_140f7c0e0(char** ctorArg /* src: GUESS (low) */); // sub_140f7c0e0
     SKD_METHOD NiColorExtraDataController* Construct_140f7c380(); // sub_140f7c380
     SKD_METHOD NiColorExtraDataController* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_140f7c480
-    static SKD_METHOD NiExtraDataController* CreateObject(); // sub_140f7c030
-    static SKD_METHOD NiColorExtraDataController* Create_140f7c3d0(); // sub_140f7c3d0
+    static __declspec(noinline) NiExtraDataController* CreateObject(); // sub_140f7c030
+    static __declspec(noinline) NiColorExtraDataController* Create_140f7c3d0(); // sub_140f7c3d0
 };
 
 static_assert(sizeof(NiColorExtraDataController) == 0x60, "NiColorExtraDataController layout");

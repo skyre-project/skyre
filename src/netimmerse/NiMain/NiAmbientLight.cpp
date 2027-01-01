@@ -10,6 +10,15 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a4ca30[];
+MADE_BY(NiLight, 0x140, 140eed140);
+namespace made {
+struct NiAmbientLight : NiLight {
+    NiAmbientLight() { vtable = NiAmbientLight_vftable; }
+};
+}  // namespace made
 struct NiLight;
 extern "C" char DAT_141a4ca30[];
 extern "C" void NiLight_dtor_ed1f0(NiLight* a);  // 140eed1f0
@@ -38,13 +47,6 @@ struct NiAmbientLight_140f0f510 {
 
 }
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagGuard {
-    unsigned* p;
-    unsigned old;
-    ~TagGuard() { *p = old; }
-};
-}
 // sub_140f0f700  name: NiAmbientLight::NiAmbientLight  // src: FO4_PDB (NiAmbientLight::NiAmbientLight, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
 // sub_140f0f700: NiAmbientLight-style ctor; base ctor call, then vptr store, returns this.
 NiLight* NiAmbientLight::Construct_140f0f700() {
@@ -78,34 +80,19 @@ void* NiAmbientLight::CreateClone_140f0f510(NiCloningProcess* ctx) {
 }
 
 // sub_140f0f640  name: NiAmbientLight::CreateObject  // src: FO4_PDB (order: between 140f0f510 and 140f0f700; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 169, here 171)
-// Allocates a NiAmbientLight under the TLS tag 0x3D scope; returns the object or nullptr.
+// Makes one NiAmbientLight.
 // static
 NiLight* NiAmbientLight::CreateObject() {
     SKD_FN(140f0f640);
-    TagGuard g;
-    g.p = &tls_memContext;
-    g.old = *g.p;
-    *g.p = 0x3D;
-    NiAmbientLight* light = (NiAmbientLight*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (medium)
-    if (light) {
-        light->Construct();  // src: GUESS (low)
-        *(void**)light = NiAmbientLight_vftable;
-        return light;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiLight*)new made::NiAmbientLight;
 }
 
 // sub_140f0f730  name: NiAmbientLight::Create  // src: GUESS (confidence: medium) (allocates 0x140-byte NiAmbientLight and sets its vtable)
-// Allocates and constructs a NiAmbientLight (0x140 bytes) under a TLS tag scope; returns it or nullptr.
+// Makes one NiAmbientLight.
 // static
 NiLight* NiAmbientLight::Create() {
     SKD_FN(140f0f730);
-    AutoMemContext ts(MC_GB_SYSTEM);
-    NiAmbientLight* light = (NiAmbientLight*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (medium)
-    if (light) {
-        light->Construct();  // src: GUESS (low)
-        (*(void**)light) = NiAmbientLight_vftable;  // NiAmbientLight vtable
-        return light;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiLight*)new made::NiAmbientLight;
 }

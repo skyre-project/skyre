@@ -11,19 +11,20 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141b4d330[];
+MADE_BY(NiPoint3InterpController, 0x58, 140f97e10);
+namespace made {
+struct BSLightingShaderPropertyColorController : NiPoint3InterpController {
+    BSLightingShaderPropertyColorController() { vtable = BSLightingShaderPropertyColorController_vftable; }
+};
+}  // namespace made
 struct NiPoint3InterpController;
 extern "C" long long NiPoint3InterpController_CopyMembers(NiPoint3InterpController*, NiPoint3InterpController*, void*);  // 140f97bc0
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141b4d330[];
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned* q, unsigned o) : p(q), old(o) {}
-    __forceinline ~TagScope() { *p = old; }
-};
-}
 
 // sub_14157b690  name: BSLightingShaderPropertyColorController::CopyMembers  // src: FO4_PDB (BSLightingShaderPropertyColorController::CopyMembers, obj order: same position between paired neighbours, sim 1.00)
 unsigned int BSLightingShaderPropertyColorController::CopyMembers(BSLightingShaderPropertyColorController* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */) {
@@ -35,22 +36,10 @@ unsigned int BSLightingShaderPropertyColorController::CopyMembers(BSLightingShad
 }
 
 // sub_14157ba60  name: BSLightingShaderPropertyColorController::Create  // src: GUESS (confidence: medium) (allocates 0x58 bytes via MemoryManager, runs ctor, installs vtable, returns object; called from Regi)
-// sub_14157ba60: TLS-tagged allocate (MM 0x58) + ctor + vtable install for BSLightingShaderPropertyColorController
+// Makes one BSLightingShaderPropertyColorController.
 // static
 void* BSLightingShaderPropertyColorController::Create() {
     SKD_FN(14157ba60);
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) per-thread allocation tag word
-    int savedTag = *tagSlot;  // src: GUESS (medium) value restored on scope exit
-    TagScope g(tagSlot, savedTag);  // src: GUESS (medium) RAII restore of the tag word
-    *tagSlot = MC_GB_SYSTEM;
-    BSLightingShaderPropertyColorController* allocation = (BSLightingShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) raw 0x58-byte block
-    BSLightingShaderPropertyColorController* result;  // src: GUESS (medium) return value
-    if (allocation) {
-        allocation->NiPoint3InterpController::Construct();
-        (*(void**)allocation) = BSLightingShaderPropertyColorController_vftable;
-        result = allocation;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return new made::BSLightingShaderPropertyColorController;
 }

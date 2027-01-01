@@ -14,6 +14,15 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418f72b8[];
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAXPEAXPEAX");
+namespace made {
+struct DispelEffect : ActiveEffect {
+    DispelEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = DispelEffect_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_1418f72b8[];
 extern "C" char DAT_1418f7388[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);  // 1402676c0
@@ -38,14 +47,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    int* p;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope(int* q /* src: GUESS (medium) */) : p(q), old(*q) { *p = 0x5F; }
-    ~TagScope() { *p = old; }
-};
-}
 
 // sub_1405c64f0  name: DispelEffect::DispelEffect  // src: FO4_PDB (DispelEffect::DispelEffect, name bridge: our GUESS name, sim 1.00, call graph consistent)
 // DispelEffect-style ctor: base ctor call, set vptr, return this
@@ -89,17 +90,10 @@ DispelEffect* DispelEffect::DeletingDtor(unsigned int flags /* src: GUESS (high)
 }
 
 // sub_1405c6520  name: DispelEffect::Instantiate  // src: FO4_PDB (DispelEffect::Instantiate, grow rv6 G3)
-// sub_1405c6520: TLS-tagged allocate-and-construct of a 0x90-byte DispelEffect object (null on alloc failure).
+// Makes one DispelEffect.
 // static
 DispelEffect* DispelEffect::Instantiate(TESObjectREFR* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, long long initC /* src: GUESS (low) */) {
     SKD_FN(1405c6520);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope scope(tagSlot);  // src: GUESS (medium)
-    ActiveEffect* obj = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct(initA, initB, (void*)initC);  // src: GUESS (low)
-        *(void**)obj = DispelEffect_vftable;
-        return (DispelEffect*)obj;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (DispelEffect*)new made::DispelEffect(initA, initB, (void*)initC);
 }

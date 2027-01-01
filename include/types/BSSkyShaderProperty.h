@@ -147,8 +147,8 @@ struct BSSkyShaderProperty : public BSShaderProperty {
     SKD_METHOD void** Destruct();                       // sub_141553470
     SKD_METHOD BSSkyShaderProperty* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_141553840
     SKD_METHOD long long CopyMembers_141553050(Struct_1414e72d0* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_141553050
-    static SKD_METHOD BSSkyShaderProperty* CreateObject(); // sub_141553260
-    static SKD_METHOD BSSkyShaderProperty* Create();    // sub_1415537b0
+    static __declspec(noinline) BSSkyShaderProperty* CreateObject(); // sub_141553260
+    static __declspec(noinline) BSSkyShaderProperty* Create();    // sub_1415537b0
     SKD_METHOD void SetTexture(unsigned slotIndex /* src: GUESS (medium) */, NiSourceTexture* texture /* src: GUESS (medium) */); // sub_14041a070
 };
 

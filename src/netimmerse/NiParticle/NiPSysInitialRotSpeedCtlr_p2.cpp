@@ -7,32 +7,25 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a65498[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysInitialRotSpeedCtlr : NiPSysModifierFloatCtlr {
+    NiPSysInitialRotSpeedCtlr() { vtable = NiPSysInitialRotSpeedCtlr_vftable; }
+};
+}  // namespace made
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a65498[];
-extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self /* src: GUESS (medium) */);  // 140fc0d30
-namespace {
-struct TlsSave {
-    unsigned* p;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TlsSave(unsigned* q /* src: GUESS (medium) */) : p(q), old(*q) { *q = 0x42; }
-    ~TlsSave() { *p = old; }
-};
-}
 
 // sub_140fb26e0  name: NiPSysInitialRotSpeedCtlr::Create  // src: GUESS (confidence: medium) (allocates 0x60-byte NiPSysInitialRotSpeedCtlr)
-// Allocates a 0x60-byte NiPSysInitialRotSpeedCtlr under a TLS scope guard (word +0x768 = 0x42); returns it or null.
+// Makes one NiPSysInitialRotSpeedCtlr.
 // static
 NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr::Create() {
     SKD_FN(140fb26e0);
-    unsigned* tlsFlag = &tls_memContext;  // src: GUESS (medium)
-    TlsSave scope(tlsFlag);  // src: GUESS (medium)
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
-    if (ctlr) {
-        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
-        *ctlr = NiPSysInitialRotSpeedCtlr_vftable;
-        return (NiPSysInitialRotSpeedCtlr*)ctlr;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysInitialRotSpeedCtlr*)new made::NiPSysInitialRotSpeedCtlr;
 }

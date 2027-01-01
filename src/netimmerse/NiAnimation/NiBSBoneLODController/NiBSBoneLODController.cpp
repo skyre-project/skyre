@@ -14,6 +14,9 @@
 #include "types/NiObject.h"
 #include "types/NiObjectNET.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(NiBSBoneLODController, 0x68, 140fecc60);
 
 namespace {
 // Struct_140fecc60_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -623,31 +626,17 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
 }
 
 // sub_140fecc00  name: NiBSBoneLODController::CreateObject  // src: LE_MAP (?CreateObject@NiBSBoneLODController@@SAPAVNiObject@@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 2.3 above the next one)
-// Lazy-init MemoryManager singleton, allocate 0x68 bytes, and construct via sub_140fecc60 (null if alloc fails).
+// Makes one NiBSBoneLODController.
 // static
 NiBSBoneLODController* NiBSBoneLODController::CreateObject() {
     SKD_FN(140fecc00);
-    try {
-        NiBSBoneLODController* mem = (NiBSBoneLODController*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium) raw block, not yet constructed
-        if (mem)
-            return mem->Construct();
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (NiBSBoneLODController*)new made::NiBSBoneLODController;
 }
 
 // sub_140feba70  name: NiBSBoneLODController::Create  // src: GUESS (confidence: medium) (allocates 0x68 bytes via MemoryManager, passes block to a construct-like callee, returns it)
-// sub_140feba70: lazy-init MM singleton once, alloc 0x68 bytes, pass to sub_140fecc60 (else return 0)
+// Makes one NiBSBoneLODController.
 // static
 NiBSBoneLODController* NiBSBoneLODController::Create() {
     SKD_FN(140feba70);
-    try {
-        NiBSBoneLODController* block = (NiBSBoneLODController*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium) 0x68-byte block from MM
-        if (block)
-            return block->Construct();  // constructs NiBSBoneLODController in the block
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (NiBSBoneLODController*)new made::NiBSBoneLODController;
 }

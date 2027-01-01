@@ -17,6 +17,15 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a731c8[];
+MADE_BY(NiPSysModifier, 0x50, 140fa12b0);
+namespace made {
+struct BSPSysSubTexModifier : NiPSysModifier {
+    BSPSysSubTexModifier() { vtable = BSPSysSubTexModifier_vftable; }
+};
+}  // namespace made
 
 namespace {
 // Struct_141003440_particleBase: the fields this code uses; src: SHAPE (6 accesses, class not known)
@@ -82,14 +91,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_1410032d0 {
-    unsigned* slot;  // src: GUESS (low)
-    unsigned old;  // src: GUESS (low)
-    TagScope_1410032d0(unsigned* s /* src: GUESS (low) */) : slot(s), old(*s) { *s = 0x3d; }
-    ~TagScope_1410032d0() { *slot = old; }
-};
-}
 // 140cde250
 // sub_141002dd0  name: BSPSysSubTexModifier::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a731c8 (RTTI BSPSysSubTexModifier) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // BSPSysSubTexModifier::CreateClone
@@ -321,35 +322,19 @@ unsigned int BSPSysSubTexModifier::CopyMembers_141002ed0(BSPSysSubTexModifier* p
 }
 
 // sub_1410032d0  name: BSPSysSubTexModifier::CreateObject  // src: FO4_PDB (BSPSysSubTexModifier::CreateObject, grow rv6 G3)
+// Makes one BSPSysSubTexModifier.
 // static
 BSPSysSubTexModifier* BSPSysSubTexModifier::CreateObject() {
     SKD_FN(1410032d0);
-    unsigned* slot = &tls_memContext;  // src: GUESS (low)
-    TagScope_1410032d0 tagGuard(slot);  // temporarily tags the thread-local slot while allocating (src: GUESS (low))
-    BSPSysSubTexModifier* obj = (BSPSysSubTexModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (high)
-    if (obj) {
-        obj->Construct_140fa12b0();  // src: GUESS (low)
-        (*(void**)obj) = BSPSysSubTexModifier_vftable;  // install vtable after base init
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSPSysSubTexModifier*)new made::BSPSysSubTexModifier;
 }
 
 // sub_141003660  name: BSPSysSubTexModifier::Create  // src: GUESS (confidence: medium) (allocates 0x50-byte object, sets vtable)
-// sub_141003660: TLS-tagged allocate of 0x50-byte BSPSysSubTexModifier (null on failure).
+// Makes one BSPSysSubTexModifier.
 // static
 BSPSysSubTexModifier* BSPSysSubTexModifier::Create() {
     SKD_FN(141003660);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
-    unsigned* slot = &base->memContext;  // src: GUESS (medium)
-    AutoMemContext g(MC_GB_SYSTEM);  // src: GUESS (low) // sets TLS tag, restored on scope exit
-    BSPSysSubTexModifier* obj = (BSPSysSubTexModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (high)
-    BSPSysSubTexModifier* result = obj;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140fa12b0();
-        (*(void**)obj) = BSPSysSubTexModifier_vftable;  // install vtable
-    } else {
-        result = 0;
-    }
-    return result;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSPSysSubTexModifier*)new made::BSPSysSubTexModifier;
 }

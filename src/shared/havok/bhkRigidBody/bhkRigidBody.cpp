@@ -294,6 +294,9 @@ extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "new_object.h"
+
+MADE_BY(bhkRigidBody, 0x40, 14105c530);
 extern "C" void TaskQueueInterface_QueueWaterSplashEffects(void* self, float f, float* v);  // 140668cc0
 extern "C" float bhkRigidBody_GetInverseMass(hkpMotion* self);  // 140b4f4b0
 extern "C" float DAT_143204008;
@@ -1605,15 +1608,12 @@ unsigned int bhkRigidBody::CalculateTotalCenterOfMass(long long self /* src: GUE
 }
 
 // sub_141056de0  name: bhkRigidBody::CreateObject  // src: LE_MAP (?CreateObject@bhkRigidBody@@SAPAVNiObject@@XZ, best candidate within its source file (tools: small pool), confidence: low: score 6.4, 2.3 above the next one)
-// sub_141056de0: TLS-tagged MM allocate(0x40) + init; returns the allocation (or null).
+// Makes one bhkRigidBody.
 // static
 bhkRigidBody* bhkRigidBody::CreateObject() {
     SKD_FN(141056de0);
-    AutoMemContext tag(MC_HAVOK_RIGIDBODY);  // src: GUESS (medium)
-    bhkRigidBody* allocation = (bhkRigidBody*)MemoryManager::Instance().Allocate(0x40ULL, 0u, false);  // src: GUESS (medium)
-    if (allocation)
-        allocation = allocation->Construct_14105c530();  // src: GUESS (low)
-    return allocation;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_RIGIDBODY);
+    return (bhkRigidBody*)new made::bhkRigidBody;
 }
 
 // sub_14105a3e0  name: bhkRigidBody::RemoveActionConstraints  // src: LE_MAP (?RemoveActionConstraints@bhkRigidBody@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: low: score 6.6, 2.7 above the next one)

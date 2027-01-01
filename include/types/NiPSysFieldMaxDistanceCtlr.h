@@ -131,8 +131,8 @@ struct NiPSysFieldMaxDistanceCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysFieldMaxDistanceCtlr* Construct_140fb01f0(); // sub_140fb01f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fb0220
     SKD_METHOD NiPSysFieldMaxDistanceCtlr* DeletingDtor(unsigned int flag);       // sub_140fb03a0
-    static SKD_METHOD NiPSysFieldMaxDistanceCtlr* CreateObject(); // sub_140fb0110
-    static SKD_METHOD NiPSysFieldMaxDistanceCtlr* Create(); // sub_140fb02f0
+    static __declspec(noinline) NiPSysFieldMaxDistanceCtlr* CreateObject(); // sub_140fb0110
+    static __declspec(noinline) NiPSysFieldMaxDistanceCtlr* Create(); // sub_140fb02f0
 };
 
 static_assert(sizeof(NiPSysFieldMaxDistanceCtlr) == 0x60, "NiPSysFieldMaxDistanceCtlr layout");

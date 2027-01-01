@@ -19,6 +19,9 @@
 #include "types/hkpTriangleShape.h"
 #include "types/bhkRefObject.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(bhkTriangleShape, 0x28, 1410b2530);
 
 namespace {
 // Struct_1410b1df0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -356,28 +359,21 @@ void bhkTriangleShape::CopyCinfo(void* record__p) {
 }
 
 // sub_1410b1c80  name: bhkTriangleShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, then calls the bhkTriangleShape constructor on success)
-// sub_1410b1c80: TLS-tagged once-init allocate(0x28) then sub_1410b2530 on success.
+// Makes one bhkTriangleShape.
 // static
 bhkTriangleShape* bhkTriangleShape::Create_1410b1c80() {
     SKD_FN(1410b1c80);
-    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium)
-    bhkTriangleShape* block = (bhkTriangleShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    if (block)
-        block = (bhkTriangleShape*)((void* (*)(void* p /* src: GUESS (medium) */))bhkTriangleShape_ctor)(block);  // src: GUESS (low)
-    return block;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkTriangleShape*)new made::bhkTriangleShape;
 }
 
 // sub_1410b24a0  name: bhkTriangleShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, then constructs via the bhkTriangleShape constructor sub_141)
-// sub_1410b24a0 -- allocating create for a 0x28-byte havok wrapper (bhk*): under alloc tag 0x35, MemoryManager
-// allocate(0x28) and, when non-null, construct it in place via sub_1410b2530. Returns the object (or null).
+// Makes one bhkTriangleShape.
 // static
 bhkTriangleShape* bhkTriangleShape::Create_1410b24a0() {
     SKD_FN(1410b24a0);
-    AutoMemContext tag(MC_HAVOK_SHAPE);
-    bhkTriangleShape* wrapper = (bhkTriangleShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (wrapper)
-        wrapper = (bhkTriangleShape*)((void* (*)(void* self))bhkTriangleShape_ctor)(wrapper);  // src: GUESS (low)
-    return wrapper;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkTriangleShape*)new made::bhkTriangleShape;
 }
 
 // sub_1410b2530  name: bhkTriangleShape::bhkTriangleShape  // src: GUESS (confidence: medium) (ctor sets vtables in sequence, returns this)

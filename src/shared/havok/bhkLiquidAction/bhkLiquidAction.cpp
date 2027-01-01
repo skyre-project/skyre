@@ -20,6 +20,9 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+MADE_BY(bhkLiquidAction, 0x58, 1410bf080);
 
 namespace {
 // Struct_1410bdfe0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -416,22 +419,6 @@ struct TagScope_1410bddf0 {
     ~TagScope_1410bddf0() { *slot = old; }
 };
 }
-namespace {
-struct TagScope_1410be870 {
-    int* slot;
-    int old;
-    TagScope_1410be870(int* s) : slot(s), old(*s) { *s = 0x31; }
-    ~TagScope_1410be870() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_1410bee10 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410bee10(unsigned* s) : slot(s), old(*s) { *s = 0x31; }
-    ~TagScope_1410bee10() { *slot = old; }
-};
-}
 
 // sub_1410bdad0  name: bhkLiquidAction::~bhkLiquidAction  // src: GUESS (confidence: medium) (non-deleting destructor body; resets vtable, unlinks and frees scatter-table list nodes, then calls )
 // sub_1410bdad0: bhkLiquidAction::~bhkLiquidAction
@@ -801,26 +788,19 @@ l20:
 }
 
 // sub_1410be870  name: bhkLiquidAction::Create  // src: GUESS (confidence: medium) (allocates 0x58 bytes via MemoryManager, then runs the bhkLiquidAction constructor on the block)
-// sub_1410be870: sets TLS tag 0x31, allocates 0x58 bytes via the MM singleton (lazy-init guarded), runs sub_1410bf080 on the result, restores the tag.
+// Makes one bhkLiquidAction.
 // static
 bhkLiquidAction* bhkLiquidAction::Create_1410be870() {
     SKD_FN(1410be870);
-    TagScope_1410be870 tag((int*)((char*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)] + 0x768));  // src: GUESS (medium) RAII guard for the TLS tag
-    bhkLiquidAction* block = (bhkLiquidAction*)MemoryManager::Instance().Allocate(0x58ULL, 0, false);  // src: GUESS (medium) 0x58-byte allocation
-    if (block)
-        block = block->Construct();  // src: GUESS (low)
-    return block;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_ACTION);
+    return (bhkLiquidAction*)new made::bhkLiquidAction;
 }
 
 // sub_1410bee10  name: bhkLiquidAction::Create  // src: GUESS (confidence: medium) (allocates 0x58 bytes via MM singleton then calls the bhkLiquidAction constructor, returning the new )
-// sub_1410bee10: TLS-tagged allocate of 0x58 bytes via MM singleton, then ctor sub_1410bf080 if non-null.
+// Makes one bhkLiquidAction.
 // static
 bhkLiquidAction* bhkLiquidAction::Create_1410bee10() {
     SKD_FN(1410bee10);
-    // Per-thread block; the 0x768 slot is tagged for the duration of the allocation.
-    TagScope_1410bee10 tagScope((unsigned*)&tls_memContext);  // src: GUESS (medium)
-    bhkLiquidAction* allocation = (bhkLiquidAction*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
-    if (allocation)
-        allocation = allocation->Construct();  // src: GUESS (low)
-    return allocation;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_ACTION);
+    return (bhkLiquidAction*)new made::bhkLiquidAction;
 }

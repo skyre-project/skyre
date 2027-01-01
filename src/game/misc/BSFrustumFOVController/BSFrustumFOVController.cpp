@@ -12,6 +12,15 @@
 #include "types/NiFloatInterpolator.h"
 #include <math.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a5d070[];
+MADE_BY(NiFloatInterpController, 0x50, 140f980c0);
+namespace made {
+struct BSFrustumFOVController : NiFloatInterpController {
+    BSFrustumFOVController() { vtable = BSFrustumFOVController_vftable; }
+};
+}  // namespace made
 
 namespace {
 // Struct_140f8d6f0_targetBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -84,14 +93,6 @@ extern "C" float atanf_a9936(float x);  // 1415a9936
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140f8d610 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_140f8d610(unsigned int* s) : slot(s), old(*s) { *s = 0x3F; }
-    __forceinline ~TagScope_140f8d610() { *slot = old; }
-};
-}
 
 // sub_140f8d4e0  name: BSFrustumFOVController::CreateClone  // src: FO4_PDB (BSFrustumFOVController::CreateClone, vttail_end sim 0.67)
 // sub_140f8d4e0: cloned from sub_140f8a130 (same instruction shape; address references re-pointed by shapeclone.py)
@@ -221,20 +222,10 @@ BSFrustumFOVController* BSFrustumFOVController::DeletingDtor(unsigned int flags 
 }
 
 // sub_140f8d610  name: BSFrustumFOVController::CreateObject  // src: FO4_PDB (order: between 140f8d4e0 and 140f8d6c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// sub_140f8d610: TLS-tag-guarded allocate + construct BSFrustumFOVController (0x50 bytes); returns ptr or null.
+// Makes one BSFrustumFOVController.
 // static
 BSFrustumFOVController* BSFrustumFOVController::CreateObject() {
     SKD_FN(140f8d610);
-    unsigned int* tag = &tls_memContext;  // src: GUESS (low) TLS tag slot
-    TagScope_140f8d610 guard(tag);
-    BSFrustumFOVController* obj;  // src: GUESS (medium) returned instance
-    BSFrustumFOVController* mem = (BSFrustumFOVController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium) raw allocation
-    obj = mem;
-    if (mem) {
-        mem->Construct();
-        (*(void**)mem) = BSFrustumFOVController_vftable;  // install BSFrustumFOVController vtable
-    } else {
-        obj = nullptr;
-    }
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSFrustumFOVController*)new made::BSFrustumFOVController;
 }

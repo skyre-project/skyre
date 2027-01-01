@@ -118,7 +118,7 @@ struct NiPSysGravityModifier : public NiPSysModifier {
     SKD_METHOD NiPSysGravityModifier* Construct_140f9d550(); // sub_140f9d550
     SKD_METHOD NiPSysGravityModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f9d760
     SKD_METHOD unsigned char CopyFrom(NiPSysGravityModifier* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f9c220
-    static SKD_METHOD NiPSysGravityModifier* CreateObject(); // sub_140f9c680
+    static __declspec(noinline) NiPSysGravityModifier* CreateObject(); // sub_140f9c680
 };
 
 static_assert(sizeof(NiPSysGravityModifier) == 0x60, "NiPSysGravityModifier layout");

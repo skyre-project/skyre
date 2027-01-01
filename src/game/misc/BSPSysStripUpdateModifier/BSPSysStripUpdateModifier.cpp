@@ -16,6 +16,15 @@
 extern "C" unsigned int DAT_14369a278;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a72fa8[];
+MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
+namespace made {
+struct BSPSysStripUpdateModifier : NiPSysModifier {
+    BSPSysStripUpdateModifier() { vtable = BSPSysStripUpdateModifier_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_141a72fa8[];
 namespace {
 struct TagScope {
@@ -140,22 +149,10 @@ BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::DeletingDtor(unsigned int 
 }
 
 // sub_141002aa0  name: BSPSysStripUpdateModifier::CreateObject  // src: FO4_PDB (order: between 141002a50 and 141002be0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 165, here 170)
-// Allocates a 0x38-byte BSPSysStripUpdateModifier under a TLS tag scope; returns it or null.
+// Makes one BSPSysStripUpdateModifier.
 // static
 BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::CreateObject() {
     SKD_FN(141002aa0);
-    unsigned idx = (*(int*)&g_tls_index);  // src: GUESS (medium) (TLS slot index)
-    ModuleTlsBlock** tlsp = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array pointer)
-    unsigned* tagSlot = &tlsp[idx]->memContext;  // src: GUESS (medium) (per-thread tag slot)
-    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium) (RAII tag scope)
-    BSPSysStripUpdateModifier* result;  // src: GUESS (medium) (returned object)
-    NiPSysModifier* mem = (NiPSysModifier*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (raw allocation)
-    result = (BSPSysStripUpdateModifier*)mem;
-    if (mem) {
-        mem->Construct_140fa12b0();
-        (*(void**)result) = BSPSysStripUpdateModifier_vftable;  // vtable store, first word of object
-    } else {
-        result = 0;
-    }
-    return result;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSPSysStripUpdateModifier*)new made::BSPSysStripUpdateModifier;
 }

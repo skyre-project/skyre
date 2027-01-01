@@ -14,6 +14,15 @@
 #include "types/MagicItem.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_1418fba50[];
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAXPEAXPEAX");
+namespace made {
+struct SoulTrapEffect : ActiveEffect {
+    SoulTrapEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = SoulTrapEffect_vftable; }
+};
+}  // namespace made
 
 namespace {
 // Struct_RelGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -73,14 +82,6 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418fba50[];
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x5F; }
-    ~TagScope() { *slot = old; }
-};
-}
 namespace {
 // Struct_1405e2900_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e2900_args {
@@ -172,19 +173,12 @@ SoulTrapEffect* SoulTrapEffect::DeletingDtor(unsigned int deleteFlags /* src: GU
 }
 
 // sub_1405e2820  name: SoulTrapEffect::Instantiate  // src: FO4_PDB (?Instantiate@SoulTrapEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 9.7 above the next one)
-// Allocates 0x90-byte SoulTrapEffect via MM, runs its init, sets vtable; returns it or null (TLS tag 0x5F scope).
+// Makes one SoulTrapEffect.
 // static
 SoulTrapEffect* SoulTrapEffect::Instantiate(TESObjectREFR* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, long long initArg3 /* src: GUESS (low) */) {
     SKD_FN(1405e2820);
-    unsigned* tag = &tls_memContext;  // src: GUESS (medium) (per-thread tag slot)
-    TagScope g(tag);  // src: GUESS (medium) (RAII restore of tag)
-    ActiveEffect* soulTrap = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (high) (allocated 0x90-byte object)
-    if (soulTrap) {
-        soulTrap->Construct(initArg1, initArg2, (void*)initArg3);  // src: GUESS (low)
-        *(void**)soulTrap = SoulTrapEffect_vftable;
-        return (SoulTrapEffect*)soulTrap;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (SoulTrapEffect*)new made::SoulTrapEffect(initArg1, initArg2, (void*)initArg3);
 }
 
 // sub_1405e2900  name: SoulTrapEffect::CheckTarget  // src: FO4_PDB (order: between 1405e27c0 and 1405e2a10; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 258, here 254)

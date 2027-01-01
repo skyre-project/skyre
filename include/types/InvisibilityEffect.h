@@ -79,7 +79,7 @@ struct InvisibilityEffect : public ValueModifierEffect {
     SKD_METHOD InvisibilityEffect* Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */);           // sub_1405c8e40
     SKD_METHOD long long Start_1405c90a0();             // sub_1405c90a0
     SKD_METHOD InvisibilityEffect* DeletingDtor(unsigned int flags);       // sub_1405c9270
-    static SKD_METHOD ValueModifierEffect* Instantiate_1405c8e70(Actor* actor /* src: GUESS (low) */, MagicItem* magicItem /* src: GUESS (low) */, Effect* effectItem /* src: GUESS (low) */); // sub_1405c8e70
+    static __declspec(noinline) ValueModifierEffect* Instantiate_1405c8e70(Actor* actor /* src: GUESS (low) */, MagicItem* magicItem /* src: GUESS (low) */, Effect* effectItem /* src: GUESS (low) */); // sub_1405c8e70
 };
 
 static_assert(sizeof(InvisibilityEffect) == 0x98, "InvisibilityEffect layout");

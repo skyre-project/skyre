@@ -133,7 +133,7 @@ struct bhkNiCollisionObject : public NiCollisionObject {
     SKD_METHOD void SetTransform(void* xform__p);       // sub_14106b160
     static SKD_METHOD void ResetSim(BSFadeNode* self /* src: GUESS (low) */, unsigned char enable /* src: GUESS (low) */); // sub_14106b550
     SKD_METHOD void ForceNoSync();                      // sub_14106b580
-    static SKD_METHOD bhkNiCollisionObject* Allocate(); // sub_14105d780
+    static __declspec(noinline) bhkNiCollisionObject* Allocate(); // sub_14105d780
     SKD_METHOD bool GetGraphVariableBool(const char* str /* src: GUESS (medium) */); // sub_14106b6a0
 };
 

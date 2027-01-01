@@ -69,6 +69,15 @@ static_assert(sizeof(Struct_140fae620_entry) == 0x18, "Struct_140fae620_entry la
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_141a63550[];
+MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
+namespace made {
+struct NiPSysEmitterInitialRadiusCtlr : NiPSysModifierFloatCtlr {
+    NiPSysEmitterInitialRadiusCtlr() { vtable = NiPSysEmitterInitialRadiusCtlr_vftable; }
+};
+}  // namespace made
 extern "C" char DAT_141a63550[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
@@ -78,14 +87,6 @@ extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 // 140cde250
-namespace {
-struct TagScope_140fae6e0 {
-    unsigned* p;  // src: GUESS (low)
-    unsigned old;  // src: GUESS (low)
-    TagScope_140fae6e0(unsigned* s /* src: GUESS (medium) */) : p(s), old(*s) { *s = 0x42; }
-    ~TagScope_140fae6e0() { *p = old; }
-};
-}
 
 // sub_140fae3e0  name: NiPSysEmitterInitialRadiusCtlr::CreateClone  // src: FO4_PDB (NiPSysEmitterInitialRadiusCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fae3e0: cloned from sub_140fb1be0 (same instruction shape; address references re-pointed by shapeclone.py)
@@ -166,34 +167,19 @@ NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::DeletingDtor(uns
 }
 
 // sub_140fae510  name: NiPSysEmitterInitialRadiusCtlr::CreateObject  // src: FO4_PDB (order: between 140fae3e0 and 140fae620; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)
-// Allocates and constructs NiPSysEmitterInitialRadiusCtlr (0x60 bytes) under TLS tag 0x42; returns null on alloc failure.
+// Makes one NiPSysEmitterInitialRadiusCtlr.
 // static
 NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::CreateObject() {
     SKD_FN(140fae510);
-    AutoMemContext tag(MC_GB_PARTICLES);
-    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);  // src: GUESS (medium)
-    if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
-        *ctlr = NiPSysEmitterInitialRadiusCtlr_vftable;
-        return (NiPSysEmitterInitialRadiusCtlr*)ctlr;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysEmitterInitialRadiusCtlr*)new made::NiPSysEmitterInitialRadiusCtlr;
 }
 
 // sub_140fae6e0  name: NiPSysEmitterInitialRadiusCtlr::Create  // src: GUESS (confidence: medium) (0x60-byte alloc, ctor-like vtable store)
-// Allocates and constructs an NiPSysEmitterInitialRadiusCtlr (0x60 bytes) under TLS tag 0x42.
+// Makes one NiPSysEmitterInitialRadiusCtlr.
 // static
 NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::Create() {
     SKD_FN(140fae6e0);
-    // TLS slot word that holds the current allocation tag
-    unsigned* tlsTagSlot = (unsigned*)((char*)((void**)__readgsqword(0x58))[(*(int*)&g_tls_index)] + 0x768);  // src: GUESS (medium)
-    TagScope_140fae6e0 guard(tlsTagSlot);  // src: GUESS (low)
-    // raw 0x60-byte block, not yet typed
-    NiPSysModifierFloatCtlr* emitter = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    if (emitter) {
-        emitter->Construct();  // src: GUESS (low)
-        *(void**)emitter = NiPSysEmitterInitialRadiusCtlr_vftable;
-        return (NiPSysEmitterInitialRadiusCtlr*)emitter;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysEmitterInitialRadiusCtlr*)new made::NiPSysEmitterInitialRadiusCtlr;
 }

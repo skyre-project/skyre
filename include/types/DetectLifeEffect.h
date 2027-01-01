@@ -66,7 +66,7 @@ struct DetectLifeEffect : public ActiveEffect {
     SKD_METHOD DetectLifeEffect* DeletingDtor(unsigned int flags);       // sub_1405c58c0
     SKD_METHOD void Update_1405bd8f0(float afSecondsElapsed /* name src: FO4_PDB */); // sub_1405bd8f0
     static SKD_METHOD bool CheckTarget(void* arArgs__p); // sub_1405c5900
-    static SKD_METHOD DetectLifeEffect* Instantiate(TESObjectREFR* ctxA /* src: GUESS (low) */, MagicItem* ctxB /* src: GUESS (low) */, long long ctxC /* src: GUESS (low) */); // sub_1405c5940
+    static __declspec(noinline) DetectLifeEffect* Instantiate(TESObjectREFR* ctxA /* src: GUESS (low) */, MagicItem* ctxB /* src: GUESS (low) */, long long ctxC /* src: GUESS (low) */); // sub_1405c5940
 };
 
 static_assert(sizeof(DetectLifeEffect) == 0x90, "DetectLifeEffect layout");

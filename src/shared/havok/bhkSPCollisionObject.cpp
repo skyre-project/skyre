@@ -14,6 +14,15 @@
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+
+extern "C" char DAT_14193d278[];
+MADE_BY(bhkNiCollisionObject, 0x28, 14106add0);
+namespace made {
+struct bhkSPCollisionObject : bhkNiCollisionObject {
+    bhkSPCollisionObject() { vtable = bhkSPCollisionObject_vftable; }
+};
+}  // namespace made
 struct MemoryManager;
 
 namespace {
@@ -39,14 +48,6 @@ struct Blk {
 extern "C" unsigned int DAT_14369a278;
 // 140cde250
 // module TLS +0x768
-namespace {
-struct TagScope_14109efc0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14109efc0(unsigned* s) : slot(s), old(*s) { *s = 0x45; }
-    ~TagScope_14109efc0() { *slot = old; }
-};
-}
 
 // sub_1407dfcf0  name: bhkSPCollisionObject::~bhkSPCollisionObject  // src: COMMONLIB (vtable slot 0x0: ~bhkSPCollisionObject() override)
 // sub_1407dfcf0: calls sub_14106ae50((bhkNiCollisionObject*)this); if (flags & 1) sub_1415a743c(this, 0x28); returns this.
@@ -125,39 +126,19 @@ void bhkSPCollisionObject::NitohkTransform() {
 }
 
 // sub_14109ed70  name: bhkSPCollisionObject::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes, sets vtable)
-// sub_14109ed70: allocate + construct bhkSPCollisionObject (0x28 bytes) under TLS tag 0x45; returns object or null.
+// Makes one bhkSPCollisionObject.
 // static
 bhkNiCollisionObject* bhkSPCollisionObject::Create() {
     SKD_FN(14109ed70);
-    // per-thread block; the tag slot lives at +0x768
-    AutoMemContext tag(MC_GB_COLLISION);
-    // lazy one-time init of the memory manager
-    bhkSPCollisionObject* obj = (bhkSPCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    bhkSPCollisionObject* result;  // src: GUESS (high)
-    if (obj) {
-        obj->Construct_14106add0();
-        // install the bhkSPCollisionObject vtable after base construction
-        *(void**)obj = bhkSPCollisionObject_vftable;
-        result = obj;
-    } else {
-        result = nullptr;
-    }
-    return result;
+    AutoMemContext context(MC_GB_COLLISION);
+    return (bhkNiCollisionObject*)new made::bhkSPCollisionObject;
 }
 
 // sub_14109efc0  name: bhkSPCollisionObject::Create  // src: GUESS (confidence: medium) (MM-allocates 0x28 bytes, runs a ctor, stores the vtable, returns the new bhkSPCollisionObject or nul)
-// sub_14109efc0: TLS-tag-guarded MM alloc of a bhkSPCollisionObject (0x28 bytes), ctor + vtable store; returns object or null.
+// Makes one bhkSPCollisionObject.
 // static
 bhkNiCollisionObject* bhkSPCollisionObject::Create_14109efc0() {
     SKD_FN(14109efc0);
-    unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned long long)tlsIndex];  // src: GUESS (medium)
-    TagScope_14109efc0 tagScope((unsigned*)&tlsBase->memContext);  // src: GUESS (medium)
-    bhkSPCollisionObject* obj = (bhkSPCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_14106add0();  // base ctor (bhkNiCollisionObject::bhkNiCollisionObject), in-place init
-        (*(void**)obj) = bhkSPCollisionObject_vftable;  // object's vtable is the first field
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_COLLISION);
+    return (bhkNiCollisionObject*)new made::bhkSPCollisionObject;
 }

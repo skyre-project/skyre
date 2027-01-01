@@ -199,118 +199,118 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureUseWeaponExecState(unsigned int flags); // sub_140458ba0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureWaitExecState(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140458bd0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureWanderExecState(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140458c00
-    SKD_METHOD long long Create_BGSAIWorldLocationInteriorCell(); // sub_140459580
-    SKD_METHOD IAIWorldLocation* Create_BGSAIWorldLocationPointRadius(); // sub_1404595e0
-    SKD_METHOD IAIWorldLocation* Create_BGSAIWorldLocationRefRadius(); // sub_140459640
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureAcquireExecState(); // sub_1404596a0
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureActivateExecState(); // sub_140459700
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureDialogueActivateExecState(); // sub_140459760
+    __declspec(noinline) long long Create_BGSAIWorldLocationInteriorCell(); // sub_140459580
+    __declspec(noinline) IAIWorldLocation* Create_BGSAIWorldLocationPointRadius(); // sub_1404595e0
+    __declspec(noinline) IAIWorldLocation* Create_BGSAIWorldLocationRefRadius(); // sub_140459640
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureAcquireExecState(); // sub_1404596a0
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureActivateExecState(); // sub_140459700
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureDialogueActivateExecState(); // sub_140459760
     SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureDoneExecState(); // sub_140459850
     SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureEatExecState(); // sub_1404598b0
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureEscortExecState(); // sub_140459920
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureEscortExecState(); // sub_140459920
     SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureFindExecState(); // sub_140459980
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureFleeExecState(); // sub_1404599f0
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureFlightGrabExecState(); // sub_140459a50
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureFollowExecState(); // sub_140459ab0
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureFleeExecState(); // sub_1404599f0
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureFlightGrabExecState(); // sub_140459a50
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureFollowExecState(); // sub_140459ab0
     SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureGuardExecState(); // sub_140459b10
     SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureHoldPositionExecState(); // sub_140459b80
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureHoverExecState(); // sub_140459be0
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureHoverExecState(); // sub_140459be0
     SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureKeepAnEyeOnExecState(); // sub_140459c40
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureLockUnlockExecState(); // sub_140459cb0
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureOrbitExecState(); // sub_140459d10
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedurePatrolExecState(); // sub_140459d70
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureSandboxExecState(); // sub_140459dd0
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureLockUnlockExecState(); // sub_140459cb0
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureOrbitExecState(); // sub_140459d10
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedurePatrolExecState(); // sub_140459d70
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureSandboxExecState(); // sub_140459dd0
     SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureSayExecState(); // sub_140459e30
-    SKD_METHOD IProcedureTreeExecState* CreateImpl_BGSProcedureShoutExecState(); // sub_140459e90
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureSitSleepExecState(); // sub_140459ef0
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureTravelExecState(); // sub_140459f50
-    SKD_METHOD IProcedureTreeItem* Create_BGSProcedureTreeProcedure(); // sub_140459fb0
+    __declspec(noinline) IProcedureTreeExecState* CreateImpl_BGSProcedureShoutExecState(); // sub_140459e90
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureSitSleepExecState(); // sub_140459ef0
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureTravelExecState(); // sub_140459f50
+    __declspec(noinline) IProcedureTreeItem* Create_BGSProcedureTreeProcedure(); // sub_140459fb0
     SKD_METHOD IProcedureTreeItem* Create_BGSProcedureTreeRandom(); // sub_14045a010
     SKD_METHOD IProcedureTreeExecState* CreateImpl_BGSProcedureTreeRandomExecState(); // sub_14045a090
-    SKD_METHOD IProcedureTreeItem* Create_BGSProcedureTreeSequence(); // sub_14045a170
+    __declspec(noinline) IProcedureTreeItem* Create_BGSProcedureTreeSequence(); // sub_14045a170
     SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureTreeSequenceExecState(); // sub_14045a1f0
     SKD_METHOD IProcedureTreeItem* Create_BGSProcedureTreeSimultaneous(); // sub_14045a260
     SKD_METHOD IProcedureTreeExecState* CreateImpl_BGSProcedureTreeSimultaneousExecState(); // sub_14045a2e0
-    SKD_METHOD IProcedureTreeItem* Create_BGSProcedureTreeStacked(); // sub_14045a380
+    __declspec(noinline) IProcedureTreeItem* Create_BGSProcedureTreeStacked(); // sub_14045a380
     SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureTreeStackedExecState(); // sub_14045a400
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureUseIdleMarkerExecState(); // sub_14045a470
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureUseMagicExecState(); // sub_14045a4d0
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureUseWeaponExecState(); // sub_14045a530
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureUseIdleMarkerExecState(); // sub_14045a470
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureUseMagicExecState(); // sub_14045a4d0
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureUseWeaponExecState(); // sub_14045a530
     SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureWaitExecState(); // sub_14045a590
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureWanderExecState(); // sub_14045a5f0
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureWanderExecState(); // sub_14045a5f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureDone(unsigned int flags /* src: GUESS (medium) */); // sub_14045ce00
     SKD_METHOD IProcedure* CreateImpl_BGSProcedureDone(); // sub_14045cf50
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureAcquire(unsigned int deleteFlags /* src: GUESS (high) */); // sub_14045ec20
-    SKD_METHOD void** Create_BGSProcedureAcquire();     // sub_14045ed50
+    __declspec(noinline) void** Create_BGSProcedureAcquire();     // sub_14045ed50
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureActivate(unsigned int flags /* src: GUESS (high) */); // sub_140461880
-    SKD_METHOD IProcedure* Create_BGSProcedureActivate(); // sub_1404619d0
+    __declspec(noinline) IProcedure* Create_BGSProcedureActivate(); // sub_1404619d0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureDialogue(unsigned int flags /* src: GUESS (medium) */); // sub_140462580
-    SKD_METHOD void** Create_BGSProcedureDialogue();    // sub_1404625f0
+    __declspec(noinline) void** Create_BGSProcedureDialogue();    // sub_1404625f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureDialogueActivate(unsigned int flags /* src: GUESS (high) */); // sub_1404643a0
-    SKD_METHOD IProcedure* Create_BGSProcedureDialogueActivate(); // sub_1404644a0
+    __declspec(noinline) IProcedure* Create_BGSProcedureDialogueActivate(); // sub_1404644a0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureEat(unsigned int flags /* src: GUESS (medium) */); // sub_1404651f0
-    SKD_METHOD void** Create_BGSProcedureEat();         // sub_140465260
+    __declspec(noinline) void** Create_BGSProcedureEat();         // sub_140465260
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureEscort(unsigned int flags /* src: GUESS (medium) */); // sub_140467d00
-    SKD_METHOD void** Create_BGSProcedureEscort();      // sub_140467f10
+    __declspec(noinline) void** Create_BGSProcedureEscort();      // sub_140467f10
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureFind(unsigned int flags /* src: GUESS (medium) */); // sub_140469520
-    SKD_METHOD IProcedure* Create_BGSProcedureFind();   // sub_140469590
+    __declspec(noinline) IProcedure* Create_BGSProcedureFind();   // sub_140469590
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureFlee(unsigned int flags /* src: GUESS (medium) */); // sub_14046d120
-    SKD_METHOD void** Create_BGSProcedureFlee();        // sub_14046d330
+    __declspec(noinline) void** Create_BGSProcedureFlee();        // sub_14046d330
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureFlightGrab(unsigned int flags /* src: GUESS (medium) */); // sub_14046e710
-    SKD_METHOD void** Create_BGSProcedureFlightGrab();  // sub_14046e7f0
+    __declspec(noinline) void** Create_BGSProcedureFlightGrab();  // sub_14046e7f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureFollow(unsigned int flags /* src: GUESS (medium) */); // sub_140472460
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureFollowTo(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140472490
-    SKD_METHOD void** Create_BGSProcedureFollow();      // sub_140472790
+    __declspec(noinline) void** Create_BGSProcedureFollow();      // sub_140472790
     SKD_METHOD IProcedure* Create_BGSProcedureFollowTo(); // sub_140472810
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureForceGreet(unsigned int flags /* src: GUESS (medium) */); // sub_140473130
-    SKD_METHOD void** Create_BGSProcedureForceGreet();  // sub_1404731a0
+    __declspec(noinline) void** Create_BGSProcedureForceGreet();  // sub_1404731a0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureGuard(unsigned int flags /* src: GUESS (medium) */); // sub_140473ef0
-    SKD_METHOD void** Create_BGSProcedureGuard();       // sub_140473f60
+    __declspec(noinline) void** Create_BGSProcedureGuard();       // sub_140473f60
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureHoldPosition(unsigned int flags); // sub_140474660
-    SKD_METHOD void** Create_BGSProcedureHoldPosition(); // sub_1404746d0
+    __declspec(noinline) void** Create_BGSProcedureHoldPosition(); // sub_1404746d0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureHover(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140475af0
-    SKD_METHOD IProcedure* Create_BGSProcedureHover();  // sub_140475c30
+    __declspec(noinline) IProcedure* Create_BGSProcedureHover();  // sub_140475c30
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureKeepAnEyeOn(unsigned int flags /* src: GUESS (medium) */); // sub_140476840
-    SKD_METHOD void** Create_BGSProcedureKeepAnEyeOn(); // sub_1404768b0
+    __declspec(noinline) void** Create_BGSProcedureKeepAnEyeOn(); // sub_1404768b0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureLock(unsigned int flags /* src: GUESS (medium) */); // sub_1404778a0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureUnlock(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1404778d0
-    SKD_METHOD void** Create_BGSProcedureLock();        // sub_140477a30
-    SKD_METHOD IProcedure* Create_BGSProcedureUnlock(); // sub_140477ab0
+    __declspec(noinline) void** Create_BGSProcedureLock();        // sub_140477a30
+    __declspec(noinline) IProcedure* Create_BGSProcedureUnlock(); // sub_140477ab0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureOrbit(unsigned int flags /* src: GUESS (medium) */); // sub_140479030
-    SKD_METHOD IProcedure* Create_BGSProcedureOrbit();  // sub_140479170
+    __declspec(noinline) IProcedure* Create_BGSProcedureOrbit();  // sub_140479170
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedurePatrol(unsigned int flags /* src: GUESS (medium) */); // sub_14047c940
-    SKD_METHOD IProcedure* Create_BGSProcedurePatrol(); // sub_14047cb30
+    __declspec(noinline) IProcedure* Create_BGSProcedurePatrol(); // sub_14047cb30
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedurePursue(unsigned int flags /* src: GUESS (medium) */); // sub_14047d300
-    SKD_METHOD void** Create_BGSProcedurePursue();      // sub_14047d370
+    __declspec(noinline) void** Create_BGSProcedurePursue();      // sub_14047d370
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureSandbox(unsigned int flags /* src: GUESS (medium) */); // sub_140482b50
-    SKD_METHOD IProcedure* Create_BGSProcedureSandbox(); // sub_140482d70
+    __declspec(noinline) IProcedure* Create_BGSProcedureSandbox(); // sub_140482d70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureSay(unsigned int flags); // sub_140483640
-    SKD_METHOD void** Create_BGSProcedureSay();         // sub_1404836b0
+    __declspec(noinline) void** Create_BGSProcedureSay();         // sub_1404836b0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureShout(unsigned int flags /* src: GUESS (high) */); // sub_140485290
-    SKD_METHOD void** CreateImpl_BGSProcedureShout();   // sub_140485510
+    __declspec(noinline) void** CreateImpl_BGSProcedureShout();   // sub_140485510
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureSit(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140487b70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureSleep(unsigned int flags /* src: GUESS (high) */); // sub_140487ba0
-    SKD_METHOD void** Create_BGSProcedureSit();         // sub_140487d30
-    SKD_METHOD void** Create_BGSProcedureSleep();       // sub_140487db0
+    __declspec(noinline) void** Create_BGSProcedureSit();         // sub_140487d30
+    __declspec(noinline) void** Create_BGSProcedureSleep();       // sub_140487db0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureTravel(unsigned int flags /* src: GUESS (medium) */); // sub_140489f70
-    SKD_METHOD void** Create_BGSProcedureTravel();      // sub_14048a0b0
+    __declspec(noinline) void** Create_BGSProcedureTravel();      // sub_14048a0b0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureUseIdleMarker(unsigned int flags /* src: GUESS (high) */); // sub_14048ebc0
-    SKD_METHOD IProcedure* Create_BGSProcedureUseIdleMarker(); // sub_14048eca0
+    __declspec(noinline) IProcedure* Create_BGSProcedureUseIdleMarker(); // sub_14048eca0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureUseMagic(unsigned int flags /* src: GUESS (medium) */); // sub_140490fb0
-    SKD_METHOD void** Create_BGSProcedureUseMagic();    // sub_140491190
+    __declspec(noinline) void** Create_BGSProcedureUseMagic();    // sub_140491190
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureUseWeapon(unsigned int flags /* src: GUESS (high) */); // sub_1404941c0
-    SKD_METHOD IProcedure* Create_BGSProcedureUseWeapon(); // sub_1404943b0
+    __declspec(noinline) IProcedure* Create_BGSProcedureUseWeapon(); // sub_1404943b0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureWait(unsigned int flags /* src: GUESS (medium) */); // sub_1404948e0
-    SKD_METHOD void** Create_BGSProcedureWait();        // sub_140494950
+    __declspec(noinline) void** Create_BGSProcedureWait();        // sub_140494950
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureWander(unsigned int flags /* src: GUESS (medium) */); // sub_140496140
-    SKD_METHOD void** Create_BGSProcedureWander();      // sub_1404962a0
+    __declspec(noinline) void** Create_BGSProcedureWander();      // sub_1404962a0
     SKD_METHOD BSPathingCell* Create_PathingCell();     // sub_1404dfe60
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingCell(unsigned int flags /* src: GUESS (medium) */); // sub_1404dfee0
     SKD_METHOD BSPathingDoor* CreateImpl_PathingDoor(); // sub_1404e0bf0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingDoor(unsigned int flags /* src: GUESS (medium) */); // sub_1404e0cc0
     SKD_METHOD BSPathingLockData* Create_PathingLockData(); // sub_1404e22f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingLockData(unsigned int flags /* src: GUESS (medium) */); // sub_1404e23a0
-    SKD_METHOD BSPathingRequest* Create_PathingRequest(); // sub_1404e3100
+    __declspec(noinline) BSPathingRequest* Create_PathingRequest(); // sub_1404e3100
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingRequest(unsigned int flags /* src: GUESS (medium) */); // sub_1404e31a0
     SKD_METHOD BSPathingRequest* CreateImpl_PathingRequestClosePoint(); // sub_1404f20a0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingRequestClosePoint(unsigned int flags /* src: GUESS (medium) */); // sub_1404f2180
@@ -330,7 +330,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingRequestFlyLand(unsigned int flags); // sub_1404f6c40
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingRequestFlyOrbit(bool freeSelf /* src: GUESS (medium) */); // sub_1404f7170
     SKD_METHOD BSPathingRequest* Create_PathingRequestFlyOrbit(); // sub_1404f7230
-    SKD_METHOD BSPathingRequest* Create_PathingRequestFlyTakeOff(); // sub_1404f7720
+    __declspec(noinline) BSPathingRequest* Create_PathingRequestFlyTakeOff(); // sub_1404f7720
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingRequestFlyTakeOff(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1404f77c0
     SKD_METHOD BSPathingRequest* Create_PathingRequestHide(); // sub_1404f7a10
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingRequestHide(unsigned int flags /* src: GUESS (medium) */); // sub_1404f7ac0
@@ -369,7 +369,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPlannerAgentHorseControls(unsigned int flags /* src: GUESS (medium) */); // sub_1407a7e30
     SKD_METHOD MovementAgent* CreateImpl_MovementPlannerAgentKeepOffset(); // sub_1407a8280
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPlannerAgentKeepOffset(unsigned int flags /* src: GUESS (medium) */); // sub_1407a83a0
-    SKD_METHOD MovementAgent* CreateImpl_MovementPlannerAgentWarp(); // sub_1407a8e80
+    __declspec(noinline) MovementAgent* CreateImpl_MovementPlannerAgentWarp(); // sub_1407a8e80
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPlannerAgentWarp(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1407a8f00
     SKD_METHOD MovementAgent* CreateImpl_MovementTweenerAgentAnimationDriven(); // sub_1407aa9a0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementTweenerAgentAnimationDriven(unsigned int flags /* src: GUESS (medium) */); // sub_1407aaa50
@@ -644,7 +644,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_DiveBombSpeedController(unsigned int flags /* src: GUESS (medium) */); // sub_1408aeb40
     SKD_METHOD CombatObject* CreateImpl_CombatDisableActionController(); // sub_1408bf950
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatDisableActionController(unsigned int flags /* src: GUESS (high) */); // sub_1408bf9f0
-    SKD_METHOD BSPathingLockData* Create_CombatSearchLockData(); // sub_1408cbfa0
+    __declspec(noinline) BSPathingLockData* Create_CombatSearchLockData(); // sub_1408cbfa0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatSearchLockData(unsigned int flags /* src: GUESS (high) */); // sub_1408cc040
     SKD_METHOD BSPathingRequest* Create_CombatPathingRequestStandard(); // sub_1408e4690
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatPathingRequestStandard(unsigned int flags /* src: GUESS (medium) */); // sub_1408e4740
@@ -688,9 +688,9 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD MovementAgent* CreateImpl_MovementAgentActorState(); // sub_1411ca2b0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementAgentActorState(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1411ca440
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BSPathingRequest(unsigned int flags /* src: GUESS (medium) */); // sub_1411cb770
-    SKD_METHOD MovementAgent* CreateImpl_MovementAgentPathFollowerStandard(); // sub_1411cc460
+    __declspec(noinline) MovementAgent* CreateImpl_MovementAgentPathFollowerStandard(); // sub_1411cc460
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementAgentPathFollowerStandard(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1411cc4e0
-    SKD_METHOD long long Create_1411d2f90();            // sub_1411d2f90
+    __declspec(noinline) long long Create_1411d2f90();            // sub_1411d2f90
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPathManagerArbiter(unsigned int flags /* src: GUESS (medium) */); // sub_1411d3010
     SKD_METHOD unsigned int* CreateImpl_BSPathingSolution(); // sub_1411d70c0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BSPathingSolution(unsigned int flags /* src: GUESS (high) */); // sub_1411d71b0
@@ -743,7 +743,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentStrafing(unsigned int flags /* src: GUESS (medium) */); // sub_14122c9b0
     SKD_METHOD void** CreateImpl_MovementHandlerAgentLargeDeltaIdle(); // sub_14122cd20
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentLargeDeltaIdle(unsigned int freeFlag /* src: GUESS (medium) */); // sub_14122cdd0
-    SKD_METHOD MovementAgent* CreateImpl_MovementPlannerAgentNavmeshBounds(); // sub_14122d200
+    __declspec(noinline) MovementAgent* CreateImpl_MovementPlannerAgentNavmeshBounds(); // sub_14122d200
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPlannerAgentNavmeshBounds(unsigned int flags /* src: GUESS (medium) */); // sub_14122d280
     SKD_METHOD MovementAgent* CreateImpl_MovementPathManagerAgentAvoidBox(); // sub_14122f180
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPathManagerAgentAvoidBox(unsigned int flags /* src: GUESS (low) */); // sub_14122f2b0
