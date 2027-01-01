@@ -2,7 +2,6 @@
 // Layout: types/TESObjectACTI.h
 #include "types/FixedStrings.h"
 #include "mem_context.h"
-#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSFadeNode.h"
 #include "skd_ints.h"
@@ -588,9 +587,7 @@ __int64 TESObjectACTI::LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */) 
     if ((((Struct_14027a5f0_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags & 4) != 0) {
         char tempBuf[272];  // src: GUESS (low)
         BGSLoadGameBuffer_LoadStringA_37b30(apLoadGameBuffer, tempBuf);
-        // per-thread slot tag is set around the nested call and restored by TagScope
-        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (low)
-        *tlsSlot = MC_GAME_FORMS;
+        AutoMemContext tag(MC_GAME_FORMS);
         // fullName (BSFixedString) sits at +0x38; pass its address as the name-setter target
         result = UpdateTaggedString((char*)&this->fullName, tempBuf);
     }
