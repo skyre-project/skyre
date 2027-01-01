@@ -54,7 +54,7 @@ void AudioLoadToCacheTask::Run() {
             if (((char (*)(void*))(*(const BSGameSound_vtbl**)vtObj)->SyncOpen)(vtObj)) BSAudioManager_AddToCache(tManagerInstanceS, (BSGameSound*)this->xAudio2GameSound);  // class: RECORDED (receiver seen in the original game)
         }
     }
-    sound_message::Post((BSAudioManager*)tManagerInstanceS, 0x1c, 0, 0, this->xAudio2GameSound);
+    sound_message::Post((BSAudioManager*)tManagerInstanceS, 0x1c, 0, 0, *(void* const*)&this->xAudio2GameSound);
 }
 
 // sub_140cd0fc0  name: AudioLoadToCacheTask::Cancel  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSTask; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
@@ -63,7 +63,7 @@ void AudioLoadToCacheTask::Run() {
 void AudioLoadToCacheTask::Cancel(uint32_t previousState, void* unk) {
     SKD_FN(140cd0fc0);
     BSGameSound_OpenResult((BSGameSound*)this->xAudio2GameSound, 0);
-    sound_message::Post((BSAudioManager*)tManagerInstanceS, 0x1c, 0, 0, this->xAudio2GameSound);
+    sound_message::Post((BSAudioManager*)tManagerInstanceS, 0x1c, 0, 0, *(void* const*)&this->xAudio2GameSound);
 }
 
 // sub_140cd2ac0  name: AudioLoadToCacheTask::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTask; the LE vtable of the class has the same number of slots and this function there; 29 of 29 other sourced functions in this slot have the name)
