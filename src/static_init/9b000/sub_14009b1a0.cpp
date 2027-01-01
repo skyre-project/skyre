@@ -3,14 +3,14 @@
 #include <stdlib.h>
 #include "global_names.h"
 extern "C" void sub_1407e3590(bool a, void* obj) throw(...);
-extern "C" void sub_1407e3530(void* obj);  // ~IExplosionFactory
+extern "C" void IExplosionFactory_dtor_e3530(void* obj);  // 1407e3530: ~IExplosionFactory
 extern "C" void dtor_1417947f0(void);
 
 namespace {
 struct ExplosionFactory {
     __forceinline ExplosionFactory() {}
     __forceinline ExplosionFactory(bool a) : ExplosionFactory() { sub_1407e3590(a, this); }
-    __forceinline ~ExplosionFactory() { sub_1407e3530(this); }
+    __forceinline ~ExplosionFactory() { IExplosionFactory_dtor_e3530(this); }
 };
 struct ChainExplosionFactory : ExplosionFactory {
     __forceinline ChainExplosionFactory() : ExplosionFactory(true) {}

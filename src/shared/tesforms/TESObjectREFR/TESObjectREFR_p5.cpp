@@ -541,7 +541,7 @@ extern "C" char DAT_141827d08[];
 extern "C" char DAT_1418277a8[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" void ExtraDataList_dtor_57470();  // 140157470
+extern "C" void ExtraDataList_dtor_57470(void* list);  // 140157470
 extern "C" void BSTEventSource_Notify_fae10(char* self, void* arg);  // 1402fae10
 extern "C" void IAnimationGraphManagerHolder_dtor_53600(void** a);  // 140553600
 extern "C" long _tls_index;
@@ -1183,7 +1183,7 @@ void** TESObjectREFR::Destruct() {
     if (!*(unsigned char*)&this->preDestroyed && this->data.objectReference)
         this->TESObjectREFR::Predestroy();
     this->ReleaseLoadedData();
-    ((void (*)(void*))ExtraDataList_dtor_57470)(&this->extraList);
+    ExtraDataList_dtor_57470(&this->extraList);
     IAnimationGraphManagerHolder_dtor_53600((void**)&static_cast<IAnimationGraphManagerHolder&>(*this));
     *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = BSTEventSink_BSAnimationGraphEvent_vftable;
     this->_refCount &= 0x3FFu;
@@ -1194,14 +1194,13 @@ void** TESObjectREFR::Destruct() {
 }
 
 extern "C" void sub_1402f8030(void* sink);    // ~BSTEventSink<BSAnimationGraphEvent>
-extern "C" void sub_140157470(void* list);    // ~ExtraDataList
-extern "C" void sub_1401e3350(void* form);    // ~TESForm
+extern "C" void TESForm_dtor_e3350(void* form);  // 1401e3350: ~TESForm
 namespace {
 // The base classes and the members of a TESObjectREFR; each is destroyed again when a later one throws.
 struct ConstructedForm {
     unsigned char bytes[0x20];
     __forceinline ConstructedForm() { ((TESForm*)this)->TESForm::Construct(); }
-    ~ConstructedForm() { sub_1401e3350(this); }
+    ~ConstructedForm() { TESForm_dtor_e3350(this); }
 };
 struct HandleRefObject {
     const void* vtbl;
@@ -1249,7 +1248,7 @@ struct ReferenceData {
 struct ReferenceExtraList {
     unsigned char bytes[0x20];
     __forceinline ReferenceExtraList() { ExtraDataList_ctor(this); }
-    ~ReferenceExtraList() { sub_140157470(this); }
+    ~ReferenceExtraList() { ExtraDataList_dtor_57470(this); }
 };
 __forceinline bool IsLoadingOnThisThread() {
     const unsigned int flags = tls_threadSpecificFlags >> 2;

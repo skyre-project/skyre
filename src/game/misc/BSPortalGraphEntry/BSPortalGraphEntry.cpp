@@ -72,7 +72,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder /* src: GUESS (lo
 extern "C" void BSCompoundFrustum_dtor(Pair19* p /* src: GUESS (low) */);  // 140ff72a0
 extern "C" void BSCompoundFrustum_Free(char* poolBlock);  // 140ff7430
 extern "C" void ClearCountedArray_db0d0(char* p /* src: GUESS (low) */);  // 140fdb0d0
-extern "C" void BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor(char* p /* src: GUESS (low) */);  // 140fdaf80
+extern "C" void BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor(void* rooms);  // 140fdaf80
 // ReleaseRefCountedArray
 namespace {
 // Drops one reference; calls the object's vfunc slot 1 when the count hits zero.
@@ -143,10 +143,9 @@ struct HashLock {
 };
 }
 
-extern "C" void sub_1402139a0(void* object);          // ~NiRefObject
-extern "C" void sub_140ce0f30(void* allocator);       // ~BSTArrayHeapAllocator
-extern "C" void sub_140fdaf80(void* rooms);           // ~BSTArray<NiPointer<BSMultiBoundRoom>>
-extern "C" void sub_1401b2940(void* pointer);         // ~NiPointer
+extern "C" void NiRefObject_dtor_139a0(void* object);  // 1402139a0: ~NiRefObject
+extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);  // 140ce0f30: ~BSTArrayHeapAllocator
+extern "C" void ReleaseRefCountedObject(void* pointer);  // 1401b2940: ~NiPointer
 extern "C" void sub_140fdb0c0(void* map);             // ~BSTHashMap<NiNode*, BSCompoundFrustum*>
 namespace {
 // The base class: destroyed again when the rest of the constructor throws.
@@ -159,13 +158,13 @@ struct ConstructedRefObject {
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         vtbl = vtbl_141a6ba60;
     }
-    ~ConstructedRefObject() { sub_1402139a0(this); }
+    ~ConstructedRefObject() { NiRefObject_dtor_139a0(this); }
 };
 struct RoomArrayAllocator {
     void* data;
     unsigned int capacity;
     __forceinline RoomArrayAllocator() { BSTArrayHeapAllocator_ctor(this); }
-    ~RoomArrayAllocator() { sub_140ce0f30(this); }
+    ~RoomArrayAllocator() { BSTArrayHeapAllocator_dtor(this); }
 };
 struct RoomArrayParts : RoomArrayAllocator {
     unsigned int size;
@@ -174,7 +173,7 @@ struct RoomArrayParts : RoomArrayAllocator {
 struct RootRoom {
     void* room;
     __forceinline RootRoom() : room(nullptr) {}
-    ~RootRoom() { sub_1401b2940(&room); }
+    ~RootRoom() { ReleaseRefCountedObject(&room); }
 };
 struct VisibilityMap {
     unsigned int unk00[3];
@@ -282,7 +281,7 @@ void** BSPortalGraphEntry::Destruct() {
     BSMultiBoundRoom* ref3 = this->multiBoundRoomRoot;   // src: GUESS (low)
     ReleaseRef((char*)ref3);
 
-    BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor((char*)&this->multiBoundRoomAccumList);
+    BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor(&this->multiBoundRoomAccumList);
     *(char**)this = NiRefObject_vftable;
     _InterlockedDecrement(&(*(long*)&NiRefObject_ms_uiObjects));
     return (void**)NiRefObject_vftable;

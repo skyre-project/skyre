@@ -167,7 +167,7 @@ extern "C" void TESCondition_InitItem(void* self, TESForm* apOwner);  // 1404a69
 
 extern "C" char* SKD_MAY_THROW(140ce0970)(void* base) throw(...);  // BSTArrayBase::BSTArrayBase
 extern "C" void SKD_MAY_THROW(140ce0f30)(void* allocator);          // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
-extern "C" void sub_140456f60(void* item);                          // the destructor of BGSProcedureTreeConditionalItem
+extern "C" void BGSProcedureTreeConditionalItem_dtor(void* item);  // 140456f60: the destructor of BGSProcedureTreeConditionalItem
 extern "C" void sub_140457150(void* item);                          // the destructor of BGSProcedureTreeItem
 namespace {
 struct ItemConstructor {  // BGSProcedureTreeItem
@@ -181,7 +181,7 @@ struct ConditionalItemConstructor : ItemConstructor {  // BGSProcedureTreeCondit
         vtbl = BGSProcedureTreeConditionalItem_vftable;
         TESCondition_ctor((char*)&conditions);
     }
-    ~ConditionalItemConstructor() { sub_140456f60(this); }
+    ~ConditionalItemConstructor() { BGSProcedureTreeConditionalItem_dtor(this); }
 };
 struct ChildAllocator {
     void* data;

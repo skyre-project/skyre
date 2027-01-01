@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "function_static.h"
 #include "global_names.h"  // global names
-extern "C" char DAT_141a3c378[];
+extern "C" char DAT_141a3c358[];
 extern "C" char DAT_141a3c260[];
 
 namespace {
@@ -33,7 +33,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char* sub_140df9560(Struct_140df9560_a1* object /* src: GUESS (low) */, GFxSubImageResourceInfo* subImageResourceInfo) {
     char** tlsArr = (char**)__readgsqword(0x58);
     Struct_140df9560_tlsBase* tlsBase = (Struct_140df9560_tlsBase*)tlsArr[g_tls_index];
-    static StaticInterface<DAT_141a3c378, GFxResourceData_DataInterface_vftable> creator;
+    static StaticInterfaceAt<DAT_141a3c358, 0x20, GFxResourceData_DataInterface_vftable> creator;
     (*(void (**)(void*, char*))(*(char**)(char*)&creator + 8))((char*)&creator, (char*)subImageResourceInfo);
     object->__vftable = (char*)&creator;
     object->subImageResourceInfo = subImageResourceInfo;

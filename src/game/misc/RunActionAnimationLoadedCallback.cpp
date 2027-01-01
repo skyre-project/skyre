@@ -121,8 +121,8 @@ struct RefGuard {
 }
 
 extern "C" void sub_1406bad70(void* functor);    // ~IAnimationSetCallbackFunctor
-extern "C" long long sub_14017bca0(void* pointer);    // ~NiPointer<TESObjectREFR>
-extern "C" void sub_1401c69f0(void* string);     // ~BSFixedString
+extern "C" long long NiPointer_TESObjectREFR_dtor(void* pointer);  // 14017bca0: ~NiPointer<TESObjectREFR>
+extern "C" void BSFixedString_dtor(void* string);  // 1401c69f0: ~BSFixedString
 namespace {
 // The base class and the members of a RunActionAnimationLoadedCallback; each is destroyed again when a later one throws.
 struct ConstructedFunctor {
@@ -143,12 +143,12 @@ struct ReferencePointer {
         if (counted) _InterlockedIncrement((volatile long*)&counted->_refCount);
         reference = counted;
     }
-    ~ReferencePointer() { sub_14017bca0(&reference); }
+    ~ReferencePointer() { NiPointer_TESObjectREFR_dtor(&reference); }
 };
 struct EventName {
     void* text;
     __forceinline EventName(void* other) { BSFixedString_ctor_b1040(&text, other); }
-    ~EventName() { sub_1401c69f0(&text); }
+    ~EventName() { BSFixedString_dtor(&text); }
 };
 struct CallbackConstructor : ConstructedFunctor {
     void* process;

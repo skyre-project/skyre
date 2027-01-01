@@ -20,6 +20,13 @@ template <char* kTable, char* kBaseTable = kTable> struct StaticInterface {
     __forceinline ~StaticInterface() { vtable = kBaseTable; }
 };
 
+// The same for a virtual table that has no name of its own: it starts kOffset bytes behind a named place.
+template <char* kPlace, int kOffset, char* kBaseTable> struct StaticInterfaceAt {
+    const void* vtable;
+    constexpr StaticInterfaceAt() : vtable(kPlace + kOffset) {}
+    __forceinline ~StaticInterfaceAt() { vtable = kBaseTable; }
+};
+
 // The same for a class whose constructor runs at the first call.
 template <char* kTable, char* kBaseTable = kTable> struct StaticImplementation {
     const void* vtable;

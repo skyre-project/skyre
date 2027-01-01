@@ -10,7 +10,7 @@
 extern "C" void BSTScatterTableBase_KillTable(void* table, void (*destroy)(void*), char flag);  // 1401f7340
 extern "C" void EmptyFunction_f8070(void*);  // 1401f8070
 extern "C" char DAT_1417fcb68[];  // BGSMultiTechniqueAttach vftable
-extern "C" char DAT_1420791e8[];  // the mark for the end of a chain
+extern "C" char DAT_1420791b0[];  // the mark for the end of a chain
 
 namespace {
 // The technique that attaches several others at once, with an empty map of what it attached.
@@ -22,7 +22,7 @@ struct MultiTechnique {
         technique->attachObjMap.capacity = 0;
         technique->attachObjMap.free = 0;
         technique->attachObjMap.good = 0;
-        technique->attachObjMap.sentinel = DAT_1420791e8;
+        technique->attachObjMap.sentinel = DAT_1420791b0 + 0x38;  // 1420791e8
         technique->attachObjMap.entries = nullptr;
     }
     __forceinline ~MultiTechnique() {

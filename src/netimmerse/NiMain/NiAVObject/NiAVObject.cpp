@@ -1557,12 +1557,12 @@ void NiAVObject::ProcessClone(long long cloning__p /* src: COMMONLIB (ProcessClo
     return;  // src: GUESS (low)
 }
 
-extern "C" void sub_140eeabc0(void* object);  // ~NiObjectNET
+extern "C" void NiObjectNET_dtor_eabc0(void* object);  // 140eeabc0: ~NiObjectNET
 namespace {
 // The base class: destroyed again when the rest of the constructor throws.
 struct ConstructedObjectNET {
     __forceinline ConstructedObjectNET() { ((NiObjectNET*)this)->Construct(); }
-    ~ConstructedObjectNET() { sub_140eeabc0(this); }
+    ~ConstructedObjectNET() { NiObjectNET_dtor_eabc0(this); }
 };
 struct AVObjectConstructor : ConstructedObjectNET {
     __forceinline AVObjectConstructor() {

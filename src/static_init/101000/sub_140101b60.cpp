@@ -3,14 +3,14 @@
 #include "global_names.h"  // global names
 #include <stdlib.h>
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str) throw(...);  // 140eb0f90
-extern "C" void sub_140eb1100(void* string);  // ~BSFixedString
+extern "C" void BSFixedString_Release(void* string);  // 140eb1100: ~BSFixedString
 extern "C" void dtor_1417c2300(void);
 
 namespace {
 struct FixedString {
     char* text;
     __forceinline FixedString(const char* source) { BSFixedString_ctor_b0f90(&text, source); }
-    __forceinline ~FixedString() { sub_140eb1100(this); }
+    __forceinline ~FixedString() { BSFixedString_Release(this); }
 };
 struct Names {
     FixedString low, medium, high;

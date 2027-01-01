@@ -8,7 +8,7 @@
 extern "C" char DAT_141a23ca8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSGamerProfile_ctor(void* self) throw(...);  // 140d02dc0
-extern "C" void sub_140d028f0(void* self);  // BSGamerProfile::~BSGamerProfile
+extern "C" void BSGamerProfile_dtor(void* self);  // 140d028f0: BSGamerProfile::~BSGamerProfile
 
 namespace {
 struct StaticProfile {  // the profile as a static object
@@ -19,7 +19,7 @@ struct StaticProfile {  // the profile as a static object
     }
     __forceinline ~StaticProfile() {
         *(void**)bytes = BSWin32GamerProfile_vftable;
-        sub_140d028f0(this);
+        BSGamerProfile_dtor(this);
     }
 };
 }

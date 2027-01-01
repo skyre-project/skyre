@@ -115,7 +115,7 @@ extern "C" char DAT_14324ea10[];
 struct ProcessLists;
 struct Tracker;
 extern "C" void* BSSimpleList_delete_7bfd0(void* self, unsigned int flags);  // 14017bfd0
-extern "C" long long BSTArray_dtor_038f0(void* self);  // 1402038f0
+extern "C" void BSTArray_dtor_038f0(void* self);  // 1402038f0
 extern "C" void* sub_14078b5a0(void* node);
 extern "C" void EscortActorPackageData_ClearNodeList(void* self);  // 14078b620
 extern "C" void ReleaseRefCountedArray_8b740(void* array);  // 14078b740
@@ -1746,11 +1746,9 @@ extern "C" void SKD_MAY_THROW(140ce0f30)(void* allocator);              // BSTAr
 // The destructors of the members.
 extern "C" void sub_14078b800(void* lists);
 extern "C" void sub_14078b810(void* semaphore);
-extern "C" void sub_1402855f0(void* array);
-extern "C" void sub_1402038f0(void* array);
+extern "C" void BSTArray_dtor_855f0(void* array);  // 1402855f0
 extern "C" void* sub_14078b5a0(void* list);
 extern "C" void sub_14029c850(void* array);
-extern "C" void* sub_14078b620(void* list);
 namespace {
 struct ListsSingleton {  // BSTSingletonExplicit<ProcessLists>
     __forceinline ListsSingleton() { ProcessLists_pInstance = (char*)this; }
@@ -1781,7 +1779,7 @@ struct ListLock {  // BSSpinLock
     unsigned count;
     __forceinline ListLock() : owner(0), count(0) {}
 };
-template <class ITEM, void* (*kDestroy)(void*)> struct ListHead {  // BSSimpleList
+template <class ITEM, class RESULT, RESULT (*kDestroy)(void*)> struct ListHead {  // BSSimpleList
     ITEM item;
     void* next;
     __forceinline ListHead() : item(0), next(nullptr) {}
@@ -1801,24 +1799,24 @@ struct ListsConstructor : ListsSingleton {
     float removeExcessComplexDeadTime;
     WorkSemaphore workSemaphore;
     unsigned unk28;
-    ArrayMember<sub_1402855f0> highActorHandles;
-    ArrayMember<sub_1402855f0> lowActorHandles;
-    ArrayMember<sub_1402855f0> middleHighActorHandles;
-    ArrayMember<sub_1402855f0> middleLowActorHandles;
+    ArrayMember<BSTArray_dtor_855f0> highActorHandles;
+    ArrayMember<BSTArray_dtor_855f0> lowActorHandles;
+    ArrayMember<BSTArray_dtor_855f0> middleHighActorHandles;
+    ArrayMember<BSTArray_dtor_855f0> middleLowActorHandles;
     void* allProcesses[4];
     void* globalCrimes[7];
-    ArrayMember<sub_1402038f0> globalTempEffects;
+    ArrayMember<BSTArray_dtor_038f0> globalTempEffects;
     ListLock globalEffectsLock;
-    ArrayMember<sub_1402038f0> magicEffects;
+    ArrayMember<BSTArray_dtor_038f0> magicEffects;
     ListLock magicEffectsLock;
-    ArrayMember<sub_1402038f0> interfaceEffects;
+    ArrayMember<BSTArray_dtor_038f0> interfaceEffects;
     ListLock interfaceEffectsLock;
-    ListHead<void*, sub_14078b5a0> referenceMuzzleFlashList;
+    ListHead<void*, void*, sub_14078b5a0> referenceMuzzleFlashList;
     ArrayMember<sub_14029c850> tempShouldMoves;
-    ListHead<unsigned, sub_14078b620> aliveActorList;
-    ArrayMember<sub_1402855f0> initPackageLocationsQueue;
+    ListHead<unsigned, void, EscortActorPackageData_ClearNodeList> aliveActorList;
+    ArrayMember<BSTArray_dtor_855f0> initPackageLocationsQueue;
     ListLock packageLocationsLock;
-    ArrayMember<sub_1402855f0> initAnimPositionQueue;
+    ArrayMember<BSTArray_dtor_855f0> initAnimPositionQueue;
     ListArray syncPositionQueue;
     unsigned long long playerActionCommentTimer;
     unsigned long long currentLowActor;

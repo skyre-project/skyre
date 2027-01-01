@@ -4,9 +4,9 @@
 #include "types/MagicFavorites.h"
 #include <stdint.h>
 #include "types/Struct_1404e6a50.h"
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder /* src: GUESS (medium) */) throw(...);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a) throw(...);
-extern "C" char* BSTArrayBase_ctor(void* a) throw(...);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder /* src: GUESS (medium) */) throw(...);  // 140ce0ed0
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a) throw(...);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void* a) throw(...);  // 140ce0970
 // sub_1404e6b80 -- dtor of the pair of dynamic arrays at self and self+0x18: for each (data ptr, count@+0x10 / +0x28): if data: free (sub_140ce0ed0), count = 0;
 // then sub_140ce0ca0(&count), sub_140ce0f30(array).
 namespace {
@@ -22,7 +22,7 @@ struct Struct_1404e6b80_self {
 };
 static_assert(sizeof(Struct_1404e6b80_self) == 0x30, "Struct_1404e6b80_self layout");
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* a) throw(...);
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a) throw(...);  // 140ce0ca0
 
 // sub_140951830  name: TeleportPath::Clear  // src: FO4_PDB (TeleportPath::Clear, Diaphora partial match (Same low complexity and names, ratio 0.816), agrees with candidate rank 1)
 // Clears two array buffers (+0x10 and +0x28) and zeros their counts (+0x20 and +0x38).
@@ -39,8 +39,8 @@ void TeleportPath::Clear() {
     }
 }
 
-extern "C" void BSTArrayHeapAllocator_dtor(void* a) throw(...);
-extern "C" void sub_1404e7450(void* array);  // the destructor of the first array
+extern "C" void BSTArrayHeapAllocator_dtor(void* a) throw(...);  // 140ce0f30
+extern "C" void BSTArray_dtor_e7450(void* array);  // 1404e7450: the destructor of the first array
 namespace {
 struct PathAllocator {
     void* data;
@@ -55,7 +55,7 @@ struct PathArray : PathAllocator {
 };
 struct NodeArray : PathArray {
     __forceinline NodeArray() {}
-    ~NodeArray() { sub_1404e7450(this); }
+    ~NodeArray() { BSTArray_dtor_e7450(this); }
 };
 struct TeleportPathConstructor {
     NodeArray nodes;

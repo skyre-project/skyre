@@ -8,8 +8,8 @@ extern "C" void BSTArrayBase_ctor(void* base) throw(...);                // 140c
 extern "C" void BSTArrayBase_SetAllocSize(void* base, void* functor, unsigned capacity, unsigned count, int itemSize) throw(...);  // 140ce0c10
 extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);             // 140ce0f30: BSTArrayHeapAllocator::~BSTArrayHeapAllocator
 extern "C" void sub_14066f460(void* sink);                               // the destructor of the event sink: its vtable
-extern "C" void sub_1409a4650(void* queue);                              // the destructor of the queue
-extern "C" void sub_1409a4930(void* handler);                            // the destructor of the handlers' common base
+extern "C" void BSTArray_dtor_a4650(void* queue);  // 1409a4650: the destructor of the queue
+extern "C" void BSTEventSink_ShoutAttack_Event_ctor(void* handler);  // 1409a4930: the destructor of the handlers' common base
 extern "C" const char vtbl_1417e16e8[];                                  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
 extern "C" const char vtbl_1417e1408[];                                  // BSTArrayBase::IAllocatorFunctor
 extern "C" unsigned DAT_1420bc688;                                       // the setting iFavoriteItemQueueSize:Interface
@@ -43,13 +43,13 @@ struct AllocatorFunctor {
 struct FavoriteHandler : AttackEventSink {
     struct Queue : QueueParts {
         __forceinline Queue() {}
-        __forceinline ~Queue() { sub_1409a4650(this); }
+        __forceinline ~Queue() { BSTArray_dtor_a4650(this); }
     } queue;
     __forceinline FavoriteHandler() {
         AllocatorFunctor functor(&queue);
         BSTArrayBase_SetAllocSize(&queue.size, &functor, queue.capacity, DAT_1420bc688, 8);
     }
-    __forceinline ~FavoriteHandler() { sub_1409a4930(this); }
+    __forceinline ~FavoriteHandler() { BSTEventSink_ShoutAttack_Event_ctor(this); }
 };
 
 // kRegister: makes the handler receive the events of its kind.

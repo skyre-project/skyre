@@ -285,7 +285,7 @@ struct BSMultiBoundRoom_140fce500 : BaseNode_140fce500 {
 
 extern "C" long long sub_140fce480(void* list);  // destroys a list of portals
 extern "C" long long sub_140fce420(void* list);  // destroys a list of occluders
-extern "C" void sub_140fce4e0(void* list);       // destroys a list of multi bounds
+extern "C" void BSMultiBoundRoom_NodeList_dtor(void* list);  // 140fce4e0: destroys a list of multi bounds
 namespace {
 // The base class: destroyed again when the rest of the constructor throws.
 struct ConstructedNode {
@@ -305,7 +305,7 @@ struct EmptyList {
 };
 struct PortalList : EmptyList { ~PortalList() { sub_140fce480(this); } };
 struct OccluderList : EmptyList { ~OccluderList() { sub_140fce420(this); } };
-struct MultiBoundList : EmptyList { ~MultiBoundList() { sub_140fce4e0(this); } };
+struct MultiBoundList : EmptyList { ~MultiBoundList() { BSMultiBoundRoom_NodeList_dtor(this); } };
 struct LightArrayAllocator {
     void* data;
     unsigned int capacity;

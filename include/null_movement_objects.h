@@ -7,7 +7,7 @@
 #include "function_static.h"
 
 extern "C" char DAT_141ac4278[], DAT_14191e460[], DAT_141ac43e0[], DAT_141ac43c8[], DAT_141abee98[], DAT_141abee58[];
-extern "C" char DAT_141ac6c20[], DAT_141ac6c08[], DAT_141ac6c50[], DAT_141ac6c38[], DAT_141ac7380[], DAT_141ac7368[];
+extern "C" char vtbl_141ac6c20[], DAT_141ac6c08[], vtbl_141ac6c50[], DAT_141ac6c38[], vtbl_141ac7380[], DAT_141ac7368[];
 extern "C" char DAT_141ac99b0[], DAT_141ac9998[], DAT_141abd2d8[], DAT_141abe460[];
 extern "C" void SKD_BY_ADDRESS(141204530)(void* tracker);  // IPathBuilderTracker::~IPathBuilderTracker
 extern "C" void SKD_BY_ADDRESS(141234b70)(void* filter);   // ISelectIdleFilter::~ISelectIdleFilter
@@ -28,17 +28,17 @@ __forceinline void* GetNullPathManagerTracker() {
 }
 
 __forceinline void* GetNullHandlerUpdateTracker() {  // MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdate...>
-    static StaticImplementation<DAT_141ac6c20, DAT_141ac6c08> tracker;
+    static StaticImplementation<vtbl_141ac6c20, DAT_141ac6c08> tracker;
     return &tracker;
 }
 
 __forceinline void* GetNullHandlerOutputTracker() {  // MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutput...>
-    static StaticImplementation<DAT_141ac6c50, DAT_141ac6c38> tracker;
+    static StaticImplementation<vtbl_141ac6c50, DAT_141ac6c38> tracker;
     return &tracker;
 }
 
 __forceinline void* GetNullPlannerTracker() {  // MovementAgentNullTracker<IMovementPlannerAgent, MovementPlannerAgent...>
-    static StaticImplementation<DAT_141ac7380, DAT_141ac7368> tracker;
+    static StaticImplementation<vtbl_141ac7380, DAT_141ac7368> tracker;
     return &tracker;
 }
 

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "function_static.h"
 #include "global_names.h"  // global names
-extern "C" char DAT_141a3c338[];
+extern "C" char vtbl_141a3c328[];
 extern "C" char DAT_141a3c260[];
 
 namespace {
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140df8ca0_p) == 0x10, "Struct_140df8ca0_p layout");
 
 extern "C" void* sub_140df8ca0(GFxImageFileResourceCreator* resourceCreator /* src: GUESS (medium) */, GFxImageFileInfo* imageInfo /* src: GUESS (medium) */) {
     char** tls = (char**)__readgsqword(0x58);
-    static StaticInterface<DAT_141a3c338, GFxResourceData_DataInterface_vftable> creator;
+    static StaticInterfaceAt<vtbl_141a3c328, 0x10, GFxResourceData_DataInterface_vftable> creator;
     char* obj = (char*)&creator;
     (*(void (**)(void*, char*))(*(char**)obj + 8))(obj, (char*)imageInfo);
     Struct_140df8ca0_p* p = (Struct_140df8ca0_p*)resourceCreator;

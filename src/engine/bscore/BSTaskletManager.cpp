@@ -14,12 +14,12 @@ extern "C" char vtbl_141a42fc0[];
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void SKD_MAY_THROW(140ec4f30)(void* manager, unsigned workers) throw(...);  // BSWin32TaskletManager(unsigned)
-extern "C" void sub_140ec5250(void* manager);  // ~BSWin32TaskletManager
+extern "C" void BSWin32TaskletManager_dtor(void* manager);  // 140ec5250: ~BSWin32TaskletManager
 namespace {
 struct StaticManager {  // the manager as a static object, with six worker threads
     alignas(8) unsigned char bytes[0xAB0];
     __forceinline StaticManager() { SKD_MAY_THROW(140ec4f30)(this, 6); }
-    __forceinline ~StaticManager() { sub_140ec5250(this); }
+    __forceinline ~StaticManager() { BSWin32TaskletManager_dtor(this); }
 };
 }
 namespace {
@@ -30,7 +30,7 @@ struct Struct_140ec3aa0_held {
 };
 static_assert(sizeof(Struct_140ec3aa0_held) == 0x9, "Struct_140ec3aa0_held layout");
 }
-extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
+extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" int DAT_14331b300;
 extern "C" char DAT_14331b310[];
 // Opaque_140ec3b60_entry: an object the code only passes on; src: SHAPE (class not known)

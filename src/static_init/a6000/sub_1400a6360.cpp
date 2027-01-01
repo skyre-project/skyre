@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 #include <stdlib.h>
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_676c0(int* src, void* dst) throw(...);  // 1402676c0
-extern "C" void sub_14018eb20(void* pointer);  // releases the object
+extern "C" void ReleaseRefCountedHandle_8eb20(void* pointer);  // 14018eb20: releases the object
 extern "C" void dtor_14179c9a0();
 extern "C" int DAT_14219e55c;
 
@@ -12,7 +12,7 @@ struct Pointer {
     void* object;
     __forceinline Pointer() {}
     __forceinline Pointer(int handle) : Pointer() { BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, this); }
-    __forceinline ~Pointer() { sub_14018eb20(this); }
+    __forceinline ~Pointer() { ReleaseRefCountedHandle_8eb20(this); }
 };
 }
 extern "C" Pointer DAT_143244c88;
