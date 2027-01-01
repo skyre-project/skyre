@@ -10,13 +10,13 @@
 struct TESPlayerBowShotEvent {
     uint32_t weapon;                          // 00  FormID
     uint32_t ammo;                            // 04  FormID
-    unsigned char shotPower[0x1];                     // 08  float
-    bool isSunGazing;                         // 09
-    unsigned char _pad_A[0x6];
+    float shotPower;                          // 08  float
+    bool isSunGazing;                         // 0C  src: EXE (read there by PlayerBowShotArguments; CommonLib has 09)
+    unsigned char _pad_D[0x3];
 };
 
 static_assert(sizeof(TESPlayerBowShotEvent) == 0x10, "TESPlayerBowShotEvent layout");
 static_assert(offsetof(TESPlayerBowShotEvent, weapon) == 0x00, "TESPlayerBowShotEvent layout");
 static_assert(offsetof(TESPlayerBowShotEvent, ammo) == 0x04, "TESPlayerBowShotEvent layout");
 static_assert(offsetof(TESPlayerBowShotEvent, shotPower) == 0x08, "TESPlayerBowShotEvent layout");
-static_assert(offsetof(TESPlayerBowShotEvent, isSunGazing) == 0x09, "TESPlayerBowShotEvent layout");
+static_assert(offsetof(TESPlayerBowShotEvent, isSunGazing) == 0x0C, "TESPlayerBowShotEvent layout");

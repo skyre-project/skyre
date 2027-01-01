@@ -1,7 +1,6 @@
 // name: SkyrimVM::ProcessEvent  // src: EXE (TESAmiiboForcedStopDetectionEvent sink at SkyrimVM+0x188, vtable vtbl_141991a50 slot 1)
 // sub_1409e0b20: tells the scripts on the player that the search for amiibo figures was stopped: OnAmiiboForcedStopDetection.
 // The event only exists on the Nintendo Switch.
-#include "bsscript_variable.h"
 #include "crt_static_once.h"
 #include "game_memory.h"
 #include "types/BSScript__IFunctionArguments.h"

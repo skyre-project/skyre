@@ -13,6 +13,9 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct TESObjectREFR;
+struct TESForm;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__PerkFragmentArguments;
 
 struct _A0x025735f6__PerkFragmentArguments_vtbl {
@@ -28,9 +31,9 @@ struct _A0x025735f6__PerkFragmentArguments : public BSScript__IFunctionArguments
 
     // flat union member was: const _A0x025735f6__PerkFragmentArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* targetRef;                          // 08  // src: GUESS (confidence: medium) (first script argument, built by the caller from the target reference)
-    void* perkOwner;                          // 10  // src: GUESS (confidence: medium) (second script argument, built from the perk owner and used when it is an actor)
-    void* virtualMachine;                     // 18  // src: GUESS (confidence: high) (constructed from the VM pointer; passed to FindBoundObject and GetPropertyValue)
+    TESObjectREFR* targetRef;                 // 08  // src: GUESS (confidence: medium) (first script argument, built by the caller from the target reference)
+    TESForm* perkOwner;                       // 10  // src: GUESS (confidence: medium) (second script argument, built from the perk owner and used when it is an actor)
+    BSScript__IVirtualMachine* virtualMachine;// 18  // src: GUESS (confidence: high) (constructed from the VM pointer; passed to FindBoundObject and GetPropertyValue)
 };
 
 static_assert(sizeof(_A0x025735f6__PerkFragmentArguments) == 0x20, "_A0x025735f6__PerkFragmentArguments layout");

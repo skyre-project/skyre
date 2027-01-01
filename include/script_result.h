@@ -1,7 +1,8 @@
 // script_result.h -- a game object as a script variable: BSScript::TypeTraits<T*>::CreateVarFromValue. The script object that is bound
 // to the game object is looked up; when there is none yet, a new one of the script type of its class is made and bound.
 // src: GUESS (confidence: medium): the order and the parts follow the original, the names of the steps are ours.
-// Not byte for byte: two registers are swapped against the original.
+// Not byte for byte: after registers and steps agree, the original still clears `id` before a register and reads the type again from
+// the stack where it frees it.
 #pragma once
 #include <intrin.h>
 #include "script_classes.h"
@@ -26,9 +27,10 @@ struct ObjectTypeInfo {  // BSScript::ObjectTypeInfo, as far as it is needed her
 struct ObjectTypePointer {  // BSTSmartPointer<BSScript::ObjectTypeInfo>
     ObjectTypeInfo* pointer;
     __forceinline ObjectTypePointer() : pointer(nullptr) {}
-    __forceinline ObjectTypePointer(const ObjectTypePointer& other) : pointer(nullptr) {
-        ObjectTypeInfo* type = other.pointer;
-        if (type) {
+    __forceinline ObjectTypePointer(const ObjectTypePointer& other) : pointer(nullptr) { Attach(other.pointer); }
+    __forceinline void Attach(ObjectTypeInfo* const& given) {
+        if (given) {
+            ObjectTypeInfo* type = given;
             _InterlockedIncrement(&type->references);
             pointer = type;
         }
@@ -98,18 +100,20 @@ struct ObjectPointer {  // BSTSmartPointer<BSScript::Object>
 template <class T> __forceinline void Bind(BSScript__IVirtualMachine* vm, ObjectPointer& object, const T* value) {
     auto policy = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();
     unsigned id = 0;
-    ObjectTypePointer type = object.pointer->GetType();
-    if (vm->GetTypeIDForScriptObject(&type.pointer->name, &id)) {
-        unsigned long long handle = policy->GetHandleForObject(Class<T>::kType, (void*)value);
-        if (policy->HandleIsType(id, handle) || handle == policy->EmptyHandle())
-            ((BSScript__ObjectBindPolicy*)vm->GetObjectBindPolicy1())->BindObject(&object, (void*)handle);
-    }
+    const ObjectTypePointer& type = object.pointer->GetType();
+    if (!vm->GetTypeIDForScriptObject(&type.pointer->name, &id)) return;
+    unsigned long long handle = policy->GetHandleForObject(Class<T>::kType, (void*)value);
+    if (policy->HandleIsType(id, handle) || handle == policy->EmptyHandle())
+        ((BSScript__ObjectBindPolicy*)vm->GetObjectBindPolicy1())->BindObject(&object, (void*)handle);
 }
 
-template <class T> __forceinline void StoreObject(Variable& result, const T* value, VirtualMachine* machine) {
-    if (!value) return;
+// Where the script type comes from: found in place, or by a function of its own (see sub_140a5ebd0).
+struct TypeInPlace {
+    template <class T> static __forceinline ObjectTypeInfo* Get(BSScript__IVirtualMachine* vm) { return QTypeInfo<T>(vm).GetObjectType(); }
+};
+template <class From, class T> __forceinline void StoreBound(Variable& result, const T* value, VirtualMachine* machine) {
     auto vm = (BSScript__IVirtualMachine*)machine;
-    ObjectTypeInfo* info = QTypeInfo<T>(vm).GetObjectType();
+    ObjectTypeInfo* info = From::template Get<T>(vm);
     ObjectPointer object;
     unsigned long long handle = ((BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1())->GetHandleForObject(Class<T>::kType, (void*)value);
     if (!vm->FindBoundObject(handle, info->name, &object) && vm->CreateObject2(&info->name, &object) && object.pointer) Bind(vm, object, value);
@@ -119,6 +123,9 @@ template <class T> __forceinline void StoreObject(Variable& result, const T* val
         result = Variable(type);
         SKD_BY_ADDRESS(141490830)(&result, &object);
     }
+}
+template <class T> __forceinline void StoreObject(Variable& result, const T* value, VirtualMachine* machine) {
+    if (value) StoreBound<TypeInPlace>(result, value, machine);
 }
 
 }  // namespace script

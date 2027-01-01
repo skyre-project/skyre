@@ -188,7 +188,7 @@ struct NativeFunction1 {
     SKD_METHOD NativeFunction1* DeletingDtor_BGSScene(unsigned int flags); // sub_140a1da40
     __declspec(noinline) bool MarshallAndDispatch_BGSScene_UInt_ToBool(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame);  // sub_140a1de20
     SKD_METHOD NativeFunction1* DeletingDtor_BGSShaderParticleGeometryData(unsigned int flags /* src: GUESS (medium) */); // sub_140a1e1b0
-    SKD_METHOD unsigned int CallWithFloatParam(int* ctx /* src: GUESS (low) */, void* vm /* src: GUESS (low) */, unsigned stackId /* src: GUESS (low) */, void* target /* src: GUESS (low) */, void** ref /* src: GUESS (medium) */);           // sub_140a1e3d0
+    bool __declspec(noinline) MarshallAndDispatch_140a1e3d0(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, const BSScript__StackFrame* arStackFrame);           // sub_140a1e3d0
     SKD_METHOD NativeFunction1* DeletingDtor_BGSSoundCategory(unsigned int flags); // sub_140a1ea80
     SKD_METHOD NativeFunction1* DeletingDtor_Global_TESQuest(unsigned int flags /* src: GUESS (medium) */); // sub_140a215f0
     SKD_METHOD NativeFunction1* DeletingDtor_Global_Bool(unsigned int flags /* src: GUESS (medium) */); // sub_140a21630

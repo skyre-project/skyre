@@ -13,6 +13,9 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct Actor;
+struct TESObjectREFR;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__LOSEventArguments;
 
 struct _A0x025735f6__LOSEventArguments_vtbl {
@@ -28,12 +31,12 @@ struct _A0x025735f6__LOSEventArguments : public BSScript__IFunctionArguments {
 
     // flat union member was: const _A0x025735f6__LOSEventArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
-    void* unk18;                              // 18
+    Actor* viewer;                            // 08  // src: GUESS (confidence: high) (the actor of the event, packed as the first argument)
+    TESObjectREFR* target;                    // 10  // src: GUESS (confidence: high) (the reference of the event, packed as the second argument)
+    BSScript__IVirtualMachine* virtualMachine;// 18  // src: GUESS (confidence: high) (passed on as the virtual machine when the variables of objects are made)
 };
 
 static_assert(sizeof(_A0x025735f6__LOSEventArguments) == 0x20, "_A0x025735f6__LOSEventArguments layout");
-static_assert(offsetof(_A0x025735f6__LOSEventArguments, unk08) == 0x08, "_A0x025735f6__LOSEventArguments layout");
-static_assert(offsetof(_A0x025735f6__LOSEventArguments, unk10) == 0x10, "_A0x025735f6__LOSEventArguments layout");
-static_assert(offsetof(_A0x025735f6__LOSEventArguments, unk18) == 0x18, "_A0x025735f6__LOSEventArguments layout");
+static_assert(offsetof(_A0x025735f6__LOSEventArguments, viewer) == 0x08, "_A0x025735f6__LOSEventArguments layout");
+static_assert(offsetof(_A0x025735f6__LOSEventArguments, target) == 0x10, "_A0x025735f6__LOSEventArguments layout");
+static_assert(offsetof(_A0x025735f6__LOSEventArguments, virtualMachine) == 0x18, "_A0x025735f6__LOSEventArguments layout");

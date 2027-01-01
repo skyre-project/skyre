@@ -1,5 +1,7 @@
 // name: SkyrimScript_NotifyBoolListeners  // src: GUESS (confidence: low) (loops listeners calling vslot 0x158 with a bool Variant, then releases and clears the listener array)
 // sub_1409c91e0: notifies all registered listeners in the array with a boolean Variant and clears the array.
+#include "script_arguments.h"
+#include "types/BSScript__IVirtualMachine.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
@@ -46,29 +48,9 @@ struct Struct_1409c91e0_listenerArr {
 static_assert(sizeof(Struct_1409c91e0_listenerArr) == 0x18, "Struct_1409c91e0_listenerArr layout");
 }
 
-namespace {
-struct Variant;
-}
-
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 
 namespace {
-struct Variant {
-    unsigned long long type;
-    unsigned long long val;
-    unsigned long long pad;
-    __forceinline Variant(bool b) {
-        unsigned long long t = 0;
-        *(unsigned*)&t = 5;
-        type = t;
-        val = (unsigned char)b;
-    }
-    __forceinline ~Variant() {
-        BSScript_Variable_Cleanup(this);
-    }
-};
-
 struct Elem {
     unsigned f0;
     unsigned f4;
@@ -78,13 +60,12 @@ struct Elem {
 };
 }
 
-extern "C" void sub_1409c91e0(Struct_1409c91e0_self* self /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) {
+extern "C" void sub_1409c91e0(Struct_1409c91e0_self* self /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) throw(...) {
     // notify each listener with a fresh bool payload
     for (unsigned idx = 0; idx < self->listenerCount; ++idx) {  // src: GUESS (medium)
         Elem* listeners = (Elem*)self->listeners;  // src: GUESS (medium)
-        void* listener = listeners[idx].obj;  // src: GUESS (medium)
-        Variant payload(flag);  // src: GUESS (medium)
-        (*(void (**)(void*, unsigned, Variant*))(*(char**)listener + 0x158))(listener, listeners[idx].arg, &payload);
+        auto vm = (BSScript__IVirtualMachine*)listeners[idx].obj;  // src: GUESS (medium)
+        vm->ReturnFromLatent(listeners[idx].arg, &script::Returned<bool>::Pack(flag));
     }
     // release the listener entries and clear the array
     Struct_1409c91e0_listenerArr* listenerArr = (Struct_1409c91e0_listenerArr*)&self->listeners;  // src: GUESS (medium)

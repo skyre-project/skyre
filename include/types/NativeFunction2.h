@@ -140,7 +140,7 @@ struct NativeFunction2 {
     __declspec(noinline) bool MarshallAndDispatch_TESObjectREFR_StringString(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // sub_140a598f0
     __declspec(noinline) bool MarshallAndDispatch_TESObjectREFR_StringString_ToBool(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame);             // sub_140a5a430
     SKD_METHOD NativeFunction2* DeletingDtor_TESObjectWEAP(unsigned int flags); // sub_140a5e4d0
-    SKD_METHOD long long ResolveTaggedHandleArgs(int* dest /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */, long long extra /* src: GUESS (low) */, long long* entryRef__p /* src: GUESS (medium) */);               // sub_140a5e6f0
+    bool __declspec(noinline) MarshallAndDispatch_140a5e6f0(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, const BSScript__StackFrame* arStackFrame);               // sub_140a5e6f0
     SKD_METHOD NativeFunction2* DeletingDtor(unsigned int flag /* src: GUESS (medium) */); // sub_1409fde50
     SKD_METHOD NativeFunction2* DeletingDtor_ActiveEffect_TESObjectREFRString_ToBool(unsigned int flags); // sub_1409fde90
     __declspec(noinline) bool MarshallAndDispatch_ActiveEffect_TESObjectREFRString(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // sub_1409fe980

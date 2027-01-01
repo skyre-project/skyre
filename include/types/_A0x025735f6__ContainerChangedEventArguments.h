@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct TESObjectREFR;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__ContainerChangedEventArguments;
 
 struct _A0x025735f6__ContainerChangedEventArguments_vtbl {
@@ -28,12 +30,12 @@ struct _A0x025735f6__ContainerChangedEventArguments : public BSScript__IFunction
 
     // flat union member was: const _A0x025735f6__ContainerChangedEventArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* newContainer;                       // 08  // src: GUESS (confidence: high) (the sender passes the reference looked up from newContainer)
-    void* oldContainer;                       // 10  // src: GUESS (confidence: high) (the sender passes the reference looked up from oldContainer)
-    void* unk18;                              // 18
+    TESObjectREFR* newContainer;              // 08  // src: GUESS (confidence: high) (the sender passes the reference looked up from newContainer)
+    TESObjectREFR* oldContainer;              // 10  // src: GUESS (confidence: high) (the sender passes the reference looked up from oldContainer)
+    BSScript__IVirtualMachine* virtualMachine;// 18  // src: GUESS (confidence: high) (passed on as the virtual machine when the variables of objects are made)
 };
 
 static_assert(sizeof(_A0x025735f6__ContainerChangedEventArguments) == 0x20, "_A0x025735f6__ContainerChangedEventArguments layout");
 static_assert(offsetof(_A0x025735f6__ContainerChangedEventArguments, newContainer) == 0x08, "_A0x025735f6__ContainerChangedEventArguments layout");
 static_assert(offsetof(_A0x025735f6__ContainerChangedEventArguments, oldContainer) == 0x10, "_A0x025735f6__ContainerChangedEventArguments layout");
-static_assert(offsetof(_A0x025735f6__ContainerChangedEventArguments, unk18) == 0x18, "_A0x025735f6__ContainerChangedEventArguments layout");
+static_assert(offsetof(_A0x025735f6__ContainerChangedEventArguments, virtualMachine) == 0x18, "_A0x025735f6__ContainerChangedEventArguments layout");

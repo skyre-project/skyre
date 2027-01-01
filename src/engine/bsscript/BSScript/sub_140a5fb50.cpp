@@ -1,5 +1,6 @@
 // name: Papyrus_Quest_SetCurrentStageID  // src: EXE (Papyrus native registration "Quest"."SetCurrentStageID")
 // sub_140a5fb50: quest "Stage %u set" helper with story-manager check and Variant dispatch
+#include "script_arguments.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/TESForm.h"
 #include "types/TESQuest.h"
@@ -7,11 +8,8 @@
 struct BSScript__IVirtualMachine;
 struct TESForm;
 struct VObj;
-struct Variant;
-
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" unsigned int GameScript_QuestCallbackMgr_WaitForQuestStartImpl(void* g, int key, unsigned char f, int a4, int a2, void* refEntry);  // 1409c7f50
 extern "C" long long GameScript_QuestCallbackMgr_WaitForQuestStage(void* g, int key, unsigned int a4, unsigned int a2, void* a1);  // 1409c6480
 extern "C" void sub_1409c66c0(void* g, unsigned int key, int a4, int a2);
@@ -19,15 +17,8 @@ extern "C" void* DAT_1432590b0;
 extern "C" int DAT_1420bccc0;
 extern "C" char DAT_141b58020[];
 
-namespace {
-struct VarGuard {
-    unsigned long long w[2];
-    ~VarGuard() { BSScript_Variable_Cleanup(w); }
-};
-}
-
 // known name: sub_1403d0cb0 = TESQuest::EnsureQuestStarted (out flag: quest had to be started first)
-extern "C" char sub_140a5fb50(VObj* vm /* src: GUESS (low) */, unsigned int callbackId /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (high) */, unsigned int stage /* src: GUESS (medium) */) {
+extern "C" char sub_140a5fb50(VObj* vm /* src: GUESS (low) */, unsigned int callbackId /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (high) */, unsigned int stage /* src: GUESS (medium) */) throw(...) {
     char handled = 0;  // src: GUESS (low)
     char needsStart = 0;  // src: GUESS (low)
     if ((*(unsigned char*)&quest->data.flags & 1) != 0 || quest->eventID == -1) {
@@ -49,17 +40,12 @@ extern "C" char sub_140a5fb50(VObj* vm /* src: GUESS (low) */, unsigned int call
     }
     if (uTraceStatusOfQuest_Papyrus == quest->formID) {
         char Buffer[1024];  // src: GUESS (low)
-        const char* startNote = str_Empty_19;  // src: GUESS (low)
-        if (needsStart)
-            startNote = " (quest will be started first)";
+        const char* startNote = needsStart ? " (quest will be started first)" : str_Empty_19;  // src: GUESS (low)
         crt_sprintf_s_18990(Buffer, 0x400u, "Stage %u set%s", stage, startNote);  // src: GUESS (low)
         SkyrimScript_LogFormError((const TESForm*)quest, Buffer, (BSScript__IVirtualMachine*)vm, callbackId, 0);
     }
     if (!handled) {
-        VarGuard g;  // src: GUESS (medium)
-        g.w[0] = 5;
-        g.w[1] = 0;
-        ((BSScript__IVirtualMachine*)vm)->ReturnFromLatent(callbackId, g.w);
+        ((BSScript__IVirtualMachine*)vm)->ReturnFromLatent(callbackId, &script::Returned<bool>::Pack(false));
     }
     return 1;
 }

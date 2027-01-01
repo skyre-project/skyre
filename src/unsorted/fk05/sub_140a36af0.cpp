@@ -5,33 +5,6 @@
 #include "types/NativeFunction1.h"
 #include <stdint.h>
 
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
-
-namespace {
-
-struct TypeInfo {
-    unsigned long long rawType;
-    __forceinline TypeInfo() : rawType(0) {
-        *(unsigned int*)&rawType = 0;
-    }
-};
-
-struct Variable : TypeInfo {
-    unsigned long long data;
-
-    __forceinline Variable() : TypeInfo(), data(0) {}
-    __forceinline ~Variable() noexcept(false) {
-        BSScript_Variable_Cleanup(this);
-    }
-    __forceinline Variable& operator=(const Variable& rhs) {
-        BSScript_Variable_Assign(this, (unsigned long long*)&rhs);
-        return *this;
-    }
-};
-
-}  // namespace
-
 extern "C" bool sub_140a36af0(const NativeFunction1* self, const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame) throw(...) {
     return script::MarshallAndDispatch<TESFaction, void, unsigned>(self, arSelf, arVM, auiStackID, arRetVal, arStackFrame);
 }

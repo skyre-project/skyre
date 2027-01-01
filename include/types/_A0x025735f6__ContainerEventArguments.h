@@ -13,6 +13,9 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct TESForm;
+struct TESObjectREFR;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__ContainerEventArguments;
 
 struct _A0x025735f6__ContainerEventArguments_vtbl {
@@ -28,17 +31,17 @@ struct _A0x025735f6__ContainerEventArguments : public BSScript__IFunctionArgumen
 
     // flat union member was: const _A0x025735f6__ContainerEventArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    uint32_t unk10;                           // 10  std::uint32_t
+    TESForm* baseItem;                        // 08  // src: GUESS (confidence: high) (packed as the first argument: the item)
+    uint32_t itemCount;                       // 10  // src: GUESS (confidence: high) (packed as the second argument: the number)
     unsigned char _pad_14[0x4];
-    void* unk18;                              // 18
-    void* unk20;                              // 20
-    void* unk28;                              // 28
+    TESObjectREFR* itemReference;             // 18  // src: GUESS (confidence: high) (packed as the third argument: a reference)
+    TESObjectREFR* otherContainer;            // 20  // src: GUESS (confidence: high) (packed as the fourth argument: a reference)
+    BSScript__IVirtualMachine* virtualMachine;// 28  // src: GUESS (confidence: high) (passed on as the virtual machine when the variables of objects are made)
 };
 
 static_assert(sizeof(_A0x025735f6__ContainerEventArguments) == 0x30, "_A0x025735f6__ContainerEventArguments layout");
-static_assert(offsetof(_A0x025735f6__ContainerEventArguments, unk08) == 0x08, "_A0x025735f6__ContainerEventArguments layout");
-static_assert(offsetof(_A0x025735f6__ContainerEventArguments, unk10) == 0x10, "_A0x025735f6__ContainerEventArguments layout");
-static_assert(offsetof(_A0x025735f6__ContainerEventArguments, unk18) == 0x18, "_A0x025735f6__ContainerEventArguments layout");
-static_assert(offsetof(_A0x025735f6__ContainerEventArguments, unk20) == 0x20, "_A0x025735f6__ContainerEventArguments layout");
-static_assert(offsetof(_A0x025735f6__ContainerEventArguments, unk28) == 0x28, "_A0x025735f6__ContainerEventArguments layout");
+static_assert(offsetof(_A0x025735f6__ContainerEventArguments, baseItem) == 0x08, "_A0x025735f6__ContainerEventArguments layout");
+static_assert(offsetof(_A0x025735f6__ContainerEventArguments, itemCount) == 0x10, "_A0x025735f6__ContainerEventArguments layout");
+static_assert(offsetof(_A0x025735f6__ContainerEventArguments, itemReference) == 0x18, "_A0x025735f6__ContainerEventArguments layout");
+static_assert(offsetof(_A0x025735f6__ContainerEventArguments, otherContainer) == 0x20, "_A0x025735f6__ContainerEventArguments layout");
+static_assert(offsetof(_A0x025735f6__ContainerEventArguments, virtualMachine) == 0x28, "_A0x025735f6__ContainerEventArguments layout");

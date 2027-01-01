@@ -210,6 +210,10 @@ template <> struct Returned<const BSFixedString&> {
         *result = text;
     }
 };
+// A text by value: the variable gets its own copy, made through a copy of the text.
+template <> struct Returned<BSFixedString> {
+    static __forceinline Variable Pack(const BSFixedString& value);  // in script_arguments.h
+};
 // Nothing: the script gets the None variable, as a call of the function that returns it or, with InlineNone, in place.
 struct InlineNone;
 template <> struct Returned<void> { static __forceinline const Variable& None() { return *SKD_BY_ADDRESS(1409f1e30)(); } };
@@ -278,6 +282,18 @@ template <class Class, class Result, class First, class... Rest> struct Take<Cla
         return Take<Class, Result, Rest...>::template Run<Values..., typename Passed<First>::Type>(native, self, vm, stack, result, found, frame, index + 1, values..., value);
     }
 };
+
+// The call for a class whose dispatch is a function of its own in the original: the wrapper only takes the arguments.
+template <class Class, class Result, class... Values> __forceinline bool DispatchTo(const Variable* self, void* function, VirtualMachine* vm, unsigned stack, Variable* result, Values... values) {
+    bool found = true;
+    if (auto object = Self<Class>::Get(self, vm))
+        Call<Result>::template Run<typename Self<Class>::Type, Values...>(function, vm, stack, result, object, values...);
+    else
+        found = false;
+    Call<Result>::Finish(result);
+    return found;
+}
+__forceinline Frame OpenFrame(const BSScript__StackFrame* frame, VirtualMachine* vm) { return {frame, SKD_BY_ADDRESS(14149e7f0)((Stack*)frame->parent, frame), vm}; }
 
 // BSScript::NativeFunction<N><Class, Result, Arguments...>::MarshallAndDispatch
 template <class Class, class Result, class... Arguments>

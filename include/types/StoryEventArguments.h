@@ -39,8 +39,8 @@ struct StoryEventArguments {
     unsigned char _pad_34[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bool BuildArgumentArray(void* out__p);   // sub_1409d2ac0
-    SKD_METHOD bool sub_1409d2df0(void* out__p);        // sub_1409d2df0
+    __declspec(noinline) bool BuildArgumentArray(void* out__p);   // sub_1409d2ac0
+    __declspec(noinline) bool sub_1409d2df0(void* out__p);        // sub_1409d2df0
     __declspec(noinline) bool sub_1409d2fd0(void* out__p);        // sub_1409d2fd0
     __declspec(noinline) bool sub_1409d3160(void* arr__p);        // sub_1409d3160
     __declspec(noinline) bool PackScriptArguments(void* out__p);  // sub_1409d3340
@@ -50,14 +50,14 @@ struct StoryEventArguments {
     __declspec(noinline) bool sub_1409d38f0(void* out__p);        // sub_1409d38f0
     __declspec(noinline) bool sub_1409d3a80(void* outArgs__p);    // sub_1409d3a80
     __declspec(noinline) bool sub_1409d3be0(void* out__p);        // sub_1409d3be0
-    SKD_METHOD bool sub_1409d3d70(void* args__p);       // sub_1409d3d70
-    SKD_METHOD bool sub_1409d4270(void* args__p);       // sub_1409d4270
+    __declspec(noinline) bool sub_1409d3d70(void* args__p);       // sub_1409d3d70
+    __declspec(noinline) bool sub_1409d4270(void* args__p);       // sub_1409d4270
     __declspec(noinline) bool sub_1409d4400(void* varArgs__p);    // sub_1409d4400
     __declspec(noinline) bool sub_1409d4530(void* outArr__p);     // sub_1409d4530
-    SKD_METHOD bool sub_1409d4690(void* outArr__p);     // sub_1409d4690
+    __declspec(noinline) bool sub_1409d4690(void* outArr__p);     // sub_1409d4690
     __declspec(noinline) bool sub_1409d4840(void* out__p);        // sub_1409d4840
-    SKD_METHOD bool sub_1409d4b60(void* out__p);        // sub_1409d4b60
-    SKD_METHOD char sub_1409d4cc0(void* out__p);        // sub_1409d4cc0
+    __declspec(noinline) bool sub_1409d4b60(void* out__p);        // sub_1409d4b60
+    __declspec(noinline) char sub_1409d4cc0(void* out__p);        // sub_1409d4cc0
     SKD_METHOD StoryEventArguments* DeletingDtor_ActorValueStoryEventArgConverter(unsigned int flags /* src: GUESS (high) */); // sub_1409d4e20
     SKD_METHOD StoryEventArguments* DeletingDtor_FormStoryEventArgConverter(unsigned int flags /* src: GUESS (low) */); // sub_1409d4e60
     SKD_METHOD StoryEventArguments* DeletingDtor_KeywordStoryEventArgConverter(unsigned int flags /* src: GUESS (low) */); // sub_1409d4ea0

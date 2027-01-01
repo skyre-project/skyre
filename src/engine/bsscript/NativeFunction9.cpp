@@ -1,5 +1,6 @@
 // NativeFunction9: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction9.h
+#include "deleting_destructor.h"
 #include "script_classes.h"
 #include "mem_context.h"
 #include "types/BSScript__StackFrame.h"
@@ -43,8 +44,6 @@ struct Struct_140a2a060_slotArray {
 static_assert(sizeof(Struct_140a2a060_slotArray) == 0x80, "Struct_140a2a060_slotArray layout");
 }
 
-extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__NativeFunctionBase* self);  // 1414aa340
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char vtbl_14199fe58[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned np);  // 1414aa0f0
 #define MK(t, ty) do { t = 0; *(volatile unsigned*)&t = (ty); } while (0)
@@ -72,20 +71,14 @@ struct Variable {
 // sub_140a0d2b0  name: BSScript::NativeFunction9<Actor,void,Actor *,float,float,float,float,float,float,float,float>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
 NativeFunction9* NativeFunction9::DeletingDtor_Actor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a0d2b0);
-  BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
-  if ((flags & 1) != 0)
-    operator_delete_sized(this, 0x58);
-  return this;
+  return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a1a580  name: BSScript::NativeFunction9<BGSMessage,bool,float,float,float,float,float,float,float,float,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction9<BGSMessage,bool,float,float,float,float,float,float,float,float,float>::`scalar deleting destructor', vtable sim 0.74)
 // Scalar deleting-dtor shape: base teardown, optional free(self, 0x58) when flags&1, returns self.
 NativeFunction9* NativeFunction9::DeletingDtor_BGSMessage(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a1a580);
-  BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
-  if (flags & 1)
-    operator_delete_sized(this, 0x58);
-  return this;
+  return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a2a060  name: BSScript::NativeFunction9<StaticFunctionTag,void,bool x8,unsigned>::NativeFunction9  // src: GUESS (confidence: medium) (ctor: base ctor, vtable, 9 param slots)
@@ -131,11 +124,7 @@ NativeFunction9* NativeFunction9::Construct(const char* name /* src: GUESS (high
 // sub_140a2abb0: scalar deleting destructor (base dtor, optional sized free of 0x58-byte object, return this)
 NativeFunction9* NativeFunction9::DeletingDtor_StaticFunctionTag(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140a2abb0);
-    BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
-    // bit 0 of the flags selects freeing the 0x58-byte object
-    if ((deleteFlags & 1) != 0)
-        operator_delete_sized(this, 0x58);
-    return this;
+    return DeletingDestructor<script::NativeFunctionBase>(this, deleteFlags);
 }
 
 // sub_140a2e4d0  name: BSScript::NativeFunction9<BSScript::StaticFunctionTag,void,bool,bool,bool,bool,bool,bool,bool,bool,unsigned int>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction9@UStaticFunctionTag@BSScript@@X_N_N_N_N_N_N_N_NI@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction9@UStaticFunctionTag@BSScript@@X_N_N_N_N_N_N_N_NI@BSScript)
@@ -145,14 +134,9 @@ bool NativeFunction9::MarshallAndDispatch_Global_BoolBoolBoolBoolBoolBoolBoolBoo
 }
 
 // sub_140a55d90  name: BSScript::NativeFunction9<TESObjectREFR,void,float,float,float,float,float,float,float,float,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction9<TESObjectREFR,void,float,float,float,float,float,float,float,float,float>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a55d90: call sub_1414aa340(this); if (flags & 1) free-with-size(this, 0x58); return this
 NativeFunction9* NativeFunction9::DeletingDtor_TESObjectREFR(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a55d90);
-    BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
-    // flag bit 0 = free the 0x58-byte object after cleanup
-    if (flags & 1)
-        operator_delete_sized(this, 0x58);
-    return this;
+    return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a5cea0  name: BSScript::NativeFunction9<TESObjectREFR,void,float,float,float,float,float,float,float,float,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction9@VTESObjectREFR@@XMMMMMMMMM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction9@VTESObjectREFR@@XMMMMMMMMM@BSScript)

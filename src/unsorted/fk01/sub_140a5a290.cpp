@@ -5,30 +5,6 @@
 #include "types/NativeFunction2.h"
 #include <stdint.h>
 
-namespace {
-struct Variant {
-    unsigned long long type;
-    unsigned long long value;
-    __forceinline Variant(const unsigned long long* src);
-    __forceinline ~Variant();
-};
-}
-
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
-
-namespace {
-__forceinline Variant::Variant(const unsigned long long* src) : type(0), value(0) {
-    *(unsigned*)&type = 0;
-    BSScript_Variable_Assign(&type, (unsigned long long*)src);
-}
-
-__forceinline Variant::~Variant() {
-    BSScript_Variable_Cleanup(this);
-}
-
-}
-
 extern "C" bool sub_140a5a290(const NativeFunction2* self, const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame) throw(...) {
     return script::MarshallAndDispatch<TESObjectREFR, void, bool, bool>(self, arSelf, arVM, auiStackID, arRetVal, arStackFrame);
 }

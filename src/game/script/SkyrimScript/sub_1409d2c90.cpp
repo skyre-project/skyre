@@ -6,6 +6,6 @@ using namespace storyevent;
 typedef Arguments<FormConverter, EmptyConverter, EmptyConverter, EmptyConverter, EmptyConverter, EmptyConverter> FormArguments;
 static_assert(sizeof(FormArguments) == 0x30, "FormArguments layout");
 
-extern "C" bool sub_1409d2c90(const FormArguments* self /* src: GUESS (high) */, Variables* variables /* src: GUESS (high) */) {
-    return self->Fill(variables);
+extern "C" bool sub_1409d2c90(const FormArguments* self /* src: GUESS (high) */, Variables* variables /* src: GUESS (high) */) throw(...) {
+    STORYEVENT_FILL(self, variables)
 }

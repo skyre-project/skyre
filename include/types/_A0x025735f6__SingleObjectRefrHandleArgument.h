@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct TESObjectREFR;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__SingleObjectRefrHandleArgument;
 
 struct _A0x025735f6__SingleObjectRefrHandleArgument_vtbl {
@@ -28,8 +30,8 @@ struct _A0x025735f6__SingleObjectRefrHandleArgument : public BSScript__IFunction
 
     // flat union member was: const _A0x025735f6__SingleObjectRefrHandleArgument_vtbl* vtbl; // classhdr: vtable access
 
-    void* refr;                               // 08  // src: GUESS (confidence: high) (reference passed to FindBoundObject as the single argument, released by the destructor)
-    void* virtualMachine;                     // 10  // src: GUESS (confidence: high) (constructed from the VM and passed to FindBoundObject)
+    TESObjectREFR* refr;                      // 08  // src: GUESS (confidence: high) (reference passed to FindBoundObject as the single argument, released by the destructor)
+    BSScript__IVirtualMachine* virtualMachine;// 10  // src: GUESS (confidence: high) (constructed from the VM and passed to FindBoundObject)
 };
 
 static_assert(sizeof(_A0x025735f6__SingleObjectRefrHandleArgument) == 0x18, "_A0x025735f6__SingleObjectRefrHandleArgument layout");

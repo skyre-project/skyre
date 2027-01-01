@@ -1,5 +1,6 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
+#include "deleting_destructor.h"
 #include "script_classes.h"
 #include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Stack.h"
@@ -56,14 +57,9 @@ __forceinline Variant_140a66680::~Variant_140a66680() {
 }
 
 // sub_140a0cfb0  name: BSScript::NativeFunction2<Actor,void,BGSOutfit * __ptr64,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<Actor,void,BGSOutfit * __ptr64,bool>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a0cfb0: calls sub_1414aa340(this); if (flag & 1) calls sub_1415a743c(this, 0x58); returns this.
 NativeFunction2* NativeFunction2::DeletingDtor_Actor_BGSOutfitBool(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a0cfb0);
-    BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
-    if ((flags & 1) != 0) {
-        operator_delete_sized(this, 0x58u);
-    }
-    return this;
+    return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a0d070  name: BSScript::NativeFunction2<Actor,void,TESObjectREFR * __ptr64,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<Actor,void,TESObjectREFR * __ptr64,bool>::`scalar deleting destructor', vtable sim 0.74)
@@ -77,13 +73,9 @@ NativeFunction2* NativeFunction2::DeletingDtor_Actor_TESObjectREFRBool(unsigned 
 }
 
 // sub_140a0d130  name: BSScript::NativeFunction2<Actor,bool,SpellItem * __ptr64,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<Actor,bool,SpellItem * __ptr64,bool>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a0d130: calls sub_1414aa340(self); if (flags & 1) sub_1415a743c(self, 0x58); returns self.
 NativeFunction2* NativeFunction2::DeletingDtor_Actor_SpellItemBool_ToBool(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a0d130);
-    BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
-    if ((flags & 1) != 0)
-        operator_delete_sized(this, 0x58u);
-    return this;
+    return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a11600  name: BSScript::NativeFunction2<Actor,void,BGSOutfit *,bool>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
@@ -108,32 +100,20 @@ bool NativeFunction2::MarshallAndDispatch_Actor_SpellItemBool_ToBool(const scrip
 // Deleting-dtor thunk: runs the dtor body, then sized operator delete (0x58) when flags&1; returns this.
 NativeFunction2* NativeFunction2::DeletingDtor_TESNPC(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a3dff0);
-    BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
-    // flags bit 0 = free the storage after the dtor body
-    if (flags & 1)
-        operator_delete_sized(this, 0x58);
-    return this;
+    return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a55750  name: BSScript::NativeFunction2<TESObjectREFR,void,BSFixedString const & __ptr64,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<TESObjectREFR,void,BSFixedString const & __ptr64,bool>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a55750: scalar deleting destructor (base dtor, then sized free if flag bit0 set); returns this.
 NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_StringBool(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a55750);
-    BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
-    if ((flags & 1) != 0)
-        operator_delete_sized(this, 0x58);
-    return this;
+    return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a55950  name: BSScript::NativeFunction2<TESObjectREFR,bool,TESObjectREFR * __ptr64,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<TESObjectREFR,bool,TESObjectREFR * __ptr64,bool>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a55950: call sub_1414aa340(self); if (flag & 1) sub_1415a743c(self, 0x58); return self.
 NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_TESObjectREFRBool_ToBool(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a55950);
-    BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
-    // bit 0 of flags requests the extra 0x58 call
-    if ((flags & 1) != 0)
-        operator_delete_sized(this, 0x58);
-    return this;
+    return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a59ce0  name: BSScript::NativeFunction2<TESObjectREFR,void,BSFixedString const &,bool>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
@@ -149,13 +129,9 @@ bool NativeFunction2::MarshallAndDispatch_TESObjectREFR_TESObjectREFRBool_ToBool
 }
 
 // sub_140a66270  name: BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,BSFixedString const & __ptr64,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,BSFixedString const & __ptr64,bool>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a66270: deleting-dtor wrapper: base dtor sub_1414aa340(this); if (flags&1) sized delete(this,0x58); return this.
 NativeFunction2* NativeFunction2::DeletingDtor_Global_StringBool(unsigned int flags) {
     SKD_FN(140a66270);
-    BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
-    if (flags & 1)
-        operator_delete_sized(this, 0x58u);
-    return this;
+    return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a66680  name: BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,BSFixedString const &,bool>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)

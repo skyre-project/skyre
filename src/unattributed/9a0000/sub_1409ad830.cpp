@@ -1,5 +1,7 @@
 // name: DecrementAndNotifyIfZero  // src: GUESS (confidence: medium) (decrements counter at +4, then calls a virtual slot on target with id and boolean Variant when zero)
 // Decrements a counter and dispatches a boolean Variant to a virtual callback when it reaches zero.
+#include "script_arguments.h"
+#include "types/BSScript__IVirtualMachine.h"
 #include <stdint.h>
 
 namespace {
@@ -14,34 +16,11 @@ struct Struct_1409ad830_self {
 static_assert(sizeof(Struct_1409ad830_self) == 0x18, "Struct_1409ad830_self layout");
 }
 
-namespace {
-struct Variant {
-    uint64_t typeAndFlags;
-    uint64_t value;
-
-    __forceinline Variant(unsigned char b) {
-        uint64_t tmp = 0;
-        *(uint32_t*)&tmp = 5;
-        typeAndFlags = tmp;
-        value = b;
-    }
-    __forceinline ~Variant();
-};
-
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-
-__forceinline Variant::~Variant() {
-    BSScript_Variable_Cleanup(this);
-}
-
-}  // namespace
-extern "C" void sub_1409ad830(Struct_1409ad830_self* self /* src: GUESS (high) */, unsigned char flag /* src: GUESS (medium) */) {
+extern "C" void sub_1409ad830(Struct_1409ad830_self* self /* src: GUESS (high) */, bool flag /* src: GUESS (medium) */) throw(...) {
     // counter at +4; the callback fires when it reaches zero
-    int count = self->count;  // src: GUESS (medium)
-    if (count == 0 || (--count, self->count = count, count == 0)) {
-        void* target = self->virtualMachine;  // src: GUESS (medium)
-        Variant variant(flag);  // src: GUESS (medium)
-        (*(void (**)(void*, unsigned int, Variant*))(*(char**)target + 0x158))(
-            target, self->stackId, &variant);
+    if (self->count) --self->count;
+    if (self->count == 0) {
+        auto vm = (BSScript__IVirtualMachine*)self->virtualMachine;  // src: GUESS (medium)
+        vm->ReturnFromLatent(self->stackId, &script::Returned<bool>::Pack(flag));
     }
 }

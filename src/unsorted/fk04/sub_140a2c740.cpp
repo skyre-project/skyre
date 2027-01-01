@@ -1,7 +1,6 @@
 // name: BSScript::NativeFunction1<BSScript::StaticFunctionTag,void,TESWordOfPower *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // Runs a static native Papyrus function that takes one object and returns nothing.
 #include "script_classes.h"
-#include "bsscript_variable.h"
 #include "types/NativeFunction1.h"
 
 struct VirtualMachine;  // BSScript::Internal::VirtualMachine

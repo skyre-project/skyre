@@ -91,7 +91,7 @@ struct BSScript__Internal__CodeTasklet : public BSScript__Internal__IFuncCallQue
     SKD_METHOD unsigned long long HandleJump(void* akArgStream__p); // sub_1414d2c90
     SKD_METHOD bool HandleCall(int* akArgStream /* name src: FO4_PDB */); // sub_1414d2fa0
     SKD_METHOD long long HandleReturn(long long akArgStream /* name src: FO4_PDB */); // sub_1414d3090
-    SKD_METHOD void OpArrayFindElement(BSScriptBitStreamCursor* cursor /* src: GUESS (high) */, bool fromEnd /* src: GUESS (high) */); // sub_1414d4020
+    __declspec(noinline) void OpArrayFindElement(BSScriptBitStreamCursor* cursor /* src: GUESS (high) */, bool fromEnd /* src: GUESS (high) */); // sub_1414d4020
 };
 
 static_assert(sizeof(BSScript__Internal__CodeTasklet) == 0x50, "BSScript__Internal__CodeTasklet layout");

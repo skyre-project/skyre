@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct TESPackage;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__SinglePackageArgument;
 
 struct _A0x025735f6__SinglePackageArgument_vtbl {
@@ -28,10 +30,10 @@ struct _A0x025735f6__SinglePackageArgument : public BSScript__IFunctionArguments
 
     // flat union member was: const _A0x025735f6__SinglePackageArgument_vtbl* vtbl; // classhdr: vtable access
 
-    void* package;                            // 08  // src: GUESS (confidence: high) (the sender passes the package of the package event)
-    void* unk10;                              // 10
+    TESPackage* package;                      // 08  // src: GUESS (confidence: high) (the sender passes the package of the package event)
+    BSScript__IVirtualMachine* virtualMachine;// 10  // src: GUESS (confidence: high) (passed on as the virtual machine when the variables of objects are made)
 };
 
 static_assert(sizeof(_A0x025735f6__SinglePackageArgument) == 0x18, "_A0x025735f6__SinglePackageArgument layout");
 static_assert(offsetof(_A0x025735f6__SinglePackageArgument, package) == 0x08, "_A0x025735f6__SinglePackageArgument layout");
-static_assert(offsetof(_A0x025735f6__SinglePackageArgument, unk10) == 0x10, "_A0x025735f6__SinglePackageArgument layout");
+static_assert(offsetof(_A0x025735f6__SinglePackageArgument, virtualMachine) == 0x10, "_A0x025735f6__SinglePackageArgument layout");

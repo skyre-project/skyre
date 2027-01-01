@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct TESMagicEffectApplyEvent;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__MagicEffectApplyArguments;
 
 struct _A0x025735f6__MagicEffectApplyArguments_vtbl {
@@ -28,10 +30,10 @@ struct _A0x025735f6__MagicEffectApplyArguments : public BSScript__IFunctionArgum
 
     // flat union member was: const _A0x025735f6__MagicEffectApplyArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    TESMagicEffectApplyEvent* event;          // 08  // src: GUESS (confidence: high) (the caster at 08 and the form id of the effect at 10 become the arguments)
+    BSScript__IVirtualMachine* virtualMachine;// 10  // src: GUESS (confidence: high) (passed on as the virtual machine when the variables of objects are made)
 };
 
 static_assert(sizeof(_A0x025735f6__MagicEffectApplyArguments) == 0x18, "_A0x025735f6__MagicEffectApplyArguments layout");
-static_assert(offsetof(_A0x025735f6__MagicEffectApplyArguments, unk08) == 0x08, "_A0x025735f6__MagicEffectApplyArguments layout");
-static_assert(offsetof(_A0x025735f6__MagicEffectApplyArguments, unk10) == 0x10, "_A0x025735f6__MagicEffectApplyArguments layout");
+static_assert(offsetof(_A0x025735f6__MagicEffectApplyArguments, event) == 0x08, "_A0x025735f6__MagicEffectApplyArguments layout");
+static_assert(offsetof(_A0x025735f6__MagicEffectApplyArguments, virtualMachine) == 0x10, "_A0x025735f6__MagicEffectApplyArguments layout");

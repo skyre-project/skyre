@@ -1,20 +1,17 @@
 // name: BSScript::Array::CountReferencesToTarget  // src: GUESS (confidence: medium) (the array side of sub_14148f100, which counts how often an object is reached from another one)
 // sub_14149c4c0: counts how often the elements of an array refer to one script object, directly or through the objects they
 // hold, up to a depth. Objects already seen are kept in a B-tree set and not entered again.
-#include "bsscript_variable.h"
+#include "script_native.h"
 #include <stdint.h>
 
 namespace {
-constexpr uint32_t kObjectType = 1;  // src: GUESS (high)
-constexpr uint32_t kFirstArrayType = 11;  // src: GUESS (high) (11 to 15: arrays of objects, strings, ints, floats, bools)
-constexpr uint32_t kFirstPointer = 16;  // src: GUESS (high) (above: the address of the type's record, bit 0 set for an array of it)
 
 // Struct_14149c4c0_array: the part of BSScript::Array this function reads; src: SHAPE
 struct Struct_14149c4c0_array {
     unsigned char _pad_0[0x10];
     uint32_t size;  // 10  // src: GUESS (high)
     unsigned char _pad_14[0xC];
-    ScriptVariable elements[1];  // 20  // src: GUESS (high)
+    script::Variable elements[1];  // 20  // src: GUESS (high)
 };
 static_assert(sizeof(Struct_14149c4c0_array) == 0x30, "Struct_14149c4c0_array layout");
 
@@ -52,25 +49,25 @@ struct InsertState {
 extern "C" Struct_14149c4c0_node* AllocateFromScrapHeap(Struct_14149c4c0_set* allocator, size_t size);  // 140ce3f70
 extern "C" bool BTreeNode_InsertRecursive_8fcf0(Struct_14149c4c0_set* set, Struct_14149c4c0_node* node, int* wasSplit, SplitNode* split, const uint64_t* key,
                                                 const uint64_t* value, InsertState* state, bool overwrite);
-extern "C" void** BSScript_Variable_AsObjectReference(const ScriptVariable* variable);  // 141490780: the address of the object pointer in a variable
+extern "C" void** BSScript_Variable_AsObjectReference(const script::Variable* variable);  // 141490780: the address of the object pointer in a variable
 extern "C" unsigned BSScript_Object_CountReferencesToTarget(void* object, const void* target, Struct_14149c4c0_set* visited, int depth);  // 14148f100
 
 namespace {
-__forceinline bool IsArray(const ScriptVariable& variable) {
-    const uint32_t type = (uint32_t)variable.type;  // src: GUESS (high)
-    return type - kFirstArrayType <= 4 || (type >= kFirstPointer && (type & 1) != 0);
+__forceinline bool IsArray(const script::Variable& variable) {
+    const unsigned type = (unsigned)variable.type.data;  // src: GUESS (high)
+    return type - script::kObjectArray <= 4 || (type >= 16 && (type & 1) != 0);
 }
 
 // The kind of value, with the types of single script classes reduced to "object" and "array of objects".
-__forceinline uint32_t KindOf(const ScriptVariable& variable) {
-    const uint32_t type = (uint32_t)variable.type;  // src: GUESS (high)
-    if (type < kFirstPointer) return type;
-    return IsArray(variable) ? kFirstArrayType : kObjectType;
+__forceinline unsigned KindOf(const script::Variable& variable) {
+    const unsigned type = (unsigned)variable.type.data;  // src: GUESS (high)
+    if (type < 16) return type;
+    return IsArray(variable) ? script::kObjectArray : script::kObject;
 }
 
-__forceinline bool HasValue(const ScriptVariable& variable) {
-    if (KindOf(variable) == 0) return false;
-    return (!IsArray(variable) && KindOf(variable) != kObjectType) || variable.value != 0;
+__forceinline bool HasValue(const script::Variable& variable) {
+    if (KindOf(variable) == script::kNone) return false;
+    return (!IsArray(variable) && KindOf(variable) != script::kObject) || variable.value != 0;
 }
 
 __forceinline bool Contains(const Struct_14149c4c0_set& set, uint64_t key) {
@@ -130,8 +127,8 @@ extern "C" unsigned sub_14149c4c0(const Struct_14149c4c0_array* array /* src: GU
                                   Struct_14149c4c0_set* visited /* src: GUESS (high) */, int depth /* src: GUESS (high) */) {
     unsigned references = 0;  // src: GUESS (high)
     for (uint32_t i = 0; i < array->size; ++i) {
-        const ScriptVariable& element = array->elements[i];  // src: GUESS (high)
-        if (!HasValue(element) || KindOf(element) != kObjectType) continue;
+        const script::Variable& element = array->elements[i];  // src: GUESS (high)
+        if (!HasValue(element) || KindOf(element) != script::kObject) continue;
 
         void** object = BSScript_Variable_AsObjectReference(&element);  // src: GUESS (high)
         if (*object == target) {
