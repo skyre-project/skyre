@@ -195,7 +195,6 @@ namespace {
 struct Struct_1411cdfd0_cfg;
 }
 
-namespace {
 // Opaque_1411ce850_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ce850_out;
 
