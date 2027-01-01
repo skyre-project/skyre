@@ -708,7 +708,6 @@ void* Actor::UpdateModelScale() {
 // sub_1406a7dd0: refresh cached float params via vtable dispatch and tail-call vfunc +0x698
 void* Actor::PrecacheData_a7dd0() {
     SKD_FN(1406a7dd0);
-    float eyeHeight;  // src: GUESS (low)  (returned by sub_1406a7bd0 = UpdateCachedEyeHeight)
     AIProcess* process;  // src: GUESS (medium)
     CachedValues* procData;  // src: GUESS (low)
     // refresh cached bound/radius values before pushing speeds into the AI process
@@ -717,41 +716,41 @@ void* Actor::PrecacheData_a7dd0() {
     this->UpdateHeight();
     Actor_CalculateCachedForwardLength(this);
     Actor_CalculateCachedDPS(this);
-    eyeHeight = this->CalculateCachedEyeLevel();
+    this->CalculateCachedEyeLevel();
     // each block below: write the cached value into AIProcess data and set its dirty flag
-    this->GetWalkSpeed();
+    float walkSpeed = this->GetWalkSpeed();
     process = this->currentProcess;
     if (process) {
         procData = process->cachedValues;
         if (procData) {
-            procData->cachedWalkSpeed = eyeHeight;
+            procData->cachedWalkSpeed = walkSpeed;
             process->cachedValues->flags |= 0x1000u;
         }
     }
-    this->GetFastWalkSpeed();
+    float fastWalkSpeed = this->GetFastWalkSpeed();
     process = this->currentProcess;
     if (process) {
         procData = process->cachedValues;
         if (procData) {
-            procData->cachedFastWalkSpeed = eyeHeight;
+            procData->cachedFastWalkSpeed = fastWalkSpeed;
             process->cachedValues->flags |= 0x400u;
         }
     }
-    this->GetJogSpeed();
+    float jogSpeed = this->GetJogSpeed();
     process = this->currentProcess;
     if (process) {
         procData = process->cachedValues;
         if (procData) {
-            procData->cachedJogSpeed = eyeHeight;
+            procData->cachedJogSpeed = jogSpeed;
             process->cachedValues->flags |= 0x800u;
         }
     }
-    this->GetRunSpeed();
+    float runSpeed = this->GetRunSpeed();
     process = this->currentProcess;
     if (process) {
         procData = process->cachedValues;
         if (procData) {
-            procData->cachedRunSpeed = eyeHeight;
+            procData->cachedRunSpeed = runSpeed;
             process->cachedValues->flags |= 0x2000u;
         }
     }
