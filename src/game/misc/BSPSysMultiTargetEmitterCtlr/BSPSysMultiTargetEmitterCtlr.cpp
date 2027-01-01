@@ -17,6 +17,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiObject.h"
 #include <math.h>
+#include "new_object.h"
 
 namespace {
 // Struct_140ff52b0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -315,21 +316,27 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::DeletingDtor(unsigne
     return this;
 }
 
-// sub_140ff5120  name: BSPSysMultiTargetEmitterCtlr::CreateObject  // src: FO4_PDB (BSPSysMultiTargetEmitterCtlr::CreateObject, obj order: same position between paired neighbours, sim 0.78)
-// Factory: TLS-tag-guarded allocation and construction of BSPSysMultiTargetEmitterCtlr (0xA0 bytes); returns nullptr on alloc failure.
-// static
-BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::CreateObject() {
-    SKD_FN(140ff5120);
-    AutoMemContext tag(MC_GB_SYSTEM);
-    BSPSysMultiTargetEmitterCtlr* obj = (BSPSysMultiTargetEmitterCtlr*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140f9ba70();
+MADE_BY(NiPSysEmitterCtlr, 0xA0, 140f9ba70);
+namespace made {
+namespace {
+struct BSPSysMultiTargetEmitterCtlr : NiPSysEmitterCtlr {
+    __forceinline BSPSysMultiTargetEmitterCtlr() {
+        ::BSPSysMultiTargetEmitterCtlr* obj = (::BSPSysMultiTargetEmitterCtlr*)this;
         (*(void**)obj) = BSPSysMultiTargetEmitterCtlr_vftable;
         obj->masterParticleSystem = 0;  // no particle system attached yet
         obj->maxFullEmitters = 0;
-        return obj;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140ff5120  name: BSPSysMultiTargetEmitterCtlr::CreateObject  // src: FO4_PDB (BSPSysMultiTargetEmitterCtlr::CreateObject, obj order: same position between paired neighbours, sim 0.78)
+// Makes one BSPSysMultiTargetEmitterCtlr.
+// static
+BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::CreateObject() {
+    SKD_FN(140ff5120);
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSPSysMultiTargetEmitterCtlr*)new made::BSPSysMultiTargetEmitterCtlr;
 }
 
 // sub_140ff53a0  name: BSPSysMultiTargetEmitterCtlr::Update  // src: FNV_XBOX_PDB (vtable slot 0x27 of BSPSysMultiTargetEmitterCtlr, by order between named slots)

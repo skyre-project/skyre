@@ -105,7 +105,7 @@ struct NiVectorExtraData : public NiExtraData {
     SKD_METHOD NiVectorExtraData* DeletingDtor(unsigned int flags);       // sub_140f1a4b0
     SKD_METHOD unsigned int CopyMembers_140f19f90(NiVectorExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f19f90
     SKD_METHOD bool IsEqual_140f1a1d0(const float* other /* src: GUESS (high) */); // sub_140f1a1d0
-    static SKD_METHOD NiVectorExtraData* Create_140f1a210(); // sub_140f1a210
+    static __declspec(noinline) NiVectorExtraData* Create_140f1a210(); // sub_140f1a210
 };
 
 static_assert(sizeof(NiVectorExtraData) == 0x28, "NiVectorExtraData layout");

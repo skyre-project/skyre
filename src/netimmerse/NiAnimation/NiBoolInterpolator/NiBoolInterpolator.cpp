@@ -18,6 +18,7 @@
 #include "types/NiRefObject.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f758d0_kStream: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -94,17 +95,6 @@ struct Struct_140f75f00_base {
     int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_140f75f00_base) == 0x76C, "Struct_140f75f00_base layout");
-}
-namespace {
-struct TagScope_140f75f00 {
-    int* slot;  // src: GUESS (medium) TLS slot holding the tag
-    int old;  // src: GUESS (medium) previous tag value
-    TagScope_140f75f00(int* s /* src: GUESS (medium) TLS slot pointer */) : slot(s) {
-        old = *s;
-        *s = 0x3f;
-    }
-    ~TagScope_140f75f00() { *slot = old; }
-};
 }
 
 // sub_140f75640  name: NiBoolInterpolator::CreateClone  // src: FO4_PDB (NiBoolInterpolator::CreateClone, vttail_end sim 0.80)
@@ -412,22 +402,26 @@ unsigned int NiBoolInterpolator::GetKeyStride_140f75cd0() {
     return (unsigned int)(unsigned char)(0);
 }
 
-// sub_140f75f00  name: NiBoolInterpolator::Create  // src: GUESS (confidence: medium) (allocates 0x30-byte object via MemoryManager, runs base init, sets vtable, bool value, and zeroes fi)
-// sub_140f75f00: allocate and init NiBoolInterpolator (0x30 bytes) under TLS tag scope 0x3f
-// static
-NiBoolInterpolator* NiBoolInterpolator::Create() {
-    SKD_FN(140f75f00);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local block array
-    Struct_140f75f00_base* base = (Struct_140f75f00_base*)tls[(unsigned)(*(int*)&g_tls_index)];  // src: GUESS (medium) per-thread data block
-    TagScope_140f75f00 tagScope((int*)&base->memContext);  // src: GUESS (medium) RAII tag-scope guard
-    NiBoolInterpolator* interp = (NiBoolInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (high) freshly allocated interpolator
-    if (interp) {
-        interp->Construct_140f6e9c0();
+MADE_BY(NiKeyBasedInterpolator, 0x30, 140f6e9c0);
+namespace made {
+namespace {
+struct NiBoolInterpolator : NiKeyBasedInterpolator {
+    __forceinline NiBoolInterpolator() {
+        ::NiBoolInterpolator* interp = (::NiBoolInterpolator*)this;
         (*(void**)interp) = NiBoolInterpolator_vftable;
         interp->boolValue = kInt8_2_copy2;
         interp->boolData = nullptr;
         interp->lastIdx = 0;  // zero-init of the index field
-        return interp;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f75f00  name: NiBoolInterpolator::Create  // src: GUESS (confidence: medium) (allocates 0x30-byte object via MemoryManager, runs base init, sets vtable, bool value, and zeroes fi)
+// Makes one NiBoolInterpolator.
+// static
+NiBoolInterpolator* NiBoolInterpolator::Create() {
+    SKD_FN(140f75f00);
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBoolInterpolator*)new made::NiBoolInterpolator;
 }

@@ -13,6 +13,7 @@
 #include "types/NiCloningProcess.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiCloningProcess;
 struct NiExtraData;
@@ -133,18 +134,24 @@ void* NiBooleanExtraData::Create() {
     return new Obj;
 }
 
+MADE_BY(NiExtraData, 0x20, 140ef9a70);
+namespace made {
+namespace {
+struct NiBooleanExtraData : NiExtraData {
+    __forceinline NiBooleanExtraData() {
+        char* extraData = (char*)this;
+        *(char**)extraData = NiBooleanExtraData_vftable;
+        extraData[0x18] = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f10040  name: NiBooleanExtraData::CreateInstance  // src: GUESS (confidence: medium) (allocates 0x20-byte object, calls base ctor, sets vtable and bool at +0x18, returns it or nullptr)
-// sub_140f10040: TLS-tagged lazy allocation of NiBooleanExtraData (vtbl 0x141a4ce38, bool at +0x18); returns nullptr on alloc failure.
+// Makes one NiBooleanExtraData.
 // static
 NiBooleanExtraData* NiBooleanExtraData::CreateInstance() {
     SKD_FN(140f10040);
-    AutoMemContext tag(MC_GB_EXTRADATA);  // temporarily tag the thread slot while allocating
-    char* extraData = (char*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (allocated NiBooleanExtraData)
-    if (extraData) {
-        NiExtraData_ctor_f9a70((NiExtraData*)extraData);  // base NiExtraData ctor
-        *(char**)extraData = NiBooleanExtraData_vftable;
-        extraData[0x18] = 0;
-        return (NiBooleanExtraData*)extraData;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiBooleanExtraData*)new made::NiBooleanExtraData;
 }

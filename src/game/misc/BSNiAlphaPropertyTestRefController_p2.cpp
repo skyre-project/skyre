@@ -15,9 +15,11 @@
 extern "C" char DAT_141b4db20[];
 MADE_BY(NiFloatInterpController, 0x50, 140f980c0);
 namespace made {
+namespace {
 struct BSNiAlphaPropertyTestRefController : NiFloatInterpController {
-    BSNiAlphaPropertyTestRefController() { vtable = BSNiAlphaPropertyTestRefController_vftable; }
+    __forceinline BSNiAlphaPropertyTestRefController() { vtable = BSNiAlphaPropertyTestRefController_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;

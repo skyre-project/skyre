@@ -157,7 +157,7 @@ struct NiBoolInterpolator : public NiKeyBasedInterpolator {
     SKD_METHOD unsigned int GetKeyType_140f75c80();     // sub_140f75c80
     SKD_METHOD void* GetKeyArray_140f75cb0();           // sub_140f75cb0
     SKD_METHOD unsigned int GetKeyStride_140f75cd0();   // sub_140f75cd0
-    static SKD_METHOD NiBoolInterpolator* Create();     // sub_140f75f00
+    static __declspec(noinline) NiBoolInterpolator* Create();     // sub_140f75f00
 };
 
 static_assert(sizeof(NiBoolInterpolator) == 0x30, "NiBoolInterpolator layout");

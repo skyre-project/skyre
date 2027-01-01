@@ -60,9 +60,11 @@ static_assert(sizeof(Struct_140fb1e20_entry) == 0x18, "Struct_140fb1e20_entry la
 extern "C" char DAT_141a64f98[];
 MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
 namespace made {
+namespace {
 struct NiPSysInitialRotAngleCtlr : NiPSysModifierFloatCtlr {
-    NiPSysInitialRotAngleCtlr() { vtable = NiPSysInitialRotAngleCtlr_vftable; }
+    __forceinline NiPSysInitialRotAngleCtlr() { vtable = NiPSysInitialRotAngleCtlr_vftable; }
 };
+}
 }  // namespace made
 extern "C" char DAT_141a64f98[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920

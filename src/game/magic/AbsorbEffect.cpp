@@ -16,11 +16,13 @@
 #include "new_object.h"
 
 extern "C" char DAT_1418f5270[];
-MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAXPEAXPEAX");
+MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAX00");
 namespace made {
+namespace {
 struct AbsorbEffect : ValueModifierEffect {
-    AbsorbEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = AbsorbEffect_vftable; }
+    __forceinline AbsorbEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = AbsorbEffect_vftable; }
 };
+}
 }  // namespace made
 extern "C" char DAT_1418f5270[];
 extern "C" __m128 DAT_141b5c730;

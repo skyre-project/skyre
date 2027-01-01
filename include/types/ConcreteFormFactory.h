@@ -190,7 +190,7 @@ struct ConcreteFormFactory : public IFormFactory {
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSSoundCategory(unsigned int flags /* src: GUESS (medium) */); // sub_140329170
     __declspec(noinline) TESForm* CreateImpl_BGSSoundDescriptorForm() throw(...); // sub_140329fe0
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSSoundDescriptorForm(unsigned int flags /* src: GUESS (medium) */); // sub_14032a090
-    SKD_METHOD TESForm* CreateImpl_BGSSoundOutput();    // sub_14032ad40
+    __declspec(noinline) TESForm* CreateImpl_BGSSoundOutput();    // sub_14032ad40
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSSoundOutput(unsigned int flags /* src: GUESS (medium) (bit 0 gates the sized delete) */); // sub_14032adf0
     __declspec(noinline) TESForm* CreateImpl_BGSTextureSet();     // sub_14032cce0
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSTextureSet(unsigned int flags /* src: GUESS (medium) */); // sub_14032cd60
@@ -209,7 +209,7 @@ struct ConcreteFormFactory : public IFormFactory {
     __declspec(noinline) TESForm* CreateImpl_BGSBodyPartData();   // sub_14038afa0
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSBodyPartData(unsigned int flags /* src: GUESS (medium) */); // sub_14038b020
     SKD_METHOD void** Destruct_BGSBodyPartData();       // sub_14038c280
-    SKD_METHOD TESForm* CreateImpl_BGSDialogueBranch(); // sub_14038c900
+    __declspec(noinline) TESForm* CreateImpl_BGSDialogueBranch(); // sub_14038c900
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSDialogueBranch(unsigned int freeOnFail /* src: GUESS (low) */); // sub_14038c9b0
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSEquipSlot(unsigned int flags); // sub_14038f260
     SKD_METHOD TESForm* CreateImpl_BGSHeadPart();       // sub_14038fcc0

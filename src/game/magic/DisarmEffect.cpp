@@ -18,11 +18,13 @@
 #include "new_object.h"
 
 extern "C" char DAT_1418f6ef0[];
-MADE_BY_WITH(StaggerEffect, 0x90, 1405e2bc0, (void*, void*, void*), "PEAXPEAXPEAX");
+MADE_BY_WITH(StaggerEffect, 0x90, 1405e2bc0, (void*, void*, void*), "PEAX00");
 namespace made {
+namespace {
 struct DisarmEffect : StaggerEffect {
-    DisarmEffect(void* a0, void* a1, void* a2) : StaggerEffect(a0, a1, a2) { vtable = DisarmEffect_vftable; }
+    __forceinline DisarmEffect(void* a0, void* a1, void* a2) : StaggerEffect(a0, a1, a2) { vtable = DisarmEffect_vftable; }
 };
+}
 }  // namespace made
 struct Obj;
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0

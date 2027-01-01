@@ -16,6 +16,7 @@
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f172f0_pkObject: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -46,19 +47,6 @@ extern "C" float DAT_141b5be28;
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope_140f17950 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f17950() {
-        unsigned idx = (*(int*)&g_tls_index);
-        slot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)idx * 8) + 0x768);
-        old = *slot;
-        *slot = 0x3d;
-    }
-    ~TagScope_140f17950() { *slot = old; }
-};
-}
 
 namespace {
 // reads count elements of width bytes into dst and advances the stream position by the bytes read
@@ -344,21 +332,27 @@ unsigned long long NiTriShapeData::CalculateNormals_140f1f0a0() {
     return sub_140efb0e0(this, 2);
 }
 
-// sub_140f17350  name: NiTriShapeData::CreateObject  // src: FO4_PDB (order: between 140f172f0 and 140f177f0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 187, here 186)
-// sub_140f17350: TLS-tagged allocation of a NiTriShapeData object (vtable, zeroed fields); returns it or nullptr.
-// static
-NiTriShapeData* NiTriShapeData::CreateObject() {
-    SKD_FN(140f17350);
-    AutoMemContext g(MC_GB_SYSTEM);
-    NiTriShapeData* p = (NiTriShapeData*)MemoryManager::Instance().Allocate(0x80, 0, 0);
-    if (p) {
-        p->Construct_140f1f020();
+MADE_BY(NiTriBasedGeomData, 0x80, 140f1f020);
+namespace made {
+namespace {
+struct NiTriShapeData : NiTriBasedGeomData {
+    __forceinline NiTriShapeData() {
+        ::NiTriShapeData* p = (::NiTriShapeData*)this;
         *(void**)p = NiTriShapeData_vftable;
         p->triListLength = 0;
         p->pusTriList = nullptr;
-        return p;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f17350  name: NiTriShapeData::CreateObject  // src: FO4_PDB (order: between 140f172f0 and 140f177f0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 187, here 186)
+// Makes one NiTriShapeData.
+// static
+NiTriShapeData* NiTriShapeData::CreateObject() {
+    SKD_FN(140f17350);
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiTriShapeData*)new made::NiTriShapeData;
 }
 
 // sub_140f17880  name: NiTriShapeData::GetTriangleIndices  // src: FO4_PDB (?GetTriangleIndices@NiTriShapeData@@UEBAXGAEAG00@Z, matching code)
@@ -384,18 +378,10 @@ void* NiTriShapeData::GetTriList() {
 }
 
 // sub_140f17950  name: NiTriShapeData::Create  // src: GUESS (confidence: medium) (0x80 alloc, vtable store, ctor call)
-// Allocates and constructs a NiTriShapeData (0x80 bytes) under a TLS scope-tag guard; returns it or null.
+// Makes one NiTriShapeData.
 // static
 NiTriShapeData* NiTriShapeData::Create() {
     SKD_FN(140f17950);
-    TagScope_140f17950 ts;
-    NiTriShapeData* obj = (NiTriShapeData*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140f1f020();  // src: GUESS (low)
-        (*(void**)obj) = NiTriShapeData_vftable;
-        obj->triListLength = 0;
-        obj->pusTriList = nullptr;
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiTriShapeData*)new made::NiTriShapeData;
 }

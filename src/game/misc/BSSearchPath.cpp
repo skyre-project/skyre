@@ -9,9 +9,11 @@
 extern "C" char DAT_141a43070[];
 MADE_BY(NiSearchPath, 0x218, 140eaef80);
 namespace made {
+namespace {
 struct BSSearchPath : NiSearchPath {
-    BSSearchPath() { vtable = BSSearchPath_vftable; }
+    __forceinline BSSearchPath() { vtable = BSSearchPath_vftable; }
 };
+}
 }  // namespace made
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 extern "C" void NiSearchPath_dtor(void* a);  // 140eaefb0

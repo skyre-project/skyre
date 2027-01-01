@@ -111,8 +111,8 @@ struct NiPSysAgeDeathModifier : public NiPSysModifier {
     SKD_METHOD NiPSysAgeDeathModifier* Construct_140fa6a30(); // sub_140fa6a30
     SKD_METHOD NiPSysAgeDeathModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fa6b30
     SKD_METHOD long long CopyMembers_140fa64c0(NiPSysAgeDeathModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fa64c0
-    static SKD_METHOD NiPSysAgeDeathModifier* CreateObject(); // sub_140fa66b0
-    static SKD_METHOD NiPSysAgeDeathModifier* Create(); // sub_140fa6a70
+    static __declspec(noinline) NiPSysAgeDeathModifier* CreateObject(); // sub_140fa66b0
+    static __declspec(noinline) NiPSysAgeDeathModifier* Create(); // sub_140fa6a70
 };
 
 static_assert(sizeof(NiPSysAgeDeathModifier) == 0x40, "NiPSysAgeDeathModifier layout");

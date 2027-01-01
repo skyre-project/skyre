@@ -13,6 +13,7 @@
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
 #include "types/NiCloningProcess.h"
+#include "new_object.h"
 
 namespace {
 // Struct_140efe090_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -248,18 +249,26 @@ unsigned int NiPointLight::CopyMembers_140efe1a0(NiPointLight* pDest /* name src
     return quadratic;  // this: GUESS (low)
 }
 
+MADE_BY(NiLight, 0x150, 140eed140);
+namespace made {
+namespace {
+struct NiPointLight : NiLight {
+    __forceinline NiPointLight() {
+        ::NiPointLight* obj = (::NiPointLight*)this;
+        (*(void**)obj) = NiPointLight_vftable;
+        obj->constAttenuation = 0;  // constAttenuation slot, zeroed as integer
+        obj->linearAttenuation = 1.0f;  // +0x144 = 1.0f, +0x148 = 0
+        obj->quadraticAttenuation = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140efe420  name: NiPointLight::CreateObject  // src: GUESS (confidence: medium) (allocates 0x150 bytes, runs base ctor, sets vtable, returns new object factory)
-// sub_140efe420: NiObject factory for NiPointLight: alloc 0x150 bytes under alloc tag 0x3d, run base ctor, set vtable + defaults.
+// Makes one NiPointLight.
 // static
 NiPointLight* NiPointLight::CreateObject() {
     SKD_FN(140efe420);
-    AutoMemContext g(MC_GB_SYSTEM);
-    NiPointLight* obj = (NiPointLight*)MemoryManager::Instance().Allocate(0x150, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();
-        (*(void**)obj) = NiPointLight_vftable;
-        *(unsigned int*)&obj->constAttenuation = 0;  // constAttenuation slot, zeroed as integer
-        *(unsigned long long*)&obj->linearAttenuation = 0x3f800000ULL;  // +0x144 = 1.0f, +0x148 = 0
-    }
-    return obj;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiPointLight*)new made::NiPointLight;
 }

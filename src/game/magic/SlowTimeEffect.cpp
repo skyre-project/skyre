@@ -13,6 +13,8 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "new_object.h"
+#include "mem_context.h"
 struct Actor;
 struct MagicTarget;
 extern "C" char DAT_1418fb8a8[];
@@ -47,20 +49,8 @@ struct Struct_1405e2500_threadCtx {
 static_assert(sizeof(Struct_1405e2500_threadCtx) == 0x76C, "Struct_1405e2500_threadCtx layout");
 }
 // Opaque_1405e2500_initA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405e2500_initA;
 // Opaque_1405e2500_initB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405e2500_initB;
-struct Opaque_1405e2500_tlsBlock;
-extern "C" void ScriptEffect_ctor(void* self, void* apCaster, void* apSpell, void* apEffect);
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope {
-    volatile int* slot;
-    int old;
-    explicit TagScope(volatile int* s) : slot(s), old(*s) { *s = 0x5F; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_1405e2460  name: SlowTimeEffect::SlowTimeEffect  // src: LE_MAP (??0SlowTimeEffect@@QAE@PAVActor@@PAVMagicItem@@PAVEffectItem@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // SlowTimeEffect ctor: base ctor call, set vtable and fields at +0xA0/+0xA4/+0xA8, return this.
@@ -162,23 +152,26 @@ SlowTimeEffect* SlowTimeEffect::DeletingDtor(unsigned int flags /* src: GUESS (m
     return this;
 }
 
-// sub_1405e2500  name: SlowTimeEffect::Instantiate  // src: FO4_PDB (?Instantiate@SlowTimeEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 13.2)
-// static
-SlowTimeEffect* SlowTimeEffect::Instantiate_1405e2500(void* initA__p, void* initB__p, Effect* initC /* src: GUESS (low) */) {
-    SKD_FN(1405e2500);
-    Opaque_1405e2500_initA* initA /* src: GUESS (low) */ = (Opaque_1405e2500_initA*)initA__p;
-    Opaque_1405e2500_initB* initB /* src: GUESS (low) */ = (Opaque_1405e2500_initB*)initB__p;
-    Opaque_1405e2500_tlsBlock* tlsBlock = (Opaque_1405e2500_tlsBlock*)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
-    Struct_1405e2500_threadCtx* threadCtx = (Struct_1405e2500_threadCtx*)((char**)tlsBlock)[g_tls_index];  // src: GUESS (medium) per-thread slot base
-    TagScope g((volatile int*)&threadCtx->memContext);
-    SlowTimeEffect* effect = (SlowTimeEffect*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium) newly allocated 0xB0 object
-    if (effect) {
-        ScriptEffect_ctor(effect, initA, initB, initC);  // src: GUESS (low)
+MADE_BY_WITH(ScriptEffect, 0xB0, 1405dd2c0, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct SlowTimeEffect : ScriptEffect {
+    __forceinline SlowTimeEffect(void* a0, void* a1, void* a2) : ScriptEffect(a0, a1, a2) {
+        ::SlowTimeEffect* effect = (::SlowTimeEffect*)this;
         (*(void**)effect) = SlowTimeEffect_vftable;
         (*(int*)&effect->activeSound.soundID) = -1;
         ((char*)effect)[0xA4] = 0;
         (*(int*)&effect->activeSound.state) = 0;
-        return (SlowTimeEffect*)effect;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_1405e2500  name: SlowTimeEffect::Instantiate  // src: FO4_PDB (?Instantiate@SlowTimeEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 13.2)
+// Makes one SlowTimeEffect.
+// static
+SlowTimeEffect* SlowTimeEffect::Instantiate_1405e2500(void* initA__p, void* initB__p, Effect* initC /* src: GUESS (low) */) {
+    SKD_FN(1405e2500);
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (SlowTimeEffect*)new made::SlowTimeEffect(initA__p, initB__p, initC);
 }

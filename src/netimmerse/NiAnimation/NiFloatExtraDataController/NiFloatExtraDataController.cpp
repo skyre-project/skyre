@@ -17,9 +17,11 @@
 extern "C" char DAT_141a550c0[];
 MADE_BY(NiExtraDataController, 0x60, 140f97260);
 namespace made {
+namespace {
 struct NiFloatExtraDataController : NiExtraDataController {
-    NiFloatExtraDataController() { vtable = NiFloatExtraDataController_vftable; }
+    __forceinline NiFloatExtraDataController() { vtable = NiFloatExtraDataController_vftable; }
 };
+}
 }  // namespace made
 
 namespace {

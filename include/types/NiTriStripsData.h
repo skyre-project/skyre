@@ -131,9 +131,9 @@ struct NiTriStripsData : public NiTriBasedGeomData {
     SKD_METHOD unsigned long long RecalcVertexNormals(); // sub_140f1f4d0
     SKD_METHOD long long SetData(uint16_t stripCount /* src: GUESS (high) */, void* stripLengths /* src: GUESS (high) */, void* stripLists /* src: GUESS (high) */);      // sub_140f18fc0
     SKD_METHOD short Replace(unsigned short stripCount /* src: GUESS (high) */, short* stripLengths /* src: GUESS (medium) */, char* stripLists /* src: GUESS (medium) */);         // sub_140f19030
-    static SKD_METHOD NiTriStripsData* CreateObject();  // sub_140f18900
+    static __declspec(noinline) NiTriStripsData* CreateObject();  // sub_140f18900
     SKD_METHOD void* GetStripLists();                   // sub_140f18fb0
-    static SKD_METHOD unsigned short* CreateObject_140f191c0(); // sub_140f191c0
+    static __declspec(noinline) unsigned short* CreateObject_140f191c0(); // sub_140f191c0
 };
 
 static_assert(sizeof(NiTriStripsData) == 0x88, "NiTriStripsData layout");

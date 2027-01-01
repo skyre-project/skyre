@@ -154,10 +154,10 @@ struct NiBSplineColorInterpolator : public NiBSplineInterpolator {
     SKD_METHOD bool GetChannelPosed(short channelIndex /* src: GUESS (medium) */);           // sub_140f78390
     SKD_METHOD NiBSplineColorInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f784b0
     SKD_METHOD unsigned int CopyMembers(NiBSplineColorInterpolator* dst /* src: GUESS (medium) */, void* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f77f10
-    static SKD_METHOD NiBSplineColorInterpolator* CreateObject(); // sub_140f780d0
+    static __declspec(noinline) NiBSplineColorInterpolator* CreateObject(); // sub_140f780d0
     SKD_METHOD unsigned int GetDimension_140f78350(unsigned short channel); // sub_140f78350
     SKD_METHOD unsigned int GetDegree_140f78370(unsigned short channel); // sub_140f78370
-    static SKD_METHOD NiBSplineColorInterpolator* Create(); // sub_140f783f0
+    static __declspec(noinline) NiBSplineColorInterpolator* Create(); // sub_140f783f0
 };
 
 static_assert(sizeof(NiBSplineColorInterpolator) == 0x48, "NiBSplineColorInterpolator layout");

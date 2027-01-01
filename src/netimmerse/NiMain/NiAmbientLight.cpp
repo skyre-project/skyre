@@ -15,9 +15,11 @@
 extern "C" char DAT_141a4ca30[];
 MADE_BY(NiLight, 0x140, 140eed140);
 namespace made {
+namespace {
 struct NiAmbientLight : NiLight {
-    NiAmbientLight() { vtable = NiAmbientLight_vftable; }
+    __forceinline NiAmbientLight() { vtable = NiAmbientLight_vftable; }
 };
+}
 }  // namespace made
 struct NiLight;
 extern "C" char DAT_141a4ca30[];

@@ -18,9 +18,11 @@
 extern "C" char DAT_141a63f50[];
 MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
 namespace made {
+namespace {
 struct NiPSysEmitterSpeedCtlr : NiPSysModifierFloatCtlr {
-    NiPSysEmitterSpeedCtlr() { vtable = NiPSysEmitterSpeedCtlr_vftable; }
+    __forceinline NiPSysEmitterSpeedCtlr() { vtable = NiPSysEmitterSpeedCtlr_vftable; }
 };
+}
 }  // namespace made
 
 namespace {

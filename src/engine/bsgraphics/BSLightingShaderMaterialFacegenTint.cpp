@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct BSLightingShaderMaterialBase;
 struct BSShaderMaterial;
 struct MemoryManager;
@@ -35,25 +36,26 @@ long long* BSLightingShaderMaterialFacegenTint::Ctor() {
     return (long long*)this;
 }
 
+MADE_BY(BSLightingShaderMaterialBase, 0xB0, 1415235f0);
+namespace made {
+namespace {
+struct BSLightingShaderMaterialFacegenTint : BSLightingShaderMaterialBase {
+    __forceinline BSLightingShaderMaterialFacegenTint() {
+        ::BSLightingShaderMaterialFacegenTint* mat = (::BSLightingShaderMaterialFacegenTint*)this;
+        *(void**)mat = BSLightingShaderMaterialFacegenTint_vftable;  // vtable pointer for the Facegen tint subclass
+        mat->tintColor.red = 0;
+        mat->tintColor.green = 0;
+        mat->tintColor.blue = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_141526e90  name: BSLightingShaderMaterialFacegenTint::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
-// Allocates and initialises a BSLightingShaderMaterialFacegenTint (0xB0 bytes) from the MM singleton; returns it or null.
+// Makes one BSLightingShaderMaterialFacegenTint.
 BSLightingShaderMaterialFacegenTint* BSLightingShaderMaterialFacegenTint::Create_141526e90() {
     SKD_FN(141526e90);
-    try {
-        // one-time init of the MM singleton (MemoryManager::OneTimeInit) before first use
-        BSLightingShaderMaterialFacegenTint* alloc = (BSLightingShaderMaterialFacegenTint*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium) raw 0xB0-byte MM allocation (MemoryManager::GetThreadScrapHeap)
-        BSLightingShaderMaterialFacegenTint* mat = alloc;  // src: GUESS (medium) same allocation, kept for the return value
-        if (alloc) {
-            alloc->BSLightingShaderMaterialBase::Construct();  // BSLightingShaderMaterial::Construct on the fresh allocation
-            *(void**)mat = BSLightingShaderMaterialFacegenTint_vftable;  // vtable pointer for the Facegen tint subclass
-            *(unsigned long long*)&mat->tintColor.red = 0;
-            *(unsigned int*)&mat->tintColor.blue = 0;
-            return mat;  // src: GUESS (low)
-        }
-        return alloc;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSLightingShaderMaterialFacegenTint*)new made::BSLightingShaderMaterialFacegenTint;
 }
 
 // sub_141526f20  name: BSLightingShaderMaterialFacegenTint::CopyMembers  // src: COMMONLIB (vtable slot 0x2: void CopyMembers(BSShaderMaterial* a_other) override)

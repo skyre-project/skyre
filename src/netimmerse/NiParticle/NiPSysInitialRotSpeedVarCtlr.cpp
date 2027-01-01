@@ -65,9 +65,11 @@ static_assert(sizeof(Struct_140fb2a20_entry) == 0x18, "Struct_140fb2a20_entry la
 extern "C" char DAT_141a65718[];
 MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
 namespace made {
+namespace {
 struct NiPSysInitialRotSpeedVarCtlr : NiPSysModifierFloatCtlr {
-    NiPSysInitialRotSpeedVarCtlr() { vtable = NiPSysInitialRotSpeedVarCtlr_vftable; }
+    __forceinline NiPSysInitialRotSpeedVarCtlr() { vtable = NiPSysInitialRotSpeedVarCtlr_vftable; }
 };
+}
 }  // namespace made
 namespace {
 // Struct_140fb2a20_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

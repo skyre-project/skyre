@@ -105,8 +105,8 @@ struct bhkPoseArray : public NiObject {
     SKD_METHOD void Destruct();                         // sub_1410c2fa0
     SKD_METHOD bool BoneMatch(Struct_140bf2450* nameList /* src: GUESS (low) (only the a2 shape is known: count at +0x30, entries at +0x28) */);         // sub_1410c3100
     SKD_METHOD void CreatePoseForRagdoll(char* dst /* src: GUESS (low) */, hkaSkeleton* skeleton /* src: GUESS (low) */, unsigned poseIndex /* src: GUESS (medium) */);         // sub_1410c3200
-    static SKD_METHOD bhkPoseArray* Create();           // sub_1410c2c30
-    static SKD_METHOD bhkPoseArray* Create_1410c3310(); // sub_1410c3310
+    static __declspec(noinline) bhkPoseArray* Create();           // sub_1410c2c30
+    static __declspec(noinline) bhkPoseArray* Create_1410c3310(); // sub_1410c3310
     SKD_METHOD void* Destruct_1410c33d0(unsigned int flags); // sub_1410c33d0
 };
 

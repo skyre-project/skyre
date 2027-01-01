@@ -17,6 +17,7 @@
 #include "global_names.h"  // global names
 #include "types/MemoryManager.h"
 #include "types/EffectSetting.h"
+#include "new_object.h"
 
 namespace {
 // Struct_p_a0_13: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -178,14 +179,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s) : slot(s), old(*s) { *s = 0x5F; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_1405c4030  name: CloakEffect::CloakEffect  // src: FO4_PDB (CloakEffect::CloakEffect, name bridge: our GUESS name, sim 0.91, call graph consistent)
 // CloakEffect ctor: base ctor, zero +0x90, set vftable, return this.
@@ -306,19 +299,24 @@ CloakEffect* CloakEffect::DeletingDtor(unsigned int flags) {
     return this;
 }
 
+MADE_BY_WITH(ActiveEffect, 0x98, 1405baa30, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct CloakEffect : ActiveEffect {
+    __forceinline CloakEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) {
+        ::CloakEffect* obj = (::CloakEffect*)this;
+        *(void**)obj = CloakEffect_vftable;
+        obj->nextTargetCheck = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1405c4070  name: CloakEffect::Instantiate  // src: FO4_PDB (order: between 1405c4030 and 1405c4170; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 196, here 219)
-// CloakEffect factory: TLS-tagged MM allocation of 0x98 bytes, base ctor, vtable set, returns object or null.
+// Makes one CloakEffect.
 // static
 CloakEffect* CloakEffect::Instantiate(TESObjectREFR* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, long long initArg3 /* src: GUESS (low) */) {
     SKD_FN(1405c4070);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope tagGuard(tagSlot);  // src: GUESS (medium)
-    CloakEffect* obj = (CloakEffect*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (high)
-    if (obj) {
-        obj->ActiveEffect::Construct(initArg1, initArg2, (void*)initArg3);  // src: GUESS (low)
-        *(void**)obj = CloakEffect_vftable;
-        obj->nextTargetCheck = 0;
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (CloakEffect*)new made::CloakEffect(initArg1, initArg2, (void*)initArg3);
 }

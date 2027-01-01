@@ -40,6 +40,7 @@ struct Opaque_141003bd0_unusedArg;
 extern "C" unsigned int DAT_14369a278;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char DAT_141a73438[];
 extern "C" void NiPSysModifier_CopyMembers(char* src, char* dst);  // 140fa0f00
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
@@ -104,14 +105,6 @@ struct Struct_141003860_dst {
 static_assert(sizeof(Struct_141003860_dst) == 0x38, "Struct_141003860_dst layout");
 }
 struct MemoryManager;
-namespace {
-struct TagScope_141003cb0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_141003cb0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_141003cb0() { *slot = old; }
-};
-}
 
 // sub_141003760  name: BSPSysScaleModifier::CreateClone  // src: FO4_PDB (BSPSysScaleModifier::CreateClone, vttail_end sim 0.79)
 // Allocates a 0x38-byte BSPSysScaleModifier, initializes it, and swaps its shared-ref slot at +0x30 with self's.
@@ -282,37 +275,33 @@ long long BSPSysScaleModifier::CopyMembers_141003860(void* pkDest__p, NiCloningP
     return ctrl;  // src: GUESS (low)
 }
 
+MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
+namespace made {
+namespace {
+struct BSPSysScaleModifier : NiPSysModifier {
+    __forceinline BSPSysScaleModifier() {
+        ::BSPSysScaleModifier* p = (::BSPSysScaleModifier*)this;
+        *(void**)p = BSPSysScaleModifier_vftable;
+        ((void**)p)[6] = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_141003a20  name: BSPSysScaleModifier::CreateObject  // src: FO4_PDB (BSPSysScaleModifier::CreateObject, grow rv6 G3)
-// Allocates and constructs a BSPSysScaleModifier (0x38 bytes) under a TLS tag scope; returns it or null.
+// Makes one BSPSysScaleModifier.
 // static
 BSPSysScaleModifier* BSPSysScaleModifier::CreateObject() {
     SKD_FN(141003a20);
-    AutoMemContext tag(MC_GB_SYSTEM);
-    BSPSysScaleModifier* p = (BSPSysScaleModifier*)MemoryManager::Instance().Allocate(0x38, 0, false);
-    if (p) {
-        p->Construct_140fa12b0();
-        *(void**)p = BSPSysScaleModifier_vftable;
-        ((void**)p)[6] = 0;
-        return p;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSPSysScaleModifier*)new made::BSPSysScaleModifier;
 }
 
 // sub_141003cb0  name: BSPSysScaleModifier::Create  // src: GUESS (confidence: medium) (allocates 0x38 bytes via MemoryManager, calls base init, sets vtable, returns new object)
-// BSPSysScaleModifier factory: allocate 0x38-byte object under TLS tag 0x3d, init vtable and +0x30.
+// Makes one BSPSysScaleModifier.
 // static
 BSPSysScaleModifier* BSPSysScaleModifier::Create() {
     SKD_FN(141003cb0);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-    unsigned idx = (*(int*)&g_tls_index);
-    unsigned* slot = &tls[idx]->memContext;
-    TagScope_141003cb0 scope(slot, 0x3d);
-    void** v = (void**)MemoryManager::Instance().Allocate(0x38, 0, false);
-    if (v) {
-        ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)v);
-        *v = BSPSysScaleModifier_vftable;
-        ((Struct_BSPSysScaleModifier_vftable*)v)->unk30 = 0;
-        return (BSPSysScaleModifier*)v;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSPSysScaleModifier*)new made::BSPSysScaleModifier;
 }

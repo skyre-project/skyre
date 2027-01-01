@@ -17,11 +17,13 @@
 #include "mem_context.h"
 
 extern "C" char DAT_1418f6c80[];
-MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAXPEAXPEAX");
+MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAX00");
 namespace made {
+namespace {
 struct DarknessEffect : ValueModifierEffect {
-    DarknessEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = DarknessEffect_vftable; }
+    __forceinline DarknessEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = DarknessEffect_vftable; }
 };
+}
 }  // namespace made
 struct Actor;
 struct MagicTarget;

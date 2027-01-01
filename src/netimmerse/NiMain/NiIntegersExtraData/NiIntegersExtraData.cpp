@@ -11,6 +11,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct NiExtraData;
 
 // Opaque_140f12590_buffer: an object the code only passes on; src: SHAPE (class not known)
@@ -150,19 +151,25 @@ bool NiIntegersExtraData::IsEqual(NiObject* object) {
     return false;
 }
 
-// sub_140f12770  name: NiIntegersExtraData::CreateObject  // src: FO4_PDB (order: between 140f12710 and 140f128e0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 180, here 185)
-// sub_140f12770: allocating ctor for NiIntegersExtraData (0x28 bytes) under TLS tag 0x3e scope.
-// static
-NiIntegersExtraData* NiIntegersExtraData::CreateObject_140f12770() {
-    SKD_FN(140f12770);
-    AutoMemContext tag(MC_GB_EXTRADATA);
-    NiIntegersExtraData* obj = (NiIntegersExtraData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140ef9a70();  // src: GUESS (low)
+MADE_BY(NiExtraData, 0x28, 140ef9a70);
+namespace made {
+namespace {
+struct NiIntegersExtraData : NiExtraData {
+    __forceinline NiIntegersExtraData() {
+        ::NiIntegersExtraData* obj = (::NiIntegersExtraData*)this;
         (*(const NiIntegersExtraData_vtbl**)(obj)) = (const NiIntegersExtraData_vtbl*)NiIntegersExtraData_vftable;  // class vtable
         obj->value = nullptr;
         obj->size = 0;
-        return obj;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f12770  name: NiIntegersExtraData::CreateObject  // src: FO4_PDB (order: between 140f12710 and 140f128e0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 180, here 185)
+// Makes one NiIntegersExtraData.
+// static
+NiIntegersExtraData* NiIntegersExtraData::CreateObject_140f12770() {
+    SKD_FN(140f12770);
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiIntegersExtraData*)new made::NiIntegersExtraData;
 }

@@ -18,7 +18,7 @@
 #include "types/NiSkinData.h"
 #include "new_object.h"
 
-MADE_BY_WITH(BSDismemberSkinInstance, 0xA0, 140ef64b0, (void*, void*), "PEAXPEAX");
+MADE_BY_WITH(BSDismemberSkinInstance, 0xA0, 140ef64b0, (void*, void*), "PEAX0");
 
 namespace {
 // Struct_BSDismemberSkinInstanceObj_tbl_el: the fields this code uses; src: SHAPE (8 accesses, class not known)

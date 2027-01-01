@@ -9,6 +9,7 @@
 #include "types/NiAVObject.h"
 #include "types/NiCloningProcess.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiLight;
 
@@ -101,22 +102,29 @@ unsigned int NiDirectionalLight::CopyMembers_140f04400(void* dst, NiCloningProce
     return value;  // src: GUESS (low)
 }
 
+MADE_BY(NiLight, 0x158, 140eed140);
+namespace made {
+namespace {
+struct NiDirectionalLight : NiLight {
+    __forceinline NiDirectionalLight() {
+        ::NiDirectionalLight* light = (::NiDirectionalLight*)this;
+        (*(void**)light) = NiDirectionalLight_vftable;
+        light->effectColor.red = 0;
+        light->effectColor.green = 0;
+        light->effectColor.blue = 0;
+        light->worldDir.x = 1.0f;
+        light->worldDir.y = 0;
+        light->worldDir.z = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f044a0  name: NiDirectionalLight::CreateObject  // src: GUESS (confidence: medium) (allocates 0x158-byte NiLight-derived object, runs NiLight ctor, sets vtable and defaults)
-// sub_140f044a0: NiObject factory for NiDirectionalLight: alloc 0x158 bytes under alloc tag 0x3d, run base ctor
-// (sub_140eed140 = NiLight ctor), set vtable + defaults (+0x140 = 1.0f / +0x144 = 0, +0x148 = 0, +0x14c..0x157 = 0).
+// Makes one NiDirectionalLight.
 // static
 NiLight* NiDirectionalLight::CreateObject() {
     SKD_FN(140f044a0);
-    AutoMemContext g(MC_GB_SYSTEM);
-    NiDirectionalLight* light = (NiDirectionalLight*)MemoryManager::Instance().Allocate(0x158, 0, 0);  // src: GUESS (medium)
-    if (light) {
-        // Offsets 0x140+ lie past the NiLight base (NiDirectionalLight fields), so they stay raw.
-        light->Construct();
-        (*(void**)light) = NiDirectionalLight_vftable;
-        *(unsigned long long*)&light->effectColor.red = 0;
-        *(unsigned int*)&light->effectColor.blue = 0;
-        *(unsigned long long*)&light->worldDir.x = 0x3f800000ULL;
-        *(unsigned int*)&light->worldDir.z = 0;
-    }
-    return light;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiLight*)new made::NiDirectionalLight;
 }

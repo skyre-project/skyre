@@ -45,6 +45,7 @@ static_assert(sizeof(Struct_140fbb920_node) == 0x18, "Struct_140fbb920_node layo
 extern "C" int DAT_14369a278;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char DAT_141a671d0[];
 extern "C" void NiPSysFieldModifier_ctor_c12a0(void* p);  // 140fc12a0
 extern "C" void NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* self, const char* name, void* a3, float a4, float a5, char a6, float a7);  // 140fc1110
@@ -60,21 +61,6 @@ struct Struct_140fbb270_obj {
 static_assert(sizeof(Struct_140fbb270_obj) == 0x5C, "Struct_140fbb270_obj layout");
 }
 // 140cde250
-namespace {
-struct TagScope_140fbb270 {
-    char* base;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140fbb270() {
-        unsigned long long idx = (unsigned long long)(unsigned)g_tls_index;  // src: GUESS (medium)
-        base = *(char**)((char*)__readgsqword(0x58) + idx * 8);
-        old = tls_memContext;
-        tls_memContext = MC_GB_PARTICLES;
-    }
-    ~TagScope_140fbb270() {
-        tls_memContext = old;
-    }
-};
-}
 namespace {
 // Struct_140fbb3c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fbb3c0_self {
@@ -266,25 +252,28 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::DeletingDtor(unsig
     return this;
 }
 
+MADE_BY(NiPSysFieldModifier, 0x60, 140fc12a0);
+namespace made {
+namespace {
+struct NiPSysTurbulenceFieldModifier : NiPSysFieldModifier {
+    __forceinline NiPSysTurbulenceFieldModifier() {
+        ::NiPSysTurbulenceFieldModifier* obj = (::NiPSysTurbulenceFieldModifier*)this;
+        (*(void**)obj) = NiPSysTurbulenceFieldModifier_vftable;
+        obj->frequency = 0;
+        ((Struct_140fbb270_obj*)obj)->lastUpdateTime = 0xFF7FFFFF;
+        obj->frequencyUpdateTime = 10000.0f;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fbb270  name: NiPSysTurbulenceFieldModifier::CreateObject  // src: FO4_PDB (NiPSysTurbulenceFieldModifier::CreateObject, obj order: same position between paired neighbours, sim 0.70)
-// sub_140fbb270: cloned from sub_140fbbdf0 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_140fbb270: TLS-tagged allocation of a 0x60-byte NiPSysTurbulenceFieldModifier with default field init.
+// Makes one NiPSysTurbulenceFieldModifier.
 // static
 NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::CreateObject() {
     SKD_FN(140fbb270);
-    TagScope_140fbb270 tag;  // src: GUESS (low)
-    NiPSysTurbulenceFieldModifier* obj = (NiPSysTurbulenceFieldModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140fc12a0();  // src: GUESS (low)
-        (*(void**)obj) = NiPSysTurbulenceFieldModifier_vftable;
-        // default field init; stored as raw bits (0, -FLT_MAX, 10000.0f)
-        *(unsigned int*)&obj->frequency = 0;
-        ((Struct_140fbb270_obj*)obj)->lastUpdateTime = 0xFF7FFFFF;
-        obj->frequencyUpdateTime = 10000.0f;
-    } else {
-        obj = nullptr;
-    }
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysTurbulenceFieldModifier*)new made::NiPSysTurbulenceFieldModifier;
 }
 
 // sub_140fbb3c0  name: NiPSysTurbulenceFieldModifier::Update  // src: FO4_PDB (NiPSysTurbulenceFieldModifier::Update, obj order: same position between paired neighbours, sim 0.68)

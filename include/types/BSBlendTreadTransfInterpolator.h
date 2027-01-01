@@ -139,8 +139,8 @@ struct BSBlendTreadTransfInterpolator : public NiBlendInterpolator {
     SKD_METHOD char Update_140f6d4c0(float time /* src: GUESS (medium) */, NiObjectNET* interpTarget /* src: GUESS (medium) */, unsigned* outSentinels /* src: GUESS (low) */); // sub_140f6d4c0
     SKD_METHOD void* CreateClone_140f6cf00(NiCloningProcess* cloningProcess); // sub_140f6cf00
     SKD_METHOD unsigned int CopyMembers_140f6cfe0(BSBlendTreadTransfInterpolator* pkDest /* name src: FO4_PDB */, void* kCloning__p); // sub_140f6cfe0
-    static SKD_METHOD BSBlendTreadTransfInterpolator* Create(); // sub_140f6ce40
-    static SKD_METHOD BSBlendTreadTransfInterpolator* Create_140f6d650(); // sub_140f6d650
+    static __declspec(noinline) BSBlendTreadTransfInterpolator* Create(); // sub_140f6ce40
+    static __declspec(noinline) BSBlendTreadTransfInterpolator* Create_140f6d650(); // sub_140f6d650
 };
 
 static_assert(sizeof(BSBlendTreadTransfInterpolator) == 0x50, "BSBlendTreadTransfInterpolator layout");

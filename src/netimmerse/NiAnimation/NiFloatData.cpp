@@ -13,6 +13,7 @@
 #include <windows.h>
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct Opaque_140f60b40_fn;
 
 // Opaque_140f60960_buf: an object the code only passes on; src: SHAPE (class not known)
@@ -185,30 +186,29 @@ void NiFloatData::Destruct() {
     }
 }
 
+MADE_BY(NiObject, 0x28, 140edcbc0);
+namespace made {
+namespace {
+struct NiFloatData : NiObject {
+    __forceinline NiFloatData() {
+        ::NiFloatData* floatData = (::NiFloatData*)this;
+        *(void**)floatData = NiFloatData_vftable;
+        floatData->numKeys = 0;
+        floatData->keys = 0;
+        floatData->type = 0;
+        floatData->keySize = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f60be0  name: NiFloatData::CreateObject  // src: FO4_PDB (NiFloatData::CreateObject, obj order: same position between paired neighbours, sim 0.79)
-// sub_140f60be0: TLS-tagged allocation and init of NiFloatData (0x28 bytes); returns object or null.
+// Makes one NiFloatData.
 // static
 NiFloatData* NiFloatData::CreateObject() {
     SKD_FN(140f60be0);
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *tlsSlot;  // src: GUESS (medium)
-    *tlsSlot = MC_GB_SYSTEM;
-    NiFloatData* floatData = 0;  // src: GUESS (medium)
-    try {
-        floatData = (NiFloatData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
-        if (floatData) {
-            ((NiObject * (*)(NiObject * self)) NiObject_ctor)(floatData);  // src: GUESS (low)
-            *(void**)floatData = NiFloatData_vftable;
-            floatData->numKeys = 0;
-            floatData->keys = 0;
-            floatData->type = 0;
-            floatData->keySize = 0;
-        }
-    } catch (...) {
-        throw;
-    }
-    *tlsSlot = savedTag;
-    return floatData;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiFloatData*)new made::NiFloatData;
 }
 
 // sub_140f60d90  name: NiFloatData::SetAnim  // src: FO4_PDB (NiFloatData::SetAnim, Diaphora partial match (Local affinity, ratio 0.712), agrees with candidate rank 1)

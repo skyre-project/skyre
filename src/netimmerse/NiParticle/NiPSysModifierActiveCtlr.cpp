@@ -43,9 +43,11 @@ static_assert(sizeof(Struct_140fb5740_node) == 0x18, "Struct_140fb5740_node layo
 extern "C" char DAT_141a65f80[];
 MADE_BY(NiPSysModifierBoolCtlr, 0x60, 140fc1a50);
 namespace made {
+namespace {
 struct NiPSysModifierActiveCtlr : NiPSysModifierBoolCtlr {
-    NiPSysModifierActiveCtlr() { vtable = NiPSysModifierActiveCtlr_vftable; }
+    __forceinline NiPSysModifierActiveCtlr() { vtable = NiPSysModifierActiveCtlr_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 struct NiPSysModifierActiveCtlr;

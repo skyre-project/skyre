@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include "types/NiPSysModifier.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f9f2c0_clone: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -191,22 +192,25 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter::DeletingDtor(unsigned int flags) {
     return this;
 }
 
+MADE_BY(NiPSysVolumeEmitter, 0x80, 140fc05f0);
+namespace made {
+namespace {
+struct NiPSysCylinderEmitter : NiPSysVolumeEmitter {
+    __forceinline NiPSysCylinderEmitter() {
+        ::NiPSysCylinderEmitter* emitter = (::NiPSysCylinderEmitter*)this;
+        (*(void**)emitter) = NiPSysCylinderEmitter_vftable;
+        emitter->emitterRadius = 0;  // zero unk78/unk7C
+        emitter->emitterHeight = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f9f570  name: NiPSysCylinderEmitter::CreateObject  // src: FO4_PDB (NiPSysCylinderEmitter::CreateObject, grow rv6 G3)
-// sub_140f9f570: cloned from sub_140f9f960 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a NiPSysCylinderEmitter (0x80 bytes) under TLS alloc-tag scope 0x42.
+// Makes one NiPSysCylinderEmitter.
 // static
 NiPSysCylinderEmitter* NiPSysCylinderEmitter::CreateObject() {
     SKD_FN(140f9f570);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);
-        NiPSysCylinderEmitter* emitter = (NiPSysCylinderEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
-        if (emitter) {
-            emitter->Construct_140fc05f0();  // src: GUESS (low)
-            (*(void**)emitter) = NiPSysCylinderEmitter_vftable;
-            *(unsigned long long*)&emitter->emitterRadius = 0;  // zero unk78/unk7C
-        }
-        return emitter;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysCylinderEmitter*)new made::NiPSysCylinderEmitter;
 }

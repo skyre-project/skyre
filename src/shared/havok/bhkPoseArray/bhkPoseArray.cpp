@@ -13,6 +13,7 @@
 #include "types/NiObject.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410c2700_stream1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -345,45 +346,38 @@ bhkPoseArray* bhkPoseArray::Construct() {
     return this;
 }
 
-// sub_1410c2c30  name: bhkPoseArray::Create  // src: GUESS (confidence: medium) (allocates 0x30-byte bhkPoseArray, sets vtable, zeroes pose fields)
-// Allocates and initializes a bhkPoseArray (0x30 bytes) under a TLS tag guard; returns it or null.
-// static
-bhkPoseArray* bhkPoseArray::Create() {
-    SKD_FN(1410c2c30);
-    AutoMemContext tagGuard(MC_GB_SYSTEM);  // src: GUESS (medium) (restores previous tag on exit)
-    bhkPoseArray* pose = (bhkPoseArray*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation)
-    if (pose) {
-        ((NiObject * (*)(NiObject * self)) NiObject_ctor)(pose);  // src: GUESS (low)
+MADE_BY(NiObject, 0x30, 140edcbc0);
+namespace made {
+namespace {
+struct bhkPoseArray : NiObject {
+    __forceinline bhkPoseArray() {
+        ::bhkPoseArray* pose = (::bhkPoseArray*)this;
         (*(const bhkPoseArray_vtbl**)(pose)) = (const bhkPoseArray_vtbl*)bhkPoseArray_vftable;
         pose->numBones = 0;
         pose->boneNameA = 0;
         pose->numPose = 0;
         pose->poseA = 0;
-        return pose;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_1410c2c30  name: bhkPoseArray::Create  // src: GUESS (confidence: medium) (allocates 0x30-byte bhkPoseArray, sets vtable, zeroes pose fields)
+// Makes one bhkPoseArray.
+// static
+bhkPoseArray* bhkPoseArray::Create() {
+    SKD_FN(1410c2c30);
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (bhkPoseArray*)new made::bhkPoseArray;
 }
 
 // sub_1410c3310  name: bhkPoseArray::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes via MemoryManager, runs base ctor, installs vtable, zeroes fields; no self argu)
-// sub_1410c3310 -- bhkPoseArray create fn: allocate 0x30 bytes from the MemoryManager under allocation
-// tag 0x3D, run the base ctor sub_140edcbc0, install the bhkPoseArray vtable and zero the two
-// (count, pointer) pairs at +0x10/+0x18 and +0x20/+0x28. Returns the object (null on failure).
+// Makes one bhkPoseArray.
 // static
 bhkPoseArray* bhkPoseArray::Create_1410c3310() {
     SKD_FN(1410c3310);
-    AutoMemContext g(MC_GB_SYSTEM);
-    bhkPoseArray* obj = (bhkPoseArray*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);  // src: GUESS (low)
-        (*(void**)obj) = bhkPoseArray_vftable;
-        obj->numBones = 0;  // src: FNV_XBOX_PDB
-        obj->boneNameA = 0;  // src: FNV_XBOX_PDB
-        obj->numPose = 0;  // src: FNV_XBOX_PDB
-        obj->poseA = 0;  // src: FNV_XBOX_PDB
-    } else {
-        obj = 0;
-    }
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (bhkPoseArray*)new made::bhkPoseArray;
 }
 
 // sub_1410c33d0  name: bhkPoseArray::~bhkPoseArray  // src: GUESS (confidence: high) (calls the inlined bhkPoseArray destructor, then frees the object when flags&1 is set)

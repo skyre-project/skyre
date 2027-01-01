@@ -54,6 +54,7 @@ extern "C" void QueuedAttachRecord_dtor(void* self);  // 1402dc4a0
 // sub_1402dc8c0  name: NiTMap<NiAVObject*,QUEUED_ATTACH>::~NiTMap  // src: GUESS (confidence: medium) (scalar deleting dtor; resets two vtables, runs base dtor twice, frees buffer at +0x10, conditionally)
 // sub_1402dc8c0: NiTMap<NiAVObject*,QUEUED_ATTACH> scalar deleting dtor (frees this if flag&1).
 #include "call_noexcept.h"
+#include "new_object.h"
 
 NiTMap* NiTMap::DeletingDtor_NiAVObject(unsigned int flag /* src: GUESS (medium) (bit 0 gates the free) */) {
     SKD_FN(1402dc8c0);
@@ -105,16 +106,23 @@ void NiTMap::DeleteItem(char* self /* src: GUESS (medium) */) {
     }
 }
 
+namespace made {
+namespace {
+struct Object : NewObject<0x30> {
+    __forceinline Object() {
+        Struct_1402dcb90_record* record = (Struct_1402dcb90_record*)this;
+        record->unk10 = 0;
+        record->unk18 = 0;
+        record->unk20 = 0;
+        record->unk28 = 1;  // flag byte set on new record
+    }
+};
+}
+}  // namespace made
+
 // sub_1402dcb90  name: NiTMap<NiAVObject *,`anonymous namespace'::QUEUED_ATTACH>::NewItem  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of NiTMapBase<DFALL<NiTMapItem<NiAVObject *,`anonymous namespace'::QUEUED_ATTACH> >,NiAVObject *,`anonymous namespace'::QUEUED_ATTACH>; the LE vtables of the classes with this slot have it there)
-// sub_1402dcb90: once-guarded MM allocate of 0x30-byte record, init fields, return ptr or null
+// Makes one Object.
 void* NiTMap::NewItem_NiAVObject_QUEUED_ATTACH() {
     SKD_FN(1402dcb90);
-    Struct_1402dcb90_record* record = (Struct_1402dcb90_record*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) 0x30-byte record from MM
-    if (!record)
-        return 0;
-    record->unk10 = 0;
-    record->unk18 = 0;
-    record->unk20 = 0;
-    record->unk28 = 1;  // flag byte set on new record
-    return record;  // src: GUESS (low)
+    return new made::Object;
 }

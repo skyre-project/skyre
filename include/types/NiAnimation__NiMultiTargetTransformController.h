@@ -8,5 +8,5 @@
 
 struct NiMultiTargetTransformController;  // classhdr: method type
 struct NiAnimation__NiMultiTargetTransformController {
-    static SKD_METHOD NiMultiTargetTransformController* Create(); // sub_140f5e670
+    static __declspec(noinline) NiMultiTargetTransformController* Create(); // sub_140f5e670
 };

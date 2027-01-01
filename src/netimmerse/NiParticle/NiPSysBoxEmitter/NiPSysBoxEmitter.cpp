@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "types/NiPSysModifier.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 struct MemoryManager;
 struct NiPSysVolumeEmitter;
@@ -110,26 +111,28 @@ bool NiPSysBoxEmitter::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     return (this->NiPSysVolumeEmitter::IsEqual((NiObject*)other) != 0) && other[0x1E] == this->emitterWidth && other[0x1F] == this->emitterHeight && other[0x20] == this->emitterDepth;
 }
 
+MADE_BY(NiPSysVolumeEmitter, 0x88, 140fc05f0);
+namespace made {
+namespace {
+struct NiPSysBoxEmitter : NiPSysVolumeEmitter {
+    __forceinline NiPSysBoxEmitter() {
+        ::NiPSysBoxEmitter* emitter = (::NiPSysBoxEmitter*)this;
+        (*(void**)emitter) = NiPSysBoxEmitter_vftable;
+        emitter->emitterWidth = 0;
+        emitter->emitterHeight = 0;
+        emitter->emitterDepth = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fa94c0  name: NiPSysBoxEmitter::CreateObject  // src: FO4_PDB (order: between 140fa9460 and 140fa96a0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 170, here 178)
-// sub_140fa94c0: cloned from sub_140fa98b0 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a NiPSysBoxEmitter (0x88 bytes) under TLS alloc-tag scope 0x42.
+// Makes one NiPSysBoxEmitter.
 // static
 NiPSysBoxEmitter* NiPSysBoxEmitter::CreateObject() {
     SKD_FN(140fa94c0);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);
-        NiPSysBoxEmitter* emitter = (NiPSysBoxEmitter*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (high) (allocation size 0x88 = sizeof NiPSysBoxEmitter)
-        if (emitter) {
-            emitter->Construct_140fc05f0();  // src: GUESS (low)
-            // install NiPSysBoxEmitter vtable
-            (*(void**)emitter) = NiPSysBoxEmitter_vftable;
-            *(unsigned long long*)&emitter->emitterWidth = 0;
-            *(unsigned int*)&emitter->emitterDepth = 0;
-        }
-        return emitter;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysBoxEmitter*)new made::NiPSysBoxEmitter;
 }
 
 // sub_140fa96e0  name: NiPSysBoxEmitter::ComputeVolumeInitialPositionAndVelocity  // src: LE_MAP (?ComputeVolumeInitialPositionAndVelocity@NiPSysBoxEmitter@@MAEXAAVNiTransform@@AAVNiPoint3@@1@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -175,22 +178,10 @@ NiPSysBoxEmitter* NiPSysBoxEmitter::Destruct_140fa9970(unsigned int flags) {
 }
 
 // sub_140fa98b0  name: NiPSysBoxEmitter::Create  // src: GUESS (confidence: medium) (allocates 0x88-byte emitter, sets vtable, zeroes tail fields)
-// Allocates and constructs a NiPSysBoxEmitter (0x88 bytes) under TLS alloc-tag scope 0x42.
+// Makes one NiPSysBoxEmitter.
 // static
 NiPSysBoxEmitter* NiPSysBoxEmitter::Create() {
     SKD_FN(140fa98b0);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);
-        NiPSysBoxEmitter* emitter = (NiPSysBoxEmitter*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
-        if (emitter) {
-            emitter->Construct_140fc05f0();  // src: GUESS (low)
-            (*(void**)emitter) = NiPSysBoxEmitter_vftable;
-            // tail fields are zeroed as raw integers, not floats
-            *(unsigned long long*)&emitter->emitterWidth = 0;
-            *(unsigned*)&emitter->emitterDepth = 0;
-        }
-        return emitter;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysBoxEmitter*)new made::NiPSysBoxEmitter;
 }

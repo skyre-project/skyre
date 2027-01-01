@@ -19,9 +19,11 @@
 extern "C" char DAT_141b4d888[];
 MADE_BY(NiPoint3InterpController, 0x58, 140f97e10);
 namespace made {
+namespace {
 struct BSEffectShaderPropertyColorController : NiPoint3InterpController {
-    BSEffectShaderPropertyColorController() { vtable = BSEffectShaderPropertyColorController_vftable; }
+    __forceinline BSEffectShaderPropertyColorController() { vtable = BSEffectShaderPropertyColorController_vftable; }
 };
+}
 }  // namespace made
 
 namespace {

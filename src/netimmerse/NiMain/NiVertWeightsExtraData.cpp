@@ -17,9 +17,11 @@
 extern "C" char DAT_141a4bcb8[];
 MADE_BY(NiExtraData, 0x18, 140ef9a70);
 namespace made {
+namespace {
 struct NiVertWeightsExtraData : NiExtraData {
-    NiVertWeightsExtraData() { vtable = NiVertWeightsExtraData_vftable; }
+    __forceinline NiVertWeightsExtraData() { vtable = NiVertWeightsExtraData_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 struct NiCloningProcess;

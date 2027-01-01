@@ -13,6 +13,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct NiObject;
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
@@ -33,14 +34,6 @@ extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331c470[];
 extern "C" char DAT_14331d7a0[];
 // 140edcbc0
-namespace {
-struct TagScope_140ef9b90 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140ef9b90(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TagScope_140ef9b90() { *slot = old; }
-};
-}
 
 // sub_140ef9880  name: NiExtraData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 void NiExtraData::LoadBinary(NiStream* stream) {
@@ -119,24 +112,26 @@ void NiExtraData::CopyMembers(NiExtraData* pDest /* name src: FO4_PDB */, NiClon
     BSFixedString_assign_b11e0(&pDest->name, &this->name);
 }
 
+MADE_BY(NiObject, 0x18, 140edcbc0);
+namespace made {
+namespace {
+struct NiExtraData : NiObject {
+    __forceinline NiExtraData() {
+        ::NiExtraData* extra = (::NiExtraData*)this;
+        (*(void**)extra) = NiExtraData_vftable;
+        extra->name.data = nullptr;  // clear name field
+    }
+};
+}
+}  // namespace made
+
 // sub_140ef99b0  name: NiExtraData::CreateObject  // src: FO4_PDB (order: between 140ef9960 and 140ef9a70; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 174, here 178)
-// sub_140ef99b0: TLS-tagged allocate + construct NiExtraData (0x18 bytes); returns object or nullptr.
+// Makes one NiExtraData.
 // static
 NiExtraData* NiExtraData::CreateObject() {
     SKD_FN(140ef99b0);
-    AutoMemContext t(MC_GB_EXTRADATA);  // src: GUESS (low)
-    // allocation of 0x18-byte NiExtraData block from the tagged heap
-    NiExtraData* extra = (NiExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
-    NiExtraData* result;  // src: GUESS (high)
-    if (extra) {
-        NiObject_ctor(extra);
-        (*(void**)extra) = NiExtraData_vftable;
-        extra->name.data = nullptr;  // clear name field
-        result = extra;
-    } else {
-        result = 0;
-    }
-    return result;
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiExtraData*)new made::NiExtraData;
 }
 
 // sub_1400e5220  name: NiExtraData::InitRTTI  // src: GUESS (confidence: medium) (static initialiser builds NiRTTI for "NiExtraData" with a parent via NiRTTI::NiRTTI)
@@ -148,21 +143,10 @@ void* NiExtraData::InitRTTI() {
 }
 
 // sub_140ef9b90  name: NiExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x18 bytes via MemoryManager, runs base ctor, sets vtable, returns object or null)
-// sub_140ef9b90: TLS-tag-guarded alloc of NiExtraData (0x18 bytes), ctor, set vtable; returns object or null.
+// Makes one NiExtraData.
 // static
 NiExtraData* NiExtraData::Create() {
     SKD_FN(140ef9b90);
-    unsigned tlsIndex = (*(unsigned*)&g_tls_index);  // src: GUESS (medium) (TLS slot index global)
-    ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB TLS array)
-    unsigned* tlsTag = &tlsBase[tlsIndex]->memContext;  // src: GUESS (medium) (per-thread tag field)
-    TagScope_140ef9b90 scope(tlsTag, 0x3E);
-
-
-    void** obj = (void**)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (MemoryManager alloc of 0x18 bytes)
-    if (obj) {
-        NiObject_ctor((NiObject*)obj);  // base ctor (src: GUESS (low))
-        obj[0] = NiExtraData_vftable;  // vtable pointer
-        obj[2] = 0;  // name field (BSFixedString) cleared
-    }
-    return (NiExtraData*)obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiExtraData*)new made::NiExtraData;
 }

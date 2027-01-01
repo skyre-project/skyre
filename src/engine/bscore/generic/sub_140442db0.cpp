@@ -4,6 +4,6 @@
 MADE_BY_WITH(ActorValueInfo, 0x128, 140445700, (int, int), "HH");
 
 // Makes one ActorValueInfo.
-extern "C" void* sub_140442db0() throw(...) {
+extern "C" void* sub_140442db0(void* factory) throw(...) {
     return new made::ActorValueInfo(-1, 0);
 }

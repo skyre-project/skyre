@@ -113,8 +113,8 @@ struct NiPSysSphereEmitter : public NiPSysVolumeEmitter {
     SKD_METHOD __int64 ComputeVolumeInitialPositionAndVelocity(float* kEmitterToPSys /* name src: FO4_PDB */, float* kPosition /* name src: FO4_PDB */, float* kVelocity /* name src: FO4_PDB */); // sub_140fb9e30
     SKD_METHOD NiPSysSphereEmitter* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fba0f0
     SKD_METHOD unsigned int CopyMembers(NiPSysSphereEmitter* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140fb9ae0
-    static SKD_METHOD NiPSysSphereEmitter* CreateObject(); // sub_140fb9c40
-    static SKD_METHOD NiPSysSphereEmitter* Create();    // sub_140fba040
+    static __declspec(noinline) NiPSysSphereEmitter* CreateObject(); // sub_140fb9c40
+    static __declspec(noinline) NiPSysSphereEmitter* Create();    // sub_140fba040
 };
 
 static_assert(sizeof(NiPSysSphereEmitter) == 0x80, "NiPSysSphereEmitter layout");

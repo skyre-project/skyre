@@ -138,7 +138,7 @@ struct BSValueNode : public BSNiNode {
     SKD_METHOD void ReserveAssociatedObject(BSMasterParticleSystem* obj /* src: GUESS (high) */); // sub_140fd3690
     SKD_METHOD BSValueNode* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fd37c0
     SKD_METHOD long long CopyMembers_140fd3220(BSValueNode* pDest /* name src: FO4_PDB */, long long arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fd3220
-    static SKD_METHOD BSValueNode* CreateObject();      // sub_140fd3470
+    static __declspec(noinline) BSValueNode* CreateObject();      // sub_140fd3470
     SKD_METHOD unsigned int ParseNameForValue_140fd35f0(); // sub_140fd35f0
     static SKD_METHOD void* RTTI_init();                // sub_1400e80b0
     static __declspec(noinline) void* Create();                   // sub_140fd3730

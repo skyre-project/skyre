@@ -7,25 +7,29 @@
 #include "skd_ints.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" char DAT_1418003e0[];
 
+MADE_BY(BSMultiBoundShape, 0x28, 140fe4fb0);
+namespace made {
+namespace {
+struct BSMultiBoundSphere : BSMultiBoundShape {
+    __forceinline BSMultiBoundSphere() {
+        ::BSMultiBoundSphere* sphere = (::BSMultiBoundSphere*)this;
+        *(void**)sphere = BSMultiBoundSphere_vftable;
+        sphere->center.x = 0;  // unk18/unk1C zeroed as one qword
+        sphere->center.y = 0;
+        sphere->center.z = 0;  // unk20
+    }
+};
+}
+}  // namespace made
+
 // sub_140fe5410  name: BSMultiBoundSphere::CreateObject  // src: FO4_PDB (BSMultiBoundSphere::CreateObject, grow rv6 G3)
+// Makes one BSMultiBoundSphere.
 // static
 BSMultiBoundSphere* BSMultiBoundSphere::CreateObject() {
     SKD_FN(140fe5410);
-    try {
-        BSMultiBoundSphere* sphere = (BSMultiBoundSphere*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high)
-        if (sphere) {
-            sphere->BSMultiBoundShape::Construct();  // src: GUESS (low)
-            // vtable pointer lives at offset 0
-            *(void**)sphere = BSMultiBoundSphere_vftable;
-            *(u64*)&sphere->center.x = 0;  // unk18/unk1C zeroed as one qword
-            *(unsigned int*)&sphere->center.z = 0;  // unk20
-            return sphere;  // src: GUESS (low)
-        }
-        return sphere;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSMultiBoundSphere*)new made::BSMultiBoundSphere;
 }

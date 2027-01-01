@@ -13,9 +13,11 @@
 extern "C" char DAT_141a6c628[];
 MADE_BY(BSRangeNode, 0x130, 140fdd7e0);
 namespace made {
+namespace {
 struct BSDamageStage : BSRangeNode {
-    BSDamageStage() { vtable = BSDamageStage_vftable; }
+    __forceinline BSDamageStage() { vtable = BSDamageStage_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 extern "C" char DAT_141a6c628[];

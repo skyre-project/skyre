@@ -150,10 +150,10 @@ struct NiBSplinePoint3Interpolator : public NiBSplineInterpolator {
     SKD_METHOD bool GetChannelPosed(short channelIndex /* src: GUESS (medium) */);           // sub_140f7b000
     SKD_METHOD NiBSplinePoint3Interpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f7b120
     SKD_METHOD unsigned int CopyMembers(NiBSplinePoint3Interpolator* dst /* src: GUESS (medium) */, void* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f7ab50
-    static SKD_METHOD NiBSplinePoint3Interpolator* CreateObject(); // sub_140f7ad10
+    static __declspec(noinline) NiBSplinePoint3Interpolator* CreateObject(); // sub_140f7ad10
     SKD_METHOD unsigned int GetDimension_140f7afc0(unsigned short channel); // sub_140f7afc0
     SKD_METHOD unsigned int GetDegree_140f7afe0(unsigned short channel); // sub_140f7afe0
-    static SKD_METHOD NiBSplinePoint3Interpolator* Create(); // sub_140f7b060
+    static __declspec(noinline) NiBSplinePoint3Interpolator* Create(); // sub_140f7b060
 };
 
 static_assert(sizeof(NiBSplinePoint3Interpolator) == 0x40, "NiBSplinePoint3Interpolator layout");

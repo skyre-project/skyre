@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" float DAT_1417ed698;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1417f6ba8;
@@ -38,21 +39,6 @@ static_assert(sizeof(Struct_140fbbdf0_obj) == 0x5C, "Struct_140fbbdf0_obj layout
 }
 extern "C" char DAT_141a671d0[];
 // 140cde250
-namespace {
-struct TagScope {
-    char* base;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope() {
-        unsigned long long idx = (unsigned long long)(unsigned)g_tls_index;  // src: GUESS (medium)
-        base = *(char**)((char*)__readgsqword(0x58) + idx * 8);
-        old = tls_memContext;
-        tls_memContext = MC_GB_PARTICLES;  // tag value set for the duration of the allocation
-    }
-    ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 
 // sub_140fbb0a0  name: NiPSysTurbulenceFieldModifier::CopyMembers  // src: FO4_PDB (NiPSysTurbulenceFieldModifier::CopyMembers, obj order: same position between paired neighbours, sim 0.89)
 // sub_140fbb0a0: calls sub_140fc0dc0, copies float a1+0x50 to a2+0x50, stores 1.0f/v (or 10000.0f if v < 0.0001f) at a2+0x54
@@ -92,22 +78,26 @@ void NiPSysTurbulenceFieldModifier::UpateNoAttenuationNoDistance(void* unusedArg
     }
 }
 
+MADE_BY(NiPSysFieldModifier, 0x60, 140fc12a0);
+namespace made {
+namespace {
+struct NiPSysTurbulenceFieldModifier : NiPSysFieldModifier {
+    __forceinline NiPSysTurbulenceFieldModifier() {
+        ::NiPSysTurbulenceFieldModifier* obj = (::NiPSysTurbulenceFieldModifier*)this;
+        (*(void**)obj) = NiPSysTurbulenceFieldModifier_vftable;
+        obj->frequency = 0;
+        ((Struct_140fbbdf0_obj*)obj)->lastUpdateTime = 0xFF7FFFFF;
+        obj->frequencyUpdateTime = 10000.0f;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fbbdf0  name: NiPSysTurbulenceFieldModifier::Create  // src: GUESS (confidence: medium) (allocates 0x60-byte object, runs base ctor, sets vtable and default field values)
-// sub_140fbbdf0: TLS-tagged allocation of a 0x60-byte NiPSysTurbulenceFieldModifier with default field init.
+// Makes one NiPSysTurbulenceFieldModifier.
 // static
 NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::Create() {
     SKD_FN(140fbbdf0);
-    TagScope tag;  // src: GUESS (medium)
-    NiPSysTurbulenceFieldModifier* obj = (NiPSysTurbulenceFieldModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140fc12a0();  // src: GUESS (low)
-        (*(void**)obj) = NiPSysTurbulenceFieldModifier_vftable;
-        // frequency fields are written as raw bit patterns (0 and 10000.0f)
-        *(unsigned*)&obj->frequency = 0;
-        ((Struct_140fbbdf0_obj*)obj)->lastUpdateTime = 0xFF7FFFFF;
-        obj->frequencyUpdateTime = 10000.0f;
-    } else {
-        obj = nullptr;
-    }
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysTurbulenceFieldModifier*)new made::NiPSysTurbulenceFieldModifier;
 }

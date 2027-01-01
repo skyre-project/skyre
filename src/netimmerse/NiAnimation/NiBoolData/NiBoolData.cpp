@@ -10,6 +10,8 @@
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "mem_context.h"
 
 namespace {
 // Struct_140f75590_keys: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -48,15 +50,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 struct MemoryManager;
-extern "C" NiObject* NiObject_ctor(NiObject* self);
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x3f; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long NiAnimationKey_GuaranteeKeyAtStartAndEnd(long long, int, void*, void*, float, float);
 
@@ -188,24 +181,29 @@ NiBoolData* NiBoolData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (med
     return this;  // src: GUESS (low)
 }
 
-// sub_140f750c0  name: NiBoolData::CreateObject  // src: FO4_PDB (order: between 140f75020 and 140f75200; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 180, here 186)
-// Allocates a NiBoolData object under the TLS tag scope; initialises vtable and fields, returns it or null.
-// static
-NiBoolData* NiBoolData::CreateObject() {
-    SKD_FN(140f750c0);
-    TagScope tag(&tls_memContext);
-    NiBoolData* obj = (NiBoolData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        NiObject_ctor(obj);  // src: GUESS (low)
+MADE_BY(NiObject, 0x28, 140edcbc0);
+namespace made {
+namespace {
+struct NiBoolData : NiObject {
+    __forceinline NiBoolData() {
+        ::NiBoolData* obj = (::NiBoolData*)this;
         (*(void**)obj) = NiBoolData_vftable;
         obj->numKeys = 0;
         obj->pkKeys = 0;
         obj->type = 0;
         obj->keySize = 0;
-    } else {
-        obj = 0;
     }
-    return obj;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_140f750c0  name: NiBoolData::CreateObject  // src: FO4_PDB (order: between 140f75020 and 140f75200; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 180, here 186)
+// Makes one NiBoolData.
+// static
+NiBoolData* NiBoolData::CreateObject() {
+    SKD_FN(140f750c0);
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBoolData*)new made::NiBoolData;
 }
 
 // sub_140f752e0  name: NiBoolData::GuaranteeKeysAtStartAndEnd  // src: FO4_PDB (order: between 140f75200 and 140f75330; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 73, here 67)

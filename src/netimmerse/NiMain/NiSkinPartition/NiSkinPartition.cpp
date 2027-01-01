@@ -21,6 +21,7 @@
 #include <stddef.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_NiSkinPartition_partitions_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -549,19 +550,25 @@ void* NiSkinPartition::InitRTTI() {
     return NiRTTI_ctor(NiSkinPartition_ms_RTTI, "NiSkinPartition", NiObject_ms_RTTI);
 }
 
-// sub_140f08f10  name: NiSkinPartition::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs ctor, sets vtable, returns object or nullptr)
-// sub_140f08f10: TLS-tagged allocation of a 0x28-byte NiSkinPartition (ctor sub_140edcbc0); returns it or nullptr.
-// static
-NiSkinPartition* NiSkinPartition::Create() {
-    SKD_FN(140f08f10);
-    AutoMemContext tag(MC_GB_SKIN);  // src: GUESS (medium) (TLS slot tag held for the call)
-    NiSkinPartition* obj = (NiSkinPartition*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high) (0x28 allocation sized to the struct)
-    if (obj) {
-        ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);  // src: GUESS (low)
+MADE_BY(NiObject, 0x28, 140edcbc0);
+namespace made {
+namespace {
+struct NiSkinPartition : NiObject {
+    __forceinline NiSkinPartition() {
+        ::NiSkinPartition* obj = (::NiSkinPartition*)this;
         (*(void**)obj) = NiSkinPartition_vftable;
         *(void**)&obj->partitions = 0;  // partitions pointer cleared
         obj->numPartitions = 0;
-        return obj;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f08f10  name: NiSkinPartition::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs ctor, sets vtable, returns object or nullptr)
+// Makes one NiSkinPartition.
+// static
+NiSkinPartition* NiSkinPartition::Create() {
+    SKD_FN(140f08f10);
+    AutoMemContext context(MC_GB_SKIN);
+    return (NiSkinPartition*)new made::NiSkinPartition;
 }

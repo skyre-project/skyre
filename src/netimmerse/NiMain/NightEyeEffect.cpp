@@ -17,11 +17,13 @@
 #include "new_object.h"
 
 extern "C" char DAT_1418f98e0[];
-MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAXPEAXPEAX");
+MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAX00");
 namespace made {
+namespace {
 struct NightEyeEffect : ValueModifierEffect {
-    NightEyeEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = NightEyeEffect_vftable; }
+    __forceinline NightEyeEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = NightEyeEffect_vftable; }
 };
+}
 }  // namespace made
 extern "C" char DAT_1418f98e0[];
 extern "C" void ValueModifierEffect_Finish(ValueModifierEffect* self);  // 1405e7570

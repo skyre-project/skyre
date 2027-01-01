@@ -11,6 +11,8 @@
 #include "skd_ints.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "mem_context.h"
 
 // Opaque_140f8abd0_noteArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f8abd0_noteArray;
@@ -39,14 +41,6 @@ extern "C" char DAT_14331c620[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_140f8a820  name: BSAnimNotes::LoadBinary  // src: FO4_PDB (BSAnimNotes::LoadBinary, vttail_end sim 0.94)
 // sub_140f8a820: refresh a counter via vtable call, then (if count != 0) allocate count*8 bytes into a1+0x10 and call sub_140ee50f0 once per element.
@@ -185,23 +179,25 @@ BSAnimNotes* BSAnimNotes::DeletingDtor(unsigned int deleteFlags /* src: GUESS (m
     return this;
 }
 
-// sub_140f8aab0  name: BSAnimNotes::CreateObject  // src: FO4_PDB (?CreateObject@BSAnimNotes@@SAPEAVNiObject@@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 6.2)
-// Allocates a 0x20-byte BSAnimNotes object under a TLS tag scope; runs base ctor, sets vtable and fields; returns it or null.
-// static
-BSAnimNotes* BSAnimNotes::CreateObject() {
-    SKD_FN(140f8aab0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    char* tagSlot = *(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768;  // src: GUESS (medium)
-    TagScope tagGuard((unsigned*)tagSlot, 0x3F);  // src: GUESS (low)
-    BSAnimNotes* obj = (BSAnimNotes*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    BSAnimNotes* result = obj;  // src: GUESS (medium)
-    if (obj) {
-        ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);
+MADE_BY(NiObject, 0x20, 140edcbc0);
+namespace made {
+namespace {
+struct BSAnimNotes : NiObject {
+    __forceinline BSAnimNotes() {
+        ::BSAnimNotes* obj = (::BSAnimNotes*)this;
         (*(void**)obj) = BSAnimNotes_vftable;
         obj->noteA = 0;
         obj->numNotes = 0;
-    } else {
-        result = 0;
     }
-    return result;
+};
+}
+}  // namespace made
+
+// sub_140f8aab0  name: BSAnimNotes::CreateObject  // src: FO4_PDB (?CreateObject@BSAnimNotes@@SAPEAVNiObject@@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 6.2)
+// Makes one BSAnimNotes.
+// static
+BSAnimNotes* BSAnimNotes::CreateObject() {
+    SKD_FN(140f8aab0);
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSAnimNotes*)new made::BSAnimNotes;
 }

@@ -6,6 +6,8 @@
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "mem_context.h"
 struct MemoryManager;
 
 namespace {
@@ -18,35 +20,28 @@ struct Struct_140ff6480_tls {
 static_assert(sizeof(Struct_140ff6480_tls) == 0x770, "Struct_140ff6480_tls layout");
 }
 
-
 extern "C" int DAT_14369a278;
 extern "C" char DAT_141a70f88[];
 
+MADE_BY(BSTriShape, 0x178, 140ef2250);
+namespace made {
 namespace {
-struct TlsRestore {
-    int* slot;
-    int old;
-    __forceinline ~TlsRestore() { *slot = old; }
-};
-}
-
-extern "C" BSTriShape* sub_140ff6480() {
-    // Per-thread slot; the guard restores the previous value on exit.
-    Struct_140ff6480_tls* tls = (Struct_140ff6480_tls*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium)
-    TlsRestore tlsRestore = {(int*)&tls->memContext, tls->memContext};  // src: GUESS (medium)
-    tls->memContext = 0x3d;
-    BSSubIndexTriShape* obj = (BSSubIndexTriShape*)MemoryManager::Instance().Allocate(0x178ULL, 0, false);  // src: GUESS (medium)
-    BSSubIndexTriShape* result = 0;  // src: GUESS (high)
-    if (obj) {
-        obj->Construct_140ef2250();
-        BSSubIndexTriShape* bytes = obj;  // src: GUESS (medium)
-        // Vtable pointer followed by zeroed fields and a default byte at 0x150.
+struct BSSubIndexTriShape : BSTriShape {
+    __forceinline BSSubIndexTriShape() {
+        ::BSSubIndexTriShape* bytes = (::BSSubIndexTriShape*)this;
         *(void**)bytes = BSSubIndexTriShape_vftable;
-        *(unsigned long long*)&bytes->numSegments = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
+        bytes->numSegments = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
+        bytes->unkSegCount = 0;
         bytes->segmentData = 0;
         *(unsigned short*)&bytes->needsSegmentUpdate = 0;
         bytes->type = 8;
-        result = obj;
     }
-    return result;
+};
+}
+}  // namespace made
+
+// Makes one BSSubIndexTriShape.
+extern "C" BSTriShape* sub_140ff6480() throw(...) {
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSTriShape*)new made::BSSubIndexTriShape;
 }

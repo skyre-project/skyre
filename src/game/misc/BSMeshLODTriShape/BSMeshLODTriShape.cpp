@@ -17,6 +17,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 extern "C" void* vtbl_141b4b4b8[];
 extern "C" long long BSTriShape_CopyMembers(char* src /* src: GUESS (medium) */, char* dst /* src: GUESS (medium) */, void* cloningProcess /* src: GUESS (medium) */);  // 140ef1ba0
@@ -45,7 +46,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct BSTriShape;
 struct MemoryManager;
 typedef long long i64;
-struct BSTriShape_141570020;
 extern "C" unsigned DAT_14369a278;
 // sub_14156f970  name: BSMeshLODTriShape::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141b4b4b8 (RTTI BSMeshLODTriShape) = BSTriShape::CreateClone in include/RE/B/BSTriShape.h)
 // BSMeshLODTriShape::CreateClone
@@ -146,21 +146,27 @@ BSMeshLODTriShape* BSMeshLODTriShape::DeletingDtor(unsigned int flags /* src: GU
     return this;
 }
 
-// sub_14156fbd0  name: BSMeshLODTriShape::CreateObject  // src: FO4_PDB (?CreateObject@BSMeshLODTriShape@@SAPEAVNiObject@@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 6.4)
-// sub_14156fbd0: TLS-tagged allocate+construct BSMeshLODTriShape (0x170 bytes), returns object or null
-// static
-BSMeshLODTriShape* BSMeshLODTriShape::CreateObject_14156fbd0() {
-    SKD_FN(14156fbd0);
-    AutoMemContext tag(MC_GB_SYSTEM);
-    char* newObj = (char*)MemoryManager::Instance().Allocate(0x170ull, 0u, false);  // src: GUESS (confidence: medium)
-    if (newObj) {
-        ((BSTriShape * (*)(void* p)) BSTriShape_ctor_f2250)(newObj);
+MADE_BY(BSTriShape, 0x170, 140ef2250);
+namespace made {
+namespace {
+struct BSMeshLODTriShape : BSTriShape {
+    __forceinline BSMeshLODTriShape() {
+        char* newObj = (char*)this;
         *(void**)newObj = BSMeshLODTriShape_vftable;
         newObj[0x108] = 3;
         newObj[0x150] = 5;
-        return (BSMeshLODTriShape*)newObj;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_14156fbd0  name: BSMeshLODTriShape::CreateObject  // src: FO4_PDB (?CreateObject@BSMeshLODTriShape@@SAPEAVNiObject@@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 6.4)
+// Makes one BSMeshLODTriShape.
+// static
+BSMeshLODTriShape* BSMeshLODTriShape::CreateObject_14156fbd0() {
+    SKD_FN(14156fbd0);
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSMeshLODTriShape*)new made::BSMeshLODTriShape;
 }
 
 // sub_14156fcd0  name: BSMeshLODTriShape::GetStartIndex  // src: FO4_PDB (order: between 14156fae0 and 14156fe50; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 127, here 126)
@@ -210,20 +216,12 @@ unsigned int BSMeshLODTriShape::GetNumPrimitivesAtLodMode(unsigned int countOrSl
 }
 
 // sub_141570020  name: BSMeshLODTriShape::Create  // src: GUESS (confidence: medium) (allocates 0x170 bytes via MemoryManager, runs a constructor, sets the vtable and fields, returns the)
-// sub_141570020: TLS-tagged allocate+construct of a BSMeshLODTriShape (0x170 bytes), returns it or null.
+// Makes one BSMeshLODTriShape.
 // static
 BSMeshLODTriShape* BSMeshLODTriShape::Create() {
     SKD_FN(141570020);
-    unsigned* slot = &tls_memContext;
-    AutoMemContext tag(MC_GB_SYSTEM);
-    char* newObj = (char*)MemoryManager::Instance().Allocate(0x170, 0, false);  // src: GUESS (confidence: medium)
-    if (newObj) {
-        ((BSTriShape_141570020 * (*)(void* self)) BSTriShape_ctor_f2250)(newObj);
-        *(void**)newObj = BSMeshLODTriShape_vftable;
-        newObj[0x108] = 3;
-        newObj[0x150] = 5;
-    }
-    return (BSMeshLODTriShape*)newObj;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSMeshLODTriShape*)new made::BSMeshLODTriShape;
 }
 
 // sub_14156fd70  name: BSMeshLODTriShape::HasDrawableLOD  // src: COMMUNITY (CrashLogger; the code agrees: tests BSMeshLODTriShape primitives at LOD levels, returns bool)

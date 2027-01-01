@@ -16,11 +16,13 @@
 #include "new_object.h"
 
 extern "C" char DAT_1418fbb70[];
-MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAXPEAXPEAX");
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAX00");
 namespace made {
+namespace {
 struct StaggerEffect : ActiveEffect {
-    StaggerEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = StaggerEffect_vftable; }
+    __forceinline StaggerEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = StaggerEffect_vftable; }
 };
+}
 }  // namespace made
 extern "C" char DAT_1418fbb70[];
 struct Obj;

@@ -146,11 +146,11 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD IPackageData* Create_BGSPackageDataTargetSelector(); // sub_14044fa70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSPackageDataTargetSelector(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14044fb70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSPackageDataRefOLD(unsigned int flags /* src: GUESS (medium) */); // sub_14044fcb0
-    SKD_METHOD IPackageData* Create_BGSPackageDataFloat(); // sub_14044fd40
+    __declspec(noinline) IPackageData* Create_BGSPackageDataFloat(); // sub_14044fd40
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSPackageDataFloat(unsigned int flags); // sub_14044fdd0
-    SKD_METHOD IPackageData* Create_BGSPackageDataInt(); // sub_14044fe60
+    __declspec(noinline) IPackageData* Create_BGSPackageDataInt(); // sub_14044fe60
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSPackageDataInt(unsigned int flags /* src: GUESS (medium) */); // sub_14044fef0
-    SKD_METHOD IPackageData* Create_BGSPackageDataBool(); // sub_14044ff80
+    __declspec(noinline) IPackageData* Create_BGSPackageDataBool(); // sub_14044ff80
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSPackageDataBool(unsigned int flags /* src: GUESS (medium) */); // sub_140450000
     SKD_METHOD IPackageData* Create_BGSPackageDataLocationWrapper(); // sub_140450090
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSPackageDataLocationWrapper(bool del); // sub_140450140
@@ -205,22 +205,22 @@ struct BSTDerivedCreator : public IBSTCreator {
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureAcquireExecState(); // sub_1404596a0
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureActivateExecState(); // sub_140459700
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureDialogueActivateExecState(); // sub_140459760
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureDoneExecState(); // sub_140459850
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureDoneExecState(); // sub_140459850
     SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureEatExecState(); // sub_1404598b0
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureEscortExecState(); // sub_140459920
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureFindExecState(); // sub_140459980
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureFindExecState(); // sub_140459980
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureFleeExecState(); // sub_1404599f0
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureFlightGrabExecState(); // sub_140459a50
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureFollowExecState(); // sub_140459ab0
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureGuardExecState(); // sub_140459b10
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureHoldPositionExecState(); // sub_140459b80
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureGuardExecState(); // sub_140459b10
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureHoldPositionExecState(); // sub_140459b80
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureHoverExecState(); // sub_140459be0
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureKeepAnEyeOnExecState(); // sub_140459c40
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureKeepAnEyeOnExecState(); // sub_140459c40
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureLockUnlockExecState(); // sub_140459cb0
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureOrbitExecState(); // sub_140459d10
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedurePatrolExecState(); // sub_140459d70
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureSandboxExecState(); // sub_140459dd0
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureSayExecState(); // sub_140459e30
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureSayExecState(); // sub_140459e30
     __declspec(noinline) IProcedureTreeExecState* CreateImpl_BGSProcedureShoutExecState(); // sub_140459e90
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureSitSleepExecState(); // sub_140459ef0
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureTravelExecState(); // sub_140459f50
@@ -228,15 +228,15 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD IProcedureTreeItem* Create_BGSProcedureTreeRandom(); // sub_14045a010
     SKD_METHOD IProcedureTreeExecState* CreateImpl_BGSProcedureTreeRandomExecState(); // sub_14045a090
     __declspec(noinline) IProcedureTreeItem* Create_BGSProcedureTreeSequence(); // sub_14045a170
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureTreeSequenceExecState(); // sub_14045a1f0
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureTreeSequenceExecState(); // sub_14045a1f0
     SKD_METHOD IProcedureTreeItem* Create_BGSProcedureTreeSimultaneous(); // sub_14045a260
     SKD_METHOD IProcedureTreeExecState* CreateImpl_BGSProcedureTreeSimultaneousExecState(); // sub_14045a2e0
     __declspec(noinline) IProcedureTreeItem* Create_BGSProcedureTreeStacked(); // sub_14045a380
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureTreeStackedExecState(); // sub_14045a400
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureTreeStackedExecState(); // sub_14045a400
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureUseIdleMarkerExecState(); // sub_14045a470
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureUseMagicExecState(); // sub_14045a4d0
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureUseWeaponExecState(); // sub_14045a530
-    SKD_METHOD IProcedureTreeExecState* Create_BGSProcedureWaitExecState(); // sub_14045a590
+    __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureWaitExecState(); // sub_14045a590
     __declspec(noinline) IProcedureTreeExecState* Create_BGSProcedureWanderExecState(); // sub_14045a5f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSProcedureDone(unsigned int flags /* src: GUESS (medium) */); // sub_14045ce00
     SKD_METHOD IProcedure* CreateImpl_BGSProcedureDone(); // sub_14045cf50
@@ -365,13 +365,13 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementMessageMovementTypeChange(unsigned int flags /* src: GUESS (high) */); // sub_1407a71f0
     SKD_METHOD MovementAgent* CreateImpl_MovementPlannerAgentDirectControl(); // sub_1407a75d0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPlannerAgentDirectControl(unsigned int flags /* src: GUESS (high) (bit 0 tests the delete-this flag) */); // sub_1407a76f0
-    SKD_METHOD MovementAgent* CreateImpl_MovementPlannerAgentHorseControls(); // sub_1407a7d80
+    __declspec(noinline) MovementAgent* CreateImpl_MovementPlannerAgentHorseControls(); // sub_1407a7d80
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPlannerAgentHorseControls(unsigned int flags /* src: GUESS (medium) */); // sub_1407a7e30
     SKD_METHOD MovementAgent* CreateImpl_MovementPlannerAgentKeepOffset(); // sub_1407a8280
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPlannerAgentKeepOffset(unsigned int flags /* src: GUESS (medium) */); // sub_1407a83a0
     __declspec(noinline) MovementAgent* CreateImpl_MovementPlannerAgentWarp(); // sub_1407a8e80
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPlannerAgentWarp(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1407a8f00
-    SKD_METHOD MovementAgent* CreateImpl_MovementTweenerAgentAnimationDriven(); // sub_1407aa9a0
+    __declspec(noinline) MovementAgent* CreateImpl_MovementTweenerAgentAnimationDriven(); // sub_1407aa9a0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementTweenerAgentAnimationDriven(unsigned int flags /* src: GUESS (medium) */); // sub_1407aaa50
     SKD_METHOD MovementAgent* CreateImpl_MovementTweenerAgentNodeFollower(); // sub_1407ab280
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementTweenerAgentNodeFollower(unsigned int flags /* src: GUESS (high) */); // sub_1407ab350
@@ -490,16 +490,16 @@ struct BSTDerivedCreator : public IBSTCreator {
     __declspec(noinline) BowReleaseHandler* CreateImpl_BowReleaseHandler(); // sub_1407d4fc0
     __declspec(noinline) void* CreateImpl_BowZoomStartHandler();  // sub_1407d5020
     __declspec(noinline) void* CreateImpl_BowZoomStopHandler();   // sub_1407d5080
-    SKD_METHOD CameraOverrideStartHandler* CreateImpl_CameraOverrideStartHandler(); // sub_1407d50e0
-    SKD_METHOD void* CreateImpl_CameraOverrideStopHandler(); // sub_1407d5140
-    SKD_METHOD void* CreateImpl_CameraShakeHandler();   // sub_1407d51a0
+    __declspec(noinline) CameraOverrideStartHandler* CreateImpl_CameraOverrideStartHandler(); // sub_1407d50e0
+    __declspec(noinline) void* CreateImpl_CameraOverrideStopHandler(); // sub_1407d5140
+    __declspec(noinline) void* CreateImpl_CameraShakeHandler();   // sub_1407d51a0
     __declspec(noinline) void* CreateImpl_ChairEnterHandler();    // sub_1407d5200
     __declspec(noinline) ChairFurnitureExitHandler* CreateImpl_ChairFurnitureExitHandler(); // sub_1407d5260
     __declspec(noinline) DeathEmoteHandler* CreateImpl_DeathEmoteHandler(); // sub_1407d52c0
     __declspec(noinline) DeathStopHandler* CreateImpl_DeathStopHandler(); // sub_1407d5320
     __declspec(noinline) DecapitateHandler* CreateImpl_DecapitateHandler(); // sub_1407d5380
     __declspec(noinline) DisableCharacterBumperHandler* CreateImpl_DisableCharacterBumperHandler(); // sub_1407d53e0
-    SKD_METHOD BSTDerivedCreator* CreateImpl_DisableCharacterPitchHandler(); // sub_1407d5440
+    __declspec(noinline) BSTDerivedCreator* CreateImpl_DisableCharacterPitchHandler(); // sub_1407d5440
     __declspec(noinline) EnableCharacterBumperHandler* CreateImpl_EnableCharacterBumperHandler(); // sub_1407d54a0
     __declspec(noinline) EnableCharacterPitchHandler* CreateImpl_EnableCharacterPitchHandler(); // sub_1407d5500
     __declspec(noinline) EndSummonAnimationHandler* CreateImpl_EndSummonAnimationHandler(); // sub_1407d5560
@@ -510,7 +510,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD void* CreateImpl_FlightActionGrabHandler(); // sub_1407d5740
     __declspec(noinline) FlightActionHandler* CreateImpl_FlightActionHandler(); // sub_1407d57a0
     __declspec(noinline) FlightActionReleaseHandler* CreateImpl_FlightActionReleaseHandler(); // sub_1407d5800
-    SKD_METHOD void* CreateImpl_FlightCrashLandStartHandler(); // sub_1407d5860
+    __declspec(noinline) void* CreateImpl_FlightCrashLandStartHandler(); // sub_1407d5860
     __declspec(noinline) FlightCruisingHandler* CreateImpl_FlightCruisingHandler(); // sub_1407d58c0
     __declspec(noinline) FlightHoveringHandler* CreateImpl_FlightHoveringHandler(); // sub_1407d5920
     __declspec(noinline) FlightLandEndHandler* CreateImpl_FlightLandEndHandler(); // sub_1407d5980
@@ -544,7 +544,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     __declspec(noinline) PlayerBedEnterHandler* CreateImpl_PlayerBedEnterHandler(); // sub_1407d6400
     __declspec(noinline) PlayerChairEnterHandler* CreateImpl_PlayerChairEnterHandler(); // sub_1407d6460
     __declspec(noinline) PlayerFurnitureExitHandler* CreateImpl_PlayerFurnitureExitHandler(); // sub_1407d64c0
-    SKD_METHOD void* CreateImpl_RagdollStartHandler();  // sub_1407d6520
+    __declspec(noinline) void* CreateImpl_RagdollStartHandler();  // sub_1407d6520
     __declspec(noinline) void* CreateImpl_RecoilStopHandler();    // sub_1407d6580
     __declspec(noinline) RemoveRagdollHandler* CreateImpl_RemoveRagdollHandler(); // sub_1407d65e0
     __declspec(noinline) RightHandSpellCastHandler* CreateImpl_RightHandSpellCastHandler(); // sub_1407d6640
@@ -648,7 +648,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatSearchLockData(unsigned int flags /* src: GUESS (high) */); // sub_1408cc040
     SKD_METHOD BSPathingRequest* Create_CombatPathingRequestStandard(); // sub_1408e4690
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatPathingRequestStandard(unsigned int flags /* src: GUESS (medium) */); // sub_1408e4740
-    SKD_METHOD BSPathingRequest* Create_CombatPathingRequestAdapter(); // sub_1408e4800
+    __declspec(noinline) BSPathingRequest* Create_CombatPathingRequestAdapter(); // sub_1408e4800
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatPathingRequestAdapter(unsigned int flags /* src: GUESS (medium) */); // sub_1408e48c0
     SKD_METHOD BSPathingRequest* CreateImpl_CombatPathingRequestMultiGoal(); // sub_1408e4980
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatPathingRequestMultiGoal(unsigned int flags /* src: GUESS (high) */); // sub_1408e4a90
@@ -700,12 +700,12 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementMessageWarpToLocation(unsigned int flags /* src: GUESS (high) */); // sub_141217ad0
     SKD_METHOD MovementMessage* CreateImpl_MovementMessageWarpToMultiple(); // sub_141217e40
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementMessageWarpToMultiple(unsigned int flags /* src: GUESS (low) */); // sub_141217f00
-    SKD_METHOD MovementMessage* CreateImpl_MovementMessageBlocked(); // sub_1412185b0
+    __declspec(noinline) MovementMessage* CreateImpl_MovementMessageBlocked(); // sub_1412185b0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementMessageBlocked(unsigned int flags /* src: GUESS (medium) */); // sub_141218630
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementMessagePlayIdle(unsigned int flags); // sub_14121a6d0
     SKD_METHOD MovementMessage* CreateImpl_MovementMessageFreezeDirection(); // sub_14121abd0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementMessageFreezeDirection(unsigned int flags /* src: GUESS (medium) */); // sub_14121ac60
-    SKD_METHOD MovementMessage* CreateImpl_MovementMessageSetStaticPath(); // sub_14121aeb0
+    __declspec(noinline) MovementMessage* CreateImpl_MovementMessageSetStaticPath(); // sub_14121aeb0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementMessageSetStaticPath(unsigned int flag); // sub_14121af30
     SKD_METHOD MovementMessage* CreateImpl_MovementMessageJump(); // sub_14121b160
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementMessageJump(unsigned int flags); // sub_14121b1f0
@@ -723,21 +723,21 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerArbiter(unsigned int flags /* src: GUESS (high) */); // sub_141223570
     SKD_METHOD MovementArbiter* CreateImpl_MovementPlannerArbiter(); // sub_141224590
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPlannerArbiter(unsigned int freeFlags /* src: GUESS (medium) */); // sub_141224700
-    SKD_METHOD MovementAgent* CreateImpl_MovementPathManagerAgentLoadedAreaMonitor(); // sub_1412273f0
+    __declspec(noinline) MovementAgent* CreateImpl_MovementPathManagerAgentLoadedAreaMonitor(); // sub_1412273f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPathManagerAgentLoadedAreaMonitor(unsigned int flags /* src: GUESS (medium) (bit 0 selects scalar delete) */); // sub_1412274a0
     SKD_METHOD MovementAgent* CreateImpl_MovementAgentPathFollowerFlight(); // sub_141227b00
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementAgentPathFollowerFlight(unsigned int flags /* src: GUESS (high) */); // sub_141227c10
     SKD_METHOD MovementAgent* CreateImpl_MovementAgentPathFollowerVirtual(); // sub_141229a60
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementAgentPathFollowerVirtual(unsigned int flags /* src: GUESS (medium) */); // sub_141229b40
-    SKD_METHOD void** CreateImpl_MovementHandlerAgentAngleController(); // sub_14122ad80
+    __declspec(noinline) void** CreateImpl_MovementHandlerAgentAngleController(); // sub_14122ad80
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentAngleController(unsigned int flags /* src: GUESS (medium) */); // sub_14122ae20
-    SKD_METHOD void** CreateImpl_MovementHandlerAgentAngleGain(); // sub_14122b430
+    __declspec(noinline) void** CreateImpl_MovementHandlerAgentAngleGain(); // sub_14122b430
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentAngleGain(unsigned int flags); // sub_14122b4d0
     SKD_METHOD void** CreateImpl_MovementHandlerAgentSpeedPassThrough(); // sub_14122bd20
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentSpeedPassThrough(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14122bdc0
-    SKD_METHOD void** CreateImpl_MovementHandlerAgentAnglePassThrough(); // sub_14122c030
+    __declspec(noinline) void** CreateImpl_MovementHandlerAgentAnglePassThrough(); // sub_14122c030
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentAnglePassThrough(unsigned int flags /* src: GUESS (high) */); // sub_14122c0d0
-    SKD_METHOD void** CreateImpl_MovementHandlerAgentDirectionPassThrough(); // sub_14122c3a0
+    __declspec(noinline) void** CreateImpl_MovementHandlerAgentDirectionPassThrough(); // sub_14122c3a0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentDirectionPassThrough(unsigned int flags /* src: GUESS (medium) */); // sub_14122c440
     __declspec(noinline) MovementAgent* CreateImpl_MovementHandlerAgentStrafing(); // sub_14122c910
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentStrafing(unsigned int flags /* src: GUESS (medium) */); // sub_14122c9b0
@@ -959,7 +959,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatPathRequestFlyingAttack(unsigned int flags /* src: GUESS (medium) */); // sub_1408ea2b0
     SKD_METHOD CombatObject* CreateImpl_1408ec860();    // sub_1408ec860
     SKD_METHOD BSTDerivedCreator* DeletingDtor_1408ec940(unsigned int flags); // sub_1408ec940
-    SKD_METHOD BSPathingRequest* CreateImpl_14085e140(); // sub_14085e140
+    __declspec(noinline) BSPathingRequest* CreateImpl_14085e140(); // sub_14085e140
     SKD_METHOD BSTDerivedCreator* DeletingDtor_14085e210(unsigned int flags /* src: GUESS (medium) */); // sub_14085e210
     SKD_METHOD BSPathingRequest* CreateImpl_14088f400(); // sub_14088f400
     SKD_METHOD BSTDerivedCreator* DeletingDtor_14088f4e0(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14088f4e0
@@ -977,7 +977,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* VBSPathingRequest(char flags);      // sub_1408bdc30
     SKD_METHOD BSPathingRequest* CreateImpl_CombatPathingGoalPolicySearch(); // sub_1408cbaa0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_1408cbb60(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1408cbb60
-    SKD_METHOD BSPathingRequest* CreateImpl_1408cc0d0(); // sub_1408cc0d0
+    __declspec(noinline) BSPathingRequest* CreateImpl_1408cc0d0(); // sub_1408cc0d0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_1408cc1a0(unsigned int flags /* src: GUESS (medium) */); // sub_1408cc1a0
     SKD_METHOD BSPathingRequest* Create_CombatPathingGoalPolicyFindCover(); // sub_1408d4f70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_1408d5030(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408d5030

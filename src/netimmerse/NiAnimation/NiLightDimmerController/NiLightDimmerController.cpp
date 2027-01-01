@@ -18,9 +18,11 @@
 extern "C" char DAT_141a59d88[];
 MADE_BY(NiFloatInterpController, 0x50, 140f980c0);
 namespace made {
+namespace {
 struct NiLightDimmerController : NiFloatInterpController {
-    NiLightDimmerController() { vtable = NiLightDimmerController_vftable; }
+    __forceinline NiLightDimmerController() { vtable = NiLightDimmerController_vftable; }
 };
+}
 }  // namespace made
 
 namespace {

@@ -15,6 +15,7 @@
 #include "types/NiAVObject.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f5ed30_interpVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -72,14 +73,6 @@ static_assert(sizeof(Struct_140f5ed30_linkNode) == 0xF8, "Struct_140f5ed30_linkN
 extern "C" void NiInterpController_CopyMembers(BSMultiTargetTreadTransfController* self, BSMultiTargetTreadTransfController* clone, void* attachData) throw(...);  // 140f5f7e0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a52f98[];
-namespace {
-struct TagScope {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope(int* s) : slot(s), old(*s) { *s = 0x3F; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void BSMultiTargetTreadTransfController_AllocateStorage(char* self, unsigned short interpCount, unsigned short linkCount);  // 140f5f380
 extern "C" void dtor_140f5faf0(void* self);
 extern "C" char vtbl_141a52f98[];
@@ -131,14 +124,6 @@ typedef void (*FnDel)(void*, int);
 }
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140f5e830 {
-    int* slot;
-    int old;
-    TagScope_140f5e830(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f5e830() { *slot = old; }
-};
-}
 struct Opaque_140f5ebc0_a5;
 namespace {
 struct Entry {
@@ -434,29 +419,29 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::Deleting
     return this;
 }
 
-// sub_140f5e830  name: BSMultiTargetTreadTransfController::CreateObject  // src: FO4_PDB (order: between 140f5e740 and 140f5e900; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 183, here 189)
-// Factory: TLS-tag-guarded alloc (0x68) + base ctor + vtable/field init for BSMultiTargetTreadTransfController.
-// static
-BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateObject() {
-    SKD_FN(140f5e830);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned*)&g_tls_index) * 8);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlock->memContext;  // src: GUESS (medium)
-    // Temporarily set the allocation tag for this thread; restored on scope exit.
-    TagScope_140f5e830 tag(tagSlot, 0x3F);
-    BSMultiTargetTreadTransfController* obj = (BSMultiTargetTreadTransfController*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
-    BSMultiTargetTreadTransfController* result;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();
+MADE_BY(NiInterpController, 0x68, 140f5fa00);
+namespace made {
+namespace {
+struct BSMultiTargetTreadTransfController : NiInterpController {
+    __forceinline BSMultiTargetTreadTransfController() {
+        ::BSMultiTargetTreadTransfController* obj = (::BSMultiTargetTreadTransfController*)this;
         *(void**)obj = BSMultiTargetTreadTransfController_vftable;
         obj->blendInterpsA = 0;
         obj->numInterps = 0;
         obj->linksA = 0;
         obj->numLinks = 0;
-        result = obj;
-    } else {
-        result = nullptr;
     }
-    return result;
+};
+}
+}  // namespace made
+
+// sub_140f5e830  name: BSMultiTargetTreadTransfController::CreateObject  // src: FO4_PDB (order: between 140f5e740 and 140f5e900; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 183, here 189)
+// Makes one BSMultiTargetTreadTransfController.
+// static
+BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateObject() {
+    SKD_FN(140f5e830);
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSMultiTargetTreadTransfController*)new made::BSMultiTargetTreadTransfController;
 }
 
 // sub_140f5ebc0  name: BSMultiTargetTreadTransfController::SetInterpolatorTarget  // src: LE_MAP (?SetInterpolatorTarget@BSMultiTargetTreadTransfController@@QAEXGPAVNiAVObject@@GPAULinkInfo@BSTreadTransfInterpolator@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -520,23 +505,12 @@ uint16_t BSMultiTargetTreadTransfController::GetInterpolatorIndexFx_140f5f180(co
 }
 
 // sub_140f5f590  name: BSMultiTargetTreadTransfController::CreateClone  // src: GUESS (confidence: medium) (allocates 0x68 bytes, runs NiTimeController ctor, sets controller vtable, zeroes derived fields, ret)
-// sub_140f5f590: TLS-tagged allocation of a 0x68-byte BSMultiTargetTreadTransfController, ctor and field init; returns null on alloc failure.
+// Makes one BSMultiTargetTreadTransfController.
 // static
 BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateClone_140f5f590() {
     SKD_FN(140f5f590);
-    // per-thread storage block, indexed by a global TLS slot
-    // tag the thread-local slot while the allocation runs, restored on scope exit
-    TagScope tag((int*)&tls_memContext);  // src: GUESS (medium)
-    BSMultiTargetTreadTransfController* controller = (BSMultiTargetTreadTransfController*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
-    if (!controller)
-        return nullptr;
-    controller->Construct();  // src: GUESS (low)
-    *(void**)controller = BSMultiTargetTreadTransfController_vftable;
-    controller->blendInterpsA = 0;
-    controller->numInterps = 0;
-    controller->linksA = 0;
-    controller->numLinks = 0;
-    return controller;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSMultiTargetTreadTransfController*)new made::BSMultiTargetTreadTransfController;
 }
 
 // sub_140f5ec40  name: BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex  // src: FO4_PDB (order: between 140f5ebc0 and 140f5ec90; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 49, here 62)

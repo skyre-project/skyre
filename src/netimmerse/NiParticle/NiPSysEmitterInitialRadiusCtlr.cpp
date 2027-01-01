@@ -74,9 +74,11 @@ static_assert(sizeof(Struct_140fae620_entry) == 0x18, "Struct_140fae620_entry la
 extern "C" char DAT_141a63550[];
 MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
 namespace made {
+namespace {
 struct NiPSysEmitterInitialRadiusCtlr : NiPSysModifierFloatCtlr {
-    NiPSysEmitterInitialRadiusCtlr() { vtable = NiPSysEmitterInitialRadiusCtlr_vftable; }
+    __forceinline NiPSysEmitterInitialRadiusCtlr() { vtable = NiPSysEmitterInitialRadiusCtlr_vftable; }
 };
+}
 }  // namespace made
 extern "C" char DAT_141a63550[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920

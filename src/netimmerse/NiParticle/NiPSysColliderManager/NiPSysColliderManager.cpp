@@ -17,6 +17,7 @@
 #include "types/NiPSysData.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140fa9b90_linked: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -96,7 +97,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 struct NiPSysModifier;
-extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier* self);
 // 140fa12b0
 // 140cde250
 namespace {
@@ -309,20 +309,26 @@ NiPSysColliderManager* NiPSysColliderManager::DeletingDtor(unsigned int deleteFl
     return this;
 }
 
+MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
+namespace made {
+namespace {
+struct NiPSysColliderManager : NiPSysModifier {
+    __forceinline NiPSysColliderManager() {
+        void** p = (void**)this;
+        *p = NiPSysColliderManager_vftable;
+        p[6] = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140fa9ce0  name: NiPSysColliderManager::CreateObject  // src: FO4_PDB (NiPSysColliderManager::CreateObject, grow rv6 G3)
-// Allocates a 0x38-byte NiPSysColliderManager under a TLS tag guard; returns it initialised or null.
+// Makes one NiPSysColliderManager.
 // static
 NiPSysColliderManager* NiPSysColliderManager::CreateObject() {
     SKD_FN(140fa9ce0);
-    AutoMemContext tag(MC_GB_PARTICLES);
-    void** p = (void**)MemoryManager::Instance().Allocate(0x38ull, 0u, false);
-    if (p) {
-        NiPSysModifier_ctor_a12b0((NiPSysModifier*)p);
-        *p = NiPSysColliderManager_vftable;
-        p[6] = 0;
-        return (NiPSysColliderManager*)p;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysColliderManager*)new made::NiPSysColliderManager;
 }
 
 namespace {

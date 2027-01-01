@@ -5,9 +5,11 @@
 extern "C" char DAT_141a6c3b0[];
 MADE_BY(BSRangeNode, 0x130, 140fdd7e0);
 namespace made {
+namespace {
 struct BSDebrisNode : BSRangeNode {
-    BSDebrisNode() { vtable = BSDebrisNode_vftable; }
+    __forceinline BSDebrisNode() { vtable = BSDebrisNode_vftable; }
 };
+}
 }  // namespace made
 
 struct BSDebrisNode;

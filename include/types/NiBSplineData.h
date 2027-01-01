@@ -102,8 +102,8 @@ struct NiBSplineData : public NiObject {
     SKD_METHOD unsigned int InsertControlPoints(const void* newData /* src: GUESS (low) */, int appendCount /* src: GUESS (low) */, int appendStride /* src: GUESS (low) */); // sub_140f76f40
     SKD_METHOD void GetValueDegree3(float t /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, unsigned channelCount /* src: GUESS (high) */, void* basisHandle /* src: GUESS (medium) */, unsigned channelOffset /* src: GUESS (medium) */);  // sub_140f77110
     SKD_METHOD void GetCompactedValueDegree3(float t /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, char* evalCtx /* src: GUESS (low) */, int ctrlOffset /* src: GUESS (low) */, float offset /* src: GUESS (medium) */, float range /* src: GUESS (medium) */); // sub_140f77460
-    static SKD_METHOD NiBSplineData* CreateObject();    // sub_140f76df0
-    static SKD_METHOD NiBSplineData* Create();          // sub_140f776d0
+    static __declspec(noinline) NiBSplineData* CreateObject();    // sub_140f76df0
+    static __declspec(noinline) NiBSplineData* Create();          // sub_140f776d0
 };
 
 static_assert(sizeof(NiBSplineData) == 0x28, "NiBSplineData layout");

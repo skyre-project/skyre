@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "types/NiCloningProcess.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 extern "C" void NiExtraData_CopyMembers(char* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
@@ -194,20 +195,27 @@ bool NiVectorExtraData::IsEqual_140f1a1d0(const float* other /* src: GUESS (high
     return other[6] == selfFloats[6] && other[7] == selfFloats[7] && other[8] == selfFloats[8] && other[9] == selfFloats[9];
 }
 
+MADE_BY(NiExtraData, 0x28, 140ef9a70);
+namespace made {
+namespace {
+struct NiVectorExtraData : NiExtraData {
+    __forceinline NiVectorExtraData() {
+        ::NiVectorExtraData* obj = (::NiVectorExtraData*)this;
+        *(void**)obj = NiVectorExtraData_vftable;
+        obj->vectorZ = 0;
+        obj->vectorW = 0;
+        obj->vectorX = 0;
+        obj->vectorY = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f1a210  name: NiVectorExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object under tag 0x3e, runs base ctor, sets vtable, zeroes fields)
-// sub_140f1a210: NiObject factory for NiVectorExtraData: alloc 0x28 bytes under alloc tag 0x3e, run base ctor, set vtable + defaults.
+// Makes one NiVectorExtraData.
 // static
 NiVectorExtraData* NiVectorExtraData::Create_140f1a210() {
     SKD_FN(140f1a210);
-    AutoMemContext g(MC_GB_EXTRADATA);  // src: GUESS (low) (RAII restore of alloc tag)
-    // MemoryManager::GetThreadScrapHeap allocates the raw 0x28-byte block
-    NiVectorExtraData* obj = (NiVectorExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140ef9a70();
-        *(void**)obj = NiVectorExtraData_vftable;
-        // defaults for the two 8-byte fields past the header
-        *(unsigned long long*)&obj->vectorZ = 0;
-        *(unsigned long long*)&obj->vectorX = 0;
-    }
-    return obj;
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiVectorExtraData*)new made::NiVectorExtraData;
 }

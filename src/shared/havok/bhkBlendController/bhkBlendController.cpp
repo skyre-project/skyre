@@ -17,9 +17,11 @@
 extern "C" char DAT_141a917c0[];
 MADE_BY(NiTimeController, 0x48, 140ef8230);
 namespace made {
+namespace {
 struct bhkBlendController : NiTimeController {
-    bhkBlendController() { vtable = bhkBlendController_vftable; }
+    __forceinline bhkBlendController() { vtable = bhkBlendController_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 

@@ -13,6 +13,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f72c00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -245,19 +246,24 @@ NiBlendBoolInterpolator* NiBlendBoolInterpolator::DeletingDtor(unsigned int dele
     return this;
 }
 
+MADE_BY(NiBlendInterpolator, 0x50, 140f5ccf0);
+namespace made {
+namespace {
+struct NiBlendBoolInterpolator : NiBlendInterpolator {
+    __forceinline NiBlendBoolInterpolator() {
+        ::NiBlendBoolInterpolator* interp = (::NiBlendBoolInterpolator*)this;
+        (*(void**)interp) = NiBlendBoolInterpolator_vftable;
+        interp->boolValue = kInt8_2_copy2;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f73050  name: NiBlendBoolInterpolator::Create  // src: GUESS (confidence: medium) (allocates 0x50-byte NiBlendBoolInterpolator, sets vtable)
-// Allocates and constructs a NiBlendBoolInterpolator (0x50 bytes) under a TLS tag scope; returns it or null.
+// Makes one NiBlendBoolInterpolator.
 // static
 NiBlendBoolInterpolator* NiBlendBoolInterpolator::Create() {
     SKD_FN(140f73050);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (per-thread tag slot)
-    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium) (RAII restore of tag slot)
-    NiBlendBoolInterpolator* interp = (NiBlendBoolInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) (newly allocated interpolator)
-    if (interp) {
-        interp->Construct_140f5ccf0();  // src: GUESS (low)
-        (*(void**)interp) = NiBlendBoolInterpolator_vftable;
-        interp->boolValue = kInt8_2_copy2;
-        return interp;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBlendBoolInterpolator*)new made::NiBlendBoolInterpolator;
 }

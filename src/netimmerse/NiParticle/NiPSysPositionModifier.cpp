@@ -43,9 +43,11 @@ struct Struct_140fb74c0_position {
 extern "C" char DAT_141a66460[];
 MADE_BY(NiPSysModifier, 0x30, 140fa12b0);
 namespace made {
+namespace {
 struct NiPSysPositionModifier : NiPSysModifier {
-    NiPSysPositionModifier() { vtable = NiPSysPositionModifier_vftable; }
+    __forceinline NiPSysPositionModifier() { vtable = NiPSysPositionModifier_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 struct NiPSysModifier;

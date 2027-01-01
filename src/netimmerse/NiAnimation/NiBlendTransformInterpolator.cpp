@@ -18,9 +18,11 @@
 extern "C" char DAT_141a54ba0[];
 MADE_BY(NiBlendInterpolator, 0x48, 140f5ccf0);
 namespace made {
+namespace {
 struct NiBlendTransformInterpolator : NiBlendInterpolator {
-    NiBlendTransformInterpolator() { vtable = NiBlendTransformInterpolator_vftable; }
+    __forceinline NiBlendTransformInterpolator() { vtable = NiBlendTransformInterpolator_vftable; }
 };
+}
 }  // namespace made
 
 namespace {

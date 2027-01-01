@@ -37,11 +37,13 @@
 #include "new_object.h"
 
 extern "C" char DAT_1418f6d90[];
-MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAXPEAXPEAX");
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAX00");
 namespace made {
+namespace {
 struct DetectLifeEffect : ActiveEffect {
-    DetectLifeEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = DetectLifeEffect_vftable; }
+    __forceinline DetectLifeEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = DetectLifeEffect_vftable; }
 };
+}
 }  // namespace made
 
 namespace {

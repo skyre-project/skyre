@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 // Opaque_140f1da70_oldTable: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f1da70_oldTable;
@@ -99,13 +100,6 @@ static_assert(sizeof(Struct_140f1d900_src) == 0x150, "Struct_140f1d900_src layou
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
 // 140cde250
-namespace {
-struct TlsTagGuard {
-    unsigned* slot;
-    unsigned old;
-    ~TlsTagGuard() { *slot = old; }
-};
-}
 
 // sub_140f1d700  name: BSSegmentedTriShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_140f1d700: BSSegmentedTriShape::CreateClone (alloc 0x150, copy segments)
@@ -303,45 +297,36 @@ void BSSegmentedTriShape::CopyMembers_140f1d900(void* dst__p, void* unused /* sr
     }
 }
 
+MADE_BY(NiTriShape, 0x150, 140f183f0);
+namespace made {
+namespace {
+struct BSSegmentedTriShape : NiTriShape {
+    __forceinline BSSegmentedTriShape() {
+        ::BSSegmentedTriShape* obj = (::BSSegmentedTriShape*)this;
+        (*(void**)obj) = BSSegmentedTriShape_vftable;
+        obj->segmentDataNumSegments = 0;
+        obj->activeSegmentCount = 0;
+        obj->segmentDataSegments = nullptr;
+        obj->unk148 = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f1de00  name: BSSegmentedTriShape::CreateObject  // src: FO4_PDB (?CreateObject@BSSegmentedTriShape@@SAPEAVNiObject@@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 6.2)
-// BSSegmentedTriShape factory: TLS-tagged scope guard, lazy MM init, 0x150 alloc + init.
+// Makes one BSSegmentedTriShape.
 // static
 BSSegmentedTriShape* BSSegmentedTriShape::CreateObject_140f1de00() {
     SKD_FN(140f1de00);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (per-thread tag slot)
-    AutoMemContext tag(MC_GB_SYSTEM);
-    BSSegmentedTriShape* obj = (BSSegmentedTriShape*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (high)
-    if (obj) {
-        obj->Construct_140f183f0();
-        (*(void**)obj) = BSSegmentedTriShape_vftable;
-        // zero segments and segmentDataNumSegments/activeSegmentCount with 8-byte stores
-        *(unsigned long long*)&obj->segmentDataNumSegments = 0;
-        obj->segmentDataSegments = nullptr;
-        obj->unk148 = 0;
-        return obj;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSSegmentedTriShape*)new made::BSSegmentedTriShape;
 }
 
 // sub_140f1e3c0  name: BSSegmentedTriShape::Create  // src: GUESS (confidence: medium) (allocates 0x150-byte object via MemoryManager, runs init helper, sets vtable and fields, returns it)
-// sub_140f1e3c0: TLS-tagged allocate+construct of BSSegmentedTriShape-derived object (0x150 bytes); returns object or null.
+// Makes one BSSegmentedTriShape.
 // static
 BSSegmentedTriShape* BSSegmentedTriShape::Create() {
     SKD_FN(140f1e3c0);
-    TlsTagGuard g;  // src: GUESS (high)
-    g.slot = &tls_memContext;
-    g.old = *g.slot;
-    *g.slot = 0x3d;
-
-
-    BSSegmentedTriShape* obj = (BSSegmentedTriShape*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140f183f0();
-        (*(void**)obj) = BSSegmentedTriShape_vftable;
-        *(unsigned long long*)&obj->segmentDataNumSegments = 0;
-        obj->segmentDataSegments = nullptr;
-        obj->unk148 = 0;
-        return obj;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSSegmentedTriShape*)new made::BSSegmentedTriShape;
 }

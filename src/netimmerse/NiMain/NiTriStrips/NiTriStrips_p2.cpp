@@ -14,9 +14,11 @@
 extern "C" char DAT_141a4f418[];
 MADE_BY(NiTriBasedGeom, 0x138, 140f1f450);
 namespace made {
+namespace {
 struct NiTriStrips : NiTriBasedGeom {
-    NiTriStrips() { vtable = NiTriStrips_vftable; }
+    __forceinline NiTriStrips() { vtable = NiTriStrips_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 extern "C" char DAT_141a4f418[];

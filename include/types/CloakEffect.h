@@ -68,7 +68,7 @@ struct CloakEffect : public ActiveEffect {
     SKD_METHOD CloakEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */);           // sub_1405c4030
     SKD_METHOD void ApplyAreaEffects(float afSecondsElapsed /* name src: FO4_PDB */); // sub_1405c41b0
     SKD_METHOD CloakEffect* DeletingDtor(unsigned int flags);       // sub_1405c4620
-    static SKD_METHOD CloakEffect* Instantiate(TESObjectREFR* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, long long initArg3 /* src: GUESS (low) */); // sub_1405c4070
+    static __declspec(noinline) CloakEffect* Instantiate(TESObjectREFR* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, long long initArg3 /* src: GUESS (low) */); // sub_1405c4070
 };
 
 static_assert(sizeof(CloakEffect) == 0x98, "CloakEffect layout");

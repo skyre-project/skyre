@@ -22,9 +22,11 @@
 extern "C" char DAT_141828518[];
 MADE_BY(bhkNiCollisionObject, 0x28, 14106add0);
 namespace made {
+namespace {
 struct bhkPCollisionObject : bhkNiCollisionObject {
-    bhkPCollisionObject() { vtable = bhkPCollisionObject_vftable; }
+    __forceinline bhkPCollisionObject() { vtable = bhkPCollisionObject_vftable; }
 };
+}
 }  // namespace made
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __m128 DAT_14181aba0;

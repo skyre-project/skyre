@@ -10,6 +10,8 @@
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "mem_context.h"
 struct BSMasterParticleSystem;
 struct NiPSysEmitterCtlr;
 struct NiPSysVolumeEmitter;
@@ -23,12 +25,6 @@ extern "C" char DAT_141a70b88[];
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned* s) : p(s), old(*s) { *s = 0x3d; }
-    __forceinline ~TagScope() { *p = old; }
-};
 }
 
 // sub_140ff4f40  name: BSPSysMultiTargetEmitterCtlr::CopyMembers  // src: FO4_PDB (BSPSysMultiTargetEmitterCtlr::CopyMembers, obj order: same position between paired neighbours, sim 1.00)
@@ -124,18 +120,25 @@ void BSPSysMultiTargetEmitterCtlr::EmitParticles(float weight /* src: GUESS (low
     emitterObj->scale = savedScale;
 }
 
-// sub_140ff5970  name: BSPSysMultiTargetEmitterCtlr::Create  // src: GUESS (confidence: medium) (allocates 0xA0 bytes via MemoryManager, runs base ctor, stores vtable, zeroes tail fields, returns o)
-// static
-BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::Create() {
-    SKD_FN(140ff5970);
-    TagScope ts(&tls_memContext);
-    BSPSysMultiTargetEmitterCtlr* obj = (BSPSysMultiTargetEmitterCtlr*)MemoryManager::Instance().Allocate(0xa0, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140f9ba70();
+MADE_BY(NiPSysEmitterCtlr, 0xA0, 140f9ba70);
+namespace made {
+namespace {
+struct BSPSysMultiTargetEmitterCtlr : NiPSysEmitterCtlr {
+    __forceinline BSPSysMultiTargetEmitterCtlr() {
+        ::BSPSysMultiTargetEmitterCtlr* obj = (::BSPSysMultiTargetEmitterCtlr*)this;
         (*(void**)obj) = BSPSysMultiTargetEmitterCtlr_vftable;
         obj->masterParticleSystem = nullptr;
         obj->maxFullEmitters = 0;
-        return obj;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140ff5970  name: BSPSysMultiTargetEmitterCtlr::Create  // src: GUESS (confidence: medium) (allocates 0xA0 bytes via MemoryManager, runs base ctor, stores vtable, zeroes tail fields, returns o)
+// Makes one BSPSysMultiTargetEmitterCtlr.
+// static
+BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::Create() {
+    SKD_FN(140ff5970);
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSPSysMultiTargetEmitterCtlr*)new made::BSPSysMultiTargetEmitterCtlr;
 }

@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f76da0_pkObject: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -139,39 +140,35 @@ NiBSplineData* NiBSplineData::DeletingDtor(unsigned int deleteFlags /* src: GUES
     return this;
 }
 
-// sub_140f76df0  name: NiBSplineData::CreateObject  // src: FO4_PDB (order: between 140f76da0 and 140f76eb0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 179, here 185)
-// NiBSplineData allocating constructor: TLS tag guard, MM alloc (0x28), ctor, vtable + zero fields.
-// static
-NiBSplineData* NiBSplineData::CreateObject() {
-    SKD_FN(140f76df0);
-    AutoMemContext tag(MC_GB_ANIMATION);
-    void** p = (void**)MemoryManager::Instance().Allocate(0x28, 0, 0);
-    if (p) {
-        ((NiObject * (*)(NiObject * self)) NiObject_ctor)((NiObject*)p);
+MADE_BY(NiObject, 0x28, 140edcbc0);
+namespace made {
+namespace {
+struct NiBSplineData : NiObject {
+    __forceinline NiBSplineData() {
+        void** p = (void**)this;
         p[0] = NiBSplineData_vftable;
         p[2] = 0;
         p[3] = 0;
         p[4] = 0;
-        return (NiBSplineData*)p;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f76df0  name: NiBSplineData::CreateObject  // src: FO4_PDB (order: between 140f76da0 and 140f76eb0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 179, here 185)
+// Makes one NiBSplineData.
+// static
+NiBSplineData* NiBSplineData::CreateObject() {
+    SKD_FN(140f76df0);
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBSplineData*)new made::NiBSplineData;
 }
 
 // sub_140f776d0  name: NiBSplineData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs base ctor, sets vtable and zeroes fields, returns new o)
-// Allocates and constructs a NiBSplineData (0x28 bytes) under the TLS tag 0x3F scope.
+// Makes one NiBSplineData.
 // static
 NiBSplineData* NiBSplineData::Create() {
     SKD_FN(140f776d0);
-    AutoMemContext tag(MC_GB_ANIMATION);
-    NiBSplineData* allocated = (NiBSplineData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (raw allocation returned by MemoryManager)
-    if (allocated) {
-        void** obj = (void**)allocated;  // src: GUESS (medium) (object base, 8-byte slots)
-        ((NiObject * (*)(NiObject * self)) NiObject_ctor)((NiObject*)obj);
-        obj[0] = NiBSplineData_vftable;  // vtable
-        obj[2] = 0;  // pafControlPoints (0x10)
-        obj[3] = 0;  // pasCompactControlPoints (0x18)
-        obj[4] = 0;  // controlPointCount + compactControlPointCount (0x20)
-        return allocated;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBSplineData*)new made::NiBSplineData;
 }

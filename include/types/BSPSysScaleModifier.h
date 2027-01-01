@@ -111,8 +111,8 @@ struct BSPSysScaleModifier : public NiPSysModifier {
     SKD_METHOD BSPSysScaleModifier* Construct_141003c80(); // sub_141003c80
     SKD_METHOD BSPSysScaleModifier* DeletingDtor_141003d70(unsigned int shouldFree /* src: GUESS (high) */);       // sub_141003d70
     SKD_METHOD long long CopyMembers_141003860(void* pkDest__p, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_141003860
-    static SKD_METHOD BSPSysScaleModifier* CreateObject(); // sub_141003a20
-    static SKD_METHOD BSPSysScaleModifier* Create();    // sub_141003cb0
+    static __declspec(noinline) BSPSysScaleModifier* CreateObject(); // sub_141003a20
+    static __declspec(noinline) BSPSysScaleModifier* Create();    // sub_141003cb0
 };
 
 static_assert(sizeof(BSPSysScaleModifier) == 0x38, "BSPSysScaleModifier layout");

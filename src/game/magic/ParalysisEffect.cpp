@@ -15,11 +15,13 @@
 #include "new_object.h"
 
 extern "C" char DAT_1418f9f10[];
-MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAXPEAXPEAX");
+MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAX00");
 namespace made {
+namespace {
 struct ParalysisEffect : ValueModifierEffect {
-    ParalysisEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = ParalysisEffect_vftable; }
+    __forceinline ParalysisEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = ParalysisEffect_vftable; }
 };
+}
 }  // namespace made
 struct Actor;
 struct MagicTarget;

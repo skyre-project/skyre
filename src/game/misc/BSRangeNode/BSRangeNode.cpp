@@ -12,6 +12,7 @@
 extern "C" char DAT_141a6be90[];
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" void BSNiNode_CopyMembers();  // 141005030
 extern "C" char* crt_strstr_a97e6(const char* s, const char* needle);  // 1415a97e6
 extern "C" __declspec(dllimport) int atoi(const char* s);
@@ -194,20 +195,23 @@ BSRangeNode* BSRangeNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
     return this;
 }
 
+MADE_BY(BSNiNode, 0x130, 141005040);
+namespace made {
+namespace {
+struct BSRangeNode : BSNiNode {
+    __forceinline BSRangeNode() {
+        ::BSRangeNode* node = (::BSRangeNode*)this;
+        *(void**)node = BSRangeNode_vftable;  // vtable pointer at offset 0
+        ((unsigned*)node)[0x4A] = 0xFF000001;  // offset 0x128, flags word in the pad region
+    }
+};
+}
+}  // namespace made
+
 // sub_140fdd750  name: BSRangeNode::CreateObject  // src: FO4_PDB (BSRangeNode::CreateObject, grow rv6 G3)
-// Allocates a 0x130-byte BSRangeNode via the MM singleton, initialises it, and returns it (or null).
+// Makes one BSRangeNode.
 // static
 BSRangeNode* BSRangeNode::CreateObject() {
     SKD_FN(140fdd750);
-    try {
-        BSRangeNode* node = (BSRangeNode*)MemoryManager::Instance().Allocate(0x130, 0, 0);  // src: GUESS (medium)
-        if (!node)
-            return nullptr;
-        node->Construct_141005040();  // src: GUESS (low)
-        *(void**)node = BSRangeNode_vftable;  // vtable pointer at offset 0
-        ((unsigned*)node)[0x4A] = 0xFF000001;  // offset 0x128, flags word in the pad region
-        return node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSRangeNode*)new made::BSRangeNode;
 }

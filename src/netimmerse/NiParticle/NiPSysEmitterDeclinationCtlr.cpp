@@ -74,9 +74,11 @@ static_assert(sizeof(Struct_140fade20_item) == 0x18, "Struct_140fade20_item layo
 extern "C" char DAT_141a63050[];
 MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
 namespace made {
+namespace {
 struct NiPSysEmitterDeclinationCtlr : NiPSysModifierFloatCtlr {
-    NiPSysEmitterDeclinationCtlr() { vtable = NiPSysEmitterDeclinationCtlr_vftable; }
+    __forceinline NiPSysEmitterDeclinationCtlr() { vtable = NiPSysEmitterDeclinationCtlr_vftable; }
 };
+}
 }  // namespace made
 extern "C" char DAT_141a63050[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920

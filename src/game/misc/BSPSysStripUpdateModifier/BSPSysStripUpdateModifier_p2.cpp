@@ -14,9 +14,11 @@
 extern "C" char DAT_141a72fa8[];
 MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
 namespace made {
+namespace {
 struct BSPSysStripUpdateModifier : NiPSysModifier {
-    BSPSysStripUpdateModifier() { vtable = BSPSysStripUpdateModifier_vftable; }
+    __forceinline BSPSysStripUpdateModifier() { vtable = BSPSysStripUpdateModifier_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 extern "C" char DAT_14369a278[];

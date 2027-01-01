@@ -125,7 +125,7 @@ struct NiPointLight : public NiLight {
     SKD_METHOD NiPointLight* Construct_140efe4e0();               // sub_140efe4e0
     SKD_METHOD NiPointLight* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140efe5f0
     SKD_METHOD unsigned int CopyMembers_140efe1a0(NiPointLight* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140efe1a0
-    static SKD_METHOD NiPointLight* CreateObject();     // sub_140efe420
+    static __declspec(noinline) NiPointLight* CreateObject();     // sub_140efe420
 };
 
 static_assert(sizeof(NiPointLight) == 0x150, "NiPointLight layout");

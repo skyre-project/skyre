@@ -61,9 +61,11 @@ static_assert(sizeof(Struct_140fb0220_owner) == 0x170, "Struct_140fb0220_owner l
 extern "C" char DAT_141a646d0[];
 MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
 namespace made {
+namespace {
 struct NiPSysFieldMaxDistanceCtlr : NiPSysModifierFloatCtlr {
-    NiPSysFieldMaxDistanceCtlr() { vtable = NiPSysFieldMaxDistanceCtlr_vftable; }
+    __forceinline NiPSysFieldMaxDistanceCtlr() { vtable = NiPSysFieldMaxDistanceCtlr_vftable; }
 };
+}
 }  // namespace made
 namespace {
 // Struct_140fb0220_candidate: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

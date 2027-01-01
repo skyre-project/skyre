@@ -20,9 +20,11 @@
 extern "C" char DAT_141a4ee60[];
 MADE_BY(NiTriBasedGeom, 0x138, 140f1f450);
 namespace made {
+namespace {
 struct NiTriShape : NiTriBasedGeom {
-    NiTriShape() { vtable = NiTriShape_vftable; }
+    __forceinline NiTriShape() { vtable = NiTriShape_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 struct NiTriBasedGeom;

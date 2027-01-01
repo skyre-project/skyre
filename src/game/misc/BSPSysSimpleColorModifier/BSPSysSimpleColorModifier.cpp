@@ -19,6 +19,7 @@
 #include "types/PSysModifierListNode.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_14157d6e0_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -500,24 +501,36 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials(u64 dummy_visitor) {
     }
 }
 
+MADE_BY(NiPSysModifier, 0x80, 140fa12b0);
+namespace made {
+namespace {
+struct BSPSysSimpleColorModifier : NiPSysModifier {
+    __forceinline BSPSysSimpleColorModifier() {
+        ::BSPSysSimpleColorModifier* modifier = (::BSPSysSimpleColorModifier*)this;
+        (*(void**)modifier) = BSPSysSimpleColorModifier_vftable;
+        modifier->color1.red = 0;
+        modifier->color1.green = 0;
+        modifier->color1.blue = 0;  // src: GUESS (confidence: medium) (read off the code: member BSPSysSimpleColorModifier)
+        modifier->color1.alpha = 0;
+        modifier->color2.red = 0;
+        modifier->color2.green = 0;
+        modifier->color2.blue = 0;
+        modifier->color2.alpha = 0;
+        modifier->color3.red = 0;
+        modifier->color3.green = 0;
+        modifier->color3.blue = 0;
+        modifier->color3.alpha = 0;
+        modifier->setupSystem = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_14157db30  name: BSPSysSimpleColorModifier::Create  // src: GUESS (confidence: medium) (allocates 0x80 bytes, runs the NiPSysModifier base ctor, sets vtable and zeroes colour-keyframe fiel)
-// sub_14157db30: NiObject factory for BSPSysSimpleColorModifier: alloc 0x80 bytes under alloc tag 0x3d, run the
-// NiPSysModifier base ctor (sub_140fa12b0), set the vtable and zero the colour-keyframe fields (+0x30..0x5f, byte +0x78).
+// Makes one BSPSysSimpleColorModifier.
 // static
 BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Create() {
     SKD_FN(14157db30);
-    AutoMemContext g(MC_GB_SYSTEM);
-    BSPSysSimpleColorModifier* modifier = (BSPSysSimpleColorModifier*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
-    if (modifier) {
-        modifier->Construct_140fa12b0();
-        (*(void**)modifier) = BSPSysSimpleColorModifier_vftable;
-        *(uint64_t*)&modifier->color1.red = 0;
-        *(uint64_t*)&modifier->color1.blue = 0;  // src: GUESS (confidence: medium) (read off the code: member BSPSysSimpleColorModifier)
-        *(uint64_t*)&modifier->color2.red = 0;
-        *(uint64_t*)&modifier->color2.blue = 0;
-        *(uint64_t*)&modifier->color3.red = 0;
-        *(uint64_t*)&modifier->color3.blue = 0;
-        modifier->setupSystem = 0;
-    }
-    return modifier;
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (BSPSysSimpleColorModifier*)new made::BSPSysSimpleColorModifier;
 }

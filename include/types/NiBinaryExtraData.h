@@ -102,7 +102,7 @@ struct NiBinaryExtraData : public NiExtraData {
     SKD_METHOD NiBinaryExtraData* DeletingDtor(unsigned int flags);       // sub_140f0fcf0
     SKD_METHOD long long CopyMembers(NiBinaryExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f0f950
     static __declspec(noinline) NiBinaryExtraData* Create();      // sub_140f0fb70
-    static SKD_METHOD NiBinaryExtraData* Create_140f0fc30(); // sub_140f0fc30
+    static __declspec(noinline) NiBinaryExtraData* Create_140f0fc30(); // sub_140f0fc30
 };
 
 static_assert(sizeof(NiBinaryExtraData) == 0x28, "NiBinaryExtraData layout");

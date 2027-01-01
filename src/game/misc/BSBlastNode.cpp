@@ -11,9 +11,11 @@
 extern "C" char DAT_141a6c138[];
 MADE_BY(BSRangeNode, 0x130, 140fdd7e0);
 namespace made {
+namespace {
 struct BSBlastNode : BSRangeNode {
-    BSBlastNode() { vtable = BSBlastNode_vftable; }
+    __forceinline BSBlastNode() { vtable = BSBlastNode_vftable; }
 };
+}
 }  // namespace made
 extern "C" char DAT_141a6c138[];
 extern "C" void BSNiNode_dtor_05370(void** a);  // 141005370

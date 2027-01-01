@@ -151,10 +151,10 @@ struct BSMultiTargetTreadTransfController : public NiInterpController {
     SKD_METHOD unsigned short AddInterpolatorTarget(NiAVObject* apTarget /* name src: FO4_PDB */, unsigned short ausBlendIdx /* name src: FO4_PDB */, Opaque_140f5a540_v54* apLink /* name src: FO4_PDB */); // sub_140f5ec90
     SKD_METHOD void ReAllocateStorage(unsigned short ausCount /* name src: FO4_PDB */, unsigned short ausLinkCount /* name src: FO4_PDB */); // sub_140f5f2c0
     SKD_METHOD void AllocateStorage(unsigned short interpCount /* src: GUESS (high) */, unsigned short linkCount /* src: GUESS (high) */); // sub_140f5f380
-    static SKD_METHOD BSMultiTargetTreadTransfController* CreateObject(); // sub_140f5e830
+    static __declspec(noinline) BSMultiTargetTreadTransfController* CreateObject(); // sub_140f5e830
     SKD_METHOD void SetInterpolatorTarget(uint16_t index /* src: GUESS (low) */, NiAVObject* avObject, uint16_t interpolatorIndex /* src: GUESS (medium) */, void* a5__p); // sub_140f5ebc0
     SKD_METHOD uint16_t GetInterpolatorIndexFx_140f5f180(const unsigned long long* key); // sub_140f5f180
-    static SKD_METHOD BSMultiTargetTreadTransfController* CreateClone_140f5f590(); // sub_140f5f590
+    static __declspec(noinline) BSMultiTargetTreadTransfController* CreateClone_140f5f590(); // sub_140f5f590
     SKD_METHOD unsigned short GetInterpolatorTargetIndex(NiAVObject* p); // sub_140f5ec40
 };
 

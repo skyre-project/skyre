@@ -5,6 +5,6 @@ MADE_BY(EffectSetting, 0x198, 140149d30);
 
 struct EffectSettingT;
 // Makes one EffectSetting.
-extern "C" EffectSettingT* sub_140149bc0() throw(...) {
+extern "C" EffectSettingT* sub_140149bc0(void* factory) throw(...) {
     return (EffectSettingT*)new made::EffectSetting;
 }

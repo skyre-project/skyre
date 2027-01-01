@@ -14,9 +14,11 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1418d7ba8[];
 MADE_BY(BSLightingShaderMaterialBase, 0xA0, 1415235f0);
 namespace made {
+namespace {
 struct BSLightingShaderMaterial : BSLightingShaderMaterialBase {
-    BSLightingShaderMaterial() { vtable = BSLightingShaderMaterial_vftable; }
+    __forceinline BSLightingShaderMaterial() { vtable = BSLightingShaderMaterial_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 extern "C" char DAT_1418d7ba8[];

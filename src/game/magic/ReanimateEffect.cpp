@@ -24,6 +24,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -157,17 +158,6 @@ extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 extern "C" char DAT_1418fa1a8[];
 // 140cde250
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s) : slot(s) {
-        old = *s;
-        *s = 0x5F;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_1405da5b0  name: ReanimateEffect::Update  // src: COMMONLIB (vtable slot 0x4: void Update(float a_delta) override)
 void ReanimateEffect::Update(float delta /* src: GUESS (medium) */) {
@@ -382,25 +372,24 @@ bool ReanimateEffect::CheckTarget(MagicTargetRefHandle* handle /* src: GUESS (lo
     return ActiveEffectFactory_CheckTargetLevelMagnitude(level, handle);
 }
 
-// sub_1405dae00  name: ReanimateEffect::ReanimateEffect  // src: LE_MAP (??0ReanimateEffect@@QAE@PAVActor@@PAVMagicItem@@PAVEffectItem@@@Z, matched by the vtables it references: ReanimateEffect)
-// locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1405dae00: TLS-tagged allocate + construct ReanimateEffect (0xA0 bytes); returns object or null
-ReanimateEffect* ReanimateEffect::Construct_1405dae00(MagicItem* spell /* src: GUESS (low) */, Effect* effectItem /* src: GUESS (low) */) {
-    SKD_FN(1405dae00);
-    TESObjectREFR* caster /* src: GUESS (low) */ = (TESObjectREFR*)this;
-    // per-thread TLS block; the tag slot is restored when the scope ends
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope tagScope(tagSlot);  // src: GUESS (medium)
-    // lazy one-time init of the memory manager
-    ReanimateEffect* reanimateEffect = (ReanimateEffect*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (high)
-    if (reanimateEffect) {
-        // CommandEffect base constructor runs on the fresh allocation
-        reanimateEffect->Construct(caster, spell, (long long)effectItem);  // src: GUESS (low)
-        // install the ReanimateEffect vtable after the base constructor runs
+MADE_BY_WITH(CommandEffect, 0xA0, 1405c4720, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct ReanimateEffect : CommandEffect {
+    __forceinline ReanimateEffect(void* a0, void* a1, void* a2) : CommandEffect(a0, a1, a2) {
+        ::ReanimateEffect* reanimateEffect = (::ReanimateEffect*)this;
         *(void**)reanimateEffect = ReanimateEffect_vftable;
         reanimateEffect->gettingUp = 1;
-    } else {
-        reanimateEffect = 0;
     }
-    return reanimateEffect;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_1405dae00  name: ReanimateEffect::ReanimateEffect  // src: LE_MAP (??0ReanimateEffect@@QAE@PAVActor@@PAVMagicItem@@PAVEffectItem@@@Z, matched by the vtables it references: ReanimateEffect)
+// Makes one ReanimateEffect.
+// locals: src: GUESS (confidence: medium) (named from their use)
+ReanimateEffect* ReanimateEffect::Construct_1405dae00(MagicItem* spell /* src: GUESS (low) */, Effect* effectItem /* src: GUESS (low) */) {
+    SKD_FN(1405dae00);
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (ReanimateEffect*)new made::ReanimateEffect(this, spell, effectItem);
 }

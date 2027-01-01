@@ -140,7 +140,7 @@ struct BSLODTriShape : public NiTriShape {
     SKD_METHOD bool GetRenderable(unsigned int flagsA /* src: GUESS (medium) */, unsigned int flagsB /* src: GUESS (medium) */, bool checkB /* src: GUESS (low) */); // sub_140f1b610
     SKD_METHOD unsigned GetNumPrimitivesAtLodMode(unsigned mode); // sub_140f1b6f0
     static SKD_METHOD BSLODTriShape* CreateObject();    // sub_140f1b420
-    static SKD_METHOD BSLODTriShape* Create();          // sub_140f1b780
+    static __declspec(noinline) BSLODTriShape* Create();          // sub_140f1b780
 };
 
 static_assert(sizeof(BSLODTriShape) == 0x148, "BSLODTriShape layout");

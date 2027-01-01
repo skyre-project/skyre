@@ -16,6 +16,7 @@
 #include "types/NiKeyBasedInterpolator.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f8ca60_links_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -299,28 +300,31 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator::DeletingDtor(unsigned int 
     return this;
 }
 
+MADE_BY(NiKeyBasedInterpolator, 0x38, 140f6e9c0);
+namespace made {
+namespace {
+struct BSTreadTransfInterpolator : NiKeyBasedInterpolator {
+    __forceinline BSTreadTransfInterpolator() {
+        ::BSTreadTransfInterpolator* obj = (::BSTreadTransfInterpolator*)this;
+        (*(void**)obj) = BSTreadTransfInterpolator_vftable;
+        obj->links = nullptr;
+        obj->numLinks = 0;
+        obj->currLerp = 0;
+        obj->diffLerp = 0;
+        obj->lastLerpIdx = 0;
+        obj->lerpData = nullptr;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f8cb50  name: BSTreadTransfInterpolator::CreateObject  // src: FO4_PDB (order: between 140f8ca60 and 140f8cc10; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 175, here 183)
-// sub_140f8cb50: cloned from sub_140f8d1c0 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a BSTreadTransfInterpolator (0x38 bytes) under TLS alloc-tag scope 0x3f.
+// Makes one BSTreadTransfInterpolator.
 // static
 BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateObject() {
     SKD_FN(140f8cb50);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium) (RAII restore of alloc tag)
-        BSTreadTransfInterpolator* obj = (BSTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) (newly allocated instance)
-        if (obj) {
-            obj->Construct_140f6e9c0();  // src: GUESS (low)
-            (*(void**)obj) = BSTreadTransfInterpolator_vftable;
-            // the 8-byte stores below cover the fields past the header, which the layout only partly names
-            obj->links = nullptr;
-            *(unsigned long long*)&obj->numLinks = 0;
-            *(unsigned long long*)&obj->diffLerp = 0;
-            obj->lerpData = nullptr;
-        }
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSTreadTransfInterpolator*)new made::BSTreadTransfInterpolator;
 }
 
 // sub_140f8d0c0  name: BSTreadTransfInterpolator::GetKeyStride  // src: FO4_PDB (BSTreadTransfInterpolator::GetKeyStride, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)
@@ -336,25 +340,12 @@ uint8_t BSTreadTransfInterpolator::GetKeyStride(uint16_t keyIndex /* src: GUESS 
 }
 
 // sub_140f8d1c0  name: BSTreadTransfInterpolator::CreateObject  // src: LE_MAP (?CreateObject@BSTreadTransfInterpolator@@SAPAVNiObject@@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 3.6)
-// Allocates and constructs a BSTreadTransfInterpolator (0x38 bytes) under TLS alloc-tag scope 0x3f.
+// Makes one BSTreadTransfInterpolator.
 // static
 BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateObject_140f8d1c0() {
     SKD_FN(140f8d1c0);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)
-        BSTreadTransfInterpolator* interp = (BSTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        if (interp) {
-            interp->Construct_140f6e9c0();  // src: GUESS (low)
-            (*(void**)interp) = BSTreadTransfInterpolator_vftable;
-            interp->links = 0;
-            *(unsigned long long*)&interp->numLinks = 0;  // unk20/unk24 pair, 8-byte clear; src: GUESS (confidence: medium) (read off the code: member BSTreadTransfInterpolator)
-            *(unsigned long long*)&interp->diffLerp = 0;  // unk28/unk2C pair
-            interp->lerpData = 0;
-        }
-        return interp;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (BSTreadTransfInterpolator*)new made::BSTreadTransfInterpolator;
 }
 
 // sub_140f8d090  name: BSTreadTransfInterpolator::GetKeyContent  // src: FO4_PDB (BSTreadTransfInterpolator::GetKeyContent, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)

@@ -22,9 +22,11 @@
 extern "C" char DAT_141a731c8[];
 MADE_BY(NiPSysModifier, 0x50, 140fa12b0);
 namespace made {
+namespace {
 struct BSPSysSubTexModifier : NiPSysModifier {
-    BSPSysSubTexModifier() { vtable = BSPSysSubTexModifier_vftable; }
+    __forceinline BSPSysSubTexModifier() { vtable = BSPSysSubTexModifier_vftable; }
 };
+}
 }  // namespace made
 
 namespace {

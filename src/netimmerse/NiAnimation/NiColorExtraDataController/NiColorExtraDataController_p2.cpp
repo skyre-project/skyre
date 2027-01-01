@@ -14,9 +14,11 @@
 extern "C" char DAT_141a58d60[];
 MADE_BY(NiExtraDataController, 0x60, 140f97260);
 namespace made {
+namespace {
 struct NiColorExtraDataController : NiExtraDataController {
-    NiColorExtraDataController() { vtable = NiColorExtraDataController_vftable; }
+    __forceinline NiColorExtraDataController() { vtable = NiColorExtraDataController_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;

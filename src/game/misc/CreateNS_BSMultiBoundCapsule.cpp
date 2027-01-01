@@ -6,29 +6,31 @@
 #include "types/BSMultiBoundCapsule.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" char DAT_141a72d88[];
 
+MADE_BY(BSMultiBoundShape, 0x38, 140fe4fb0);
+namespace made {
+namespace {
+struct BSMultiBoundCapsule : BSMultiBoundShape {
+    __forceinline BSMultiBoundCapsule() {
+        ::BSMultiBoundCapsule* capsule = (::BSMultiBoundCapsule*)this;
+        (*(void**)capsule) = BSMultiBoundCapsule_vftable;
+        capsule->pointA.x = 0;
+        capsule->pointA.y = 0;
+        *(unsigned long long*)&capsule->pointA.z = 0;
+        capsule->pointB.y = 0;
+        capsule->pointB.z = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1410027b0  name: CreateNS_BSMultiBoundCapsule::Create  // src: FO4_PDB (order: between 141002760 and 141002830; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 97, here 125)
+// Makes one BSMultiBoundCapsule.
 // static
 BSMultiBoundCapsule* CreateNS_BSMultiBoundCapsule::Create() {
     SKD_FN(1410027b0);
-    try {
-        BSMultiBoundCapsule* mem = (BSMultiBoundCapsule*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-        BSMultiBoundCapsule* capsule = mem;  // src: GUESS (medium)
-        if (capsule) {
-            // base ctor runs before the vtable is set to the derived one
-            capsule->BSMultiBoundShape::Construct();  // src: GUESS (low)
-            // BSMultiBoundCapsule vtable (DAT_141a72d88)
-            (*(void**)capsule) = BSMultiBoundCapsule_vftable;
-            // zero the three 8-byte fields that follow the base ctor
-            *(unsigned long long*)&capsule->pointA.x = 0;
-            *(unsigned long long*)&capsule->pointA.z = 0;
-            *(unsigned long long*)&capsule->pointB.y = 0;
-            return capsule;  // src: GUESS (low)
-        }
-        return mem;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSMultiBoundCapsule*)new made::BSMultiBoundCapsule;
 }

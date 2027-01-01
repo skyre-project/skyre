@@ -4072,26 +4072,28 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSSoundDescriptorForm(un
     return this;  // src: GUESS (low)
 }
 
+MADE_BY(TESForm, 0x40, 1401e3020);
+namespace made {
+namespace {
+struct BGSSoundOutput : TESForm {
+    __forceinline BGSSoundOutput() {
+        ::BGSSoundOutput* obj = (::BGSSoundOutput*)this;
+        *(void**)obj = BGSSoundOutput_vftable;  // vtable at +0x00
+        *(void**)&static_cast<BSISoundOutputModel&>(*obj) = BGSSoundOutput_vftable_BSISoundOutputModel;  // second vtable at +0x20
+        *(unsigned long long*)&obj->data.flags = 0;
+        obj->attenuation = 0;
+        obj->speakerOutputs = 0;
+        obj->formType = 0x83;
+    }
+};
+}
+}  // namespace made
+
 // sub_14032ad40  name: ConcreteFormFactory<BGSSoundOutput,131>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14032ad40: allocate 0x40-byte BGSSoundOutput via MM, run init, set vtables/fields; returns object or null.
+// Makes one BGSSoundOutput.
 TESForm* ConcreteFormFactory::CreateImpl_BGSSoundOutput() {
     SKD_FN(14032ad40);
-    try {
-        BGSSoundOutput* obj = (BGSSoundOutput*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium) (0x40-byte allocation from MemoryManager)
-        if (obj) {
-            obj->TESForm::Construct();  // src: GUESS (low) (base constructor, TESForm::TESForm)
-            *(void**)obj = BGSSoundOutput_vftable;  // vtable at +0x00
-            *(void**)&static_cast<BSISoundOutputModel&>(*obj) = BGSSoundOutput_vftable_BSISoundOutputModel;  // second vtable at +0x20
-            *(unsigned long long*)&obj->data.flags = 0;
-            obj->attenuation = 0;
-            obj->speakerOutputs = 0;
-            obj->formType = 0x83;
-            return obj;  // src: GUESS (low) (returns new object)
-        }
-        return obj;  // src: GUESS (low) (null on allocation failure)
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::BGSSoundOutput;
 }
 
 // sub_14032adf0  name: ConcreteFormFactory<BGSSoundOutput,131>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
@@ -4334,26 +4336,27 @@ void** ConcreteFormFactory::Destruct_BGSBodyPartData() {
     return (void**)IFormFactory_vftable;
 }
 
+namespace made {
+namespace {
+struct BGSDialogueBranch : TESForm {
+    __forceinline BGSDialogueBranch() {
+        ::BGSDialogueBranch* branch = (::BGSDialogueBranch*)this;
+        *(void**)branch = BGSDialogueBranch_vftable;  // vtable pointer
+        branch->type = 0;
+        branch->formType = 0x73;
+        branch->quest = 0;
+        branch->flags = 1;
+        branch->startingTopic = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_14038c900  name: ConcreteFormFactory<BGSDialogueBranch,115>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and initializes a BGSDialogueBranch (0x40 bytes) via the MM singleton; returns it or null.
+// Makes one BGSDialogueBranch.
 TESForm* ConcreteFormFactory::CreateImpl_BGSDialogueBranch() {
     SKD_FN(14038c900);
-    try {
-        BGSDialogueBranch* branch = (BGSDialogueBranch*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (high) (allocation result)
-        if (branch) {
-            branch->TESForm::Construct();  // base constructor (src: GUESS (low))
-            *(void**)branch = BGSDialogueBranch_vftable;  // vtable pointer
-            branch->type = 0;
-            branch->formType = 0x73;
-            branch->quest = 0;
-            branch->flags = 1;
-            branch->startingTopic = 0;
-            return branch;  // src: GUESS (low)
-        }
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    return (TESForm*)new made::BGSDialogueBranch;
 }
 
 // sub_14038c9b0  name: ConcreteFormFactory<BGSDialogueBranch,115>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)

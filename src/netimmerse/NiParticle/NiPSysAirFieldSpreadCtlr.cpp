@@ -59,9 +59,11 @@ static_assert(sizeof(Struct_140fa61f0_owner) == 0x170, "Struct_140fa61f0_owner l
 extern "C" char DAT_141a618f8[];
 MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
 namespace made {
+namespace {
 struct NiPSysAirFieldSpreadCtlr : NiPSysModifierFloatCtlr {
-    NiPSysAirFieldSpreadCtlr() { vtable = NiPSysAirFieldSpreadCtlr_vftable; }
+    __forceinline NiPSysAirFieldSpreadCtlr() { vtable = NiPSysAirFieldSpreadCtlr_vftable; }
 };
+}
 }  // namespace made
 extern "C" char DAT_141a618f8[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920

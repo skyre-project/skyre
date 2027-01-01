@@ -14,6 +14,7 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f75330_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,16 +36,7 @@ extern "C" uint8_t DAT_14331eb9e[];
 extern "C" __int64 NiBoolData_ReplaceAnim(void* a, void* b, unsigned c, unsigned d);  // 140f75200
 extern "C" void NiAnimationKey_CopySequence(int a, int b, void* c, unsigned int d, float e, float f, void* g, void* h);  // 140f602e0
 struct MemoryManager;
-extern "C" NiObject* NiObject_ctor(NiObject* self);
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned* s) : p(s), old(*s) { *s = 0x3f; }
-    ~TagScope() { *p = old; }
-};
-}
 
 // sub_140f75180  name: NiBoolData::~NiBoolData  // src: EXE (RTTI NiBoolData; destructor stores vtbl_141a56de8)
 void** NiBoolData::Destruct() {
@@ -141,21 +133,27 @@ __int64 NiBoolData::GetSequenceData(float startTime /* src: GUESS (low) */, floa
     return ret;  // src: GUESS (low)
 }
 
-// sub_140f75490  name: NiBoolData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs base init, sets vtable and zeroes fields, returns objec)
-// sub_140f75490: allocate a 0x28-byte NiBoolData under a TLS tag guard, construct it, return it or null.
-// static
-NiBoolData* NiBoolData::Create() {
-    SKD_FN(140f75490);
-    TagScope tag(&tls_memContext);  // src: GUESS (medium) TLS guard object
-    NiBoolData* obj = (NiBoolData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high) allocated NiBoolData
-    if (obj) {
-        NiObject_ctor(obj);  // src: GUESS (low)
+MADE_BY(NiObject, 0x28, 140edcbc0);
+namespace made {
+namespace {
+struct NiBoolData : NiObject {
+    __forceinline NiBoolData() {
+        ::NiBoolData* obj = (::NiBoolData*)this;
         (*(void**)obj) = NiBoolData_vftable;
         obj->numKeys = 0;
         obj->pkKeys = nullptr;
         obj->type = 0;
         obj->keySize = 0;
-        return obj;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f75490  name: NiBoolData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs base init, sets vtable and zeroes fields, returns objec)
+// Makes one NiBoolData.
+// static
+NiBoolData* NiBoolData::Create() {
+    SKD_FN(140f75490);
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBoolData*)new made::NiBoolData;
 }

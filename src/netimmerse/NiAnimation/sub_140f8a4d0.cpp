@@ -6,9 +6,11 @@
 extern "C" char DAT_141a5c0e0[];
 MADE_BY(NiBoolInterpController, 0x50, 140f98950);
 namespace made {
+namespace {
 struct NiVisController : NiBoolInterpController {
-    NiVisController() { vtable = NiVisController_vftable; }
+    __forceinline NiVisController() { vtable = NiVisController_vftable; }
 };
+}
 }  // namespace made
 
 struct NiSingleInterpController;

@@ -12,24 +12,28 @@
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 
 extern "C" int DAT_14369a278;
 extern "C" char DAT_1418f6b88[];
 
-// Restores the TLS tag slot on scope exit.
-extern "C" CureEffect* sub_1405c5490(TESObjectREFR* initArg /* src: GUESS (low) */, MagicItem* source /* src: GUESS (low) */, long long extraArg /* src: GUESS (low) */) {
-    AutoMemContext g(MC_GAME_EFFECTS);  // src: GUESS (low)
-    CureEffect* cure = (CureEffect*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
-    CureEffect* result;  // src: GUESS (medium) [retyped result -> CureEffect: GUESS (confidence: low), read off the code]
-    if (cure) {
-        cure->Construct(initArg, source, (void*)extraArg);
+MADE_BY_WITH(ActiveEffect, 0x98, 1405baa30, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct CureEffect : ActiveEffect {
+    __forceinline CureEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) {
+        ::CureEffect* cure = (::CureEffect*)this;
         *(void**)cure = CureEffect_vftable;
         cure->spellType = 5;
         cure->archetypeID = -1;
-        result = cure;
-    } else {
-        result = 0;
     }
-    return result;
+};
+}
+}  // namespace made
+
+// Makes one CureEffect.
+extern "C" CureEffect* sub_1405c5490(TESObjectREFR* initArg /* src: GUESS (low) */, MagicItem* source /* src: GUESS (low) */, long long extraArg /* src: GUESS (low) */) throw(...) {
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (CureEffect*)new made::CureEffect(initArg, source, (void*)extraArg);
 }

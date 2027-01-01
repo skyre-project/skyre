@@ -15,9 +15,11 @@
 extern "C" char DAT_141a641d0[];
 MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
 namespace made {
+namespace {
 struct NiPSysFieldAttenuationCtlr : NiPSysModifierFloatCtlr {
-    NiPSysFieldAttenuationCtlr() { vtable = NiPSysFieldAttenuationCtlr_vftable; }
+    __forceinline NiPSysFieldAttenuationCtlr() { vtable = NiPSysFieldAttenuationCtlr_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;

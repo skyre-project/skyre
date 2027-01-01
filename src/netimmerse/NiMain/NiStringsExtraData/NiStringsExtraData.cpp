@@ -15,6 +15,7 @@
 #include "skd_ints.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(char* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
@@ -238,20 +239,25 @@ void* NiStringsExtraData::InitRTTI() {
     return NiRTTI_ctor(NiStringsExtraData_ms_RTTI, "NiStringsExtraData", NiExtraData_ms_RTTI);
 }
 
-// sub_140eeed70  name: NiStringsExtraData::Create  // src: GUESS (confidence: medium) (0x28 alloc, vtable store, returns null on failure)
-// Allocates and constructs a 0x28-byte NiStringsExtraData under a TLS tag scope; returns null on alloc failure.
-// static
-NiStringsExtraData* NiStringsExtraData::Create() {
-    SKD_FN(140eeed70);
-    AutoMemContext tag(MC_GB_EXTRADATA);  // src: GUESS (low)
-    NiStringsExtraData* obj = (NiStringsExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    NiStringsExtraData* out = 0;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140ef9a70();
+MADE_BY(NiExtraData, 0x28, 140ef9a70);
+namespace made {
+namespace {
+struct NiStringsExtraData : NiExtraData {
+    __forceinline NiStringsExtraData() {
+        ::NiStringsExtraData* obj = (::NiStringsExtraData*)this;
         (*(void**)obj) = NiStringsExtraData_vftable;
         obj->value = 0;
         obj->size = 0;
-        out = obj;
     }
-    return out;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_140eeed70  name: NiStringsExtraData::Create  // src: GUESS (confidence: medium) (0x28 alloc, vtable store, returns null on failure)
+// Makes one NiStringsExtraData.
+// static
+NiStringsExtraData* NiStringsExtraData::Create() {
+    SKD_FN(140eeed70);
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiStringsExtraData*)new made::NiStringsExtraData;
 }

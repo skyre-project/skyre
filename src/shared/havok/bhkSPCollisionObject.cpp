@@ -19,9 +19,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_14193d278[];
 MADE_BY(bhkNiCollisionObject, 0x28, 14106add0);
 namespace made {
+namespace {
 struct bhkSPCollisionObject : bhkNiCollisionObject {
-    bhkSPCollisionObject() { vtable = bhkSPCollisionObject_vftable; }
+    __forceinline bhkSPCollisionObject() { vtable = bhkSPCollisionObject_vftable; }
 };
+}
 }  // namespace made
 struct MemoryManager;
 

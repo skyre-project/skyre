@@ -12,32 +12,30 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418f7630[];
 
+MADE_BY_WITH(ValueModifierEffect, 0xB0, 1405e6dd0, (void*, void*, void*), "PEAX00");
+namespace made {
 namespace {
-struct TagScope {
-    unsigned* p;  // src: GUESS (medium) tag slot pointer
-    unsigned old;  // src: GUESS (medium) saved tag value
-    TagScope(unsigned* q /* src: GUESS (medium) */) : p(q), old(*q) { *q = 0x5F; }  // set tag for scope
-    ~TagScope() { *p = old; }  // restore tag on exit
-};
-}
-
-extern "C" GrabActorEffect* sub_1405c79d0(Actor* ctorArg0 /* src: GUESS (low) */, MagicItem* ctorArg1 /* src: GUESS (low) */, Effect* ctorArg2 /* src: GUESS (low) */) {
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) thread tag field
-    TagScope guard(tagSlot);  // src: GUESS (medium) RAII tag restore
-    GrabActorEffect* effect = (GrabActorEffect*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium) allocated GrabActorEffect
-    if (effect) {
-        effect->Construct(ctorArg0, ctorArg1, (long long)ctorArg2);  // src: GUESS (low)
+struct GrabActorEffect : ValueModifierEffect {
+    __forceinline GrabActorEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) {
+        ::GrabActorEffect* effect = (::GrabActorEffect*)this;
         *(char**)effect = GrabActorEffect_vftable;
         effect->unk98 = 0;
-        *(unsigned long long*)&effect->grabbedActor = 0;
+        effect->grabbedActor = 0;
+        effect->grabState = 0;
         *(unsigned short*)&effect->skipSpringUpdate = 0;
-    } else {
-        effect = 0;
     }
-    return effect;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// Makes one GrabActorEffect.
+extern "C" GrabActorEffect* sub_1405c79d0(Actor* ctorArg0 /* src: GUESS (low) */, MagicItem* ctorArg1 /* src: GUESS (low) */, Effect* ctorArg2 /* src: GUESS (low) */) throw(...) {
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (GrabActorEffect*)new made::GrabActorEffect(ctorArg0, ctorArg1, ctorArg2);
 }

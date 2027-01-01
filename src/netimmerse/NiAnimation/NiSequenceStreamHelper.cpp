@@ -14,9 +14,11 @@
 extern "C" char DAT_141a5b918[];
 MADE_BY(NiObjectNET, 0x30, 140eeb940);
 namespace made {
+namespace {
 struct NiSequenceStreamHelper : NiObjectNET {
-    NiSequenceStreamHelper() { vtable = NiSequenceStreamHelper_vftable; }
+    __forceinline NiSequenceStreamHelper() { vtable = NiSequenceStreamHelper_vftable; }
 };
+}
 }  // namespace made
 // sub_140f88310: calls sub_140eeabc0(self); if (flags & 1) sub_1415a743c(self, 0x30); returns self.
 struct Node;

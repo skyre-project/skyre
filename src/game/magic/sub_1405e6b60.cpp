@@ -11,21 +11,28 @@
 #include "types/Actor.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418fce40[];
 
 // name: ValueAndConditionsEffect::Create  // src: GUESS (confidence: medium) (TLS-tagged 0xA0 alloc then ctor call)
-extern "C" ValueAndConditionsEffect* sub_1405e6b60(Actor* caster /* src: GUESS (low) */, MagicItem* spell /* src: GUESS (low) */, long long effectItem /* src: GUESS (low) */) {
-    AutoMemContext scope(MC_GAME_EFFECTS);  // src: GUESS (low)
-    ValueAndConditionsEffect* effect = (ValueAndConditionsEffect*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium) (0xA0-byte allocation)
-    ValueAndConditionsEffect* result = 0;  // src: GUESS (high) (returned, null on alloc failure)
-    if (effect) {
-        effect->ValueModifierEffect::Construct(caster, spell, effectItem);
+MADE_BY_WITH(ValueModifierEffect, 0xA0, 1405e6dd0, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct ValueAndConditionsEffect : ValueModifierEffect {
+    __forceinline ValueAndConditionsEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) {
+        ::ValueAndConditionsEffect* effect = (::ValueAndConditionsEffect*)this;
         *(void**)effect = ValueAndConditionsEffect_vftable;  // vtable pointer
         effect->actorValue_98.unk00 = -1;
-        result = effect;
     }
-    return result;
+};
+}
+}  // namespace made
+
+// Makes one ValueAndConditionsEffect.
+extern "C" ValueAndConditionsEffect* sub_1405e6b60(Actor* caster /* src: GUESS (low) */, MagicItem* spell /* src: GUESS (low) */, long long effectItem /* src: GUESS (low) */) throw(...) {
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (ValueAndConditionsEffect*)new made::ValueAndConditionsEffect(caster, spell, (void*)effectItem);
 }

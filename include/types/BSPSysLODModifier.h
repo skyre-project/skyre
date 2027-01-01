@@ -110,8 +110,8 @@ struct BSPSysLODModifier : public NiPSysModifier {
     SKD_METHOD BSPSysLODModifier* Construct_14157e330(); // sub_14157e330
     SKD_METHOD BSPSysLODModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14157e440
     SKD_METHOD void CopyMembers_14157de20(BSPSysLODModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_14157de20
-    static SKD_METHOD void* CreateObject();             // sub_14157e110
-    static SKD_METHOD BSPSysLODModifier* Create();      // sub_14157e380
+    static __declspec(noinline) void* CreateObject();             // sub_14157e110
+    static __declspec(noinline) BSPSysLODModifier* Create();      // sub_14157e380
 };
 
 static_assert(sizeof(BSPSysLODModifier) == 0x40, "BSPSysLODModifier layout");

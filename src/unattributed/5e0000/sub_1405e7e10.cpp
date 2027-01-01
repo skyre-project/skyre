@@ -4,11 +4,13 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1418fd0d8[];
-MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAXPEAXPEAX");
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAX00");
 namespace made {
+namespace {
 struct WerewolfEffect : ActiveEffect {
-    WerewolfEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = WerewolfEffect_vftable; }
+    __forceinline WerewolfEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = WerewolfEffect_vftable; }
 };
+}
 }  // namespace made
 
 struct ActiveEffect;

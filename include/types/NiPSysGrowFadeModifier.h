@@ -115,8 +115,8 @@ struct NiPSysGrowFadeModifier : public NiPSysModifier {
     SKD_METHOD NiPSysGrowFadeModifier* DeletingDtor(unsigned int flags);       // sub_140fb1b90
     SKD_METHOD void* CreateClone_140fb1420(void* a2__p); // sub_140fb1420
     SKD_METHOD void CopyMembers_140fb1530(NiPSysGrowFadeModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fb1530
-    static SKD_METHOD NiPSysGrowFadeModifier* CreateObject(); // sub_140fb1850
-    static SKD_METHOD NiPSysGrowFadeModifier* Create(); // sub_140fb1ad0
+    static __declspec(noinline) NiPSysGrowFadeModifier* CreateObject(); // sub_140fb1850
+    static __declspec(noinline) NiPSysGrowFadeModifier* Create(); // sub_140fb1ad0
 };
 
 static_assert(sizeof(NiPSysGrowFadeModifier) == 0x48, "NiPSysGrowFadeModifier layout");

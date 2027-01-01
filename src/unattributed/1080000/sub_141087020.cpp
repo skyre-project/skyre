@@ -22,27 +22,29 @@ static_assert(sizeof(Struct_141087020_obj) == 0x40, "Struct_141087020_obj layout
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" char DAT_141a83ef0[];
-extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 
-extern "C" hkPackedNiTriStripsData* sub_141087020() {
-    try {
-        hkPackedNiTriStripsData* alloc = (hkPackedNiTriStripsData*)MemoryManager::Instance().Allocate(0x40u, 0, 0);  // src: GUESS (medium) raw allocation from MemoryManager
-        Struct_141087020_obj* obj = (Struct_141087020_obj*)alloc;  // src: GUESS (medium) object under construction
-        if (alloc) {
-            NiObject_ctor(alloc);  // src: GUESS (low)
-            obj->vtbl = hkPackedNiTriStripsData_vftable;  // vtable pointer
-            obj->triangleCount = 0;
-            obj->unk18 = 0;
-            obj->triangles = 0;
-            obj->vertices = 0;
-            obj->unk30 = 0;
-            obj->unk38 = 0;
-            return (hkPackedNiTriStripsData*)obj;  // src: GUESS (low)
-        }
-        return alloc;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+MADE_BY(NiObject, 0x40, 140edcbc0);
+namespace made {
+namespace {
+struct hkPackedNiTriStripsData : NiObject {
+    __forceinline hkPackedNiTriStripsData() {
+        Struct_141087020_obj* obj = (Struct_141087020_obj*)this;
+        obj->vtbl = hkPackedNiTriStripsData_vftable;  // vtable pointer
+        obj->triangleCount = 0;
+        obj->unk18 = 0;
+        obj->triangles = 0;
+        obj->vertices = 0;
+        obj->unk30 = 0;
+        obj->unk38 = 0;
     }
+};
+}
+}  // namespace made
+
+// Makes one hkPackedNiTriStripsData.
+extern "C" hkPackedNiTriStripsData* sub_141087020() throw(...) {
+    return (hkPackedNiTriStripsData*)new made::hkPackedNiTriStripsData;
 }

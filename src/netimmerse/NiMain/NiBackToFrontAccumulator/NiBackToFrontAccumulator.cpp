@@ -32,6 +32,7 @@ static_assert(sizeof(Struct_141520990_node) == 0x18, "Struct_141520990_node layo
 extern "C" void NiAccumulator_IsEqual();  // 140f1ed90
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char vtbl_141a501a8[];
 extern "C" char DAT_141a501a8[];
 extern "C" char DAT_1417fffb8[];
@@ -44,18 +45,9 @@ __forceinline void FreeMem(void* mem /* src: GUESS (high) */, unsigned size /* s
 }
 }
 // Opaque_140f1eb40_tls: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f1eb40_tls;
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x3d; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" long long NiAccumulator_CopyMembers(void*, void*, void*);  // 140f1ed40
 
 // sub_140f1e680  name: NiBackToFrontAccumulator::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
@@ -203,27 +195,33 @@ void** NiBackToFrontAccumulator::Destruct_140f1e7c0() {
     return (void**)NiRefObject_vftable;
 }
 
-// sub_140f1eb40  name: NiBackToFrontAccumulator::CreateObject  // src: GUESS (confidence: high) (allocates 0x50 bytes under the class's tag and constructs a NiBackToFrontAccumulator)
-// sub_140f1eb40: TLS-tagged allocation of a NiBackToFrontAccumulator (0x50 bytes), ctor + field init; returns object or null.
-// static
-NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateObject() {
-    SKD_FN(140f1eb40);
-    Opaque_140f1eb40_tls* tls = (Opaque_140f1eb40_tls*)&tls_memContext;  // src: GUESS (low)
-    TagScope tag((unsigned*)tls);  // src: GUESS (low)
-    NiBackToFrontAccumulator* obj = (NiBackToFrontAccumulator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->NiAccumulator::Construct();  // src: GUESS (low)
+MADE_BY(NiAccumulator, 0x50, 140f1eda0);
+namespace made {
+namespace {
+struct NiBackToFrontAccumulator : NiAccumulator {
+    __forceinline NiBackToFrontAccumulator() {
+        ::NiBackToFrontAccumulator* obj = (::NiBackToFrontAccumulator*)this;
         (*(void**)obj) = NiBackToFrontAccumulator_vftable;
         obj->itemsList.numItems = 0;
         obj->itemsList.head = nullptr;
         obj->itemsList.tail = nullptr;
-        *(unsigned long long*)&obj->numItems = 0;
+        obj->numItems = 0;
+        obj->maxItems = 0;
         obj->items = nullptr;
         obj->depths = nullptr;
         obj->currItem = 0;
-        return obj;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_140f1eb40  name: NiBackToFrontAccumulator::CreateObject  // src: GUESS (confidence: high) (allocates 0x50 bytes under the class's tag and constructs a NiBackToFrontAccumulator)
+// Makes one NiBackToFrontAccumulator.
+// static
+NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateObject() {
+    SKD_FN(140f1eb40);
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiBackToFrontAccumulator*)new made::NiBackToFrontAccumulator;
 }
 
 // sub_140f1e630  name: NiBackToFrontAccumulator::CopyMembers  // src: FO4_PDB (NiBackToFrontAccumulator::CopyMembers; confidence: high; stands at the same place in 2 paired functions; size 1.0)

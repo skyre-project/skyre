@@ -141,8 +141,8 @@ struct NiBlendBoolInterpolator : public NiBlendInterpolator {
     SKD_METHOD __int64 CopyMembers(NiBlendBoolInterpolator* pkDest /* name src: FO4_PDB */, __int64 kCloning /* name src: FO4_PDB */); // sub_140f729a0
     SKD_METHOD char StoreSingleValue(float fTime /* name src: FO4_PDB */, NiObjectNET* pkInterpTarget /* name src: FO4_PDB */, unsigned char* bValue /* name src: FO4_PDB */); // sub_140f72e50
     SKD_METHOD char BlendValues(float time /* src: GUESS (high) */, NiObjectNET* interpTarget /* src: GUESS (medium) */, unsigned char* outFlag /* src: GUESS (medium) */);      // sub_140f72ec0
-    static SKD_METHOD NiBlendBoolInterpolator* CreateObject(); // sub_140f72b00
-    static SKD_METHOD NiBlendBoolInterpolator* Create(); // sub_140f73050
+    static __declspec(noinline) NiBlendBoolInterpolator* CreateObject(); // sub_140f72b00
+    static __declspec(noinline) NiBlendBoolInterpolator* Create(); // sub_140f73050
 };
 
 static_assert(sizeof(NiBlendBoolInterpolator) == 0x50, "NiBlendBoolInterpolator layout");

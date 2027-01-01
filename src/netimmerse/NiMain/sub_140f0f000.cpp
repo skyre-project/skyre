@@ -6,9 +6,11 @@
 extern "C" char DAT_141a4c690[];
 MADE_BY(NiObjectNET, 0x30, 140eeb940);
 namespace made {
+namespace {
 struct NiShadeProperty : NiObjectNET {
-    NiShadeProperty() { vtable = NiShadeProperty_vftable; }
+    __forceinline NiShadeProperty() { vtable = NiShadeProperty_vftable; }
 };
+}
 }  // namespace made
 
 struct NiObjectNET;

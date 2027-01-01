@@ -17,6 +17,7 @@
 #include <stddef.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" void NiBSplinePoint3Interpolator_LoadBinary(NiBSplinePoint3Interpolator*, NiStream*);
 struct NiBSplinePoint3Interpolator;
 struct NiStream;
@@ -28,16 +29,6 @@ struct MemoryManager;
 extern "C" void NiBSplinePoint3Interpolator_ctor(NiBSplinePoint3Interpolator* p, void*, unsigned b, void*, unsigned long long d);
 extern "C" char DAT_141a58030[];
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    char* tls;
-    unsigned old;
-    explicit TagScope(char* t) : tls(t), old(*(unsigned*)(t + 0x768)) {
-        *(unsigned*)(t + 0x768) = 0x3F;
-    }
-    ~TagScope() { *(unsigned*)(tls + 0x768) = old; }
-};
-}
 struct NiBSplineBasisData;
 struct NiBSplineData;
 extern "C" NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_7ae20(NiBSplinePoint3Interpolator*, void*);
@@ -114,24 +105,27 @@ bool NiBSplineCompPoint3Interpolator::IsEqual(NiBSplineCompPoint3Interpolator* p
     return false;
 }
 
+MADE_BY_WITH(NiBSplinePoint3Interpolator, 0x48, 140f7add0, (int, int, int), "HHH");
+namespace made {
+namespace {
+struct NiBSplineCompPoint3Interpolator : NiBSplinePoint3Interpolator {
+    __forceinline NiBSplineCompPoint3Interpolator(int a0, int a1, int a2) : NiBSplinePoint3Interpolator(a0, a1, a2) {
+        ::NiBSplineCompPoint3Interpolator* obj = (::NiBSplineCompPoint3Interpolator*)this;
+        (*(void**)(obj)) = NiBSplineCompPoint3Interpolator_vftable;
+        obj->compScalarPoint3Offset = 3.402823466e+38f;  // FLT_MAX bit pattern
+        obj->compScalarPoint3Range = 3.402823466e+38f;  // FLT_MAX bit pattern
+    }
+};
+}
+}  // namespace made
+
 // sub_140f794c0  name: NiBSplineCompPoint3Interpolator::CreateObject  // src: FO4_PDB (NiBSplineCompPoint3Interpolator::CreateObject, grow rv6 G3)
-// Allocates and initializes a NiBSplineCompPoint3Interpolator (0x48 bytes); returns it or null.
+// Makes one NiBSplineCompPoint3Interpolator.
 // static
 NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator::CreateObject() {
     SKD_FN(140f794c0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope scope((char*)tls);  // src: GUESS (high)
-    NiBSplineCompPoint3Interpolator* p = (NiBSplineCompPoint3Interpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
-    NiBSplineCompPoint3Interpolator* obj = p;  // src: GUESS (medium)
-    if (p) {
-        NiBSplinePoint3Interpolator_ctor((NiBSplinePoint3Interpolator*)p, 0, 0xFFFF, 0, 0xFFFFFFFFFFFFFFFEULL);
-        (*(void**)(obj)) = NiBSplineCompPoint3Interpolator_vftable;
-        *(unsigned*)&obj->compScalarPoint3Offset = 0x7F7FFFFF;  // FLT_MAX bit pattern
-        *(unsigned*)&obj->compScalarPoint3Range = 0x7F7FFFFF;  // FLT_MAX bit pattern
-    } else {
-        obj = nullptr;
-    }
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBSplineCompPoint3Interpolator*)new made::NiBSplineCompPoint3Interpolator(0, 65535, 0);
 }
 
 // sub_140f79590  name: NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator  // src: FO4_PDB (NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator, grow rv6 G3)

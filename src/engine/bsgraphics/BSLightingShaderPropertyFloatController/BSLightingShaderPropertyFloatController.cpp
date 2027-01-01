@@ -25,9 +25,11 @@
 extern "C" char DAT_141b4cdb0[];
 MADE_BY(NiFloatInterpController, 0x58, 140f980c0);
 namespace made {
+namespace {
 struct BSLightingShaderPropertyFloatController : NiFloatInterpController {
-    BSLightingShaderPropertyFloatController() { vtable = BSLightingShaderPropertyFloatController_vftable; }
+    __forceinline BSLightingShaderPropertyFloatController() { vtable = BSLightingShaderPropertyFloatController_vftable; }
 };
+}
 }  // namespace made
 
 namespace {

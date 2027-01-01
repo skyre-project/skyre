@@ -7,25 +7,32 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" char DAT_14332e3e0[];
 extern "C" char DAT_141a6fff8[];
 struct MemoryManager;
 extern "C" char DAT_1420cf08c[];
 
-// sub_140ff3910  name: BSBoneMap::CreateObject  // src: FO4_PDB (order: between 140ff37f0 and 140ff3f80; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 128, here 142)
-// sub_140ff3910: lazy-init MM singleton, allocate 0x48-byte BSBoneMap, run base ctor and set fields.
-// static
-BSBoneMap* BSBoneMap::CreateObject() {
-    SKD_FN(140ff3910);
-    BSBoneMap* boneMap = (BSBoneMap*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
-    if (boneMap) {
-        boneMap->Construct_140ef9aa0(BSBoneMap_TagS);
+MADE_BY_WITH(NiExtraData_named, 0x48, 140ef9aa0, (void*), "PEAX");
+namespace made {
+namespace {
+struct BSBoneMap : NiExtraData_named {
+    __forceinline BSBoneMap(void* a0) : NiExtraData_named(a0) {
+        ::BSBoneMap* boneMap = (::BSBoneMap*)this;
         (*(void**)boneMap) = BSBoneMap_vftable;
         *(unsigned long long*)&boneMap->boneNames.capacity = 0;  // 8-byte zero over capacity/unk28
         boneMap->boneNames.good = 0;
         boneMap->boneNames.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
         boneMap->boneNames.entries = 0;
-        return boneMap;
     }
-    return boneMap;
+};
+}
+}  // namespace made
+
+// sub_140ff3910  name: BSBoneMap::CreateObject  // src: FO4_PDB (order: between 140ff37f0 and 140ff3f80; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 128, here 142)
+// Makes one BSBoneMap.
+// static
+BSBoneMap* BSBoneMap::CreateObject() {
+    SKD_FN(140ff3910);
+    return (BSBoneMap*)new made::BSBoneMap((void*)BSBoneMap_TagS);
 }

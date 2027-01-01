@@ -119,7 +119,7 @@ struct NiPSysSpawnModifier : public NiPSysModifier {
     SKD_METHOD NiPSysSpawnModifier* Construct_140fb9890(); // sub_140fb9890
     SKD_METHOD NiPSysSpawnModifier* DeletingDtor(unsigned int flags);       // sub_140fb99b0
     SKD_METHOD long long CopyMembers_140fb9200(NiPSysSpawnModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fb9200
-    static SKD_METHOD unsigned short* CreateObject();   // sub_140fb9670
+    static __declspec(noinline) unsigned short* CreateObject();   // sub_140fb9670
     static SKD_METHOD void* Create();                   // sub_140fb98e0
 };
 

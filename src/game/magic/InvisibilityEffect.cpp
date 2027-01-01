@@ -18,11 +18,13 @@
 #include "new_object.h"
 
 extern "C" char DAT_1418f7ed8[];
-MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAXPEAXPEAX");
+MADE_BY_WITH(ValueModifierEffect, 0x98, 1405e6dd0, (void*, void*, void*), "PEAX00");
 namespace made {
+namespace {
 struct InvisibilityEffect : ValueModifierEffect {
-    InvisibilityEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = InvisibilityEffect_vftable; }
+    __forceinline InvisibilityEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) { vtable = InvisibilityEffect_vftable; }
 };
+}
 }  // namespace made
 
 namespace {

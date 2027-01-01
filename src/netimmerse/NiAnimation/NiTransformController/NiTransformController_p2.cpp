@@ -14,9 +14,11 @@
 extern "C" char DAT_141a553a0[];
 MADE_BY(NiSingleInterpController, 0x50, 140f63110);
 namespace made {
+namespace {
 struct NiTransformController : NiSingleInterpController {
-    NiTransformController() { vtable = NiTransformController_vftable; }
+    __forceinline NiTransformController() { vtable = NiTransformController_vftable; }
 };
+}
 }  // namespace made
 extern "C" int DAT_14369a278;
 struct MemoryManager;

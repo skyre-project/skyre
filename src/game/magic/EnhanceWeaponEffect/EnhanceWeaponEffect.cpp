@@ -21,6 +21,7 @@
 #include "types/InventoryEntryData.h"
 #include "types/BGSSaveLoadGame.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_14064d0e0_rawSelf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,7 +47,6 @@ extern "C" void* ValueModifierEffect_Finish(ValueModifierEffect* a);  // 1405e75
 extern "C" void ActiveEffect_Revert(char* a);  // 1405bc0b0
 extern "C" char DAT_1418f6470[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-struct Opaque_14064d630_ctorArg3;
 extern "C" int DAT_14369a278;
 extern "C" char DAT_14190e8f8[];
 struct MemoryManager;
@@ -227,23 +227,27 @@ EnhanceWeaponEffect* EnhanceWeaponEffect::DeletingDtor(unsigned int deleteFlags 
     return this;
 }
 
+MADE_BY_WITH(DualValueModifierEffect, 0xB0, 1405c6820, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct EnhanceWeaponEffect : DualValueModifierEffect {
+    __forceinline EnhanceWeaponEffect(void* a0, void* a1, void* a2) : DualValueModifierEffect(a0, a1, a2) {
+        ::EnhanceWeaponEffect* weaponEffect = (::EnhanceWeaponEffect*)this;
+        (*(void**)weaponEffect) = EnhanceWeaponEffect_vftable;
+        (*(void**)((char*)(weaponEffect) + 0xA0)) = EnhanceWeaponEffect_vftable_BSTEventSink;
+        *(int*)weaponEffect->secondaryActorValue = -1;
+    }
+};
+}
+}  // namespace made
+
 // sub_14064d630  name: EnhanceWeaponEffect::Instantiate  // src: FO4_PDB (?Instantiate@EnhanceWeaponEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 12.3)
-// EnhanceWeaponEffect allocating ctor: TLS tag guard, MM alloc 0xB0, base ctor, vtable init.
+// Makes one EnhanceWeaponEffect.
 // static
 EnhanceWeaponEffect* EnhanceWeaponEffect::Instantiate_14064d630(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, void* ctorArg3__p) {
     SKD_FN(14064d630);
-    Opaque_14064d630_ctorArg3* ctorArg3 /* src: GUESS (low) */ = (Opaque_14064d630_ctorArg3*)ctorArg3__p;
-    AutoMemContext g(MC_GAME_EFFECTS);
-    EnhanceWeaponEffect* weaponEffect = (EnhanceWeaponEffect*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium)
-    if (weaponEffect) {
-        weaponEffect->Construct(ctorArg1, ctorArg2, ctorArg3);  // base ctor
-        (*(void**)weaponEffect) = EnhanceWeaponEffect_vftable;
-        (*(void**)((char*)(weaponEffect) + 0xA0)) = EnhanceWeaponEffect_vftable_BSTEventSink;
-        // secondary AV is set to -1 as an "unset" marker
-        *(int*)weaponEffect->secondaryActorValue = -1;
-        return weaponEffect;
-    }
-    return nullptr;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (EnhanceWeaponEffect*)new made::EnhanceWeaponEffect(ctorArg1, ctorArg2, ctorArg3__p);
 }
 
 // sub_14064d720  name: EnhanceWeaponEffect::SetWeaponEnchantment  // src: LE_MAP (?SetWeaponEnchantment@EnhanceWeaponEffect@@AAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

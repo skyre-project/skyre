@@ -21,19 +21,25 @@ extern "C" char DAT_141a66460[];
 MADE_BY(NiPSysModifier, 0x30, 140fa12b0);
 MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
 namespace made {
+namespace {
 struct NiPSysEmitterDeclinationVarCtlr : NiPSysModifierFloatCtlr {
-    NiPSysEmitterDeclinationVarCtlr() { vtable = NiPSysEmitterDeclinationVarCtlr_vftable; }
+    __forceinline NiPSysEmitterDeclinationVarCtlr() { vtable = NiPSysEmitterDeclinationVarCtlr_vftable; }
 };
+}
 }  // namespace made
 namespace made {
+namespace {
 struct NiPSysEmitterPlanarAngleVarCtlr : NiPSysModifierFloatCtlr {
-    NiPSysEmitterPlanarAngleVarCtlr() { vtable = NiPSysEmitterPlanarAngleVarCtlr_vftable; }
+    __forceinline NiPSysEmitterPlanarAngleVarCtlr() { vtable = NiPSysEmitterPlanarAngleVarCtlr_vftable; }
 };
+}
 }  // namespace made
 namespace made {
+namespace {
 struct NiPSysPositionModifier : NiPSysModifier {
-    NiPSysPositionModifier() { vtable = NiPSysPositionModifier_vftable; }
+    __forceinline NiPSysPositionModifier() { vtable = NiPSysPositionModifier_vftable; }
 };
+}
 }  // namespace made
 // Opaque_140fae2e0_allocation: an object the code only passes on; src: SHAPE (class not known)
 struct MemoryManager;
@@ -72,21 +78,24 @@ NiPSysPositionModifier* NiParticle::Create_140fb75b0() {
     return (NiPSysPositionModifier*)new made::NiPSysPositionModifier;
 }
 
+MADE_BY(NiTimeController, 0x50, 140ef8230);
+namespace made {
+namespace {
+struct NiPSysResetOnLoopCtlr : NiTimeController {
+    __forceinline NiPSysResetOnLoopCtlr() {
+        ::NiPSysResetOnLoopCtlr* particle = (::NiPSysResetOnLoopCtlr*)this;
+        *(void**)particle = NiPSysResetOnLoopCtlr_vftable;  // vtable pointer
+        particle->lastScaledTime = -3.402823466e+38f;  // float bits for -FLT_MAX
+    }
+};
+}
+}  // namespace made
+
 // sub_140fb8510  name: NiParticle::Create  // src: GUESS (confidence: medium) (allocates 0x50-byte object, runs base ctor, sets vtable and default float field)
-// Allocates and constructs a NiParticle object (0x50 bytes) under TLS alloc-tag scope 0x42.
+// Makes one NiPSysResetOnLoopCtlr.
 // static
 NiPSysResetOnLoopCtlr* NiParticle::Create_140fb8510() {
     SKD_FN(140fb8510);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);
-        NiPSysResetOnLoopCtlr* particle = (NiPSysResetOnLoopCtlr*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-        if (particle) {
-            particle->NiTimeController::Construct();  // src: GUESS (low)
-            *(void**)particle = NiPSysResetOnLoopCtlr_vftable;  // vtable pointer
-            *(unsigned int*)&particle->lastScaledTime = 0xff7fffff;  // float bits for -FLT_MAX
-        }
-        return particle;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiPSysResetOnLoopCtlr*)new made::NiPSysResetOnLoopCtlr;
 }

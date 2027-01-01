@@ -118,11 +118,11 @@ struct BSStripPSysData : public NiPSysData {
     SKD_METHOD BSStripPSysData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fbecb0
     SKD_METHOD void UpdatePoints(unsigned short particle /* src: GUESS (medium) */, float now /* src: GUESS (medium) */, float* positions /* src: GUESS (medium) */, char* colors /* src: GUESS (medium) */);  // sub_140fbdb20
     SKD_METHOD void* CreateClone_140fbd180(NiCloningProcess* cloningProcess /* src: GUESS (high) */); // sub_140fbd180
-    static SKD_METHOD BSStripPSysData* CreateObject();  // sub_140fbd880
+    static __declspec(noinline) BSStripPSysData* CreateObject();  // sub_140fbd880
     SKD_METHOD void InitializePoint(unsigned short strip /* src: GUESS (medium) */); // sub_140fbdaa0
     SKD_METHOD float GetTexCoordDelta(uint16_t entryIndex /* src: GUESS (high) */);     // sub_140fbe0f0
     SKD_METHOD void* GetPointColor(uint16_t outerIndex /* src: GUESS (medium) */, uint16_t innerIndex /* src: GUESS (medium) */); // sub_140fbe1b0
-    static SKD_METHOD BSStripPSysData* Create();        // sub_140fbe300
+    static __declspec(noinline) BSStripPSysData* Create();        // sub_140fbe300
     SKD_METHOD float LookupIndexed2DFloat(uint16_t rowIndex /* src: GUESS (medium) */, uint16_t columnIndex /* src: GUESS (medium) */); // sub_140fbe1f0
     SKD_METHOD void* GetSubItemPtr(uint16_t rowIndex /* src: GUESS (medium) */, uint16_t columnIndex /* src: GUESS (medium) */); // sub_140fbe250
     SKD_METHOD void* GetRibbonStripSegment(uint16_t rowIndex /* src: GUESS (medium) */, uint16_t columnIndex /* src: GUESS (medium) */); // sub_140fbe280

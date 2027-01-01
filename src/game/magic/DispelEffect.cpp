@@ -17,11 +17,13 @@
 #include "new_object.h"
 
 extern "C" char DAT_1418f72b8[];
-MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAXPEAXPEAX");
+MADE_BY_WITH(ActiveEffect, 0x90, 1405baa30, (void*, void*, void*), "PEAX00");
 namespace made {
+namespace {
 struct DispelEffect : ActiveEffect {
-    DispelEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = DispelEffect_vftable; }
+    __forceinline DispelEffect(void* a0, void* a1, void* a2) : ActiveEffect(a0, a1, a2) { vtable = DispelEffect_vftable; }
 };
+}
 }  // namespace made
 extern "C" char DAT_1418f72b8[];
 extern "C" char DAT_1418f7388[];

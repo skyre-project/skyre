@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct NiParticleSystem;
 extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* self);  // 140f99cb0
 extern "C" char DAT_141a60160[];
@@ -44,18 +45,6 @@ struct BSStripParticleSystem_140f9fa70 {
 
 }
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope_140f9fcb0 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_140f9fcb0(unsigned v) {
-        slot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned int*)&g_tls_index) * 8) + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_140f9fcb0() { *slot = old; }
-};
-}
 
 // sub_140f9fc80  name: BSStripParticleSystem::BSStripParticleSystem  // src: FO4_PDB (BSStripParticleSystem::BSStripParticleSystem, Diaphora partial match (Same low complexity and names, ratio 0.911), agrees with candidate rank 1)
 // Constructor: runs base ctor sub_140f99cb0, sets vtable (DAT_141a60160) and byte +0x150 = 2, returns this.
@@ -88,36 +77,33 @@ void* BSStripParticleSystem::CreateClone_140f9fa70(NiCloningProcess* cloningProc
     return obj;
 }
 
+MADE_BY(NiParticleSystem, 0x198, 140f99cb0);
+namespace made {
+namespace {
+struct BSStripParticleSystem : NiParticleSystem {
+    __forceinline BSStripParticleSystem() {
+        ::BSStripParticleSystem* p = (::BSStripParticleSystem*)this;
+        *(void**)p = BSStripParticleSystem_vftable;
+        ((char*)p)[0x150] = 2;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f9fbb0  name: BSStripParticleSystem::CreateObject  // src: FO4_PDB (?CreateObject@BSStripParticleSystem@@SAPEAVNiObject@@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 6.2)
-// sub_140f9fbb0: sets TLS tag 0x42, once-guarded alloc of 0x198-byte BSStripParticleSystem, init vtable/flag, restores tag.
+// Makes one BSStripParticleSystem.
 // static
 NiParticleSystem* BSStripParticleSystem::CreateObject() {
     SKD_FN(140f9fbb0);
-    AutoMemContext tag(MC_GB_PARTICLES);
-    NiParticleSystem* result = nullptr;
-    BSStripParticleSystem* p = (BSStripParticleSystem*)MemoryManager::Instance().Allocate(0x198, 0, false);
-    if (p) {
-        NiParticleSystem_ctor((NiParticleSystem*)p);
-        *(void**)p = BSStripParticleSystem_vftable;
-        ((char*)p)[0x150] = 2;
-        result = (NiParticleSystem*)p;
-    }
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (NiParticleSystem*)new made::BSStripParticleSystem;
 }
 
 // sub_140f9fcb0  name: BSStripParticleSystem::Create  // src: GUESS (confidence: medium) (allocates 0x198 bytes, runs a particle-system ctor, sets BSStripParticleSystem vtable and flag 2)
-// sub_140f9fcb0: set TLS tag 0x42, allocate 0x198 bytes, construct BSStripParticleSystem (vptr + flag 2), restore tag.
+// Makes one BSStripParticleSystem.
 // static
 char* BSStripParticleSystem::Create() {
     SKD_FN(140f9fcb0);
-    TagScope_140f9fcb0 t(0x42);
-    char* r = nullptr;
-    BSStripParticleSystem* newObj = (BSStripParticleSystem*)MemoryManager::Instance().Allocate(0x198ULL, 0, false);  // src: GUESS (confidence: medium)
-    if (newObj) {
-        NiParticleSystem_ctor((NiParticleSystem*)newObj);
-        *(char**)newObj = BSStripParticleSystem_vftable;
-        newObj->type = 2;
-        r = (char*)newObj;
-    }
-    return r;
+    AutoMemContext context(MC_GB_PARTICLES);
+    return (char*)new made::BSStripParticleSystem;
 }

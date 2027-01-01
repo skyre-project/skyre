@@ -14,6 +14,7 @@
 #include "types/NiObject.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f77e20_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -206,26 +207,30 @@ NiBSplineColorInterpolator* NiBSplineColorInterpolator::DeletingDtor(unsigned in
     return this;
 }
 
+MADE_BY_WITH(NiBSplineInterpolator, 0x48, 140f97aa0, (int, int), "HH");
+namespace made {
+namespace {
+struct NiBSplineColorInterpolator : NiBSplineInterpolator {
+    __forceinline NiBSplineColorInterpolator(int a0, int a1) : NiBSplineInterpolator(a0, a1) {
+        ::NiBSplineColorInterpolator* interp = (::NiBSplineColorInterpolator*)this;
+        (*(void**)interp) = NiBSplineColorInterpolator_vftable;
+        interp->colorAValueR = 0;  // src: GUESS (confidence: medium) (read off the code: member NiBSplineColorInterpolator)
+        interp->colorAValueG = 0;
+        interp->colorAValueB = 0;
+        interp->colorAValueA = 0;
+        interp->colorACPHandle = 0xffff;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f780d0  name: NiBSplineColorInterpolator::CreateObject  // src: FO4_PDB (NiBSplineColorInterpolator::CreateObject, grow rv6 G3)
-// sub_140f780d0: cloned from sub_140f783f0 (same instruction shape; address references re-pointed by shapeclone.py)
-// Allocates and constructs a NiBSplineColorInterpolator (0x48 bytes) under TLS alloc-tag scope 0x3f.
+// Makes one NiBSplineColorInterpolator.
 // static
 NiBSplineColorInterpolator* NiBSplineColorInterpolator::CreateObject() {
     SKD_FN(140f780d0);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);
-        NiBSplineColorInterpolator* interp = (NiBSplineColorInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high) (allocation result is the new object)
-        if (interp) {
-            interp->Construct_140f97aa0(0, 0);  // src: GUESS (low)
-            (*(void**)interp) = NiBSplineColorInterpolator_vftable;
-            *(unsigned long long*)&interp->colorAValueR = 0;  // src: GUESS (confidence: medium) (read off the code: member NiBSplineColorInterpolator)
-            *(unsigned long long*)&interp->colorAValueB = 0;
-            interp->colorACPHandle = 0xffff;
-        }
-        return interp;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBSplineColorInterpolator*)new made::NiBSplineColorInterpolator(0, 0);
 }
 
 // sub_140f78350  name: NiBSplineColorInterpolator::GetDimension  // src: FO4_PDB (?GetDimension@NiBSplineColorInterpolator@@UEBAIG@Z, matching code)

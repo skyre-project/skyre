@@ -85,7 +85,7 @@ struct PeakValueModifierEffect : public ValueModifierEffect {
     SKD_METHOD PeakValueModifierEffect* DeletingDtor(unsigned int flag /* src: GUESS (high) */);       // sub_1405da550
     SKD_METHOD bool IsPeakValueMatch(PeakValueModifierEffect* apEffect /* name src: FO4_PDB */); // sub_1405da3a0
     SKD_METHOD void FindAndLinkPeakEffect();            // sub_1405da420
-    static SKD_METHOD PeakValueModifierEffect* Instantiate_1405d9f60(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */); // sub_1405d9f60
+    static __declspec(noinline) PeakValueModifierEffect* Instantiate_1405d9f60(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */); // sub_1405d9f60
 };
 
 static_assert(sizeof(PeakValueModifierEffect) == 0xA0, "PeakValueModifierEffect layout");

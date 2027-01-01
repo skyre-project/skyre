@@ -136,8 +136,8 @@ struct NiLightColorController : public NiPoint3InterpController {
     SKD_METHOD NiLightColorController* DeletingDtor(unsigned int flags);       // sub_140f7ec20
     SKD_METHOD long long CopyMembers(NiLightColorController* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140f7e5a0
     SKD_METHOD void* CreateClone_140f7e4c0(__int64 cloneProc); // sub_140f7e4c0
-    static SKD_METHOD NiLightColorController* CreateObject(); // sub_140f7e710
-    static SKD_METHOD NiLightColorController* Create(); // sub_140f7eb60
+    static __declspec(noinline) NiLightColorController* CreateObject(); // sub_140f7e710
+    static __declspec(noinline) NiLightColorController* Create(); // sub_140f7eb60
 };
 
 static_assert(sizeof(NiLightColorController) == 0x58, "NiLightColorController layout");

@@ -107,7 +107,7 @@ struct NiSkinPartition : public NiObject {
     SKD_METHOD bool GetLevelActive(unsigned a, unsigned b); // sub_140f085b0
     static __declspec(noinline) void* CreateObject();             // sub_140f073d0
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5470
-    static SKD_METHOD NiSkinPartition* Create();        // sub_140f08f10
+    static __declspec(noinline) NiSkinPartition* Create();        // sub_140f08f10
 };
 
 static_assert(sizeof(NiSkinPartition) == 0x28, "NiSkinPartition layout");

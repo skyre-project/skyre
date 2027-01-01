@@ -133,10 +133,10 @@ struct BSMeshLODTriShape : public BSTriShape {
     SKD_METHOD char OnVisible(NiCullingProcess* cullProcess /* src: GUESS (low) */, unsigned int alphaGroupIndex /* src: GUESS (low) */);           // sub_14156fee0
     SKD_METHOD BSMeshLODTriShape* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1415700e0
     SKD_METHOD long long CopyMembers(BSMeshLODTriShape* dst /* src: GUESS (medium) */, NiCloningProcess* context /* src: GUESS (low) */); // sub_14156fa80
-    static SKD_METHOD BSMeshLODTriShape* CreateObject_14156fbd0(); // sub_14156fbd0
+    static __declspec(noinline) BSMeshLODTriShape* CreateObject_14156fbd0(); // sub_14156fbd0
     SKD_METHOD unsigned GetStartIndex();                // sub_14156fcd0
     SKD_METHOD unsigned int GetNumPrimitivesAtLodMode(unsigned int countOrSlot /* src: GUESS (medium) */); // sub_14156fe50
-    static SKD_METHOD BSMeshLODTriShape* Create();      // sub_141570020
+    static __declspec(noinline) BSMeshLODTriShape* Create();      // sub_141570020
     SKD_METHOD bool HasDrawableLOD(unsigned flagsA /* src: GUESS (low) */, unsigned flagsB /* src: GUESS (low) */, bool doSecond /* src: GUESS (low) */); // sub_14156fd70
 };
 

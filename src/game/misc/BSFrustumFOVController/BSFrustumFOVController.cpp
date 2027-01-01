@@ -17,9 +17,11 @@
 extern "C" char DAT_141a5d070[];
 MADE_BY(NiFloatInterpController, 0x50, 140f980c0);
 namespace made {
+namespace {
 struct BSFrustumFOVController : NiFloatInterpController {
-    BSFrustumFOVController() { vtable = BSFrustumFOVController_vftable; }
+    __forceinline BSFrustumFOVController() { vtable = BSFrustumFOVController_vftable; }
 };
+}
 }  // namespace made
 
 namespace {

@@ -9,37 +9,34 @@
 #include "types/NiBackToFrontAccumulator.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
-
 
 extern "C" int DAT_14369a278;
 extern "C" char vtbl_141a501a8[];  // NiBackToFrontAccumulator (was mistyped DAT_1415a01a8, a .text address -> zero stub)
 
+MADE_BY(NiAccumulator, 0x50, 140f1eda0);
+namespace made {
 namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    explicit TagScope(unsigned* s /* src: GUESS (medium) */) : slot(s), old(*s) { *s = 0x3D; }
-    ~TagScope() { *slot = old; }
-};
-}
-
-extern "C" NiBackToFrontAccumulator* sub_140f1e6a0() {
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
-    TagScope g(slot);  // src: GUESS (low)
-    // raw allocation; the object is initialised field by field below
-    NiBackToFrontAccumulator* accum = (NiBackToFrontAccumulator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    if (accum) {
-        accum->NiAccumulator::Construct();  // src: GUESS (low)
+struct NiBackToFrontAccumulator : NiAccumulator {
+    __forceinline NiBackToFrontAccumulator() {
+        ::NiBackToFrontAccumulator* accum = (::NiBackToFrontAccumulator*)this;
         (*(void**)accum) = vtbl_141a501a8;
         accum->itemsList.numItems = 0;
         accum->itemsList.head = nullptr;
         accum->itemsList.tail = nullptr;
-        *(u64*)&accum->numItems = 0;
+        accum->numItems = 0;
+        accum->maxItems = 0;
         accum->items = nullptr;
         accum->depths = 0;
         accum->currItem = 0;
-        return accum;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// Makes one NiBackToFrontAccumulator.
+extern "C" NiBackToFrontAccumulator* sub_140f1e6a0() throw(...) {
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiBackToFrontAccumulator*)new made::NiBackToFrontAccumulator;
 }

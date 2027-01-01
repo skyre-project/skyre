@@ -54,7 +54,7 @@ struct BSLightingShaderMaterialFacegenTint : public BSLightingShaderMaterialBase
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* Ctor();                       // sub_141526e30
-    SKD_METHOD BSLightingShaderMaterialFacegenTint* Create_141526e90(); // sub_141526e90
+    __declspec(noinline) BSLightingShaderMaterialFacegenTint* Create_141526e90(); // sub_141526e90
     SKD_METHOD unsigned ComputeCRC32(unsigned seed /* src: GUESS (medium) */);           // sub_141526f70
     SKD_METHOD void* DeletingDtor(unsigned flags /* src: GUESS (high) */);       // sub_141528ec0
 };

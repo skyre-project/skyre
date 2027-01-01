@@ -14,7 +14,7 @@
 #include "global_names.h"  // global names
 #include "types/Effect.h"
 #include "types/MemoryManager.h"
-
+#include "new_object.h"
 
 namespace {
 // Struct_1405d9ec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -260,18 +260,24 @@ PeakValueModifierEffect* PeakValueModifierEffect::DeletingDtor(unsigned int flag
     return this;
 }
 
+MADE_BY_WITH(ValueModifierEffect, 0xA0, 1405e6dd0, (void*, void*, void*), "PEAX00");
+namespace made {
+namespace {
+struct PeakValueModifierEffect : ValueModifierEffect {
+    __forceinline PeakValueModifierEffect(void* a0, void* a1, void* a2) : ValueModifierEffect(a0, a1, a2) {
+        ::PeakValueModifierEffect* effect = (::PeakValueModifierEffect*)this;
+        *(char**)effect = PeakValueModifierEffect_vftable;
+        effect->next = nullptr;
+    }
+};
+}
+}  // namespace made
+
 // sub_1405d9f60  name: PeakValueModifierEffect::Instantiate  // src: FO4_PDB (PeakValueModifierEffect::Instantiate, obj order: same position between paired neighbours, sim 0.71)
-// sub_1405d9f60: TLS-tagged allocate-and-construct of a 0xA0-byte object (vtable 0x1418fa098), returns it or null.
+// Makes one PeakValueModifierEffect.
 // static
 PeakValueModifierEffect* PeakValueModifierEffect::Instantiate_1405d9f60(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405d9f60);
-    AutoMemContext tag(MC_GAME_EFFECTS);
-    PeakValueModifierEffect* effect = (PeakValueModifierEffect*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
-    if (effect) {
-        effect->Construct(apCaster, apSpell, (long long)apEffect);  // src: GUESS (low)
-        *(char**)effect = PeakValueModifierEffect_vftable;
-        effect->next = nullptr;
-        return effect;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GAME_EFFECTS);
+    return (PeakValueModifierEffect*)new made::PeakValueModifierEffect(apCaster, apSpell, apEffect);
 }

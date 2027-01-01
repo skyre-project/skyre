@@ -67,9 +67,11 @@ static_assert(sizeof(Struct_14157b890_slotPtr) == 0x10, "Struct_14157b890_slotPt
 extern "C" char DAT_141b4d330[];
 MADE_BY(NiPoint3InterpController, 0x58, 140f97e10);
 namespace made {
+namespace {
 struct BSLightingShaderPropertyColorController : NiPoint3InterpController {
-    BSLightingShaderPropertyColorController() { vtable = BSLightingShaderPropertyColorController_vftable; }
+    __forceinline BSLightingShaderPropertyColorController() { vtable = BSLightingShaderPropertyColorController_vftable; }
 };
+}
 }  // namespace made
 extern "C" char DAT_141b4d330[];
 extern "C" void NiPoint3InterpController_CopyMembers(char* src /* src: GUESS (high) */, char* dst /* src: GUESS (high) */, char* arg2 /* src: GUESS (low) */);  // 140f97bc0

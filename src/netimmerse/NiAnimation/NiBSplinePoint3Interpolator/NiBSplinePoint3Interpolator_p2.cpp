@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" void NiBSplineInterpolator_CopyMembers(void* self, void* a2, void* kCloning);  // 140f97450
 struct MemoryManager;
 extern "C" char DAT_141a587f0[];
@@ -24,24 +25,27 @@ unsigned int NiBSplinePoint3Interpolator::CopyMembers(NiBSplinePoint3Interpolato
     return lastCopied;  // this: GUESS (low)
 }
 
+MADE_BY_WITH(NiBSplineInterpolator, 0x40, 140f97aa0, (int, int), "HH");
+namespace made {
+namespace {
+struct NiBSplinePoint3Interpolator : NiBSplineInterpolator {
+    __forceinline NiBSplinePoint3Interpolator(int a0, int a1) : NiBSplineInterpolator(a0, a1) {
+        ::NiBSplinePoint3Interpolator* interp = (::NiBSplinePoint3Interpolator*)this;
+        (*(void**)interp) = NiBSplinePoint3Interpolator_vftable;
+        interp->point3Value.x = 0;
+        interp->point3Value.y = 0;
+        interp->point3Value.z = 0;
+        interp->point3CPHandle = 0xffff;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f7b060  name: NiBSplinePoint3Interpolator::Create  // src: GUESS (confidence: medium) (allocates 0x40-byte object, sets vtable)
-// Allocates and constructs a NiBSplinePoint3Interpolator (0x40 bytes) under TLS alloc-tag scope 0x3f.
+// Makes one NiBSplinePoint3Interpolator.
 // static
 NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::Create() {
     SKD_FN(140f7b060);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (high) RAII restore of alloc tag
-        NiBSplinePoint3Interpolator* interp = (NiBSplinePoint3Interpolator*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
-        if (interp) {
-            interp->Construct_140f97aa0(0, 0);  // src: GUESS (low)
-            (*(void**)interp) = NiBSplinePoint3Interpolator_vftable;
-            // 8-byte zero store covers unk30 and unk34
-            *(unsigned long long*)&interp->point3Value.x = 0;
-            interp->point3Value.z = 0;
-            interp->point3CPHandle = 0xffff;
-        }
-        return interp;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiBSplinePoint3Interpolator*)new made::NiBSplinePoint3Interpolator(0, 0);
 }

@@ -59,9 +59,11 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a63cd0[];
 MADE_BY(NiPSysModifierFloatCtlr, 0x60, 140fc0d30);
 namespace made {
+namespace {
 struct NiPSysEmitterPlanarAngleVarCtlr : NiPSysModifierFloatCtlr {
-    NiPSysEmitterPlanarAngleVarCtlr() { vtable = NiPSysEmitterPlanarAngleVarCtlr_vftable; }
+    __forceinline NiPSysEmitterPlanarAngleVarCtlr() { vtable = NiPSysEmitterPlanarAngleVarCtlr_vftable; }
 };
+}
 }  // namespace made
 extern "C" char DAT_141a63cd0[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920

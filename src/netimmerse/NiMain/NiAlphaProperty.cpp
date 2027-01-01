@@ -15,6 +15,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_14331c6c8;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct NiProperty;
 struct NiStream;
@@ -37,7 +38,6 @@ extern "C" void* DAT_14331c6e0;
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);  // 140ef2640
 extern "C" char DAT_14331c6b8[];
 extern "C" char DAT_14331c6d0[];
-extern "C" NiObjectNET* NiObjectNET_ctor(NiObjectNET* self);  // 140eeb940
 extern "C" unsigned DAT_14369a278;
 // sub_14020b3d0  name: NiAlphaProperty::~NiAlphaProperty  // src: COMMONLIB (vtable slot 0x0: ~NiAlphaProperty() override)
 // sub_14020b3d0 -- NiAlphaProperty scalar deleting destructor (object size 0x38): runs the
@@ -150,21 +150,25 @@ void* NiAlphaProperty::InitRTTI() {
     return NiRTTI_ctor(NiAlphaProperty_ms_RTTI, "NiAlphaProperty", NiProperty_ms_RTTI);
 }
 
-// sub_140ef2be0  name: NiAlphaProperty::Create  // src: GUESS (confidence: medium) (allocates 0x38 bytes, runs NiObjectNET base ctor, sets alpha-property vtable and 0xEC flags, returns)
-// sub_140ef2be0: TLS-tagged NiAlphaProperty allocate+init (returns object or null)
-// static
-unsigned short* NiAlphaProperty::Create() {
-    SKD_FN(140ef2be0);
-    // Tag the thread-local slot at +0x768 for the duration of the allocation
-    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium) RAII guard restoring the slot on exit
-    NiAlphaProperty* alphaProp = (NiAlphaProperty*)MemoryManager::Instance().Allocate(0x38ull, 0u, false);  // src: GUESS (medium) 0x38-byte NiAlphaProperty allocation
-    NiAlphaProperty* result = 0;  // src: GUESS (high) return value, null on allocation failure
-    if (alphaProp) {
-        NiObjectNET_ctor((NiObjectNET*)alphaProp);
+MADE_BY(NiObjectNET, 0x38, 140eeb940);
+namespace made {
+namespace {
+struct NiAlphaProperty : NiObjectNET {
+    __forceinline NiAlphaProperty() {
+        ::NiAlphaProperty* alphaProp = (::NiAlphaProperty*)this;
         *(void**)alphaProp = NiAlphaProperty_vftable;
         alphaProp->alphaFlags = 0xEC;
         alphaProp->alphaThreshold = 0;
-        result = alphaProp;
     }
-    return (unsigned short*)result;
+};
+}
+}  // namespace made
+
+// sub_140ef2be0  name: NiAlphaProperty::Create  // src: GUESS (confidence: medium) (allocates 0x38 bytes, runs NiObjectNET base ctor, sets alpha-property vtable and 0xEC flags, returns)
+// Makes one NiAlphaProperty.
+// static
+unsigned short* NiAlphaProperty::Create() {
+    SKD_FN(140ef2be0);
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (unsigned short*)new made::NiAlphaProperty;
 }

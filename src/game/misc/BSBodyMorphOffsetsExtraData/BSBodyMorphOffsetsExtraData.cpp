@@ -17,20 +17,13 @@ struct Opaque_140feac00_data;
 // Opaque_140fea960_buffer: an object the code only passes on; src: SHAPE (class not known)
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 struct Opaque_140fea960_buffer;
 extern "C" char DAT_141a6e358[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" unsigned DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x3e; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // sub_140fea960  name: BSBodyMorphOffsetsExtraData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // sub_140fea960: fills a1+0x18 element count buffer via a2->0x298 callback (4-byte then 2-byte stride), allocates a1+0x20 buffer
@@ -124,39 +117,34 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::DeletingDtor(unsigned 
     }
 }
 
+MADE_BY(NiExtraData, 0x28, 140ef9a70);
+namespace made {
+namespace {
+struct BSBodyMorphOffsetsExtraData : NiExtraData {
+    __forceinline BSBodyMorphOffsetsExtraData() {
+        ::BSBodyMorphOffsetsExtraData* obj = (::BSBodyMorphOffsetsExtraData*)this;
+        (*(void**)obj) = BSBodyMorphOffsetsExtraData_vftable;
+        obj->morphOffsetCount = 0;
+        obj->morphOffsets = nullptr;
+    }
+};
+}
+}  // namespace made
+
 // sub_140feab30  name: BSBodyMorphOffsetsExtraData::Allocate  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs ctor, sets vtable and zeroes fields)
-// sub_140feab30: TLS-tagged allocate of 0x28-byte BSBodyMorphOffsetsExtraData (ctor, vtbl, zero fields); returns null on alloc failure.
+// Makes one BSBodyMorphOffsetsExtraData.
 // static
 BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::Allocate() {
     SKD_FN(140feab30);
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (low) per-thread tag word
-    TagScope scope(tagSlot);  // src: GUESS (medium) RAII tag guard
-    BSBodyMorphOffsetsExtraData* obj = (BSBodyMorphOffsetsExtraData*)MemoryManager::Instance().Allocate(0x28ull, 0u, false);  // src: GUESS (high) 0x28-byte object from allocator
-    if (obj) {
-        obj->Construct_140ef9a70();  // src: GUESS (low)
-        (*(void**)obj) = BSBodyMorphOffsetsExtraData_vftable;
-        obj->morphOffsetCount = 0;
-        obj->morphOffsets = nullptr;
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (BSBodyMorphOffsetsExtraData*)new made::BSBodyMorphOffsetsExtraData;
 }
 
 // sub_140feace0  name: BSBodyMorphOffsetsExtraData::Create  // src: GUESS (confidence: medium) (TLS-tagged 0x28-byte alloc, vtbl and zero-field init)
-// sub_140feace0: cloned from sub_140feab30 (same instruction shape; address references re-pointed by shapeclone.py)
-// sub_140feace0: TLS-tagged allocate of 0x28-byte BSBodyMorphOffsetsExtraData (ctor, vtbl, zero fields); returns null on alloc failure.
+// Makes one BSBodyMorphOffsetsExtraData.
 // static
 BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::Create() {
     SKD_FN(140feace0);
-    unsigned* tag = &tls_memContext;  // src: GUESS (medium) (per-thread allocation tag)
-    TagScope scope(tag);  // src: GUESS (medium) (RAII tag restore)
-    BSBodyMorphOffsetsExtraData* obj = (BSBodyMorphOffsetsExtraData*)MemoryManager::Instance().Allocate(0x28ull, 0u, false);  // src: GUESS (medium) (0x28-byte BSBodyMorphOffsetsExtraData)
-    if (obj) {
-        obj->Construct_140ef9a70();  // src: GUESS (low)
-        (*(void**)obj) = BSBodyMorphOffsetsExtraData_vftable;
-        obj->morphOffsetCount = 0;
-        obj->morphOffsets = nullptr;
-        return obj;  // src: GUESS (low)
-    }
-    return nullptr;
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (BSBodyMorphOffsetsExtraData*)new made::BSBodyMorphOffsetsExtraData;
 }

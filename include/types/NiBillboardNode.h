@@ -139,7 +139,7 @@ struct NiBillboardNode : public NiNode {
     SKD_METHOD long long CopyMembers_140f02ca0(NiBillboardNode* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f02ca0
     SKD_METHOD void RotateToCamera(NiCamera* camera /* src: GUESS (medium) */); // sub_140f030a0
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5340
-    static SKD_METHOD NiBillboardNode* Create();        // sub_140f04220
+    static __declspec(noinline) NiBillboardNode* Create();        // sub_140f04220
 };
 
 static_assert(sizeof(NiBillboardNode) == 0x130, "NiBillboardNode layout");

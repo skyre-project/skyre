@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_14181fb48[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -219,26 +220,29 @@ long long NiColorData::ReplaceAnim(void* pkKeys /* name src: FO4_PDB */, int uiN
     return result;
 }
 
-// sub_140f61e40  name: NiColorData::CreateObject  // src: FO4_PDB (NiColorData::CreateObject, obj order: same position between paired neighbours, sim 0.79)
-// sub_140f61e40: TLS-tagged allocate of 0x28-byte NiColorData object, vtable init, returns it or null.
-// static
-void* NiColorData::CreateObject() {
-    SKD_FN(140f61e40);
-    // per-thread allocation tag slot (TLS block + 0x768)
-    AutoMemContext tagGuard(MC_GB_ANIMATION);  // restores the previous tag on return (src: GUESS (low))
-    NiColorData* rawAlloc = (NiColorData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-    Struct_140f61e40_obj* obj = (Struct_140f61e40_obj*)rawAlloc;  // src: GUESS (medium)
-    if (rawAlloc) {
-        ((NiObject * (*)(NiObject * self)) NiObject_ctor)(rawAlloc);
+MADE_BY(NiObject, 0x28, 140edcbc0);
+namespace made {
+namespace {
+struct NiColorData : NiObject {
+    __forceinline NiColorData() {
+        Struct_140f61e40_obj* obj = (Struct_140f61e40_obj*)this;
         *(void**)obj = NiColorData_vftable;  // vtable pointer
         ((unsigned int*)obj)[4] = 0;
         *((void**)obj + 3) = 0;
         ((unsigned int*)obj)[8] = 0;
         *((unsigned char*)obj->unk24) = 0;
-    } else {
-        obj = nullptr;
     }
-    return obj;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_140f61e40  name: NiColorData::CreateObject  // src: FO4_PDB (NiColorData::CreateObject, obj order: same position between paired neighbours, sim 0.79)
+// Makes one NiColorData.
+// static
+void* NiColorData::CreateObject() {
+    SKD_FN(140f61e40);
+    AutoMemContext context(MC_GB_ANIMATION);
+    return new made::NiColorData;
 }
 
 // sub_140f61ff0  name: NiColorData::SetAnim  // src: FO4_PDB (NiColorData::SetAnim, Diaphora partial match (Local affinity, ratio 0.700), agrees with candidate rank 1)
@@ -305,24 +309,10 @@ void NiColorData::GetSequenceData(float hi /* src: GUESS (medium) */, float lo /
 }
 
 // sub_140f621f0  name: NiColorData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, writes NiColorData vtable and zeroes fields, returns object )
-// Allocates and constructs a NiColorData (0x28 bytes) under the TLS alloc-tag scope 0x3f; null if allocation fails.
+// Makes one NiColorData.
 // static
 NiColorData* NiColorData::Create() {
     SKD_FN(140f621f0);
-    try {
-        // Tag scope restores the previous alloc tag on every exit path.
-        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)
-        NiColorData* colorData = (NiColorData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        if (colorData) {
-            ((NiObject * (*)(NiObject * self /* src: GUESS (low) */)) NiObject_ctor)(colorData);  // src: GUESS (low)
-            *(void**)colorData = NiColorData_vftable;
-            colorData->numKeys = 0;
-            colorData->keys = 0;
-            colorData->type = 0;
-            colorData->keySize = 0;
-        }
-        return colorData;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiColorData*)new made::NiColorData;
 }

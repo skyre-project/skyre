@@ -115,8 +115,8 @@ struct NiPSysCylinderEmitter : public NiPSysVolumeEmitter {
     SKD_METHOD int ComputeVolumeInitialPositionAndVelocity(float* kEmitterToPSys /* name src: FO4_PDB */, float* kPosition /* name src: FO4_PDB */, float* kVelocity /* name src: FO4_PDB */); // sub_140f9f770
     SKD_METHOD NiPSysCylinderEmitter* DeletingDtor(unsigned int flags);       // sub_140f9fa10
     SKD_METHOD unsigned int CopyMembers(NiPSysCylinderEmitter* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140f9f3a0
-    static SKD_METHOD NiPSysCylinderEmitter* CreateObject(); // sub_140f9f570
-    static SKD_METHOD NiPSysCylinderEmitter* Create();  // sub_140f9f960
+    static __declspec(noinline) NiPSysCylinderEmitter* CreateObject(); // sub_140f9f570
+    static __declspec(noinline) NiPSysCylinderEmitter* Create();  // sub_140f9f960
 };
 
 static_assert(sizeof(NiPSysCylinderEmitter) == 0x80, "NiPSysCylinderEmitter layout");
