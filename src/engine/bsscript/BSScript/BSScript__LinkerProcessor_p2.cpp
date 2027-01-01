@@ -18,6 +18,7 @@
 #include "types/_nested.h"
 #include <windows.h>
 #include "empty_fixed_string.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
 #include "static_fixed_name.h"
@@ -128,22 +129,10 @@ struct Struct_1414df610_v22 {
 static_assert(sizeof(Struct_1414df610_v22) == 0x20, "Struct_1414df610_v22 layout");
 }
 
-namespace {
-struct Struct_1414df610_node;
-}
 
 // Opaque_1414df610_v39: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414df610_v39;
 
-namespace {
-// Struct_1414df610_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414df610_node {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned char initialValue[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_1414df610_node* next;       // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414df610_node) == 0x20, "Struct_1414df610_node layout");
-}
 namespace {
 // Struct_1414df610_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414df610_a3 {
@@ -652,22 +641,11 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
             BSFixedString_assign_b11e0((char**)&typeName, &((Struct_1414df610_v22_2*)cursor)->typeName);
             valueType = cursor->valueType;
         }
-        unsigned hash;
         u64 linkedType = 0;
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)variableName);
-        char* t = (char*)scriptUnlinkedTypesObject->initialVariableValues.entries;
-        if (t) {
-            Struct_1414df610_node* node = &((Struct_1414df610_node*)t)[(unsigned long long)(hash & (scriptUnlinkedTypesObject->initialVariableValues.capacity - 1))];
-            if (node->next) {
-                while ((const char*)node->key != variableName) {
-                    node = node->next;
-                    if ((char*)node == (char*)scriptUnlinkedTypesObject->initialVariableValues.sentinel)
-                        goto notFound;
-                }
-                UnlinkedTypes_Value_assign(&typedValue, &node->initialValue);
-            }
+        hash_map::Bytes<16> found;
+        if (hash_map::TableOf<uint64_t, hash_map::Bytes<16>>(scriptUnlinkedTypesObject->initialVariableValues).Find((unsigned long long)variableName, found)) {
+            UnlinkedTypes_Value_assign(&typedValue, &found);
         }
-    notFound:
         if (!this->ResolveTypeName(&typeName, (long long*)&linkedType)) {
             crt_sprintf_s_18990(Buffer, 0x400, "Error: Unable to link type of variable \"%s\" on object \"%s\"", variableName,
                                 (const char*)scriptUnlinkedTypesObject->className.data);

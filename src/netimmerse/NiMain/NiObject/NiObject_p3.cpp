@@ -5,6 +5,7 @@
 #include "types/NiObject.h"
 #include "mem_tag_ref_rwlock_guards.h"
 #include "types/NiStream.h"
+#include "hash_map.h"
 struct NiObject;
 struct NiStream;
 
@@ -19,16 +20,6 @@ static_assert(sizeof(Struct_140edca40_b) == 0x268, "Struct_140edca40_b layout");
 
 // Opaque_140edca40_savedData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140edca40_savedData;
-namespace {
-// Struct_140edc970_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140edc970_entry {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long cloneObject;           // 08  src: GUESS (medium)
-    Struct_140edc970_entry* next;      // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140edc970_entry) == 0x18, "Struct_140edc970_entry layout");
-}
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" NiStream* NiStream_ctor(void* s);  // 140ee3980
 extern "C" void NiStream_InsertObject_e3de0(NiStream* s, NiObject* src);  // 140ee3de0
 extern "C" unsigned int NiStream_Save_e4280(NiStream* s, void* pp, void* n);  // 140ee4280
@@ -51,19 +42,9 @@ __forceinline void RelB(NiObject* obj /* src: GUESS (high) */) {
 // sub_140edc970  name: NiObject::CreateSharedClone  // src: FO4_PDB (NiObject::CreateSharedClone, obj order: same position between paired neighbours, sim 0.71)
 NiObject* NiObject::CreateSharedClone(clib::BSTScatterTable* cache /* src: GUESS (low) */) {
     SKD_FN(140edc970);
-    unsigned hash;  // src: GUESS (high)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    char* buckets = (char*)cache->entries;  // src: GUESS (medium)
-    if (buckets) {
-        unsigned long long index = (unsigned long long)(cache->capacity - 1) & hash;  // src: GUESS (medium)
-        Struct_140edc970_entry* entry = &((Struct_140edc970_entry*)buckets)[index];  // src: GUESS (medium)
-        if (entry->next) {
-            do {
-                if (entry->key == (unsigned long long)this)
-                    return (NiObject*)entry->cloneObject;  // src: GUESS (low)
-                entry = entry->next;
-            } while ((unsigned long long*)entry != (unsigned long long*)cache->sentinel);
-        }
+    unsigned long long value;
+    if (hash_map::TableOf<uint64_t, uint64_t>(*cache).Find((unsigned long long)this, value)) {
+        return (NiObject*)value;
     }
     return this->CreateClone(cache);
 }

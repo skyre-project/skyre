@@ -39,6 +39,7 @@
 #include "types/GMemoryHeap.h"
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/TESModel.h"
 #include "types/TESModelTextureSwap.h"
@@ -71,6 +72,15 @@ struct Struct_140966320_newController {
     int unk08;  // 08
 };
 static_assert(sizeof(Struct_140966320_newController) == 0xC, "Struct_140966320_newController layout");
+}
+
+namespace {
+// Struct_140966320_newSequence: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140966320_newSequence {
+    unsigned char _pad_0[0x8];
+    int _refCount;  // 08  src: GUESS (low) (field of NiControllerSequence)
+};
+static_assert(sizeof(Struct_140966320_newSequence) == 0xC, "Struct_140966320_newSequence layout");
 }
 
 namespace {
@@ -111,6 +121,15 @@ struct TES;
 // Opaque_140965e80_v_cmp: an object the code only passes on; src: SHAPE (class not known)
 
 namespace {
+// Struct_1409644d0_mistModelNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409644d0_mistModelNode {
+    unsigned char _pad_0[0xC];
+    unsigned int entryFlags;  // 0C  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1409644d0_mistModelNode) == 0x10, "Struct_1409644d0_mistModelNode layout");
+}
+
+namespace {
 // Struct_1409644d0_defaultObjMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409644d0_defaultObjMgr {
     unsigned char _pad_0[0x888];
@@ -122,15 +141,6 @@ struct Struct_1409644d0_defaultObjMgr {
 static_assert(sizeof(Struct_1409644d0_defaultObjMgr) == 0xCD0, "Struct_1409644d0_defaultObjMgr layout");
 }
 
-namespace {
-// Struct_140966320_bucketEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140966320_bucketEntry {
-    void* name;                          // 00  src: GUESS (medium)
-    NiControllerSequence* sequence;  // 08  src: GUESS (low)
-    Struct_140966320_bucketEntry* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140966320_bucketEntry) == 0x18, "Struct_140966320_bucketEntry layout");
-}
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" SimpleAnimationGraphManagerHolder* SimpleAnimationGraphManagerHolder_ctor(char* self);  // 140556200
 extern "C" void MenuControls_RegisterHandler(char* self, char* entry);  // 14095f4b0
@@ -260,7 +270,6 @@ extern "C" unsigned char DAT_1420bb418;
 extern "C" float DAT_1420bb718;
 extern "C" i64 DAT_14332fe68;
 extern "C" char* DAT_1420bb730;
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" int BSModelDB_Demand_c92c0(void* a, char** out, void* params);  // 140fc92c0
@@ -295,6 +304,14 @@ struct UpdateData {
 }
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
+namespace {
+// Struct_140965490_result: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140965490_result {
+    unsigned char _pad_0[0x135];
+    signed char showLoadScreen;  // 135  src: GUESS (low) (field of MistMenu)
+};
+static_assert(sizeof(Struct_140965490_result) == 0x136, "Struct_140965490_result layout");
+}
 struct TESModel;
 namespace {
 // Struct_140965490_DAT_143258430: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -411,8 +428,8 @@ MistMenu* MistMenu::Construct() {
 
     UI3DSceneManager_pInstance->PushLightScheme(4);
 
-    BSResourceEntry* mistModelNode = (BSResourceEntry*)this->mistModelHandle.entry;  // src: GUESS (low) (node pointer in mist model handle slot)
-    if (!mistModelNode || (((mistModelNode->refCount & 0x70000000u) + 0xd0000000u) & 0xefffffffu) != 0) {
+    Struct_1409644d0_mistModelNode* mistModelNode = (Struct_1409644d0_mistModelNode*)this->mistModelHandle.entry;  // src: GUESS (low) (node pointer in mist model handle slot)
+    if (!mistModelNode || (((mistModelNode->entryFlags & 0x70000000u) + 0xd0000000u) & 0xefffffffu) != 0) {
         LoadArgs args1;
         args1.a = 0;
         args1.b = 3;
@@ -819,24 +836,13 @@ void MistMenu::InitCamera(char* pathName /* src: GUESS (medium) */) {
 
             NiControllerManager* pathController = self_->cameraPathController;  // src: GUESS (medium)
             if (pathController) {
-                NiControllerSequence* newSequence = nullptr;  // src: GUESS (medium)
+                Struct_140966320_newSequence* newSequence = nullptr;  // src: GUESS (medium)
                 {
                     FixedStrGuard nameGuard(&szCameraPathName);  // src: GUESS (low)
-                    unsigned hashOut[4];  // src: GUESS (low)
-                    BSCRC32_CRC_8Bytes(hashOut, (unsigned long long)nameGuard.p);  // src: GUESS (low)
-                    char* bucketArr = (char*)pathController->stringMap.entries;  // src: GUESS (low)
-                    if (bucketArr) {
-                        Struct_140966320_bucketEntry* bucketEntry = &((Struct_140966320_bucketEntry*)bucketArr)[(hashOut[0] & (pathController->stringMap.capacity - 1))];  // src: GUESS (low)
-                        if (bucketEntry->next) {
-                            while (bucketEntry->name != nameGuard.p) {
-                                bucketEntry = bucketEntry->next;
-                                if ((void**)bucketEntry == (void**)pathController->stringMap.sentinel)
-                                    goto label_22;
-                            }
-                            newSequence = bucketEntry->sequence;
-                        }
+                    Struct_140966320_newSequence* value;
+                    if (hash_map::TableOf<hash_map::StringKey, Struct_140966320_newSequence*>(pathController->stringMap).GetAt(*(const hash_map::StringKey*)&nameGuard.p, value)) {
+                        newSequence = value;
                     }
-                label_22:;
                 }
 
                 NiControllerSequence* oldSequence = self_->cameraPathSequence;  // src: GUESS (medium)
@@ -922,10 +928,10 @@ MistMenu* MistMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 void* MistMenu::SetLogoNIF(TESModelTextureSwap* sourceModel /* src: GUESS (low) */, float blend /* src: GUESS (low) */, float* fromPos /* src: GUESS (low) */, float* toPos /* src: GUESS (low) */, void* altTarget__p, float extraX /* src: GUESS (low) */, float extraY /* src: GUESS (low) */) {
     SKD_FN(140965490);
     Opaque_140965490_altTarget* altTarget /* src: GUESS (low) */ = (Opaque_140965490_altTarget*)altTarget__p;
-    MistMenu* result /* src: GUESS (low) */ = (MistMenu*)(*(char**)&MistMenu_pMenu);
+    Struct_140965490_result* result /* src: GUESS (low) */ = (Struct_140965490_result*)(*(char**)&MistMenu_pMenu);
     if (result) {
         // Global is re-read after each call, so every access goes through the global directly.
-        if (!result->showLoadScreen || (result = (MistMenu*)DefaultLogoNIF, MistMenu_LogoNIF == (char*)result)) {
+        if (!result->showLoadScreen || (result = (Struct_140965490_result*)DefaultLogoNIF, MistMenu_LogoNIF == (char*)result)) {
             char* srcRef;  // src: GUESS (low)
             if (sourceModel)
                 srcRef = (char*)&sourceModel->model;
@@ -965,8 +971,8 @@ void* MistMenu::SetLogoNIF(TESModelTextureSwap* sourceModel /* src: GUESS (low) 
             *(uint32_t*)&((MistMenu*)(*(char**)&MistMenu_pMenu))->logoFadeTimer = 0;
             ((MistMenu*)(*(char**)&MistMenu_pMenu))->showLoadScreen = 1;
             ((MistMenu*)(*(char**)&MistMenu_pMenu))->minRotateAngle = extraX;
-            result = (MistMenu*)(*(char**)&MistMenu_pMenu);
-            result->maxRotateAngle = extraY;
+            result = (Struct_140965490_result*)(*(char**)&MistMenu_pMenu);
+            ((MistMenu*)result)->maxRotateAngle = extraY;
         }
     }
     return result;
@@ -976,7 +982,7 @@ void* MistMenu::SetLogoNIF(TESModelTextureSwap* sourceModel /* src: GUESS (low) 
 // sub_140965d00: init float block on a1->0xb8->0x28, refresh refcounted object at a1+0xb0, dispatch, and tail-call sub_140966320 if a1+0x138 clear.
 long long MistMenu::InitMist() {
     SKD_FN(140965d00);
-    MistMenu* const self_ = this;  // src: GUESS (medium)
+    MistMenu* const self_ = (MistMenu*)((Struct_140965d00_a1*)this);  // src: GUESS (medium)
     float transform[8];  // src: GUESS (low)
     ((void (*)(void* q, float a, float b, float c))NiQuaternion_FromEulerAnglesXYZ)(transform, 0.0f, 0.0f, fUIMistModel_RotateZ_G_Interface * kFloat_0p01745329);
     Struct_140965d00_ctx* ctx = (Struct_140965d00_ctx*)((Struct_140965d00_a1*)this)->mistModelHandle;  // src: GUESS (low)

@@ -52,6 +52,8 @@ struct BipedAnim;
 #include "types/PlayerRegionState.h"
 #include "types/BSHandleRefObject.h"
 #include "types/PlayerControls.h"
+#include "hash_map.h"
+#include "crime_gold.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 #include "types/NiNode.h"
@@ -587,17 +589,6 @@ struct RefGuard_1407544e0 {
 // Hash-table lookup keyed by a2 (via sub_140ce25f0 hash), then forwards (a1+0x428, key, found value|a3<<32, hash) to sub_140766860.
 // Opaque_1407598e0_tbl: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407598e0_tbl;
-namespace {
-// Struct_1407598e0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407598e0_v7 {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long amounts;           // 08  src: GUESS (low)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407598e0_v7) == 0x18, "Struct_1407598e0_v7 layout");
-}
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" void BSTScatterTable_Insert_66860(void* self, void* a, void* b, void* c);  // 140766860
 extern "C" char DAT_143244c90[];
 extern "C" PlayerControls* DAT_1431a5698;
 extern "C" float DAT_1420b82e0;
@@ -1913,29 +1904,14 @@ void PlayerCharacter::CheckBorderRegion() {
 // Hash-table lookup keyed by lookupKey (via sub_140ce25f0 hash), then forwards (a1+0x428, key, found value|amount<<32, hash) to sub_140766860.
 void PlayerCharacter::SetStolenItemValueCrime(unsigned long long lookupKey /* src: GUESS (medium) */, int amount /* src: GUESS (medium) */) {
     SKD_FN(1407598e0);
-    if (!lookupKey)
-        return;
-    unsigned long long keyCopy = lookupKey;
-    unsigned long long storedValue;
-    *(unsigned*)&storedValue = 0;
-    unsigned hash;
-    BSCRC32_CRC_8Bytes(&hash, lookupKey);
-    Opaque_1407598e0_tbl* tbl = (Opaque_1407598e0_tbl*)this->stolenItemValueMap.entries;
-    if (tbl) {
-        unsigned long long idx = (unsigned long long)(this->stolenItemValueMap.capacity - 1) & (unsigned long long)hash;
-        Struct_1407598e0_v7* entry = (Struct_1407598e0_v7*)((unsigned long long*)tbl + 3 * idx);
-        if (entry->next) {
-            while (entry->key != lookupKey) {
-                entry = (Struct_1407598e0_v7*)entry->next;
-                if (entry == this->stolenItemValueMap.sentinel)
-                    goto LABEL_8;
-            }
-            storedValue = entry->amounts;
-        }
+    if (lookupKey) {
+        const uint64_t faction = lookupKey;
+        StolenItemValue value;
+        value.noCrime = 0;
+        hash_map::TableOf<uint64_t, StolenItemValue>(this->stolenItemValueMap).Find(faction, value);
+        value.crime = amount;
+        SetStolenItemValue(this->stolenItemValueMap, lookupKey, value);
     }
-LABEL_8:
-    *((int*)&storedValue + 1) = amount;
-    BSTScatterTable_Insert_66860(&this->stolenItemValueMap.pad08, &keyCopy, &storedValue, &hash);
 }
 
 // sub_14075dd90  name: PlayerCharacter::GetMountAwareDataPtr  // src: GUESS (confidence: low) (returns a shared global when a mount check passes, else the self+0x54 field)

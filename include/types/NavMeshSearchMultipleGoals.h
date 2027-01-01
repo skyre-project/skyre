@@ -58,11 +58,11 @@ static_assert(offsetof(NavMeshSearchMultipleGoals, nextNodeSlot) == 0x28, "NavMe
 static_assert(offsetof(NavMeshSearchMultipleGoals, oldestNodeSlot) == 0x30, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, allocatedNodeCount) == 0x38, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk40) == 0x40, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMapCapacity) == 0x4C, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMapFree) == 0x50, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMapGood) == 0x54, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMapSentinel) == 0x58, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMapEntries) == 0x68, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMap.capacity) == 0x4C, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMap.free) == 0x50, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMap.good) == 0x54, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMap.sentinel) == 0x58, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMap.entries) == 0x68, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, searchQueueMaxFitness) == 0x70, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, openNodeBuckets) == 0x78, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk110) == 0x110, "NavMeshSearchMultipleGoals layout");

@@ -14,6 +14,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include <windows.h>
 #include "types/BGSLoadGameBuffer.h"
+#include "creator_create.h"
 
 // Opaque_1407b8890_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407b8890_key;
@@ -38,18 +39,6 @@ struct Struct_1407b8920_nameRef {
 static_assert(sizeof(Struct_1407b8920_nameRef) == 0x8, "Struct_1407b8920_nameRef layout");
 }
 
-namespace {
-// Struct_1407b89e0_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b89e0_mgr {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x1800];
-    unsigned long long table;  // 1820  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407b89e0_mgr) == 0x1828, "Struct_1407b89e0_mgr layout");
-}
 extern "C" char vtbl_141935cc8[];
 #include "skd_ints.h"
 #include "win_macro_names.h"
@@ -67,15 +56,9 @@ extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* self, const char
 extern "C" void BGSPackageDataList_SaveGame(char* a, BGSSaveGameBuffer* b, char* c);  // 14044c4d0
 extern "C" void BGSPackageDataList_SaveGameAllData(char* a, BGSSaveGameBuffer* b);  // 14044c610
 extern "C" char DAT_141b58020[];
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void BGSPackageDataList_LoadGame(char* p, BGSLoadGameBuffer*);  // 14044c6e0
 namespace {
-struct Node {
-    unsigned long long key;
-    unsigned long long val;
-    Node* next;
-};
 struct Guard {
     unsigned long long v;
     ~Guard() { BSFixedString_Release((clib::BSFixedString*)this); }
@@ -171,30 +154,7 @@ void CustomActorPackageData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
     Guard g;  // src: GUESS (medium)
     g.v = 0;
     loadBuffer->LoadStringA_140637c30(&g.v);
-    Struct_1407b89e0_mgr* mgr = (Struct_1407b89e0_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
-    unsigned slot;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&slot, g.v);
-    unsigned long long result = 0;  // src: GUESS (medium)
-    unsigned long long tbl = mgr->table;  // src: GUESS (medium)
-    Node* node;  // src: GUESS (medium)
-    if (tbl) {
-        unsigned idx = (mgr->capacity - 1) & slot;  // src: GUESS (medium)
-        // retail 0x1407b8a48: lea rax,[rcx+rcx*2]; lea rcx,[rdx+rax*8] -> entry = tbl + idx*0x18 (one 24-byte Node).
-        // Was `(Node*)tbl + idx * 3` (idx*72): any bucket past 0 read the wrong entry and walked garbage (crash
-        // loading an NPC's custom package on the Riverwood route, 2026-11-07)
-        node = (Node*)tbl + idx;
-        if (node->next) {
-            while (node->key != g.v) {
-                node = node->next;
-                if (node == (Node*)mgr->sentinel)
-                    goto LABEL_8;
-            }
-            BSTDerivedCreator* handler = (BSTDerivedCreator*)node->val;  // src: GUESS (medium)
-            if (handler)
-                result = (unsigned long long)handler->CreateImpl();
-        }
-    }
-LABEL_8:
+    unsigned long long result = (unsigned long long)creator_managers::MakeFrom<void, 256>(BGSProcedureTreeExecStateFactory_QInstance(), *(const hash_map::StringKey*)&g.v);  // src: GUESS (medium)
     *(unsigned long long*)&this->procedureExecState = result;
     if (result)
         (*(void (**)(char*, char*, char*))(*(char**)result + 0x38))((char*)result, (char*)loadBuffer, (char*)this);

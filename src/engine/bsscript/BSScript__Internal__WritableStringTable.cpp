@@ -8,6 +8,7 @@
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
 #include <stdint.h>
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 struct ScrapHeap;
 namespace {
@@ -22,18 +23,6 @@ typedef unsigned long long u64;
 extern "C" void BSScript_Container_dtor(void* p, void* old);
 extern "C" void BSTScatterTable_Clear_ae2e0(void* p) throw(...);
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p) throw(...);
-namespace {
-// Struct_1414ab550_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414ab550_map {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414ab550_map) == 0x30, "Struct_1414ab550_map layout");
-}
 namespace {
 // Struct_1414ab550_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ab550_self {
@@ -163,11 +152,11 @@ void BSScript__Internal__WritableStringTable::Clear() throw(...) {
 // sub_1414ab550  name: BSScript::Internal::WritableStringTable::WriteString  // src: FO4_PDB (?WriteString@WritableStringTable@Internal@BSScript@@QEBA_NAEAVBSStorage@@AEBVBSFixedString@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 5.1)
 unsigned BSScript__Internal__WritableStringTable::WriteString(SaveStorageWrapper* target /* src: GUESS (low) */, u64* key /* src: GUESS (high) */) {
     SKD_FN(1414ab550);
-    Struct_1414ab550_map* map = (Struct_1414ab550_map*)this->strReferenceMap;  // src: GUESS (medium) hash table owner
+    clib::BSTScatterTable* map = (clib::BSTScatterTable*)this->strReferenceMap;  // src: GUESS (medium) hash table owner
     unsigned value = 0;  // src: GUESS (medium) found entry payload
     unsigned hash;  // src: GUESS (medium) CRC of *key
     BSCRC32_CRC_8Bytes(&hash, *key);
-    char* buckets = (char*)map->buckets;  // src: GUESS (medium)
+    char* buckets = (char*)map->entries;  // src: GUESS (medium)
     char found = 0;  // src: GUESS (high)
     if (buckets) {
         // bucket count minus one is used as a mask, so the count is assumed to be a power of two

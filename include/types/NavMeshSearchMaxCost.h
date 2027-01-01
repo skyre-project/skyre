@@ -56,11 +56,11 @@ static_assert(offsetof(NavMeshSearchMaxCost, nextNodeSlot) == 0x28, "NavMeshSear
 static_assert(offsetof(NavMeshSearchMaxCost, oldestNodeSlot) == 0x30, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, allocatedNodeCount) == 0x38, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, unk40) == 0x40, "NavMeshSearchMaxCost layout");
-static_assert(offsetof(NavMeshSearchMaxCost, nodeMapCapacity) == 0x4C, "NavMeshSearchMaxCost layout");
-static_assert(offsetof(NavMeshSearchMaxCost, nodeMapFree) == 0x50, "NavMeshSearchMaxCost layout");
-static_assert(offsetof(NavMeshSearchMaxCost, nodeMapGood) == 0x54, "NavMeshSearchMaxCost layout");
-static_assert(offsetof(NavMeshSearchMaxCost, nodeMapSentinel) == 0x58, "NavMeshSearchMaxCost layout");
-static_assert(offsetof(NavMeshSearchMaxCost, nodeMapEntries) == 0x68, "NavMeshSearchMaxCost layout");
+static_assert(offsetof(NavMeshSearchMaxCost, nodeMap.capacity) == 0x4C, "NavMeshSearchMaxCost layout");
+static_assert(offsetof(NavMeshSearchMaxCost, nodeMap.free) == 0x50, "NavMeshSearchMaxCost layout");
+static_assert(offsetof(NavMeshSearchMaxCost, nodeMap.good) == 0x54, "NavMeshSearchMaxCost layout");
+static_assert(offsetof(NavMeshSearchMaxCost, nodeMap.sentinel) == 0x58, "NavMeshSearchMaxCost layout");
+static_assert(offsetof(NavMeshSearchMaxCost, nodeMap.entries) == 0x68, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, searchQueueMaxFitness) == 0x70, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, openNodeBuckets) == 0x78, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, unk110) == 0x110, "NavMeshSearchMaxCost layout");

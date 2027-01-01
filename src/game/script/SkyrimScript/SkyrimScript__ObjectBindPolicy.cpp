@@ -27,6 +27,7 @@
 #include "types/Struct_1409bc3f0.h"
 #include "free_global_block.h"
 #include "types/_enums.h"
+#include "hash_map.h"
 
 namespace {
 // Struct_1409bcf60_packed: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -101,9 +102,6 @@ struct Struct_1409bd3b0_src {
 static_assert(sizeof(Struct_1409bd3b0_src) == 0x14, "Struct_1409bd3b0_src layout");
 }
 
-namespace {
-struct Struct_1409bc830_node;
-}
 
 // Opaque_1409bc980_slotRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409bc980_slotRef;
@@ -114,14 +112,6 @@ struct Opaque_1409bce70_unkHolder;
 // Opaque_1409bd1a0_guard: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409bd1a0_guard;
 
-namespace {
-// Struct_1409bc830_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409bc830_node {
-    long long handle;                    // 00  src: GUESS (medium)
-    Struct_1409bc830_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409bc830_node) == 0x10, "Struct_1409bc830_node layout");
-}
 
 namespace {
 // Struct_1409bcba0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -701,22 +691,8 @@ int SkyrimScript__ObjectBindPolicy::RegisterBoundHandle(long long handleId /* sr
             Guard g;
             BSAutoLock_BSSpinLock_ctor((void**)&g, (volatile unsigned long*)&this->lock);
             if (!this->boundHandleTrackingStopped) {
-                unsigned key[2];
-                BSCRC32_CRC_8Bytes(key, handleId);
-                char* bucket = (char*)this->boundHandles.entries;  // src: GUESS (low) hash bucket array
-                bool found = false;
-                if (bucket) {
-                    Struct_1409bc830_node* node = ARRAY_ELEMENT(Struct_1409bc830_node, bucket, (key[0] & (this->boundHandles.capacity - 1)));
-                    if (node->next) {
-                        do {
-                            if (node->handle == handleId) {
-                                found = true;
-                                break;
-                            }
-                            node = node->next;
-                        } while (node != this->boundHandles.sentinel);
-                    }
-                }
+                uint64_t value;
+                const bool found = hash_map::TableOf<uint64_t, uint64_t>(this->boundHandles).Find(handleId, value);
                 if (!found) {
                     AutoMemContext tag(MC_VM_BINDING);
                     BSTScatterTable_Insert_4f8c0((unsigned long long)&this->boundHandles.pad08, &argId);

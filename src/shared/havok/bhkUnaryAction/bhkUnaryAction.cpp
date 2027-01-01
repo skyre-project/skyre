@@ -14,6 +14,7 @@
 #include "types/bhkAction.h"
 #include "types/bhkWorld.h"
 #include <intrin.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include <windows.h>
 
@@ -108,16 +109,6 @@ struct Struct_141090d30_slot {
 };
 static_assert(sizeof(Struct_141090d30_slot) == 0x10, "Struct_141090d30_slot layout");
 }
-namespace {
-// Struct_141090d30_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141090d30_entry {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    Struct_141090d30_unk08* clone;      // 08  src: GUESS (medium)
-    Struct_141090d30_entry* next;      // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141090d30_entry) == 0x18, "Struct_141090d30_entry layout");
-}
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
 extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* self, bhkSerializable* a2, void* a3);
 
 // sub_1403f9410  name: bhkUnaryAction::~bhkUnaryAction  // src: COMMONLIB (vtable slot 0x0: ~bhkUnaryAction() override)
@@ -256,19 +247,9 @@ long long bhkUnaryAction::CopyMembers_90d30(bhkSerializable* copyArg /* src: GUE
         key = key->wrapper;
     slot->entity = 0;
     if (key) {
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-        char* buckets = (char*)table->entries;  // src: GUESS (medium)
-        if (buckets) {
-            unsigned long long bucketIndex = (unsigned long long)(table->capacity - 1) & (unsigned long long)hash;  // src: GUESS (low)
-            Struct_141090d30_entry* entry = (Struct_141090d30_entry*)(buckets + bucketIndex * 24);  // src: GUESS (low)
-            if (entry->next) {
-                while (entry->key != (unsigned long long)key) {
-                    entry = entry->next;
-                    if ((char*)entry == (char*)table->sentinel)
-                        return bhkSerializable_CopyMembers(self, copyArg, table);
-                }
-                slot->entity = entry->clone->unk10;
-            }
+        Struct_141090d30_unk08* value;
+        if (hash_map::TableOf<uint64_t, Struct_141090d30_unk08*>(*table).Find((unsigned long long)key, value)) {
+            slot->entity = value->unk10;
         }
     }
     return bhkSerializable_CopyMembers(self, copyArg, table);

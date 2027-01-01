@@ -1616,7 +1616,7 @@ int TESObjectCELL::GetPendingWorkCount() {
     ModelLoader* state = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low) global re-read under the lock
     unsigned* lock = &state->lockReferences;  // src: GUESS (medium) lock guarding the range read
     BSReadWriteLock_LockForRead(lock);
-    int diff = (int)state->delayedQueueCapacity - state->processedCount;  // src: GUESS (low) difference of two fields
+    int diff = (int)state->delayedQueueTable.capacity - state->delayedQueueTable.free;  // src: GUESS (low) difference of two fields
     if (lock)
         BSReadWriteLock_UnlockForRead(lock);
     return baseValue + diff;

@@ -45,6 +45,8 @@ struct TESObjectREFR;
 #include "skd_ints.h"
 #include "types/_nested.h"
 #include "types/BGSRefAlias.h"
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "free_global_block.h"
@@ -518,16 +520,6 @@ struct WriteLockGuard {
     }
 };
 
-struct ReadLockGuard {
-    char* lock;
-    __forceinline ReadLockGuard(char* l) : lock(l) {
-        BSReadWriteLock_LockForRead((unsigned*)l);
-    }
-    __forceinline ~ReadLockGuard() {
-        if (lock)
-            BSReadWriteLock_UnlockForRead(lock);
-    }
-};
 
 struct RefPtr {
     char* p;
@@ -931,25 +923,6 @@ __forceinline uintptr_t* CallGetType(void* obj /* src: GUESS (high) */) {
     return ((uintptr_t* (*)(void*))(*(const BGSBaseAlias_vtbl**)obj)->QType)(obj);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
-}
-namespace {
-// Struct_1403d8610_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403d8610_entry {
-    int aliasId;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* location;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d8610_entry) == 0x18, "Struct_1403d8610_entry layout");
-}
-namespace {
-struct Lk {
-    void* p;
-    explicit Lk(void* x) : p(x) { BSReadWriteLock_LockForRead((unsigned*)x); }
-    ~Lk() {
-        if (p) BSReadWriteLock_UnlockForRead(p);
-    }
-};
 }
 extern "C" bool TESQuestStage_HasJournalEntry(void* p);  // 1403e1970
 namespace {
@@ -1831,23 +1804,11 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
                         unsigned int targetAliasId = refAlias->sourceAliasId & 0x7FFFFFFFu;
                         unsigned int targetHandle;
                         {
-                            ReadLockGuard readGuard(lockPtr);
+                            rwlock::ScopedRead readGuard(lockPtr);
                             targetHandle = BSUntypedPointerHandle_16_10_hNull;
-                            unsigned int hash = 0;
-                            BSCRC32_CRC_4Bytes(&hash, targetAliasId);
-                            char* table = (char*)this->refAliasMap.entries;
-                            if (table) {
-                                unsigned int mask = this->refAliasMap.capacity - 1;
-                                Struct_1403d1f50_slot* slot = (Struct_1403d1f50_slot*)(table + ((size_t)(hash & mask) << 4));
-                                if (slot->next != nullptr) {
-                                    do {
-                                        if (slot->aliasId == targetAliasId) {
-                                            targetHandle = slot->targetHandle;
-                                            break;
-                                        }
-                                        slot = (Struct_1403d1f50_slot*)slot->next;
-                                    } while ((char*)slot != (char*)this->refAliasMap.sentinel);
-                                }
+                            unsigned int value;
+                            if (hash_map::TableOf<uint32_t, uint32_t>(this->refAliasMap).Find(targetAliasId, value)) {
+                                targetHandle = value;
                             }
                         }
                         RefPtr targetRef;
@@ -3177,24 +3138,9 @@ void TESQuest::OutputAliases() {
 // Compile: -EHs + lock guard.
 BGSLocation* TESQuest::GetAliasedLoc(int key /* src: GUESS (medium) */) {
     SKD_FN(1403d8610);
-    BGSLocation* found = 0;  // src: GUESS (high) -- result, returned as BGSLocation*
-    {
-        Lk lk(&this->aliasAccessLock);  // src: GUESS (medium) -- guard over the alias lock at +0xd0
-        unsigned hash;  // src: GUESS (medium) -- hash of key
-        ((void (*)(unsigned*, int))BSCRC32_CRC_4Bytes)(&hash, key);
-        char* buckets = ((char*)this->aliasedLocMap.entries);  // src: GUESS (medium) -- bucket table at +0xc8
-        if (buckets != 0) {
-            Struct_1403d8610_entry* entry = &((Struct_1403d8610_entry*)buckets)[(unsigned long long)((((int)this->aliasedLocMap.capacity) - 1U) & hash)];  // src: GUESS (medium) -- bucket entry
-            // an empty bucket has next == 0; a chain ends at the map sentinel entry (+0xb8), not at a null next
-            for (bool done = entry->next == 0; !done; done = (char*)entry == ((char*)this->aliasedLocMap.sentinel)) {
-                if (entry->aliasId == key) {
-                    found = (BGSLocation*)entry->location;
-                    break;
-                }
-                entry = (Struct_1403d8610_entry*)entry->next;
-            }
-        }
-    }
+    rwlock::ScopedRead lock(&this->aliasAccessLock);
+    BGSLocation* found = nullptr;  // src: GUESS (high) -- result, returned as BGSLocation*
+    hash_map::TableOf<int, BGSLocation*>(this->aliasedLocMap).GetAt(key, found);
     return found;  // src: GUESS (low)
 }
 

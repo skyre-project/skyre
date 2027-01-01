@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/CombatNavmeshSearchParams.h"
 #include "types/Struct_1404e9880.h"
@@ -304,16 +305,6 @@ static_assert(sizeof(Struct_14089af30_unk50) == 0x128, "Struct_14089af30_unk50 l
 }
 // Opaque_14089af30_query: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14089af30_query;
-namespace {
-// Struct_14089af30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14089af30_node {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned char count;                // 04  src: GUESS (low)
-    unsigned char _pad_5[0x3];
-    void* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089af30_node) == 0x10, "Struct_14089af30_node layout");
-}
 extern "C" float CombatPathingSearchPolicyStandard_CalculateCost(CombatNavmeshSearchParams* self, void* a, void* b);  // 1408e3fc0
 extern "C" float DAT_1420a20c8;
 extern "C" float DAT_1420a20e0;
@@ -1084,24 +1075,11 @@ float CombatPathingSearchPolicyFlank::CalculateCost(void* query__p, Struct_1404e
     float scale = kFloat_1_copy10 / fCombatFlankingLocationGridSize;  // src: GUESS (low)
     unsigned key = flags | (0x10u * (((unsigned)((int)(scale * point->locationX) << 0xE))  // src: GUESS (low)
                                      | ((unsigned)(int)(scale * point->locationY) & 0x3fffu)));
-    unsigned hash;  // src: GUESS (low)
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);  // src: GUESS (low)
-    char* buckets = (char*)self->locationCountEntries;  // src: GUESS (medium)
-    if (buckets) {
-        // hashed key selects a bucket; walk its chain for the matching key
-        unsigned bucketIndex = (self->flags - 1) & hash;  // src: GUESS (medium)
-        Struct_14089af30_node* node = &((Struct_14089af30_node*)buckets)[(unsigned long long)bucketIndex];  // src: GUESS (medium)
-        if (node->next) {
-            while (node->key != key) {
-                node = (Struct_14089af30_node*)node->next;
-                if ((char*)node == (char*)self->locationCountSentinel)
-                    return score;  // src: GUESS (low)
-            }
-            unsigned char count = node->count;  // src: GUESS (medium)
-            if (count) {
-                float multiplier = (float)(int)(((unsigned)count + 1) >> 1) * fCombatFlankingAngleOffsetCostMult;  // src: GUESS (low)
-                score = score * multiplier;
-            }
+    unsigned char count;  // src: GUESS (medium)
+    if (hash_map::TableOf<uint32_t, unsigned char>(self->locationCounts).Find(key, count)) {
+        if (count) {
+            float multiplier = (float)(int)(((unsigned)count + 1) >> 1) * fCombatFlankingAngleOffsetCostMult;  // src: GUESS (low)
+            score = score * multiplier;  // src: GUESS (low)
         }
     }
     return score;  // src: GUESS (low)

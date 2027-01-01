@@ -9,19 +9,9 @@
 
 
 struct Struct_140bcf570 {
-    unsigned char _pad_0[0x7C];
-    uint32_t unk7C;                           // 7C
-    int32_t unk80;                            // 80
-    unsigned char _pad_84[0x4];
-    void* unk88;                              // 88
-    unsigned char _pad_90[0x8];
-    void* unk98;                              // 98
-    unsigned char _pad_A0[0xC];
-    uint32_t unkAC;                           // AC
-    unsigned char _pad_B0[0x8];
-    void* unkB8;                              // B8
-    unsigned char _pad_C0[0x8];
-    void* unkC8;                              // C8
+    unsigned char _pad_0[0x70];
+    clib::BSTScatterTable variableIndexMap;   // 70
+    clib::BSTScatterTable eventIdMap;         // A0
     unsigned char _pad_D0[0x18];
     void* unkE8;                              // E8
     unsigned char _pad_F0[0x8];
@@ -31,13 +21,13 @@ struct Struct_140bcf570 {
 };
 
 static_assert(sizeof(Struct_140bcf570) == 0x168, "Struct_140bcf570 layout");
-static_assert(offsetof(Struct_140bcf570, unk7C) == 0x7C, "Struct_140bcf570 layout");
-static_assert(offsetof(Struct_140bcf570, unk80) == 0x80, "Struct_140bcf570 layout");
-static_assert(offsetof(Struct_140bcf570, unk88) == 0x88, "Struct_140bcf570 layout");
-static_assert(offsetof(Struct_140bcf570, unk98) == 0x98, "Struct_140bcf570 layout");
-static_assert(offsetof(Struct_140bcf570, unkAC) == 0xAC, "Struct_140bcf570 layout");
-static_assert(offsetof(Struct_140bcf570, unkB8) == 0xB8, "Struct_140bcf570 layout");
-static_assert(offsetof(Struct_140bcf570, unkC8) == 0xC8, "Struct_140bcf570 layout");
+static_assert(offsetof(Struct_140bcf570, variableIndexMap.capacity) == 0x7C, "Struct_140bcf570 layout");
+static_assert(offsetof(Struct_140bcf570, variableIndexMap.free) == 0x80, "Struct_140bcf570 layout");
+static_assert(offsetof(Struct_140bcf570, variableIndexMap.sentinel) == 0x88, "Struct_140bcf570 layout");
+static_assert(offsetof(Struct_140bcf570, variableIndexMap.entries) == 0x98, "Struct_140bcf570 layout");
+static_assert(offsetof(Struct_140bcf570, eventIdMap.capacity) == 0xAC, "Struct_140bcf570 layout");
+static_assert(offsetof(Struct_140bcf570, eventIdMap.sentinel) == 0xB8, "Struct_140bcf570 layout");
+static_assert(offsetof(Struct_140bcf570, eventIdMap.entries) == 0xC8, "Struct_140bcf570 layout");
 static_assert(offsetof(Struct_140bcf570, unkE8) == 0xE8, "Struct_140bcf570 layout");
 static_assert(offsetof(Struct_140bcf570, unkF8) == 0xF8, "Struct_140bcf570 layout");
 static_assert(offsetof(Struct_140bcf570, unk160) == 0x160, "Struct_140bcf570 layout");

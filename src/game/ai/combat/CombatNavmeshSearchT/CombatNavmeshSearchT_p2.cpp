@@ -2,7 +2,6 @@
 // Layout: types/CombatNavmeshSearchT.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatNavmeshSearchT.cpp.
 #include "types/CombatNavmeshSearchInstances.h"
-#include "types/BSNavmeshTriHandle.h"
 #include "types/BSNavmesh.h"
 #include "types/NavSearchNodePage.h"
 #include "types/CombatNavmeshSearchFilter.h"
@@ -10,6 +9,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -75,11 +75,14 @@ static_assert(sizeof(Struct_1408956e0_unk28_el) == 0x10, "Struct_1408956e0_unk28
 }
 
 namespace {
+struct Struct_14085d8c0_parent;
+}
+namespace {
 // Struct_14085d8c0_startNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085d8c0_startNode {
     unsigned char _pad_0[0x8];
     unsigned char location[0x40];  // +08  src: GUESS (medium)
-    NavSearchNodePage* parent;  // 48  src: GUESS (medium)
+    Struct_14085d8c0_parent* parent;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085d8c0_startNode) == 0x50, "Struct_14085d8c0_startNode layout");
 }
@@ -144,14 +147,28 @@ static_assert(sizeof(Struct_14085d8c0_edgeRec) == 0x20, "Struct_14085d8c0_edgeRe
 }
 
 namespace {
-// Struct_14085d8c0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14085d8c0_bucket {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long node;           // 08  src: GUESS (medium)
-    Struct_14085d8c0_bucket* next;     // 10  src: GUESS (medium)
+// Struct_14085d8c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14085d8c0_elem {
+    void* navmesh;                        // 00  src: GUESS (medium)
+    unsigned short triangle;               // 08  src: GUESS (medium)
+    unsigned char _pad_A[0x6];
+    unsigned int edge;  // 10  src: GUESS (medium)
+    unsigned char _pad_14[0x4];
 };
-static_assert(sizeof(Struct_14085d8c0_bucket) == 0x18, "Struct_14085d8c0_bucket layout");
+static_assert(sizeof(Struct_14085d8c0_elem) == 0x18, "Struct_14085d8c0_elem layout");
 }
+
+namespace {
+// Struct_14085d8c0_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14085d8c0_parent {
+    unsigned char _pad_0[0x8];
+    void* navmesh;                        // 08  src: GUESS (medium)
+    unsigned short triangle;               // 10  src: GUESS (medium)
+    unsigned char _pad_12[0x6];
+};
+static_assert(sizeof(Struct_14085d8c0_parent) == 0x18, "Struct_14085d8c0_parent layout");
+}
+
 
 namespace {
 // Struct_14085d8c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -217,7 +234,6 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 struct ScrapArray_14085d8c0;
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray_14085d8c0* arr);  // 140ce11f0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 struct V3_1411df7f0_14085d8c0;
 extern "C" unsigned char BSNavmesh_GetMatchingEdge_e0100(char* d, char* o);  // 1411e0100
 extern "C" void* vtbl_1417e1408[];
@@ -564,12 +580,12 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
     Struct_14085d8c0_edgeRec* edgeRec = (Struct_14085d8c0_edgeRec*)&((Struct_14085d8c0_startNode*)startNode)->location[0];  // src: GUESS (low) edge record at node+8
     ScrapArrayScope arr;
 
-    NavSearchNodePage* parent = ((Struct_14085d8c0_startNode*)startNode)->parent;
+    Struct_14085d8c0_parent* parent = ((Struct_14085d8c0_startNode*)startNode)->parent;
     char* prevMesh;
     uint32_t prevTri;
     if (parent) {
         prevTri = parent->triangle;
-        prevMesh = (char*)parent->navMesh;
+        prevMesh = (char*)parent->navmesh;
     } else {
         prevMesh = nullptr;
         prevTri = 0xFFFF;
@@ -624,8 +640,8 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
                                     break;
                                 }
                                 char* data = (char*)filterArr->data;
-                                BSNavmeshTriHandle* elem = &((BSNavmeshTriHandle*)data)[idx];
-                                bool match = ((char*)elem->navMeshInfo == curMeshVal &&
+                                Struct_14085d8c0_elem* elem = &((Struct_14085d8c0_elem*)data)[idx];
+                                bool match = ((char*)elem->navmesh == curMeshVal &&
                                               elem->triangle == curTriVal &&
                                               elem->edge == curEdgeVal);
                                 foundIdx = match ? idx : 0xFFFFFFFF;
@@ -710,42 +726,28 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
                 uint64_t key = (meshId << 16) | entry->tri;
                 long long keyLocal = key;
 
-                uint32_t hashVal;
-                BSCRC32_CRC_8Bytes(&hashVal, key);
-
-                char* table = (char*)this->nodeMapEntries;
                 Struct_14085d8c0_node* node = nullptr;
                 int state = 0;
-
-                if (table) {
-                    uint32_t mask = this->nodeMapCapacity - 1;
-                    Struct_14085d8c0_bucket* bucket = &((Struct_14085d8c0_bucket*)table)[(hashVal & mask)];
-                    if (bucket->next != 0) {
-                        uint64_t* endSentinel = (uint64_t*)this->nodeMapSentinel;
-                        do {
-                            if (bucket->key == key) {
-                                node = (Struct_14085d8c0_node*)bucket->node;
-                                if (node->totalCost > totalCost) {
-                                    uint64_t* prevPtr = (uint64_t*)node->link;
-                                    if (prevPtr) {
-                                        *prevPtr = (uint64_t)node->nextPtr;
-                                    }
-                                    NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->nextPtr;
-                                    if (nextPtr) {
-                                        nextPtr->prevLink = (uint64_t)node->link;
-                                    }
-                                    node->link = 0;
-                                    node->nextPtr = 0;
-                                    node->totalCost = totalCost;
-                                    state = 1;
-                                } else {
-                                    state = 2;
-                                }
-                                goto found_node;
-                            }
-                            bucket = bucket->next;
-                        } while ((uint64_t*)bucket != endSentinel);
+                unsigned long long value;
+                if (hash_map::TableOf<uint64_t, uint64_t>(this->nodeMap).Find(key, value)) {
+                    node = (Struct_14085d8c0_node*)value;
+                    if (node->totalCost > totalCost) {
+                        uint64_t* prevPtr = (uint64_t*)node->link;
+                        if (prevPtr) {
+                            *prevPtr = (uint64_t)node->nextPtr;
+                        }
+                        NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->nextPtr;
+                        if (nextPtr) {
+                            nextPtr->prevLink = (uint64_t)node->link;
+                        }
+                        node->link = 0;
+                        node->nextPtr = 0;
+                        node->totalCost = totalCost;
+                        state = 1;
+                    } else {
+                        state = 2;
                     }
+                    goto found_node;
                 }
 
                 node = (Struct_14085d8c0_node*)PagePool_Allocate((char*)&this->nodeHeap);
@@ -760,7 +762,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
                     node->key = key;
                     node->totalCost = totalCost;
                     typedef bool(__fastcall * InsertFn)(char*, long long*, long long*, uint32_t*);
-                    ((InsertFn)BSTScatterTable_InsertOrAssign_e8cf0)((char*)this->nodeMap, &keyLocal, (long long*)&nodeLocal, &savedPrevTri);
+                    ((InsertFn)BSTScatterTable_InsertOrAssign_e8cf0)((char*)&this->nodeMap, &keyLocal, (long long*)&nodeLocal, &savedPrevTri);
                 }
                 state = 0;
 
@@ -831,12 +833,12 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
     Struct_14085d8c0_edgeRec* edgeData = (Struct_14085d8c0_edgeRec*)&((Struct_14085d8c0_startNode*)startNode)->location[0];  // src: GUESS (low)
     ScrapArrayScope_14088a3e0 arr;
 
-    NavSearchNodePage* parent = ((Struct_14085d8c0_startNode*)startNode)->parent;
+    Struct_14085d8c0_parent* parent = ((Struct_14085d8c0_startNode*)startNode)->parent;
     char* prevMesh;
     uint32_t prevTri;
     if (parent) {
         prevTri = parent->triangle;
-        prevMesh = (char*)parent->navMesh;
+        prevMesh = (char*)parent->navmesh;
     } else {
         prevMesh = nullptr;
         prevTri = 0xFFFF;
@@ -891,8 +893,8 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
                                     break;
                                 }
                                 char* data = (char*)filterArr->data;
-                                BSNavmeshTriHandle* elem = &((BSNavmeshTriHandle*)data)[idx];
-                                bool match = ((char*)elem->navMeshInfo == curMeshVal &&
+                                Struct_14085d8c0_elem* elem = &((Struct_14085d8c0_elem*)data)[idx];
+                                bool match = ((char*)elem->navmesh == curMeshVal &&
                                               elem->triangle == curTriVal &&
                                               elem->edge == curEdgeVal);
                                 foundIdx = match ? idx : 0xFFFFFFFF;
@@ -977,42 +979,28 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
                 uint64_t key = (meshId << 16) | entry->tri;
                 long long keyLocal = key;
 
-                uint32_t hashVal;
-                BSCRC32_CRC_8Bytes(&hashVal, key);
-
-                char* table = (char*)this->nodeMapEntries;
                 Struct_14085d8c0_node* node = nullptr;
                 int state = 0;
-
-                if (table) {
-                    uint32_t mask = this->nodeMapCapacity - 1;
-                    Struct_14085d8c0_bucket* bucket = &((Struct_14085d8c0_bucket*)table)[(hashVal & mask)];
-                    if (bucket->next != 0) {
-                        uint64_t* endSentinel = (uint64_t*)this->nodeMapSentinel;
-                        do {
-                            if (bucket->key == key) {
-                                node = (Struct_14085d8c0_node*)bucket->node;
-                                if (node->totalCost > totalCost) {
-                                    uint64_t* prevPtr = (uint64_t*)node->link;
-                                    if (prevPtr) {
-                                        *prevPtr = (uint64_t)node->nextPtr;
-                                    }
-                                    NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->nextPtr;
-                                    if (nextPtr) {
-                                        nextPtr->prevLink = (uint64_t)node->link;
-                                    }
-                                    node->link = 0;
-                                    node->nextPtr = 0;
-                                    node->totalCost = totalCost;
-                                    state = 1;
-                                } else {
-                                    state = 2;
-                                }
-                                goto found_node;
-                            }
-                            bucket = bucket->next;
-                        } while ((uint64_t*)bucket != endSentinel);
+                unsigned long long value;
+                if (hash_map::TableOf<uint64_t, uint64_t>(this->nodeMap).Find(key, value)) {
+                    node = (Struct_14085d8c0_node*)value;
+                    if (node->totalCost > totalCost) {
+                        uint64_t* prevPtr = (uint64_t*)node->link;
+                        if (prevPtr) {
+                            *prevPtr = (uint64_t)node->nextPtr;
+                        }
+                        NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->nextPtr;
+                        if (nextPtr) {
+                            nextPtr->prevLink = (uint64_t)node->link;
+                        }
+                        node->link = 0;
+                        node->nextPtr = 0;
+                        node->totalCost = totalCost;
+                        state = 1;
+                    } else {
+                        state = 2;
                     }
+                    goto found_node;
                 }
 
                 node = (Struct_14085d8c0_node*)PagePool_Allocate((char*)&this->nodeHeap);
@@ -1027,7 +1015,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
                     node->key = key;
                     node->totalCost = totalCost;
                     typedef bool(__fastcall * InsertFn)(char*, long long*, long long*, uint32_t*);
-                    ((InsertFn)BSTScatterTable_InsertOrAssign_e8cf0)((char*)this->nodeMap, &keyLocal, (long long*)&nodeLocal, &savedPrevTri);
+                    ((InsertFn)BSTScatterTable_InsertOrAssign_e8cf0)((char*)&this->nodeMap, &keyLocal, (long long*)&nodeLocal, &savedPrevTri);
                 }
                 state = 0;
 
@@ -1099,12 +1087,12 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
     Struct_14085d8c0_edgeRec* curInfo = (Struct_14085d8c0_edgeRec*)(ctx + 8);
     ScrapArrayGuard neighbors;
 
-    NavSearchNodePage* prevNode = ((Struct_14085d8c0_startNode*)ctx)->parent;
+    Struct_14085d8c0_parent* prevNode = ((Struct_14085d8c0_startNode*)ctx)->parent;
     uint32_t prevTri;
     void* prevMesh;
     if (prevNode) {
         prevTri = prevNode->triangle;
-        prevMesh = (void *)prevNode->navMesh;
+        prevMesh = prevNode->navmesh;
     } else {
         prevMesh = nullptr;
         prevTri = 0xFFFF;
@@ -1152,8 +1140,8 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
                             uint32_t k = 0;
                             while (idx == 0xFFFFFFFF) {
                                 char* items = (char*)blockedList->data;
-                                BSNavmeshTriHandle* item = (BSNavmeshTriHandle*)(items + 0x18ULL * k);
-                                bool match = ((void *)item->navMeshInfo == curEdge.mesh &&
+                                Struct_14085d8c0_elem* item = (Struct_14085d8c0_elem*)(items + 0x18ULL * k);
+                                bool match = (item->navmesh == curEdge.mesh &&
                                               item->triangle == curEdge.tri &&
                                               item->edge == curEdge.edge);
                                 idx = match ? k : 0xFFFFFFFF;
@@ -1236,40 +1224,24 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
         uint64_t key = (meshId << 16) | rec->tri;
         long long keyLocal = key;
 
-        unsigned hashVal;
-        BSCRC32_CRC_8Bytes(&hashVal, key);
-
-        char* table = (char*)this->nodeMapEntries;
         Struct_1408956e0_node* node = nullptr;
         int state = 0;
-
-        if (table) {
-            uint32_t mask = this->nodeMapCapacity - 1;
-            Struct_14085d8c0_bucket* entry = (Struct_14085d8c0_bucket*)(table + 0x18ULL * (hashVal & mask));
-            if (entry->next != 0) {
-                while (true) {
-                    if (entry->key == key) {
-                        node = (Struct_1408956e0_node*)entry->node;
-                        if (node->pathCost > totalCost) {
-                            uint64_t* prevPtr = (uint64_t*)node->prevLink;
-                            if (prevPtr)
-                                *prevPtr = (uint64_t)node->nextLink;
-                            NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->nextLink;
-                            if (nextPtr)
-                                nextPtr->prevLink = (uint64_t)node->prevLink;
-                            node->prevLink = 0;
-                            node->nextLink = 0;
-                            node->pathCost = totalCost;
-                            state = 1;
-                        } else {
-                            state = 2;
-                        }
-                        break;
-                    }
-                    entry = entry->next;
-                    if ((uint64_t*)entry == (uint64_t*)this->nodeMapSentinel)
-                        break;
-                }
+        unsigned long long value;
+        if (hash_map::TableOf<uint64_t, uint64_t>(this->nodeMap).Find(key, value)) {
+            node = (Struct_1408956e0_node*)value;
+            if (node->pathCost > totalCost) {
+                uint64_t* prevPtr = (uint64_t*)node->prevLink;
+                if (prevPtr)
+                    *prevPtr = (uint64_t)node->nextLink;
+                NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->nextLink;
+                if (nextPtr)
+                    nextPtr->prevLink = (uint64_t)node->prevLink;
+                node->prevLink = 0;
+                node->nextLink = 0;
+                node->pathCost = totalCost;
+                state = 1;
+            } else {
+                state = 2;
             }
         }
 
@@ -1284,7 +1256,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
             NavSearchNodePage* nodeLocal = (NavSearchNodePage*)node;
             node->key = key;
             node->pathCost = totalCost;
-            BSTScatterTable_InsertOrAssign_e8cf0((long long)this->nodeMap, &keyLocal, (long long*)&nodeLocal);
+            BSTScatterTable_InsertOrAssign_e8cf0((long long)&this->nodeMap, &keyLocal, (long long*)&nodeLocal);
             state = 0;
         }
 
@@ -1337,12 +1309,12 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
     Struct_14085d8c0_edgeRec* curPos = (Struct_14085d8c0_edgeRec*)(srcNode + 8);  // src: GUESS (medium) (position block of srcNode, read at +0x10..+0x18)
     ScrapArrayScope_1408e7dd0 arr;
 
-    NavSearchNodePage* parent = ((Struct_14085d8c0_startNode*)srcNode)->parent;
+    Struct_14085d8c0_parent* parent = ((Struct_14085d8c0_startNode*)srcNode)->parent;
     char* prevMesh;
     uint32_t prevTri;
     if (parent) {
         prevTri = parent->triangle;
-        prevMesh = (char*)parent->navMesh;
+        prevMesh = (char*)parent->navmesh;
     } else {
         prevMesh = nullptr;
         prevTri = 0xFFFF;
@@ -1397,8 +1369,8 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
                                     break;
                                 }
                                 char* data = (char*)filterArr->data;
-                                BSNavmeshTriHandle* elem = (BSNavmeshTriHandle*)(data + 0x18ULL * idx);
-                                bool match = ((char*)elem->navMeshInfo == curMeshVal &&
+                                Struct_14085d8c0_elem* elem = (Struct_14085d8c0_elem*)(data + 0x18ULL * idx);
+                                bool match = ((char*)elem->navmesh == curMeshVal &&
                                               elem->triangle == curTriVal &&
                                               elem->edge == curEdgeVal);
                                 foundIdx = match ? idx : 0xFFFFFFFF;
@@ -1483,42 +1455,28 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
                 uint64_t key = (meshId << 16) | entry->tri;
                 long long keyLocal = key;
 
-                uint32_t hashVal;
-                BSCRC32_CRC_8Bytes(&hashVal, key);
-
-                char* table = (char*)this->nodeMapEntries;
                 Struct_14085d8c0_node* node = nullptr;
                 int state = 0;
-
-                if (table) {
-                    uint32_t mask = this->nodeMapCapacity - 1;
-                    Struct_14085d8c0_bucket* bucket = (Struct_14085d8c0_bucket*)(table + 0x18ULL * (hashVal & mask));
-                    if (bucket->next != 0) {
-                        uint64_t* endSentinel = (uint64_t*)this->nodeMapSentinel;
-                        do {
-                            if (bucket->key == key) {
-                                node = (Struct_14085d8c0_node*)bucket->node;
-                                if (node->totalCost > totalCost) {
-                                    uint64_t* prevPtr = (uint64_t*)node->link;
-                                    if (prevPtr) {
-                                        *prevPtr = (uint64_t)node->nextPtr;
-                                    }
-                                    NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->nextPtr;
-                                    if (nextPtr) {
-                                        nextPtr->prevLink = (uint64_t)node->link;
-                                    }
-                                    node->link = 0;
-                                    node->nextPtr = 0;
-                                    node->totalCost = totalCost;
-                                    state = 1;
-                                } else {
-                                    state = 2;
-                                }
-                                goto found_node;
-                            }
-                            bucket = bucket->next;
-                        } while ((uint64_t*)bucket != endSentinel);
+                unsigned long long value;
+                if (hash_map::TableOf<uint64_t, uint64_t>(this->nodeMap).Find(key, value)) {
+                    node = (Struct_14085d8c0_node*)value;
+                    if (node->totalCost > totalCost) {
+                        uint64_t* prevPtr = (uint64_t*)node->link;
+                        if (prevPtr) {
+                            *prevPtr = (uint64_t)node->nextPtr;
+                        }
+                        NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->nextPtr;
+                        if (nextPtr) {
+                            nextPtr->prevLink = (uint64_t)node->link;
+                        }
+                        node->link = 0;
+                        node->nextPtr = 0;
+                        node->totalCost = totalCost;
+                        state = 1;
+                    } else {
+                        state = 2;
                     }
+                    goto found_node;
                 }
 
                 node = (Struct_14085d8c0_node*)PagePool_Allocate((char*)&this->nodeHeap);
@@ -1533,7 +1491,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
                     node->key = key;
                     node->totalCost = totalCost;
                     typedef bool(__fastcall * InsertFn)(char*, long long*, long long*, uint32_t*);
-                    ((InsertFn)BSTScatterTable_InsertOrAssign_e8cf0)((char*)this->nodeMap, &keyLocal, (long long*)&nodeLocal, &savedPrevTri);
+                    ((InsertFn)BSTScatterTable_InsertOrAssign_e8cf0)((char*)&this->nodeMap, &keyLocal, (long long*)&nodeLocal, &savedPrevTri);
                 }
                 state = 0;
 

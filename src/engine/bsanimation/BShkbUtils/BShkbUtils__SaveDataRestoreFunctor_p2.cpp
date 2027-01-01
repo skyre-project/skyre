@@ -6,16 +6,15 @@
 #include "types/hkbNode.h"
 #include "types/BShkbUtils__SaveDataRestoreFunctor.h"
 #include <windows.h>
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
-namespace {
-struct Struct_140c3f510_table;
-}
 namespace {
 // Struct_140c3f510_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c3f510_unk08 {
     unsigned char _pad_0[0x10];
-    Struct_140c3f510_table* nodeValues;  // 10  src: GUESS (low)
+    clib::BSTScatterTable* nodeValues;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c3f510_unk08) == 0x18, "Struct_140c3f510_unk08 layout");
 }
@@ -33,7 +32,7 @@ namespace {
 // Struct_140c40660_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c40660_unk08 {
     unsigned char _pad_0[0x8];
-    Struct_140c3f510_table* clipTimes;  // 08  src: GUESS (low)
+    clib::BSTScatterTable* clipTimes;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c40660_unk08) == 0x10, "Struct_140c40660_unk08 layout");
 }
@@ -66,29 +65,6 @@ struct Struct_140c40660_slot {
 static_assert(sizeof(Struct_140c40660_slot) == 0x18, "Struct_140c40660_slot layout");
 }
 
-namespace {
-// Struct_140c3f510_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c3f510_table {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c3f510_table) == 0x30, "Struct_140c3f510_table layout");
-}
-
-namespace {
-// Struct_140c3f510_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c3f510_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    float savedWeight;                        // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c3f510_node) == 0x18, "Struct_140c3f510_node layout");
-}
 
 namespace {
 // Struct_140c40660_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -139,21 +115,12 @@ char BShkbUtils__SaveDataRestoreFunctor::sub_140c3f510(void* ctx /* src: GUESS (
         Opaque_140c3f510_fallback* fallback = (Opaque_140c3f510_fallback*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
         BSFixedString_assign_b11e0(&s.h, fallback);
     }
-    Struct_140c3f510_table* table = ((Struct_140c3f510_unk08*)this->saveData)->nodeValues;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, s.h);
-    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
-    if (buckets) {
-        Struct_140c3f510_node* node = (Struct_140c3f510_node*)(buckets + 0x18 * (hash & (table->capacity - 1)));  // src: GUESS (medium)
-        if (node->next) {
-            while (node->key != s.h) {
-                node = (Struct_140c3f510_node*)node->next;
-                if ((char*)node == (char*)table->sentinel) goto LABEL_9;
-            }
-            (*(void (**)(void*, float))(*(char**)obj + 0xd0))(obj, node->savedWeight);
-        }
+    clib::BSTScatterTable* table = ((Struct_140c3f510_unk08*)this->saveData)->nodeValues;  // src: GUESS (medium)
+    const uint64_t mapKey = s.h;
+    float value;
+    if (hash_map::TableOf<uint64_t, float>(*table).Find(mapKey, value)) {
+        (*(void (**)(void*, float))(*(char**)obj + 0xd0))(obj, value);
     }
-LABEL_9:
     return 1;
 }
 
@@ -172,10 +139,10 @@ char BShkbUtils__SaveDataRestoreFunctor::sub_140c40660(char* ctx /* src: GUESS (
         Opaque_140c40660_fallback* fallback = (Opaque_140c40660_fallback*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
         BSFixedString_assign_b11e0(keyStr.h, fallback);
     }
-    Struct_140c3f510_table* hashTable = ((Struct_140c40660_unk08*)this->saveData)->clipTimes;  // src: GUESS (medium)
+    clib::BSTScatterTable* hashTable = ((Struct_140c40660_unk08*)this->saveData)->clipTimes;  // src: GUESS (medium)
     int hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)keyStr.h[0]);
-    char* buckets = (char*)hashTable->buckets;  // src: GUESS (medium)
+    char* buckets = (char*)hashTable->entries;  // src: GUESS (medium)
     if (buckets) {
         unsigned long long bucketIdx = (unsigned long long)(unsigned)hash &  // src: GUESS (medium)
                                        (unsigned long long)(hashTable->capacity - 1);

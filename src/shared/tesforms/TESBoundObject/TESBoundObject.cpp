@@ -29,10 +29,12 @@
 #include "types/BSTObjectArena.h"
 #include "types/BGSKeyword.h"
 #include "task_msg_ref28_spin_guard.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/TESNPC.h"
 #include "types/NiControllerManager.h"
 #include "types/_nested.h"
+extern "C" clib::BSTScatterTableBody g_TESObjectACTI_data;  // the whole hash map
 
 namespace {
 // Struct_140277e20_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -42,13 +44,6 @@ struct Struct_140277e20_unk40 {
 };
 }
 
-namespace {
-// Struct_140279fa0_g_FormRegistry_Shutdown_ptr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140279fa0_g_FormRegistry_Shutdown_ptr_el {
-    unsigned char unk00[0x10];          // 00
-    long long next;                    // 10  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140276cc0_boundData: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -388,20 +383,6 @@ struct Struct_140275cd0_loaded {
 static_assert(sizeof(Struct_140275cd0_loaded) == 0x68, "Struct_140275cd0_loaded layout");
 }
 extern "C" void Free_e3eb0(void** head, void* node);  // 140ce3eb0
-namespace {
-struct Struct_140279fa0_entry;
-}
-namespace {
-// Struct_140279fa0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140279fa0_entry {
-    unsigned int formID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* keyword;                        // 08  src: GUESS (low)
-    Struct_140279fa0_entry* next;      // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140279fa0_entry) == 0x18, "Struct_140279fa0_entry layout");
-}
-extern "C" void BSCRC32_CRC_4Bytes(unsigned*, unsigned);  // 140ce2570
 extern "C" char* DAT_14207af18;
 extern "C" unsigned DAT_14207aefc;
 extern "C" char* DAT_14207af08;
@@ -1013,19 +994,7 @@ BGSKeyword* TESBoundObject::LookupByID() {
     SKD_FN(140279fa0);
     unsigned id = this->formID;  // src: GUESS (high) (read from this->formID, the lookup key)
     BGSKeyword* result = 0;  // src: GUESS (medium) (form pointer stored at entry+8)
-    unsigned hash;  // src: GUESS (medium) (filled by sub_140ce2570 from id)
-    BSCRC32_CRC_4Bytes(&hash, id);
-    if (g_FormRegistry_Shutdown_ptr) {
-        u64 bucketIdx = (g_FormRegistry_Shutdown_qword - 1u) & hash;  // src: GUESS (medium) (masked hash = bucket index) [retyped bucketIdx -> u64: GUESS (confidence: low), read off the code]
-        Struct_140279fa0_entry* entry = (Struct_140279fa0_entry*)&((Struct_140279fa0_g_FormRegistry_Shutdown_ptr_el*)g_FormRegistry_Shutdown_ptr)[bucketIdx];  // src: GUESS (medium) (16-byte slot stride 0x18)
-        if (((Struct_140279fa0_g_FormRegistry_Shutdown_ptr_el*)g_FormRegistry_Shutdown_ptr)[bucketIdx].next != 0) {
-            while (entry->formID != id) {
-                entry = entry->next;
-                if ((char*)entry == g_TESObjectACTI_ptr_3) return nullptr;  // sentinel marks end of chain: not found
-            }
-            result = (BGSKeyword*)entry->keyword;
-        }
-    }
+    hash_map::TableOf<uint32_t, BGSKeyword*>(g_TESObjectACTI_data).GetAt(id, result);
     return result;
 }
 

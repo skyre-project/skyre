@@ -15,6 +15,7 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "types/MemoryManager.h"
 #include <new>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140f09490_unk10_el.h"
 
@@ -34,14 +35,6 @@ struct Struct_140eff980_findNode_entry {
 static_assert(sizeof(Struct_140eff980_findNode_entry) == 0x18, "Struct_140eff980_findNode_entry layout");
 }
 
-namespace {
-// Struct_140f004d0_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f004d0_buckets_el {
-    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-};
-static_assert(sizeof(Struct_140f004d0_buckets_el) == 0x18, "Struct_140f004d0_buckets_el layout");
-}
 
 namespace {
 // Struct_140f000d0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -52,14 +45,6 @@ struct Struct_140f000d0_node {
 static_assert(sizeof(Struct_140f000d0_node) == 0x10, "Struct_140f000d0_node layout");
 }
 
-namespace {
-// Struct_140f004d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f004d0_this {
-    unsigned char _pad_0[0x4];
-    int capacity;  // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f004d0_this) == 0x8, "Struct_140f004d0_this layout");
-}
 
 // Opaque_140f000d0_pendingValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f000d0_pendingValue;
@@ -156,15 +141,7 @@ __forceinline char* findNode(char* table /* src: GUESS (medium) hash table */, u
     return 0;
 }
 }
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" void NiDefaultAVObjectPalette_Resize(NiDefaultAVObjectPalette* self);  // 140f00b50
-namespace {
-struct HNode {
-    unsigned long long key;
-    unsigned long long val;
-    HNode* next;
-};
-}
+extern "C" void NiDefaultAVObjectPalette_Resize(void* self);  // 140f00b50
 struct MemoryManager;
 struct NiObject;
 extern "C" NiObject* NiObject_ctor(NiObject* self);
@@ -568,87 +545,9 @@ long long NiDefaultAVObjectPalette::ProcessClone(NiCloningProcess* hashMap /* sr
 // sub_140f004d0  name: NiDefaultAVObjectPalette::Insert  // src: GUESS (confidence: medium) (hash-map insert/replace on paletteMap)
 // Hash-map insert/replace (key -> value) with bucket relocation; returns true.
 char NiDefaultAVObjectPalette::Insert(unsigned long long* key__p /* src: GUESS (high) */, unsigned long long* value /* src: GUESS (high) */) {
-    clib::BSFixedString* key = (clib::BSFixedString*)key__p;
     SKD_FN(140f004d0);
-    unsigned hashBuf[14];  // src: GUESS (low) (scratch output of key hash)
-    unsigned hash;  // src: GUESS (low) (hash of key)
-    unsigned hashValue;  // src: GUESS (medium) (hash of key, reused as bucket index)
-    HNode* buckets;  // src: GUESS (medium) (bucket array at palette+0x20)
-    HNode* bucket;  // src: GUESS (medium) (home bucket of key)
-    HNode* cur;  // src: GUESS (medium) (chain walker)
-    HNode* freeNode;  // src: GUESS (low) (node to relocate into)
-    HNode* homeHead;  // src: GUESS (low) (head of bucket the displaced node belongs to)
-    HNode* candidate;  // src: GUESS (low) (free-slot candidate)
-    HNode* nextNode;  // src: GUESS (low) (saved chain link)
-    HNode* endNodeSaved;  // src: GUESS (low) (chain sentinel saved before relocation)
-    HNode* endNode;  // src: GUESS (medium) (chain sentinel at palette+0x10)
-    HNode* it;  // src: GUESS (low) (chain iterator)
-    int mask;  // src: GUESS (medium) (bucket count - 1)
-    int refCount;  // src: GUESS (medium) (value of _refCount)
-    unsigned freeIdx;  // src: GUESS (low) (free-index cursor, stored to _pad0C)
-
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key->data);
-    hashValue = hash;
-    for (;;) {
-        buckets = *(HNode**)&this->paletteMap.free;
-        if (buckets)
-            break;
-    L13:
-        NiDefaultAVObjectPalette_Resize(this);
-    }
-    mask = ((Struct_140f004d0_this*)this)->capacity - 1;
-    bucket = (HNode*)((Struct_140f004d0_buckets_el*)buckets)[(hashValue & (unsigned)mask)].key;
-    if (bucket->next) {
-        cur = &((HNode*)buckets)[(hashValue & (unsigned)(((Struct_140f004d0_this*)this)->capacity - 1))];
-        do {
-            if (cur->key == (unsigned long long)key->data) {
-                cur->val = *value;
-                return 1;
-            }
-            cur = cur->next;
-        } while (cur != (HNode*)this->paletteMap.pad00);
-        refCount = this->_refCount;
-        freeNode = nullptr;
-        if (!refCount)
-            goto L13;
-        freeIdx = *(uint32_t*)&this->unk0C;
-        do {
-            freeIdx = mask & (freeIdx - 1);
-            *(uint32_t*)&this->unk0C = freeIdx;
-            candidate = (HNode*)((Struct_140f004d0_buckets_el*)buckets)[freeIdx].key;
-            if (candidate->next)
-                candidate = freeNode;
-            freeNode = candidate;
-        } while (!candidate);
-        this->_refCount = refCount - 1;
-        BSCRC32_CRC_8Bytes(hashBuf, bucket->key);
-        homeHead = &((HNode*)buckets)[(hashBuf[0] & (unsigned)(((Struct_140f004d0_this*)this)->capacity - 1))];
-        // Collision: the occupying node is not in its home bucket, so it moves to the free slot.
-        if (bucket == homeHead) {
-            nextNode = bucket->next;
-            BSFixedString_ctor_b1040((void**)freeNode, (void* const*)key);
-            freeNode->val = *value;
-            freeNode->next = nextNode;
-            bucket->next = freeNode;
-        } else {
-            for (it = homeHead->next; it != bucket; it = it->next)
-                homeHead = it;
-            *freeNode = *bucket;
-            freeNode->next = bucket->next;
-            homeHead->next = freeNode;
-            endNodeSaved = (HNode*)this->paletteMap.pad00;
-            BSFixedString_ctor_b1040((void**)bucket, (void* const*)key);
-            bucket->val = *value;
-            bucket->next = endNodeSaved;
-        }
-    } else {
-        endNode = (HNode*)this->paletteMap.pad00;
-        BSFixedString_ctor_b1040((void**)bucket, (void* const*)key);
-        bucket->val = *value;
-        bucket->next = endNode;
-        --*(int*)&this->_refCount;
-    }
-    return 1;
+    typedef hash_map::HeapTable<hash_map::StringKey, uint64_t> Map;
+    return ((Map*)this)->SetAt<NiDefaultAVObjectPalette_Resize>(*(const hash_map::StringKey*)key__p, *value);
 }
 
 // sub_140efff80  name: NiDefaultAVObjectPalette::CreateObject  // src: FO4_PDB (order: between 140effe40 and 140f000d0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 338, here 328)

@@ -4,6 +4,8 @@
 #include "types/SkyrimScript__HandlePolicy.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -24,28 +26,12 @@ namespace {
 // Struct_1409ba4a0_liveTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409ba4a0_liveTable {
     unsigned char _pad_0[0x8];
-    unsigned char tableBody[0x4];           // 08  src: GUESS (low)
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* table;  // 28  src: GUESS (low)
+    clib::BSTScatterTableBody tableBody;// 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ba4a0_liveTable) == 0x30, "Struct_1409ba4a0_liveTable layout");
 }
-namespace {
-// Struct_1409ba4a0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409ba4a0_e {
-    unsigned long long handle;           // 00  src: GUESS (medium)
-    unsigned char isPersist;                // 08  src: GUESS (medium)
-    unsigned char _pad_9[0x7];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409ba4a0_e) == 0x18, "Struct_1409ba4a0_e layout");
-}
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void BGSDynamicPersistenceManager_ProcessPendingReferences(void* self);  // 1409bad10
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned char BSTHashMap_Erase_bbb20(void* self, unsigned long long* keyPtr);  // 1409bbb20
 extern "C" bool ScatterTable_Insert_bb160(void* self, const uint64_t* key, const uint8_t* val);  // 1409bb160
 extern "C" void BSTHashMap_unsigned_int64_bool_dtor(char* self);  // 1409bb380
@@ -145,26 +131,13 @@ unsigned SkyrimScript__HandlePolicy::DrainPendingTable() {
                         if (*(unsigned long long*)cursor != 0) {
                             uint8_t val = *(uint8_t*)&((Struct_1409ba4a0_cursor*)cursor)[-1].isPersist;
                             unsigned long long key = ((Struct_1409ba4a0_cursor*)cursor)[-1].handle;
-                            unsigned hash;
-                            BSCRC32_CRC_8Bytes(&hash, key);
-                            char* tbl = (char*)liveTable->table;
+                            const uint64_t mapKey = key;
                             bool found = false;
-                            if (tbl) {
-                                unsigned long long idx = (unsigned long long)(liveTable->capacity - 1) & (unsigned long long)hash;
-                                Struct_1409ba4a0_e* e = &((Struct_1409ba4a0_e*)tbl)[idx];
-                                if (e->next != nullptr) {
-                                    for (;;) {
-                                        if (e->handle == key) {
-                                            if (e->isPersist != val)
-                                                BSTHashMap_Erase_bbb20(liveTable, &key);
-                                            found = true;
-                                            break;
-                                        }
-                                        e = (Struct_1409ba4a0_e*)e->next;
-                                        if ((char*)e == (char*)liveTable->sentinel)
-                                            break;
-                                    }
-                                }
+                            unsigned char value;
+                            if (hash_map::TableOf<uint64_t, unsigned char>(liveTable->tableBody).Find(mapKey, value)) {
+                                if (value != val)
+                                    BSTHashMap_Erase_bbb20(liveTable, &key);
+                                found = true;
                             }
                             if (!found)
                                 ScatterTable_Insert_bb160(&liveTable->tableBody, &key, &val);

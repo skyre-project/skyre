@@ -2,6 +2,7 @@
 // Lock-guarded hash-table lookup by key a2; fills two out-slots from the found entry; returns found flag.
 #include <windows.h>
 #include <intrin.h>
+#include "types/_nested.h"
 
 namespace {
 // Struct_1409b4340_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,12 +35,8 @@ static_assert(sizeof(Struct_1409b4340_lockPtr) == 0x8, "Struct_1409b4340_lockPtr
 namespace {
 // Struct_1409b4340_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b4340_a1 {
-    unsigned char _pad_0[0x7C];
-    unsigned int capacity;  // 7C  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* sentinel;  // 88  src: GUESS (medium)
-    unsigned char _pad_90[0x8];
-    void* buckets;                        // 98  src: GUESS (low)
+    unsigned char _pad_0[0x70];         // 00
+    clib::BSTScatterTable map;          // 70
     unsigned char lock[0x1];           // A0 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4340_a1) == 0xA8, "Struct_1409b4340_a1 layout");
@@ -60,7 +57,6 @@ extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" bool BSTHashMap_Lookup_b7600(char* table, unsigned* key, volatile long** out_value);  // 1409b7600
 struct BSStringPool__Entry;
-#include "types/_nested.h"
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -87,12 +83,12 @@ extern "C" __int64 sub_1409b4340(Struct_1409b4340_a1* table /* src: GUESS (mediu
     entryRef = nullptr;
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
-    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
+    char* buckets = (char*)table->map.entries;  // src: GUESS (medium)
     bool hit = false;  // src: GUESS (medium)
     if (buckets) {
-        Struct_1409b4340_node* node = &((Struct_1409b4340_node*)buckets)[(unsigned long long)(hash & (table->capacity - 1))];  // src: GUESS (medium)
+        Struct_1409b4340_node* node = &((Struct_1409b4340_node*)buckets)[(unsigned long long)(hash & (table->map.capacity - 1))];  // src: GUESS (medium)
         bool i = (node->next == nullptr);
-        for (; !i; i = ((char*)node == (char*)table->sentinel)) {
+        for (; !i; i = ((char*)node == (char*)table->map.sentinel)) {
             if (node->key == key) {
                 volatile signed __int32* refCount = (volatile int*)node->fragmentHolder;  // src: GUESS (medium)
                 if (!refCount)

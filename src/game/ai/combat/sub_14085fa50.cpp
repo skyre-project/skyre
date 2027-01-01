@@ -3,6 +3,7 @@
 #include "types/_nested.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -87,7 +88,6 @@ static_assert(sizeof(Struct_14085fa50_dst_2) == 0x20, "Struct_14085fa50_dst_2 la
 
 namespace {
 struct Struct_14085fa50_arr;
-struct Struct_14085fa50_entry;
 struct Struct_14085fa50_list;
 }
 
@@ -105,16 +105,6 @@ struct Struct_14085fa50_dst {
 static_assert(sizeof(Struct_14085fa50_dst) == 0x20, "Struct_14085fa50_dst layout");
 }
 
-namespace {
-// Struct_14085fa50_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14085fa50_entry {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    Struct_14085fa50_list* list;       // 08  src: GUESS (low)
-    Struct_14085fa50_entry* next;      // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085fa50_entry) == 0x18, "Struct_14085fa50_entry layout");
-}
 
 namespace {
 // Struct_14085fa50_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -157,7 +147,6 @@ static_assert(sizeof(Struct_14085fa50_target) == 0x38, "Struct_14085fa50_target 
 struct IAllocatorFunctor;
 
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 
@@ -184,60 +173,46 @@ struct AllocFunctor {
 };
 }
 
-extern "C" void sub_14085fa50(clib::BSTScatterTable* self /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */, Struct_14085fa50_query* query /* src: GUESS (low) */) {
+extern "C" void sub_14085fa50(clib::BSTScatterTable* self /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */, Struct_14085fa50_query* query /* src: GUESS (low) */) throw(...) {
     LockGuard guard((unsigned*)&((Struct_14085fa50_self*)self)->lock);  // src: GUESS (medium) lock at +0x30 guards the table
-    unsigned hash = 0;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&hash, key);
-    char* table = (char*)self->entries;  // src: GUESS (medium)
-    if (table) {
-        unsigned mask = self->capacity - 1;  // src: GUESS (medium)
-        Struct_14085fa50_entry* entry = &((Struct_14085fa50_entry*)table)[(hash & mask)];  // src: GUESS (medium)
-        if (entry->next != nullptr) {
-            char* sentinel = (char*)self->sentinel;  // src: GUESS (medium)
-            do {
-                if (entry->key == key) {
-                    Struct_14085fa50_list* list = entry->list;  // src: GUESS (medium)
-                    unsigned count = list->count;  // src: GUESS (medium)
-                    if (count) {
-                        Struct_14085fa50_begin* begin = (Struct_14085fa50_begin*)list->entries;  // src: GUESS (medium)
-                        char* end = (char*)((Struct_14085fa50_begin_el*)begin)[count].angleRange;  // src: GUESS (medium)
-                        if ((char*)begin != end) {
-                            Struct_14085fa50_p* p = (Struct_14085fa50_p*)&begin->angleSpan;  // src: GUESS (medium)
-                            do {
-                                Struct_14085fa50_target* target = (Struct_14085fa50_target*)*(char**)p->reservation;  // src: GUESS (medium)
-                                if (target && target->actorHandle != query->ignoredHandle) {
-                                    float dz = target->positionZ;  // src: GUESS (low)
-                                    float z = dz + query->offsetZ;  // src: GUESS (low)
-                                    float dy = target->positionY;  // src: GUESS (low)
-                                    float y = dy + query->offsetY;  // src: GUESS (low)
-                                    float dx = target->positionX;  // src: GUESS (low)
-                                    float x = dx + query->offsetX;  // src: GUESS (low)
-                                    float lenSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (low)
-                                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq))) * *(float*)p * kFloat_0p5_copy3;  // src: GUESS (low)
+    Struct_14085fa50_list* list;  // src: GUESS (medium)
+    if (hash_map::TableOf<uint32_t, Struct_14085fa50_list*>(*self).Find(key, list)) {
+        unsigned count = list->count;  // src: GUESS (medium)
+        if (count) {
+            Struct_14085fa50_begin* begin = (Struct_14085fa50_begin*)list->entries;  // src: GUESS (medium)
+            char* end = (char*)((Struct_14085fa50_begin_el*)begin)[count].angleRange;  // src: GUESS (medium)
+            if ((char*)begin != end) {
+                Struct_14085fa50_p* p = (Struct_14085fa50_p*)&begin->angleSpan;  // src: GUESS (medium)
+                do {
+                    Struct_14085fa50_target* target = (Struct_14085fa50_target*)*(char**)p->reservation;  // src: GUESS (medium)
+                    if (target && target->actorHandle != query->ignoredHandle) {
+                        float dz = target->positionZ;  // src: GUESS (low)
+                        float z = dz + query->offsetZ;  // src: GUESS (low)
+                        float dy = target->positionY;  // src: GUESS (low)
+                        float y = dy + query->offsetY;  // src: GUESS (low)
+                        float dx = target->positionX;  // src: GUESS (low)
+                        float x = dx + query->offsetX;  // src: GUESS (low)
+                        float lenSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (low)
+                        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq))) * *(float*)p * kFloat_0p5_copy3;  // src: GUESS (low)
 
-                                    Struct_14085fa50_arr_2* arr = (Struct_14085fa50_arr_2*)query->results;  // src: GUESS (medium)
-                                    unsigned idx;  // src: GUESS (medium)
-                                    {
-                                        AllocFunctor fn(((char*)arr));  // src: GUESS (low) scoped allocator functor for the reserve call
-                                        idx = BSTArrayBase_AddUninitialized(&((Struct_14085fa50_arr_3*)arr)->count, (IAllocatorFunctor*)&fn, arr->capacity, 0x24);
-                                    }
-                                    Struct_14085fa50_dst* dst = (Struct_14085fa50_dst*)&((Struct_14085fa50_arr_el*)(*(char**)arr))[idx];  // src: GUESS (medium)
-                                    dst->positionX = x;
-                                    dst->positionY = y;
-                                    dst->positionZ = z;
-                                    *(uint64_t*)((Struct_14085fa50_dst_2*)dst)->unk0C = 0;
-                                    dst->unk14 = 0;
-                                    dst->dist = dist;
-                                    *(uint64_t*)((Struct_14085fa50_dst_2*)dst)->unk1C = 0x3F800000ULL;
-                                }
-                                p = (Struct_14085fa50_p*)((Struct_14085fa50_p_2*)p)->nextReservation;
-                            } while ((char*)p - 4 != end);
+                        Struct_14085fa50_arr_2* arr = (Struct_14085fa50_arr_2*)query->results;  // src: GUESS (medium)
+                        unsigned idx;  // src: GUESS (medium)
+                        {
+                            AllocFunctor fn(((char*)arr));  // src: GUESS (low) scoped allocator functor for the reserve call
+                            idx = BSTArrayBase_AddUninitialized(&((Struct_14085fa50_arr_3*)arr)->count, (IAllocatorFunctor*)&fn, arr->capacity, 0x24);
                         }
+                        Struct_14085fa50_dst* dst = (Struct_14085fa50_dst*)&((Struct_14085fa50_arr_el*)(*(char**)arr))[idx];  // src: GUESS (medium)
+                        dst->positionX = x;
+                        dst->positionY = y;
+                        dst->positionZ = z;
+                        *(uint64_t*)((Struct_14085fa50_dst_2*)dst)->unk0C = 0;
+                        dst->unk14 = 0;
+                        dst->dist = dist;
+                        *(uint64_t*)((Struct_14085fa50_dst_2*)dst)->unk1C = 0x3F800000ULL;
                     }
-                    break;
-                }
-                entry = entry->next;
-            } while ((char*)entry != sentinel);
+                    p = (Struct_14085fa50_p*)((Struct_14085fa50_p_2*)p)->nextReservation;
+                } while ((char*)p - 4 != end);
+            }
         }
     }
 }

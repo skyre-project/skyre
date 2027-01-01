@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 #include "skd_ints.h"
+#include "types/_nested.h"
 
 struct QueuedReference;  // classhdr: method type
 struct TESObjectREFR;  // classhdr: method type
@@ -41,29 +42,11 @@ struct ModelLoader {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
     unsigned char queuedReferences[0x8];     // 08  // src: FO4_PDB (confidence: high) ModelLoader::QueuedReferences (RemoveReferenceFromMap removes the handle from this hash map under the same lock)
-    unsigned char queuedReferencesTable[0x4];  // 10  // src: GUESS (confidence: medium) (start of the hash table of queued references)
-    uint32_t queuedReferencesSize;           // 14  // src: FO4_PDB (confidence: medium) ModelLoader::QueuedReferences.uiSize (size minus free count of the reference map in DisplayDebugLoadingText)
-    int32_t unk18;                           // 18
-    uint32_t unk1C;                          // 1C
-    void* unk20;                              // 20  src: SHAPE (as its methods read it)
-    unsigned char _pad_28[0x8];
-    void* queuedReferencesEntries;           // 30  // src: GUESS (confidence: medium) (entry storage of the queued reference table)
+    clib::BSTScatterTableBody queuedReferencesTable;// 10  src: GUESS (confidence: medium) (start of the hash table of queued references)
     unsigned char delayedQueue[0x8];         // 38  // src: FO4_PDB (confidence: high) (ModelLoader::DelayedQueue: table of references whose loading starts later)
-    uint8_t delayedQueueTable[0x4];          // 40  // src: GUESS (confidence: medium) (start of the hash table of delayed references)
-    uint32_t delayedQueueCapacity;           // 44  // src: GUESS (confidence: medium) (number of buckets walked in the delayed table)
-    uint32_t processedCount;                  // 48  src: GUESS (confidence: low) (the name its methods used for it)
-    uint32_t unk4C;                          // 4C
-    void* unk50;                              // 50  src: SHAPE (as its methods read it)
-    unsigned char _pad_58[0x8];
-    void* delayedQueueEntries;               // 60  // src: GUESS (confidence: medium) (entry storage of the delayed table)
+    clib::BSTScatterTableBody delayedQueueTable;// 40  src: GUESS (confidence: medium) (start of the hash table of delayed references)
     unsigned char unk68[0x8];                // 68
-    uint8_t unk70[0x4];                      // 70
-    uint32_t totalCount;                      // 74  src: GUESS (confidence: low) (the name its methods used for it)
-    uint32_t usedCount;                       // 78  src: GUESS (confidence: low) (the name its methods used for it)
-    uint32_t unk7C;                           // 7C  src: SHAPE (as its methods read it)
-    void* collectionSentinel;                // 80  // src: GUESS (confidence: medium) (end marker of the chains in the collection table)
-    unsigned char _pad_88[0x8];
-    void* collectionEntries;                 // 90  // src: GUESS (confidence: medium) (entry storage of the table searched by model key)
+    clib::BSTScatterTableBody collections;    // 70  src: GUESS (confidence: medium) (entry storage of the table searched by model key)
     uint32_t lockReferences;                 // 98  // src: FO4_PDB (confidence: medium) (ModelLoader::LockReferences)
     unsigned char _pad_9C[0x4];
     unsigned char unkA0[0x8];                // A0

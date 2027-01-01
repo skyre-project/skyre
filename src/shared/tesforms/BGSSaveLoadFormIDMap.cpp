@@ -4,30 +4,11 @@
 #include <windows.h>
 #include "types/FormIdNumericIndex.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiBinaryStream.h"
 struct FormIdNumericIndex;
-namespace {
-// Struct_140614ae0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BGSSaveLoadFormIDMap at the same offsets
-struct Struct_140614ae0_self {
-    unsigned char _pad_0[0xC];
-    unsigned char formIdCapacity[0x8];           // 0C  src: GUESS (medium)
-    unsigned int unk14;                 // 14
-    void* formIdSentinel;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long formIdEntries;  // 28  src: GUESS (medium)
-    unsigned char _pad_30[0xC];
-    unsigned char indexCapacity[0x8];           // 3C  src: GUESS (medium)
-    unsigned int unk44;                 // 44
-    void* indexSentinel;                        // 48  src: GUESS (medium)
-    unsigned char _pad_50[0x8];
-    unsigned long long indexEntries;           // 58  src: GUESS (medium)
-    unsigned int nextIndex;                 // 60
-    unsigned char _pad_64[0x4];
-};
-static_assert(sizeof(Struct_140614ae0_self) == 0x68, "Struct_140614ae0_self layout");
-}
 extern "C" int BGSSaveLoadFormIDMap_AddFormID(FormIdNumericIndex* self, int key);  // 140614cf0
 extern "C" char DAT_14207b65c[];
 // sub_140614b40: calls sub_140293b10 on this+0x38, then tail-calls it on this+8.
@@ -92,24 +73,11 @@ extern "C" long long sub_1406151c0(void* self, void* fn, unsigned char flag);
 struct NiBinaryStream;
 struct TESDataHandler;
 namespace {
-// Struct_140614e70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140614e70_node {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned int formID;                 // 04  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140614e70_node) == 0x10, "Struct_140614e70_node layout");
-}
-namespace {
 // Struct_140614e70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BGSSaveLoadFormIDMap at the same offsets
 struct Struct_140614e70_self {
-    unsigned char _pad_0[0x3C];
-    unsigned int capacity;  // 3C  src: GUESS (medium)
-    unsigned char _pad_40[0x8];
-    void* sentinel;  // 48  src: GUESS (medium)
-    unsigned char _pad_50[0x8];
-    unsigned long long buckets;           // 58  src: GUESS (low)
+    unsigned char _pad_0[0x30];         // 00
+    clib::BSTScatterTable map;          // 30
     int nextIndex;                          // 60
     unsigned char _pad_64[0x4];
 };
@@ -117,21 +85,20 @@ static_assert(sizeof(Struct_140614e70_self) == 0x68, "Struct_140614e70_self layo
 }
 extern "C" int SaveGameDataToFileFunction(NiBinaryStream* a, void* b, void* c);
 extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* a, void* b);
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
 extern "C" char* DAT_14219ded8;
 
 // sub_140614ae0  name: BGSSaveLoadFormIDMap::BGSSaveLoadFormIDMap  // src: LE_MAP (??0BGSSaveLoadFormIDMap@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 char* BGSSaveLoadFormIDMap::Construct_140614ae0() {
     SKD_FN(140614ae0);
-    Struct_140614ae0_self* self = (Struct_140614ae0_self*)this;
-    (*(unsigned long long*)&self->formIdCapacity) = 0;
-    self->unk14 = 0;
-    self->formIdSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
-    self->formIdEntries = 0;
-    (*(unsigned long long*)&self->indexCapacity) = 0;
-    self->unk44 = 0;
-    self->indexSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
-    self->indexEntries = 0;
+    FormIdNumericIndex* self = (FormIdNumericIndex*)this;
+    (*(unsigned long long*)&self->formIDToIndex.capacity) = 0;
+    self->formIDToIndex.good = 0;
+    self->formIDToIndex.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+    self->formIDToIndex.entries = 0;
+    (*(unsigned long long*)&self->indexToFormID.capacity) = 0;
+    self->indexToFormID.good = 0;
+    self->indexToFormID.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+    self->indexToFormID.entries = 0;
     self->nextIndex = 0;
     // Final call with key 0; its return value is ignored.
     BGSSaveLoadFormIDMap_AddFormID((FormIdNumericIndex*)self, 0);
@@ -152,9 +119,9 @@ __int64 BGSSaveLoadFormIDMap::Destruct_140614b40() {
 int BGSSaveLoadFormIDMap::Clear() {
     SKD_FN(140614b70);
     FormIdNumericIndex* self = (FormIdNumericIndex*)this;
-    Struct_140614b70_block* block = (Struct_140614b70_block*)self->formIDToIndexEntries;  // src: GUESS (medium) first pointer-array block
+    Struct_140614b70_block* block = (Struct_140614b70_block*)self->formIDToIndex.entries;  // src: GUESS (medium) first pointer-array block
     if (block) {
-        int count = self->formIDToIndexCapacity;  // src: GUESS (medium) element count of the block
+        int count = self->formIDToIndex.capacity;  // src: GUESS (medium) element count of the block
         if (count) {
             do {
                 --count;
@@ -165,16 +132,16 @@ int BGSSaveLoadFormIDMap::Clear() {
                 }
                 ++block;
             } while (count);
-            block = (Struct_140614b70_block*)self->formIDToIndexEntries;
+            block = (Struct_140614b70_block*)self->formIDToIndex.entries;
         }
         MemoryManager::Instance().Deallocate(block, 0);
-        self->formIDToIndexEntries = 0;
+        self->formIDToIndex.entries = 0;
     }
-    *(unsigned long long*)&self->formIDToIndexCapacity = 0;
-    self->unk14 = 0;
-    block = (Struct_140614b70_block*)self->indexToFormIDEntries;
+    *(unsigned long long*)&self->formIDToIndex.capacity = 0;
+    self->formIDToIndex.good = 0;
+    block = (Struct_140614b70_block*)self->indexToFormID.entries;
     if (block) {
-        int count = self->indexToFormIDCapacity;  // src: GUESS (medium) element count of the second block
+        int count = self->indexToFormID.capacity;  // src: GUESS (medium) element count of the second block
         if (count) {
             do {
                 --count;
@@ -185,13 +152,13 @@ int BGSSaveLoadFormIDMap::Clear() {
                 }
                 ++block;
             } while (count);
-            block = (Struct_140614b70_block*)self->indexToFormIDEntries;
+            block = (Struct_140614b70_block*)self->indexToFormID.entries;
         }
         MemoryManager::Instance().Deallocate(block, 0);
-        self->indexToFormIDEntries = 0;
+        self->indexToFormID.entries = 0;
     }
-    *(unsigned long long*)&self->indexToFormIDCapacity = 0;
-    self->unk44 = 0;
+    *(unsigned long long*)&self->indexToFormID.capacity = 0;
+    self->indexToFormID.good = 0;
     self->nextIndex = 0;
     return BGSSaveLoadFormIDMap_AddFormID(self, 0);
 }
@@ -207,37 +174,23 @@ long long BGSSaveLoadFormIDMap::ClearMaps(unsigned char flag /* src: GUESS (medi
 
 // sub_140614e70  name: BGSSaveLoadFormIDMap::Save  // src: FO4_PDB (?Save@BGSSaveLoadFormIDMap@@QEAAXPEAVBGSSaveLoadFile@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.7, 3.3 above the next one)
 // sub_140614e70: emit (count-1) then per-index resolved values via sub_140614140; hash-bucket lookup fallback
-long long BGSSaveLoadFormIDMap::Save(NiBinaryStream* out /* src: GUESS (low) */) {
+void BGSSaveLoadFormIDMap::Save(NiBinaryStream* out /* src: GUESS (low) */) {
     SKD_FN(140614e70);
     Struct_140614e70_self* self /* src: GUESS (medium) */ = (Struct_140614e70_self*)this;
     int lastIndex = self->nextIndex - 1;  // src: GUESS (medium) emitted first as count-1
     SaveGameDataToFileFunction(out, &lastIndex, (void*)4);
     unsigned index = 1;  // src: GUESS (high) loop counter from 1
     unsigned value;  // src: GUESS (medium) resolved value for index
-    unsigned hash;  // src: GUESS (medium) hash of index used for bucket
     unsigned emitted;  // src: GUESS (medium) value written to out
     for (; index < (unsigned int)self->nextIndex; ++index) {
         if (TESDataHandler_IsFormIDCreated((TESDataHandler*)g_pTESDataHandler, (char*)(unsigned long long)index)) {
             value = index;
         } else {
-            BSCRC32_CRC_4Bytes(&hash, index);
-            unsigned long long buckets = self->buckets;  // src: GUESS (medium) bucket array base
-            Struct_140614e70_node* node;  // src: GUESS (medium) current entry in bucket chain
-            if (buckets && (node = (Struct_140614e70_node*)(buckets + 0x10 * (hash & (unsigned)(self->capacity - 1))),
-                            *(unsigned long long*)&node->next)) {
-                while (node->key != index) {
-                    node = (Struct_140614e70_node*)node->next;
-                    if ((char*)node == (char*)self->sentinel)
-                        goto LABEL_8;
-                }
-                value = node->formID;
-            } else {
-            LABEL_8:
+            if (!hash_map::TableOf<uint32_t, uint32_t>(self->map).Find(index, value)) {
                 value = 0;  // not found in table
             }
         }
         emitted = value;
         SaveGameDataToFileFunction(out, &emitted, (void*)4);
     }
-    return 0;
 }

@@ -61,6 +61,7 @@
 #include "types/Struct_14027eb80.h"
 #include "types/TESBoundObject.h"
 #include "types/Struct_1403c97f0.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/TESActorBaseData.h"
@@ -76,13 +77,6 @@ struct Struct_TESNPC_headRelatedData {
 };
 }
 
-namespace {
-// Struct_1403c3ec0_g_TESNPC_UpdateNeck_pEntry_2_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1403c3ec0_g_TESNPC_UpdateNeck_pEntry_2_el {
-    unsigned char headEntry[0x10];          // 00  src: GUESS (low)
-    long long next;                    // 10  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1403c66f0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -471,16 +465,6 @@ extern "C" bool BucketTable_InsertOrAssign(char* self, u64* key, char** valueRef
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140ee0930
 extern "C" void Character_SetFaceGenData(Actor* self, void* form, void* ext);  // 14073a160
 extern "C" unsigned DAT_14209c964;
-extern "C" char* PTR_DAT_14209c970;
-namespace {
-// Struct_1403c3ec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403c3ec0_node {
-    long long npc;                    // 00  src: GUESS (medium)
-    long long ref;                    // 08  src: GUESS (low)
-    Struct_1403c3ec0_node* next;       // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c3ec0_node) == 0x18, "Struct_1403c3ec0_node layout");
-}
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool ExtraDataList_IsWorn(char* self, char a, char b);  // 140164630
@@ -1581,26 +1565,16 @@ void TESNPC::sub_1403c3ec0(void** refOut /* src: GUESS (medium) */) {
         // last reference dropped: call the object's virtual release (slot 1)
         if (_InterlockedExchangeAdd(&((NiRefObject*)prevRef)->_refCount, -1) == 1) ((NiRefObject*)prevRef)->DeleteThis();
     }
-    unsigned hash;  // src: GUESS (medium) hash of key
-    BSCRC32_CRC_8Bytes(&hash, (long long)this);
-    if (g_TESNPC_UpdateNeck_pEntry_2 != nullptr) {
-        unsigned long long bucketIdx = (g_TESNPC_UpdateNeck_int - 1u) & hash;  // src: GUESS (medium) bucket index
-        Struct_1403c3ec0_node* node = (Struct_1403c3ec0_node*)&((Struct_1403c3ec0_g_TESNPC_UpdateNeck_pEntry_2_el*)g_TESNPC_UpdateNeck_pEntry_2)[bucketIdx];  // src: GUESS (medium) chain entry
-        if (((Struct_1403c3ec0_g_TESNPC_UpdateNeck_pEntry_2_el*)g_TESNPC_UpdateNeck_pEntry_2)[bucketIdx].next != 0) {
-            // walk the chain until the entry with matching key; bail at chain sentinel
-            while (node->npc != (long long)this) {
-                node = node->next;
-                if ((char*)node == PTR_DAT_14209c970) return;
-            }
-            long long* curRef = (long long*)(*refOut);  // src: GUESS (medium) current output ref
-            long long* newRef = (long long*)node->ref;  // src: GUESS (medium) ref found in the entry
-            if (curRef != newRef) {
-                // take a reference on the new value before dropping the old one
-                if (newRef) _InterlockedIncrement((volatile long*)(newRef + 1));
-                *refOut = newRef;
-                if (curRef) {
-                    if (_InterlockedExchangeAdd(&((NiRefObject*)curRef)->_refCount, -1) == 1) ((NiRefObject*)curRef)->DeleteThis();
-                }
+    long long value;
+    if (hash_map::TableOf<uint64_t, long long>(*(const clib::BSTScatterTableBody*)&g_TESNPC_data).Find((long long)this, value)) {
+        long long* curRef = (long long*)(*refOut);  // src: GUESS (medium) current output ref
+        long long* newRef = (long long*)value;  // src: GUESS (medium) ref found in the entry
+        if (curRef != newRef) {
+            // take a reference on the new value before dropping the old one
+            if (newRef) _InterlockedIncrement((volatile long*)(newRef + 1));
+            *refOut = newRef;
+            if (curRef) {
+                if (_InterlockedExchangeAdd(&((NiRefObject*)curRef)->_refCount, -1) == 1) ((NiRefObject*)curRef)->DeleteThis();
             }
         }
     }

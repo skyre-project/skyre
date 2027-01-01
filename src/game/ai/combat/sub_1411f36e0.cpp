@@ -9,6 +9,7 @@
 #include "types/Struct_140ec3aa0.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "hash_map.h"
 
 namespace {
 // Struct_EntryRef_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -31,17 +32,7 @@ static_assert(sizeof(Struct_1411f36e0_found) == 0x2C, "Struct_1411f36e0_found la
 // Opaque_1411f36e0_table: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411f36e0_table;
 
-namespace {
-// Struct_1411f36e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411f36e0_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long taskData;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f36e0_node) == 0x18, "Struct_1411f36e0_node layout");
-}
 
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" unsigned int PathingTaskData_GetRayCastPathToNavmesh(PathingTaskData* obj, void* a3, void* srcRec, void* a5, unsigned char flag);  // 1411f4e90: rdx/r8 forwarded 64-bit (retail mov rdx,r13 / mov r8,r12)
@@ -64,7 +55,7 @@ struct LockGuard {
 };
 }
 
-extern "C" unsigned int sub_1411f36e0(BSPathManager* ownerHandle /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */, long long rayOrigin /* src: GUESS (low) */, BSPathingLocation* rayDirection /* src: GUESS (low) */, Struct_1411f6c20* rayResult /* src: GUESS (low) */, char rayFlag /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: rayDirection -> BSPathingLocation)
+extern "C" unsigned int sub_1411f36e0(BSPathManager* ownerHandle /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */, long long rayOrigin /* src: GUESS (low) */, BSPathingLocation* rayDirection /* src: GUESS (low) */, Struct_1411f6c20* rayResult /* src: GUESS (low) */, char rayFlag /* src: GUESS (low) */) throw(...) {  // src: GUESS (confidence: low) (read off the code: rayDirection -> BSPathingLocation)
     AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium) scopes the TLS alloc tag for this call
     Struct_140ec3aa0* self = (Struct_140ec3aa0*)ownerHandle->impl;
     PathingTaskData* entry = 0;  // src: GUESS (medium) hash-table entry object, refcounted
@@ -73,25 +64,14 @@ extern "C" unsigned int sub_1411f36e0(BSPathManager* ownerHandle /* src: GUESS (
     ref.p = 0;
     LockGuard lock((unsigned*)&self->requestMapLock[0]);  // src: GUESS (medium) read/write lock guard over the table
     unsigned long long key = *keyPtr;  // src: GUESS (medium) lookup key
-    unsigned keyHash;  // src: GUESS (medium) hash of key
-    BSCRC32_CRC_8Bytes(&keyHash, key);
-    Opaque_1411f36e0_table* table = (Opaque_1411f36e0_table*)self->requestMapEntries;  // src: GUESS (medium) bucket array, 24-byte nodes
-    if (table) {
-        unsigned long long bucket = keyHash & (unsigned)(self->requestMapCapacity - 1);  // src: GUESS (medium) bucket index, power-of-two mask
-        Struct_1411f36e0_node* node = &((Struct_1411f36e0_node*)table)[bucket];  // src: GUESS (medium) current chain node
-        for (bool atEnd = node->next == 0; !atEnd; atEnd = ((unsigned long long*)node == (unsigned long long*)self->requestMapSentinel)) {  // src: GUESS (medium) end-of-chain flag
-            if (node->key == key) {
-                Struct_1411f36e0_found* found = (Struct_1411f36e0_found*)node->taskData;  // src: GUESS (medium) entry object for matching key
-                if (found) {
-                    entry = (PathingTaskData*)found;
-                    _InterlockedIncrement((volatile long*)&found->refCount);  // take a reference, released by ref
-                    ref.p = (char*)found;
-                }
-                result = PathingTaskData_GetRayCastPathToNavmesh(entry, (void*)rayOrigin, rayDirection, rayResult, rayFlag);
-                break;
-            }
-            node = (Struct_1411f36e0_node*)node->next;
+    Struct_1411f36e0_found* found;  // src: GUESS (medium) entry object for matching key
+    if (hash_map::TableOf<uint64_t, Struct_1411f36e0_found*>(self->requestMap).Find(key, found)) {
+        if (found) {
+            entry = (PathingTaskData*)found;
+            _InterlockedIncrement((volatile long*)&found->refCount);  // take a reference, released by ref
+            ref.p = (char*)found;
         }
+        result = PathingTaskData_GetRayCastPathToNavmesh(entry, (void*)rayOrigin, rayDirection, rayResult, rayFlag);
     }
     return result;
 }

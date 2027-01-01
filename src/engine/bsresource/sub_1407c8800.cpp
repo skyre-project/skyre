@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
@@ -37,14 +38,6 @@ struct Struct_1407c8800_self {
 static_assert(sizeof(Struct_1407c8800_self) == 0x50, "Struct_1407c8800_self layout");
 }
 
-namespace {
-// Struct_1407c8800_DAT_143252070_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407c8800_DAT_143252070_el {
-    unsigned char head[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char _pad_8[0x10];
-};
-static_assert(sizeof(Struct_1407c8800_DAT_143252070_el) == 0x18, "Struct_1407c8800_DAT_143252070_el layout");
-}
 
 // Opaque_1407c8800_resultRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407c8800_resultRef;
@@ -60,7 +53,6 @@ static_assert(sizeof(Struct_1407c8800_tlsBlock) == 0x2A10, "Struct_1407c8800_tls
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTHashMap_Clear_On_9fdb0(void);  // 14179fdb0
 extern "C" bool BSTHashMap_Find_c83c0(void* self, void* key, void* out);  // 1407c83c0
 extern "C" void BSTScatterTable_InsertOrAssign_c7cb0(char* self, unsigned long long* key, __int64* out, void* r9);  // 1407c7cb0
@@ -68,11 +60,6 @@ extern "C" void BSTScatterTable_InsertOrAssign_c7cb0(char* self, unsigned long l
 extern "C" unsigned DAT_14369a278;
 
 namespace {
-struct Node {
-    unsigned long long key;
-    void* val;
-    Node* next;
-};
 
 struct LockGuard {
     void* p;
@@ -108,23 +95,7 @@ extern "C" __int64 sub_1407c8800(Struct_1407c8800_self* self /* src: GUESS (medi
             __int64 found = 0;  // src: GUESS (medium) cache hit object
             ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread slot table
             Struct_1407c8800_tlsBlock* tlsBlock = (Struct_1407c8800_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) this thread's cache state
-            creator_managers::CachedEntries* cachedEntries = creator_managers::CachedEntries::GetSingleton();
-            unsigned hash;  // src: GUESS (medium) hash of key
-            BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key->data);
-            if (((void*)cachedEntries->creators.entries)) {
-                unsigned idx = hash & (cachedEntries->creators.capacity - 1);  // src: GUESS (medium) bucket index
-                Node* node = (Node*)((Struct_1407c8800_DAT_143252070_el*)((void*)cachedEntries->creators.entries))[(size_t)idx].head;  // src: GUESS (medium) current chain node
-                if (node->next) {
-                    while (node->key != (unsigned long long)key->data) {
-                        node = node->next;
-                        if ((void*)node == ((void*)cachedEntries->creators.sentinel)) goto LABEL_10;
-                    }
-                    AutoRegisterCreator* val = (AutoRegisterCreator*)node->val;  // src: GUESS (medium) refcounted entry [retyped val -> AutoRegisterCreator: GUESS (confidence: medium), read off the code]
-                    if (val)
-                        found = ((__int64 (*)(void*, void*))(*(AutoRegisterCreator_vtbl**)val)->Create)(val, ((void*)cachedEntries->creators.sentinel));
-                }
-            }
-        LABEL_10:
+            found = (__int64)creator_managers::Make<creator_managers::CachedEntries, char>(*(const hash_map::StringKey*)&key->data);
             __int64 oldVal = *out;  // src: GUESS (medium) previously held result
             if (found != oldVal) {
                 if (found)

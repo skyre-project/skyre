@@ -79,12 +79,12 @@ extern "C" bool sub_1409b4dd0(Struct_1409b4dd0* self /* src: GUESS (medium) */, 
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
     // bucket array at +0xD0; bucket count (power of two) at +0xB4; list tail sentinel at +0xC0
-    __int64 bucketTable = self->entries;  // src: GUESS (medium)
+    __int64 bucketTable = (__int64)self->map.entries;  // src: GUESS (medium)
     bool found;  // src: GUESS (medium)
     char** nameA;  // src: GUESS (medium)
     if (bucketTable) {
-        Struct_1409b4dd0_slot* slot = &((Struct_1409b4dd0_slot*)bucketTable)[(hash & (self->tableCapacity - 1))];  // src: GUESS (medium)
-        for (bool done = (slot->next == 0); !done; done = ((__int64)slot == self->chainEnd)) {
+        Struct_1409b4dd0_slot* slot = &((Struct_1409b4dd0_slot*)bucketTable)[(hash & (self->map.capacity - 1))];  // src: GUESS (medium)
+        for (bool done = (slot->next == 0); !done; done = ((void*)slot == self->map.sentinel)) {
             if (slot->key == key) {
                 volatile long* candidate = (volatile long*)slot->entry;  // src: GUESS (medium)
                 if (candidate) {

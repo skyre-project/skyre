@@ -15,6 +15,7 @@
 #include <stdint.h>
 #include "types/hkpWorld.h"
 #include "types/hkReferencedObject.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -202,7 +203,6 @@ long long bhkBinaryAction::CopyMembers(bhkSerializable* ctx /* src: GUESS (low) 
     clib::BSTScatterTable* map = (clib::BSTScatterTable*)map__p;
     SKD_FN(1410edb40);
     unsigned hashA;  // src: GUESS (low) out-param of the vtable call
-    unsigned hashB;  // src: GUESS (low) hash of headKey
     // Entry comes from the vtable getter; its head/tail links are read, then cleared.
     Struct_1410edb40_entry* entry = (Struct_1410edb40_entry*)this->CreateCinfo((bool*)&hashA);  // src: GUESS (medium) entry returned by Unk_2F
     Struct_1410edb40_headLink* headLink = (Struct_1410edb40_headLink*)entry->headLink;  // src: GUESS (medium) link stored at +0x8
@@ -219,21 +219,10 @@ long long bhkBinaryAction::CopyMembers(bhkSerializable* ctx /* src: GUESS (low) 
         tailKey = 0;
     entry->headLink = 0;
     entry->tailLink = 0;
-    BSCRC32_CRC_8Bytes(&hashB, headKey);
-    // Look up headKey in the map's hash buckets; on a hit, relink entry+0x8 to the found node's target.
-    unsigned long long buckets = (unsigned long long)map->entries;  // src: GUESS (medium) hash bucket array
-    if (buckets) {
-        Struct_1410edb40_node* node = (Struct_1410edb40_node*)(buckets + 0x18ULL * (hashB & (unsigned)(map->capacity - 1)));  // src: GUESS (medium) bucket node
-        if (node->next) {
-            while (node->key != headKey) {
-                node = (Struct_1410edb40_node*)node->next;
-                if ((char*)node == (char*)map->sentinel)
-                    goto LABEL_13;
-            }
-            entry->headLink = node->clone->unk10;
-        }
+    Struct_1410edb40_node_unk08* found;
+    if (hash_map::TableOf<uint64_t, Struct_1410edb40_node_unk08*>(*map).Find(headKey, found)) {
+        entry->headLink = found->unk10;
     }
-LABEL_13:
     // Same lookup for tailKey; on a miss, ask the key object (vfunc +0xB8) for its target.
     if (tailKey) {
         BSCRC32_CRC_8Bytes(&hashA, tailKey);

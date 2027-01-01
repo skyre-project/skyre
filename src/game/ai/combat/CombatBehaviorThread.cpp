@@ -24,6 +24,8 @@
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
 #include <windows.h>
 #include "combat_behavior_trees.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "placeholder_slots.h"
 
@@ -641,24 +643,9 @@ struct Struct_1408d3030_behaviorState {
 static_assert(sizeof(Struct_1408d3030_behaviorState) == 0x78, "Struct_1408d3030_behaviorState layout");
 }
 namespace {
-// Struct_1408d3030_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408d3030_entry {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int storageOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3030_entry) == 0x18, "Struct_1408d3030_entry layout");
-}
-namespace {
 // Struct_1408d3030_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d3030_table {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;                        // 28  src: GUESS (low)
+    clib::BSTScatterTable map;          // 00
     void* storage;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3030_table) == 0x38, "Struct_1408d3030_table layout");
@@ -912,13 +899,13 @@ void CombatBehaviorThread::ValidateCombatTarget() {
     BSCRC32_CRC_8Bytes(&hash1, (unsigned long long)g_CombatBlackboardKey_AITimer);
 
     float* timerVal1;  // src: GUESS (low)
-    ScatterEntry* entries1 = (ScatterEntry*)tbl1->entries;
+    ScatterEntry* entries1 = (ScatterEntry*)tbl1->map.entries;
     if (entries1) {
-        ScatterEntry* e = &entries1[hash1 & (tbl1->tableCapacity - 1)];
+        ScatterEntry* e = &entries1[hash1 & (tbl1->map.capacity - 1)];
         if (e->next) {
             while (e->key != g_CombatBlackboardKey_AITimer) {
                 e = e->next;
-                if (e == tbl1->chainEnd) {
+                if (e == tbl1->map.sentinel) {
                     goto not_found_1;
                 }
             }
@@ -943,13 +930,13 @@ found_1:
     BSCRC32_CRC_8Bytes(&hash2, (unsigned long long)g_CombatBlackboardKey_AITimeStamp);
 
     float* timerVal2;  // src: GUESS (low)
-    ScatterEntry* entries2 = (ScatterEntry*)tbl2->entries;
+    ScatterEntry* entries2 = (ScatterEntry*)tbl2->map.entries;
     if (entries2) {
-        ScatterEntry* e = &entries2[hash2 & (tbl2->tableCapacity - 1)];
+        ScatterEntry* e = &entries2[hash2 & (tbl2->map.capacity - 1)];
         if (e->next) {
             while (e->key != g_CombatBlackboardKey_AITimeStamp) {
                 e = e->next;
-                if (e == tbl2->chainEnd) {
+                if (e == tbl2->map.sentinel) {
                     goto not_found_2;
                 }
             }
@@ -1271,21 +1258,12 @@ __int64 CombatBehaviorThread::CheckStateTimeout() {
     Struct_1408d3030_threadCtx* threadCtx = (Struct_1408d3030_threadCtx*)tlsSlots[tlsIndex];  // src: GUESS (medium) per-thread context
     Struct_1408d3030_behaviorState* behaviorState = (Struct_1408d3030_behaviorState*)((Struct_1408d3030_unk158*)threadCtx->combatThread->unk158)->combatController;  // src: GUESS (low) state chain
     Struct_1408d3030_table* table = behaviorState->table;  // src: GUESS (low) per-key float table
-    unsigned hashKey;  // src: GUESS (medium) key hash output
     unsigned defaultValue = 0;  // src: GUESS (medium) fallback float bits
-    BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)g_CombatBlackboardKey_AITimeStamp_3);  // CRC32Calculator::SizeOf64: hash the key
-    char* buckets = (char*)table->buckets;  // src: GUESS (low) bucket array
-    Struct_1408d3030_entry* entry;  // src: GUESS (medium) current bucket node
     float* valuePtr;  // src: GUESS (medium) pointer to stored float
-    if (buckets && (entry = (Struct_1408d3030_entry*)(buckets + 0x18ull * (hashKey & (unsigned long long)(table->mapCapacity - 1))), *(char**)&entry->next)) {
-        while (entry->key != g_CombatBlackboardKey_AITimeStamp_3) {
-            entry = (Struct_1408d3030_entry*)entry->next;
-            if (entry == table->sentinel)
-                goto L5;
-        }
-        valuePtr = (float*)((char*)table->storage + entry->storageOffset);
+    uint32_t value;
+    if (hash_map::TableOf<uint64_t, uint32_t>(table->map).Find((unsigned long long)g_CombatBlackboardKey_AITimeStamp_3, value)) {
+        valuePtr = (float*)((char*)table->storage + value);
     } else {
-    L5:
         // Key not found: fall back to the default float value
         valuePtr = (float*)&defaultValue;
         *(float*)&defaultValue = kFloat_NegMax;

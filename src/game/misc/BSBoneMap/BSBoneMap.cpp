@@ -11,6 +11,7 @@
 #include "types/NiObjectNET.h"
 #include "types/BSFadeNode.h"
 #include "types/NiNode.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -38,7 +39,6 @@ struct BSStringPool__Entry;
 struct NiCloningProcess;
 extern "C" void NiExtraData_CopyMembers(NiExtraData* self, NiExtraData* dst, NiCloningProcess* ctx);  // 140ef9840
 extern "C" NiExtraData* NiExtraData_ctor_f9aa0(char* self, void* name) throw(...);  // 140ef9aa0
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 namespace {
 struct Entry {
     unsigned long long key;
@@ -183,24 +183,11 @@ bool BSBoneMap::IsEqual(BSBoneMap* other /* src: GUESS (high) */) {
     }
     while (it != end && go == 1) {
         u64 value = it->value;  // src: GUESS (medium) entry value
-        unsigned hash;  // src: GUESS (medium) hash of the key
-        BSCRC32_CRC_8Bytes(&hash, it->key);
         match = false;
-        Entry* oe = (Entry*)other->boneNames.entries;  // src: GUESS (medium) other map's bucket array
-        if (oe) {
-            Entry* e = oe + ((unsigned long long)(other->boneNames.capacity - 1) & (unsigned long long)hash);  // src: GUESS (medium) probe position
-            if (e->next) {
-                for (;;) {
-                    if (e->key == it->key) {
-                        if (e->value == value)
-                            match = true;
-                        break;
-                    }
-                    e = e->next;
-                    if (e == (Entry*)other->boneNames.sentinel)
-                        break;
-                }
-            }
+        unsigned long long found;
+        if (hash_map::TableOf<uint64_t, uint64_t>(other->boneNames).Find(it->key, found)) {
+            if (found == value)
+                match = true;
         }
         go = match;
         do

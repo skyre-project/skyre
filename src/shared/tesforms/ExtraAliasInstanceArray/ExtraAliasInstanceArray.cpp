@@ -22,8 +22,11 @@
 #include "types/TESQuest.h"
 #include <string.h>
 #include <stdint.h>
+#include "hash_map.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+extern "C" clib::BSTScatterTableBody g_BGSRefAlias_Load_data_5;  // the whole hash map
 
 namespace {
 // Struct_140187920_it: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -759,8 +762,6 @@ bool ExtraAliasInstanceArray::HasKeyWord(BGSKeyword* context /* src: GUESS (low)
     char* key;  // src: GUESS (medium)
     Struct_140188680_bucket* bucket;  // src: GUESS (medium)
     BGSKeywordForm* predicate;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    unsigned long long bucketIdx;  // src: GUESS (medium)
     if (count) {
         cursor = (char**)this->aliases.data;
         end = cursor + count;
@@ -768,17 +769,10 @@ bool ExtraAliasInstanceArray::HasKeyWord(BGSKeyword* context /* src: GUESS (low)
             if (*cursor) {
                 key = ((Struct_140188680_cursor*)(*cursor))->alias;
                 if (key) {
-                    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-                    if (!g_BGSRefAlias_ptr_4) goto L9;
-                    // bucket table of 0x18-byte entries; chains end at the DAT_14209a480 sentinel
-                    bucketIdx = (unsigned long long)(g_BGSRefAlias_int_5 - 1) & hash;
-                    bucket = &((Struct_140188680_bucket*)g_BGSRefAlias_ptr_4)[bucketIdx];
-                    if (!bucket->next) goto L9;
-                    while ((char*)bucket->alias != key) {
-                        bucket = (Struct_140188680_bucket*)bucket->next;
-                        if ((char*)bucket == (char*)g_BGSRefAlias_pScatterEntry_6) goto L9;
-                    }
-                    predicate = (BGSKeywordForm*)bucket->predicate;
+                    void* value;
+                    if (!hash_map::TableOf<uint64_t, void*>(g_BGSRefAlias_Load_data_5).Find((unsigned long long)key, value))
+                        goto L9;
+                    predicate = (BGSKeywordForm*)value;
                     if (predicate) {
                         found = predicate->HasKeyword(context);
                         if (found) break;

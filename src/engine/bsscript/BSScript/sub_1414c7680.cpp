@@ -2,6 +2,8 @@
 // Empties the map and frees its array.
 #include "hash_map.h"
 
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+
 extern "C" void EmptyFunction_ca930(void* key, void* value) throw(...);  // 1414ca930
 extern "C" void BSTArray_dtor_c6d50(void* part);  // 1414c6d50
 

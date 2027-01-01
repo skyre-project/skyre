@@ -1,5 +1,6 @@
 // BGSConstructFormsInAllFilesMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSConstructFormsInAllFilesMap.h
+#include "scatter_body.h"
 #include "types/BGSConstructFormsInAllFilesMap.h"
 #include "types/TESNPC.h"
 #include <windows.h>
@@ -312,10 +313,10 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
             TESFile* entryKey = (TESFile*)entry;  // src: GUESS (medium)
             unsigned long long hashValue = 0;  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&hashValue, (unsigned long long)entry);  // derive hash from the lookup result
-            long long* buckets = (long long*)((Struct_1401fb790*)this)->fileTableEntries;  // src: GUESS (medium)
+            long long* buckets = (long long*)((Struct_1401fb790*)this)->fileTable.entries;  // src: GUESS (medium)
             bool found = false;  // src: GUESS (high)
             if (buckets != 0) {
-                unsigned long long bucketIndex = (((Struct_1401fb790*)this)->fileTableCapacity - 1u) & (unsigned int)hashValue;  // src: GUESS (medium)
+                unsigned long long bucketIndex = (((Struct_1401fb790*)this)->fileTable.capacity - 1u) & (unsigned int)hashValue;  // src: GUESS (medium)
                 Struct_1401fb910_node* node = &((Struct_1401fb910_node*)buckets)[bucketIndex];  // src: GUESS (medium)
                 if (node->next != 0) {
                     do {
@@ -325,7 +326,7 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
                             break;
                         }
                         node = (Struct_1401fb910_node*)node->next;
-                    } while ((long long*)node != (long long*)((Struct_1401fb790*)this)->fileTableChainEnd);
+                    } while ((long long*)node != (long long*)((Struct_1401fb790*)this)->fileTable.sentinel);
                 }
             }
             if (!found) {
@@ -346,7 +347,7 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
                 (void)newNode;
                 (void)newNodeCopy;
                 hashValue = (unsigned long long)newNodeAlias;
-                BSScatterTable_InsertOrAssign(&((Struct_1401fb790*)this)->fileTable[0], &entryKey, &newNodeCopy, &hashValue);  // insert into the bucket table
+                BSScatterTable_InsertOrAssign(SCATTER_BODY(&((Struct_1401fb790*)this)->fileTable), &entryKey, &newNodeCopy, &hashValue);  // insert into the bucket table
             }
             BGSConstructFormsInFileMap_AddCellForm(entry, form, 0, key, addFlags);  // populate the node with the form
             ((Struct_1401fb790*)this)->addedFormCount = ((Struct_1401fb790*)this)->addedFormCount + 1;  // src: GUESS (medium)
@@ -365,11 +366,11 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
             unsigned long long hash = 0;  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&hash, (unsigned long long)entry);
             // bucket table pointer at +0x28, bucket count at +0xc
-            long long* bucketTable = (long long*)((Struct_1401fb790*)this)->fileTableEntries;  // src: GUESS (medium)
+            long long* bucketTable = (long long*)((Struct_1401fb790*)this)->fileTable.entries;  // src: GUESS (medium)
             Struct_1401fa3f0* result = 0;  // src: GUESS (medium)
             bool found = false;  // src: GUESS (medium)
             if (bucketTable != 0) {
-                unsigned long long bucketIndex = (((Struct_1401fb790*)this)->fileTableCapacity - 1u) & (unsigned int)hash;  // src: GUESS (medium)
+                unsigned long long bucketIndex = (((Struct_1401fb790*)this)->fileTable.capacity - 1u) & (unsigned int)hash;  // src: GUESS (medium)
                 Struct_1401fba60_cursor* cursor = &((Struct_1401fba60_cursor*)bucketTable)[bucketIndex];  // src: GUESS (medium)
                 if (cursor->next != 0) {
                     do {
@@ -379,7 +380,7 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
                             break;
                         }
                         cursor = (Struct_1401fba60_cursor*)cursor->next;
-                    } while ((long long*)cursor != (long long*)((Struct_1401fb790*)this)->fileTableChainEnd);
+                    } while ((long long*)cursor != (long long*)((Struct_1401fb790*)this)->fileTable.sentinel);
                 }
             }
             if (!found) {
@@ -397,7 +398,7 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
                     result = (Struct_1401fa3f0*)newNode;
                 }
                 void* resultOut = result;  // src: GUESS (low)
-                BSScatterTable_InsertOrAssign(&((Struct_1401fb790*)this)->fileTable[0], &keyPtr, &resultOut, &hash);
+                BSScatterTable_InsertOrAssign(SCATTER_BODY(&((Struct_1401fb790*)this)->fileTable), &keyPtr, &resultOut, &hash);
             }
             BGSConstructFormsInFileMap_AddCellForm_fa670(result, target, keyLo, keyHi, 0, formKey, arg6);
             // counter at +0x78 bumped on every successful forward

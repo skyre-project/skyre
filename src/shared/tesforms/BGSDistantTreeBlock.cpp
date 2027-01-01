@@ -26,6 +26,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/TESDataHandler.h"
 #include "types/TESBoundObject.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiSourceTexture.h"
 #include "types/NiAlphaProperty.h"
@@ -484,16 +485,6 @@ struct Struct_14050acd0_nodeVal {
 static_assert(sizeof(Struct_14050acd0_nodeVal) == 0x28, "Struct_14050acd0_nodeVal layout");
 }
 namespace {
-// Struct_14050acd0_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14050acd0_n {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* group;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14050acd0_n) == 0x18, "Struct_14050acd0_n layout");
-}
-namespace {
 // Struct_14050acd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050acd0_node {
     unsigned long long unk00;           // 00
@@ -510,7 +501,6 @@ struct Struct_14050acd0_node {
 static_assert(sizeof(Struct_14050acd0_node) == 0x28, "Struct_14050acd0_node layout");
 }
 struct IAllocatorFunctor_14050acd0;
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);
 extern "C" char BSScatterTable_InsertOrUpdate(char* a1, unsigned* key, void* val, void* out);
 extern "C" char BSTScatterTable_InsertOrUpdate_0ca30(char* a1, unsigned* key, void* val, void* out);
@@ -1179,22 +1169,8 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
     if (recordKey >= g_BGSDistantTreeBlock_BSTArrayBase || !NiPointer_NiTexture_BGSDistantTreeBlock_spAtlasTexture)
         return;
     AutoMemContext tag(MC_LOD_TREE);
-    unsigned h;  // src: GUESS (low)
-    BSCRC32_CRC_4Bytes(&h, recordKey);
     Struct_14050acd0_node* node = 0;  // src: GUESS (medium)
-    char* buckets = (char*)this->nextGroup.entries;  // src: GUESS (medium)
-    if (buckets) {
-        Struct_14050acd0_n* n = &((Struct_14050acd0_n*)buckets)[((unsigned long long)(this->nextGroup.capacity - 1) & h)];  // src: GUESS (medium)
-        bool end = n->next == nullptr;  // src: GUESS (medium)
-        while (!end) {
-            if (n->key == recordKey) {
-                node = (Struct_14050acd0_node*)n->group;
-                break;
-            }
-            n = (Struct_14050acd0_n*)n->next;
-            end = (char*)n == (char*)this->nextGroup.sentinel;
-        }
-    }
+    hash_map::TableOf<uint32_t, Struct_14050acd0_node*>(this->nextGroup).GetAt(recordKey, node);
     bool reuse = node && node->count != 0x4b;  // src: GUESS (medium)
     Struct_14050acd0_nodeVal* outVar;  // src: GUESS (low)
     if (!reuse) {

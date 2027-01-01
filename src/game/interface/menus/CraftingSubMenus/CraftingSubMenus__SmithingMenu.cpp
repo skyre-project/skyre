@@ -16,6 +16,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/UserEvents.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/ExtraDataList.h"
 #include "types/NiRefObject.h"
@@ -880,25 +881,11 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
 
         char* found = nullptr;
         unsigned int formId = form->formId;
-        unsigned int hash1;
-        BSCRC32_CRC_4Bytes(&hash1, formId);
-
-        ScatterNode* table = (ScatterNode*)menu->recipesByItemFormID.entries;
-        if (table) {
-            ScatterNode* node = &table[hash1 & (menu->recipesByItemFormID.capacity - 1)];
-            if (node->next != nullptr) {
-                while (true) {
-                    if (node->key == formId) {
-                        found = node->val;
-                        if (found)
-                            goto found_label;
-                        break;
-                    }
-                    node = node->next;
-                    if (node == menu->recipesByItemFormID.sentinel)
-                        break;
-                }
-            }
+        char* value;
+        if (hash_map::TableOf<uint32_t, char*>(menu->recipesByItemFormID).GetAt(formId, value)) {
+            found = value;
+            if (found)
+                goto found_label;
         }
 
         {

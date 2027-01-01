@@ -701,10 +701,10 @@ struct SearchObj {
         r8->currentAddPos = nullptr;
         r8->currentHeadPos = nullptr;
         r8->size = 0;
-        *(uint64_t*)&p->nodeMapCapacity = 0;
-        p->nodeMapGood = 0;
-        *(void**)&p->nodeMapSentinel = g_BSPathSmootherPOVSearch_ctor_data;
-        p->nodeMapEntries = 0;
+        *(uint64_t*)&p->nodeMap.capacity = 0;
+        p->nodeMap.good = 0;
+        *(void**)&p->nodeMap.sentinel = g_BSPathSmootherPOVSearch_ctor_data;
+        p->nodeMap.entries = 0;
         p->searchQueueMaxFitness = 0xBF800000u;
         memset(p->openNodeBuckets, 0, 0xA0);
         _ReadWriteBarrier();
@@ -2270,16 +2270,16 @@ int BSPathSmootherPOVSearch::GetOrCreateAStarNode(unsigned long long key /* src:
 
     keyCopy = key;
     BSCRC32_CRC_8Bytes(&keyHash, key);
-    buckets = this->nodeMapEntries;
+    buckets = (uint64_t)this->nodeMap.entries;
     if (!buckets)
         goto LABEL_5;
-    bucketIdx = keyHash & (unsigned)((int)this->nodeMapCapacity - 1);
+    bucketIdx = keyHash & (unsigned)((int)this->nodeMap.capacity - 1);
     if (((Struct_14123d240_unk10_el*)buckets)[bucketIdx].next == 0)
         goto LABEL_5;
     node = (Struct_14123d240_node*)&((Struct_14123d240_unk10_el*)buckets)[bucketIdx];
     while (node->key != key) {
         node = (Struct_14123d240_node*)node->next;
-        if ((unsigned long long*)node == (unsigned long long*)(*(void**)&this->nodeMapSentinel))
+        if ((unsigned long long*)node == (unsigned long long*)(*(void**)&this->nodeMap.sentinel))
             goto LABEL_5;
     }
     existingTask = (Struct_14123d240_existingTask*)node->existingTask;
@@ -2335,7 +2335,7 @@ LABEL_5:
     *outTask = (unsigned long long)newTask;
     newTask->key = key;
     *(float*)*outTask = time;
-    BSTScatterTable_SetAt_3d7a0((char*)this->nodeMap, &keyCopy, outTask, &keyHash);
+    BSTScatterTable_SetAt_3d7a0((char*)&this->nodeMap, &keyCopy, outTask, &keyHash);
     return 0;
 }
 

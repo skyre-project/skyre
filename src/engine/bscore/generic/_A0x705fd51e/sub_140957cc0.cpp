@@ -11,56 +11,24 @@
 #include "types/TESForm.h"
 #include <stdint.h>
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
 struct EnchantmentItem;
 struct TESForm;
 
 extern "C" EnchantmentItem* TESEnchantableForm_GetFormEnchanting(TESForm* form, void* fallback);  // 1401e1fd0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" char sub_140954ce0(void* a1, void* a2, void* a3);
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
-namespace {
-struct ScatterEntry {
-    unsigned key;
-    unsigned pad;
-    void* val;
-    ScatterEntry* next;
-};
-}
 
 extern "C" unsigned sub_140957cc0(_A0x705fd51e__StoreEnchantedItemsVisitor* self /* src: GUESS (medium) */, InventoryEntryData* formPair /* src: GUESS (medium) */) {
-    TESBoundObject* firstForm = formPair->object;  // src: GUESS (high)
-    if (TESForm_GetFormByNumericID(firstForm->formID)) {
-        clib::BSSimpleList<ExtraDataList*>* secondPtr = (clib::BSSimpleList<ExtraDataList*>*)formPair->extraLists;  // src: GUESS (medium)
-        BaseExtraList* fallback = (BaseExtraList*)(secondPtr ? secondPtr->item : nullptr);  // src: GUESS (medium)
-        TESForm* resolved = (TESForm*)TESEnchantableForm_GetFormEnchanting(formPair->object, fallback);
-        if (resolved) {
-            unsigned formId = resolved->formID;  // src: GUESS (high)
-            unsigned hash;  // src: GUESS (high)
-            BSCRC32_CRC_4Bytes(&hash, formId);
-            ScatterEntry* table = (ScatterEntry*)(self->enchantedItems.entries);  // src: GUESS (medium)
-            if (!table) {
-                goto insert;
-            }
-            {
-                unsigned mask = self->enchantedItems.capacity - 1;  // src: GUESS (medium)
-                ScatterEntry* cur = &table[hash & mask];  // src: GUESS (medium)
-                if (!cur->next) {
-                    goto insert;
-                }
-                ScatterEntry* sentinel = (ScatterEntry*)(self->enchantedItems.sentinel);  // src: GUESS (medium)
-                while (cur->key != formId) {
-                    cur = cur->next;
-                    if (cur == sentinel) {
-                        goto insert;
-                    }
-                }
-            }
-            return 1;
-        insert:
-            unsigned key = resolved->formID;  // src: GUESS (medium)
-            InventoryEntryData* val = formPair;  // src: GUESS (medium)
-            sub_140954ce0((char*)SCATTER_BODY(&self->enchantedItems), &key, &val);
+    if (TESForm_GetFormByNumericID(formPair->object->formID)) {
+        clib::BSSimpleList<ExtraDataList*>* extraLists = (clib::BSSimpleList<ExtraDataList*>*)formPair->extraLists;
+        BaseExtraList* extra = (BaseExtraList*)(extraLists ? extraLists->item : nullptr);
+        TESForm* enchanting = (TESForm*)TESEnchantableForm_GetFormEnchanting(formPair->object, extra);
+        if (enchanting && !hash_map::TableOf<uint32_t, void*>(self->enchantedItems).Contains(enchanting->formID)) {
+            unsigned key = enchanting->formID;  // src: GUESS (medium)
+            InventoryEntryData* value = formPair;
+            sub_140954ce0((char*)SCATTER_BODY(&self->enchantedItems), &key, &value);
         }
     }
     return 1;

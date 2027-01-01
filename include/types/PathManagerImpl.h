@@ -13,15 +13,15 @@ struct BSPathingLocation;
 struct PathManagerImpl {
     SKD_METHOD char BuildPath(void** taskData /* src: GUESS (low) */, void** taskArg /* src: GUESS (low) */); // sub_1411f56a0
     SKD_METHOD void Update(void* pool__p);              // sub_1411f59b0
-    SKD_METHOD unsigned GetRayCastPath(unsigned long long* keyPtr /* src: GUESS (medium) */, uint64_t startLocation /* src: GUESS (low) */, uint64_t endLocation /* src: GUESS (low) */, Struct_1411f6c20* pathNodes /* src: GUESS (low) */); // sub_1411f5e60
-    SKD_METHOD unsigned int GetRayCastPathToNavmesh(unsigned long long* keyPtr /* src: GUESS (medium) */, __int64 ctxA /* src: GUESS (low) */, BSPathingLocation* ctxB /* src: GUESS (low) */, Struct_1411f6c20* ctxC /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1411f5f80
+    __declspec(noinline) unsigned GetRayCastPath(unsigned long long* keyPtr /* src: GUESS (medium) */, uint64_t startLocation /* src: GUESS (low) */, uint64_t endLocation /* src: GUESS (low) */, Struct_1411f6c20* pathNodes /* src: GUESS (low) */); // sub_1411f5e60
+    __declspec(noinline) unsigned int GetRayCastPathToNavmesh(unsigned long long* keyPtr /* src: GUESS (medium) */, __int64 ctxA /* src: GUESS (low) */, BSPathingLocation* ctxB /* src: GUESS (low) */, Struct_1411f6c20* ctxC /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1411f5f80
     SKD_METHOD unsigned RequestPause();                 // sub_1411f60b0
     SKD_METHOD void Pause();                            // sub_1411f6150
     SKD_METHOD bool Resume();                           // sub_1411f6230
     SKD_METHOD char CancelCurrentPathsAndPause();       // sub_1411f6330
     SKD_METHOD bool ProcessTaskletMessages(const unsigned long long* keyPtr /* src: GUESS (medium) */, void* valPtr__p); // sub_1411f7210
     SKD_METHOD char ResetSubobjectSlot(void* unused__p, char useAltSlot /* src: GUESS (low) */); // sub_1411f5ce0
-    SKD_METHOD bool LookupAndMarkFlag89(unsigned long long* keyPtr /* src: GUESS (medium) */); // sub_1411f5d60
+    __declspec(noinline) bool LookupAndMarkFlag89(unsigned long long* keyPtr /* src: GUESS (medium) */); // sub_1411f5d60
     SKD_METHOD void FlushPendingEntries();              // sub_1411f6910
     SKD_METHOD int DetachFromOwner();                   // sub_1411f6550
 

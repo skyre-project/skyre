@@ -3,6 +3,7 @@
 #include <string.h>
 #include "polymorphic_object.h"
 #include <stdint.h>
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
@@ -23,7 +24,6 @@ struct Struct_140bdd020_keyStr {
 static_assert(sizeof(Struct_140bdd020_keyStr) == 0x8, "Struct_140bdd020_keyStr layout");
 }
 
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
@@ -37,11 +37,6 @@ struct FixedStr {
     }
 };
 
-struct Entry {
-    char* key;
-    void* val;
-    Entry* next;
-};
 
 struct Obj {
     void** vftable;
@@ -55,29 +50,7 @@ extern "C" void* sub_140bdd020(Struct_140bdd020_record* record /* src: GUESS (me
     Obj* factoryInst /* src: GUESS (medium) */ = nullptr;
 
     // Lazy one-time init of the factory table, guarded by a TLS-relative counter.
-    creator_managers::NonTransformControllers* nonTransformControllers = creator_managers::NonTransformControllers::GetSingleton();
-
-    unsigned int keyHash /* src: GUESS (medium) */;
-    BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)keyStr->targetKey);
-    Entry* bucketTable /* src: GUESS (medium) */ = (Entry*)((void*)nonTransformControllers->creators.entries);
-    if (bucketTable) {
-        Entry* bucket /* src: GUESS (medium) */ = &bucketTable[keyHash & (nonTransformControllers->creators.capacity - 1)];
-        if (bucket->next != nullptr) {
-            char* targetKey /* src: GUESS (medium) */ = (char*)keyStr->targetKey;
-            Entry* sentinel /* src: GUESS (medium) */ = (Entry*)((void*)nonTransformControllers->creators.sentinel);
-            while (bucket->key != targetKey) {
-                bucket = bucket->next;
-                if (bucket == sentinel)
-                    goto done_search;
-            }
-            Obj* factory /* src: GUESS (medium) */ = (Obj*)bucket->val;
-            if (factory) {
-                factoryInst = ((Obj * (*)(Obj*, void*)) factory->vftable[1])(factory, sentinel);
-            }
-        }
-    }
-
-done_search:
+    factoryInst = creator_managers::Make<creator_managers::NonTransformControllers, Obj>(*(const hash_map::StringKey*)&keyStr->targetKey);
     BSFixedString_Release(&name.data);
     // Accept the new instance if it validates against the record; otherwise release it.
     if (!factoryInst || ((bool (*)(Obj*, char*))factoryInst->vftable[1])(factoryInst, (char*)record))

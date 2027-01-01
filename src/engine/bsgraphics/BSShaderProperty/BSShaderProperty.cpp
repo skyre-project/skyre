@@ -25,6 +25,7 @@
 #include "types/NiAVObject.h"
 #include <xmmintrin.h>
 #include "types/BSShaderLightData.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiObject.h"
 #include "types/_nested.h"
@@ -161,16 +162,6 @@ struct Struct_1414e8390_map {
 static_assert(sizeof(Struct_1414e8390_map) == 0x10, "Struct_1414e8390_map layout");
 }
 namespace { struct Struct_1414e8390_entry; }
-namespace {
-// Struct_1414e8390_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414e8390_entry {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned int count;                 // 04  src: GUESS (medium)
-    Struct_1414e8390_entry* next;      // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414e8390_entry) == 0x10, "Struct_1414e8390_entry layout");
-}
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* hashOut, unsigned key);  // 140ce2570
 extern "C" bool BSTScatterTable_int_int_InsertOrAssign(void* map, unsigned* key, unsigned* value, unsigned* hash);  // 140293160
 extern "C" unsigned char DAT_1420d6ce8;
 
@@ -643,27 +634,11 @@ void BSShaderProperty::ToggleMotionBlurRecurse(NiObject* obj /* src: GUESS (high
 long long BSShaderProperty::IncrementCount(unsigned id /* src: GUESS (medium) */) {
     SKD_FN(1414e8390);
     clib::BSTScatterTable* map /* src: GUESS (medium) */ = (clib::BSTScatterTable*)this;
-    unsigned key = id;                // src: GUESS (medium)
-    unsigned hash;                    // src: GUESS (high)
-    unsigned cur = 0;                 // src: GUESS (high)
-    BSCRC32_CRC_4Bytes(&hash, id);
-    char* buckets = (char*)map->entries;
-    if (buckets) {
-        Struct_1414e8390_entry* entry = (Struct_1414e8390_entry*)(buckets + 0x10 * (unsigned long long)(hash & (map->capacity - 1)));  // src: GUESS (medium)
-        if (entry->next) {
-            for (;;) {
-                if (entry->key == id) {
-                    cur = entry->count;
-                    break;
-                }
-                entry = entry->next;
-                if ((char*)entry == (char*)map->sentinel)
-                    break;
-            }
-        }
-    }
-    unsigned newValue = cur + 1;      // src: GUESS (high)
-    return BSTScatterTable_int_int_InsertOrAssign(((Struct_1414e8390_map*)map)->counts, &key, &newValue, &hash);
+    unsigned count = 0;
+    hash_map::TableOf<uint32_t, uint32_t>(*map).GetAt(id, count);
+    ++count;
+    unsigned inserted;
+    return BSTScatterTable_int_int_InsertOrAssign(((Struct_1414e8390_map*)map)->counts, &id, &count, &inserted);
 }
 
 // sub_141519cc0  name: BSShaderProperty::BuildPackedShaderFlags  // src: GUESS (confidence: low) (packs flag bits into a word plus category byte from self->flags; sole caller is a lighting shader pr)

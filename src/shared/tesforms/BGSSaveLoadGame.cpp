@@ -37,6 +37,7 @@
 #include "types/_enums.h"
 #include "types/NiFile.h"
 #include "types/BSWin32SaveDataSystemUtility.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "new_object.h"
@@ -421,18 +422,6 @@ struct TempCollector {
         sub_140612e60((__int64)this);
     }
 };
-}
-namespace {
-struct Struct_140616910_node;
-}
-namespace {
-// Struct_140616910_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140616910_node {
-    unsigned int formID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    Struct_140616910_node* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140616910_node) == 0x10, "Struct_140616910_node layout");
 }
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, int key);  // 140ce2570
 extern "C" char DAT_141b58020[];
@@ -1330,25 +1319,8 @@ unsigned int BGSSaveLoadGame::LoadCell(TESObjectCELL* cell /* src: GUESS (medium
 // A zeroed object (no table) means "not changed".
 bool BGSSaveLoadGame::HasReferenceChangedCells(unsigned id) {
     SKD_FN(140616910);
-    unsigned hash;  // src: GUESS (medium) hash of id, used to pick a bucket
-    BSCRC32_CRC_4Bytes(&hash, id);
-    char* bucketTable = (char*)(this->references).movedReferences.entries;  // src: GUESS (high) bucket array at +0xf0
-    bool changed = false;  // src: GUESS (high) return value
-    if (bucketTable) {
-        Struct_140616910_node* node = &((Struct_140616910_node*)bucketTable)[((unsigned long long)(hash & ((this->references).movedReferences.capacity - 1)))];  // src: GUESS (medium) first node of the bucket
-        if (node->next) {
-            for (;;) {
-                if (node->formID == id) {
-                    changed = true;
-                    break;
-                }
-                node = node->next;
-                _ReadWriteBarrier();
-                if ((char*)node == (char*)(this->references).movedReferences.sentinel) break;  // end-of-chain marker
-            }
-        }
-    }
-    return changed;  // src: GUESS (low)
+    const uint32_t form = id;
+    return hash_map::TableOf<uint32_t, uint32_t>(this->references.movedReferences).Contains(form);
 }
 
 // sub_140617df0  name: BGSSaveLoadGame::ClearForm  // src: LE_MAP (?ClearForm@BGSSaveLoadGame@@QAEXPAVTESForm@@@Z, matched by unique string "FORMS: Form %08X with form type %i %s was re-num...")

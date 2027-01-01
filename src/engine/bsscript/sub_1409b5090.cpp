@@ -1,6 +1,7 @@
 // name: BSScript::Internal::VirtualMachine::GetFormScriptNames  // src: GUESS (confidence: low) (formId-keyed hash lookup under lock, refcounted holder, two BSFixedString outputs from obj+8 and obj)
 // sub_1409b5090: lock-guarded hash lookup returning two resolved refs (a3/a4) and a found flag
 #include "types/Struct_1409b4dd0.h"
+#include "hash_map.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -37,20 +38,9 @@ struct Struct_1409b5090_holder {
 static_assert(sizeof(Struct_1409b5090_holder) == 0x20, "Struct_1409b5090_holder layout");
 }
 
-namespace {
-// Struct_1409b5090_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409b5090_node {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* entry;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b5090_node) == 0x18, "Struct_1409b5090_node layout");
-}
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p);  // 1409b9000
 
@@ -75,36 +65,25 @@ struct LockRelease {
 }
 
 extern "C" __int64 sub_1409b5090(Struct_1409b4dd0* self /* src: GUESS (medium) */, unsigned formId /* src: GUESS (medium) */,
-                                 Opaque_1409b5090_outA* outA /* src: GUESS (medium) */, Opaque_1409b5090_outB* outB /* src: GUESS (medium) */) {
+                                 Opaque_1409b5090_outA* outA /* src: GUESS (medium) */, Opaque_1409b5090_outB* outB /* src: GUESS (medium) */) throw(...) {
     unsigned* lock = &self->lock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lock, 0);
     LockRelease g{lock};  // src: GUESS (low) (RAII unlock on scope exit)
     Struct_1409b5090_holder* holder = 0;  // src: GUESS (medium)
     unsigned char found = 0;  // src: GUESS (medium)
     char** src = 0;  // src: GUESS (medium)
-    unsigned key;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&key, formId);
-    char* table = (char*)self->entries;  // src: GUESS (medium)
-    if (table) {
-        unsigned idx = key & (self->tableCapacity - 1);  // src: GUESS (medium)
-        Struct_1409b5090_node* node = &((Struct_1409b5090_node*)table)[(unsigned long long)idx];  // src: GUESS (medium)
-        for (bool isNull = node->next == nullptr; !isNull; isNull = (char*)node == (char*)self->chainEnd) {  // src: GUESS (low)
-            if (node->key == formId) {
-                volatile long* rc = (volatile long*)node->entry;  // src: GUESS (medium)
-                if (rc) {
-                    holder = (Struct_1409b5090_holder*)rc;
-                    _InterlockedIncrement(rc);
-                    BSTSmartPointerIntrusiveRefCount_Release_b9000(nullptr);
-                    Struct_1409b5090_obj* obj = (Struct_1409b5090_obj*)holder->fragment;  // src: GUESS (medium)
-                    if (obj) {
-                        found = 1;
-                        src = (char**)&obj->unk08;
-                        goto L10;
-                    }
-                }
-                break;
+    volatile long* rc;  // src: GUESS (medium)
+    if (hash_map::TableOf<uint32_t, volatile long*>(self->map).Find(formId, rc)) {
+        if (rc) {
+            holder = (Struct_1409b5090_holder*)rc;
+            _InterlockedIncrement(rc);
+            BSTSmartPointerIntrusiveRefCount_Release_b9000(nullptr);
+            Struct_1409b5090_obj* obj = (Struct_1409b5090_obj*)holder->fragment;  // src: GUESS (medium)
+            if (obj) {
+                found = 1;
+                src = (char**)&obj->unk08;
+                goto L10;
             }
-            node = (Struct_1409b5090_node*)node->next;
         }
     }
     found = 0;

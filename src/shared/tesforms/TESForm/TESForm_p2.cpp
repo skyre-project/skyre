@@ -37,6 +37,7 @@
 #include "types/BGSPerk.h"
 #include "types/AIProcess.h"
 #include "types/Character.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/FactionCrimeGoldRecord.h"
 #include "types/TESFaction.h"
@@ -273,7 +274,6 @@ extern "C" char DAT_1421a3c98[];
 extern "C" char DAT_1421a3ca0[];
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" void* DAT_14219ded8;
-extern "C" void BSCRC32_CRC_4Bytes(unsigned*, unsigned);  // 140ce2570
 extern "C" void BSTHashMap_RemoveKey(void*, void*, void*);  // 1401e7fb0
 extern "C" void BGSSaveLoadGame_RemoveChanges(void*, TESObjectREFR*);  // 140616ee0
 extern "C" void TESDataHandler_RemoveIDFromDataHandler(void*, unsigned);  // 1401bd9f0
@@ -283,12 +283,6 @@ struct WriteGuard {
     void* l;
     __forceinline WriteGuard(void* p) : l(p) { BSReadWriteLock_LockForWrite(p); }
     __forceinline ~WriteGuard() { BSReadWriteLock_UnlockForWrite(l); }
-};
-struct Entry {
-    unsigned key;
-    unsigned pad;
-    char* val;
-    Entry* next;
 };
 }
 extern "C" void BSTHashMap_Insert_e73b0(void*, void*, void*, void*);  // 1401e73b0
@@ -700,21 +694,9 @@ void TESForm::RemoveFromDataStructures(bool force /* src: GUESS (medium) */) {
         WriteGuard g1(TESForm_AllFormsMapLock);  // src: GUESS (low) -- first form-map write lock
         WriteGuard g2(TESForm_AllFormsEditorIDMapLock);  // src: GUESS (low) -- second form-map write lock
         Struct_14036efb0* m = (Struct_14036efb0*)TESForm_pAllForms;  // src: GUESS (medium) -- form-ID map
-        unsigned h;  // src: GUESS (medium) -- hash of the form ID
-        BSCRC32_CRC_4Bytes(&h, self->formID);
-        Entry* tbl = (Entry*)m->buckets;  // src: GUESS (medium) -- bucket array
-        if (tbl) {
-            Entry* e = &tbl[(m->bucketCount - 1) & h];  // src: GUESS (medium) -- bucket chain cursor
-            if (e->next) {
-                for (;;) {
-                    if (e->key == self->formID) {
-                        if (e->val && e->val != (char*)self) goto done;
-                        break;
-                    }
-                    e = e->next;
-                    if (e == m->unk18) break;
-                }
-            }
+        char* value;
+        if (hash_map::TableOf<uint32_t, char*>(m->map).Find(self->formID, value)) {
+            if (value && value != (char*)self) goto done;
         }
         BSTHashMap_RemoveKey(TESForm_pAllForms, &self->formID, &none);
         removed = true;
@@ -1195,14 +1177,14 @@ void TESForm::InitGlobalFormTable() {
                     break;
                 capacity *= 2;
             } while (capacity < 0x20);
-            table->capacity = capacity;
-            table->unk18 = capacity;
-            table->unk1C = capacity;
-            table->unk20 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_4;
+            table->map.capacity = capacity;
+            table->map.free = capacity;
+            table->map.good = capacity;
+            table->map.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_4;
             Opaque_1402a17c0_entries* entries = (Opaque_1402a17c0_entries*)MemoryManager::Instance().Allocate(0x18ULL * capacity, 0, false);  // src: GUESS (medium)
-            table->entries = entries;
+            table->map.entries = entries;
             if (entries) {
-                int remaining = table->capacity;  // src: GUESS (medium)
+                int remaining = table->map.capacity;  // src: GUESS (medium)
                 if (remaining) {
                     unsigned long long* entryKey = &((Struct_1402a17c0_entries*)entries)->next;  // src: GUESS (medium)
                     do {

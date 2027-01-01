@@ -17,17 +17,11 @@ struct CombatTargetMap {
     SKD_METHOD bool CanReserveTarget(unsigned int reserveKey /* src: GUESS (medium) */, int* refKey /* src: GUESS (medium) */, float* windowRange /* src: GUESS (medium) */); // sub_14085bfa0
 
     // members: what the code uses; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0xC];
-    int32_t tableCapacity;                    // 0C  std::int32_t  // src: GUESS (confidence: low) (the name its methods used for it)
-    uint32_t unk10;                           // 10  src: SHAPE (as its methods read it)
-    uint32_t unk14;                           // 14  std::uint32_t
-    void* chainEnd;                           // 18  // src: GUESS (confidence: low) (the name its methods used for it)
-    unsigned char _pad_20[0x8];
-    uint64_t entries;                         // 28  std::uint64_t  // src: GUESS (confidence: low) (the name its methods used for it)
+    clib::BSTScatterTable map;                // 00  src: GUESS (confidence: low) (the name its methods used for it)
     uint8_t lock[8];                          // 30  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) CombatTargetMap::Lock (old: unk30)
 };
-static_assert(offsetof(CombatTargetMap, tableCapacity) == 0x0C, "CombatTargetMap layout");
-static_assert(offsetof(CombatTargetMap, unk14) == 0x14, "CombatTargetMap layout");
-static_assert(offsetof(CombatTargetMap, chainEnd) == 0x18, "CombatTargetMap layout");
-static_assert(offsetof(CombatTargetMap, entries) == 0x28, "CombatTargetMap layout");
+static_assert(offsetof(CombatTargetMap, map.capacity) == 0x0C, "CombatTargetMap layout");
+static_assert(offsetof(CombatTargetMap, map.good) == 0x14, "CombatTargetMap layout");
+static_assert(offsetof(CombatTargetMap, map.sentinel) == 0x18, "CombatTargetMap layout");
+static_assert(offsetof(CombatTargetMap, map.entries) == 0x28, "CombatTargetMap layout");
 static_assert(offsetof(CombatTargetMap, lock) == 0x30, "CombatTargetMap layout");

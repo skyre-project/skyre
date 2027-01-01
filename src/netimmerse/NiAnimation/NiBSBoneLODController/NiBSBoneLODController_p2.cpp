@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiBSBoneLODController;
@@ -111,22 +112,9 @@ unsigned int NiBSBoneLODController::ProcessClone(NiCloningProcess* a2__p) {
     this->NiTimeController::ProcessClone((long long)cloneProcess);
 
     NiBSBoneLODController* target = nullptr;  // src: GUESS (medium) (object found in link map)
-    unsigned hash0;
-    BSCRC32_CRC_8Bytes(&hash0, (uint64_t)this);
-    ScatterEntry* buckets = (ScatterEntry*)cloneProcess->cloneMap.entries;
-    if (buckets) {
-        ScatterEntry* entry = &buckets[hash0 & (cloneProcess->cloneMap.capacity - 1)];
-        if (entry->next != nullptr) {
-            while (true) {
-                if (entry->key == (uint64_t)this) {
-                    target = (NiBSBoneLODController*)entry->value;
-                    break;
-                }
-                entry = entry->next;
-                if (entry == (ScatterEntry*)cloneProcess->cloneMap.sentinel)
-                    break;
-            }
-        }
+    void* found;
+    if (hash_map::TableOf<uint64_t, void*>(cloneProcess->cloneMap).Find((uint64_t)this, found)) {
+        target = (NiBSBoneLODController*)found;
     }
 
     uint32_t i = 0;

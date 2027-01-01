@@ -117,16 +117,16 @@ struct NavMeshInfoMap : public TESForm, public BSNavmeshInfoMap {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NavMeshInfoMap* Construct_1404c3a50();             // sub_1404c3a50
     __declspec(noinline) void Destruct_1404c3b10() noexcept;                         // sub_1404c3b10
-    SKD_METHOD long long GetNavMeshInfoFixID_1404c4e10(unsigned formID /* src: GUESS (medium) */);           // sub_1404c4e10
-    SKD_METHOD long long GetNavmeshInfo_1404c4ed0(unsigned int key /* src: GUESS (high) */);           // sub_1404c4ed0
-    SKD_METHOD void BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* name src: FO4_PDB */, void* a3__p);           // sub_1404c5190
+    __declspec(noinline) long long GetNavMeshInfoFixID_1404c4e10(unsigned formID /* src: GUESS (medium) */);           // sub_1404c4e10
+    __declspec(noinline) long long GetNavmeshInfo_1404c4ed0(unsigned int key /* src: GUESS (high) */);           // sub_1404c4ed0
+    __declspec(noinline) void BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* name src: FO4_PDB */, void* a3__p);           // sub_1404c5190
     __declspec(noinline) NavMeshInfoMap* DeletingDtor_1404c78b0(unsigned int flags) noexcept;       // sub_1404c78b0
     SKD_METHOD void RemapKeys(char* visitor /* src: GUESS (medium) */); // sub_1404c45c0
     SKD_METHOD unsigned char Find(unsigned formKey /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */); // sub_1404c4f70
     SKD_METHOD void Remove(unsigned int key /* src: GUESS (medium) */); // sub_1404c5810
     SKD_METHOD long long Clear();                       // sub_1404c59f0
-    SKD_METHOD Struct_1407b5a30* GetCkNavMeshInfo(TESWorldSpace* worldSpace /* src: GUESS (medium) */, unsigned subKey /* src: GUESS (low) */); // sub_1404c6b60
-    SKD_METHOD long long FindCellNavMeshes(TESObjectCELL* cell /* src: GUESS (medium) */); // sub_1404c6c30
+    __declspec(noinline) Struct_1407b5a30* GetCkNavMeshInfo(TESWorldSpace* worldSpace /* src: GUESS (medium) */, unsigned subKey /* src: GUESS (low) */); // sub_1404c6b60
+    __declspec(noinline) long long FindCellNavMeshes(TESObjectCELL* cell /* src: GUESS (medium) */); // sub_1404c6c30
     SKD_METHOD __int64 AddFormToKeyList(Struct_1404c4160* srcForm /* src: GUESS (low) */); // sub_1404c6ce0
     SKD_METHOD void RemoveNavMeshInfo(char* info /* src: GUESS (medium) */); // sub_1404c6f30
     SKD_METHOD __int64 GetAllNavMeshInfo_1404c4ff0(clib::BSTArray<void>* results /* src: GUESS (medium) */); // sub_1404c4ff0

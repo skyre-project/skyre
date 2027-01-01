@@ -7,6 +7,8 @@
 #include "types/BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor.h"
 #include <stdint.h>
 #include <new>
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 // Opaque_1414dbe90_buckets: an object the code only passes on; src: SHAPE (class not known)
@@ -21,28 +23,6 @@ struct Struct_1414dbda0_base {
 static_assert(sizeof(Struct_1414dbda0_base) == 0x30, "Struct_1414dbda0_base layout");
 }
 
-namespace {
-// Struct_1414dbe90_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414dbe90_map {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414dbe90_map) == 0x30, "Struct_1414dbe90_map layout");
-}
-
-namespace {
-// Struct_1414dbe90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414dbe90_entry {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    int targetIndex;                          // 04  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414dbe90_entry) == 0x10, "Struct_1414dbe90_entry layout");
-}
 
 namespace {
 // Struct_1414dbda0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -79,7 +59,6 @@ struct TailPair {
     SubB b;
 };
 }
-extern "C" void BSCRC32_CRC_4Bytes(void* out /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */);  // 140ce2570
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSScript_Variable_GetInt(void* in /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 1414a21c0
 extern "C" void InstructionStream_AppendArg(void* cur /* src: GUESS (low) */, void* value /* src: GUESS (low) */);  // 1414d91b0
@@ -137,21 +116,11 @@ long long BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::sub_
         if (kindOffset <= 2 && self->argumentIndex == self->argumentCount - 1) {
             unsigned key = 0;  // src: GUESS (medium)
             BSScript_Variable_GetInt(in, &key);
-            unsigned formKey = key;  // src: GUESS (medium)
-            Struct_1414dbe90_map* map = (Struct_1414dbe90_map*)*(char**)&self->jumpTargetMap;  // src: GUESS (medium)
-            unsigned hash;  // src: GUESS (medium)
-            BSCRC32_CRC_4Bytes(&hash, key);
-            Opaque_1414dbe90_buckets* buckets = (Opaque_1414dbe90_buckets*)map->buckets;  // src: GUESS (medium)
-            if (buckets) {
-                Struct_1414dbe90_entry* entry = &((Struct_1414dbe90_entry*)buckets)[((unsigned long long)(map->capacity - 1) & (unsigned long long)hash)];  // src: GUESS (medium)
-                bool atEnd = entry->next == nullptr;  // src: GUESS (medium)
-                for (; !atEnd; atEnd = entry == map->sentinel) {
-                    if (entry->key == formKey) {
-                        value = entry->targetIndex;
-                        goto LABEL_11;
-                    }
-                    entry = (Struct_1414dbe90_entry*)entry->next;
-                }
+            clib::BSTScatterTable* map = (clib::BSTScatterTable*)*(char**)&self->jumpTargetMap;  // src: GUESS (medium)
+            int found;
+            if (hash_map::TableOf<uint32_t, int>(*map).Find(key, found)) {
+                value = found;
+                goto LABEL_11;
             }
             value = self->defaultJumpTarget;
         LABEL_11:

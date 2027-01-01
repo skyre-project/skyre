@@ -1,6 +1,7 @@
 // BGSGrassManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSGrassManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSGrassManager.cpp.
+#include "scatter_body.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BGSGrassManager.h"
@@ -196,7 +197,7 @@ BGSGrassManager* BGSGrassManager::Construct() {
     SKD_FN(1402067f0);
     BGSGrassManager* self /* src: GUESS (medium) */ = (BGSGrassManager*)this;
     BGSGrassManager_pInstance = self;
-    Struct_1402067f0_tableBase* tableBase = (Struct_1402067f0_tableBase*)&self->shapeTable[0];  // src: GUESS (low)
+    Struct_1402067f0_tableBase* tableBase = (Struct_1402067f0_tableBase*)SCATTER_BODY(&self->shapeTable);  // src: GUESS (low)
     unsigned capacity = 1;  // src: GUESS (medium)
     int bitsLeft = 0x1F;  // src: GUESS (low)
     do {

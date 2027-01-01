@@ -9,6 +9,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/Actor.h"
 #include <stdint.h>
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -53,8 +54,9 @@ struct Struct_140475820_mgr {
     unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x180];
-    void* table;  // 1A0  src: GUESS (low)
+    unsigned char _pad_20[0x158];       // 20
+    unsigned char _pad_178[0x28];
+    void* entries;                     // 1A0
 };
 static_assert(sizeof(Struct_140475820_mgr) == 0x1A8, "Struct_140475820_mgr layout");
 }
@@ -178,7 +180,7 @@ void BGSProcedureHoverExecState::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (
         void* component = 0;  // src: GUESS (medium) (result cached into this->unk08)
         Struct_140475820_mgr* mgr = (Struct_140475820_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) (global manager, offsets unknown)
         BSCRC32_CRC_8Bytes(&hash, keyStr[0]);
-        char* table = (char*)mgr->table;  // src: GUESS (low) (hash table base)
+        char* table = (char*)mgr->entries;  // src: GUESS (low) (hash table base)
         if (table) {
             Struct_140475820_entry* entry = (Struct_140475820_entry*)(table + 0x18 * ((unsigned long long)hash & (unsigned)(mgr->capacity - 1)));  // src: GUESS (low) (bucket entry)
             if (entry->next) {

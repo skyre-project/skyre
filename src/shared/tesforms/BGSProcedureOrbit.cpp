@@ -30,6 +30,10 @@
 #include "types/IMovementQueryPathingState.h"
 #include "creator_managers.h"
 
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+
 extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 namespace {
 // Struct_140477f70_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)

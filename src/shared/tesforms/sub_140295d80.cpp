@@ -4,11 +4,11 @@
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long) throw(...);
-extern "C" void BSCRC32_CRC_4Bytes(unsigned*, unsigned) throw(...);  // 140ce2570
 extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*) throw(...);  // 14017e640
 extern "C" bool BSTScatterTable_u32_u32_insert_or_assign(void*, void*, void*, void*) throw(...);  // 140297930
 extern "C" unsigned DAT_14219e55c;
@@ -30,19 +30,8 @@ struct Lock {
 }
 extern "C" bool sub_140295d80(LoadedReferenceMap* self, TESObjectREFR* obj) throw(...) {
     Lock lk((volatile long*)&self->lock);  // src: GUESS (high) RAII guard for the spin lock
-    unsigned key = obj->formID;  // src: GUESS (medium) hash key taken from formID bits
-    unsigned hash;  // src: GUESS (medium) output of sub_140ce2570
-    BSCRC32_CRC_4Bytes(&hash, key);
-    if (LoadedReferenceMap::Entry* entries = (LoadedReferenceMap::Entry*)self->references.entries) {
-        LoadedReferenceMap::Entry* entry = &entries[hash & (self->references.capacity - 1)];
-        if (entry->next) {
-            do {
-                if (entry->formId == key)
-                    return false;
-                entry = entry->next;
-            } while (entry != self->references.sentinel);
-        }
-    }
+    if (hash_map::TableOf<uint32_t, uint32_t>(self->references).Contains(obj->formID))
+        return false;
     unsigned value;
     if ((obj->_refCount & 0x3ff) == 0) {
         value = BSUntypedPointerHandle_16_10_hNull;

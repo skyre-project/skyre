@@ -2,10 +2,10 @@
 // Reconstruct sub_140855450: looks up an entry by integer key in a scatter table and returns the raw pointer after a scoped refcount cycle.
 #include "types/NiRefObject.h"
 #include "types/_nested.h"
+#include "hash_map.h"
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
 namespace {
 struct RefObj {
@@ -25,38 +25,18 @@ struct SmartPtr {
     }
 };
 
-struct Bucket {
-    unsigned int key;
-    unsigned int pad;
-    RefObj* val;
-    Bucket* next;
-};
 }
 
-extern "C" RefObj* sub_140855450(clib::BSTScatterTable* self /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */) {
+extern "C" RefObj* sub_140855450(clib::BSTScatterTable* self /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */) throw(...) {
     RefObj* result = nullptr;  // src: GUESS (medium) returned entry value, addref'd
     SmartPtr sp;  // src: GUESS (medium) scoped ref holder, releases the extra ref on exit
-    unsigned int hash;  // src: GUESS (medium) hash of key, bucket index source
-    BSCRC32_CRC_4Bytes(&hash, key);
-
-    Bucket* table = (Bucket*)self->entries;  // src: GUESS (medium) bucket array
-    if (table) {
-        Bucket* bucket = table + (hash & (self->capacity - 1));  // src: GUESS (medium) bucket index masked by size-1
-        if (bucket->next != nullptr) {
-            Bucket* sentinel = (Bucket*)self->sentinel;  // src: GUESS (low) chain end marker
-            do {
-                if (bucket->key == key) {
-                    RefObj* entryVal = bucket->val;  // src: GUESS (medium) matched entry value
-                    if (entryVal) {
-                        result = entryVal;
-                        // Keep the entry alive while the caller uses it; sp releases the extra ref on scope exit.
-                        _InterlockedIncrement(&entryVal->refCount);
-                        sp.p = entryVal;
-                    }
-                    break;
-                }
-                bucket = bucket->next;
-            } while (bucket != sentinel);
+    RefObj* entryVal;  // src: GUESS (medium) matched entry value
+    if (hash_map::TableOf<uint32_t, RefObj*>(*self).Find(key, entryVal)) {
+        if (entryVal) {
+            result = entryVal;
+            // Keep the entry alive while the caller uses it; sp releases the extra ref on scope exit.
+            _InterlockedIncrement(&entryVal->refCount);
+            sp.p = entryVal;
         }
     }
     return result;

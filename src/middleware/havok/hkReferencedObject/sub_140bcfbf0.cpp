@@ -5,6 +5,7 @@
 #include "types/BShkbAnimationGraph.h"
 #include <windows.h>
 #include <stdint.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -42,7 +43,6 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 
 namespace {
 struct ScrapGuard {
@@ -53,7 +53,7 @@ struct ScrapGuard {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfbf0_a2* eventNames /* src: GUESS (medium) */, unsigned long long clipName /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfbf0_a2* eventNames /* src: GUESS (medium) */, unsigned long long clipName /* src: GUESS (medium) */) throw(...) {
     unsigned char result = 0;
     if (self->projectDBData) {
         unsigned long long currentClipName = clipName;
@@ -73,13 +73,11 @@ extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfb
         unsigned(&reloadedSize)[2] = sa.size;
         unsigned long long arrayFunctor[2];
         unsigned long long allocFunctor[2];
-        unsigned hashValue;
         unsigned long long saved;
         unsigned long long nameIndex;
         unsigned nameCount;
         unsigned long long* eventName;
         Struct_140bcf570* projectData;
-        unsigned long long unkC8;
         Struct_140bcfbf0_v13* unkAC;
         unsigned unk08;
         unsigned slotIndex;
@@ -100,26 +98,16 @@ extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfb
             do {
                 eventName = &((unsigned long long*)eventNames->eventNames)[nameIndex];
                 projectData = (Struct_140bcf570*)*(char**)&self->projectDBData;
-                BSCRC32_CRC_8Bytes(&hashValue, *eventName);
-                unkC8 = (unsigned long long)projectData->unkC8;
-                if (unkC8) {
-                    unkAC = &((Struct_140bcfbf0_v13*)unkC8)[(hashValue & (unsigned)(projectData->unkAC - 1))];
-                    if (unkAC->next) {
-                        while (unkAC->eventName != *eventName) {
-                            unkAC = (Struct_140bcfbf0_v13*)unkAC->next;
-                            if ((unsigned long long)unkAC == (unsigned long long)projectData->unkB8)
-                                goto LABEL_10;
-                        }
-                        unk08 = unkAC->eventId;
-                        allocFunctor[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-                        allocFunctor[1] = (unsigned long long)&eventIds[0];
-                        slotIndex = BSTArrayBase_AddUninitialized(reloadedSize, (IAllocatorFunctor*)allocFunctor, capacity, 4);
-                        allocFunctor[0] = (unsigned long long)BSTArrayBase_IAllocatorFunctor_vftable;
-                        if (slotIndex != 0xFFFFFFFFu)
-                            *&((unsigned*)eventIds[1])[slotIndex] = unk08;
-                    }
+                unsigned int value;
+                if (hash_map::TableOf<uint64_t, uint32_t>(projectData->eventIdMap).Find(*eventName, value)) {
+                    unk08 = value;
+                    allocFunctor[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+                    allocFunctor[1] = (unsigned long long)&eventIds[0];
+                    slotIndex = BSTArrayBase_AddUninitialized(reloadedSize, (IAllocatorFunctor*)allocFunctor, capacity, 4);
+                    allocFunctor[0] = (unsigned long long)BSTArrayBase_IAllocatorFunctor_vftable;
+                    if (slotIndex != 0xFFFFFFFFu)
+                        *&((unsigned*)eventIds[1])[slotIndex] = unk08;
                 }
-            LABEL_10:
                 nameIndex = (unsigned)(nameIndex + 1);
                 nameCount = eventNames->nameCount;
             } while ((unsigned)nameIndex < nameCount);

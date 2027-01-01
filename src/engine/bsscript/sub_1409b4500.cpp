@@ -103,10 +103,10 @@ extern "C" unsigned char sub_1409b4500(Struct_1409b4500* self /* src: GUESS (med
     BSCRC32_CRC_4Bytes(&hash1, key1);
 
     bool found1 = false;  // src: GUESS (medium)
-    Entry* table1 = (Entry*)self->unk98;  // src: GUESS (medium)
+    Entry* table1 = (Entry*)self->map.entries;  // src: GUESS (medium)
     if (table1) {
-        Entry* node = table1 + (hash1 & (self->unk7C - 1));  // src: GUESS (medium)
-        for (bool atEnd = (node->next == nullptr); !atEnd; atEnd = (node == (Entry*)self->unk88)) {  // src: GUESS (medium)
+        Entry* node = table1 + (hash1 & (self->map.capacity - 1));  // src: GUESS (medium)
+        for (bool atEnd = (node->next == nullptr); !atEnd; atEnd = (node == (Entry*)self->map.sentinel)) {  // src: GUESS (medium)
             if (node->key == key1) {
                 char* value = node->val;  // src: GUESS (medium)
                 if (!value)

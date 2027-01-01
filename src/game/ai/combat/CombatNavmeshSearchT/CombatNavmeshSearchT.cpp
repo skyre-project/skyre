@@ -48,6 +48,7 @@
 #include <xmmintrin.h>
 #include "skd_ints.h"
 #include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Struct_CombatNavmeshSearchT_unk28_el_2.h"
 #include "array_element.h"
@@ -343,12 +344,7 @@ struct Struct_1408cac20_hashTable;
 namespace {
 // Struct_1408cac20_hashTable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408cac20_hashTable {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    char* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    char* bucketArr;                        // 28  src: GUESS (low)
+    clib::BSTScatterTable map;          // 00
     char* claimFlags;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
     unsigned int claimCount;  // 50  src: GUESS (medium)
@@ -607,15 +603,6 @@ struct Struct_14088fc00_entry {
 static_assert(sizeof(Struct_14088fc00_entry) == 0x18, "Struct_14088fc00_entry layout");
 }
 
-namespace {
-// Struct_1408cac20_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408cac20_node {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned int baseIndex;                 // 04  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408cac20_node) == 0x10, "Struct_1408cac20_node layout");
-}
 
 namespace {
 // Struct_14085d510_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1678,14 +1665,14 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyRetreat(cha
                 uint32_t hashVal;
                 BSCRC32_CRC_8Bytes(&hashVal, (uint32_t)key);
 
-                char* table = (char*)(*(void**)&this->nodeMapEntries);
+                char* table = (char*)(*(void**)&this->nodeMap.entries);
                 Struct_140889c80_node* node = nullptr;
                 int state = 0;
                 if (table) {
-                    uint32_t mask = this->nodeMapCapacity - 1;
+                    uint32_t mask = this->nodeMap.capacity - 1;
                     Struct_140889c80_slot* slot = (Struct_140889c80_slot*)(table + (size_t)(hashVal & mask) * 0x18);
                     if (slot->next != nullptr) {
-                        char* endSentinel = (char*)(*(void**)&this->nodeMapSentinel);
+                        char* endSentinel = (char*)(*(void**)&this->nodeMap.sentinel);
                         while (true) {
                             if (slot->key == key) {
                                 node = slot->node;
@@ -2109,11 +2096,11 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindAttackL
                 uint32_t hashOut;
                 BSCRC32_CRC_8Bytes(&hashOut, key);
 
-                char* table = (char*)(*(void**)&this->nodeMapEntries);
+                char* table = (char*)(*(void**)&this->nodeMap.entries);
                 Struct_140889c80_node* node = nullptr;
                 int state;
                 if (table) {
-                    Struct_14088fc00_entry* entry = (Struct_14088fc00_entry*)(table + 0x18ULL * (hashOut & (this->nodeMapCapacity - 1)));
+                    Struct_14088fc00_entry* entry = (Struct_14088fc00_entry*)(table + 0x18ULL * (hashOut & (this->nodeMap.capacity - 1)));
                     if (entry->next != 0) {
                         while (true) {
                             if (entry->key == key) {
@@ -2135,7 +2122,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindAttackL
                                 goto handle_state;
                             }
                             entry = entry->next;
-                            if ((uint64_t*)entry == (uint64_t*)(*(void**)&this->nodeMapSentinel))
+                            if ((uint64_t*)entry == (uint64_t*)(*(void**)&this->nodeMap.sentinel))
                                 break;
                         }
                     }
@@ -2748,9 +2735,9 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlank(char*
         Struct_140889c80_node* node = nullptr;  // src: GUESS (medium)
         int state = 0;  // src: GUESS (medium) (0 = new, 1 = improved, 2 = skip)
 
-        char* table = (char*)(*(void**)&this->nodeMapEntries);  // src: GUESS (medium) (hash table)
+        char* table = (char*)(*(void**)&this->nodeMap.entries);  // src: GUESS (medium) (hash table)
         if (table) {
-            uint32_t mask = this->nodeMapCapacity - 1;  // src: GUESS (medium)
+            uint32_t mask = this->nodeMap.capacity - 1;  // src: GUESS (medium)
             Struct_14088fc00_entry* entry = &((Struct_14088fc00_entry*)table)[(size_t)(hashOut & mask)];  // src: GUESS (medium)
             if (entry->next != 0) {
                 while (true) {
@@ -2773,7 +2760,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlank(char*
                         goto handle_state;
                     }
                     entry = entry->next;
-                    if ((uint64_t*)entry == (uint64_t*)(*(void**)&this->nodeMapSentinel))
+                    if ((uint64_t*)entry == (uint64_t*)(*(void**)&this->nodeMap.sentinel))
                         break;
                 }
             }
@@ -2791,7 +2778,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlank(char*
             node->key = key;
             node->totalCost = totalCost;
             int dummyOut;  // src: GUESS (low)
-            ((void (*)(char*, long long*, long long*, int*))BSTScatterTable_InsertOrAssign_e8cf0)((char*)this->nodeMap, &keyLocal, (long long*)&nodeLocal, &dummyOut);
+            ((void (*)(char*, long long*, long long*, int*))BSTScatterTable_InsertOrAssign_e8cf0)((char*)&this->nodeMap, &keyLocal, (long long*)&nodeLocal, &dummyOut);
             state = 0;
         }
 
@@ -3153,14 +3140,14 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlee(char* 
                 uint32_t hashVal;
                 BSCRC32_CRC_8Bytes(&hashVal, (uint32_t)key);
 
-                char* table = (char*)(*(void**)&this->nodeMapEntries);
+                char* table = (char*)(*(void**)&this->nodeMap.entries);
                 Struct_140889c80_node* node = nullptr;
                 int state = 0;
                 if (table) {
-                    uint32_t mask = this->nodeMapCapacity - 1;
+                    uint32_t mask = this->nodeMap.capacity - 1;
                     Struct_140889c80_slot* slot = (Struct_140889c80_slot*)(table + (size_t)(hashVal & mask) * 0x18);
                     if (slot->next != nullptr) {
-                        char* endSentinel = (char*)(*(void**)&this->nodeMapSentinel);
+                        char* endSentinel = (char*)(*(void**)&this->nodeMap.sentinel);
                         while (true) {
                             if (slot->key == key) {
                                 node = slot->node;
@@ -3618,14 +3605,14 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindHideCov
                 uint32_t hashVal;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&hashVal, (uint32_t)key);
 
-                char* table = (char*)(*(void**)&this->nodeMapEntries);  // src: GUESS (medium) open-list hash table
+                char* table = (char*)(*(void**)&this->nodeMap.entries);  // src: GUESS (medium) open-list hash table
                 Struct_140889c80_node* node = nullptr;  // src: GUESS (medium)
                 int insertState = 0;  // src: GUESS (medium) 0 = new, 1 = improved existing, 2 = already better
                 if (table) {
-                    uint32_t mask = this->nodeMapCapacity - 1;  // src: GUESS (medium)
+                    uint32_t mask = this->nodeMap.capacity - 1;  // src: GUESS (medium)
                     Struct_140889c80_slot* slot = (Struct_140889c80_slot*)(table + (size_t)(hashVal & mask) * 0x18);  // src: GUESS (medium)
                     if (slot->next != nullptr) {
-                        char* endSentinel = (char*)(*(void**)&this->nodeMapSentinel);  // src: GUESS (medium)
+                        char* endSentinel = (char*)(*(void**)&this->nodeMap.sentinel);  // src: GUESS (medium)
                         while (true) {
                             if (slot->key == key) {
                                 node = slot->node;
@@ -4374,21 +4361,11 @@ unsigned int CombatNavmeshSearchT::IsGoalNode(CombatNavmeshSearchCandidate* cand
         unsigned short rel = cand->navTriangleIndex;  // src: GUESS (low)
         BSNavmesh* provider = cand->target;  // src: GUESS (low)
         unsigned key = ((unsigned (*)(void*, void*, float*, int))(*(BSNavmesh_vtbl**)provider)->QNavmeshID)(provider, candidate, goal, 0);  // src: GUESS (medium)
-        unsigned hashed;  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(&hashed, key);
-        char* bucketArr = hashTable->bucketArr;  // src: GUESS (low)
-        if (!bucketArr)
+        unsigned int value;
+        if (!hash_map::TableOf<uint32_t, uint32_t>(hashTable->map).Find(key, value))
             goto LABEL_10;
-        Struct_1408cac20_node* node = (Struct_1408cac20_node*)(bucketArr + 0x10 * (unsigned long long)(hashed & (hashTable->capacity - 1)));  // src: GUESS (low)
-        if (!node->next)
-            goto LABEL_10;
-        while (node->key != key) {
-            node = (Struct_1408cac20_node*)node->next;
-            if ((char*)node == hashTable->sentinel)
-                goto LABEL_10;
-        }
         {
-            unsigned idx = node->baseIndex + (unsigned)rel;  // src: GUESS (low)
+            unsigned idx = value + (unsigned)rel;  // src: GUESS (low)
             if (idx < hashTable->claimCount && *(char*)(hashTable->claimFlags + idx) != 0x7f)
                 goto LABEL_12;
         }
@@ -4667,14 +4644,14 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearch(char
                 uint32_t hashVal;
                 BSCRC32_CRC_8Bytes(&hashVal, (uint32_t)key);
 
-                char* table = (char*)(*(void**)&this->nodeMapEntries);
+                char* table = (char*)(*(void**)&this->nodeMap.entries);
                 Struct_140889c80_node* node = nullptr;
                 int state = 0;
                 if (table) {
-                    uint32_t mask = this->nodeMapCapacity - 1;
+                    uint32_t mask = this->nodeMap.capacity - 1;
                     Struct_140889c80_slot* slot = (Struct_140889c80_slot*)(table + (size_t)(hashVal & mask) * 0x18);
                     if (slot->next != nullptr) {
-                        char* endSentinel = (char*)(*(void**)&this->nodeMapSentinel);
+                        char* endSentinel = (char*)(*(void**)&this->nodeMap.sentinel);
                         while (true) {
                             if (slot->key == key) {
                                 node = slot->node;

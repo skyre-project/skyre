@@ -18,6 +18,7 @@
 #include <math.h>
 #include <intrin.h>
 #include <windows.h>
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -30,18 +31,6 @@ struct Struct_140fa77f0_entry {
 static_assert(sizeof(Struct_140fa77f0_entry) == 0x18, "Struct_140fa77f0_entry layout");
 }
 
-namespace {
-// Struct_140fa77f0_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fa77f0_map {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* mapSentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fa77f0_map) == 0x30, "Struct_140fa77f0_map layout");
-}
 extern "C" char vtbl_141a61d98[];
 extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;
@@ -380,7 +369,7 @@ char NiPSysBombModifier::Update(float time /* src: GUESS (medium) */, NiPSysData
 // sub_140fa77f0  name: NiPSysBombModifier::ProcessClone  // src: LE_MAP (?ProcessClone@NiPSysBombModifier@@UAEXAAVNiCloningProcess@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 void NiPSysBombModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fa77f0);
-    Struct_140fa77f0_map* map = (Struct_140fa77f0_map*)kCloning;
+    clib::BSTScatterTable* map = (clib::BSTScatterTable*)kCloning;
     unsigned bucketHash;  // src: GUESS (low)
     NiPSysBombModifier* found = 0;  // src: GUESS (low)
     unsigned long long key, result;  // src: GUESS (low)
@@ -391,13 +380,13 @@ void NiPSysBombModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */
     BSCRC32_CRC_8Bytes(&bucketHash, (unsigned long long)this);
 
     // map lookup: buckets at +0x28, bucket count at +0xC, chain sentinel at +0x18, 0x18-byte nodes
-    buckets = (char*)map->buckets;
+    buckets = (char*)map->entries;
     if (buckets) {
-        entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->mapCapacity - 1))];
+        entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->capacity - 1))];
         if (entry->next) {
             while (entry->key != (unsigned long long)this) {
                 entry = (Struct_140fa77f0_entry*)entry->next;
-                if ((char*)entry == (char*)map->mapSentinel) goto L7;
+                if ((char*)entry == (char*)map->sentinel) goto L7;
             }
             found = (NiPSysBombModifier*)entry->clone;
         }
@@ -405,11 +394,11 @@ void NiPSysBombModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */
 L7:
     key = (unsigned long long)this->bombObj;
     BSCRC32_CRC_8Bytes(&bucketHash, key);
-    buckets = (char*)map->buckets;
-    if (buckets && (entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->mapCapacity - 1))], entry->next)) {
+    buckets = (char*)map->entries;
+    if (buckets && (entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->capacity - 1))], entry->next)) {
         while (entry->key != key) {
             entry = (Struct_140fa77f0_entry*)entry->next;
-            if ((char*)entry == (char*)map->mapSentinel) goto L11;
+            if ((char*)entry == (char*)map->sentinel) goto L11;
         }
         result = entry->clone;
     } else {

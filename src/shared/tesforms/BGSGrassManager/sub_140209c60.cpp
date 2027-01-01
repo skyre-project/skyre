@@ -1,5 +1,6 @@
 // name: BGSGrassManager::LoadGrassType  // src: FO4_PDB (order: between 140208cc0 and 14020b230; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2097, here 2274)
 // sub_140209c60: mesh cache lookup, stream load, property setup, clone, and array registration
+#include "scatter_body.h"
 #include "mem_context.h"
 #include "types/NiNode.h"
 #include "types/Struct_140197870.h"
@@ -21,6 +22,7 @@
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -179,15 +181,6 @@ struct Struct_140209c60_s {
 static_assert(sizeof(Struct_140209c60_s) == 0x30, "Struct_140209c60_s layout");
 }
 
-namespace {
-// Struct_140209c60_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140209c60_slot {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    Struct_140209c60_outKey* entry;     // 08  src: GUESS (medium)
-    Struct_140209c60_slot* next;       // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140209c60_slot) == 0x18, "Struct_140209c60_slot layout");
-}
 
 namespace {
 // Struct_140209c60_rootNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -255,7 +248,6 @@ extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" int MeshRequestQueue_QueueRequest(char* self, void* src, char* entry, char** owner, int bucket, Desc* desc);  // 14020ca20
 extern "C" int BSQueuedResourceCollection_WaitForFormLoadState(char* self, char** pp, bool flag);  // 14020cec0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -380,7 +372,7 @@ __forceinline void* MMAlloc(unsigned long long size) {
 }
 }
 
-extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(BGSGrassManager* cache /* src: GUESS (medium) */, Struct_140209c60_srcDesc* srcDesc /* src: GUESS (medium) */, int gridX /* src: GUESS (medium) */, int gridY /* src: GUESS (medium) */, Struct_140209c60_outKey* outKey /* src: GUESS (medium) */, char** outPath /* src: GUESS (medium) */) {
+extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(BGSGrassManager* cache /* src: GUESS (medium) */, Struct_140209c60_srcDesc* srcDesc /* src: GUESS (medium) */, int gridX /* src: GUESS (medium) */, int gridY /* src: GUESS (medium) */, Struct_140209c60_outKey* outKey /* src: GUESS (medium) */, char** outPath /* src: GUESS (medium) */) throw(...) {
     AutoMemContext tagScope(MC_RENDER_GRASS);
     LockScope lockScope((char*)&cache->shapeTableLock[0]);
 
@@ -400,24 +392,12 @@ extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(BGSGrassManager* cache /
     }
     BSFixedString_assign_b11e0(outPath, &fs.data);
 
-    unsigned int hash = 0;
-    BSCRC32_CRC_8Bytes(&hash, key);
-
+    const uint64_t mapKey = key;
     Struct_140209c60_outKey* entry = nullptr;
-    char* tableData = (char*)cache->shapeTableEntries;
-    if (tableData) {
-        unsigned int mask = (unsigned int)cache->shapeTableCapacity - 1;
-        Struct_140209c60_slot* slot = &((Struct_140209c60_slot*)tableData)[(hash & mask)];
-        if (slot->next != 0) {
-            u64* endMarker = ((u64*)cache->unk20);
-            do {
-                if (slot->key == key) {
-                    entry = slot->entry;
-                    goto found_entry;
-                }
-                slot = slot->next;
-            } while ((u64*)slot != endMarker);
-        }
+    Struct_140209c60_outKey* value;
+    if (hash_map::TableOf<uint64_t, Struct_140209c60_outKey*>(cache->shapeTable).Find(mapKey, value)) {
+        entry = value;
+        goto found_entry;
     }
 
     {
@@ -430,7 +410,7 @@ extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(BGSGrassManager* cache /
         }
         entry = newNode;
         newNode->cloned = nullptr;
-        BSTScatterTable_u64_u64_InsertOrAssign_0a5a0(&cache->shapeTable[0], &key, &entry, &outKey);
+        BSTScatterTable_u64_u64_InsertOrAssign_0a5a0(SCATTER_BODY(&cache->shapeTable), &key, &entry, &outKey);
     }
 
 found_entry:

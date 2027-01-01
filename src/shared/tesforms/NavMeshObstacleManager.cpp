@@ -33,6 +33,8 @@
 #include <stddef.h>
 #include "types/bhkObstacleDeactivationListener.h"
 #include "types/bhkRefObject.h"
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/TaskPoolQueueState.h"
 #include "types/BSWin32TaskletManager.h"
@@ -530,15 +532,6 @@ struct AllocFunctor {
     void* vtbl;
     void* arr;
 };
-}
-namespace {
-// Struct_1404cb340_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404cb340_entry {
-    unsigned long long collisionObject;           // 00  src: GUESS (medium)
-    unsigned long long entryRef;           // 08  src: GUESS (low)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404cb340_entry) == 0x18, "Struct_1404cb340_entry layout");
 }
 extern "C" long DAT_1431ecc90;
 extern "C" long DAT_1431ecc94;
@@ -1098,22 +1091,6 @@ struct BatchEntry {
     BatchEntry* next;
 };
 
-struct CellMapEntry {
-    unsigned int key;
-    unsigned int pad;
-    TESObjectCELL* val;
-    CellMapEntry* next;
-};
-
-struct ReadLockGuard {
-    unsigned int* lock;
-    __forceinline ReadLockGuard(unsigned int* l) : lock(l) {
-        BSReadWriteLock_LockForRead(l);
-    }
-    __forceinline ~ReadLockGuard() {
-        BSReadWriteLock_UnlockForRead(lock);
-    }
-};
 
 struct NavMeshPtr {
     char* p;
@@ -1843,33 +1820,18 @@ void NavMeshObstacleManager::ApplyKeyedReference(unsigned long long key /* src: 
     RefGuard_1404caab0 ref;
     RefObj_1404caab0* heldRef = nullptr;  // src: GUESS (medium) reference kept alive while used
 
-    unsigned keyHash;  // src: GUESS (medium) hash of key
-    BSCRC32_CRC_8Bytes(&keyHash, key);
-
-    Entry* table = (Entry*)this->colObjToObstacleMap.entries;  // src: GUESS (medium) scatter table
-    if (table) {
-        unsigned bucketMask = this->colObjToObstacleMap.capacity - 1;  // src: GUESS (medium) table size minus one
-        Entry* bucket = &table[keyHash & bucketMask];  // src: GUESS (medium) bucket head
-        if (bucket->next != nullptr) {
-            Entry* endSentinel = (Entry*)this->colObjToObstacleMap.sentinel;  // src: GUESS (medium) end-of-chain marker
-            do {
-                if (bucket->key == key) {
-                    RefObj_1404caab0* found = bucket->val;  // src: GUESS (medium) entry value
-                    if (found) {
-                        heldRef = found;
-                        _InterlockedIncrement(&found->refCount);
-                        ref.p = found;
-                    }
-                    unsigned formId = heldRef->data->unk10;  // src: GUESS (medium) form id from reference data
-                    typedef long long (*FnDb7d0)(char*, unsigned);
-                    TESObjectREFR* item = (TESObjectREFR*)(((FnDb7d0)&Pathing_GetFormByNumericID)(Pathing_pInstance, formId));  // src: GUESS (medium) resolved item
-                    if (item) {
-                        NavMeshObstacleManager_RemoveObstacleForReference(this, item);
-                    }
-                    break;
-                }
-                bucket = bucket->next;
-            } while (bucket != endSentinel);
+    RefObj_1404caab0* found;  // src: GUESS (medium) entry value
+    if (hash_map::TableOf<uint64_t, RefObj_1404caab0*>(this->colObjToObstacleMap).Find(key, found)) {
+        if (found) {
+            heldRef = found;
+            _InterlockedIncrement(&found->refCount);
+            ref.p = found;
+        }
+        unsigned formId = heldRef->data->unk10;  // src: GUESS (medium) form id from reference data
+        typedef long long (*FnDb7d0)(char*, unsigned);
+        TESObjectREFR* item = (TESObjectREFR*)(((FnDb7d0)&Pathing_GetFormByNumericID)(Pathing_pInstance, formId));  // src: GUESS (medium) resolved item
+        if (item) {
+            NavMeshObstacleManager_RemoveObstacleForReference(this, item);
         }
     }
 }
@@ -1916,29 +1878,18 @@ unsigned long NavMeshObstacleManager::FlushPendingEntries() {
         do {
             unsigned long long key = *(unsigned long long*)(offset + (char*)this->obstaclesToRemoveFromUpdates.data);  // src: GUESS (medium) entry key
             volatile long* heldRef = nullptr;  // src: GUESS (medium) refcounted ref held across iteration
-            unsigned hash;  // src: GUESS (medium) hash of key
-            BSCRC32_CRC_8Bytes(&hash, key);
-            unsigned long long table = (unsigned long long)this->colObjToObstacleMap.entries;  // src: GUESS (low) bucket table
-            if (table) {
-                unsigned long long bucket = hash & (unsigned long long)(this->colObjToObstacleMap.capacity - 1);  // src: GUESS (low) bucket index
-                Struct_1404cb340_entry* entry = &((Struct_1404cb340_entry*)table)[bucket];  // src: GUESS (low) bucket node
-                for (bool atEnd = entry->next == 0; !atEnd; atEnd = ((unsigned long long*)entry == (unsigned long long*)this->colObjToObstacleMap.sentinel)) {
-                    if (entry->collisionObject == key) {
-                        volatile long* entryRef = (volatile long*)entry->entryRef;  // src: GUESS (medium) ref stored in node
-                        NiRefObject* prevRef = (NiRefObject*)heldRef;  // src: GUESS (medium) previously held ref
-                        if (heldRef != entryRef) {
-                            if (entryRef)
-                                _InterlockedIncrement(entryRef + 2);
-                            heldRef = entryRef;
-                            if (prevRef && _InterlockedExchangeAdd((volatile long*)&prevRef->_refCount, -1) == 1)
-                                prevRef->DeleteThis();
-                        }
-                        ((void (*)(NavMeshObstacleManager* self, void* ref))NavMeshObstacleManager_UpdateObstacle)(this, &heldRef);
-                        RemoveFirstEqual(&this->obstaclesUpdates, &heldRef);
-                        break;
-                    }
-                    entry = (Struct_1404cb340_entry*)entry->next;
+            volatile long* entryRef;  // src: GUESS (medium) ref stored in node
+            if (hash_map::TableOf<uint64_t, volatile long*>(this->colObjToObstacleMap).Find(key, entryRef)) {
+                NiRefObject* prevRef = (NiRefObject*)heldRef;  // src: GUESS (medium) previously held ref
+                if (heldRef != entryRef) {
+                    if (entryRef)
+                        _InterlockedIncrement(entryRef + 2);
+                    heldRef = entryRef;
+                    if (prevRef && _InterlockedExchangeAdd((volatile long*)&prevRef->_refCount, -1) == 1)
+                        prevRef->DeleteThis();
                 }
+                ((void (*)(NavMeshObstacleManager* self, void* ref))NavMeshObstacleManager_UpdateObstacle)(this, &heldRef);
+                RemoveFirstEqual(&this->obstaclesUpdates, &heldRef);
             }
             volatile NiRefObject* lastRef = (NiRefObject*)heldRef;  // src: GUESS (medium) release target
             if (heldRef && _InterlockedExchangeAdd(heldRef + 2, -1) == 1)
@@ -2835,24 +2786,8 @@ int NavMeshObstacleManager::PrintDebugText(char* output /* src: GUESS (medium) *
                                 unsigned int key = (unsigned int)xShift | (unsigned short)y;
                                 TESObjectCELL* cell = nullptr;
                                 {
-                                    ReadLockGuard guard(CellMapLock);
-                                    unsigned int hash;
-                                    BSCRC32_CRC_4Bytes(&hash, key);
-                                    CellMapEntry* entries = (CellMapEntry*)grid->cellMap.entries;
-                                    if (entries) {
-                                        unsigned int mask = grid->cellMap.capacity - 1;
-                                        CellMapEntry* e = entries + (hash & mask);
-                                        if (e->next != nullptr) {
-                                            CellMapEntry* sentinel = (CellMapEntry*)grid->cellMap.sentinel;
-                                            do {
-                                                if (e->key == key) {
-                                                    cell = e->val;
-                                                    break;
-                                                }
-                                                e = e->next;
-                                            } while (e != sentinel);
-                                        }
-                                    }
+                                    rwlock::ScopedRead guard(CellMapLock);
+                                    hash_map::TableOf<uint32_t, TESObjectCELL*>(grid->cellMap).GetAt(key, cell);
                                 }
                                 if (cell) {
                                     unsigned int flags = cell->formFlags;
@@ -2953,9 +2888,9 @@ void NavMeshObstacleManager::QueueTasks() {
         unsigned hashKey = **(unsigned**)(elemOff + (char*)self->pendingRemovals);  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&hash, hashKey);
-        char* buckets = (char*)self->mapEntries;  // src: GUESS (medium)
+        char* buckets = (char*)self->map.entries;  // src: GUESS (medium)
         if (buckets) {
-            Struct_1404cb8f0_node* node = &((Struct_1404cb8f0_node*)buckets)[((unsigned long long)(self->mapCapacity - 1) & hash)];  // src: GUESS (medium)
+            Struct_1404cb8f0_node* node = &((Struct_1404cb8f0_node*)buckets)[((unsigned long long)(self->map.capacity - 1) & hash)];  // src: GUESS (medium)
             bool atEnd = node->next == nullptr;  // src: GUESS (low)
             while (!atEnd) {
                 if (node->key == hashKey) {
@@ -2973,19 +2908,19 @@ void NavMeshObstacleManager::QueueTasks() {
                     break;
                 }
                 node = (Struct_1404cb8f0_node*)node->next;
-                atEnd = (char*)node == (char*)self->mapSentinel;
+                atEnd = (char*)node == (char*)self->map.sentinel;
             }
         }
         ++pendingIdx;
     }
 
-    char* b = (char*)self->mapEntries;  // src: GUESS (medium)
-    char* stop = b ? (char*)&((Struct_1404cb8f0_unk10_el*)b)[self->mapCapacity] : 0;  // src: GUESS (medium)
+    char* b = (char*)self->map.entries;  // src: GUESS (medium)
+    char* stop = b ? (char*)&((Struct_1404cb8f0_unk10_el*)b)[self->map.capacity] : 0;  // src: GUESS (medium)
     char* val = 0;  // src: GUESS (medium)
     Struct_1404cb8f0_cur* cur = 0;  // src: GUESS (medium)
     char* lim = 0;  // src: GUESS (medium)
     if (b) {
-        lim = (char*)&((Struct_1404cb8f0_unk10_el*)b)[self->mapCapacity];
+        lim = (char*)&((Struct_1404cb8f0_unk10_el*)b)[self->map.capacity];
         bool seen = false;  // src: GUESS (low)
         cur = (Struct_1404cb8f0_cur*)b;
         do {
@@ -3052,9 +2987,9 @@ void NavMeshObstacleManager::QueueTasks() {
         while ((char*)cur < lim && !cur->next);
     }
 
-    Struct_1404cb8f0_n* n = (Struct_1404cb8f0_n*)self->mapEntries;  // src: GUESS (medium)
+    Struct_1404cb8f0_n* n = (Struct_1404cb8f0_n*)self->map.entries;  // src: GUESS (medium)
     if (n) {
-        unsigned left = self->mapCapacity;  // src: GUESS (low)
+        unsigned left = self->map.capacity;  // src: GUESS (low)
         if (left) {
             do {
                 --left;
@@ -3064,13 +2999,13 @@ void NavMeshObstacleManager::QueueTasks() {
                 }
                 ++n;
             } while (left);
-            left = self->mapCapacity;
+            left = self->map.capacity;
         }
-        self->mapFreeCount = left;
-        self->mapLastFreeIndex = left;
+        self->map.free = left;
+        self->map.good = left;
     } else {
-        *(unsigned long long*)&self->mapCapacity = 0;
-        self->mapLastFreeIndex = 0;
+        *(unsigned long long*)&self->map.capacity = 0;
+        self->map.good = 0;
     }
 }
 

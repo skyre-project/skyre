@@ -74,6 +74,7 @@ struct BipedAnim;
 #include "types/Struct_14021b950.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "types/BSLightingShaderProperty.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "win_macro_names.h"
 #include "array_element.h"
@@ -331,21 +332,10 @@ struct Struct_1406b6a90_ref {
 static_assert(sizeof(Struct_1406b6a90_ref) == 0xC, "Struct_1406b6a90_ref layout");
 }
 struct Pathing;
-namespace {
-// Struct_1406b6a90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406b6a90_entry {
-    unsigned int formId;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* entryData;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406b6a90_entry) == 0x18, "Struct_1406b6a90_entry layout");
-}
 struct Self;
 struct T;
 struct Rec;
 extern "C" bool ActorMover_GetCurrentRequest(ActorMover* self, void** out);  // 140792040
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, Actor* key);  // 1404d71a0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
@@ -1457,25 +1447,7 @@ long long Actor::Repath() {
     ref = (Struct_1406b6a90_ref*)outRef;
     if (outRef) {
         formId = (*(unsigned (**)(void*))((char*)*outRef + 8))(outRef);
-        creator_managers::PathingRequests* pathingRequests = creator_managers::PathingRequests::GetSingleton();
-        BSCRC32_CRC_4Bytes(&hashKey, formId);
-        // bucket lookup: table size is a power of two, so (size - 1) & hash picks the bucket
-        if (((char*)pathingRequests->creators.entries)) {
-            unsigned dec = pathingRequests->creators.capacity - 1;  // src: GUESS (high)
-            unsigned long long idx = dec & hashKey;  // src: GUESS (high)
-            Struct_1406b6a90_entry* entry = (Struct_1406b6a90_entry*)(((char*)pathingRequests->creators.entries) + idx * 0x18);  // src: GUESS (medium)
-            if (entry->next) {
-                while (entry->formId != formId) {
-                    entry = (Struct_1406b6a90_entry*)entry->next;
-                    if ((char*)entry == ((char*)pathingRequests->creators.sentinel))
-                        goto LABEL_10;
-                }
-                void* entryData = entry->entryData;  // src: GUESS (medium)
-                if (entryData)
-                    entryRef = (*(long long (**)(void*))(*(char**)entryData + 8))(entryData);
-            }
-        }
-    LABEL_10:
+        entryRef = (long long)creator_managers::Make<creator_managers::PathingRequests, char>(formId);
         retainedRef = entryRef;
         if (entryRef) {
             _InterlockedIncrement((volatile long*)(entryRef + 8));

@@ -76,18 +76,6 @@ static_assert(sizeof(Struct_140299ca0_node) == 0x10, "Struct_140299ca0_node layo
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 struct IOManager;
-namespace {
-// Struct_140299ca0_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140299ca0_map {
-    unsigned char _pad_0[0xC];
-    unsigned int bucketCount;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* table;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140299ca0_map) == 0x30, "Struct_140299ca0_map layout");
-}
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
@@ -202,7 +190,7 @@ bool BGSLocation::LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name
                         }
 
                         char* loc = (char*)this->overrideData;  // src: GUESS (medium)
-                        Struct_140299ca0_map* map = (Struct_140299ca0_map*)(loc ? loc + 0x18 : 0);  // src: GUESS (medium)
+                        clib::BSTScatterTable* map = (clib::BSTScatterTable*)(loc ? loc + 0x18 : 0);  // src: GUESS (medium)
                         unsigned* rec = buf;  // src: GUESS (medium)
                         for (u64 left = count; left; --left, rec += 3) {  // src: GUESS (low)
                             if (*(unsigned char*)&file->isBigEndian) {
@@ -216,9 +204,9 @@ bool BGSLocation::LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name
                             if (map) {
                                 unsigned h;  // src: GUESS (low)
                                 BSCRC32_CRC_4Bytes(&h, rec[0]);
-                                char* tbl = (char*)map->table;  // src: GUESS (low)
+                                char* tbl = (char*)map->entries;  // src: GUESS (low)
                                 if (tbl) {
-                                    Struct_140299ca0_node* node = &((Struct_140299ca0_node*)tbl)[(h & (map->bucketCount - 1))];  // src: GUESS (low)
+                                    Struct_140299ca0_node* node = &((Struct_140299ca0_node*)tbl)[(h & (map->capacity - 1))];  // src: GUESS (low)
                                     if (node->next) {
                                         for (;;) {
                                             if (node->key == rec[0]) {

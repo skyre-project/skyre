@@ -39,6 +39,8 @@
 #include "types/Struct_14051cfc0.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -269,24 +271,6 @@ extern "C" BSDistantObjectLargeRefExtraData* BSSubIndexTriShape_GetDistantObject
 extern "C" unsigned int DAT_1431df4d0[];
 extern "C" __declspec(thread) unsigned char tls_saveLoad;
 namespace {
-struct ReadLockGuard {
-    unsigned int* lock;
-    __forceinline ReadLockGuard(unsigned int* l) : lock(l) {
-        BSReadWriteLock_LockForRead(l);
-    }
-    __forceinline ~ReadLockGuard() {
-        BSReadWriteLock_UnlockForRead(lock);
-    }
-};
-
-struct ScatterEntry {
-    unsigned int key;
-    unsigned int pad;
-    void* val;
-    ScatterEntry* next;
-};
-}
-namespace {
 // Struct_140519530_unk08_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140519530_unk08_2 {
     unsigned char _pad_0[0xF4];
@@ -513,16 +497,6 @@ struct Struct_140518d40_cacheRoot {
     void* unk80;  // 80
 };
 static_assert(sizeof(Struct_140518d40_cacheRoot) == 0x88, "Struct_140518d40_cacheRoot layout");
-}
-namespace {
-// Struct_140518d40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140518d40_entry {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* cacheEntry;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140518d40_entry) == 0x18, "Struct_140518d40_entry layout");
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
@@ -1350,24 +1324,9 @@ void BGSTerrainNode::UpdateBlockVisibility() {
                             unsigned int key = ((unsigned int)x << 16) | (unsigned short)y;
                             TESObjectCELL* found = nullptr;
                             {
-                                ReadLockGuard guard(CellMapLock);
-                                unsigned int hash;
-                                BSCRC32_CRC_4Bytes(&hash, key);
-                                ScatterEntry* table = (ScatterEntry*)mgr->cellMap.entries;
-                                if (table) {
-                                    unsigned int mask = mgr->cellMap.capacity - 1;
-                                    ScatterEntry* entry = &table[hash & mask];
-                                    if (entry->next != nullptr) {
-                                        ScatterEntry* sentinel = (ScatterEntry*)mgr->cellMap.sentinel;
-                                        do {
-                                            if (entry->key == key) {
-                                                found = (TESObjectCELL*)entry->val;
-                                                break;
-                                            }
-                                            entry = entry->next;
-                                        } while (entry != sentinel);
-                                    }
-                                }
+                                rwlock::ScopedRead guard(CellMapLock);
+                                const uint32_t mapKey = key;
+                                hash_map::TableOf<uint32_t, TESObjectCELL*>(mgr->cellMap).Find(mapKey, found);
                             }
                             if (found && ((found->formFlags >> 3) & 1) == 0) {
                                 if (tls_saveLoad == 0)
@@ -1828,21 +1787,7 @@ unsigned long long BGSTerrainNode::UpdateWaterVisibility(NiNode* node /* src: GU
                                                    | ((unsigned)(short)(cellY + this->baseCellX) << 16);  // src: GUESS (low)
                                 TESObjectCELL* cacheEntry = 0;  // src: GUESS (low)
                                 BSReadWriteLock_LockForRead(CellMapLock);
-                                unsigned hashOut;  // src: GUESS (low)
-                                BSCRC32_CRC_4Bytes(&hashOut, cellKey);  // src: GUESS (low)
-                                char* bucketArr = (char*)cacheRoot->cellMap.entries;  // src: GUESS (low)
-                                if (bucketArr) {
-                                    Struct_140518d40_entry* entry = &((Struct_140518d40_entry*)bucketArr)[(hashOut & (cacheRoot->cellMap.capacity - 1))];  // src: GUESS (low)
-                                    bool atEnd = entry->next == nullptr;  // src: GUESS (low)
-                                    while (!atEnd) {
-                                        if (entry->key == cellKey) {
-                                            cacheEntry = (TESObjectCELL*)entry->cacheEntry;
-                                            break;
-                                        }
-                                        entry = (Struct_140518d40_entry*)entry->next;
-                                        atEnd = entry == cacheRoot->cellMap.sentinel;
-                                    }
-                                }
+                                hash_map::TableOf<uint32_t, TESObjectCELL*>(cacheRoot->cellMap).Find(cellKey, cacheEntry);
                                 BSReadWriteLock_UnlockForRead(CellMapLock);
                                 if (cacheEntry && (cacheEntry->formFlags & 8) == 0 && !tlsSlot->tlsBlock->unk5D8)
                                     cacheEntry = 0;

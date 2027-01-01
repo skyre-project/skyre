@@ -28,6 +28,7 @@
 #include "types/NiAVObject.h"
 #include "types/BSGeometry.h"
 #include "types/NiMeshParticleSystem.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiTransform.h"
 #include "new_object.h"
@@ -213,17 +214,7 @@ struct BSGeometry;
 extern "C" unsigned int BSGeometry_UpdateSelectedDownwardPass(BSGeometry* a1, NiUpdateData* a2, int a3);  // 140efc720
 extern "C" long long BSGeometry_UpdateRigidDownwardPass(BSGeometry* self, NiUpdateData* rec, int flags);  // 140efc760
 struct NiCloningProcess;
-namespace {
-// Struct_140f99bf0_bucketEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f99bf0_bucketEntry {
-    void* key;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f99bf0_bucketEntry) == 0x18, "Struct_140f99bf0_bucketEntry layout");
-}
 extern "C" long long BSGeometry_ProcessClone(BSGeometry* a, NiCloningProcess* b);  // 140efc9f0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 struct NiParticles;
 extern "C" NiParticles* NiParticles_ctor_05720(NiParticles* self);  // 140f05720
 extern "C" char DAT_141a5ec88[];
@@ -676,20 +667,9 @@ void NiParticleSystem::SetSelectiveUpdateFlags(bool* a, void* /*unused*/, bool* 
 // sub_140f99bf0: notify-list walk over hash bucket for a1, then tail-dispatch to a1->[0x158] vfunc+0xE8.
 long long NiParticleSystem::ProcessClone(clib::BSTScatterTable* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f99bf0);
-    unsigned hashIdx;  // src: GUESS (medium)
     BSGeometry_ProcessClone((BSGeometry*)this, (NiCloningProcess*)kCloning);
-    BSCRC32_CRC_8Bytes(&hashIdx, (unsigned long long)this);
-    char* bucketTable = (char*)kCloning->entries;  // src: GUESS (medium)
-    if (bucketTable) {
-        unsigned long long bucketIndex = (unsigned long long)(kCloning->capacity - 1) & (unsigned long long)hashIdx;  // src: GUESS (low)
-        Struct_140f99bf0_bucketEntry* bucketEntry = &((Struct_140f99bf0_bucketEntry*)bucketTable)[bucketIndex];  // src: GUESS (low)
-        if (bucketEntry->next) {
-            do {
-                if ((char*)bucketEntry->key == (char*)this)
-                    break;
-                bucketEntry = (Struct_140f99bf0_bucketEntry*)bucketEntry->next;
-            } while ((char**)bucketEntry != (char**)kCloning->sentinel);
-        }
+    uint64_t value;
+    if (hash_map::TableOf<uint64_t, uint64_t>(*kCloning).Find((unsigned long long)this, value)) {
     }
     PSysModifierListNode* modNode = (PSysModifierListNode*)this->modifierList.head;  // src: GUESS (medium)
     while (modNode) {

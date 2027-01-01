@@ -24,6 +24,7 @@
 #include "skd_ints.h"
 #include "types/BGSHeadPart.h"
 #include "types/Actor.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include <windows.h>
 #include "polymorphic_object.h"
@@ -188,26 +189,12 @@ static_assert(sizeof(Struct_1403e7bd0_container) == 0x128, "Struct_1403e7bd0_con
 namespace {
 // Struct_1403e8b50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e8b50_table {
-    unsigned char _pad_0[0x1C];
-    unsigned int capacity;  // 1C  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* sentinel;  // 28  src: GUESS (medium)
-    unsigned char _pad_30[0x8];
-    void* buckets;  // 38  src: GUESS (low)
+    unsigned char _pad_0[0x10];         // 00
+    clib::BSTScatterTable map;          // 10
 };
 static_assert(sizeof(Struct_1403e8b50_table) == 0x40, "Struct_1403e8b50_table layout");
 }
 
-namespace {
-// Struct_1403e8b50_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403e8b50_entry {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    long long attackAnimations;                    // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e8b50_entry) == 0x18, "Struct_1403e8b50_entry layout");
-}
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 extern "C" {
 void TESForm_ctor(void* self) throw(...);
@@ -427,7 +414,6 @@ extern "C" char DAT_1433d49d8[];
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
 extern "C" void* _alloca(unsigned long long);
 extern "C" unsigned long long* BSFixedString_write(unsigned long long* self, const char* str);  // 140eb1120
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void TESRace_dtor_e3350(void*);  // 1403e3350
 namespace {
 // Struct_1403e3650_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1810,29 +1796,8 @@ bool TESRace::SetFormEditorID(const char* str /* src: GUESS (high) */) {
 // Lookup a keyed entry in a per-slot hash table; returns the stored value or 0.
 long long TESRace::LookupSlotHashValue(int slot /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */) {
     SKD_FN(1403e8b50);
-    s64 result = 0;  // src: GUESS (high)
-    // Per-slot table pointers live in this->attackAnimationArrayMap[] (offset 0x2D0); the table itself is not typed in the headers.
     Struct_1403e8b50_table* table = (Struct_1403e8b50_table*)this->attackAnimationArrayMap[slot];  // src: GUESS (medium)
-    if (table) {
-        unsigned int hash;  // src: GUESS (high)
-        BSCRC32_CRC_4Bytes(&hash, key);
-        // Bucket array at +0x38; bucket count at +0x1C is a power of two, so mask with count-1.
-        char* buckets = (char*)table->buckets;  // src: GUESS (medium)
-        if (buckets) {
-            unsigned int idx = hash & (table->capacity - 1);  // src: GUESS (high)
-            Struct_1403e8b50_entry* entry = &((Struct_1403e8b50_entry*)buckets)[idx];  // src: GUESS (medium)
-            if (entry->next) {
-                // Walk the collision chain until the sentinel at +0x28.
-                do {
-                    if (entry->key == key)
-                        return entry->attackAnimations;
-                    entry = (Struct_1403e8b50_entry*)entry->next;
-                } while (entry != table->sentinel);
-                return 0;
-            }
-        }
-    }
-    return result;
+    return table ? hash_map::TableOf<uint32_t, long long>(table->map).ValueOf(key) : 0;
 }
 
 // sub_1403eb840  name: TESRace::~TESRace  // src: COMMONLIB (vtable slot 0x0: ~TESRace() override)

@@ -7,7 +7,10 @@
 #include "types/ExtraAliasInstanceArray.h"
 #include "mem_tag_aligned_stl_free.h"
 #include "skd_ints.h"
+#include "hash_map.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
+extern "C" clib::BSTScatterTableBody g_BGSRefAlias_Load_data_4;  // the whole hash map
 
 // Opaque_1401881d0_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401881d0_data;
@@ -77,11 +80,6 @@ struct QRec : Heap {
     void* info;
     QRec() : quest(0), stage(0), info(0) {}
 };
-struct HNode {
-    long long key;
-    char* value;
-    HNode* next;
-};
 
 // sub_14017b060  name: ExtraAliasInstanceArray::ExtraAliasInstanceArray  // src: FO4_PDB (ExtraAliasInstanceArray::ExtraAliasInstanceArray, vtref sim 0.72)
 // ExtraAliasInstanceArray ctor (base + three sub-objects constructed in order; unwind dtors per state)
@@ -135,19 +133,7 @@ skipSize:
             long long key = (long long)rec->stage;
             if (key != 0) {
                 Opaque_1401881d0_val* val = 0;
-                unsigned h;
-                BSCRC32_CRC_8Bytes(&h, key);
-                HNode* nd;
-                if (g_BGSRefAlias_pScatterEntry_5 != 0 &&
-                    (nd = (HNode*)(g_BGSRefAlias_pScatterEntry_5 + (unsigned long long)(g_BGSRefAlias_int_4 - 1u & h) * 0x18), nd->next != 0)) {
-                    do {
-                        if (nd->key == key) {
-                            val = (Opaque_1401881d0_val*)nd->value;
-                            break;
-                        }
-                        nd = nd->next;
-                    } while (nd != (HNode*)PTR_DAT_14209a450);
-                }
+                hash_map::TableOf<uint64_t, Opaque_1401881d0_val*>(g_BGSRefAlias_Load_data_4).GetAt(key, val);
                 rec->info = val;
             }
             off += 8;

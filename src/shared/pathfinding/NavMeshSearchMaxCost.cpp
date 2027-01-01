@@ -1,7 +1,6 @@
 // NavMeshSearchMaxCost: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshSearchMaxCost.h
 #include "types/NavMeshSearchMaxCost.h"
-#include "types/BSNavmesh.h"
 #include <windows.h>
 #include "types/BSPathingLocation.h"
 #include "types/Struct_1404f01e0.h"
@@ -14,6 +13,7 @@
 #include <stddef.h>
 #include "types/NavMeshSearchNode.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 extern "C" char DAT_1418de918[];
 extern "C" void BSNavmeshSearch_dtor(void* a);  // 1411ff770
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -32,6 +32,44 @@ struct Struct_1404f01e0_entry {
     unsigned long long reference;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404f01e0_entry) == 0x18, "Struct_1404f01e0_entry layout");
+}
+namespace {
+// Struct_1404f01e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404f01e0_self {
+    unsigned char _pad_0[0x48];
+    clib::BSTScatterTableBody nodeMap;            // 48  src: GUESS (low) (field of NavMeshSearchMaxCost)
+    unsigned char _pad_70[0x8];
+    unsigned char openNodeBuckets[0xA0];          // 78  src: GUESS (low) (field of NavMeshSearchMaxCost)
+    unsigned long long bestNodeSoFar;          // 118  src: GUESS (low) (field of NavMeshSearchMaxCost)
+    unsigned long long lastSearchedNode;          // 120  src: GUESS (low) (field of NavMeshSearchMaxCost)
+    unsigned long long startAStarNode;          // 128  src: GUESS (low) (field of NavMeshSearchMaxCost)
+    unsigned char _pad_130[0x28];
+    unsigned char isTaskletThread;  // 158  src: GUESS (medium)
+    unsigned char _pad_159[0x7];
+    unsigned long long fromMesh;          // 160  src: GUESS (medium)
+    unsigned short fromTri;              // 168  src: GUESS (medium)
+    unsigned char _pad_16A[0x6];
+    float fromX;                       // 170  src: GUESS (medium)
+    float fromY;                       // 174  src: GUESS (medium)
+    float fromZ;                       // 178  src: GUESS (medium)
+    unsigned char _pad_17C[0x4];
+    void* navRef;                       // 180  src: GUESS (low)
+    unsigned short triIndex;              // 188  src: GUESS (low)
+    unsigned char _pad_18A[0x6];
+    float toX;                       // 190  src: GUESS (medium)
+    float toY;                       // 194  src: GUESS (medium)
+    float toZ;                       // 198  src: GUESS (medium)
+    unsigned char _pad_19C[0x4];
+    void* filters;  // 1A0  src: GUESS (low) (field of NavMeshSearchMaxCost)
+    unsigned char _pad_1A8[0x8];
+    void* currentRequest;               // 1B0  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::rCurrentRequest)
+    void* badNodes;                     // 1B8  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::rBadNodes)
+    void* highLevelSolution;            // 1C0  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::rHighLevelSolution)
+    float maxDist;                       // 1C8  src: GUESS (low) (field of NavMeshSearchMaxCost)
+    unsigned char hasGoalNode;          // 1CC  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::bHasGoalNode)
+    unsigned char _pad_1CD[0x3];
+};
+static_assert(sizeof(Struct_1404f01e0_self) == 0x1D0, "Struct_1404f01e0_self layout");
 }
 namespace {
 // Struct_1404f01e0_startPoint: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -94,6 +132,60 @@ struct MaxCostFilters {
     }
 };
 
+}
+namespace {
+// Struct_1404f0530_fromMesh: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404f0530_fromMesh {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* vertices;  // 10  src: GUESS (medium)
+    unsigned char _pad_18[0x10];
+    void* triangles;  // 28  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1404f0530_fromMesh) == 0x30, "Struct_1404f0530_fromMesh layout");
+}
+namespace {
+// Struct_1404f0530_toMesh: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404f0530_toMesh {
+    unsigned char _pad_0[0x10];
+    void* vertices;  // 10  src: GUESS (medium)
+    unsigned char _pad_18[0x10];
+    void* triangles;  // 28  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1404f0530_toMesh) == 0x30, "Struct_1404f0530_toMesh layout");
+}
+namespace {
+// Struct_1404f0530_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404f0530_self {
+    unsigned char _pad_0[0x118];
+    void* bestNodeSoFar;  // 118  src: GUESS (low) (field of NavMeshSearchMaxCost)
+    unsigned char _pad_120[0x38];
+    unsigned char isTaskletThread;  // 158  src: GUESS (medium)
+    unsigned char _pad_159[0x7];
+    void* fromMesh;                       // 160  src: GUESS (medium)
+    unsigned short fromTri;              // 168  src: GUESS (low)
+    unsigned char _pad_16A[0x6];
+    float fromX;                       // 170  src: GUESS (medium)
+    float fromY;                       // 174  src: GUESS (medium)
+    float fromZ;                       // 178  src: GUESS (medium)
+    unsigned char _pad_17C[0x4];
+    void* toMesh;                       // 180  src: GUESS (low)
+    unsigned short toTri;              // 188  src: GUESS (low)
+    unsigned char _pad_18A[0x6];
+    float toX;                       // 190  src: GUESS (medium)
+    float toY;                       // 194  src: GUESS (medium)
+    float toZ;                       // 198  src: GUESS (medium)
+    unsigned char _pad_19C[0x4];
+    void* filters;  // 1A0  src: GUESS (low) (field of NavMeshSearchMaxCost)
+    unsigned char _pad_1A8[0x8];
+    void* currentRequest;               // 1B0  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::rCurrentRequest)
+    void* badNodes;                     // 1B8  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::rBadNodes)
+    void* highLevelSolution;            // 1C0  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::rHighLevelSolution)
+    float maxCost;                       // 1C8  src: GUESS (low)
+    unsigned char hasGoalNode;          // 1CC  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::bHasGoalNode)
+    unsigned char _pad_1CD[0x3];
+};
+static_assert(sizeof(Struct_1404f0530_self) == 0x1D0, "Struct_1404f0530_self layout");
 }
 extern "C" void AStarSearch_GetPathToNode(void*, NavMeshSearchNode* node, char* out20, char* out18);  // 1404efcf0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -185,13 +277,13 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost::DeletingDtor(unsigned int flags /* s
 // sub_1404f01e0 — navmesh pathing search setup and execution
 uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPathingLocation* refr /* src: GUESS (medium) */, NavmeshPathResult* pathOutput /* src: GUESS (low) */, Struct_1404f01e0* triOut /* src: GUESS (low) */) {
     SKD_FN(1404f01e0);
-    NavMeshSearchMaxCost* self /* src: GUESS (high) */ = this;
+    Struct_1404f01e0_self* self /* src: GUESS (high) */ = (Struct_1404f01e0_self*)this;
     Struct_1404f01e0_startPoint* startPoint /* src: GUESS (low) */ = (Struct_1404f01e0_startPoint*)startPoint__p;
-    self->fromMesh = (void *)startPoint->mesh;
+    self->fromMesh = startPoint->mesh;
     self->fromTri = startPoint->triangle;
-    *(uint32_t*)&self->fromLocation.x = startPoint->positionX;
-    *(uint32_t*)&self->fromLocation.y = startPoint->positionY;
-    *(uint32_t*)&self->fromLocation.z = startPoint->positionZ;
+    *(uint32_t*)&self->fromX = startPoint->positionX;
+    *(uint32_t*)&self->fromY = startPoint->positionY;
+    *(uint32_t*)&self->fromZ = startPoint->positionZ;
 
     if ((uint64_t)pathOutput->nodes.data != 0) {
         pathOutput->nodes.size = 0;
@@ -202,10 +294,10 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPat
     }
 
     // Release each cached entry's extra reference before resetting the list.
-    Struct_1404f01e0_entry* entry = (Struct_1404f01e0_entry*)self->nodeMapEntries;  // src: GUESS (medium)
+    Struct_1404f01e0_entry* entry = (Struct_1404f01e0_entry*)self->nodeMap.entries;  // src: GUESS (medium)
     uint32_t count;  // src: GUESS (medium)
     if (entry) {
-        count = self->nodeMapCapacity;
+        count = self->nodeMap.capacity;
         if (count) {
             do {
                 --count;
@@ -215,14 +307,14 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPat
                 }
                 ++entry;
             } while (count);
-            count = self->nodeMapCapacity;
+            count = self->nodeMap.capacity;
         }
     } else {
-        self->nodeMapCapacity = 0;
+        self->nodeMap.capacity = 0;
         count = 0;
     }
-    self->nodeMapFree = count;
-    self->nodeMapGood = count;
+    self->nodeMap.free = count;
+    self->nodeMap.good = count;
 
     memset(&self->openNodeBuckets, 0, 0xA0);
     _ReadWriteBarrier();
@@ -236,9 +328,9 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPat
         char found = BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)refr, &sp.p, (unsigned short*)&triOut);  // src: GUESS (medium)
         RefObj* navRef = sp.p;  // src: GUESS (medium)
         if (found) {
-            self->toMesh = navRef;
+            self->navRef = navRef;
             uint16_t triIdx = (uint16_t)(uintptr_t)triOut;
-            self->toTri = triIdx;
+            self->triIndex = triIdx;
             uint16_t* tri = (uint16_t*)((char*)navRef->triangles + ((size_t)triIdx << 4));
             float* verts = navRef->vertices;
             size_t cornerA = (size_t)tri[0] * 3;
@@ -248,17 +340,17 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPat
             float cx = (verts[cornerB] + verts[cornerA] + verts[cornerC]) * third;
             float cy = (verts[cornerB + 1] + verts[cornerA + 1] + verts[cornerC + 1]) * third;
             float cz = (verts[cornerB + 2] + verts[cornerA + 2] + verts[cornerC + 2]) * third;
-            self->toLocation.x = cx;
-            self->toLocation.y = cy;
-            self->toLocation.z = cz;
+            self->toX = cx;
+            self->toY = cy;
+            self->toZ = cz;
             self->hasGoalNode = 1;
         }
     }
 
     // Straight-line distance from the start point to the triangle centre.
-    float dx = self->fromLocation.x - self->toLocation.x;
-    float dy = self->fromLocation.y - self->toLocation.y;
-    float dz = self->fromLocation.z - self->toLocation.z;
+    float dx = self->fromX - self->toX;
+    float dy = self->fromY - self->toY;
+    float dz = self->fromZ - self->toZ;
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
 
     void* obj = (void*)startPoint->mesh;
@@ -266,8 +358,8 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPat
     uint64_t combined = ((uint64_t)(uint32_t)((uint32_t)handleHigh << 16)) | (uint64_t)startPoint->triangle;
     AStarSearch_AddNode(self, combined, startPoint, dist);
 
-    MaxCostFilters filters((char*)self->currentRequest, self->highLevelSolution, self->badNodes, (*(float*)&self->maxDist));
-    self->filters = (BSNavmeshSearchFilters *)&filters;
+    MaxCostFilters filters((char*)self->currentRequest, self->highLevelSolution, self->badNodes, self->maxDist);
+    self->filters = &filters;
 
     BSWin32TaskletManager* threadMgr = BSTaskletManager_QInstance();  // src: GUESS (low)
     DWORD tid = GetCurrentThreadId();
@@ -291,17 +383,17 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPat
 // sub_1404f0530: BSNavmeshSearch max-cost search step
 uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS (medium) */, void* a3, void* fromRef__p, uint32_t* srcVec /* src: GUESS (medium) */, void* toRef__p, float maxCost /* src: GUESS (medium) */) {
     SKD_FN(1404f0530);
-    NavMeshSearchMaxCost* self /* src: GUESS (medium) */ = this;
+    Struct_1404f0530_self* self /* src: GUESS (medium) */ = (Struct_1404f0530_self*)this;
     NavTriRef* fromRef /* src: GUESS (medium) */ = (NavTriRef*)fromRef__p;
     NavTriRef* toRef /* src: GUESS (medium) */ = (NavTriRef*)toRef__p;
     (void)a3;
-    BSNavmesh* fromMesh = (BSNavmesh*)fromRef->mesh;  // src: GUESS (medium)
+    Struct_1404f0530_fromMesh* fromMesh = (Struct_1404f0530_fromMesh*)fromRef->mesh;  // src: GUESS (medium)
     self->fromMesh = fromMesh;
     uint16_t fromTri = fromRef->tri;  // src: GUESS (medium)
     self->fromTri = fromTri;
 
-    uint16_t* fromCornerList = (uint16_t*)((char*)fromMesh->triangles.data + ((uint64_t)fromTri << 4));
-    float* verts1 = (float*)fromMesh->vertices.data;
+    uint16_t* fromCornerList = (uint16_t*)((char*)fromMesh->triangles + ((uint64_t)fromTri << 4));
+    float* verts1 = (float*)fromMesh->vertices;
     uint64_t fromCornerA = (uint64_t)fromCornerList[0] * 3;
     uint64_t fromCornerB = (uint64_t)fromCornerList[1] * 3;
     uint64_t fromCornerC = (uint64_t)fromCornerList[2] * 3;
@@ -311,13 +403,13 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
     float cy = (verts1[fromCornerB + 1] + verts1[fromCornerA + 1] + verts1[fromCornerC + 1]) * scale;
     float cz = (verts1[fromCornerB + 2] + verts1[fromCornerA + 2] + verts1[fromCornerC + 2]) * scale;
 
-    self->fromLocation.x = cx;
-    self->fromLocation.y = cy;
-    self->fromLocation.z = cz;
+    self->fromX = cx;
+    self->fromY = cy;
+    self->fromZ = cz;
 
-    float dx = cx - self->toLocation.x;
-    float dy = cy - self->toLocation.y;
-    float dz = cz - self->toLocation.z;
+    float dx = cx - self->toX;
+    float dy = cy - self->toY;
+    float dz = cz - self->toZ;
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium) distance from previous centroid
 
     void* fromMeshObject = self->fromMesh;
@@ -327,13 +419,13 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
 
     if (toRef->mesh != nullptr || toRef->tri != 0xFFFF) {
         self->hasGoalNode = 1;
-        BSNavmesh* toMesh = (BSNavmesh*)toRef->mesh;  // src: GUESS (medium)
+        Struct_1404f0530_toMesh* toMesh = (Struct_1404f0530_toMesh*)toRef->mesh;  // src: GUESS (medium)
         self->toMesh = toMesh;
         uint16_t toTri = toRef->tri;  // src: GUESS (medium)
         self->toTri = toTri;
 
-        uint16_t* toCornerList = (uint16_t*)((char*)toMesh->triangles.data + ((uint64_t)toTri << 4));
-        float* verts2 = (float*)toMesh->vertices.data;
+        uint16_t* toCornerList = (uint16_t*)((char*)toMesh->triangles + ((uint64_t)toTri << 4));
+        float* verts2 = (float*)toMesh->vertices;
         uint64_t toOffsetA = (uint64_t)toCornerList[0] * 3;
         float toYA = verts2[toOffsetA + 1];
         float toZA = verts2[toOffsetA + 2];
@@ -344,14 +436,14 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
         float toYC = verts2[toOffsetC + 1];
         float toZC = verts2[toOffsetC + 2];
 
-        self->toLocation.x = (verts2[toOffsetB] + verts2[toOffsetA] + verts2[toOffsetC]) * scale;
-        self->toLocation.y = (toYB + toYA + toYC) * scale;
-        self->toLocation.z = (toZA + toZB + toZC) * scale;
+        self->toX = (verts2[toOffsetB] + verts2[toOffsetA] + verts2[toOffsetC]) * scale;
+        self->toY = (toYB + toYA + toYC) * scale;
+        self->toZ = (toZA + toZB + toZC) * scale;
     } else {
         self->hasGoalNode = 0;
     }
 
-    (*(float*)&self->maxDist) = maxCost;
+    self->maxCost = maxCost;
 
     ScrapArray arr1;
     ScrapArray arr2;
@@ -364,8 +456,8 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
         ((char*)self->currentRequest),
         self->highLevelSolution,
         self->badNodes,
-        (*(float*)&self->maxDist));
-    self->filters = (BSNavmeshSearchFilters *)&filters;
+        self->maxCost);
+    self->filters = &filters;
 
     BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();  // src: GUESS (low) global manager
     DWORD tid = GetCurrentThreadId();

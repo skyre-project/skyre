@@ -65,6 +65,7 @@
 #include "types/FixedStrings.h"
 #include "free_global_block.h"
 #include "skd_ints.h"
+#include "hash_map.h"
 
 namespace {
 // Struct_1403bbd80_playerSkills: the fields this code uses; src: SHAPE (8 accesses, class not known)
@@ -102,13 +103,6 @@ struct Struct_1403c71f0_self_b {
 };
 }
 
-namespace {
-// Struct_1403c8d90_g_TESNPC_ptr_2_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1403c8d90_g_TESNPC_ptr_2_el {
-    unsigned char unk00[0x10];          // 00
-    long long next;                    // 10  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1403cbca0_prevNode: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -225,14 +219,6 @@ struct Struct_1403c71f0_p {
 static_assert(sizeof(Struct_1403c71f0_p) == 0x120, "Struct_1403c71f0_p layout");
 }
 
-namespace {
-// Struct_1403c8d90_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c8d90_unk08 {
-    unsigned char _pad_0[0x10];
-    unsigned int overlayCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c8d90_unk08) == 0x14, "Struct_1403c8d90_unk08 layout");
-}
 
 namespace {
 // Struct_1403be3c0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -436,15 +422,6 @@ struct Struct_1403cbca0_node {
 static_assert(sizeof(Struct_1403cbca0_node) == 0x10, "Struct_1403cbca0_node layout");
 }
 
-namespace {
-// Struct_1403c8c00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403c8c00_entry {
-    unsigned long long actorBase;           // 00  src: GUESS (medium)
-    unsigned long long unk08;           // 08
-    Struct_1403c8c00_entry* next;      // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c8c00_entry) == 0x18, "Struct_1403c8c00_entry layout");
-}
 
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14209c9d0[];
@@ -455,6 +432,7 @@ extern "C" void* BGSLocalizedString_ctor_0d060(void* out, const char* name);  //
 #include "types/UI.h"
 #include "singletons.h"
 #include "second_base.h"
+extern "C" clib::BSTScatterTableBody g_TESNPC_SetAlternateHeadPartList_data;  // the whole hash map
 struct BGSSaveLoadGame;
 struct NiUpdateData;
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -933,7 +911,6 @@ extern "C" unsigned char DAT_142078618;
 extern "C" unsigned int DAT_14209c8c4;
 extern "C" void* DAT_14209c8d0;
 extern "C" void* DAT_14209c8e0;
-extern "C" char* PTR_DAT_14209c8d0;
 extern "C" void BSSimpleList_Clear_cd740(void* obj, Opaque_1403cd740_callback*, long long);
 extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void* a, void* b);  // 1403cd9e0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -1447,24 +1424,12 @@ void TESNPC::UpdateNeck(void* p__p) {
     RC* p = (RC*)p__p;
     Ref ref(p);
     if (p == 0) {
-        unsigned h;
-        BSCRC32_CRC_8Bytes(&h, (unsigned long long)this);
-        Ent* tbl = g_TESNPC_UpdateNeck_pEntry_2;
-        if (tbl == 0) return;
-        Ent* e = &tbl[(g_TESNPC_UpdateNeck_int - 1) & h];
-        if (e->next == 0) return;
-        Ent* sent = g_TESNPC_UpdateNeck_pEntry;
-        for (;;) {
-            if (e->key == this) {
-                RC* v = e->val;
-                if (v != 0) {
-                    _InterlockedIncrement(&v->rc);
-                    ref.p = v;
-                }
-                break;
+        RC* v;
+        if (hash_map::TableOf<uint64_t, RC*>(*(const clib::BSTScatterTableBody*)&g_TESNPC_data).Find((unsigned long long)this, v)) {
+            if (v != 0) {
+                _InterlockedIncrement(&v->rc);
+                ref.p = v;
             }
-            e = e->next;
-            if (e == sent) break;
         }
         if (ref.p == 0) return;
     }
@@ -2871,21 +2836,7 @@ bool TESNPC::HasOverlays() {
     if ((int)this->formID == 7 && g_pPlayer != 0) {
         unsigned long long val = 0;  // src: GUESS (medium) (hash lookup result, 0 if not found)
         unsigned long long key = Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (medium) (hash key of owner)
-        unsigned int hash;  // src: GUESS (medium) (hash of key from sub_140ce25f0)
-        BSCRC32_CRC_8Bytes(&hash, key);  // CRC32Calculator::SizeOf64: hashes the key into 'hash'
-        if (g_TESNPC_ptr_2 != 0) {
-            unsigned long long idx = hash & (g_TESNPC_int - 1u);  // src: GUESS (medium) (bucket index)
-            Struct_1403c8c00_entry* entry = &((Struct_1403c8c00_entry*)g_TESNPC_ptr_2)[idx];  // src: GUESS (medium) (hash bucket node)
-            if (entry->next != 0) {
-                while (entry->actorBase != key) {
-                    entry = entry->next;
-                    if (entry == g_TESNPC_ptr)
-                        goto done;
-                }
-                val = entry->unk08;
-            }
-        }
-    done:
+        hash_map::TableOf<uint64_t, uint64_t>(g_TESNPC_SetAlternateHeadPartList_data).GetAt(key, val);
         TESRace* candRace = g_pPlayer->charGenRace;  // src: GUESS (low) (owner field, compared against race)
         return candRace != 0 && candRace != this->race && val != 0;
     } else {
@@ -2900,23 +2851,10 @@ bool TESNPC::HasOverlays() {
 long long TESNPC::GetBaseOverlays() {
     SKD_FN(1403c8d00);
     if (this != nullptr) {
-        unsigned hashOut[8];  // src: GUESS (medium) hash output buffer filled by CRC32Calculator::SizeOf64
-        BSCRC32_CRC_8Bytes(hashOut, (long long)this);
-        if (g_TESNPC_ptr_2 != nullptr) {
-            u64 bucket = ((g_TESNPC_int)-1u) & (unsigned long long)hashOut[0];  // src: GUESS (medium) bucket index from masked hash [retyped bucket -> u64: GUESS (confidence: low), read off the code]
-            Struct_1403c8d00_node* node = (Struct_1403c8d00_node*)(((char*)g_TESNPC_ptr_2) + bucket * 0x18);  // src: GUESS (medium) first entry in the bucket chain
-            if (*(long long*)(((char*)g_TESNPC_ptr_2) + 0x10 + bucket * 0x18) != 0) {
-                do {
-                    if (node->key == (long long)this) {
-                        Struct_1403c8d00_record* record = (Struct_1403c8d00_record*)node->overlayData;  // src: GUESS (medium) mapped record pointer
-                        if (record == 0) return 0;
-                        if (record->overlayCount == 0) return 0;  // count at +0x10 must be non-zero
-                        return record->overlays;  // src: GUESS (low)
-                    }
-                    node = node->next;  // next chain entry
-                } while ((long long*)node != (long long*)(*(char**)&g_TESNPC_ptr));
-            }
-        }
+        Struct_1403c8d00_record* record = nullptr;  // src: GUESS (medium) mapped record pointer
+        hash_map::TableOf<uint64_t, Struct_1403c8d00_record*>(g_TESNPC_SetAlternateHeadPartList_data).GetAt((uint64_t)this, record);
+        if (record && record->overlayCount)
+            return record->overlays;
     }
     return 0;
 }
@@ -2925,22 +2863,11 @@ long long TESNPC::GetBaseOverlays() {
 // sub_1403c8d90 -- hash-table lookup of key -> entry; returns entry->+0x10 or 0
 unsigned TESNPC::GetNumBaseOverlays() {
     SKD_FN(1403c8d90);
-    unsigned hash;  // src: GUESS (medium) hash of key, filled by sub_140ce25f0
     if (this != nullptr) {
-        BSCRC32_CRC_8Bytes(&hash, (long long)this);
-        if (g_TESNPC_ptr_2 != nullptr) {
-            unsigned long long bucket = ((g_TESNPC_int)-1u) & hash;  // src: GUESS (medium) bucket index
-            Struct_1403c8d00_node* node = (Struct_1403c8d00_node*)&((Struct_1403c8d90_g_TESNPC_ptr_2_el*)g_TESNPC_ptr_2)[bucket];  // src: GUESS (medium) chain node
-            if (((Struct_1403c8d90_g_TESNPC_ptr_2_el*)g_TESNPC_ptr_2)[bucket].next != 0) {
-                do {
-                    if (node->key == (long long)this) {
-                        if (node->overlayData == 0) return 0;
-                        return ((Struct_1403c8d90_unk08*)node->overlayData)->overlayCount;
-                    }
-                    node = node->next;
-                } while ((char*)node != PTR_DAT_14209c8d0);
-            }
-        }
+        Struct_1403c8d00_record* record = nullptr;
+        hash_map::TableOf<uint64_t, Struct_1403c8d00_record*>(g_TESNPC_SetAlternateHeadPartList_data).GetAt((uint64_t)this, record);
+        if (record)
+            return record->overlayCount;
     }
     return 0;
 }

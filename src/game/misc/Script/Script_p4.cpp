@@ -1601,10 +1601,10 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
             Struct_14036efb0* map = (Struct_14036efb0*)TESForm_pAllForms;
             Struct_14036efb0_cur* cur = nullptr;
             char* endEntry = nullptr;
-            char* entries = (char*)map->buckets;
+            char* entries = (char*)map->map.entries;
             char* stopEntry;
             if (entries) {
-                endEntry = entries + 0x18ULL * (map->bucketCount);
+                endEntry = entries + 0x18ULL * (map->map.capacity);
                 bool found = false;
                 cur = (Struct_14036efb0_cur*)entries;
                 do {
@@ -1614,7 +1614,7 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
                     else
                         ++cur;
                 } while (!found);
-                stopEntry = entries + 0x18ULL * (map->bucketCount);
+                stopEntry = entries + 0x18ULL * (map->map.capacity);
             } else {
                 stopEntry = nullptr;
             }

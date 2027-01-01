@@ -41,6 +41,7 @@
 #include "types/BSHandleRefObject.h"
 #include "types/Struct_1407e16e0.h"
 #include "types/Struct_1402cdb80.h"
+#include "hash_map.h"
 
 namespace {
 // Struct_1403d5ef0_entries_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -1096,15 +1097,6 @@ struct Struct_1403d5810_threadState {
     unsigned char _pad_5DA[0x6];
 };
 static_assert(sizeof(Struct_1403d5810_threadState) == 0x5E0, "Struct_1403d5810_threadState layout");
-}
-namespace {
-// Struct_1403d5810_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403d5810_node {
-    unsigned int formID;                 // 00  src: GUESS (medium)
-    unsigned int reserveCount;                 // 04  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d5810_node) == 0x10, "Struct_1403d5810_node layout");
 }
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 // sub_1403d58d0: walk table at DAT_14209cc50 (16-byte entries), release flagged entries, reset count globals.
@@ -2851,22 +2843,10 @@ bool TESQuest::IsFormReserved(unsigned formId /* src: GUESS (medium) */) {
         return 0;
     if (formId == 0x14)
         return 0;
-    unsigned hashValue;  // src: GUESS (medium) (hash of formId)
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hashValue, formId);
-    char* bucketArray = (*(char**)&g_TESQuest_pNode16_2);  // src: GUESS (medium) (hash bucket array)
-    if (!bucketArray)
+    unsigned int value;
+    if (!hash_map::TableOf<uint32_t, uint32_t>(*(const clib::BSTScatterTableBody*)&TESQuest_ReservedFormMap).Find(formId, value))
         return 0;
-    unsigned long long bucketIndex = (unsigned long long)((*(unsigned*)&g_TESQuest_int) - 1) & hashValue;  // src: GUESS (medium)
-    Struct_1403d5810_node* node = &((Struct_1403d5810_node*)bucketArray)[bucketIndex];  // src: GUESS (medium) (16-byte bucket entries)
-    if (!node->next)
-        return 0;
-    char* end = (*(char**)&g_TESQuest_pNode16);  // src: GUESS (medium) (chain sentinel)
-    while (node->formID != formId) {
-        node = (Struct_1403d5810_node*)node->next;
-        if ((char*)node == end)
-            return 0;
-    }
-    return node->reserveCount != 0;
+    return value != 0;
 }
 
 // sub_1403d58d0  name: TESQuest::ReleaseAllReservedForms  // src: FO4_PDB (order: between 1403d5810 and 1403d7b90; position, no other candidate close, 2 direct neighbours paired; FO4 size 159, here 124)

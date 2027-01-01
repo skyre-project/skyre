@@ -24,6 +24,7 @@
 #include "types/Struct_1406397e0.h"
 #include "types/FormSaveRecord.h"
 #include "types/ScrapHeap.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 struct ScrapHeap;
 struct TESDataHandler;
@@ -344,9 +345,6 @@ struct Struct_140634210_curEntry {
 };
 static_assert(sizeof(Struct_140634210_curEntry) == 0x28, "Struct_140634210_curEntry layout");
 }
-namespace {
-struct Struct_140634210_slotPtr;
-}
 // Opaque_140634210_subObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140634210_subObj;
 namespace {
@@ -363,15 +361,6 @@ struct Struct_140634210_inner {
     Struct_140634210_inner_unk00* unk00;  // 00
 };
 static_assert(sizeof(Struct_140634210_inner) == 0x8, "Struct_140634210_inner layout");
-}
-namespace {
-// Struct_140634210_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140634210_slotPtr {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned char stats[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_140634210_slotPtr* next;    // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140634210_slotPtr) == 0x28, "Struct_140634210_slotPtr layout");
 }
 namespace {
 // Struct_140634210_curGroup: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -446,7 +435,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned n);  // 140ce0f40
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
 extern "C" void* vtbl_1417efb40;
@@ -843,20 +831,10 @@ void BGSSaveLoadStatsMap::OutputStats() {
                             entry.flags = 0;
                             entry.pad14 = 0;
 
-                            unsigned int hashOut = 0;
-                            BSCRC32_CRC_8Bytes(&hashOut, (unsigned long long)baseForm);
-                            if (baseTable.entries) {
-                                Struct_140634210_slotPtr* slotPtr = (Struct_140634210_slotPtr*)(baseTable.entries + 0x28ULL * (hashOut & (baseTable.cap - 1)));
-                                if (slotPtr->next) {
-                                    while (slotPtr->key != baseForm) {
-                                        slotPtr = slotPtr->next;
-                                        if (slotPtr == baseTable.sentinel)
-                                            goto insert_base;
-                                    }
-                                    memcpy(&entry, &slotPtr->stats, 0x18);
-                                }
+                            hash_map::Bytes<24> value;
+                            if (hash_map::TableOf<uint64_t, hash_map::Bytes<24>>(baseTable).Find((unsigned long long)baseForm, value)) {
+                                memcpy(&entry, &value, 0x18);
                             }
-                        insert_base:
                             entry.count += 1;
                             entry.size += (unsigned int)item->size;
                             entry.flags |= item->changeFlags;

@@ -27,6 +27,7 @@
 #include "types/ScrapHeap.h"
 #include "skd_ints.h"
 #include "types/CombatNavmeshSearchT.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Struct_1412014f0.h"
 
@@ -347,16 +348,6 @@ struct Struct_1411e68e0_e {
 static_assert(sizeof(Struct_1411e68e0_e) == 0x10, "Struct_1411e68e0_e layout");
 }
 
-namespace {
-// Struct_1411e6810_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411e6810_entry {
-    unsigned short key;  // 00  src: GUESS (medium)
-    unsigned char _pad_2[0x6];
-    void* obstacleData;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411e6810_entry) == 0x18, "Struct_1411e6810_entry layout");
-}
 
 namespace {
 // Struct_1411e6bc0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1669,36 +1660,23 @@ unsigned BSNavmesh::RemoveObstacleUndoData(unsigned index /* src: GUESS (medium)
 bool BSNavmesh::sub_1411e6810(unsigned short key /* src: GUESS (medium) */, void** outRef /* src: GUESS (medium) */) {
     SKD_FN(1411e6810);
     NavMeshKeyTable* table = this->triangleToObstacleMap;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (low)
-    BSCRC32_CRC_4Bytes(&hash, key);  // src: GUESS (low)
-    char* buckets = (char*)table->entries;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (low)
-    if (buckets) {
-        // bucket index: hash masked by (bucketCount - 1)
-        unsigned long long bucketIndex = (unsigned long long)(table->count - 1) & (unsigned long long)hash;
-        Struct_1411e6810_entry* entry = &((Struct_1411e6810_entry*)buckets)[bucketIndex];  // src: GUESS (medium)
-        if (entry->next) {
-            // walk the collision chain until the key matches or the chain sentinel is hit
-            while (entry->key != key) {
-                entry = (Struct_1411e6810_entry*)entry->next;
-                if (entry == table->data)
-                    return false;
+    void* value;
+    if (hash_map::TableOf<uint16_t, void*>(table->map).Find(key, value)) {
+        NiRefObject* oldObj = (NiRefObject*)*outRef;  // src: GUESS (medium)
+        NiRefObject* newObj = (NiRefObject*)value;  // src: GUESS (medium)
+        if (oldObj != newObj) {
+            // take a reference on the new object before dropping the old one
+            if (newObj)
+                _InterlockedIncrement(&newObj->_refCount);
+            *outRef = newObj;
+            if (oldObj) {
+                // refcount hit zero: call the object's virtual release (vtbl slot 1)
+                if (_InterlockedExchangeAdd(&oldObj->_refCount, -1) == 1)
+                    oldObj->DeleteThis();
             }
-            NiRefObject* oldObj = (NiRefObject*)*outRef;  // src: GUESS (medium)
-            NiRefObject* newObj = (NiRefObject*)entry->obstacleData;  // src: GUESS (medium)
-            if (oldObj != newObj) {
-                // take a reference on the new object before dropping the old one
-                if (newObj)
-                    _InterlockedIncrement(&newObj->_refCount);
-                *outRef = newObj;
-                if (oldObj) {
-                    // refcount hit zero: call the object's virtual release (vtbl slot 1)
-                    if (_InterlockedExchangeAdd(&oldObj->_refCount, -1) == 1)
-                        oldObj->DeleteThis();
-                }
-            }
-            found = true;
         }
+        found = true;
     }
     return found;  // src: GUESS (low)
 }

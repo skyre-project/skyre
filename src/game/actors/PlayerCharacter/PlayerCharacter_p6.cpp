@@ -22,6 +22,8 @@
 #include "types/InventoryChanges.h"
 #include <stdint.h>
 #include "ref_handle.h"
+#include "hash_map.h"
+#include "crime_gold.h"
 #include "global_names.h"  // global names
 #include "types/UI.h"
 #include "types/ActiveEffect.h"
@@ -495,21 +497,7 @@ struct RelGuard {
     }
 };
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 // 140ce25f0
-namespace {
-struct ValuePair {
-    int a;
-    int b;
-    uint64_t c;
-};
-
-struct ScatterEntry {
-    uint64_t key;
-    ValuePair val;
-    ScatterEntry* next;
-};
-}
 struct ActorState;
 struct BGSLocation;
 struct BSTEventSource;
@@ -815,34 +803,13 @@ bool PlayerCharacter::IsStandingOnFurniture() {
 // sub_1407591a0: scatter-table lookup of a 64-bit key, returning sum of positive halves of its value pair
 int PlayerCharacter::GetCrimeGoldValue_1407591a0(TESFaction* faction) {
     SKD_FN(1407591a0);
-    if (!faction)
-        return 0;
-
-    ValuePair val;
-    *(uint64_t*)&val = 0;
-
-    unsigned hash;
-    BSCRC32_CRC_8Bytes(&hash, (uint64_t)faction);
-
-    ScatterEntry* table = ((ScatterEntry*)this->crimeGoldMap.entries);
-    if (table) {
-        unsigned mask = this->crimeGoldMap.capacity - 1;
-        ScatterEntry* entry = &table[hash & mask];
-        if (entry->next) {
-            ScatterEntry* sentinel = (ScatterEntry*)this->crimeGoldMap.sentinel;
-            while (entry->key != (uint64_t)faction) {
-                entry = entry->next;
-                if (entry == sentinel)
-                    goto done;
-            }
-            val = entry->val;
-        }
+    int result = 0;
+    if (faction) {
+        CrimeGold gold;
+        hash_map::TableOf<TESFaction*, CrimeGold>(this->crimeGoldMap).Find(faction, gold);
+        result = (gold.violent > 0 ? gold.violent : 0) + (gold.nonViolent > 0 ? gold.nonViolent : 0);
     }
-
-done:
-    int a = val.a > 0 ? val.a : 0;
-    int b = val.b > 0 ? val.b : 0;
-    return a + b;
+    return result;
 }
 
 // sub_140759e50  name: PlayerCharacter::GoToPrison  // src: COMMONLIB (vtable slot 0xb9: virtual void GoToPrison(TESFaction* a_faction, bool a_removeInventory, bool a_realJail))

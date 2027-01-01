@@ -69,13 +69,7 @@ struct CombatNavmeshSearchT {
     uint32_t unk38;                           // 38  std::uint32_t
     unsigned char _pad_3C[0x4];
     void* unk40;                              // 40
-    unsigned char nodeMap[0x4];               // 48  // src: GUESS (confidence: medium) (embedded hash table of search nodes, cleared in the destructor)
-    uint32_t nodeMapCapacity;                 // 4C  std::uint32_t  // src: FO4_PDB +0x4C (old: unk4C)
-    int32_t nodeMapFree;                      // 50  std::int32_t  // src: FO4_PDB +0x50 (old: unk50)
-    uint32_t unk54;                           // 54  std::uint32_t
-    uint64_t nodeMapSentinel;                 // 58  std::uint64_t  // src: FO4_PDB +0x58 (old: unk58)
-    unsigned char _pad_60[0x8];
-    uint64_t nodeMapEntries;                  // 68  std::uint64_t  // src: FO4_PDB +0x68 (old: unk68)
+    clib::BSTScatterTableBody nodeMap;        // 48  src: GUESS (confidence: medium) (embedded hash table of search nodes, cleared in the destructor)
     uint32_t searchQueueMaxFitness;           // 70  std::uint32_t  // src: FO4_PDB +0x70 (old: unk70)
     unsigned char _pad_74[0x4];
     uint8_t searchQueueBuckets[152];          // 78  std::uint8_t [0x98]  // src: SHAPE (embedded object: its address taken at 14 sites in 13 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (20 list heads cleared by reset and scanned to pop the lowest bucket node)
@@ -248,11 +242,10 @@ static_assert(offsetof(CombatNavmeshSearchT, triangles) == 0x28, "CombatNavmeshS
 static_assert(offsetof(CombatNavmeshSearchT, unk30) == 0x30, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk38) == 0x38, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk40) == 0x40, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, nodeMapCapacity) == 0x4C, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, nodeMapFree) == 0x50, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk54) == 0x54, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, nodeMapSentinel) == 0x58, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, nodeMapEntries) == 0x68, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, nodeMap.capacity) == 0x4C, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, nodeMap.free) == 0x50, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, nodeMap.sentinel) == 0x58, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, nodeMap.entries) == 0x68, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, searchQueueMaxFitness) == 0x70, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, searchQueueBuckets) == 0x78, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk110) == 0x110, "CombatNavmeshSearchT layout");

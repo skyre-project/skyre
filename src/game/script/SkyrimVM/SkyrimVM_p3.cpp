@@ -20,6 +20,7 @@
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "types/BSScript__IVMSaveLoadInterface.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
@@ -459,19 +460,7 @@ struct LockGuard_1409da150 {
     }
 };
 
-struct HashEntry {
-    uint64_t key;
-    HashEntry* next;
-};
 
-}
-namespace {
-// Struct_1409da3a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409da3a0_node {
-    long long handle;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409da3a0_node) == 0x10, "Struct_1409da3a0_node layout");
 }
 namespace {
 struct SpinLockGuard_1409da3a0 {
@@ -1593,33 +1582,12 @@ void SkyrimVM::RemoveEntriesByKey(uint64_t key /* src: GUESS (medium) */) {
 void SkyrimVM::RegisterEventKey(long long key /* src: GUESS (medium) */) {
     SKD_FN(1409da150);
     LockGuard_1409da150 lock((SpinLock_1409da150*)&this->registeredSleepEventsLock);  // src: GUESS (medium)
-
-    unsigned hash = 0;  // src: GUESS (medium)
-    // CRC32Calculator::SizeOf64 per known-name list: hashes the key into hash
-    BSCRC32_CRC_8Bytes(&hash, key);
-
-    HashEntry* table = (HashEntry*)this->registeredSleepEvents.entries;  // src: GUESS (medium)
-    if (table) {
-        uint32_t mask = this->registeredSleepEvents.capacity - 1;  // src: GUESS (medium)
-        HashEntry* entry = &table[hash & mask];  // src: GUESS (medium)
-        if (entry->next != nullptr) {
-            HashEntry* sentinel = (HashEntry*)(*(clib::BSTScatterTable*)&this->hasUpdated).entries;  // src: GUESS (medium)
-            while (entry->key != (uint64_t)key) {
-                entry = entry->next;
-                if (entry == sentinel)
-                    goto not_found;
-            }
-            return;
-        }
+    if (!hash_map::TableOf<uint64_t, hash_map::Nothing>(this->registeredSleepEvents).Contains((uint64_t)key)) {
+        AutoMemContext tag(MC_VM_SYSTEM);
+        BSTScatterTable_Insert_4f8c0((long long)(SCATTER_BODY(&this->registeredSleepEvents)), &key);
+        BSScript__IObjectHandlePolicy* subObj = (BSScript__IObjectHandlePolicy*)&this->handlePolicy;
+        subObj->PersistHandle(key);
     }
-
-not_found: {
-    // Scoped TLS tag so the insert below is attributed to this path
-    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
-    BSTScatterTable_Insert_4f8c0((long long)(SCATTER_BODY(&this->registeredSleepEvents)), &key);
-    BSScript__IObjectHandlePolicy* subObj = (BSScript__IObjectHandlePolicy*)&this->handlePolicy;  // src: GUESS (medium)
-    subObj->PersistHandle(key);
-}
 }
 
 // sub_1409da3a0  name: SkyrimVM::RegisterStatsEvent  // src: GUESS (confidence: medium) (hash-set lookup on registeredStatsEvents, inserts the handle if absent, then notifies a virtual call)
@@ -1628,22 +1596,11 @@ void SkyrimVM::RegisterStatsEvent(long long handle /* src: GUESS (medium) */) {
     SKD_FN(1409da3a0);
     // Guard the table under the lock at +0x7A0 for the whole lookup and insert
     SpinLockGuard_1409da3a0 guard((unsigned*)&this->registeredStatsEventsLock);  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, handle);
-    long long* entries = (long long*)this->registeredStatsEvents.entries;  // src: GUESS (medium)
-    if (entries) {
-        unsigned mask = this->registeredStatsEvents.capacity - 1;  // src: GUESS (medium)
-        Struct_1409da3a0_node* node = (Struct_1409da3a0_node*)(entries + 2ULL * (hash & mask));  // src: GUESS (medium)
-        if (node->next) {
-            while (node->handle != handle) {
-                node = (Struct_1409da3a0_node*)node->next;
-                if (node == this->registeredStatsEvents.sentinel)
-                    goto insert_item;
-            }
-            return;
-        }
+    uint64_t value;
+    if (hash_map::TableOf<hash_map::StringKey, uint64_t>(this->registeredStatsEvents).Find(*(const hash_map::StringKey*)&handle, value)) {
+        return;
     }
-insert_item: {
+{
     AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (low)
     BSTScatterTable_Insert_4f8c0((long long)(SCATTER_BODY(&this->registeredStatsEvents)), &handle);
     BSScript__IObjectHandlePolicy* subObj = (BSScript__IObjectHandlePolicy*)&this->handlePolicy;  // src: GUESS (low)

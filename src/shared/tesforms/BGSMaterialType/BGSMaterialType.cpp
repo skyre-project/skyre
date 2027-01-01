@@ -7,15 +7,9 @@
 #include <windows.h>
 #include "mem_tag_field_vcall.h"
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1403226f0_unk10_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1403226f0_unk10_el {
-    unsigned char unk00[0x10];          // 00
-    void* next;                        // 10  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140322a60_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -59,16 +53,6 @@ extern "C" clib::BSTScatterTableBody DAT_14207e298;  // material number -> BGSMa
 extern "C" void TESForm_ClearData(void* self);  // 1401e36b0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1403226f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403226f0_entry {
-    int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* materialType;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403226f0_entry) == 0x18, "Struct_1403226f0_entry layout");
-}
 extern "C" char* DAT_14207e2b8;
 extern "C" unsigned DAT_14207e29c;
 extern "C" char* DAT_14207e2a8;
@@ -169,19 +153,6 @@ BGSMaterialType* BGSMaterialType::DeletingDtor(unsigned int freeMemory) {
 BGSMaterialType* BGSMaterialType::GetMaterialType(int key /* src: GUESS (high) */) {
     SKD_FN(1403226f0);
     BGSMaterialType* value = 0;  // src: GUESS (high) -- value stored at entry+8
-    unsigned hash[6];  // src: GUESS (medium) -- hash output buffer, only hash[0] is used
-    ((void (*)(unsigned*, int))BSCRC32_CRC_4Bytes)(hash, key);
-    if (g_BGSMaterialType_ptr_2 != 0) {
-        u64 bucketIndex = (g_BGSMaterialType_int - 1U) & hash[0];  // src: GUESS (high) [retyped bucketIndex -> u64: GUESS (confidence: low), read off the code]
-        Struct_1403226f0_entry* entry = (Struct_1403226f0_entry*)&((Struct_1403226f0_unk10_el*)g_BGSMaterialType_ptr_2)[bucketIndex];  // src: GUESS (high)
-        if ((&((Struct_1403226f0_unk10_el*)g_BGSMaterialType_ptr_2)[bucketIndex])->next != 0) {
-            // walk the chain via the next pointer at +0x10; DAT_14207e2a8 is the end sentinel
-            while (entry->key != key) {
-                entry = (Struct_1403226f0_entry*)entry->next;
-                if ((char*)entry == g_BGSMaterialType_ptr) return nullptr;
-            }
-            value = (BGSMaterialType*)entry->materialType;
-        }
-    }
+    hash_map::TableOf<int, BGSMaterialType*>(*(const clib::BSTScatterTableBody*)&BGSMaterialType_MaterialIDMap).GetAt(key, value);
     return value;
 }

@@ -23,6 +23,7 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "types/Struct_140f6a250.h"
 #include <string.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140f09490_unk10_el.h"
 
@@ -116,15 +117,6 @@ struct Opaque_140f501f0_v11;
 // Opaque_140f523e0_cloneMgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f523e0_cloneMgr;
 
-namespace {
-// Struct_1401da490_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401da490_entry {
-    long long key;                    // 00  src: GUESS (medium)
-    long long sequence;                    // 08  src: GUESS (medium)
-    Struct_1401da490_entry* next;      // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401da490_entry) == 0x18, "Struct_1401da490_entry layout");
-}
 
 struct BSStringPool__Entry;
 namespace {
@@ -286,22 +278,7 @@ NiControllerSequence* NiControllerManager::GetSequenceByName(void* key /* src: G
     SKD_FN(1401da490);
     NiControllerSequence* result = 0;  // src: GUESS (high) (returned as sequence pointer)
     Str nameHandle(key);  // src: GUESS (medium) (temporary string handle for key)
-    unsigned hash[2];  // src: GUESS (medium) (hash output of sub_140ce25f0)
-    BSCRC32_CRC_8Bytes(hash, nameHandle.p);
-    char* buckets = ((char*)this->stringMap.entries);  // src: GUESS (medium)
-    if (buckets) {
-        unsigned long long bucketIndex = (this->stringMap.capacity - 1U) & hash[0];  // src: GUESS (medium) (power-of-two mask)
-        Struct_1401da490_entry* entry = &((Struct_1401da490_entry*)buckets)[bucketIndex];  // src: GUESS (medium) (24-byte bucket)
-        if (entry->next != 0) {
-            do {
-                if (entry->key == nameHandle.p) {
-                    result = (NiControllerSequence*)entry->sequence;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry != (this->stringMap.sentinel));
-        }
-    }
+    hash_map::TableOf<hash_map::StringKey, NiControllerSequence*>(this->stringMap).GetAt(*(const hash_map::StringKey*)&nameHandle.p, result);
     return result;
 }
 

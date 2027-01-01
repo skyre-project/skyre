@@ -8,6 +8,8 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/TESWorldSpace.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_1401f9210_node1Copy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,16 +40,6 @@ struct Struct_1401f9210_node1 {
 static_assert(sizeof(Struct_1401f9210_node1) == 0x30, "Struct_1401f9210_node1 layout");
 }
 namespace {
-// Struct_1401f9210_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f9210_bucket {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* formsMap;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f9210_bucket) == 0x18, "Struct_1401f9210_bucket layout");
-}
-namespace {
 // Struct_1401f9210_newNode1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f9210_newNode1 {
     unsigned char _pad_0[0xC];
@@ -75,7 +67,6 @@ static_assert(sizeof(Struct_1401f9210_newNode2) == 0x38, "Struct_1401f9210_newNo
 }
 extern "C" unsigned TESObjectCELL_GetGroupSubBlockKey(char* cell);
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);
 extern "C" void BSScatterTable_Insert_fcdf0(char* a, unsigned* b, char** c, unsigned long long* d);
 extern "C" void BSTScatterTable_Insert_fcf80(char* a, unsigned* b, char** c, unsigned long long* d);
 extern "C" long long BGSConstructFormsMap_AddForm(char* self, TESForm* form, int a3, int a4);
@@ -93,24 +84,9 @@ namespace {
 // Struct_1401f9440_nodeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f9440_nodeA {
     unsigned char _pad_0[0x8];
-    unsigned char tableBody[0x4];           // 08  src: GUESS (low)
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* bucket;  // 28  src: GUESS (low)
+    clib::BSTScatterTableBody tableBody;// 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f9440_nodeA) == 0x30, "Struct_1401f9440_nodeA layout");
-}
-namespace {
-// Struct_1401f9440_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f9440_entry {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* formsMap;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f9440_entry) == 0x18, "Struct_1401f9440_entry layout");
 }
 namespace {
 // Struct_1401f9440_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -143,19 +119,7 @@ unsigned BGSConstructCellsMap::AddCellForm(TESForm* form /* src: GUESS (medium) 
 
     hashKey = TESObjectCELL_GetGroupSubBlockKey((char*)form);
     formHash = hashKey;
-    BSCRC32_CRC_4Bytes((unsigned*)&hashWide, hashKey);
-    char* buckets = (char*)pairMap->entries;  // src: GUESS (low)
-    Struct_1401f9210_bucket* bucket = 0;  // src: GUESS (low)
-    if (buckets && (bucket = (Struct_1401f9210_bucket*)(buckets + 0x18 * ((unsigned long long)((unsigned)hashWide & (pairMap->capacity - 1)))),
-                    *(char**)&bucket->next)) {
-        while (bucket->key != formHash) {
-            bucket = (Struct_1401f9210_bucket*)bucket->next;
-            if ((char*)bucket == (char*)pairMap->sentinel)
-                goto L5;
-        }
-        node1 = (Struct_1401f9210_node1*)bucket->formsMap;
-    } else {
-    L5:
+    if (!hash_map::TableOf<uint32_t, Struct_1401f9210_node1*>(*pairMap).Find(hashKey, node1)) {
         Struct_1401f9210_newNode1* newNode1 = (Struct_1401f9210_newNode1*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
         hashWide = (unsigned long long)newNode1;
         node1 = (Struct_1401f9210_node1*)newNode1;
@@ -180,19 +144,7 @@ unsigned BGSConstructCellsMap::AddCellForm(TESForm* form /* src: GUESS (medium) 
                   ((unsigned)(int)*(short*)&hashWide << 16);
     }
     hashKey = formKey;
-    BSCRC32_CRC_4Bytes((unsigned*)&hashWide, formKey);
-    char* buckets2 = (char*)node1->entries;  // src: GUESS (low)
-    Struct_1401f9210_bucket* bucket2 = 0;  // src: GUESS (low)
-    if (buckets2 && (bucket2 = (Struct_1401f9210_bucket*)(buckets2 + 0x18 * ((unsigned long long)((unsigned)hashWide & (node1->capacity - 1)))),
-                     *(char**)&bucket2->next)) {
-        while (bucket2->key != formKey) {
-            bucket2 = (Struct_1401f9210_bucket*)bucket2->next;
-            if ((char*)bucket2 == (char*)node1->sentinel)
-                goto L19;
-        }
-        node2 = (Struct_1401f8d60*)bucket2->formsMap;
-    } else {
-    L19:
+    if (!hash_map::TableOf<uint32_t, Struct_1401f8d60*>(*node1).Find(formKey, node2)) {
         Struct_1401f9210_newNode2* newNode2 = (Struct_1401f9210_newNode2*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
         hashWide = (unsigned long long)newNode2;
         node2 = (Struct_1401f8d60*)newNode2;
@@ -226,12 +178,9 @@ long long BGSConstructCellsMap::AddCellForm_1401f9440(TESWorldSpace* unused2 /* 
     unsigned hashA;  // src: GUESS (low)
     unsigned bucketIdx;  // src: GUESS (low)
     Struct_1401f9440_newNode* newNode;  // src: GUESS (medium)
-    char* bucket;  // src: GUESS (medium)
-    Struct_1401f9440_entry* entry;  // src: GUESS (medium)
     clib::BSTScatterTableBody* table;  // src: GUESS (medium) [retyped table -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
     Struct_1401f9440_nodeA* nodeA;  // src: GUESS (medium)
     clib::BSTScatterTableBody* nodeATable;  // src: GUESS (medium) [retyped nodeATable -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
-    Struct_1401f9440_entry* entry2;  // src: GUESS (medium)
     Struct_1401f8d60* nodeB;  // src: GUESS (medium)
     unsigned idA;  // src: GUESS (medium)
     unsigned key;  // src: GUESS (medium)
@@ -239,17 +188,7 @@ long long BGSConstructCellsMap::AddCellForm_1401f9440(TESWorldSpace* unused2 /* 
     hashA = sub_1402b9730((char*)(size_t)keyA, (char*)(size_t)keyB);
     idA = hashA;
     table = (clib::BSTScatterTableBody*)((Struct_1401f9440_self*)self)->tableBody;
-    BSCRC32_CRC_4Bytes(&bucketIdx, idA);
-    bucket = (char*)self->entries;
-    if (bucket && (entry = (Struct_1401f9440_entry*)(bucket + 0x18ULL * (bucketIdx & (unsigned)(self->capacity - 1))), *(char**)&entry->next)) {
-        while (entry->key != idA) {
-            entry = (Struct_1401f9440_entry*)entry->next;
-            if ((char*)entry == (char*)self->sentinel)
-                goto LABEL_5;
-        }
-        nodeA = (Struct_1401f9440_nodeA*)entry->formsMap;
-    } else {
-    LABEL_5:
+    if (!hash_map::TableOf<uint32_t, Struct_1401f9440_nodeA*>(*self).Find(idA, nodeA)) {
         // one-time init guard for the allocator
         newNode = (Struct_1401f9440_newNode*)MemoryManager::Instance().Allocate(0x30, 0, 0);
         nodeA = (Struct_1401f9440_nodeA*)newNode;
@@ -267,17 +206,7 @@ long long BGSConstructCellsMap::AddCellForm_1401f9440(TESWorldSpace* unused2 /* 
     }
     nodeATable = (clib::BSTScatterTableBody*)&nodeA->tableBody;
     key = (unsigned)keyBLo | ((unsigned)(int)keyAHi << 16);
-    BSCRC32_CRC_4Bytes(&bucketIdx, key);
-    bucket = (char*)nodeA->bucket;
-    if (bucket && (entry2 = (Struct_1401f9440_entry*)(bucket + 0x18ULL * (bucketIdx & (unsigned)(nodeA->capacity - 1))), *(char**)&entry2->next)) {
-        while (entry2->key != key) {
-            entry2 = (Struct_1401f9440_entry*)entry2->next;
-            if ((char*)entry2 == (char*)nodeA->sentinel)
-                goto LABEL_16;
-        }
-        nodeB = (Struct_1401f8d60*)entry2->formsMap;
-    } else {
-    LABEL_16:
+    if (!hash_map::TableOf<uint32_t, Struct_1401f8d60*>(nodeA->tableBody).Find(key, nodeB)) {
         // one-time init guard for the allocator
         newNode = (Struct_1401f9440_newNode*)MemoryManager::Instance().Allocate(0x38, 0, 0);
         nodeB = (Struct_1401f8d60*)newNode;

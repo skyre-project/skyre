@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "polymorphic_object.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Struct_141203070.h"
 
@@ -132,19 +133,9 @@ struct Struct_141202e40_outRef {
 static_assert(sizeof(Struct_141202e40_outRef) == 0x8, "Struct_141202e40_outRef layout");
 }
 namespace {
-// Struct_141202e40_bucketNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141202e40_bucketNode {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned int accumLength;                 // 04  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202e40_bucketNode) == 0x10, "Struct_141202e40_bucketNode layout");
-}
-namespace {
 // BSPathingLOSMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSPathingLOSMap at the same offsets
 }
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
 namespace {
 // Struct_141202f50_oldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141202f50_oldRef {
@@ -167,24 +158,6 @@ struct Struct_141202f50_outRef {
     void* ptr;                          // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>::pPtr)
 };
 static_assert(sizeof(Struct_141202f50_outRef) == 0x8, "Struct_141202f50_outRef layout");
-}
-namespace {
-// Struct_141202f50_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141202f50_e {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned int matchOffset;                 // 04  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202f50_e) == 0x10, "Struct_141202f50_e layout");
-}
-namespace {
-// Struct_141203070_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141203070_entry {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned int offset;                 // 04  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141203070_entry) == 0x10, "Struct_141203070_entry layout");
 }
 namespace {
 // Struct_141203070_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -331,24 +304,16 @@ char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GU
     Struct_141202e40_outRef* outRef /* src: GUESS (medium) */ = (Struct_141202e40_outRef*)outRef__p;
   unsigned short accumLength = 0;  // src: GUESS (low)
   unsigned childIndex = 0;  // src: GUESS (low)
-  unsigned childHash;  // src: GUESS (low)
   if (self->navMeshesSize == 0) return 0;
   for (;;) {
     char* childNode = ((char**)self->navMeshesBuffer)[(unsigned long long)childIndex];  // src: GUESS (medium)
     unsigned childKey = (*(int (**)(void*))(*(char**)childNode + 8))(childNode);  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&childHash, childKey);
-    char* hashTable = (char*)self->navMeshToOffsetMap.entries;  // src: GUESS (medium)
-    if (!hashTable) return 0;
-    // Bucket index is the hash masked by (bucketCount - 1).
-    Struct_141202e40_bucketNode* bucketNode = (Struct_141202e40_bucketNode*)(hashTable + 0x10 * ((unsigned long long)(self->navMeshToOffsetMap.capacity - 1) & childHash));  // src: GUESS (medium)
-    if (!bucketNode->next) return 0;
-    while (bucketNode->key != childKey) {
-      bucketNode = (Struct_141202e40_bucketNode*)bucketNode->next;
-      if ((char*)bucketNode == (char*)self->navMeshToOffsetMap.sentinel) return 0;
-    }
-    if (bucketNode->accumLength <= position) {
+    unsigned int value;
+    if (!hash_map::TableOf<uint32_t, uint32_t>(self->navMeshToOffsetMap).Find(childKey, value))
+        return 0;
+    if (value <= position) {
       ++childIndex;
-      accumLength = bucketNode->accumLength;
+      accumLength = value;
       if (childIndex < self->navMeshesSize) continue;
     }
     break;
@@ -368,6 +333,7 @@ char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GU
   return 1;
 }
 
+
 // sub_141202f50  name: BSPathingLOSMap::GetUnseenNavMeshAndTriangle  // src: FO4_PDB (?GetUnseenNavMeshAndTriangle@BSPathingLOSMap@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEAG@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 10.6)
 // sub_141202f50: scan flagged indices, look up each object's key in a hash table, and on match write the 16-bit offset and swap the refcounted out-ptr.
 char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned short* outOffset /* src: GUESS (medium) */) {
@@ -383,21 +349,12 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
         for (;;) {
           void* obj = ((void**)self->navMeshesBuffer)[k];  // src: GUESS (medium)
           unsigned key = (*(unsigned (**)(void*))(*(char**)obj + 8))(obj);  // src: GUESS (medium)
-          unsigned hash;  // src: GUESS (medium)
-          BSCRC32_CRC_4Bytes(&hash, key);
-          char* tbl = (char*)self->navMeshToOffsetMap.entries;  // src: GUESS (medium)
-          if (!tbl) break;
-          unsigned long long bucket = (unsigned long long)hash & (unsigned)(self->navMeshToOffsetMap.capacity - 1);  // src: GUESS (medium)
-          Struct_141202f50_e* e = (Struct_141202f50_e*)(tbl + bucket * 0x10);  // src: GUESS (medium)
-          if (!e->next) break;
-          // Walk the collision chain (next pointer at +8) until the key matches or the chain ends.
-          while (e->key != key) {
-            e = (Struct_141202f50_e*)e->next;
-            if ((char*)e == (char*)self->navMeshToOffsetMap.sentinel) goto next;
-          }
-          if (e->matchOffset <= i) {
+          unsigned int value;
+          if (!hash_map::TableOf<uint32_t, uint32_t>(self->navMeshToOffsetMap).Find(key, value))
+              break;
+          if (value <= i) {
             k++;
-            matchOffset = e->matchOffset;
+            matchOffset = value;
             if (k < (unsigned int)self->navMeshesSize) continue;
           }
           *outOffset = i - matchOffset;
@@ -415,7 +372,6 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
           return 1;
         }
       }
-    next:;
     }
   }
   return 0;
@@ -425,22 +381,10 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
 // sub_141203070: hash-map lookup of key a2 in table a1; returns a1[+0x30] + entry value, or 0 if absent.
 long long BSPathingLOSMap::GetArrayForNavMesh_03070(unsigned int key /* src: GUESS (medium) */) {
     SKD_FN(141203070);
-  unsigned int hash;  // src: GUESS (medium)
-  BSCRC32_CRC_4Bytes(&hash, key);
-  char* buckets = (char*)this->navMeshToOffsetMap.entries;  // src: GUESS (medium)
-  if (!buckets)
-    return 0;
-  // bucket index = hash masked by (bucket count - 1); bucket count is at +0xC
-  Struct_141203070_entry* entry = &((Struct_141203070_entry*)buckets)[(hash & (unsigned int)(this->navMeshToOffsetMap.capacity - 1))];  // src: GUESS (medium)
-  if (!entry->next)
-    return 0;
-  while (entry->key != key) {
-    entry = (Struct_141203070_entry*)entry->next;
-    // reached the sentinel end node: key not present
-    if ((char*)entry == (char*)this->navMeshToOffsetMap.sentinel)
+  unsigned int value;
+  if (!hash_map::TableOf<uint32_t, uint32_t>(this->navMeshToOffsetMap).Find(key, value))
       return 0;
-  }
-  return (long long)(int64_t)this->triangleScores + (long long)entry->offset;
+  return (long long)(int64_t)this->triangleScores + (long long)value;
 }
 
 // sub_141203110  name: BSPathingLOSMap::ClearUnseenTriangles  // src: FO4_PDB (?ClearUnseenTriangles@BSPathingLOSMap@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 7.4 above the next one)

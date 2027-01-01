@@ -24,6 +24,7 @@
 #include "types/MagicCaster.h"
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
 #include <windows.h>
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "types/CombatBehaviorTreeNodeObject.h"
 #include "types/MemoryManager.h"
@@ -80,12 +81,8 @@ struct Struct_14088cff0_aiState {
 namespace {
 // Struct_14088cff0_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14088cff0_cache {
-    unsigned char _pad_0[0xF4];
-    unsigned int mapCapacity;  // F4  src: GUESS (medium)
-    unsigned char _pad_F8[0x8];
-    void* sentinel;  // 100  src: GUESS (low)
-    unsigned char _pad_108[0x8];
-    void* table;  // 110  src: GUESS (low)
+    unsigned char _pad_0[0xE8];         // 00
+    clib::BSTScatterTable map;          // E8
 };
 }
 extern "C" void ActorEquipManager_EquipObject_dc310(void* self, long long actor, long long form, long long filterRef, unsigned param_5, long long handler, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
@@ -199,14 +196,14 @@ void CombatBehaviorEquipObject::Enter() {
                 } else {
                     unsigned int hash;  // src: GUESS (low)
                     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)item);
-                    Node* table = (Node*)cache->table;  // src: GUESS (low)
+                    Node* table = (Node*)cache->map.entries;  // src: GUESS (low)
                     bool found = false;  // src: GUESS (medium)
                     Node* node = nullptr;  // src: GUESS (low)
                     if (table != nullptr) {
-                        unsigned int mask = cache->mapCapacity - 1;  // src: GUESS (low)
+                        unsigned int mask = cache->map.capacity - 1;  // src: GUESS (low)
                         node = table + (hash & mask);
                         if (node->next != nullptr) {
-                            Node* sentinel = (Node*)cache->sentinel;  // src: GUESS (low)
+                            Node* sentinel = (Node*)cache->map.sentinel;  // src: GUESS (low)
                             do {
                                 if (node->key == item) {
                                     foundValue = node->val;

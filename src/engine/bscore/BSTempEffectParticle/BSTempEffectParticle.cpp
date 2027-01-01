@@ -3,9 +3,6 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSResourceEntry.h"
-#include "types/NiPSysGravityModifier.h"
-#include "types/ModelLoader.h"
-#include "types/BSFadeNode.h"
 #include "types/BSTempEffectParticle.h"
 #include "types/BSTempEffect.h"
 #include <windows.h>
@@ -22,10 +19,29 @@
 #include "skd_ints.h"
 #include "types/BGSImpactData.h"
 #include "types/BGSImpactManager.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiControllerSequence.h"
 struct BSTempEffect;
 
+namespace {
+// Struct_1404af5c0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404af5c0_newRef {
+    unsigned char _pad_0[0x8];
+    int refCount;  // 08  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1404af5c0_newRef) == 0xC, "Struct_1404af5c0_newRef layout");
+}
+
+namespace {
+// Struct_1404af5c0_DAT_14219e5e8: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1404af5c0_DAT_14219e5e8 {
+    unsigned char _pad_0[0xB0];
+    void* backgroundProcessThread;  // B0  src: GUESS (low) (field of ModelLoader)
+};
+static_assert(sizeof(Struct_1404af5c0_DAT_14219e5e8) == 0xB8, "Struct_1404af5c0_DAT_14219e5e8 layout");
+}
 extern "C" float NiTransform_MakeIdentity(void* a);  // 140ef5b60
 extern "C" char DAT_1418d7570[];
 extern "C" float DAT_14331c458;
@@ -253,6 +269,17 @@ struct Struct_1404af850_obj {
 static_assert(sizeof(Struct_1404af850_obj) == 0x20, "Struct_1404af850_obj layout");
 }
 namespace {
+// Struct_1404af850_childList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404af850_childList {
+    unsigned char _pad_0[0x118];
+    long long children;  // 118  src: GUESS (medium)
+    unsigned char _pad_120[0x2];
+    unsigned short childCount;  // 122  src: GUESS (low)
+    unsigned char _pad_124[0x4];
+};
+static_assert(sizeof(Struct_1404af850_childList) == 0x128, "Struct_1404af850_childList layout");
+}
+namespace {
 // Struct_1404af850_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404af850_cur {
     unsigned char _pad_0[0x1C];
@@ -297,28 +324,22 @@ struct Struct_1404af6e0_node {
 static_assert(sizeof(Struct_1404af6e0_node) == 0x10, "Struct_1404af6e0_node layout");
 }
 namespace {
-// Struct_1404af6e0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404af6e0_bucket {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long sequence;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
+// Struct_1404af6e0_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404af6e0_parent {
+    unsigned char _pad_0[0x18];
+    void* list;  // 18  src: GUESS (low)
 };
-static_assert(sizeof(Struct_1404af6e0_bucket) == 0x18, "Struct_1404af6e0_bucket layout");
+static_assert(sizeof(Struct_1404af6e0_parent) == 0x20, "Struct_1404af6e0_parent layout");
 }
 namespace {
 // Struct_1404af6e0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404af6e0_target {
     void* unk00;  // 00
-    unsigned char _pad_8[0x74];
-    unsigned int bucketCount;  // 7C  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* sentinel;  // 88  src: GUESS (medium)
-    unsigned char _pad_90[0x8];
-    void* buckets;  // 98  src: GUESS (low)
+    unsigned char _pad_8[0x68];         // 08
+    clib::BSTScatterTable map;          // 70
 };
 static_assert(sizeof(Struct_1404af6e0_target) == 0xA0, "Struct_1404af6e0_target layout");
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 // 140eb0f90: detail::BSFixedString::ctor8
 struct BSStringPool__Entry;
@@ -344,6 +365,26 @@ struct Struct_1404afc70_table {
     unsigned char _pad_16[0x2];
 };
 static_assert(sizeof(Struct_1404afc70_table) == 0x18, "Struct_1404afc70_table layout");
+}
+namespace {
+// Struct_1404afc70_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404afc70_inner {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x28];
+    long long gravityObj;  // 30  src: GUESS (low) (field of NiPSysGravityModifier)
+};
+static_assert(sizeof(Struct_1404afc70_inner) == 0x38, "Struct_1404afc70_inner layout");
+}
+namespace {
+// Struct_1404afc70_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404afc70_children {
+    unsigned char _pad_0[0x118];
+    long long children;  // 118  src: GUESS (medium)
+    unsigned char _pad_120[0x2];
+    unsigned short childCount;  // 122  src: GUESS (medium)
+    unsigned char _pad_124[0x4];
+};
+static_assert(sizeof(Struct_1404afc70_children) == 0x128, "Struct_1404afc70_children layout");
 }
 namespace {
 // Struct_1404afc70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -412,13 +453,13 @@ bool BSTempEffectParticle::CheckAttachParticleObject() {
     if ((task->added) == 0) {
         if (task->modelHandle != nullptr && ((((((BSResourceEntry*)task->modelHandle)->refCount & 0x70000000) + 0xd0000000u) & 0xefffffffu) == 0)) {
             this->cloneTask->added = 1;
-            BackgroundProcessThread_QueueObjectToBucket(((ModelLoader*)ModelLoader_pInstance)->backgroundProcessThread, this->cloneTask);
+            BackgroundProcessThread_QueueObjectToBucket(((Struct_1404af5c0_DAT_14219e5e8*)ModelLoader_pInstance)->backgroundProcessThread, this->cloneTask);
         }
     } else if (task->taskState == 5) {
         NiAVObject* old = this->particleObject;  // src: GUESS (medium)
-        BSFadeNode* newRef = task->clone;  // src: GUESS (medium)
+        Struct_1404af5c0_newRef* newRef = (Struct_1404af5c0_newRef*)*(char**)&task->clone;  // src: GUESS (medium)
         if ((char*)old != (char*)newRef) {
-            if (newRef) _InterlockedIncrement((volatile long*)&newRef->_refCount);
+            if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
             *(char**)&this->particleObject = (char*)newRef;
             if (old) RelRef8((char*)old);
         }
@@ -819,13 +860,13 @@ float BSTempEffectParticle::GetControllerLifetime(void* obj__p) {
         cur = (Struct_1404af850_cur*)cur->next;
         maxSpan = span > maxSpan ? span : maxSpan;
     }
-    NiNode* childList = ((NiObject*)obj)->AsNode();  // src: GUESS (low) (vtable slot 3 result)
+    Struct_1404af850_childList* childList = (Struct_1404af850_childList*)(long long)((NiObject*)obj)->AsNode();  // src: GUESS (low) (vtable slot 3 result)
     if (childList == 0) return maxSpan;
-    unsigned short childCount = childList->children.freeIdx;  // src: GUESS (medium) (count field)
+    unsigned short childCount = childList->childCount;  // src: GUESS (medium) (count field)
     if (childCount != 0) {
         s64 idx = 0;  // src: GUESS (high) (loop index)
         do {
-            long long child = ((long long*)childList->children.data)[idx];  // src: GUESS (medium) (child pointer array entry)
+            long long child = ((long long*)childList->children)[idx];  // src: GUESS (medium) (child pointer array entry)
             if (child != 0) {
                 float childMax = BSTempEffectParticle_GetControllerLifetime(this, (Struct_1404af850_obj*)child);  // src: GUESS (medium) (recursive result)
                 if (!(maxSpan > childMax)) maxSpan = childMax;
@@ -890,9 +931,9 @@ void BSTempEffectParticle::StartSounds_1404af9d0() {
 void BSTempEffectParticle::ActivateSequenceByName(const char* name /* src: GUESS (medium) */) {
     SKD_FN(1404af6e0);
     BSTempEffectParticle* self /* src: GUESS (medium) */ = this;
-    NiAVObject* parent = self->particleObject;  // src: GUESS (medium) (holds list owner at +0x30)
+    Struct_1404af6e0_parent* parent = (Struct_1404af6e0_parent*)self->particleObject;  // src: GUESS (medium) (holds list owner at +0x30)
     if (!parent) return;
-    char* list = (char*)parent->controllers;  // src: GUESS (medium) (node list head)
+    char* list = (char*)parent->list;  // src: GUESS (medium) (node list head)
     if (!list) return;
     Struct_1404af6e0_node* node = (Struct_1404af6e0_node*)(*(void* (**)(void*))(*(char**)list + 0x10))(list);  // src: GUESS (medium) (first node via vtable)
     char found;  // src: GUESS (medium) (set when sentinel node is reached)
@@ -911,23 +952,10 @@ void BSTempEffectParticle::ActivateSequenceByName(const char* name /* src: GUESS
     if (target) {
         char* fixedName;  // src: GUESS (medium) (BSFixedString of name)
         void* key;  // src: GUESS (medium) (hash key from fixed string)
-        unsigned hash;  // src: GUESS (medium) (hash of key)
         NiControllerSequence* entry = 0;  // src: GUESS (medium) (matching entry payload)
         void* const* strRef = (void* const*)BSFixedString_ctor_b0f90(&fixedName, name);  // src: GUESS (medium)
         BSFixedString_ctor_b1040(&key, (void*)strRef);
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-        char* buckets = (char*)target->buckets;  // src: GUESS (medium) (hash bucket array)
-        if (buckets) {
-            Struct_1404af6e0_bucket* bucket = (Struct_1404af6e0_bucket*)(buckets + 0x18 * ((unsigned long long)(target->bucketCount - 1) & hash));  // src: GUESS (medium)
-            if (bucket->next) {
-                while (bucket->key != (unsigned long long)key) {
-                    bucket = (Struct_1404af6e0_bucket*)bucket->next;
-                    if (bucket == target->sentinel) goto l17;
-                }
-                entry = (NiControllerSequence*)bucket->sequence;
-            }
-        }
-    l17:
+        hash_map::TableOf<hash_map::StringKey, NiControllerSequence*>(target->map).GetAt(*(const hash_map::StringKey*)&key, entry);
         BSFixedString_Release(&key);
         BSFixedString_Release(&fixedName);
         if (entry) {
@@ -991,12 +1019,12 @@ void BSTempEffectParticle::CollectUniqueParticleKeysRecursive(long long* node /*
                     }
                 }
             }
-            NiPSysGravityModifier* target = (NiPSysGravityModifier*)(innerFound ? inner : 0);  // src: GUESS (medium)
+            Struct_1404afc70_inner* target = (Struct_1404afc70_inner*)(innerFound ? inner : 0);  // src: GUESS (medium)
             if (target == 0)
                 continue;
 
             unsigned int outIdx = *outCount;  // src: GUESS (medium)
-            long long key = (long long)target->gravityObj;  // src: GUESS (medium)
+            long long key = target->gravityObj;  // src: GUESS (medium)
             bool dup = false;  // src: GUESS (medium)
             for (int j = (int)outIdx - 1; j >= 0; --j) {  // src: GUESS (medium)
                 if (((long long*)*(long long*)&((Struct_1404afc70_table*)table)->entries)[j] == key) {
@@ -1028,12 +1056,12 @@ void BSTempEffectParticle::CollectUniqueParticleKeysRecursive(long long* node /*
         }
     }
 
-    NiNode* children = ((NiObject*)node)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+    Struct_1404afc70_children* children = (Struct_1404afc70_children*)(long long)((NiObject*)node)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
     if (children != 0) {
-        unsigned short n = children->children.freeIdx;  // src: GUESS (medium)
+        unsigned short n = children->childCount;  // src: GUESS (medium)
         for (unsigned int i = 0; i < n; ++i)  // src: GUESS (high)
             sub_1404afc70(this,
-                          ((long long**)children->children.data)[(long long)i],
+                          ((long long**)children->children)[(long long)i],
                           table, outCount);
     }
 }

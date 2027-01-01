@@ -12,6 +12,7 @@
 #include "public_slots.h"
 #include "skd_ints.h"
 #include "types/Struct_14100e750.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "d3d11_slots.h"
 #include "types/MemoryManager.h"
@@ -777,12 +778,8 @@ static_assert(sizeof(Struct_141010ae0_node) == 0x28, "Struct_141010ae0_node layo
 namespace {
 // Struct_141010ae0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010ae0_table {
-    unsigned char _pad_0[0x2C];
-    unsigned int capacity;  // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x8];
-    void* sentinel;  // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x8];
-    void* buckets;  // 48  src: GUESS (low)
+    unsigned char _pad_0[0x20];         // 00
+    clib::BSTScatterTable map;          // 20
 };
 static_assert(sizeof(Struct_141010ae0_table) == 0x50, "Struct_141010ae0_table layout");
 }
@@ -2023,15 +2020,15 @@ void* BSGraphics__Renderer::CleanupCommandBuffer(unsigned long long* key /* src:
     unsigned long long tableIndex = 10ULL * (unsigned)g_BSGraphics_SubmitAndAdvanceRingSlot_index;  // src: GUESS (medium)
     Struct_141010ae0_table* table = (Struct_141010ae0_table*)(g_RegisterStaticObjectArrayInit_data + tableIndex * 8);  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
-    char* buckets = (char*)table->buckets;  // src: GUESS (high)
+    char* buckets = (char*)table->map.entries;  // src: GUESS (high)
     if (!buckets) return 0;
-    unsigned mask = table->capacity - 1;  // src: GUESS (high)
+    unsigned mask = table->map.capacity - 1;  // src: GUESS (high)
     Struct_141010ae0_entry* entry = (Struct_141010ae0_entry*)(buckets + 0x18ULL * (hash & mask));  // src: GUESS (medium)
     if (!entry->next) return 0;
     // walk the collision chain until the key matches or the chain end is reached
     while (entry->key != *key) {
         entry = (Struct_141010ae0_entry*)entry->next;
-        if (entry == table->sentinel) return entry;
+        if (entry == table->map.sentinel) return entry;
     }
     Struct_141010ae0_node* node = (Struct_141010ae0_node*)entry->timer;  // src: GUESS (medium)
     if (node) {

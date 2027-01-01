@@ -40,6 +40,7 @@
 #include "skd_ints.h"
 #include "types/_nested.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "second_base.h"
@@ -75,6 +76,15 @@ struct Struct_1414b7160_arr_2 {
     unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b7160_arr_2) == 0x14, "Struct_1414b7160_arr_2 layout");
+}
+
+namespace {
+// Struct_1414b4840_waitedOn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414b4840_waitedOn {
+    unsigned char _pad_0[0x28];
+    unsigned int selfVariable;  // 28  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1414b4840_waitedOn) == 0x2C, "Struct_1414b4840_waitedOn layout");
 }
 
 namespace {
@@ -115,6 +125,15 @@ static_assert(sizeof(Struct_1414b0220_val) == 0x70, "Struct_1414b0220_val layout
 }
 
 namespace {
+// Struct_1414b0a30_lock: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1414b0a30_lock {
+    unsigned char _pad_0[0x4];
+    int lockCount;  // 04  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1414b0a30_lock) == 0x8, "Struct_1414b0a30_lock layout");
+}
+
+namespace {
 // Struct_1414b1d20_range: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b1d20_range {
     unsigned char _pad_0[0xC];
@@ -140,6 +159,15 @@ struct Struct_1414b4460_rec {
     void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b4460_rec) == 0x10, "Struct_1414b4460_rec layout");
+}
+
+namespace {
+// Struct_1414b4840_waitFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1414b4840_waitFrame {
+    unsigned char _pad_0[0x28];
+    unsigned int selfVariable;  // 28  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1414b4840_waitFrame) == 0x2C, "Struct_1414b4840_waitFrame layout");
 }
 
 namespace {
@@ -187,6 +215,61 @@ struct Struct_1414b8fa0_ptr {
     unsigned int unk80;  // 80
 };
 static_assert(sizeof(Struct_1414b8fa0_ptr) == 0x84, "Struct_1414b8fa0_ptr layout");
+}
+
+namespace {
+// Struct_1414cd4a0_lock: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1414cd4a0_lock {
+    unsigned char _pad_0[0x4];
+    unsigned int lockCount;  // 04  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1414cd4a0_lock) == 0x8, "Struct_1414cd4a0_lock layout");
+}
+
+namespace {
+// Struct_1414b0e40_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414b0e40_lock {
+    unsigned char _pad_0[0x1];
+    unsigned char unk01[0x3];           // 01  src: SHAPE (embedded object: address only)
+    unsigned char lockCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1414b0e40_lock) == 0x8, "Struct_1414b0e40_lock layout");
+}
+
+namespace {
+// Struct_1414b1050_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414b1050_lockWord {
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1414b1050_lockWord) == 0x8, "Struct_1414b1050_lockWord layout");
+}
+
+namespace {
+// Struct_1414b18e0_lockp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414b18e0_lockp {
+    unsigned char _pad_0[0x4];
+    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1414b18e0_lockp) == 0x8, "Struct_1414b18e0_lockp layout");
+}
+
+namespace {
+// Struct_1414b2a80_lockA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414b2a80_lockA {
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1414b2a80_lockA) == 0x8, "Struct_1414b2a80_lockA layout");
+}
+
+namespace {
+// Struct_1414b2c00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414b2c00_node {
+    unsigned char _pad_0[0x10];
+    char* parentTypeInfo;  // 10  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
+};
+static_assert(sizeof(Struct_1414b2c00_node) == 0x18, "Struct_1414b2c00_node layout");
 }
 
 namespace {
@@ -255,8 +338,6 @@ static_assert(sizeof(Struct_1414b7c80_cursor) == 0x8, "Struct_1414b7c80_cursor l
 
 namespace {
 struct Struct_1414b0c30_idNode;
-struct Struct_1414b0e40_node;
-struct Struct_1414b1050_node;
 }
 
 // Opaque_1414b1ff0_key: an object the code only passes on; src: SHAPE (class not known)
@@ -316,27 +397,6 @@ struct Struct_1414b0c30_idNode {
 static_assert(sizeof(Struct_1414b0c30_idNode) == 0x18, "Struct_1414b0c30_idNode layout");
 }
 
-namespace {
-// Struct_1414b0e40_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414b0e40_node {
-    int typeID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned char typeName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_1414b0e40_node* next;       // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414b0e40_node) == 0x18, "Struct_1414b0e40_node layout");
-}
-
-namespace {
-// Struct_1414b1050_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414b1050_node {
-    int typeID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned char typeName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_1414b1050_node* next;       // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414b1050_node) == 0x18, "Struct_1414b1050_node layout");
-}
 
 namespace {
 // Struct_1414b2a80_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -370,6 +430,16 @@ static_assert(sizeof(Struct_1414b8fa0_p) == 0x88, "Struct_1414b8fa0_p layout");
 }
 
 namespace {
+// Struct_1414b0220_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1414b0220_item {
+    unsigned int _refCount;  // 00  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
+    unsigned char _pad_4[0x4];
+    unsigned long long name;  // 08  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1414b0220_item) == 0x10, "Struct_1414b0220_item layout");
+}
+
+namespace {
 // Struct_1414b0890_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414b0890_data {
     unsigned char _pad_0[0x8];
@@ -378,15 +448,6 @@ struct Struct_1414b0890_data {
 static_assert(sizeof(Struct_1414b0890_data) == 0x10, "Struct_1414b0890_data layout");
 }
 
-namespace {
-// Struct_1414b0c30_nameNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414b0c30_nameNode {
-    long long name;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    Struct_1414b0c30_nameNode* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414b0c30_nameNode) == 0x18, "Struct_1414b0c30_nameNode layout");
-}
 
 namespace {
 // Struct_1414b3730_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -398,14 +459,22 @@ struct Struct_1414b3730_container {
 static_assert(sizeof(Struct_1414b3730_container) == 0x10, "Struct_1414b3730_container layout");
 }
 
+
 namespace {
-// Struct_1414b2290_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414b2290_entry {
-    void* name;                        // 00  src: GUESS (medium)
-    void* typeObj;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
+// Struct_1414b1ff0_newRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1414b1ff0_newRec {
+    unsigned int _refCount;  // 00  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
+    unsigned char _pad_4[0x4];
+    unsigned char name[0x8];           // 08  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
+    unsigned long long parentTypeInfo;           // 10  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
+    unsigned char docString[0x8];           // 18  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
+    unsigned int linkedValid;                 // 20  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
+    unsigned int initialValueCount;                 // 24  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
+    unsigned int emptyStateMemberFunctionCount;                 // 28  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
+    unsigned char _pad_2C[0x4];
+    unsigned long long data;  // 30  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
 };
-static_assert(sizeof(Struct_1414b2290_entry) == 0x18, "Struct_1414b2290_entry layout");
+static_assert(sizeof(Struct_1414b1ff0_newRec) == 0x38, "Struct_1414b1ff0_newRec layout");
 }
 
 namespace {
@@ -702,11 +771,6 @@ struct SpinLockGuard_1414b15b0 {
     }
 };
 
-struct Bucket {
-    uint64_t key;
-    uint64_t val;
-    Bucket* next;
-};
 
 }
 extern "C" unsigned DAT_14369a278;
@@ -1814,19 +1878,19 @@ void BSScript__Internal__VirtualMachine::Update(float delta /* src: GUESS (mediu
                 uint32_t count = this->typesToUnload.size;  // src: GUESS (medium) pending array count
                 if (count != 0) {
                     do {
-                        BSScript__ObjectTypeInfo* item = (BSScript__ObjectTypeInfo*)((char**)this->typesToUnload.data)[i];  // src: GUESS (medium) pending item
+                        Struct_1414b0220_item* item = (Struct_1414b0220_item*)((char**)this->typesToUnload.data)[i];  // src: GUESS (medium) pending item
                         if (item->_refCount > 2u) {
                             ++i;
                         } else {
                             ObjPtr held;
                             unsigned hash1;  // src: GUESS (low) hash of item key
-                            BSCRC32_CRC_8Bytes(&hash1, (unsigned long long)item->name.data);
+                            BSCRC32_CRC_8Bytes(&hash1, item->name);
                             ScatterEntry* table = (ScatterEntry*)this->objectTypeMap.entries;  // src: GUESS (medium) lookup table
                             if (table) {
                                 ScatterEntry* entry = &table[hash1 & (this->objectTypeMap.capacity - 1)];
                                 if (entry->next) {
                                     ScatterEntry* sentinel = (ScatterEntry*)this->objectTypeMap.sentinel;  // src: GUESS (medium) chain end sentinel
-                                    while (entry->key != (unsigned long long)item->name.data) {
+                                    while (entry->key != item->name) {
                                         entry = entry->next;
                                         if (entry == sentinel)
                                             goto remove_array_elem;
@@ -1975,7 +2039,7 @@ void BSScript__Internal__VirtualMachine::RebuildObjectArray() {
 // sub_1414b0a30: recursive lock release on a1+0x9384 (owner tid at +0, count at +4); returns (a1+0x939c == 2).
 unsigned int BSScript__Internal__VirtualMachine::ReleaseRecursiveLockAndCheckState2() {
     SKD_FN(1414b0a30);
-    clib::BSSpinLock* lock = &this->frozenStacksLock;  // src: GUESS (high) recursive lock: owner tid at +0, count at +4
+    Struct_1414b0a30_lock* lock = (Struct_1414b0a30_lock*)&this->frozenStacksLock;  // src: GUESS (high) recursive lock: owner tid at +0, count at +4
     BSRecursiveLock_Lock((unsigned*)lock, 0);
     bool state2 = (int)this->freezeState == 2;  // src: GUESS (low) return value is this flag
     if (lock) {
@@ -2052,7 +2116,6 @@ unsigned int BSScript__Internal__VirtualMachine::RegisterNameID(int id /* src: G
     unsigned char inserted = 0;  // src: GUESS (medium) (set to 1 when the pair is new or found)
     long long nameHandle;  // src: GUESS (medium) (string handle built from name)
     long long newHandle[2];  // src: GUESS (medium) (second handle for the new entry)
-    unsigned nameIdx;  // src: GUESS (low) (hash of the name handle)
     unsigned idHash;  // src: GUESS (low) (hash of the id)
     char tmp1, tmp2;  // src: GUESS (low) (scratch outputs for the insert helpers)
 
@@ -2061,25 +2124,8 @@ unsigned int BSScript__Internal__VirtualMachine::RegisterNameID(int id /* src: G
         BSFixedString_assign_b11e0((char**)&nameHandle, (char**)InputEvent_QUserEvent_7eed0());
     unsigned* lock = (unsigned*)&this->typeInfoLock;  // src: GUESS (high) (lock at +0xC0 per header comment)
     BSRecursiveLock_Lock(lock, 0);
-    BSCRC32_CRC_8Bytes(&nameIdx, nameHandle);
-
-    Struct_1414b0c30_nameNode* nameBuckets = (Struct_1414b0c30_nameNode*)this->objectTypeToTypeID.entries;  // src: GUESS (medium) (string table bucket array)
-    Struct_1414b0c30_nameNode* nameNode = 0;  // src: GUESS (medium) (current node in the string table)
-    bool found = false;
-    if (nameBuckets) {
-        nameNode = &nameBuckets[(nameIdx & (unsigned)((int)this->objectTypeToTypeID.capacity - 1))];
-        if (nameNode->next) {
-            for (;;) {
-                if (nameNode->name == nameHandle) {
-                    found = true;
-                    break;
-                }
-                nameNode = nameNode->next;
-                if ((long long*)nameNode == (long long*)this->objectTypeToTypeID.sentinel)
-                    break;
-            }
-        }
-    }
+    uint64_t value;
+    const bool found = hash_map::TableOf<hash_map::StringKey, uint64_t>(this->objectTypeToTypeID).Find(*(const hash_map::StringKey*)&nameHandle, value);
     if (found) {
         inserted = 1;
     } else {
@@ -2139,27 +2185,17 @@ unsigned int BSScript__Internal__VirtualMachine::RebindObjectHandle(int key /* s
         }
     }
     // BSRecursiveLock at +0xC0; taken for the lookup and released at the end.
-    clib::BSSpinLock* lock = &this->typeInfoLock;  // src: GUESS (medium)
+    Struct_1414b0e40_lock* lock = (Struct_1414b0e40_lock*)&this->typeInfoLock;  // src: GUESS (medium)
     bool result;  // src: GUESS (medium)
     {
         Hnd hnd;  // src: GUESS (low)
         BSRecursiveLock_Lock((unsigned*)lock, 0);
         Opaque_1414b0e40_mgr* mgr = (Opaque_1414b0e40_mgr*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
         BSFixedString_ctor_b1040((void**)&hnd, (void* const*)mgr);
-        unsigned hashKey;  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(&hashKey, (unsigned long long)(unsigned)key);
-        char* table = (char*)this->typeIDToObjectType.entries;  // src: GUESS (medium)
-        if (table) {
-            unsigned long long idx = (unsigned long long)(this->typeIDToObjectType.capacity - 1) & (unsigned long long)hashKey;  // src: GUESS (medium)
-            Struct_1414b0e40_node* node = &((Struct_1414b0e40_node*)table)[idx];  // src: GUESS (medium)
-            for (bool done = node->next == nullptr; !done; done = (char*)node == (char*)this->typeIDToObjectType.sentinel) {  // src: GUESS (medium)
-                if (node->typeID == key) {
-                    BSFixedString_assign_b11e0((char**)&hnd, (char**)&node->typeName);
-                    BSScript_Internal_VirtualMachine_GetObjectTypeImpl(this, (void**)&hnd, slot);
-                    break;
-                }
-                node = node->next;
-            }
+        hash_map::Bytes<8> value;
+        if (hash_map::TableOf<uint32_t, hash_map::Bytes<8>>(this->typeIDToObjectType).Find((unsigned long long)(unsigned)key, value)) {
+            BSFixedString_assign_b11e0((char**)&hnd, (char**)&value);
+            BSScript_Internal_VirtualMachine_GetObjectTypeImpl(this, (void**)&hnd, slot);
         }
         result = *slot != nullptr;
     }
@@ -2198,36 +2234,26 @@ unsigned int BSScript__Internal__VirtualMachine::RebindTypeInfoRef(int key /* sr
             ((void (*)(void* self, unsigned edx))operator_delete_sized)((void*)held, 0x38);
         }
     }
-    clib::BSSpinLock* lockWord = &this->typeInfoLock;  // src: GUESS (medium)
+    Struct_1414b1050_lockWord* lockWord = (Struct_1414b1050_lockWord*)&this->typeInfoLock;  // src: GUESS (medium)
     char* savedLock = (char*)&this->typeInfoLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)&this->typeInfoLock, 0);
     void* strings = InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
     char* fixedName;  // src: GUESS (medium)
     BSFixedString_ctor_b1040((void**)&fixedName, (void* const*)strings);  // retail +0x70 mov rdx,rax: the getter returns BSFixedString* (was &v8: counted on the dword 0x10 below the global)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&hash, key);
-    char* bucketArray = (char*)this->typeIDToObjectType.entries;  // src: GUESS (low)
-    if (bucketArray) {
-        Struct_1414b1050_node* node = (Struct_1414b1050_node*)(bucketArray + 0x18ULL * (hash & (unsigned)((int)this->typeIDToObjectType.capacity - 1)));  // src: GUESS (medium)
-        for (bool empty = node->next == nullptr; !empty;  // src: GUESS (low)
-             empty = (char*)node == (char*)this->typeIDToObjectType.sentinel) {
-            if (node->typeID == key) {
-                BSFixedString_assign_b11e0(&fixedName, (char**)&node->typeName);
-                if (!BSTHashMap_GetAt_ca0d0(&this->objectTypeMap, (void**)&fixedName, outRef) || !*outRef ||
-                    ((((volatile char*)*outRef)[0x20]) & 3) != 3) {
-                    volatile long* prev = *outRef;  // src: GUESS (low)
-                    if (prev) {
-                        *outRef = nullptr;
-                        if (_InterlockedExchangeAdd(prev, -1) == 1) {
-                            ((BSScript__ObjectTypeInfo*)prev)->Destruct_141491e00();
-                            ((void (*)(void* self, unsigned edx))operator_delete_sized)((void*)prev, 0x38);
-                        }
-                        lockWord = (clib::BSSpinLock*)savedLock;
-                    }
+    hash_map::Bytes<8> value;
+    if (hash_map::TableOf<uint32_t, hash_map::Bytes<8>>(this->typeIDToObjectType).Find(key, value)) {
+        BSFixedString_assign_b11e0(&fixedName, (char**)&value);
+        if (!BSTHashMap_GetAt_ca0d0(&this->objectTypeMap, (void**)&fixedName, outRef) || !*outRef ||
+            ((((volatile char*)*outRef)[0x20]) & 3) != 3) {
+            volatile long* prev = *outRef;  // src: GUESS (low)
+            if (prev) {
+                *outRef = nullptr;
+                if (_InterlockedExchangeAdd(prev, -1) == 1) {
+                    ((BSScript__ObjectTypeInfo*)prev)->Destruct_141491e00();
+                    ((void (*)(void* self, unsigned edx))operator_delete_sized)((void*)prev, 0x38);
                 }
-                break;
+                lockWord = (Struct_1414b1050_lockWord*)savedLock;
             }
-            node = node->next;
         }
     }
     bool found = *outRef != nullptr;  // src: GUESS (medium)
@@ -2291,24 +2317,10 @@ unsigned int BSScript__Internal__VirtualMachine::FindFirstAncestorInTable(char* 
     if (BSScript_Internal_VirtualMachine_GetObjectTypeImpl(this, (void**)query, (volatile long**)&node.p)) {
         NodePtr cur(node.p->parent);  // src: GUESS (medium)
         while (cur.p && !found) {
-            unsigned hash;  // src: GUESS (medium)
-            BSCRC32_CRC_8Bytes(&hash, cur.p->key);
-            Bucket* buckets = (Bucket*)this->objectTypeToTypeID.entries;  // src: GUESS (medium)
-            if (buckets) {
-                unsigned mask = this->objectTypeToTypeID.capacity - 1;  // src: GUESS (medium)
-                Bucket* b = &buckets[hash & mask];  // src: GUESS (medium)
-                if (b->next) {
-                    Bucket* sentinel = (Bucket*)this->objectTypeToTypeID.sentinel;  // src: GUESS (medium)
-                    u64 k = cur.p->key;  // src: GUESS (medium)
-                    while (b->key != k) {
-                        b = b->next;
-                        if (b == sentinel)
-                            goto not_in_table;  // chain exhausted without a match
-                    }
-                    found = true;
-                }
+            uint64_t value;
+            if (hash_map::TableOf<uint64_t, uint64_t>(this->objectTypeToTypeID).Find(cur.p->key, value)) {
+                found = true;
             }
-        not_in_table:
             if (found) {
                 *result = cur.p;
             } else {
@@ -2340,7 +2352,7 @@ unsigned int BSScript__Internal__VirtualMachine::IsFetchedObjectValid(void* outA
 // Reentrant-locked virtual query on a2 (TLS-tagged 0x14 scope); releases lock on exit and returns the result.
 unsigned int BSScript__Internal__VirtualMachine::IsScriptLoaded(const char* str /* src: GUESS (medium) */) {
     SKD_FN(1414b18e0);
-    clib::BSSpinLock* lockp = &this->typeInfoLock;  // src: GUESS (medium)
+    Struct_1414b18e0_lockp* lockp = (Struct_1414b18e0_lockp*)&this->typeInfoLock;  // src: GUESS (medium)
     char* fixedName;  // src: GUESS (medium)
     bool result;  // src: GUESS (high)
     BSRecursiveLock_Lock((unsigned*)lockp, 0);
@@ -2494,7 +2506,7 @@ unsigned long long BSScript__Internal__VirtualMachine::GetOrCreateHandleRecord(v
     volatile long* cur = outRec;  // src: GUESS (medium)
     char scratch[8];  // src: GUESS (low) scratch buffer for the insert call
     if (!found || !outRec) {
-        BSScript__ObjectTypeInfo* newRec = (BSScript__ObjectTypeInfo*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) new 0x38-byte record
+        Struct_1414b1ff0_newRec* newRec = (Struct_1414b1ff0_newRec*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) new 0x38-byte record
         if (newRec) {
             newRec->_refCount = 0;
             BSFixedString_ctor_b1040((void**)&newRec->name, (void* const*)keyCopy);
@@ -2561,47 +2573,37 @@ void BSScript__Internal__VirtualMachine::SetFunctionCallableFromTasklets(const c
     Ref typeRef;  // src: GUESS (medium) holds a ref on the found type object
     typeRef.p = 0;
     Lock vmLock((unsigned*)&this->typeInfoLock);  // src: GUESS (medium) VM lock guard
-    unsigned hash;  // src: GUESS (medium) hash of the type name
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)typeStr.p);
-
-    char* typeTable = (char*)this->objectTypeMap.entries;  // src: GUESS (medium) type hash map buckets
-    if (typeTable) {
-        Struct_1414b2290_entry* entry = &((Struct_1414b2290_entry*)typeTable)[(hash & (this->objectTypeMap.capacity - 1))];  // src: GUESS (medium) bucket entry
-        if (entry->next) {
-            while (entry->name != typeStr.p) {
-                entry = (Struct_1414b2290_entry*)entry->next;
-                if ((char*)entry == (char*)this->objectTypeMap.sentinel) goto miss;
-            }
-            {
-                BSScript__ObjectTypeInfo* typeObj = (BSScript__ObjectTypeInfo*)entry->typeObj;  // src: GUESS (medium) found type object
-                if (!typeObj) goto miss;
-                _InterlockedIncrement((volatile long*)typeObj);
-                typeRef.p = (int*)typeObj;
-                Obj fnObj;  // src: GUESS (medium) found function object
-                fnObj.p = 0;
-                FS fnStr(fnName);  // src: GUESS (medium) function name as BSFixedString
-                if (!fnName) BSFixedString_assign_b11e0((char**)&fnStr.p, (char**)InputEvent_QUserEvent_7eed0());
-                bool found;
-                if (stateStr.p == sEmptyStateNameC_2 && BSScript_ObjectTypeInfo_GetStaticFunction(typeObj, &fnStr.p, (void**)&fnObj.p, 0) && fnObj.p)
-                    found = true;
+    void* value;
+    if (hash_map::TableOf<uint64_t, void*>(this->objectTypeMap).Find((unsigned long long)typeStr.p, value)) {
+        {
+            BSScript__ObjectTypeInfo* typeObj = (BSScript__ObjectTypeInfo*)value;  // src: GUESS (medium) found type object
+            if (!typeObj) goto miss;
+            _InterlockedIncrement((volatile long*)typeObj);
+            typeRef.p = (int*)typeObj;
+            Obj fnObj;  // src: GUESS (medium) found function object
+            fnObj.p = 0;
+            FS fnStr(fnName);  // src: GUESS (medium) function name as BSFixedString
+            if (!fnName) BSFixedString_assign_b11e0((char**)&fnStr.p, (char**)InputEvent_QUserEvent_7eed0());
+            bool found;
+            if (stateStr.p == sEmptyStateNameC_2 && BSScript_ObjectTypeInfo_GetStaticFunction(typeObj, &fnStr.p, (void**)&fnObj.p, 0) && fnObj.p)
+                found = true;
+            else
+                found = BSScript_ObjectTypeInfo_GetStateFunction(typeObj, &stateStr.p, &fnStr.p, (void**)&fnObj.p, 0) && fnObj.p;
+            if (found) {
+                ((void (*)(void*, unsigned char))(*(const BSScript__IFunction_vtbl**)fnObj.p)->SetCallableFromTasklets)(fnObj.p, flag);
+            } else {
+                if (stateStr.p == sEmptyStateNameC_2)
+                    crt_sprintf_s_18990(warnMsg, 0x400,
+                                        "Function %s in the empty state on type %s does not exist. Function will not be flagged as callable from tasklets.",
+                                        fnName, typeName);
                 else
-                    found = BSScript_ObjectTypeInfo_GetStateFunction(typeObj, &stateStr.p, &fnStr.p, (void**)&fnObj.p, 0) && fnObj.p;
-                if (found) {
-                    ((void (*)(void*, unsigned char))(*(const BSScript__IFunction_vtbl**)fnObj.p)->SetCallableFromTasklets)(fnObj.p, flag);
-                } else {
-                    if (stateStr.p == sEmptyStateNameC_2)
-                        crt_sprintf_s_18990(warnMsg, 0x400,
-                                            "Function %s in the empty state on type %s does not exist. Function will not be flagged as callable from tasklets.",
-                                            fnName, typeName);
-                    else
-                        crt_sprintf_s_18990(warnMsg, 0x400,
-                                            "Function %s in state %s on type %s does not exist. Function will not be flagged as callable from tasklets.",
-                                            fnName, stateName, typeName);
-                    this->errorLogger->RecordError(warnMsg, 2);
-                }
+                    crt_sprintf_s_18990(warnMsg, 0x400,
+                                        "Function %s in state %s on type %s does not exist. Function will not be flagged as callable from tasklets.",
+                                        fnName, stateName, typeName);
+                this->errorLogger->RecordError(warnMsg, 2);
             }
-            return;
         }
+        return;
     }
 miss:
     if (stateStr.p == sEmptyStateNameC_2)
@@ -2758,7 +2760,7 @@ void BSScript__Internal__VirtualMachine::UnregisterObjectNodes(unsigned long lon
     unsigned long long keyCopy = expected;  // src: GUESS (medium)
     SkyrimScript__HandlePolicy* owner = (SkyrimScript__HandlePolicy*)this->handlePolicy;  // src: GUESS (medium)
     if (expected != (unsigned long long)owner->EmptyHandle()) {
-        clib::BSSpinLock* lockA = &this->objectResetLock;  // src: GUESS (medium)
+        Struct_1414b2a80_lockA* lockA = (Struct_1414b2a80_lockA*)&this->objectResetLock;  // src: GUESS (medium)
         BSRecursiveLock_Lock((unsigned*)lockA, 0);  // BSRecursiveLock::Lock
         unsigned* lockB = (unsigned*)&this->attachedScriptsLock;  // src: GUESS (medium)
         BSRecursiveLock_Lock(lockB, 0);  // BSRecursiveLock::Lock
@@ -2829,11 +2831,11 @@ unsigned int BSScript__Internal__VirtualMachine::FindOrBindObjectHandle(void** h
         *outHandle = 0;
         prevHeld->ReleaseAndFree();
     }
-    BSScript__ObjectTypeInfo* node = 0;  // src: GUESS (medium)
+    Struct_1414b2c00_node* node = 0;  // src: GUESS (medium)
     char* nodeHeld = 0;  // src: GUESS (medium)
     char* firstNode = *(char**)&((BSScript__Object*)(*holder))->type;  // src: GUESS (medium)
     if (firstNode) {
-        node = (BSScript__ObjectTypeInfo*)firstNode;
+        node = (Struct_1414b2c00_node*)firstNode;
         _InterlockedIncrement((volatile long*)firstNode);
         nodeHeld = firstNode;
         // walk the list until a handle is produced or the tail is reached
@@ -2847,10 +2849,10 @@ unsigned int BSScript__Internal__VirtualMachine::FindOrBindObjectHandle(void** h
                     *outHandle = headObj;
                 }
             } else {
-                char* nextNode = (char *)node->parentTypeInfo;  // src: GUESS (medium)
+                char* nextNode = node->parentTypeInfo;  // src: GUESS (medium)
                 if (nextNode != (char*)node) {
-                    BSScript__ObjectTypeInfo* prevNode = node;  // src: GUESS (medium)
-                    node = (BSScript__ObjectTypeInfo*)node->parentTypeInfo;
+                    BSScript__ObjectTypeInfo* prevNode = (BSScript__ObjectTypeInfo*)node;  // src: GUESS (medium)
+                    node = (Struct_1414b2c00_node*)node->parentTypeInfo;
                     if (nextNode)
                         _InterlockedIncrement((volatile long*)nextNode);
                     nodeHeld = nextNode;
@@ -2860,7 +2862,7 @@ unsigned int BSScript__Internal__VirtualMachine::FindOrBindObjectHandle(void** h
                             prevNode->Destruct_141491e00();
                             ((void (*)(char*, int))operator_delete_sized)((char*)prevNode, 0x38);
                         }
-                        node = (BSScript__ObjectTypeInfo*)nodeHeld;
+                        node = (Struct_1414b2c00_node*)nodeHeld;
                     }
                 }
             }
@@ -3214,11 +3216,11 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
             BSTScatterTable_Remove_ccc00((char*)&this->waitingLatentReturns, &stackId);
             BSScript__Stack* stack = (BSScript__Stack*)runningStack.p;  // src: GUESS (medium)
             BSScript__StackFrame* waitFrame = stack->top;  // src: GUESS (medium)
-            BSScript__StackFrame* waitedOn = waitFrame->previousFrame;  // src: GUESS (low)
+            Struct_1414b4840_waitedOn* waitedOn = (Struct_1414b4840_waitedOn*)*(char**)&waitFrame->previousFrame;  // src: GUESS (low)
             if (waitedOn) {
-                unsigned* ownerSlot = &waitFrame->self.typeTag;  // src: GUESS (low)
+                unsigned* ownerSlot = &((Struct_1414b4840_waitFrame*)waitFrame)->selfVariable;  // src: GUESS (low)
                 ObjPtr_1414b4840 ownerObject(*(char**)BSScript_Variable_AsObjectReference(ownerSlot));
-                ObjPtr_1414b4840 waitedObject(*(char**)BSScript_Variable_AsObjectReference(&waitedOn->self.typeTag));
+                ObjPtr_1414b4840 waitedObject(*(char**)BSScript_Variable_AsObjectReference(&waitedOn->selfVariable));
                 if (ownerObject.p && waitedObject.p && ownerObject.p == waitedObject.p) {
                     BSScript_Variable_Assign((unsigned long long*)ownerSlot, (unsigned long long*)BSScript_GetNoneVariable());
                 }
@@ -4202,7 +4204,7 @@ BSScript__Internal__VirtualMachine* BSScript__Internal__VirtualMachine::Destruct
 unsigned BSScript__Internal__VirtualMachine::SetLoader_cd4a0(BSScript__CompiledScriptLoader* arg /* src: GUESS (low) */) {
     SKD_FN(1414cd4a0);
     unsigned result;  // src: GUESS (medium)
-    clib::BSSpinLock* lock = &this->typeInfoLock;  // src: GUESS (medium) lock word at +0xC0, owner tid at +0, count at +4
+    Struct_1414cd4a0_lock* lock = (Struct_1414cd4a0_lock*)&this->typeInfoLock;  // src: GUESS (medium) lock word at +0xC0, owner tid at +0, count at +4
     BSRecursiveLock_Lock((unsigned*)lock, 0);
     result = ((unsigned int (*)(void*, long long))(*(const BSScript__IObjectProcessor_vtbl**)&this->linker)->SetLoader)(&this->linker, (long long)arg);
     if (lock) {

@@ -30,6 +30,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_AIProcess_equippedForms_data_el.h"
 #include <windows.h>
+#include "types/_nested.h"
 
 namespace {
 // Struct_14086a000_meshData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -842,8 +843,8 @@ float CombatUtilities::CalculateRelativeVelocity(CombatNavmeshSearchT* self /* s
     ((TESObjectREFR*)self)->GetLinearVelocity(&dir);
     float len2 = dir.y * dir.y + dir.x * dir.x;  // src: GUESS (medium)
     if (len2 <= 0.0000000099999991f) return 0.0f;
-    float dy = target[1] - *(float*)&((CombatNavmeshSearchT*)fields)->nodeMapSentinel;  // src: GUESS (medium)
-    float dx = target[0] - *(float*)&((CombatNavmeshSearchT*)fields)->unk54;  // src: GUESS (medium)
+    float dy = target[1] - ((TESObjectREFR*)fields)->data.location.y;  // src: GUESS (medium)
+    float dx = target[0] - ((TESObjectREFR*)fields)->data.location.x;  // src: GUESS (medium)
     float num = dy * dir.y + dx * dir.x;  // src: GUESS (medium)
     float den = dy * dy + dx * dx;  // src: GUESS (medium)
     return _mm_cvtss_f32(_mm_div_ss(_mm_set_ss(num), _mm_sqrt_ss(_mm_set_ss(den))));

@@ -16,18 +16,12 @@
 #include <emmintrin.h>
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Struct_BSFlattenedBoneTree_boneEntries_el.h"
 #include "free_global_block.h"
 #include "types/_nested.h"
 
-namespace {
-// Struct_140ef4a40_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140ef4a40_unk10_el {
-    unsigned char unk00[0x10];          // 00
-    long long next;                    // 10  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140ef4f50_entries: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -93,7 +87,6 @@ struct Struct_140ef4f50_entry {
 static_assert(sizeof(Struct_140ef4f50_entry) == 0x70, "Struct_140ef4f50_entry layout");
 }
 struct BSStringPool__Entry;
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" char BSTScatterTable_Insert_f51b0(char* self, unsigned long long* key, unsigned* value);  // 140ef51b0
@@ -154,15 +147,6 @@ struct ScatterTable {
     ScatterEntry* entries;
 };
 
-}
-namespace {
-// Struct_140ef4a40_chainNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ef4a40_chainNode {
-    long long key;                    // 00  src: GUESS (medium)
-    long long index;                    // 08  src: GUESS (low)
-    long long next;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ef4a40_chainNode) == 0x18, "Struct_140ef4a40_chainNode layout");
 }
 namespace {
 // Struct_140ef4af0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -398,24 +382,7 @@ void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* dst /* src: GUESS (me
             uint64_t key = (uint64_t)destElement->ptr;
             if (key) {
                 uint64_t mapped = 0;
-                BSCRC32_CRC_8Bytes(&tmpHash, key);
-                ScatterTable* ctxTbl = (ScatterTable*)ctx;
-                ScatterEntry* base = ctxTbl->entries;
-                if (base) {
-                    ScatterEntry* cur = base + (tmpHash & (ctxTbl->cap - 1));
-                    if (cur->next != nullptr) {
-                        for (;;) {
-                            if (cur->key == key) {
-                                mapped = cur->val;
-                                break;
-                            }
-                            cur = cur->next;
-                            if (cur == ctxTbl->sentinel) {
-                                break;
-                            }
-                        }
-                    }
-                }
+                hash_map::TableOf<uint64_t, uint64_t>(*((ScatterTable*)ctx)).GetAt(key, mapped);
                 ((Elem*)(*(char**)&dst->boneEntries + off))->ptr = (void*)mapped;
             }
             ++idx;
@@ -431,22 +398,12 @@ void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* dst /* src: GUESS (me
 int BSFlattenedBoneTree::GetBoneIndex(Struct_14069e080* key /* src: GUESS (medium) */) {
     SKD_FN(140ef4a40);
     int result = -1;  // src: GUESS (high) (default return when not found)
-    unsigned hash[2];  // src: GUESS (medium) (64-bit key hash output)
-    BSCRC32_CRC_8Bytes(hash, (long long)key->unk00);
-    char* bucketArray = (char*)this->boneMap.entries;  // src: GUESS (medium) (bucket storage base)
-    if (bucketArray != 0) {
-        unsigned long long bucketIndex = (unsigned long long)(this->boneMap.capacity - 1u & hash[0]);  // src: GUESS (medium) (masked hash index)
-        Struct_140ef4a40_chainNode* chainNode = (Struct_140ef4a40_chainNode*)&((Struct_140ef4a40_unk10_el*)bucketArray)[bucketIndex];  // src: GUESS (medium) (current chain node)
-        if (((Struct_140ef4a40_unk10_el*)bucketArray)[bucketIndex].next != 0) {
-            while (chainNode->key != (long long)key->unk00) {
-                chainNode = (Struct_140ef4a40_chainNode*)chainNode->next;
-                if ((long long*)chainNode == (long long*)this->boneMap.sentinel) return -1;
-            }
-            int storedIndex = (int)chainNode->index;  // src: GUESS (medium) (index stored with matching key)
-            if (-1 < storedIndex) {
-                result = -1;
-                if (storedIndex < (int)this->numBones) result = storedIndex;
-            }
+    long long value;
+    if (hash_map::TableOf<hash_map::StringKey, long long>(this->boneMap).Find(*(const hash_map::StringKey*)&key->unk00, value)) {
+        int storedIndex = (int)value;  // src: GUESS (medium) (index stored with matching key)
+        if (-1 < storedIndex) {
+            result = -1;
+            if (storedIndex < (int)this->numBones) result = storedIndex;
         }
     }
     return result;

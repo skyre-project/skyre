@@ -94,10 +94,10 @@ extern "C" long long sub_1409b4f30(Struct_1409b4dd0* self /* src: GUESS (medium)
     lockGuard.p = lockPtr;
     entry = 0;
     BSCRC32_CRC_4Bytes(&hash, key);
-    bucketArray = (char*)self->entries;
+    bucketArray = (char*)self->map.entries;
     if (bucketArray) {
-        node = &((Struct_1409b4f30_node*)bucketArray)[(unsigned long long)((self->tableCapacity - 1) & hash)];
-        for (atChainEnd = (node->next == nullptr); !atChainEnd; atChainEnd = ((char*)node == (char*)self->chainEnd)) {
+        node = &((Struct_1409b4f30_node*)bucketArray)[(unsigned long long)((self->map.capacity - 1) & hash)];
+        for (atChainEnd = (node->next == nullptr); !atChainEnd; atChainEnd = ((char*)node == (char*)self->map.sentinel)) {
             if (node->key == key) {
                 refCount = (volatile long*)node->entry;
                 if (refCount) {

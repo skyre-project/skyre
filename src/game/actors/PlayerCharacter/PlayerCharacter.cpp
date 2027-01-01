@@ -112,6 +112,8 @@ struct TESObjectREFR;
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/InterfaceStrings.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
+#include "crime_gold.h"
 #include "global_names.h"  // global names
 #include "types/CombatFormulas.h"
 #include "types/ItemChange.h"
@@ -462,8 +464,6 @@ static_assert(sizeof(Struct_140754790_copied) == 0xC, "Struct_140754790_copied l
 
 namespace {
 struct Struct_1407559f0_manager;
-struct Struct_140759270_entry;
-struct Struct_140759310_node;
 }
 
 // Opaque_1402e8630_result: an object the code only passes on; src: SHAPE (class not known)
@@ -526,25 +526,6 @@ struct Struct_1407559f0_managerSlot {
 static_assert(sizeof(Struct_1407559f0_managerSlot) == 0x8, "Struct_1407559f0_managerSlot layout");
 }
 
-namespace {
-// Struct_140759270_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140759270_entry {
-    unsigned long long faction;           // 00  src: GUESS (medium)
-    unsigned char crimeGold[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_140759270_entry* next;      // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140759270_entry) == 0x20, "Struct_140759270_entry layout");
-}
-
-namespace {
-// Struct_140759310_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140759310_node {
-    unsigned long long faction;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    Struct_140759310_node* next;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140759310_node) == 0x20, "Struct_140759310_node layout");
-}
 
 // Opaque_14017f760_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f760_arg;
@@ -1205,11 +1186,6 @@ extern "C" void BSScatterTable_Insert_664b0(char* map, unsigned long long* key, 
 extern "C" char* Bounty_QEventSource();  // 14076e8e0
 extern "C" void BSTEventSource_Bounty_Event_Notify(void* source, void* event);  // 14076b6d0
 namespace {
-struct Entry_140758e70 {
-    unsigned long long key;
-    int value[4];
-    Entry_140758e70* next;
-};
 struct CrimeGoldEvent {
     unsigned long long faction;
     int now;
@@ -1217,11 +1193,6 @@ struct CrimeGoldEvent {
 };
 }
 namespace {
-struct CrimeEntry {  // scatter-table entry, 0x20
-    unsigned long long key;             // +0x00 TESFaction*
-    int v[4];                           // +0x08
-    CrimeEntry* next;                   // +0x18
-};
 struct CrimeEvent {
     unsigned long long faction;         // +0x00
     int newTotal;                       // +0x08
@@ -3705,50 +3676,24 @@ void PlayerCharacter::SetCrimeGoldValue(TESFaction* faction /* src: GUESS (high)
     SKD_FN(140758e70);
     if (!faction)
         return;
-    TESFaction* key = faction;  // src: GUESS (medium)
-    int v[4] = {0, 0, 0, 0};  // src: GUESS (medium)
-    int violentGold = 0, nonViolentGold = 0, total2 = 0;  // src: GUESS (high)
-    char* map = (char*)SCATTER_BODY(&this->crimeGoldMap);  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (low)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)faction);
-    Entry_140758e70* buckets = (Entry_140758e70*)this->crimeGoldMap.entries;  // src: GUESS (medium)
-    if (buckets) {
-        Entry_140758e70* e = buckets + (hash & (this->crimeGoldMap.capacity - 1));  // src: GUESS (low)
-        if (e->next) {
-            for (;;) {
-                if (e->key == (unsigned long long)faction) {
-                    v[0] = e->value[0];
-                    v[1] = e->value[1];
-                    v[2] = e->value[2];
-                    v[3] = e->value[3];
-                    total2 = v[2];
-                    nonViolentGold = v[1];
-                    violentGold = v[0];
-                    break;
-                }
-                e = e->next;
-                if (e == (Entry_140758e70*)this->crimeGoldMap.sentinel)
-                    break;
-            }
-        }
-    }
-    int before = violentGold + v[1];  // src: GUESS (medium)
+    TESFaction* const key = faction;  // src: GUESS (medium)
+    CrimeGold gold;
+    hash_map::TableOf<TESFaction*, CrimeGold>(this->crimeGoldMap).Find(key, gold);
+    int before = gold.violent + gold.nonViolent;  // src: GUESS (medium)
     if (violent) {
-        v[0] = amount;
-        violentGold = amount;
+        gold.violent = amount;
         if (amount)
-            v[3] += amount;
+            gold.violentAccumulated += amount;
     } else {
-        v[1] = amount;
-        nonViolentGold = amount;
+        gold.nonViolent = amount;
         if (amount)
-            v[2] = amount + total2;
+            gold.nonViolentAccumulated += amount;
     }
     char inserted;  // src: GUESS (low)
-    BSScatterTable_Insert_664b0(map, (unsigned long long*)&key, v, &inserted);
+    BSScatterTable_Insert_664b0((char*)SCATTER_BODY(&this->crimeGoldMap), (unsigned long long*)&faction, (int*)&gold, &inserted);
     CrimeGoldEvent ev;  // src: GUESS (medium)
     ev.faction = (unsigned long long)faction;
-    ev.now = violentGold + nonViolentGold;
+    ev.now = gold.violent + gold.nonViolent;
     ev.before = before;
     BSTEventSource_Bounty_Event_Notify(Bounty_QEventSource(), &ev);
 }
@@ -3783,79 +3728,34 @@ void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (hi
     SKD_FN(140759040);
     if (!faction)
         return;
-    TESFaction* key = faction;  // src: GUESS (medium) map key copy
-    int vals[4] = {0, 0, 0, 0};  // src: GUESS (medium) crime-gold pair values
-    char* crimeMap = (char*)SCATTER_BODY(&this->crimeGoldMap);  // src: GUESS (medium) crime-gold map
-    int violentGold = 0, nonViolentGold = 0, nonViolentCount = 0;  // src: GUESS (low) cached pair values
-    unsigned hash;  // src: GUESS (low) hash of faction key
-    char inserted;  // src: GUESS (low) out flag from map insert
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)faction);
-    CrimeEntry* entries = (CrimeEntry*)this->crimeGoldMap.entries;  // src: GUESS (medium) scatter table
-    if (entries) {
-        CrimeEntry* entry = &entries[(unsigned long long)(this->crimeGoldMap.capacity - 1) & hash];  // src: GUESS (medium) bucket head
-        if (entry->next) {
-            for (;;) {
-                if (entry->key == (unsigned long long)faction) {
-                    vals[0] = entry->v[0];
-                    vals[1] = entry->v[1];
-                    vals[2] = entry->v[2];
-                    vals[3] = entry->v[3];
-                    nonViolentCount = vals[2];
-                    nonViolentGold = vals[1];
-                    violentGold = vals[0];
-                    break;
-                }
-                entry = entry->next;
-                if (entry == (CrimeEntry*)this->crimeGoldMap.sentinel)
-                    break;
-            }
-        }
-    }
-    int oldTotal = vals[1] + violentGold;  // src: GUESS (medium) total before change
+    TESFaction* const key = faction;  // src: GUESS (medium) map key copy
+    CrimeGold gold;
+    hash_map::TableOf<TESFaction*, CrimeGold>(this->crimeGoldMap).Find(key, gold);
+    int before = gold.violent + gold.nonViolent;
     if (violent) {
-        int newV0 = violentGold + amount;  // src: GUESS (low) violent pair, int0
-        violentGold = 0;
-        if (newV0 > 0) violentGold = newV0;
-        int newV3 = vals[3] + amount;  // src: GUESS (low) violent pair, int3
-        vals[0] = violentGold;
-        vals[3] = newV3 > 0 ? newV3 : 0;
+        gold.violent = gold.violent + amount > 0 ? gold.violent + amount : 0;
+        gold.violentAccumulated = gold.violentAccumulated + amount > 0 ? gold.violentAccumulated + amount : 0;
     } else {
-        int newV1 = nonViolentGold + amount;  // src: GUESS (low) non-violent pair, int1
-        nonViolentGold = 0;
-        if (newV1 > 0) nonViolentGold = newV1;
-        int newV2 = nonViolentCount + amount;  // src: GUESS (low) non-violent pair, int2
-        vals[1] = nonViolentGold;
-        vals[2] = newV2 > 0 ? newV2 : 0;
+        gold.nonViolent = gold.nonViolent + amount > 0 ? gold.nonViolent + amount : 0;
+        gold.nonViolentAccumulated = gold.nonViolentAccumulated + amount > 0 ? gold.nonViolentAccumulated + amount : 0;
     }
-    BSScatterTable_Insert_664b0(crimeMap, (unsigned long long*)&key, vals, &inserted);
+    char inserted;
+    BSScatterTable_Insert_664b0((char*)SCATTER_BODY(&this->crimeGoldMap), (unsigned long long*)&faction, (int*)&gold, &inserted);
     CrimeEvent ev;  // src: GUESS (medium) event payload
     ev.faction = (unsigned long long)faction;
-    ev.newTotal = violentGold + nonViolentGold;
-    ev.oldTotal = oldTotal;
+    ev.newTotal = gold.violent + gold.nonViolent;
+    ev.oldTotal = before;
     BSTEventSource_Bounty_Event_Notify(Bounty_QEventSource(), &ev);
 }
 
 // sub_140759270  name: PlayerCharacter::GetViolentCrimeGoldValue  // src: COMMONLIB (vtable slot 0x12b: virtual std::uint32_t GetViolentCrimeGoldValue(const TESFaction* a_faction) const)
 unsigned int PlayerCharacter::GetViolentCrimeGoldValue(TESFaction* faction /* src: GUESS (high) */) {
     SKD_FN(140759270);
-    unsigned int result = 0;  // src: GUESS (medium) (returned value, 0 when absent)
+    int result = 0;  // src: GUESS (medium) (returned value, 0 when absent)
     if (faction) {
-        unsigned int hash;  // src: GUESS (medium) (hash of the faction pointer)
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)faction);
-        char* table = (char*)this->crimeGoldMap.entries;  // src: GUESS (medium) (hash table base)
-        if (table) {
-            Struct_140759270_entry* entry = &((Struct_140759270_entry*)table)[(hash & (this->crimeGoldMap.capacity - 1))];  // src: GUESS (medium) (bucket entry, 0x20 bytes each)
-            if (entry->next) {
-                while (entry->faction != (unsigned long long)faction) {
-                    entry = entry->next;
-                    if ((char*)entry == (char*)this->crimeGoldMap.sentinel)
-                        return 0;
-                }
-                unsigned char valueBytes[16];  // src: GUESS (low) (copied value payload)
-                memcpy(valueBytes, &entry->crimeGold, 16);
-                return *(unsigned int*)valueBytes;
-            }
-        }
+        CrimeGold gold;
+        hash_map::TableOf<TESFaction*, CrimeGold>(this->crimeGoldMap).Find(faction, gold);
+        result = gold.violent;
     }
     return result;
 }
@@ -3863,28 +3763,13 @@ unsigned int PlayerCharacter::GetViolentCrimeGoldValue(TESFaction* faction /* sr
 // sub_140759310  name: PlayerCharacter::GetNonViolentCrimeGoldValue  // src: COMMONLIB (vtable slot 0x12c: virtual std::uint32_t GetNonViolentCrimeGoldValue(const TESFaction* a_faction) const)
 unsigned int PlayerCharacter::GetNonViolentCrimeGoldValue(TESFaction* faction /* src: GUESS (high) */) {
     SKD_FN(140759310);
-    // no faction means no entry to look up
-    if (!faction)
-        return 0;
-    __m128i slot;  // src: GUESS (low)
-    *((unsigned*)&slot + 1) = 0;
-    unsigned hash;  // src: GUESS (high)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)faction);
-    char* buckets = (char*)this->crimeGoldMap.entries;  // src: GUESS (medium)
-    if (buckets) {
-        // bucket index from hash masked by table size - 1 (power of two)
-        Struct_140759310_node* node = &((Struct_140759310_node*)buckets)[(hash & (unsigned)(this->crimeGoldMap.capacity - 1))];  // src: GUESS (low)
-        if (node->next) {
-            // walk the chain until the key matches; value is at node+0x0C
-            while (node->faction != (unsigned long long)faction) {
-                node = node->next;
-                if ((char*)node == (char*)this->crimeGoldMap.sentinel)
-                    return *((unsigned*)&slot + 1);
-            }
-            slot = *(__m128i*)((Struct_140759310_node_2*)node)->crimeGold;
-        }
+    int result = 0;
+    if (faction) {
+        CrimeGold gold;
+        hash_map::TableOf<TESFaction*, CrimeGold>(this->crimeGoldMap).Find(faction, gold);
+        result = gold.nonViolent;
     }
-    return *((unsigned*)&slot + 1);
+    return result;
 }
 
 // sub_140759aa0  name: PlayerCharacter::ClearAllCrimeGold  // src: COMMONLIB (vtable slot 0x12d: virtual void ClearAllCrimeGold(TESFaction* a_faction))

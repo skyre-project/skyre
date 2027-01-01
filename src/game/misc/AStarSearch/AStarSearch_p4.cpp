@@ -30,10 +30,10 @@ AStarSearch* AStarSearch::Construct_1404eb9c0() {
     this->nextNodeSlot = 0;
     this->oldestNodeSlot = 0;
     this->allocatedNodeCount = 0;
-    *(unsigned long long*)&this->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(void**)&this->nodeMapSentinel = g_NavMeshSearchFitSphere_ctor_data;
-    this->nodeMapEntries = 0;
+    *(unsigned long long*)&this->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(void**)&this->nodeMap.sentinel = g_NavMeshSearchFitSphere_ctor_data;
+    this->nodeMap.entries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;
     // zero the 0xA0-byte search state block at +0x78
     crt_memset(&this->openNodeBuckets, 0, 0xA0u);  // src: GUESS (low)

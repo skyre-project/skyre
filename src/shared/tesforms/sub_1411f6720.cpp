@@ -4,6 +4,7 @@
 // Lock-guarded hash-table lookup; swaps node+0x40 value with a3 and releases refs.
 #include <windows.h>
 #include "skd_ints.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_1411f6720_entryValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,12 +32,8 @@ namespace {
 struct Struct_1411f6720_self {
     unsigned char _pad_0[0x1090];
     unsigned lock;  // 1090  src: GUESS (medium)
-    unsigned char _pad_1094[0x10];
-    unsigned int capacity;  // 10A4  src: GUESS (medium)
-    unsigned char _pad_10A8[0x8];
-    void* sentinel;  // 10B0  src: GUESS (medium)
-    unsigned char _pad_10B8[0x8];
-    void* table;  // 10C0  src: GUESS (low)
+    unsigned char _pad_1094[0x4];       // 1094
+    clib::BSTScatterTable map;          // 1098
 };
 static_assert(sizeof(Struct_1411f6720_self) == 0x10C8, "Struct_1411f6720_self layout");
 }
@@ -74,11 +71,11 @@ extern "C" void sub_1411f6720(Struct_1411f6720_self* self /* src: GUESS (medium)
     unsigned long long key = *keyPtr;  // src: GUESS (high)
     unsigned hashIndex;  // src: GUESS (medium) hash of key
     BSCRC32_CRC_8Bytes(&hashIndex, key);
-    char* table = (char*)self->table;  // src: GUESS (medium) bucket array
+    char* table = (char*)self->map.entries;  // src: GUESS (medium) bucket array
     if (table) {
-        Struct_1411f6720_entry* entry = (Struct_1411f6720_entry*)(table + 0x18 * (unsigned long long)(hashIndex & (self->capacity - 1)));  // src: GUESS (medium) bucket walk start
+        Struct_1411f6720_entry* entry = (Struct_1411f6720_entry*)(table + 0x18 * (unsigned long long)(hashIndex & (self->map.capacity - 1)));  // src: GUESS (medium) bucket walk start
         bool done = entry->next == 0;  // src: GUESS (low) loop termination flag
-        for (; !done; done = ((char*)entry == (char*)self->sentinel)) {
+        for (; !done; done = ((char*)entry == (char*)self->map.sentinel)) {
             if (entry->key == key) {
                 Struct_1411f6720_entryValue* entryValue = (Struct_1411f6720_entryValue*)entry->entryValue;  // src: GUESS (medium) refcounted object in entry
                 if (entryValue) {

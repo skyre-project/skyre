@@ -30,6 +30,8 @@
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+
 extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 namespace {
 // Struct_140474830_a2: the part of an object this function uses; src: SHAPE (a view, class not known)

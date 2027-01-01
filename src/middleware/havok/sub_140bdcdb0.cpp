@@ -1,6 +1,7 @@
 // name: BShkbUtils_FindNodeByRigName  // src: GUESS (confidence: low) (splits a bone name into prefix, middle and suffix and looks for the scene node with the name made from them)
 #include "types/IBSTCreator.h"
 #include "types/BSFadeNode.h"
+#include "creator_create.h"
 #include <intrin.h>
 // sub_140bdcdb0: parses a colon-delimited string, looks up a factory in the singleton scatter table, and initializes the created object
 #include <stdint.h>
@@ -11,7 +12,6 @@
 extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 extern "C" char CopyTrimmed(char* Destination, char* Source, unsigned int MaxCount, int toBytes);  // 140bdcce0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 
 
 namespace {
@@ -35,11 +35,6 @@ struct ParseContext {
     char middle[64];
 };
 
-struct ScatterEntry {
-    uint64_t key;
-    void* value;
-    ScatterEntry* next;
-};
 
 }  // namespace
 
@@ -91,29 +86,7 @@ PARSE_DONE:
     void* created = nullptr;
     {
         FixedStrGuard fs(ctx.prefix);
-        creator_managers::NonTransformControllers* nonTransformControllers = creator_managers::NonTransformControllers::GetSingleton();
-
-        unsigned int hash;
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
-
-        ScatterEntry* table = (ScatterEntry*)((void*)nonTransformControllers->creators.entries);
-        if (table) {
-            ScatterEntry* entry = &table[hash & (nonTransformControllers->creators.capacity - 1)];
-            if (entry->next != nullptr) {
-                uint64_t target = (uint64_t)fs.data;
-                ScatterEntry* sentinel = (ScatterEntry*)((void*)nonTransformControllers->creators.sentinel);
-                while (entry->key != target) {
-                    entry = entry->next;
-                    if (entry == sentinel)
-                        goto LOOKUP_DONE;
-                }
-                void* factory = entry->value;
-                if (factory) {
-                    created = ((IBSTCreator*)factory)->CreateImpl();
-                }
-            }
-        }
-    LOOKUP_DONE:;
+        created = creator_managers::Make<creator_managers::NonTransformControllers, void>(*(const hash_map::StringKey*)&fs.data);
     }
 
     if (created) {

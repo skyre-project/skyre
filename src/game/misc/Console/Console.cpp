@@ -29,6 +29,7 @@
 #include "types/BSUIScaleformData.h"
 #include "types/Main.h"
 #include "skd_ints.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "types/GridCellArray.h"
 #include "types/TESWorldSpace.h"
@@ -417,16 +418,6 @@ struct Struct_14090a680_v6 {
     unsigned int actionCode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090a680_v6) == 0x2C, "Struct_14090a680_v6 layout");
-}
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-namespace {
-
-struct Entry {
-    unsigned long long key;
-    void* val;
-    Entry* next;
-};
-
 }
 namespace {
 // Struct_14090aeb0_actorRef: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1227,30 +1218,7 @@ void Console::SetTargetREFR(unsigned int* refHandle /* src: GUESS (medium) */) {
     InterfaceStrings* interfaceStrings = g_pInterfaceStrings;  // src: GUESS (confidence: high)
     Struct_14090a680_v6* consoleMessage = nullptr;
 
-    creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
-
-    unsigned int hash;
-    BSCRC32_CRC_8Bytes(&hash, (uint64_t)interfaceStrings->consoleData.data);
-
-    Entry* table = (Entry*)((char*)messageData->creators.entries);
-    if (table) {
-        Entry* e = &table[hash & (messageData->creators.capacity - 1)];
-        if (e->next != nullptr) {
-            unsigned long long target = (uint64_t)interfaceStrings->consoleData.data;
-            Entry* sentinel = (Entry*)((void*)messageData->creators.sentinel);
-            while (e->key != target) {
-                e = e->next;
-                if (e == sentinel)
-                    goto done_lookup;
-            }
-            void* factory = e->val;
-            if (factory) {
-                consoleMessage = (Struct_14090a680_v6*)(*(char* (**)(void*))(*(char**)factory + 8))(factory);
-            }
-        }
-    }
-
-done_lookup:
+    consoleMessage = creator_managers::Make<creator_managers::UIMessageData, Struct_14090a680_v6>(*(const hash_map::StringKey*)&interfaceStrings->consoleData.data);
     consoleMessage->actionCode = 1;
     consoleMessage->refHandle = *refHandle;
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->console, 0, (IUIMessageData*)consoleMessage);

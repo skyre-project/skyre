@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
@@ -24,7 +25,6 @@ struct Struct_1407999d0_lookupCtx {
 static_assert(sizeof(Struct_1407999d0_lookupCtx) == 0x8, "Struct_1407999d0_lookupCtx layout");
 }
 
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool MovementControllerAI_GetMovementArbiter(void* self, void* a2, void* resultRef);  // 1412154f0
 extern "C" unsigned char MovementArbiter_GetTypeFromSaveType(char key, void* outValue);  // 1412209b0
@@ -72,11 +72,6 @@ struct FixedString {
     }
 };
 
-struct TableEntry {
-    char* key;
-    void* value;
-    TableEntry* next;
-};
 
 }  // namespace
 
@@ -102,27 +97,7 @@ extern "C" void sub_1407999d0(Struct_1407999d0_lookupCtx* lookupCtx /* src: GUES
             SmartPtr obj;
             if (!MovementControllerAI_GetMovementArbiter(lookupCtx->controller, &name, &obj.p)) {
                 RefObject* created = nullptr;
-                creator_managers::MovementArbiters* movementArbiters = creator_managers::MovementArbiters::GetSingleton();
-
-                unsigned int hash = 0;
-                BSCRC32_CRC_8Bytes(&hash, reinterpret_cast<unsigned long long>(name.data));
-                TableEntry* table = reinterpret_cast<TableEntry*>(((unsigned long long)movementArbiters->creators.entries));
-                if (table) {
-                    TableEntry* entry = &table[hash & (movementArbiters->creators.capacity - 1)];
-                    if (entry->next != nullptr) {
-                        TableEntry* sentinel = static_cast<TableEntry*>(((void*)movementArbiters->creators.sentinel));
-                        while (entry->key != name.data) {
-                            entry = entry->next;
-                            if (entry == sentinel) {
-                                goto done_lookup;
-                            }
-                        }
-                        if (entry->value) {
-                            created = (*(RefObject * (__fastcall**)(void*))(*(char**)entry->value + 0x08))(entry->value);
-                        }
-                    }
-                }
-            done_lookup:
+                created = creator_managers::Make<creator_managers::MovementArbiters, RefObject>(*(const hash_map::StringKey*)&name.data);
                 obj.reset(created);
             }
 

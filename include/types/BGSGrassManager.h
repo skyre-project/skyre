@@ -32,13 +32,8 @@ struct BGSGrassManager {
     // members: what the code uses; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x1];
     char generateDataFiles;                   // 01  // src: GUESS (confidence: medium) (stored from the setting that generates grass data files)
-    unsigned char _pad_2[0xE];
-    uint8_t shapeTable[4];                    // 10  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (hash table object from grass key to its shape)
-    int32_t shapeTableCapacity;               // 14  std::int32_t  // src: GUESS (confidence: medium) (minus one is the hash mask)
-    int64_t unk18;                            // 18  std::int64_t
-    uint64_t unk20;                           // 20  std::uint64_t
-    unsigned char _pad_28[0x8];
-    void* shapeTableEntries;                  // 30  // src: GUESS (confidence: medium) (slot array of the hash table)
+    unsigned char _pad_2[0x6];
+    clib::BSTScatterTable shapeTable;         // 08  src: GUESS (confidence: medium) (hash table object from grass key to its shape)
     uint8_t shapeTableLock[8];                // 38  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (read write lock around the hash table)
     int32_t attachQueueLock;                  // 40  std::int32_t  // src: GUESS (confidence: medium) (spin lock held while the attach queue changes)
     unsigned char _pad_44[0x4];
@@ -59,11 +54,6 @@ struct BGSGrassManager {
     unsigned char _pad_89[0x7];
 };
 static_assert(offsetof(BGSGrassManager, generateDataFiles) == 0x01, "BGSGrassManager layout");
-static_assert(offsetof(BGSGrassManager, shapeTable) == 0x10, "BGSGrassManager layout");
-static_assert(offsetof(BGSGrassManager, shapeTableCapacity) == 0x14, "BGSGrassManager layout");
-static_assert(offsetof(BGSGrassManager, unk18) == 0x18, "BGSGrassManager layout");
-static_assert(offsetof(BGSGrassManager, unk20) == 0x20, "BGSGrassManager layout");
-static_assert(offsetof(BGSGrassManager, shapeTableEntries) == 0x30, "BGSGrassManager layout");
 static_assert(offsetof(BGSGrassManager, shapeTableLock) == 0x38, "BGSGrassManager layout");
 static_assert(offsetof(BGSGrassManager, attachQueueLock) == 0x40, "BGSGrassManager layout");
 static_assert(offsetof(BGSGrassManager, attachQueue) == 0x48, "BGSGrassManager layout");

@@ -4,6 +4,7 @@
 #include "types/Struct_140ec3aa0.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "hash_map.h"
 
 namespace {
 // Struct_1411f3ed0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,17 +28,7 @@ struct Struct_1411f3ed0_held {
 static_assert(sizeof(Struct_1411f3ed0_held) == 0x48, "Struct_1411f3ed0_held layout");
 }
 
-namespace {
-// Struct_1411f3ed0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411f3ed0_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    void* mappedValue;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f3ed0_node) == 0x18, "Struct_1411f3ed0_node layout");
-}
 // Lock-protected hash lookup at obj+0x1090/0x10C0: pins the entry value for *a2 and returns its +0x40 field.
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 
@@ -51,33 +42,20 @@ struct Unlocker {
 };
 }
 
-extern "C" long long sub_1411f3ed0(BSPathManager* mgr /* src: GUESS (medium) */, u64* keyPtr /* src: GUESS (medium) */) {
+extern "C" long long sub_1411f3ed0(BSPathManager* mgr /* src: GUESS (medium) */, u64* keyPtr /* src: GUESS (medium) */) throw(...) {
     Struct_140ec3aa0* obj = (Struct_140ec3aa0*)mgr->impl;  // src: GUESS (medium) owner object whose +0x1090 lock guards the table
     Unlocker lockGuard((unsigned*)&obj->requestMapLock[0]);  // src: GUESS (high) RAII guard that unlocks on every return path
     BSReadWriteLock_LockForRead(&obj->requestMapLock[0]);
     long long result = 0;  // src: GUESS (medium) return value taken from entry +0x40
     Struct_1411f3ed0_held* held = 0;  // src: GUESS (high) entry with an extra reference held until return
     unsigned long long key = *keyPtr;  // src: GUESS (medium) 64-bit lookup key read from *keyPtr
-    unsigned hash;  // src: GUESS (medium) CRC32 of key, used to pick the bucket
-    BSCRC32_CRC_8Bytes(&hash, key);
-    char* table = (char*)obj->requestMapEntries;  // src: GUESS (medium) bucket array
-    if (table) {
-        // bucket index = (bucket count - 1) & hash; each bucket is 0x18 bytes
-        Struct_1411f3ed0_node* node = &((Struct_1411f3ed0_node*)table)[((unsigned long long)(obj->requestMapCapacity - 1) & (unsigned long long)hash)];  // src: GUESS (medium) current chain node in the selected bucket
-        bool chainEnd = node->next == nullptr;  // src: GUESS (low) end-of-chain flag
-        while (!chainEnd) {
-            if (node->key == key) {
-                Struct_1411f3ed0_entry* entry = (Struct_1411f3ed0_entry*)node->mappedValue;  // src: GUESS (medium) matched entry pointer
-                if (entry) {
-                    held = (Struct_1411f3ed0_held*)entry;
-                    _InterlockedIncrement((volatile long*)&entry->refCount);  // take a reference before releasing the lock
-                }
-                result = held->payload;
-                break;
-            }
-            node = (Struct_1411f3ed0_node*)node->next;
-            chainEnd = (char*)node == (char*)obj->requestMapSentinel;
+    Struct_1411f3ed0_entry* entry;  // src: GUESS (medium) matched entry pointer
+    if (hash_map::TableOf<uint64_t, Struct_1411f3ed0_entry*>(obj->requestMap).Find(key, entry)) {
+        if (entry) {
+            held = (Struct_1411f3ed0_held*)entry;
+            _InterlockedIncrement((volatile long*)&entry->refCount);  // take a reference before releasing the lock
         }
+        result = held->payload;
     }
     if (held) {
         // drop the reference; the last release calls the object's virtual slot 0

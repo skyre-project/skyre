@@ -10,6 +10,8 @@
 #include "types/PathingStreamMasterFileRead.h"
 #include <intrin.h>
 #include <string.h>
+#include "hash_map.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
@@ -25,34 +27,6 @@ struct Struct_14079af60_rec {
 static_assert(sizeof(Struct_14079af60_rec) == 0x40, "Struct_14079af60_rec layout");
 }
 
-namespace {
-// Struct_1411b8ac0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b8ac0_found {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411b8ac0_found) == 0xC, "Struct_1411b8ac0_found layout");
-}
-
-namespace {
-// Struct_1411b8ac0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b8ac0_held {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411b8ac0_held) == 0x10, "Struct_1411b8ac0_held layout");
-}
-
-namespace {
-// Struct_1411b8ac0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b8ac0_prev {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411b8ac0_prev) == 0x10, "Struct_1411b8ac0_prev layout");
-}
 
 namespace {
 // Struct_1411eb1f0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -64,16 +38,6 @@ struct Struct_1411eb1f0_elem {
 static_assert(sizeof(Struct_1411eb1f0_elem) == 0x10, "Struct_1411eb1f0_elem layout");
 }
 
-namespace {
-// Struct_1411b8ac0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411b8ac0_entry {
-    int typeKey;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* foundObj;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411b8ac0_entry) == 0x18, "Struct_1411b8ac0_entry layout");
-}
 
 namespace {
 // Struct_1411eb1f0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -104,7 +68,6 @@ struct ArrayHeader {
     unsigned int pad14;
 };
 }
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 struct ScrapArr;
 extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(ScrapArr* a, unsigned minCap, unsigned n1, unsigned gap, unsigned n2, unsigned elemSize);  // 140ce10a0
@@ -190,59 +153,7 @@ read_loop:
 // sub_1411b8ac0: lazy-init table lookup via vfunc key; swap refcounted ptr in *a2 with found object (or release it).
 char BSPathingStreamRead::Read_b8ac0(void** slot /* src: GUESS (medium) */) {
     SKD_FN(1411b8ac0);
-    PathingStreamMasterFileRead* self /* src: GUESS (medium) */ = (PathingStreamMasterFileRead*)this;
-    int key;  // src: GUESS (medium) (filled by vfunc 0x20 out-param)
-    unsigned int hash;  // src: GUESS (low) (sub_140ce2570 output)
-    Struct_1411b8ac0_found* found;  // src: GUESS (medium) (object returned by vfunc 0x8 of found entry)
-    Struct_1411b8ac0_entry* entry;  // src: GUESS (medium) (bucket node walked from table)
-    IBSTCreator* foundObj;  // src: GUESS (low) (refcounted value stored in node+8)
-    Struct_1411b8ac0_prev* prev;  // src: GUESS (medium) (old value previously held in *slot)
-    Struct_1411b8ac0_held* held;  // src: GUESS (medium) (old value released in the miss path)
-    // vfunc 0x20 fills 'key' through its out-param
-    ((void (*)(void*, int*))(*(const PathingStreamMasterFileRead_vtbl**)(self))->DoRead_4)(self, &key);
-    if (key) {
-        found = 0;
-        // lazy init of the table, guarded by the global at DAT_1431ed2e8
-        creator_managers::PathingCells* pathingCells = creator_managers::PathingCells::GetSingleton();
-        BSCRC32_CRC_4Bytes(&hash, (unsigned)key);
-        if (((char*)pathingCells->creators.entries)) {
-            unsigned long long bucket = (unsigned)((*(unsigned long long*)&pathingCells->creators.capacity) - 1) & (unsigned long long)hash;  // src: GUESS (medium) (masked hash index)
-            entry = &((Struct_1411b8ac0_entry*)((char*)pathingCells->creators.entries))[bucket];
-            if (entry->next) {
-                while (entry->typeKey != key) {
-                    entry = (Struct_1411b8ac0_entry*)entry->next;
-                    if ((char*)entry == ((char*)pathingCells->creators.sentinel))
-                        goto LABEL_10;
-                }
-                foundObj = (IBSTCreator*)entry->foundObj;
-                if (foundObj)
-                    found = (Struct_1411b8ac0_found*)((char* (*)(char*, char*))(*(const IBSTCreator_vtbl**)foundObj)->CreateImpl)((char*)foundObj, ((char*)pathingCells->creators.sentinel));
-            }
-        }
-    LABEL_10:
-        // swap the refcounted value held in *slot; retain the new one, release the old one
-        prev = (Struct_1411b8ac0_prev*)*slot;
-        if ((char*)found != (char*)prev) {
-            if (found)
-                _InterlockedIncrement((volatile long*)&found->refCount);
-            *slot = found;
-            if (prev) {
-                if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
-                    ((PolymorphicObject*)prev)->DeletingDtor(1);
-            }
-        }
-        ((BSPathingCell*)*slot)->Read(self);
-        return 1;
-    } else {
-        // no key: drop whatever *slot currently holds
-        held = (Struct_1411b8ac0_held*)*slot;
-        if (held) {
-            *slot = 0;
-            if (!_InterlockedDecrement((volatile long*)&held->refCount))
-                ((PolymorphicObject*)held)->DeletingDtor(1);
-        }
-        return 1;
-    }
+    return creator_managers::Load<creator_managers::PathingCells>((PathingStreamMasterFileRead*)this, *(hash_map::Ref<creator_managers::Readable<3>>*)slot);
 }
 
 // sub_1411eb1f0  name: ResizeRefPtrArrayFromOwner  // src: GUESS (confidence: low) (owner vfunc+0x20 supplies count; grows via BSScrapArray::Init/Grow, zero-fills or releases refcounte)

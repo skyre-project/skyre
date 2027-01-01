@@ -8,6 +8,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include <new>
 #include "skd_ints.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 // Opaque_140473ae0_key: an object the code only passes on; src: SHAPE (class not known)
@@ -37,8 +38,9 @@ struct Struct_140473c90_manager {
     unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x180];
-    void* table;  // 1A0  src: GUESS (low)
+    unsigned char _pad_20[0x158];       // 20
+    unsigned char _pad_178[0x28];
+    void* entries;                     // 1A0
 };
 static_assert(sizeof(Struct_140473c90_manager) == 0x1A8, "Struct_140473c90_manager layout");
 }
@@ -146,7 +148,7 @@ void BGSProcedureGuardExecState::LoadGame(BGSLoadGameBuffer* reader /* src: GUES
         Struct_140473c90_manager* manager = (Struct_140473c90_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, keyGuard.key);
-        char* table = (char*)manager->table;  // src: GUESS (medium)
+        char* table = (char*)manager->entries;  // src: GUESS (medium)
         if (table) {
             Struct_140473c90_node* node = (Struct_140473c90_node*)(table + 0x18 * (unsigned long long)(hash & (manager->bucketCount - 1)));  // src: GUESS (medium)
             if (node->next) {

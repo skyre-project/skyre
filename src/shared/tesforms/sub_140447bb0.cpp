@@ -2,6 +2,7 @@
 // sub_140447bb0: look up key in bucket table at a[0x1A0]; if found, call vfunc 0xA8 on the result with a1.
 #include "types/IAIWorldLocation.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140447bb0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -10,8 +11,9 @@ struct Struct_140447bb0_owner {
     unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x180];
-    void* bucketTable;  // 1A0  src: GUESS (low)
+    unsigned char _pad_20[0x158];       // 20
+    unsigned char _pad_178[0x28];
+    void* entries;                     // 1A0
 };
 static_assert(sizeof(Struct_140447bb0_owner) == 0x1A8, "Struct_140447bb0_owner layout");
 }
@@ -44,7 +46,7 @@ extern "C" IAIWorldLocation* /* src: FO4_PDB */ sub_140447bb0(BGSLoadGameBuffer*
         Struct_140447bb0_owner* owner = (Struct_140447bb0_owner*)BSTSingletonImplicit_QInstance(source);  // src: GUESS (medium) object owning the bucket table
         unsigned hashLow;  // src: GUESS (medium) 32-bit hash of the key
         BSCRC32_CRC_8Bytes(&hashLow, keyGuard.v);
-        char* bucketTable = (char*)owner->bucketTable;  // src: GUESS (medium) bucket array base
+        char* bucketTable = (char*)owner->entries;  // src: GUESS (medium) bucket array base
         if (bucketTable) {
             unsigned long long bucketIdx = (owner->capacity - 1u) & hashLow;  // src: GUESS (medium) masked bucket index
             Struct_140447bb0_node* node = (Struct_140447bb0_node*)(bucketTable + bucketIdx * 24);  // src: GUESS (medium) current bucket node

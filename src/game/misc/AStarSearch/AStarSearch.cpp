@@ -1,7 +1,6 @@
 // AStarSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AStarSearch.h
 #include "types/BSPathSmootherPOVSearch.h"
-#include "types/NavMeshSearchHide.h"
 #include "types/BSNavmeshInfoSearch.h"
 #include "types/AStarSearch.h"
 #include <windows.h>
@@ -10,6 +9,8 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
+
 
 namespace {
 // Struct_1404e8ee0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -18,6 +19,21 @@ struct Struct_1404e8ee0_this {
     unsigned char unk158;               // 158
 };
 static_assert(sizeof(Struct_1404e8ee0_this) == 0x159, "Struct_1404e8ee0_this layout");
+}
+
+
+namespace {
+// Struct_1411c9180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411c9180_self {
+    void* vtbl;                        // 00  src: GUESS (medium)
+    unsigned char nodeHeap[0x44];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AStarSearch)
+    unsigned char _pad_4C[0x2C];
+    unsigned char openNodeBuckets[0x170];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AStarSearch)
+    unsigned char connectedNodes[0x8];          // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char unk1F0;               // 1F0
+    unsigned char _pad_1F1[0x7];
+};
+static_assert(sizeof(Struct_1411c9180_self) == 0x1F8, "Struct_1411c9180_self layout");
 }
 
 namespace {
@@ -118,10 +134,10 @@ AStarSearch* AStarSearch::Construct_1404e5840() {
     this->nextNodeSlot = 0;
     this->oldestNodeSlot = 0;
     this->allocatedNodeCount = 0;
-    *(uint64_t*)&this->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(char**)&this->nodeMapSentinel = g_TeleportDoorSearch_ctor_data;
-    this->nodeMapEntries = 0;
+    *(uint64_t*)&this->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(char**)&this->nodeMap.sentinel = g_TeleportDoorSearch_ctor_data;
+    this->nodeMap.entries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;  // float -1.0f
     crt_memset(&this->openNodeBuckets, 0, 0xA0);  // src: GUESS (low) (zero-fill of a 0xA0-byte block, likely memset)
     this->bestNodeSoFar = 0;
@@ -162,7 +178,7 @@ long long AStarSearch::Destruct_1404e5920() noexcept {
     SKD_FN(1404e5920);
     (*(void**)this) = (void*)AStarSearch_ParentSpaceNode_TeleportLink_1_vftable;
     ((ConnectedNodes<8>*)&this->connectedNodesCapacity)->~ConnectedNodes();
-    ReleaseSlotArray_e5b10((char*)this->nodeMap);
+    ReleaseSlotArray_e5b10((char*)&this->nodeMap);
     return BSScrapHeap_Clear(&this->nodeHeap);
 }
 
@@ -179,10 +195,10 @@ AStarSearch* AStarSearch::Construct_1404e8ee0() {
     this->nextNodeSlot = 0;
     this->oldestNodeSlot = 0;
     this->allocatedNodeCount = 0;
-    *(unsigned long long*)&this->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
-    this->nodeMapEntries = 0;
+    *(unsigned long long*)&this->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(void**)&this->nodeMap.sentinel = g_NavMeshSearchClosePoint_ctor_data;
+    this->nodeMap.entries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;
     // zero the 0xA0-byte search state block at +0x78
     crt_memset(&this->openNodeBuckets, 0, 0xA0u);  // src: GUESS (low)
@@ -211,7 +227,7 @@ long long AStarSearch::Destruct_1404e91f0() {
         this->connectedNodesCount = 0;
     }
     BSTArrayBase_dtor_e0ca0(&this->connectedNodesCount);
-    BSTArray_ClearAndFree_e93e0(this->nodeMap);
+    BSTArray_ClearAndFree_e93e0(&this->nodeMap);
     return BSSmallBlockAllocator_Reset_e92b0(&this->nodeHeap);
 }
 
@@ -229,7 +245,7 @@ void AStarSearch::Destruct_1404ebaa0() {
         this->connectedNodesCount = 0;
     }
     BSTArrayBase_dtor_e0ca0(&this->connectedNodesCount);
-    EntryArray_Clear((char*)this->nodeMap);
+    EntryArray_Clear((char*)&this->nodeMap);
     BSSmallBlockAllocator_Reset_ebca0(&this->nodeHeap);
 }
 
@@ -248,8 +264,8 @@ AStarSearch* AStarSearch::DeletingDtor_BSFastNavmeshTriLocation_Void(unsigned in
 // AStarSearch<BSNavmeshInfo const*, BSTSmartPointer<BSPathingDoor>, 22> constructor
 AStarSearch* AStarSearch::Construct_1411c9180() {
     SKD_FN(1411c9180);
-    NavMeshSearchHide* self /* src: GUESS (high) */ = (NavMeshSearchHide*)this;
-    (*(void **)self) = AStarSearch_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_22_vftable;
+    Struct_1411c9180_self* self /* src: GUESS (high) */ = (Struct_1411c9180_self*)this;
+    self->vtbl = AStarSearch_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_22_vftable;
     Struct_1411c9180_sentinel* sentinel = (Struct_1411c9180_sentinel*)&self->nodeHeap;  // src: GUESS (medium) self-linked list head at +8
     sentinel->unk00 = 0;
     sentinel->sentinel = sentinel;
@@ -258,18 +274,18 @@ AStarSearch* AStarSearch::Construct_1411c9180() {
     sentinel->unk20 = 0;
     sentinel->unk28 = 0;
     sentinel->unk30 = 0;
-    *(unsigned long long*)&((AStarSearch*)self)->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(void**)&this->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
-    *(void**)&this->nodeMapEntries = 0;
+    *(unsigned long long*)&this->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(void**)&this->nodeMap.sentinel = g_BSNavmeshInfoSearch_ctor_data;
+    *(void**)&this->nodeMap.entries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;  // float -1.0f
     crt_memset(&self->openNodeBuckets, 0, 0xA0u);  // zero-fill 160-byte block (src: GUESS (low))
     *(void**)&this->bestNodeSoFar = 0;
     *(void**)&this->lastSearchedNode = 0;
     *(void**)&this->startAStarNode = 0;
     this->connectedNodesCapacity = 0x80000000u;
-    BSTArrayBase_ctor((char*)&self->unk1E8);  // src: GUESS (low)
-    (*(unsigned char*)&self->unk1F0) = 0;
+    BSTArrayBase_ctor((char*)&self->connectedNodes);  // src: GUESS (low)
+    self->unk1F0 = 0;
     return (AStarSearch*)self;  // src: GUESS (low)
 }
 
@@ -288,7 +304,7 @@ long long AStarSearch::Destruct_1411c9260() {
         static_cast<BSNavmeshInfoSearch*>(this)->connectionCount = 0;
     }
     BSTArrayBase_dtor_e0ca0(&static_cast<BSNavmeshInfoSearch*>(this)->connectionCount);
-    ClearCountedArray_c9460(this->nodeMap);
+    ClearCountedArray_c9460(&this->nodeMap);
     return sub_1411c9310(&this->nodeHeap);
 }
 
@@ -307,6 +323,6 @@ long long AStarSearch::Destruct_14123dab0() noexcept {
     SKD_FN(14123dab0);
     (*(void**)this) = AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_vftable;
     ((ConnectedNodes<0x60>*)&this->connectedNodesCapacity)->~ConnectedNodes();
-    ClearEntryTable((char*)this->nodeMap);
+    ClearEntryTable((char*)&this->nodeMap);
     return sub_14123dd40(&this->nodeHeap);
 }

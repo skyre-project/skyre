@@ -626,10 +626,10 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
         Struct_14036efb0* tbl = (Struct_14036efb0*)TESForm_pAllForms;
         Struct_14062eb90_cur* cur = nullptr;
         char* end = nullptr;
-        char* entries = (char*)tbl->buckets;
+        char* entries = (char*)tbl->map.entries;
         char* stop;
         if (entries) {
-            end = entries + 0x18ULL * tbl->bucketCount;
+            end = entries + 0x18ULL * tbl->map.capacity;
             bool found = false;
             cur = (Struct_14062eb90_cur*)entries;
             do {
@@ -640,7 +640,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
                 else
                     ++cur;
             } while (!found);
-            stop = entries + 0x18ULL * tbl->bucketCount;
+            stop = entries + 0x18ULL * tbl->map.capacity;
         } else {
             stop = nullptr;
         }

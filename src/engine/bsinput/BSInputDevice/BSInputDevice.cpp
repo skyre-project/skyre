@@ -6,6 +6,7 @@
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "types/BSKeyboardDevice.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "module_tls.h"
 #include "types/MemoryManager.h"
@@ -14,12 +15,6 @@
 #include "free_global_block.h"
 #include <stdint.h>
 
-namespace {
-// Struct_140d6eeb0_unk10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d6eeb0_unk10_el {
-    unsigned char unk00[0x8];  // 00
-};
-}
 
 namespace {
 // Struct_140d6f410_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -40,35 +35,13 @@ struct Struct_140d6ee20_node_unk08 {
 static_assert(sizeof(Struct_140d6ee20_node_unk08) == 0x10, "Struct_140d6ee20_node_unk08 layout");
 }
 
-namespace {
-// Struct_140d6ee20_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d6ee20_node {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    Struct_140d6ee20_node_unk08* buttonName;  // 08  src: GUESS (medium)
-    void* next;                         // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d6ee20_node) == 0x18, "Struct_140d6ee20_node layout");
-}
 
-namespace {
-// Struct_140d6eeb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d6eeb0_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned int mappingKey;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d6eeb0_node) == 0x18, "Struct_140d6eeb0_node layout");
-}
 extern "C" char DAT_141a24190[];
 extern "C" char DAT_141a24140[];
 extern "C" void BSInputDevice_FreeEntryTable(void* self) throw(...);  // 14020eb30
 extern "C" void BSTHashMap_dtor_fbf10(void* self) throw(...);  // 140cfbf10
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSResourceNiBinaryStream_ctor_011e0(void* self, void* path, bool a3, void* a4);  // 140f011e0
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* self);  // 140f014c0
 extern "C" void sub_140d6f0e0(void* a1, void* buf, unsigned int idx);
@@ -173,44 +146,20 @@ bool BSInputDevice::GetButtonNameFromID(int32_t buttonID__p /* src: GUESS (high)
     SKD_FN(140d6ee20);
     unsigned buttonID = buttonID__p;
     char** buttonName = (char**)buttonName__p;
-    unsigned hash;  // src: GUESS (medium) hash output of the key hasher
-    BSCRC32_CRC_4Bytes(&hash, buttonID);
-    char* entries = (char*)this->deviceButtons.entries;  // src: GUESS (medium) bucket array of deviceButtons
-    if (!entries)
+    Struct_140d6ee20_node_unk08* value;
+    if (!hash_map::TableOf<uint32_t, Struct_140d6ee20_node_unk08*>(this->deviceButtons).Find(buttonID, value))
         return 0;
-    // Chained buckets: each 0x18-byte node is {key, value, next}; walk until the sentinel.
-    unsigned long long bucket = hash & (this->deviceButtons.capacity - 1);  // src: GUESS (medium) bucket index
-    Struct_140d6ee20_node* node = &((Struct_140d6ee20_node*)entries)[bucket];  // src: GUESS (medium) first node in bucket
-    if (!node->next)
-        return 0;
-    while (node->key != buttonID) {
-        node = (Struct_140d6ee20_node*)node->next;
-        if ((char*)node == (char*)this->deviceButtons.sentinel)
-            return 0;
-    }
-    BSFixedString_assign_b11e0(buttonName, (char**)node->buttonName);
+    BSFixedString_assign_b11e0(buttonName, (char**)value);
     return 1;
 }
 
 // sub_140d6eeb0  name: BSInputDevice::GetMappingKey  // src: COMMONLIB (vtable slot 0x5: std::uint32_t GetMappingKey(BSFixedString a_mapping) override)
 unsigned int BSInputDevice::GetMappingKey(unsigned long long* arButtonName /* name src: FO4_PDB */) {
     SKD_FN(140d6eeb0);
-    unsigned int hash;  // src: GUESS (medium)  // CRC32 of the key, used as bucket seed
     unsigned int notFound = 0xFFFFFFFF;  // src: GUESS (high)
-    BSCRC32_CRC_8Bytes(&hash, *arButtonName);  // CRC32Calculator::SizeOf64 (hashes the key)
-    char* buckets = (char*)this->buttonNameIDMap.entries;  // src: GUESS (medium)
-    if (buckets) {
-        unsigned long long idx = hash & (unsigned long long)(this->buttonNameIDMap.capacity - 1);  // src: GUESS (medium)
-        Struct_140d6eeb0_node* node = (Struct_140d6eeb0_node*)&((Struct_140d6eeb0_unk10_el*)buckets)[(idx * 3)];  // src: GUESS (medium)  // 24-byte bucket entries
-        if (node->next) {
-            unsigned long long key = *arButtonName;  // src: GUESS (medium)
-            while (node->key != key) {
-                node = (Struct_140d6eeb0_node*)node->next;
-                if ((char*)node == (char*)this->buttonNameIDMap.sentinel)
-                    return 0xFFFFFFFF;
-            }
-            return node->mappingKey;
-        }
+    unsigned int value;
+    if (hash_map::TableOf<uint64_t, uint32_t>(this->buttonNameIDMap).Find(*arButtonName, value)) {
+        return value;
     }
     return notFound;  // src: GUESS (low)
 }
@@ -221,21 +170,10 @@ bool BSInputDevice::GetKeyCodeFromID(int32_t key__p /* src: GUESS (high) */, voi
     SKD_FN(140d6ef40);
     unsigned key = key__p;
     unsigned* out = (unsigned*)out__p;
-    unsigned h;  // src: GUESS (medium) (hash of key)
-    BSCRC32_CRC_4Bytes(&h, key);
-    char* t = (char*)this->deviceButtons.entries;  // src: GUESS (medium) (bucket array base)
-    if (!t)
+    Struct_140d6ee20_node_unk08* value;
+    if (!hash_map::TableOf<uint32_t, Struct_140d6ee20_node_unk08*>(this->deviceButtons).Find(key, value))
         return 0;
-    unsigned long long idx = (unsigned long long)(this->deviceButtons.capacity - 1) & (unsigned long long)h;  // src: GUESS (medium) (bucket index)
-    Struct_140d6ee20_node* e = &((Struct_140d6ee20_node*)t)[idx];  // src: GUESS (medium) (current bucket node)
-    if (!e->next)
-        return 0;
-    while (e->key != key) {
-        e = (Struct_140d6ee20_node*)e->next;
-        if ((char*)e == (char*)this->deviceButtons.sentinel)
-            return 0;
-    }
-    *out = e->buttonName->unk0C;
+    *out = value->unk0C;
     return 1;
 }
 
@@ -290,33 +228,21 @@ void BSInputDevice::SetButtonState(unsigned long long key, float step, bool setM
             return;
         newState = 1.0f;
     }
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&hash, key);
-    char* tbl = (char*)this->deviceButtons.entries;
-    if (tbl) {
-        unsigned long long bucket = hash & (this->deviceButtons.capacity - 1);  // src: GUESS (medium)
-        Struct_140d6ee20_node* node = &((Struct_140d6ee20_node*)tbl)[bucket];  // src: GUESS (medium)
-        if (node->next) {
-            while (node->key != (unsigned)key) {
-                node = (Struct_140d6ee20_node*)node->next;
-                if ((char*)node == (char*)this->deviceButtons.sentinel)
-                    goto done;
-            }
-            {
-                Struct_140d6f410_slot* slot = (Struct_140d6f410_slot*)node->buttonName;  // src: GUESS (low)
-                if (setMode) {
-                    accum = slot->accum;
-                    if (val) {
-                        accum = accum + step;
-                        slot->accum = accum;
-                    } else {
-                        *(unsigned int*)&slot->accum = 0;
-                    }
+    Struct_140d6ee20_node_unk08* value;
+    if (hash_map::TableOf<uint32_t, Struct_140d6ee20_node_unk08*>(this->deviceButtons).Find(key, value)) {
+        {
+            Struct_140d6f410_slot* slot = (Struct_140d6f410_slot*)value;  // src: GUESS (low)
+            if (setMode) {
+                accum = slot->accum;
+                if (val) {
+                    accum = accum + step;
+                    slot->accum = accum;
+                } else {
+                    *(unsigned int*)&slot->accum = 0;
                 }
             }
         }
     }
-done:
     BSInputDevice_AddButtonEvent(BSInputEventQueue_pInstance, this->device, key, newState, accum);
 }
 

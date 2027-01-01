@@ -14,6 +14,7 @@
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include <windows.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiExtraData.h"
 #include "types/NiObjectNET.h"
@@ -162,30 +163,12 @@ char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* s
 // sub_140fe0f10: resolves 64-bit keys in a scatter table and updates a refcounted array at +0x80
 void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(140fe0f10);
-    unsigned int hashOut;  // src: GUESS (medium)
     unsigned int hashIn;  // src: GUESS (medium)
 
     this->NiPSysVolumeEmitter::ProcessClone((long long)arCloneData);
-    BSCRC32_CRC_8Bytes(&hashOut, (unsigned long long)this);
-
-    uint64_t tableBase = (uint64_t)arCloneData->cloneMap.entries;  // src: GUESS (medium)
-    if (!tableBase) {
+    BSPSysArrayEmitter* slot;
+    if (!hash_map::TableOf<uint64_t, BSPSysArrayEmitter*>(arCloneData->cloneMap).Find((unsigned long long)this, slot))
         return;
-    }
-
-    Struct_140fe0f10_bucket* bucket = (Struct_140fe0f10_bucket*)(tableBase + 24ULL * (hashOut & (arCloneData->cloneMap.capacity - 1)));  // src: GUESS (medium)
-    if (bucket->next == 0) {
-        return;
-    }
-
-    while (bucket->key != (unsigned long long)this) {
-        bucket = (Struct_140fe0f10_bucket*)bucket->next;
-        if (bucket == arCloneData->cloneMap.sentinel) {
-            return;
-        }
-    }
-
-    BSPSysArrayEmitter* slot = (BSPSysArrayEmitter*)bucket->clone;  // src: GUESS (medium)
     unsigned int count = slot->objectsSize;  // src: GUESS (medium)
     unsigned int matched = 0;  // src: GUESS (low)
 

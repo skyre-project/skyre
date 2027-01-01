@@ -17,7 +17,7 @@
 #include <stddef.h>
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
-#include "array_allocator_functor.h"
+#include "bst_array.h"
 #include "skd_ints.h"
 #include "free_global_block.h"
 #include "global_names.h"  // global names
@@ -69,15 +69,6 @@ extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, TESFile* rec);  // 1401
 extern "C" char Actor_CanUseIdle(Actor*, void*);  // 140673760
 extern "C" char TESIdleForm_CheckConditions(TESIdleForm*, TESObjectREFR*, TESObjectREFR*, int);  // 1403b7af0
 extern "C" char DAT_1417efb40[];
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable
-namespace {
-// the allocator functor retail builds: {vtable, array} (HeapAF from array_allocator_functor.h is an invented C++ class --
-// a compiler vtable with empty Alloc/Free -- so the grow callee never allocated)
-struct RetailAF {
-    void* vt;
-    void* arr;
-};
-}
 struct MemoryManager;
 // 1415a97ec
 namespace {
@@ -348,8 +339,7 @@ int BGSIdleCollection::GetIdlesForActor(Actor* owner /* src: GUESS (medium) */, 
             TESIdleForm* child = (TESIdleForm*)*(char**)(off + (long long)this->idles);  // src: GUESS (medium) -- table entry
             if (child != 0 && ((bool (*)(Actor*, void*))Actor_CanUseIdle)(owner, child) && ((bool (*)(TESIdleForm*, TESObjectREFR*, TESObjectREFR*, bool))TESIdleForm_CheckConditions)(child, owner, ctx, true)) {
                 if (out != 0) {
-                    unsigned idx = BSTArrayBase_AddUninitialized(&out->size, AddrOf(RetailAF{BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, (void*)(out)}), out->capacity, 8);  // src: GUESS (medium) -- scrap array slot index
-                    if (idx != 0xffffffff) ((char**)out->data)[idx] = (char*)child;
+                    ((bst_array::ScrapArray<TESIdleForm*>*)out)->Append(child);
                 }
                 ++n;
             }

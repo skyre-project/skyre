@@ -243,11 +243,11 @@ bool CombatPathingRequestMultiGoal::StartSearch(AStarSearch* apSearch /* name sr
         *reinterpret_cast<uint32_t*>(&dst->unk14) = src->unk1C;
         *reinterpret_cast<uint32_t*>(&dst->unk18) = src->unk20;
 
-        uintptr_t p = state->nodeMapEntries;
+        uintptr_t p = (uintptr_t)state->nodeMap.entries;
         uint32_t zero = 0;
         uint32_t count;
         if (p) {
-            count = state->nodeMapCapacity;
+            count = state->nodeMap.capacity;
             if (count) {
                 do {
                     --count;
@@ -258,14 +258,14 @@ bool CombatPathingRequestMultiGoal::StartSearch(AStarSearch* apSearch /* name sr
                     }
                     p += 0x18;
                 } while (count);
-                count = state->nodeMapCapacity;
+                count = state->nodeMap.capacity;
             }
         } else {
-            state->nodeMapCapacity = 0;
+            state->nodeMap.capacity = 0;
             count = 0;
         }
-        state->nodeMapFree = count;
-        state->nodeMapGood = count;
+        state->nodeMap.free = count;
+        state->nodeMap.good = count;
         memset(reinterpret_cast<char*>(state) + 0x78, 0, 0xA0);
         state->bestNodeSoFar = 0;
         state->lastSearchedNode = 0;

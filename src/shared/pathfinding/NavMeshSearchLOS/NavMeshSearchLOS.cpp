@@ -139,12 +139,7 @@ namespace {
 struct Struct_1404eebc0_a1 {
     unsigned char _pad_0[0x8];
     unsigned char nodeHeap[0x40];          // 08  src: GUESS (medium)
-    unsigned char nodeMap[0x4];           // 48  src: GUESS (medium)
-    unsigned int nodeMapCapacity;                 // 4C  src: GUESS (medium)
-    unsigned char _pad_50[0x8];
-    void* nodeMapSentinel;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x8];
-    void* nodeMapEntries;                        // 68  src: GUESS (medium)
+    clib::BSTScatterTableBody nodeMap;  // 48  src: GUESS (medium)
     unsigned char openList[0x8];           // 70  src: GUESS (medium)
     unsigned char openBuckets[0xA0];          // 78  src: GUESS (medium)
     void* bestNode;                       // 118  src: GUESS (low)
@@ -292,10 +287,10 @@ NavMeshSearchLOS* NavMeshSearchLOS::Construct() {
     list->unk20 = 0;
     list->unk28 = 0;
     list->unk30 = 0;
-    *(void**)&self->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
-    *(void**)&this->nodeMapEntries = 0;
+    *(void**)&self->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(void**)&this->nodeMap.sentinel = g_NavMeshSearchClosePoint_ctor_data;
+    *(void**)&this->nodeMap.entries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;  // float -1.0f
     crt_memset(self->openNodeBuckets, 0, 0xA0ull);  // zero 160-byte block (src: GUESS (low))
     *(void**)&this->bestNodeSoFar = 0;
@@ -518,9 +513,9 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
     NavSearchNodePage* memory;
     int insertResult;
 
-    uint64_t* unk68 = (uint64_t*)object->nodeMapEntries;
+    uint64_t* unk68 = (uint64_t*)object->nodeMap.entries;
     if (unk68) {
-        Struct_1404eebc0_v25* bucketEntry = (Struct_1404eebc0_v25*)(unk68 + 3ULL * (bucketHash & (object->nodeMapCapacity - 1)));
+        Struct_1404eebc0_v25* bucketEntry = (Struct_1404eebc0_v25*)(unk68 + 3ULL * (bucketHash & (object->nodeMap.capacity - 1)));
         if (bucketEntry->next != 0) {
             do {
                 if (bucketEntry->key == nodeKey) {
@@ -543,7 +538,7 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
                     goto LABEL_34;
                 }
                 bucketEntry = bucketEntry->next;
-            } while ((uint64_t*)bucketEntry != (uint64_t*)object->nodeMapSentinel);
+            } while ((uint64_t*)bucketEntry != (uint64_t*)object->nodeMap.sentinel);
         }
     }
 

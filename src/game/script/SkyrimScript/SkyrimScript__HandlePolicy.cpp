@@ -22,6 +22,7 @@
 #include "types/SkyrimVM.h"
 #include <string.h>
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
 
 namespace {
 // Struct_1409b9760_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -74,16 +75,6 @@ struct Struct_1409b9ff0_alias_unk10 {
 static_assert(sizeof(Struct_1409b9ff0_alias_unk10) == 0x18, "Struct_1409b9ff0_alias_unk10 layout");
 }
 
-namespace {
-// Struct_1409b9b00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409b9b00_entry {
-    unsigned long long handle;           // 00  src: GUESS (medium)
-    int foundCount;                          // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b9b00_entry) == 0x18, "Struct_1409b9b00_entry layout");
-}
 
 namespace {
 // Struct_1409b9b00_entry2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -483,7 +474,6 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
     SKD_FN(1409b9b00);
     void* guard[9];  // src: GUESS (medium) BSAutoLock storage
     unsigned long long handleKey;  // src: GUESS (medium) copy of handle, passed by pointer
-    int hashLo;  // src: GUESS (medium) SizeOf64 result for handleRefCounts bucket
     int hashHi;  // src: GUESS (medium) SizeOf64 result for pendingPersistChanges bucket
     int slotHash;  // src: GUESS (low)
     unsigned savedTlsValue;  // src: GUESS (medium) TLS recursion tag saved on entry
@@ -492,7 +482,6 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
     long long ret;  // src: GUESS (medium) return value
     unsigned* tlsSlot;  // src: GUESS (medium) per-thread recursion tag
     int foundCount;  // src: GUESS (medium) existing count, 0 if absent
-    Struct_1409b9b00_entry* entry;  // src: GUESS (medium) bucket entry in handleRefCounts
     Struct_1409b9b00_entry2* entry2;  // src: GUESS (medium) bucket entry in pendingPersistChanges
     int newCount;  // src: GUESS (medium) foundCount + 1
     bool doneA, doneB;  // src: GUESS (low) bucket walk terminators
@@ -507,20 +496,11 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
         *tlsSlot = 0x14;
         BSAutoLock_BSSpinLock_ctor(guard, (volatile unsigned long*)&this->handleLock);
         foundCount = 0;
-        BSCRC32_CRC_8Bytes((unsigned*)&hashLo, handle);
-        if (this->handleRefCounts.entries) {
-            entry = &((Struct_1409b9b00_entry*)this->handleRefCounts.entries)[(unsigned long long)(hashLo & (this->handleRefCounts.capacity - 1))];
-            doneA = entry->next == nullptr;
-            while (!doneA) {
-                if (entry->handle == handle) {
-                    foundCount = entry->foundCount;
-                    if (foundCount)
-                        goto LABEL_16;
-                    break;
-                }
-                entry = (Struct_1409b9b00_entry*)entry->next;
-                doneA = (char*)entry == (char*)this->handleRefCounts.sentinel;
-            }
+        int value;
+        if (hash_map::TableOf<uint64_t, int>(this->handleRefCounts).GetAt(handle, value)) {
+            foundCount = value;
+            if (foundCount)
+                goto LABEL_16;
         }
         BSCRC32_CRC_8Bytes((unsigned*)&hashHi, handle);
         if (this->pendingPersistChanges.entries) {

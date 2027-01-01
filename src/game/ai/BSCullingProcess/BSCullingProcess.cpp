@@ -31,6 +31,7 @@
 #include "types/BSPortalGraphEntry.h"
 #include "types/TES.h"
 #include <windows.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -334,16 +335,7 @@ struct IAllocatorFunctor_140fee400;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" void* DefaultAllocator_Allocate(BSTObjectArena* self, unsigned long long size);  // 140ce3e60
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTScatterTable_uint64_t_bool_InsertOrAssign(void* table, const unsigned long long* key, const void* val, void* out);  // 140feeb30
-namespace {
-
-struct ScatterEntry {
-    unsigned long long key;
-    unsigned long long val;
-    ScatterEntry* next;
-};
-}
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" BSCullingProcess DAT_1433d57a0;
 extern "C" long long DAT_143405930;
@@ -819,26 +811,11 @@ long long BSCullingProcess::ProcessPendingGeometry() {
 bool BSCullingProcess::AddShared(BSPortalSharedNode* key) {
     SKD_FN(140fee7d0);
     AutoMemContext tag(MC_RENDER_SYSTEM);  // src: GUESS (low) allocation tag scope for the table op
-
-    unsigned hash;  // src: GUESS (medium) key hash selects the bucket
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-
-    ScatterEntry* entries = (ScatterEntry*)this->roomSharedMap.entries;
-    if (entries) {
-        unsigned mask = this->roomSharedMap.capacity - 1;  // src: GUESS (medium) power-of-two bucket mask
-        ScatterEntry* entry = &entries[hash & mask];  // src: GUESS (medium) bucket head
-        ScatterEntry* sentinel = (ScatterEntry*)this->roomSharedMap.sentinel;  // src: GUESS (medium) end marker
-        // Walk the chain; the key is already present if found.
-        for (bool done = (entry->next == nullptr); !done; done = (entry == sentinel)) {  // src: GUESS (low) chain-walk termination flag
-            if (entry->key == (unsigned long long)key)
-                return false;
-            entry = entry->next;
-        }
-    }
-
-    *(unsigned char*)&hash = 1;
-    void* dummy;  // src: GUESS (low) unused out-parameter
-    BSTScatterTable_uint64_t_bool_InsertOrAssign((char*)SCATTER_BODY(&this->roomSharedMap), &((unsigned long long)key), &hash, &dummy);
+    if (hash_map::TableOf<BSPortalSharedNode*, uint64_t>(this->roomSharedMap).Contains(key))
+        return false;
+    bool added = true;
+    void* inserted;
+    BSTScatterTable_uint64_t_bool_InsertOrAssign((char*)SCATTER_BODY(&this->roomSharedMap), (unsigned long long*)&key, &added, &inserted);
     return true;
 }
 

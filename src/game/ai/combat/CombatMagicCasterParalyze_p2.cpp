@@ -12,24 +12,14 @@
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 struct Actor;
 struct CombatInventoryItemMagicT;
 struct MagicItem;
 struct TESObjectREFR;
-namespace {
-// Struct_140837fd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140837fd0_node {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int valueOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140837fd0_node) == 0x18, "Struct_140837fd0_node layout");
-}
 extern "C" unsigned int CombatController_IsFleeing(void* a);  // 140561300
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" char CombatMagicCaster_CheckCost(void* a, CombatInventoryItemMagicT* b);  // 140833660
 extern "C" char CombatMagicCaster_CheckAlreadyCast_338f0(Actor* self, MagicItem* a2);  // 1408338f0
@@ -89,25 +79,10 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(CombatController* apCombatContr
 
     CombatBlackboard* lookupTable = apCombatController->blackboard;  // src: GUESS (medium)
     u64 zeroDefault = 0;  // src: GUESS (medium)
-    unsigned hashKey;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)MagicParalyzeRestrictionTimerKey);
-
-    // Hash-bucket lookup; falls back to a zeroed default when the key is absent.
     float* thresholds = 0;  // src: GUESS (medium)
-    char* buckets = (char*)lookupTable->mapEntries;  // src: GUESS (medium)
-    if (buckets) {
-        Struct_140837fd0_node* node = (Struct_140837fd0_node*)(buckets + 0x18ull * (hashKey & (lookupTable->mapCapacity - 1)));  // src: GUESS (medium)
-        if (node->next != nullptr) {
-            for (;;) {
-                if (node->key == (void*)MagicParalyzeRestrictionTimerKey) {
-                    thresholds = (float*)((char*)lookupTable->stackBuffer + node->valueOffset);
-                    break;
-                }
-                node = (Struct_140837fd0_node*)node->next;
-                if ((char*)node == (char*)lookupTable->mapSentinel)
-                    break;
-            }
-        }
+    unsigned int value;
+    if (hash_map::TableOf<uint64_t, uint32_t>(lookupTable->map).Find((unsigned long long)MagicParalyzeRestrictionTimerKey, value)) {
+        thresholds = (float*)((char*)lookupTable->stackBuffer + value);
     }
     if (!thresholds) {
         zeroDefault = 0;

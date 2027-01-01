@@ -20,6 +20,7 @@
 #include "pex7_common.h"
 #include "array_element.h"
 #include "stack_visitor.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -140,16 +141,6 @@ struct Struct_1414d76c0_scriptData {
 static_assert(sizeof(Struct_1414d76c0_scriptData) == 0x10, "Struct_1414d76c0_scriptData layout");
 }
 namespace {
-// Struct_1414d76c0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414d76c0_bucket {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int varIndex;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414d76c0_bucket) == 0x18, "Struct_1414d76c0_bucket layout");
-}
-namespace {
 // Struct_1414d76c0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d76c0_entry {
     unsigned char _pad_0[0x8];
@@ -165,7 +156,6 @@ extern "C" void* UnlinkedTypes_Value_ctor_a2380(void* out, unsigned kind);  // 1
 extern "C" void* UnlinkedTypes_Value_ctor_a2360(void* out, unsigned kind);  // 1414a2360
 extern "C" void UnlinkedTypes_Value_assign(void* dst, void* src);  // 1414a2080
 extern "C" char BSScript_Internal_StackIndexMap_GetIndex(void* a, void* b, void* name, unsigned* out);  // 1414dd4f0
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSScript_FormatError_9b120(const char* in, int sev, char* out, unsigned n);  // 14149b120
 extern "C" long long DAT_1433d3b18;
@@ -442,25 +432,16 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
                             unsigned varCount = 0;  // src: GUESS (medium)
                             if (!BSScript_Internal_StackIndexMap_GetIndex(lookupCtx, scriptData, &fixName, &varCount)) {
                                 if (classMap) {
-                                    unsigned hash;  // src: GUESS (medium)
-                                    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fixName.p);
-                                    char* buckets = (char*)classMap->entries;  // src: GUESS (medium)
-                                    if (buckets) {
-                                        Struct_1414d76c0_bucket* bucket = &((Struct_1414d76c0_bucket*)buckets)[(hash & (unsigned)(classMap->capacity - 1))];  // src: GUESS (medium)
-                                        for (bool done = bucket->next == nullptr; !done; done = bucket == classMap->sentinel) {  // src: GUESS (medium)
-                                            if (bucket->key == fixName.p) {
-                                                unsigned need = bucket->varIndex + 2;  // src: GUESS (medium)
-                                                unsigned newMax = need;  // src: GUESS (medium)
-                                                if (maxFixCount > need) newMax = maxFixCount;
-                                                maxFixCount = newMax;
-                                                TypeTmp tmp;  // src: GUESS (medium)
-                                                TmpGuard guard(&tmp);  // src: GUESS (medium)
-                                                UnlinkedTypes_Value_assign(varRec, UnlinkedTypes_Value_ctor_a2380(&tmp, need));
-                                                resolved = 1;
-                                                break;
-                                            }
-                                            bucket = (Struct_1414d76c0_bucket*)bucket->next;
-                                        }
+                                    unsigned int value;
+                                    if (hash_map::TableOf<uint64_t, uint32_t>(*classMap).Find((unsigned long long)fixName.p, value)) {
+                                        unsigned need = value + 2;  // src: GUESS (medium)
+                                        unsigned newMax = need;  // src: GUESS (medium)
+                                        if (maxFixCount > need) newMax = maxFixCount;
+                                        maxFixCount = newMax;
+                                        TypeTmp tmp;  // src: GUESS (medium)
+                                        TmpGuard guard(&tmp);  // src: GUESS (medium)
+                                        UnlinkedTypes_Value_assign(varRec, UnlinkedTypes_Value_ctor_a2380(&tmp, need));
+                                        resolved = 1;
                                     }
                                 }
                             } else {

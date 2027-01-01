@@ -12,6 +12,7 @@
 #include <string.h>
 #include "types/BSSystemEvent.h"
 #include "skd_ints.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "types/BSWin32SystemUtility.h"
 #include "types/IMenu.h"
@@ -91,11 +92,6 @@ struct FixedStr {
     __forceinline ~FixedStr() { BSFixedString_Release(&data); }
 };
 
-struct FactoryEntry {
-    unsigned long long key;
-    void* factory;
-    FactoryEntry* next;
-};
 }
 extern "C" long long GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, int* obj);  // 140cf6830
@@ -336,27 +332,7 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
 
     {
         FixedStr name("BSUIMessageData");  // src: GUESS (medium)
-        creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
-
-        unsigned int hash;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)name.data);
-        if (((char*)messageData->creators.entries)) {
-            FactoryEntry* entry = (FactoryEntry*)(((char*)messageData->creators.entries) + 0x18ULL * (hash & (messageData->creators.capacity - 1)));  // src: GUESS (medium)
-            if (entry->next) {
-                u64 target = (unsigned long long)name.data;  // src: GUESS (medium)
-                FactoryEntry* sentinel = (FactoryEntry*)((void*)messageData->creators.sentinel);  // src: GUESS (medium)
-                while (entry->key != target) {
-                    entry = entry->next;
-                    if (entry == sentinel)
-                        goto done_lookup;
-                }
-                void* fac = entry->factory;  // src: GUESS (medium)
-                if (fac) {
-                    msg = (*(char* (**)(void*))(*(char**)fac + 8))(fac);
-                }
-            }
-        }
-    done_lookup:;
+        msg = creator_managers::Make<creator_managers::UIMessageData, char>(*(const hash_map::StringKey*)&name.data);
     }
 
     BSFixedString_assign_b11e0((char**)(msg + 0x18), &g_strIconLoadFinishedS);

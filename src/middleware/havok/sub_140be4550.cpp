@@ -2,6 +2,8 @@
 // sub_140be4550: dispatches animation event annotations mapped via string and index tables
 #include "types/hkaDefaultAnimationControl.h"
 #include "types/hkbClipGenerator.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include <stdint.h>
 
 namespace {
@@ -29,19 +31,6 @@ struct Struct_140be4550_table_el {
 };
 }
 
-namespace {
-// Struct_140be4550_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140be4550_a2 {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned int freeCount;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned long long sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long buckets;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140be4550_a2) == 0x30, "Struct_140be4550_a2 layout");
-}
 
 namespace {
 // Struct_140be4550_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -54,16 +43,6 @@ struct Struct_140be4550_a3 {
 static_assert(sizeof(Struct_140be4550_a3) == 0x30, "Struct_140be4550_a3 layout");
 }
 
-namespace {
-// Struct_140be4550_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140be4550_entry {
-    void* name;                        // 00  src: GUESS (medium)
-    int eventId;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned long long next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140be4550_entry) == 0x18, "Struct_140be4550_entry layout");
-}
 
 struct RefObj {
     char pad00[0x28];
@@ -81,7 +60,6 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkbClipGenerator_addTrigger(hkbClipGenerator* self, float time, EvPtr* ev, bool a4, bool a5, bool a6);  // 140ae9760
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" float BSFixedString_Release(char** self);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -127,8 +105,8 @@ struct OuterHolder {
 
 }  // namespace
 
-extern "C" void sub_140be4550(hkbClipGenerator* node /* src: GUESS (low) */, Struct_140be4550_a2* nameMap /* src: GUESS (medium) */, Struct_140be4550_a3* remapTable /* src: GUESS (medium) */) {
-    if (nameMap->capacity == nameMap->freeCount)
+extern "C" void sub_140be4550(hkbClipGenerator* node /* src: GUESS (low) */, clib::BSTScatterTable* nameMap /* src: GUESS (medium) */, Struct_140be4550_a3* remapTable /* src: GUESS (medium) */) throw(...) {
+    if (nameMap->capacity == nameMap->free)
         return;
 
     hkaDefaultAnimationControl* outer = node->animationControl;
@@ -155,57 +133,42 @@ extern "C" void sub_140be4550(hkbClipGenerator* node /* src: GUESS (low) */, Str
                     BSFixedString_assign_b11e0(&fs.data, emptyStr);
                 }
 
-                unsigned hash = 0;
-                BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
-
-                uintptr_t buckets = (uintptr_t)nameMap->buckets;
-                if (buckets) {
-                    uint32_t mask = nameMap->capacity - 1;
-                    Struct_140be4550_entry* entry = &((Struct_140be4550_entry*)buckets)[(hash & mask)];
-                    if ((uintptr_t)entry->next != 0) {
-                        while ((char*)entry->name != fs.data) {
-                            entry = (Struct_140be4550_entry*)(uintptr_t)entry->next;
-                            if ((uintptr_t)entry == (uintptr_t)nameMap->sentinel)
-                                goto next_elem;
-                        }
-
-                        int32_t id = entry->eventId;
-                        if (id != -1) {
-                            if (remapTable && id >= 0) {
-                                int64_t key = (int64_t)(id + 1);
-                                int32_t mapMask = remapTable->mapMask;
-                                if (mapMask <= 0) {
+                int32_t id;
+                if (hash_map::TableOf<hash_map::StringKey, int32_t>(*nameMap).Find(*(const hash_map::StringKey*)&fs.data, id)) {
+                    if (id != -1) {
+                        if (remapTable && id >= 0) {
+                            int64_t key = (int64_t)(id + 1);
+                            int32_t mapMask = remapTable->mapMask;
+                            if (mapMask <= 0) {
+                                id = -1;
+                            } else {
+                                uint32_t idx = (uint32_t)((uint64_t)key >> 4) * 0x9E3779B1U & (uint32_t)mapMask;
+                                uintptr_t table = (uintptr_t)remapTable->table;
+                                int64_t curKey = *(int64_t*)&((Struct_140be4550_table_el*)table)[idx].key;
+                                if (curKey == -1) {
                                     id = -1;
                                 } else {
-                                    uint32_t idx = (uint32_t)((uint64_t)key >> 4) * 0x9E3779B1U & (uint32_t)mapMask;
-                                    uintptr_t table = (uintptr_t)remapTable->table;
-                                    int64_t curKey = *(int64_t*)&((Struct_140be4550_table_el*)table)[idx].key;
-                                    if (curKey == -1) {
-                                        id = -1;
-                                    } else {
-                                        while (curKey != key) {
-                                            idx = (idx + 1) & (uint32_t)mapMask;
-                                            curKey = *(int64_t*)&((Struct_140be4550_table_el*)table)[idx].key;
-                                            if (curKey == -1) {
-                                                id = -1;
-                                                goto check_id;
-                                            }
+                                    while (curKey != key) {
+                                        idx = (idx + 1) & (uint32_t)mapMask;
+                                        curKey = *(int64_t*)&((Struct_140be4550_table_el*)table)[idx].key;
+                                        if (curKey == -1) {
+                                            id = -1;
+                                            goto check_id;
                                         }
-                                        id = (int32_t)*(uint64_t*)&((Struct_140be4550_table_el*)table)[idx].mappedId;
                                     }
+                                    id = (int32_t)*(uint64_t*)&((Struct_140be4550_table_el*)table)[idx].mappedId;
                                 }
                             }
-                        check_id:
-                            if (id != -1) {
-                                EvPtr ev;
-                                ev.id = id;
-                                ev.ptr = nullptr;
-                                hkbClipGenerator_addTrigger(node, *(float*)(innerOffset + elemBase), &ev, false, false, true);
-                            }
+                        }
+                    check_id:
+                        if (id != -1) {
+                            EvPtr ev;
+                            ev.id = id;
+                            ev.ptr = nullptr;
+                            hkbClipGenerator_addTrigger(node, *(float*)(innerOffset + elemBase), &ev, false, false, true);
                         }
                     }
                 }
-            next_elem:
                 innerOffset += 0x10;
                 --innerCount;
             } while (innerCount);

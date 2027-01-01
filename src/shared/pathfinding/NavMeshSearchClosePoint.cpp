@@ -192,10 +192,10 @@ NavMeshSearchClosePoint* NavMeshSearchClosePoint::Construct() {
     *(u64*)&((Struct_1404e77c0_listHead*)listHead)->unk20 = 0;
     *(u64*)&((Struct_1404e77c0_listHead*)listHead)->unk28 = 0;
     this->allocatedNodeCount = 0;
-    *(u64*)&self->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
-    self->nodeMapEntries = 0;
+    *(u64*)&self->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(void**)&this->nodeMap.sentinel = g_NavMeshSearchClosePoint_ctor_data;
+    self->nodeMap.entries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;  // float -1.0f
     crt_memset(self->openNodeBuckets, 0, 0xA0);  // src: GUESS (low)
     self->bestNodeSoFar = 0;

@@ -27,8 +27,6 @@ struct Struct_1406313e0_obj {
 };
 static_assert(sizeof(Struct_1406313e0_obj) == 0x18, "Struct_1406313e0_obj layout");
 }
-namespace {
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
@@ -40,9 +38,9 @@ __int64 BGSCellNumericIDArrayMap::Clear() {
     SKD_FN(1406313e0);
     BGSCellNumericIDArrayMap* self /* src: GUESS (medium) */ = this;
     __int64 freeRet;  // src: GUESS (low)
-    Struct_1406313e0_table* table = (Struct_1406313e0_table*)self->mapEntries;  // src: GUESS (medium)
+    Struct_1406313e0_table* table = (Struct_1406313e0_table*)self->map.entries;  // src: GUESS (medium)
     if (table) {
-        int remaining = self->mapCapacity;  // src: GUESS (medium)
+        int remaining = self->map.capacity;  // src: GUESS (medium)
         if (remaining) {
             char* slot = (char*)&table->next;  // src: GUESS (medium)
             do {
@@ -62,13 +60,13 @@ __int64 BGSCellNumericIDArrayMap::Clear() {
                 }
                 slot += 0x18;
             } while (remaining);
-            remaining = self->mapCapacity;
+            remaining = self->map.capacity;
         }
-        self->mapFreeCount = remaining;
-        self->mapLastFree = remaining;
+        self->map.free = remaining;
+        self->map.good = remaining;
     } else {
-        *(long long*)&self->mapCapacity = 0;
-        self->mapLastFree = 0;
+        *(long long*)&self->map.capacity = 0;
+        self->map.good = 0;
     }
     return freeRet;  // src: GUESS (low)
 }

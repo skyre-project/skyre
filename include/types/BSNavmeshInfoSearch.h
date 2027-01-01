@@ -69,11 +69,11 @@ static_assert(offsetof(BSNavmeshInfoSearch, nextNodeSlot) == 0x28, "BSNavmeshInf
 static_assert(offsetof(BSNavmeshInfoSearch, oldestNodeSlot) == 0x30, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, allocatedNodeCount) == 0x38, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, unk40) == 0x40, "BSNavmeshInfoSearch layout");
-static_assert(offsetof(BSNavmeshInfoSearch, nodeMapCapacity) == 0x4C, "BSNavmeshInfoSearch layout");
-static_assert(offsetof(BSNavmeshInfoSearch, nodeMapFree) == 0x50, "BSNavmeshInfoSearch layout");
-static_assert(offsetof(BSNavmeshInfoSearch, nodeMapGood) == 0x54, "BSNavmeshInfoSearch layout");
-static_assert(offsetof(BSNavmeshInfoSearch, nodeMapSentinel) == 0x58, "BSNavmeshInfoSearch layout");
-static_assert(offsetof(BSNavmeshInfoSearch, nodeMapEntries) == 0x68, "BSNavmeshInfoSearch layout");
+static_assert(offsetof(BSNavmeshInfoSearch, nodeMap.capacity) == 0x4C, "BSNavmeshInfoSearch layout");
+static_assert(offsetof(BSNavmeshInfoSearch, nodeMap.free) == 0x50, "BSNavmeshInfoSearch layout");
+static_assert(offsetof(BSNavmeshInfoSearch, nodeMap.good) == 0x54, "BSNavmeshInfoSearch layout");
+static_assert(offsetof(BSNavmeshInfoSearch, nodeMap.sentinel) == 0x58, "BSNavmeshInfoSearch layout");
+static_assert(offsetof(BSNavmeshInfoSearch, nodeMap.entries) == 0x68, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, searchQueueMaxFitness) == 0x70, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, openNodeBuckets) == 0x78, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, unk110) == 0x110, "BSNavmeshInfoSearch layout");

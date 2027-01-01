@@ -416,9 +416,9 @@ extern "C" char sub_14124c220(BSNavmeshObstacleCutter* self_ /* src: GUESS (medi
                 NavMeshKeyTable* table = (NavMeshKeyTable*)*(char**)&((BSNavmesh*)self_->navmesh)->triangleToObstacleMap;
                 unsigned hash;
                 BSCRC32_CRC_4Bytes(&hash, (unsigned short)eraseId);
-                char* buckets = (char*)table->entries;
+                char* buckets = (char*)table->map.entries;
                 if (buckets) {
-                    Struct_14124c220_node* node = &((Struct_14124c220_node*)buckets)[(hash & (table->count - 1))];
+                    Struct_14124c220_node* node = &((Struct_14124c220_node*)buckets)[(hash & (table->map.capacity - 1))];
                     if (node->next != 0) {
                         Struct_14124c220_prev* prev = 0;
                         bool found = false;
@@ -429,12 +429,12 @@ extern "C" char sub_14124c220(BSNavmeshObstacleCutter* self_ /* src: GUESS (medi
                             }
                             prev = (Struct_14124c220_prev*)node;
                             node = (Struct_14124c220_node*)node->next;
-                            if ((char*)node == (char*)table->data)
+                            if ((char*)node == (char*)table->map.sentinel)
                                 break;
                         }
                         if (found) {
                             Struct_14124c220_next* next = (Struct_14124c220_next*)node->next;
-                            char* sentinel = (char*)table->data;
+                            char* sentinel = (char*)table->map.sentinel;
                             if ((char*)next == sentinel) {
                                 if (prev)
                                     prev->sentinel = sentinel;
@@ -454,7 +454,7 @@ extern "C" char sub_14124c220(BSNavmeshObstacleCutter* self_ /* src: GUESS (medi
                                 }
                                 next->next = 0;
                             }
-                            ++table->freeCount;
+                            ++table->map.free;
                         }
                     }
                 }

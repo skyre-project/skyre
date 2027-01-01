@@ -11,12 +11,12 @@
 #include "types/TESNPC.h"
 #include "types/TESFile.h"
 #include "form_create_load_scrap_free.h"
-#include <intrin.h>
 #include <stdint.h>
 #include "types/TESBoundObject.h"
 #include "skd_ints.h"
 #include "polymorphic_object.h"
 #include "types/TESDataHandler.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/BGSAssociationType.h"
 
@@ -25,15 +25,6 @@ struct TESDataHandler;
 // Opaque_1403a46d0_edid: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403a46d0_edid;
 
-namespace {
-// Struct_1403a5290_plVar4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403a5290_plVar4 {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long foundRelationship;           // 08  src: GUESS (low)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a5290_plVar4) == 0x18, "Struct_1403a5290_plVar4 layout");
-}
 extern "C" char DAT_141858958[];
 extern "C" BGSRelationship* BGSRelationship_ctor_a45c0(BGSRelationship* self, TESNPC* npc1 /* src: GUESS (medium) */);  // 1403a45c0
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -59,7 +50,6 @@ extern "C" char desc_1420df758[];
 extern "C" void BSCRC32_CRC_8Bytes(unsigned int* out, unsigned long long key);  // 140ce25f0
 extern "C" void* DAT_14209a598;
 extern "C" unsigned int DAT_14209a57c;
-extern "C" void* PTR_DAT_14209a588;
 extern "C" char vtbl_141858958[];
 namespace {
 
@@ -138,24 +128,6 @@ static_assert(sizeof(Struct_1403a4c00_node) == 0x40, "Struct_1403a4c00_node layo
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* DAT_14209a588;
-namespace {
-// Struct_1403a59c0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a59c0_base {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a59c0_base) == 0x10, "Struct_1403a59c0_base layout");
-}
-extern "C" __declspec(dllimport) int* __cdecl _errno(void);
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-namespace {
-struct HNode {
-    unsigned long long key;
-    unsigned long long val;
-    HNode* next;
-};
-
-}
 extern "C" int DAT_14209a548[];
 struct BGSRelationship;
 struct TESNPC;
@@ -495,19 +467,7 @@ BGSRelationship* BGSRelationship::GetRelationship(TESBoundObject* otherForm /* s
             higherFormId = thisFormId;
         }
         unsigned long long key = ((unsigned long long)higherFormId << 32) | (unsigned long long)lowerFormId;
-        unsigned int local[2];
-        BSCRC32_CRC_8Bytes(local, key);
-        if (g_BGSRelationship_ptr_2 != 0) {
-            unsigned long long bucketIndex = (g_BGSRelationship_int - 1u) & local[0];
-            Struct_1403a5290_plVar4* bucketEntry = &((Struct_1403a5290_plVar4*)g_BGSRelationship_ptr_2)[bucketIndex];
-            if (bucketEntry->next != 0) {
-                while (bucketEntry->key != key) {
-                    bucketEntry = (Struct_1403a5290_plVar4*)bucketEntry->next;
-                    if ((void*)bucketEntry == PTR_DAT_14209a588) return nullptr;
-                }
-                foundRelationship = (BGSRelationship*)bucketEntry->foundRelationship;
-            }
-        }
+        hash_map::TableOf<uint64_t, BGSRelationship*>(*(const clib::BSTScatterTableBody*)&BGSRelationship_RelationshipMap).GetAt(key, foundRelationship);
     }
     return foundRelationship;
 }
@@ -620,51 +580,7 @@ done:
 // sub_1403a59c0: hash-table erase by key (unlinks node, decrements count); returns 1 if removed.
 unsigned char BGSRelationship::Erase(u64* key /* src: GUESS (high) */) {
     SKD_FN(1403a59c0);
-    unsigned int hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, *key);  // hash of the key (CRC32Calculator::SizeOf64)
-    BGSRelationship* base = this;  // src: GUESS (medium) byte view for raw offsets
-    unsigned char removed = 0;  // src: GUESS (high)
-    HNode* bucket = (HNode*)this->npc2;  // src: GUESS (low)
-    if (bucket) {
-        unsigned long long idx = hash & (unsigned int)(((Struct_1403a59c0_base*)base)->capacity - 1);  // src: GUESS (medium) bucket index from mask
-        HNode* cur = bucket + idx;  // src: GUESS (low)
-        if (cur->next) {
-            HNode* prev = nullptr;  // src: GUESS (medium)
-            HNode** link;  // src: GUESS (medium)
-            while (1) {
-                link = &cur->next;
-                if (cur->key == *key)
-                    break;
-                prev = cur;
-                cur = *link;
-                if (*link == *(HNode**)&base->inGameFormFlags)
-                    return 0;
-            }
-            HNode* victim = *link;  // src: GUESS (medium)
-            removed = 1;
-            HNode* end = *(HNode**)&base->inGameFormFlags;  // src: GUESS (medium) sentinel node
-            if (*link == end) {
-                if (prev)
-                    prev->next = end;
-                *link = nullptr;
-            } else {
-                *link = nullptr;
-                if (victim) {
-                    _mm_storeu_si128((__m128i*)cur, _mm_loadu_si128((__m128i*)victim));
-                    cur->next = victim->next;
-                } else {
-                    cur->key = 0;
-                    cur->val = 0;
-                    cur->next = 0;
-                    *_errno() = 0x16;
-                    _invalid_parameter_noinfo();
-                }
-                victim->next = 0;
-            }
-            ++this->formFlags;
-        }
-    }
-    return removed;  // src: GUESS (low)
+    return hash_map::TableOf<uint64_t, uint64_t>(*(clib::BSTScatterTable*)this).RemoveAt(*key);
 }
 
 // sub_1403a4b80  name: BGSRelationship::GetFamilyRelationship  // src: FO4_PDB (BGSRelationship::GetFamilyRelationship, Diaphora partial match (Local affinity, ratio 0.892), agrees with candidate rank 1)

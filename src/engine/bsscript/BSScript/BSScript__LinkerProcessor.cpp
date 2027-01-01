@@ -110,18 +110,6 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void BSScript_ErrorLogger_PostError_99d90(char* self, void* a, unsigned kind);  // 141499d90
 namespace {
-// Struct_1414e1430_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414e1430_map {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* bucketArr;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414e1430_map) == 0x30, "Struct_1414e1430_map layout");
-}
-namespace {
 // Struct_1414e1430_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e1430_entry {
     unsigned long long key;           // 00  src: GUESS (medium)
@@ -397,10 +385,10 @@ void BSScript__LinkerProcessor::TypeCheckObjects() {
         Ref entryRef;  // src: GUESS (medium)
         entryRef.p = 0;
         u64* keyPtr = &((u64*)this->objectsToTypecheck.data)[i];  // src: GUESS (medium)
-        Struct_1414e1430_map* map = (Struct_1414e1430_map*)this->classMap;  // src: GUESS (medium)
+        clib::BSTScatterTable* map = (clib::BSTScatterTable*)this->classMap;  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, *keyPtr);
-        char* bucketArr = (char*)map->bucketArr;  // src: GUESS (medium)
+        char* bucketArr = (char*)map->entries;  // src: GUESS (medium)
         if (!bucketArr) continue;
         Struct_1414e1430_entry* entry = &((Struct_1414e1430_entry*)bucketArr)[(hash & (map->capacity - 1))];  // src: GUESS (medium)
         if (!entry->next) continue;

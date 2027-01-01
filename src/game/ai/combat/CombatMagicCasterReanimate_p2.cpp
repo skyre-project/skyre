@@ -90,12 +90,12 @@ bool CombatMagicCasterReanimate::CheckShouldEquip(CombatController* apCombatCont
         u64 zeroKey = 0;  // src: GUESS (low)
         unsigned hashVal;  // src: GUESS (low)
         BSCRC32_CRC_8Bytes(&hashVal, reinterpret_cast<unsigned long long>(MagicReanimateRestrictionTimerKey));
-        char* bucket = (char*)world->mapEntries;  // src: GUESS (low)
+        char* bucket = (char*)world->map.entries;  // src: GUESS (low)
         float* pos;  // src: GUESS (low)
         if (bucket) {
-            Struct_1408377d0_node* node = &((Struct_1408377d0_node*)bucket)[(hashVal & (unsigned)(world->mapCapacity - 1))];  // src: GUESS (low)
+            Struct_1408377d0_node* node = &((Struct_1408377d0_node*)bucket)[(hashVal & (unsigned)(world->map.capacity - 1))];  // src: GUESS (low)
             bool i;  // src: GUESS (low) (loop-termination flag over the bucket chain)
-            for (i = node->next == nullptr; !i; i = (char*)node == (char*)world->mapSentinel) {
+            for (i = node->next == nullptr; !i; i = (char*)node == (char*)world->map.sentinel) {
                 if (node->key == reinterpret_cast<unsigned long long>(MagicReanimateRestrictionTimerKey)) {
                     pos = (float*)((char*)world->stackBuffer + node->valueOffset);
                     goto LABEL_15;

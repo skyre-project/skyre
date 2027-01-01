@@ -9,6 +9,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/Actor.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -79,7 +80,6 @@ extern "C" char DAT_1418ce548[];
 extern "C" char DAT_1418c6910[];
 extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void* BSTSmartPointer_PathingRequest_assign(char** self, char* n);  // 140467bc0
 extern "C" char* BGSLoadFormData_GetActor(char* s);  // 140637520
@@ -180,23 +180,7 @@ void BGSProcedureOrbitExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         keyBuf[0] = 0;
         stream->LoadStringA_140637c30(keyBuf);
         resolved = 0;
-        hashOwner = (Struct_140478cb0_hashOwner*)BSTSingletonImplicit_QInstance();
-        BSCRC32_CRC_8Bytes(&hashIdx, keyBuf[0]);
-        buckets = hashOwner->buckets;
-        if (buckets) {
-            node = (Struct_140478cb0_node*)(buckets + 0x18ULL * (hashIdx & (unsigned)(hashOwner->capacity - 1)));
-            if (node->next) {
-                while (node->key != keyBuf[0]) {
-                    node = (Struct_140478cb0_node*)node->next;
-                    if ((unsigned long long*)node == (unsigned long long*)hashOwner->sentinel)
-                        goto LABEL_9;
-                }
-                entryObj = (void*)node->entryObj;
-                if (entryObj)
-                    resolved = (*(void* (**)(void*))(*(char**)entryObj + 8))(entryObj);
-            }
-        }
-    LABEL_9:
+        resolved = creator_managers::MakeFrom<void, 256>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&keyBuf[0]);
         (*(void (**)(void*, void*))(*(char**)resolved + 0xA8))(resolved, stream);
         this->targetLocation = resolved;
         BSFixedString_Release((clib::BSFixedString*)keyBuf);

@@ -78,11 +78,11 @@ static_assert(offsetof(NavMeshSearchLOS, nextNodeSlot) == 0x28, "NavMeshSearchLO
 static_assert(offsetof(NavMeshSearchLOS, oldestNodeSlot) == 0x30, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, allocatedNodeCount) == 0x38, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, unk40) == 0x40, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, nodeMapCapacity) == 0x4C, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, nodeMapFree) == 0x50, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, nodeMapGood) == 0x54, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, nodeMapSentinel) == 0x58, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, nodeMapEntries) == 0x68, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, nodeMap.capacity) == 0x4C, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, nodeMap.free) == 0x50, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, nodeMap.good) == 0x54, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, nodeMap.sentinel) == 0x58, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, nodeMap.entries) == 0x68, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, searchQueueMaxFitness) == 0x70, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, openNodeBuckets) == 0x78, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, unk110) == 0x110, "NavMeshSearchLOS layout");

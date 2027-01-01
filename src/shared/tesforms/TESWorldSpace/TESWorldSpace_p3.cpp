@@ -23,6 +23,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "free_global_block.h"
+#include "hash_map.h"
 #include <new>
 
 namespace {
@@ -110,19 +111,12 @@ extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
 extern "C" char TESObjectCELL_GetPersistentCell(void*);  // 1402bb140
 extern "C" void TESObjectCELL_SetWorldSpace(void*, void*);  // 1402c39b0
 extern "C" void TESObjectCELL_GetDataXandY(void*, int*, int*);  // 1402bc660
-extern "C" void BSCRC32_CRC_4Bytes(unsigned*, int);  // 140ce2570
 extern "C" void BSTScatterTable_Insert_13bb0(void*, int*, void*, unsigned*);  // 140313bb0
 namespace {
 struct Lock {
     void* l;
     __forceinline Lock(void* p) : l(p) { BSReadWriteLock_LockForWrite(l); }
     __forceinline ~Lock() { BSReadWriteLock_UnlockForWrite(l); }
-};
-struct Entry {
-    int key;
-    int pad;
-    void* value;
-    Entry* next;
 };
 }
 extern "C" void TESObjectREFR_EnsureStartingPosition(void*);  // 1402e7310
@@ -515,11 +509,9 @@ TESObjectCELL* TESWorldSpace::LoadCell(short gridX /* src: GUESS (medium) */, sh
 // (sub_1402c39b0) and true returned.
 bool TESWorldSpace::AddCell(TESObjectCELL* cell /* src: GUESS (medium) */) {
     SKD_FN(14030ea60);
-    TESObjectCELL* cellValue = cell;  // src: GUESS (medium)
     AutoMemContext tag(MC_GAME_WORLD);
-    if (!cell || ((*(unsigned char*)&cell->cellFlags) & 1)) return false;
+    if (!cell || ((*(unsigned char*)&cell->cellFlags) & 1)) return false;  // no world for an interior
     if (TESObjectCELL_GetPersistentCell(cell)) {
-        // interior-like cell: single persistent slot
         if (this->persistentCell) return false;
         this->persistentCell = cell;
         TESObjectCELL_SetWorldSpace(cell, this);
@@ -527,23 +519,13 @@ bool TESWorldSpace::AddCell(TESObjectCELL* cell /* src: GUESS (medium) */) {
     }
     {
         Lock lk(CellMapLock);  // src: GUESS (medium)
-        int x, y;  // sub_1402bc660 stores dwords (low words used)
+        int x, y;
         TESObjectCELL_GetDataXandY(cell, &x, &y);
-        int key = ((short)x << 16) | (unsigned short)y;  // src: GUESS (medium)
-        int k = key;  // src: GUESS (medium)
-        unsigned hash;  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(&hash, key);
-        Entry* tbl = ((Entry*)this->cellMap.entries);  // src: GUESS (medium)
-        if (tbl) {
-            Entry* e = &tbl[(this->cellMap.capacity - 1) & hash];  // src: GUESS (medium)
-            if (e->next) {
-                do {
-                    if (e->key == key) return false;
-                    e = e->next;
-                } while (e != (this->cellMap.sentinel));
-            }
-        }
-        BSTScatterTable_Insert_13bb0(SCATTER_BODY(&this->cellMap), &k, &cellValue, &hash);
+        int key = ((short)x << 16) | (unsigned short)y;  // src: GUESS (high)
+        if (hash_map::TableOf<int, void*>(this->cellMap).Contains(key))
+            return false;
+        unsigned inserted;
+        BSTScatterTable_Insert_13bb0(SCATTER_BODY(&this->cellMap), &key, &cell, &inserted);
     }
     TESObjectCELL_SetWorldSpace(cell, this);
     return true;

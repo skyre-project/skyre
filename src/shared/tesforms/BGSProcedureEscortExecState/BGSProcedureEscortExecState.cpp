@@ -19,6 +19,7 @@
 #include <new>
 #include <stddef.h>
 #include "types/BGSSaveGameBuffer.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -71,8 +72,9 @@ struct Struct_140467540_mgr {
     unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x180];
-    void* table;  // 1A0  src: GUESS (low)
+    unsigned char _pad_20[0x158];       // 20
+    unsigned char _pad_178[0x28];
+    void* entries;                     // 1A0
 };
 static_assert(sizeof(Struct_140467540_mgr) == 0x1A8, "Struct_140467540_mgr layout");
 }
@@ -319,7 +321,7 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
         Struct_140467540_mgr* mgr = (Struct_140467540_mgr*)BSTSingletonImplicit_QInstance();
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, str.data);
-        char* table = (char*)mgr->table;
+        char* table = (char*)mgr->entries;
         if (table) {
             unsigned mask = mgr->bucketCount - 1;
             Struct_140467540_entry* entry = (Struct_140467540_entry*)(table + 0x18ULL * (hash & mask));

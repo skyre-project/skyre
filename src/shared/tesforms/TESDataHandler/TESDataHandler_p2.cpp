@@ -54,6 +54,8 @@
 #include "types/NiRefObject.h"
 #include "types/Main.h"
 
+extern "C" void BSCRC32_CRC_8Bytes(void* hash, unsigned long long value);  // 140ce25f0
+
 namespace {
 // Struct_1401be1b0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401be1b0_item {

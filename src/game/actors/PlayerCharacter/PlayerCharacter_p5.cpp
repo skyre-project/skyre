@@ -94,6 +94,8 @@
 #include "types/UI.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "bs_spin_lock.h"
+#include "hash_map.h"
+#include "crime_gold.h"
 #include "global_names.h"  // global names
 #include "types/ViewCaster.h"
 #include "types/_nested.h"
@@ -1214,51 +1216,6 @@ struct RefHolder {
 };
 
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-namespace {
-struct Val {
-    int a;
-    int b;
-    int c;
-    int d;
-};
-
-struct Node {
-    unsigned long long key;
-    Val val;
-    Node* next;
-};
-}
-namespace {
-// Struct_140759540_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140759540_node {
-    unsigned long long faction;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int crimeGold;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    Struct_140759540_node* next;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140759540_node) == 0x20, "Struct_140759540_node layout");
-}
-namespace {
-// Struct_1407597d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407597d0_entry {
-    unsigned long long key;           // 00  src: GUESS (low)
-    unsigned long long stolenValue;           // 08  src: GUESS (medium)
-    Struct_1407597d0_entry* next;      // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407597d0_entry) == 0x18, "Struct_1407597d0_entry layout");
-}
-extern "C" void BSTScatterTable_Insert_66860(void* self, void* keyp, void* valp, void* outp);  // 140766860
-namespace {
-
-struct Entry {
-    uint64_t key;
-    uint64_t val;
-    Entry* next;
-};
-
-}
 extern "C" float TESWeightForm_GetFormWeight(char* entry);  // 1401f37b0
 extern "C" int AiFormulas_ComputePickpocketSuccess(float thiefSkill, float targetSkill, unsigned int value, float weight, void* thief, void* target, bool detected, void* item);  // 14041d860
 extern "C" float sub_140421ca0(float value);
@@ -1280,15 +1237,6 @@ extern "C" TESForm* DoorTeleportData_GetTeleportCell(int* self);  // 1401918a0
 extern "C" TESWorldSpace* DoorTeleportData_GetTeleportWorldSpace(unsigned* idp);  // 140191a00
 extern "C" void TESFaction_SetPCAnEnemy(TESFaction* s, char on);  // 1403b4b40
 extern "C" void AIProcess_SetEndAlarm(char* a, unsigned char b);  // 1406eb4f0
-namespace {
-// Struct_14075b060_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14075b060_entry {
-    void* faction;                        // 00  src: GUESS (medium)
-    unsigned long long slotValue;           // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14075b060_entry) == 0x18, "Struct_14075b060_entry layout");
-}
 extern "C" unsigned BGSRelationship_GetFavorPointsValue(unsigned);  // 1403a4f10
 extern "C" void PlayerCharacter_ClearMapMarkerArray(PlayerCharacter* self);  // 14075b3f0
 extern "C" void TESWorldSpace_BuildMapMarkerList_10d90(void* a, void* b, int c);  // 140310d90
@@ -3728,56 +3676,25 @@ unsigned int* PlayerCharacter::UpdatePlacementTarget(unsigned int* outRef /* src
 // Looks up key in the scatter table at +0x3F8 and returns val.c + val.d.
 unsigned int PlayerCharacter::GetTotalAccumulatedCrimeGold(unsigned long long key /* src: GUESS (high) */) {
     SKD_FN(1407593c0);
-    if (!key)
-        return 0;
-
-    Val val;  // src: GUESS (medium)
-    val.c = 0;
-    val.d = 0;
-
-    unsigned int hash;  // src: GUESS (high) -- CRC32 of key, via sub_140ce25f0 (CRC32Calculator::SizeOf64)
-    BSCRC32_CRC_8Bytes(&hash, key);
-
-    Node* entries = (Node*)this->crimeGoldMap.entries;  // src: GUESS (medium)
-    if (entries) {
-        Node* node = &entries[hash & (this->crimeGoldMap.capacity - 1)];  // src: GUESS (high)
-        if (node->next) {
-            Node* sentinel = (Node*)this->crimeGoldMap.sentinel;  // src: GUESS (medium)
-            while (node->key != key) {
-                node = node->next;
-                // sentinel marks the end of the bucket chain; key not found, return current totals
-                if (node == sentinel)
-                    return val.c + val.d;
-            }
-            val = node->val;
-        }
+    int result = 0;
+    if (key) {
+        CrimeGold gold;
+        hash_map::TableOf<uint64_t, CrimeGold>(this->crimeGoldMap).Find(key, gold);
+        result = gold.nonViolentAccumulated + gold.violentAccumulated;
     }
-    return val.c + val.d;
+    return result;
 }
 
 // sub_140759540  name: PlayerCharacter::GetNonViolentAccumulatedCrimeGoldValue  // src: FO4_PDB (PlayerCharacter::GetNonViolentAccumulatedCrimeGoldValue, obj order: same position between paired neighbours, sim 0.76)
 unsigned int PlayerCharacter::GetNonViolentAccumulatedCrimeGoldValue(unsigned long long apFaction /* name src: FO4_PDB */) {
     SKD_FN(140759540);
-    unsigned int goldValue = 0;  // src: GUESS (medium) default when key is missing
+    int result = 0;
     if (apFaction) {
-        unsigned int hash;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&hash, apFaction);
-        char* table = (char*)this->crimeGoldMap.entries;  // src: GUESS (low)
-        if (table) {
-            unsigned long long idx = hash & (unsigned long long)(this->crimeGoldMap.capacity - 1);  // src: GUESS (low)
-            Struct_140759540_node* node = (Struct_140759540_node*)(table + (idx << 5));  // src: GUESS (low)
-            if (node->next) {
-                while (node->faction != apFaction) {
-                    node = node->next;
-                    // reached the map sentinel: key is not stored
-                    if ((unsigned long long*)node == (unsigned long long*)this->crimeGoldMap.sentinel)
-                        return 0;
-                }
-                return node->crimeGold;
-            }
-        }
+        CrimeGold gold;
+        hash_map::TableOf<uint64_t, CrimeGold>(this->crimeGoldMap).Find(apFaction, gold);
+        result = gold.nonViolentAccumulated;
     }
-    return goldValue;  // src: GUESS (low)
+    return result;
 }
 
 // sub_1407597d0  name: PlayerCharacter::AddStolenItemValue  // src: GUESS (confidence: medium) (keyed u64 map at self+0x410/0x448 named stolenItemValueMap; called from Actor::StealAlarm)
@@ -3785,55 +3702,15 @@ unsigned int PlayerCharacter::GetNonViolentAccumulatedCrimeGoldValue(unsigned lo
 void PlayerCharacter::AddStolenItemValue(unsigned long long key /* src: GUESS (high) */, int addend /* src: GUESS (low) */) {
     SKD_FN(1407597d0);
     if (key) {
-        int existing;  // src: GUESS (medium)
-        int total;  // src: GUESS (medium)
-        unsigned long long bucketBase;  // src: GUESS (medium)
-        Struct_1407597d0_entry* entry;  // src: GUESS (medium)
-        u64 hashWord;  // src: GUESS (low)
-        Struct_1407597d0_entry* entry2;  // src: GUESS (medium)
-        unsigned long long bucketBase2;  // src: GUESS (medium)
-        unsigned long long keyBuf[1];  // src: GUESS (medium)
-        u64 valBuf;  // src: GUESS (medium)
-        unsigned long long hashBuf;  // src: GUESS (low)
-        unsigned long long outBuf;  // src: GUESS (low)
-
-        existing = 0;
-        // first lookup: hash the key, walk its bucket chain for an existing value
-        BSCRC32_CRC_8Bytes((unsigned*)&hashBuf, key);
-        bucketBase = ((uint64_t)this->stolenItemValueMap.entries);
-        if (bucketBase) {
-            entry = (Struct_1407597d0_entry*)(bucketBase + 0x18ULL * ((unsigned)hashBuf & (this->stolenItemValueMap.capacity - 1)));
-            if (entry->next) {
-                while (entry->key != key) {
-                    entry = entry->next;
-                    if ((unsigned long long*)entry == (unsigned long long*)this->stolenItemValueMap.sentinel)
-                        goto LABEL_8;
-                }
-                hashBuf = entry->stolenValue;
-                existing = hashBuf;
-            }
-        }
-    LABEL_8:
-        keyBuf[0] = key;
-        *((unsigned*)&outBuf + 1) = 0;
-        total = addend + existing;
-        // second lookup: same chain walk, result used as the stored output slot
-        BSCRC32_CRC_8Bytes((unsigned*)&hashBuf, key);
-        bucketBase2 = ((uint64_t)this->stolenItemValueMap.entries);
-        if (bucketBase2) {
-            entry2 = (Struct_1407597d0_entry*)(bucketBase2 + 0x18ULL * ((unsigned)hashBuf & (this->stolenItemValueMap.capacity - 1)));
-            if (entry2->next) {
-                while (entry2->key != key) {
-                    entry2 = entry2->next;
-                    if ((unsigned long long*)entry2 == (unsigned long long*)this->stolenItemValueMap.sentinel)
-                        goto LABEL_14;
-                }
-                outBuf = entry2->stolenValue;
-            }
-        }
-    LABEL_14:
-        *(int*)&outBuf = total;
-        BSTScatterTable_Insert_66860((char*)SCATTER_BODY(&this->stolenItemValueMap), keyBuf, &outBuf, &hashBuf);
+        StolenItemValue old;
+        old.noCrime = 0;
+        hash_map::TableOf<uint64_t, StolenItemValue>(this->stolenItemValueMap).Find(key, old);
+        const uint64_t faction = key;
+        StolenItemValue value;
+        value.crime = 0;
+        hash_map::TableOf<uint64_t, StolenItemValue>(this->stolenItemValueMap).Find(key, value);
+        value.noCrime = old.noCrime + addend;
+        SetStolenItemValue(this->stolenItemValueMap, faction, value);
     }
 }
 
@@ -3841,55 +3718,17 @@ void PlayerCharacter::AddStolenItemValue(unsigned long long key /* src: GUESS (h
 // Updates a 64-bit value's high dword in a scatter table at self+0x428 by adding delta.
 void PlayerCharacter::AdjustStolenItemValue(unsigned long long key /* src: GUESS (medium) */, int delta /* src: GUESS (medium) */) {
     SKD_FN(140759990);
-    if (!key)
-        return;
-
-    unsigned int keyHash;  // src: GUESS (medium) hash of key, filled by sub_140ce25f0
-    uint64_t packed = 0;  // src: GUESS (medium) value being written back to the table
-    BSCRC32_CRC_8Bytes(&keyHash, key);
-
-    Entry* bucketTable = (Entry*)this->stolenItemValueMap.entries;  // src: GUESS (medium) hash bucket array
-    uint64_t firstVal;  // src: GUESS (medium) existing 64-bit value for key
-    if (bucketTable) {
-        unsigned int bucketMask = this->stolenItemValueMap.capacity - 1;  // src: GUESS (medium) bucket count minus one
-        Entry* node = &bucketTable[keyHash & bucketMask];  // src: GUESS (medium) bucket head
-        if (node->next) {
-            Entry* end = (Entry*)this->stolenItemValueMap.sentinel;  // src: GUESS (medium) chain sentinel
-            while (node->key != key) {
-                node = node->next;
-                if (node == end)
-                    goto not_found_1;
-            }
-            firstVal = node->val;
-            goto have_1;
-        }
+    if (key) {
+        StolenItemValue old;
+        old.crime = 0;
+        hash_map::TableOf<uint64_t, StolenItemValue>(this->stolenItemValueMap).Find(key, old);
+        const uint64_t faction = key;
+        StolenItemValue value;
+        value.noCrime = 0;
+        hash_map::TableOf<uint64_t, StolenItemValue>(this->stolenItemValueMap).Find(key, value);
+        value.crime = old.crime + delta;
+        SetStolenItemValue(this->stolenItemValueMap, faction, value);
     }
-not_found_1:
-    firstVal = packed;
-have_1:
-    TESFaction* keyCopy = (TESFaction*)key;  // src: GUESS (medium) copy of key passed by pointer
-    int newHigh = (int)(firstVal >> 32) + delta;  // src: GUESS (medium) new high dword
-    packed = (uint64_t)(uint32_t)(firstVal & 0xFFFFFFFF00000000ULL);
-    *(uint32_t*)&packed = 0;
-
-    BSCRC32_CRC_8Bytes(&keyHash, key);
-    Entry* bucketTable2 = (Entry*)this->stolenItemValueMap.entries;  // src: GUESS (medium) hash bucket array
-    if (bucketTable2) {
-        unsigned int bucketMask = this->stolenItemValueMap.capacity - 1;  // src: GUESS (medium) bucket count minus one
-        Entry* node = &bucketTable2[keyHash & bucketMask];  // src: GUESS (medium) bucket head
-        if (node->next) {
-            Entry* end = (Entry*)this->stolenItemValueMap.sentinel;  // src: GUESS (medium) chain sentinel
-            while (node->key != key) {
-                node = node->next;
-                if (node == end)
-                    goto done_2;
-            }
-            packed = node->val;
-        }
-    }
-done_2:
-    *((int*)&packed + 1) = newHigh;
-    ((char (*)(char* a1, unsigned long long* a2, unsigned int* a3))BSTScatterTable_Insert_66860)((char*)SCATTER_BODY(&this->stolenItemValueMap), (unsigned long long*)&keyCopy, (unsigned int*)&packed);
 }
 
 // sub_140759b90  name: PlayerCharacter::AttemptPickpocket  // src: LE_MAP (?AttemptPickpocket@PlayerCharacter@@QAE_NPAVTESObjectREFR@@PBVItemChange@@H_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -4015,23 +3854,8 @@ unsigned PlayerCharacter::GetOwnerFactionFriendshipValue(TESFaction* key) {
     SKD_FN(14075b060);
     unsigned result = 0;  // src: GUESS (medium)
     if (key && ((key->data.flags >> 0xf) & 1)) {
-        unsigned hashValue[2];  // src: GUESS (medium)  hash output of ((void (*)(void*, void*))sub_140ce25f0)(CRC32 of key)
         unsigned long long slotValue = 0;  // src: GUESS (medium)  packed four 16-bit slots
-        BSCRC32_CRC_8Bytes(hashValue, (unsigned long long)key);
-        char* buckets = (char*)this->factionOwnerFriendsMap.entries;  // src: GUESS (medium)
-        if (buckets) {
-            unsigned long long bucketIndex = (this->factionOwnerFriendsMap.capacity - 1u) & hashValue[0];  // src: GUESS (medium)
-            Struct_14075b060_entry* entry = &((Struct_14075b060_entry*)buckets)[bucketIndex];  // src: GUESS (medium)
-            if (entry->next != nullptr) {
-                do {
-                    if ((char*)entry->faction == (char*)key) {
-                        slotValue = entry->slotValue;
-                        break;
-                    }
-                    entry = (Struct_14075b060_entry*)entry->next;
-                } while ((char*)entry != (char*)this->factionOwnerFriendsMap.sentinel);
-            }
-        }
+        hash_map::TableOf<uint64_t, uint64_t>(this->factionOwnerFriendsMap).GetAt((unsigned long long)key, slotValue);
         unsigned short* slot = (unsigned short*)&slotValue;  // src: GUESS (medium)
         unsigned slotIndex = 0;  // src: GUESS (medium)
         do {

@@ -76,6 +76,8 @@
 #include "types/BaseExtraList.h"
 #include "types/BSHandleRefObject.h"
 #include "types/ExtraPersistentCell.h"
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/TESQuest.h"
@@ -173,6 +175,19 @@ struct Struct_1401d4fe0_outArray {
     unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d4fe0_outArray) == 0x18, "Struct_1401d4fe0_outArray layout");
+}
+namespace {
+// Struct_1401d4fe0_refNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1401d4fe0_refNode {
+    unsigned char _pad_0[0x10];
+    void* name;  // 10  src: GUESS (medium)
+    unsigned char _pad_18[0x100];
+    void* children;  // 118  src: GUESS (medium)
+    unsigned char _pad_120[0x2];
+    unsigned short childCount;  // 122  src: GUESS (medium)
+    unsigned char _pad_124[0x4];
+};
+static_assert(sizeof(Struct_1401d4fe0_refNode) == 0x128, "Struct_1401d4fe0_refNode layout");
 }
 extern "C" unsigned long _tls_index;
 extern "C" char vtbl_1417e16e8[];
@@ -418,6 +433,24 @@ struct TagScope_1402e7700 {
     ~TagScope_1402e7700() { *(unsigned*)(p + 0x768) = old; }
 };
 }
+namespace {
+// Struct_1402f59b0_foundCell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1402f59b0_foundCell {
+    unsigned char _pad_0[0x10];
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
+};
+static_assert(sizeof(Struct_1402f59b0_foundCell) == 0x14, "Struct_1402f59b0_foundCell layout");
+}
+namespace {
+// Struct_1402f59b0_ws: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1402f59b0_ws {
+    unsigned char _pad_0[0x40];
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
+    unsigned char _pad_41[0xE7];
+    void* cellMap;  // 128  src: GUESS (low)
+};
+static_assert(sizeof(Struct_1402f59b0_ws) == 0x130, "Struct_1402f59b0_ws layout");
+}
 struct IAllocatorFunctor {
     void** vftable;
     void* alloc;
@@ -425,7 +458,6 @@ struct IAllocatorFunctor {
 extern "C" float TESBoundObject_GetBoundSize(void* self);  // 140277a80
 extern "C" float TESNPC_GetScaledHeight(char* self);  // 1403c65c0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void* vtbl_1417efb40[];
@@ -452,22 +484,6 @@ struct ScrapAllocFunctor {
     }
 };
 
-struct ReadLockGuard {
-    unsigned* lock;
-    __forceinline ReadLockGuard(unsigned* l) : lock(l) {
-        BSReadWriteLock_LockForRead(l);
-    }
-    __forceinline ~ReadLockGuard() {
-        BSReadWriteLock_UnlockForRead(lock);
-    }
-};
-
-struct CellMapEntry {
-    unsigned key;
-    unsigned pad;
-    char* value;
-    CellMapEntry* next;
-};
 
 }
 // Opaque_1402e3dc0_arg2: an object the code only passes on; src: SHAPE (class not known)
@@ -510,14 +526,24 @@ struct Struct_1402e9130_q {
 static_assert(sizeof(Struct_1402e9130_q) == 0x28, "Struct_1402e9130_q layout");
 }
 namespace {
+struct Struct_1402e9130_o;
+}
+namespace {
 // Struct_1402e9130_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e9130_child {
     unsigned char _pad_0[0x10];
     void* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
-    NiAVObject* collisionObject;  // 40  src: GUESS (medium)
+    Struct_1402e9130_o* collisionObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e9130_child) == 0x48, "Struct_1402e9130_child layout");
+}
+namespace {
+// Struct_1402e9130_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1402e9130_o {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_1402e9130_o) == 0x8, "Struct_1402e9130_o layout");
 }
 namespace {
 // Struct_1402e9130_t_unk20: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402e9130_t::unk20; class not known)
@@ -569,6 +595,18 @@ extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigne
 // sub_1402e5620: guarded vfunc-0x1e8 check on a1->+0x40; returns true when all guards pass
 // Opaque_1402e5620_expected: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402e5620_expected;
+namespace {
+// Struct_1402e5620_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1402e5620_self {
+    unsigned char _pad_0[0x10];
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
+    unsigned char _pad_14[0x2C];
+    void* linked;  // 40  src: GUESS (low)
+    unsigned char _pad_48[0x18];
+    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
+};
+static_assert(sizeof(Struct_1402e5620_self) == 0x68, "Struct_1402e5620_self layout");
+}
 extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
 extern "C" unsigned long BSTHashMap_Remove_c99d0(void* p);  // 1402c99d0
@@ -586,6 +624,34 @@ static_assert(sizeof(Struct_1402ef7d0_entry) == 0x20, "Struct_1402ef7d0_entry la
 extern "C" char* ExtraDataList_GetDismembermentExtra(void* q);  // 140171370
 extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);  // 1402f0ef0
 // sub_1402f1090: store pos.y-ish float at +0x58, build {+0x54, value, +0x5c} and call sub_1402f0ef0
+namespace {
+// Struct_1403000e0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1403000e0_obj {
+    unsigned char _pad_0[0x1A];
+    unsigned char typeByte;  // 1A  src: GUESS (low)
+    unsigned char _pad_1B[0x75];
+    char* unk90;  // 90
+    unsigned char _pad_98[0x4C];
+    unsigned int unkE4;  // E4
+};
+static_assert(sizeof(Struct_1403000e0_obj) == 0xE8, "Struct_1403000e0_obj layout");
+}
+namespace {
+// Struct_1403000e0_linked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403000e0_linked {
+    unsigned char _pad_0[0xE4];
+    unsigned int unkE4;  // E4
+};
+static_assert(sizeof(Struct_1403000e0_linked) == 0xE8, "Struct_1403000e0_linked layout");
+}
+namespace {
+// Struct_1403000e0_output: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403000e0_output {
+    unsigned char _pad_0[0x24];
+    float radius;  // 24  src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1403000e0_output) == 0x28, "Struct_1403000e0_output layout");
+}
 extern "C" float ExtraDataList_GetRadius(void* self);  // 14016c300
 extern "C" float ExtraDataList_GetLightEndDistanceCap(TESObjectREFR* self);  // 14016c800
 extern "C" void* DAT_1431df280;
@@ -873,18 +939,18 @@ void TESObjectREFR::CollectMatchingNodes(BSFadeNode* node /* src: GUESS (medium)
     TESForm* self /* src: GUESS (low) */ = this;
     Struct_1401d4fe0_outArray* outArray /* src: GUESS (medium) */ = (Struct_1401d4fe0_outArray*)outArray__p;
     if (!node) return;
-    NiNode* refNode = node->AsNode();  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
+    Struct_1401d4fe0_refNode* refNode = (Struct_1401d4fe0_refNode*)(char*)node->AsNode();  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (!refNode) return;
-    if (refNode->name.data) {
+    if (refNode->name) {
         FixedStrings* const strings = QInstance<FixedStrings>();
-        if (refNode->name.data == (char*)strings->modelSwapNode.data) {
+        if (refNode->name == (char*)strings->modelSwapNode.data) {
             Functor fn(outArray);
             unsigned insertIdx = BSTArrayBase_AddUninitialized(&outArray->count, &fn, outArray->capacity, 8);  // src: GUESS (low)
             if (insertIdx != 0xffffffffu) ((char**)(*(char**)outArray))[insertIdx] = (char*)refNode;
         }
     }
-    for (unsigned long long childIdx = 0; (unsigned)childIdx < refNode->children.freeIdx; childIdx = (unsigned)(childIdx + 1))  // src: GUESS (low)
-        BGSDestructibleObjectForm_FindModelSwapNodes(self, (BSFadeNode*)(((char**)refNode->children.data)[childIdx]), outArray);
+    for (unsigned long long childIdx = 0; (unsigned)childIdx < refNode->childCount; childIdx = (unsigned)(childIdx + 1))  // src: GUESS (low)
+        BGSDestructibleObjectForm_FindModelSwapNodes(self, (BSFadeNode*)(((char**)refNode->children)[childIdx]), outArray);
 }
 
 // sub_1401d5c60  name: BGSDestructibleObjectForm::UnloadReplacementModels  // src: FO4_PDB (?UnloadReplacementModels@BGSDestructibleObjectForm@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 2.2 above the next one)
@@ -1394,19 +1460,19 @@ void TESObjectREFR::FindOverlappedCells(clib::BSScrapArray<void>* outList /* src
         outList->size = 0;
     }
 
-    TESObjectCELL* ws = self_->parentCell;
+    Struct_1402f59b0_ws* ws = (Struct_1402f59b0_ws*)*(char**)&self_->parentCell;
     if (!ws) {
-        ws = self_->GetSaveParentCell();
+        ws = (Struct_1402f59b0_ws*)self_->GetSaveParentCell();
         if (!ws) {
             return;
         }
     }
 
-    if (((*(unsigned char*)&ws->cellFlags) & 1) != 0) {
+    if ((ws->cellFlags & 1) != 0) {
         return;
     }
 
-    TESWorldSpace* cellMap = (TESWorldSpace*)ws->worldSpace;
+    TESWorldSpace* cellMap = (TESWorldSpace*)ws->cellMap;
     if (!cellMap) {
         return;
     }
@@ -1445,25 +1511,10 @@ void TESObjectREFR::FindOverlappedCells(clib::BSScrapArray<void>* outList /* src
                 int highX = (int)(int16_t)curX << 16;
                 do {
                     unsigned key = (unsigned)highX | (uint16_t)curY;
-                    TESObjectCELL* foundCell = nullptr;
+                    Struct_1402f59b0_foundCell* foundCell = nullptr;
                     {
-                        ReadLockGuard guard(&CellMapLock);
-                        unsigned hash = 0;
-                        BSCRC32_CRC_4Bytes(&hash, key);
-                        CellMapEntry* table = (CellMapEntry*)cellMap->cellMap.entries;
-                        if (table) {
-                            CellMapEntry* entry = table + (hash & (cellMap->cellMap.capacity - 1));
-                            if (entry->next != nullptr) {
-                                CellMapEntry* sentinel = (CellMapEntry*)cellMap->cellMap.sentinel;
-                                do {
-                                    if (entry->key == key) {
-                                        foundCell = (TESObjectCELL*)entry->value;
-                                        break;
-                                    }
-                                    entry = entry->next;
-                                } while (entry != sentinel);
-                            }
-                        }
+                        rwlock::ScopedRead guard(&CellMapLock);
+                        hash_map::TableOf<uint32_t, Struct_1402f59b0_foundCell*>(cellMap->cellMap).GetAt(key, foundCell);
                     }
 
                     if (foundCell && (((foundCell->formFlags >> 3) & 1) != 0 || tls_saveLoad != 0)) {
@@ -1587,10 +1638,10 @@ bool TESObjectREFR::CanBeEnableParent(TESObjectREFR* ctx /* src: GUESS (low) */)
 // list at p1->+0x60 (count +0x118, array +0x108, compaction via sub_140ce0980), and finally vtbl[58] on the owner.
 long long TESObjectREFR::DetachWaterfallHavok() {
     SKD_FN(1402e9130);
-    NiAVObject* o = this->Get3D2();  // src: GUESS (medium)
+    Struct_1402e9130_o* o = (Struct_1402e9130_o*)this->Get3D2();  // src: GUESS (medium)
     Struct_1402e9130_owner* owner = nullptr;  // src: GUESS (medium)
     if (o)
-        owner = (Struct_1402e9130_owner*)((void* (*)(void*))((void**)(*(void **)o))[3])(o);
+        owner = (Struct_1402e9130_owner*)((void* (*)(void*))((void**)o->unk00)[3])(o);
 
     ExtraPersistentCell* rec = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(&this->extraList, 0xb4);  // src: GUESS (medium)
     if (rec)
@@ -1617,10 +1668,10 @@ long long TESObjectREFR::DetachWaterfallHavok() {
             i++;
         } while (!foundChild);
         if (foundChild) {
-            NiAVObject* sub = foundChild->collisionObject;  // src: GUESS (medium)
+            Struct_1402e9130_o* sub = foundChild->collisionObject;  // src: GUESS (medium)
             Struct_1402e9130_t* t = nullptr;  // src: GUESS (medium)
             if (sub)
-                t = (Struct_1402e9130_t*)((void* (*)(void*))((void**)(*(void **)sub))[18])(sub);
+                t = (Struct_1402e9130_t*)((void* (*)(void*))((void**)sub->unk00)[18])(sub);
             if (t && t->worldObject) {
                 Struct_1402e9130_q* q = (Struct_1402e9130_q*)t->worldObject->unk10;  // src: GUESS (medium)
                 char* e = q ? (char*)&q->phantomHolder : nullptr;  // src: GUESS (medium)
@@ -1716,13 +1767,13 @@ unsigned char TESObjectREFR::IsParentCellFiltered() {
 // sub_1402e5620: guarded vfunc-0x1e8 check on a1->+0x40; returns true when all guards pass
 bool TESObjectREFR::CanLinkTo(void* expected__p) {
     SKD_FN(1402e5620);
-    TESObjectREFR* self /* src: GUESS (medium) */ = this;
+    Struct_1402e5620_self* self /* src: GUESS (medium) */ = (Struct_1402e5620_self*)this;
     Opaque_1402e5620_expected* expected /* src: GUESS (medium) */ = (Opaque_1402e5620_expected*)expected__p;
     bool passed = false;  // src: GUESS (medium)
     if (self) {
         if ((((self->formFlags) >> 5) & 1) == 0 &&
-            (void *)self->parentCell == expected) {
-            char* linked = (char*)self->data.objectReference;  // src: GUESS (low)
+            self->parentCell == expected) {
+            char* linked = (char*)self->linked;  // src: GUESS (low)
             if (!linked || linked[0x1a] != 0x18 ||
                 !(*(long long (**)(void*))(*(char**)linked + 0x1e8))(linked)) {
                 passed = true;
@@ -1763,7 +1814,7 @@ int TESObjectREFR::HavokActivateCallback(NiNode* node /* src: GUESS (medium) */)
     }
     if (ref) {
         // release: drop refcount and free when the low 10 bits reach zero
-        result = _InterlockedExchangeAdd(&ref->_refCount, -1) - 1;
+        result = (unsigned)_InterlockedExchangeAdd(&ref->_refCount, -1) - 1;
         if ((result & 0x3ff) == 0)
             result = ((unsigned int (*)(void*))(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis)(&static_cast<BSHandleRefObject&>(*ref));
     }
@@ -1799,7 +1850,7 @@ void TESObjectREFR::PruneInventoryChanges() {
 // sub_1402ef7d0 -- r = sub_140171370(p + 0x70); return r ? r->+0x18 (qword) : 0.
 unsigned long long TESObjectREFR::GetDeathObject() {
     SKD_FN(1402ef7d0);
-    TESObjectREFR* self /* src: GUESS (low) */ = this;
+    TESObjectREFR* self /* src: GUESS (low) */ = (TESObjectREFR*)this;
     Struct_1402ef7d0_entry* entry = (Struct_1402ef7d0_entry*)ExtraDataList_GetDismembermentExtra(&self->extraList);  // src: GUESS (low)
     if (entry)
         return entry->deathObject;
@@ -1853,23 +1904,23 @@ float TESObjectREFR::GetDistanceFromPoint(const float* targetVector /* src: GUES
 float TESObjectREFR::GetMagnitude() {
     SKD_FN(1403000e0);
     TESObjectREFR* self = this;
-    TESBoundObject* obj = self->data.objectReference;  // src: GUESS (medium) object at +0x40
-    if (obj->formType != 0x1f)
+    Struct_1403000e0_obj* obj = (Struct_1403000e0_obj*)self->data.objectReference;  // src: GUESS (medium) object at +0x40
+    if (obj->typeByte != 0x1f)
         return 0.0f;
     float value = ExtraDataList_GetLightEndDistanceCap((TESObjectREFR*)&self->extraList);  // src: GUESS (medium) cached value probe; known as TESObjectREFR::GetExtraFloatValue
     if (value != 0.0f)
         return value;  // src: GUESS (low)
-    LOADED_REF_DATA* target = self->loadedData;  // src: GUESS (medium) output holder
+    Struct_1403000e0_output* target = (Struct_1403000e0_output*)self->loadedData;  // src: GUESS (medium) output holder
     if (target) {
-        value = target->cachedRadius;
+        value = target->radius;
         if (!(value < 0.0f))
             return value;  // src: GUESS (low)
     }
     float result = 0.0f;  // src: GUESS (medium) accumulated result
     if ((self->formFlags >> 13) & 1)
         result = ExtraDataList_GetRadius(&self->extraList);  // TESObjectREFR::GetExtraFloatValue
-    obj = self->data.objectReference;
-    unsigned char typeByte = obj->formType;  // src: GUESS (high) type byte at +0x1a
+    obj = (Struct_1403000e0_obj*)self->data.objectReference;
+    unsigned char typeByte = obj->typeByte;  // src: GUESS (high) type byte at +0x1a
     if (typeByte == 0x1f) {
         unsigned extra = ((TESObjectLIGH*)obj)->data_E0.radius;  // src: GUESS (medium) integer bonus
         float base = ExtraDataList_GetRadius(&self->extraList);  // src: GUESS (medium) base value; TESObjectREFR::GetExtraFloatValue
@@ -1887,16 +1938,16 @@ float TESObjectREFR::GetMagnitude() {
                 result = (float)iMapMarkerRevealDistance;
         }
     } else if (typeByte == 0x32) {
-        TESObjectLIGH* linked = ((BGSProjectile*)obj)->data_80.light;  // src: GUESS (medium) linked object
+        Struct_1403000e0_linked* linked = (Struct_1403000e0_linked*)(*(char**)&((BGSProjectile*)obj)->data_80.light);  // src: GUESS (medium) linked object
         result = 0.0f;
         if (linked)
-            result = (float)(long long)linked->data_E0.radius;
+            result = (float)(long long)(unsigned)linked->unkE4;
         float baseValue = ExtraDataList_GetRadius(&self->extraList);  // src: GUESS (medium) base value; TESObjectREFR::GetExtraFloatValue
         result = result + baseValue;
     }
-    LOADED_REF_DATA* output = self->loadedData;  // src: GUESS (medium) output holder
+    Struct_1403000e0_output* output = (Struct_1403000e0_output*)self->loadedData;  // src: GUESS (medium) output holder
     if (output)
-        output->cachedRadius = result;
+        output->radius = result;
     return result;
 }
 

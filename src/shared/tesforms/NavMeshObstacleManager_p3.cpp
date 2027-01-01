@@ -15,6 +15,8 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include "types/BSNavmeshObstacleData.h"
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/TES.h"
 #include "polymorphic_object.h"
@@ -430,22 +432,11 @@ extern "C" unsigned long long TESObjectCELL_GetNavMeshArray(char* a);  // 1402bc
 extern "C" void** NavMeshArray_GetNavMeshByIndex(char* self, void** out, unsigned idx);  // 1402d46a0
 extern "C" unsigned int Return1_d1530();  // 1404d1530
 extern "C" void BSTHashMap_ForEach(char* a1, int (*callback)(unsigned int, unsigned int*));  // 1404d1850
-extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" unsigned DAT_1431df4d0[];
 extern "C" TES* DAT_1432303b8;
 extern "C" __declspec(thread) char tls_saveLoad;
 namespace {
 
-struct ReadLockGuard {
-    unsigned* lock;
-    __forceinline ReadLockGuard(unsigned* l) : lock(l) {
-        BSReadWriteLock_LockForRead(l);
-    }
-    __forceinline ~ReadLockGuard() {
-        BSReadWriteLock_UnlockForRead(lock);
-    }
-};
 
 struct RefPtr30 {
     char* p;
@@ -472,12 +463,6 @@ struct RefPtr08 {
     }
 };
 
-struct ScatterEntry {
-    unsigned key;
-    unsigned pad;
-    char* val;
-    ScatterEntry* next;
-};
 
 }
 namespace {
@@ -1104,26 +1089,8 @@ void NavMeshObstacleManager::CheckTasks() {
                 unsigned int key = x_shifted | (unsigned short)y_cur;
                 TESObjectCELL* found = nullptr;
                 {
-                    ReadLockGuard guard(CellMapLock);
-                    unsigned hash;
-                    ((void (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
-                    ScatterEntry* table = (ScatterEntry*)map->cellMap.entries;
-                    if (table) {
-                        unsigned mask = map->cellMap.capacity - 1;
-                        ScatterEntry* entry = &table[hash & mask];
-                        if (entry->next != nullptr) {
-                            ScatterEntry* sentinel = (ScatterEntry*)map->cellMap.sentinel;
-                            while (true) {
-                                if (entry->key == key) {
-                                    found = (TESObjectCELL*)entry->val;
-                                    break;
-                                }
-                                entry = entry->next;
-                                if (entry == sentinel)
-                                    break;
-                            }
-                        }
-                    }
+                    rwlock::ScopedRead guard(CellMapLock);
+                    hash_map::TableOf<uint32_t, TESObjectCELL*>(map->cellMap).GetAt(key, found);
                 }
 
                 if (found && (((found->formFlags >> 3) & 1) != 0 || tls_saveLoad != 0)) {

@@ -4,7 +4,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include "types/_nested.h"
-#include "array_allocator_functor.h"
+#include "bst_array.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -16,19 +16,10 @@ struct Struct_14018d300_14018d300_el {
     unsigned int expireTime;                 // 08  src: GUESS (medium)
 };
 }
-extern "C" char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
-namespace {
-// the allocator functor retail builds: {vtable, array} (HeapAF from array_allocator_functor.h is an invented C++ class --
-// a compiler vtable with empty Alloc/Free -- so the grow callee never allocated)
-struct RetailAF {
-    void* vt;
-    void* arr;
-};
-}
 extern "C" float DAT_14324430c;
 extern "C" unsigned long long sub_14018d300(clib::BSTArray<void>* arr /* src: GUESS (high) */, int key /* src: GUESS (medium) */, Actor* sourceLink /* src: GUESS (low) */, float t /* src: GUESS (medium) */) {
     // BSTArrayBase::ReserveSlot: returns slot index, or 0xffffffff on failure
-    unsigned i = BSTArrayBase_AddUninitialized(&arr->size, AddrOf(RetailAF{BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)arr}), arr->capacity, 0xc);  // src: GUESS (medium)
+    unsigned i = ((bst_array::HeapArray<Struct_14018d300_14018d300_el>*)arr)->AddUninitialized();  // src: GUESS (medium)
     unsigned long long r = i;  // src: GUESS (medium) slot index
     if (i != 0xffffffff) {
         char* d = (char*)arr->data;  // src: GUESS (medium) entry base

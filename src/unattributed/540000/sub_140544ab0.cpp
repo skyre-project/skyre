@@ -4,6 +4,8 @@
 #include <windows.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 
@@ -40,28 +42,6 @@ struct Struct_140544ab0_entryData {
 static_assert(sizeof(Struct_140544ab0_entryData) == 0x18, "Struct_140544ab0_entryData layout");
 }
 
-namespace {
-// Struct_140544ab0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140544ab0_table {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* bucketArr;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140544ab0_table) == 0x30, "Struct_140544ab0_table layout");
-}
-
-namespace {
-// Struct_140544ab0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140544ab0_node {
-    long long key;                    // 00  src: GUESS (medium)
-    long long entryData;                    // 08  src: GUESS (low)
-    long long next;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140544ab0_node) == 0x18, "Struct_140544ab0_node layout");
-}
 
 namespace {
 // Struct_140544ab0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -88,7 +68,6 @@ extern "C" unsigned find_record_match(long long* records, long long* key, unsign
 extern "C" bool sub_140544ec0(char* table, char* scrap);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString dtor
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
@@ -99,11 +78,8 @@ extern "C" long long sub_140544ab0(Struct_140544ab0_ctx* ctx /* src: GUESS (medi
     void* fixedKey;  // src: GUESS (medium)
     Opaque_140544ab0_ownerData* ownerData;  // src: GUESS (low)
     long long tag;  // src: GUESS (low)
-    Struct_140544ab0_table* table;  // src: GUESS (medium)
+    clib::BSTScatterTable* table;  // src: GUESS (medium)
     Opaque_140544ab0_refData* refData;  // src: GUESS (low)
-    unsigned hashIdx;  // src: GUESS (medium)
-    char* bucketArr;  // src: GUESS (medium)
-    Struct_140544ab0_node* node;  // src: GUESS (medium)
     Struct_140544ab0_entryData* entryData;  // src: GUESS (medium)
     unsigned idx;  // src: GUESS (medium)
     Struct_140544ab0_rec* rec;  // src: GUESS (medium)
@@ -131,35 +107,25 @@ extern "C" long long sub_140544ab0(Struct_140544ab0_ctx* ctx /* src: GUESS (medi
     lookupFlag = 0;
     ownerData = (Opaque_140544ab0_ownerData*)*owner;
     tag = ctx->tag;
-    table = (Struct_140544ab0_table*)ctx->table;
+    table = (clib::BSTScatterTable*)ctx->table;
     refData = (Opaque_140544ab0_refData*)ctx->refData;
-    BSCRC32_CRC_8Bytes(&hashIdx, (unsigned long long)fixedKey);
-    bucketArr = (char*)table->bucketArr;
-    if (bucketArr) {
-        node = ARRAY_ELEMENT(Struct_140544ab0_node, bucketArr, (hashIdx & (unsigned)(table->capacity - 1)));
-        if (node->next) {
-            while (node->key != (long long)fixedKey) {
-                node = (Struct_140544ab0_node*)node->next;
-                if ((long long*)node == (long long*)table->sentinel)
-                    goto LABEL_8;
-            }
-            entryData = (Struct_140544ab0_entryData*)node->entryData;
-            if (entryData) {
-                lookupFlag = entryData->lookupFlag;
-                argsB[0] = ownerData;
-                argsB[1] = (void*)tag;
-                idx = find_record_match((long long*)entryData, (long long*)refData, 0, (long long*)argsB);
-                if (idx != 0xFFFFFFFF) {
-                    rec = (Struct_140544ab0_rec*)ARRAY_ELEMENT(Struct_140544ab0_unk00_el, entryData->records, idx);
-                    if (rec) {
-                        found = sub_140544ec0((char*)&rec->unk30, (char*)ctx->results);
-                        goto LABEL_23;
-                    }
+    long long value;
+    if (hash_map::TableOf<uint64_t, long long>(*table).Find((unsigned long long)fixedKey, value)) {
+        entryData = (Struct_140544ab0_entryData*)value;
+        if (entryData) {
+            lookupFlag = entryData->lookupFlag;
+            argsB[0] = ownerData;
+            argsB[1] = (void*)tag;
+            idx = find_record_match((long long*)entryData, (long long*)refData, 0, (long long*)argsB);
+            if (idx != 0xFFFFFFFF) {
+                rec = (Struct_140544ab0_rec*)ARRAY_ELEMENT(Struct_140544ab0_unk00_el, entryData->records, idx);
+                if (rec) {
+                    found = sub_140544ec0((char*)&rec->unk30, (char*)ctx->results);
+                    goto LABEL_23;
                 }
             }
         }
     }
-LABEL_8:
     if ((unsigned)BSFixedString_length((char* const*)ctx->refData) && lookupFlag == 1) {
         target = (Struct_140544ab0*)ctx->results;
         count = g_ShutdownStaticData_BSTArrayBase_2;

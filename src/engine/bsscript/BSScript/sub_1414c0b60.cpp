@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include "types/Struct_141498fc0.h"
 #include "free_global_block.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 struct BSScript__IVMSaveLoadInterface;
 struct BSScript__IVirtualMachine;
@@ -26,7 +27,6 @@ struct Rec {
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" bool BSScript_Object_LoadObject(void* r, const BSStorage* a2, const BSScript__IVMSaveLoadInterface* a3, BSScript__IVirtualMachine* a4, void* a5, void* a6);  // 14148e8a0
 extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* p);  // 14148eeb0
@@ -69,15 +69,10 @@ struct RecPtr {
     }
 };
 
-struct ScatterEntry {
-    unsigned long long key;
-    Rec* val;
-    ScatterEntry* next;
-};
 
 }  // namespace
 
-extern "C" bool sub_1414c0b60(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, BSMemStorage* ctx /* src: GUESS (low) */, unsigned count /* src: GUESS (medium) */, char* failFlag /* src: GUESS (low) */, Struct_141498fc0* resolver /* src: GUESS (low) */) {
+extern "C" bool sub_1414c0b60(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, BSMemStorage* ctx /* src: GUESS (low) */, unsigned count /* src: GUESS (medium) */, char* failFlag /* src: GUESS (low) */, Struct_141498fc0* resolver /* src: GUESS (low) */) throw(...) {
     AutoMemContext tag(MC_VM_OBJECT);
     bool loadOk = true;  // src: GUESS (medium)
     unsigned loopIdx = 0;  // src: GUESS (medium)
@@ -91,27 +86,14 @@ extern "C" bool sub_1414c0b60(BSScript__Internal__VirtualMachine* self /* src: G
             if (loadOk) {
                 RecPtr recGuard;
                 Rec* r = nullptr;  // src: GUESS (medium)
-                unsigned hash;  // src: GUESS (medium)
-                BSCRC32_CRC_8Bytes(&hash, handle);
-                ScatterEntry* table = (ScatterEntry*)self->objectTable.entries;  // src: GUESS (medium)
-                if (table) {
-                    unsigned mask = self->objectTable.capacity - 1;  // src: GUESS (medium)
-                    ScatterEntry* entry = &table[hash & mask];  // src: GUESS (medium)
-                    if (entry->next) {
-                        ScatterEntry* sentinel = (ScatterEntry*)self->objectTable.sentinel;  // src: GUESS (medium)
-                        while (entry->key != handle) {
-                            entry = entry->next;
-                            if (entry == sentinel)
-                                goto not_found;
-                        }
-                        if (entry->val) {
-                            r = entry->val;
-                            BSScript_Object_IncRef((BSScript__Object*)r);
-                            recGuard.p = r;
-                        }
+                Rec* value;
+                if (hash_map::TableOf<uint64_t, Rec*>(self->objectTable).Find(handle, value)) {
+                    if (value) {
+                        r = value;
+                        BSScript_Object_IncRef((BSScript__Object*)r);
+                        recGuard.p = r;
                     }
                 }
-            not_found:
                 bool bobjValid /* name src: FO4_PDB */ = true;  // name was: flag (GUESS medium)
                 unsigned uistackLockedTo /* name src: FO4_PDB */ = 0;  // name was: outVal (GUESS medium)
                 bool ok = BSScript_Object_LoadObject(r, ctx, &static_cast<BSScript__IVMSaveLoadInterface&>(*self), self, &bobjValid, &uistackLockedTo);  // src: GUESS (medium)

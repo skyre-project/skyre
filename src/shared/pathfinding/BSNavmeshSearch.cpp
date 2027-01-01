@@ -54,10 +54,10 @@ BSNavmeshSearch* BSNavmeshSearch::Construct() {
     *(void**)&this->nextNodeSlot = 0;
     *(void**)&this->oldestNodeSlot = 0;
     this->allocatedNodeCount = 0;
-    *(void**)&self->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
-    *(void**)&this->nodeMapEntries = 0;
+    *(void**)&self->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(void**)&this->nodeMap.sentinel = g_NavMeshSearchClosePoint_ctor_data;
+    *(void**)&this->nodeMap.entries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;
     crt_memset(self->openNodeBuckets, 0, 0xA0);  // zeroes the 0xA0-byte search block
     *(void**)&this->bestNodeSoFar = 0;

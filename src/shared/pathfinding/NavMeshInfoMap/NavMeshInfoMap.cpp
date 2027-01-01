@@ -22,6 +22,8 @@
 #include "scatter_table_erase.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "stack_visitor.h"
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 #include "free_global_block.h"
@@ -48,37 +50,6 @@ struct Struct_1404c3b90_nav {
 static_assert(sizeof(Struct_1404c3b90_nav) == 0x30, "Struct_1404c3b90_nav layout");
 }
 
-namespace {
-// Struct_1404c4e10_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404c4e10_v8 {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned long long info;           // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404c4e10_v8) == 0x18, "Struct_1404c4e10_v8 layout");
-}
-
-namespace {
-// Struct_1404c4ed0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404c4ed0_node {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    long long info;                    // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404c4ed0_node) == 0x18, "Struct_1404c4ed0_node layout");
-}
-
-namespace {
-// Struct_1404c5190_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404c5190_slot {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long list;           // 08  src: GUESS (low)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404c5190_slot) == 0x18, "Struct_1404c5190_slot layout");
-}
 
 namespace {
 // Struct_1404c5190_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -197,29 +168,10 @@ extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
-namespace {
-struct LockRelease {
-    void* p;
-    LockRelease(void* q) : p(q) {}
-    ~LockRelease() {
-        if (p) BSReadWriteLock_UnlockForRead(p);
-    }
-};
-}
-namespace {
-struct LockGuard {
-    void* p;
-    LockGuard(void* q) : p(q) {}
-    ~LockGuard() {
-        if (p) BSReadWriteLock_UnlockForRead(p);
-    }
-};
-}
 struct IAllocatorFunctor;
 extern "C" long long NavMeshInfoMap_FindNavMeshInfoForInteriorCell(char* self, TESObjectCELL* rec);  // 1404c6c30
 extern "C" char* PathingCell_GetWorldSpace(char* s);  // 1404e0270
 extern "C" char* PathingCell_GetCell(char* self);  // 1404e0340
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 struct IAllocatorFunctor_1404c5190 {
@@ -228,16 +180,6 @@ struct IAllocatorFunctor_1404c5190 {
 };
 namespace {
 
-struct LockGuard_1404c5190 {
-    unsigned* p;
-    __forceinline explicit LockGuard_1404c5190(unsigned* l) : p(l) {
-        BSReadWriteLock_LockForRead(l);
-    }
-    __forceinline ~LockGuard_1404c5190() {
-        if (p)
-            BSReadWriteLock_UnlockForRead(p);
-    }
-};
 
 struct FunctorGuard {
     IAllocatorFunctor_1404c5190* f;
@@ -692,55 +634,24 @@ void NavMeshInfoMap::InitItemImpl() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long NavMeshInfoMap::GetNavMeshInfoFixID_1404c4e10(unsigned formId /* src: GUESS (medium) */) {
     SKD_FN(1404c4e10);
-    const WholeObject<NavMeshInfoMap, 0x20> self(this);  // called through the BSNavmeshInfoMap part at 20
-    char* unkC0 = (char*)&self->mapLock;
-    LockRelease g(unkC0);
-    BSReadWriteLock_LockForRead((unsigned*)unkC0);
-    unsigned compiledId = formId;  // src: GUESS (confidence: medium)
+    const WholeObject<NavMeshInfoMap, 0x20> self(this);
+    rwlock::ScopedRead lock(&self->mapLock);
+    unsigned compiledId = formId;  // src: GUESS (medium)
     TESFile* file = TESForm_GetFile((char*)self, -1);
     TESForm_AddCompileIndex(&compiledId, file);
-    unsigned long long unk08 = 0;
-    unsigned hash;
-    BSCRC32_CRC_4Bytes(&hash, compiledId);
-    char* unk88 = (char*)self->infoMap.entries;
-    Struct_1404c4e10_v8* unk10;
-    if (unk88) {
-        unsigned long long idx = (unsigned long long)(self->infoMap.capacity - 1) & (unsigned long long)hash;
-        unk10 = (Struct_1404c4e10_v8*)(unk88 + 0x18 * idx);
-        if (unk10->next) {
-            while (unk10->key != compiledId) {
-                unk10 = (Struct_1404c4e10_v8*)unk10->next;
-                if ((char*)unk10 == (char*)self->infoMap.sentinel)
-                    goto LABEL_7;
-            }
-            unk08 = unk10->info;
-        }
-    }
-LABEL_7:
-    return unk08;
+    long long info = 0;
+    hash_map::TableOf<uint32_t, long long>(self->infoMap).GetAt(compiledId, info);
+    return info;
 }
 
 // sub_1404c4ed0  name: NavMeshInfoMap::GetNavmeshInfo  // src: COMMONLIB (vtable slot 0x2: BSNavmeshInfo* GetNavmeshInfo(std::uint32_t a_id) override)
 // Lookup key a2 in this+0x88 bucket table (24-byte nodes) under lock this+0xC0; returns node value or 0.
 long long NavMeshInfoMap::GetNavmeshInfo_1404c4ed0(unsigned int key /* src: GUESS (high) */) {
     SKD_FN(1404c4ed0);
-    const WholeObject<NavMeshInfoMap, 0x20> self(this);  // called through the BSNavmeshInfoMap part at 20
-    LockGuard guard(&self->mapLock);  // src: GUESS (medium) RAII read lock on this+0xC0
-    BSReadWriteLock_LockForRead((unsigned*)guard.p);
+    const WholeObject<NavMeshInfoMap, 0x20> self(this);
+    rwlock::ScopedRead lock(&self->mapLock);
     long long result = 0;  // src: GUESS (high) returned value
-    unsigned bucketHash;  // src: GUESS (low) hash of key from sub_140ce2570
-    BSCRC32_CRC_4Bytes(&bucketHash, key);
-    char* bucket = (char*)self->infoMap.entries;  // src: GUESS (medium) node array base
-    if (bucket) {
-        Struct_1404c4ed0_node* node = &((Struct_1404c4ed0_node*)bucket)[(bucketHash & (self->infoMap.capacity - 1))];  // src: GUESS (medium) bucket slot
-        for (bool atEnd = node->next == 0; !atEnd; atEnd = (char*)node == (char*)self->infoMap.sentinel) {  // src: GUESS (low) chain end check
-            if (node->key == key) {
-                result = node->info;
-                break;
-            }
-            node = (Struct_1404c4ed0_node*)node->next;
-        }
-    }
+    hash_map::TableOf<uint32_t, long long>(self->infoMap).GetAt(key, result);
     return result;
 }
 
@@ -751,7 +662,7 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
     SKD_FN(1404c5190);
     const WholeObject<NavMeshInfoMap, 0x20> self(this);  // called through the BSNavmeshInfoMap part at 20
     ArrayObj* results = (ArrayObj*)a3__p;
-    LockGuard_1404c5190 lock((unsigned int*)&self->mapLock);
+    rwlock::ScopedRead lock(&self->mapLock);
 
     PathingCell* s = (PathingCell*)((BSNavmeshInfo*)apNavMeshInfo)->cell;
     TESForm* sub = (TESForm*)PathingCell_GetWorldSpace((char*)s);
@@ -819,24 +730,7 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
                 break;
 
             ArrayObj* list = nullptr;
-            unsigned hash = 0;
-            BSCRC32_CRC_8Bytes(&hash, 0);
-            char* tbl2 = (char*)self->ckNavMeshInfoMap.entries;
-            if (tbl2) {
-                unsigned mask = self->ckNavMeshInfoMap.capacity - 1;
-                Struct_1404c5190_slot* slot = (Struct_1404c5190_slot*)(tbl2 + 0x18ULL * (hash & mask));
-                if (slot->next != 0) {
-                    while (1) {
-                        if (slot->key == 0) {
-                            list = (ArrayObj*)slot->list;
-                            break;
-                        }
-                        slot = (Struct_1404c5190_slot*)slot->next;
-                        if ((uint64_t*)slot == (uint64_t*)self->ckNavMeshInfoMap.sentinel)
-                            break;
-                    }
-                }
-            }
+            hash_map::TableOf<uint64_t, ArrayObj*>(self->ckNavMeshInfoMap).Find(0, list);
 
             if (high == 0 && list && list->size) {
                 size_t off = 0;

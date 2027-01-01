@@ -12,6 +12,7 @@
 #include "mem_tag_ref_field_new_base.h"
 #include "types/TESWorldSpace.h"
 #include "types/NiAVObject.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -27,16 +28,6 @@ struct BGSSaveLoadGame;
 struct ProcessLists;
 struct TESDataHandler;
 
-namespace {
-// Struct_1401aa880_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401aa880_e {
-    unsigned int cellKey;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    char* cell;                        // 08  src: GUESS (low)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401aa880_e) == 0x18, "Struct_1401aa880_e layout");
-}
 
 extern "C" {
 void ScrapHeap_SetKeepPages(void*);
@@ -203,19 +194,9 @@ bool TES::AllCellsInGridLoaded(TESWorldSpace* world, int cx, int cy) {
                             unsigned key = ((int)(short)((short)x + (short)bx) << 16) | (((cy - half) + y) & 0xffff);
                             {
                                 TableLock lk(CellMapLock);
-                                unsigned h[4];
-                                BSCRC32_CRC_4Bytes(h, key);
-                                if ((u64)world->cellMap.entries != 0) {
-                                    Struct_1401aa880_e* e = &((Struct_1401aa880_e*)world->cellMap.entries)[(u64)((world->cellMap.capacity - 1) & h[0])];
-                                    bool end = (u64)e->next == 0;
-                                    while (!end) {
-                                        if (e->cellKey == key) {
-                                            cell = e->cell;
-                                            break;
-                                        }
-                                        e = (Struct_1401aa880_e*)e->next;
-                                        end = &e->cellKey == world->cellMap.sentinel;
-                                    }
+                                char* value;
+                                if (hash_map::TableOf<uint32_t, char*>(world->cellMap).GetAt(key, value)) {
+                                    cell = value;
                                 }
                             }
                             if (cell == 0) return false;

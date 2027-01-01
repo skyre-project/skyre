@@ -57,6 +57,7 @@
 #include "types/TESCombatStyle.h"
 #include "types/CombatBlackboard.h"
 #include "array_add_item.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/CombatUtilities.h"
 #include "types/MiddleHighUtil.h"
@@ -576,17 +577,6 @@ extern "C" float DAT_1420a2818;
 extern "C" float DAT_1420a2830;
 extern "C" char DAT_1420a1948[];
 extern "C" char DAT_1420a1960[];
-namespace {
-// Struct_1408f2d80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408f2d80_node {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int valueOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408f2d80_node) == 0x18, "Struct_1408f2d80_node layout");
-}
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char off_1420b9ff0[];
 extern "C" unsigned dword_1420a1618;
 namespace {
@@ -595,16 +585,6 @@ struct OutPair {
     unsigned zero;  // src: GUESS (low)
 };
 
-}
-namespace {
-// Struct_1408f3030_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408f3030_entry {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int valueOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408f3030_entry) == 0x18, "Struct_1408f3030_entry layout");
 }
 extern "C" float BSTCRC32Map_GetFloat(CombatBlackboard* obj, void* key);  // 1405642e0
 extern "C" float CombatUtilities_CalculateAttackRange(Actor* actor /* src: GUESS (medium) */, char* flag /* src: GUESS (low) */);  // 14086b240
@@ -1742,18 +1722,10 @@ float Actor::GetCombatControllerValue_1408f2d80() {
         OutPair slot;  // src: GUESS (medium)
         slot.zero = 0;
         char* keyAddr = off_1420b9ff0;  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(&slot.hash, (unsigned long long)keyAddr);
-        char* buckets = (char*)table->mapEntries;  // src: GUESS (low)
-        Struct_1408f2d80_node* node;  // src: GUESS (low)
-        if (buckets && (node = &((Struct_1408f2d80_node*)buckets)[(slot.hash & (table->mapCapacity - 1))], *(char**)&node->next)) {
-            while ((char*)node->key != keyAddr) {
-                node = (Struct_1408f2d80_node*)node->next;
-                if ((char*)node == (char*)table->mapSentinel)
-                    goto L6;
-            }
-            value = *(float*)((uintptr_t)table->stackBuffer + node->valueOffset);
+        uint32_t found;
+        if (hash_map::TableOf<uint64_t, uint32_t>(table->map).Find((unsigned long long)keyAddr, found)) {
+            value = *(float*)((uintptr_t)table->stackBuffer + found);
         } else {
-        L6:
             value = 0.0f;
         }
     } else {
@@ -1774,20 +1746,11 @@ void Actor::GetCombatMovementWeights(float* outFloat0 /* src: GUESS (low) */, fl
     if (combatCtrl) {
         CombatBlackboard* ctrlState = combatCtrl->blackboard;  // src: GUESS (low)
         unsigned sentinel = 0;  // src: GUESS (low)
-        unsigned hash;  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_AITimeStamp);
-        char* table = (char*)ctrlState->mapEntries;  // src: GUESS (low)
-        Struct_1408f3030_entry* entry = 0;  // src: GUESS (low)
         float* valuePtr;  // src: GUESS (low)
-        if (table && (entry = &((Struct_1408f3030_entry*)table)[(hash & (unsigned)(ctrlState->mapCapacity - 1))], *(char**)&entry->next)) {
-            while (entry->key != (void*)g_CombatBlackboardKey_AITimeStamp) {
-                entry = (Struct_1408f3030_entry*)entry->next;
-                if ((char*)entry == (char*)ctrlState->mapSentinel)
-                    goto LABEL_6;
-            }
-            valuePtr = (float*)((char*)ctrlState->stackBuffer + entry->valueOffset);
+        uint32_t found;
+        if (hash_map::TableOf<uint64_t, uint32_t>(ctrlState->map).Find((unsigned long long)g_CombatBlackboardKey_AITimeStamp, found)) {
+            valuePtr = (float*)((char*)ctrlState->stackBuffer + found);
         } else {
-        LABEL_6:
             valuePtr = (float*)&sentinel;
             sentinel = 0xFF7FFFFF;
         }

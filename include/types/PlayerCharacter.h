@@ -898,7 +898,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD unsigned* SetLightTarget(TESObjectREFR* apTarget /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140758e40
     SKD_METHOD unsigned GetViolentAccumulatedCrimeGoldValue(unsigned long long apFaction /* name src: FO4_PDB */); // sub_140759490
     SKD_METHOD unsigned int GetStolenItemValueNoCrime(unsigned long long key); // sub_1407595e0
-    SKD_METHOD unsigned long long GetStolenItemValueCrime(unsigned long long key /* src: GUESS (high) */); // sub_140759680
+    SKD_METHOD unsigned int GetStolenItemValueCrime(unsigned long long key /* src: GUESS (high) */); // sub_140759680
     SKD_METHOD void SetStolenItemValueNoCrime(unsigned long long key /* src: GUESS (medium) */, int lowDword /* src: GUESS (low) */); // sub_140759720
     SKD_METHOD char GoToInteriorPrison();               // sub_14075a180
     SKD_METHOD int CalculateDaysInJail(TESFaction* faction);               // sub_14075ac10
@@ -908,7 +908,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD unsigned* SetAssumedIdentity(TESObjectREFR* apAssumedIdentity /* name src: FO4_PDB */); // sub_14075b820
     SKD_METHOD long long UpdateEquippedItemState();     // sub_14075b9d0
     SKD_METHOD bool CanSaveOnPause();                   // sub_14075d3c0
-    SKD_METHOD void PositionPlayerExterior(float* inPos /* src: GUESS (low) */, float* inRot /* src: GUESS (low) */, TESWorldSpace* worldSpace /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */);   // sub_14075f510
+    __declspec(noinline) void PositionPlayerExterior(float* inPos /* src: GUESS (low) */, float* inRot /* src: GUESS (low) */, TESWorldSpace* worldSpace /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */);   // sub_14075f510
     SKD_METHOD void RemoveItemsInJail(char skipAttach /* src: GUESS (low) */); // sub_14075f920
     SKD_METHOD void RemovePerk_1407619f0(BGSPerk* perk /* src: GUESS (high) */); // sub_1407619f0
     SKD_METHOD void SaveTimedRecords(BGSSaveGameBuffer* outBuf /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_1407620c0

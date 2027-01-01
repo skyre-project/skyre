@@ -36,6 +36,7 @@
 #include "types/Actor.h"
 #include "types/BGSListForm.h"
 #include "types/BSStaticStringT260.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/MenuOpenCloseEvent.h"
 #include "types/BGSSoundDescriptorForm.h"
@@ -55,6 +56,7 @@
 #include "types/UI.h"
 #include "free_global_block.h"
 #include "second_base.h"
+extern "C" clib::BSTScatterTableBody g_TESNPC_SetAlternateHeadPartList_data;  // the whole hash map
 namespace {
 // Struct_TESNPC_p2_morphs: the fields this code uses; src: SHAPE (class not known)
 struct Struct_TESNPC_p2_morphs {
@@ -2270,22 +2272,11 @@ void TESNPC::ExportChargenData(const char* filePath /* src: GUESS (medium) */) {
     unsigned int numHeadParts = *reinterpret_cast<uint8_t*>((char*)&playerNpc->numHeadParts);
     if (playerNpc->HasOverlays()) {
         headParts = nullptr;
-        unsigned int headPartsCrc;
-        BSCRC32_CRC_8Bytes(&headPartsCrc, reinterpret_cast<unsigned long long>((char*)playerNpc));
-        if (g_TESNPC_ptr_2) {
-            ScatterEntry* e = reinterpret_cast<ScatterEntry*>(g_TESNPC_ptr_2) + (headPartsCrc & (g_TESNPC_int - 1));
-            if (e->next) {
-                while (e->key != (char*)playerNpc) {
-                    e = e->next;
-                    if (e == g_TESNPC_ptr)
-                        goto find_count;
-                }
-                char* arr = e->val;
-                if (arr && *reinterpret_cast<unsigned int*>(arr + 0x10) != 0)
-                    headParts = *reinterpret_cast<char***>(arr);
-            }
+        char* arr;
+        if (hash_map::TableOf<uint64_t, char*>(g_TESNPC_SetAlternateHeadPartList_data).Find(reinterpret_cast<unsigned long long>((char*)playerNpc), arr)) {
+            if (arr && *reinterpret_cast<unsigned int*>(arr + 0x10) != 0)
+                headParts = *reinterpret_cast<char***>(arr);
         }
-    find_count:
         numHeadParts = 0;
         unsigned int headCountCrc;
         BSCRC32_CRC_8Bytes(&headCountCrc, reinterpret_cast<unsigned long long>((char*)playerNpc));

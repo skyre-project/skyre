@@ -183,7 +183,7 @@ __int64 BShkbHkxDB__ProjectDBData::Destruct_140bc4b50() {
     BShkbHkxDB_ProjectDBData_ReleaseEntryArray(&self->unk108);
     BSTArray_BSFixedString_dtor(&self->possibleStates);
     BSTArray_Destroy_83810(&self->eventNames);
-    BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->unkA8);
+    BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->eventIdMap);
     BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->variableIndexMap);
     ProjectDBData_FreeHeapBuffer(&self->annotatedSlotFlags);
     ReleaseRefCountedArray_c5e90(&self->animationSlots);

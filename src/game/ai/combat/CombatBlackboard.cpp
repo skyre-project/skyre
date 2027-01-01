@@ -141,14 +141,14 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium
     SKD_FN(140810470);
     CombatBlackboard* self /* src: GUESS (medium) */ = this;
     // header count minus a second count at 0x10, written as a varint
-    saveBuf->SaveVariableSizedValue(self->mapCapacity - self->mapFree, ctx, extra);
-    unsigned long long slotTableBase = (unsigned long long)self->mapEntries;  // src: GUESS (medium)
+    saveBuf->SaveVariableSizedValue(self->map.capacity - self->map.free, ctx, extra);
+    unsigned long long slotTableBase = (unsigned long long)self->map.entries;  // src: GUESS (medium)
     Struct_140810470_slotEntry* slotEntry = 0;  // src: GUESS (medium)
     unsigned long long slotTableEnd = 0;  // src: GUESS (medium)
     if (slotTableBase) {
         slotEntry = (Struct_140810470_slotEntry*)slotTableBase;
         unsigned char foundActive = 0;  // src: GUESS (medium)
-        slotTableEnd = slotTableBase + 0x18ULL * self->mapCapacity;
+        slotTableEnd = slotTableBase + 0x18ULL * self->map.capacity;
         do {
             // skip entries whose flag at +0x10 is clear
             if ((unsigned long long)slotEntry >= slotTableEnd) break;
@@ -161,8 +161,8 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium
     unsigned entryDataOffset;  // src: GUESS (medium)
     char* entryObject;  // src: GUESS (medium)
     for (;;) {
-        unsigned long long tableBase = (unsigned long long)self->mapEntries;  // src: GUESS (medium)
-        unsigned long long tableEnd = tableBase ? tableBase + 0x18ULL * self->mapCapacity : 0ULL;  // src: GUESS (medium)
+        unsigned long long tableBase = (unsigned long long)self->map.entries;  // src: GUESS (medium)
+        unsigned long long tableEnd = tableBase ? tableBase + 0x18ULL * self->map.capacity : 0ULL;  // src: GUESS (medium)
         if ((unsigned long long)slotEntry == tableEnd) break;
         if (slotEntry) {
             entryObject = (char*)((long long*)slotEntry)[0];

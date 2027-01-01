@@ -18,6 +18,7 @@
 #include <windows.h>
 #include "types/CustomUtils__HasForceGreetVisitor.h"
 #include "skd_ints.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 #include "creator_managers.h"
@@ -87,7 +88,6 @@ extern "C" void* vtbl_1417e1408[];
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void TESCondition_Copy(char** self, char** srcList, char* a3);  // 1404a6ab0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 struct IAllocatorFunctor_14048a990 {
     void** vftable;
     void* allocator;
@@ -122,11 +122,6 @@ struct ExtraData10 {
     __forceinline ExtraData10() : a(0), b(0), c(0) {}
 };
 
-struct ScatterEntry {
-    unsigned long long key;
-    void* val;
-    ScatterEntry* next;
-};
 
 }
 struct IAllocatorFunctor_14048aca0 { void** vt; };
@@ -285,28 +280,7 @@ unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */,
             u64* keyObj = (*(unsigned long long* (**)(void*))(*(char**)srcElem + 0x30))(srcElem);
             Opaque_14048a990_created* created = nullptr;
 
-            creator_managers::ProcedureTreeItems* procedureTreeItems = creator_managers::ProcedureTreeItems::GetSingleton();
-
-            unsigned int hash = 0;
-            BSCRC32_CRC_8Bytes(&hash, *keyObj);
-            char* table = ((char*)procedureTreeItems->creators.entries);
-            if (table) {
-                unsigned int mask = procedureTreeItems->creators.capacity - 1;
-                ScatterEntry* entry = (ScatterEntry*)(table + 0x18ULL * (hash & mask));
-                if (entry->next != nullptr) {
-                    unsigned long long targetKey = *keyObj;
-                    ScatterEntry* sentinel = (ScatterEntry*)((void*)procedureTreeItems->creators.sentinel);
-                    while (entry->key != targetKey) {
-                        entry = entry->next;
-                        if (entry == sentinel)
-                            goto not_found;
-                    }
-                    void* fac = entry->val;
-                    if (fac)
-                        created = (Opaque_14048a990_created*)(*(void* (**)(void*))(*(char**)fac + 0x8))(fac);
-                }
-            }
-        not_found:
+            created = creator_managers::Make<creator_managers::ProcedureTreeItems, Opaque_14048a990_created>(*(const hash_map::StringKey*)keyObj);
             unsigned int idx;
             {
                 PushFunctor fn(((char*)arr));

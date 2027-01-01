@@ -19,6 +19,8 @@
 #include <new>
 #include "ni_pointer.h"
 #include "array_add_item.h"
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -39,15 +41,6 @@ struct Struct_140fd96a0_entries {
 static_assert(sizeof(Struct_140fd96a0_entries) == 0x18, "Struct_140fd96a0_entries layout");
 }
 
-namespace {
-// Struct_140fd9900_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fd9900_entry {
-    long long key;                    // 00  src: GUESS (medium)
-    long long frustum;                    // 08  src: GUESS (medium)
-    Struct_140fd9900_entry* next;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fd9900_entry) == 0x18, "Struct_140fd9900_entry layout");
-}
 extern "C" void BSTArrayHeapAllocator_ctor(void* a) throw(...);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void* a) throw(...);  // 140ce0970
 extern "C" void BSCompoundFrustum_ctor(void* a) throw(...);  // 140ff70f0
@@ -101,13 +94,6 @@ struct Lk {
 };
 }
 extern "C" void BSCRC32_CRC_8Bytes(unsigned*, long long);  // 140ce25f0
-namespace {
-struct LockGuard_140fd9900 {
-  void* lk;
-  explicit LockGuard_140fd9900(void* p) : lk(p) { BSReadWriteLock_LockForRead(p); }
-  ~LockGuard_140fd9900() { if (lk) BSReadWriteLock_UnlockForRead(lk); }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 // 140ce0a20
@@ -350,23 +336,10 @@ void BSPortalGraphEntry::AddVisibilityToMap(BSMultiBoundRoom* a, void* b) {
 // {key, value, next} at +0x60, count +0x44, end sentinel +0x50, hash from sub_140ce25f0. Returns value or 0.
 long long BSPortalGraphEntry::GetVisibilityFromMap(NiNode* key /* src: GUESS (medium) */) {
     SKD_FN(140fd9900);
-  LockGuard_140fd9900 guard(VisMapLock);  // src: GUESS (low)
-  long long result = 0;  // src: GUESS (high)
-  unsigned hash[2];  // src: GUESS (medium)
-  // hash of the key (CRC32Calculator::SizeOf64) selects the bucket
-  BSCRC32_CRC_8Bytes(hash, (long long)key);
-  char* table = ((char*)this->visibilityMap.entries);  // src: GUESS (medium)
-  if (table) {
-    unsigned long long index = (this->visibilityMap.capacity - 1U) & hash[0];  // src: GUESS (medium)
-    Struct_140fd9900_entry* entry = &((Struct_140fd9900_entry*)table)[index];  // src: GUESS (medium)
-    bool isEmpty = entry->next == 0;  // src: GUESS (medium)
-    while (!isEmpty) {
-      if (entry->key == (long long)key) { result = entry->frustum; break; }
-      entry = entry->next;
-      isEmpty = ((long long*)entry == ((long long*)this->visibilityMap.sentinel));
-    }
-  }
-  return result;
+    rwlock::ScopedRead lock(VisMapLock);
+    long long result = 0;  // src: GUESS (medium)
+    hash_map::TableOf<NiNode*, long long>(this->visibilityMap).GetAt(key, result);
+    return result;
 }
 
 // sub_140fdb1f0  name: BSPortalGraphEntry::~BSPortalGraphEntry  // src: COMMONLIB (vtable slot 0x0: ~BSPortalGraphEntry() override)

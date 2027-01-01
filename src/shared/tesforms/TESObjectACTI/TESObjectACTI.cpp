@@ -27,8 +27,11 @@
 #include "types/NiNode.h"
 #include "types/BGSKeyword.h"
 #include "types/InterfaceStrings.h"
+#include "hash_map.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
+extern "C" clib::BSTScatterTableBody g_TESObjectACTI_LoadActivatorData_data;  // the whole hash map
 
 namespace {
 // Struct_140279690_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -42,20 +45,6 @@ struct Struct_140279690_a0 {
 // Opaque_1403b9ec0_outStr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403b9ec0_outStr;
 
-namespace {
-struct Struct_14027a320_entry;
-}
-
-namespace {
-// Struct_14027a320_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14027a320_entry {
-    unsigned int formID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned char activationText[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_14027a320_entry* next;      // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14027a320_entry) == 0x18, "Struct_14027a320_entry layout");
-}
 
 namespace {
 // Struct_140279d20_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -240,16 +229,6 @@ extern "C" __int64 UpdateTaggedString(char* self, char* str);  // 14020d150
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(const char* a1, NiNode* a2, void* a3);  // 1403b9f30
 extern "C" bool TESNPC_GetRootBehaviorGraphName(char* self, void* x);  // 1403be360
-namespace {
-// Struct_14027a090_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14027a090_entry {
-    unsigned int formID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* keyword;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14027a090_entry) == 0x18, "Struct_14027a090_entry layout");
-}
 #pragma optimize("t", on)
 
 // sub_140279580  name: TESObjectACTI::TESObjectACTI  // src: FO4_PDB (TESObjectACTI::TESObjectACTI, grow rv6 G1)
@@ -480,24 +459,12 @@ char TESObjectACTI::GetActivateText(TESObjectREFR* activator, void* dst /* src: 
     SKD_FN(14027a320);
     FixedStr str;  // src: GUESS (medium)
     unsigned int formID = this->formID;
-    unsigned int hash;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&hash, formID);
     bool flag = false;  // src: GUESS (low)
-    char* table = ((char*)g_TESObjectACTI_ptr_2);  // src: GUESS (medium)
-    if (table) {
-        Struct_14027a320_entry* entry = &((Struct_14027a320_entry*)table)[(hash & ((g_TESObjectACTI_int)-1))];  // src: GUESS (medium)
-        if (entry->next) {
-            char* sentinel = ((char*)g_TESObjectACTI_ptr);  // src: GUESS (medium)
-            while (entry->formID != formID) {
-                entry = entry->next;
-                if ((char*)entry == sentinel)
-                    goto after_lookup;
-            }
-            BSFixedString_assign_b11e0(&str.data, (char**)&entry->activationText);
-            flag = true;
-        }
+    hash_map::Bytes<8> value;
+    if (hash_map::TableOf<uint32_t, hash_map::Bytes<8>>(g_TESObjectACTI_LoadActivatorData_data).Find(formID, value)) {
+        BSFixedString_assign_b11e0(&str.data, (char**)&value);
+        flag = true;
     }
-after_lookup:
     unsigned int handleTmp;  // src: GUESS (low)
     unsigned int* hPtr = ExtraDataList_GetAshPileRef((char*)&activator->extraList, &handleTmp);  // src: GUESS (medium)
     RefrPtr ref;  // src: GUESS (medium)
@@ -615,22 +582,9 @@ char TESObjectACTI::GetCanInteract(TESObjectREFR* ref /* src: GUESS (low) */) {
     SKD_FN(14027a090);
     TESForm* self = this;
     unsigned key = self->formID;  // src: GUESS (medium) form ID used as hash key
-    unsigned hash;  // src: GUESS (medium) hash output of sub_140ce2570
-    BSCRC32_CRC_4Bytes(&hash, key);
-    char* table = (char*)g_FormRegistry_Shutdown_ptr;  // src: GUESS (medium) hash table base
-    if (!table)
+    BGSKeyword* keyword;
+    if (!hash_map::TableOf<uint32_t, BGSKeyword*>(*(const clib::BSTScatterTableBody*)&g_TESObjectACTI_data).Find(key, keyword))
         return 1;
-    unsigned long long bucket = (unsigned long long)(g_FormRegistry_Shutdown_qword - 1) & hash;  // src: GUESS (medium) bucket index
-    Struct_14027a090_entry* entry = &((Struct_14027a090_entry*)table)[bucket];  // src: GUESS (medium) bucket entry
-    if (!entry->next)
-        return 1;
-    char* tableEnd = (char*)g_TESObjectACTI_ptr_3;  // src: GUESS (medium) end sentinel of chain
-    while (entry->formID != key) {
-        entry = (Struct_14027a090_entry*)entry->next;
-        if ((char*)entry == tableEnd)
-            return 1;
-    }
-    BGSKeyword* keyword = (BGSKeyword*)entry->keyword;  // src: GUESS (medium) value stored in entry
     if (!keyword)
         return 1;
     char r = ref->HasKeywordHelper(keyword);

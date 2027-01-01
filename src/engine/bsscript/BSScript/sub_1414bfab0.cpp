@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "free_global_block.h"
 #include "empty_fixed_string.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -38,12 +39,7 @@ struct Struct_1414bfab0_vm {
     unsigned char handlePolicy[0x9428];        // 18  src: GUESS (medium)
     unsigned arraysLock;                   // 9440  src: GUESS (medium)
     unsigned char _pad_9444[0x3C];
-    unsigned char arrayTable[0x4];         // 9480  src: GUESS (medium)
-    unsigned int arrayTableCapacity;               // 9484  src: GUESS (medium)
-    unsigned char _pad_9488[0x8];
-    void* sentinel;  // 9490  src: GUESS (low)
-    unsigned char _pad_9498[0x8];
-    void* table;  // 94A0  src: GUESS (low)
+    clib::BSTScatterTableBody arrayTable;// 9480  src: GUESS (medium)
     unsigned char _pad_94A8[0x48];
     unsigned char stringTable[0x1];  // 94F0 only its address is used: extent unknown  src: GUESS (medium)
 };
@@ -222,12 +218,12 @@ extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */,
                 unsigned int hash;
                 BSCRC32_CRC_8Bytes(&hash, handle);
 
-                ScatterEntry* table = (ScatterEntry*)vm->table;
+                ScatterEntry* table = (ScatterEntry*)vm->arrayTable.entries;
                 if (table) {
-                    unsigned int mask = vm->arrayTableCapacity - 1;
+                    unsigned int mask = vm->arrayTable.capacity - 1;
                     ScatterEntry* entry = &table[hash & mask];
                     if (entry->next != nullptr) {
-                        ScatterEntry* sentinel = (ScatterEntry*)vm->sentinel;
+                        ScatterEntry* sentinel = (ScatterEntry*)vm->arrayTable.sentinel;
                         while (entry->key != handle) {
                             entry = entry->next;
                             if (entry == sentinel)

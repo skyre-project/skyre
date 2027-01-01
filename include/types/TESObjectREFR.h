@@ -673,7 +673,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void RefreshInventoryScripts(void* unusedParam2 /* src: GUESS (low) */, TESLevItem* unusedParam3 /* src: GUESS (low) */, void* unusedParam4 /* src: GUESS (low) */); // sub_1402e7400
     SKD_METHOD void SetLightNodesOn(void* refr__p, bool show /* src: GUESS (medium) */); // sub_1402e7640
     SKD_METHOD void* SetSpellEffectLight(NiPointLight* refHandle /* src: GUESS (low) */); // sub_1402e7700
-    SKD_METHOD void FindOverlappedCells(clib::BSScrapArray<void>* outList /* src: GUESS (medium) */);    // sub_1402f59b0
+    __declspec(noinline) void FindOverlappedCells(clib::BSScrapArray<void>* outList /* src: GUESS (medium) */);    // sub_1402f59b0
     SKD_METHOD bool GetEditorDead();                    // sub_1402e3c90
     SKD_METHOD char GetObstacle(void* arg2__p, void* arg3__p, void* arg4__p);           // sub_1402e3dc0
     __declspec(noinline) bool IsPromoted();                       // sub_1402e4f00

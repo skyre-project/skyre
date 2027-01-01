@@ -19,6 +19,7 @@
 #include "types/SkyrimScript__Internal__CallbackList.h"
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
 
 namespace {
 // Struct_1409adbb0_next_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -150,15 +151,6 @@ struct Struct_1409adbb0_entry {
 static_assert(sizeof(Struct_1409adbb0_entry) == 0x18, "Struct_1409adbb0_entry layout");
 }
 
-namespace {
-// Struct_1409b1300_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409b1300_node {
-    unsigned long long handle;           // 00  src: GUESS (medium)
-    unsigned long long entry;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b1300_node) == 0x18, "Struct_1409b1300_node layout");
-}
 namespace {
 struct Variant {
     unsigned long long a;
@@ -620,26 +612,14 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
     g.p = nullptr;
     long long lookupKey = key;  // src: GUESS (medium) working copy of key, may be swapped for the found entry's key
     long long savedKey = key;  // src: GUESS (medium) original key, reloaded after the refcount calls
-    unsigned hash;  // src: GUESS (medium) hash of key from CRC32 helper
     void* outNodes[8];  // src: GUESS (low) out-slot array passed to sub_1409b0ae0
     Opaque_1409b1300_extra* extra;  // src: GUESS (low) second out-slot passed to sub_1409b0ae0
-    BSCRC32_CRC_8Bytes(&hash, key);
-    long long bucketArray = (long long)self->registeredHandles.entries;  // src: GUESS (medium) bucket array base
-    if (bucketArray) {
-        Struct_1409b1300_node* node = &((Struct_1409b1300_node*)bucketArray)[(hash & (unsigned)((int)self->registeredHandles.capacity - 1))];  // src: GUESS (medium) bucket node
-        bool atEnd = node->next == 0;  // src: GUESS (medium) end-of-chain flag
-        while (!atEnd) {
-            if (node->handle == (unsigned long long)lookupKey) {
-                volatile long* refObj = (volatile long*)node->entry;  // src: GUESS (medium) refcounted found object
-                if (refObj) {
-                    _InterlockedIncrement(refObj);
-                    g.p = refObj;
-                    lookupKey = savedKey;
-                }
-                break;
-            }
-            node = (Struct_1409b1300_node*)node->next;
-            atEnd = ((unsigned long long*)node == (unsigned long long*)self->registeredHandles.sentinel);
+    volatile long* refObj;  // src: GUESS (medium) refcounted found object
+    if (hash_map::TableOf<uint64_t, volatile long*>(self->registeredHandles).Find(key, refObj)) {
+        if (refObj) {
+            _InterlockedIncrement(refObj);
+            g.p = refObj;
+            lookupKey = savedKey;
         }
     }
     AutoMemContext tag(MC_VM_SYSTEM);

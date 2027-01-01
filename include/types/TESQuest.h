@@ -128,7 +128,7 @@ struct TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
     virtual SKD_METHOD void ClearData() override;       // slot 005  sub_1403ce450
     virtual SKD_METHOD bool Load(TESFile* mod) override; // slot 006  sub_1403ce9d0
     virtual void SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) */) override; // slot 00E  retail: sub_1403d1b30
-    virtual SKD_METHOD void LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) override; // slot 00F  sub_1403d1f50
+    virtual __declspec(noinline) void LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) override; // slot 00F  sub_1403d1f50
     virtual SKD_METHOD void FinishLoadGame(BGSLoadFormBuffer* buf) override; // slot 011  sub_1403d2870
     virtual SKD_METHOD void Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) override; // slot 012  sub_1403d28a0
     virtual SKD_METHOD void InitItemImpl() override;    // slot 013  sub_1403cf3a0
@@ -223,7 +223,7 @@ struct TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
     SKD_METHOD bool HasAliasWithFormID(int formID /* src: GUESS (medium) */); // sub_1403d5c70
     SKD_METHOD BGSLocation* FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) */, Struct_1403d7b90* hint /* src: GUESS (low) */);    // sub_1403d7b90
     SKD_METHOD void OutputAliases();                    // sub_1403d82d0
-    SKD_METHOD BGSLocation* GetAliasedLoc(int key /* src: GUESS (medium) */);         // sub_1403d8610
+    __declspec(noinline) BGSLocation* GetAliasedLoc(int key /* src: GUESS (medium) */);         // sub_1403d8610
     SKD_METHOD long long FindAliasByID(int key /* src: GUESS (medium) */); // sub_1403d8ac0
     SKD_METHOD int* FindAliasByID_1403d8b10(int key /* src: GUESS (high) */); // sub_1403d8b10
     SKD_METHOD bool HasJournalEntry();                  // sub_1403d8b60

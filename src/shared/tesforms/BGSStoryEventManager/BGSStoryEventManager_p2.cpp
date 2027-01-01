@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -104,16 +105,6 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSTHashMap_dtor_93b10(void* p);  // 140293b10
 extern "C" long long sub_140533ac0(void* p);
 namespace { struct Struct_140533200_node; }
-namespace {
-// Struct_140533200_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140533200_node {
-    unsigned int eventID;                 // 00  src: GUESS (medium)
-    unsigned int eventIndex;                 // 04  src: GUESS (medium)
-    Struct_140533200_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140533200_node) == 0x10, "Struct_140533200_node layout");
-}
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void* BGSStoryEventManager_BuildDisplayStringsForEvent(void*, char*, long long);  // 140533310
 extern "C" __declspec(dllimport) int strcat_s(char*, unsigned long long, const char*);
 extern "C" char* BGSStoryEvent_ctor(char* a /* src: GUESS (low) */);  // 140532760
@@ -306,24 +297,10 @@ long long BGSStoryEventManager::Destruct() {
 // sub_140533200  name: BGSStoryEventManager::GetEventIndex  // src: FO4_PDB (?GetEventIndex@BGSStoryEventManager@@QEBAII@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 5.0)
 unsigned BGSStoryEventManager::GetEventIndex(unsigned long long key /* src: GUESS (medium) */) {
     SKD_FN(140533200);
-    unsigned hashValue;  // src: GUESS (medium)
-    unsigned key32 = key;  // src: GUESS (high)
-    BSCRC32_CRC_4Bytes(&hashValue, key);
-    char* buckets = (char*)this->registeredEventIDs.entries;  // src: GUESS (medium)
-    if (!buckets)
+    unsigned int value;
+    if (!hash_map::TableOf<uint32_t, uint32_t>(this->registeredEventIDs).Find(key, value))
         return 0xFFFFFFFFu;
-    // Bucket count is a power of two, so the mask is (count - 1).
-    unsigned bucketIndex = hashValue & (this->registeredEventIDs.capacity - 1);  // src: GUESS (medium)
-    Struct_140533200_node* node = &((Struct_140533200_node*)buckets)[(unsigned long long)bucketIndex];  // src: GUESS (medium)
-    if (!node->next)
-        return 0xFFFFFFFFu;
-    // Walk the chain; node+8 is the next link and this+0x30 is the end sentinel.
-    while (node->eventID != key32) {
-        node = node->next;
-        if ((char*)node == (char*)this->registeredEventIDs.sentinel)
-            return 0xFFFFFFFFu;
-    }
-    return node->eventIndex;
+    return value;
 }
 
 namespace {

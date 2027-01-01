@@ -15,6 +15,8 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Struct_1402a1b90.h"
 #include "types/TESForm.h"
@@ -109,26 +111,7 @@ extern "C" void ExteriorCellLoader_ClearData(void*);  // 1402a2940
 extern "C" void BSScatterTable_Clear_a2c10(void*);  // 1402a2c10
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // sub_1402a1950: lock-guarded hash-bucket lookup of (int16 hi, uint16 lo) key; returns found flag
-namespace {
-struct Struct_1402a1950_node;
-}
-namespace {
-// Struct_1402a1950_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a1950_node {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0xC];
-    Struct_1402a1950_node* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a1950_node) == 0x18, "Struct_1402a1950_node layout");
-}
 // 140ce3510
-namespace {
-struct LockGuard {
-    char* p;
-    LockGuard(char* q) : p(q) { BSReadWriteLock_LockForRead(q); }
-    ~LockGuard() { BSReadWriteLock_UnlockForRead(p); }
-};
-}
 namespace {
 // Struct_1402a1aa0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a1aa0_newRef {
@@ -161,16 +144,6 @@ struct Struct_1402a1aa0_outRef {
 };
 static_assert(sizeof(Struct_1402a1aa0_outRef) == 0x8, "Struct_1402a1aa0_outRef layout");
 }
-namespace {
-// Struct_1402a1aa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402a1aa0_node {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* ref;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a1aa0_node) == 0x18, "Struct_1402a1aa0_node layout");
-}
 struct BSTask;
 struct BSTaskManager;
 namespace {
@@ -198,25 +171,14 @@ static_assert(sizeof(Struct_1402a1790_self) == 0x18, "Struct_1402a1790_self layo
 }
 extern "C" bool BSTScatterTable_Remove_a3140(void* p, void* pv);  // 1402a3140
 namespace {
-struct Struct_1402a19f0_node;
-}
-namespace {
-// Struct_1402a19f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a19f0_node {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0xC];
-    Struct_1402a19f0_node* next;  // 10  src: GUESS (medium)
+// Struct_1402a19f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1402a19f0_entry {
+    unsigned char _pad_0[0x14];
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectCELL)
 };
-static_assert(sizeof(Struct_1402a19f0_node) == 0x18, "Struct_1402a19f0_node layout");
+static_assert(sizeof(Struct_1402a19f0_entry) == 0x18, "Struct_1402a19f0_entry layout");
 }
 // 140ce3510: BSReadWriteLock::UnlockForRead
-namespace {
-struct UnlockGuard {
-    void* p;
-    UnlockGuard(void* q) : p(q) {}
-    ~UnlockGuard() { BSReadWriteLock_UnlockForRead(p); }
-};
-}
 struct TESObjectCELL;
 namespace {
 // Struct_1402a1b90_task: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -391,27 +353,12 @@ void ExteriorCellLoader::Release() {
 
 // sub_1402a1950  name: ExteriorCellLoader::CellIsQueued  // src: FO4_PDB (?CellIsQueued@ExteriorCellLoader@@QEBA_NFF@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 4.3)
 // sub_1402a1950: lock-guarded hash-bucket lookup of (int16 hi, uint16 lo) key; returns found flag
-__int64 ExteriorCellLoader::CellIsQueued(short keyHi /* src: GUESS (medium) */, unsigned short keyLo /* src: GUESS (medium) */) {
+bool ExteriorCellLoader::CellIsQueued(short keyHi /* src: GUESS (medium) */, unsigned short keyLo /* src: GUESS (medium) */) {
     SKD_FN(1402a1950);
-    ExteriorCellLoader* map /* src: GUESS (medium) */ = (ExteriorCellLoader*)this;
-    unsigned key = ((unsigned)(int)keyHi << 16) | (unsigned)keyLo;  // src: GUESS (high)
-    LockGuard guard((char*)map);  // src: GUESS (high)
-    unsigned bucket;  // src: GUESS (medium)
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&bucket, key);
-    ExteriorCellLoader* self = map;
-    char* bucketArray = (char*)self->queuedCellMap.entries;  // src: GUESS (medium)
-    unsigned char found = 0;  // src: GUESS (high)
-    if (bucketArray) {
-        Struct_1402a1950_node* node = (Struct_1402a1950_node*)(bucketArray + 0x18ULL * (bucket & (unsigned)(self->queuedCellMap.capacity - 1)));  // src: GUESS (medium)
-        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = node == self->queuedCellMap.sentinel) {  // src: GUESS (medium)
-            if (node->key == key) {
-                found = 1;
-                break;
-            }
-            node = node->next;
-        }
-    }
-    return found;  // src: GUESS (low)
+    const uint32_t key = ((uint32_t)(int)keyHi << 16) | (uint32_t)keyLo;  // src: GUESS (high)
+    rwlock::ScopedRead lock(this);
+    uint64_t value;
+    return hash_map::TableOf<uint32_t, uint64_t>(this->queuedCellMap).GetAt(key, value);
 }
 
 // sub_1402a1aa0  name: ExteriorCellLoader::GetQueuedCell  // src: FO4_PDB (?GetQueuedCell@ExteriorCellLoader@@QEBAXFFAEAV?$NiPointer@VCellLoaderTask@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.6, gap 7.0)
@@ -430,30 +377,17 @@ void ExteriorCellLoader::GetQueuedCell(short keyHi /* src: GUESS (medium) */, un
     }
     // Table is guarded by a read lock for the whole lookup.
     BSReadWriteLock_LockForRead(table);
-    unsigned int hash;  // src: GUESS (medium)
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
-    char* buckets = (char*)table->queuedCellMap.entries;  // src: GUESS (medium)
-    if (buckets) {
-        Struct_1402a1aa0_node* node = (Struct_1402a1aa0_node*)(buckets + 0x18 * (hash & (unsigned int)(table->queuedCellMap.capacity - 1)));  // src: GUESS (medium)
-        if (node->next != nullptr) {
-            for (;;) {
-                if (node->key == key) {
-                    void* prevRef = outRef->ref;  // src: GUESS (medium)
-                    Struct_1402a1aa0_newRef* newRef = (Struct_1402a1aa0_newRef*)node->ref;  // src: GUESS (medium)
-                    if (prevRef != newRef) {
-                        // Take a reference on the new value before swapping it in.
-                        if (newRef)
-                            _InterlockedIncrement((volatile long*)&newRef->refCount);
-                        outRef->ref = newRef;
-                        if (prevRef && _InterlockedExchangeAdd((volatile long*)((Struct_1402a1aa0_prevRef*)prevRef)->refCount, -1) == 1)
-                            ((PolymorphicObject*)prevRef)->DeletingDtor(1);
-                    }
-                    break;
-                }
-                node = (Struct_1402a1aa0_node*)node->next;
-                if (node == table->queuedCellMap.sentinel)
-                    break;
-            }
+    void* value;
+    if (hash_map::TableOf<uint32_t, void*>(table->queuedCellMap).Find(key, value)) {
+        void* prevRef = outRef->ref;  // src: GUESS (medium)
+        Struct_1402a1aa0_newRef* newRef = (Struct_1402a1aa0_newRef*)value;  // src: GUESS (medium)
+        if (prevRef != newRef) {
+            // Take a reference on the new value before swapping it in.
+            if (newRef)
+                _InterlockedIncrement((volatile long*)&newRef->refCount);
+            outRef->ref = newRef;
+            if (prevRef && _InterlockedExchangeAdd((volatile long*)((Struct_1402a1aa0_prevRef*)prevRef)->refCount, -1) == 1)
+                ((PolymorphicObject*)prevRef)->DeletingDtor(1);
         }
     }
     BSReadWriteLock_UnlockForRead(table);
@@ -564,34 +498,16 @@ long long ExteriorCellLoader::RemoveCell(int mode /* src: GUESS (low) */) {
 
 // sub_1402a19f0  name: ExteriorCellLoader::CellIsQueued  // src: FO4_PDB (?CellIsQueued@ExteriorCellLoader@@QEBA_NPEAVTESObjectCELL@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.0, 7.0 above the next one)
 // sub_1402a19f0: lock table, probe hash bucket chain for key (a2+0x14), unlock, return found flag.
-char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
+bool ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
     SKD_FN(1402a19f0);
-    ExteriorCellLoader* table /* src: GUESS (medium) */ = this;
-    TESObjectCELL* entry /* src: GUESS (medium) */ = (TESObjectCELL*)entry__p;
-    if (!entry)
-        return 0;
-    BSReadWriteLock_LockForRead(table);
-    UnlockGuard lockGuard(table);  // src: GUESS (high) RAII unlock on every return
-    unsigned key = entry->formID;  // src: GUESS (medium) key read from entry+0x14
-    unsigned hashValue;  // src: GUESS (medium) output of sub_140ce2570 hash of key
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hashValue, key);
-    char* buckets = (char*)table->queuedCellMap.entries;  // src: GUESS (medium) bucket array base
-    char found = 0;  // src: GUESS (high) return flag
-    if (buckets) {
-        u64 bucketIdx = (unsigned)(table->queuedCellMap.capacity - 1);  // src: GUESS (low) bucket mask
-        bucketIdx &= hashValue;
-        Struct_1402a19f0_node* node = (Struct_1402a19f0_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium) chain node, 0x18 stride
-        bool atEnd = node->next == nullptr;  // src: GUESS (medium) chain terminator check
-        while (!atEnd) {
-            if (node->key == key) {
-                found = 1;
-                break;
-            }
-            node = node->next;
-            atEnd = node == table->queuedCellMap.sentinel;
-        }
+    Struct_1402a19f0_entry* entry /* src: GUESS (high) */ = (Struct_1402a19f0_entry*)entry__p;
+    if (entry) {
+        rwlock::ScopedRead lock(this);
+        const uint32_t key = entry->formID;  // src: GUESS (medium) key read from entry+0x14
+        uint64_t value;
+        return hash_map::TableOf<uint32_t, uint64_t>(this->queuedCellMap).GetAt(key, value);
     }
-    return found;  // src: GUESS (low)
+    return 0;
 }
 
 // sub_1402a1b90  name: ExteriorCellLoader::QueueCellLoad  // src: GUESS (confidence: medium) (looks up cell in queue table, else locks, allocates 0x40 task, inserts and dispatches it, then unloc)
@@ -611,25 +527,11 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
     }
     BSReadWriteLock_LockForWrite(this);
     unsigned cellKey = cell->formID;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (low)
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, cellKey);
-    char* buckets = (char*)this->queuedCellMap.entries;  // src: GUESS (medium)
     Struct_1402a1b90_node* node = 0;  // src: GUESS (medium)
-    bool found = false;
-    if (buckets) {
-        unsigned long long bucketIdx = (unsigned long long)(this->queuedCellMap.capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
-        node = (Struct_1402a1b90_node*)(buckets + bucketIdx * 0x18);
-        if (node->next) {
-            while (node->key != cellKey) {
-                node = node->next;
-                if (node == this->queuedCellMap.sentinel)
-                    goto LABEL_11;
-            }
-            found = true;
-        }
-    }
+    uint64_t value;
+    const bool found = hash_map::TableOf<uint32_t, uint64_t>(this->queuedCellMap).Find(cellKey, value);
     if (!found) {
-    LABEL_11: {
+{
         // Temporarily set a TLS slot to 0x6A around the task allocation; restored at the end.
         AutoMemContext tag(MC_GAME_CELL);
         CellLoaderTask* task = (CellLoaderTask*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
@@ -657,7 +559,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
         if (taskRef)
             _InterlockedIncrement((volatile long*)&taskRef->refCount);
         int cellKeyCopy = cell->formID;  // src: GUESS (low)
-        ((bool (*)(void* a, const void* b, void* c, void* d))BSTScatterTable_Insert_a2a20)(&this->queuedCellMap.pad08, &cellKeyCopy, &taskHeld, &taskOut);
+        ((bool (*)(void* a, const void* b, void* c, void* d))BSTScatterTable_Insert_a2a20)(SCATTER_BODY(&this->queuedCellMap), &cellKeyCopy, &taskHeld, &taskOut);
         pIOManager->AddTask(taskRef);
         if (taskRef) {
             if (_InterlockedExchangeAdd((volatile long*)&taskRef->refCount, -1) == 1)

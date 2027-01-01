@@ -110,12 +110,12 @@ extern "C" bool sub_1409b46e0(Struct_1409b4500* self /* src: GUESS (medium) */,
 
     unsigned int hash1;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash1, key1);
-    char* table1 = (char*)self->unk98;
+    char* table1 = (char*)self->map.entries;
     bool found1 = false;
     if (table1) {
-        Struct_1409b46e0_entry* entry = &((Struct_1409b46e0_entry*)table1)[(hash1 & (self->unk7C - 1))];
+        Struct_1409b46e0_entry* entry = &((Struct_1409b46e0_entry*)table1)[(hash1 & (self->map.capacity - 1))];
         if (entry->next != nullptr) {
-            char* sentinel = (char*)self->unk88;
+            char* sentinel = (char*)self->map.sentinel;
             do {
                 if (*(unsigned int*)entry == key1) {
                     char* val = entry->mappedRef;

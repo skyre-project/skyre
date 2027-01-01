@@ -11,6 +11,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Effect.h"
 #include "types/MagicItem.h"
@@ -99,11 +100,11 @@ unsigned int CombatMagicCasterRestore::CheckStopCast_140834fe0(CombatController*
         s64 fallbackEntry = 0;  // src: GUESS (low)
         unsigned hashValue;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hashValue, (unsigned long long)MagicRestoreRestrictionTimerKey);
-        char* buckets = (char*)cacheOwner->mapEntries;  // src: GUESS (medium)
+        char* buckets = (char*)cacheOwner->map.entries;  // src: GUESS (medium)
         float* cachedEntry;  // src: GUESS (medium)
         if (buckets) {
-            Struct_140834fe0_bucket* bucket = (Struct_140834fe0_bucket*)(buckets + 0x18ULL * (hashValue & (cacheOwner->mapCapacity - 1)));  // src: GUESS (medium)
-            for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)cacheOwner->mapSentinel) {
+            Struct_140834fe0_bucket* bucket = (Struct_140834fe0_bucket*)(buckets + 0x18ULL * (hashValue & (cacheOwner->map.capacity - 1)));  // src: GUESS (medium)
+            for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)cacheOwner->map.sentinel) {
                 if ((char*)bucket->key == (char*)MagicRestoreRestrictionTimerKey) {
                     cachedEntry = (float*)((char*)cacheOwner->stackBuffer + bucket->valueOffset);
                     goto LABEL_9;
@@ -143,11 +144,9 @@ bool CombatMagicCasterRestore::CheckShouldEquip(CombatController* apCombatContro
     bool result = false;  // src: GUESS (medium)
     CombatBlackboard* table = (CombatBlackboard*)*(char**)&apCombatController->blackboard;  // src: GUESS (medium)
     u64 fallbackEntry = 0;  // src: GUESS (medium)
-    unsigned hash = 0;  // src: GUESS (low)
     float* entryValues = 0;  // src: GUESS (medium)
     char* bucketArray = 0;  // src: GUESS (medium)
     Struct_140834cb0_node* node = 0;  // src: GUESS (medium)
-    bool atEnd = false;  // src: GUESS (medium)
     MagicItem* target = 0;  // src: GUESS (medium)
     Actor* cacheRef = 0;  // src: GUESS (medium) [retyped cacheRef -> Actor: GUESS (confidence: medium), read off the code]
     unsigned key = 0;  // src: GUESS (medium)
@@ -163,19 +162,10 @@ bool CombatMagicCasterRestore::CheckShouldEquip(CombatController* apCombatContro
     keyPtr = 0;
     char* outPtr[2];  // src: GUESS (medium)
 
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)MagicRestoreRestrictionTimerKey);
-    bucketArray = (char*)table->mapEntries;
-    if (bucketArray) {
-        node = &((Struct_140834cb0_node*)bucketArray)[(hash & (unsigned)(table->mapCapacity - 1))];
-        atEnd = node->next == nullptr;
-        while (!atEnd) {
-            if (node->key == (void*)MagicRestoreRestrictionTimerKey) {
-                entryValues = (float*)((char*)table->stackBuffer + node->valueOffset);
-                goto LABEL_8;
-            }
-            node = (Struct_140834cb0_node*)node->next;
-            atEnd = ((char*)node == (char*)table->mapSentinel);
-        }
+    unsigned int value;
+    if (hash_map::TableOf<uint64_t, uint32_t>(table->map).Find((unsigned long long)MagicRestoreRestrictionTimerKey, value)) {
+        entryValues = (float*)((char*)table->stackBuffer + value);
+        goto LABEL_8;
     }
     fallbackEntry = 0;
     entryValues = (float*)&fallbackEntry;

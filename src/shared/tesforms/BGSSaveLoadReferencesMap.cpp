@@ -12,17 +12,10 @@
 #include "types/TESObjectCELL.h"
 #include <string.h>
 #include "types/BGSSaveLoadGame.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "record_of.h"
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
-extern "C" __declspec(dllimport) int* __cdecl _errno(void);
-namespace {
-struct Entry_14061b640 {
-    unsigned key;
-    unsigned pad;
-    Entry_14061b640* next;
-};
-}
 // Teardown of two entry arrays (self+0x28 / self+0x88) and self+0x30 sub-object.
 namespace {
 // Struct_140631870_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -371,45 +364,7 @@ extern "C" long long BSTHashMap_dtor_93b10(void*);  // 140293b10
 // found. An unwritten trap stub until 2026-11-12 (route.txt).
 bool BGSSaveLoadReferencesMap::RemoveMovedReference(unsigned key) {
     SKD_FN(14061b640);
-    clib::BSTScatterTable* table = (clib::BSTScatterTable*)this;
-    unsigned hash;  // src: GUESS (medium) hash output of sub_140ce2570
-    BSCRC32_CRC_4Bytes(&hash, key);
-    Entry_14061b640* buckets = (Entry_14061b640*)table->entries;  // src: GUESS (medium) entry array at +0x28
-    bool found = false;
-    if (!buckets)
-        return found;
-    Entry_14061b640* entry = buckets + (hash & (table->capacity - 1));  // src: GUESS (medium) bucket for hash
-    if (!entry->next)
-        return found;
-    Entry_14061b640* prevEntry = 0;  // src: GUESS (medium) predecessor in chain
-    while (entry->key != key) {
-        prevEntry = entry;
-        entry = entry->next;
-        if (entry == (Entry_14061b640*)table->sentinel)
-            return found;
-    }
-    Entry_14061b640* nextEntry = entry->next;  // src: GUESS (medium) entry after the erased one
-    found = true;
-    Entry_14061b640* sentinel = (Entry_14061b640*)table->sentinel;  // src: GUESS (medium) end sentinel
-    if (nextEntry == sentinel) {
-        if (prevEntry)
-            prevEntry->next = sentinel;
-        entry->next = 0;
-    } else {
-        entry->next = 0;
-        if (nextEntry) {
-            *entry = *nextEntry;
-        } else {
-            entry->key = 0;
-            entry->pad = 0;
-            entry->next = 0;
-            *_errno() = 0x16;
-            _invalid_parameter_noinfo();
-        }
-        nextEntry->next = 0;
-    }
-    ++table->free;
-    return found;
+    return hash_map::TableOf<uint32_t, uint32_t>(*(clib::BSTScatterTable*)this).RemoveAt(key);
 }
 
 // sub_140631870  name: BGSSaveLoadReferencesMap::Clear  // src: FO4_PDB (?Clear@BGSSaveLoadReferencesMap@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 15.6, gap 5.3)

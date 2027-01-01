@@ -197,6 +197,7 @@ struct TESObjectREFR;
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/UI.h"
 #include "stack_visitor.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/AiFormulas.h"
 #include "types/AnimationSystemUtils.h"
@@ -1058,12 +1059,7 @@ namespace {
 // Struct_1406b0180_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b0180_table {
     unsigned char _pad_0[0x20];
-    unsigned char hashMap[0x4];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    int capacity;                          // 24  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    char* sentinel;                        // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x8];
-    char* buckets;                        // 40  src: GUESS (low)
+    clib::BSTScatterTableBody hashMap;  // 20  src: GUESS (low)
     unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b0180_table) == 0x50, "Struct_1406b0180_table layout");
@@ -3880,7 +3876,6 @@ extern "C" InventoryEntryData* AIProcess_GetCurrentWeapon(AIProcess* self, char 
 extern "C" char DAT_14331ddb8[];
 extern "C" void* BShkbAnimationGraph_ctor(void* obj, char* p, bool flag);  // 140bc9aa0
 extern "C" void sub_1407c7110(char* a, char* b);
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTHashMap_Insert_b8910(void* a, void* b, void* c, void* d);  // 1406b8910
 extern "C" void AIProcess_SetAnimationEventResponse(void* a, void* b);  // 140721780
 extern "C" void* DAT_143243330;
@@ -12147,7 +12142,6 @@ void Actor::PostCreateAnimationGraphManager(void** animGraphMgr /* src: GUESS (h
     const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
   if (*animGraphMgr && self->currentProcess) {
     Struct_1406b0180_heldRef* heldRef = 0;  // src: GUESS (medium) out-ref accumulated under the lock
-    int hash32;  // src: GUESS (medium) 32-bit hash of the key
     char unusedFlag;  // src: GUESS (low) out param passed to sub_1406b8910, never read
     bool ok = true;  // src: GUESS (medium) cleared when the insert path fails
     {
@@ -12155,20 +12149,11 @@ void Actor::PostCreateAnimationGraphManager(void** animGraphMgr /* src: GUESS (h
       Struct_1406b0180_table* table = (Struct_1406b0180_table*)g_pBSTObjectDictionary;  // src: GUESS (medium) lookup table owner
       u64* key = (u64*)self->GetResponseString();  // src: GUESS (medium) key object id
       BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&table->lock);
-      BSCRC32_CRC_8Bytes((unsigned*)&hash32, *key);
-      char* buckets = table->buckets;  // src: GUESS (medium) bucket array
       Struct_1406b0180_node* node = 0;  // src: GUESS (medium) matching chain node
       int found = 0;  // src: GUESS (medium) set when the key is found in the chain
-      if (buckets) {
-        unsigned long long bucketIdx = (unsigned long long)(unsigned)(table->capacity - 1) & (unsigned long long)(unsigned)hash32;  // src: GUESS (medium) bucket index from hash mask
-        node = &((Struct_1406b0180_node*)buckets)[bucketIdx];
-        if (node->next) {
-          for (;;) {
-            if (node->key == *key) { found = 1; break; }
-            node = (Struct_1406b0180_node*)node->next;
-            if ((char*)node == table->sentinel) break;
-          }
-        }
+      uint64_t value;
+      if (hash_map::TableOf<uint64_t, uint64_t>(table->hashMap).Find(*key, value)) {
+          found = 1;
       }
       if (found) {
         Struct_1406b0180_entry* entry = node->response;  // src: GUESS (medium) refcounted entry for the key

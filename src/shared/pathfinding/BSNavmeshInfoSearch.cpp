@@ -210,10 +210,10 @@ struct AStarBase {
         q->currentAddPos = nullptr;
         q->currentHeadPos = nullptr;
         q->size = 0;
-        *(uint64_t*)&p->nodeMapCapacity = 0;
-        p->nodeMapGood = 0;
-        *(void**)&p->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
-        p->nodeMapEntries = 0;
+        *(uint64_t*)&p->nodeMap.capacity = 0;
+        p->nodeMap.good = 0;
+        *(void**)&p->nodeMap.sentinel = g_BSNavmeshInfoSearch_ctor_data;
+        p->nodeMap.entries = 0;
         p->searchQueueMaxFitness = 0xbf800000u;
         memset(p->openNodeBuckets, 0, 0xa0);
         _ReadWriteBarrier();

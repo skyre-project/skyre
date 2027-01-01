@@ -18,6 +18,7 @@
 #include "types/BSTDerivedCreator.h"
 #include "types/BGSLoadGameBuffer.h"
 #include <stddef.h>
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/BGSPackageDataTargetSelector.h"
@@ -197,11 +198,6 @@ struct FixedStr {
     __forceinline ~FixedStr() { ((void (*)(void* str))BSFixedString_Release)(&data); }
 };
 
-struct ScatterEntry {
-    char* key;
-    void* value;
-    ScatterEntry* next;
-};
 
 struct KeyedArray {
     void** items;
@@ -560,30 +556,7 @@ void BGSPackageDataList::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (h
 
         IPackageData* obj = nullptr;
 
-        creator_managers::PackageData* packageData = creator_managers::PackageData::GetSingleton();
-
-        unsigned int hash;
-        ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, (unsigned long long)name.data);
-
-        char* table = ((char*)packageData->creators.entries);
-        if (table) {
-            unsigned int mask = packageData->creators.capacity - 1;
-            ScatterEntry* e = (ScatterEntry*)(table + (unsigned long long)(hash & mask) * 0x18);
-            if (e->next) {
-                char* target = name.data;
-                ScatterEntry* sentinel = (ScatterEntry*)((void*)packageData->creators.sentinel);
-                while (e->key != target) {
-                    e = e->next;
-                    if (e == sentinel)
-                        goto not_found;
-                }
-                BSTDerivedCreator* fac = (BSTDerivedCreator*)e->value;  // src: GUESS (confidence: low) (read off the code: fac -> BSTDerivedCreator)
-                if (fac) {
-                    obj = (IPackageData*)fac->CreateImpl();
-                }
-            }
-        }
-    not_found:
+        obj = creator_managers::Make<creator_managers::PackageData, IPackageData>(*(const hash_map::StringKey*)&name.data);
         obj->LoadBuffer(loadBuffer);
 
         unsigned char k = keyByte;

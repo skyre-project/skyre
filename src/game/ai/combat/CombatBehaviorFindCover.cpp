@@ -239,9 +239,9 @@ void CombatBehaviorFindCover::Update() {
 
                         unsigned offset;  // src: GUESS (medium)
                         unsigned found24;  // src: GUESS (low)
-                        char* table = (char*)owner->entries;  // src: GUESS (medium)
+                        char* table = (char*)owner->map.entries;  // src: GUESS (medium)
                         if (table) {
-                            unsigned mask = owner->tableCapacity - 1;  // src: GUESS (medium)
+                            unsigned mask = owner->map.capacity - 1;  // src: GUESS (medium)
                             Struct_1408d3930_entry* entry = &((Struct_1408d3930_entry*)table)[(hash & mask)];  // src: GUESS (medium)
                             if (entry->next != nullptr) {
                                 while (true) {
@@ -251,7 +251,7 @@ void CombatBehaviorFindCover::Update() {
                                         goto found;
                                     }
                                     entry = (Struct_1408d3930_entry*)entry->next;
-                                    if ((char*)entry == (char*)owner->chainEnd) {
+                                    if ((char*)entry == (char*)owner->map.sentinel) {
                                         break;
                                     }
                                 }

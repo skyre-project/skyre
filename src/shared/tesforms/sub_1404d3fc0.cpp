@@ -10,6 +10,8 @@
 #include "types/TESWorldSpace.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -24,23 +26,10 @@ static_assert(sizeof(Struct_1404d3fc0_unk00) == 0x28, "Struct_1404d3fc0_unk00 la
 struct Pathing;
 struct TES;
 
-namespace {
-// Struct_1404d3fc0_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404d3fc0_n {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* cell;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d3fc0_n) == 0x18, "Struct_1404d3fc0_n layout");
-}
 
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" TESWorldSpace* TESObjectCELL_GetWorldSpace(TESObjectCELL* self);  // 140294230
-extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" bool BSPathing_DoAABBsOverlap(void* self, void* mn, void* mx, void* boxBMin, void* boxBMax);  // 1411bc2c0
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
@@ -54,11 +43,6 @@ struct AllocFunctor {
     void* vtbl;
     void* arr;
 };
-struct ReadLockGuard {
-    unsigned* lock;
-    __forceinline ReadLockGuard(unsigned* l) : lock(l) { BSReadWriteLock_LockForRead(l); }
-    __forceinline ~ReadLockGuard() { BSReadWriteLock_UnlockForRead(lock); }
-};
 __forceinline int floorI(float v) {
     float t = (float)(int)v;
     if (v - t < 0.0f)
@@ -67,7 +51,7 @@ __forceinline int floorI(float v) {
 }
 }
 
-extern "C" long long sub_1404d3fc0(Struct_1404cdfb0* posRef /* src: GUESS (high) */, clib::BSScrapArray<void>* scrapArray /* src: GUESS (high) */) {
+extern "C" long long sub_1404d3fc0(Struct_1404cdfb0* posRef /* src: GUESS (high) */, clib::BSScrapArray<void>* scrapArray /* src: GUESS (high) */) throw(...) {
     TESObjectCELL* obj = g_tes->GetCurrentCell();  // src: GUESS (medium) (world object from global)
     if (!obj)
         return 0;
@@ -92,22 +76,8 @@ extern "C" long long sub_1404d3fc0(Struct_1404cdfb0* posRef /* src: GUESS (high)
             unsigned key = ((unsigned)x << 16) | (unsigned short)y;  // src: GUESS (medium) (packed grid key)
             TESObjectCELL* found = 0;  // src: GUESS (medium) (matched cell entry)
             {
-                ReadLockGuard g(CellMapLock);
-                unsigned h;  // src: GUESS (low) (hash of key)
-                BSCRC32_CRC_4Bytes(&h, key);
-                char* buckets = (char*)cells->cellMap.entries;
-                if (buckets) {
-                    Struct_1404d3fc0_n* n = &((Struct_1404d3fc0_n*)buckets)[((unsigned long long)(cells->cellMap.capacity - 1) & h)];  // src: GUESS (low) (bucket node)
-                    bool end = n->next == nullptr;  // src: GUESS (low)
-                    while (!end) {
-                        if (n->key == key) {
-                            found = (TESObjectCELL*)n->cell;
-                            break;
-                        }
-                        n = (Struct_1404d3fc0_n*)n->next;
-                        end = (char*)n == (char*)cells->cellMap.sentinel;
-                    }
-                }
+                rwlock::ScopedRead g(CellMapLock);
+                hash_map::TableOf<uint32_t, TESObjectCELL*>(cells->cellMap).GetAt(key, found);
             }
             if (found && (((found->formFlags >> 3) & 1) != 0 || tls_saveLoad != 0) &&
                 found->cellState == 7) {

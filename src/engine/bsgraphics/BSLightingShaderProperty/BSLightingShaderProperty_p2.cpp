@@ -28,7 +28,8 @@
 #include "types/BSRenderPass.h"
 #include "types/NiAlphaProperty.h"
 #include "types/Struct_14151a160.h"
-#include "array_allocator_functor.h"
+#include "bst_array.h"
+#include "types/_nested.h"
 extern "C" void BSLightingShader_ReleaseTechnique(void* mgr, unsigned int flags);  // 14154acd0
 extern "C" void* DAT_143436400;
 extern "C" __int64 BSTHashMap_u32_u32_IncrementCount(__int64 self, unsigned int id);  // 1414e8390
@@ -94,16 +95,6 @@ struct Struct_14151c2c0_vec {
     float blue;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151c2c0_vec) == 0xC, "Struct_14151c2c0_vec layout");
-}
-extern "C" char DAT_1417e16e8[];
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
-namespace {
-// the allocator functor retail builds: {vtable, array} (HeapAF from array_allocator_functor.h is an invented C++ class --
-// a compiler vtable with empty Alloc/Free -- so the grow callee never allocated)
-struct RetailAF {
-    void* vt;
-    void* arr;
-};
 }
 extern "C" float* DAT_1433d49e8;
 extern "C" int DAT_1433d49f0;
@@ -364,13 +355,7 @@ unsigned long long BSLightingShaderProperty::AddToDebugTintTable(void* vec__p) {
         matchIndex = eq ? i : 0xffffffff;
     }
     if (matchIndex == 0xffffffff) {
-        unsigned newIndex = BSTArrayBase_AddUninitialized(&g_CleanupStaticInitGlobals_BSTArrayBase, AddrOf(RetailAF{BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)(&g_BSLightingShaderProperty_AddToDebugTintTable_BSTArrayHeapAllocator)}), g_BSLightingShaderProperty_AddToDebugTintTable_int, 0xc);  // src: GUESS (medium)
-        char* base = (char*)g_BSLightingShaderProperty_AddToDebugTintTable_BSTArrayHeapAllocator;  // src: GUESS (medium)
-        matchIndex = newIndex;
-        if (newIndex != 0xffffffff) {
-            *(long long*)(base + (unsigned long long)newIndex * 0xc) = *(long long*)vec;
-            *(float*)(base + 8 + (unsigned long long)newIndex * 0xc) = vec->blue;
-        }
+        matchIndex = ((bst_array::HeapArray<clib::NiColor>*)&g_BSLightingShaderProperty_AddToDebugTintTable_BSTArrayHeapAllocator)->Append(*(const clib::NiColor*)vec);
     }
     return matchIndex;  // src: GUESS (low)
 }

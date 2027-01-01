@@ -19,6 +19,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "null_movement_objects.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
@@ -55,21 +56,6 @@ struct Struct_141213890_a0 {
 };
 }
 
-namespace {
-// Struct_create_entries_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_create_entries_el {
-    unsigned char unk00[0x18];  // 00
-};
-}
-
-namespace {
-// Struct_create_e: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
-struct Struct_create_e {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-};
-}
 
 namespace {
 // Struct_141213180_base2_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -512,7 +498,6 @@ struct Struct_141213890_rm {
 extern "C" char vtbl_1417eab50[];
 extern "C" char vtbl_141835d38[];
 extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(char* dst, void* src, int count, int elemSize, unsigned inlineBytes);  // 140ce2970
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" bool FindArbiterByNameFunctor_16030(void* entry, unsigned long long* id);  // 141216030
 extern "C" bool FindAgentByNameFunctor_160b0(void* entry, unsigned long long* id);  // 1412160b0
 namespace {
@@ -609,23 +594,7 @@ __forceinline void clearList(char* a, int capOff, int sizeOff) {
 namespace {
 // asks the creator with this name for a new object; 0 when there is none
 template <class Manager> __forceinline u64 create(u64 id) {
-    u64 obj = 0;
-    Manager* manager = Manager::GetSingleton();
-    unsigned h;
-    BSCRC32_CRC_8Bytes(&h, id);
-    char* entries = (char*)manager->creators.entries;
-    if (entries) {
-        u64* e = (u64*)&((Struct_create_entries_el*)entries)[(h & (manager->creators.capacity - 1))];
-        if (((Struct_create_e*)e)->unk10) {
-            while (e[0] != id) {
-                e = (u64*)((Struct_create_e*)e)->unk10;
-                if (e == (u64*)manager->creators.sentinel) return 0;
-            }
-            char* c = (char*)((Struct_create_e*)e)->unk08;
-            if (c) obj = ((unsigned long long (*)(char*))(*(const AutoRegisterCreator_vtbl**)c)->Create)(c);  // class: GUESS (confidence: low) (read, not recorded)
-        }
-    }
-    return obj;
+    return (u64)creator_managers::Make<Manager, void>(*(const hash_map::StringKey*)&id);
 }
 }
 extern "C" char vtbl_141ac4320[];

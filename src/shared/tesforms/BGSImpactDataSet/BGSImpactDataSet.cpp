@@ -18,6 +18,7 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "types/Struct_14031e300.h"
 #include "types/BGSDebris.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/TESModel.h"
 #include "new_object.h"
@@ -46,15 +47,6 @@ struct Opaque_14031e890_a4;
 // Opaque_14031e3c0_v13: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14031e3c0_v13;
 
-namespace {
-// Struct_14031e710_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14031e710_v6 {
-    unsigned long long materialType;           // 00  src: GUESS (medium)
-    unsigned long long impactData;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14031e710_v6) == 0x18, "Struct_14031e710_v6 layout");
-}
 
 extern "C" void TESForm_InitializeData();  // 1401e35b0
 extern "C" char DAT_141831938[];
@@ -79,7 +71,6 @@ struct TagScope_14031e3c0 {
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" long long sub_14031edf0(char* self, unsigned char slotIndex, long long* a3);
 extern "C" char* DAT_14219ded8;
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 typedef uint64_t u64;
 extern "C" unsigned int _tls_index;
 extern "C" char vtbl_141831ba0[];
@@ -287,20 +278,7 @@ long long BGSImpactDataSet::GetImpactData(unsigned materialId /* src: GUESS (med
     SKD_FN(14031e710);
     unsigned long long materialType = (unsigned long long)BGSMaterialType::GetMaterialType(materialId);  // src: GUESS (confidence: high)
     u64 result = 0;
-    unsigned hash;
-    BSCRC32_CRC_8Bytes(&hash, materialType);
-    char* table = (char*)this->impactMap.entries;
-    if (table) {
-        Struct_14031e710_v6* entry = (Struct_14031e710_v6*)(table + 0x18ULL * (hash & (unsigned)(this->impactMap.capacity - 1)));
-        if (entry->next) {
-            while (entry->materialType != materialType) {
-                entry = (Struct_14031e710_v6*)entry->next;
-                if ((unsigned long long*)entry == (unsigned long long*)this->impactMap.sentinel)
-                    return result;
-            }
-            return entry->impactData;
-        }
-    }
+    hash_map::TableOf<uint64_t, u64>(this->impactMap).GetAt(materialType, result);
     return result;
 }
 

@@ -12,6 +12,7 @@
 #include "types/TESForm.h"
 #include "types/BGSPerk.h"
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -42,25 +43,7 @@ struct Struct_140446550_entry {
 static_assert(sizeof(Struct_140446550_entry) == 0x18, "Struct_140446550_entry layout");
 }
 
-namespace {
-// Struct_1404466b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404466b0_entry {
-    void* node;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404466b0_entry) == 0x18, "Struct_1404466b0_entry layout");
-}
 
-namespace {
-// Struct_1409812b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409812b0_entry {
-    unsigned long long node;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned long long next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409812b0_entry) == 0x18, "Struct_1409812b0_entry layout");
-}
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSScatterTable_Insert_46780(void* a, unsigned long long* b, unsigned* c, char* d);  // 140446780
@@ -172,37 +155,16 @@ LABEL_5:
 // sub_1404466b0: hashed-set lookup of key a1 in table a2; on miss, insert and recurse over children of a1.
 unsigned int BGSSkillPerkTreeNode::TraverseTree(Struct_1404466b0* set /* src: GUESS (low) */) {
     SKD_FN(1404466b0);
-    BGSSkillPerkTreeNode* const self = this;
     unsigned int result = 1;  // src: GUESS (medium)
-    unsigned int hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    char* buckets = (char*)set->unk28;  // src: GUESS (medium)
-    if (buckets) {
-        unsigned long long idx = (unsigned long long)(set->unk0C - 1) & (unsigned long long)hash;
-        Struct_1404466b0_entry* entry = &((Struct_1404466b0_entry*)buckets)[idx];  // src: GUESS (medium)
-        if (entry->next) {
-            while (entry->node != (char*)this) {
-                entry = (Struct_1404466b0_entry*)entry->next;
-                if ((void**)entry == (void**)set->unk18)
-                    goto LABEL_5;
-            }
-            return result;
-        }
-    }
-LABEL_5:
+    if (hash_map::TableOf<BGSSkillPerkTreeNode*, bool>(*(const clib::BSTScatterTable*)set).Contains(this))
+        return result;
     BGSSkillPerkTreeNode_InitItem((char*)this, (char*)set->unk30);
-    *(unsigned char*)&hash = 1;
-    BGSSkillPerkTreeNode* key = this;  // src: GUESS (medium)
-    unsigned char out;
-    ((void (*)(void* a, void* b, void* c, void* d))BSScatterTable_Insert_46780)(&set->unk08, &key, &hash, &out);
-    unsigned int childIndex = 0;  // src: GUESS (high)
-    while (childIndex < self->children.size) {
-        unsigned int childResult = BGSSkillPerkTreeNode_TraverseTree(((char**)self->children.data)[(unsigned long long)childIndex], (char*)set);  // src: GUESS (medium)
-        childIndex = childIndex + 1;
-        result = childResult;
-        if (childResult != 1)
-            return childResult;  // src: GUESS (low)
-    }
+    bool visited = true;
+    BGSSkillPerkTreeNode* self = this;
+    unsigned inserted[2];
+    BSScatterTable_Insert_46780(&set->unk08, (unsigned long long*)&self, (unsigned*)&visited, (char*)inserted);
+    for (unsigned i = 0; result == 1 && i < this->children.size; ++i)
+        result = BGSSkillPerkTreeNode_TraverseTree(((char**)this->children.data)[i], (char*)set);
     return result;
 }
 
@@ -338,44 +300,19 @@ BGSPerk* BGSSkillPerkTreeNode::InitItem(TESForm* form /* src: GUESS (high) */) {
 // Recursive set lookup-or-insert over a hashed node graph; recurses into children of node.
 int BGSSkillPerkTreeNode::ForEachNode_812b0(Struct_1409812b0* set /* src: GUESS (medium) */) {
     SKD_FN(1409812b0);
-    BGSSkillPerkTreeNode* const self = this;  // src: GUESS (high)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    Struct_1409812b0_entry* buckets = (Struct_1409812b0_entry*)set->unk28;  // src: GUESS (medium)
-    if (buckets) {
-        u64 bucketIdx = (unsigned long long)(set->unk0C - 1) & (unsigned long long)hash;  // src: GUESS (medium)
-        Struct_1409812b0_entry* entry = &buckets[bucketIdx];  // src: GUESS (medium)
-        if (entry->next) {
-            while (entry->node != (unsigned long long)this) {
-                entry = (Struct_1409812b0_entry*)entry->next;
-                if ((void*)entry == set->unk18)
-                    goto L5;
-            }
-            return 1;
-        }
-    }
-L5: {
-    int nodeFlag = self->index;  // src: GUESS (low)
-    int setFlag = set->unk38;  // src: GUESS (low)
-    if (nodeFlag == setFlag)
+    if (hash_map::TableOf<BGSSkillPerkTreeNode*, bool>(*(const clib::BSTScatterTable*)set).Contains(this))
+        return 1;
+    const bool isWanted = this->index == set->unk38;  // src: GUESS (medium)
+    if (isWanted)
         set->unk30 = this;
-    unsigned childIdx = 0;  // src: GUESS (medium)
-    ((unsigned char*)&hash)[0] = 1;
-    BGSSkillPerkTreeNode* keyRef = this;  // src: GUESS (medium)
-    int result = nodeFlag != setFlag;  // src: GUESS (medium)
-    Opaque_1409812b0_tmp* tmp;  // src: GUESS (low)
-    ((void (*)(void* self, void* key, void* val, void* out))BSScatterTable_Insert_46780)(&set->unk08, &keyRef, &hash, &tmp);
-    if (nodeFlag != setFlag) {
-        while (childIdx < self->children.size) {
-            int r = BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(self->children.items[childIdx], set);  // src: GUESS (medium)
-            childIdx = childIdx + 1;
-            result = r;
-            if (r != 1)
-                return r;
-        }
-    }
+    bool visited = true;
+    BGSSkillPerkTreeNode* self = this;
+    unsigned inserted[2];
+    BSScatterTable_Insert_46780(&set->unk08, (unsigned long long*)&self, (unsigned*)&visited, (char*)inserted);
+    int result = !isWanted;  // src: GUESS (medium)
+    for (unsigned i = 0; result == 1 && i < this->children.size; ++i)
+        result = BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(this->children.items[i], set);
     return result;
-}
 }
 
 // sub_1406453c0  name: BGSSkillPerkTreeNode::AddUniqueToArray  // src: GUESS (confidence: low) (linear search of array at +0x10, appends only if absent, then calls back with item and self)

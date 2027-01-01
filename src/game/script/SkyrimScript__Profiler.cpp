@@ -6,20 +6,11 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
 
 // Opaque_1409c3f30_oldValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409c3f30_oldValue;
-namespace {
-// Struct_1409c3f30_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409c3f30_entry {
-    unsigned long long handle;           // 00  src: GUESS (medium)
-    void* log;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c3f30_entry) == 0x18, "Struct_1409c3f30_entry layout");
-}
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSTScatterTable_u64_u64_InsertOrAssign_c5050(void* a, const void* b, const void* c, void* d);  // 1409c5050
 extern "C" unsigned int BSTHashMap_Remove_c6150(void* a, void* b);  // 1409c6150
 namespace {
@@ -50,29 +41,16 @@ int SkyrimScript__Profiler::MoveEntryAndErase(unsigned long long key /* src: GUE
     SKD_FN(1409c3f30);
     // guard holds the table spin lock for the whole lookup
     LockGuard guard;  // src: GUESS (medium)
-    unsigned bucket;  // src: GUESS (medium)
     unsigned long long keyCopy = key;  // src: GUESS (medium)
     u64 valueCopy = value;  // src: GUESS (medium)
     char discard;  // src: GUESS (low)
     int result = 0;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard.p, &this->lock);
-    BSCRC32_CRC_8Bytes(&bucket, key);
-    char* entries = (char*)this->objectLogs.entries;  // src: GUESS (medium)
-    if (entries) {
-        Struct_1409c3f30_entry* entry = &((Struct_1409c3f30_entry*)entries)[(bucket & (unsigned)(this->objectLogs.capacity - 1))];  // src: GUESS (medium)
-        if (entry->next != nullptr) {
-            for (;;) {
-                if (entry->handle == key) {
-                    Opaque_1409c3f30_oldValue* oldValue = (Opaque_1409c3f30_oldValue*)entry->log;  // src: GUESS (medium)
-                    if (oldValue)
-                        BSTScatterTable_u64_u64_InsertOrAssign_c5050((char*)SCATTER_BODY(&this->objectLogs), &valueCopy, &oldValue, &discard);
-                    result = BSTHashMap_Remove_c6150(&this->objectLogs, &keyCopy);
-                    break;
-                }
-                entry = (Struct_1409c3f30_entry*)entry->next;
-                if ((char*)entry == (char*)this->objectLogs.sentinel) break;
-            }
-        }
+    Opaque_1409c3f30_oldValue* oldValue;  // src: GUESS (medium)
+    if (hash_map::TableOf<uint64_t, Opaque_1409c3f30_oldValue*>(this->objectLogs).GetAt(key, oldValue)) {
+        if (oldValue)
+            BSTScatterTable_u64_u64_InsertOrAssign_c5050((char*)SCATTER_BODY(&this->objectLogs), &valueCopy, &oldValue, &discard);
+        result = BSTHashMap_Remove_c6150(&this->objectLogs, &keyCopy);
     }
     return result;
 }

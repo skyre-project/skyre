@@ -726,7 +726,7 @@ bool BSNavmesh::GetMatchingTri(unsigned short tableIndex /* src: GUESS (medium) 
         }
         if (slot <= 2) {
             unsigned long long index = ((unsigned short*)((Struct_1411dfa20_entryBase_h*)entryBase)->edgeNeighbors)[((long long)slot + 8 * (unsigned long long)tableIndex)];  // src: GUESS (medium)
-            if ((unsigned)index < self->nodeMapFree) {
+            if ((unsigned)index < self->nodeMap.free) {
                 Struct_1411dfa20_record* record = (Struct_1411dfa20_record*)&((Struct_1411dfa20_unk40_el*)self->unk40)[index];  // src: GUESS (medium)
                 if (record) {
                     if (record->unk04) {

@@ -10,6 +10,7 @@
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Actor.h"
 #include "types/CombatState.h"
@@ -32,16 +33,6 @@ struct CombatController;
 struct CombatMagicCaster;
 struct MagicItem;
 
-namespace {
-// Struct_1408358a0_hashEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408358a0_hashEntry {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int valueOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408358a0_hashEntry) == 0x18, "Struct_1408358a0_hashEntry layout");
-}
 extern "C" char DAT_143254a20[];
 extern "C" float DAT_14324430c;
 extern "C" float DAT_1420a2a28;
@@ -112,25 +103,15 @@ unsigned int CombatMagicCasterSummon::CheckStartCast_1408358a0(CombatController*
     unsigned char castResult = 0;  // src: GUESS (medium)
     CombatBlackboard* hashCache = apCombatController->blackboard;  // src: GUESS (low)
     u64 zeroValue = 0;  // src: GUESS (low)
-    unsigned hashKey;  // src: GUESS (medium)
     Hold handleHold = {0};  // src: GUESS (medium)
     float* cacheValue;  // src: GUESS (medium)
     char* handleSlots[2];  // src: GUESS (medium)
     Pair formPair;  // src: GUESS (medium)
 
-    BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)MagicSummonRestrictionTimerKey);
-    char* hashBucket = (char*)hashCache->mapEntries;  // src: GUESS (low)
-    if (hashBucket) {
-        Struct_1408358a0_hashEntry* hashEntry = &((Struct_1408358a0_hashEntry*)hashBucket)[(size_t)(hashKey & (hashCache->mapCapacity - 1))];  // src: GUESS (low)
-        if (hashEntry->next != nullptr) {
-            do {
-                if (hashEntry->key == (void*)MagicSummonRestrictionTimerKey) {
-                    cacheValue = (float*)((char*)hashCache->stackBuffer + hashEntry->valueOffset);
-                    goto found;
-                }
-                hashEntry = (Struct_1408358a0_hashEntry*)hashEntry->next;
-            } while ((char*)hashEntry != (char*)hashCache->mapSentinel);
-        }
+    unsigned int value;
+    if (hash_map::TableOf<uint64_t, uint32_t>(hashCache->map).Find((unsigned long long)MagicSummonRestrictionTimerKey, value)) {
+        cacheValue = (float*)((char*)hashCache->stackBuffer + value);
+        goto found;
     }
     zeroValue = 0;
     cacheValue = (float*)&zeroValue;
@@ -232,10 +213,10 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
         handleRef = 0;
         zeroPair = 0;
         ((void (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, (unsigned long long)MagicSummonRestrictionTimerKey);
-        bucketBase = (char*)table->mapEntries;
+        bucketBase = (char*)table->map.entries;
         if (bucketBase) {
-            node = &((Struct_1408356e0_node*)bucketBase)[(unsigned long long)(hash & (table->mapCapacity - 1))];
-            for (atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->mapSentinel) {
+            node = &((Struct_1408356e0_node*)bucketBase)[(unsigned long long)(hash & (table->map.capacity - 1))];
+            for (atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->map.sentinel) {
                 if ((char*)node->key == MagicSummonRestrictionTimerKey) {
                     cachedPair = (float*)((char*)table->stackBuffer + node->dataOffset);
                     goto LABEL9;

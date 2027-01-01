@@ -21,6 +21,7 @@
 #include "types/NiTimeController.h"
 #include "skd_ints.h"
 #include "types/NiInterpController.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "new_object.h"
@@ -482,25 +483,11 @@ long long NiMultiTargetTransformController::ProcessClone(NiCloningProcess* kClon
     NiMultiTargetTransformController* const self_ = this;
     NiMultiTargetTransformController* self = this;
     NiCloningProcess* cloneMap = kCloning;  // src: GUESS (medium) (clone map passed as the cloning process)
-    unsigned hash1;
     unsigned hash2;
     unsigned long long found = 0;  // src: GUESS (low) (clone-map hit for the controller itself)
     long long result;
     this->NiTimeController::ProcessClone((unsigned long long)kCloning);
-    BSCRC32_CRC_8Bytes(&hash1, (unsigned long long)this);
-    unsigned long long buckets = (unsigned long long)cloneMap->cloneMap.entries;  // src: GUESS (medium) (clone map bucket array)
-    if (buckets) {
-        Struct_140f5e350_node* node = &((Struct_140f5e350_node*)buckets)[(hash1 & (unsigned)(cloneMap->cloneMap.capacity - 1))];
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = node->next;
-                if ((unsigned long long*)node == (unsigned long long*)cloneMap->cloneMap.sentinel)
-                    goto LABEL_7;
-            }
-            found = node->clone;
-        }
-    }
-LABEL_7:
+    hash_map::TableOf<uint64_t, uint64_t>(cloneMap->cloneMap).GetAt((unsigned long long)this, found);
     NiMultiTargetTransformController* outerFound = (NiMultiTargetTransformController*)found;  // src: GUESS (low)
     for (unsigned short i = 0; i < self_->numInterps; ++i) {
         NiObject* blendInterp = (NiObject*)((Struct_140f5db00_blendInterps_el*)self_->blendInterps)[i].unk00;  // src: GUESS (medium) (per-target blend interpolator, 0x48 stride)

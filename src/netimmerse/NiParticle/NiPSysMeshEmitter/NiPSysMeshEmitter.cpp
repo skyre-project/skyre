@@ -19,6 +19,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/Struct_140fb3780.h"
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
 
@@ -265,25 +266,11 @@ void NiPSysMeshEmitter::ProcessClone(NiCloningProcess* mapRaw /* src: GUESS (med
     NiCloningProcess* map = mapRaw;  // src: GUESS (medium) clone-map hash table keyed by object pointer
     unsigned entryIdx = 0;  // src: GUESS (high) loop index over entries
     NiPSysMeshEmitter* selfMapped = 0;  // src: GUESS (medium) this remapped via table [retyped selfMapped -> NiPSysMeshEmitter: GUESS (confidence: low), read off the code]
-    unsigned selfHash = 0;  // src: GUESS (medium) CRC of this
     unsigned entryHash = 0;  // src: GUESS (medium) CRC of current entry
     // ProcessClone of the base modifier runs first
     this->NiPSysModifier::ProcessClone((unsigned long long)mapRaw);
-    BSCRC32_CRC_8Bytes(&selfHash, (unsigned long long)this);
-    unsigned long long bucketTable = (unsigned long long)map->cloneMap.entries;  // src: GUESS (medium) hash bucket array
-    if (bucketTable) {
-        unsigned long long bucketIdx = (unsigned long long)selfHash & (unsigned)((int)map->cloneMap.capacity - 1);
-        Struct_140fb3670_bucketNode* bucketNode = &((Struct_140fb3670_bucketNode*)bucketTable)[bucketIdx];  // src: GUESS (medium) first node in bucket
-        if (bucketNode->next) {
-            while (bucketNode->key != (unsigned long long)this) {
-                bucketNode = (Struct_140fb3670_bucketNode*)bucketNode->next;
-                if ((unsigned long long)bucketNode == (unsigned long long)map->cloneMap.sentinel)
-                    goto LABEL_7;
-            }
-            selfMapped = (NiPSysMeshEmitter*)bucketNode->clone;
-        }
-    }
-LABEL_7: {
+    hash_map::TableOf<uint64_t, NiPSysMeshEmitter*>(map->cloneMap).GetAt((unsigned long long)this, selfMapped);
+{
     unsigned short entryCount = obj->geomEmitterArray.size;  // src: GUESS (medium) number of entries
     if (entryCount) {
         do {

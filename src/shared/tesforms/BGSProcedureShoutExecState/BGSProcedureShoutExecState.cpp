@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include "types/BGSLoadGameBuffer.h"
 #include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140485330_singleton: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -62,8 +63,9 @@ struct Struct_140484e30_procMgr {
     unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x180];
-    void* bucketTable;  // 1A0  src: GUESS (low)
+    unsigned char _pad_20[0x158];       // 20
+    unsigned char _pad_178[0x28];
+    void* entries;                     // 1A0
 };
 static_assert(sizeof(Struct_140484e30_procMgr) == 0x1A8, "Struct_140484e30_procMgr layout");
 }
@@ -233,7 +235,7 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         Struct_140484e30_procMgr* procMgr = (Struct_140484e30_procMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) BGSProcedureManager singleton
         unsigned keyHash;  // src: GUESS (high) hash of editorKey for table lookup
         BSCRC32_CRC_8Bytes(&keyHash, editorKey.data);
-        ScatterEntry* bucketTable = (ScatterEntry*)procMgr->bucketTable;  // src: GUESS (medium) scatter table base
+        ScatterEntry* bucketTable = (ScatterEntry*)procMgr->entries;  // src: GUESS (medium) scatter table base
         if (bucketTable) {
             ScatterEntry* entry = bucketTable + (keyHash & (procMgr->capacity - 1));  // src: GUESS (high) bucket slot
             if (entry->next) {

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -62,7 +63,6 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
 namespace {
 
@@ -134,15 +134,10 @@ struct HeapArray {
     }
 };
 
-struct Bucket {
-    char* key;
-    HeapArray* val;
-    Bucket* next;
-};
 
 }  // namespace
 
-extern "C" void sub_140523ac0(Opaque_140523ac0_ctx* ctx /* src: GUESS (low) */, Struct_140523ac0_owner* owner /* src: GUESS (low) */, char* target /* src: GUESS (low) */) {
+extern "C" void sub_140523ac0(Opaque_140523ac0_ctx* ctx /* src: GUESS (low) */, Struct_140523ac0_owner* owner /* src: GUESS (low) */, char* target /* src: GUESS (low) */) throw(...) {
     AutoMemContext tag(MC_AUDIO_SOUND);
     if (owner && target) {
         SpinLockGuard guard(&g_BGSWaterAudio_data_2);
@@ -150,30 +145,16 @@ extern "C" void sub_140523ac0(Opaque_140523ac0_ctx* ctx /* src: GUESS (low) */, 
         size_t elem_offset = 0;  // src: GUESS (medium)
         uint16_t elem_count = owner->childCount;  // src: GUESS (medium)
 
-        unsigned int key_hash;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&key_hash, (unsigned long long)owner);
-
         HeapArray* table_arr = nullptr;  // src: GUESS (medium)
         HeapArray* arr_copy = nullptr;  // src: GUESS (medium)
-
-        char* bucket_base = g_BGSWaterAudio_pScatterEntry_2;  // src: GUESS (medium)
-        if (bucket_base) {
-            Bucket* bucket = (Bucket*)(bucket_base + 0x18ULL * (key_hash & (g_BGSWaterAudio_int - 1)));  // src: GUESS (medium)
-            if (bucket->next) {
-                Bucket* sentinel = (Bucket*)g_BGSWaterAudio_pScatterEntry;
-                while (bucket->key != (char*)owner) {
-                    bucket = bucket->next;
-                    if (bucket == sentinel) {
-                        goto create_new;
-                    }
-                }
-                table_arr = bucket->val;
-                arr_copy = table_arr;
-                goto found_arr;
-            }
+        HeapArray* value;
+        if (hash_map::TableOf<hash_map::StringKey, HeapArray*>(*(const clib::BSTScatterTableBody*)&g_BGSWaterAudio_RegisterWaterAudioEmitter_data).Find(*(const hash_map::StringKey*)&owner, value)) {
+            table_arr = value;
+            arr_copy = table_arr;
+            goto found_arr;
         }
 
-    create_new: {
+{
         HeapArray* new_arr = new HeapArray();
         table_arr = new_arr;
         arr_copy = table_arr;

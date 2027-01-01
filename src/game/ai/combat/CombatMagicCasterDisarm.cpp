@@ -11,6 +11,8 @@
 #include <stdint.h>
 #include "types/NiRefObject.h"
 #include <windows.h>
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/MagicItem.h"
 #include "types/InventoryEntryData.h"
@@ -76,23 +78,9 @@ struct Struct_140835d50_item {
 // Opaque_14086afe0_params: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086afe0_params;
 namespace {
-// Struct_140835d50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140835d50_node {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int storageOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_140835d50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140835d50_table {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;                        // 28  src: GUESS (low)
+    clib::BSTScatterTable map;          // 00
     void* storage;                        // 30  src: GUESS (medium)
 };
 }
@@ -138,11 +126,11 @@ unsigned int CombatMagicCasterDisarm::CheckStartCast_140835fb0(CombatController*
     BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)MagicDisarmRestrictionTimerKey);
 
     float* timerValues;  // src: GUESS (medium) (pair of floats read from the table)
-    char* buckets = (char*)scatterTable->mapEntries;
+    char* buckets = (char*)scatterTable->map.entries;
     if (buckets) {
-        Struct_140835fb0_entry* entry = (Struct_140835fb0_entry*)(buckets + 0x18ULL * (keyHash & (scatterTable->mapCapacity - 1)));
+        Struct_140835fb0_entry* entry = (Struct_140835fb0_entry*)(buckets + 0x18ULL * (keyHash & (scatterTable->map.capacity - 1)));
         if (entry->next != nullptr) {
-            char* sentinel = (char*)scatterTable->mapSentinel;
+            char* sentinel = (char*)scatterTable->map.sentinel;
             do {
                 if ((char*)entry->key == MagicDisarmRestrictionTimerKey) {
                     timerValues = (float*)((char*)scatterTable->stackBuffer + entry->valueOffset);
@@ -247,21 +235,12 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
     if (!CombatController_IsFleeing((char*)self)) {
         Struct_140835d50_table* table = (Struct_140835d50_table*)*(char**)&self->itemScore;  // src: GUESS (medium)
         s64 defaultVal = 0;  // src: GUESS (medium)
-        unsigned hashKey;  // src: GUESS (medium)
-        ((void (*)(unsigned* out, void* key))BSCRC32_CRC_8Bytes)(&hashKey, MagicDisarmRestrictionTimerKey);
         float* entry = 0;  // src: GUESS (medium)
-        char* buckets = (char*)table->buckets;  // src: GUESS (medium)
-        if (buckets) {
-            Struct_140835d50_node* node = (Struct_140835d50_node*)(buckets + 0x18ull * (hashKey & (table->mapCapacity - 1)));  // src: GUESS (medium)
-            bool atEnd = node->next == nullptr;  // src: GUESS (medium)
-            while (!atEnd) {
-                if (node->key == MagicDisarmRestrictionTimerKey) {
-                    entry = (float*)((char*)table->storage + node->storageOffset);
-                    break;
-                }
-                node = (Struct_140835d50_node*)node->next;
-                atEnd = (char*)node == (char*)table->sentinel;
-            }
+        unsigned int found;
+        // the address of the key object is the key, not the text in it
+        const uint64_t timerKey = (uint64_t)MagicDisarmRestrictionTimerKey;
+        if (hash_map::TableOf<uint64_t, uint32_t>(table->map).Find(timerKey, found)) {
+            entry = (float*)((char*)table->storage + found);
         }
         if (!entry) {
             defaultVal = 0;

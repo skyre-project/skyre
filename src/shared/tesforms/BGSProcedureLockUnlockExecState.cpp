@@ -8,6 +8,8 @@
 #include <stdint.h>
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/_nested.h"
+#include "creator_create.h"
 
 // Opaque_140476ec0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140476ec0_key;
@@ -35,25 +37,12 @@ struct Struct_1404772c0_name {
 static_assert(sizeof(Struct_1404772c0_name) == 0x8, "Struct_1404772c0_name layout");
 }
 
-namespace {
-// Struct_140477380_factoryMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140477380_factoryMgr {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* endNode;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x180];
-    void* bucketTable;  // 1A0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140477380_factoryMgr) == 0x1A8, "Struct_140477380_factoryMgr layout");
-}
 extern "C" char DAT_1418cdf28[];
 extern "C" char DAT_1418c6910[];
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 extern "C" void* BSTSingletonImplicit_QInstance(void) throw(...);  // 140449860
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, u64* keyPtr) throw(...);  // 140461a70
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 namespace {
 
@@ -63,11 +52,6 @@ struct FixedStrGuard {
     __forceinline ~FixedStrGuard() { BSFixedString_Release((clib::BSFixedString*)&data); }
 };
 
-struct FactoryEntry {
-    char* key;
-    void* factory;
-    FactoryEntry* next;
-};
 
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -147,27 +131,7 @@ void BGSProcedureLockUnlockExecState::LoadGame(BGSLoadGameBuffer* stream /* src:
         IAIWorldLocation* factoryObj = nullptr;  // src: GUESS (medium) (result of factory lookup)
         FixedStrGuard keyName;  // src: GUESS (medium) (string read from stream, freed by guard)
         stream->LoadStringA_140637c30(&keyName.data);
-        Struct_140477380_factoryMgr* factoryMgr = (Struct_140477380_factoryMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) (manager singleton)
-        unsigned hashOut;  // src: GUESS (medium) (hash of key)
-        BSCRC32_CRC_8Bytes(&hashOut, (unsigned long long)keyName.data);
-        FactoryEntry* bucketTable = (FactoryEntry*)factoryMgr->bucketTable;  // src: GUESS (medium) (hash bucket array)
-        if (bucketTable) {
-            unsigned bucketMask = factoryMgr->capacity - 1;  // src: GUESS (medium) (power-of-two mask)
-            FactoryEntry* node = &bucketTable[hashOut & bucketMask];  // src: GUESS (medium) (bucket head)
-            if (node->next != nullptr) {
-                FactoryEntry* endNode = (FactoryEntry*)factoryMgr->endNode;  // src: GUESS (medium) (chain sentinel)
-                while (node->key != keyName.data) {
-                    node = node->next;
-                    if (node == endNode)
-                        goto label_done;
-                }
-                void* factory = node->factory;  // src: GUESS (medium) (matched entry payload)
-                if (factory) {
-                    factoryObj = (IAIWorldLocation*)(*(void* (**)(void*))(*(uintptr_t*)factory + 0x8))(factory);
-                }
-            }
-        }
-    label_done:
+        factoryObj = creator_managers::MakeFrom<IAIWorldLocation, 256>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&keyName.data);
         // key not found in chain: factoryObj keeps its nullptr initialiser
         ((void (*)(void*, char*))(*(IAIWorldLocation_vtbl**)factoryObj)->LoadGame)(factoryObj, (char*)stream);
         this->location = factoryObj;

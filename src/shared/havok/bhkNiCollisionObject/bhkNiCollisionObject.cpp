@@ -38,6 +38,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/MemoryManager.h"
 #include "types/bhkCollisionObject.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
 #include "mem_context.h"
@@ -81,15 +82,6 @@ static_assert(sizeof(Struct_14106afd0_flagSource) == 0x8, "Struct_14106afd0_flag
 struct TESDataHandler;
 
 namespace {
-// Struct_14106aa10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14106aa10_node {
-    void* key;                        // 00  src: GUESS (medium)
-    void* clonedObject;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14106aa10_node) == 0x18, "Struct_14106aa10_node layout");
-}
-namespace {
 struct Obj {};
 typedef char* P;
 
@@ -119,7 +111,6 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" long long DAT_143223e18;
 extern "C" TES* DAT_1432303b8;
 extern "C" void bhkRigidBody_SetActive(bhkRefObject* self, unsigned char flag);  // 141058cd0
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void hkpWorldObject_SetPropertyLocked(char* obj, unsigned id, long long* valuePtr);  // 141047e00
 extern "C" void hkpWorldObject_RemoveProperty(char* p, int arg);  // 141047ee0
 extern "C" void NiCollisionObject_CopyMembers(char*, char*, char*);  // 14156ad60
@@ -413,7 +404,6 @@ long long bhkNiCollisionObject::CloneBodyReference(bhkNiCollisionObject* dst /* 
     NiRefObject* newRef;  // src: GUESS (low)
     NiRefObject* result;  // src: GUESS (low)
     long long keyArg[1];  // src: GUESS (low)
-    unsigned hash;  // src: GUESS (low)
 
     NiCollisionObject_CopyMembers((char*)this, (char*)dst, (char*)cache);
     *(short*)&dst->flags = *(short*)&this->flags;
@@ -424,20 +414,11 @@ long long bhkNiCollisionObject::CloneBodyReference(bhkNiCollisionObject* dst /* 
         _InterlockedIncrement((volatile long*)&body->_refCount);
         newBody = 0;
         newRef = 0;
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)body);
-        long long buckets = (long long)cache->entries;  // src: GUESS (medium)
         NiRefObject* found = 0;  // src: GUESS (medium) [retyped found -> NiRefObject: GUESS (confidence: low), read off the code]
-        if (buckets) {
-            Struct_14106aa10_node* node = &((Struct_14106aa10_node*)buckets)[(hash & (unsigned)((int)cache->capacity - 1))];  // src: GUESS (low)
-            bool atEnd = (node->next == nullptr);  // src: GUESS (low)
-            while (!atEnd) {
-                if ((volatile long*)node->key == (volatile long*)body) {
-                    found = (NiRefObject*)node->clonedObject;
-                    goto LABEL_9;
-                }
-                node = (Struct_14106aa10_node*)node->next;
-                atEnd = ((char**)node == (char**)cache->sentinel);
-            }
+        void* value;
+        if (hash_map::TableOf<uint64_t, void*>(*cache).Find((unsigned long long)body, value)) {
+            found = (NiRefObject*)value;
+            goto LABEL_9;
         }
         found = ((NiObject*)body)->CreateClone(cache);
     LABEL_9:

@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/InterfaceStrings.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/_nested.h"
@@ -62,15 +63,6 @@ struct Struct_14116e1b0_objArray {
 static_assert(sizeof(Struct_14116e1b0_objArray) == 0x18, "Struct_14116e1b0_objArray layout");
 }
 
-namespace {
-// Struct_14116e1b0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14116e1b0_bucket {
-    void* key;                        // 00  src: GUESS (medium)
-    void* objArray;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14116e1b0_bucket) == 0x18, "Struct_14116e1b0_bucket layout");
-}
 using namespace h11;
 extern "C" void BSFixedString_assign_b11e0(void* ev, void* src);  // 140eb11e0
 extern "C" void* InputEvent_QUserEvent_7eed0();  // 14017eed0
@@ -91,7 +83,6 @@ struct Evt : MMObj {
 };
 typedef char (*SinkPost)(void* sink, Evt** ev);
 }
-extern "C" void BSCRC32_CRC_8Bytes(unsigned*, void*);  // 140ce25f0
 extern "C" unsigned int DAT_14369a278;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
@@ -305,26 +296,11 @@ long long UIMessageQueue::ProcessCommands() {
 // "in use" byte (+8) is clear (setting it), or 0.
 HUDData* UIMessageQueue::CreateUIMessageData(void** key /* src: GUESS (medium) */) {
     SKD_FN(14116e1b0);
-    unsigned hash = 0;  // src: GUESS (medium) (filled by the CRC32 hash of *key)
     HUDData* claimed = 0;  // src: GUESS (high) (returned object, or 0 if none claimed)
     Struct_14116e1b0_objArray* objArray;  // src: GUESS (medium) (array of object pointers for the bucket)
+    if (!hash_map::TableOf<hash_map::StringKey, Struct_14116e1b0_objArray*>(this->messageDataPools).Find(*(const hash_map::StringKey*)key, objArray))
+        return nullptr;
     void** cursor;  // src: GUESS (medium) (walks objArray)
-    Struct_14116e1b0_bucket* bucket;  // src: GUESS (medium) (current bucket in the table)
-    BSCRC32_CRC_8Bytes(&hash, *key);
-    char* bucketTable = (char*)this->messageDataPools.entries;  // src: GUESS (medium)
-    if (bucketTable) {
-        bucket = &((Struct_14116e1b0_bucket*)bucketTable)[(unsigned long long)(((int)this->messageDataPools.capacity - 1U) & hash)];
-        if (bucket->next != 0) {
-            void* keyValue = *key;  // src: GUESS (medium)
-            do {
-                if (bucket->key == keyValue) goto found;
-                bucket = (Struct_14116e1b0_bucket*)bucket->next;
-            } while (bucket != this->messageDataPools.sentinel);
-        }
-    }
-    return nullptr;
-found:
-    objArray = (Struct_14116e1b0_objArray*)bucket->objArray;
     if (!objArray) return nullptr;
     // count of 0 means empty array: start cursor at null
     cursor = (objArray->count == 0) ? 0 : (void**)objArray->objects;

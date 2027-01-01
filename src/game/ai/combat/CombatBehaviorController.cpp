@@ -835,14 +835,14 @@ void CombatBehaviorController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
             unsigned int hash;
             ((unsigned long long (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, str.data);
 
-            ScatterEntry* table = (ScatterEntry*)controller->resourceMapEntries;
+            ScatterEntry* table = (ScatterEntry*)controller->resourceMap.entries;
             CombatBehaviorResource* ctrl;
             if (table) {
-                ScatterEntry* entry = &table[hash & (controller->resourceMapCapacity - 1)];
+                ScatterEntry* entry = &table[hash & (controller->resourceMap.capacity - 1)];
                 if (entry->next) {
                     while (entry->key != str.data) {
                         entry = entry->next;
-                        if (entry == (ScatterEntry*)controller->resourceMapSentinel)
+                        if (entry == (ScatterEntry*)controller->resourceMap.sentinel)
                             goto alloc_ctrl;
                     }
                     ctrl = (CombatBehaviorResource*)entry->val;

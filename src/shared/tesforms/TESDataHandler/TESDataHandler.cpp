@@ -19,12 +19,15 @@
 #include <new>
 #include "skd_ints.h"
 #include "types/BGSLocalizedStrings.h"
+#include "hash_map.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "types/BGSGrassManager.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/PlayerCharacter.h"
 #include "types/TESObjectLAND.h"
 #include "types/TESWorldSpace.h"
+extern "C" clib::BSTScatterTableBody g_LoadInStartsEnabledQuestsForFile_data;  // the whole hash map
 
 namespace {
 // Struct_1401bdb30_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -43,19 +46,7 @@ struct Opaque_1401ba6c0_callback;
 // Opaque_1401ba6c0_pos: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401ba6c0_pos;
 
-namespace {
-struct Struct_1401c0c70_entry;
-}
 
-namespace {
-// Struct_1401c0c70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401c0c70_entry {
-    unsigned int formID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    Struct_1401c0c70_entry* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401c0c70_entry) == 0x10, "Struct_1401c0c70_entry layout");
-}
 // Opaque_1401c9200_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401c9200_arg;
 
@@ -160,7 +151,6 @@ extern "C" bool ReturnTrue_cfef0(char* self, unsigned int a2, unsigned int a3); 
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" void TESObjectCELL_SetTempDataOffset(char* self, TESFile* form, unsigned int v);  // 1402c3c00
 extern "C" long long TESWorldSpace_AdjustCellOffsets(char* self, char* key, int delta);  // 14030cef0
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" unsigned int DAT_142077e7c;
@@ -657,7 +647,6 @@ bool TESDataHandler::TESDataHandler_ConstructObjectList(TESFile* pFile /* name s
     SKD_FN(1401c0c70);
     char buffer[272];
     unsigned int hdr;
-    unsigned int hash;
 
     pFile->OpenTES(0, 0);
     LoadInStartsEnabledQuestsForFile((char*)pFile, 0, 0, 0);
@@ -701,19 +690,9 @@ bool TESDataHandler::TESDataHandler_ConstructObjectList(TESFile* pFile /* name s
             hdr = p->unk40;
             TESForm_AddCompileIndex(&hdr, pFile);
             unsigned int key = hdr;
-            BSCRC32_CRC_4Bytes(&hash, key);
-            char* table = g_InitGlobalHashTable_ptr;
-            if (!table)
+            uint64_t value;
+            if (!hash_map::TableOf<uint32_t, uint64_t>(g_LoadInStartsEnabledQuestsForFile_data).Find(key, value))
                 goto LABEL_12;
-            Struct_1401c0c70_entry* entry = &((Struct_1401c0c70_entry*)table)[((g_InitGlobalHashTable_int - 1) & hash)];
-            if (!entry->next)
-                goto LABEL_12;
-            char* sentinel = g_LoadHandler_TESDataHandler_ConstructObjectList_pScatterEntry;
-            while (entry->formID != key) {
-                entry = entry->next;
-                if ((char*)entry == sentinel)
-                    goto LABEL_12;
-            }
         } else if (pFile->GetTESForm() == 0x56) {
             int val = pFile->currentform.formID;
             if (val == -1) {

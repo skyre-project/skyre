@@ -1,5 +1,6 @@
 // name: GrassManager::~GrassManager  // src: COMMUNITY (CrashLogger; the code agrees: frees grass tables and nodes, clears grass manager singleton)
 // Tears down the object's node list, guard and TLS-tagged state, then releases the owned refcounted pointer.
+#include "scatter_body.h"
 #include "record_of.h"
 #include "types/BGSGrassManager.h"
 #include "types/MemoryManager.h"
@@ -45,10 +46,10 @@ extern "C" long long sub_140206b80(BGSGrassManager* self /* src: GUESS (high) */
     *tlsTag = 0x22;
     self->grassNode->DetachAllChildren();
     BSReadWriteLock_LockForWrite(&self->shapeTableLock[0]);
-    char* subobject = (char*)&self->shapeTable[0];  // src: GUESS (medium) passed to sub_14020af60 at the end
-    Struct_140206b80_nodeTable* nodeTable = (Struct_140206b80_nodeTable*)self->shapeTableEntries;  // src: GUESS (medium) array of node entries
+    char* subobject = (char*)SCATTER_BODY(&self->shapeTable);  // src: GUESS (medium) passed to sub_14020af60 at the end
+    Struct_140206b80_nodeTable* nodeTable = (Struct_140206b80_nodeTable*)self->shapeTable.entries;  // src: GUESS (medium) array of node entries
     if (nodeTable) {
-        int remaining = self->shapeTableCapacity;  // src: GUESS (medium) entry count
+        int remaining = self->shapeTable.capacity;  // src: GUESS (medium) entry count
         if (remaining) {
             long long* entry = &nodeTable->next;  // src: GUESS (medium) 24-byte entries
             do {
@@ -63,14 +64,15 @@ extern "C" long long sub_140206b80(BGSGrassManager* self /* src: GUESS (high) */
                 }
                 entry += 3;
             } while (remaining);
-            nodeTable = (Struct_140206b80_nodeTable*)self->shapeTableEntries;
-            subobject = (char*)&self->shapeTable[0];
+            nodeTable = (Struct_140206b80_nodeTable*)self->shapeTable.entries;
+            subobject = (char*)SCATTER_BODY(&self->shapeTable);
         }
         FreeGameBlock(nodeTable);
-        self->shapeTableEntries = 0;
+        self->shapeTable.entries = 0;
     }
-    self->shapeTableCapacity = 0;
-    self->unk18 = 0;
+    self->shapeTable.capacity = 0;
+    self->shapeTable.free = 0;
+    self->shapeTable.good = 0;
     char* lock = (char*)&self->shapeTableLock[0];  // src: GUESS (high) guard passed to UnlockForWrite
     if (lock)
         BSReadWriteLock_UnlockForWrite(lock);

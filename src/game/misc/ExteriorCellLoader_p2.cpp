@@ -77,11 +77,11 @@ unsigned int ExteriorCellLoader::ProcessPendingGridRequests() {
     unsigned int skipped = 0;  // src: GUESS (medium)
     Struct_1402a2030_cur* cur = 0;  // src: GUESS (medium)
     char* end = 0;  // src: GUESS (medium)
-    char* begin = (char*)owner->entries;  // src: GUESS (medium)
+    char* begin = (char*)owner->map.entries;  // src: GUESS (medium)
     if (begin) {
-        end = (char*)&((Struct_1402a1b90_unk30_el*)begin)[owner->capacity];
+        end = (char*)&((Struct_1402a1b90_unk30_el*)begin)[owner->map.capacity];
         unsigned char found = 0;  // src: GUESS (medium)
-        cur = (Struct_1402a2030_cur*)owner->entries;
+        cur = (Struct_1402a2030_cur*)owner->map.entries;
         do {
             if ((char*)cur >= end)
                 break;
@@ -95,7 +95,7 @@ unsigned int ExteriorCellLoader::ProcessPendingGridRequests() {
     char* range_out[2];  // src: GUESS (low)
     range[0] = (char*)cur;
     range[1] = end;
-    char* stop = begin ? (char*)&((Struct_1402a1b90_unk30_el*)begin)[owner->capacity] : 0;  // src: GUESS (medium)
+    char* stop = begin ? (char*)&((Struct_1402a1b90_unk30_el*)begin)[owner->map.capacity] : 0;  // src: GUESS (medium)
     volatile long* held = 0;  // src: GUESS (low)
     volatile long* held_next = 0;  // src: GUESS (low)
     {
@@ -127,7 +127,7 @@ unsigned int ExteriorCellLoader::ProcessPendingGridRequests() {
                     range[0] = (char*)cur;
                     ++skipped;
                 } else {
-                    BSTHashMap_RemoveAndAdvance((char*)&owner->unk10[0], range_out, range);
+                    BSTHashMap_RemoveAndAdvance((char*)SCATTER_BODY(&owner->map), range_out, range);
                     range[0] = range_out[0];
                     range[1] = range_out[1];
                     cur = (Struct_1402a2030_cur*)range_out[0];

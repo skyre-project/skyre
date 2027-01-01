@@ -36,6 +36,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -154,18 +155,6 @@ struct Struct_1402237f0_child {
 static_assert(sizeof(Struct_1402237f0_child) == 0x18, "Struct_1402237f0_child layout");
 }
 
-namespace {
-// Struct_140ee2f60_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ee2f60_ctx {
-    unsigned char _pad_0[0xC];
-    unsigned int tableCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* table;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ee2f60_ctx) == 0x30, "Struct_140ee2f60_ctx layout");
-}
 
 extern "C" void BSTSmartPointerArray_Shrink(void*);  // 14021fa20
 extern "C" BGSAddonNode* TESDataHandler_GetAddonNode(void* mgr, unsigned int id);  // 1401ba9d0
@@ -1004,13 +993,13 @@ unsigned int NiNode::SetSelectiveUpdateFlags(unsigned char* selectiveUpdate /* s
 // +0x10 with the end sentinel at ctx+0x18), then forward vfn 0xe8(ctx) to every non-null child.
 void NiNode::ProcessClone(long long ctx__p /* src: GUESS (medium) */) {
     SKD_FN(140ee2f60);
-    Struct_140ee2f60_ctx* ctx = (Struct_140ee2f60_ctx*)ctx__p;
+    clib::BSTScatterTable* ctx = (clib::BSTScatterTable*)ctx__p;
     this->NiAVObject::ProcessClone((long long)ctx);
     unsigned hash;  // src: GUESS (medium) -- hash of this, computed by CRC32Calculator::SizeOf64
     BSCRC32_CRC_8Bytes(&hash, this);
-    char* table = (char*)ctx->table;  // src: GUESS (medium) -- hash bucket array
+    char* table = (char*)ctx->entries;  // src: GUESS (medium) -- hash bucket array
     if (table) {
-        unsigned long long idx = (ctx->tableCapacity - 1) & hash;  // src: GUESS (medium) -- bucket index
+        unsigned long long idx = (ctx->capacity - 1) & hash;  // src: GUESS (medium) -- bucket index
         Struct_140ee2f60_e* e = &((Struct_140ee2f60_e*)table)[idx];  // src: GUESS (medium) -- bucket entry being searched
         if (e->next) {
             do {

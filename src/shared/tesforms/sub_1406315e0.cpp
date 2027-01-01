@@ -1,9 +1,9 @@
 // name: KeyedIntArrayMap::RemoveValue  // src: GUESS (confidence: medium) (hashes key, walks bucket chain, finds val in int array, swap-removes it and decrements size)
 // sub_1406315e0: find int key in scatter table and swap-remove element from its array
 #include <stdint.h>
+#include "hash_map.h"
 
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
 namespace {
 struct IntArray {
@@ -31,24 +31,9 @@ struct TableObj {
 }
 
 extern "C" void sub_1406315e0(TableObj* self, unsigned int key /* src: GUESS (medium) */, unsigned int val /* src: GUESS (medium) */) {
-    unsigned int hash;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&hash, key);
-    Entry* entries = self->entries;
-    if (!entries)
+    IntArray* arr;
+    if (!hash_map::TableOf<uint32_t, IntArray*>(*self).Find(key, arr))
         return;
-
-    Entry* e = &entries[hash & (self->capacity - 1)];  // src: GUESS (high)
-    if (!e->next)
-        return;
-
-    // walk the bucket chain until the key matches or we wrap to the sentinel
-    while (e->key != key) {
-        e = e->next;
-        if (e == self->sentinel)
-            return;
-    }
-
-    IntArray* arr = e->arr;
     unsigned int i = 0;  // src: GUESS (high)
     unsigned int n = arr->size;
     unsigned int* pSize = &arr->size;

@@ -35,6 +35,7 @@
 #include "types/AIProcess.h"
 #include "types/TESObjectCELL.h"
 #include "types/BGSProcessContext.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "types/IProcedureTreeExecState.h"
 
@@ -180,8 +181,9 @@ struct Struct_14045f6c0_factoryMgr {
     unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x180];
-    void* table;  // 1A0  src: GUESS (low)
+    unsigned char _pad_20[0x158];       // 20
+    unsigned char _pad_178[0x28];
+    void* entries;                     // 1A0
 };
 static_assert(sizeof(Struct_14045f6c0_factoryMgr) == 0x1A8, "Struct_14045f6c0_factoryMgr layout");
 }
@@ -549,7 +551,7 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
         Struct_14045f6c0_factoryMgr* factoryMgr = (Struct_14045f6c0_factoryMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) factory manager singleton
         unsigned hash;  // src: GUESS (low) hash of key string
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)keyStr.data);  // CRC32Calculator::SizeOf64
-        FactoryEntry* table = (FactoryEntry*)factoryMgr->table;
+        FactoryEntry* table = (FactoryEntry*)factoryMgr->entries;
         if (table) {
             unsigned mask = factoryMgr->capacity - 1;
             FactoryEntry* entry = &table[hash & mask];

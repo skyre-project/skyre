@@ -66,6 +66,7 @@ struct BipedAnim;
 #include "types/UI.h"
 #include "types/VATS.h"
 #include "types/Struct_1404048e0.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/bhkUtilFunctions.h"
 extern "C" float DAT_141b5be9c;
@@ -194,36 +195,6 @@ struct NiPtr {
 };
 
 }
-namespace {
-// Struct_1406a98a0_handlerMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a98a0_handlerMgr {
-    unsigned char _pad_0[0x224];
-    unsigned int capacity;  // 224  src: GUESS (medium)
-    unsigned char _pad_228[0x8];
-    char* sentinel;  // 230  src: GUESS (medium)
-    unsigned char _pad_238[0x180];
-    char* table;  // 3B8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406a98a0_handlerMgr) == 0x3C0, "Struct_1406a98a0_handlerMgr layout");
-}
-namespace {
-// Struct_1406a98a0_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a98a0_handler {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1406a98a0_handler) == 0x8, "Struct_1406a98a0_handler layout");
-}
-namespace {
-// Struct_1406a98a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406a98a0_entry {
-    int typeId;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* handler;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406a98a0_entry) == 0x18, "Struct_1406a98a0_entry layout");
-}
-extern "C" void BSCRC32_CRC_4Bytes(unsigned*, int);  // 140ce2570
 extern "C" char* DAT_143243328;
 extern "C" void sub_1407a8460(void* p);
 extern "C" void sub_1407983e0(char* a, char* b);
@@ -938,26 +909,11 @@ unsigned int Actor::OnApproachDoor(void* source__p) {
 // sub_1406a98a0 -- look up handler by p2's type id in the manager's hash table and forward (vfunc 1); default result 1.
 long long Actor::HandleMovementMessage(MovementMessageMovementTypeChange* obj /* src: GUESS (low) */) {
     SKD_FN(1406a98a0);
-    Struct_1406a98a0_handlerMgr* handlerMgr = (Struct_1406a98a0_handlerMgr*)g_pBSTStaticFreeList;  // src: GUESS (medium) manager global
-    int typeId = obj->GetType();  // src: GUESS (medium) type id from vfunc 1
-    unsigned hash;  // src: GUESS (medium) hash of typeId
-    BSCRC32_CRC_4Bytes(&hash, typeId);
-    char* table = handlerMgr->table;  // src: GUESS (medium) hash table base
-    if (table != 0) {
-        unsigned long long bucket = (handlerMgr->capacity - 1u) & hash;  // src: GUESS (medium) bucket index mask
-        Struct_1406a98a0_entry* entry = &((Struct_1406a98a0_entry*)table)[bucket];  // src: GUESS (medium) bucket entry
-        if (entry->next != nullptr) {
-            do {
-                if (entry->typeId == typeId) {
-                    Struct_1406a98a0_handler* handler = (Struct_1406a98a0_handler*)entry->handler;  // src: GUESS (medium) registered handler
-                    if (handler == 0) return 1;  // no handler registered for this type id
-                    return ((long long (*)(void*, void*, void*))(*(const ActorMovementMessageMap_vtbl**)handler)->HandleMessage)(handler, this, obj);  // class: RECORDED (receiver seen in the original game)
-                }
-                entry = (Struct_1406a98a0_entry*)entry->next;  // src: GUESS (medium) chain link
-            } while ((char*)entry != handlerMgr->sentinel);
-        }
-    }
-    return 1;  // default result when no matching entry is found
+    void* handler = nullptr;  // src: GUESS (medium) registered handler
+    ((const hash_map::StaticTable<int, void*, 16>*)((char*)g_pBSTStaticFreeList + 0x220))->Find(obj->GetType(), handler);
+    if (!handler)
+        return 1;
+    return ((long long (*)(void*, void*, void*))(*(const ActorMovementMessageMap_vtbl**)handler)->HandleMessage)(handler, this, obj);
 }
 
 // sub_1406a9c90  name: Actor::SendPlacementRequest  // src: GUESS (confidence: low) (packs formId, position, rotation and scale into a record sent to a controller's vtable; name is a gu)

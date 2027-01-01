@@ -1,5 +1,6 @@
 // BSAnimationGraphManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAnimationGraphManager.h
+#include "hash_map.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "polymorphic_object.h"
@@ -146,11 +147,13 @@ namespace {
 // Struct_14054baf0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054baf0_result {
     unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned int handle;                 // 08  src: GUESS (medium)
-    unsigned int unk0C;                 // 0C
-    Struct_14054baf0_result* next;     // 10  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_14054baf0_result) == 0x18, "Struct_14054baf0_result layout");
+
+// What the map of the synchronised animation has for one character. src: SHAPE
+struct Struct_14054baf0_value {
+    unsigned int handle;  // 00  src: GUESS (medium)
+    unsigned int unk04;   // 04
+};
 }
 
 namespace {
@@ -273,18 +276,6 @@ struct Struct_14054baf0_owner {
 static_assert(sizeof(Struct_14054baf0_owner) == 0x10, "Struct_14054baf0_owner layout");
 }
 
-namespace {
-// Struct_14054baf0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14054baf0_table {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long buckets;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14054baf0_table) == 0x30, "Struct_14054baf0_table layout");
-}
 
 namespace {
 // Struct_140a0b040_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -414,7 +405,7 @@ extern "C" bool sub_140bcf800(char* self, long long* key);
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" void* BShkbAnimationGraph_GetClassID(void* self);  // 140bd2ff0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" char BSScatterTable_Insert_4bf10(char* tbl, unsigned long long* key, unsigned* val, char* scratch);  // 14054bf10
+extern "C" char BSScatterTable_Insert_4bf10(void* table, const void* key, const void* value, char* scratch);  // 14054bf10
 extern "C" char DAT_14326fb50[];
 extern "C" {
 void _mm_lfence(void);
@@ -984,35 +975,18 @@ int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medi
                 if (result->key == *(unsigned long long*)BShkbAnimationGraph_GraphTypeName) {
                     BShkbAnimationGraph* entry = (BShkbAnimationGraph*)entrySlot->graph;  // src: GUESS (medium) matching entry object
                     Struct_14054baf0_owner* owner = (Struct_14054baf0_owner*)*ownerSlot;  // src: GUESS (medium) table owner
-                    unsigned val[2];  // src: GUESS (medium) one 8-byte record at rsp+0x28
-                    val[0] = 0;
-                    unsigned long long key = (unsigned long long)&entry->characterInstance;  // src: GUESS (medium) lookup key
-                    Struct_14054baf0_table* table = (Struct_14054baf0_table*)owner->table;  // src: GUESS (medium) hash table object
-                    unsigned hashOut;  // src: GUESS (low) hash output of sub_140ce25f0
-                    BSCRC32_CRC_8Bytes(&hashOut, key);
-                    unsigned long long buckets = table->buckets;  // src: GUESS (low) bucket array
-                    if (buckets) {
-                        result = &((Struct_14054baf0_result*)buckets)[(hashOut & (unsigned)(table->capacity - 1))];
-                        for (bool done = result->next == 0; !done;
-                             done = (unsigned long long)result == table->sentinel) {
-                            if (result->key == key) {
-                                val[0] = result->handle;
-                                val[1] = result->unk0C;
-                                goto LABEL_13;
-                            }
-                            result = result->next;
-                        }
-                    }
-                    {
+                    Struct_14054baf0_value value;  // src: GUESS (medium) what the map has for the character
+                    value.handle = 0;
+                    const uint64_t key = (uint64_t)&entry->characterInstance;  // src: GUESS (medium) lookup key
+                    if (!hash_map::TableOf<uint64_t, Struct_14054baf0_value>(*(clib::BSTScatterTable*)owner->table).Find(key, value)) {
                         unsigned scratchIn[2];  // src: GUESS (low) scratch for sub_1402f60c0
-                        val[0] = *TESObjectREFR_GetHandle_f60c0((char*)owner->reference, scratchIn);
+                        value.handle = *TESObjectREFR_GetHandle_f60c0((char*)owner->reference, scratchIn);
+                        value.unk04 = 0xFFFFFFFF;
+                        char scratch[16];  // src: GUESS (low) scratch for sub_14054bf10
+                        result = (Struct_14054baf0_result*)BSScatterTable_Insert_4bf10((char*)((Struct_14054baf0_unk00*)owner->table)->lookupTable, &key, &value, scratch);
                     }
-                    val[1] = 0xFFFFFFFF;
-                    char scratch[16];  // src: GUESS (low) scratch for sub_14054bf10
-                    result = (Struct_14054baf0_result*)BSScatterTable_Insert_4bf10((char*)((Struct_14054baf0_unk00*)owner->table)->lookupTable, &key, val, scratch);
                 }
             }
-        LABEL_13:
             ++index;
         } while (index < this->graphs.size);
     }

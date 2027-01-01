@@ -16,6 +16,7 @@
 #include <windows.h>
 #include "types/BSDismemberSkinInstance.h"
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140f09490_unk10_el.h"
 #include "new_object.h"
@@ -214,22 +215,12 @@ NiObject* NiSkinInstance::CreateClone(void* table__p /* src: GUESS (low) */) {
     SKD_FN(140f09490);
     NiCloningProcess* table = (NiCloningProcess*)table__p;
     uint64_t key = (uint64_t)this->rootParent;  // src: GUESS (medium)
-    unsigned int hash1;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash1, key);
-    uint64_t bucketArray = (unsigned long long)table->cloneMap.entries;  // src: GUESS (medium)
-    if (bucketArray) {
-        Struct_140f09490_bucket* bucket = &((Struct_140f09490_bucket*)bucketArray)[(hash1 & (table->cloneMap.capacity - 1))];  // src: GUESS (medium)
-        if (bucket->next) {
-            while (bucket->key != key) {
-                bucket = (Struct_140f09490_bucket*)bucket->next;
-                if (bucket == table->cloneMap.sentinel)
-                    goto check_children;
-            }
-            goto found;
-        }
+    uint64_t value;
+    if (hash_map::TableOf<uint64_t, uint64_t>(table->cloneMap).Find(key, value)) {
+        goto found;
     }
 
-check_children: {
+{
     unsigned int boneCount = this->skinData->bones;  // src: GUESS (medium)
     unsigned int boneIdx = 0;  // src: GUESS (medium)
     if (!boneCount)

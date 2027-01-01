@@ -76,9 +76,9 @@ extern "C" void sub_1411f3dd0(BSPathManager* owner /* src: GUESS (low) */, u64* 
         unsigned long long key = *keyPtr;  // src: GUESS (high) (lookup key)
         unsigned hash;  // src: GUESS (medium) (bucket hash from sub_140ce25f0)
         BSCRC32_CRC_8Bytes(&hash, key);
-        char* bucket = (char*)self->requestMapEntries;  // src: GUESS (medium) (bucket array)
+        char* bucket = (char*)self->requestMap.entries;  // src: GUESS (medium) (bucket array)
         if (bucket) {
-            Struct_1411f3dd0_entry* entry = &((Struct_1411f3dd0_entry*)bucket)[(hash & (unsigned)((int)self->requestMapCapacity - 1))];  // src: GUESS (medium) (chain head)
+            Struct_1411f3dd0_entry* entry = &((Struct_1411f3dd0_entry*)bucket)[(hash & (unsigned)((int)self->requestMap.capacity - 1))];  // src: GUESS (medium) (chain head)
             bool atEnd = entry->next == nullptr;  // src: GUESS (medium) (chain terminator check)
             while (!atEnd) {
                 if (entry->key == key) {
@@ -95,7 +95,7 @@ extern "C" void sub_1411f3dd0(BSPathManager* owner /* src: GUESS (low) */, u64* 
                     break;
                 }
                 entry = (Struct_1411f3dd0_entry*)entry->next;
-                atEnd = (char*)entry == (char*)self->requestMapSentinel;
+                atEnd = (char*)entry == (char*)self->requestMap.sentinel;
             }
         }
     }

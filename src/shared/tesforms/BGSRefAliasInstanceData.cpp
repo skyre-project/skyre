@@ -8,7 +8,10 @@
 #include "types/TESForm.h"
 #include <stdint.h>
 #include "types/BGSSaveGameBuffer.h"
+#include "hash_map.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
+extern "C" clib::BSTScatterTableBody g_BGSRefAlias_Load_data_4;  // the whole hash map
 struct BGSBaseAlias;
 struct TESForm;
 // Opaque_1401873a0_found: an object the code only passes on; src: SHAPE (class not known)
@@ -16,20 +19,11 @@ struct Opaque_1401873a0_found;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 extern "C" BGSBaseAlias* TESQuest_GetAlias(void* quest, int key);  // 1403d31f0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de418[];
 extern "C" unsigned int DAT_14209a444;
 extern "C" void* DAT_14209a450;
 extern "C" void* DAT_14209a460;
-namespace {
-
-struct ScatterEntry {
-    void* key;
-    void* value;
-    ScatterEntry* next;
-};
-}
 struct BGSSaveGameBuffer;
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 
@@ -52,21 +46,7 @@ void BGSRefAliasInstanceData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
     }
     BGSBaseAlias* keyPtr = (BGSBaseAlias*)outPair->alias;  // src: GUESS (medium)
     if (keyPtr) {
-        BSCRC32_CRC_8Bytes(&formId, (unsigned long long)keyPtr);
-        ScatterEntry* table = (ScatterEntry*)g_BGSRefAlias_pScatterEntry_5;  // src: GUESS (medium)
-        if (table) {
-            ScatterEntry* cur = &table[(unsigned)formId & (g_BGSRefAlias_int_4 - 1)];  // src: GUESS (medium)
-            if (cur->next) {
-                ScatterEntry* sentinel = (ScatterEntry*)g_BGSRefAlias_pScatterEntry_4;  // src: GUESS (medium)
-                while (cur->key != keyPtr) {
-                    cur = cur->next;
-                    if (cur == sentinel)
-                        goto done;
-                }
-                found = (Opaque_1401873a0_found*)cur->value;
-            }
-        }
-    done:
+        hash_map::TableOf<uint64_t, Opaque_1401873a0_found*>(g_BGSRefAlias_Load_data_4).GetAt((unsigned long long)keyPtr, found);
         outPair->instancedPackages = found;
     }
 }

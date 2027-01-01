@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "free_global_block.h"
 #include "types/MemoryManager.h"
+#include "hash_map.h"
 
 namespace {
 // Struct_Arr_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -94,12 +95,7 @@ struct Struct_141499f20_self {
     void* sinks;                        // 00  src: GUESS (low) (field of BSScript__ErrorLogger)
     unsigned char eventSource[0x58];          // 08  src: GUESS (medium)
     unsigned char threadErrorsLock[0x10];          // 60  src: GUESS (low) (field of BSScript__ErrorLogger)
-    unsigned char counterMap[0x4];           // 70  src: GUESS (medium)
-    unsigned int capacity;                 // 74  src: GUESS (medium)
-    unsigned char _pad_78[0x8];
-    void* sentinel;  // 80  src: GUESS (medium)
-    unsigned char _pad_88[0x8];
-    void* buckets;  // 90  src: GUESS (low)
+    clib::BSTScatterTableBody counterMap;// 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141499f20_self) == 0x98, "Struct_141499f20_self layout");
 }
@@ -178,16 +174,6 @@ extern "C" void AtexitReleaseStaticBSFixedString(void);  // 1417c05d0
 extern "C" void sub_1417c0610(void);
 extern "C" void ReleaseStaticFixedString_AtExit(void);  // 1417c05e0
 extern "C" void ReleaseStaticBSFixedString_c0600(void);  // 1417c0600
-namespace {
-// Struct_14149a3c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14149a3c0_node {
-    unsigned int threadID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x8];
-    unsigned int count;                 // 0C  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14149a3c0_node) == 0x18, "Struct_14149a3c0_node layout");
-}
 // 140ce2570
 namespace {
 struct Release {
@@ -274,9 +260,9 @@ void BSScript__ErrorLogger::PostError(const char* file /* src: GUESS (high) */, 
         unsigned tid = GetCurrentThreadId();  // src: GUESS (high) thread id used as map key
         unsigned hash;  // src: GUESS (medium) hash of tid
         BSCRC32_CRC_4Bytes(&hash, tid);
-        char* buckets = (char*)self->buckets;  // src: GUESS (low) hash bucket array
+        char* buckets = (char*)self->counterMap.entries;  // src: GUESS (low) hash bucket array
         if (buckets) {
-            Struct_141499f20_n* n = (Struct_141499f20_n*)(buckets + (unsigned long long)(self->capacity - 1 & hash) * 0x18);  // src: GUESS (low) current map node
+            Struct_141499f20_n* n = (Struct_141499f20_n*)(buckets + (unsigned long long)(self->counterMap.capacity - 1 & hash) * 0x18);  // src: GUESS (low) current map node
             bool end = n->next == nullptr;  // src: GUESS (low) end-of-chain flag
             while (!end) {
                 if (n->threadID == tid) {
@@ -284,7 +270,7 @@ void BSScript__ErrorLogger::PostError(const char* file /* src: GUESS (high) */, 
                     break;
                 }
                 n = n->next;
-                end = (char*)n == (char*)self->sentinel;
+                end = (char*)n == (char*)self->counterMap.sentinel;
             }
         }
         if (sev == 1)
@@ -401,25 +387,8 @@ void BSScript__ErrorLogger::SeverityAsString(int aeSeverity /* name src: FO4_PDB
 unsigned int BSScript__ErrorLogger::GetCurrentThreadSlotValue() {
     SKD_FN(14149a3c0);
     Release g;  // src: GUESS (low) RAII guard that releases the recursive lock on return
-    unsigned int result = 0;  // src: GUESS (high) returned slot value, 0 if not found
     BSAutoLock_BSSpinLock_ctor(&g.p, &this->threadErrorsLock);
-    unsigned int tid = GetCurrentThreadId();  // src: GUESS (medium) current thread id, the key being searched
-    unsigned hashed;  // src: GUESS (medium) hash of thread id used as bucket index
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hashed, tid);
-    Struct_14149a3c0_node* slots = (Struct_14149a3c0_node*)this->threadErrors.entries;  // src: GUESS (medium) bucket array base
-    if (slots) {
-        unsigned long long idx = (unsigned long long)(this->threadErrors.capacity - 1) & (unsigned long long)hashed;  // src: GUESS (medium) bucket index mask
-        Struct_14149a3c0_node* node = &slots[idx];  // src: GUESS (medium) current chain node
-        if (node->next != 0) {
-            for (;;) {
-                if (node->threadID == tid) {
-                    result = node->count;
-                    break;
-                }
-                node = (Struct_14149a3c0_node*)node->next;
-                if ((char*)node == (char*)this->threadErrors.sentinel) break;
-            }
-        }
-    }
-    return result;
+    Counts counts = {0, 0, 0};
+    hash_map::TableOf<uint32_t, Counts>(this->threadErrors).Find(GetCurrentThreadId(), counts);
+    return counts.c2;
 }

@@ -24,6 +24,7 @@
 #include "ni_object_array.h"
 #include "types/Struct_140f507a0.h"
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiTimeControllerState.h"
 #include "types/NiCloningProcess.h"
@@ -219,15 +220,6 @@ struct Rel {
 }
 extern "C" char sub_140f581b0(NiControllerSequence* self, NiControllerSequence* seq, float easeOutTime, float destTime, int priority, float startOffset, float c, NiControllerSequence* e);
 extern "C" float DAT_141b5be28;
-namespace {
-// Struct_140f51ce0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f51ce0_node {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned long long next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f51ce0_node) == 0x18, "Struct_140f51ce0_node layout");
-}
 extern "C" float flt_141B5BE28;
 namespace {
 struct StrGuard {
@@ -253,12 +245,8 @@ struct Struct_140f4f760_object {
     void* sequences;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x2];
     unsigned short sequenceCount;  // 5A  src: GUESS (medium)
-    unsigned char _pad_5C[0x20];
-    unsigned int mapCapacity;  // 7C  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* mapSentinel;  // 88  src: GUESS (medium)
-    unsigned char _pad_90[0x8];
-    void* mapEntries;  // 98  src: GUESS (medium)
+    unsigned char _pad_5C[0x14];        // 5C
+    clib::BSTScatterTable map;          // 70
 };
 static_assert(sizeof(Struct_140f4f760_object) == 0xA0, "Struct_140f4f760_object layout");
 }
@@ -673,27 +661,16 @@ bool NiControllerManager::AddAllSequencesFromFile(char* ctx /* src: GUESS (low) 
 long long NiControllerManager::RemoveSequence(void* const* keySrc /* src: GUESS (medium) */, volatile long** refOut /* src: GUESS (medium) */) {
     SKD_FN(140f50310);
     Opaque_140f50310_hitValue* hitValue = 0;  // src: GUESS (medium) value found in the bucket node
-    unsigned hash;  // src: GUESS (medium) hash of the key
     unsigned long long key;  // src: GUESS (medium) key copied from keySrc
     unsigned char found = 0;  // src: GUESS (medium) set when the key was located
     long long result;  // src: GUESS (low) return value on the release path
     {
         BSFixedString_ctor_b1040((void**)&key, keySrc);
-        BSCRC32_CRC_8Bytes(&hash, key);
-        char* entries = (char*)this->stringMap.entries;  // src: GUESS (medium) bucket array base
-        if (entries) {
-            Struct_140f50310_node* node = (Struct_140f50310_node*)(entries + 0x18ULL * (hash & (unsigned)(this->stringMap.capacity - 1)));  // src: GUESS (medium) current bucket node
-            if (node->next) {
-                while (node->unk00 != key) {
-                    node = (Struct_140f50310_node*)node->next;
-                    if (node == this->stringMap.sentinel)
-                        goto LABEL_7;
-                }
-                hitValue = (Opaque_140f50310_hitValue*)node->unk08;
-                found = 1;
-            }
+        void* value;
+        if (hash_map::TableOf<uint64_t, void*>(this->stringMap).Find(key, value)) {
+            hitValue = (Opaque_140f50310_hitValue*)value;
+            found = 1;
         }
-        LABEL_7:
         BSFixedString_Release((clib::BSFixedString*)&key);
         if (found)
             return NiControllerManager_RemoveSequence_50460((char*)this, hitValue, refOut);
@@ -772,31 +749,19 @@ char NiControllerManager::StopBlendFromSequence(void* const* nameA /* src: GUESS
     SKD_FN(140f50fd0);
     unsigned long long keyA = 0;  // src: GUESS (medium) hashed key copied from nameA
     unsigned long long keyB = 0;  // src: GUESS (medium) hashed key copied from nameB
-    int hashA = 0;  // src: GUESS (medium) bucket hash of keyA
     int hashB = 0;  // src: GUESS (medium) bucket hash of keyB
     NiControllerSequence* sequenceA = 0;  // src: GUESS (medium) sequence found for nameA
     NiControllerSequence* sequenceB = 0;  // src: GUESS (medium) sequence found for nameB
-    char* bucketA = 0;  // src: GUESS (medium) bucket array base for nameA lookup
-    Struct_140f50310_node* nodeA = 0;  // src: GUESS (medium) chain node walked for nameA
     char* bucketB = 0;  // src: GUESS (medium) bucket array base for nameB lookup
     Struct_140f50310_node* nodeB = 0;  // src: GUESS (medium) chain node walked for nameB
     char lookupState = 1;  // src: GUESS (low) 1 = first lookup pending, 3 = second lookup started
     char found = 0;  // src: GUESS (medium) both lookups succeeded
 
     BSFixedString_ctor_b1040((void**)&keyA, nameA);
-    BSCRC32_CRC_8Bytes((unsigned*)&hashA, keyA);
-    bucketA = (char*)this->stringMap.entries;
-    if (!bucketA)
+    void* value;
+    if (!hash_map::TableOf<uint64_t, void*>(this->stringMap).Find(keyA, value))
         goto L5;
-    nodeA = (Struct_140f50310_node*)(bucketA + 0x18ULL * ((unsigned)hashA & (unsigned)((int)this->stringMap.capacity - 1)));
-    if (!nodeA->next)
-        goto L5;
-    while (nodeA->unk00 != keyA) {
-        nodeA = (Struct_140f50310_node*)nodeA->next;
-        if (nodeA == this->stringMap.sentinel)
-            goto L5;
-    }
-    sequenceA = (NiControllerSequence*)nodeA->unk08;
+    sequenceA = (NiControllerSequence*)value;
     BSFixedString_ctor_b1040((void**)&keyB, nameB);
     lookupState = 3;
     BSCRC32_CRC_8Bytes((unsigned*)&hashB, keyB);
@@ -833,31 +798,19 @@ char NiControllerManager::StopMorph(void* const* firstName /* src: GUESS (medium
     SKD_FN(140f51390);
     unsigned long long firstKey = 0;  // src: GUESS (medium)
     unsigned long long secondKey = 0;  // src: GUESS (medium)
-    int firstHash = 0;  // src: GUESS (medium)
     int secondHash = 0;  // src: GUESS (medium)
     NiControllerSequence* firstSeq = 0;  // src: GUESS (medium)
     NiControllerSequence* secondSeq = 0;  // src: GUESS (medium)
-    char* firstEntries = 0;  // src: GUESS (low)
-    Struct_140f50310_node* node = 0;  // src: GUESS (medium)
     char* secondEntries = 0;  // src: GUESS (low)
     Struct_140f50310_node* secondNode = 0;  // src: GUESS (medium)
     char lookupStage = 1;  // src: GUESS (low)
     char bothFound = 0;  // src: GUESS (medium)
 
     BSFixedString_ctor_b1040((void**)&firstKey, firstName);
-    BSCRC32_CRC_8Bytes((unsigned*)&firstHash, firstKey);
-    firstEntries = (char*)this->stringMap.entries;
-    if (!firstEntries)
+    void* value;
+    if (!hash_map::TableOf<uint64_t, void*>(this->stringMap).Find(firstKey, value))
         goto NotFound;  // src: GUESS (low)
-    node = (Struct_140f50310_node*)(firstEntries + 0x18ULL * ((unsigned)firstHash & (unsigned)((int)this->stringMap.capacity - 1)));
-    if (!node->next)
-        goto NotFound;  // src: GUESS (low)
-    while (node->unk00 != firstKey) {
-        node = (Struct_140f50310_node*)node->next;
-        if (node == this->stringMap.sentinel)
-            goto NotFound;  // src: GUESS (low)
-    }
-    firstSeq = (NiControllerSequence*)node->unk08;
+    firstSeq = (NiControllerSequence*)value;
     BSFixedString_ctor_b1040((void**)&secondKey, secondName);
     lookupStage = 3;
     BSCRC32_CRC_8Bytes((unsigned*)&secondHash, secondKey);
@@ -1006,29 +959,16 @@ char NiControllerManager::ActivateSequence(void** key /* src: GUESS (medium) */,
     unsigned long long key64;  // src: GUESS (medium)
     void* extraKeyCopy;  // src: GUESS (medium)
     void* extraValue[2];  // src: GUESS (low)
-    unsigned hash32;  // src: GUESS (medium)
     NiControllerSequence* entry = 0;  // src: GUESS (medium)
     char found = 0;  // src: GUESS (medium)
     char extraMatch;  // src: GUESS (medium)
 
     BSFixedString_ctor_b1040((void**)&key64, key);
-    BSCRC32_CRC_8Bytes(&hash32, key64);
-    // bucket walk over the chained string map; a miss leaves found = 0
-    char* entryArray = (char*)this->stringMap.entries;  // src: GUESS (low)
-    if (entryArray) {
-        unsigned long long bucketIdx = hash32 & (unsigned)((int)this->stringMap.capacity - 1);
-        Struct_140f50310_node* node = (Struct_140f50310_node*)(entryArray + bucketIdx * 0x18);  // src: GUESS (low)
-        if (node->next) {
-            while (node->unk00 != key64) {
-                node = (Struct_140f50310_node*)node->next;
-                if (node == this->stringMap.sentinel)
-                    goto LABEL_7;
-            }
-            entry = (NiControllerSequence*)node->unk08;
-            found = 1;
-        }
+    void* value;
+    if (hash_map::TableOf<uint64_t, void*>(this->stringMap).Find(key64, value)) {
+        entry = (NiControllerSequence*)value;
+        found = 1;
     }
-LABEL_7:
     BSFixedString_Release((clib::BSFixedString*)&key64);
     if (!found)
         return 0;
@@ -1063,22 +1003,10 @@ char NiControllerManager::BlendFromPose(NiControllerSequence* sequence /* src: G
 char NiControllerManager::HasSequence(void* const* nameKey /* src: GUESS (medium) */) {
     SKD_FN(140f51ce0);
     unsigned long long hashedKey;  // src: GUESS (medium) key produced by sub_140eb1040
-    unsigned bucketHash;  // src: GUESS (medium) CRC32 of hashedKey
     BSFixedString_ctor_b1040((void**)&hashedKey, nameKey);
-    BSCRC32_CRC_8Bytes(&bucketHash, hashedKey);
-    unsigned long long entryTable = (unsigned long long)this->stringMap.entries;  // src: GUESS (medium)
-    if (entryTable) {
-        // bucket index = hash & (capacity - 1), buckets are 24 bytes
-        unsigned long long bucketIdx = (unsigned long long)(this->stringMap.capacity - 1) & (unsigned long long)bucketHash;  // src: GUESS (high)
-        Struct_140f51ce0_node* node = (Struct_140f51ce0_node*)(entryTable + bucketIdx * 24);  // src: GUESS (medium)
-        if (node->next) {
-            // walk the collision chain until the key matches or we reach the sentinel
-            do {
-                if (node->unk00 == hashedKey)
-                    break;
-                node = (Struct_140f51ce0_node*)node->next;
-            } while ((unsigned long long)node != (unsigned long long)this->stringMap.sentinel);
-        }
+    const uint64_t key = hashedKey;
+    uint64_t value;
+    if (hash_map::TableOf<uint64_t, uint64_t>(this->stringMap).Find(key, value)) {
     }
     BSFixedString_Release((clib::BSFixedString*)&hashedKey);
     return 0;
@@ -1095,42 +1023,30 @@ bool NiControllerManager::TransitionSequences(void* const* keyA /* src: GUESS (m
 
     {
         StrGuard firstKey(keyA);
-        unsigned firstHash;
-        BSCRC32_CRC_8Bytes(&firstHash, (unsigned long long)firstKey.p);
+        char* value;
+        if (hash_map::TableOf<hash_map::StringKey, char*>(this->stringMap).Find(*(const hash_map::StringKey*)&firstKey.p, value)) {
+            val1 = (NiControllerSequence*)value;
+            {
+                StrGuard secondKey(keyB);
+                unsigned secondHash;
+                BSCRC32_CRC_8Bytes(&secondHash, (unsigned long long)secondKey.p);
 
-        Entry* table = (Entry*)this->stringMap.entries;
-        if (table) {
-            Entry* firstEntry = &table[firstHash & (this->stringMap.capacity - 1)];
-            if (firstEntry->next) {
-                while (firstEntry->key != (unsigned long long)firstKey.p) {
-                    firstEntry = firstEntry->next;
-                    if (firstEntry == this->stringMap.sentinel)
-                        goto done_lookup;
-                }
-                val1 = (NiControllerSequence*)firstEntry->val;
-                {
-                    StrGuard secondKey(keyB);
-                    unsigned secondHash;
-                    BSCRC32_CRC_8Bytes(&secondHash, (unsigned long long)secondKey.p);
-
-                    Entry* table2 = (Entry*)this->stringMap.entries;
-                    if (table2) {
-                        Entry* secondEntry = &table2[secondHash & (this->stringMap.capacity - 1)];
-                        if (secondEntry->next) {
-                            while (secondEntry->key != (unsigned long long)secondKey.p) {
-                                secondEntry = secondEntry->next;
-                                if (secondEntry == this->stringMap.sentinel)
-                                    goto done_k2;
-                            }
-                            val2 = (NiControllerSequence*)secondEntry->val;
-                            found = true;
+                Entry* table2 = (Entry*)this->stringMap.entries;
+                if (table2) {
+                    Entry* secondEntry = &table2[secondHash & (this->stringMap.capacity - 1)];
+                    if (secondEntry->next) {
+                        while (secondEntry->key != (unsigned long long)secondKey.p) {
+                            secondEntry = secondEntry->next;
+                            if (secondEntry == this->stringMap.sentinel)
+                                goto done_k2;
                         }
+                        val2 = (NiControllerSequence*)secondEntry->val;
+                        found = true;
                     }
-                done_k2:;
                 }
+            done_k2:;
             }
         }
-    done_lookup:;
     }
 
     // Both keys must resolve before the two sequences are activated in turn
@@ -1190,26 +1106,11 @@ bool NiControllerManager::IsEqual(NiObject* object) {
             val = cur->val;
         }
 
-        unsigned hash;
-        ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, (unsigned long long)k.data);
-
-        MapEntry* tbl2 = (MapEntry*)((Struct_140f4f760_object*)object)->mapEntries;
-        if (!tbl2)
+        void* value;
+        if (!hash_map::TableOf<hash_map::StringKey, void*>(((Struct_140f4f760_object*)object)->map).GetAt(*(const hash_map::StringKey*)&k.data, value))
             return false;
-
-        MapEntry* otherEntry = tbl2 + (hash & (((Struct_140f4f760_object*)object)->mapCapacity - 1));
-        if (!otherEntry->next)
-            return false;
-
-        MapEntry* sentinel = (MapEntry*)((Struct_140f4f760_object*)object)->mapSentinel;
-        while (otherEntry->key != k.data) {
-            otherEntry = otherEntry->next;
-            if (otherEntry == sentinel)
-                return false;
-        }
-
         typedef bool (*EqFn)(void*, void*);
-        if (!(*(EqFn*)(*(char**)val + 0xE0))(val, otherEntry->val))
+        if (!(*(EqFn*)(*(char**)val + 0xE0))(val, value))
             return false;
 
         do {

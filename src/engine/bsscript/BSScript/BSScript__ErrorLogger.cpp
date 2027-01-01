@@ -5,15 +5,8 @@
 #include <emmintrin.h>
 #include "pex1_common.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
 
-namespace {
-// Struct_141499d90_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141499d90_buckets_el {
-    unsigned char threadId[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char _pad_8[0x10];
-};
-static_assert(sizeof(Struct_141499d90_buckets_el) == 0x18, "Struct_141499d90_buckets_el layout");
-}
 
 namespace {
 // Struct_14149a1f0_n_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -76,11 +69,6 @@ struct Guard_141499d90 {
 struct Counts {
     int c0, c1, c2; /* src: GUESS (medium) */
 };
-struct Node {
-    unsigned tid; /* src: GUESS (medium) */
-    Counts counts; /* src: GUESS (medium) */
-    Node* next; /* src: GUESS (medium) */
-};
 }
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 namespace {
@@ -98,26 +86,12 @@ struct P {
 // {owner=0; mfence; CAS(count,1->0);} else --count; }.
 void BSScript__ErrorLogger::RecordError(void* a /* src: GUESS (low) */, unsigned kind /* src: GUESS (medium) */) {
     SKD_FN(141499d90);
-    if (kind - 1 < 3) {
+    if (kind - 1 < 3) {  // error kinds 1, 2 and 3 are counted for each thread
         Guard_141499d90 g;  // src: GUESS (high)
         BSAutoLock_BSSpinLock_ctor(&g, &this->threadErrorsLock);
         Counts cnt = {0, 0, 0};  // src: GUESS (medium)
         unsigned tid = GetCurrentThreadId();  // src: GUESS (medium)
-        unsigned hash;  // src: GUESS (medium)
-        BSCRC32_CRC_4Bytes(&hash, tid);
-        Node* buckets = (Node*)this->threadErrors.entries;  // src: GUESS (medium)
-        if (buckets) {
-            Node* n = (Node*)((Struct_141499d90_buckets_el*)buckets)[(unsigned long long)(this->threadErrors.capacity - 1 & hash)].threadId;  // src: GUESS (low)
-            bool end = n->next == 0;  // src: GUESS (medium)
-            while (!end) {
-                if (n->tid == tid) {
-                    cnt = n->counts;
-                    break;
-                }
-                n = n->next;
-                end = n == (Node*)this->threadErrors.sentinel;
-            }
-        }
+        hash_map::TableOf<uint32_t, Counts>(this->threadErrors).GetAt(tid, cnt);
         if (kind == 1)
             cnt.c2 = cnt.c2 + 1;
         else if (kind == 2)

@@ -62,10 +62,10 @@ extern "C" bool sub_1409b41f0(Struct_1409b40a0* self /* src: GUESS (medium) */, 
 
     BSRecursiveLock_Lock(lock, 0);
     BSCRC32_CRC_4Bytes(&hash, key);
-    char* table = (char*)self->unk98;  // src: GUESS (medium) (bucket array)
+    char* table = (char*)self->map.entries;  // src: GUESS (medium) (bucket array)
     if (table) {
-        bucket = &((Struct_1409b41f0_bucket*)table)[(unsigned long long)(hash & (self->unk7C - 1))];
-        for (atEnd = bucket->next == nullptr; !atEnd; atEnd = (char*)bucket == (char*)self->unk88) {
+        bucket = &((Struct_1409b41f0_bucket*)table)[(unsigned long long)(hash & (self->map.capacity - 1))];
+        for (atEnd = bucket->next == nullptr; !atEnd; atEnd = (char*)bucket == (char*)self->map.sentinel) {
             if (bucket->key == key) {
                 volatile long* refCount = (volatile long*)bucket->entry;  // src: GUESS (medium) (intrusive refcount)
                 if (refCount) {

@@ -34,6 +34,7 @@
 #include "types/CombatBehaviorContext.h"
 #include "types/MemoryManager.h"
 #include "array_add_item.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/CombatInventory.h"
 #include "types/AIProcess.h"
@@ -539,16 +540,6 @@ extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out); 
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTHashMap_Insert_644c0(char* self, void** key, unsigned* val, char* out);  // 1405644c0
 extern "C" char DAT_1420b9ff0[];
-namespace {
-// Struct_140563540_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140563540_node {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int valueOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140563540_node) == 0x18, "Struct_140563540_node layout");
-}
 namespace {
 struct RefRelease {
     char* p;
@@ -1799,9 +1790,9 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
         unsigned hashKey;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)TargetUnreachableDistanceKey);
         unsigned slotOffset;  // src: GUESS (medium)
-        char* bucketArray = (char*)table->mapEntries;  // src: GUESS (medium)
+        char* bucketArray = (char*)table->map.entries;  // src: GUESS (medium)
         if (bucketArray) {
-            Struct_140563320_node* node = &((Struct_140563320_node*)bucketArray)[(hashKey & (unsigned)(table->mapCapacity - 1))];  // src: GUESS (medium)
+            Struct_140563320_node* node = &((Struct_140563320_node*)bucketArray)[(hashKey & (unsigned)(table->map.capacity - 1))];  // src: GUESS (medium)
             bool atEnd = node->next == 0;  // src: GUESS (medium)
             while (!atEnd) {
                 if (node->key == TargetUnreachableDistanceKey) {
@@ -1809,7 +1800,7 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
                     goto LABEL_24;
                 }
                 node = (Struct_140563320_node*)node->next;
-                atEnd = node == table->mapSentinel;
+                atEnd = node == table->map.sentinel;
             }
         }
         {
@@ -1853,22 +1844,10 @@ bool CombatController::IsTargetReachable(float threshold /* src: GUESS (medium) 
     keyBuf[0] = 0;
     CombatBlackboard* table = this->blackboard;  // src: GUESS (medium)
     char* tempRef = 0;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&keyBuf[2], (unsigned long long)TargetUnreachableDistanceKey);
     float cachedValue = 0.0f;  // src: GUESS (medium)
-    char* entries = (char*)table->mapEntries;  // src: GUESS (low)
-    if (entries) {
-        Struct_140563540_node* node = (Struct_140563540_node*)(entries + 0x18 * (size_t)(keyBuf[2] & (unsigned)(table->mapCapacity - 1)));  // src: GUESS (medium)
-        if (node->next) {
-            for (;;) {
-                if (node->key == TargetUnreachableDistanceKey) {
-                    cachedValue = *(float*)(node->valueOffset + (char*)table->stackBuffer);
-                    break;
-                }
-                node = (Struct_140563540_node*)node->next;
-                if (node == table->mapSentinel)
-                    break;
-            }
-        }
+    unsigned int value;
+    if (hash_map::TableOf<uint64_t, uint32_t>(table->map).Find((unsigned long long)TargetUnreachableDistanceKey, value)) {
+        cachedValue = *(float*)(value + (char*)table->stackBuffer);
     }
     if (cachedValue > threshold)
         return 0;

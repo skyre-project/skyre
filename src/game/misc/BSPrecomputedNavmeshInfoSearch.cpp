@@ -38,10 +38,10 @@ long long* BSPrecomputedNavmeshInfoSearch::Construct() {
     listHead->unk20 = 0;
     listHead->unk28 = 0;
     listHead->unk30 = 0;
-    *(long long*)&this->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(void**)&this->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
-    *(void**)&this->nodeMapEntries = 0;
+    *(long long*)&this->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(void**)&this->nodeMap.sentinel = g_BSNavmeshInfoSearch_ctor_data;
+    *(void**)&this->nodeMap.entries = 0;
     ((BSPrecomputedNavmeshInfoSearch*)((long long*)this))->searchQueueMaxFitness = 0xbf800000;
     memset((long long*)this + 0xf, 0, 0xa0);
     this->bestNodeSoFar = 0;

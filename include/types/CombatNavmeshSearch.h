@@ -74,11 +74,11 @@ static_assert(offsetof(CombatNavmeshSearch, nextNodeSlot) == 0x28, "CombatNavmes
 static_assert(offsetof(CombatNavmeshSearch, oldestNodeSlot) == 0x30, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, allocatedNodeCount) == 0x38, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, unk40) == 0x40, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, nodeMapCapacity) == 0x4C, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, nodeMapFree) == 0x50, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, nodeMapGood) == 0x54, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, nodeMapSentinel) == 0x58, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, nodeMapEntries) == 0x68, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, nodeMap.capacity) == 0x4C, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, nodeMap.free) == 0x50, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, nodeMap.good) == 0x54, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, nodeMap.sentinel) == 0x58, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, nodeMap.entries) == 0x68, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, searchQueueMaxFitness) == 0x70, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, openNodeBuckets) == 0x78, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, unk110) == 0x110, "CombatNavmeshSearch layout");

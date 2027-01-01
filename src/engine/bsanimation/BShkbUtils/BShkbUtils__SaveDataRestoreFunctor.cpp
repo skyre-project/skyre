@@ -16,6 +16,7 @@
 #include "types/hkbStateMachineProspectiveTransitionInfo.h"
 #include "types/hkbStateMachine__StateInfo.h"
 #include "types/hkbStateMachine__TransitionInfoArray.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140c3f7c0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -90,13 +91,10 @@ static_assert(sizeof(Struct_140c3fea0_ctx) == 0x10, "Struct_140c3fea0_ctx layout
 }
 
 namespace {
-struct Struct_140c3fea0_table;
-}
-namespace {
 // Struct_140c3fea0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c3fea0_unk08 {
     unsigned char _pad_0[0x58];
-    Struct_140c3fea0_table* poseStateTable;  // 58  src: GUESS (medium)
+    clib::BSTScatterTable* poseStateTable;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3fea0_unk08) == 0x60, "Struct_140c3fea0_unk08 layout");
 }
@@ -129,18 +127,6 @@ struct Struct_140c3fea0_node {
 static_assert(sizeof(Struct_140c3fea0_node) == 0x28, "Struct_140c3fea0_node layout");
 }
 
-namespace {
-// Struct_140c3fea0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c3fea0_table {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c3fea0_table) == 0x30, "Struct_140c3fea0_table layout");
-}
 namespace {
 // BSScrapArray (retail rsp+0x20/+0x38 and +0x40/+0x58): {allocator, data, capacity u32, pad, size u32 +0x18}
 struct ScrapArray {
@@ -799,7 +785,7 @@ char BShkbUtils__SaveDataRestoreFunctor::RestorePoseState(char* ctx /* src: GUES
     Out out;  // src: GUESS (medium)
     Handle h;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
-    Struct_140c3fea0_table* table;  // src: GUESS (medium)
+    clib::BSTScatterTable* table;  // src: GUESS (medium)
     Struct_140c3fea0_node* node;  // src: GUESS (medium)
     const char* key;  // src: GUESS (medium)
 
@@ -818,8 +804,8 @@ char BShkbUtils__SaveDataRestoreFunctor::RestorePoseState(char* ctx /* src: GUES
     table = ((Struct_140c3fea0_unk08*)this->saveData)->poseStateTable;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)h.s);
 
-    if (table->buckets) {
-        char* base = (char*)table->buckets;  // src: GUESS (medium)
+    if (table->entries) {
+        char* base = (char*)table->entries;  // src: GUESS (medium)
         // Bucket index from the hash, then walk the collision chain linked via +0x20.
         unsigned long long idx = (unsigned long long)(table->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         node = (Struct_140c3fea0_node*)(base + idx * 40);

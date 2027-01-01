@@ -59,6 +59,7 @@
 #include "types/_nested.h"
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "static_fixed_name.h"
 #include "second_base.h"
@@ -1034,10 +1035,6 @@ struct LockGuard {
     }
 };
 
-struct HashEntry {
-    uint64_t key;
-    HashEntry* next;
-};
 
 }
 namespace {
@@ -2880,26 +2877,11 @@ release:
 void SkyrimVM::UnregisterForSleep(unsigned long long eventKey /* src: GUESS (medium) */) {
     SKD_FN(1409da280);
     LockGuard lock((SpinLock_1409da280*)&this->registeredSleepEventsLock);
-
-    unsigned hash = 0;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, eventKey);
-
-    HashEntry* table = (HashEntry*)this->registeredSleepEvents.entries;  // src: GUESS (medium) [retyped member none: GUESS (confidence: medium), read off the code]
-    if (table) {
-        uint32_t mask = this->registeredSleepEvents.capacity - 1;  // src: GUESS (low)
-        HashEntry* entry = &table[hash & mask];  // src: GUESS (medium)
-        if (entry->next != nullptr) {
-            do {
-                if (entry->key == eventKey) {
-                    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
-                    BSTHashMap_Erase_f6380(&this->registeredSleepEvents, &eventKey);
-                    void* subObj = &this->handlePolicy;  // src: GUESS (low)
-                    (*(void (**)(void*, unsigned long long))(*(char**)subObj + 0x50))(subObj, eventKey);
-                    break;
-                }
-                entry = entry->next;
-            } while (entry != (HashEntry*)(*(clib::BSTScatterTable*)&this->hasUpdated).entries);
-        }
+    if (hash_map::TableOf<uint64_t, hash_map::Nothing>(this->registeredSleepEvents).Contains(eventKey)) {
+        AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
+        BSTHashMap_Erase_f6380(&this->registeredSleepEvents, &eventKey);
+        void* subObj = &this->handlePolicy;  // src: GUESS (medium)
+        (*(void (**)(void*, unsigned long long))(*(char**)subObj + 0x50))(subObj, eventKey);
     }
 }
 

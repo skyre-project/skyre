@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "types/BGSMusicTrack.h"
 #include <stdint.h>
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 #include "second_base.h"
@@ -160,27 +161,7 @@ void BGSMusicTrackFormWrapper::ClearData() {
     if (track) {
         unsigned trackType = track->GetType();  // src: GUESS (medium)
         BGSMusicTrack* trackBase = this->track;  // src: GUESS (medium)
-        unsigned key = trackType;  // src: GUESS (medium)
-        BGSMusicTrackManager* mgr = BGSMusicTrackFormWrapper::GetSingleton();  // src: GUESS (low)
-        unsigned hash;  // src: GUESS (medium)
-        BSCRC32_CRC_4Bytes(&hash, key);
-        char* table = (char*)mgr->listenerMap;  // src: GUESS (medium)
-        if (table) {
-            unsigned long long idx = (unsigned)(mgr->listenerMapCapacity - 1);  // src: GUESS (medium)
-            idx &= (unsigned long long)hash;
-            Struct_140327210_node* entry = &((Struct_140327210_node*)table)[idx];  // src: GUESS (medium)
-            if (entry->next) {
-                while (entry->key != key) {
-                    entry = (Struct_140327210_node*)entry->next;
-                    if ((char*)entry == (char*)mgr->trackTable)
-                        goto LABEL_9;
-                }
-                BSTDerivedCreator* handler = (BSTDerivedCreator*)entry->handler;  // src: GUESS (low)
-                if (handler)
-                    handler->Destroy(trackBase);
-            }
-        }
-    LABEL_9:
+        creator_managers::DestroyWith<8>(BGSMusicTrackFormWrapper::GetSingleton(), trackType, trackBase);
         this->track = nullptr;
     }
 }
@@ -195,23 +176,7 @@ BGSMusicTrackFormWrapper* BGSMusicTrackFormWrapper::DeletingDtor(unsigned int de
     if (track) {
         unsigned trackType = track->GetType();  // src: GUESS (medium) (key passed to table lookup)
         BGSMusicTrack* trackPtr = this->track;  // src: GUESS (medium) (handed to the handler on unregister)
-        BGSMusicTrackManager* musicMgr = BGSMusicTrackFormWrapper::GetSingleton();  // src: GUESS (low) (global music manager singleton)
-        unsigned hashKey;  // src: GUESS (low) (out-param of sub_140ce2570)
-        BSCRC32_CRC_4Bytes(&hashKey, trackType);
-        char* bucketArray = (char*)musicMgr->listenerMap;  // src: GUESS (low) (hash bucket array)
-        if (bucketArray) {
-            Struct_140327210_node* node = &((Struct_140327210_node*)bucketArray)[((size_t)hashKey & (size_t)(musicMgr->listenerMapCapacity - 1))];  // src: GUESS (low) (bucket node chain walk)
-            bool atEnd = node->next == 0;  // src: GUESS (low) (chain end test)
-            for (; !atEnd; atEnd = (char*)node == (char*)musicMgr->trackTable) {
-                if (node->key == trackType) {
-                    void* handler = node->handler;  // src: GUESS (low) (registered callback object)
-                    if (handler)
-                        ((void (*)(void*, void*))(*(BSTDerivedCreator_vtbl**)handler)->Destroy)(handler, trackPtr);
-                    break;
-                }
-                node = (Struct_140327210_node*)node->next;
-            }
-        }
+        creator_managers::DestroyWith<8>(BGSMusicTrackFormWrapper::GetSingleton(), trackType, trackPtr);
         this->track = 0;
     }
     (*(void**)&static_cast<BSIMusicTrack&>(*this)) = BSIMusicTrack_vftable;

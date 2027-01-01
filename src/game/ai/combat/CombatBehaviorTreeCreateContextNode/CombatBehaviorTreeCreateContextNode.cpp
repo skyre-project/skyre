@@ -17,6 +17,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/CombatBehaviorThread.h"
 
@@ -273,16 +274,6 @@ struct Struct_140892440_node {
 static_assert(sizeof(Struct_140892440_node) == 0x18, "Struct_140892440_node layout");
 }
 
-namespace {
-// Struct_1408d6ab0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408d6ab0_entry {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned int storageOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    Struct_1408d6ab0_entry* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d6ab0_entry) == 0x18, "Struct_1408d6ab0_entry layout");
-}
 
 namespace {
 // Struct_140878fa0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -318,12 +309,7 @@ static_assert(sizeof(Struct_140892440_aiState) == 0x78, "Struct_140892440_aiStat
 namespace {
 // Struct_140892440_hashTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140892440_hashTable {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;                        // 28  src: GUESS (low)
+    clib::BSTScatterTable map;          // 00
     void* storage;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140892440_hashTable) == 0x38, "Struct_140892440_hashTable layout");
@@ -332,12 +318,7 @@ static_assert(sizeof(Struct_140892440_hashTable) == 0x38, "Struct_140892440_hash
 namespace {
 // Struct_1408d6ab0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d6ab0_table {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;                        // 28  src: GUESS (low)
+    clib::BSTScatterTable map;          // 00
     void* storage;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d6ab0_table) == 0x38, "Struct_1408d6ab0_table layout");
@@ -554,13 +535,13 @@ char CombatBehaviorTreeCreateContextNode::ExchangeTransform(char* self /* src: G
     Struct_140892440_hashTable* hashTable = (Struct_140892440_hashTable*)aiState->hashTable;  // src: GUESS (low)
     unsigned hashValue;  // src: GUESS (low)
     BSCRC32_CRC_8Bytes(&hashValue, (unsigned long long)g_CombatBlackboardKey_AITimeStamp_2);
-    char* buckets = (char*)hashTable->buckets;  // src: GUESS (low)
+    char* buckets = (char*)hashTable->map.entries;  // src: GUESS (low)
     Struct_140892440_node* node = 0;  // src: GUESS (low)
     float* valuePtr;  // src: GUESS (medium)
-    if (buckets && (node = &((Struct_140892440_node*)buckets)[(hashValue & (unsigned)(hashTable->mapCapacity - 1))], *(char**)&node->next)) {
+    if (buckets && (node = &((Struct_140892440_node*)buckets)[(hashValue & (unsigned)(hashTable->map.capacity - 1))], *(char**)&node->next)) {
         while ((char*)node->key != g_CombatBlackboardKey_AITimeStamp_2) {
             node = (Struct_140892440_node*)node->next;
-            if ((char*)node == (char*)hashTable->sentinel)
+            if ((char*)node == (char*)hashTable->map.sentinel)
                 goto LABEL_8;
         }
         valuePtr = (float*)((char*)hashTable->storage + node->storageOffset);
@@ -843,21 +824,11 @@ long long CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextCover(
     Struct_140889210_tlsBlock* tlsCtx = (Struct_140889210_tlsBlock*)tlsBlock[tlsIndex];  // src: GUESS (medium) per-thread context
     Struct_1408d6ab0_ctxInner* ctxInner = (Struct_1408d6ab0_ctxInner*)((Struct_140892440_unk158*)tlsCtx->currentThread->unk158)->combatController;  // src: GUESS (low)
     Struct_1408d6ab0_table* table = ctxInner->table;  // src: GUESS (low) hash table
-    BSCRC32_CRC_8Bytes((unsigned*)&hash, (unsigned long long)g_CombatBlackboardKey_AITimeStamp_3);
-    Opaque_1408d6ab0_buckets* buckets = (Opaque_1408d6ab0_buckets*)table->buckets;  // src: GUESS (low) bucket array
     float* valuePtr;  // src: GUESS (low) points at the cached float
-    Struct_1408d6ab0_entry* entry = 0;
-    unsigned long long bucketIdx = (unsigned long long)(unsigned)hash &
-                                   (unsigned long long)(table->mapCapacity - 1);  // src: GUESS (medium) masked hash
-    if (buckets && (entry = &((Struct_1408d6ab0_entry*)buckets)[bucketIdx], entry->next)) {
-        while (entry->key != (unsigned long long)g_CombatBlackboardKey_AITimeStamp_3) {
-            entry = entry->next;
-            if ((unsigned long long)entry == table->sentinel)
-                goto LABEL_8;
-        }
-        valuePtr = (float*)((char*)table->storage + entry->storageOffset);
+    uint32_t value;
+    if (hash_map::TableOf<uint64_t, uint32_t>(table->map).Find((unsigned long long)g_CombatBlackboardKey_AITimeStamp_3, value)) {
+        valuePtr = (float*)((char*)table->storage + value);
     } else {
-    LABEL_8:
         valuePtr = (float*)&cachedFloat;
         cachedFloat = 0xFF7FFFFF;
     }

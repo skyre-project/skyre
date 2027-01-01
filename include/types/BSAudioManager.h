@@ -64,21 +64,21 @@ struct BSAudioManager {
     __declspec(noinline) void StopSound(unsigned messageArg /* src: GUESS (low) */); // sub_140ccb950
     __declspec(noinline) void FadeInPlay(int handle /* src: GUESS (low) */, unsigned short priority /* src: GUESS (low) */);      // sub_140ccbab0
     SKD_METHOD unsigned char IsSoundActive(unsigned int key /* src: GUESS (high) */); // sub_140ccbb70
-    SKD_METHOD unsigned int FindStateValue(unsigned int key /* src: GUESS (high) */); // sub_140ccbc20
+    __declspec(noinline) unsigned int FindStateValue(unsigned int key /* src: GUESS (high) */); // sub_140ccbc20
     __declspec(noinline) void CategoryFade(void* payload /* src: GUESS (medium) */, unsigned short ctxId /* src: GUESS (low) */, int value /* src: GUESS (medium) */); // sub_140ccbd30
     __declspec(noinline) void SetSoundOutputModel(int id /* src: GUESS (medium) */, BSISoundOutputModel* payload /* src: GUESS (medium) */);        // sub_140ccbda0
     __declspec(noinline) void SetVolume(int soundParam /* src: GUESS (low) */, float volume /* src: GUESS (medium) */);         // sub_140ccbe00
-    SKD_METHOD unsigned long long GetDuration(uint32_t key /* src: GUESS (medium) */);      // sub_140ccbfd0
+    __declspec(noinline) unsigned int GetDuration(uint32_t key /* src: GUESS (medium) */);      // sub_140ccbfd0
     SKD_METHOD void QueueSetSoundPosition(int soundID /* src: GUESS (medium) */, float posX /* src: GUESS (medium) */, float posY /* src: GUESS (medium) */, float posZ /* src: GUESS (medium) */); // sub_140ccc080
     SKD_METHOD void QueueSoundPositionMessage(int id /* src: GUESS (medium) */, float a /* src: GUESS (low) */, float b /* src: GUESS (low) */, float c /* src: GUESS (low) */); // sub_140ccc180
     __declspec(noinline) void SetSoundPlaybackRange(int soundId /* src: GUESS (low) */, float startSec /* src: GUESS (low) */, float endSec /* src: GUESS (low) */); // sub_140ccc330
     SKD_METHOD unsigned long SetAttenuationCurve(int id /* src: GUESS (low) */, unsigned short p3 /* src: GUESS (low) */, unsigned short p4 /* src: GUESS (low) */, unsigned short p5 /* src: GUESS (low) */, unsigned short p6 /* src: GUESS (low) */, unsigned short p7 /* src: GUESS (low) */); // sub_140ccc3d0
-    SKD_METHOD bool IsValid(unsigned key /* src: GUESS (medium) */);       // sub_140ccc5c0
+    __declspec(noinline) bool IsValid(unsigned key /* src: GUESS (medium) */);       // sub_140ccc5c0
     __declspec(noinline) void ReleaseSound(unsigned payload /* src: GUESS (low) */); // sub_140ccc670
     __declspec(noinline) void ComposeMessageThunk(int payloadA /* src: GUESS (low) */, void* payload /* src: GUESS (medium) */, int payloadB /* src: GUESS (low) */); // sub_140ccc710
     __declspec(noinline) void SetObjectToFollow(int id /* src: GUESS (medium) */, void* obj__p);        // sub_140ccc760
     SKD_METHOD void FollowedObjectSwap(BSFadeNode* payload /* src: GUESS (medium) */, void* handle__p);     // sub_140ccc880
-    SKD_METHOD unsigned GetPlaybackPosition(unsigned key /* src: GUESS (high) */); // sub_140ccc950
+    __declspec(noinline) unsigned GetPlaybackPosition(unsigned key /* src: GUESS (high) */); // sub_140ccc950
     __declspec(noinline) void SetPriority(int id /* src: GUESS (medium) */, unsigned arg /* src: GUESS (medium) */);    // sub_140cccaa0
     SKD_METHOD void StopMovingSounds(BSFadeNode* ref, float seconds /* src: GUESS (medium) */, int payload /* src: GUESS (low) */); // sub_140cccaf0
     SKD_METHOD unsigned long long UpdateMovingSounds(); // sub_140cccb80

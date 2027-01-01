@@ -33,6 +33,8 @@
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+
 extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 namespace {
 // Struct_14046da20_procObj: the fields this code uses; src: SHAPE (4 accesses, class not known)

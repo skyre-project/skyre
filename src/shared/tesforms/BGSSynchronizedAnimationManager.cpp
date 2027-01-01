@@ -20,6 +20,9 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "global_names.h"  // global names
 
+extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
+
 namespace {
 // Struct_1405504b0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405504b0_data_el {

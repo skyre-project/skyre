@@ -28,6 +28,7 @@
 #include "types/Struct_1415ee690.h"
 #include "types/OfflineLoadOrder.h"
 #include "static_fixed_name.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "types/UI_Manager.h"
 
@@ -647,8 +648,9 @@ struct Struct_14116b780_factoryMgr {
     unsigned int capacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x180];
-    void* buckets;                       // 1A0  src: GUESS (low)
+    unsigned char _pad_20[0x158];       // 20
+    unsigned char _pad_178[0x28];
+    void* entries;                     // 1A0
 };
 static_assert(sizeof(Struct_14116b780_factoryMgr) == 0x1A8, "Struct_14116b780_factoryMgr layout");
 }
@@ -1230,7 +1232,7 @@ void UI::DisplayLoadingText(const char* fmt /* src: GUESS (medium) */, ...) {
     Struct_14116b780_factoryMgr* factoryMgr = (Struct_14116b780_factoryMgr*)MessageDataFactoryManager_GetSingleton();  // src: GUESS (medium)
     ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(hashOut, *typeKey);
     // Walk the hash bucket chain for the BSUIMessageData key to find its type info.
-    char* buckets = (char*)factoryMgr->buckets;  // src: GUESS (low)
+    char* buckets = (char*)factoryMgr->entries;  // src: GUESS (low)
     if (buckets) {
         unsigned long long bucketIdx = (factoryMgr->capacity - 1) & (unsigned long long)hashOut[0];  // src: GUESS (low)
         Struct_14116b780_node* node = (Struct_14116b780_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (low)

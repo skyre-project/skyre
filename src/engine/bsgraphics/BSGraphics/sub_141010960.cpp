@@ -2,19 +2,8 @@
 // Hash-table find-or-insert of a 0x28-byte node keyed by *a2; marks node+0x20 and notifies via vtable.
 #include "d3d11_slots.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 
-namespace {
-// Struct_141010960_bucketTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141010960_bucketTable {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* sentinel;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* bucket;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141010960_bucketTable) == 0x28, "Struct_141010960_bucketTable layout");
-}
 
 namespace {
 // Struct_141010960_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -52,7 +41,7 @@ extern "C" char* DAT_143331f30;
 extern "C" void* sub_141010960(char* unusedCtx /* src: GUESS (low) */, unsigned long long* key /* src: GUESS (high) */) {
     unsigned long long tag;  // src: GUESS (low)
     void* slot[3];  // src: GUESS (medium)
-    Struct_141010960_bucketTable* bucketTable;  // src: GUESS (medium)
+    clib::BSTScatterTableBody* bucketTable;  // src: GUESS (medium)
     char* bucket;  // src: GUESS (medium)
     Struct_141010960_node* node;  // src: GUESS (medium)
     Struct_141010960_newNode* newNode;  // src: GUESS (medium)
@@ -60,9 +49,9 @@ extern "C" void* sub_141010960(char* unusedCtx /* src: GUESS (low) */, unsigned 
     void* outNode;  // src: GUESS (low)
     (void)unusedCtx;
     slot[1] = (void*)0xFFFFFFFFFFFFFFFEull;
-    bucketTable = (Struct_141010960_bucketTable*)(g_BSGraphics_FindOrInsertCacheEntry_data + 0x50u * g_BSGraphics_SubmitAndAdvanceRingSlot_index);
+    bucketTable = (clib::BSTScatterTableBody*)(g_BSGraphics_FindOrInsertCacheEntry_data + 0x50u * g_BSGraphics_SubmitAndAdvanceRingSlot_index);
     BSCRC32_CRC_8Bytes(&tag, *key);
-    bucket = (char*)bucketTable->bucket;
+    bucket = (char*)bucketTable->entries;
     if (!bucket) goto L5;
     // bucket index = low hash bits masked by (bucketCount - 1)
     node = (Struct_141010960_node*)(bucket + 0x18ull * ((unsigned)tag & (bucketTable->capacity - 1)));

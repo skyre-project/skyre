@@ -8,6 +8,8 @@
 #include <stddef.h>
 #include <new>
 #include "empty_fixed_string.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 struct ScrapHeap;
@@ -47,33 +49,8 @@ static_assert(sizeof(Struct_1414ac250_cur) == 0x30, "Struct_1414ac250_cur layout
 }
 // Opaque_1414ac250_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ac250_src;
-namespace {
-struct Struct_1414ac250_node;
-}
-namespace {
-// Struct_1414ac250_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414ac250_table {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    Struct_1414ac250_node* buckets;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414ac250_table) == 0x30, "Struct_1414ac250_table layout");
-}
-namespace {
-// Struct_1414ac250_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414ac250_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    void* typeInfo;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414ac250_node) == 0x18, "Struct_1414ac250_node layout");
-}
 struct ScrapArray;
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned char BSScript_Internal_ReadableTypeTable_FindType(void* a, void* b, volatile long** out);  // 1414aea00
 extern "C" unsigned char sub_1414af250(void* self, unsigned int n);
 extern "C" unsigned char BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(void** a, void* b, void* c);  // 1414ac550
@@ -178,22 +155,10 @@ unsigned char BSScript__Internal__ReadableTypeTable::GetTypeIndexArray(void* ctx
             done = key == (unsigned long long)*SharedEmptyString();
             count += *(unsigned*)&cur->memberCount;
             if (key != (unsigned long long)*SharedEmptyString()) {
-                unsigned hash;  // src: GUESS (medium) bucket hash of key
-                Struct_1414ac250_table* table = (Struct_1414ac250_table*)*owner;  // src: GUESS (medium)
-                BSCRC32_CRC_8Bytes(&hash, key);
-                Struct_1414ac250_node* buckets = table->buckets;  // src: GUESS (medium)
-                if (!buckets)
+                clib::BSTScatterTable* table = (clib::BSTScatterTable*)*owner;  // src: GUESS (medium)
+                volatile long* next;
+                if (!hash_map::TableOf<uint64_t, volatile long*>(*table).Find(key, next))
                     goto L13;
-                unsigned long long idx = (unsigned long long)(table->capacity - 1) & hash;  // src: GUESS (medium)
-                Struct_1414ac250_node* node = &buckets[idx];  // src: GUESS (medium)
-                if (!node->next)
-                    goto L13;
-                while (node->key != ((Struct_1414ac250_cur_2*)cur)->parentName) {
-                    node = (Struct_1414ac250_node*)node->next;
-                    if ((char*)node == (char*)table->sentinel)
-                        goto L13;
-                }
-                volatile long* next = (volatile long*)node->typeInfo;  // src: GUESS (medium)
                 if (next != &cur->refCount) {
                     volatile long* prev = &cur->refCount;  // src: GUESS (medium) node to release
                     cur = (Struct_1414ac250_cur*)next;

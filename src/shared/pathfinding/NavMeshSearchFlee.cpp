@@ -16,6 +16,7 @@
 #include <math.h>
 #include <float.h>
 #include "types/PathingRequestFlee.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NavmeshPathResult.h"
 #include "types/BSWin32TaskletManager.h"
@@ -138,15 +139,6 @@ static_assert(sizeof(Struct_1404ed500_cur_mesh) == 0x58, "Struct_1404ed500_cur_m
 namespace {
 struct Struct_1404ed500_node;
 }
-namespace {
-// Struct_1404ed500_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404ed500_entry {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    Struct_1404ed500_node* node;       // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ed500_entry) == 0x18, "Struct_1404ed500_entry layout");
-}
 
 namespace {
 // Struct_1404ed500_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -217,10 +209,10 @@ struct BaseGuard {
         ((BSTObjectArena*)inner)->currentAddPos = nullptr;
         ((BSTObjectArena*)inner)->currentHeadPos = nullptr;
         ((BSTObjectArena*)inner)->size = 0;
-        *(uint64_t*)&((AStarSearch*)p)->nodeMapCapacity = 0;
-        ((AStarSearch*)p)->nodeMapGood = 0;
-        *(void**)&((AStarSearch*)p)->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
-        ((AStarSearch*)p)->nodeMapEntries = 0;
+        *(uint64_t*)&((AStarSearch*)p)->nodeMap.capacity = 0;
+        ((AStarSearch*)p)->nodeMap.good = 0;
+        *(void**)&((AStarSearch*)p)->nodeMap.sentinel = g_NavMeshSearchClosePoint_ctor_data;
+        ((AStarSearch*)p)->nodeMap.entries = 0;
         ((AStarSearch*)p)->searchQueueMaxFitness = 0xBF800000u;
         memset(((AStarSearch*)p)->openNodeBuckets, 0, 0xA0);
         ((AStarSearch*)p)->bestNodeSoFar = 0;
@@ -372,12 +364,7 @@ namespace {
 struct Struct_1404ecf40_self {
     unsigned char _pad_0[0x8];
     unsigned char nodeHeap[0x40];  // +08  src: GUESS (medium)
-    unsigned char nodeMap[0x4];  // +48  src: GUESS (medium)
-    unsigned int nodeMapCapacity;  // 4C  src: GUESS (medium)
-    unsigned char _pad_50[0x8];
-    void* nodeMapSentinel;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x8];
-    void* table;  // 68  src: GUESS (low)
+    clib::BSTScatterTableBody nodeMap;  // 48  src: GUESS (medium)
     unsigned char openList[0x8];  // +70  src: GUESS (medium)
     unsigned char openBuckets[0xA0];  // +78  src: GUESS (medium)
     long long bestNode;                   // 118  src: GUESS (low)
@@ -651,41 +638,26 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                     unsigned int mesh_id = m->QNavmeshID();
                     unsigned long long key = t | (mesh_id << 16);
                     long long key_local = key;
-                    unsigned int hash = 0;
-                    BSCRC32_CRC_8Bytes(&hash, key);
-
-                    char* table = (char*)this->nodeMapEntries;
                     Struct_1404ed500_node* node = nullptr;
                     int status = 0;
-
-                    if (table) {
-                        unsigned int idx = hash & (this->nodeMapCapacity - 1);
-                        Struct_1404ed500_entry* entry = &((Struct_1404ed500_entry*)table)[idx];
-                        if (entry->next != nullptr) {
-                            while (true) {
-                                if (entry->key == key) {
-                                    node = entry->node;
-                                    if (node->cost > cost) {
-                                        char** prev = (char**)node->prevLink;
-                                        if (prev)
-                                            *prev = (char*)node->next;
-                                        NavSearchNodePage* next = (NavSearchNodePage*)node->next;
-                                        if (next)
-                                            *(char**)&next->prevLink = (char*)node->prevLink;
-                                        node->prevLink = 0;
-                                        node->next = 0;
-                                        node->cost = cost;
-                                        status = 1;
-                                    } else {
-                                        status = 2;
-                                    }
-                                    goto have_node;
-                                }
-                                entry = (Struct_1404ed500_entry*)entry->next;
-                                if ((char*)entry == (char*)this->nodeMapSentinel)
-                                    break;
-                            }
+                    Struct_1404ed500_node* value;
+                    if (hash_map::TableOf<uint64_t, Struct_1404ed500_node*>(this->nodeMap).Find(key, value)) {
+                        node = value;
+                        if (node->cost > cost) {
+                            char** prev = (char**)node->prevLink;
+                            if (prev)
+                                *prev = (char*)node->next;
+                            NavSearchNodePage* next = (NavSearchNodePage*)node->next;
+                            if (next)
+                                *(char**)&next->prevLink = (char*)node->prevLink;
+                            node->prevLink = 0;
+                            node->next = 0;
+                            node->cost = cost;
+                            status = 1;
+                        } else {
+                            status = 2;
                         }
+                        goto have_node;
                     }
 
                     node = (Struct_1404ed500_node*)PagePool_Allocate((char*)&this->nodeHeap);
@@ -700,7 +672,7 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                         node->nodeKey = key;
                         node->cost = cost;
                         float insertScratch;
-                        BSTScatterTable_InsertOrAssign_e8cf0((long long)this->nodeMap, &key_local, (long long*)&node_local, &insertScratch);
+                        BSTScatterTable_InsertOrAssign_e8cf0((long long)&this->nodeMap, &key_local, (long long*)&node_local, &insertScratch);
                     }
                     status = 0;
 
@@ -870,13 +842,13 @@ bool NavMeshSearchFlee::BuildNodePath(s64* goalRef /* src: GUESS (medium) */, vo
 
     NavSearchNodePage* node;  // src: GUESS (medium)
     int status;  // src: GUESS (medium)
-    unsigned long long* table = (unsigned long long*)self->table;  // src: GUESS (low)
+    unsigned long long* table = (unsigned long long*)self->nodeMap.entries;  // src: GUESS (low)
     if (table) {
-        Struct_1404ecf40_entry* entry = &((Struct_1404ecf40_entry*)table)[(hashOut & (self->nodeMapCapacity - 1))];  // src: GUESS (low)
+        Struct_1404ecf40_entry* entry = &((Struct_1404ecf40_entry*)table)[(hashOut & (self->nodeMap.capacity - 1))];  // src: GUESS (low)
         if (entry->next) {
             while (entry->key != key) {
                 entry = (Struct_1404ecf40_entry*)entry->next;
-                if ((unsigned long long*)entry == (unsigned long long*)self->nodeMapSentinel) {
+                if ((unsigned long long*)entry == (unsigned long long*)self->nodeMap.sentinel) {
                     goto allocate_node;
                 }
             }
@@ -921,7 +893,7 @@ allocate_node: {
     newNode->nextNode = 0;
     newNode->nodeKey = key;
     char insertedFlag;  // src: GUESS (low)
-    ((bool (*)(long long param_1, long long* param_2, long long* param_3, char* param_4))BSTScatterTable_InsertOrAssign_e8cf0)((unsigned long long)&((Struct_1404ecf40_self*)self)->nodeMap[0], (long long*)&keyCopy, (long long*)&newNodeVal, &insertedFlag);
+    ((bool (*)(long long param_1, long long* param_2, long long* param_3, char* param_4))BSTScatterTable_InsertOrAssign_e8cf0)((unsigned long long)&((Struct_1404ecf40_self*)self)->nodeMap, (long long*)&keyCopy, (long long*)&newNodeVal, &insertedFlag);
     status = 0;
 }
 

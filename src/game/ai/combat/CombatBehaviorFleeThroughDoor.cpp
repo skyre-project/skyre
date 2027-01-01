@@ -15,6 +15,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
 
@@ -61,24 +63,9 @@ struct Struct_14089fa20_rec {
 static_assert(sizeof(Struct_14089fa20_rec) == 0x10, "Struct_14089fa20_rec layout");
 }
 namespace {
-// Struct_14089fa20_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14089fa20_e {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int storageOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089fa20_e) == 0x18, "Struct_14089fa20_e layout");
-}
-namespace {
 // Struct_14089fa20_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089fa20_map {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* table;                        // 28  src: GUESS (low)
+    clib::BSTScatterTable map;          // 00
     void* storage;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089fa20_map) == 0x38, "Struct_14089fa20_map layout");
@@ -97,7 +84,6 @@ extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
 extern "C" unsigned long long sub_1404da410(Pathing* self, char* a2, void* a3, float a4, char* a5);
@@ -209,22 +195,10 @@ void CombatBehaviorFleeThroughDoor::Enter() {
                     float time;
                     float pad;
                 } none = {0, 0.0f, 0.0f};  // retail rbp-0x38: {ref, time +0x8}
-                unsigned hash;
-                BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp);
                 Struct_14089fa20_rec* rec = 0;  // src: GUESS (medium) map record {ref, time}
-                char* tbl = (char*)map->table;
-                if (tbl) {
-                    Struct_14089fa20_e* e = &((Struct_14089fa20_e*)tbl)[(hash & (unsigned)(map->mapCapacity - 1))];
-                    if (e->next) {
-                        for (;;) {
-                            if ((char*)e->key == g_CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp) {
-                                rec = (Struct_14089fa20_rec*)((char*)map->storage + e->storageOffset);
-                                break;
-                            }
-                            e = (Struct_14089fa20_e*)e->next;
-                            if ((char*)e == (char*)map->sentinel) break;
-                        }
-                    }
+                unsigned int value;
+                if (hash_map::TableOf<uint64_t, uint32_t>(map->map).Find((unsigned long long)g_CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp, value)) {
+                    rec = (Struct_14089fa20_rec*)((char*)map->storage + value);
                 }
                 if (!rec) {
                     unsigned nm = 0xff7fffffu;  // -FLT_MAX: never used

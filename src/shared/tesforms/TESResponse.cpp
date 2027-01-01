@@ -13,31 +13,12 @@
 #include "types/TESIdleForm.h"
 #include "types/TESTopicInfo.h"
 #include "types/TESForm.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/TESTopic.h"
 #include "free_global_block.h"
 #include "types/TESQuest.h"
 struct MemoryManager;
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-namespace {
-
-struct Entry {
-    uint64_t key;
-    uint64_t val;
-    Entry* next;
-};
-
-struct Table {
-    uint32_t pad0;
-    uint32_t size;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    Entry* sentinel;
-    uint64_t pad18;
-    Entry* table;
-};
-
-}
 struct TESFile;
 namespace {
 // Struct_1403ec980_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -112,83 +93,7 @@ extern "C" char DAT_1418245e0[];
 // sub_1403ec130: BSTScatterTable (24-byte entry, 64-bit key) grow and rehash
 void TESResponse::KillSDM() {
     SKD_FN(1403ec130);
-    Table* self = (Table*)this;
-    uint32_t oldSize = self->size;
-    Entry* oldTable = self->table;
-    uint32_t newSize = oldSize ? (oldSize * 2) : 8;
-
-    // one-time init guard for the memory manager (state == 2 means ready)
-    Entry* newTable = (Entry*)MemoryManager::Instance().Allocate(0x18ULL * newSize, 0, false);
-
-    self->table = newTable;
-    self->size = newSize;
-    self->freeCount = newSize;
-    self->lastFree = newSize;
-
-    // clear the next link of every new slot (entries are 24 bytes apart)
-    if (newTable && newSize) {
-        Entry** p = &newTable->next;
-        uint32_t c = newSize;
-        do {
-            *p = nullptr;
-            p += 3;
-            --c;
-        } while (c);
-    }
-
-    // reinsert live entries from the old table into the new one
-    if (oldTable) {
-        for (Entry* it = oldTable; oldSize; ++it) {
-            --oldSize;
-            if (it->next != nullptr) {
-                unsigned hashFirst;
-                BSCRC32_CRC_8Bytes(&hashFirst, it->key);
-                Entry* tbl = self->table;
-                if (tbl) {
-                    uint32_t mask = self->size - 1;
-                    Entry* slot = &tbl[hashFirst & mask];
-                    if (slot->next != nullptr) {
-                        // collision: find a free slot, scanning down from lastFree
-                        uint32_t fc = self->freeCount;
-                        Entry* freeSlot = nullptr;
-                        if (fc) {
-                            uint32_t lf = self->lastFree;
-                            do {
-                                lf = (lf - 1) & mask;
-                                self->lastFree = lf;
-                                Entry* cand = &tbl[lf];
-                                if (cand->next == nullptr)
-                                    freeSlot = cand;
-                            } while (!freeSlot);
-                            self->freeCount = fc - 1;
-                        }
-
-                        unsigned hashSecond;
-                        BSCRC32_CRC_8Bytes(&hashSecond, slot->key);
-                        Entry* head = &tbl[hashSecond & (self->size - 1)];
-                        if (slot == head) {
-                            memcpy_s(freeSlot, sizeof(Entry), it, sizeof(Entry));
-                            freeSlot->next = slot->next;
-                            slot->next = freeSlot;
-                        } else {
-                            for (Entry* cur = head->next; cur != slot; cur = cur->next)
-                                head = cur;
-                            memcpy_s(freeSlot, sizeof(Entry), slot, sizeof(Entry));
-                            head->next = freeSlot;
-                            *slot = *it;
-                            slot->next = self->sentinel;
-                        }
-                    } else {
-                        *slot = *it;
-                        slot->next = self->sentinel;
-                        --self->freeCount;
-                    }
-                }
-            }
-        }
-
-        FreeGameBlock(oldTable);
-    }
+    ((hash_map::HeapTable<uint64_t, uint64_t>*)this)->MakeBigger();
 }
 
 // sub_1403ec980  name: TESResponse::Load  // src: LE_MAP (?Load@TESResponse@@QAEXPAVTESFile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

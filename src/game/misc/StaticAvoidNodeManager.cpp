@@ -15,6 +15,7 @@
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "free_global_block.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 struct TES;
@@ -45,15 +46,6 @@ struct Struct_1407b5a30_node {
 static_assert(sizeof(Struct_1407b5a30_node) == 0x18, "Struct_1407b5a30_node layout");
 }
 
-namespace {
-// Struct_1407b5e70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b5e70_node {
-    unsigned long long navmeshInfo;           // 00  src: GUESS (medium)
-    void* avoidNodes;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b5e70_node) == 0x18, "Struct_1407b5e70_node layout");
-}
 
 extern "C" TES* DAT_1432303b8;
 extern "C" NavMeshInfoMap* TES_GetNavMeshInfoMap(char* self);  // 1401a9290
@@ -141,11 +133,6 @@ struct NodeView {
     unsigned long long key;
 };
 
-struct MapEntry {
-    unsigned long long key;
-    NodeView* val;
-    MapEntry* next;
-};
 
 }
 extern "C" int BSScrapArray_CopyFromBSTArray(void* v, void* dstArr);  // 1407b62b0
@@ -335,22 +322,11 @@ void StaticAvoidNodeManager::AddAvoidNode(float* pos, float radius) {
     NodeView* node = nullptr;
     unsigned long long key = BSPathingLocation_GetBestNavMeshInfo((char*)pos);
     if (key) {
-        unsigned hash;
-        BSCRC32_CRC_8Bytes(&hash, key);
-        MapEntry* table = (MapEntry*)(this->avoidNodeMap.entries);
-        if (table) {
-            unsigned mask = this->avoidNodeMap.capacity - 1;
-            MapEntry* entry = &table[hash & mask];
-            if (entry->next != nullptr) {
-                MapEntry* sentinel = (MapEntry*)(this->avoidNodeMap.sentinel);
-                do {
-                    if (entry->key == key) {
-                        node = entry->val;
-                        goto found;
-                    }
-                    entry = entry->next;
-                } while (entry != sentinel);
-            }
+        const uint64_t mapKey = key;
+        NodeView* value;
+        if (hash_map::TableOf<uint64_t, NodeView*>(this->avoidNodeMap).Find(mapKey, value)) {
+            node = value;
+            goto found;
         }
 
         {
@@ -424,20 +400,9 @@ int StaticAvoidNodeManager::GetAvoidNodesForNavmesh(unsigned long long arNavmesh
     {
         LockRel rel = {0, &result};
         BSAutoLock_BSSpinLock_ctor(&rel.g, (volatile unsigned long*)&this->lock);
-        unsigned hash;  // src: GUESS (medium) -- CRC32 of key
-        BSCRC32_CRC_8Bytes(&hash, arNavmeshInfo);  // CRC32Calculator::SizeOf64
-        char* buckets = (char*)(this->avoidNodeMap.entries);  // src: GUESS (medium) -- bucket array base
-        if (buckets) {
-            unsigned long long bucketIndex = (unsigned long long)(this->avoidNodeMap.capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium) -- mask by bucket count
-            Struct_1407b5e70_node* node = &((Struct_1407b5e70_node*)buckets)[bucketIndex];  // src: GUESS (medium) -- 0x18-byte entries
-            for (bool atEnd = node->next == 0; !atEnd;  // src: GUESS (low) -- chain-end flag
-                 atEnd = (char*)node == (char*)(this->avoidNodeMap.sentinel)) {
-                if (node->navmeshInfo == arNavmeshInfo) {
-                    result = BSScrapArray_CopyFromBSTArray(node->avoidNodes, arOutStaticNodes);
-                    break;
-                }
-                node = (Struct_1407b5e70_node*)node->next;
-            }
+        void* value;
+        if (hash_map::TableOf<uint64_t, void*>(this->avoidNodeMap).Find(arNavmeshInfo, value)) {
+            result = BSScrapArray_CopyFromBSTArray(value, arOutStaticNodes);
         }
     }
     return result;

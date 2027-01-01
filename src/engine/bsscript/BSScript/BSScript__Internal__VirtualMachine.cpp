@@ -45,6 +45,7 @@
 #include "types/_nested.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "free_global_block.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -774,16 +775,6 @@ extern "C" char* BSScript_Stack_CopyAssign(char* out, char* elem);  // 1414c7f60
 extern "C" void BSTArray_RemoveRange_ccb40(char* list, unsigned a, unsigned b);  // 1414ccb40
 extern "C" void BSScript_Internal_SuspendedStack_dtor(char* elem);  // 1414c7a60
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-namespace {
-// Struct_1414bcb20_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414bcb20_e {
-    int stackId;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* stack;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414bcb20_e) == 0x18, "Struct_1414bcb20_e layout");
-}
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 namespace {
 struct LockGuard {
@@ -1287,11 +1278,6 @@ struct ArrayPtr {
     }
 };
 
-struct Bucket {
-    unsigned long long key;
-    volatile long* val;
-    Bucket* next;
-};
 
 }
 struct Rec_1414c1c60;
@@ -2300,6 +2286,7 @@ bool BSScript__Internal__VirtualMachine::PopPendingEvent(char* out /* src: GUESS
     return popped;  // src: GUESS (low)
 }
 
+
 // sub_1414bcb20  name: BSScript::Internal::VirtualMachine::CreateStack  // src: LE_MAP (?CreateStack@VirtualMachine@Internal@BSScript@@AAEXW4StackType@Stack@3@ABV?$BSTSmartPointer@VIStackCallbackFunctor@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@AAV?$BSTSmartPointer@VStack@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1414bcb20: under the object's recursive lock (+0x9318), register an entry for the current stack id
 // (+0x9380) via sub_1414bcd00, advance the id, then keep advancing while the id is already present in the
@@ -2312,20 +2299,10 @@ void BSScript__Internal__VirtualMachine::CreateStack(int stackType /* src: GUESS
     RefSlot ref;
     char Buffer[1024];
     for (;;) {
-        unsigned hash;
-        BSCRC32_CRC_4Bytes(&hash, id);
-        char* table = (char*)this->allRunningStacks.entries;
-        if (!table)
+        void* value;
+        if (!hash_map::TableOf<uint32_t, void*>(this->allRunningStacks).Find(id, value))
             break;
-        Struct_1414bcb20_e* e = &((Struct_1414bcb20_e*)table)[(unsigned long long)(hash & (unsigned)(this->allRunningStacks.capacity - 1))];
-        if (!e->next)
-            break;
-        while (e->stackId != this->nextStackID) {
-            e = (Struct_1414bcb20_e*)e->next;
-            if (e == this->allRunningStacks.sentinel)
-                return;
-        }
-        ref.assign((volatile long*)e->stack);
+        ref.assign((volatile long*)value);
         if (!ref.p)
             break;
         crt_sprintf_s_18990(Buffer, 0x400, "warning: stack id %d already used - checking next one", this->nextStackID);
@@ -3689,28 +3666,15 @@ bool BSScript__Internal__VirtualMachine::LoadArrays(BSMemStorage* stream /* src:
             if (ok) {
                 ArrayPtr arr;  // src: GUESS (low)
                 volatile long* raw = nullptr;  // src: GUESS (medium)
-                unsigned int hash;  // src: GUESS (medium)
-                BSCRC32_CRC_8Bytes(&hash, handle);
-                Bucket* table = (Bucket*)this->arrayTable.entries;  // src: GUESS (medium)
-                if (table) {
-                    Bucket* b = &table[hash & (this->arrayTable.capacity - 1)];  // src: GUESS (medium)
-                    if (b->next != nullptr) {
-                        Bucket* sentinel = (Bucket*)this->arrayTable.sentinel;  // src: GUESS (medium)
-                        while (b->key != handle) {
-                            b = b->next;
-                            if (b == sentinel)
-                                goto not_found;
-                        }
-                        volatile long* v = b->val;  // src: GUESS (medium)
-                        if (v) {
-                            raw = v;
-                            _InterlockedIncrement(v);
-                            arr.p = v;
-                            ReleaseRefCountedObject_cc9e0(nullptr);
-                        }
+                volatile long* v;  // src: GUESS (medium)
+                if (hash_map::TableOf<uint64_t, volatile long*>(this->arrayTable).Find(handle, v)) {
+                    if (v) {
+                        raw = v;
+                        _InterlockedIncrement(v);
+                        arr.p = v;
+                        ReleaseRefCountedObject_cc9e0(nullptr);
                     }
                 }
-            not_found:
                 bool valid = true;  // src: GUESS (medium)
                 ok = BSScript_Array_LoadArray((char*)raw, stream, &static_cast<BSScript__IVMSaveLoadInterface&>(*this), this, &valid);
                 if (raw) {

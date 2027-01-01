@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <new>
 #include "types/Struct_141200bc0.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Struct_141200650_unk10_el.h"
 #include "types/BSPathingCellManager.h"
@@ -200,16 +201,6 @@ struct BSPathingLOSGrid {
     }
 };
 
-}
-namespace {
-// Struct_141200bc0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141200bc0_entry {
-    unsigned int navMeshID;             // 00  // src: FO4_PDB (confidence: medium) (BSNavmeshInfo::NavMeshID)
-    unsigned char _pad_4[0x4];
-    void* losGrid;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141200bc0_entry) == 0x18, "Struct_141200bc0_entry layout");
 }
 extern "C" bool BSPathingLOSGrid_IsLocationSeen(char* entryData /* src: GUESS (low) */, char* keyRef /* src: GUESS (low) */);  // 1412017d0
 struct BSPathingLOSGridMap;
@@ -487,21 +478,10 @@ char BSPathingLOSGridMap::IsLocationSeen(Struct_141200bc0* keyRef /* src: GUESS 
     if (keyRef->unk28 == 0xFFFF)
         return 0;
     unsigned key = *(unsigned*)keyNode;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&hash, key);
-    char* buckets = (char*)(this->navMeshToLOSGridMap.entries);  // src: GUESS (medium)
-    if (!buckets)
+    void* value;
+    if (!hash_map::TableOf<uint32_t, void*>(this->navMeshToLOSGridMap).Find(key, value))
         return 0;
-    unsigned long long bucket = (unsigned long long)(this->navMeshToLOSGridMap.capacity - 1) & (unsigned long long)hash;  // src: GUESS (low)
-    Struct_141200bc0_entry* entry = &((Struct_141200bc0_entry*)buckets)[bucket];  // src: GUESS (low)
-    if (!entry->next)
-        return 0;
-    while (entry->navMeshID != key) {
-        entry = (Struct_141200bc0_entry*)entry->next;
-        if (entry == this->navMeshToLOSGridMap.sentinel)
-            return 0;
-    }
-    return BSPathingLOSGrid_IsLocationSeen((char*)entry->losGrid, (char*)keyRef);
+    return BSPathingLOSGrid_IsLocationSeen((char*)value, (char*)keyRef);
 }
 
 // sub_141200530  name: BSPathingLOSGridMap::ClearAndReleaseRefs  // src: GUESS (confidence: low) (resets +0x38, runs locked section at +0x78, collects then releases held refs via scrap array)

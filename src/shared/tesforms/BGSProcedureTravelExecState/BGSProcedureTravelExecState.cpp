@@ -34,6 +34,7 @@
 #include "types/PathingRequest.h"
 #include "types/ActorEquipManager.h"
 #include "types/BGSProcedureTravelExecState.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -80,8 +81,9 @@ struct Struct_140488760_table {
     int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x180];
-    void* bucket;  // 1A0  src: GUESS (low)
+    unsigned char _pad_20[0x158];       // 20
+    unsigned char _pad_178[0x28];
+    void* entries;                     // 1A0
 };
 static_assert(sizeof(Struct_140488760_table) == 0x1A8, "Struct_140488760_table layout");
 }
@@ -358,7 +360,7 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
         char* resolved = 0;  // src: GUESS (medium) resolved object
         Struct_140488760_table* table = (Struct_140488760_table*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) lookup table owner
         BSCRC32_CRC_8Bytes(&hashKey, refKey);
-        char* bucket = (char*)table->bucket;  // src: GUESS (low) hash bucket array
+        char* bucket = (char*)table->entries;  // src: GUESS (low) hash bucket array
         if (bucket) {
             Struct_140488760_node* node = (Struct_140488760_node*)(bucket + 0x18 * (hashKey & (unsigned)(table->bucketCount - 1)));  // src: GUESS (low)
             if (node->next) {

@@ -8,6 +8,7 @@
 #include "types/MovementAgentPathFollowerStandard.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1404f0a60_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -72,10 +73,10 @@ extern "C" char* DAT_1431ec8d8;
 // Walks 0x18-byte records at self+0x68 (releasing non-null slots), sets counters at +0x50/+0x54, memsets self+0x78 (0xA0 bytes), clears three qwords at +0x118/+0x120/+0x128.
 void* CombatNavmeshSearchT::ResetState() {
     SKD_FN(1404f0a60);
-    Struct_1404f0a60_record* record = (Struct_1404f0a60_record*)this->nodeMapEntries;  // src: GUESS (medium)
+    Struct_1404f0a60_record* record = (Struct_1404f0a60_record*)this->nodeMap.entries;  // src: GUESS (medium)
     int count;  // src: GUESS (medium)
     if (record) {
-        count = this->nodeMapCapacity;
+        count = this->nodeMap.capacity;
         if (count) {
             do {
                 --count;
@@ -85,14 +86,14 @@ void* CombatNavmeshSearchT::ResetState() {
                 }
                 ++record;
             } while (count);
-            count = this->nodeMapCapacity;
+            count = this->nodeMap.capacity;
         }
     } else {
-        this->nodeMapCapacity = 0;
+        this->nodeMap.capacity = 0;
         count = 0;
     }
-    this->nodeMapFree = count;
-    this->unk54 = count;
+    this->nodeMap.free = count;
+    this->nodeMap.good = count;
     Opaque_1404f0a60_memsetResult* memsetResult = (Opaque_1404f0a60_memsetResult*)crt_memset(&this->searchQueueBuckets, 0, 0xA0);  // src: GUESS (low)
     *(void**)&this->bestNodeSoFar = 0;
     *(void**)&this->lastSearchedNode = 0;

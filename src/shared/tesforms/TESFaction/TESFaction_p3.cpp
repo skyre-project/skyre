@@ -21,6 +21,7 @@
 #include <windows.h>
 #include "types/TESDataHandler.h"
 #include "types/Struct_14020d100.h"
+#include "hash_map.h"
 
 namespace {
 // Struct_1403b4bf0_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -69,20 +70,6 @@ struct Struct_1403b51a0_cur {
 static_assert(sizeof(Struct_1403b51a0_cur) == 0x10, "Struct_1403b51a0_cur layout");
 }
 
-namespace {
-struct Struct_1403b5360_node;
-}
-
-namespace {
-// Struct_1403b5360_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403b5360_node {
-    void* npc;                        // 00  src: GUESS (medium)
-    unsigned int currentGold;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    Struct_1403b5360_node* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403b5360_node) == 0x18, "Struct_1403b5360_node layout");
-}
 
 namespace {
 // Struct_1403b59d0_nul: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -275,10 +262,10 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
     FactionCrimeGoldRecord* table = this->crimeGoldMap;  // src: GUESS (medium)
     if (insertMode == 0 && table != nullptr) {
         BSCRC32_CRC_8Bytes((unsigned*)&keyCopy, key);
-        long long buckets = (long long)table->buckets;  // src: GUESS (medium)
+        long long buckets = (long long)table->map.entries;  // src: GUESS (medium)
         long long* prev = nullptr;  // src: GUESS (low)
         if (buckets != 0) {
-            unsigned long long bucketIdx = (unsigned int)((int)table->capacity - 1) & (unsigned int)keyCopy;  // src: GUESS (medium)
+            unsigned long long bucketIdx = (unsigned int)((int)table->map.capacity - 1) & (unsigned int)keyCopy;  // src: GUESS (medium)
             long long* node = (long long*)(buckets + bucketIdx * 0x18);  // src: GUESS (low)
             if (*(long long*)(buckets + 0x10 + bucketIdx * 0x18) != 0) {
                 Struct_1403b51a0_cur* cur = nullptr;  // src: GUESS (low)
@@ -286,8 +273,8 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
                     cur = (Struct_1403b51a0_cur*)node;
                     if (*(long long*)cur == key) {
                         Struct_1403b51a0_nextNode* nextNode = (Struct_1403b51a0_nextNode*)((long long*)cur)[2];  // src: GUESS (low)
-                        if (nextNode == table->chainSentinel) {
-                            if (prev != nullptr) prev[2] = (long long)table->chainSentinel;
+                        if (nextNode == table->map.sentinel) {
+                            if (prev != nullptr) prev[2] = (long long)table->map.sentinel;
                             ((long long*)cur)[2] = 0;
                         } else {
                             ((long long*)cur)[2] = 0;
@@ -307,16 +294,16 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
                             }
                             nextNode->next = 0;
                         }
-                        table->freeCount = (table->freeCount) + 1;
+                        table->map.free = (table->map.free) + 1;
                         break;
                     }
                     node = (long long*)((long long*)cur)[2];
                     prev = (long long*)cur;
-                } while ((long long*)((long long*)cur)[2] != (long long*)table->chainSentinel);
+                } while ((long long*)((long long*)cur)[2] != (long long*)table->map.sentinel);
             }
         }
         table = this->crimeGoldMap;
-        if ((int)table->capacity == (table->freeCount)) {
+        if ((int)table->map.capacity == (table->map.free)) {
             if (table != nullptr) {
                 BSTHashMap_TESNPC_const_unsigned_int_dtor(((Struct_1403b51a0_table*)table)->goldMap);
                 operator_delete_sized(table, 0x30);
@@ -363,23 +350,8 @@ void TESFaction::ModCrimeGoldValue(TESBoundObject* key, int delta) {
         }
         this->crimeGoldMap = crimeMap;
     }
-    unsigned int keyHash;  // src: GUESS (medium) hash of key from CRC32
-    BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)key);
     unsigned int currentGold = 0;  // src: GUESS (medium) value found for key, 0 if absent
-    char* buckets = (char*)crimeMap->buckets;  // src: GUESS (medium) bucket array
-    if (buckets) {
-        unsigned int bucketIdx = (crimeMap->capacity - 1) & keyHash;  // src: GUESS (medium) mask-indexed bucket
-        Struct_1403b5360_node* node = (Struct_1403b5360_node*)(buckets + bucketIdx * 0x18);  // src: GUESS (medium) current chain node
-        if (*(unsigned long long*)(buckets + 0x10 + bucketIdx * 0x18) != 0) {
-            do {
-                if (node->npc == key) {
-                    currentGold = node->currentGold;
-                    break;
-                }
-                node = node->next;
-            } while (node != crimeMap->chainSentinel);
-        }
-    }
+    hash_map::TableOf<uint64_t, uint32_t>(crimeMap->map).GetAt((unsigned long long)key, currentGold);
     int newGold = 0;  // src: GUESS (medium) gold after applying delta, clamped at 0
     if (delta >= 0 || (unsigned int)(-delta) <= currentGold) newGold = currentGold + (unsigned int)delta;
     this->SetCrimeGoldValue((long long)key, newGold);
@@ -396,14 +368,14 @@ unsigned TESFaction::GetCrimeGoldValue(unsigned long long hashKey /* src: GUESS 
     if (rdi) {
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, hashKey);
-        char* rdx = (char*)rdi->buckets;
+        char* rdx = (char*)rdi->map.entries;
         if (rdx) {
-            unsigned long long idx = (unsigned long long)(rdi->capacity - 1) & (unsigned long long)hash;
+            unsigned long long idx = (unsigned long long)(rdi->map.capacity - 1) & (unsigned long long)hash;
             Struct_1403b5480_node* node = (Struct_1403b5480_node*)(rdx + idx * 24);
             if (node->next) {
                 while (node->npc != hashKey) {
                     node = (Struct_1403b5480_node*)node->next;
-                    if (node == rdi->chainSentinel)
+                    if (node == rdi->map.sentinel)
                         return 0;
                 }
                 return node->crimeGold;
