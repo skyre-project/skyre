@@ -77,7 +77,7 @@ extern "C" char DAT_141996368[];
 extern "C" void sub_1415a743c_a(void* self, int size);
 #pragma comment(linker, "/alternatename:sub_1415a743c_a=sub_1415a743c")
 typedef long long (*fn_t)(long long, unsigned int, long long);
-extern "C" bool sub_140a1b250(const script::Variable* self, void* function, script::VirtualMachine* vm, unsigned stack, script::Variable* result) throw(...);
+extern "C" bool BSScript_NativeFunction0_BGSMusicType_void_Dispatch(const script::Variable* self, void* function, script::VirtualMachine* vm, unsigned stack, script::Variable* result) throw(...);  // 140a1b250
 // (table, addr): addr was missing
 namespace {
 typedef unsigned char (*Fn3)(void*, unsigned, void*);
@@ -94,7 +94,7 @@ extern "C" char vtbl_1419ac4c0[];
 extern "C" char DAT_1419ac400[];
 // Variant::Clear
 typedef long long (*FnT)(long long, unsigned int, long long);
-extern "C" bool sub_140a63520(const script::Variable* self, void* function, script::VirtualMachine* vm, unsigned stack, script::Variable* result) throw(...);
+extern "C" bool BSScript_NativeFunction0_TESTopic_void_Dispatch(const script::Variable* self, void* function, script::VirtualMachine* vm, unsigned stack, script::Variable* result) throw(...);  // 140a63520
 
 // sub_1409fdcd0  name: BSScript::NativeFunction0<ActiveEffect,Actor * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction0<ActiveEffect,Actor * __ptr64>::`scalar deleting destructor', vtable sim 0.74)
 NativeFunction0* NativeFunction0::DeletingDtor_ActiveEffect_ToActor(unsigned int flags /* src: GUESS (medium) */) {
@@ -465,7 +465,7 @@ NativeFunction0* NativeFunction0::DeletingDtor_BGSMusicType(unsigned int flags /
 bool NativeFunction0::MarshallAndDispatch_140a1b420(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, const BSScript__StackFrame* arStackFrame) {
     SKD_FN(140a1b420);
     script::OpenFrame(arStackFrame, arVM);
-    return sub_140a1b250(arSelf, this->stub, arVM, auiStackID, arRetVal);
+    return BSScript_NativeFunction0_BGSMusicType_void_Dispatch(arSelf, this->stub, arVM, auiStackID, arRetVal);
 }
 
 // sub_140a1c050  name: BSScript::NativeFunction0<BGSRefAlias,TESObjectREFR * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction0<BGSRefAlias,TESObjectREFR * __ptr64>::`scalar deleting destructor', vtable sim 0.74)
@@ -1358,7 +1358,7 @@ NativeFunction0* NativeFunction0::DeletingDtor_TESTopic(unsigned int flags /* sr
 bool NativeFunction0::MarshallAndDispatch_140a636f0(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, const BSScript__StackFrame* arStackFrame) {
     SKD_FN(140a636f0);
     script::OpenFrame(arStackFrame, arVM);
-    return sub_140a63520(arSelf, this->stub, arVM, auiStackID, arRetVal);
+    return BSScript_NativeFunction0_TESTopic_void_Dispatch(arSelf, this->stub, arVM, auiStackID, arRetVal);
 }
 
 // sub_140a63bd0  name: BSScript::NativeFunction0<TESTopicInfo,TESQuest * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction0<TESTopicInfo,TESQuest * __ptr64>::`scalar deleting destructor', vtable sim 0.74)

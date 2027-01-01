@@ -36,7 +36,7 @@ typedef unsigned long long (*fn_get4)(unsigned long long*, unsigned int, unsigne
 typedef unsigned char (*fn_cb)(unsigned long long, unsigned int, unsigned long long, unsigned long long, unsigned long long);
 // (table, addr): addr was missing
 typedef unsigned char (*DispatchFn)(long long, unsigned, long long, void*, void*);
-extern "C" bool sub_140a5e510(const script::Variable* self, void* function, TESObjectREFR* first, TESAmmo* second, script::VirtualMachine* vm, unsigned stack, script::Variable* result) throw(...);
+extern "C" bool BSScript_NativeFunction2_Dispatch(const script::Variable* self, void* function, TESObjectREFR* first, TESAmmo* second, script::VirtualMachine* vm, unsigned stack, script::Variable* result) throw(...);  // 140a5e510
 
 // sub_140a0d0f0  name: BSScript::NativeFunction2<Actor,bool,BGSAssociationType * __ptr64,Actor * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<Actor,bool,BGSAssociationType * __ptr64,Actor * __ptr64>::`scalar deleting destructor', vtable sim 0.74)
 // Scalar deleting destructor: base dtor, optional sized delete (0x58) when flags&1, returns this.
@@ -153,5 +153,5 @@ bool NativeFunction2::MarshallAndDispatch_140a5e6f0(const script::Variable* arSe
     const script::Frame arguments = script::OpenFrame(arStackFrame, arVM);
     TESObjectREFR* const first = script::Argument<script::Inline<TESObjectREFR*>>::From(arguments, 0);
     TESAmmo* const second = script::Argument<script::Inline<TESAmmo*>>::From(arguments, 1);
-    return sub_140a5e510(arSelf, this->stub, first, second, arVM, auiStackID, arRetVal);
+    return BSScript_NativeFunction2_Dispatch(arSelf, this->stub, first, second, arVM, auiStackID, arRetVal);
 }

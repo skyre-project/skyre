@@ -135,7 +135,7 @@ struct Variant_140a1de20 {  // src: GUESS (medium)
     unsigned long long val;  // src: GUESS (medium)
 };
 }
-extern "C" bool sub_140a1e1f0(const script::Variable* self, void* function, float value, script::VirtualMachine* vm, unsigned stack, script::Variable* result) throw(...);
+extern "C" bool BSScript_NativeFunction1_Dispatch(const script::Variable* self, void* function, float value, script::VirtualMachine* vm, unsigned stack, script::Variable* result) throw(...);  // 140a1e1f0
 // (table, addr): addr was missing
 extern "C" char DAT_1419a1058[];
 extern "C" char DAT_14199dfe0[];
@@ -774,7 +774,7 @@ bool NativeFunction1::MarshallAndDispatch_140a1e3d0(const script::Variable* arSe
     SKD_FN(140a1e3d0);
     const script::Frame arguments = script::OpenFrame(arStackFrame, arVM);
     const float value = script::Argument<float>::From(arguments, 0);
-    return sub_140a1e1f0(arSelf, this->stub, value, arVM, auiStackID, arRetVal);
+    return BSScript_NativeFunction1_Dispatch(arSelf, this->stub, value, arVM, auiStackID, arRetVal);
 }
 
 // sub_140a1ea80  name: BSScript::NativeFunction1<BGSSoundCategory,void,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction1<BGSSoundCategory,void,float>::`scalar deleting destructor', vtable sim 0.74)
