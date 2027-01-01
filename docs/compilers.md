@@ -48,6 +48,7 @@ only match with the other setting, "lost" those that only match with ours.
 
 | Game | Havok | Compiler |
 |---|---|---|
+| Fallout: New Vegas | 7.1.0 | not checked |
 | Skyrim (2011) | 2010.2.0-r1 | Visual C++ 2008, 32-bit |
 | Skyrim Special Edition | 2010.2.0-r1 | as above |
 | Fallout 4 | 2014.1.0-r1 | Visual C++ 2012, 64-bit |
@@ -56,3 +57,6 @@ Fallout 4's Havok is four years newer. By function names, its animation and beha
 of the behaviour functions (`hkb`), 84 % of the animation functions (`hka`) and 96 % of the geometry functions (`hkgp`)
 of Skyrim are there too. Its physics is a new one: only 7 % of Skyrim's `hkp` functions are left. The same name doesn't
 mean that the code is unchanged.
+
+Fallout: New Vegas has an older version than Skyrim, with the same kind of physics. The `fnv_decomp` and `f3_decomp` projects name 67 % of
+Skyrim's `hkp` functions. So New Vegas is the place to look for physics, Fallout 4 for behaviour and animation.
