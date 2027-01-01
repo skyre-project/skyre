@@ -48,7 +48,7 @@ extern "C" char DAT_141ac9b20[];
 extern "C" char DAT_141ac9b90[];
 extern "C" void* MovementStateTweener_GetUntweenedStateName(void* self /* src: GUESS (medium) */, void** obj /* src: GUESS (low) */);  // 141233270
 extern "C" void BSPathingLocation_SetLocation(char* out, char* src);  // 1411b6bf0
-extern "C" void IMovementState_GetRotation(MovementStateTweener* self, void* target__p);  // 1411d66a0
+extern "C" void IMovementState_GetRotation(void* self, void* target__p);  // 1411d66a0
 extern "C" char DAT_143351160[];
 namespace {
 struct Transform {  // NiTransform, 0x34
@@ -169,7 +169,7 @@ void MovementStateTweener::DoGetLocation(float* out /* src: GUESS (high) */) {
     state.pos[1] = 0.0f;
     state.pos[2] = 0.0f;
     ((void (*)(void*, float*))(*(void***)inner)[3])(inner, state.pos);
-    IMovementState_GetRotation((MovementStateTweener*)self->movementState, state.rot);
+    IMovementState_GetRotation(self->movementState, state.rot);
     state.scale = 1.0f;
     t.pos[0] = 0.0f;
     t.pos[1] = 0.0f;
@@ -206,9 +206,9 @@ void MovementStateTweener::DoGetEulerAngles(float* out /* src: GUESS (medium) */
         ifc = (Struct_141233460_ifc*)((void* (*)(void*, void*))((void**)provider->unk00)[3])(provider, IMovementQueryTweener_TypeString);
     else
         ifc = 0;
-    MovementStateTweener* inner = (MovementStateTweener*)self->movementState;  // src: GUESS (medium) wrapped movement state
+    IMovementState* inner = self->movementState;  // src: GUESS (medium) wrapped movement state
     if (!ifc) {
-        inner->RegisterWithController((void*)out);
+        ((MovementStateTweener*)(void*)inner)->RegisterWithController((void*)out);
         return;
     }
     float stateRot[10];  // src: GUESS (low)
